@@ -1,0 +1,388 @@
+<!-- One source for the notes and the slides. The comment at the top of ../thin-airfoil-theory/section.html lists what can be used. -->
+
+<!-- ===================================================== the idea ===================================================== -->
+<section class="page" id="n-idea" data-title="The idea">
+  <div class="first">
+    <p class="eyebrow">Compressible flow</p>
+    <h1>Sound, Energy and Isentropic Flow</h1>
+    <dl class="facts">
+      <div><dt>Level</dt><dd>Undergraduate. Two pages near the end are for graduate students.</dd></div>
+      <div><dt>Before you start</dt><dd>Bernoulli’s equation, conservation of mass and momentum, and the first law of thermodynamics.</dd></div>
+      <div><dt>Afterwards you can</dt><dd>say when a flow is compressible, find total temperature and pressure from the Mach number, and measure the speed of an airplane.</dd></div>
+    </dl>
+  </div>
+  <div class="r"><div>
+    <h2>The idea</h2>
+    <p>In slow flow the density is a constant and the temperature does not matter. In fast flow neither is true. The kinetic energy of the air becomes comparable to its thermal energy, and each change of speed changes pressure, density and temperature together.</p>
+    <p>One number decides which case we have: the <b>Mach number</b> \(M\), the speed of the flow divided by the speed of sound. The figure shows how much the density rises when a stream is brought to rest.</p>
+  </div><aside>Water flows are different. Sound travels at about 1500 m/s in water, so a ship at 15 m/s has \(M=0.01\).</aside></div>
+  {{fig:density}}
+  <div class="r"><div>
+    <p>At \(M=0.3\) the density changes by {{v:rho.3}}%, and at \(M=0.5\) by {{v:rho.5}}%. This is the reason for the usual rule: <b>below \(\boldsymbol{M=0.3}\) treat the flow of a gas as incompressible.</b> The rule is a choice of the error that one accepts, not a law.</p>
+    <p>This section needs three assumptions: the air is a perfect gas with constant specific heats, no heat is added, and friction is left out. Friction and shock waves come back at the end, as a loss of total pressure.</p>
+  </div></div>
+</section>
+
+<section class="slide title" id="s-title" data-title="Sound, energy and isentropic flow">
+  <p class="eyebrow">Compressible flow</p>
+  <h2>Sound, Energy and Isentropic Flow</h2>
+  <p class="big">When does the density of the air matter, and what changes with it?</p>
+  {{fig:density}}
+</section>
+
+<!-- ===================================================== the gas ===================================================== -->
+<section class="page" id="n-gas" data-title="The gas">
+  <h2>The gas and its entropy</h2>
+  <div class="r"><div>
+    <p>Air at moderate pressure and temperature is a <b>perfect gas</b>, and below about 800 K its specific heats are nearly constant. Then the internal energy \(e\) and the enthalpy \(h\) per unit mass depend on the temperature alone:</p>
+    {{eq:state}}
+    {{eq:cp}}
+    <p>For air \(R=287\) J/(kg·K) and \(\gamma=1.4\), so \(c_p={{v:cp}}\) and \(c_v={{v:cv}}\) J/(kg·K).</p>
+    <p>The enthalpy contains \(p/\rho\), the work needed to push a unit mass of gas into a region at the pressure \(p\). In a flow this work is always there, which is why \(h\), and not \(e\), appears in the energy equation.</p>
+  </div><aside>\(T\) is always the absolute temperature, in kelvin. \(\gamma\) is \(\tfrac75\) for gases with two atoms per molecule and \(\tfrac53\) for one atom.</aside></div>
+  <h3>Entropy counts the losses</h3>
+  <div class="r"><div>
+    <p>The first law for a reversible change is \(T\,ds=dh-dp/\rho\). With \(dh=c_p\,dT\) and \(p=\rho RT\) it can be integrated between two states:</p>
+    {{eq:ds}}
+    <p>The second law says that \(s\) cannot fall in a flow without heat transfer. It stays constant if the flow is also free of friction and shocks. Such a flow is <b>isentropic</b>, and {{ref:ds}} with \(s_2=s_1\) gives</p>
+    {{eq:isen}}
+    <div class="key"><b>To remember.</b> Outside of boundary layers, wakes and shock waves, the flow around a body is isentropic. One change of pressure, density or temperature then fixes the other two.</div>
+  </div><aside>\(\gamma/(\gamma-1)=3.5\) for air. A pressure ratio of 2 changes \(T\) by the factor \(2^{1/3.5}=1.22\).</aside></div>
+  <h3>Example 1: a compressor</h3>
+  <div class="r"><div>
+    <p class="problem">A compressor takes in air at 290 K and raises its pressure by a factor of 4. The air leaves at 455 K. No heat is exchanged. What would the temperature be without losses, and how much does the entropy rise?</p>
+    <p>Without losses \(T_2=290(4)^{1/3.5}=\mathbf{{{v:e1.T}}}\) K. The entropy rises by \(c_p\ln(455/290)-R\ln4={{v:e1.a}}-{{v:e1.b}}=\mathbf{{{v:e1.ds}}}\) J/(kg·K). The extra 24 K are friction turned into heat.</p>
+  </div><aside>The ideal temperature rise is {{v:e1.eta}}% of the real one. This is the isentropic efficiency of the compressor.</aside></div>
+</section>
+
+<section class="slide" id="s-gas" data-title="The gas">
+  <h2>One state change, three ratios</h2>
+  <div class="c2"><div>
+    <div class="eq">\[ p=\rho RT,\qquad h=c_pT \]</div>
+    {{eq:ds}}
+    <p>No heat, no friction, no shock: \(s_2=s_1\), and</p>
+    {{eq:isen}}
+  </div><div class="space"><span>Derive the entropy change from \(T\,ds=dh-dp/\rho\)</span></div></div>
+</section>
+
+<section class="slide" id="s-example1" data-title="Example 1">
+  <h2>Example 1: how good is the compressor?</h2>
+  <p>Air enters at 290 K, its pressure rises by a factor of 4, and it leaves at 455 K. Find \(T_2\) without losses, and \(s_2-s_1\).</p>
+  <div class="space tall"><span>Solution</span></div>
+  <p class="foot">Answers: {{v:e1.T}} K, and {{v:e1.ds}} J/(kg·K)</p>
+</section>
+
+<!-- ===================================================== sound ===================================================== -->
+<section class="page" id="n-sound" data-title="The speed of sound">
+  <h2>The speed of sound</h2>
+  <div class="pair">{{fig:wave}}<div>
+    <p>Sound is a weak change of pressure that travels through the gas. Move along with it. The air then comes toward the wave at the speed \(a\) and leaves it a little slower. Mass and momentum are conserved:</p>
+    <div class="eq">\[ \rho a=(\rho+d\rho)(a-dV) \]</div>
+    <div class="eq">\[ p+\rho a^2=p+dp+\rho a(a-dV) \]</div>
+  </div></div>
+  <div class="r"><div>
+    <p>The first equation gives \(\rho\,dV=a\,d\rho\), the second \(dp=\rho a\,dV\). Together \(dp=a^2\,d\rho\). The changes are so small and so fast that friction and heat conduction have no effect. The process is isentropic:</p>
+    {{eq:a2}}
+    <p>With \(p\propto\rho^\gamma\) from {{ref:isen}} the derivative is \(\gamma p/\rho\):</p>
+    {{eq:a}}
+    <p>For a given gas the speed of sound depends on the temperature alone. It has the size of the speed of the molecules, because they carry the message.</p>
+    {{eq:mach}}
+    <p>\(M^2\) also compares energies: \(V^2/(c_vT)=\gamma(\gamma-1)M^2\). At \(M=2\) the kinetic energy of air, \(V^2/2\), is 1.12 times its internal energy.</p>
+  </div><aside>Newton took the process as isothermal and found \(\sqrt{RT}\), which is about 15% too low. Laplace corrected it. The gas has no time to exchange heat between a crest and a trough.</aside></div>
+  <h3>Example 2: one rotor, two planets</h3>
+  <div class="r"><div>
+    <p class="problem">A helicopter rotor with a diameter of 1.2 m turns at 2400 revolutions per minute. Find the Mach number of its tip in air at 288 K, and on Mars, in carbon dioxide at 210 K with \(\gamma=1.3\) and \(R=189\) J/(kg·K).</p>
+    <table><tr><th>Quantity</th><th>Relation</th><th>Earth</th><th>Mars</th></tr>
+      <tr><td>Tip speed</td><td>\(\pi(1.2)(2400/60)\)</td><td>{{v:e2.u}} m/s</td><td>{{v:e2.u}} m/s</td></tr>
+      <tr><td>\(a\)</td><td>\(\sqrt{\gamma RT}\)</td><td>{{v:e2.e}} m/s</td><td>{{v:e2.m}} m/s</td></tr>
+      <tr><td>\(M\)</td><td>\(V/a\)</td><td>{{v:e2.Me}}</td><td>{{v:e2.Mm}}</td></tr></table>
+  </div><aside>The thin air of Mars asks for a fast rotor, and the slow sound limits it. A tip at \(M=0.8\) would turn at {{v:e2.rpm}} revolutions per minute.</aside></div>
+</section>
+
+<section class="slide" id="s-sound" data-title="The speed of sound">
+  <h2>The speed of sound depends on the temperature alone</h2>
+  <div class="c2"><div>{{fig:wave}}</div><div>
+    <p>Mass: \(\rho\,dV=a\,d\rho\). Momentum: \(dp=\rho a\,dV\).</p>
+    {{eq:a2}}
+    {{eq:a}}
+    <p class="ask">Is sound faster at sea level or at 11 km altitude? Why?</p>
+  </div></div>
+</section>
+
+<!-- ===================================================== Mach cone ===================================================== -->
+<section class="page" id="n-cone" data-title="The Mach cone">
+  <h2>The Mach cone</h2>
+  <div class="r"><div>
+    <p>A body tells the air ahead of it that it is coming by sound. Below \(M=1\) this message arrives before the body, and the streamlines begin to part early. Above \(M=1\) the body is faster than its message. In the time \(t\) the sound travels \(at\) and the body \(Vt\), so all waves lie inside a cone with the half angle \(\mu\):</p>
+    {{eq:mu}}
+  </div><aside>\(\mu\) is the <b>Mach angle</b>. In two dimensions the cone is a wedge, and its two sides are <b>Mach lines</b>.</aside></div>
+  {{fig:cone}}
+  <h3>Example 3: when is it heard?</h3>
+  <div class="r"><div>
+    <p class="problem">An airplane flies level at \(M=1.6\), 12 km above the ground, in air at 216.7 K. How far past an observer is it when the cone arrives, and how long does that take? Take the temperature as constant.</p>
+    <p>\(\mu=\arcsin(1/1.6)={{v:e3.mu}}^\circ\), and \(\tan\mu=1/\sqrt{M^2-1}\). The distance is \(12\sqrt{1.6^2-1}=\mathbf{{{v:e3.x}}}\) km. With \(a={{v:e3.a}}\) m/s the airplane needs \(\mathbf{{{v:e3.t}}}\) s for it.</p>
+    <div class="key"><b>To remember.</b> In supersonic flow a point influences only what lies inside its Mach cone downstream. This changes the mathematics as well: the equations of steady flow are elliptic for \(M\lt1\) and hyperbolic for \(M\gt1\).</div>
+  </div><aside>Below the airplane the air is warmer, sound is faster there, and the wave bends upward. The real distance is larger. The section on the sonic boom takes this up.</aside></div>
+</section>
+
+<section class="slide" id="s-cone" data-title="Live: the Mach cone">
+  <h2>Faster than its own sound</h2>
+  {{fig:cone}}
+</section>
+
+<section class="slide" id="s-example3" data-title="Example 3">
+  <h2>Example 3: when is the airplane heard?</h2>
+  <p>Level flight at \(M=1.6\), 12 km above the ground, \(T=216.7\) K everywhere. How far past the observer is the airplane when the cone arrives, and after which time?</p>
+  <div class="space tall"><span>Sketch and solution</span></div>
+  <p class="foot">Answers: \(\mu={{v:e3.mu}}^\circ\), {{v:e3.x}} km, {{v:e3.t}} s</p>
+</section>
+
+<!-- ===================================================== energy ===================================================== -->
+<section class="page" id="n-energy" data-title="Total temperature and pressure">
+  <h2>Total temperature and total pressure</h2>
+  <div class="pair"><div>
+    <p>Follow the air along a streamline. Without heat transfer and without work by a machine, enthalpy and kinetic energy together do not change along a streamline in steady flow:</p>
+    {{eq:energy}}
+    <p>\(h_0\) is the <b>total enthalpy</b>, the enthalpy the air has where it comes to rest.</p>
+  </div>{{fig:total}}</div>
+  <div class="r"><div>
+    <p>With \(h=c_pT\) and \(V=M\sqrt{\gamma RT}\):</p>
+    {{eq:T0}}
+    <p>This holds with friction and across shocks too, as long as no heat is added. If the air is also brought to rest without losses, {{ref:isen}} turns the temperature ratio into ratios of pressure and density:</p>
+    {{eq:p0}}
+    {{eq:r0}}
+    <p>Each point of any flow has these total values. They are what the air there <i>would</i> have if it were brought to rest in this way.</p>
+  </div><aside>\(T\), \(p\) and \(\rho\) without index are the <b>static</b> values. A thermometer that moves with the air reads \(T\). One that stands in the stream reads almost \(T_0\).</aside></div>
+  <div class="r"><div>
+    <p><b>What a loss is.</b> Between two points of an adiabatic flow \(T_0\) is the same, and {{ref:ds}}, written for the total values, becomes</p>
+    {{eq:loss}}
+    <p>Entropy rises exactly when total pressure falls. Total pressure can be measured, and entropy cannot. So the efficiency of inlets, wind tunnels and turbines is given in total pressure.</p>
+    <div class="key"><b>To remember.</b> \(T_0\) stays constant in adiabatic flow. \(p_0\) stays constant only if the flow is isentropic as well.</div>
+  </div></div>
+</section>
+
+<section class="slide" id="s-energy" data-title="Total temperature">
+  <h2>Kinetic energy turns into temperature</h2>
+  <div class="c2"><div>
+    {{eq:energy}}
+    {{eq:T0}}
+    <p>No heat added: \(T_0\) is constant, even with friction and shocks.</p>
+  </div><div>{{fig:total}}</div></div>
+</section>
+
+<section class="slide" id="s-total" data-title="Total pressure">
+  <h2>Total pressure measures the losses</h2>
+  <div class="c2"><div>
+    {{eq:p0}}
+    {{eq:loss}}
+    <p class="ask">Air passes a shock and then a turbine. Which of them changes \(T_0\)?</p>
+  </div><div class="space"><span>Derive \(p_0/p\) from \(T_0/T\)</span></div></div>
+</section>
+
+<section class="page" id="n-ratios" data-title="The three ratios">
+  <h2>The three ratios</h2>
+  {{fig:ratios}}
+  <div class="r"><div>
+    <p>At \(M=1\) the ratios have fixed values for a given gas. They are marked with a star:</p>
+    {{eq:star}}
+    <p>To speed up air from rest to \(M=1\), the pressure has to fall to about 53% of the total pressure. A small hole in a tire or in a cabin wall has sonic flow whenever the outside pressure is lower than that.</p>
+    <p>There is also a largest speed. When all of the thermal energy has become kinetic energy, \(T=0\) and</p>
+    {{eq:vmax}}
+    <p>\(M\) is then infinite, but not because of a large speed: the speed of sound is zero.</p>
+  </div><aside>The values in {{ref:star}} are for \(\gamma=1.4\). Use the slider to see how they change. A gas with a smaller \(\gamma\) stays warmer when it expands.</aside></div>
+</section>
+
+<section class="slide" id="s-ratios" data-title="Live: the three ratios">
+  <h2>Pressure falls faster than density, density faster than temperature</h2>
+  {{fig:ratios}}
+</section>
+
+<section class="slide" id="s-example4" data-title="Example 4">
+  <h2>Example 4: air that meets a supersonic airplane</h2>
+  <p>\(M=2.5\), \(T=216.7\) K, \(p=12\) kPa. Find \(T_0\), \(p_0\) and \(V\). Then the inlet loses 10% of \(p_0\): find \(s_2-s_1\).</p>
+  <div class="space tall"><span>Solution</span></div>
+  <p class="foot">Answers: \(T_0={{v:e4.T0}}\) K, \(p_0={{v:e4.p0}}\) kPa, \(V={{v:e4.V}}\) m/s, {{v:e4.ds}} J/(kg·K)</p>
+</section>
+
+<!-- ===================================================== Bernoulli ===================================================== -->
+<section class="page" id="n-bernoulli" data-title="Bernoulli’s equation and airspeed">
+  <h2>What is left of Bernoulli’s equation</h2>
+  <div class="r"><div>
+    <p>The dynamic pressure can be written with the Mach number, because \(\rho=\gamma p/a^2\):</p>
+    {{eq:q}}
+    <p>Bernoulli’s equation says that \(p_0-p=q\). For a gas, expand {{ref:p0}} for small \(M\) instead:</p>
+    {{eq:series}}
+    <p>The first correction is \(M^2/4\). It is {{v:b.3%}}% at \(M=0.3\), and at \(M=1\) the exact value is {{v:b.1}}.</p>
+  </div><aside>Bernoulli’s equation is not wrong by accident at high speed. It follows from {{ref:energy}} only if the density is constant.</aside></div>
+  {{fig:bernoulli}}
+  <div class="r"><div>
+    <p><b>Airspeed.</b> A Pitot tube measures \(p_0\), and holes in the side of the airplane measure \(p\). In subsonic flow {{ref:p0}} gives the Mach number without the temperature:</p>
+    {{eq:machpitot}}
+  </div><aside>Above \(M=1\) a shock stands ahead of the tube, and it reads less than \(p_0\). The section on normal shocks gives the relation for that case.</aside></div>
+</section>
+
+<section class="slide" id="s-bernoulli" data-title="Live: Bernoulli’s equation">
+  <h2>Bernoulli’s equation gives too much speed</h2>
+  {{fig:bernoulli}}
+</section>
+
+<section class="slide" id="s-example5" data-title="Example 5">
+  <h2>Example 5: airspeed from two pressures</h2>
+  <div class="c2 w"><div>
+    {{eq:machpitot}}
+    <p>\(p=41.1\) kPa, \(T=242.7\) K, \(p_0-p=14.4\) kPa. Find \(M\) and \(V\), and compare with Bernoulli’s equation.</p>
+    <p class="foot">Answers: \(M={{v:e5.M}}\), \(V={{v:e5.V}}\) m/s, Bernoulli {{v:e5.B}} m/s</p>
+  </div><div class="space"><span>Solution</span></div></div>
+</section>
+
+<section class="page" id="n-examples" data-title="Two flights">
+  <h2>Two flights</h2>
+  <h3>Example 4: the nose of a supersonic airplane</h3>
+  <div class="r"><div>
+    <p class="problem">An airplane flies at \(M=2.5\) in air at 216.7 K and 12 kPa. Find the total temperature and the total pressure of the air that meets it, and its speed. An inlet then loses 10% of the total pressure. How much entropy does that add?</p>
+    <table><tr><th>Quantity</th><th>Relation</th><th>Result</th></tr>
+      <tr><td>\(T_0\)</td><td>\(216.7(1+0.2(2.5)^2)=216.7({{v:e4.r}})\)</td><td>{{v:e4.T0}} K</td></tr>
+      <tr><td>\(p_0\)</td><td>\(12({{v:e4.r}})^{3.5}=12({{v:e4.pr}})\)</td><td>{{v:e4.p0}} kPa</td></tr>
+      <tr><td>\(V\)</td><td>\(M\sqrt{\gamma RT}\)</td><td>{{v:e4.V}} m/s</td></tr>
+      <tr><td>\(s_2-s_1\)</td><td>\(-287\ln0.9\)</td><td>{{v:e4.ds}} J/(kg·K)</td></tr></table>
+  </div><aside>{{v:e4.C}} °C is too hot for ordinary aluminum alloys. The speed is {{v:e4.V%}}% of the largest speed that air with this \(T_0\) can reach, {{v:e4.vm}} m/s.</aside></div>
+  <h3>Example 5: speed from two pressures</h3>
+  <div class="r"><div>
+    <p class="problem">At an altitude of 7 km (\(p=41.1\) kPa, \(T=242.7\) K) a Pitot tube shows \(p_0-p=14.4\) kPa. Find \(M\) and \(V\), and the speed that Bernoulli’s equation would give.</p>
+    <p>\(p_0/p={{v:e5.r}}\) gives \(M=\mathbf{{{v:e5.M}}}\), and \(V={{v:e5.M}}({{v:e5.a}})=\mathbf{{{v:e5.V}}}\) m/s. Bernoulli’s equation with \(\rho={{v:e5.rho}}\) kg/m³ gives {{v:e5.B}} m/s, which is {{v:e5.err}}% too much.</p>
+  </div><aside>The temperature is needed for the speed, but not for \(M\). An airplane has a thermometer that reads \(T_0\), and finds \(T\) from it with {{ref:T0}}.</aside></div>
+  <div class="lines"><span>Another altitude: \(p=26.5\) kPa, \(T=223.3\) K, \(p_0-p=14.7\) kPa. Which \(M\)? Compare with problem 4</span></div>
+</section>
+
+<section class="page" id="n-cp" data-title="The pressure coefficient">
+  <h2>The pressure coefficient at high speed</h2>
+  <div class="r"><div>
+    <p>The pressure coefficient keeps its definition. With {{ref:q}} it depends only on the pressure ratio and the Mach number of the freestream:</p>
+    {{eq:cp2}}
+    <p>Three things change compared with incompressible flow:</p>
+    <ul>
+      <li><b>\(\boldsymbol{C_p=1}\) is no longer the largest value.</b> At a stagnation point \(C_p\) equals {{ref:series}}, for example {{v:b.1}} at \(M_\infty=1\).</li>
+      <li><b>There is a smallest value.</b> The pressure cannot fall below zero, so \(C_p\ge-2/(\gamma M_\infty^2)\). This is {{v:vac}} at \(M_\infty=0.8\) and {{v:vac2}} at \(M_\infty=2\).</li>
+      <li><b>The speed does not follow from \(\boldsymbol{C_p}\) alone.</b> \(C_p=1-(V/V_\infty)^2\) is Bernoulli’s equation and fails. Go through \(p_0\) and the Mach number instead.</li>
+    </ul>
+    <p>The last point is a recipe. In isentropic flow \(p_0\) is the same at both places, so for a point with the pressure \(p\)</p>
+    <div class="eq">\[ \frac{p_0}p=\frac{p_0}{p_\infty}\,\frac{p_\infty}p\quad\longrightarrow\quad M\text{ from }{{ref:machpitot}} \]</div>
+  </div><aside>Supersonic airfoils have most of their lift on the lower side for this reason. The upper side cannot go below vacuum.</aside></div>
+  <div class="lines"><span>Work out: \(M\) at a point with \(C_p=-1\) in a stream at \(M_\infty=0.6\)</span></div>
+</section>
+
+<!-- ===================================================== graduate ===================================================== -->
+<section class="page" id="n-crocco" data-title="Graduate: entropy and vorticity">
+  <p class="eyebrow">Graduate</p>
+  <h2>Entropy gradients make vorticity</h2>
+  <div class="r"><div>
+    <p>Low-speed aerodynamics rests on potential flow. Does the potential survive at high speed? Take the momentum equation for steady inviscid flow, and use \((\mathbf V\cdot\nabla)\mathbf V=\nabla(V^2/2)-\mathbf V\times\boldsymbol\omega\) with the vorticity \(\boldsymbol\omega=\nabla\times\mathbf V\):</p>
+    <div class="eq">\[ \nabla\tfrac12V^2-\mathbf V\times\boldsymbol\omega=-\frac1\rho\nabla p \]</div>
+    <p>The thermodynamic relation \(T\,\nabla s=\nabla h-\nabla p/\rho\) replaces the pressure, and \(h+V^2/2=h_0\). What remains is <b>Crocco’s theorem</b>:</p>
+    {{eq:crocco}}
+  </div><aside>In plane flow, with \(n\) normal to the streamlines and \(h_0\) constant, the magnitude is \(\omega=\dfrac TV\dfrac{ds}{dn}\).</aside></div>
+  <div class="pair"><div>
+    <p>In a uniform freestream \(h_0\) and \(s\) are the same everywhere, so \(\mathbf V\times\boldsymbol\omega=0\). In plane flow this means \(\boldsymbol\omega=0\), and a potential exists, at any Mach number.</p>
+    <p>A <b>straight</b> shock raises \(s\) by the same amount on all streamlines. The flow behind it is again free of vorticity. A <b>curved</b> shock does not, and the flow behind it is rotational, although no viscous force has acted.</p>
+  </div>{{fig:curved}}</div>
+  <div class="r"><div>
+    <h3>What follows</h3>
+    <ul>
+      <li>Full-potential methods are valid when shocks are weak or straight. For a weak shock the entropy rise is of third order in its strength, so transonic flow with \(M\lt1.3\) ahead of the shock is a fair case.</li>
+      <li>Behind the bow shock of a blunt body the air near the axis has lost far more total pressure than the air farther out. This <b>entropy layer</b> wets the body and meets the boundary layer.</li>
+      <li>On an airfoil with a shock at midchord, the air above the wake has a lower \(p_0\) than the air below it. Its wake contains vorticity even in an inviscid solution.</li>
+    </ul>
+  </div><aside>L. Crocco published the result in 1937. A. Vazsonyi extended it in 1945 to unsteady and viscous flow, with the terms \(\partial\mathbf V/\partial t\) and the viscous force.</aside></div>
+  <div class="lines"><span>Derive the form \(\omega V=T\,ds/dn\) for \(h_0\) = constant</span></div>
+</section>
+
+<section class="slide" id="s-crocco" data-title="Graduate: Crocco’s theorem">
+  <p class="eyebrow">Graduate</p>
+  <h2>A curved shock leaves vorticity behind</h2>
+  <div class="c2"><div>{{fig:curved}}</div><div>
+    {{eq:crocco}}
+    <p>\(h_0\) is constant. Where \(s\) changes from one streamline to the next, \(\boldsymbol\omega\ne0\).</p>
+    <p class="ask">For which shocks may we still use a velocity potential?</p>
+  </div></div>
+</section>
+
+<section class="page" id="n-real" data-title="Graduate: when the specific heats change">
+  <p class="eyebrow">Graduate</p>
+  <h2>When the specific heats change</h2>
+  <div class="r"><div>
+    <p>A gas with constant \(c_p\) stores energy only in the motion and rotation of its molecules. Above about 800 K the molecules of air also begin to vibrate. A harmonic oscillator with the characteristic temperature \(\Theta\) adds to the enthalpy</p>
+    <div class="eq">\[ h_{\text{vib}}=\frac{R\,\Theta}{e^{\Theta/T}-1},\qquad\Theta_{\mathrm{N_2}}\approx3371\ \text{K},\quad\Theta_{\mathrm{O_2}}\approx2256\ \text{K} \]</div>
+    <p>and \(h=\tfrac72RT+h_{\text{vib}}\) for each gas. The energy equation \(h(T)+V^2/2=h(T_0)\) still holds, but \(T_0\) now has to be found by iteration.</p>
+  </div><aside>The gas is still <b>thermally perfect</b>, \(p=\rho RT\) and \(h=h(T)\), but no longer <b>calorically perfect</b>.</aside></div>
+  {{fig:real}}
+  <div class="r"><div>
+    <p>For air at 220 K the difference in \(T_0\) is {{v:h.1%}}% at \(M=3\). At \(M=5\) it is {{v:h.v5}} K instead of {{v:h.c5}} K, and at \(M=7\) {{v:h.v7}} K instead of {{v:h.c7}} K. Vibration takes up a part of the kinetic energy, so the gas gets less hot. At 1500 K \(\gamma\) has fallen to {{v:h.g}}.</p>
+    <p>The pressure ratio follows from \(ds=0\): \(\ln(p_0/p)=\int_T^{T_0}(c_p/R)\,dT/T\).</p>
+    <div class="key"><b>Limits of this model.</b> It assumes that vibration is in equilibrium with the temperature, which takes time. In a short nozzle or behind a strong shock it lags behind. Above about 2500 K at 1 atm oxygen begins to dissociate, and the composition of the gas changes as well. The part on hypersonic flow continues from here.</div>
+    <p>This is also the practical reason for heated hypersonic tunnels: without heating, air that expands to \(M=7\) from room temperature would be colder than its condensation point.</p>
+  </div><aside>From \(T_0=290\) K, \(M=7\) means \(T=27\) K. Air condenses well above that at the pressures of a wind tunnel.</aside></div>
+</section>
+
+<section class="slide" id="s-real" data-title="Graduate: vibration">
+  <p class="eyebrow">Graduate</p>
+  <h2>Above \(\boldsymbol{M\approx4}\) in flight, \(\boldsymbol\gamma\) is no longer constant</h2>
+  {{fig:real}}
+</section>
+
+<section class="slide" id="s-summary" data-title="Summary">
+  <h2>Summary</h2>
+  <div class="c2"><div>
+    {{eq:a}}
+    {{eq:T0}}
+    {{eq:p0}}
+  </div><div>
+    <ul><li>Below \(M=0.3\) the density of a gas changes by less than 5%.</li><li>Supersonic flow cannot send a message upstream.</li><li>\(T_0\) is constant in adiabatic flow.</li><li>A loss of \(p_0\) is a gain of entropy.</li><li>Bernoulli’s equation is off by \(M^2/4\).</li></ul>
+  </div></div>
+</section>
+
+<section class="slide" id="s-board" data-title="Empty slide">
+  <div class="space all"><span>Work space</span></div>
+</section>
+
+<!-- ===================================================== practice ===================================================== -->
+<section class="page" id="n-practice1" data-title="Practice: gas and sound">
+  <h2>Practice</h2>
+  <p class="intro">Work on the page, then enter your answer. Each problem has hints and a full solution.</p>
+  {{prob:1}}
+  {{prob:2}}
+</section>
+<section class="page" id="n-practice2" data-title="Practice: Mach cone and total values">
+  {{prob:3}}
+  {{prob:4}}
+</section>
+<section class="page" id="n-practice3" data-title="Practice: pressure and Mach number">
+  {{prob:5}}
+  {{prob:6}}
+</section>
+<section class="page" id="n-practice4" data-title="Practice: graduate">
+  {{prob:7}}
+  {{prob:8}}
+</section>
+
+<!-- ===================================================== reference ===================================================== -->
+<section class="page" id="n-reference" data-title="Key equations and further reading">
+  <h2>Key equations</h2>
+  <div class="keyeq">
+    <div><h3>Gas and sound</h3>{{tex:state}}{{tex:ds}}{{tex:isen}}{{tex:a}}{{tex:mu}}</div>
+    <div><h3>Total values</h3>{{tex:energy}}{{tex:T0}}{{tex:p0}}{{tex:loss}}{{tex:q}}{{tex:machpitot}}</div>
+  </div>
+  <h3>Symbols</h3>
+  <table class="sym"><tr><td>\(p\), \(\rho\), \(T\)</td><td>static pressure, density, temperature</td><td>\(V\), \(a\), \(M\)</td><td>speed, speed of sound, Mach number</td></tr>
+    <tr><td>\(e\), \(h\), \(s\)</td><td>internal energy, enthalpy, entropy per unit mass</td><td>\(\mu\)</td><td>Mach angle</td></tr>
+    <tr><td>\(R\), \(c_p\), \(c_v\), \(\gamma\)</td><td>gas constant, specific heats, their ratio</td><td>\(q\), \(C_p\)</td><td>dynamic pressure, pressure coefficient</td></tr>
+    <tr><td>index 0, star</td><td>total value, value at \(M=1\)</td><td>\(\boldsymbol\omega\), \(\Theta\)</td><td>vorticity, characteristic temperature of vibration</td></tr></table>
+  <h3>Go further</h3>
+  <ul class="refs">
+    <li><b>Playground:</b> <a href="../playgrounds/mach-waves-sonic-boom.html">fly past an observer below and above the speed of sound</a>.</li>
+    <li><b>Colab notebook:</b> <a href="{{notebook}}">isentropic relations in Python</a>, a sound pulse from the Euler equations, and air with vibration.</li>
+    <li>J. D. Anderson, <i>Modern Compressible Flow: With Historical Perspective</i>, McGraw-Hill.</li>
+    <li>H. W. Liepmann and A. Roshko, <i>Elements of Gasdynamics</i>, Wiley, 1957.</li>
+    <li>Ames Research Staff, <i>Equations, Tables, and Charts for Compressible Flow</i>, NACA Report 1135, 1953.</li>
+    <li>W. G. Vincenti and C. H. Kruger, <i>Introduction to Physical Gas Dynamics</i>, Wiley, 1965. Vibration and dissociation.</li>
+  </ul>
+</section>

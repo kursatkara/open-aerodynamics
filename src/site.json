@@ -67,7 +67,22 @@
     {
       "n": 6,
       "group": "Fundamentals",
-      "title": "Compressible flow"
+      "title": "Compressible flow",
+      "summary": "Air at high speed: when its density matters, and how shock waves and expansions change it.",
+      "sections": [
+        {
+          "slug": "isentropic-flow",
+          "title": "Sound, Energy and Isentropic Flow",
+          "level": "Undergraduate, with two graduate pages",
+          "summary": "When a flow becomes compressible, how fast sound is, and what total temperature and total pressure say about a flow.",
+          "description": "Compressible flow basics: notes and slides to write on, live figures, practice problems with worked solutions, a playground and a Colab notebook. The speed of sound, the Mach cone, total temperature and pressure, isentropic relations, airspeed, and Crocco’s theorem.",
+          "playground": "mach-waves-sonic-boom",
+          "notebook": "notebooks/isentropic-flow.ipynb",
+          "scripts": [
+            "gas.js"
+          ]
+        }
+      ]
     },
     {
       "n": 7,
@@ -133,6 +148,18 @@
       "description": "Interactive thin airfoil theory: drag the camber line of a NACA 4-digit airfoil and a plain flap, and compare lift, moment and center of pressure with a vortex panel method.",
       "image_alt": "Airfoil with its camber line and vortex sheet, the load along the chord from thin airfoil theory and from a panel method, two lift curves and a table with the coefficients",
       "section": "thin-airfoil-theory"
+    },
+    {
+      "slug": "mach-waves-sonic-boom",
+      "title": "Mach Waves and the Sonic Boom",
+      "summary": "Fly an airplane past an observer below and above the speed of sound. See the Mach cone form, and find out when and why the boom is heard.",
+      "description": "Interactive Mach waves: sound waves from an airplane at subsonic and supersonic speed, the Mach cone and Mach angle, the arrival time of sound at an observer on the ground, and the delay of the sonic boom.",
+      "image_alt": "Airplane above the ground with circular sound waves and the Mach cone, an observer below, the arrival time of the sound against the place where it was sent, and the Mach angle against Mach number",
+      "section": "isentropic-flow",
+      "scripts": [
+        "gas.js",
+        "gas-names.js"
+      ]
     }
   ],
   "tools": [
