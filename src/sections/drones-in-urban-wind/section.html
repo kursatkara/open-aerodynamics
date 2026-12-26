@@ -88,7 +88,7 @@
   </div><aside>Waves shorter than the wing are averaged over its span. This limits the range on the left.</aside></div>
   {{fig:band}}
   <div class="r"><div>
-    <p>So the size of the eddies matters as much as their strength. Small drones suffer from the eddies of 1 to 30 m that form behind roofs, trees and towers, and which a weather forecast does not contain.</p>
+    <p>So the size of the eddies matters as much as their strength. One wave holds an upward and a downward eddy, so the shaded waves of 10 to 100 m belong to eddies of about 5 to 50 m. Such eddies, and smaller ones, form behind roofs, trees and towers. They shake small drones, and no weather forecast contains them.</p>
     <p>For turbulence with the standard deviation \(\sigma_w\) and eddies of the length \(L\), the load factor has the standard deviation</p>
     {{eq:rms}}
     <p class="problem"><b>Example 2.</b> \(\sigma_w=1.5\) m/s and \(L=20\) m. Find \(\sigma_n\) for the small wing drone and for the light aircraft (60 kg/m² at 45 m/s).</p>
@@ -187,9 +187,9 @@
     <p>{{v:p5}}% and {{v:p7}}% of the time, about {{v:p5d}} days and {{v:p7d}} days a year. The mean differs by 40%, the time without flights by a factor of nine. Few decisions of a planner matter more than the place on the roof.</p>
     <p>What the flow over a building suggests:</p>
     <ul>
-      <li>The flow separates at the windward edge of a flat roof. A pad there stands in the shear layer. A raised pad with an open gap below it lets part of the air pass. A draft of the FAA for vertiports (October 2026) asks for a gap of 6 ft under rooftop pads.</li>
+      <li>The flow separates at the windward edge of a flat roof. A pad there stands in the shear layer. A raised pad with an open gap below it lets part of the air pass. A draft of the FAA for vertiports (October 2026) recommends a gap of 6 ft or more under rooftop pads.</li>
       <li>The approach should lead against the prevailing wind and not through the wake of a taller neighbor.</li>
-      <li>One mast does not describe a roof. The same draft asks for a wind analysis with at least ten years of data. Tests in a wind tunnel or simulations transfer them to the pad.</li>
+      <li>One mast does not describe a roof. The same draft recommends a wind analysis with at least ten years of data. Tests in a wind tunnel or simulations transfer them to the pad.</li>
       <li>The mean is not enough. Two sites with the same mean can differ in turbulence, and pilots and controllers feel the turbulence.</li>
     </ul>
   </div></div>
@@ -210,7 +210,7 @@
     {{eq:sixdof}}
     <p>The wind enters only through the velocity relative to the air. If the wind changes over the span or the length of the aircraft, its gradients enter as an additional rotation \(\boldsymbol\omega_a\). In <b>one-way coupling</b> the aircraft feels the wind but does not change it. This is a good approximation as long as the aircraft is small compared with the eddies and does not hover close to walls or the ground.</p>
     <h3>What published studies found</h3>
-    <p>Z. Krawczyk, R. K. S. S. Vuppala, R. Paul and K. Kara (2024) flew models of three aircraft, with wing loadings of 245, 45.5 and 29 kg/m², through a simulated urban wind field. They compared it with fields of fewer modes from proper orthogonal decomposition and with the mean wind. The <b>paths</b> were similar. The <b>control activity</b> was not: in one case at 45 m height the standard deviation of the elevator angle was 7.6° in the full field, 6.0° with 80% of the energy of the modes, 3.8° with 50%, and 1.1° in the mean wind. The differences grew as the wing loading fell.</p>
+    <p>Z. Krawczyk, R. K. S. S. Vuppala, R. Paul and K. Kara (2024) flew models of three aircraft, with wing loadings of 245, 45.5 and 29 kg/m², through a simulated urban wind field. They compared it with fields of fewer modes from proper orthogonal decomposition and with the mean wind. The <b>paths</b> were similar. The <b>control activity</b> was not: for the lightest aircraft, a delivery drone, at 45 m height the standard deviation of the elevator angle was 7.6° in the full field, 6.0° with 80% of the energy of the modes, 3.8° with 50%, and 1.1° in the mean wind. The differences grew as the wing loading fell.</p>
     <p>A later study (2025) with a fixed-wing drone found the largest load factors where the turbulent kinetic energy along the path changed abruptly, for example where the drone left the shelter of the tallest building. A third one (2025) stored the wind in an autoencoder. A section of the field 40 m deep shrank from 7.5 GB to 0.65 GB, with only marginal differences in the flight.</p>
     <p><b>The lesson for models:</b> choose the wind model by the question. For arrival time the mean wind may do. For control activity, loads and ride quality the eddies near the frequencies of the aircraft must be there, and a reduced model removes these first.</p>
   </div><aside><p>\(\mathbf R\) rotates from the body axes to the ground axes, \(\delta\) stands for the control inputs, \(\mathbf J\) for the moments of inertia.</p><p>A mean wind without gusts gives no control activity from turbulence, only from the changes along the path.</p></aside></div>
@@ -283,7 +283,7 @@
     {{eq:rms}}
     {{eq:snell}}
   </div><div>
-    <ul><li>Out and back, wind always costs time.</li><li>Light aircraft react strongly and briefly.</li><li>Eddies of 1 to 30 m shake a small drone.</li><li>Tilt sets the largest wind for hovering, control the accuracy.</li><li>High with the wind, low against it.</li><li>The place on the roof decides how often a site is closed.</li></ul>
+    <ul><li>Out and back, wind always costs time.</li><li>Light aircraft react strongly and briefly.</li><li>Eddies from buildings, up to about 50 m, shake a small drone.</li><li>Tilt sets the largest wind for hovering, control the accuracy.</li><li>High with the wind, low against it.</li><li>The place on the roof decides how often a site is closed.</li></ul>
   </div></div>
 </section>
 
