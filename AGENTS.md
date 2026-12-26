@@ -23,7 +23,7 @@ For people and AI agents who edit this repository.
   codes in `tools/les/`, see the README there),
   `hyper.js` (atmosphere to 84 km, equilibrium air, heating of plates, cones and noses), `mack.js` (laminar layers at high Mach number and
   their stability), `growth.js` (table of its growth rates, written by `tools/make-growth.js` in about three minutes), `waves.js` (N factors from
-  this table),
+  this table), `modes.js` (modes S and F along a plate, written by `tools/make-modes.js`), `nose.js` (blunt cone: shock, entropy layer, edge, N factors),
   `walls.js` (wall models, a pipe on a square grid), `schemes.js` (difference schemes for waves, cost of a run), `trust.js` (error bars of a
   record, grid studies with noise).
 - Flow models of the part on wind, also in `src/shared/`: `wind.js` (wind profiles, gusts, statistics), `windles.js` (results of our LES of the
