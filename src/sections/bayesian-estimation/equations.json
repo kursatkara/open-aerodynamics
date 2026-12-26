@@ -1,0 +1,12 @@
+{
+  "swing": "\\theta(t)=A\\,e^{-\\zeta\\omega t}\\left(\\cos\\omega_dt+\\frac{\\zeta}{\\sqrt{1-\\zeta^2}}\\sin\\omega_dt\\right)",
+  "bayes": "p(\\boldsymbol x\\mid\\boldsymbol y)=\\frac{p(\\boldsymbol y\\mid\\boldsymbol x)\\;p(\\boldsymbol x)}{p(\\boldsymbol y)}",
+  "like": "p(\\boldsymbol y\\mid\\boldsymbol x)\\propto e^{-\\chi^2/2},\\quad\\chi^2=\\sum_{i=1}^n\\frac{\\left(y_i-g_i(\\boldsymbol x)\\right)^2}{\\sigma^2}",
+  "comb": "\\frac1v=\\frac1{v_0}+\\frac1{\\sigma^2},\\qquad m=v\\left(\\frac{m_0}{v_0}+\\frac y{\\sigma^2}\\right)",
+  "lin": "\\mathbf C=\\left(\\frac{\\mathbf A^{\\mathsf T}\\mathbf A}{\\sigma^2}+\\mathbf P^{-1}\\right)^{-1},\\qquad\\hat{\\boldsymbol x}=\\boldsymbol x_0+\\mathbf C\\,\\frac{\\mathbf A^{\\mathsf T}(\\boldsymbol y-\\mathbf A\\boldsymbol x_0)}{\\sigma^2}",
+  "acc": "a=\\min\\left(1,\\;\\frac{p(\\boldsymbol x'\\mid\\boldsymbol y)}{p(\\boldsymbol x\\mid\\boldsymbol y)}\\right)",
+  "mean": "\\bar h=\\frac1M\\sum_{k=1}^Mh(\\boldsymbol x^{(k)}),\\qquad\\text{error of }\\bar h\\approx s_h\\sqrt{\\frac{\\tau}{M}}",
+  "avg": "m=\\sum_jw_jm_j,\\qquad v=\\sum_jw_j\\left(v_j+m_j^2\\right)-m^2",
+  "cubic": "\\ddot\\theta+2\\omega\\left(\\zeta_0+\\zeta_2\\theta^2\\right)\\dot\\theta+\\omega^2\\theta=0",
+  "bic": "\\mathrm{BIC}=\\chi^2_{\\min}+k\\ln n"
+}
