@@ -20,7 +20,7 @@
   "hints":["\\(\\max|f''|=\\pi^2\\)","The length of a piece is \\(H=1/n\\)."],
   "solution":"<div class=\"eq\">\\[ \\frac{\\pi^2}{8n^2}\\lt10^{-3}\\;\\Rightarrow\\;n\\gt\\frac{\\pi}{\\sqrt{0.008}}=35.1\\;\\Rightarrow\\;\\mathbf{36} \\]</div><div class=\"eq\">\\[ n\\gt351.2\\;\\Rightarrow\\;\\mathbf{352} \\]</div><p>An error 100 times smaller needs 10 times as many units. A spectral method does much better for such a smooth function.</p>"},
  {"title":"Depth against width","graduate":true,"text":"<p>The tent function \\(t(x)=2\\max(0,x)-4\\max(0,x-\\tfrac12)\\) needs two units. We apply it 10 times, one layer after the other. How many straight pieces does the result have on \\(0\\le x\\le1\\)? How many units would a network with a single hidden layer need at least for the same function on this interval?</p>",
-  "parts":[{"label":"Pieces","unit":"","ans":1024,"tol":0.0001},{"label":"Units in one layer","unit":"","ans":1023,"tol":0.0001}],
+  "parts":[{"label":"Pieces","unit":"","ans":1024,"tol":0.0001},{"label":"Units in one layer","unit":"","ans":1024,"tol":0.0001}],
   "hints":["Each layer runs through the whole tent twice.","One unit \\(\\max(0,wx+b)\\) can add one kink."],
-  "solution":"<p>Every layer doubles the number of pieces: \\(2^{10}=\\mathbf{1024}\\). Between 1024 pieces there are 1023 kinks, and each unit in a single layer gives at most one: \\(\\mathbf{1023}\\) units, against 20 in the deep network.</p><p>This shows what depth can do for one special function. It does not say that training would find it.</p>"}
+  "solution":"<p>Every layer doubles the number of pieces: \\(2^{10}=\\mathbf{1024}\\). A single layer needs one unit for each of the 1023 kinks between them, and one more for the slope of the first piece: \\(\\mathbf{1024}\\) units, against 20 in the deep network.</p><p>This shows what depth can do for one special function. It does not say that training would find it.</p>"}
 ]
