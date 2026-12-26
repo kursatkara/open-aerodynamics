@@ -18,7 +18,7 @@
     "text": "<p>A shock travels at 500 m/s into air at rest at 300 K and 100 kPa. Find the pressure rise and the speed of the air behind the shock.</p>",
     "parts": [{"label": "\\(p_2-p_1\\)", "unit": "kPa", "ans": 125.3, "tol": 0.01}, {"label": "\\(u_p\\)", "unit": "m/s", "ans": 215.8, "tol": 0.01}],
     "hints": ["The shock Mach number is \\(W/a_1\\).", "Relative to the shock the air leaves at \\(W\\rho_1/\\rho_2\\)."],
-    "solution": "<p>\\(a_1={{v:p4.a}}\\) m/s, so \\(M_s={{v:p4.M}}\\), and \\(p_2-p_1=100(\\tfrac76)({{v:p4.M}}^2-1)=\\mathbf{{{v:p4.dp}}}\\) kPa.</p><p>\\(\\rho_2/\\rho_1={{v:p4.r}}\\), so \\(u_p=500(1-1/{{v:p4.r}})=\\mathbf{{{v:p4.u}}}\\) m/s. At this speed the wind does more damage than the pressure.</p>" },
+    "solution": "<p>\\(a_1={{v:p4.a}}\\) m/s, so \\(M_s={{v:p4.M}}\\), and \\(p_2-p_1=100(\\tfrac76)({{v:p4.M}}^2-1)=\\mathbf{{{v:p4.dp}}}\\) kPa.</p><p>\\(\\rho_2/\\rho_1={{v:p4.r}}\\), so \\(u_p=500(1-1/{{v:p4.r}})=\\mathbf{{{v:p4.u}}}\\) m/s.</p>" },
   { "title": "Mach number from the entropy",
     "text": "<p>The entropy of air rises by 120 J/(kg·K) across a normal shock. Find the total pressure ratio and the Mach number ahead of the shock.</p>",
     "parts": [{"label": "\\(p_{0,2}/p_{0,1}\\)", "unit": "", "ans": 0.6583, "tol": 0.01}, {"label": "\\(M_1\\)", "unit": "", "ans": 2.134, "tol": 0.01}],
@@ -38,5 +38,5 @@
     "text": "<p>Estimate the thickness \\(\\delta\\) of a shock with \\(M_1=1.2\\) in air at 288 K and 101.3 kPa, with \\(\\mu=1.79\\times10^{-5}\\) Pa·s and the formula for weak shocks. How many mean free paths is it, with \\(\\lambda=(\\mu/p)\\sqrt{\\pi RT/2}\\)?</p>",
     "parts": [{"label": "\\(\\delta\\)", "unit": "µm", "ans": 0.875, "tol": 0.02}, {"label": "\\(\\delta/\\lambda\\)", "unit": "", "ans": 13.73, "tol": 0.03}],
     "hints": ["\\(\\delta=\\dfrac{32\\gamma}{3(\\gamma+1)}\\dfrac{\\mu}{\\rho_1(u_1-u_2)}\\)", "\\(u_1-u_2=u_1(1-\\rho_1/\\rho_2)\\)"],
-    "solution": "<p>\\(\\rho_1={{v:p8.rho}}\\) kg/m³, \\(u_1={{v:p8.u}}\\) m/s and \\(u_1-u_2={{v:p8.du}}\\) m/s. The factor is \\(32(1.4)/7.2=6.222\\), so \\(\\delta=6.222(1.79\\times10^{-5})/({{v:p8.rho}}\\times{{v:p8.du}})=\\mathbf{{{v:p8.d}}}\\) µm.</p><p>\\(\\lambda={{v:g.l}}\\) nm, so \\(\\delta/\\lambda\\approx\\mathbf{{{v:p8.n}}}\\). This is thick enough for the Navier–Stokes equations, and far too thin for any grid around an airplane.</p>", "graduate": true }
+    "solution": "<p>\\(\\rho_1={{v:p8.rho}}\\) kg/m³, \\(u_1={{v:p8.u}}\\) m/s and \\(u_1-u_2={{v:p8.du}}\\) m/s. The factor is \\(32(1.4)/7.2=6.222\\), so \\(\\delta=6.222(1.79\\times10^{-5})/({{v:p8.rho}}\\times{{v:p8.du}})=\\mathbf{{{v:p8.d}}}\\) µm.</p><p>\\(\\lambda={{v:g.l}}\\) nm, so \\(\\delta/\\lambda\\approx\\mathbf{{{v:p8.n}}}\\). The formula takes \\(u\\approx u_1\\) in the denominator of Becker’s equation. The exact solution of this equation gives {{v:p8.x}} mean free paths.</p>", "graduate": true }
 ]

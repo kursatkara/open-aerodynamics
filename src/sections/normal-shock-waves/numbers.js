@@ -17,6 +17,6 @@ module.exports = ({ GAS, FIG }) => {
   { const r = Math.exp(-120 / 287), M = root(m => NS(m).p0r - r, 1, 5); put('p5.r', r, 4); put('p5.M', M, 3); }
   { const r = NS(1.5).p21, q = (8 * r - 1) / (r + 6); put('p6.r', r, 3); put('p6.q', q, 3); put('p6.p5', r * q, 2); put('p6.lin', 2 * (r - 1) + 1, 2); }
   { const e = -log(NS(1.1).p0r), w = 2.8 / 3 / 5.76 * (1.21 - 1) ** 3; put('p7.e', 1000 * e, 3); put('p7.w', 1000 * w, 3); put('p7.d', 100 * (w / e - 1), 0); }
-  { const M = 1.2, T = 288, rho = 101325 / 287 / T, u1 = M * a(T), du = u1 * (1 - 1 / NS(M).r21), d = 32 * 1.4 / 3 / 2.4 * 1.79e-5 / rho / du; put('p8.rho', rho, 3); put('p8.u', u1, 1); put('p8.du', du, 1); put('p8.d', d * 1e6, 2); put('p8.n', d / (1.79e-5 / 101325 * sqrt(PI * 287 * T / 2)), 0); }
+  { const M = 1.2, T = 288, rho = 101325 / 287 / T, u1 = M * a(T), du = u1 * (1 - 1 / NS(M).r21), d = 32 * 1.4 / 3 / 2.4 * 1.79e-5 / rho / du; put('p8.rho', rho, 3); put('p8.u', u1, 1); put('p8.du', du, 1); put('p8.d', d * 1e6, 2); put('p8.x', paths(1.2), 1); put('p8.n', d / (1.79e-5 / 101325 * sqrt(PI * 287 * T / 2)), 0); }
   return v;
 };

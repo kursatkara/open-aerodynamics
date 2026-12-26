@@ -250,7 +250,7 @@
   <h2>The shock tube</h2>
   <div class="r"><div>
     <p>A diaphragm separates gas at high pressure (4) from gas at low pressure (1). When it bursts, a shock runs into gas 1 and an expansion into gas 4. Between them the two gases touch at the <b>contact surface</b>. There pressure and speed are equal, but temperature and density are not.</p>
-  </div><aside>Shock tubes give known, very hot gas for some milliseconds. They also are the first test of every new flow solver.</aside></div>
+  </div><aside>Shock tubes give known, very hot gas for some milliseconds. They also are a standard first test of a new flow solver.</aside></div>
   {{fig:tube}}
   <div class="r"><div>
     <p>The shock gives \(u_p\) from \(p_2/p_1\). The expansion accelerates gas 4 to the same \(u_p\) without losses, so that \(a+\tfrac{\gamma-1}2u\) stays constant through it. Equal pressure at the contact surface then gives one equation for \(p_2/p_1\):</p>
@@ -358,14 +358,13 @@
 <section class="page" id="n-reference" data-title="Key equations and further reading">
   <h2>Key equations</h2>
   <div class="keyeq">
-    <div><h3>Shock at rest</h3>{{tex:M2}}{{tex:p}}{{tex:rho}}{{tex:weak}}{{tex:hugoniot}}</div>
+    <div><h3>Shock at rest</h3>{{tex:M2}}{{tex:p}}{{tex:rho}}{{tex:hugoniot}}</div>
     <div><h3>Moving shock and tube</h3>{{tex:ms}}{{tex:up}}{{tex:tube}}{{tex:reflect}}</div>
   </div>
-  <h3>Pitot tube and total pressure</h3>
   {{tex:pitot}}{{tex:p0}}
   <h3>Symbols</h3>
-  <table class="sym"><tr><td>index 1, 2</td><td>ahead of and behind the shock</td><td>\(u\), \(W\), \(u_p\)</td><td>speed relative to the shock, speed of the shock, of the gas behind it</td></tr>
-    <tr><td>index 3, 4, 5</td><td>expanded driver gas, driver gas at rest, gas behind the reflected shock</td><td>\(M_s\)</td><td>shock Mach number \(W/a_1\)</td></tr>
+  <table class="sym"><tr><td>index 1, 2</td><td>ahead of and behind the shock</td><td>\(u\), \(W\), \(u_p\)</td><td>speed relative to the shock, of the shock, of the gas</td></tr>
+    <tr><td>index 3, 4, 5</td><td>expanded driver gas, driver gas, after reflection</td><td>\(M_s\)</td><td>shock Mach number \(W/a_1\)</td></tr>
     <tr><td>\(a^*\)</td><td>speed of sound where \(M=1\)</td><td>\(\delta\), \(\lambda\), \(\mu\)</td><td>thickness, mean free path, viscosity</td></tr></table>
   <h3>Go further</h3>
   <ul class="refs">
@@ -374,7 +373,8 @@
     <li>Ames Research Staff, <i>Equations, Tables, and Charts for Compressible Flow</i>, NACA Report 1135, 1953.</li>
     <li>R. Becker, “Stosswelle und Detonation,” <i>Zeitschrift für Physik</i> 8, 1922.</li>
     <li>H. Alsmeyer, “Density profiles in argon and nitrogen shock waves measured by the absorption of an electron beam,” <i>Journal of Fluid Mechanics</i> 74, 1976.</li>
-    <li>P. Lax and B. Wendroff, “Systems of conservation laws,” <i>Communications on Pure and Applied Mathematics</i> 13, 1960.</li>
+    <li>P. D. Lax, “Hyperbolic systems of conservation laws II,” <i>Communications on Pure and Applied Mathematics</i> 10, 1957; P. Lax and B. Wendroff, “Systems of conservation laws,” the same journal, 13, 1960.</li>
+    <li>S. K. Godunov, “A difference method for numerical calculation of discontinuous solutions of the equations of hydrodynamics,” <i>Mat. Sbornik</i> 47, 1959.</li>
     <li>E. F. Toro, <i>Riemann Solvers and Numerical Methods for Fluid Dynamics</i>, 3rd ed., Springer, 2009.</li>
   </ul>
 </section>

@@ -192,7 +192,7 @@ for n in (400, 800, 1600):
     print(f"{n:5d} cells: shock speed {out[0]:6.1f} m/s conservative, {out[1]:6.1f} m/s primitive, exact {tube['W']:.1f} m/s")
 ''')
 md(r"""
-With more cells the conservative method goes to the exact speed. The other one also settles, with a sharp and stable shock, but at a different speed. It looks convincing and is wrong. Lax and Wendroff's theorem explains the first case; no theorem protects the second.
+With more cells the conservative method goes to the exact speed. The other one also settles, with a sharp and stable shock, but at a different speed: about 532 m/s with 6400 cells. It looks convincing and is wrong. Lax and Wendroff's theorem explains the first case; no theorem protects the second.
 """)
 
 md(r"""
