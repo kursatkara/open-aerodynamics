@@ -1,0 +1,10 @@
+{
+  "synthetic": "u_i=\\overline U_i+\\sum_j a_{ij}\\,\\psi_j,\\qquad a\\,a^{\\mathsf T}=R",
+  "cholesky": "a_{11}=\\sqrt{R_{11}},\\quad a_{31}=\\frac{R_{31}}{a_{11}},\\quad a_{33}=\\sqrt{R_{33}-a_{31}^2}",
+  "filter": "\\psi_k=\\sum_{n=-2N}^{2N} b_n\\,r_{k+n},\\qquad b_n\\propto e^{-\\pi|n|/N},\\qquad N=\\frac L\\Delta",
+  "memory": "\\begin{gathered}\\psi(t+\\Delta t)=c\\,\\psi(t)+\\sqrt{1-c^2}\\;\\psi_{\\text{new}}\\\\c=e^{-\\pi\\Delta t/(2T_L)}\\end{gathered}",
+  "decay": "\\frac{d}{dt}\\left(\\tfrac32u'^2\\right)=-\\varepsilon=-C_\\varepsilon\\frac{u'^3}{L}",
+  "fetch": "\\frac{u'}{u'_0}=\\frac1{1+\\dfrac{C_\\varepsilon I}3\\,\\dfrac xL}",
+  "spire": "h=\\frac{1.39\\,\\delta}{1+\\alpha/2}",
+  "lag": "\\frac{\\hat U_{\\text{out}}}{\\hat U_{\\text{in}}}=\\frac1{\\sqrt{1+(2\\pi f\\tau)^2}}"
+}

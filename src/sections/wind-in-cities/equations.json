@@ -1,0 +1,8 @@
+{
+  "box": "E=w_e\\,W\\,c\\qquad\\Rightarrow\\qquad c=\\frac{E}{w_e\\,W}",
+  "exchange": "w_e\\le\\overline{w^+}=\\frac{\\sigma_w}{\\sqrt{2\\pi}}\\approx0.40\\,\\sigma_w",
+  "above": "U(z)=\\frac{u_*}\\kappa\\ln\\frac{z-d}{z_0}",
+  "macdonald": "\\begin{gathered}\\frac dh=1+A^{-\\lambda_p}(\\lambda_p-1)\\\\\\frac{z_0}h=\\left(1-\\frac dh\\right)\\exp\\left[-\\left(\\frac{\\beta C_D}{2\\kappa^2}\\left(1-\\frac dh\\right)\\lambda_f\\right)^{-1/2}\\right]\\end{gathered}",
+  "richardson": "Ri_b=-\\frac{g\\,h\\,\\Delta T}{T\\,U_{2h}^2}",
+  "measures": "FB=\\frac{\\overline O-\\overline P}{\\tfrac12(\\overline O+\\overline P)}"
+}

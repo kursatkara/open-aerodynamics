@@ -792,6 +792,46 @@
             "windles.js",
             "turb.js"
           ]
+        },
+        {
+          "slug": "buildings-in-the-wind",
+          "title": "Buildings in the Wind",
+          "level": "Undergraduate, with two graduate pages",
+          "summary": "Why sharp edges make large loads, when a tower begins to sway, and where it is windy at its foot.",
+          "description": "Buildings in the wind: notes and slides to write on, live figures, practice problems with worked solutions, a playground and a Colab notebook. Large-eddy simulation of the flow around a cube and a tower, pressure on walls and roofs, loads on the foundation, vortex shedding and critical wind speed, pedestrian comfort, and rules for the simulation of one building.",
+          "playground": "the-tower-that-sways",
+          "notebook": "notebooks/buildings-in-the-wind.ipynb",
+          "scripts": [
+            "bluff.js",
+            "blockles.js"
+          ]
+        },
+        {
+          "slug": "turbulent-inflow",
+          "title": "Turbulent Inflow",
+          "level": "Graduate",
+          "summary": "How to feed a large-eddy simulation or a wind tunnel with a turbulent wind, and how far it has to travel to become real.",
+          "description": "Turbulent inflow for large-eddy simulation and wind tunnels: notes and slides to write on, live figures, practice problems with worked solutions and a Colab notebook. Five inflows compared in one test, recycling, digital filters, decay of small eddies, spires and rough floors, fan arrays, and the check of the empty domain.",
+          "playground": "wind-from-the-ground-up",
+          "figure": "adapt",
+          "notebook": "notebooks/turbulent-inflow.ipynb",
+          "scripts": [
+            "inles.js"
+          ]
+        },
+        {
+          "slug": "wind-in-cities",
+          "title": "Wind in Cities",
+          "level": "Graduate. The first three pages are also for advanced undergraduates",
+          "summary": "From one street to a downtown: vortices between buildings, fresh air, heat, and the way from the weather map to the sidewalk.",
+          "description": "Wind in cities: notes and slides to write on, live figures, practice problems with worked solutions, a playground and a Colab notebook. Large-eddy simulations of street canyons and of a small town with one tower, air exchange, roughness and displacement height, heat, nesting from weather models to street scale, and tests against measurements.",
+          "playground": "a-street-in-the-wind",
+          "notebook": "notebooks/wind-in-cities.ipynb",
+          "scripts": [
+            "streets.js",
+            "urban.js",
+            "town.js"
+          ]
         }
       ]
     },
@@ -1985,6 +2025,28 @@
       "section": "ai-agents",
       "scripts": [
         "agent.js"
+      ]
+    },
+    {
+      "slug": "the-tower-that-sways",
+      "title": "The Tower That Sways",
+      "summary": "Vortices leave a tower in turn and push it from side to side. Find the wind that they need, and the remedy.",
+      "description": "Interactive vortex shedding from a tall building: change height, width, shape, damping and wind, and see the critical speed, the sway and the acceleration.",
+      "image_alt": "A tower from above with a street of vortices behind it, and the curve of its sway against the wind speed",
+      "section": "buildings-in-the-wind",
+      "scripts": [
+        "bluff.js"
+      ]
+    },
+    {
+      "slug": "a-street-in-the-wind",
+      "title": "A Street in the Wind",
+      "summary": "Walk through a street, or fly through it. Often the wind at the ground blows against the wind above.",
+      "description": "Interactive street canyon from large-eddy simulation: choose the width of the street and your place in it, and see the mean wind, the fluctuations and the time to renew the air.",
+      "image_alt": "A street between two buildings with the streamlines of a large vortex, and the wind at the place of a person",
+      "section": "wind-in-cities",
+      "scripts": [
+        "streets.js"
       ]
     }
   ],

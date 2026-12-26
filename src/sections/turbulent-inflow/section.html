@@ -1,0 +1,237 @@
+<!-- Turbulent inflow. The pattern is that of thin-airfoil-theory. -->
+
+<section class="page" id="n-idea" data-title="The idea">
+  <div class="first">
+  <p class="eyebrow">Atmospheric and urban wind</p>
+  <h1>Turbulent Inflow</h1>
+  <dl class="facts"><div><dt>Level</dt><dd>Graduate.</dd></div><div><dt>Before you start</dt><dd><a href="wind-near-the-ground.html">Wind near the ground</a>: profile, intensity, spectrum. <a href="rans-les-dns.html">RANS, LES and DNS</a>.</dd></div><div><dt>Afterwards you can</dt><dd>choose a method to feed an LES or a wind tunnel with wind, say how much distance it needs, and check it in the empty domain.</dd></div></dl>
+  </div>
+  <div class="r"><div>
+    <h2>The idea</h2>
+    <p>A RANS simulation gets a mean profile at its inlet, and a number for the turbulence. An LES needs the eddies themselves, at each moment and each point of the inlet plane. A wind tunnel has the same problem: its fan makes a smooth and uniform stream, and the model needs the wind of a city.</p>
+    <p>We gave the same boundary layer to one LES in five ways and followed the flow downstream. The figure shows the variance \(\overline{u'u'}\) divided by its right value.</p>
+  </div><aside>The domain is \(18H\) long, with 16 cells for each \(H\) along the wind and 40 in height. \(H\) is the depth of the layer, \(z_0=10^{-4}H\). For \(H=500\) m the figure shows {{v:l.km}} km of land.</aside></div>
+  {{fig:adapt}}
+  <div class="r"><div>
+    <h3>Try this</h3>
+    <ol>
+      <li>Which methods are right after \(5H\) near the ground? And at half the depth?</li>
+      <li>Compare random numbers with no turbulence at all. What did the random numbers bring?</li>
+    </ol>
+  </div><aside>The mean profile at the inlet was right in all five runs.</aside></div>
+</section>
+
+<section class="slide title" id="s-title" data-title="Turbulent inflow">
+  <p class="eyebrow">Atmospheric and urban wind</p>
+  <h2>Turbulent Inflow</h2>
+  <p class="big">A mean profile is not a wind.</p>
+  {{fig:adapt}}
+</section>
+
+<section class="page" id="n-result" data-title="What the test shows">
+  <h2>What the test shows</h2>
+  <div class="r"><div>
+    <table class="words">
+      <tr><th>at the inlet</th><th>\(z=0.24H\), after \(5H\)</th><th>after \(14H\)</th></tr>
+      <tr><td>taken from a second simulation</td><td>{{v:r.s0a}}</td><td>{{v:r.s0b}}</td></tr>
+      <tr><td>only the mean profile</td><td>{{v:r.s1a}}</td><td>{{v:r.s1b}}</td></tr>
+      <tr><td>random numbers in each cell</td><td>{{v:r.s2a}}</td><td>{{v:r.s2b}}</td></tr>
+      <tr><td>filtered random numbers, size \(0.05H\)</td><td>{{v:r.s4a}}</td><td>{{v:r.s4b}}</td></tr>
+      <tr><td>filtered random numbers, size \(0.15H\)</td><td>{{v:r.s3a}}</td><td>{{v:r.s3b}}</td></tr>
+    </table>
+    <p><b>Nothing</b> at the inlet: the flow stays laminar above the ground. Turbulence starts at the rough wall and climbs slowly. At half the depth it has not arrived after \(14H\), which is 7 km for \(H=500\) m. The wall stress is wrong too, and with it the mean profile near the ground: it is 10% too slow at \(z=0.09H\).</p>
+    <p><b>Random numbers</b> have the right variance at the inlet plane. Behind the first cells {{v:r.lost}} of it is gone. Then the flow is nearly that of the run without turbulence.</p>
+    <p><b>Filtered random numbers</b> have the right variance and eddies of the right size. They survive. But they are not yet real eddies: the variance is first too high, then falls to 0.8 to 0.9, and the shear stress \(-\overline{u'w'}\) needs more than \(10H\) to come back.</p>
+    <p><b>A second simulation</b>, periodic and running at the same time, gives the right wind at once. We pay with twice the cells.</p>
+  </div><aside><p>This is one test, with one code, one grid, and an inflow method in a simple form. Published methods do better than ours, with adaptation lengths of 5 to 10 depths. We expect the same order of the five in other codes.</p><p>The filtered numbers are not free of divergence. The pressure solver corrects this in the first cells and changes the variance. We did not look for the exact cause of the high values near the inlet; they depend on the details of the method.</p></aside></div>
+</section>
+
+<section class="page" id="n-families" data-title="Three families">
+  <h2>Three families</h2>
+  <div class="r"><div>
+    <table class="words">
+      <tr><th></th><th>how</th><th>good</th><th>bad</th></tr>
+      <tr><td><b>Recycling</b> and precursor</td><td>a second, periodic simulation, or a plane downstream of the inlet, fed back</td><td>real eddies, right stresses</td><td>costs cells; the layer is that of an endless plain</td></tr>
+      <tr><td><b>Synthetic</b></td><td>random fields with given stresses, sizes and spectrum</td><td>any profile, any site, cheap</td><td>needs distance; can make pressure noise</td></tr>
+      <tr><td><b>Obstacles</b> in the domain</td><td>spires, fences and blocks upstream, as in a wind tunnel</td><td>physical; can be compared with the tunnel directly</td><td>long and expensive; many trials for a target profile</td></tr>
+    </table>
+    <p><b>Mixtures</b> are common: a synthetic inlet with rough blocks on the ground behind it, or a precursor with a profile that is stretched to the target.</p>
+    <h3>Example 1: the box repeats itself</h3>
+    <p class="problem">A periodic precursor is \(6H\) long, \(H=500\) m, with a mean speed of 12 m/s. After which time does a large eddy pass the inlet again? What does this do to the spectrum?</p>
+    <p>\(T=6(500)/12=\mathbf{{{v:e1.t}}}\) s. An eddy that lives longer than this comes back. The spectrum gets false peaks at \(1/T={{v:e1.f}}\) Hz and its multiples. If a building of 100 m sheds at 0.02 Hz, it can feel the fifth multiple.</p>
+  </div><aside><p>Precursors for one building often take the plane from a run that was stored on disk. For a run of 20 minutes that is a file of many gigabytes, but it can be used for all wind directions.</p><p>T. S. Lund, X. Wu and K. D. Squires (1998) rescale a plane of a growing layer and feed it back. X. Wu (2017) reviews all of these methods.</p></aside></div>
+</section>
+
+<section class="slide" id="s-families" data-title="Three families">
+  <h2>Where do the eddies come from?</h2>
+  <div class="c2 w">
+    <div>
+      <ul>
+        <li>From another simulation</li>
+        <li>From random numbers with a memory</li>
+        <li>From obstacles, as in a wind tunnel</li>
+      </ul>
+      <p class="ask">Your building stands 3 km behind a coast. Which one do you take?</p>
+    </div>
+    <div class="space"><span>Sketch your domain</span></div>
+  </div>
+</section>
+
+<section class="page" id="n-synthetic" data-title="Wind from random numbers">
+  <h2>Wind from random numbers</h2>
+  <div class="r"><div>
+    <p>Take three random fields \(\psi_1,\psi_2,\psi_3\) with zero mean and variance 1, independent of each other. The velocity at the inlet is</p>
+    {{eq:synthetic}}
+    <p>The matrix \(a\) is the Cholesky factor of the Reynolds stresses \(R_{ij}=\overline{u_i'u_j'}\). With \(u\) along the wind, \(w\) up, and only one shear stress:</p>
+    {{eq:cholesky}}
+    <p>This gives the right stresses at one point. The <b>sizes</b> of the eddies are in \(\psi\). The digital filter (M. Klein and coworkers, 2003, with Gaussian weights) adds neighbors with weights \(b_n\). In the exponential form of Z.-T. Xie and I. P. Castro (2008):</p>
+    {{eq:filter}}
+    <p>In time the field gets a memory, also after Xie and Castro:</p>
+    {{eq:memory}}
+  </div><aside><p>\(r\) are independent random numbers. The sum of the squares of the \(b_n\) is 1, so the variance stays 1. \(L\) is the size of the eddies across the wind. The integral length is \(2L/\pi\).</p><p>\(T_L=L_x/U\) is the time that an eddy of the length \(L_x\) needs to pass the inlet.</p></aside></div>
+  <div class="r"><div>
+    <h3>Example 2: three numbers for one point</h3>
+    <p class="problem">At 100 m: \(\overline{u'^2}=4.0\), \(\overline{w'^2}=1.2\), \(\overline{u'w'}=-1.0\) m²/s². Find \(a_{11}\), \(a_{31}\), \(a_{33}\). With \(\psi_1=1.5\) and \(\psi_3=0.4\): what are \(u'\) and \(w'\)?</p>
+    <p>\(a_{11}=\sqrt{4.0}=2.0\), \(a_{31}=-1.0/2.0=-0.5\), \(a_{33}=\sqrt{1.2-0.25}=\mathbf{{{v:e2.a}}}\). \(u'=2.0(1.5)=\mathbf{{{v:e2.u}}}\) m/s, \(w'=-0.5(1.5)+{{v:e2.a}}(0.4)=\mathbf{{{v:e2.w}}}\) m/s: a gust that moves down, as it should.</p>
+  </div><aside>Other ways: sums of waves with the target spectrum and random phases, or random vortices that drift through the inlet plane (synthetic eddies, N. Jarrin and coworkers, 2006).</aside></div>
+</section>
+
+<section class="slide" id="s-synthetic" data-title="Wind from random numbers">
+  <h2>From random numbers to a wind</h2>
+  {{tex:synthetic}}
+  {{tex:memory}}
+  <p class="ask">Which quantities of a real wind are right in this field, and which are not?</p>
+</section>
+
+<section class="page" id="n-decay" data-title="Why small eddies do not arrive">
+  <h2>Why small eddies do not arrive</h2>
+  <div class="r"><div>
+    <p>Eddies of the size \(L\) with the rms velocity \(u'\) lose their energy in about one turnover time \(L/u'\). Without a source of new turbulence, and with a fixed size,</p>
+    {{eq:decay}}
+    <p>Follow the flow with \(x=Ut\) and set \(I=u'_0/U\) at the inlet:</p>
+    {{eq:fetch}}
+  </div><aside>\(C_\varepsilon\) lies between 0.4 and 1 for developed turbulence. In real decay \(L\) grows, so the end of the curve falls more slowly. We use the formula for the first half only.</aside></div>
+  {{fig:decay}}
+  <div class="r"><div>
+    <h3>Example 3: from the inlet to the building</h3>
+    <p class="problem">\(I=15\)%, \(C_\varepsilon=1\). How far from the inlet has the variance fallen to one half, (a) for random numbers on a grid of 5 m, (b) for eddies of 100 m?</p>
+    <p>Set the variance to \(\tfrac12\): \(x_{1/2}=3(\sqrt2-1)\,\dfrac{L}{C_\varepsilon I}=8.3\,L\). (a) \(\mathbf{{{v:e3.a}}}\) m. (b) \(\mathbf{{{v:e3.b}}}\) m. If the building stands 1 km behind the inlet, neither will do by itself. Shear and the rough ground have to make new turbulence on the way.</p>
+  </div><aside>The size matters more than the variance. An inlet with twice the size and half the variance brings more turbulence to the building, if this stands far enough downstream: beyond \(x\approx2.5\,L/(C_\varepsilon I)\).</aside></div>
+</section>
+
+<section class="slide" id="s-decay" data-title="Live: how far do eddies travel?">
+  <h2>How far do the eddies travel?</h2>
+  {{fig:decay}}
+</section>
+
+<section class="page" id="n-tunnel" data-title="A boundary layer in a wind tunnel">
+  <h2>A boundary layer in a wind tunnel</h2>
+  <div class="r"><div>
+    <p>A natural layer over a rough floor grows to a depth of 1 m only after 50 m or more. Tunnels help it. <b>Spires</b> at the entrance slow the air most near the floor and shed large vortices. A fence and rows of blocks on the floor keep the lower part turbulent. For spires H. P. A. H. Irwin (1981) gave</p>
+    {{eq:spire}}
+    <p>\(\delta\) is the depth of the layer, \(\alpha\) its exponent. The spires stand \(h/2\) apart, and the layer is ready about \(6h\) behind them.</p>
+  </div><aside>Modern tunnels raise blocks from the floor by motors, and a computer finds the pattern for a target profile.</aside></div>
+  {{fig:tunnel}}
+  <div class="r"><div>
+    <h3>Example 4: a layer for a city model</h3>
+    <p class="problem">Target: \(\delta=1.2\) m, \(\alpha=0.25\). Find height, spacing and distance of the spires. The real layer is 500 m deep. What is the scale, and how high is a tower of 100 m in the model?</p>
+    <p>\(h=1.39(1.2)/1.125=\mathbf{{{v:e4.h}}}\) m, spacing \({{v:e4.s}}\) m, distance \(\mathbf{{{v:e4.x}}}\) m. Scale \(1.2/500=1:{{v:e4.k}}\), tower \({{v:e4.m}}\) cm.</p>
+    <p>All lengths should have this one scale: the depth, \(z_0\), the size of the eddies, and the model. Often the tunnel is too small for the large eddies. Then the tower meets the right variance with eddies that are too small, and a part of the load is missing.</p>
+  </div><aside><p>The largest eddies of a tunnel are about as large as its cross section. The wind at 100 m has eddies longer than 100 m along the wind. This limits the scale to about 1:200 to 1:400 in most tunnels.</p><p>Models larger than this are tested with only the high part of the spectrum, and the slow gusts are added by a quasi-steady calculation.</p></aside></div>
+</section>
+
+<section class="page" id="n-fans" data-title="Walls of small fans">
+  <h2>Walls of small fans</h2>
+  <div class="r"><div>
+    <p>A <b>fan array</b> is a wall of tens to thousands of small fans, each with its own speed. Rows with different speeds make a mean profile in one step. Speeds that change in time make gusts. This is a good tool for drones, which need a strong and quickly changing wind and little space.</p>
+    <p>G. Cao and coworkers (2025) drove 100 fans in different ways. All fans at the same speed gave an intensity of about 5%, a fixed checkerboard of fast and slow fans 14%, and patterns in time found by an optimizer 23% on average over the core and 28% at the sensors.</p>
+    <p>Two limits are the same as those of an LES inlet:</p>
+    <ol>
+      <li><b>Size.</b> Differences between two neighbors of the width \(w\) make eddies of the size \(w\). By the estimate for eddies on their way, half of their variance is gone after some \(10w\). Large eddies need large groups of fans that act together.</li>
+      <li><b>Time.</b> A fan follows its command with a delay \(\tau\). A sine of the frequency \(f\) comes out with the amplitude</li>
+    </ol>
+    {{eq:lag}}
+    <h3>Example 5: gusts from a wall</h3>
+    <p class="problem">Fans of 0.08 m, \(\tau=0.25\) s, \(U=8\) m/s. Which part of the amplitude is left at 1 Hz? Which gust length is this? A drone of 0.4 m feels gusts of 0.4 m to 4 m best. Can the fans make them by their speed alone?</p>
+    <p>\(1/\sqrt{1+(2\pi\,0.25)^2}=\mathbf{{{v:e5.a}}}\). Length \(U/f=\mathbf{{{v:e5.l}}}\) m. A gust of 4 m is 2 Hz with \({{v:e5.b}}\) of the amplitude, one of 0.4 m is 20 Hz with \({{v:e5.c}}\). The small eddies must come from differences between fans, or from a grid.</p>
+  </div><aside><p>The work of Cao and coworkers is a preprint (arXiv 2512.14215).</p><p>A fan pushes air forward. It cannot pull it back or sideways. Strong turbulence with \(I_u\) above 30% has moments of reversed flow, which a wall of fans does not make by itself.</p><p>The jets of the fans need about ten widths to merge. Before this the drone sees single fans.</p></aside></div>
+</section>
+
+<section class="page" id="n-empty" data-title="First the empty domain">
+  <h2>First the empty domain</h2>
+  <div class="r"><div>
+    <p>The wind that counts is the wind at the place of the building, not at the inlet. Run the domain without the building first. Then report</p>
+    <ol>
+      <li>\(U\), \(\sigma_u\), \(\sigma_v\), \(\sigma_w\) and \(\overline{u'w'}\) over the height, at the inlet and at the building;</li>
+      <li>the spectrum and the integral length \(L_u\) at the height of the roof;</li>
+      <li>the change of \(U\) and \(\sigma_u\) from the inlet to the building.</li>
+    </ol>
+  </div><aside>The same holds for a tunnel: measure at the turntable, before the model is in place.</aside></div>
+  {{fig:empty}}
+  <div class="r"><div>
+    <p><b>The ground must fit.</b> The profile stays as it is only if the rough wall of the code makes the same \(u_*\) as the profile at the inlet, with the same \(z_0\). If the ground is too smooth, the wind near it speeds up along the empty domain; if it is too rough, it slows down. This error is easy to find and is often not looked for (B. Blocken and coworkers, 2007).</p>
+    <h3>Example 6: a ground that does not fit</h3>
+    <p class="problem">Inlet: \(U=5\) m/s at 10 m with \(z_0=0.5\) m. The ground of the code was set to \(z_0=0.05\) m. The new layer has grown to 60 m at the building. How fast is the wind at 2 m there, and how fast should it be?</p>
+    <p>At 60 m both have \(5\,\dfrac{\ln120}{\ln20}={{v:e6.t}}\) m/s. At 2 m: \({{v:e6.t}}\,\dfrac{\ln40}{\ln1200}=\mathbf{{{v:e6.b}}}\) m/s instead of \(5\,\dfrac{\ln4}{\ln20}=\mathbf{{{v:e6.a}}}\) m/s. All ratios for pedestrians would be wrong by this much.</p>
+  </div><aside>The estimate takes the new logarithm through the whole new layer. In fact only its lowest part has it, so the error at 2 m is a little smaller.</aside></div>
+</section>
+
+<section class="slide" id="s-empty" data-title="First the empty domain">
+  <h2>What arrives at the building?</h2>
+  {{fig:empty}}
+  <p class="ask">Which curve do you put into your paper?</p>
+</section>
+
+<section class="slide" id="s-summary" data-title="Summary">
+  <h2>What we know now</h2>
+  <div class="c2">
+    <div>
+      <ul>
+        <li>LES needs eddies, not a number.</li>
+        <li>Size counts more than variance.</li>
+        <li>\(x_{1/2}\approx1.2\,L/(C_\varepsilon I)\)</li>
+      </ul>
+    </div>
+    <div>
+      <ul>
+        <li>Spires, fans and filters share the same limits.</li>
+        <li>First the empty domain.</li>
+      </ul>
+      <p class="ask">Your colleague shows a drag that is 15% too low. Which three plots do you ask for?</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="s-blank" data-title="Work space">
+  <div class="space tall"><span>Work space</span></div>
+</section>
+
+<section class="page" id="n-practice1" data-title="Practice: inflow for LES">
+  <h2>Practice</h2>
+  <p class="intro">Work on the page, then enter your answer. Each problem has hints and a full solution.</p>
+  {{prob:1}}
+  {{prob:2}}
+</section>
+
+<section class="page" id="n-practice2" data-title="Practice: distance and memory">
+  {{prob:3}}
+  {{prob:4}}
+</section>
+
+<section class="page" id="n-practice3" data-title="Practice: tunnels and fans">
+  {{prob:5}}
+  {{prob:6}}
+</section>
+
+<section class="page" id="n-reference" data-title="Key equations and further reading">
+  <h2>Key equations</h2>
+  <div class="keyeq"><div><h3>Synthetic wind</h3>{{tex:synthetic}}{{tex:memory}}<h3>Decay</h3>{{tex:fetch}}</div><div><h3>Spires</h3>{{tex:spire}}<h3>Fan with a delay</h3>{{tex:lag}}</div></div>
+  <h3>Symbols</h3>
+  <table class="sym">
+    <tr><td>\(H\), \(\delta\)</td><td>depth of the layer in the LES, in the tunnel</td><td>\(R_{ij}\), \(a_{ij}\)</td><td>Reynolds stresses, their Cholesky factor</td></tr>
+    <tr><td>\(L\), \(T_L\)</td><td>size of the eddies, their time at a point</td><td>\(I\)</td><td>turbulence intensity at the inlet</td></tr>
+    <tr><td>\(\psi\), \(r\)</td><td>random field with sizes, random numbers</td><td>\(\tau\)</td><td>delay of a fan</td></tr>
+  </table>
+  <h3>Go further</h3>
+  <ul class="refs"><li><b>Playground:</b> <a href="../playgrounds/wind-from-the-ground-up.html">wind from the ground up</a>, to find the profile that you need.</li><li><b>Colab notebook:</b> <a href="{{notebook}}">a digital filter, its stresses and spectrum, and the decay</a>, with exercises.</li><li>X. Wu, “Inflow turbulence generation methods,” <i>Annual Review of Fluid Mechanics</i> 49, 2017.</li><li>M. Klein, A. Sadiki and J. Janicka, “A digital filter based generation of inflow data …,” <i>Journal of Computational Physics</i> 186, 2003.</li><li>Z.-T. Xie and I. P. Castro, “Efficient generation of inflow conditions for large eddy simulation of street-scale flows,” <i>Flow, Turbulence and Combustion</i> 81, 2008.</li><li>H. P. A. H. Irwin, “The design of spires for wind simulation,” <i>Journal of Wind Engineering and Industrial Aerodynamics</i> 7, 1981.</li><li>B. Blocken, T. Stathopoulos and J. Carmeliet, “CFD simulation of the atmospheric boundary layer: wall function problems,” <i>Atmospheric Environment</i> 41, 2007.</li></ul>
+</section>
