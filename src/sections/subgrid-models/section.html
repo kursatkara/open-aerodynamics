@@ -178,11 +178,11 @@
   </div><aside><p>Check it: write out \(\widehat\tau_{ij}=\widehat{\overline{u_iu_j}}-\widehat{\overline u_i\overline u_j}\) and subtract.</p><p>The trace of \(L_{ij}\) is left out, as in \(\tau_{ij}\). It drops out of the product, because \(M_{ii}=0\).</p></aside></div>
   {{fig:two}}
   <div class="r"><div>
-    <p>The mean \(\langle\;\rangle\) is needed. At a single point the ratio changes sign, and a viscosity that stays negative is unstable. One averages over homogeneous directions, over a few cells, or along the path of a fluid particle (C. Meneveau and coworkers, 1996).</p>
-    <p>In our simulation, for box filters up to \(\Delta={{v:y.D}}\,\eta\), it finds \(C_s={{v:y.lo}}\) to {{v:y.hi}} without any tuning. The exact transfer needs {{v:y.elo}} to {{v:y.ehi}}. This is the right size, but 10 to 20% too high.</p>
+    <p>The mean \(\langle\;\rangle\) is needed: at a single point the ratio changes sign, and a negative viscosity is unstable. One averages over homogeneous directions, over a few cells, or along the path of a fluid particle (C. Meneveau and coworkers, 1996).</p>
+    <p>In our simulation, for box filters up to \(\Delta={{v:y.D}}\,\eta\), it finds \(C_s={{v:y.lo}}\) to {{v:y.hi}}. The exact transfer needs {{v:y.elo}} to {{v:y.ehi}}. This is the right size, but 10 to 20% too high.</p>
     <p><b>What is assumed:</b> the constant is the same at \(\Delta\) and \(\alpha\Delta\). Next to a wall, or when \(\alpha\Delta\) is as large as the eddies, this fails. At \(\Delta={{v:y.D2}}\,\eta\) the procedure gives {{v:y.w}} instead of {{v:y.we}}. Scale-dependent models measure the change with a third filter (F. Porté-Agel and coworkers, 2000).</p>
     <h3>Example 5: which \(\alpha\)?</h3>
-    <p class="problem">The test filter has twice the width of the grid filter, and both are Gaussian or both are boxes. Which width does the double filter have?</p>
+    <p class="problem">Two Gaussian or two box filters, the second twice as wide. Which width do both together have?</p>
     <p>The second moments add: \(\sqrt{1^2+2^2}\,\Delta=\mathbf{{{v:e5.a}}}\,\Delta\), so \(\alpha^2=5\). With sharp cutoffs the wider filter contains the other, and \(\alpha^2=4\).</p>
   </div><aside><p>The procedure is not a model. It finds the constant of any model.</p><p>The constant goes to zero in laminar flow and at a wall by itself. This is its main advantage.</p></aside></div>
 </section>
