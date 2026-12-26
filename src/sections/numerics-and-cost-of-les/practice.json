@@ -1,0 +1,138 @@
+[
+ {
+  "title": "Two waves behind",
+  "text": "<p>A second-order central scheme moves a wave with \\(M=10\\) cells per wavelength. By how many percent is the wave too slow? How far behind is it, in wavelengths, after it should have traveled 5?</p>",
+  "parts": [
+   {
+    "label": "speed error",
+    "unit": "%",
+    "ans": 6.451071621136095,
+    "tol": 0.02
+   },
+   {
+    "label": "behind",
+    "unit": "wavelengths",
+    "ans": 0.32255358105680476,
+    "tol": 0.02
+   }
+  ],
+  "hints": [
+   "\\(kh=2\\pi/10\\).",
+   "The relative speed is \\(\\sin(kh)/(kh)\\)."
+  ],
+  "solution": "<p>\\(\\sin(0.628)/0.628=0.935\\), so the wave is \\(\\mathbf{{{v:p1.e}}}\\)% too slow.</p><p>\\(5(0.0645)=\\mathbf{{{v:p1.b}}}\\) wavelengths. This is almost a third of a wave: crest and trough begin to change places.</p>"
+ },
+ {
+  "title": "A false wave",
+  "text": "<p>On a grid with \\(h=5\\) mm two waves have \\(k_1h=0.7\\pi\\) and \\(k_2h=0.8\\pi\\). Their product contains the sum of both wavenumbers. With which \\(|k|h/\\pi\\) does it appear on the grid? How long is this false wave?</p>",
+  "parts": [
+   {
+    "label": "\\(|k|h/\\pi\\)",
+    "unit": "",
+    "ans": 0.5,
+    "tol": 0.02
+   },
+   {
+    "label": "length",
+    "unit": "mm",
+    "ans": 20,
+    "tol": 0.02
+   }
+  ],
+  "hints": [
+   "Subtract \\(2\\pi/h\\) from the sum.",
+   "\\(\\lambda=2\\pi/|k|\\)."
+  ],
+  "solution": "<p>\\(0.7+0.8-2=-0.5\\), so \\(|k|h/\\pi=\\mathbf{{{v:p2.k}}}\\).</p><p>\\(\\lambda=2h/0.5=\\mathbf{{{v:p2.l}}}\\) mm, four cells. The true wave would have 1.33 cells.</p>"
+ },
+ {
+  "title": "Cell Reynolds number",
+  "text": "<p>A first-order upwind scheme computes air (\\(\\nu=1.5\\times10^{-5}\\) m²/s) at 30 m/s with cells of 5 mm. Find the numerical viscosity. By which factor is it larger than \\(\\nu\\)?</p>",
+  "parts": [
+   {
+    "label": "\\(\\nu_{\\text{num}}\\)",
+    "unit": "m²/s",
+    "ans": 0.075,
+    "tol": 0.02
+   },
+   {
+    "label": "factor",
+    "unit": "",
+    "ans": 5000,
+    "tol": 0.02
+   }
+  ],
+  "hints": [
+   "\\(\\nu_{\\text{num}}=Uh/2\\)."
+  ],
+  "solution": "<p>\\(\\tfrac12(30)(0.005)=\\mathbf{{{v:p3.n}}}\\) m²/s.</p><p>\\(0.075/(1.5\\times10^{-5})=\\mathbf{{{v:p3.r}}}\\). The simulation runs at a Reynolds number 5000 times too low.</p>"
+ },
+ {
+  "title": "A vortex on its way",
+  "text": "<p>A vortex shall travel 20 of its wavelengths with a phase error of 0.1. How many cells per wavelength does the second-order scheme need, and how many the sixth-order one with \\(C_6=140\\)?</p>",
+  "parts": [
+   {
+    "label": "second order",
+    "unit": "cells",
+    "ans": 90.93041541794446,
+    "tol": 0.02
+   },
+   {
+    "label": "sixth order",
+    "unit": "cells",
+    "ans": 9.057885776320894,
+    "tol": 0.02
+   }
+  ],
+  "hints": [
+   "\\(M_p=2\\pi\\left(\\dfrac{2\\pi q}{C_p\\varepsilon}\\right)^{1/p}\\)."
+  ],
+  "solution": "<p>\\(2\\pi\\sqrt{125.7/0.6}=\\mathbf{{{v:p4.a}}}\\) cells.</p><p>\\(2\\pi(125.7/14)^{1/6}=\\mathbf{{{v:p4.b}}}\\) cells. In three dimensions this is a factor of about 1000 in the number of cells.</p>"
+ },
+ {
+  "title": "The step for sound",
+  "text": "<p>A compressible code with four Runge–Kutta stages and a fourth-order central scheme (\\(\\max k'h=1.372\\)) computes a flow with \\(U=34\\) m/s and \\(a=340\\) m/s on cells of 2 mm. Find the largest stable step from \\((U+a)\\Delta t/h\\leq\\sigma/\\max(k'h)\\). By which factor could the step grow without sound?</p>",
+  "parts": [
+   {
+    "label": "\\(\\Delta t\\)",
+    "unit": "µs",
+    "ans": 11.0242556428267,
+    "tol": 0.02
+   },
+   {
+    "label": "factor",
+    "unit": "",
+    "ans": 11,
+    "tol": 0.02
+   }
+  ],
+  "hints": [
+   "\\(\\sigma=2\\sqrt2\\).",
+   "\\(1+1/M\\)."
+  ],
+  "solution": "<p>\\(\\dfrac{2.828}{1.372}\\cdot\\dfrac{0.002}{374}=\\mathbf{{{v:p5.t}}}\\) µs.</p><p>\\(M=0.1\\), so the factor is \\(\\mathbf{{{v:p5.r}}}\\).</p>"
+ },
+ {
+  "title": "A proposal for computer time",
+  "text": "<p>A run needs 200 million cells and \\(4\\times10^5\\) steps. A test on the same grid gave 0.25 billion cell updates per second on one GPU. How many GPU hours does the run take? How many with all cells half as large?</p>",
+  "parts": [
+   {
+    "label": "run",
+    "unit": "GPU hours",
+    "ans": 88.88888888888889,
+    "tol": 0.02
+   },
+   {
+    "label": "finer",
+    "unit": "GPU hours",
+    "ans": 1422.2222222222222,
+    "tol": 0.02
+   }
+  ],
+  "hints": [
+   "Updates = cells times steps.",
+   "Eight times the cells, twice the steps."
+  ],
+  "solution": "<p>\\(\\dfrac{2\\times10^8(4\\times10^5)}{2.5\\times10^8(3600)}=\\mathbf{{{v:p6.h}}}\\) GPU hours.</p><p>Sixteen times as many: \\(\\mathbf{{{v:p6.f}}}\\). With the same money you could repeat the run 15 more times.</p>"
+ }
+]

@@ -1,0 +1,7 @@
+<svg viewBox="0 0 400 210" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+<path d="M40 145H360M40 105H360M40 65H360M40 25H360" fill="none" stroke="var(--line)" stroke-width="2"/>
+<path d="M40 185L268 85" fill="none" stroke="var(--exp)" stroke-width="2.5" stroke-dasharray="8 6"/>
+<path d="M40 185C140 184 200 176 225 150C250 124 262 100 268 85C278 60 286 40 292 25" fill="none" stroke="var(--accent)" stroke-width="4"/>
+<circle cx="268" cy="85" r="8" fill="var(--paper)" stroke="var(--ink)" stroke-width="3.5"/>
+<path d="M30 185H370" stroke="var(--ink)" stroke-width="5"/>
+</svg>

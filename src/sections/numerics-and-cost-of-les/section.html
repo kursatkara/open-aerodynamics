@@ -1,0 +1,267 @@
+<!-- Numerics and cost of LES. The pattern is that of thin-airfoil-theory. -->
+
+<section class="page" id="n-idea" data-title="The idea">
+  <div class="first">
+  <p class="eyebrow">Turbulence and large-eddy simulation</p>
+  <h1>Numerics and Cost of LES</h1>
+  <dl class="facts"><div><dt>Level</dt><dd>Graduate.</dd></div><div><dt>Before you start</dt><dd><a href="subgrid-models.html">Filtering and subgrid models</a>. Fourier modes.</dd></div><div><dt>Afterwards you can</dt><dd>say which eddies a scheme carries correctly, recognize aliasing and hidden dissipation, choose an order and a time step, and estimate the GPU hours of a run.</dd></div></dl>
+  </div>
+  <div class="r"><div>
+    <h2>The idea</h2>
+    <p>In RANS the scheme moves a smooth mean flow. In LES it moves eddies that are only a few cells wide, over many of their own lengths. An error that is small for a smooth flow can then be larger than the subgrid model.</p>
+  </div><aside>We look at \(\partial u/\partial t+U\,\partial u/\partial x=0\) with constant \(U\). The exact solution moves without change. Every change in the figure is an error.</aside></div>
+  {{fig:packet}}
+  <div class="r"><div>
+    <h3>Try this</h3>
+    <ol>
+      <li>Central, second order, 8 cells per wave: how far behind is the packet? Which waves are in front of the others?</li>
+      <li>How many cells per wave does the second order need to look like the sixth order at 8?</li>
+      <li>Compare the two upwind schemes. What is lost, position or strength?</li>
+    </ol>
+    <p>Two kinds of errors appear. In a <b>dispersive</b> scheme each wave has its own wrong speed. A <b>dissipative</b> scheme makes waves smaller.</p>
+  </div><aside>Time is exact here, so only the scheme in space acts. The grid has 256 cells and is periodic.</aside></div>
+</section>
+
+<section class="slide title" id="s-title" data-title="Numerics and cost of LES">
+  <p class="eyebrow">Turbulence and large-eddy simulation</p>
+  <h2>Numerics and Cost of LES</h2>
+  <p class="big">Eddies a few cells wide have to travel far.</p>
+  {{fig:roof}}
+</section>
+
+<section class="slide" id="s-packet" data-title="Live: a wave on a grid">
+  <h2>What does the scheme do to a wave?</h2>
+  {{fig:packet}}
+</section>
+
+<section class="page" id="n-modified" data-title="The modified wavenumber">
+  <h2>The modified wavenumber</h2>
+  <div class="r"><div>
+    <p>Put one Fourier mode \(u_j=e^{ikx_j}\) into a difference formula. The result is the same mode times a number. The exact derivative gives \(ik\), the formula gives \(ik'\). For central differences of second order</p>
+    {{eq:second}}
+    <p>The real part of \(k'\) sets the speed: the wave moves with \(U\,k'/k\). The imaginary part sets the damping:</p>
+    {{eq:speed}}
+    <p>S. K. Lele (1992) couples the derivatives of neighbors. This <b>compact</b> scheme has sixth order with only five points:</p>
+    {{eq:compact}}
+  </div><aside><p>\(h\) is the cell size. The shortest wave of the grid has two cells: \(kh=\pi\).</p><p>Every central scheme has \(k'=0\) there. This wave does not move at all, whatever the order.</p><p>The compact scheme needs the solution of a tridiagonal system along each line.</p></aside></div>
+  {{fig:modified}}
+  <div class="r"><div>
+    <h3>Example 1: cells per wave</h3>
+    <p class="problem">The speed of a wave shall be right to 1%. How many cells per wavelength \(M=2\pi/(kh)\) does each central scheme need?</p>
+    <p>Second order: \(\dfrac{\sin kh}{kh}=0.99\) gives \(kh={{v:e1.x}}\) and \(M=\mathbf{{{v:e1.a}}}\). Fourth order: \(\mathbf{{{v:e1.b}}}\). Compact sixth order: \(\mathbf{{{v:e1.c}}}\).</p>
+  </div><aside>In three dimensions \(M\) counts to the third power. From {{v:e1.a}} to {{v:e1.b}} cells per wave is a factor of {{v:e1.r}} in the number of cells.</aside></div>
+</section>
+
+<section class="slide" id="s-modified" data-title="The modified wavenumber">
+  <h2>The wavenumber the scheme sees</h2>
+  {{fig:modified}}
+  <p class="ask">The filter of an LES has the width of two cells. Which of these schemes moves the smallest resolved eddies correctly?</p>
+</section>
+
+<section class="page" id="n-energy" data-title="Aliasing and the energy">
+  <h2>Aliasing and the energy</h2>
+  <div class="r"><div>
+    <p><b>Aliasing.</b> The product of two waves has the wavenumber \(k_1+k_2\). If this is larger than \(\pi/h\), the grid cannot tell it from a longer wave:</p>
+    {{eq:alias}}
+    <p>Energy that should go to smaller eddies comes back into the resolved ones. In an LES the spectrum is full up to the cutoff, so this happens all the time.</p>
+    <p><b>Three forms.</b> The convective term of Burgers’ equation can be written as \(u\,u_x\) or as \((u^2/2)_x\). The derivative of a product is not exact on a grid, so these forms differ. Multiply by \(u_j\) and sum over a periodic grid. With \(D=\sum_ju_j\,\delta_x(u^2/2)_j\):</p>
+    {{eq:forms}}
+    <p>So the mixture of one third and two thirds, the <b>skew-symmetric form</b>, creates no energy on any grid. The same idea for the Navier–Stokes equations is the <b>split form</b>.</p>
+  </div><aside><p>Spectral codes remove the error exactly: compute the products on a grid that is 3/2 as fine and cut the result (S. A. Orszag, 1971).</p><p>\(\delta_x\) is the central difference. Summation by parts: \(\sum a_j\,\delta_xb_j=-\sum b_j\,\delta_xa_j\).</p><p>On a staggered grid the scheme of F. H. Harlow and J. E. Welch (1965) also conserves momentum and energy if the flow is incompressible. Our channel runs use it.</p></aside></div>
+  {{fig:energy}}
+  <div class="r"><div>
+    <h3>Example 2: energy on four points</h3>
+    <p class="problem">\(u=(3,2,1,0)\) on a periodic grid with \(h=1\). Find \(\sum u_j(du_j/dt)\) for both forms and for the mixture.</p>
+    <p>\(\delta_xu=(1,-1,-1,1)\), so \(-\sum u_j^2\,\delta_xu_j=\mathbf{{{v:e2.a}}}\). \(\delta_x(u^2/2)=(1,-2,-1,2)\), so \(-\sum u_j\,\delta_x(u^2/2)_j=\mathbf{{{v:e2.d}}}\). Mixture: \(\tfrac13({{v:e2.a}})+\tfrac23({{v:e2.d}})=\mathbf{0}\).</p>
+  </div><aside>Stable is not accurate. The true solution forms shocks and loses energy. The skew form keeps all of it, as waves two cells long. A model has to take it out.</aside></div>
+</section>
+
+<section class="slide" id="s-energy" data-title="Energy on the grid">
+  <h2>One equation, three forms</h2>
+  {{fig:energy}}
+  <p class="ask">Why is constant energy the right answer for the scheme, and the wrong one for the flow?</p>
+</section>
+
+<section class="page" id="n-hidden" data-title="Hidden dissipation">
+  <h2>Hidden dissipation</h2>
+  <div class="r"><div>
+    <p>An upwind difference is a central one plus a damping term. For the first order</p>
+    {{eq:upwind}}
+    <p>The second term is a viscosity \(\nu_{\text{num}}=Uh/2\). For the third order, the damping of the wave \(kh=x\) equals that of the viscosity</p>
+    {{eq:third}}
+    <h3>Example 3: scheme against model</h3>
+    <p class="problem">\(U=20\) m/s, \(h=10\) mm, \(|\overline S|=200\) 1/s. Compare the viscosity of Smagorinsky’s model with \(C_s=0.1\) with that of both upwind schemes, the third order for a wave of 8 cells.</p>
+    <p>Model: \(\nu_t=(0.1\times0.010)^2(200)={{v:e3.s}}\) m²/s. First order: \(\tfrac12(20)(0.010)=\mathbf{{{v:e3.a}}}\) m²/s, {{v:e3.ra}} times the model. Third order: \(x=\pi/4\) and \(\nu_{\text{num}}=\mathbf{{{v:e3.b}}}\) m²/s, still {{v:e3.rb}} times the model.</p>
+    <p>So a plain upwind scheme decides the result, not the subgrid model. Three ways out are in use:</p>
+    <ul>
+      <li><b>Central or split-form scheme</b> without damping, and an explicit subgrid model.</li>
+      <li><b>A blend</b> with a few percent of upwind, more only at shocks and at jumps of the grid. A sensor decides where.</li>
+      <li><b>Implicit LES:</b> no model. The damping of a good high-order scheme takes the energy out near the cutoff.</li>
+    </ul>
+    <p>All three can work. What matters is to know the size of the numerical dissipation and to report it.</p>
+  </div><aside><p>The numerical viscosity grows with \(U\), the velocity relative to the grid. A turbulent flow does not know this velocity. The model viscosity depends only on gradients.</p><p>The same holds for the pressure: many compressible schemes use the sound speed in the damping. At low Mach number this is \(1/M\) times larger than needed.</p><p>Implicit LES has no filter width that you choose. A finer grid changes the flow and the model together.</p></aside></div>
+  <div class="lines"><span>Your code: which term damps, and with which velocity?</span></div>
+</section>
+
+<section class="page" id="n-order" data-title="Is high order worth it?">
+  <h2>Is high order worth it?</h2>
+  <div class="r"><div>
+    <p>A central scheme of the order \(p\) has the relative speed error \((kh)^p/C_p\), with \(C_2=6\), \(C_4=30\), \(C_6=140\). After \(q\) wavelengths the phase is wrong by \(2\pi q\) times this. For a given error \(\varepsilon\) the wave needs (H.-O. Kreiss and J. Oliger, 1972)</p>
+    {{eq:kreiss}}
+  </div><aside>\(\varepsilon\) is the phase error in radians. For small \(\varepsilon\) it is also the largest error of the wave with the amplitude 1.</aside></div>
+  {{fig:order}}
+  <div class="r"><div>
+    <h3>Example 4: ten wavelengths</h3>
+    <p class="problem">\(q=10\), \(\varepsilon=0.05\). Compare the second and the fourth order in cells per wave, and in cell updates in three dimensions and time.</p>
+    <p>\(M_2=\mathbf{{{v:e4.a}}}\) and \(M_4=\mathbf{{{v:e4.b}}}\). Cells times steps grow like \(M^4\): the ratio is \(({{v:e4.a}}/{{v:e4.b}})^4\approx\mathbf{{{v:e4.r}}}\). One step of the higher order costs perhaps twice as much.</p>
+    <p><b>For an LES the gain is smaller.</b> The error of the largest eddies falls fast, but the eddies at the cutoff are always badly resolved. They have two to eight cells, where no asymptotic order helps. Shocks and sharp corners reduce the order to one near them. And the error of the subgrid model remains.</p>
+  </div><aside><p>Unstructured high-order methods (discontinuous Galerkin, flux reconstruction, spectral elements) put a polynomial of the degree \(p\) in each element. They have \((p+1)^3\) points per hexahedron.</p><p>Compare methods with the same number of <b>points</b>, not of elements.</p><p>Z. J. Wang et al. (2013) report comparisons for many flows.</p></aside></div>
+  <table class="words">
+    <tr><th>use high order for</th><th>use second order for</th></tr>
+    <tr><td>vortices and sound that travel far, transition, DNS</td><td>complex shapes, shocks, sharp-edged buildings</td></tr>
+    <tr><td>smooth geometry with curved elements</td><td>a first study, when the grid itself is in question</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="s-order" data-title="Live: order against cost">
+  <h2>How many cells per wave?</h2>
+  {{fig:order}}
+</section>
+
+<section class="page" id="n-time" data-title="The time step">
+  <h2>The time step</h2>
+  <div class="r"><div>
+    <p>With the modified wavenumber the scheme in space gives \(du/dt=-iUk'u\). An explicit Runge–Kutta method is stable for \(|Uk'\,\Delta t|\leq\sigma\) on the imaginary axis, with \(\sigma=\sqrt3\) for three stages and \(2\sqrt2\) for the classical four. So</p>
+    {{eq:cfl}}
+    <table class="words">
+      <tr><th>scheme</th><th>\(\max k'h\)</th><th>limit, 3 stages</th><th>limit, 4 stages</th></tr>
+      <tr><td>central, second order</td><td>1.00</td><td>{{v:t.a3}}</td><td>{{v:t.a4}}</td></tr>
+      <tr><td>central, fourth order</td><td>{{v:t.kb}}</td><td>{{v:t.b3}}</td><td>{{v:t.b4}}</td></tr>
+      <tr><td>compact, sixth order</td><td>{{v:t.kc}}</td><td>{{v:t.c3}}</td><td>{{v:t.c4}}</td></tr>
+    </table>
+    <p>The sharper scheme needs the smaller step. In elements of degree \(p\) the limit falls roughly like \(1/(2p+1)\) of the element size.</p>
+    <p><b>Sound.</b> A compressible code must follow waves with the speed \(U+a\), although at low Mach number they carry almost no energy. Compared with an incompressible code the step is smaller by</p>
+    {{eq:mach}}
+    <p>Ways out: an incompressible solver, which solves a Poisson equation in each step, preconditioning or an implicit step for the sound, or a simulation at a higher Mach number, such as 0.1 to 0.2 in place of 0.03.</p>
+    <h3>Example 5: wind past a building</h3>
+    <p class="problem">\(h=0.25\) m, largest velocity 15 m/s, \(a=340\) m/s, CFL number 1. Find \(\Delta t\) for a compressible and for an incompressible code.</p>
+    <p>\(\Delta t=\dfrac{0.25}{355}=\mathbf{{{v:e5.a}}}\) ms and \(\dfrac{0.25}{15}=\mathbf{{{v:e5.b}}}\) ms, {{v:e5.r}} times as long.</p>
+  </div><aside><p>In three dimensions the directions add: \(\dfrac{|u|}{\Delta x}+\dfrac{|v|}{\Delta y}+\dfrac{|w|}{\Delta z}\).</p><p>Viscosity adds the limit \(\nu\,\Delta t/h^2\lesssim\) a constant. It matters only in the finest cells at a wall, where codes treat it implicitly.</p><p>One small cell sets the step for all. Look for the smallest cell before you look for a faster computer.</p><p>Scaling the Mach number is safe only while the flow stays nearly incompressible: density changes go like \(M^2/2\).</p></aside></div>
+</section>
+
+<section class="page" id="n-gpu" data-title="What a GPU does well">
+  <h2>What a GPU does well</h2>
+  <div class="r"><div>
+    <p>An explicit LES repeats the same small calculation in every cell. This is ideal for a GPU. But the arithmetic is rarely the limit. Data must come from the memory, and the memory is slow compared with the arithmetic. With the <b>intensity</b> \(I\), the operations per byte moved, the <b>roofline model</b> (S. Williams, A. Waterman and D. Patterson, 2009) gives</p>
+    {{eq:roof}}
+  </div><aside>Data sheet of the NVIDIA H100 (SXM): \(P=34\) TFLOP/s in double precision, \(B=3.35\) TB/s, 80 GB. Newer chips have other numbers. The shape stays.</aside></div>
+  {{fig:roof}}
+  <div class="r"><div>
+    <ul>
+      <li><b>A low-order finite-volume code</b> does about one operation per byte. It uses a tenth of the arithmetic. The bandwidth decides, so single precision doubles the speed, if the round-off allows it.</li>
+      <li><b>High-order elements</b> do more work on the same data inside an element. They come closer to the flat roof.</li>
+      <li><b>The Poisson equation</b> of an incompressible code needs all cells to talk to each other. This limits the number of GPUs.</li>
+    </ul>
+    <h3>Example 6: an upper limit</h3>
+    <p class="problem">A code moves 4 kB per cell in one full time step and stores 400 bytes per cell. What is the highest number of cell updates per second on this chip? How many cells fit?</p>
+    <p>\(\dfrac{3.35\times10^{12}}{4000}=\mathbf{{{v:e6.r}}}\) billion updates per second, \(\dfrac{80\times10^9}{400}=\mathbf{{{v:e6.n}}}\) million cells. A real code reaches a part of the first number. Measure it.</p>
+    <p><b>Many GPUs.</b> A cube of \(n^3\) cells exchanges its surface. With \(g\) layers the share is \(6g/n\): {{v:e6.a}}% for \(n=100\) and two layers. So each GPU needs enough cells. D. Kempf et al. (2024) report good strong scaling to 1024 GPUs for their high-order code, with at least one million points on each.</p>
+  </div><aside><p>For comparison: our small code in <code>tools/les</code> updates about {{v:e6.o}} million cells per second on one processor core.</p><p>Count the updates per second of the whole run, with output and statistics. The first number of a brochure is without them.</p></aside></div>
+</section>
+
+<section class="slide" id="s-gpu" data-title="What limits a GPU">
+  <h2>Memory first, arithmetic second</h2>
+  <div class="c2 w">
+    <div>
+      {{tex:roof}}
+      <ul>
+        <li>Finite volumes: about 1 operation per byte.</li>
+        <li>More GPUs help while each has a million cells or more.</li>
+      </ul>
+      <p class="ask">Your code runs twice as fast in single precision. What does this tell you?</p>
+    </div>
+    <div class="space"><span>Updates per second for 4 kB per cell?</span></div>
+  </div>
+</section>
+
+<section class="page" id="n-cost" data-title="The bill for a run">
+  <h2>The bill for a run</h2>
+  <div class="r"><div>
+    <p>Three numbers from the flow, one from the code:</p>
+    {{eq:bill}}
+    <p>\(R\) is the number of cell updates per second of one GPU. Halve the cells, and with an explicit code the cost is \(2^3\times2=16\) times higher.</p>
+  </div><aside>\(T\) is the physical time: start-up plus averaging. The section on trusting a simulation shows how to choose it.</aside></div>
+  {{fig:bill}}
+  <div class="r"><div>
+    <h3>Example 7: ten minutes of wind</h3>
+    <p class="problem">The building of example 5: 50 million cells, \(T=600\) s, \(R=0.2\) billion updates per second. How many GPU hours for the compressible code? And at a Mach number that is scaled so that \(a=100\) m/s?</p>
+    <p>\(\dfrac{600}{0.000704}={{v:e7.n}}\) thousand steps, \({{v:e7.u}}\times10^{13}\) updates, \(\mathbf{{{v:e7.h}}}\) GPU hours. With \(a=100\) m/s: \(\mathbf{{{v:e7.s}}}\) hours, at a largest Mach number of 0.15.</p>
+    <p><b>Before you ask for time</b></p>
+    <ul>
+      <li>Measure \(R\) on your grid with your output, not on a cube.</li>
+      <li>Add the grid study: cells of \(2h\) cost 1/16 of the main run, cells of \(h/2\) cost 16 times as much. So plan the main run as the finest of three.</li>
+      <li>Add the runs that will fail.</li>
+    </ul>
+  </div><aside><p>0.2 billion updates per second is a value to calculate with, not a measurement.</p><p>A run in time cannot use more GPUs without limit. Strong scaling ends, and time steps follow each other. A longer record can also come from several shorter runs with different starts, but each pays for its own start-up.</p></aside></div>
+  <div class="lines"><span>Your run: \(N\), \(h\), \(U+a\), \(T\), \(R\), hours</span></div>
+</section>
+
+<section class="slide" id="s-bill" data-title="Live: the bill for a run">
+  <h2>What will it cost?</h2>
+  {{fig:bill}}
+</section>
+
+<section class="slide" id="s-summary" data-title="Summary">
+  <h2>What we know now</h2>
+  <div class="c2">
+    <div>
+      <ul>
+        <li>The modified wavenumber shows what a scheme does to each eddy.</li>
+        <li>Skew or split forms create no energy.</li>
+        <li>Upwind viscosity can be many times the model’s.</li>
+      </ul>
+    </div>
+    <div>
+      <ul>
+        <li>High order pays when waves travel far.</li>
+        <li>Half the cell size, 16 times the cost.</li>
+        <li>Memory bandwidth limits most codes on a GPU.</li>
+      </ul>
+      <p class="ask">You have 16 times the computer time. Finer grid, longer average, or larger domain?</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="s-blank" data-title="Work space">
+  <div class="space tall"><span>Work space</span></div>
+</section>
+
+<section class="page" id="n-practice1" data-title="Practice: waves on a grid">
+  <h2>Practice</h2>
+  <p class="intro">Work on the page, then enter your answer. Each problem has hints and a full solution.</p>
+  {{prob:1}}
+  {{prob:2}}
+</section>
+
+<section class="page" id="n-practice2" data-title="Practice: dissipation and order">
+  {{prob:3}}
+  {{prob:4}}
+</section>
+
+<section class="page" id="n-practice3" data-title="Practice: time step and cost">
+  {{prob:5}}
+  {{prob:6}}
+</section>
+
+<section class="page" id="n-reference" data-title="Key equations and further reading">
+  <h2>Key equations</h2>
+  <div class="keyeq"><div><h3>Speed and damping</h3>{{tex:speed}}<h3>Stable time step</h3>{{tex:cfl}}</div><div><h3>Cells per wave</h3>{{tex:kreiss}}<h3>Cost</h3>{{tex:bill}}</div></div>
+  <h3>Symbols</h3>
+  <table class="sym">
+    <tr><td>\(k\), \(k'\)</td><td>wavenumber, modified wavenumber</td><td>\(R\)</td><td>cell updates per second of one GPU</td></tr>
+    <tr><td>\(M\), \(q\)</td><td>cells per wavelength, wavelengths traveled</td><td>\(P\), \(B\), \(I\)</td><td>peak rate, bandwidth, operations per byte</td></tr>
+    <tr><td>\(\nu_{\text{num}}\)</td><td>viscosity with the same damping as the scheme</td><td>\(\sigma\)</td><td>stability limit on the imaginary axis</td></tr>
+  </table>
+  <h3>Go further</h3>
+  <ul class="refs"><li><b>Playground:</b> <a href="../playgrounds/what-the-grid-sees.html">what the grid sees</a>.</li><li><b>Colab notebook:</b> <a href="{{notebook}}">modified wavenumbers, energy, time steps and the bill</a>, with exercises.</li><li>S. K. Lele, “Compact finite difference schemes with spectral-like resolution,” <i>Journal of Computational Physics</i> 103, 1992.</li><li>Y. Morinishi, T. S. Lund, O. V. Vasilyev and P. Moin, “Fully conservative higher order finite difference schemes for incompressible flow,” <i>Journal of Computational Physics</i> 143, 1998.</li><li>Z. J. Wang et al., “High-order CFD methods: current status and perspective,” <i>International Journal for Numerical Methods in Fluids</i> 72, 2013.</li><li>S. Williams, A. Waterman and D. Patterson, “Roofline: an insightful visual performance model for multicore architectures,” <i>Communications of the ACM</i> 52, 2009.</li><li>D. Kempf et al., “GALÆXI: solving complex compressible flows with high-order discontinuous Galerkin methods on accelerator-based systems,” 2024, <a href="https://arxiv.org/abs/2404.12703">arXiv:2404.12703</a>.</li></ul>
+</section>
