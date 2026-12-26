@@ -818,6 +818,20 @@
             "numerics.js",
             "pinn.js"
           ]
+        },
+        {
+          "slug": "neural-operators",
+          "title": "Neural Operators and Transformers",
+          "level": "Graduate",
+          "summary": "Networks that map a whole function to a whole function, such as a flow now to the flow later. What they learn, and what they do not.",
+          "description": "Neural operators for flow equations: notes and slides to write on, live figures, practice problems with worked solutions, a playground and a Colab notebook in PyTorch. Fourier layers, Burgers' equation, tests outside of the training data, built-in symmetry, cost against a simple solver, DeepONet and attention.",
+          "playground": "leave-the-training-set",
+          "notebook": "notebooks/neural-operators.ipynb",
+          "scripts": [
+            "numerics.js",
+            "operator-data.js",
+            "operator.js"
+          ]
         }
       ]
     },
@@ -1464,6 +1478,19 @@
       "scripts": [
         "numerics.js",
         "pinn.js"
+      ]
+    },
+    {
+      "slug": "leave-the-training-set",
+      "title": "Leave the Training Set",
+      "summary": "A neural operator predicts how a velocity wave steepens. Change the input until it fails, and find out which failures can be repaired.",
+      "description": "Interactive neural operator for Burgers' equation: change the waves, the size and the mean velocity of the input, apply the operator several times, and compare it with an accurate solver.",
+      "image_alt": "Velocity at a later time from a solver and from a neural operator, the waves of the input, and the growth of the error when the operator is applied again and again",
+      "section": "neural-operators",
+      "scripts": [
+        "numerics.js",
+        "operator-data.js",
+        "operator.js"
       ]
     }
   ],
