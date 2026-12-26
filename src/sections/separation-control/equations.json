@@ -1,0 +1,11 @@
+{
+  "wall": "\\mu\\left.\\frac{\\partial^2u}{\\partial y^2}\\right|_{0}=\\frac{dp}{dx}+\\rho v_w\\left.\\frac{\\partial u}{\\partial y}\\right|_{0}",
+  "karman": "\\frac{\\tau_w}\\rho=\\frac{d}{dx}\\bigl(U^2\\theta\\bigr)+\\delta^*U\\frac{dU}{dx}-v_wU",
+  "thwaites": "\\frac{\\theta^2}\\nu\\frac{dU}{dx}=-0.09,\\qquad\\theta^2=\\frac{0.45\\,\\nu}{U^6}\\int_0^xU^5dx",
+  "asym": "u=U\\bigl(1-e^{-|v_w|y/\\nu}\\bigr),\\qquad\\delta^*=\\frac\\nu{|v_w|},\\qquad c_f=\\frac{2|v_w|}U",
+  "vane": "\\Gamma\\approx2hV\\alpha,\\qquad w=\\frac{2\\Gamma}\\pi\\left(\\frac1s-\\frac s{s^2+16h^2}\\right)",
+  "fplus": "F^+=\\frac{f\\,L_{sep}}{V_\\infty},\\qquad c_\\mu=\\frac{\\rho_jb\\,U_j^2}{\\tfrac12\\rho V_\\infty^2c}",
+  "fs": "f'''+ff''+\\beta\\,(1-f'^2)=0,\\quad f(0)=s,\\;f'(0)=0,\\;f'(\\infty)=1",
+  "fsw": "U\\propto x^m,\\qquad\\beta=\\frac{2m}{m+1},\\qquad v_w=-s\\sqrt{\\frac{m+1}2\\,\\frac{\\nu U}x}",
+  "pump": "c_{d,\\text{pump}}=\\frac{P}{\\tfrac12\\rho V_\\infty^3c}=\\frac{C_Q(1-c_p)}\\eta,\\qquad C_Q=\\frac{Q}{V_\\infty c}"
+}
