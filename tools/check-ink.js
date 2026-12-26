@@ -27,7 +27,7 @@ function paths(page, unit) {
     const map = JSON.parse(fs.readFileSync(`${OUT}/assets/${S.slug}.map.json`));
 
     for (const [kind, hash] of [['notes', '#notes'], ['slides', '#slides']]) {
-      await open(hash); const id = await page.evaluate(k => { const l = Reader[k].filter(s => s.p.querySelectorAll('.eq').length > 1); return (l[1] || l[0]).id; }, kind), unit = kind === 'notes' ? 816 : 1600; await page.evaluate(id => Reader.go(id), id);
+      await open(hash); const id = await page.evaluate(k => { const l = Reader[k].filter(s => s.p.querySelectorAll('.eq').length > 1); return (l[1] || l[0] || Reader[k].filter(s => s.p.querySelector('.eq'))[1]).id; }, kind), unit = kind === 'notes' ? 816 : 1600; await page.evaluate(id => Reader.go(id), id);
       await page.click('#tHl'); let r = await spot(id, '.eq mjx-container'); const eq = await spot(id, '.eq'); await draw(line(r, 0)); await page.click('#tPen'); await draw(line(r, r.h / 2 + 4)); let m = await marks(id);
       ok(m.length === 2 && m[0].t === 'hl' && m[1].t === 'pen', at + `${kind}: two strokes give ${m.length} marks`); if (m.length < 2) continue; ok(close(m[1].p[0][0], r.X + 4 / r.z, 1.5) && close(m[1].p[0][1], r.Y + (r.h + 4) / r.z, 1.5), at + `${kind}: a stroke is not where it was drawn`); ok(m[1].p[3].length === 3, at + 'no pressure kept');
       // the stroke under the pen, while it is drawn, also where the canvas is taller than the window, as 100vh is in Safari on an iPad
