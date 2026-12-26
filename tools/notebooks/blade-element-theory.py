@@ -57,7 +57,7 @@ def bemt(pitch, chord, B=2, a=5.7, cd=lambda cl: 0.012 + 0.012 * cl**2, lc=0.0, 
         l = brentq(balance, lo, lc + 1) if balance(lo) > 0 else lo
         out[i] = (l, *blade(l))
     CT, CPi, CP0 = out[:, 1:4].sum(axis=0) * dx
-    return dict(x=x, l=out[:, 0], dT=out[:, 1], al=out[:, 4], CT=CT, CPi=CPi, CP0=CP0, FM=CT**1.5 / np.sqrt(2) / (CPi + CP0))
+    return dict(x=x, l=out[:, 0], dT=out[:, 1], al=out[:, 4], CT=CT, CPi=CPi, CP0=CP0, FM=max(CT, 0)**1.5 / np.sqrt(2) / (CPi + CP0))
 
 
 r = bemt(lambda x: np.radians(10), lambda x: 0.12)

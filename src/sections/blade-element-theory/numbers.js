@@ -3,7 +3,7 @@ module.exports = ({ FIG, ROTOR: R }) => {
   const { f, bet: { SA, TW, closed, match, cpi, ct, FF, DATA, ctr, fm } } = FIG, { PI, sqrt, exp, atan } = Math, RD = PI / 180, G = 9.81, RHO = 1.225, v = {}, put = (k, x, d) => { v[k] = f(x, d); };
   { const r = 5.6, vi = 10.6, Om = 28; put('e1.u', Om * r, 1); put('e1.p', atan(vi / Om / r) / RD, 1); put('e1.a', 9 - atan(vi / Om / r) / RD, 1); }
   { const A = PI * 56.25, T = 5000 * G, vt = 210, s = 4 * 0.45 / PI / 7.5, C = T / RHO / A / vt ** 2, l = sqrt(C / 2), a = 5.7; put('e2.s', s, 4); put('e2.CT', C, 5); put('e2.l', l, 4); put('e2.t', 3 * (2 * C / s / a + l / 2) / RD, 1); put('e2.cl', 6 * C / s, 2); put('e2.b', C / s, 3);
-    const fast = RHO * A * vt * s * a / 4, slow = RHO * A * vt * 2 * s * a * l / (16 * l + s * a); put('g.f', fast / 1000, 1); put('g.s', slow / 1000, 1); put('g.fp', 100 * fast / T, 0); put('g.sp', 100 * slow / T, 0); put('g.r', slow / fast, 2); put('g.tau', 2 / 3 / PI * 7.5 / (l * vt), 2); }
+    const fast = RHO * A * vt * s * a / 4, slow = RHO * A * vt * 2 * s * a * l / (16 * l + s * a); put('g.f', fast / 1000, 1); put('g.s', slow / 1000, 1); put('g.fp', 100 * fast / T, 0); put('g.sp', 100 * slow / T, 0); put('g.r', slow / fast, 2); put('g.tau', 2 / 3 / PI * 7.5 / (l * vt), 2); put('g.b', 1 + s * a / 16 / l, 2); put('g.tf', 2 / 3 / PI * 7.5 / (l * vt) / (1 + s * a / 16 / l), 2); }
   TW.forEach(([, g], i) => { const t = match(g), l = closed(g(t)); put('k' + i, cpi(l) / (ct(l) ** 1.5 / Math.SQRT2), 2); put('t' + i, t / RD, 1); });
   put('F2', FF(2, 0.055, 0.95), 2); put('F4', FF(4, 0.055, 0.95), 2);
   DATA.forEach(([t, m]) => { put('c' + t, ctr(t), 4); put('n' + t, ctr(t, false), 4); put('m' + t, m, 4); put('r' + t, 100 * (ctr(t) / m - 1), 0); });

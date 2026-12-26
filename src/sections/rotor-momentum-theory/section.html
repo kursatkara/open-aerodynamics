@@ -244,7 +244,7 @@
   </div><aside>That each ring can be treated alone is an assumption. Pressure on the sides of the ring is left out. For a lightly loaded disk the error is small.</aside></div>
   {{fig:uniform}}
   <div class="r"><div>
-    <p>An inflow that grows in proportion to the radius, close to that of an untwisted blade, costs {{v:k1}}. The result is the same as for a wing: there the best downwash is constant along the span. In both cases the wake moves down as a rigid surface.</p>
+    <p>An inflow that grows in proportion to the radius costs {{v:k1}}. An untwisted blade lies between this and the uniform case. The result is the same as for a wing: there the best downwash is constant along the span. In both cases the wake moves down as a rigid surface.</p>
     <p><b>What is still missing.</b> A rotor with few blades has discrete tip vortices and loses lift near the tips. The jet rotates, and its kinetic energy is lost. Both raise \(\kappa\) further. The next section counts them.</p>
   </div></div>
   <div class="lines"><span>Show that \(\kappa\ge1\) follows from an inequality between means.</span></div>
@@ -261,15 +261,15 @@
   <p class="eyebrow">Graduate</p>
   <h2>The inflow lags</h2>
   <div class="r"><div>
-    <p>When the thrust changes suddenly, the air needs time to follow. P. J. Carpenter and B. Fridovich (1953) measured this on a hovering rotor and described it with an apparent mass of air \(m_a\), that of an impermeable disk accelerated along its axis:</p>
+    <p>When the thrust changes suddenly, the air needs time to follow. P. J. Carpenter and B. Fridovich (1953) measured this and described it with the apparent mass of air \(m_a\) of an impermeable disk:</p>
     {{eq:lag}}
     <p>For small changes about hover the solution is an exponential with the time constant</p>
     {{eq:tau}}
   </div><aside>\(\tfrac83\rho R^3\) is 0.637 times the mass of air in a sphere of the radius \(R\).</aside></div>
   {{fig:lag}}
   <div class="r"><div>
-    <p>For the camera drone \(\tau\) is {{v:t0}} ms. The motors are slower than that, so the lag can be left out. For the helicopter it is {{v:t2}} s, long enough for the pilot to notice: after a quick increase of the pitch the thrust is at first too large, because the inflow has not yet grown and the angle of attack is high.</p>
-    <p>In forward flight the same idea needs three states: the mean inflow and its two gradients, fore and aft and from side to side. This is the <b>dynamic inflow</b> model of D. M. Pitt and D. A. Peters (1981), which most flight simulations use. In forward flight the time constants are shorter.</p>
+    <p>For the camera drone \(\tau\) is {{v:t0}} ms. The motors are slower than that, so the lag can be left out. For the helicopter it is {{v:t2}} s, long enough for the pilot to notice: after a quick increase of the pitch the thrust is at first too large, because the inflow has not yet grown and the angle of attack is high. Here \(T\) was prescribed. With a prescribed pitch the blades lose thrust as the inflow grows, and the lag is about a third shorter.</p>
+    <p>In forward flight three states are needed: the mean inflow and its gradients, fore and aft and from side to side. This is the <b>dynamic inflow</b> model of D. M. Pitt and D. A. Peters (1981), which most flight simulations use.</p>
     <p><b>For a rotor in a gust or behind a building</b> this sets a limit: changes of the wind that are much faster than \(1/\tau\) act on the blades as if the inflow were frozen.</p>
   </div></div>
   <div class="lines"><span>Linearize the equation about hover and check \(\tau\).</span></div>
