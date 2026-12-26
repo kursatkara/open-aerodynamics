@@ -1,0 +1,11 @@
+{
+  "op": "\\mathcal G:\\;u_0(x)\\;\\mapsto\\;u(x,T),\\qquad\\hat{\\mathcal G}\\approx\\mathcal G",
+  "burgers": "\\frac{\\partial u}{\\partial t}+u\\,\\frac{\\partial u}{\\partial x}=\\nu\\,\\frac{\\partial^2u}{\\partial x^2},\\qquad u(x+1,t)=u(x,t)",
+  "layer": "\\boldsymbol v_{\\text{next}}(x)=\\sigma\\left(\\mathbf W\\boldsymbol v(x)+\\boldsymbol b+\\sum_{|k|<K}\\mathbf R_k\\,\\hat{\\boldsymbol v}_k\\,e^{2\\pi ikx}\\right)",
+  "heat": "\\frac{\\partial u}{\\partial t}=\\nu\\,\\frac{\\partial^2u}{\\partial x^2}\\quad\\Rightarrow\\quad\\hat u_k(T)=e^{-\\nu(2\\pi k)^2T}\\;\\hat u_k(0)",
+  "err": "E=\\text{mean of }\\frac{\\|\\hat{\\mathcal G}(u_0)-\\mathcal G(u_0)\\|}{\\|\\mathcal G(u_0)\\|}",
+  "galilei": "\\mathcal G(u_0+c)(x)=c+\\mathcal G(u_0)(x-cT)",
+  "deeponet": "\\hat u(x,T)=\\sum_{k=1}^{p}b_k(u_0)\\,\\tau_k(x)",
+  "bound": "\\|\\text{error}\\|\\ge\\text{distance of }u\\text{ from the space of }\\tau_1,\\dots,\\tau_p",
+  "attention": "\\boldsymbol y_i=\\sum_{j=1}^{N}a_{ij}\\,\\boldsymbol v_j,\\qquad a_{ij}=\\frac{e^{s_{ij}}}{\\sum_{l}e^{s_{il}}},\\qquad s_{ij}=\\frac{\\boldsymbol q_i\\cdot\\boldsymbol k_j}{\\sqrt d}"
+}

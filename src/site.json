@@ -1057,6 +1057,35 @@
             "numerics.js",
             "pinn.js"
           ]
+        },
+        {
+          "slug": "neural-operators",
+          "title": "Neural Operators and Transformers",
+          "level": "Graduate",
+          "summary": "Networks that map a whole function to a whole function, such as a flow now to the flow later. What they learn, and what they do not.",
+          "description": "Neural operators for flow equations: notes and slides to write on, live figures, practice problems with worked solutions, a playground and a Colab notebook in PyTorch. Fourier layers, Burgers' equation, tests outside of the training data, built-in symmetry, cost against a simple solver, DeepONet and attention.",
+          "playground": "leave-the-training-set",
+          "notebook": "notebooks/neural-operators.ipynb",
+          "scripts": [
+            "numerics.js",
+            "operator-data.js",
+            "operator.js"
+          ]
+        },
+        {
+          "slug": "learned-closures",
+          "title": "Learned Turbulence Closures",
+          "level": "Graduate",
+          "summary": "What a network should learn about turbulence, from which inputs, and how a good fit can still give a wrong flow.",
+          "description": "Machine-learned turbulence closures: notes and slides to write on, live figures, practice problems with worked solutions, a playground and a Colab notebook in PyTorch. Channel flow, errors in the stress and in the eddy viscosity, dimensionless inputs, field inversion, invariance, and tests of learned models.",
+          "playground": "train-the-closure",
+          "notebook": "notebooks/learned-closures.ipynb",
+          "scripts": [
+            "numerics.js",
+            "mlp.js",
+            "closure.js",
+            "channel.js"
+          ]
         }
       ]
     },
@@ -1861,6 +1890,32 @@
       "section": "wind-near-the-ground",
       "scripts": [
         "wind.js"
+      ]
+    },
+    {
+      "slug": "leave-the-training-set",
+      "title": "Leave the Training Set",
+      "summary": "A neural operator predicts how a velocity wave steepens. Change the input until it fails, and find out which failures can be repaired.",
+      "description": "Interactive neural operator for Burgers' equation: change the waves, the size and the mean velocity of the input, apply the operator several times, and compare it with an accurate solver.",
+      "image_alt": "Velocity at a later time from a solver and from a neural operator, the waves of the input, and the growth of the error when the operator is applied again and again",
+      "section": "neural-operators",
+      "scripts": [
+        "numerics.js",
+        "operator-data.js",
+        "operator.js"
+      ]
+    },
+    {
+      "slug": "train-the-closure",
+      "title": "Train the Closure",
+      "summary": "Choose the inputs and the data of a small network, let it learn the eddy viscosity of a channel, and test it at other Reynolds numbers.",
+      "description": "Interactive learned turbulence closure: choose inputs, training Reynolds numbers and random start, then compare the velocity and the eddy viscosity in a channel with the reference at any Reynolds number.",
+      "image_alt": "Velocity in a turbulent channel from a reference and from a network, the eddy viscosity, and the error against the Reynolds number",
+      "section": "learned-closures",
+      "scripts": [
+        "numerics.js",
+        "mlp.js",
+        "closure.js"
       ]
     }
   ],

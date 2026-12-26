@@ -32,7 +32,8 @@ For people and AI agents who edit this repository.
 - `scripts` in an entry of `site.json` names the models that a section or playground needs beyond `airfoil.js` (and `core.js`). A new model
   also needs its global name in `LIBS` in `build.js`. `cover` is the section shown at the top of the home page.
 - Models of parts 16 and 17: `mlp.js` (small neural networks), `pinn.js` (networks trained on an equation), `surrogates.js` (runs of the viscous
-  solver and networks trained on them, written by `tools/make-surrogates.js` in about five minutes).
+  solver and networks trained on them, written by `tools/make-surrogates.js` in about five minutes), `operator.js` (Burgers’ equation and a neural operator;
+  `operator-data.js` holds its weights, written by `tools/make-operator.py`), `closure.js` (channel flow with learned eddy viscosities).
 - `tools/`: `build.js`, `print.js` (PDFs), `icons.js` (icons and link previews), `make-notebook.py`, `serve.js` and the checks.
   `tools/numbers/<slug>.js` holds the independent calculations of a section, `tools/notebooks/<slug>.py` the cells of its notebook.
 
