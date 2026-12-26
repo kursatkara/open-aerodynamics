@@ -1,0 +1,294 @@
+<!-- One source for the notes and the slides. The comment at the top of ../thin-airfoil-theory/section.html lists what can be used. -->
+
+<!-- ===================================================== the idea ===================================================== -->
+<section class="page" id="n-idea" data-title="The idea">
+  <div class="first">
+    <p class="eyebrow">Compressible flow</p>
+    <h1>Sonic Boom and Low-Boom Shaping</h1>
+    <dl class="facts">
+      <div><dt>Level</dt><dd>Graduate.</dd></div>
+      <div><dt>Before you start</dt><dd><a href="supersonic-airfoils.html">Supersonic airfoils</a>, <a href="conical-flow-characteristics.html">characteristics</a>.</dd></div>
+      <div><dt>Afterwards you can</dt><dd>estimate the sonic boom of an airplane from its weight, length and Mach number, and explain how its shape can weaken it.</dd></div>
+    </dl>
+  </div>
+  <div class="r"><div>
+    <h2>The idea</h2>
+    <p>The shock waves of a supersonic airplane travel to the ground with it. An observer hears them once, when the cone passes: the <b>sonic boom</b>. It is not the moment of passing Mach 1. The cone sweeps over every place along the way.</p>
+  </div><aside>For the Mach cone and the time of arrival see the playground <a href="../playgrounds/mach-waves-sonic-boom.html">Mach waves and the sonic boom</a>.</aside></div>
+  {{fig:ground}}
+  <div class="r"><div>
+    <p>The pressure on the ground jumps up by typically 50 to 100 Pa for a large airplane, falls slowly below the normal pressure, and jumps back. This is the <b>N-wave</b>. It lasts 0.1 to 0.3 s. We hear the two jumps.</p>
+    <p>Linear theory gives the wave near the airplane. But the wave travels hundreds of airplane lengths, and on such a way a small nonlinear effect adds up: high pressure travels faster than low pressure. This decides what arrives.</p>
+    <div class="key"><b>To remember.</b> The weight and the length of the airplane set how small the boom can be. The shape decides whether it is as small as that.</div>
+  </div><aside>Compared with the pressure of the air, 100 000 Pa, the jump is tiny. It is loud because it is sudden.</aside></div>
+</section>
+
+<section class="slide title" id="s-title" data-title="Sonic boom">
+  <p class="eyebrow">Compressible flow · Graduate</p>
+  <h2>Sonic Boom and Low-Boom Shaping</h2>
+  <p class="big">Can a supersonic airplane be quiet?</p>
+  {{fig:ground}}
+</section>
+
+<!-- ===================================================== near the airplane ===================================================== -->
+<section class="page" id="n-f" data-title="From the airplane to the wave">
+  <h2>From the airplane to the wave</h2>
+  <div class="r"><div>
+    <p>A few lengths away a slender airplane acts like a body of revolution. Its <b>equivalent area</b> \(A_e(x)\) has two parts:</p>
+    <ul>
+      <li>the <b>volume</b>: the cross section of the airplane, cut by planes at the Mach angle;</li>
+      <li>the <b>lift</b> \(L'\) per unit length, added up from the nose:</li>
+    </ul>
+    {{eq:lift}}
+    <p>Linear theory turns this area into the function of Whitham, and the function into the pressure at the distance \(r\):</p>
+    {{eq:f}}{{eq:dp}}
+  </div><aside>\(q\) is the dynamic pressure, \(W\) the weight, \(l\) the length.<br><br>The volume adds nothing at the end, where the body closes. The lift remains: a cruising airplane must push the air down, and no shape avoids that.<br><br>The wave weakens as \(r^{-1/2}\), because it spreads over a growing circle.</aside></div>
+  {{fig:areaf}}
+  <div class="r"><div>
+    <p>Both airplanes in the figure have the same length and weight. \(F\) depends on the <i>curvature</i> of the area, so small differences of the shape give very different waves.</p>
+  </div><aside>\(y\) says from which place of the airplane this part of the wave comes. \(F\) has the unit \(\sqrt{\mathrm m}\).</aside></div>
+</section>
+
+<section class="slide" id="s-f" data-title="Area and wave">
+  <h2>Two airplanes, one weight, two waves</h2>
+  {{fig:areaf}}
+  <div class="c2"><div>{{eq:f}}</div><div><p class="ask">Which part of the area stays behind the airplane?</p></div></div>
+</section>
+
+<!-- ===================================================== far away ===================================================== -->
+<section class="page" id="n-age" data-title="The wave changes on its way">
+  <h2>The wave changes on its way</h2>
+  <div class="pair">{{fig:balance}}<div>
+    <p>Where the pressure is higher, the air is warmer and moves with the wave. This part of the wave gains on the rest. The characteristic that starts at \(y\) is</p>
+    {{eq:char}}
+    <p>\(\alpha\) is the <b>advance</b>. The formula of \(F\) stays, only the place changes.</p>
+  </div></div>
+  <div class="r"><div>
+    <p>Soon the curve folds over. A shock then replaces the fold. It cuts off equal areas on both sides, because mass is conserved. For the first shock, at the front, this means</p>
+    {{eq:bal}}
+  </div><aside>The derivation follows the slope \(\theta+\mu\) of the <a href="conical-flow-characteristics.html">characteristic</a> in the disturbed flow, and integrates it along \(r\).</aside></div>
+</section>
+
+<section class="page" id="n-watch" data-title="Watch the wave">
+  <h2>Watch the wave</h2>
+  <p>The figure takes the ordinary and the shaped airplane, and moves every point of their waves by its advance. Shocks are placed where the areas balance.</p>
+  {{fig:ageing}}
+  <h3>Try this</h3>
+  <div class="r"><div>
+    <ol>
+      <li>Keep the ordinary shape and increase the distance. How many shocks form? What happens to them?</li>
+      <li>Set the shape to 1. When does the spike at the nose disappear?</li>
+      <li>Compare the bow shocks of the two shapes at \(r/l=560\).</li>
+    </ol>
+  </div><aside>The advance grows only as \(\sqrt r\). So shocks join slowly, and the shape of the airplane can still be seen on the ground.</aside></div>
+</section>
+
+<section class="slide" id="s-age" data-title="Live: the wave changes on its way">
+  <h2>High pressure gains on low pressure</h2>
+  {{fig:ageing}}
+</section>
+
+<!-- ===================================================== the N-wave ===================================================== -->
+<section class="page" id="n-nwave" data-title="The N-wave">
+  <h2>The N-wave</h2>
+  <div class="r"><div>
+    <p>Far away all shocks of the front have joined. The bow shock has used up the whole positive part of \(F\), up to its zero at \(y_0\), and the balance of areas gives</p>
+    {{eq:fs}}
+    <p>With the advance this becomes the law of Whitham (1952):</p>
+    {{eq:nw}}
+    <p>The wave is \(2\alpha F_s\) long, which grows as \(r^{1/4}\). Only one number of the whole shape is left, the area \(I\). The jump falls faster than in linear theory, because the shock destroys energy.</p>
+    <h3>Example 1: a projectile</h3>
+    <p class="problem">A projectile with a conical nose, 0.20 m long with a slope of 0.10, and a cylinder behind it flies at Mach 1.5 at sea level. Find the pressure jump and the duration of the wave at a distance of 50 m.</p>
+    <p>On the cone \(A_e=\pi(0.1x)^2\), so \(A_e''=0.02\pi\) and \(F=0.02\sqrt y\). At the shoulder \(F\) falls below zero, so \(I=\frac{0.04}3\,l^{3/2}={{v:e1.I}}\) m\(^{3/2}\).</p>
+    <p>\(B={{v:e1.B}}\) and \(\alpha={{v:e1.k}}\sqrt{50}={{v:e1.al}}\sqrt{\mathrm m}\), so \(F_s=\sqrt{2I/\alpha}={{v:e1.F}}\sqrt{\mathrm m}\) and \(\Delta p/p={{v:e1.r}}\), or \(\mathbf{\Delta p={{v:e1.dp}}}\) Pa.</p>
+    <p>The wave is \(2\alpha F_s={{v:e1.L}}\) m long. At {{v:e1.V}} m/s it passes in \(\mathbf{{{v:e1.t}}}\) ms.</p>
+  </div><aside>The law holds once the bow shock has reached the shoulder, here beyond {{v:e1.r0}} m. Before that the wave of a cone has a constant strength, as in <a href="conical-flow-characteristics.html">conical flow</a>.<br><br>From the pressure jump and the duration, measured at one place, one can find the distance and the size of a projectile.</aside></div>
+</section>
+
+<section class="slide" id="s-nwave" data-title="The N-wave">
+  <h2>Far away only one number is left</h2>
+  {{eq:nw}}
+  <div class="c2"><div><p>\(I\): the positive area of \(F\)</p></div><div><p class="ask">Linear theory gives \(r^{-1/2}\). Why is it \(r^{-3/4}\) here?</p></div></div>
+</section>
+
+<section class="slide" id="s-example1" data-title="Example 1: a projectile">
+  <h2>Example 1: a projectile</h2>
+  <p>Conical nose, \(l=0.20\) m, slope 0.10. Mach 1.5, sea level. Find \(\Delta p\) at \(r=50\) m.</p>
+  <div class="space tall"><span>Solution</span></div>
+  <p class="foot">Answers: \(\alpha={{v:e1.al}}\sqrt{\mathrm m}\), \(\Delta p={{v:e1.dp}}\) Pa, {{v:e1.t}} ms</p>
+</section>
+
+<!-- ===================================================== atmosphere ===================================================== -->
+<section class="page" id="n-air" data-title="Through the atmosphere">
+  <h2>Through the atmosphere</h2>
+  <div class="r"><div>
+    <p>The air on the ground is about ten times as dense as at cruise. The energy of a sound wave stays in its ray tube, so \(\Delta p\) grows as the square root of density times speed of sound. The ground reflects the wave and doubles it. Without wind, straight below the airplane:</p>
+    {{eq:ground}}
+    <p>\(p_h\) and \(p_g\) are the pressures at flight level and on the ground. The wave gets <i>relatively</i> weaker on its way into denser air, and its advance slows down. With an exponential atmosphere of the scale height \(H\),</p>
+    {{eq:age}}
+    <p>From {{v:a.h}} km this gives {{v:a.g}} times the value of a uniform atmosphere. Farther down the wave hardly changes its form: it <b>freezes</b>. This is why the shape of the airplane matters on the ground.</p>
+  </div><aside>We take \(\sqrt{p_hp_g}\) for the growth and leave out the small effect of temperature. Computer programs follow each ray through the measured wind and temperature, and include the absorption of the air.<br><br>In a uniform atmosphere the integral is \(\sqrt h\).</aside></div>
+  <h3>Example 2: does the boom reach the ground?</h3>
+  <div class="r"><div>
+    <p class="problem">An airplane flies at 15 km. Up to which Mach number does no shock reach the ground?</p>
+    <p>The air is warmer below, so the waves are bent upward. Along the ground they move with the speed \(V\) of the airplane. They arrive only if \(V\) exceeds the speed of sound on the ground: \(M_h\,a_h>a_g\). So the limit is \(M={{v:e2.ag}}/{{v:e2.ah}}=\mathbf{{{v:e2.M}}}\).</p>
+  </div><aside>This is the <b>cutoff Mach number</b>. Wind shifts it. Close to it the waves gather above the ground.</aside></div>
+  <h3>The carpet, and the focus</h3>
+  <div class="r"><div>
+    <p>For the same reason the boom reaches only a strip to both sides, tens of kilometers wide, the <b>carpet</b>. When an airplane accelerates or turns, neighboring rays can cross. The boom is then <b>focused</b> at some places and is several times stronger there.</p>
+  </div></div>
+</section>
+
+<section class="slide" id="s-air" data-title="Through the atmosphere">
+  <h2>The atmosphere bends and freezes the wave</h2>
+  {{eq:ground}}
+  <div class="c2"><div>
+    <p>Growth into dense air: \(\sqrt{p_g/p_h}\)</p>
+    <p>Advance from {{v:a.h}} km: {{v:a.g}} of the uniform value</p>
+  </div><div>
+    <p class="ask">At Mach 1.1 and 15 km no boom is heard. Where do the shocks go?</p>
+  </div></div>
+</section>
+
+<!-- ===================================================== the least boom ===================================================== -->
+<section class="page" id="n-least" data-title="The least boom">
+  <h2>The least boom</h2>
+  <div class="r"><div>
+    <p>How weak can the bow shock be for a given weight, length and flight condition? The equation for \(F\) can be inverted:</p>
+    {{eq:abel}}
+    <p>The area at the end is fixed by the weight. A unit of \(F\) adds most to it at the nose, \(y=0\).</p>
+    <p><b>N-wave.</b> The least \(I\) for a given \(A_e\) puts all of \(F\) into a spike at the nose: \(A_e=4I\sqrt l\). A blunt nose, against intuition. Then</p>
+    {{eq:n}}
+    <p><b>Flat top.</b> The wave on the ground need not be an N. Let the spike be just large enough to be used up on the way, \(I=\frac12\alpha F_s^2\), and keep \(F=F_s\) behind it over the whole length. Now all of the airplane helps to carry the weight:</p>
+    {{eq:c}}
+  </div><aside>The first result is due to Jones (1961), the second to Seebass and George (1972).<br><br>Here we look at the bow shock alone. The full theory also limits the tail shock, and needs a longer calculation. Darden (1979) gave it a nose that is less blunt, because a blunt nose costs drag.</aside></div>
+  {{fig:least}}
+</section>
+
+<section class="slide" id="s-least" data-title="Live: the least boom">
+  <h2>Longer, lighter, and well shaped</h2>
+  {{fig:least}}
+</section>
+
+<section class="page" id="n-examples" data-title="Two airplanes">
+  <h2>Two airplanes</h2>
+  <h3>Example 3: a large airliner</h3>
+  <div class="r"><div>
+    <p class="problem">An airliner of 62 m and 140 t flies at Mach 2.0 at 15.85 km (\(p_h=10.53\) kPa, \(H=7.0\) km). Find the least possible bow shock of an N-wave, and its duration.</p>
+    <table><tr><th>Quantity</th><th>Relation</th><th>Result</th></tr>
+      <tr><td>Equivalent area</td><td>\(BW/(2q)\), \(q=0.7\,p_hM^2={{v:e3.q}}\) kPa</td><td>{{v:e3.A}} m²</td></tr>
+      <tr><td>Advance \(\alpha\)</td><td>\({{v:e3.k}}\sqrt h\cdot{{v:e3.g}}\)</td><td>{{v:e3.al}} \(\sqrt{\mathrm m}\)</td></tr>
+      <tr><td>\(F_s\)</td><td>\(\left(A_e/(2\alpha\sqrt l)\right)^{1/2}\)</td><td>{{v:e3.F}} \(\sqrt{\mathrm m}\)</td></tr>
+      <tr><td>\(\Delta p\)</td><td>\(2\sqrt{p_hp_g}\,\gamma M^2F_s/\sqrt{2Bh}\)</td><td><b>{{v:e3.dp}} Pa</b></td></tr>
+      <tr><td>Duration</td><td>\(2\alpha F_s/V\), \(V={{v:e3.V}}\) m/s</td><td><b>{{v:e3.t}} s</b></td></tr></table>
+  </div><aside>NASA gives 1.94 lb/ft², or 93 Pa, for the Concorde at Mach 2 and 52 000 ft (15.85 km). A real airplane is above the lower bound, as it must be. The mass of 140 t is our assumption.</aside></div>
+  <h3>Example 4: a small airplane, shaped</h3>
+  <div class="r"><div>
+    <p class="problem">An airplane of 30 m and 10 t flies at Mach 1.4 at 16.8 km (\(p_h=9.07\) kPa). Compare the least N-wave with the least flat top.</p>
+    <p>\(A_e={{v:e4.A}}\) m² and \(\alpha={{v:e4.al}}\sqrt{\mathrm m}\). For the N-wave \(F_s={{v:e4.N}}\sqrt{\mathrm m}\). For the flat top the quadratic equation</p>
+    <div class="eq">\[ {{v:e4.a}}\,F_s^2+{{v:e4.b}}\,F_s={{v:e4.A}} \]</div>
+    <p>gives \(F_s={{v:e4.C}}\sqrt{\mathrm m}\). With \(\Delta p={{v:e4.K}}\,F_s\) the bow shocks are \(\mathbf{{{v:e4.dN}}}\) and \(\mathbf{{{v:e4.dC}}}\) Pa.</p>
+  </div><aside>The size is close to that of NASA’s research airplane X-59. The numbers are lower bounds of this simple theory, not data of that airplane.</aside></div>
+  <h3>Example 5: what helps</h3>
+  <div class="r"><div>
+    <p>For the small airplane the flat top becomes {{v:e5.l}} Pa if it is 10% longer, and {{v:e5.W}} Pa if it is 10% lighter. If it flies 1 km higher, the flat top becomes {{v:e5.h}} Pa.</p>
+  </div><aside>Higher is not better here. The way is longer, but in thinner air the same weight needs a larger equivalent area.</aside></div>
+</section>
+
+<section class="slide" id="s-example4" data-title="Example 4: a shaped airplane">
+  <h2>Example 4: shaped, or not</h2>
+  <p>\(l=30\) m, \(A_e={{v:e4.A}}\) m², \(\alpha={{v:e4.al}}\sqrt{\mathrm m}\), \(\Delta p={{v:e4.K}}\,F_s\). Find \(\Delta p\) for the N-wave and for the flat top.</p>
+  <div class="space tall"><span>Solution</span></div>
+  <p class="foot">Answers: {{v:e4.dN}} and {{v:e4.dC}} Pa</p>
+</section>
+
+<!-- ===================================================== in flight ===================================================== -->
+<section class="page" id="n-flight" data-title="Shaping in flight">
+  <h2>Shaping in flight</h2>
+  <div class="r"><div>
+    <h3>Does it work?</h3>
+    <ul>
+      <li><b>2003.</b> The nose of an F-5E was rebuilt to give a flat top. On 27 August it flew at Edwards Air Force Base. Microphones on the ground recorded the flat top, as predicted. This showed that a shaped wave survives the real atmosphere.</li>
+      <li><b>2026.</b> NASA’s X-59 is shaped from nose to tail: a long nose, the engine on top, and lift and volume spread so that the shocks do not join. It first flew faster than sound on 5 June 2026, and a week later at its design point, Mach 1.4 at about 55 000 ft. The goal is a level on the ground of about 75 PLdB. Flights over towns shall show how people judge it.</li>
+    </ul>
+    <h3>What the ear hears</h3>
+    <p>The loudness depends less on \(\Delta p\) than on the <b>rise time</b> of the shocks. A jump of 1 ms contains frequencies up to several hundred hertz, where the ear is sensitive. The slow part between the shocks, at a few hertz, shakes windows but is hardly heard.</p>
+    <p>Absorption by oxygen and nitrogen molecules thickens the shocks to about a millisecond. Turbulence near the ground changes the wave from one moment to the next, to a sharper or a rounder form.</p>
+    <h3>How it is computed</h3>
+    <p>A finite volume method gives the pressure a few lengths below the airplane. From there an equation for the pressure along the ray takes over. It contains the steps of this section, and in addition absorption and wind. The optimizer changes the shape until the level on the ground is low.</p>
+  </div><aside>PLdB is the perceived level of Stevens, a measure of loudness for short sounds. For the Concorde about 105 PLdB is quoted.<br><br>Many countries forbid civil supersonic flight over land, the United States since 1973. In 2026 the FAA proposed to replace the ban by limits for the noise.<br><br>A designer has to treat the tail shock as well. It is harder, because the wake of the wing, the tail and the engine jet all act there.</aside></div>
+</section>
+
+<section class="slide" id="s-flight" data-title="Shaping in flight">
+  <h2>Shaping works in the real atmosphere</h2>
+  <div class="c2"><div>
+    <ul>
+      <li>2003: an F-5E with a new nose. The flat top reaches the ground.</li>
+      <li>2026: NASA’s X-59, shaped from nose to tail, flies at Mach 1.4. Goal: about 75 PLdB.</li>
+    </ul>
+  </div><div>
+    <p class="ask">Two waves have the same \(\Delta p\), with rise times of 1 and 10 ms. Which one is louder?</p>
+    <p class="ask">Why is the tail shock harder to shape?</p>
+  </div></div>
+</section>
+
+<section class="slide" id="s-summary" data-title="Summary">
+  <h2>Summary</h2>
+  <div class="c2"><div>
+    <div class="eq">\[ A_L(l)=\frac{BW}{2q} \]</div>
+    <div class="eq">\[ x=Br+y-\alpha F(y) \]</div>
+    <div class="eq">\[ \text{N-wave:}\quad\Delta p\sim r^{-3/4} \]</div>
+  </div><div>
+    <ul>
+      <li>Area and lift give \(F\), and \(F\) gives the wave.</li>
+      <li>High pressure gains on low pressure. Shocks form and join.</li>
+      <li>The atmosphere freezes the wave.</li>
+      <li>Weight and length set the least boom.</li>
+      <li>A flat top beats the N-wave.</li>
+      <li>Loudness comes from the rise time.</li>
+    </ul>
+  </div></div>
+</section>
+<section class="slide" id="s-board" data-title="Empty slide">
+  <div class="space all"><span>Work space</span></div>
+</section>
+
+<!-- ===================================================== practice ===================================================== -->
+<section class="page" id="n-practice1" data-title="Practice: cutoff and distance">
+  <h2>Practice</h2>
+  <p class="intro">Work on the page, then enter your answer. Each problem has hints and a full solution.</p>
+  {{prob:1}}
+  {{prob:2}}
+</section>
+<section class="page" id="n-practice2" data-title="Practice: area and cone">
+  {{prob:3}}
+  {{prob:4}}
+</section>
+<section class="page" id="n-practice3" data-title="Practice: the least boom">
+  {{prob:5}}
+  {{prob:6}}
+</section>
+<section class="page" id="n-practice4" data-title="Practice: atmosphere and design">
+  {{prob:7}}
+  {{prob:8}}
+</section>
+
+<!-- ===================================================== reference ===================================================== -->
+<section class="page" id="n-reference" data-title="Key equations and further reading">
+  <h2>Key equations</h2>
+  {{tex:f}}{{tex:dp}}{{tex:char}}{{tex:fs}}{{tex:ground}}{{tex:n}}{{tex:c}}
+  <h3>Symbols</h3>
+  <table class="sym"><tr><td>\(A_e\), \(A_L\)</td><td>equivalent area, its part from lift</td><td>\(F\), \(F_s\)</td><td>function of Whitham, its value at the bow shock</td></tr>
+    <tr><td>\(y\), \(x\)</td><td>place on the airplane, place in the wave</td><td>\(\alpha\)</td><td>advance</td></tr>
+    <tr><td>\(l\), \(W\), \(h\)</td><td>length, weight, altitude</td><td>\(K_R\), \(H\)</td><td>reflection factor, scale height</td></tr></table>
+  <h3>Go further</h3>
+  <ul class="refs">
+    <li><b>Playground:</b> <a href="../playgrounds/mach-waves-sonic-boom.html">Mach waves and the sonic boom</a>. <b>Colab notebook:</b> <a href="{{notebook}}">from the area of an airplane to the wave on the ground, in Python</a>.</li>
+    <li>G. B. Whitham, “The flow pattern of a supersonic projectile,” <i>Communications on Pure and Applied Mathematics</i> 5, 1952.</li>
+    <li>R. Seebass and A. R. George, “Sonic-boom minimization,” <i>Journal of the Acoustical Society of America</i> 51, 1972.</li>
+    <li>H. W. Carlson, <i>Simplified Sonic-Boom Prediction</i>, NASA TP-1122, 1978.</li>
+    <li>C. M. Darden, <i>Sonic-Boom Minimization With Nose-Bluntness Relaxation</i>, NASA TP-1348, 1979.</li>
+    <li>J. W. Pawlowski and others, “Origins and overview of the shaped sonic boom demonstration program,” AIAA Paper 2005-0005.</li>
+    <li>NASA, <a href="https://www.nasa.gov/aeronautics/x-59-first-supersonic-flight/">“NASA’s X-59 aircraft flies supersonic for first time,”</a> 2026.</li>
+  </ul>
+</section>
