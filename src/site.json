@@ -620,7 +620,53 @@
     {
       "n": 11,
       "group": "Simulation and real environments",
-      "title": "Turbulence and large-eddy simulation"
+      "title": "Turbulence and large-eddy simulation",
+      "summary": "How turbulence is described, computed and judged: statistics, models, large-eddy simulation, and what it costs.",
+      "sections": [
+        {
+          "slug": "turbulence-statistics",
+          "title": "Turbulence Statistics and Spectra",
+          "level": "Undergraduate, with five graduate pages",
+          "summary": "What stays the same when nothing repeats: averages, eddy sizes, spectra, and how long to measure.",
+          "description": "Turbulence statistics and spectra: notes and slides to write on, live figures, practice problems with worked solutions and a Colab notebook. Turbulence intensity, correlation and integral scales, averaging time, the energy cascade, Kolmogorov scales, the energy spectrum, the four-fifths law, and spectra from data.",
+          "playground": "how-long-to-average",
+          "figure": "signal",
+          "notebook": "notebooks/turbulence-statistics.ipynb",
+          "scripts": [
+            "turb.js",
+            "hit.js"
+          ]
+        },
+        {
+          "slug": "rans-les-dns",
+          "title": "RANS, LES and DNS",
+          "level": "Undergraduate, with three graduate pages",
+          "summary": "What each method computes, what it guesses, what it costs, and how to question a CFD result.",
+          "description": "RANS, LES and DNS: notes and slides to write on, live figures, practice problems with worked solutions and a Colab notebook. Eddy viscosity, resolved energy, cost of direct simulation, wall-resolved and wall-modeled LES, grid convergence, limits of the eddy viscosity, and hybrid methods.",
+          "playground": "what-the-grid-sees",
+          "figure": "three",
+          "notebook": "notebooks/rans-les-dns.ipynb",
+          "scripts": [
+            "turb.js",
+            "channel.js"
+          ]
+        },
+        {
+          "slug": "subgrid-models",
+          "title": "Filtering and Subgrid Models",
+          "level": "Graduate",
+          "summary": "What a filter removes, what a model must take out, and two ways to test it against direct simulation.",
+          "description": "Filtering and subgrid models for large-eddy simulation: notes and slides to write on, live figures, practice problems with worked solutions and a Colab notebook. Subgrid stress, energy transfer, Smagorinsky model and Lilly’s constant, a priori and a posteriori tests, dynamic procedure, WALE and Vreman models.",
+          "playground": "what-the-grid-sees",
+          "figure": "field",
+          "notebook": "notebooks/subgrid-models.ipynb",
+          "scripts": [
+            "numerics.js",
+            "turb.js",
+            "hit.js"
+          ]
+        }
+      ]
     },
     {
       "n": 12,
@@ -1434,6 +1480,28 @@
       "section": "blade-element-theory",
       "scripts": [
         "rotor.js"
+      ]
+    },
+    {
+      "slug": "how-long-to-average",
+      "title": "How Long to Average?",
+      "summary": "Measure a turbulent wind 240 times. How far apart are the means, and how long must a record be?",
+      "description": "Interactive averaging error: change the averaging time, the integral time scale and the turbulence intensity, and compare the scatter of 240 records with the theory.",
+      "image_alt": "A turbulent record, its running mean inside a narrowing band, and a histogram of the results of many records",
+      "section": "turbulence-statistics",
+      "scripts": [
+        "turb.js"
+      ]
+    },
+    {
+      "slug": "what-the-grid-sees",
+      "title": "What the Grid Sees",
+      "summary": "One turbulent flow, three methods. Choose the grid and see how much of the energy it holds.",
+      "description": "Interactive comparison of DNS, LES and RANS: choose the cells and the Reynolds number, and see the resolved eddies, the energy spectrum and the number of cells.",
+      "image_alt": "A field of eddies seen through a grid, and the energy spectrum with the resolved part shaded",
+      "section": "rans-les-dns",
+      "scripts": [
+        "turb.js"
       ]
     }
   ],
