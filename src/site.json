@@ -249,6 +249,18 @@
           "scripts": [
             "gas.js"
           ]
+        },
+        {
+          "slug": "nozzles-and-wind-tunnels",
+          "title": "Nozzles and Supersonic Wind Tunnels",
+          "level": "Undergraduate, with two graduate pages",
+          "summary": "How a throat sets the mass flow, how a nozzle makes supersonic flow, what the back pressure does, and why a supersonic tunnel is hard to start.",
+          "description": "Nozzle flow: notes and slides to write on, live figures, practice problems with worked solutions, playgrounds and a Colab notebook. Area and Mach number, choking, back pressure, thrust, supersonic wind tunnels, friction and heat addition.",
+          "playground": "converging-diverging-nozzle",
+          "notebook": "notebooks/nozzles-and-wind-tunnels.ipynb",
+          "scripts": [
+            "gas.js"
+          ]
         }
       ]
     },
@@ -529,6 +541,54 @@
       "description": "Interactive shock reflection and interaction: regular and Mach reflection from a wall, crossing and merging oblique shocks, slip lines, shock polars and the range with two solutions.",
       "image_alt": "Oblique shock from a ramp reflected from the opposite wall, with streamlines, the shock polars, a map of regular and Mach reflection, and a table of Mach numbers and pressure ratios",
       "section": "oblique-shocks-expansion-waves",
+      "scripts": [
+        "gas.js",
+        "gas-names.js"
+      ]
+    },
+    {
+      "slug": "converging-diverging-nozzle",
+      "title": "Converging-Diverging Nozzle",
+      "summary": "Lower the back pressure and follow the flow from subsonic through choking and a normal shock to overexpanded and underexpanded jets.",
+      "description": "Interactive converging-diverging nozzle: lower the back pressure and see choking, a normal shock in the diverging section, overexpanded and underexpanded jets, mass flow and thrust.",
+      "image_alt": "Converging-diverging nozzle with a normal shock in the diverging section, the pressure along it, the mass flow against back pressure, and a table with exit Mach number and thrust",
+      "section": "nozzles-and-wind-tunnels",
+      "scripts": [
+        "gas.js",
+        "gas-names.js"
+      ]
+    },
+    {
+      "slug": "supersonic-wind-tunnel",
+      "title": "Supersonic Wind Tunnel",
+      "summary": "Start a tunnel with two throats: raise the pressure, watch the shock pass the test section, then lower the pressure until it comes back.",
+      "description": "Interactive supersonic wind tunnel with a second throat: starting, the swallowed shock, the pressure ratio to start and to keep running, and the waves on a diamond model in the test section.",
+      "image_alt": "Supersonic wind tunnel with two throats and a diamond model in the test section, the pressure along the tunnel, and the test-section Mach number against pressure ratio as a loop",
+      "section": "nozzles-and-wind-tunnels",
+      "scripts": [
+        "gas.js",
+        "gas-names.js"
+      ]
+    },
+    {
+      "slug": "shock-diamonds",
+      "title": "Shock Diamonds",
+      "summary": "Let a supersonic jet out of a nozzle at too high or too low a pressure. See fans and shocks cross the jet again and again, up to the Mach disk.",
+      "description": "Interactive over- and underexpanded jets: a plane supersonic jet computed with the Euler equations, its shock diamonds, the pressure on the axis, the length of the cells, and when a Mach disk forms.",
+      "image_alt": "Supersonic jet leaving a nozzle, colored by pressure with repeated cells of low and high pressure, the pressure on the axis below, and a map of the exit pressure ratio against the exit Mach number",
+      "section": "nozzles-and-wind-tunnels",
+      "scripts": [
+        "gas.js",
+        "gas-names.js"
+      ]
+    },
+    {
+      "slug": "fanno-rayleigh-flow",
+      "title": "Fanno and Rayleigh Flow",
+      "summary": "Send air through a duct with friction at the wall or with heat added. Watch the flow move toward Mach 1 on the T-s diagram until it chokes.",
+      "description": "Interactive one-dimensional flow with friction (Fanno) and with heat addition (Rayleigh): Mach number, pressure, temperature and total pressure along a duct, the T-s diagram, and choking.",
+      "image_alt": "Duct of constant area colored by Mach number with friction at the wall, the properties along it, a table of values, and the Fanno line in a temperature-entropy diagram",
+      "section": "nozzles-and-wind-tunnels",
       "scripts": [
         "gas.js",
         "gas-names.js"
