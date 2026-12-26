@@ -556,7 +556,7 @@ const SENS = (() => {
         { say: 'Now the places are up to you. Drag a sensor next to another one. The amplification of the noise grows, because the two then say the same.', set: { ...BASE, place: 'By hand', x0: 32, y0: 13, x1: 33, y1: 12, x2: 40, y2: 20, x3: 48, y3: 12 } },
         { say: 'Lower right: the error for every number of modes. The orange dot is the present choice. With least squares it is easy to take too many.', set: { ...BASE, p: 6, r: 6, s: 5 } },
         { say: 'All sensors in one column. They see the wave pass, but at one instant they cannot tell which way it runs.', set: { ...BASE, place: 'In a column' } },
-        { say: 'A Kalman filter with the same column. After one or two periods the error is small: the filter has seen the wave pass.', from: { ...BASE, place: 'In a column', t: 20 }, set: { ...BASE, place: 'In a column', how: METHODS[2], t: 20 }, vs: true }
+        { say: 'A Kalman filter with the same column. After one or two periods the error is small: the filter has seen the wave pass. It expects even less, because it knows nothing of the modes left out.', from: { ...BASE, place: 'In a column', t: 20 }, set: { ...BASE, place: 'In a column', how: METHODS[2], t: 20 }, vs: true }
       ]
     },
     make(f, v) {

@@ -1,0 +1,11 @@
+{
+  "kernel": "k(x,x')=s^2\\exp\\left(-\\frac{(x-x')^2}{2l^2}\\right)",
+  "system": "\\mathbf K_{ij}=k(x_i,x_j)+\\sigma^2\\delta_{ij},\\qquad k_i(x)=k(x_i,x)",
+  "mean": "m(x)=m_0+\\boldsymbol k(x)^{\\mathsf T}\\,\\mathbf K^{-1}(\\boldsymbol y-m_0)",
+  "var": "v(x)=k(x,x)-\\boldsymbol k(x)^{\\mathsf T}\\,\\mathbf K^{-1}\\boldsymbol k(x)",
+  "lik": "\\ln p(\\boldsymbol y)=-\\tfrac12\\,\\boldsymbol d^{\\mathsf T}\\mathbf K^{-1}\\boldsymbol d-\\tfrac12\\ln\\det\\mathbf K-\\tfrac n2\\ln2\\pi",
+  "gain": "G(x)=(m-y^*)\\,\\Phi(z)+\\sqrt v\\,\\varphi(z),\\qquad z=\\frac{m-y^*}{\\sqrt v}",
+  "two": "y_{\\text{exp}}(x)=\\rho\\,y_{\\text{cheap}}(x)+d(x)",
+  "rho": "\\hat\\rho=\\frac{\\boldsymbol c^{\\mathsf T}\\mathbf K^{-1}\\boldsymbol y}{\\boldsymbol c^{\\mathsf T}\\mathbf K^{-1}\\boldsymbol c}",
+  "loo": "y_i-m_{-i}(x_i)=\\frac{(\\mathbf K^{-1}\\boldsymbol d)_i}{(\\mathbf K^{-1})_{ii}},\\qquad v_{-i}=\\frac1{(\\mathbf K^{-1})_{ii}}"
+}

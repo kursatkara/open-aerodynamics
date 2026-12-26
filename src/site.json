@@ -338,6 +338,21 @@
             "sensors.js",
             "pressures.js"
           ]
+        },
+        {
+          "slug": "gaussian-processes",
+          "title": "Gaussian Processes and Multifidelity Models",
+          "level": "Graduate, with five pages for advanced undergraduates",
+          "summary": "A curve with error bars from a few expensive runs, a rule for the next run, and help from cheap data.",
+          "description": "Gaussian process regression and multifidelity models for aerodynamics: notes and slides to write on, live figures with the lift-to-drag ratio of an airfoil, practice problems with worked solutions, a playground and a Colab notebook. Covariance, likelihood, expected improvement, two levels of data, leave-one-out checks and the limits at stall.",
+          "playground": "next-run",
+          "notebook": "notebooks/gaussian-processes.ipynb",
+          "scripts": [
+            "numerics.js",
+            "gauss.js",
+            "glide.js",
+            "ladson.js"
+          ]
         }
       ]
     },
@@ -533,6 +548,19 @@
         "wake.js",
         "sensors.js"
       ]
+    },
+    {
+      "slug": "next-run",
+      "title": "The Next Run",
+      "summary": "Spend a few expensive runs well: choose the next angle of attack by hand or by a rule, and watch the uncertainty.",
+      "description": "Interactive Gaussian process for the lift-to-drag ratio of an airfoil: add runs one by one, compare the largest uncertainty with the expected improvement, drag your own runs, and add a cheap curve.",
+      "image_alt": "Lift-to-drag ratio of an airfoil with four runs, the estimate of a Gaussian process with its uncertainty band, and the expected gain that chooses the next run",
+      "section": "gaussian-processes",
+      "scripts": [
+        "numerics.js",
+        "gauss.js",
+        "glide.js"
+      ]
     }
   ],
   "tools": [
@@ -590,6 +618,11 @@
       "Colab notebook: flow fields from a few sensors",
       "https://colab.research.google.com/github/kursatkara/open-aerodynamics/blob/master/notebooks/flow-from-sensors.ipynb",
       "Sensor placement, pressure taps, holes in a field, a Kalman filter, and a small neural network with PyTorch."
+    ],
+    [
+      "Colab notebook: Gaussian processes",
+      "https://colab.research.google.com/github/kursatkara/open-aerodynamics/blob/master/notebooks/gaussian-processes.ipynb",
+      "Estimate and uncertainty, the likelihood with PyTorch, a search for the best angle, and two levels of data."
     ]
   ]
 }
