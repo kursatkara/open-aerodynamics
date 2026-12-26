@@ -402,7 +402,34 @@
     {
       "n": 7,
       "group": "Advanced flow physics",
-      "title": "Unsteady flow and aeroacoustics"
+      "title": "Unsteady flow and aeroacoustics",
+      "summary": "Lift that lags behind the motion, gusts, stall with a vortex, and the sound that a flow makes.",
+      "sections": [
+        {
+          "slug": "unsteady-airfoils",
+          "title": "Airfoils in Unsteady Motion",
+          "level": "Undergraduate, with three graduate pages",
+          "summary": "What pitching and plunging do to the lift: the angle at three quarters of the chord, added mass, and a wake that remembers.",
+          "description": "Unsteady thin airfoil theory: notes and slides to write on, live figures, practice problems with worked solutions, a playground and a Colab notebook. Reduced frequency, quasi-steady lift, added mass, Duhamel’s integral, Theodorsen’s function and thrust from flapping.",
+          "playground": "oscillating-airfoil",
+          "notebook": "notebooks/unsteady-airfoils.ipynb",
+          "scripts": [
+            "unsteady.js"
+          ]
+        },
+        {
+          "slug": "gusts",
+          "title": "Gusts",
+          "level": "Undergraduate, with three graduate pages",
+          "summary": "How hard and how fast a gust hits a wing, why a light airplane escapes part of it, and what happens when the gust is as strong as the flight speed.",
+          "description": "Gust loads: notes and slides to write on, live figures, practice problems with worked solutions, a playground and a Colab notebook. Gust ratio, load factor, the functions of Küssner and Sears, gust alleviation, strong gusts, vortex encounters and lift in turbulence.",
+          "playground": "gust-encounter",
+          "notebook": "notebooks/gusts.ipynb",
+          "scripts": [
+            "unsteady.js"
+          ]
+        }
+      ]
     },
     {
       "n": 8,
@@ -552,6 +579,36 @@
             "gauss.js",
             "glide.js",
             "ladson.js"
+          ]
+        },
+        {
+          "slug": "bayesian-estimation",
+          "title": "Bayesian Estimation",
+          "level": "Graduate, with four pages for advanced undergraduates",
+          "summary": "What data say about an unknown such as the pitch damping: a probability for every value instead of one number.",
+          "description": "Bayesian estimation for aerodynamics: notes and slides to write on, live figures with a free-oscillation test, practice problems with worked solutions, a playground and a Colab notebook. Prior, likelihood and posterior, linear models, the Metropolis algorithm, averaging over unknown settings, and models that are wrong.",
+          "playground": "pitch-damping",
+          "notebook": "notebooks/bayesian-estimation.ipynb",
+          "scripts": [
+            "numerics.js",
+            "bayes.js",
+            "gauss.js",
+            "glide.js",
+            "ladson.js"
+          ]
+        },
+        {
+          "slug": "governing-equations",
+          "title": "Discovering Governing Equations",
+          "level": "Graduate, with five pages for advanced undergraduates",
+          "summary": "A short differential equation from measured data: a library of terms, a threshold, and care with noise.",
+          "description": "Sparse identification of nonlinear dynamics (SINDy) for aerodynamics: notes and slides to write on, live figures, practice problems with worked solutions, a playground and a Colab notebook. Libraries, thresholds, derivatives of noisy data, the onset of vortex shedding, the weak form, and the limits of a law found from data.",
+          "playground": "find-the-law",
+          "notebook": "notebooks/governing-equations.ipynb",
+          "scripts": [
+            "numerics.js",
+            "sindy.js",
+            "onset.js"
           ]
         }
       ]
@@ -795,6 +852,28 @@
       ]
     },
     {
+      "slug": "oscillating-airfoil",
+      "title": "Oscillating Airfoil",
+      "summary": "Let an airfoil pitch and plunge. See the wake it writes, the loop of its lift, and why the lift comes late.",
+      "description": "Interactive unsteady thin airfoil theory: an airfoil that pitches and plunges, its wake, the lift with circulation from Theodorsen’s function, the added mass, the lift loop and the thrust.",
+      "image_alt": "Airfoil that pitches and plunges with its wavy wake colored by the direction of rotation, the loop of the lift coefficient over the angle of attack, the parts of the lift as rotating arrows and a table of values",
+      "section": "unsteady-airfoils",
+      "scripts": [
+        "unsteady.js"
+      ]
+    },
+    {
+      "slug": "gust-encounter",
+      "title": "Gust Encounter",
+      "summary": "Fly an airplane through a gust. Change its wing loading and speed and the shape of the gust, and see how much of the load it escapes.",
+      "description": "Interactive gust encounter: an airplane that is free to rise flies through a sharp or smooth gust. Load factor, climb speed and path from the functions of Küssner and Wagner, compared with Pratt’s formula.",
+      "image_alt": "Airplane on its path through a column of rising air, the load factor over the distance compared with the sharp-edged gust formula, the angle of attack and a table of values",
+      "section": "gusts",
+      "scripts": [
+        "unsteady.js"
+      ]
+    },
+    {
       "slug": "atmospheric-entry",
       "title": "Atmospheric Entry",
       "summary": "Send a capsule into the atmosphere of the Earth or Mars. Change its angle, mass and lift, and watch the deceleration and the heating.",
@@ -889,6 +968,30 @@
         "gauss.js",
         "glide.js"
       ]
+    },
+    {
+      "slug": "pitch-damping",
+      "title": "How Much Damping?",
+      "summary": "Release a model, measure its angle, and see how well the damping is known. A random walk draws the answer.",
+      "description": "Interactive Bayesian estimation of pitch damping: change the number of angles, the noise and the expectation before the test, and watch a Metropolis random walk find the probability of the damping.",
+      "image_alt": "A decaying pitch oscillation with measured angles, a cloud of possible frequencies and damping ratios, and a histogram of the damping",
+      "section": "bayesian-estimation",
+      "scripts": [
+        "numerics.js",
+        "bayes.js"
+      ]
+    },
+    {
+      "slug": "find-the-law",
+      "title": "Find the Law",
+      "summary": "Measure a swinging model and let sparse regression write its equation of motion. Then break it with noise.",
+      "description": "Interactive sparse regression for a capsule, a stiff spring and a pendulum: change noise, record length, smoothing and threshold, and compare the law found with the true one.",
+      "image_alt": "A measured oscillation, its spiral in the plane of angle and rate, and bars for the coefficients of ten candidate terms with a threshold",
+      "section": "governing-equations",
+      "scripts": [
+        "numerics.js",
+        "sindy.js"
+      ]
     }
   ],
   "tools": [
@@ -971,6 +1074,16 @@
       "Colab notebook: capsule shapes and static stability",
       "https://colab.research.google.com/github/kursatkara/open-aerodynamics/blob/master/notebooks/capsule-shapes-and-stability.ipynb",
       "Newtonian forces on any outline, a comparison with Viking, trim angles and backward stability, in Python."
+    ],
+    [
+      "Colab notebook: Bayesian estimation",
+      "https://colab.research.google.com/github/kursatkara/open-aerodynamics/blob/master/notebooks/bayesian-estimation.ipynb",
+      "The posterior of a damping ratio on a grid, with the Metropolis algorithm and with a linear approximation, and a model that is wrong."
+    ],
+    [
+      "Colab notebook: discovering governing equations",
+      "https://colab.research.google.com/github/kursatkara/open-aerodynamics/blob/master/notebooks/governing-equations.ipynb",
+      "Sparse regression in twenty lines, noisy derivatives, the weak form, and the onset of vortex shedding."
     ]
   ]
 }
