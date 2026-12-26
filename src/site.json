@@ -7,6 +7,7 @@
   "base": "https://kursatkara.github.io/open-aerodynamics/",
   "repo": "https://github.com/kursatkara/open-aerodynamics",
   "branch": "master",
+  "cover": "thin-airfoil-theory",
   "menu": [
     [
       "Learn",
