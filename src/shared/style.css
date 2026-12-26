@@ -73,7 +73,7 @@ body.reader{background:var(--desk)}
 .eq{position:relative;display:flex;align-items:center;justify-content:center;min-width:0}
 .eq:has(.no){padding-right:32px}.slide .eq:has(.no){padding-right:64px}
 .eq .no{position:absolute;right:0;font-size:.94em;color:var(--muted)}
-mjx-container{line-height:0}mjx-container[display="true"]{margin:0!important}
+mjx-container{line-height:0}mjx-container:not([display]){margin:0 .05em}.m{white-space:nowrap}mjx-container[display="true"]{margin:0!important}
 .key{border-left:4px solid var(--accent);padding:7px 0 7px 14px;background:color-mix(in srgb,var(--accent) 6%,transparent)}
 .problem{border-left:2px solid var(--line);padding-left:14px}
 table{border-collapse:collapse;width:100%;font-size:15px}td,th{padding:4px 8px 4px 0;text-align:left;border-bottom:1px solid var(--line);vertical-align:baseline}th{font-size:12.5px;color:var(--muted);font-weight:600}

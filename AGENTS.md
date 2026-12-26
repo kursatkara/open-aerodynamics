@@ -32,7 +32,10 @@ For people and AI agents who edit this repository.
 1. Add it to its part in `src/site.json` and create the five files after the pattern of `thin-airfoil-theory`. Comments at the top of
    `section.html` and `fig.js` list what can be used. Then add its notebook and playground.
 2. Every number in the text comes from `numbers.js` as `{{v:name}}`. Add an independent calculation to `tools/check-numbers.js`.
-3. Slides hold less text than the notes and leave room to write. Pages for graduate students have the eyebrow "Graduate".
+3. Every symbol and expression in the text is TeX: `\( ... \)` in a line, `\[ ... \]` on its own. This holds for boxes, asides, tables,
+   headings, slides, problems, hints and answer labels too (bold ones with `\boldsymbol`). `{{v:name}}` works inside. A long expression
+   may break after a relation sign. Plain numbers with units stay text. In `practice.json` every backslash is doubled.
+4. Slides hold less text than the notes and leave room to write. Pages for graduate students have the eyebrow "Graduate".
 
 ## Content
 - Our own structure, numbering, examples and problems. Textbooks are cited as references, never copied.
