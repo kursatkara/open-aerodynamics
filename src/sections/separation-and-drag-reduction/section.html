@@ -41,7 +41,7 @@
     <tr><td>turbulent, \(Re_L=10^7\)</td><td>{{v:h.x7}}</td><td>{{v:h.u7}}</td><td>{{v:h.c7}}</td></tr>
   </table>
   <div class="r"><div>
-    <p>The turbulent layer bears more than twice the pressure rise. The Reynolds number has only a small influence, and a higher one helps.</p>
+    <p>The turbulent layer bears about three times the pressure rise. The Reynolds number has only a small influence, and a higher one helps.</p>
     <h3>Example 1: how short can a tail be?</h3>
     <p class="problem">The speed on the rear part of a body has to fall from 1.3 \(V_\infty\) to 1.0 \(V_\infty\) along a straight line. Use the limits of the table to find the smallest ratio of its length \(l\) to that of a layer that would slow down to rest, \(l/L\), and decide if a laminar layer can do it.</p>
     <p>The speed must fall to \(1/1.3={{v:e1.u}}\) of its first value, so \(l/L={{v:e1.l}}\). This is more than {{v:h.x}}: a laminar layer separates. The turbulent layer, with a limit of {{v:h.x7}}, stays attached.</p>
@@ -113,7 +113,7 @@
   <div class="r"><div>
     <p><b>Shape.</b> Let the pressure rise slowly. The rear of a slender body is longer than its front. In a diffuser the full angle should stay below about 7° to 10°.</p>
     <p><b>Make the layer turbulent.</b> A trip, a strip of tape or dimples. This works when the layer would separate while laminar.</p>
-    <p><b>Vortex generators.</b> Small plates stand on the surface at an angle of 10° to 20° to the flow. Each sheds a vortex along the stream, which carries fast air to the wall over a distance of 50 to 100 heights. They stand on many wings ahead of the ailerons and the flaps, and on wind turbine blades.</p>
+    <p><b>Vortex generators.</b> Small plates stand on the surface at an angle of 10° to 20° to the flow. Each sheds a vortex along the stream, which carries fast air to the wall over some tens of heights. After about 100 heights little of it is left. They stand on many wings ahead of the ailerons and the flaps, and on wind turbine blades.</p>
     <p><b>Blowing and suction.</b> Blowing a thin jet along the wall gives new momentum. Suction removes the slow air. Slots of high-lift systems start a new layer.</p>
   </div><aside>Generators only 0.1 to 0.5 \(\delta\) high work almost as well as those of the full height \(\delta\) if they stand close to the place of separation. They have much less drag in cruise.</aside></div>
   <table class="words">
@@ -140,7 +140,7 @@
     {{eq:suction}}
     <p>Its shape factor is 2. It is extremely stable: waves grow only above \(Re_{\delta^*}\approx54\,000\), in place of 520.</p>
     <p><b>Riblets.</b> Fine grooves along the stream hold the vortices near the wall away from most of the surface. The best distance is about 15 wall units. In wind tunnels they reduce turbulent friction by up to 8 to 10%.</p>
-  </div><aside><p>Put \(\partial/\partial x=0\) and \(v=-v_0\) in the boundary-layer equation: \(-v_0u'=\nu u''\). This is one of very few exact solutions.</p><p>D. W. Bechert and coworkers measured riblets of many shapes in an oil channel (1997). Films with riblets fly on airliners now. The makers report about 1% less fuel, because only a part of the surface is covered.</p></aside></div>
+  </div><aside><p>Put \(\partial/\partial x=0\) and \(v=-v_0\) in the boundary-layer equation: \(-v_0u'=\nu u''\). This is one of very few exact solutions.</p><p>D. W. Bechert and coworkers measured many shapes in an oil channel (1997): about 5% for simple grooves, at best 9.9%. Films with riblets fly on airliners now. The makers report about 1% less fuel, because only a part of the surface is covered.</p></aside></div>
   {{fig:riblets}}
   <div class="r"><div>
     <h3>Example 5: the size of riblets</h3>
@@ -226,18 +226,18 @@
   <div class="r"><div>
     <h3>Example 8: the share of the eddies</h3>
     <p class="problem">A direct simulation of a channel at \(Re_b=2800\) gives \(C_f=0.0082\). Which part of the friction comes from the Reynolds stress?</p>
-    <p>Laminar part: \(6/2800={{v:e8.l}}\). The eddies give the rest, \(\mathbf{{{v:e8.p}}}\)%. At \(Re_b=10^5\), with \(C_f\approx0.0037\), it is {{v:e8.q}}%.</p>
+    <p>Laminar part: \(6/2800={{v:e8.l}}\). The eddies give the rest, \(\mathbf{{{v:e8.p}}}\)%. At \(Re_b=10^5\), with \(C_f\approx0.0035\), it is {{v:e8.q}}%.</p>
   </div><aside>These are the values of J. Kim, P. Moin and R. Moser (1987), at \(Re_\tau=180\). It was the first direct simulation of a turbulent channel with all scales resolved.</aside></div>
   <table class="words">
     <tr><th>method</th><th>how it works</th><th>less friction, low \(Re\)</th></tr>
-    <tr><td>opposition control</td><td>blow and suck at the wall against the vortices, with sensors at \(y^+\approx10\)</td><td>about 25%</td></tr>
-    <tr><td>spanwise oscillation of the wall</td><td>shifts the streaks against the vortices, period about 100 wall units of time</td><td>up to 40 to 45%</td></tr>
-    <tr><td>riblets</td><td>passive</td><td>up to 8 to 10%</td></tr>
-    <tr><td>polymers in water</td><td>long molecules damp the vortices</td><td>up to 80%</td></tr>
+    <tr><td>opposition control</td><td>blowing and suction, sensors at \(y^+\approx10\) to 15</td><td>about 20 to 25%</td></tr>
+    <tr><td>oscillating wall</td><td>shifts the streaks, period about 100 wall units</td><td>up to about 45%</td></tr>
+    <tr><td>riblets</td><td>passive</td><td>up to about 10%</td></tr>
+    <tr><td>polymers in water</td><td>long molecules damp the vortices</td><td>up to about 80%</td></tr>
   </table>
   <div class="r"><div>
-    <p><b>Count the power.</b> The net saving is the power saved minus the power of the control. For the oscillating wall it is at best around 10%, and can be negative.</p>
-    <p><b>Reynolds number.</b> Most results come from simulations at \(Re_\tau<1000\). The effect falls with \(Re\), because it acts on the near-wall cycle, while large eddies carry a growing part of the friction. An airplane has \(Re_\tau\) above \(10^4\). Tests at such values are few.</p>
+    <p><b>Count the power.</b> The net saving is the power saved minus the power of the control. For the oscillating wall it is at best about 7% (M. Quadrio and P. Ricco, 2004).</p>
+    <p><b>Reynolds number.</b> Most results come from simulations at \(Re_\tau<1000\). The effect falls with \(Re\), because it acts on the near-wall cycle, while large eddies carry a growing part of the friction. An airplane has \(Re_\tau\) above \(10^4\).</p>
     <p><b>Learning methods.</b> Reinforcement learning can find control laws in simulations. The questions stay the same: net power, sensors, higher \(Re\), and real walls.</p>
   </div><aside><p>A sensor and an actuator would have the size of the streaks: a tenth of a millimeter on an airplane, with frequencies above 10 kHz.</p><p>The section on data-driven methods and that on flow control go further.</p></aside></div>
 </section>
@@ -278,7 +278,7 @@
     <div>
       <ul>
         <li>Separation needs friction <b>and</b> a rising pressure.</li>
-        <li>Turbulent layers bear more than twice the pressure rise.</li>
+        <li>Turbulent layers bear about three times the pressure rise.</li>
         <li>Drag crisis: \(c_d\) from 1.2 to 0.3</li>
       </ul>
     </div>

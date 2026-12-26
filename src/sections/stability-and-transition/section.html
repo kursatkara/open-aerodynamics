@@ -172,7 +172,7 @@
       <li><b>Suction:</b> take away the slow air through millions of small holes near the nose.</li>
       <li><b>Both:</b> suction near the nose, a falling pressure behind it. This is called hybrid laminar flow control.</li>
     </ul>
-  </div><aside>Sailplanes have used natural laminar flow since the 1950s, with transition behind 60% of the chord on the upper side and 90% on the lower side.</aside></div>
+  </div><aside>Sailplanes have used natural laminar flow since the 1950s, on modern ones with transition behind about 60% of the chord on the upper side and close to the trailing edge on the lower side.</aside></div>
   <h3>Example 2: how much friction is saved?</h3>
   <p class="problem">The wing of a small airplane has \(Re=8\times10^6\). Compare the friction coefficient of a flat plate that is turbulent from the leading edge with one that is laminar up to \(x/c=0.5\). Use \(C_f=0.074Re^{-1/5}\) and \(1.328Re^{-1/2}\), and let \(\theta\) be continuous at transition.</p>
   <p>All turbulent: \(C_f=0.074(8\times10^6)^{-1/5}={{v:e2.t}}\). Laminar part: at \(x_t\), \(Re_t=4\times10^6\) and \(\theta_t/c=0.664(0.5)/\sqrt{Re_t}={{v:e2.th}}\times10^{-4}\). A turbulent layer with this \(\theta\) starts at the distance \(s\) ahead of \(x_t\) with \(0.037\,s^{4/5}Re^{-1/5}=\theta_t/c\), so \(s={{v:e2.s}}\). At the end \(\theta/c=0.037(0.5+{{v:e2.s}})^{4/5}Re^{-1/5}\) and \(C_f=2\theta/c=\mathbf{{{v:e2.c}}}\), which is {{v:e2.p}}% less.</p>
@@ -186,7 +186,7 @@
     <h3>Example 3: an insect on the wing</h3>
     <p class="problem">A small bump trips a layer if \(Re_k=u_kk/\nu\) exceeds about 600, with \(u_k\) the speed in the layer at its height \(k\). Use \(u_k=0.332\,V_\infty\,k\sqrt{V_\infty/(\nu x)}\) to find the critical \(k\) at \(x=0.10\) m for 70 m/s and \(\nu=1.6\times10^{-5}\) m²/s.</p>
     <p>\(k^2=\dfrac{600\,\nu}{0.332\,V_\infty\sqrt{V_\infty/(\nu x)}}\), so \(k=\mathbf{{{v:e3.k}}}\) mm.</p>
-  </div><aside><p>Airbus flew an A340 with laminar outer wings in the project BLADE from 2017. Its aim: half of the friction of the wing, and up to 5% less CO₂ (press release, April 2018).</p><p>The value 600 is for single bumps with a height near their width. Long wires trip at a much smaller \(Re_k\) and flat ones at a larger one.</p><p>The bump is below the linear part of the profile: \(\eta=k\sqrt{V_\infty/(\nu x)}={{v:e3.eta}}\), so the formula for \(u_k\) is good.</p></aside></div>
+  </div><aside><p>Airbus flew an A340 with laminar outer wings in the project BLADE from 2017. Its aim: half of the friction of the wing, and up to 5% less CO₂ (press release, April 2018).</p><p>The value 600 is for single bumps with a height near their width. Long wires trip at a much smaller \(Re_k\) and flat ones at a larger one.</p><p>The bump is within the linear part of the profile: \(\eta=k\sqrt{V_\infty/(\nu x)}={{v:e3.eta}}\), so the formula for \(u_k\) is good.</p></aside></div>
 </section>
 
 <section class="page" id="n-orr" data-title="Graduate: the equation of Orr and Sommerfeld">
@@ -240,14 +240,14 @@
     <h3>Example 4: is the leading edge safe?</h3>
     <p class="problem">A wing has a sweep of \(30^\circ\) and a nose radius of \(r=0.10\) m, and flies at 230 m/s with \(\nu=3.5\times10^{-5}\) m²/s. Use \(k=2V_\infty\cos\Lambda/r\) for the flow around the nose.</p>
     <p>\(w=230\sin30^\circ=115\) m/s, \(k={{v:e4.k}}\) 1/s, so \(\bar R=\dfrac{115}{\sqrt{\nu k}}=\mathbf{{{v:e4.R}}}\). This is above 245, so turbulence of the fuselage would spread.</p>
-  </div><aside><p>\(w\) is the speed along the leading edge and \(k\) the velocity gradient normal to it. The value 245 was found by W. Pfenninger, and by D. I. A. Poll in 1979 for large disturbances.</p><p>A bump on the leading edge near the root, named after M. Gaster, stops the turbulent layer, and a new laminar one begins.</p></aside></div>
+  </div><aside><p>\(w\) is the speed along the leading edge and \(k\) the velocity gradient normal to it. The limit for large disturbances, about 245 to 250, goes back to experiments of W. Pfenninger and of D. I. A. Poll (1979).</p><p>A bump on the leading edge near the root, named after M. Gaster, stops the turbulent layer, and a new laminar one begins.</p></aside></div>
 </section>
 
 <section class="page" id="n-paths" data-title="Graduate: other paths, and models">
   <p class="eyebrow">Graduate</p>
   <h2>Other paths, and models</h2>
   <div class="r"><div>
-    <p><b>Bypass.</b> With a turbulence level above about 1% the slow growth of waves is skipped. The stream pushes streaks of fast and slow air into the layer. They can grow by a factor of hundreds although every eigenvalue is stable, because the modes of the equation are not orthogonal to each other. This <b>transient growth</b> is proportional to \(Re\). It is the usual path in gas turbines.</p>
+    <p><b>Bypass.</b> With a turbulence level above about 1% the slow growth of waves is skipped. The stream pushes streaks of fast and slow air into the layer. Every eigenvalue may be stable, but the modes are not orthogonal, and their sum can grow for some time. This <b>transient growth</b> of the amplitude is proportional to \(Re\), that of the energy to \(Re^2\): about 1500 times at \(Re_{\delta^*}=1000\) (K. M. Butler and B. F. Farrell, 1992). It is the usual path in gas turbines.</p>
     <p><b>High Mach numbers.</b> Above \(M_e\approx4\) a second family of waves dominates, found by L. M. Mack: sound waves trapped between the wall and the line where the flow relative to the wave is sonic. Their frequency is high, of the size \(u_e/(2\delta)\). Cooling the wall makes them <b>stronger</b>. They are treated with hypersonic flow.</p>
   </div><aside>Example: \(u_e=1000\) m/s and \(\delta=2\) mm give {{v:q.f}} kHz.</aside></div>
   <table class="words">
