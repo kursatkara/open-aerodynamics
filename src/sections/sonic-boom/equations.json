@@ -1,0 +1,14 @@
+{
+  "f": "F(y)=\\frac1{2\\pi}\\int_0^y\\frac{A_e''(x)}{\\sqrt{y-x}}\\,dx",
+  "dp": "\\frac{\\Delta p}{p}=\\frac{\\gamma M^2}{\\sqrt{2Br}}\\,F(y),\\qquad B=\\sqrt{M^2-1}",
+  "lift": "A_L(x)=\\frac{B}{2q}\\int_0^x L'(x_1)\\,dx_1,\\qquad A_L(l)=\\frac{BW}{2q}",
+  "char": "\\begin{aligned}x&=Br+y-\\alpha F(y)\\\\ \\alpha&=\\frac{(\\gamma+1)M^4}{\\sqrt2\\,B^{3/2}}\\,\\sqrt r\\end{aligned}",
+  "bal": "\\int_0^{y}F\\,dy=\\tfrac12\\,\\alpha\\,F(y)^2",
+  "fs": "F_s=\\sqrt{\\frac{2I}{\\alpha}},\\qquad I=\\int_0^{y_0}F\\,dy",
+  "nw": "\\frac{\\Delta p}{p}=\\frac{2^{1/4}\\gamma}{\\sqrt{\\gamma+1}}\\,(M^2-1)^{1/8}\\,\\frac{\\sqrt I}{r^{3/4}}",
+  "ground": "\\Delta p=K_R\\sqrt{p_h\\,p_g}\\;\\frac{\\gamma M^2}{\\sqrt{2Bh}}\\,F_s,\\qquad K_R\\approx2",
+  "age": "\\alpha=\\frac{(\\gamma+1)M^4}{\\sqrt2\\,B^{3/2}}\\int_0^h\\frac{e^{-z/2H}}{2\\sqrt z}\\,dz",
+  "abel": "A_e(l)=4\\int_0^lF(y)\\sqrt{l-y}\\,dy",
+  "n": "F_s=\\left(\\frac{A_e}{2\\alpha\\sqrt l}\\right)^{1/2}",
+  "c": "2\\alpha\\sqrt l\\,F_s^2+\\tfrac83\\,l^{3/2}F_s=A_e"
+}

@@ -1,0 +1,299 @@
+<!-- One source for the notes and the slides. The comment at the top of ../thin-airfoil-theory/section.html lists what can be used. -->
+
+<!-- ===================================================== the idea ===================================================== -->
+<section class="page" id="n-idea" data-title="The idea">
+  <div class="first">
+    <p class="eyebrow">Data-driven aerodynamics</p>
+    <h1>Bayesian Estimation</h1>
+    <dl class="facts">
+      <div><dt>Level</dt><dd>Graduate. The first four pages are also for advanced undergraduates.</dd></div>
+      <div><dt>Before you start</dt><dd>Least squares, the normal distribution, and the damped oscillator.</dd></div>
+      <div><dt>Afterwards you can</dt><dd>give the unknowns of a model with their probabilities, draw them with a random walk, and notice when the model is wrong.</dd></div>
+    </dl>
+  </div>
+  <div class="r"><div>
+    <h2>The idea</h2>
+    <p>A model in a wind tunnel can turn freely in pitch. We release it at an angle and measure how it swings back. How strong is the damping? For an entry capsule or an aircraft this number decides whether small disturbances die out. Its effect is small, so noise matters.</p>
+    <p>One best number is not enough of an answer. We want to know <b>how probable each value is</b>, given the data. This is what Bayesian estimation computes.</p>
+  </div><aside>The data of this section are synthetic: \(A=10^\circ\), \(f=2\) Hz, \(\zeta=3\%\), with normal errors of \(\sigma=0.5^\circ\). So we can compare with the truth.</aside></div>
+  {{fig:test}}
+  <div class="r"><div>
+    <p>Left: 40 oscillations that agree with the data. Right: the damping ratios of 19,500 such oscillations. Most lie between {{v:c2.lo}} and {{v:c2.hi}}%.</p>
+  </div></div>
+</section>
+
+<section class="slide title" id="s-title" data-title="Bayesian estimation">
+  <p class="eyebrow">Data-driven aerodynamics</p>
+  <h2>Bayesian Estimation</h2>
+  <p class="big">Not one number, but the probability of every number</p>
+  {{fig:test}}
+</section>
+
+<!-- ===================================================== rule ===================================================== -->
+<section class="page" id="n-rule" data-title="Bayes' rule">
+  <h2>Bayes' rule</h2>
+  <div class="r"><div>
+    <p>Let \(\boldsymbol x\) be the unknowns and \(\boldsymbol y\) the data. The rule for conditional probabilities gives</p>
+    {{eq:bayes}}
+    <p>\(p(\boldsymbol x)\) is the <b>prior</b>, what we know before the test. \(p(\boldsymbol y\mid\boldsymbol x)\) is the <b>likelihood</b>, how well \(\boldsymbol x\) explains the data. Their product, scaled to the total probability 1, is the <b>posterior</b>. For a model \(g_i(\boldsymbol x)\) with independent normal errors,</p>
+    {{eq:like}}
+  </div><aside>With a constant prior, the most probable \(\boldsymbol x\) is the least-squares solution. The posterior adds its uncertainty.</aside></div>
+  <h3>The damping ratio, one unknown</h3>
+  <div class="r"><div>
+    <p>For linear damping, after a release at rest,</p>
+    {{eq:swing}}
+    <p>with \(\omega_d=\omega\sqrt{1-\zeta^2}\). Let \(A\) and \(\omega=2\pi f\) be known for the moment. An earlier estimate says \(\zeta=5\pm1\%\):</p>
+  </div><aside>\(\zeta\) contains the damping derivatives of the model and the friction of the bearing, which is measured without wind.</aside></div>
+  {{fig:update}}
+  <div class="r"><div>
+    <p>After 10 angles the posterior is a compromise, \({{v:b10.m}}\pm{{v:b10.s}}\%\). After 40 it is \({{v:b40.m}}\pm{{v:b40.s}}\%\), and the prior no longer matters.</p>
+  </div></div>
+</section>
+
+<section class="slide" id="s-rule" data-title="Bayes' rule">
+  <h2>Posterior = likelihood × prior, scaled</h2>
+  <div class="c2 w"><div>
+    {{eq:bayes}}
+    {{eq:like}}
+  </div><div>
+    <p class="ask">Which prior makes the most probable \(\boldsymbol x\) equal to the least-squares solution?</p>
+  </div></div>
+</section>
+
+<section class="slide" id="s-update" data-title="The damping ratio, one unknown">
+  <h2>More data, less prior</h2>
+  {{fig:update}}
+</section>
+
+<!-- ===================================================== two sources ===================================================== -->
+<section class="page" id="n-combine" data-title="Two normal distributions">
+  <h2>Two normal distributions</h2>
+  <div class="r"><div>
+    <p>Prior: \(m_0\) with the variance \(v_0\). Measurement: \(y\) with the variance \(\sigma^2\). The exponents add up:</p>
+    <div class="eq">\[ \frac{(x-m_0)^2}{v_0}+\frac{(y-x)^2}{\sigma^2}=\frac{(x-m)^2}{v}+\text{constant} \]</div>
+    <p>Comparing the terms with \(x^2\) and with \(x\) gives a normal posterior with</p>
+    {{eq:comb}}
+  </div><aside>\(1/v\) is called the <b>precision</b>. Measurements with independent errors can be added one after the other, in any order. The Kalman filter does this at every step.</aside></div>
+  <div class="key">
+    <h3>To remember</h3>
+    <p>Precisions add. The mean \(m\) is an average, weighted with the precisions. The posterior variance \(v\) is smaller than both \(v_0\) and \(\sigma^2\).</p>
+  </div>
+  <h3>Example 1: lift-curve slope</h3>
+  <div class="r"><div>
+    <p class="problem">Thin airfoil theory gives \(a=0.110\) per degree, and we trust it to \(\pm0.010\). A test gives \(0.105\pm0.005\). What do we know now?</p>
+    <div class="eq">\[ \begin{aligned}\frac1v&amp;=\frac1{0.010^2}+\frac1{0.005^2}=10\,000+40\,000=50\,000\\ m&amp;=\frac{10\,000\,(0.110)+40\,000\,(0.105)}{50\,000}=\mathbf{ {{v:e1.m}}},\qquad\sqrt v=\mathbf{ {{v:e1.s}}}\end{aligned} \]</div>
+    <p>The test has twice the accuracy, and so four times the weight.</p>
+  </div></div>
+</section>
+
+<section class="slide" id="s-combine" data-title="Two normal distributions">
+  <h2>Precisions add</h2>
+  {{eq:comb}}
+  <div class="c2"><p>Prior: \(m_0\), \(v_0\)<br>Measurement: \(y\), \(\sigma^2\)</p><div class="space"><span>Derivation</span></div></div>
+</section>
+
+<section class="slide" id="s-example1" data-title="Example 1">
+  <h2>Example 1: lift-curve slope</h2>
+  <p>Theory: \(a=0.110\pm0.010\) per degree. Test: \(0.105\pm0.005\). Find \(m\) and \(\sqrt v\).</p>
+  <div class="space tall"><span>Solution</span></div>
+  <p class="foot">Answers: {{v:e1.m}} and {{v:e1.s}}</p>
+</section>
+
+<!-- ===================================================== linear ===================================================== -->
+<section class="page" id="n-linear" data-title="Linear models">
+  <h2>Linear models</h2>
+  <div class="r"><div>
+    <p>The same steps work for many unknowns. Let \(\boldsymbol y=\mathbf A\boldsymbol x+\boldsymbol e\) with errors of the variance \(\sigma^2\), and a normal prior with the mean \(\boldsymbol x_0\) and the covariance \(\mathbf P\). The posterior is normal, with the covariance \(\mathbf C\) and the mean \(\hat{\boldsymbol x}\):</p>
+    {{eq:lin}}
+  </div><aside>\(\mathbf P=s^2\mathbf I\) and \(\boldsymbol x_0=0\) give ridge regression with \(\lambda=\sigma^2/s^2\). A regularization is a prior.</aside></div>
+  <h3>Two unknowns, one measurement</h3>
+  <div class="r"><div>
+    <p>For the lift line \(c_l=c_0+a\,\alpha\), least squares needs two points. With a prior, one point is already of use:</p>
+  </div><aside>NACA 0012, \(Re=6\) million: C. L. Ladson, NASA TM 4074, 1988. \(\sigma=0.02\) is assumed.</aside></div>
+  {{fig:line}}
+  <div class="r"><div>
+    <p>One point cannot tell \(c_0\) from \(a\). It cuts the prior down to a thin ellipse along the line \(c_0=c_l-a\,\alpha\), and gives the two a correlation of \({{v:l1.r}}\). The second point crosses this line at another slope. The result is \(a={{v:l2.a}}\pm{{v:l2.sa}}\) per degree and \(c_0={{v:l2.c}}\pm{{v:l2.sc}}\).</p>
+    <p>A second point close to the first would hardly help. This is experiment design: \(\mathbf C\) does not contain \(\boldsymbol y\), so we can compute it <b>before</b> the test, for every plan.</p>
+  </div></div>
+</section>
+
+<section class="slide" id="s-linear" data-title="Linear models">
+  <h2>Two unknowns, one point</h2>
+  {{fig:line}}
+  <p class="ask">Where should the third point be, if we want to know the slope?</p>
+</section>
+
+<!-- ===================================================== random walk ===================================================== -->
+<section class="page" id="n-walk" data-title="A random walk that finds the posterior">
+  <h2>A random walk that finds the posterior</h2>
+  <div class="r"><div>
+    <p>The oscillation is not linear in \(\boldsymbol x=(A,f,\zeta)\). A grid works for one unknown, but not for ten. The <b>Metropolis algorithm</b> draws samples from any posterior that we can evaluate up to a factor:</p>
+    <ol>
+      <li>From \(\boldsymbol x\), propose \(\boldsymbol x'=\boldsymbol x+\) a random step.</li>
+      <li>Accept it with the probability \(a\) below. Otherwise stay at \(\boldsymbol x\), and count \(\boldsymbol x\) again.</li>
+      <li>Repeat many times. The points visited are samples of the posterior.</li>
+    </ol>
+    {{eq:acc}}
+    <p>A better point is always accepted, a worse one sometimes. The unknown \(p(\boldsymbol y)\) cancels.</p>
+  </div><aside>Why it works: between any two points, the walk goes in both directions equally often if the points are visited in proportion to \(p\). So \(p\) stays as it is.</aside></div>
+  {{fig:walk}}
+  <div class="r"><div>
+    <p>We start on purpose at a bad point, \(\zeta=8\%\). After about 100 steps the walk has arrived. The first 500 are thrown away.</p>
+    <p><b>Step size.</b> Tiny steps are accepted but lead nowhere. Large ones are rejected. A good choice is a step with the shape of the posterior itself, \(2.4/\sqrt d\) times as wide for \(d\) unknowns. Here {{v:c.rate}}% are accepted.</p>
+  </div><aside>Start several walks at different places. If they do not agree, they have not run long enough.</aside></div>
+</section>
+
+<section class="slide" id="s-walk" data-title="A random walk that finds the posterior">
+  <h2>Always uphill, sometimes downhill</h2>
+  {{fig:walk}}
+  {{eq:acc}}
+</section>
+
+<!-- ===================================================== result ===================================================== -->
+<section class="page" id="n-result" data-title="Reading the samples">
+  <h2>Reading the samples</h2>
+  <div class="r"><div>
+    <p>With \(M\) samples \(\boldsymbol x^{(k)}\), the mean of any quantity \(h\) is an average:</p>
+    {{eq:mean}}
+    <p>\(s_h\) is the standard deviation of \(h\). Neighbors in the walk are alike, so \(M\) samples count as only \(M/\tau\) independent ones. Here \(\tau\approx{{v:c.tau}}\), and 19,500 samples count as about {{v:c.ess}}.</p>
+    <table><tr><th>40 angles, three unknowns</th><th>Mean</th><th>Standard dev.</th><th>95% interval</th><th>True</th></tr>
+      <tr><td>amplitude \(A\), degrees</td><td>{{v:c0.m}}</td><td>{{v:c0.s}}</td><td>{{v:c0.lo}} to {{v:c0.hi}}</td><td>10</td></tr>
+      <tr><td>frequency \(f\), Hz</td><td>{{v:c1.m}}</td><td>{{v:c1.s}}</td><td>{{v:c1.lo}} to {{v:c1.hi}}</td><td>2</td></tr>
+      <tr><td>damping \(\zeta\), percent</td><td>{{v:c2.m}}</td><td>{{v:c2.s}}</td><td>{{v:c2.lo}} to {{v:c2.hi}}</td><td>3</td></tr></table>
+  </div><aside>\(\tau\) is the correlation time of the walk, in steps.</aside></div>
+  {{fig:joint}}
+  <div class="r"><div>
+    <p>The frequency is known to 0.1%, the damping only to 7%. Amplitude and damping are tied together, with a correlation of {{v:c.r}}: a larger start with a faster decay fits almost as well. With \(A\) known, the uncertainty of \(\zeta\) was {{v:c.alone}}%. Now it is {{v:c2.s}}%. <b>An unknown that we ignore makes the others look too certain.</b></p>
+    <p>Other questions need no new theory. The probability that \(\zeta\) exceeds 3% is the share of the samples that do: {{v:c.over}}%.</p>
+  </div><aside>A normal distribution at the best point, with the covariance \((\mathbf J^{\mathsf T}\mathbf J)^{-1}\sigma^2\), gives {{v:c2.p}} ± {{v:c2.e}}% for \(\zeta\). For 40 angles that is good enough, and much faster.</aside></div>
+</section>
+
+<section class="slide" id="s-result" data-title="Reading the samples">
+  <h2>Amplitude and damping are tied together</h2>
+  {{fig:joint}}
+  <p class="ask">We measure the release angle with a better instrument. What does it do to \(\zeta\)?</p>
+</section>
+
+<section class="page" id="n-explore" data-title="See it change">
+  <h2>See it change</h2>
+  {{fig:live}}
+  <div class="r"><div>
+    <h3>Try this</h3>
+    <ol>
+      <li>Increase the number of angles from 2 to 80. When does the likelihood become narrower than the prior?</li>
+      <li>Keep 20 angles and double the noise. What happens to the width of the likelihood?</li>
+      <li>Set the prior to \(8\pm0.2\%\). Is there a warning in the figure that something is wrong?</li>
+      <li>Set the prior to \(3\pm5\%\). Compare the likelihood and the posterior.</li>
+    </ol>
+  </div><aside>\(A\) and \(f\) are taken as known here. The playground has all three unknowns.</aside></div>
+  <div class="lines"><span>What I found</span></div>
+</section>
+
+<section class="slide" id="s-live" data-title="Live: data, noise and prior">
+  <h2>Data, noise and prior</h2>
+  {{fig:live}}
+</section>
+
+<!-- ===================================================== averaging ===================================================== -->
+<section class="page" id="n-average" data-title="Graduate: average over what you do not know">
+  <p class="eyebrow">Graduate</p>
+  <h2>Average over what you do not know</h2>
+  <div class="r"><div>
+    <p>A Gaussian process needs a length scale \(l\) and a size \(s\). The section on Gaussian processes takes the most probable pair, as if it were known. The Bayesian answer uses <b>all pairs</b>, each with the weight \(w_j\) of its posterior probability:</p>
+    {{eq:avg}}
+    <p>\(m_j\) and \(v_j\) are the mean and the variance with the pair \(j\). The variance \(v\) has two parts: the average of the variances, and the scatter of the means.</p>
+  </div><aside>Prior: \(\ln l\) and \(\ln s\) uniform, \(l\) from 1° to 20° and \(s\) from 10 to 500. A grid of 30 × 30 pairs is enough for two unknowns.</aside></div>
+  {{fig:avg}}
+  <div class="r"><div>
+    <table><tr><th>Five runs, NACA 4412</th><th>Error at the {{v:a.n}} others</th><th>Inside the band</th></tr>
+      <tr><td>most probable pair</td><td>{{v:a.one}}</td><td>{{v:a.oneh}} of {{v:a.n}}</td></tr>
+      <tr><td>average over all pairs</td><td>{{v:a.all}}</td><td>{{v:a.allh}} of {{v:a.n}}</td></tr></table>
+    <p>Five runs hardly determine \(l\): 90% of its probability lies between {{v:a.lo}}° and {{v:a.hi}}°. The best pair hides this. The average shows it, with a band that is wide but honest.</p>
+  </div><aside>The estimate itself need not improve. With the four runs of the other section, the error rises from {{v:a4.one}} to {{v:a4.all}}. The gain is in the band.</aside></div>
+</section>
+
+<section class="slide" id="s-average" data-title="Graduate: average over what you do not know">
+  <p class="eyebrow">Graduate</p>
+  <h2>The best length scale, or all of them?</h2>
+  {{fig:avg}}
+  {{eq:avg}}
+</section>
+
+<!-- ===================================================== wrong model ===================================================== -->
+<section class="page" id="n-wrong" data-title="Graduate: very sure, and wrong">
+  <p class="eyebrow">Graduate</p>
+  <h2>Very sure, and wrong</h2>
+  <div class="r"><div>
+    <p>The posterior assumes that the model is right. Blunt capsules often have a damping that depends on the angle: they amplify small oscillations and damp large ones. The simplest such model is</p>
+    {{eq:cubic}}
+    <p>We make data with \(\zeta_0=-1\%\) and \(\zeta_2=0.0025\) per degree\(^2\), and fit both models:</p>
+  </div><aside>For free-flight data of entry vehicles with six degrees of freedom, see Kassem et al. (2025).</aside></div>
+  {{fig:wrong}}
+  <div class="r"><div>
+    <p>The linear model gives \(\zeta={{v:w.z}}\pm{{v:w.s}}\%\): stable, and with a tiny uncertainty. The truth is that the model never comes to rest. It keeps swinging at \(2\sqrt{-\zeta_0/\zeta_2}=4^\circ\).</p>
+    <p><b>First check: \(\chi^2\).</b> For a right model it is about \(n\pm\sqrt{2n}\), here \(120\pm15\). The linear model has {{v:w.chi}}.</p>
+    <p><b>Second check: another model.</b> An extra unknown always lowers \(\chi^2\). It must do so by more than chance. A simple measure for \(k\) unknowns is</p>
+    {{eq:bic}}
+    <p>The lower value wins. The extra unknown costs \(\ln120={{v:w.ln}}\) and gains about 97. The second model finds \(\zeta_0={{v:w.z0}}\pm{{v:w.s0}}\%\), unstable at small angles, and a final amplitude of {{v:w.A}}°.</p>
+  </div><aside>\(e^{-\Delta\mathrm{BIC}/2}\) approximates the ratio of the probabilities of two models. Plot the residuals too: here they grow and shrink in turn.</aside></div>
+</section>
+
+<section class="slide" id="s-wrong" data-title="Graduate: very sure, and wrong">
+  <p class="eyebrow">Graduate</p>
+  <h2>\(\zeta={{v:w.z}}\pm{{v:w.s}}\%\), and never at rest</h2>
+  {{fig:wrong}}
+  {{eq:cubic}}
+</section>
+
+<section class="slide" id="s-summary" data-title="Summary">
+  <h2>Summary</h2>
+  <div class="c2 w"><div>
+    {{eq:bayes}}
+    {{eq:comb}}
+    {{eq:acc}}
+  </div><div>
+    <ul><li>Prior times likelihood gives the posterior.</li><li>For normal distributions the precisions add.</li><li>A random walk works for any model.</li><li>Average over what you do not know.</li><li>Check \(\chi^2\): the posterior assumes that the model is right.</li></ul>
+  </div></div>
+</section>
+
+<section class="slide" id="s-board" data-title="Empty slide">
+  <div class="space all"><span>Work space</span></div>
+</section>
+
+<!-- ===================================================== practice ===================================================== -->
+<section class="page" id="n-practice1" data-title="Practice: combine what you know">
+  <h2>Practice</h2>
+  <p class="intro">Work on the page, then enter your answer. Each problem has hints and a full solution.</p>
+  {{prob:1}}
+  {{prob:2}}
+</section>
+<section class="page" id="n-practice2" data-title="Practice: an alarm, and a random walk">
+  {{prob:3}}
+  {{prob:4}}
+</section>
+<section class="page" id="n-practice3" data-title="Practice: graduate">
+  {{prob:5}}
+  {{prob:6}}
+</section>
+
+<!-- ===================================================== reference ===================================================== -->
+<section class="page" id="n-reference" data-title="Key equations and further reading">
+  <h2>Key equations</h2>
+  <div class="keyeq">
+    <div><h3>Rules</h3>{{tex:bayes}}{{tex:like}}{{tex:comb}}</div>
+    <div><h3>Methods</h3>{{tex:acc}}{{tex:avg}}{{tex:bic}}</div>
+  </div>
+  <h3>Symbols</h3>
+  <table class="sym"><tr><td>\(\boldsymbol x\), \(\boldsymbol y\)</td><td>unknowns, data</td><td>\(\sigma\), \(\chi^2\)</td><td>noise, sum of squared errors over \(\sigma^2\)</td></tr>
+    <tr><td>\(m\), \(v\)</td><td>mean, variance</td><td>\(\mathbf P\), \(\mathbf C\)</td><td>covariance before and after the data</td></tr>
+    <tr><td>\(\zeta\), \(\omega\), \(f\)</td><td>damping ratio, frequencies</td><td>\(M\), \(\tau\)</td><td>number of samples, correlation time</td></tr></table>
+  <h3>Go further</h3>
+  <ul class="refs">
+    <li><b>Playground:</b> <a href="../playgrounds/pitch-damping.html">find the damping of a model, and try to beat the best fit</a>.</li>
+    <li><b>Colab notebook:</b> <a href="{{notebook}}">Bayesian estimation in Python</a>, with a grid, the Metropolis algorithm, a linear approximation, and a model that is wrong.</li>
+    <li>D. S. Sivia and J. Skilling, <i>Data Analysis: A Bayesian Tutorial</i>, Oxford University Press, 2006.</li>
+    <li>N. Metropolis, A. W. Rosenbluth, M. N. Rosenbluth, A. H. Teller and E. Teller, “Equation of state calculations by fast computing machines,” <i>Journal of Chemical Physics</i> 21, 1953.</li>
+    <li>G. O. Roberts and J. S. Rosenthal, “Optimal scaling for various Metropolis–Hastings algorithms,” <i>Statistical Science</i> 16, 2001.</li>
+    <li>A. Kassem, S. A. S. Romeo, B. Tiwari, O. San and K. Kara, “Bayesian framework for estimating dynamic stability derivatives in 6-DoF blunt-body entry vehicles,” <i>Aerospace Science and Technology</i>, 2025.</li>
+  </ul>
+</section>

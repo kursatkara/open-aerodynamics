@@ -1,0 +1,840 @@
+/* Playgrounds: the figure engine. A playground is a figure of 1600 x 900 units (y down) made anew from its values each time one
+   changes; shared/playground.js puts it on the page as SVG. The engine and the first six playgrounds come from Slide Writer
+   (github.com/kursatkara/slide-writer, js/aero.js and js/play.js), by the same author; the gas dynamics here is that of
+   core.js and quasi1d.js with gamma = 1.4, so tools/check-tables.js covers it.
+
+   A figure is a list of marks:
+     { pts, c, w, dash, fill, area }   a line through points; area = only its inside, in a flat color; c = a token of style.css or a CSS color
+     { arrow: [from, to], c, w }       { x, y, text, size, c }
+
+   Play.add({ id, params, play, make }) registers a playground. params: num(name, label, value, lo, hi, step, [slider lo, hi, step]),
+   { name, label, v, of: [...] } for a choice, { name, label, v: true } for a switch, hidden: true for what has no control.
+   make(f, v) draws on the Fig f with the values v and returns a sentence about the result. It throws an Error with
+   theory = true where the theory has no answer. play:
+     about    one sentence on what can be done
+     steps    questions: { name, ask, pick, right, from, set, then, vs }; pick = the guesses, right = the number of the right one,
+              from = the values it begins with, set = the values that show the answer, vs = true to keep the first values as case A
+     lesson   the steps of the tutorial: { say, set, from, vs }
+     runs     what the buttons play: { name, path(v) } gives [{ set, s }], values to go to and in how many seconds
+     glide    the only values that a question or the tutorial changes little by little; the others are then set at once
+     carry    (v, was) => v, for what depends on the values before, such as whether a tunnel has started
+     still    true when there are no moving tracers
+   and make() may set
+     f.flow = { at(x, y), inlet: [x, top, bottom], out }   the velocity in units per second, for the moving tracers; null outside the
+              flow. With box: [x0, y0, x1, y1] instead of inlet and out they start anywhere in it and live a few seconds
+     f.handles = [{ name, x, y, to(x, y) }]      points to drag: to() gives the new value of the parameter,
+              or an object with the new values of several
+     f.tip = (x, y) => ({ title, tex, say, at })  the equation behind a point of the figure, with its numbers; null for nothing.
+              shared/texmath.js sets tex, and knows the commands listed there
+     v.ref = the values of a second case, drawn in gray behind the one of v, with v.tag = 'A' or 'B' for the one of v */
+const Play = (function () {
+  const { sin, cos, tan, asin, atan, atan2, sqrt, abs, PI, log, hypot, min, max } = Math;
+  const G = 1.4, rad = d => d * PI / 180, deg = r => r * 180 / PI;
+  // Colors of the figures: names of the tokens in style.css
+  const K = 'ink', BLUE = 'exp', RED = 'comp', GREEN = 'stream', ORANGE = 'accent', GRAY = 'mach';
+  const no = m => { throw new Error(m); }, beyond = m => { throw Object.assign(new Error(m), { theory: true }); };
+  const range = (n, f) => Array.from({ length: n }, (_, i) => f(i));
+  const fx = (v, d) => (abs(v) < 0.5 * 10 ** -d ? 0 : v).toFixed(d).replace('-', '−');
+  function solve(f, a, b) {            // the root between a and b, by bisection
+    let fa = f(a); for (let i = 0; i < 80; i++) { const m = (a + b) / 2, v = f(m); if ((v > 0) === (fa > 0)) { a = m; fa = v; } else b = m; }
+    return (a + b) / 2;
+  }
+
+  /* ---------- gas dynamics: core.js and quasi1d.js for gamma = 1.4, angles in radians ---------- */
+  const T0 = M => T0T(M, G), p0 = M => p0p(M, G);                                                  // total to static
+  const areaRatio = M => AoAs(M, G), machOf = (A, sup) => Mfromarea(A, G, sup);                    // A/A*
+  const pShock = Mn => nsFromMn(Mn, G).p21, mShock = Mn => nsFromMn(Mn, G).Mn2, p0Shock = Mn => nsFromMn(Mn, G).p0r;
+  const turnOf = (M, b) => thetaOf(M, b, G), mu = M => asin(1 / M), betaOf = M => betaMax(M, G), nuOf = M => nu(M, G);
+  function shock(M, th) {              // the weak oblique shock: { b, M, p, p0 }, p = p2/p1; null when it is detached or the flow is subsonic
+    if (M <= 1) return null; if (th < 1e-9) return { b: mu(M), M, p: 1, p0: 1 };
+    const w = oblique(M, th, G, false); return w.type === 'shock' ? { b: w.beta, M: w.M2, p: w.p21, p0: w.p0r } : null;
+  }
+  function fan(M, th) {                // Prandtl-Meyer expansion through th
+    const w = pm(M, th, G); return w.type === 'exp' && w.nu2 < numax(G) - 0.02 ? { M: w.M2, p: w.p21, p0: 1 } : null;
+  }
+  const wave = (M, th) => (th >= 0 ? shock(M, th) : fan(M, -th));     // th > 0 turns the flow into itself
+  const needFan = (M, th) => fan(M, th) || beyond('The flow cannot expand through such a large angle.');
+
+  /* Shock-expansion theory for a diamond (half angle e; e = 0 is a flat plate) at angle of attack a. */
+  function diamond(M, a, e) {
+    const one = (th, name) => { const w = wave(M, th) || (th > 0 ? beyond(`The shock on the ${name} side is detached. Raise the Mach number or lower the angles.`) : beyond('The expansion is too strong.')); return w; };
+    const f1 = one(e - a, 'upper'), f3 = one(e + a, 'lower');
+    if (min(f1.M, f3.M) <= 1.0001) beyond('The flow behind the shock is subsonic, so shock-expansion theory does not apply.');
+    const e2 = needFan(f1.M, 2 * e), e4 = needFan(f3.M, 2 * e);
+    const f2 = { M: e2.M, p: f1.p * e2.p }, f4 = { M: e4.M, p: f3.p * e4.p };
+    // Behind the trailing edge both sides have one direction, d (up is positive), and one pressure.
+    const up = -a - e, lo = -a + e;    // directions of the rear faces
+    const pu = d => { const w = wave(f2.M, d - up); return w ? f2.p * w.p : Infinity; }, pl = d => { const w = wave(f4.M, lo - d); return w ? f4.p * w.p : Infinity; };
+    const d = solve(x => { const u = pu(x), l = pl(x); return u === Infinity ? 1 : l === Infinity ? -1 : u - l; }, -0.8, 0.8);
+    if (!(abs(pu(d) - pl(d)) < 1e-6 * (pu(d) + pl(d)))) beyond('The shock at the trailing edge is detached. Raise the Mach number or lower the angles.');
+    const t = tan(e), q = G / 2 * M * M;
+    const cn = ((f3.p - f1.p) + (f4.p - f2.p)) / 2 / q, ca = (f1.p + f3.p - f2.p - f4.p) * t / 2 / q;
+    return { f: [f1, f2, f3, f4], d, up, lo, cp: [f1, f2, f3, f4].map(v => (v.p - 1) / q), cl: cn * cos(a) - ca * sin(a), cd: cn * sin(a) + ca * cos(a) };
+  }
+
+  /* ---------- airfoils ---------- */
+  // NACA 5-digit camber lines at a design lift coefficient of 0.3 (Jacobs and Pinkerton): [m, k1, k2/k1], by the second and third digits
+  const FIVE = { 10: [0.058, 361.4], 20: [0.126, 51.64], 30: [0.2025, 15.957], 40: [0.29, 6.643], 50: [0.391, 3.23], 21: [0.13, 51.99, 0.000764], 31: [0.217, 15.793, 0.00677], 41: [0.318, 6.52, 0.0303], 51: [0.441, 3.191, 0.1355] };
+  function camber(code) {              // [height, slope] of the camber line, as functions of x
+    if (code.length === 4) {
+      const m = +code[0] / 100, p = +code[1] / 10;
+      if (!m) return [() => 0, () => 0];
+      if (!p) no('A cambered airfoil needs a camber position: the second digit cannot be 0.');
+      return [x => (x < p ? m / (p * p) * (2 * p * x - x * x) : m / ((1 - p) ** 2) * (1 - 2 * p + 2 * p * x - x * x)), x => (x < p ? 2 * m / (p * p) * (p - x) : 2 * m / ((1 - p) ** 2) * (p - x))];
+    }
+    const c = FIVE[+code.slice(1, 3)]; if (!c || !+code[0]) no('This five-digit number is not in the series. The first digit is 1 to 9, and the next two are 10, 20, 30, 40 or 50, or 21, 31, 41 or 51 for a reflexed camber line. Example: 23012.');
+    const [m, k1, q] = c, k = k1 / 6 * +code[0] / 2, z = q ? q * (1 - m) ** 3 : 0;
+    if (q) return [x => k * ((x < m ? 1 : q) * (x - m) ** 3 - z * x - m ** 3 * x + m ** 3), x => k * ((x < m ? 3 : 3 * q) * (x - m) ** 2 - z - m ** 3)];
+    return [x => (x < m ? k * (x ** 3 - 3 * m * x * x + m * m * (3 - m) * x) : k * m ** 3 * (1 - x)), x => (x < m ? k * (3 * x * x - 6 * m * x + m * m * (3 - m)) : -k * m ** 3)];
+  }
+  function naca(code) {
+    if (!/^\d{4,5}$/.test(code)) no('Type a NACA number with four or five digits, such as 2412 or 23012.');
+    const t = +code.slice(-2) / 100; if (t < 0.01 || t > 0.4) no('Choose a thickness, the last two digits, from 01 to 40.');
+    const [yc, dy] = camber(code), yt = x => 5 * t * (0.2969 * sqrt(x) - 0.126 * x - 0.3516 * x * x + 0.2843 * x ** 3 - 0.1036 * x ** 4);
+    const side = (x, s) => { const a = atan(dy(x)); return [x - s * yt(x) * sin(a), yc(x) + s * yt(x) * cos(a)]; };
+    // from the trailing edge along the lower side to the nose and back along the upper side
+    const outline = n => { const X = range(n / 2 + 1, i => (1 + cos(2 * PI * i / n)) / 2); return [...X.map(x => side(x, -1)), ...X.slice(0, -1).reverse().map(x => side(x, 1))]; };
+    return about({ label: 'NACA ' + code, yc, side, outline, t, tx: 0.3 });
+  }
+  function about(n) {                  // the largest camber and where it is
+    n.m = 0; n.p = 0; for (let i = 1; i < 400; i++) { const y = n.yc(i / 400); if (abs(y) > abs(n.m)) { n.m = y; n.p = i / 400; } }
+    if (abs(n.m) < 2e-4) n.m = 0;
+    return n;
+  }
+
+  const foil = naca;
+  /* The panel strengths are linear in the free stream, so an airfoil is solved once, for a stream along x and one along y.
+     Any angle of attack is then a sum of the two, which is quick enough to follow a slider. */
+  const cache = {}, bases = {};
+  const few = (o, n) => { const k = Object.keys(o); if (k.length > n) delete o[k[0]]; };
+  function basis(airfoil) {
+    const N = airfoil.panels || 140, P = airfoil.outline(N), X = P.map(q => q[0]), Y = P.map(q => q[1]), mid = [];
+    for (let j = 0; j < N; j++) { const dx = X[j + 1] - X[j], dy = Y[j + 1] - Y[j], th = atan2(dy, dx); mid.push({ x: (X[j] + X[j + 1]) / 2, y: (Y[j] + Y[j + 1]) / 2, s: hypot(dx, dy), th, c: cos(th), n: sin(th), c2: cos(2 * th), n2: sin(2 * th) }); }
+    // influence of panel j on a point (x, y), on the direction th: [n1, n2, t1, t2] for the strengths at its two ends
+    const act = (x, y, th, j) => {
+      const { s: S, th: tj } = mid[j], dx = x - X[j], dy = y - Y[j];
+      const A = -dx * cos(tj) - dy * sin(tj), B = dx * dx + dy * dy, C = sin(th - tj), D = cos(th - tj), E = dx * sin(tj) - dy * cos(tj);
+      const F = log(1 + S * (S + 2 * A) / B), g = atan2(E * S, B + A * S), P1 = dx * sin(th - 2 * tj) + dy * cos(th - 2 * tj), Q = dx * cos(th - 2 * tj) - dy * sin(th - 2 * tj);
+      const n2 = D + 0.5 * Q * F / S - (A * C + D * E) * g / S, t2 = C + 0.5 * P1 * F / S + (A * D - C * E) * g / S;
+      return [0.5 * D * F + C * g - n2, n2, 0.5 * C * F - D * g - t2, t2];
+    };
+    const M = range(N + 1, () => new Float64Array(N + 3)), T = range(N, () => new Float64Array(N + 1));
+    for (let i = 0; i < N; i++) {
+      for (let j = 0; j < N; j++) { const v = i === j ? [-1, 1, PI / 2, PI / 2] : act(mid[i].x, mid[i].y, mid[i].th, j); M[i][j] += v[0]; M[i][j + 1] += v[1]; T[i][j] += v[2]; T[i][j + 1] += v[3]; }
+      M[i][N + 1] = mid[i].n; M[i][N + 2] = -mid[i].c;
+    }
+    M[N][0] = M[N][N] = 1;             // Kutta condition
+    for (let c = 0; c <= N; c++) {     // Gauss elimination with pivoting
+      let b = c; for (let r = c + 1; r <= N; r++) if (abs(M[r][c]) > abs(M[b][c])) b = r;
+      [M[c], M[b]] = [M[b], M[c]];
+      for (let r = c + 1; r <= N; r++) { const f = M[r][c] / M[c][c]; if (f) for (let k = c; k <= N + 2; k++) M[r][k] -= f * M[c][k]; }
+    }
+    const G = [1, 2].map(m => {        // the strengths for each stream
+      const g = new Float64Array(N + 1);
+      for (let r = N; r >= 0; r--) { let s = M[r][N + m]; for (let k = r + 1; k <= N; k++) s -= M[r][k] * g[k]; g[r] = s / M[r][r]; }
+      return g;
+    });
+    const V = G.map((g, m) => mid.map((q, i) => { let v = m ? q.n : q.c; for (let j = 0; j <= N; j++) v += T[i][j] * g[j]; return v; }));   // along each panel
+    return { N, P, X, Y, mid, G, V };
+  }
+  function panels(code, alpha, given) {   // alpha in radians
+    const key = code + '|' + alpha; if (!given && cache[key]) return cache[key];
+    let b = !given && bases[code]; if (given) b = given.base; if (!b) { b = basis(given || foil(code)); if (given) given.base = b; else { bases[code] = b; few(bases, 12); } }
+    const { N, X, Y, mid, G, V } = b, ca = cos(alpha), sa = sin(alpha), g = G[0].map((q, j) => q * ca + G[1][j] * sa);
+    const pts = mid.map((m, i) => { const v = V[0][i] * ca + V[1][i] * sa; return { x: m.x, y: m.y, th: m.th, s: m.s, cp: 1 - v * v, up: i >= N / 2 }; });
+    let cx = 0, cy = 0; pts.forEach(q => { cx += q.cp * q.s * sin(q.th); cy -= q.cp * q.s * cos(q.th); });
+    let gam = 0; mid.forEach((m, j) => { gam += (g[j] + g[j + 1]) / 2 * m.s; });
+    const at = (x, y) => {             // the velocity at a point: act() for th = 0 and th = 90 degrees, tangential parts only
+      let u = ca, v = sa;
+      for (let j = 0; j < N; j++) {
+        const { s: S, c, n, c2, n2 } = mid[j], dx = x - X[j], dy = y - Y[j], A = -dx * c - dy * n, B = dx * dx + dy * dy, E = dx * n - dy * c;
+        const F = log(1 + S * (S + 2 * A) / B) / 2, h = atan2(E * S, B + A * S), p = dx * c2 + dy * n2, q = dy * c2 - dx * n2;
+        const u2 = -n + (q * F + (A * c + n * E) * h) / S, v2 = c + (p * F + (A * n - c * E) * h) / S;
+        u += (-n * F - c * h - u2) * g[j] + u2 * g[j + 1]; v += (c * F - n * h - v2) * g[j] + v2 * g[j + 1];
+      }
+      return [u, v];
+    };
+    const out = { pts, at, outline: b.P, cl: cy * ca - cx * sa, clGamma: 4 * PI * gam }; if (given) return out;
+    cache[key] = out; few(cache, 20); return out;
+  }
+
+  /* ---------- drawing ---------- */
+  let measure = (t, size) => t.length * size * 0.55;
+  class Fig {
+    constructor(held) { this.m = []; this.held = held; this.next = held ? held.slice() : []; }
+    // The end of an axis. While values are changed the axis must not follow every step, or the curve would seem to
+    // stand still: it then changes only when the curve no longer fits or has become small. held[i] is how far axis i reached before.
+    reach(i, x) { if (!this.held) return x; const h = this.held[i]; return (this.next[i] = h != null && h >= x - 1e-9 && x > h / 3 ? h : level(x)); }
+    line(pts, o) { if (pts.length > 1) this.m.push({ pts: pts.map(q => [q[0], q[1]]), c: K, w: 4.5, ...o }); return this; }
+    arrow(a, b, o) { if (hypot(b[0] - a[0], b[1] - a[1]) > 3) this.m.push({ arrow: [a, b], c: K, w: 4.5, ...o }); return this; }
+    double(a, b, o) { const c = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]; return this.arrow(c, a, o).arrow(c, b, o); }
+    dot(p, o) { return this.line(range(13, i => [p[0] + 3.5 * cos(i * PI / 6), p[1] + 3.5 * sin(i * PI / 6)]), { w: 8, ...o }); }
+    // text centered on y; at = 0 left, 0.5 centered, 1 right; halo: true keeps it readable over lines. "C_p" and "p_{0,1}" have subscripts.
+    text(x, y, t, o = {}) {
+      const size = o.size || 30, c = o.c || K, parts = t.split(/(_\{[^}]*\}|_.)/).filter(Boolean).map(s => (s[0] === '_' && s.length > 1 ? { s: s[1] === '{' ? s.slice(2, -1) : s[1], z: size * 0.7, d: size * 0.32 } : { s, z: size, d: 0 }));
+      const w = parts.map(p => measure(p.s, p.z)); let at = x - (o.at == null ? 0.5 : o.at) * w.reduce((a, b) => a + b, 0);
+      parts.forEach((p, i) => { this.m.push({ x: at, y: y - size * 0.62 + p.d + (size - p.z) * 0.6, text: p.s, size: p.z, c, halo: o.halo }); at += w[i]; });
+      return this;
+    }
+    arc(c, r, a, b, o) { const n = max(8, Math.ceil(abs(b - a) * 18)); return this.line(range(n + 1, i => { const t = a + (b - a) * i / n; return [c[0] + r * cos(t), c[1] - r * sin(t)]; }), { w: 2.5, ...o }); }   // angles counterclockwise
+    wall(a, b, o) {                    // a wall from a to b with hatching on its right-hand side, seen along a-b
+      const l = hypot(b[0] - a[0], b[1] - a[1]), u = [(b[0] - a[0]) / l, (b[1] - a[1]) / l], n = Math.floor(l / 26), s = o && o.flip ? -1 : 1;
+      this.line([a, b], { w: 7 }); const h = [];
+      for (let i = 0; i < n; i++) { const p = [a[0] + u[0] * (i + 0.6) * 26, a[1] + u[1] * (i + 0.6) * 26]; h.push([p, [p[0] - u[0] * 14 - s * u[1] * 16, p[1] - u[1] * 14 + s * u[0] * 16]]); }
+      h.forEach(q => this.line(q, { w: 2.5, c: GRAY })); return this;
+    }
+    key(x, y, rows) { rows.forEach(([t, o], i) => this.line([[x, y + i * 40], [x + 56, y + i * 40]], o).text(x + 70, y + i * 40, t, { at: 0, size: 26, c: o.c })); return this; }
+    box(p, o) { return this.line([...p, p[0]], { w: 3, dash: 'dash', c: ORANGE, ...o }); }   // a control volume
+    // axes with ticks; returns the function from values to slide units
+    axes({ x, y, w, h, xr, yr, xt = [], yt = [], xl, yl, dx = 1, dy = 1, zero, grid, base }) {
+      const P = (a, b) => [x + (a - xr[0]) / (xr[1] - xr[0]) * w, y + h - (b - yr[0]) / (yr[1] - yr[0]) * h], floor = base == null ? yr[0] : base, y0 = P(0, floor)[1];
+      if (grid) { xt.forEach(v => this.line([P(v, yr[0]), P(v, yr[1])], { w: 1.2, c: 'line' })); yt.forEach(v => this.line([P(xr[0], v), P(xr[1], v)], { w: 1.2, c: 'line' })); }
+      this.arrow([x, y0], [x + w + 34, y0], { w: 3 }).arrow([x, y + h], [x, y - 34], { w: 3 });
+      if (zero) this.line([P(xr[0], 0), P(xr[1], 0)], { w: 2, c: GRAY, dash: 'dash' });
+      xt.forEach(v => { const q = P(v, floor); this.line([q, [q[0], q[1] + 9]], { w: 3 }); if (!(base != null && v === xr[0])) this.text(q[0], q[1] + 28, fx(v, dx), { size: 24 }); });
+      yt.forEach(v => { const q = P(xr[0], v); this.line([q, [q[0] - 9, q[1]]], { w: 3 }); this.text(q[0] - 16, q[1], fx(v, dy), { size: 24, at: 1 }); });
+      if (xl) this.text(x + w + 44, y0, xl, { at: 0 }); if (yl) this.text(x, y - 56, yl);
+      return P;
+    }
+  }
+  const level = x => { const k = 10 ** Math.floor(Math.log10(x)); return +(k * [1, 1.5, 2, 3, 4, 6, 8, 10].find(m => m * k >= x - 1e-9)).toPrecision(3); };
+  const nice = x => { const k = 10 ** Math.floor(Math.log10(x)), m = x / k; return (m <= 1 ? 1 : m <= 2 ? 2 : m <= 5 ? 5 : 10) * k; };
+  const ticks = (a, b, st) => range(Math.floor((b - a) / st + 1e-6) + 1, i => +(a + i * st).toFixed(6));
+  const cut = (p, step) => p.filter((q, i) => i % step === 0 || i === p.length - 1);
+  const poly = (p, c, a, s) => p.map(([x, y]) => [c[0] + s * (x * cos(a) + y * sin(a)), c[1] - s * (y * cos(a) - x * sin(a))]);   // airfoil units, turned nose up by a
+  const BODY = { fill: true, w: 5 };
+  // Streamlines by a second-order Runge-Kutta march; vel gives [u, v], inside says when to stop.
+  function stream(vel, p, end, h, inside) {
+    const out = [p]; let q = p;
+    for (let i = 0; i < 1500; i++) {
+      const a = vel(...q), l = hypot(...a) || 1e-9, m = [q[0] + h / 2 * a[0] / l, q[1] + h / 2 * a[1] / l], b = vel(...m), k = hypot(...b) || 1e-9;
+      q = [q[0] + h * b[0] / k, q[1] + h * b[1] / k]; if (inside && inside(...q)) break; out.push(q); if (end(q)) break;
+    }
+    return out;
+  }
+
+  const num = (name, label, v, lo, hi, step, slide) => ({ name, label, v, lo, hi, step, slide });   // slide = [from, to, step] of its slider, where that differs
+  const CODE = { name: 'code', label: 'NACA airfoil, 4 or 5 digits', v: '2412', text: true };
+  const stalls = v => (abs(v.a) > 12 ? ' At such an angle most real airfoils have stalled, which inviscid theory cannot show.' : '');
+  const list = [];
+
+  // held: how far the axes reached before, see reach(). Gives the marks, a note, the values used and how far the axes reach now.
+  function build(id, values, widthOf, held) {
+    if (widthOf) measure = widthOf;
+    const t = list.find(x => x.id === id), read = from => {
+      const v = {}; t.params.forEach(p => {
+        let x = from && from[p.name] != null ? from[p.name] : p.v;
+        if (p.lo != null) { x = Number(x); if (!isFinite(x) || x < p.lo || x > p.hi) no(`${p.label} must be from ${p.lo} to ${p.hi}.`.replace(/-/g, '−')); }
+        v[p.name] = typeof x === 'string' ? x.trim() : x;
+      }); return v;
+    }, v = read(values);
+    if (t.play && values && values.ref) { v.ref = read(values.ref); v.tag = values.tag === 'A' ? 'A' : 'B'; }      // a second case, to compare with
+    const f = new Fig(held), note = t.make(f, v); return { marks: f.m, note, v, held: f.next, flow: f.flow, tip: f.tip, handles: f.handles };
+  }
+  // In place of a figure whose values the theory does not cover: a frame as large as the usual figure, with the values and the reason.
+  function refuse(id, values, message, widthOf) {
+    const t = list.find(x => x.id === id), b = [Infinity, Infinity, -Infinity, -Infinity], f = new Fig(), see = (x, y) => { b[0] = min(b[0], x); b[1] = min(b[1], y); b[2] = max(b[2], x); b[3] = max(b[3], y); };
+    build(id, {}, widthOf).marks.forEach(m => (m.pts || m.arrow || [[m.x, m.y], [m.x + measure(m.text, m.size), m.y + m.size]]).forEach(q => see(...q)));
+    const x = (b[0] + b[2]) / 2, y = (b[1] + b[3]) / 2, wide = (b[2] - b[0]) * 0.86, lines = [''];
+    message.split(' ').forEach(w => { const l = lines[lines.length - 1], n = l ? l + ' ' + w : w; if (l && measure(n, 30) > wide) lines.push(w); else lines[lines.length - 1] = n; });
+    const set = t.params.filter(p => p.lo != null).map(p => p.label.replace(', degrees', '') + ' = ' + String(values[p.name] != null ? values[p.name] : p.v).replace('-', '−') + (/degrees/.test(p.label) ? '°' : '')).join(', ');
+    f.box([[b[0], b[1]], [b[2], b[1]], [b[2], b[3]], [b[0], b[3]]], { c: GRAY });
+    const top = y - (lines.length * 40 + 50) / 2 + 20; f.text(x, top, set, { size: 30 }); lines.forEach((l, i) => f.text(x, top + 56 + i * 40, l, { c: RED }));
+    return f.m;
+  }
+  /* ---------- parts that the playgrounds share ---------- */
+  const ease = t => (1 - cos(PI * max(0, min(1, t)))) / 2, slope = (t, l) => (t > 0 && t < 1 ? PI * sin(PI * t) / 2 / l : 0);
+  const terms = (f, t) => f.text(30, 880, 'Model: ' + t, { at: 0, size: 20, c: GRAY });      // what is left out stays on the figure
+  // The table of values, a line every 40 units: [name, value, color]. With a second case there are two columns, A and B.
+  const rows = (f, x, y, list, v, other) => {
+    const two = !!other, size = two ? 22 : 26, far = x + 460, near = x + 330, mine = !two || v.tag === 'B' ? far : near;
+    if (two) f.text(near, y - 36, 'A', { at: 1, size: 26, c: v.tag === 'A' ? BLUE : GRAY }).text(far, y - 36, 'B', { at: 1, size: 26, c: v.tag === 'B' ? BLUE : GRAY });
+    list.forEach(([name, value, c], i) => { f.text(x, y + i * 40, name, { at: 0, size, c: c || K }); f.text(mine, y + i * 40, value, { at: 1, size, c: c || K }); if (two) f.text(mine === far ? near : far, y + i * 40, other[i][1], { at: 1, size, c: GRAY }); });
+  };
+  const OLD = { c: GRAY, dash: 'dash', w: 3 };             // the lines of the second case
+  const tx = String.raw, n = (x, d) => (abs(x) < 0.5 * 10 ** -d ? 0 : x).toFixed(d), sci = x => { const e = Math.floor(Math.log10(abs(x))); return `${n(x / 10 ** e, 2)}\\times10^{${e}}`; };      // numbers for the equations
+  const wrap = (f, x, y, words, o) => words.forEach((t, i) => f.text(x, y + i * 34, t, { at: 0, size: 26, ...o }));
+  // the color of the flow by its Mach number: blue below 1, orange above
+  const mix = (k, from, to) => `color-mix(in srgb, var(--${to}) ${(100 * max(0, min(1, k || 0))).toFixed(1)}%, var(--${from}))`;
+  const tint = M => (M <= 1 ? mix(M, 'flow-slow', 'flow-sub') : mix((M - 1) / 3, 'flow-super', 'flow-fast'));
+
+  const kit = { G, nice, K, BLUE, RED, GREEN, ORANGE, GRAY, BODY, rad, deg, range, fx, solve, stream, cut, stalls, num, CODE, T0, p0, ease, slope, terms, rows, OLD, tx, n, sci, wrap, mix, tint, beyond };
+  const calc = { foil, shock, fan, nu: nuOf, mu, diamond, panels, machOf, areaRatio, pShock, mShock, p0Shock, turn: turnOf, betaMax: betaOf };
+  return { kit, calc, list, build, refuse, add: t => list.push(t) };
+})();
+
+/* ---------- airfoils in incompressible flow: NACA 4-digit geometry, thin airfoil theory, a vortex panel method, the Joukowski airfoil ---------- */
+/* Lengths are in chords, speeds in units of V∞ and angles in radians. A circulation is positive clockwise, a moment positive nose-up.
+   The panel method is written apart from the one in figures.js, and tools/check-tables.js compares the two. Needs no other script. */
+const AF=(()=>{
+  const PI=Math.PI,{sin,cos,tan,atan,atan2,acos,asin,sqrt,hypot,log,abs,min,max}=Math;
+  /* NACA 4-digit series: largest camber m at x = p, thickness t (all as fractions of the chord), with a closed trailing edge */
+  function naca(m,p,t){
+    const zc=x=>!m?0:x<p?m/(p*p)*(2*p*x-x*x):m/((1-p)**2)*(1-2*p+2*p*x-x*x), slope=x=>!m?0:2*m/(x<p?p*p:(1-p)**2)*(p-x);
+    const half=x=>5*t*(0.2969*sqrt(x)-0.126*x-0.3516*x*x+0.2843*x**3-0.1036*x**4);
+    const side=(x,s)=>{const a=atan(slope(x)),y=half(x);return [x-s*y*sin(a),zc(x)+s*y*cos(a)];};
+    /* n panels (even), closer together at both edges: from the trailing edge along the lower side to the nose and back along the upper side */
+    const outline=n=>{const o=[];for(let i=0;i<=n;i++)o.push(side((1+cos(2*PI*i/n))/2,i<=n/2?-1:1));return o;};
+    return {m,p,t,zc,slope,half,side,outline,nose:1.1019*t*t};}
+  /* thin airfoil theory for the same camber lines. With x = (1 - cos θ)/2 the slope is a + b cos θ on each of the two arcs, so the
+     integrals for A0, A1, A2, ... are exact. */
+  function thin(alpha,m,p,terms=60){
+    const tp=m?acos(1-2*p):PI,arc=(k,t0,t1)=>[k*(p-0.5),k/2,t0,t1],arcs=m?[arc(2*m/(p*p),0,tp),arc(2*m/((1-p)**2),tp,PI)]:[];
+    const S=(k,t)=>k?sin(k*t)/k:t,I=n=>arcs.reduce((s,[a,b,u,v])=>s+a*(S(n,v)-S(n,u))+b/2*(S(n-1,v)-S(n-1,u)+S(n+1,v)-S(n+1,u)),0);   // ∫ (dz/dx) cos nθ dθ
+    const A=[alpha-I(0)/PI];for(let n=1;n<=terms;n++)A.push(2/PI*I(n));
+    const cl=PI*(2*A[0]+A[1]),cm=PI/4*(A[2]-A[1]);
+    const first=t=>2*A[0]*(1+cos(t))/sin(t),rest=t=>{let s=0;for(let n=1;n<=terms;n++)s+=A[n]*sin(n*t);return 2*s;};       // the two parts of γ/V∞
+    return {A,tp,cl,cm,cmle:cm-cl/4,a0:(I(0)-I(1))/PI,first,rest,gamma:t=>first(t)+rest(t),xcp:0.25-cm/cl};}
+  /* vortex panel method: straight panels whose strength γ varies linearly between their ends, no flow through the N midpoints, and
+     the Kutta condition that the strengths at the two ends of the outline add up to zero. pts = outline as above. */
+  function panels(pts){
+    const N=pts.length-1,P=[];for(let j=0;j<N;j++){const [x,y]=pts[j],dx=pts[j+1][0]-x,dy=pts[j+1][1]-y,s=hypot(dx,dy);P.push({x0:x,y0:y,s,c:dx/s,n:dy/s,x:x+dx/2,y:y+dy/2});}
+    /* velocity at (x, y) for unit strength at the first and at the second end of panel q: [u1, v1, u2, v2] */
+    const unit=(q,x,y,self)=>{const dx=x-q.x0,dy=y-q.y0,a=dx*q.c+dy*q.n,b=self?0:dy*q.c-dx*q.n,r1=a*a+b*b,B=self?PI:atan2(b*q.s,r1-a*q.s),L=self?0:0.5*log(r1/((a-q.s)**2+b*b));
+      const u2=(a*B-b*L)/q.s,v2=-(a*L-q.s+b*B)/q.s,u1=B-u2,v1=-L-v2,k=1/(2*PI),t=(u,v)=>[k*(u*q.c-v*q.n),k*(u*q.n+v*q.c)];return [...t(u1,v1),...t(u2,v2)];};
+    const M=[];for(let i=0;i<N;i++){const r=new Float64Array(N+3),e=P[i];P.forEach((q,j)=>{const w=unit(q,e.x,e.y,i===j);r[j]+=-w[0]*e.n+w[1]*e.c;r[j+1]+=-w[2]*e.n+w[3]*e.c;});r[N+1]=e.n;r[N+2]=-e.c;M.push(r);}
+    const K=new Float64Array(N+3);K[0]=K[N]=1;M.push(K);const raw=M.slice(0,2).map(r=>Array.from(r));
+    for(let c=0;c<=N;c++){let b=c;for(let r=c+1;r<=N;r++)if(abs(M[r][c])>abs(M[b][c]))b=r;[M[c],M[b]]=[M[b],M[c]];for(let r=c+1;r<=N;r++){const f=M[r][c]/M[c][c];if(f)for(let k=c;k<=N+2;k++)M[r][k]-=f*M[c][k];}}
+    const G=[1,2].map(m=>{const g=new Float64Array(N+1);for(let r=N;r>=0;r--){let s=M[r][N+m];for(let k=r+1;k<=N;k++)s-=M[r][k]*g[k];g[r]=s/M[r][r];}return g;});
+    /* the strengths are linear in the free stream, so any angle of attack is a sum of the two solutions */
+    const at=alpha=>{const ca=cos(alpha),sa=sin(alpha),g=G[0].map((v,i)=>v*ca+G[1][i]*sa);
+      const vel=(x,y,k=-1)=>{let u=ca,v=sa;for(let j=0;j<N;j++){const w=unit(P[j],x,y,j===k);u+=w[0]*g[j]+w[2]*g[j+1];v+=w[1]*g[j]+w[3]*g[j+1];}return [u,v];};
+      const mid=P.map((q,i)=>{const [u,v]=vel(q.x,q.y,i),w=u*q.c+v*q.n;return {x:q.x,y:q.y,s:q.s,c:q.c,n:q.n,cp:1-w*w,up:i>=N/2,leak:-u*q.n+v*q.c};});
+      let cn=0,ca2=0,cm=0;mid.forEach(q=>{const fx=q.cp*q.s*q.n,fy=-q.cp*q.s*q.c;ca2+=fx;cn+=fy;cm-=(q.x-0.25)*fy-q.y*fx;});
+      let circ=0;P.forEach((q,j)=>{circ+=(g[j]+g[j+1])/2*q.s;});
+      return {g,vel,mid,circ,cl:2*circ,clp:cn*ca-ca2*sa,cd:ca2*ca+cn*sa,cm};};
+    return {N,P,at};}
+  /* Joukowski airfoil z = ζ + 1/ζ of a circle through ζ = 1 with its center at (-e, h), with the fraction k of the Kutta circulation.
+     circle: the lifting cylinder in coordinates X at its center with the stream along the real axis; place(X): the point of the airfoil,
+     turned so that the stream is level, in chords from the quarter chord. */
+  function joukowski(e,h,alpha,k,cylinder){
+    const a=hypot(1+e,h),beta=asin(h/a),map=(x,y)=>{const q=x*x+y*y;return [x+x/q,y-y/q];},circ=4*PI*a*sin(alpha+beta)*k,C=cylinder(1,a,circ);
+    let lo=9,hi=-9;for(let i=0;i<=1440;i++){const t=2*PI*i/1440,x=map(-e+a*cos(t),h+a*sin(t))[0];lo=min(lo,x);hi=max(hi,x);}const c=hi-lo;
+    const zeta=(x,y)=>[-e+x*cos(alpha)-y*sin(alpha),h+x*sin(alpha)+y*cos(alpha)],foil=(x,y)=>{const [u,v]=map(...zeta(x,y));return [(u-lo)/c,v/c];};
+    const place=(x,y)=>{const [u,v]=foil(x,y),d=u-0.25;return [d*cos(alpha)+v*sin(alpha),v*cos(alpha)-d*sin(alpha)];};
+    const te=-(alpha+beta),edge=abs(k-1)<1e-9||abs(sin(alpha+beta))<1e-12?cos(alpha+beta)/a:Infinity;      // angle of the trailing edge on the circle, and the speed there
+    const speed=t=>{const [x,y]=zeta(a*cos(t),a*sin(t)),q=x*x+y*y,w=hypot(1-(x*x-y*y)/(q*q),2*x*y/(q*q));return w<1e-6?edge:abs(C.vt(t))/w;};
+    return {a,beta,c,circ:circ/c,cl:2*circ/c,C,foil,place,te,edge,speed,stag:[PI+asin(min(1,C.g)),-asin(min(1,C.g))]};}
+  return {naca,thin,panels,joukowski};
+})();
+
+/* Gas dynamics of a calorically perfect gas: shocks, expansions, quasi-one-dimensional flow, cones, ducts. Angles in radians, g = the
+   ratio of specific heats. From the MAE 3293 course site (core.js, quasi1d.js, conical.js), by the same author. Sections use
+   GAS.name; a playground gets the names without GAS from gas-names.js. */
+const GAS = (() => {
+/* ---------- gas dynamics core (calorically perfect gas) ---------- */
+function thetaOf(M,b,g){const s=Math.sin(b);return Math.atan(2/Math.tan(b)*(M*M*s*s-1)/(M*M*(g+Math.cos(2*b))+2));}
+function betaMax(M,g){const m2=M*M;const s2=((g+1)*m2/4-1+Math.sqrt((g+1)*((g+1)*m2*m2/16+(g-1)*m2/2+1)))/(g*m2);return Math.asin(Math.min(1,Math.sqrt(s2)));}
+function thetaMax(M,g){return thetaOf(M,betaMax(M,g),g);}
+function betaSonic(M,g){ // beta where M2 = 1 (between mu and betaMax)
+  let lo=Math.asin(1/M), hi=Math.PI/2;
+  for(let i=0;i<80;i++){const m=(lo+hi)/2; const r=nsFromMn(M*Math.sin(m),g); const M2=r.Mn2/Math.sin(m-thetaOf(M,m,g)); if(M2>1) lo=m; else hi=m;}
+  return (lo+hi)/2;}
+function nsFromMn(Mn1,g){
+  const s=Mn1*Mn1;
+  const p21=1+2*g/(g+1)*(s-1);
+  const r21=(g+1)*s/(2+(g-1)*s);
+  const T21=p21/r21;
+  const Mn2=Math.sqrt((1+(g-1)/2*s)/(g*s-(g-1)/2));
+  const p0r=Math.pow(r21,g/(g-1))*Math.pow((g+1)/(2*g*s-(g-1)),1/(g-1));
+  return {Mn1,Mn2,p21,r21,T21,p0r};
+}
+function shockFromBeta(M,b,g){const th=thetaOf(M,b,g);const n=nsFromMn(M*Math.sin(b),g);return Object.assign({type:'shock',M1:M,beta:b,theta:th,M2:n.Mn2/Math.sin(b-th)},n);}
+function oblique(M,th,g,strong){
+  const bm=betaMax(M,g), tm=thetaOf(M,bm,g);
+  if(th>tm+1e-12) return {type:'detached',M1:M,theta:th,thmax:tm,betamax:bm};
+  let lo,hi;
+  if(!strong){lo=Math.asin(1/M);hi=bm;for(let i=0;i<100;i++){const m=(lo+hi)/2;if(thetaOf(M,m,g)<th)lo=m;else hi=m;}}
+  else{lo=bm;hi=Math.PI/2;for(let i=0;i<100;i++){const m=(lo+hi)/2;if(thetaOf(M,m,g)>th)lo=m;else hi=m;}}
+  const r=shockFromBeta(M,(lo+hi)/2,g); r.thmax=tm; r.betamax=bm; r.theta=th; r.M2=r.Mn2/Math.sin(r.beta-th); return r;
+}
+/* closed-form solution of the theta-beta-M relation (Rudd & Lewis, J. Aircraft 35(4), 1998): tan(beta) is a root
+   of a cubic, written with c = tan^2(mu); the three roots are n = 0, 1, 2. The physical ones lie between mu and 90 deg:
+   the smaller is the weak solution, the larger the strong one. Undefined at theta = 0 (a = 0). */
+function obliqueClosed(M,th,g){
+  const mu=Math.asin(1/M),c=Math.tan(mu)**2,t=Math.tan(th);
+  const a=((g-1)/2+(g+1)/2*c)*t,b=((g+1)/2+(g+3)/2*c)*t,k=27*a*a*c+9*a*b-2;
+  const d=Math.sqrt(4*Math.pow(1-3*a*b,3)/(k*k)-1);
+  const roots=[0,1,2].map(n=>{const x=(b+9*a*c)/(2*(1-3*a*b))-d*k/(6*a*(1-3*a*b))*Math.tan(n*Math.PI/3+Math.atan(1/d)/3);
+    let beta=Math.atan(x);if(beta<0)beta+=Math.PI;
+    return {n,tanb:x,beta,physical:isFinite(beta)&&beta>=mu-1e-9&&beta<=Math.PI/2+1e-9};});
+  const ph=roots.filter(r=>r.physical).map(r=>r.beta).sort((u,v)=>u-v);
+  return {mu,c,a,b,d,roots,weak:ph.length===2?ph[0]:NaN,strong:ph.length===2?ph[1]:NaN};
+}
+const T0T=(M,g)=>1+(g-1)/2*M*M;
+const p0p=(M,g)=>Math.pow(T0T(M,g),g/(g-1));
+const Ag=g=>Math.sqrt((g+1)/(g-1));
+function nu(M,g){if(M<=1)return 0;const a=Ag(g);return a*Math.atan(Math.sqrt((M*M-1)/(a*a)))-Math.atan(Math.sqrt(M*M-1));}
+const numax=g=>Math.PI/2*(Ag(g)-1);
+function Mofnu(v,g){if(v<=0)return 1;let lo=1,hi=2;while(nu(hi,g)<v&&hi<1e8)hi*=2;for(let i=0;i<100;i++){const m=(lo+hi)/2;if(nu(m,g)<v)lo=m;else hi=m;}return (lo+hi)/2;}
+function pm(M,dth,g){ // isentropic turn: dth>0 expansion, dth<0 isentropic compression
+  const n1=nu(M,g), n2=n1+dth;
+  if(n2>=numax(g)*0.99999) return {type:'vacuum',M1:M,dth};
+  if(n2<=0) return {type:'sonic',M1:M,dth};
+  const M2=Mofnu(n2,g);
+  const T21=T0T(M,g)/T0T(M2,g), p21=Math.pow(T21,g/(g-1)), r21=Math.pow(T21,1/(g-1));
+  return {type:dth>=0?'exp':'isen',M1:M,M2,dth,nu1:n1,nu2:n2,mu1:Math.asin(1/M),mu2:Math.asin(1/M2),T21,p21,r21,p0r:1};
+}
+/* signed turn: th>0 compression (shock), th<0 expansion */
+function turn(M,th,g){
+  if(Math.abs(th)<1e-10) return {type:'none',M1:M,M2:M,theta:0,p21:1,T21:1,r21:1,p0r:1,mu1:Math.asin(1/M)};
+  if(th>0) return oblique(M,th,g,false);
+  const e=pm(M,-th,g); e.theta=th; return e;
+}
+const valid=w=>w&&(w.type==='shock'||w.type==='exp'||w.type==='none'||w.type==='isen');
+/* two adjacent streams (upper stream direction phiU, lower phiL, radians, ccw+) meeting downstream:
+   find common direction phi with equal pressure. Upper stream turned by phi-phiU (ccw => compression),
+   lower stream turned by phiL-phi (cw => compression). Pressures relative to common reference. */
+function slip(MU,pU,phiU,ML,pL,phiL,g){
+  const pu=phi=>{const w=turn(MU,phi-phiU,g);return valid(w)?pU*w.p21:NaN;};
+  const pl=phi=>{const w=turn(ML,phiL-phi,g);return valid(w)?pL*w.p21:NaN;};
+  // bracket: search phi in a range around
+  let lo=Math.min(phiU,phiL)-60*Math.PI/180, hi=Math.max(phiU,phiL)+60*Math.PI/180;
+  const F=phi=>pu(phi)-pl(phi);
+  // shrink to valid region: scan
+  const N=600;let prev=null,pphi=null,root=null;
+  for(let i=0;i<=N;i++){const phi=lo+(hi-lo)*i/N;const v=F(phi);if(isFinite(v)){if(prev!==null&&prev<=0&&v>=0){root=[pphi,phi];break;}prev=v;pphi=phi;}else{prev=null;}}
+  if(!root) return null;
+  let [a,b]=root;for(let i=0;i<80;i++){const m=(a+b)/2;if(F(m)<0)a=m;else b=m;}
+  const phi=(a+b)/2;
+  return {phi,wU:turn(MU,phi-phiU,g),wL:turn(ML,phiL-phi,g),p:pu(phi)};
+}
+/* ---------- quasi-one-dimensional isentropic flow and nozzle solver ---------- */
+const AoAs=(M,g)=>Math.pow(2/(g+1)*(1+(g-1)/2*M*M),(g+1)/(2*(g-1)))/M;
+function Mfromarea(ar,g,sup){ // ar=A/A* >=1
+  if(ar<=1) return 1;
+  let lo,hi;
+  if(sup){lo=1;hi=2;while(AoAs(hi,g)<ar)hi*=2;for(let i=0;i<100;i++){const m=(lo+hi)/2;if(AoAs(m,g)<ar)lo=m;else hi=m;}}
+  else{lo=1e-9;hi=1;for(let i=0;i<100;i++){const m=(lo+hi)/2;if(AoAs(m,g)>ar)lo=m;else hi=m;}}
+  return (lo+hi)/2;}
+const pp0=(M,g)=>Math.pow(1+(g-1)/2*M*M,-g/(g-1));
+const TT0=(M,g)=>1/(1+(g-1)/2*M*M);
+const rr0=(M,g)=>Math.pow(1+(g-1)/2*M*M,-1/(g-1));
+const Mfromp=(r,g)=>Math.sqrt(Math.max(0,2/(g-1)*(Math.pow(r,-(g-1)/g)-1))); // r=p/p0
+/* normal shock at Mach M */
+function NS(M,g){const n=nsFromMn(M,g);return {M2:n.Mn2,p21:n.p21,T21:n.T21,r21:n.r21,p0r:n.p0r};}
+/* Pitot reading p_Pitot/p1: isentropic below M = 1, Rayleigh Pitot formula above */
+function pitot(M,g){if(M<=1)return 1/pp0(M,g);const s=M*M;return Math.pow((g+1)*(g+1)*s/(4*g*s-2*(g-1)),g/(g-1))*(1-g+2*g*s)/(g+1);}
+const Mstar=(M,g)=>Math.sqrt((g+1)*M*M/(2+(g-1)*M*M));
+/* critical back pressures for a CD nozzle with exit/throat area ratio Ae (A_t = A*) */
+function critical(Ae,g){
+  const Msub=Mfromarea(Ae,g,false), Msup=Mfromarea(Ae,g,true);
+  const p1=pp0(Msub,g), p6=pp0(Msup,g), p5=p6*NS(Msup,g).p21;
+  return {Msub,Msup,p1,p6,p5};}
+/* full nozzle state for back pressure pb (=pb/p0), exit area ratio Ae=Ae/At.
+   Returns regime and a function M(A, branch) along the nozzle. */
+function nozzle(Ae,pb,g){
+  const c=critical(Ae,g), r={Ae,pb,c};
+  if(pb>=1){r.regime='none';return r;}
+  if(pb>c.p1+1e-12){ // subsonic, not choked
+    r.regime='subsonic'; const Me=Mfromp(pb,g); r.Me=Me; r.Astar=Ae/AoAs(Me,g); // A*/At <1? no: A* < At
+    r.Mt=Mfromarea(1/r.Astar,g,false); r.mdot=r.Astar; // mdot relative to choked value (A*/At)
+    r.pe=pb; return r;}
+  r.mdot=1;
+  if(pb>c.p5+1e-12){ // shock inside diverging section (or choked subsonic if pb==p1)
+    // find shock area As in (1,Ae): exit pressure with shock increases as As decreases
+    const pexit=As=>{const Ms=Mfromarea(As,g,true),n=NS(Ms,g),A2s=1/n.p0r,Me=Mfromarea(Ae/A2s,g,false);return n.p0r*pp0(Me,g);};
+    let lo=1+1e-9,hi=Ae;
+    for(let i=0;i<100;i++){const m=(lo+hi)/2;if(pexit(m)>pb)lo=m;else hi=m;}
+    const As=(lo+hi)/2, Ms=Mfromarea(As,g,true), n=NS(Ms,g), A2s=1/n.p0r, Me=Mfromarea(Ae/A2s,g,false);
+    Object.assign(r,{regime:As<1+1e-6?'choked-subsonic':'shock-inside',As,Ms,ns:n,A2s,Me,pe:pb,p02:n.p0r});
+    return r;}
+  r.Me=c.Msup; r.pe=c.p6;
+  if(Math.abs(pb-c.p5)<=1e-12){r.regime='shock-exit';return r;}
+  if(pb>c.p6+1e-9){ // overexpanded: oblique shocks at the lips
+    r.regime='overexpanded';
+    const pr=pb/c.p6, Mn=Math.sqrt(1+(g+1)/(2*g)*(pr-1)), b=Math.asin(Math.min(1,Mn/c.Msup));
+    r.ob={beta:b,theta:thetaOf(c.Msup,b,g),Mn,pr}; return r;}
+  if(pb>=c.p6-1e-9){r.regime='design';return r;}
+  r.regime='underexpanded';
+  const Mj=Mfromp(pb,g); r.ex={Mj,dnu:nu(Mj,g)-nu(c.Msup,g),mu1:Math.asin(1/c.Msup),mu2:Math.asin(1/Mj)}; return r;
+}
+/* ---------- conical shock: the Taylor-Maccoll equation for a right circular cone at zero angle of attack ----------
+   Everything is constant along rays from the vertex, so the flow depends only on the angle t from the axis. Velocities are in parts of
+   the maximum speed: vr along the ray, vt = d(vr)/dt across it, positive away from the axis. The march starts behind an oblique shock
+   of angle b and goes toward the axis until vt = 0: that ray is the surface of the cone. Angles in radians.
+   Behind a shock that is nearly a Mach wave the velocity changes in a layer about as thin as b - mu (the denominator of tmSlope is then
+   close to zero), so the steps start at a small part of b - mu and grow with the distance from the shock. */
+function tmSlope(t,vr,vt,g){const a=(g-1)/2*(1-vr*vr-vt*vt);return (vt*vt*vr-a*(2*vr+vt/Math.tan(t)))/(a-vt*vt);}
+function tmStep(t,vr,vt,h,g){ // fourth-order Runge-Kutta
+  const k1=tmSlope(t,vr,vt,g),v2=vt+h/2*k1,k2=tmSlope(t+h/2,vr+h/2*vt,v2,g),v3=vt+h/2*k2,k3=tmSlope(t+h/2,vr+h/2*v2,v3,g),v4=vt+h*k3,k4=tmSlope(t+h,vr+h*v3,v4,g);
+  return [vr+h/6*(vt+2*v2+2*v3+v4),vt+h/6*(k1+2*k2+2*k3+k4)];}
+const vOfM=(M,g)=>1/Math.sqrt(1+2/((g-1)*M*M)), MofV=(v,g)=>Math.sqrt(2/(g-1)*v*v/(1-v*v));
+/* the cone whose shock has the angle b at Mach M; path = [t, vr, vt] from the shock to the surface when keep is true */
+function coneFromBeta(M,b,g,keep){
+  const s=shockFromBeta(M,b,g),v=vOfM(s.M2,g);let t=b,vr=v*Math.cos(b-s.theta),vt=-v*Math.sin(b-s.theta);const path=keep?[[t,vr,vt]]:null,e=b-Math.asin(1/M);
+  if(e<1e-14)return {beta:b,cone:0,Mc:M,shock:s,path}; // a Mach wave: no cone
+  for(let i=0;i<4000;i++){
+    let h=-Math.min(b/150,0.02*t,0.08*(b-t)+0.04*e),n=tmStep(t,vr,vt,h,g);
+    if(n[1]>=0){let lo=0,hi=h;for(let k=0;k<50;k++){const m=(lo+hi)/2;if(tmStep(t,vr,vt,m,g)[1]<0)lo=m;else hi=m;}n=tmStep(t,vr,vt,hi,g);t+=hi;vr=n[0];vt=0;if(path)path.push([t,vr,0]);break;}
+    t+=h;[vr,vt]=n;if(path)path.push([t,vr,vt]);if(t<1e-6)break;}
+  return {beta:b,cone:t,Mc:MofV(vr,g),shock:s,path};}
+/* [vr, vt] on the ray t of a solution that kept its path */
+function coneAt(r,t){const p=r.path;let i=0,j=p.length-1;while(j-i>1){const m=(i+j)>>1;if(p[m][0]>t)i=m;else j=m;}
+  const a=p[i],b=p[j],q=b[0]===a[0]?0:Math.max(0,Math.min(1,(t-a[0])/(b[0]-a[0])));return [a[1]+(b[1]-a[1])*q,a[2]+(b[2]-a[2])*q];}
+/* largest cone angle with an attached shock, and its shock angle, by golden-section search */
+const coneMaxOf={};
+function coneMax(M,g){const key=M+'|'+g;if(coneMaxOf[key])return coneMaxOf[key];
+  const q=(Math.sqrt(5)-1)/2,F=b=>coneFromBeta(M,b,g).cone;let a=Math.asin(1/M)+1e-9,b=Math.PI/2-1e-9,c=b-q*(b-a),d=a+q*(b-a),fc=F(c),fd=F(d);
+  for(let i=0;i<48;i++){if(fc>fd){b=d;d=c;fd=fc;c=b-q*(b-a);fc=F(c);}else{a=c;c=d;fc=fd;d=a+q*(b-a);fd=F(d);}}
+  const o={beta:(a+b)/2,cone:F((a+b)/2)},k=Object.keys(coneMaxOf);if(k.length>400)delete coneMaxOf[k[0]];return (coneMaxOf[key]=o);}
+/* all properties from a solution: behind the shock (2) and on the surface (c), in parts of the free stream (1) */
+function coneState(r,M,g){const s=r.shock,T=T0T(s.M2,g)/T0T(r.Mc,g),T1=s.T21*T,p1=s.p21*Math.pow(T,g/(g-1));
+  return Object.assign(r,{M1:M,Tc1:T1,pc1:p1,rc1:p1/T1,p0r:s.p0r,pc2:p1/s.p21,cp:2/(g*M*M)*(p1-1)});}
+/* the shock on a cone of half-angle tc, weak or strong solution; {type:'detached'} when none is attached */
+function coneShock(M,tc,g,strong,keep){
+  const m=coneMax(M,g);if(tc>m.cone+1e-10)return {type:'detached',M1:M,cone:tc,max:m};
+  let lo=strong?m.beta:Math.asin(1/M),hi=strong?Math.PI/2:m.beta;
+  for(let i=0;i<46;i++){const b=(lo+hi)/2;if((coneFromBeta(M,b,g).cone<tc)!==!!strong)lo=b;else hi=b;}
+  return Object.assign(coneState(coneFromBeta(M,(lo+hi)/2,g,keep),M,g),{type:'cone',max:m});}
+/* ---------- flow in a duct of constant area, properties over their values at M = 1 ---------- */
+// adiabatic with wall friction (Fanno): 4 f L*/D is the length to M = 1 in diameters, times the Fanning friction factor 4f
+function fanno(M,g){const s=M*M,t=(g+1)/(2+(g-1)*s);return {T:t,p:Math.sqrt(t)/M,p0:AoAs(M,g),fL:(1-s)/(g*s)+(g+1)/(2*g)*Math.log((g+1)*s/(2+(g-1)*s))};}
+// heat added, no friction (Rayleigh)
+function rayleigh(M,g){const s=M*M,p=(1+g)/(1+g*s);return {p,T:s*p*p,T0:2*(1+g)*s/((1+g*s)*(1+g*s))*(1+(g-1)/2*s),p0:p*Math.pow(2/(g+1)*(1+(g-1)/2*s),g/(g-1))};}
+return { Ag, AoAs, Mfromarea, Mfromp, MofV, Mofnu, Mstar, NS, T0T, TT0, betaMax, betaSonic, coneAt, coneFromBeta, coneMax, coneMaxOf, coneShock, coneState, critical, nozzle, nsFromMn, nu, numax, oblique, obliqueClosed, p0p, pitot, pm, pp0, rr0, shockFromBeta, slip, thetaMax, thetaOf, tmSlope, tmStep, turn, vOfM, valid, fanno, rayleigh };
+})();
+
+/* the functions of gas.js as plain names, for the figure engine of the playgrounds */
+const { Ag, AoAs, Mfromarea, Mfromp, MofV, Mofnu, Mstar, NS, T0T, TT0, betaMax, betaSonic, coneAt, coneFromBeta, coneMax, coneMaxOf, coneShock, coneState, critical, nozzle, nsFromMn, nu, numax, oblique, obliqueClosed, p0p, pitot, pm, pp0, rr0, shockFromBeta, slip, thetaMax, thetaOf, tmSlope, tmStep, turn, vOfM, valid, fanno, rayleigh } = GAS;
+
+(function () {
+  const C = Play.calc, { K, BLUE, RED, GREEN, ORANGE, GRAY, BODY, G, rad, deg, range, fx, stream, cut, num, T0, p0, nice, terms, rows, OLD, tx, n } = Play.kit;
+  const { sin, cos, tan, sqrt, abs, min, max, hypot, atan2, PI } = Math;
+  /* ---------- a cone and a wedge of the same half-angle in one supersonic stream ---------- */
+  /* One axis: the upper half is a plane through the axis of the cone, solved by the Taylor-Maccoll equation (shared/conical.js),
+     the lower half is the wedge, solved by the theta-beta-M relation. Angles are measured from the axis, away from it on either side. */
+  const X = 300, Y = 275, HALF = 215, LEFT = 60, FAR = 1040;
+  const cases = {};
+  function solved(v) {                 // { t, most: { cone, wedge }, cone, wedge }, each { b, M2, p2, turn, Mc, pc, p0, at(q) } or null when the shock is detached
+    const key = v.M + '|' + v.t; if (cases[key]) return cases[key]; const old = Object.keys(cases); if (old.length > 60) delete cases[old[0]];
+    const t = rad(v.t), c = coneShock(v.M, t, G, false, true), w = C.shock(v.M, t), free = { M: v.M, p: 1, dir: 0 };
+    const cone = c.type === 'cone' ? { b: c.beta, M2: c.shock.M2, p2: c.shock.p21, turn: c.shock.theta, Mc: c.Mc, pc: c.pc1, p0: c.p0r, all: c } : null, wedge = w ? { b: w.b, M2: w.M, p2: w.p, turn: t, Mc: w.M, pc: w.p, p0: w.p0 } : null;
+    // the state on the ray q: { M, p, dir }, with the velocity in parts of the maximum speed for the cone
+    if (cone) cone.at = q => { if (q > cone.b) return free; const [a, b] = coneAt(c, max(t, q)), M = MofV(hypot(a, b), G); return { M, p: cone.p2 * (p0(cone.M2) / p0(M)), dir: max(t, q) + atan2(b, a), a, b }; };
+    if (wedge) wedge.at = q => (q > wedge.b ? free : { M: wedge.M2, p: wedge.p2, dir: t });
+    return (cases[key] = { t, cone, wedge, most: { cone: c.max.cone, coneB: c.max.beta, wedge: C.turn(v.M, C.betaMax(v.M)) } });
+  }
+  const PLOT = { 'Pressure p/p₁': ['Pressure p/p_1 on each ray', q => q.p], 'Mach number': ['Mach number on each ray', q => q.M], 'Flow direction, degrees': ['Flow direction on each ray, degrees', q => deg(q.dir)] };
+  Play.add({
+    id: 'cones-and-wedges', name: 'Cones and wedges', theory: { solved },
+    params: [num('M', 'Mach number M₁', 2, 1.2, 6, 0.05), num('t', 'Half-angle of cone and wedge, degrees', 20, 2, 55, 0.5), { name: 'plot', label: 'Plot against the ray angle', v: 'Pressure p/p₁', of: Object.keys(PLOT) }],
+    play: {
+      about: 'A cone in the upper half and a wedge in the lower half, with the same half-angle in the same stream. Change the angle by the control or by dragging the round handle.',
+      runs: [
+        { name: 'Sweep the angle', path: v => [{ set: { t: 2 }, s: 1 }, { set: { t: Math.floor(2 * deg(solved(v).most.cone)) / 2 }, s: 8 }, { set: { t: v.t }, s: 1.5 }] },
+        { name: 'Raise the Mach number', path: v => [{ set: { M: 1.6 }, s: 1 }, { set: { M: 6 }, s: 7 }, { set: { M: v.M }, s: 1.5 }] }
+      ],
+      steps: [
+        { name: 'Which shock is stronger', ask: 'A cone and a wedge, both with a half-angle of 10°, fly at Mach 2. The wedge has its shock at 39.3°. Where is the shock of a cone?', pick: ['At a smaller angle', 'At the same angle', 'At a larger angle'], right: 0, from: { M: 2, t: 2, plot: 'Pressure p/p₁' }, set: { M: 2, t: 10, plot: 'Pressure p/p₁' }, then: 'At 31.2°, only a little above the Mach angle of 30°. The flow can spread around the cone in three dimensions, so it is disturbed less. The surface pressure is 1.29 p₁ on the cone and 1.71 p₁ on the wedge.' },
+        { name: 'After the shock', ask: 'Behind the shock of the wedge the pressure is uniform. What does the pressure do between the shock of a 20° cone and its surface?', pick: ['It falls', 'It stays', 'It rises'], right: 2, from: { M: 2, t: 10, plot: 'Pressure p/p₁' }, set: { M: 2, t: 20, plot: 'Pressure p/p₁' }, then: 'It rises, from 1.59 p₁ just behind the shock to 1.91 p₁ on the surface. This second part of the compression is smooth and isentropic.' },
+        { name: 'The turn at the shock', ask: 'The surface of the cone is at 20°. Through what angle does the shock itself turn the flow at Mach 2?', pick: ['Less than 20°', '20°', 'More than 20°'], right: 0, from: { M: 2, t: 20, plot: 'Pressure p/p₁' }, set: { M: 2, t: 20, plot: 'Flow direction, degrees' }, then: 'Only 8.6°. The streamlines go on bending behind the shock and approach the direction of the surface, 20°. The wedge does all of its turning at the shock.' },
+        { name: 'A blunter body', ask: 'At Mach 2 the half-angle grows to 30°. Which shock is still attached?', pick: ['Both', 'Only that of the cone', 'Neither'], right: 1, from: { M: 2, t: 20, plot: 'Pressure p/p₁' }, set: { M: 2, t: 30, plot: 'Pressure p/p₁' }, then: 'Only that of the cone. At Mach 2 the shock of a wedge detaches beyond 23.0°, that of a cone beyond 40.7°.' },
+        { name: 'A faster flow', ask: 'The Mach number rises from 2 to 4 for the 20° cone. What happens to the shock angle and to the surface pressure ratio?', pick: ['Both rise', 'The angle falls, the pressure rises', 'Both fall'], right: 1, from: { M: 2, t: 20, plot: 'Pressure p/p₁' }, set: { M: 4, t: 20, plot: 'Pressure p/p₁' }, vs: true, then: 'The angle falls from 37.8° to 26.5°, while the surface pressure rises from 1.91 to 4.01 p₁. The shock lies closer to the cone and is stronger, since M₁ sin β rises from 1.23 to 1.78.' }
+      ],
+      lesson: [
+        { say: 'One axis, two bodies. Above it is a cone, cut through its axis; below it is a wedge, which extends unchanged out of the page. Both have a half-angle of 20°, and the stream has Mach 2.', set: { M: 2, t: 20, plot: 'Pressure p/p₁' } },
+        { say: 'Begin with a slender body of 5°. The shock of the cone is at 30.1°, hardly different from a Mach wave at 30°. The wedge has its shock at 34.3°.', set: { M: 2, t: 5, plot: 'Pressure p/p₁' } },
+        { say: 'At 20°, look at the streamlines. Behind the shock of the wedge they are straight. Over the cone they keep bending, because the flow has more and more room around the axis and the gap to the surface must close.', set: { M: 2, t: 20, plot: 'Flow direction, degrees' } },
+        { say: 'The thin gray lines are rays from the vertex. In this conical flow the Mach number, the pressure and the flow direction are the same all along a ray, so one angle is enough to describe it. That turns the equations of motion into one ordinary differential equation, solved by Taylor and Maccoll in 1933.', set: { M: 2, t: 20, plot: 'Mach number' } },
+        { say: 'At 30° the shock of the wedge is detached, and its half is left empty. The cone still has an attached shock, at 48.1°.', set: { M: 2, t: 30, plot: 'Pressure p/p₁' } },
+        { say: 'Near its own limit of 40.7° the cone has subsonic flow at the surface: Mach 0.81 at 40°. Beyond the limit the shock of the cone detaches too.', set: { M: 2, t: 40, plot: 'Mach number' } }
+      ]
+    },
+    make(f, v) {
+      const s = solved(v), { t, cone, wedge, most } = s, old = v.ref && solved(v.ref), side = up => (up ? cone : wedge), P = (l, q) => [X + l * cos(q), Y - l * sin(q)];
+      const far = q => min((FAR - X) / max(1e-9, cos(q)), HALF / max(1e-9, abs(sin(q)))), whole = q => { const l = far(q), e = P(l, q); return e[0] < FAR - 1 ? [P(0, 0), e, [FAR, e[1]]] : [P(0, 0), e]; };
+      // the bodies, cut off at the edge of the drawing
+      f.line([...whole(t), [FAR, Y]], { ...BODY, w: 0 }).line([...whole(-t), [FAR, Y]], { ...BODY, w: 0 });
+      // velocity direction at a point; null inside a body and behind a detached shock
+      const at = (x, y) => { const up = y <= Y, b = side(up), q = atan2(abs(Y - y), x - X); if (x < X && b) return { M: v.M, dir: 0, p: 1, free: true }; if (!b) return x < X - 60 ? { M: v.M, dir: 0, p: 1, free: true } : null; if (q < t - 1e-6) return null; return q > b.b ? { M: v.M, dir: 0, p: 1, free: true } : b.at(q); };
+      const vel = (x, y) => { const z = at(x, y); return z ? [cos(z.dir), (y <= Y ? -1 : 1) * sin(z.dir)] : [1, 0]; };
+      for (const up of [true, false]) {
+        const b = side(up), k = up ? 1 : -1; if (!b) f.text(FAR - 20, Y - k * 66, `Shock detached: the largest half-angle is ${fx(deg(up ? most.cone : most.wedge), 1)}°`, { at: 1, size: 24, c: RED });
+        range(5, i => (i + 0.6) * HALF / 5.1).forEach(h => { const l = stream(vel, [LEFT, Y - k * h], z => z[0] > (b ? FAR : X - 66), 6, (x, y) => abs(y - Y) > HALF); f.line(cut(l, 2), { w: 2, c: GREEN }); });
+        if (up && b) range(3, i => t + (b.b - t) * (i + 1) / 4).forEach(q => f.line([P(0, q), P(far(q), q)], { w: 1.5, c: GRAY }));
+        const o = old && (up ? old.cone : old.wedge); if (o && b && abs(o.b - b.b) > 1e-6) f.line([P(0, k * o.b), P(far(o.b), k * o.b)], OLD);
+        if (b) { f.line([P(0, k * b.b), P(far(b.b), k * b.b)], { c: RED, w: 6 }); }
+        f.line([P(0, 0), P(far(t), k * t)], { w: 6 });
+        if (old && old.t !== t) f.line([P(0, 0), P(far(old.t), k * old.t)], OLD);
+      }
+      f.line([[LEFT, Y], [FAR + 20, Y]], { w: 2, c: GRAY, dash: 'dash' });
+      f.arrow([LEFT, 30], [LEFT + 70, 30], { c: GREEN }).text(LEFT + 84, 30, `M_1 = ${fx(v.M, 2)}`, { at: 0, size: 26, c: GREEN });
+      f.text(FAR - 20, Y - 26, 'Cone', { at: 1, size: 28, c: BLUE, halo: v.t < 4 }).text(FAR - 20, Y + 28, 'Wedge', { at: 1, size: 28, c: ORANGE, halo: v.t < 4 });
+      for (const up of [true, false]) { const b = side(up), k = up ? 1 : -1; if (!b) continue; const a = k * b.b, h = min(130, far(b.b) * sin(b.b) - 14); f.arc([X, Y], 128, k > 0 ? 0 : a, k > 0 ? a : 0, { c: RED }).text(X + h / tan(b.b) - 22, Y - k * h, `β = ${fx(deg(b.b), 1)}°`, { size: 24, c: RED, at: 1, halo: true }); }
+      // the state against the ray angle
+      const [name, take] = PLOT[v.plot], box = { x: 100, y: 565, w: 900, h: 205 }, line = (b, t) => (b ? [...range(41, i => t + (b.b - t) * i / 40), b.b + 1e-7, PI / 2].map(q => [deg(q), take(b.at(q))]) : []);
+      const one = line(cone, t), two = line(wedge, t), was = old ? [line(old.cone, old.t), line(old.wedge, old.t)] : [], all = [...one, ...two, ...was.flat()].map(q => q[1]), top = f.reach(0, max(1, ...all) * 1.1), st = nice(top / 4);
+      const Q = f.axes({ ...box, xr: [0, 90], yr: [0, top], xt: range(7, i => 15 * i), yt: range(Math.floor(top / st + 1e-6) + 1, i => i * st), dx: 0, dy: st < 1 ? 1 : 0, xl: '', yl: '' });
+      f.text(116, 530, name, { at: 0, size: 26 }).text(1000, 530, 'cone', { at: 1, size: 26, c: BLUE }).text(925, 530, 'wedge', { at: 1, size: 26, c: ORANGE }).text(550, box.y + box.h + 60, 'Ray angle from the axis, degrees: from the surface, over the shock, to the free stream', { size: 24 });
+      was.forEach(l => f.line(l.map(q => Q(...q)), OLD)); f.line(two.map(q => Q(...q)), { c: ORANGE }).line(one.map(q => Q(...q)), { c: BLUE });
+      if (two.length) f.dot(Q(...two[0]), { c: ORANGE, w: 10 }); if (one.length) f.dot(Q(...one[0]), { c: BLUE, w: 10 });
+      // the shock angle against the half-angle
+      const R = f.axes({ x: 1190, y: 90, w: 320, h: 215, xr: [0, 60], yr: [0, 90], xt: [0, 15, 30, 45, 60], yt: [0, 30, 60, 90], dx: 0, dy: 0, xl: '', yl: '' }), m = C.mu(v.M);
+      f.text(1190, 34, `Shock angle β at M_1 = ${fx(v.M, 2)}, degrees`, { at: 0, size: 26 }).text(1510, 366, 'half-angle, degrees', { at: 1, size: 26 });
+      f.line(range(41, i => { const z = m + (C.betaMax(v.M) - m) * (1 - (1 - i / 40) ** 2); return R(max(0, deg(C.turn(v.M, z))), deg(z)); }), { c: ORANGE }).line(range(31, i => { const z = m + (most.coneB - m) * (1 - (1 - i / 30) ** 2) ** 4; return R(i ? deg(coneFromBeta(v.M, z, G).cone) : 0, deg(z)); }), { c: BLUE });
+      f.line([R(v.t, 0), R(v.t, 90)], { w: 2, dash: 'dash', c: GRAY }); if (wedge) f.dot(R(v.t, deg(wedge.b)), { c: ORANGE, w: 12 }); if (cone) f.dot(R(v.t, deg(cone.b)), { c: BLUE, w: 12 });
+      const some = (b, take, d, u = '') => (b ? fx(take(b), d) + u : 'detached'), facts = s => [['Shock angle β, cone', some(s.cone, b => deg(b.b), 1, '°'), BLUE], ['Shock angle β, wedge', some(s.wedge, b => deg(b.b), 1, '°'), ORANGE], ['Surface p_c/p_1, cone', some(s.cone, b => b.pc, 3), BLUE], ['Surface p_2/p_1, wedge', some(s.wedge, b => b.pc, 3), ORANGE], ['Surface Mach, cone', some(s.cone, b => b.Mc, 3), BLUE], ['Surface Mach, wedge', some(s.wedge, b => b.Mc, 3), ORANGE], ['Total p_{0,2}/p_{0,1}, cone', some(s.cone, b => b.p0, 4), BLUE], ['Total p_{0,2}/p_{0,1}, wedge', some(s.wedge, b => b.p0, 4), ORANGE]];
+      rows(f, 1130, 440, facts(s), v, old && facts(old));
+      const h = P(min(420, far(t)), t); f.handles = [{ name: 't', x: h[0], y: h[1], to: (x, y) => max(2, min(55, Math.round(2 * deg(atan2(max(0, Y - y), max(20, x - X)))) / 2)) }];
+      // what a tap explains
+      const limit = up => ({ title: `The largest half-angle of a ${up ? 'cone' : 'wedge'}`, tex: up ? tx`\theta_{c,\max}(M_1=${n(v.M, 2)})=${n(deg(most.cone), 1)}^\circ` : tx`\theta_{\max}(M_1=${n(v.M, 2)})=${n(deg(most.wedge), 1)}^\circ`, say: 'The turning point of the curve. Beyond it no attached shock exists, and a curved bow shock stands ahead of the body.' });
+      const front = up => { const b = side(up); if (!b) return limit(up); const mn = v.M * sin(b.b); return { title: up ? 'Shock of the cone' : 'Shock of the wedge', tex: tx`M_{n,1}=M_1\sin\beta=${n(v.M, 2)}\,\sin ${n(deg(b.b), 1)}^\circ=${n(mn, 3)}\\ \frac{p_2}{p_1}=1+\tfrac{2.8}{2.4}(M_{n,1}^2-1)=${n(b.p2, 3)},\qquad M_2=${n(b.M2, 3)}\\ \tan\delta=2\cot\beta\,\frac{M_1^2\sin^2\beta-1}{M_1^2(1.4+\cos2\beta)+2}\ \Rightarrow\ \delta=${n(deg(b.turn), 1)}^\circ`, say: up ? 'The oblique-shock relations hold here too. But the shock turns the flow through δ only; the rest of the turn to the surface follows smoothly behind it.' : 'The shock turns the flow through the whole half-angle, δ = θ.' }; };
+      const wall = up => { const b = side(up); if (!b) return limit(up); return up ? { title: 'Surface of the cone', tex: tx`V_\theta=0\ \text{at}\ \theta=${n(v.t, 1)}^\circ\ \Rightarrow\ M_c=${n(b.Mc, 3)}\\ \frac{p_c}{p_1}=\frac{p_2}{p_1}\left(\frac{1+0.2M_2^2}{1+0.2M_c^2}\right)^{3.5}=${n(b.p2, 3)}\times ${n(b.pc / b.p2, 3)}=${n(b.pc, 3)}`, say: 'From the shock to the surface the compression is isentropic.' } : { title: 'Surface of the wedge', tex: tx`M=M_2=${n(b.M2, 3)},\qquad \frac{p}{p_1}=\frac{p_2}{p_1}=${n(b.p2, 3)}`, say: 'The flow behind the shock of a wedge is uniform, so the surface has the pressure just behind the shock.' }; };
+      const loss = up => { const b = side(up); return b ? { title: `Total pressure, ${up ? 'cone' : 'wedge'}`, tex: tx`M_{n,1}=${n(v.M * sin(b.b), 3)}\ \Rightarrow\ \frac{p_{0,2}}{p_{0,1}}=${n(b.p0, 4)}`, say: 'The loss depends only on the normal Mach number. The flow behind the shock is isentropic.' } : limit(up); };
+      const ray = q => { const z = cone.at(q); return { title: `Ray at θ = ${fx(deg(q), 1)}°`, tex: tx`\frac{\gamma-1}{2}\left(1-V_r^2-V_\theta^2\right)\left[2V_r+V_\theta\cot\theta+\frac{dV_\theta}{d\theta}\right]=V_\theta^2\left(V_r+\frac{dV_\theta}{d\theta}\right)\\ V_r=${n(z.a, 3)},\quad V_\theta=\frac{dV_r}{d\theta}=${n(z.b, 3)}\ \Rightarrow\ M=${n(z.M, 3)},\quad \frac{p}{p_1}=${n(z.p, 3)}`, say: `The Taylor–Maccoll equation, with velocities in parts of the maximum speed. The flow direction on this ray is ${fx(deg(z.dir), 1)}°.` }; };
+      const free = () => ({ title: 'Free stream', tex: tx`M_1=${n(v.M, 2)},\qquad \mu=\sin^{-1}\frac1{M_1}=${n(deg(m), 1)}^\circ`, say: 'Ahead of the shock nothing is disturbed.' }), table = [front, front, wall, wall, wall, wall, loss, loss];
+      f.tip = (x, y) => {
+        if (x > 1115 && y > 415 && y < 765) { const i = max(0, min(7, Math.round((y - 440) / 40))); return table[i](i % 2 === 0); }
+        if (x > 1150 && y < 390) return limit(y > R(0, (deg(most.coneB) + deg(m)) / 2)[1] || x > R(deg(most.wedge) + 2, 0)[0]);
+        if (x > 1110) return null;
+        if (y > 510 && y < 800) { const q = rad((x - box.x) / box.w * 90); if (q < 0 || q > PI / 2) return null; if (!cone) return limit(true); return q < t ? wall(true) : q < cone.b ? ray(q) : wedge && q < wedge.b ? wall(false) : free(); }
+        if (abs(y - Y) > HALF + 10 || x < LEFT || x > FAR) return null; const up = y <= Y, b = side(up), q = atan2(abs(Y - y), x - X), near = 14 / max(30, hypot(x - X, y - Y)); if (!b) return limit(up); if (x < X - 10) return free();
+        if (abs(q - b.b) < near) return front(up); if (q < t + near) return wall(up); if (q > b.b) return free(); return up ? ray(q) : wall(false);
+      };
+      const speed = M => 330 * M / sqrt(T0(M)); if (cone) f.flow = { inlet: [LEFT, Y - HALF + 2, wedge ? Y + HALF - 2 : Y - 3], out: FAR, at: (x, y) => { if (abs(y - Y) > HALF || (y > Y && !wedge)) return null; const z = at(x, y); return z ? [speed(z.M) * cos(z.dir), (y <= Y ? -1 : 1) * speed(z.M) * sin(z.dir)] : null; } };
+      terms(f, 'steady, inviscid, γ = 1.4, sharp cone (Taylor–Maccoll) and wedge (θ–β–M) at zero angle of attack. Drawn to scale. No boundary layer or base.');
+      return cone && wedge ? `The shock is at ${fx(deg(cone.b), 1)}° on the cone and at ${fx(deg(wedge.b), 1)}° on the wedge; the surface pressure is ${fx(cone.pc, 2)} p₁ on the cone and ${fx(wedge.pc, 2)} p₁ on the wedge.` : cone ? `The shock of the cone is attached, at ${fx(deg(cone.b), 1)}°; that of the wedge is detached, because its largest half-angle at this Mach number is ${fx(deg(most.wedge), 1)}°.` : `Both shocks are detached: the largest half-angles at this Mach number are ${fx(deg(most.cone), 1)}° for the cone and ${fx(deg(most.wedge), 1)}° for the wedge.`;
+    }
+  });
+})();
+
+/* ---------- TeX to MathML, for equations whose numbers change on the page ----------
+   The build sets the fixed equations of a page with MathJax. Those of the playgrounds carry the current numbers, so they are set
+   here, in the browser, as MathML. Only the commands below are known; any other throws, and tools/check-playgrounds.js reads
+   the equations of every playground at many points. A line break \\ starts a new row. */
+const texToMathML = (function () {
+  const SYMBOL = { alpha: 'α', beta: 'β', gamma: 'γ', delta: 'δ', varepsilon: 'ε', zeta: 'ζ', theta: 'θ', lambda: 'λ', mu: 'μ', nu: 'ν', pi: 'π', rho: 'ρ', sigma: 'σ', tau: 'τ', phi: 'φ', psi: 'ψ', kappa: 'κ', omega: 'ω', Gamma: 'Γ', Lambda: 'Λ', Delta: 'Δ', Sigma: 'Σ', infty: '∞' };
+  const OPERATOR = { times: '×', cdot: '⋅', Rightarrow: '⇒', rightarrow: '→', ge: '≥', le: '≤', ne: '≠', approx: '≈', propto: '∝', circ: '∘', dots: '…', '%': '%', '{': '{', '}': '}' };
+  const SPACE = { ',': 0.167, ':': 0.222, ';': 0.278, '!': -0.167, ' ': 0.25, quad: 1, qquad: 2 };
+  const BIG = { sum: '∑', int: '∫', oint: '∮' }, WORD = ['sin', 'cos', 'tan', 'cot', 'ln', 'max', 'min'];
+  const ACCENT = { dot: '˙', hat: '^', tilde: '~', overline: '¯' };
+  const STYLE = { mathrm: 'normal', mathbf: 'bold', boldsymbol: 'bold' };
+  const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const mo = (s, more = '') => `<mo${more}>${esc(s)}</mo>`, row = l => (l.length === 1 ? l[0] : `<mrow>${l.join('')}</mrow>`);
+  const PRIMES = ['', '′', '″', '‴'];
+  return function (tex) {
+    const t = tex.match(/\\text\{[^}]*\}|\\[a-zA-Z]+|\\[\s\S]|\d+(?:\.\d+)?|\s+|[\s\S]/g).filter(x => x.trim() || x[0] === '\\'); let i = 0;
+    const fail = m => { throw new Error(`${m} in the equation ${tex}`); };
+    const raw = () => { if (t[i++] !== '{') fail('A { is missing'); let s = '', d = 1; for (; i < t.length; i++) { if (t[i] === '{') d++; if (t[i] === '}' && !--d) { i++; return s; } s += t[i]; } return fail('A } is missing'); };
+    const delim = () => { const x = t[i++]; return x === '.' ? '' : x === '\\{' ? '{' : x === '\\}' ? '}' : x; };
+    const arg = () => { if (t[i] !== '{') return atom(); i++; const l = list(x => x === '}'); if (t[i++] !== '}') fail('A } is missing'); return row(l); };
+    function atom() {
+      const x = t[i++]; if (x == null) fail('Something is missing');
+      if (x === '{') { i--; return arg(); }
+      if (/^\d/.test(x)) return `<mn>${x}</mn>`;
+      if (/^[a-zA-ZͰ-Ͽ]$/.test(x)) return `<mi>${x}</mi>`;
+      if (x[0] !== '\\') return x === '-' ? mo('−') : '()[]|'.includes(x) ? mo(x, ' stretchy="false"') : /^[=+/<>,.:;'−–*]$/.test(x) ? mo(x) : fail(`${x} is not known`);
+      const c = x.slice(1);
+      if (SYMBOL[c]) return `<mi${/[A-Z]/.test(c) ? ' mathvariant="normal"' : ''}>${SYMBOL[c]}</mi>`;
+      if (OPERATOR[c]) return mo(OPERATOR[c]); if (c in SPACE) return `<mspace width="${SPACE[c]}em"></mspace>`;
+      if (BIG[c]) return mo(BIG[c], ' largeop="true"'); if (WORD.includes(c)) return `<mi>${c}</mi>`;
+      if (c === 'dd') return '<mi mathvariant="normal">d</mi>';
+      if (c === 'frac') { const a = arg(); return `<mfrac>${a}${arg()}</mfrac>`; }
+      if (c === 'tfrac') { const a = arg(); return `<mstyle displaystyle="false" scriptlevel="0"><mfrac>${a}${arg()}</mfrac></mstyle>`; }
+      if (c === 'sqrt') return `<msqrt>${arg()}</msqrt>`;
+      if (c.startsWith('text{')) return `<mtext>${esc(c.slice(5, -1)).replace(/^ | $/g, '\u00a0')}</mtext>`;
+      if (ACCENT[c]) return `<mover accent="true">${arg()}<mo${c === 'overline' ? ' stretchy="true"' : ''}>${ACCENT[c]}</mo></mover>`;
+      if (STYLE[c]) { const s = t[i] === '{' ? raw() : t[i++]; return s.length === 1 && c === 'mathrm' ? `<mi mathvariant="normal">${s}</mi>` : `<mi style="font-weight:${STYLE[c]};font-style:normal">${esc(SYMBOL[s.slice(1)] || s)}</mi>`; }
+      if (c === 'left') { const a = delim(), l = list(q => q === '\\right'); if (t[i++] !== '\\right') fail('A \\right is missing'); const b = delim(), side = (d, f) => (d ? mo(d, ` stretchy="true" form="${f}"`) : ''); return `<mrow>${side(a, 'prefix')}${l.join('')}${side(b, 'postfix')}</mrow>`; }
+      if (c === 'bigg') return mo(delim(), ' stretchy="true" minsize="2.4em"');
+      return fail(`${x} is not known`);
+    }
+    function list(end) {
+      const out = [];
+      while (i < t.length && !end(t[i])) {
+        const at = t[i], under = at === '\\sum' || at === '\\max' || at === '\\min'; let base = atom(), sub = null, sup = null, prime = 0;
+        while (t[i] === '_' || t[i] === '^' || t[i] === "'") { if (t[i] === "'") { prime++; i++; } else if (t[i++] === '_') sub = arg(); else sup = arg(); }
+        if (prime) sup = row([mo(PRIMES[prime]), ...(sup ? [sup] : [])]);
+        const k = under ? ['munder', 'mover', 'munderover'] : ['msub', 'msup', 'msubsup'];
+        if (sub || sup) base = `<${k[sub ? (sup ? 2 : 0) : 1]}>${base}${sub || ''}${sup || ''}</${k[sub ? (sup ? 2 : 0) : 1]}>`; out.push(base);
+      }
+      return out;
+    }
+    const lines = []; while (i < t.length) { lines.push(row(list(x => x === '\\\\'))); i++; }
+    return `<math display="block">${lines.length > 1 ? `<mtable displaystyle="true" columnalign="left" rowspacing="0.6em">${lines.map(l => `<mtr><mtd style="text-align:left">${l}</mtd></mtr>`).join('')}</mtable>` : lines[0]}</math>`;
+  };
+})();
+
+/* The theme button and the offline copy, on every page. */
+(() => {
+  const root = document.documentElement, dark = () => (root.dataset.theme || (matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light')) === 'dark', b = document.getElementById('bTheme');
+  if (b) b.onclick = () => { root.dataset.theme = dark() ? 'light' : 'dark'; try { localStorage.setItem('theme', root.dataset.theme); } catch (e) { /* none */ } };
+  if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) navigator.serviceWorker.register(document.querySelector('meta[name=root]').content + 'sw.js').catch(() => {});
+})();
+
+/* =====================================================================
+   The page of a playground: controls, figure, moving tracers, the equation
+   behind a point, two cases, tutorial and questions. The figure itself is
+   made by the playground's figure.js; its format is in figures.js.
+   ===================================================================== */
+(function () {
+  const $ = id => document.getElementById(id), W = 1600, H = 900, { abs, min, max, hypot } = Math;
+  const game = Play.list[0], { runs = [], steps = [], lesson = [], glide } = game.play, SVG = 'http://www.w3.org/2000/svg';
+  const svg = $('pg_svg'), stage = $('pg_stage'), scroller = $('pg_fig'), tip = $('pg_tip'), esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const make = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.innerHTML = rich(text); return e; };
+  // Symbols in running text: p₀, Cp, pB, Ae/At and the like get real subscripts
+  const DIGIT = { '₀': '0', '₁': '1', '₂': '2', '₃': '3', '₄': '4', '₅': '5', 'ₓ': 'x', 'ₛ': 's', 'ₙ': 'n' };
+  const rich = t => esc(t).replace(/[₀-₉ₓₛₙ]+(?:,[₀-₉ₓₛₙ]+)*/g, s => `<sub>${[...s].map(c => DIGIT[c] || c).join('')}</sub>`).replace(/\bV∞/g, 'V<sub>∞</sub>')
+    .replace(/\b[Cc][pldf]\b|\bC(?:L|Di?)\b|\bp[Be]\b|\bAe\b|\bAt(?=<sub>)|(?<=\/)At\b|\bc[tr]\b/g, m => `${m[0]}<sub>${m.slice(1)}</sub>`).replace(/<\/sub><sub>/g, '');
+  const button = (text, fn, cls = '') => { const b = make('button', ('mini ' + cls).trim(), text); b.type = 'button'; b.onclick = fn; return b; };
+
+  /* ---------- the figure ---------- */
+  const ruler = document.createElement('canvas').getContext('2d'), widthOf = (t, size) => { ruler.font = `100px "Source Sans 3", system-ui, sans-serif`; return ruler.measureText(t).width * size / 100; };
+  const color = c => (/^[a-z-]+$/.test(c) ? `var(--${c})` : c), r1 = x => +x.toFixed(1), points = l => l.map(q => r1(q[0]) + ',' + r1(q[1])).join(' ');
+  function mark(m) {
+    const c = color(m.c);
+    if (m.text != null) return `<text x="${r1(m.x)}" y="${r1(m.y + 0.97 * m.size)}" style="fill:${c};font-size:${r1(m.size)}px${m.halo ? ';paint-order:stroke;stroke:var(--bg);stroke-width:7px;stroke-linejoin:round' : ''}">${esc(m.text)}</text>`;
+    const dash = m.dash === 'dash' ? ` stroke-dasharray="${r1(1.6 * m.w + 8)} ${r1(2.4 * m.w + 8)}"` : m.dash ? ` stroke-dasharray="0.01 ${r1(1.6 * m.w + 7)}"` : '';
+    if (m.arrow) {
+      const [a, b] = m.arrow, l = hypot(b[0] - a[0], b[1] - a[1]), h = min(0.5 * l, 8 + 2.8 * m.w), u = [(b[0] - a[0]) / l, (b[1] - a[1]) / l], e = [b[0] - 0.9 * h * u[0], b[1] - 0.9 * h * u[1]], s = 0.38 * h;
+      return `<polyline points="${points([a, e])}" fill="none" style="stroke:${c}" stroke-width="${m.w}" stroke-linecap="butt"${dash}/><polygon points="${points([b, [b[0] - h * u[0] - s * u[1], b[1] - h * u[1] + s * u[0]], [b[0] - h * u[0] + s * u[1], b[1] - h * u[1] - s * u[0]]])}" style="fill:${c}"/>`;
+    }
+    if (m.area) return `<polygon points="${points(m.pts)}" style="fill:${c}"/>`;
+    return `<polyline points="${points(m.pts)}" style="fill:${m.fill ? 'color-mix(in srgb,' + c + ' 14%,var(--bg))' : 'none'};stroke:${c}" stroke-width="${m.w}" stroke-linejoin="round" stroke-linecap="round"${dash}/>`;
+  }
+  const first = Object.fromEntries(game.params.map(p => [p.name, p.v]));
+  const now = { v: { ...first }, held: [], flow: null, tip: null, handles: [], bad: false };     // what is on the page
+  let run = null, next = null, mode = 'explore', dragged = null;
+
+  function show(v, asIs) {             // draws the figure for the values v; false when they cannot be used
+    if (game.play.carry && !asIs) v = game.play.carry(v, now.v);
+    let marks, note; $('pg_bad').hidden = true;
+    try {
+      const b = Play.build(game.id, v, widthOf, now.held); marks = b.marks; note = b.note;
+      Object.assign(now, { v: b.v, held: b.held, flow: b.flow || null, tip: b.tip || null, handles: b.handles || [], bad: false });
+    } catch (e) {
+      if (!e.theory) { $('pg_bad').innerHTML = rich(e.message + ' The figure is unchanged.'); $('pg_bad').hidden = false; return false; }
+      marks = Play.refuse(game.id, v, e.message, widthOf); note = e.message; Object.assign(now, { v, flow: null, tip: null, bad: true });      // the handles stay, to go back
+    }
+    svg.innerHTML = marks.map(mark).join('') + now.handles.map(h => `<circle class="grip${dragged === h.name ? ' on' : ''}" data-name="${h.name}" cx="${r1(h.x)}" cy="${r1(h.y)}" r="11"/>`).join('');
+    $('pg_note').innerHTML = rich(note); $('pg_note').classList.toggle('playbad', now.bad); sync(); if (tipAt) explain(tipAt); stir(); return true;
+  }
+  const plain = v => { const o = { ...v }; delete o.ref; delete o.tag; return o; };
+  function set(name, x) {             // one value, or an object of several
+     stop(); if (!next) requestAnimationFrame(() => { const v = next; next = null; if (v) show(v); }); next = { ...(next || now.v), ...(typeof name === 'object' ? name : { [name]: x }) }; }
+  function jump(v) { next = null; show(v, true); }      // to values that are right as they are
+
+  /* ---------- controls ---------- */
+  const syncs = [];
+  function sync() { syncs.forEach(f => f()); const ref = now.v.ref; $('pg_compare').setAttribute('aria-pressed', !!ref); $('pg_compare').textContent = ref ? 'Stop comparing' : 'Compare two cases'; $('pg_swap').hidden = !ref; if (ref) $('pg_swap').textContent = `Change case ${now.v.tag === 'A' ? 'B' : 'A'}`; }
+  game.params.filter(p => !p.hidden).forEach(p => {
+    const id = 'pg_' + p.name, box = make('div', 'ctl'), label = make('label'); label.append(make('span', '', p.label)); label.htmlFor = id;
+    if (p.lo != null) {
+      const [a, b, st] = p.slide || [p.lo, p.hi, p.step], row = make('div', 'row'), r = make('input'), t = make('input');
+      Object.assign(r, { type: 'range', min: a, max: b, step: st }); r.setAttribute('aria-label', p.label + ', slider'); Object.assign(t, { type: 'number', id, min: p.lo, max: p.hi, step: 'any' });
+      r.oninput = () => set(p.name, +r.value); t.oninput = () => { const x = parseFloat(t.value); if (isFinite(x) && x >= p.lo && x <= p.hi) set(p.name, x); }; t.onblur = () => sync();
+      row.append(r, t); box.append(label, row); syncs.push(() => { r.value = now.v[p.name]; if (document.activeElement !== t) t.value = +(+now.v[p.name]).toFixed(3); });
+    } else if (p.of) {
+      const s = make('select'); s.id = id; p.of.forEach(o => { const e = document.createElement('option'); e.textContent = e.value = o; s.append(e); }); s.onchange = () => set(p.name, s.value);
+      box.append(label, s); syncs.push(() => { s.value = now.v[p.name]; });
+    } else if (p.text) {
+      const t = make('input'); Object.assign(t, { type: 'text', id, inputMode: 'numeric', maxLength: 5, autocomplete: 'off' }); t.oninput = () => { if (/^\d{4,5}$/.test(t.value.trim())) set(p.name, t.value.trim()); }; t.onchange = () => set(p.name, t.value.trim());
+      box.append(label, t); syncs.push(() => { if (document.activeElement !== t) t.value = now.v[p.name]; });
+    } else {
+      const c = make('input'); c.type = 'checkbox'; c.id = id; box.className = 'check'; c.onchange = () => set(p.name, c.checked); box.append(c, label); syncs.push(() => { c.checked = !!now.v[p.name]; });
+    }
+    $('pg_controls').append(box);
+  });
+  $('pg_reset').onclick = () => { stop(); now.held = []; jump({ ...first }); };
+
+  /* ---------- runs: through [{ set, s }], to the values set in s seconds ---------- */
+  function play(path, label) {
+    stop(); next = null; const me = run = { label }; let i = 0, from = now.v, t0 = performance.now(); runButtons();
+    const step = t => {
+      if (run !== me) return; const { set: to, s } = path[i], k = s ? min(1, max(0, t - t0) / 1000 / s) : 1, v = { ...from };
+      for (const n in to) v[n] = k === 1 ? to[n] : typeof to[n] === 'number' ? from[n] + (to[n] - from[n]) * k : from[n];
+      show(v, path[i].asIs); if (k === 1) { from = now.v; t0 = t; if (++i === path.length) { stop(); return; } } requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }
+  function stop() { if (run) { run = null; runButtons(); } }
+  function runButtons() { [...$('pg_runs').children].forEach(b => { const on = !!run && run.label === b.dataset.name; b.textContent = on ? 'Stop' : b.dataset.name; b.setAttribute('aria-pressed', on); }); }
+  runs.forEach(r => { const b = button(r.name, () => { if (run && run.label === r.name) stop(); else play(r.path(now.v), r.name); }); b.dataset.name = r.name; $('pg_runs').append(b); });
+
+  /* ---------- two cases: the one shown is changed by the controls, the other stays behind it in gray ---------- */
+  $('pg_compare').onclick = () => { stop(); const v = now.v; jump(v.ref ? plain(v) : { ...v, ref: v, tag: 'B' }); if (mode === 'explore') explore(v.ref ? '' : 'Case A is kept in gray. The controls now change case B.'); };
+  $('pg_swap').onclick = () => { stop(); const v = now.v; jump({ ...v.ref, ref: plain(v), tag: v.tag === 'A' ? 'B' : 'A' }); };
+  // To the values of a question or a step of the tutorial. from = where it begins; vs = keep that beside the result, as case A.
+  function toCase(q, begun) {
+    let v = plain(now.v); if (q.from && !begun) v = { ...v, ...q.from };
+    jump(q.vs ? { ...v, ref: v, tag: 'B' } : v); const n = Object.fromEntries(Object.entries(q.set).filter(([k, x]) => typeof x === 'number' && x !== v[k] && (!glide || glide.includes(k))));
+    play([...(Object.keys(n).length ? [{ set: n, s: 1.2 }] : []), { set: q.set, s: 0, asIs: !!glide }], '');
+  }
+
+  /* ---------- explore, tutorial, questions ---------- */
+  const say = (text, acts) => { const l = [make('p', '', text)]; if (acts) { const a = make('div', 'acts'); a.append(...acts); l.push(a); } $('pg_say').replaceChildren(...l); };
+  function explore(text) { say(text || `${game.play.about} Select any part of the figure for the equation behind it.`); }
+  function tutorial(i, focus) {
+    const q = lesson[i], back = button('Back', () => tutorial(i - 1, true)), go = i < lesson.length - 1 ? button('Next', () => tutorial(i + 1, true), 'go') : button('Finish', () => pick('explore'), 'go'); back.disabled = !i;
+    say(q.say, [back, make('span', 'note num', `${i + 1} of ${lesson.length}`), go]); toCase(q); if (focus) go.focus({ preventScroll: true });
+  }
+  function question(i) {
+    const q = steps[i]; stop(); jump({ ...plain(now.v), ...q.from });
+    const others = steps.map((s, j) => { const b = button(String(j + 1), () => question(j)); b.setAttribute('aria-label', `Question ${j + 1}: ${s.name}`); if (j === i) b.setAttribute('aria-current', 'true'); return b; });
+    const answer = k => {
+      picks.forEach((b, j) => { b.disabled = true; if (j === q.right) b.classList.add('yes'); else if (j === k) b.classList.add('no'); }); see.remove();
+      $('pg_say').append(make('p', '', (k == null ? '' : k === q.right ? 'Right. ' : 'Not this one. ') + q.then)); toCase(q, true);
+      if (i < steps.length - 1) { const n = button('Next question', () => question(i + 1), 'go'); picks[picks.length - 1].after(n); n.focus({ preventScroll: true }); }
+    };
+    const picks = q.pick.map((p, k) => button(p, () => answer(k))), see = button('Show the answer', () => answer());
+    const nav = make('span', 'nav'); nav.append(make('span', 'note', 'Question'), ...others); say(q.ask, [...picks, see, nav]);
+  }
+  function pick(m) {
+    stop(); mode = m; document.querySelectorAll('#pg_modes button').forEach(b => b.setAttribute('aria-pressed', b.dataset.mode === m)); noTip();
+    if (m === 'explore') { if (now.v.ref) jump(plain(now.v)); explore(); } else if (m === 'tutorial') tutorial(0); else question(0);
+  }
+  document.querySelectorAll('#pg_modes button').forEach(b => { b.onclick = () => pick(b.dataset.mode); });
+
+  /* ---------- the equation behind a point ---------- */
+  let tipAt = null, cross = null;      // the point explained, and the crosshair of the keyboard
+  const place = e => { const b = svg.getBoundingClientRect(); return [(e.clientX - b.left) / b.width * W, (e.clientY - b.top) / b.height * H]; };
+  function noTip() { tipAt = null; tip.hidden = true; pointer(); }
+  function pointer(p) {                // a ring at the point explained, and the crosshair
+    svg.querySelectorAll('.spot').forEach(e => e.remove()); const g = document.createElementNS(SVG, 'g'); g.setAttribute('class', 'spot');
+    g.innerHTML = (p ? `<circle cx="${r1(p[0])}" cy="${r1(p[1])}" r="9" style="fill:none;stroke:var(--accent)" stroke-width="4"/>` : '') + (cross ? `<path d="M${cross[0] - 24} ${cross[1]}h48M${cross[0]} ${cross[1] - 24}v48" style="stroke:var(--accent)" stroke-width="3"/>` : ''); svg.append(g);
+  }
+  function explain(p) {
+    const q = now.tip && now.tip(...p); if (!q) { noTip(); return; } tipAt = p;
+    const eq = make('div', 'eq'); eq.innerHTML = texToMathML(q.tex); const shut = make('button', 'shut', '×'); shut.type = 'button'; shut.setAttribute('aria-label', 'Close the explanation'); shut.onclick = e => { e.stopPropagation(); noTip(); };
+    tip.replaceChildren(make('b', '', q.title), eq, make('p', '', q.say || ''), shut); tip.hidden = false; pointer(q.at || p);
+    const k = stage.clientWidth / W, [x, y] = (q.at || p).map(z => z * k), left = scroller.scrollLeft, right = left + scroller.clientWidth; tip.style.left = tip.style.top = 0; tip.style.maxWidth = min(560, scroller.clientWidth - 12) + 'px';
+    const w = tip.offsetWidth, h = tip.offsetHeight, end = stage.clientHeight, up = y - h - 16, down = y + 16;
+    let a = max(left + 4, min(right - w - 4, x - w / 2)), b = up >= 4 ? up : down; if (up < 4 && down + h > end - 4) { b = max(4, end - h - 4); a = x > (left + right) / 2 ? max(left + 4, x - w - 18) : min(right - w - 4, x + 18); }
+    tip.style.left = a + 'px'; tip.style.top = b + 'px';
+  }
+  stage.addEventListener('click', e => { if (tip.contains(e.target) || e.target.classList.contains('grip')) return; cross = null; explain(place(e)); });
+  stage.addEventListener('keydown', e => {
+    if (e.target !== stage) { if (e.key === 'Escape') { noTip(); stage.focus(); } return; }
+    const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key], s = e.shiftKey ? 80 : 20;
+    if (d) { cross = cross ? [max(0, min(W, cross[0] + d[0] * s)), max(0, min(H, cross[1] + d[1] * s))] : [W / 3, H / 4]; pointer(); e.preventDefault(); } else if (e.key === 'Enter' && cross) explain(cross); else if (e.key === 'Escape') { cross = null; noTip(); }
+  });
+  stage.addEventListener('blur', () => { if (cross) { cross = null; pointer(tipAt); } });
+
+  /* ---------- points to drag ---------- */
+  svg.addEventListener('pointerdown', e => { const n = e.target.dataset && e.target.dataset.name; if (!n) return; dragged = n; stop(); noTip(); svg.setPointerCapture(e.pointerId); e.preventDefault(); });
+  svg.addEventListener('pointermove', e => { const h = dragged && now.handles.find(q => q.name === dragged); if (!h) return; const q = h.to(...place(e)); set(...(typeof q === 'object' ? [q] : [h.name, q])); });
+  ['pointerup', 'pointercancel'].forEach(k => svg.addEventListener(k, () => { if (dragged) { dragged = null; svg.querySelectorAll('.grip.on').forEach(c => c.classList.remove('on')); } }));
+  // A finger on a handle moves it, not the page
+  svg.addEventListener('touchstart', e => { if (e.target.classList.contains('grip')) e.preventDefault(); }, { passive: false });
+
+  /* ---------- tracers that move with the flow ---------- */
+  const cv = $('pg_flow'), trace = $('pg_trace'); let specks = null, seen = true; trace.checked = !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  $('pg_tracebox').hidden = !!game.play.still; trace.onchange = () => stir(); if (window.IntersectionObserver) new IntersectionObserver(l => { seen = l[l.length - 1].isIntersecting; stir(); }).observe(cv);
+  function stir() { if (!specks && now.flow && trace.checked && seen) { specks = { list: [], t: 0 }; requestAnimationFrame(drift); } }
+  function drift(t) {
+    const c = cv.getContext('2d'), f = now.flow; if (!f || !trace.checked || !seen) { cv.width = cv.width; specks = null; return; }
+    requestAnimationFrame(drift); if (document.hidden) return;
+    const w = Math.round(cv.clientWidth * min(2, window.devicePixelRatio || 1)), h = Math.round(w * H / W); if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
+    const dt = min(0.05, (t - specks.t) / 1000 || 0), [x0, y0, y1] = f.inlet || [], any = Math.random, born = f.box ? () => ({ x: f.box[0] + (f.box[2] - f.box[0]) * any(), y: f.box[1] + (f.box[3] - f.box[1]) * any(), on: 0, left: 1 + 4 * any() }) : () => ({ x: x0, y: y0 + (y1 - y0) * any(), on: any() * 0.2 }); specks.t = t;
+    const go = (p, h) => { const a = f.at(p.x, p.y); if (!a) return false; const b = f.at(p.x + a[0] * h / 2, p.y + a[1] * h / 2) || a; p.u = b; p.x += b[0] * h; p.y += b[1] * h; return f.box ? (p.left -= h) > 0 : p.x < f.out; };
+    if (!specks.list.length) for (let i = 0; i < 170; i++) { const p = born(), k = any() * 320; for (let j = 0; j < k; j++) if (!go(p, 0.05)) Object.assign(p, born()); specks.list.push(p); }
+    c.setTransform(w / W, 0, 0, w / W, 0, 0); c.clearRect(0, 0, W, H); c.strokeStyle = getComputedStyle(cv).getPropertyValue('--stream'); c.lineWidth = 3.4; c.lineCap = 'round'; c.globalAlpha = 0.65; c.beginPath();
+    for (const p of specks.list) { if (p.on > 0) { p.on -= dt; continue; } if (!go(p, dt)) { Object.assign(p, born()); continue; } c.moveTo(p.x - p.u[0] * 0.045, p.y - p.u[1] * 0.045); c.lineTo(p.x, p.y); }
+    c.stroke();
+  }
+
+  /* ---------- first paint, and again once the font that sets the widths is there ---------- */
+  explore(); show(now.v); window.PlayPage = { game, now, show, pick, question, tutorial, explain, noTip };      // for the checks in tools/
+  if (document.fonts && document.fonts.load) document.fonts.load('100px "Source Sans 3"', 'ABab01θρ').then(() => { if (!run) show(now.v, true); });
+})();
