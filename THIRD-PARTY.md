@@ -4,7 +4,7 @@
 
 `src/shared/ink-shapes.js` is taken unchanged from [ml-to-genai](https://github.com/sabit-ekin/ml-to-genai) (`js/ink-shapes.js`).
 In `src/shared/ink.js`, the outline of a stroke (`ribbon`, `samples`) and the rules that tell the Pencil, a finger and the palm apart
-follow `js/ink.js` of the same project. The idea of notes and slides that can both be written on comes from there too.
+follow `js/ink.js` of the same project, and so do the two taps for the eraser. The idea of notes and slides that can both be written on comes from there too.
 
 MIT License. Copyright (c) Sabit Ekin
 
