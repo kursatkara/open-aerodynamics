@@ -1194,7 +1194,59 @@
     {
       "n": 17,
       "group": "Data, AI and quantum methods",
-      "title": "Quantum computing for fluid dynamics"
+      "title": "Quantum computing for fluid dynamics",
+      "summary": "What a quantum computer could do for flow simulations, and what it could not: qubits, solvers, lattice Boltzmann methods, and the cost of loading and reading data.",
+      "sections": [
+        {
+          "slug": "qubits-and-measurement",
+          "title": "Qubits and Measurement",
+          "level": "Advanced undergraduate and graduate",
+          "summary": "How a few qubits hold a whole velocity profile, how a small circuit moves it, and why reading it back costs more than storing it.",
+          "description": "Qubits for fluid dynamics: notes and slides to write on, live figures, practice problems with worked solutions, a playground and a Colab notebook. Amplitudes, gates, a circuit that moves a flow, measurement, the number of runs for a field and for one number, and the state of real machines.",
+          "playground": "read-the-flow",
+          "notebook": "notebooks/qubits-and-measurement.ipynb",
+          "scripts": [
+            "qubits.js"
+          ]
+        },
+        {
+          "slug": "quantum-pde-solvers",
+          "title": "Quantum Solvers for Flow Equations",
+          "level": "Graduate",
+          "summary": "Linear solvers, viscosity, and Burgers’ equation as a linear system: what each trick of the quantum algorithms costs, and at which Reynolds number it fails.",
+          "description": "Quantum algorithms for flow equations: notes and slides to write on, live figures, practice problems with worked solutions, a playground and a Colab notebook. Quantum linear solvers and the condition number, success probability with viscosity, Carleman linearization of Burgers’ equation, amplitude estimation, and what has run on real machines.",
+          "playground": "linearize-burgers",
+          "notebook": "notebooks/quantum-pde-solvers.ipynb",
+          "scripts": [
+            "qubits.js"
+          ]
+        },
+        {
+          "slug": "quantum-lattice-boltzmann",
+          "title": "Quantum Lattice Boltzmann Methods",
+          "level": "Graduate",
+          "summary": "Streaming is a perfect job for a quantum computer, collision is not. A complete circuit for a drifting warm spot, and what the velocity squared does to it.",
+          "description": "Quantum lattice Boltzmann methods: notes and slides to write on, live figures, practice problems with worked solutions, a playground and a Colab notebook. Streaming as a shift, collision with an ancilla, the probability of success for drift and diffusion, the nonlinear collision of a flow, many time steps, and published experiments.",
+          "playground": "drift-and-spread",
+          "notebook": "notebooks/quantum-lattice-boltzmann.ipynb",
+          "scripts": [
+            "qubits.js"
+          ]
+        },
+        {
+          "slug": "quantum-advantage",
+          "title": "Where Could a Quantum Computer Help?",
+          "level": "Graduate",
+          "summary": "The whole bill of a quantum computation: load, compute, read, repeat. When a better method on a slower machine pays, and what this means for turbulence and for hot air.",
+          "description": "Realistic quantum advantage in fluid dynamics: notes and slides to write on, live figures, practice problems with worked solutions, a playground and a Colab notebook. The cost of loading and reading data, break-even times, the Reynolds number scaling of published estimates, and the problems where an advantage is realistic.",
+          "playground": "race-to-advantage",
+          "notebook": "notebooks/quantum-advantage.ipynb",
+          "scripts": [
+            "numerics.js",
+            "qubits.js"
+          ]
+        }
+      ]
     }
   ],
   "paths": [
@@ -2073,6 +2125,50 @@
       "section": "wind-in-cities",
       "scripts": [
         "streets.js"
+      ]
+    },
+    {
+      "slug": "read-the-flow",
+      "title": "Read the Flow",
+      "summary": "A quantum computer holds a velocity profile. Each measurement shows one grid point. How many do you need, and what will you never see?",
+      "description": "Interactive measurement of a velocity profile stored in qubits: choose the flow, the number of qubits and of measurements, and compare the error with the rule M/(4ε²).",
+      "image_alt": "A velocity profile and its estimate from measurements of qubits, with the error against the number of measurements",
+      "section": "qubits-and-measurement",
+      "scripts": [
+        "qubits.js"
+      ]
+    },
+    {
+      "slug": "linearize-burgers",
+      "title": "Linearize Burgers’ Equation",
+      "summary": "Turn a nonlinear flow into a linear system that a quantum computer could solve. Find out when more unknowns help, and when they do harm.",
+      "description": "Interactive Carleman linearization of Burgers’ equation: choose the Reynolds number, the time and the order of the linear system, and compare it with the nonlinear solution.",
+      "image_alt": "The solution of Burgers’ equation, that of its linear system, and the errors of the orders one to five",
+      "section": "quantum-pde-solvers",
+      "scripts": [
+        "qubits.js"
+      ]
+    },
+    {
+      "slug": "drift-and-spread",
+      "title": "Drift and Spread",
+      "summary": "One extra qubit lets a quantum circuit move and smear a warm spot. Watch the field and the chance that the circuit succeeds.",
+      "description": "Interactive quantum lattice Boltzmann method for a drifting and spreading scalar: velocity, steps, width and background of the field, probability of success, and the number of runs to read it.",
+      "image_alt": "A warm spot that drifts and spreads, and the probability that the quantum circuit succeeds, over the time steps",
+      "section": "quantum-lattice-boltzmann",
+      "scripts": [
+        "qubits.js"
+      ]
+    },
+    {
+      "slug": "race-to-advantage",
+      "title": "Race to Advantage",
+      "summary": "A quantum computer with a better method against an ordinary one with faster operations. Add loading and reading, and watch the finish line move.",
+      "description": "Interactive break-even between quantum and ordinary computers: power of the speedup, time per call, number of cores, loading of data, and the kind of answer that is read.",
+      "image_alt": "Time against the size of the problem for an ordinary computer and a quantum computer, with the point where the lines cross",
+      "section": "quantum-advantage",
+      "scripts": [
+        "qubits.js"
       ]
     },
     {

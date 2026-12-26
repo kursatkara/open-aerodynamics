@@ -1,0 +1,263 @@
+<!-- One source for the notes and the slides. The comment at the top of ../thin-airfoil-theory/section.html lists what can be used. -->
+
+<!-- ===================================================== the idea ===================================================== -->
+<section class="page" id="n-idea" data-title="The idea">
+  <div class="first">
+    <p class="eyebrow">Quantum computing for fluid dynamics</p>
+    <h1>Quantum Solvers for Flow Equations</h1>
+    <dl class="facts">
+      <div><dt>Level</dt><dd>Graduate.</dd></div>
+      <div><dt>Before you start</dt><dd>Qubits and measurement. Eigenvalues, the condition number, Burgers’ equation.</dd></div>
+      <div><dt>Afterwards you can</dt><dd>name the price of each trick that brings a flow onto a quantum computer, and say for which Reynolds numbers linearization works.</dd></div>
+    </dl>
+  </div>
+  <div class="r"><div>
+    <h2>The idea</h2>
+    <p>Gates are linear, and they can be undone. The Navier–Stokes equations are nonlinear, and viscosity cannot be undone. So a flow does not fit into a circuit as it is. There are three obstacles. For each one there is a trick, and each trick has a price:</p>
+  </div><aside>All results on these pages are computed on an ordinary computer, for perfect qubits.</aside></div>
+  {{fig:routes}}
+  <div class="r"><div>
+    <p>We go through them one by one, from the bottom to the top. Two questions stay with us all the time. How does the work grow when the grid becomes finer or the Reynolds number larger? And what does the <b>best ordinary</b> method need for the same answer?</p>
+    <p>Loading the first state and reading the last one cost extra. The section on realistic advantage puts everything together.</p>
+  </div></div>
+</section>
+
+<section class="slide title" id="s-title" data-title="Quantum solvers for flow equations">
+  <p class="eyebrow">Quantum computing for fluid dynamics</p>
+  <h2>Quantum Solvers for Flow Equations</h2>
+  <p class="big">Gates are linear. Flows are not.</p>
+  {{fig:routes}}
+</section>
+
+<!-- ===================================================== linear ===================================================== -->
+<section class="page" id="n-linear" data-title="Linear systems">
+  <h2>Linear systems</h2>
+  <div class="r"><div>
+    <p>Harrow, Hassidim and Lloyd (2009) showed how a circuit can turn a state with the amplitudes of \(\boldsymbol b\) into one with those of \(\boldsymbol x=\mathbf A^{-1}\boldsymbol b\). The best later versions need</p>
+    {{eq:linear}}
+    <p>The size of the matrix does not appear directly. This is the famous “exponential speedup”. But for flow problems the size comes back through \(\kappa\). For the Poisson equation of the pressure on a grid with \(n_x\) inner points in each direction:</p>
+    {{eq:poisson}}
+  </div><aside>\(\kappa\): condition number, here the ratio of the largest to the smallest eigenvalue.<br><br>Costa et al. (2022) reach \(\kappa\ln(1/\varepsilon)\), and no method can need fewer calls in general.<br><br>The formula for \(\kappa\) is the same in one, two and three dimensions.</aside></div>
+  {{fig:linear}}
+  <div class="r"><div>
+    <h3>Example 1: a billion points</h3>
+    <p class="problem">Pressure on \(1024^3\) points, \(\varepsilon=10^{-6}\). How many calls? How long, if a call needs 1000 gates one after the other, of 10 µs each? Compare with a multigrid method.</p>
+    <div class="eq">\[ \kappa=\frac{4\cdot1025^2}{\pi^2}={{v:k}},\qquad\kappa\ln10^6={{v:calls}}\cdot10^6\text{ calls}\;\to\;{{v:hours}}\text{ hours} \]</div>
+    <p>Multigrid needs about 100 operations per point, \(10^{11}\) in total. A graphics processor with \(10^{12}\) useful operations per second does this in a tenth of a second. And it gives the <b>whole</b> field, while the {{v:hours}} hours end with one measurement.</p>
+  </div><aside>Gate time and gates per call are our assumptions, on the friendly side for the near future.<br><br>In three dimensions the points grow as \(n_x^3\) and the calls as \(n_x^2\). So the quantum solver wins on <b>some</b> very fine grid. The figure shows how far away it is.<br><br>Ordinary solvers use preconditioners to lower \(\kappa\). For quantum solvers this is a subject of research.</aside></div>
+</section>
+
+<section class="slide" id="s-linear" data-title="Linear systems">
+  <h2>The grid comes back through \(\kappa\)</h2>
+  {{eq:linear}}
+  {{fig:linear}}
+</section>
+
+<section class="slide" id="s-example1" data-title="Example 1">
+  <h2>Example 1: pressure on \(1024^3\) points</h2>
+  {{eq:poisson}}
+  <p>\(\varepsilon=10^{-6}\), 1000 gates per call, 10 µs per gate. How long? And multigrid?</p>
+  <div class="space"><span>Notes</span></div>
+</section>
+
+<!-- ===================================================== viscosity ===================================================== -->
+<section class="page" id="n-viscosity" data-title="Viscosity costs runs">
+  <h2>Viscosity costs runs</h2>
+  <div class="r"><div>
+    <p>Diffusion makes every wave smaller. Gates keep the length of the state. The trick is an extra qubit, called <b>ancilla</b>. The circuit moves the energy that should vanish into the part of the state in which the ancilla is 1. At the end we measure it. If it is 0, the rest is the right solution. If it is 1, the run was useless.</p>
+    {{eq:decay}}
+    <p>\(P\) is the <b>best</b> probability of success when the state holds the velocities directly. It is the share of the squared velocities that is left.</p>
+    <h3>Example 2: a decaying vortex</h3>
+    <p class="problem">A wave decays with \(\nu k^2T=2\). With which probability does the circuit succeed?</p>
+    <div class="eq">\[ P=\left(e^{-2}\right)^2=e^{-4}={{v:p}}\%,\qquad\frac1P={{v:runs}}\text{ runs for one success} \]</div>
+    <p>A technique named amplitude amplification lowers this to about \(1/\sqrt P={{v:amp}}\) repetitions, one after the other in a longer circuit.</p>
+    <h3>Is this bad?</h3>
+    <p>It depends on the flow. A flow that is driven, or has a large mean velocity, keeps its length, and \(P\) stays of order 1. Decaying turbulence loses it. And many published methods have a success probability far <b>below</b> this limit, because they lose a constant factor in every time step. Then \(P\) falls exponentially with the number of steps. Always ask for this number.</p>
+    <p>For linear equations such as this one there are good methods, whose cost grows about in proportion to the time \(T\). Advection without viscosity is even simpler. It keeps the length, and can be written as the time evolution of a quantum system.</p>
+  </div><aside>Kinetic energy is proportional to \(\|\boldsymbol u\|^2\), so \(P\) is the ratio of the kinetic energies.<br><br>Amplitude amplification: Brassard et al. (2002).<br><br>The section on lattice Boltzmann methods shows a circuit that reaches this limit.</aside></div>
+  <div class="lines"><span>Notes</span></div>
+</section>
+
+<section class="slide" id="s-viscosity" data-title="Viscosity costs runs">
+  <h2>Energy that vanishes costs runs</h2>
+  {{eq:decay}}
+  <p>A wave with \(\nu k^2T=2\): how many runs for one success?</p>
+  <div class="space"><span>Notes</span></div>
+</section>
+
+<!-- ===================================================== Carleman ===================================================== -->
+<section class="page" id="n-carleman" data-title="Products as unknowns">
+  <h2>Products as unknowns</h2>
+  <div class="r"><div>
+    <p>We write Burgers’ equation in sine waves. The nonlinear term becomes products of two amplitudes:</p>
+    {{eq:modes}}
+    <p>Now the trick of Carleman (1932): take the products \(a_ia_j\) as <b>new unknowns</b>. Their equations contain products of three, and so on. The chain is linear, but never ends. We cut it at some order:</p>
+    {{eq:carleman}}
+    <h3>Example 3: one amplitude by hand</h3>
+    <p class="problem">Solve \(\dot a=-\nu a-\beta a^2\) with order 2, that is without \(a^3\). Compare with the exact solution at \(\nu t=\ln2\). Let \(R=\beta a_0/\nu\).</p>
+    {{eq:one}}
+    <div class="eq">\[ a_{\text{lin}}=a_0\left[e^{-\nu t}-R\left(e^{-\nu t}-e^{-2\nu t}\right)\right]=a_0\left(\tfrac12-\tfrac R4\right) \]</div>
+    <div class="eq">\[ a=\frac{a_0\,e^{-\nu t}}{1+R\left(1-e^{-\nu t}\right)}=\frac{a_0/2}{1+R/2} \]</div>
+    <p>For \(R=0.4\) we get \(0.40\,a_0\) and \(0.42\,a_0\). For \(R=4\) we get \(-0.50\,a_0\) and \(0.17\,a_0\). The linear system is a power series in \(R\). For large \(R\) more terms do not help.</p>
+  </div><aside>\(K\): number of waves. The numbers \(B_{kij}\) follow from products of sines.<br><br>\(\boldsymbol y_2\) has \(K^2\) entries, \(\boldsymbol y_3\) has \(K^3\).<br><br>\(R\) compares the nonlinear term with the damping. For a flow it is a Reynolds number.</aside></div>
+</section>
+
+<section class="slide" id="s-carleman" data-title="Products as unknowns">
+  <h2>Carleman: products become unknowns</h2>
+  {{eq:modes}}
+  {{eq:carleman}}
+</section>
+
+<section class="slide" id="s-example3" data-title="Example 3">
+  <h2>Example 3: one amplitude by hand</h2>
+  {{eq:one}}
+  <p>Drop \(a^3\). Compare with the exact solution at \(\nu t=\ln2\) for \(R=\beta a_0/\nu=0.4\) and 4.</p>
+  <div class="space"><span>Notes</span></div>
+</section>
+
+<section class="page" id="n-reynolds" data-title="It works for slow flows">
+  <h2>It works for slow flows</h2>
+  {{fig:car}}
+  <div class="r"><div>
+    <p>We start with \(\sin x\) and keep six waves. At \(Re=2\) the errors of the orders 1 to 4 are {{v:a.1}}, {{v:a.2}}, {{v:a.3}} and {{v:a.4}}%. At \(Re=10\) and the time 3 they are {{v:b.1}}, {{v:b.2}}, {{v:b.3}} and {{v:b.4}}%. <b>Each new order makes it worse.</b></p>
+  </div><aside>\(Re=1/\nu\), with the first amplitude and the first wavenumber as units.<br><br>Error: root mean square against the solution of the same six nonlinear equations.</aside></div>
+  {{fig:order}}
+  <div class="r"><div>
+    <p>Liu et al. (2021) proved that the method is efficient if a ratio like our \(R\) is below 1. Lewis et al. (2024) proved the other side. For some equations with \(R\ge1\), and for chaotic systems, <b>every</b> quantum algorithm that delivers the state needs a time that grows exponentially with the simulated time.</p>
+    <p>A turbulent flow is chaotic, and its Reynolds number is in the millions. For averages, such as the mean drag, no such proof exists, and no efficient method either.</p>
+  </div><aside>Six waves are few for the front at \(Re=10\): small wiggles in the black curve. With eight waves the errors are the same.<br><br>The system of order 4 has {{v:size}} unknowns in place of 6.</aside></div>
+</section>
+
+<section class="slide" id="s-reynolds" data-title="It works for slow flows">
+  <h2>More orders: better at Re = 2, worse at Re = 10</h2>
+  {{fig:car}}
+</section>
+
+<section class="page" id="n-explore" data-title="See it change">
+  <h2>See it change</h2>
+  {{fig:live}}
+  <div class="r"><div>
+    <h3>Try this</h3>
+    <ol>
+      <li>Set the order to 5. Up to which Reynolds number is the error below 5% at the time 1? And at the time 3?</li>
+      <li>Find a case in which order 3 is worse than order 2.</li>
+      <li>Keep \(Re=10\) and increase the time slowly. When does the orange curve leave the black one?</li>
+      <li>Start with two waves. Does this help or harm?</li>
+    </ol>
+  </div><aside>Gray: the start. Black: nonlinear equations. Orange: linear system.</aside></div>
+  <div class="lines"><span>What I found</span></div>
+</section>
+
+<section class="slide" id="s-live" data-title="Live: linearize Burgers’ equation">
+  <h2>Where does the linear system fail?</h2>
+  {{fig:live}}
+</section>
+
+<!-- ===================================================== amplitude estimation ===================================================== -->
+<section class="page" id="n-estimate" data-title="Another way: faster averages">
+  <h2>Another way: faster averages</h2>
+  <div class="r"><div>
+    <p>We can leave the flow on the ordinary computer and give only one task to the quantum computer: a <b>mean value</b>. If a circuit gives the result 1 with the unknown probability \(p\), counting needs \(1/\varepsilon^2\) runs. <b>Amplitude estimation</b> repeats the circuit \(M\) times inside a longer one, lets the results interfere, and needs only about \(1/\varepsilon\) calls:</p>
+    {{eq:ae}}
+  </div><aside>The bound of Brassard et al. (2002) holds with a probability of at least 81%. In our example it is {{v:ae.in}}%.</aside></div>
+  {{fig:ae}}
+  <div class="r"><div>
+    <p>Gaitan (2020) used this for flows. Space is discretized as usual. In time, each step needs integrals of the right-hand side, and these are mean values. Oz et al. (2022) solved Burgers’ equation in this way, with and without a shock, and found errors like those of an ordinary solver. Oz et al. (2023) placed the points of the integrals after Chebyshev, which needs far fewer of them, for the heat equation and for convection with diffusion.</p>
+    <p>The nonlinear term is no problem here, because it is computed point by point. The gain is at most a <b>square root</b> in the number of evaluations. And it is a gain against random sampling. For a smooth function an ordinary formula with a few well-placed points is hard to beat.</p>
+  </div><aside>We read the 2023 paper through an automatic summary of its text, and of the 2022 paper the abstract. The authors of the 2023 paper state that the quantum part was computed on an ordinary computer, so its speed could not be tested.</aside></div>
+</section>
+
+<section class="slide" id="s-estimate" data-title="Faster averages">
+  <h2>Amplitude estimation: a square root faster</h2>
+  {{eq:ae}}
+  {{fig:ae}}
+</section>
+
+<!-- ===================================================== evidence ===================================================== -->
+<section class="page" id="n-evidence" data-title="What has run on real machines?">
+  <h2>What has run on real machines?</h2>
+  <div class="r"><div>
+    <p>The methods of the last pages need error correction. For the machines of today there is a fourth way, the <b>variational</b> one (Lubasch et al. 2020). A short circuit with adjustable angles represents the flow. The quantum computer evaluates how badly it satisfies the equation, and an ordinary computer changes the angles. The nonlinear term is computed from several copies of the state.</p>
+    <ul>
+      <li><b>da Costa Jesus et al. (2026)</b> followed Burgers’ equation with \(\nu=0.01\) on a superconducting machine of IBM. Circuits with 2 to 5 angles gave an overlap with the exact state of 99.8, 99.0 and 95.7% after one, two and three time steps, once the known errors of the machine had been corrected in the data.</li>
+      <li><b>Demirdjian et al. (2026)</b> prepared the linear system of order 2 for Burgers’ equation at \(Re=5\). They evaluated one step of the optimization on three machines, on 8 points in space and 4 in time. The values had large errors compared with a simulation of the circuit.</li>
+    </ul>
+    <p>These papers test parts of algorithms. None of them claims to be faster than an ordinary computer. Two questions remain open for the variational way. How many angles does a turbulent field need? And does the search for them still work with many qubits, where the slopes tend to vanish?</p>
+    <h3>Questions for a paper on a quantum flow solver</h3>
+    <ol>
+      <li>Which Reynolds number, and how many time steps?</li>
+      <li>How large is the probability of success of the <b>whole</b> run?</li>
+      <li>Is the state loaded and read, and is this counted?</li>
+      <li>Was it run on a quantum computer, or computed on an ordinary one?</li>
+      <li>Which ordinary method is the comparison? The best one?</li>
+    </ol>
+  </div><aside>We read both papers through automatic summaries of their text.<br><br>State of the literature: December 2026. Reviews: Cecile et al. (2026), Rathore et al. (2026).<br><br>Vanishing slopes are called barren plateaus.</aside></div>
+  <div class="key">
+    <h3>To remember</h3>
+    <p>Look for the hidden size: in \(\kappa\), in the number of runs, or in the order of the linear system.</p>
+  </div>
+</section>
+
+<section class="slide" id="s-evidence" data-title="Questions for a quantum flow solver">
+  <h2>Five questions for a quantum flow solver</h2>
+  <ul><li>Which Reynolds number, how many steps?</li><li>Probability of success of the whole run?</li><li>Loading and reading counted?</li><li>A real machine, or a simulated one?</li><li>Compared with the best ordinary method?</li></ul>
+</section>
+
+<section class="slide" id="s-summary" data-title="Summary">
+  <h2>Summary</h2>
+  <div class="c2 w"><div>
+    {{eq:poisson}}
+    {{eq:decay}}
+  </div><div>
+    <ul><li>Linear solver: the cost is \(\kappa\), and it grows with the grid.</li><li>Lost energy means lost runs.</li><li>Carleman works while damping is stronger than the nonlinear term.</li><li>Chaos: no efficient quantum method is expected.</li><li>Averages: at most a square root.</li></ul>
+  </div></div>
+</section>
+
+<section class="slide" id="s-board" data-title="Empty slide">
+  <div class="space all"><span>Work space</span></div>
+</section>
+
+<!-- ===================================================== practice ===================================================== -->
+<section class="page" id="n-practice1" data-title="Practice: condition and decay">
+  <h2>Practice</h2>
+  <p class="intro">Work on the page, then enter your answer. Each problem has hints and a full solution.</p>
+  {{prob:1}}
+  {{prob:2}}
+</section>
+<section class="page" id="n-practice2" data-title="Practice: linearization">
+  {{prob:3}}
+  {{prob:4}}
+</section>
+<section class="page" id="n-practice3" data-title="Practice: calls and steps">
+  {{prob:5}}
+  {{prob:6}}
+</section>
+
+<!-- ===================================================== reference ===================================================== -->
+<section class="page" id="n-reference" data-title="Key equations and further reading">
+  <h2>Key equations</h2>
+  <div class="keyeq">
+    <div><h3>Linear solver</h3><div>\(\kappa\ln\dfrac1\varepsilon\) calls, \(\kappa\approx\dfrac{4n_x^2}{\pi^2}\)</div></div>
+    <div><h3>Success</h3><div>\(P=\dfrac{\|\boldsymbol u(T)\|^2}{\|\boldsymbol u(0)\|^2}\)</div></div>
+  </div>
+  <h3>Symbols</h3>
+  <table class="sym"><tr><td>\(\kappa\)</td><td>condition number</td><td>\(P\)</td><td>probability of success</td></tr>
+    <tr><td>\(a_k\), \(K\)</td><td>amplitude of a wave, number of waves</td><td>\(R\)</td><td>nonlinear term over damping</td></tr>
+    <tr><td>\(M\), \(N\)</td><td>calls in one circuit, runs</td><td>\(\varepsilon\)</td><td>error</td></tr></table>
+  <h3>Go further</h3>
+  <ul class="refs">
+    <li><b>Playground:</b> <a href="../playgrounds/linearize-burgers.html">linearize Burgers’ equation</a>: find the Reynolds number where more orders do harm.</li>
+    <li><b>Colab notebook:</b> <a href="{{notebook}}">Quantum solvers in NumPy</a>, with the linear solver, Carleman’s system and amplitude estimation.</li>
+    <li>A. W. Harrow, A. Hassidim and S. Lloyd, <i>Physical Review Letters</i> 103, 150502, 2009.</li>
+    <li>P. C. S. Costa et al., “Optimal scaling quantum linear-systems solver via discrete adiabatic theorem,” <i>PRX Quantum</i> 3, 040303, 2022.</li>
+    <li>G. Brassard, P. Høyer, M. Mosca and A. Tapp, “Quantum amplitude amplification and estimation,” <i>Contemporary Mathematics</i> 305, 2002.</li>
+    <li>J.-P. Liu et al., “Efficient quantum algorithm for dissipative nonlinear differential equations,” <i>PNAS</i> 118, e2026805118, 2021.</li>
+    <li>D. Lewis, S. Eidenbenz, B. Nadiga and Y. Subaşı, “Limitations for quantum algorithms to solve turbulent and chaotic systems,” <i>Quantum</i> 8, 1509, 2024.</li>
+    <li>F. Gaitan, “Finding flows of a Navier–Stokes fluid through quantum computing,” <i>npj Quantum Information</i> 6, 61, 2020.</li>
+    <li>F. Oz, R. K. S. S. Vuppala, K. Kara and F. Gaitan, “Solving Burgers’ equation with quantum computing,” <i>Quantum Information Processing</i> 21, 30, 2022.</li>
+    <li>F. Oz, O. San and K. Kara, “An efficient quantum partial differential equation solver with Chebyshev points,” <i>Scientific Reports</i> 13, 7767, 2023.</li>
+    <li>M. Lubasch et al., “Variational quantum algorithms for nonlinear problems,” <i>Physical Review A</i> 101, 010301, 2020.</li>
+    <li>J. D. da Costa Jesus et al., arXiv:2608.13041, 2026. R. Demirdjian et al., arXiv:2607.08976, 2026.</li>
+    <li>Reviews: M. G. Cecile et al., arXiv:2609.39962, 2026. O. Rathore et al., arXiv:2604.24694, 2026.</li>
+  </ul>
+</section>

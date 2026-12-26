@@ -1,0 +1,8 @@
+{
+  "total": "t=\\frac{R}{P}\\left(t_{\\text{load}}+t_{\\text{compute}}\\right)",
+  "load": "u(x_1,x_2)=\\sum_{j=1}^{\\chi}\\sigma_j\\,a_j(x_1)\\,b_j(x_2)",
+  "read": "R_{\\text{field}}\\approx\\frac{M}{4\\varepsilon^2},\\qquad R_{\\text{one number}}\\approx\\frac1{\\varepsilon^2}",
+  "cross": "N\\,t_c=N^{1/p}\\,t_q\\quad\\to\\quad N^*=\\left(\\frac{t_q}{t_c}\\right)^{\\frac p{p-1}},\\qquad t^*=t_q\\left(\\frac{t_q}{t_c}\\right)^{\\frac1{p-1}}",
+  "re": "\\text{gain}\\sim\\frac{Re^{3}}{Re^{2.69}}=Re^{0.31}\\ \\text{(Penuel et al., drag)}",
+  "bound": "\\text{gain}\\le Re^{9/8}\\ \\text{(Jennings et al., upper bound, averages)}"
+}
