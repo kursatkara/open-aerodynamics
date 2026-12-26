@@ -573,6 +573,22 @@
             "hyper.js",
             "mack.js"
           ]
+        },
+        {
+          "slug": "mack-modes",
+          "title": "Mack Modes",
+          "level": "Graduate",
+          "summary": "Above about Mach 4 sound that is trapped in the boundary layer becomes the strongest instability. Where it comes from, how it is computed, and what it says about transition.",
+          "description": "Mack modes for graduate students: notes and slides to write on, live figures from a validated stability solver, practice problems, a playground and a Colab notebook. The generalized inflection point, trapped sound, the first and the second mode, linear stability theory, N factors on a cone at Mach 6.",
+          "playground": "mack-mode",
+          "figure": "field",
+          "notebook": "notebooks/mack-modes.ipynb",
+          "scripts": [
+            "gas.js",
+            "mack.js",
+            "growth.js",
+            "waves.js"
+          ]
         }
       ]
     },
@@ -1356,6 +1372,20 @@
         "quasi1d.js",
         "gas.js",
         "hyper.js"
+      ]
+    },
+    {
+      "slug": "mack-mode",
+      "title": "Mack Mode",
+      "summary": "Follow a wave of one frequency along a sharp cone, see when sound is trapped in the boundary layer, and find where transition is likely.",
+      "description": "Interactive second-mode instability on a sharp cone: growth of a wave of one frequency against the Reynolds number, the N factor and its envelope, for a chosen Mach number, wall temperature and frequency.",
+      "image_alt": "Boundary layer on a sharp cone with a train of waves, the growth rate along the cone and the N factor with its envelope",
+      "section": "mack-modes",
+      "scripts": [
+        "core.js",
+        "quasi1d.js",
+        "growth.js",
+        "waves.js"
       ]
     },
     {
