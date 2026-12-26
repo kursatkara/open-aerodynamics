@@ -5,9 +5,9 @@
 const fs = require('fs'), path = require('path'), { chromium } = require('playwright'), { OUT, site } = require('./build.js'), { serve } = require('./serve.js');
 (async () => {
   const { url, close } = await serve(OUT), browser = await chromium.launch(), bad = [], list = d => fs.readdirSync(path.join(OUT, d)).filter(f => f.endsWith('.html')).map(f => path.posix.join(d, f)), files = ['.', 'learn', 'playgrounds'].flatMap(list), ids = {};
-  for (const [name, opt] of [['wide', { viewport: { width: 1366, height: 1024 }, colorScheme: 'light' }], ['phone', { viewport: { width: 390, height: 800 }, colorScheme: 'dark', hasTouch: true }]]) {
+  await Promise.all([['wide', { viewport: { width: 1366, height: 1024 }, colorScheme: 'light' }], ['phone', { viewport: { width: 390, height: 800 }, colorScheme: 'dark', hasTouch: true }]].map(async ([name, opt]) => {
     const ctx = await browser.newContext({ ...opt, serviceWorkers: 'block' });
-    for (const f of files) {
+    const queue = [...files]; await Promise.all([1, 2].map(async () => { while (queue.length) { const f = queue.shift();
       const page = await ctx.newPage(), say = t => bad.push(`${f} (${name}): ${t}`); page.on('pageerror', e => say('script error: ' + e.message)); page.on('console', m => { if (m.type() === 'error') say('console: ' + m.text()); }); page.on('request', r => { if (!r.url().startsWith(url) && !/^(data|blob):/.test(r.url())) say('request to ' + r.url()); });
       await page.goto(url + f); await page.evaluate(() => window.Reader && window.Reader.ready); await page.waitForTimeout(300);
       const r = await page.evaluate(narrow => {
@@ -25,9 +25,9 @@ const fs = require('fs'), path = require('path'), { chromium } = require('playwr
             s.p.querySelectorAll('.eq').forEach(e => { const m = e.querySelector('mjx-container svg'), n = e.querySelector('.no'), b = e.getBoundingClientRect(), q = m.getBoundingClientRect(); if (q.right > (n ? n.getBoundingClientRect().left - 2 : b.right + 2) || q.left < b.left - 2) out.push(`${s.id}: equation too wide: ${m.getAttribute('aria-label').slice(0, 50)}`); }); } return out; }, view); tight.forEach(say);
       }
       await page.close();
-    }
+    } }));
     await ctx.close();
-  }
+  }));
   (ids.todo || []).forEach(([f, g, h]) => { if (!ids[g].includes(h) && !['slides', 'notes'].includes(h)) bad.push(`${f}: no #${h} in ${g}`); });
   const ctx = await browser.newContext(), p = await ctx.newPage(); await p.goto(url); await p.evaluate(() => navigator.serviceWorker.ready); await p.waitForFunction(() => caches.keys().then(k => k.some(n => n.startsWith('open-aerodynamics-')))); await p.waitForFunction(() => navigator.serviceWorker.controller);
   // the PDFs of a section are kept when it is opened
