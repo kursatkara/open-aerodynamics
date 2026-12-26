@@ -340,6 +340,30 @@
           "scripts": [
             "gas.js"
           ]
+        },
+        {
+          "slug": "conical-flow-characteristics",
+          "title": "Conical Flow and the Method of Characteristics",
+          "level": "Graduate",
+          "summary": "How the flow over a cone is found from one equation, and how a supersonic flow and a nozzle are built point by point.",
+          "description": "Conical flow and the method of characteristics: notes and slides to write on, live figures, practice problems with worked solutions, a playground and a Colab notebook. Taylor-Maccoll equation, conical shocks, waveriders, Busemann inlet, characteristics, nozzle design, axisymmetric flow.",
+          "playground": "cones-and-wedges",
+          "notebook": "notebooks/conical-flow-characteristics.ipynb",
+          "scripts": [
+            "gas.js"
+          ]
+        },
+        {
+          "slug": "sonic-boom",
+          "title": "Sonic Boom and Low-Boom Shaping",
+          "level": "Graduate",
+          "summary": "How the shocks of an airplane become a boom on the ground, how weak it can be, and how shaping makes it quieter.",
+          "description": "Sonic boom: notes and slides to write on, live figures, practice problems with worked solutions, a playground and a Colab notebook. Equivalent area, the Whitham F-function, N-waves, propagation through the atmosphere, minimum sonic boom, low-boom shaping, X-59.",
+          "playground": "mach-waves-sonic-boom",
+          "notebook": "notebooks/sonic-boom.ipynb",
+          "scripts": [
+            "gas.js"
+          ]
         }
       ]
     },
@@ -411,6 +435,18 @@
           "description": "Aerodynamics of entry capsules: notes and slides to write on, live figures, practice problems with worked solutions, a playground and a Colab notebook. Modified Newtonian theory, sphere-cones, negative lift slope, center of pressure, trim, backward stability, hot gas and the sonic line.",
           "playground": "capsule-shapes",
           "notebook": "notebooks/capsule-shapes-and-stability.ipynb",
+          "scripts": [
+            "entry.js"
+          ]
+        },
+        {
+          "slug": "dynamic-stability",
+          "title": "Dynamic Stability of Capsules",
+          "level": "Undergraduate, with two graduate pages",
+          "summary": "Why a stable capsule can swing more and more: damping, lift slope and drag, limit cycles, and why a wind tunnel test differs from free flight.",
+          "description": "Dynamic stability of entry capsules: notes and slides to write on, live figures, practice problems with worked solutions, a playground and a Colab notebook. Pitch damping, the effect of a negative lift slope and of drag, limit cycles, swinging through the atmosphere, and the delay of the wake.",
+          "playground": "capsule-swing",
+          "notebook": "notebooks/dynamic-stability.ipynb",
           "scripts": [
             "entry.js"
           ]
@@ -811,6 +847,40 @@
       ]
     },
     {
+      "slug": "cones-and-wedges",
+      "title": "Cones and Wedges",
+      "summary": "Put a cone and a wedge of the same angle in one supersonic stream. Compare their shocks and surface pressures, and find the angle at which each shock detaches.",
+      "description": "Interactive supersonic flow over a cone and a wedge of the same half-angle: the conical shock from the Taylor-Maccoll equation beside the oblique shock from the theta-beta-M relation, with pressure, Mach number and flow direction between the shock and the surface.",
+      "image_alt": "Cone and wedge of the same half-angle on one axis with their shocks and streamlines, the pressure against the ray angle, the shock-angle curves of both bodies and a table of values",
+      "section": "conical-flow-characteristics",
+      "scripts": [
+        "gas.js",
+        "gas-names.js"
+      ]
+    },
+    {
+      "slug": "oscillating-airfoil",
+      "title": "Oscillating Airfoil",
+      "summary": "Let an airfoil pitch and plunge. See the wake it writes, the loop of its lift, and why the lift comes late.",
+      "description": "Interactive unsteady thin airfoil theory: an airfoil that pitches and plunges, its wake, the lift with circulation from Theodorsen’s function, the added mass, the lift loop and the thrust.",
+      "image_alt": "Airfoil that pitches and plunges with its wavy wake colored by the direction of rotation, the loop of the lift coefficient over the angle of attack, the parts of the lift as rotating arrows and a table of values",
+      "section": "unsteady-airfoils",
+      "scripts": [
+        "unsteady.js"
+      ]
+    },
+    {
+      "slug": "gust-encounter",
+      "title": "Gust Encounter",
+      "summary": "Fly an airplane through a gust. Change its wing loading and speed and the shape of the gust, and see how much of the load it escapes.",
+      "description": "Interactive gust encounter: an airplane that is free to rise flies through a sharp or smooth gust. Load factor, climb speed and path from the functions of Küssner and Wagner, compared with Pratt’s formula.",
+      "image_alt": "Airplane on its path through a column of rising air, the load factor over the distance compared with the sharp-edged gust formula, the angle of attack and a table of values",
+      "section": "gusts",
+      "scripts": [
+        "unsteady.js"
+      ]
+    },
+    {
       "slug": "atmospheric-entry",
       "title": "Atmospheric Entry",
       "summary": "Send a capsule into the atmosphere of the Earth or Mars. Change its angle, mass and lift, and watch the deceleration and the heating.",
@@ -828,6 +898,17 @@
       "description": "Interactive static stability of entry capsules: pressure on a sphere-cone by modified Newtonian theory, the resultant force, the moment over a full turn, trim angle and lift-to-drag ratio.",
       "image_alt": "A capsule at an angle of attack with pressure arrows and its resultant force, and its moment coefficient over a full turn",
       "section": "capsule-shapes-and-stability",
+      "scripts": [
+        "entry.js"
+      ]
+    },
+    {
+      "slug": "capsule-swing",
+      "title": "Swinging Capsule",
+      "summary": "Let a capsule swing on an axle, free across the stream, or in free flight, and find where its swing stops growing.",
+      "description": "Interactive dynamic stability of entry capsules: pitch oscillation in three experiments, thresholds of the damping coefficient, damping that depends on the angle, and limit cycles in the phase plane.",
+      "image_alt": "A swinging capsule along its path, its angle of attack against the distance flown, and its motion in the phase plane",
+      "section": "dynamic-stability",
       "scripts": [
         "entry.js"
       ]
@@ -931,28 +1012,6 @@
       ]
     },
     {
-      "slug": "oscillating-airfoil",
-      "title": "Oscillating Airfoil",
-      "summary": "Let an airfoil pitch and plunge. See the wake it writes, the loop of its lift, and why the lift comes late.",
-      "description": "Interactive unsteady thin airfoil theory: an airfoil that pitches and plunges, its wake, the lift with circulation from Theodorsen’s function, the added mass, the lift loop and the thrust.",
-      "image_alt": "Airfoil that pitches and plunges with its wavy wake colored by the direction of rotation, the loop of the lift coefficient over the angle of attack, the parts of the lift as rotating arrows and a table of values",
-      "section": "unsteady-airfoils",
-      "scripts": [
-        "unsteady.js"
-      ]
-    },
-    {
-      "slug": "gust-encounter",
-      "title": "Gust Encounter",
-      "summary": "Fly an airplane through a gust. Change its wing loading and speed and the shape of the gust, and see how much of the load it escapes.",
-      "description": "Interactive gust encounter: an airplane that is free to rise flies through a sharp or smooth gust. Load factor, climb speed and path from the functions of Küssner and Wagner, compared with Pratt’s formula.",
-      "image_alt": "Airplane on its path through a column of rising air, the load factor over the distance compared with the sharp-edged gust formula, the angle of attack and a table of values",
-      "section": "gusts",
-      "scripts": [
-        "unsteady.js"
-      ]
-    },
-    {
       "slug": "two-numbers",
       "title": "A Wake from Two Numbers",
       "summary": "Drag a point in the plane of two codes, and see which flow the decoder makes. Compare it with POD.",
@@ -1015,6 +1074,11 @@
       "Colab notebook: capsule shapes and static stability",
       "https://colab.research.google.com/github/kursatkara/open-aerodynamics/blob/master/notebooks/capsule-shapes-and-stability.ipynb",
       "Newtonian forces on any outline, a comparison with Viking, trim angles and backward stability, in Python."
+    ],
+    [
+      "Colab notebook: dynamic stability",
+      "https://colab.research.google.com/github/kursatkara/open-aerodynamics/blob/master/notebooks/dynamic-stability.ipynb",
+      "Pitching motion of a capsule in three experiments, limit cycles, an entry path and a moment with a delay, in Python."
     ],
     [
       "Colab notebook: least squares",

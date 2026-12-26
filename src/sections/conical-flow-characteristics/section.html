@@ -1,0 +1,318 @@
+<!-- One source for the notes and the slides. The comment at the top of ../thin-airfoil-theory/section.html lists what can be used. -->
+
+<!-- ===================================================== the idea ===================================================== -->
+<section class="page" id="n-idea" data-title="The idea">
+  <div class="first">
+    <p class="eyebrow">Compressible flow</p>
+    <h1>Conical Flow and the Method of Characteristics</h1>
+    <dl class="facts">
+      <div><dt>Level</dt><dd>Graduate.</dd></div>
+      <div><dt>Before you start</dt><dd><a href="oblique-shocks-expansion-waves.html">Oblique shocks and expansion waves</a>, <a href="nozzles-and-wind-tunnels.html">nozzles</a>.</dd></div>
+      <div><dt>Afterwards you can</dt><dd>compute the flow over a cone, march a supersonic flow point by point along characteristics, and design the contour of a supersonic nozzle.</dd></div>
+    </dl>
+  </div>
+  <div class="r"><div>
+    <h2>The idea</h2>
+    <p>Behind the shock on a wedge the flow is uniform. On a cone it is not: farther out there is more room around the axis, so the streamlines have to keep turning toward the surface.</p>
+  </div><aside>Both bodies have a half-angle of \(20^\circ\). A cone disturbs the stream less, because the flow can spread around it.</aside></div>
+  {{fig:two}}
+  <div class="r"><div>
+    <p>Both flows have no length scale. So nothing can depend on the distance from the tip, only on the angle of the <b>ray</b>. For the cone this turns the equations of motion into one ordinary differential equation.</p>
+    <p>Most flows have a length. The <b>method of characteristics</b> then uses another property of supersonic flow: along two families of lines the equations become ordinary differential equations too. The solution is marched downstream, one small step after another.</p>
+    <div class="key"><b>To remember.</b> Supersonic flow can be computed from upstream to downstream. In conical flow the rays carry the solution, in general flow the characteristics do.</div>
+  </div><aside>Both methods are older than computers. They remain the test for numerical schemes, and the start of a nozzle or an inlet design.</aside></div>
+</section>
+
+<section class="slide title" id="s-title" data-title="Conical flow and characteristics">
+  <p class="eyebrow">Compressible flow · Graduate</p>
+  <h2>Conical Flow and the Method of Characteristics</h2>
+  <p class="big">How does one compute a supersonic flow by hand?</p>
+  {{fig:two}}
+</section>
+
+<!-- ===================================================== Taylor-Maccoll ===================================================== -->
+<section class="page" id="n-tm" data-title="The Taylor–Maccoll equation">
+  <h2>The Taylor–Maccoll equation</h2>
+  <div class="pair">{{fig:ray}}<div>
+    <p>Take a circular cone at zero angle of attack. On the ray \(\theta\) the velocity has the parts \(v_r\) and \(v_\theta\), here divided by the maximum speed \(\sqrt{2c_pT_0}\). Nothing changes along the ray.</p>
+    <p>The shock is straight, so the entropy behind it is the same everywhere, and the flow has no vorticity:</p>
+    {{eq:irr}}
+  </div></div>
+  <div class="r"><div>
+    <p>Mass and momentum, with \(a^2=\frac{\gamma-1}2(1-v_r^2-v_\theta^2)\) from the energy equation, give the equation of Taylor and Maccoll. A prime means \(d/d\theta\):</p>
+    {{eq:tm}}
+    <p><b>How it is solved.</b> The cone angle is not known at the start. We choose the <i>shock</i> angle and find the cone:</p>
+    <ol>
+      <li>The shock relations give \(M_2\) and the turning angle \(\delta\) just behind the shock at \(\theta=\beta\). With \(V_2=\left(1+\frac{2}{(\gamma-1)M_2^2}\right)^{-1/2}\)</li>
+    </ol>
+    {{eq:start}}
+    <ol start="2">
+      <li>Solve for \(v_\theta^{\prime}\) and integrate toward the axis.</li>
+      <li>Stop where \(v_\theta=0\). No flow crosses this ray, so it is the surface of the cone.</li>
+      <li>Change \(\beta\) until the cone has the wanted angle.</li>
+    </ol>
+  </div><aside>\(v_\theta\) is negative: the flow crosses the rays toward the axis.<br><br>The local Mach number follows from \(V^2=v_r^2+v_\theta^2\): \(M^2=\dfrac{2}{\gamma-1}\,\dfrac{V^2}{1-V^2}\).<br><br>A fourth-order Runge–Kutta method with 100 steps is enough.</aside></div>
+  <p>Between shock and surface the compression is isentropic. The pressure there follows from the Mach number alone, with the total pressure behind the shock.</p>
+</section>
+
+<section class="slide" id="s-tm" data-title="The Taylor–Maccoll equation">
+  <h2>One ray, one velocity</h2>
+  <div class="c2"><div>{{fig:ray}}</div><div>
+    {{eq:irr}}
+    <p class="ask">Why has the flow behind this shock no vorticity?</p>
+    <p class="ask">Where does the integration start, and where does it stop?</p>
+  </div></div>
+  <div class="eq">\[ \tfrac{\gamma-1}2\left(1-v_r^2-v_\theta^2\right)\left(2v_r+v_\theta\cot\theta+v_\theta^{\prime}\right)-v_\theta^2\left(v_r+v_\theta^{\prime}\right)=0 \]</div>
+</section>
+
+<!-- ===================================================== results ===================================================== -->
+<section class="page" id="n-cone" data-title="The flow over a cone">
+  <h2>The flow over a cone</h2>
+  {{fig:cone}}
+  <h3>Example 1: cone and wedge, 15° at Mach 2</h3>
+  <div class="r"><div>
+    <table><tr><th></th><th>Shock angle</th><th>\(M\) at the surface</th><th>\(C_p\)</th><th>\(p_{0,2}/p_{0,1}\)</th></tr>
+      <tr><td>Cone</td><td>{{v:e1.b}}°</td><td>{{v:e1.M}}</td><td><b>{{v:e1.c}}</b></td><td>{{v:e1.p0}}</td></tr>
+      <tr><td>Wedge</td><td>{{v:e1.wb}}°</td><td>{{v:e1.wM}}</td><td><b>{{v:e1.wc}}</b></td><td>{{v:e1.w0}}</td></tr></table>
+    <p>The surface pressure of a cone is constant. If the base feels \(p_\infty\), the wave drag coefficient with the base area is simply \(C_D=C_{p,c}\).</p>
+  </div><aside>Behind the shock of this cone \(p/p_\infty={{v:e1.p2}}\), on the surface {{v:e1.pc}}. The rest of the compression happens smoothly in between.</aside></div>
+  <h3>When does the shock stand off?</h3>
+  <div class="r"><div>
+    <table><tr><th>Mach number</th><th>1.5</th><th>2</th><th>3</th><th>5</th></tr>
+      <tr><td>Largest half-angle, cone</td><td>{{v:m.c1}}°</td><td>{{v:m.c2}}°</td><td>{{v:m.c3}}°</td><td>{{v:m.c5}}°</td></tr>
+      <tr><td>Largest half-angle, wedge</td><td>{{v:m.w1}}°</td><td>{{v:m.w2}}°</td><td>{{v:m.w3}}°</td><td>{{v:m.w5}}°</td></tr></table>
+  </div><aside>For each smaller angle there is a weak and a strong solution, as for the wedge. The weak one appears.</aside></div>
+</section>
+
+<section class="slide" id="s-cone" data-title="Live: the flow over a cone">
+  <h2>A cone and a wedge in one stream</h2>
+  {{fig:cone}}
+</section>
+
+<section class="slide" id="s-example1" data-title="Example 1: a cone of 15°">
+  <h2>Example 1: the cone starts from its shock</h2>
+  <p>\(M_\infty=2\), \(\beta={{v:e1.b}}^\circ\). Find \(M_2\), \(\delta\) and the first \(v_r\), \(v_\theta\).</p>
+  <div class="space" style="height:480px"><span>Solution</span></div>
+  <p class="foot">Answers: {{v:e1.M2}}, {{v:e1.d}}°, {{v:e1.vr}}, {{v:e1.vt}}</p>
+</section>
+
+<!-- ===================================================== use of cones ===================================================== -->
+<section class="page" id="n-use" data-title="Using a known flow">
+  <h2>Using a known flow</h2>
+  <h3>Example 2: a cone measures the Mach number</h3>
+  <div class="r"><div>
+    <p class="problem">A cone with a half-angle of 10° stands in a supersonic tunnel. A schlieren picture shows its shock at 29.0°. Find the Mach number.</p>
+    <p>For each \(M_\infty\) the equation gives one shock angle for this cone. It is {{v:e2.b1}}° at Mach 2.1 and {{v:e2.b2}}° at Mach 2.2. The measured angle belongs to \(\mathbf{M_\infty={{v:e2.M}}}\). An error of 0.5° in the angle changes the Mach number by {{v:e2.e}}.</p>
+  </div><aside>The ratio of the surface pressure to the pitot pressure measures the Mach number as well. Four holes around the cone also give the flow direction.</aside></div>
+  <h3>Any stream surface can be a wall</h3>
+  <div class="r"><div>
+    <p>Friction is left out, so a stream surface may be replaced by a solid wall and the flow does not change. This gives new shapes with an exactly known flow.</p>
+    <ul>
+      <li><b>Waverider.</b> Take the flow behind a conical shock, choose a curve on the shock as the leading edge, and use the stream surface through it as the lower side of a wing. The shock stays attached to the edge and keeps the high pressure below.</li>
+      <li><b>Inlet of Busemann.</b> Solve the same equation for a flow <i>toward</i> the point of the cone.</li>
+    </ul>
+  </div><aside>Nonweiler proposed the first waveriders in 1959, with the flow behind a plane shock.</aside></div>
+  {{fig:busemann}}
+  <div class="r"><div>
+    <p>The stream is compressed without loss up to the last, conical shock. For the contour in the figure it slows from Mach {{v:b.M1}} to {{v:b.M3}}, the pressure rises by a factor of {{v:b.p}}, and {{v:b.p0}}% of the total pressure is kept.</p>
+    <p>The inlet contracts by a factor of {{v:b.CR}}. With a normal shock in front it could swallow the stream only up to {{v:b.K}}. So it does not start by itself, and it is long. Real inlets are shortened, and they need correction for the boundary layer.</p>
+  </div><aside>For starting compare <a href="nozzles-and-wind-tunnels.html">nozzles and wind tunnels</a>: the throat must pass the mass flow with the total pressure behind a normal shock.</aside></div>
+</section>
+
+<section class="slide" id="s-busemann" data-title="An inlet from conical flow">
+  <h2>The same equation, turned around: an inlet</h2>
+  {{fig:busemann}}
+  <div class="c2"><div><p>Contraction {{v:b.CR}}, total pressure {{v:b.p0}}%</p></div><div><p class="ask">Why can any stream surface become a wall?</p></div></div>
+</section>
+
+<!-- ===================================================== characteristics ===================================================== -->
+<section class="page" id="n-char" data-title="Characteristics">
+  <h2>Characteristics</h2>
+  <div class="pair">{{fig:families}}<div>
+    <p>A small disturbance at a point spreads downstream inside its Mach cone. In plane flow the edges are two lines, at the Mach angle \(\mu\) to the streamline:</p>
+    {{eq:dirs}}
+    <p>\(\theta\) is now the direction of the flow.</p>
+  </div></div>
+  <div class="r"><div>
+    <p>Steady plane flow without friction and vorticity obeys</p>
+    <div class="eq">\[ (u^2-a^2)\frac{\partial u}{\partial x}+uv\left(\frac{\partial u}{\partial y}+\frac{\partial v}{\partial x}\right)+(v^2-a^2)\frac{\partial v}{\partial y}=0,\qquad \frac{\partial u}{\partial y}=\frac{\partial v}{\partial x} \]</div>
+    <p>Ask along which lines \(u\) and \(v\) alone do not determine their derivatives. The answer is the pair above, real only if \(M>1\). Along these lines the two equations combine to \(d\theta=\pm\sqrt{M^2-1}\,\dfrac{dV}V\), with the upper sign along \(C^+\), which is the equation of the Prandtl–Meyer expansion. So</p>
+    {{eq:inv}}
+  </div><aside>\(\nu(M)\) is the Prandtl–Meyer function.<br><br>In subsonic flow no such lines exist. Every point then acts on every other, and nothing can be marched.</aside></div>
+  <h3>One new point from two known points</h3>
+  <div class="pair">{{fig:unit}}<div>
+    {{eq:unit}}
+    <p>The place of point 3 is where the two lines meet. Their slopes change on the way. Use the mean of the angles at both ends.</p>
+  </div></div>
+</section>
+
+<section class="slide" id="s-char" data-title="Characteristics">
+  <h2>Two lines on which the flow is simple</h2>
+  <div class="c2"><div>{{fig:families}}</div><div>
+    <div class="eq">\[ C^-:\ \theta+\nu=K^- \]</div>
+    <div class="eq">\[ C^+:\ \theta-\nu=K^+ \]</div>
+    <p class="ask">What happens to these lines at Mach 1, and below?</p>
+  </div></div>
+</section>
+
+<!-- ===================================================== unit processes ===================================================== -->
+<section class="page" id="n-unit" data-title="Point by point">
+  <h2>Point by point</h2>
+  <h3>Example 3: an interior point</h3>
+  <div class="r"><div>
+    <p class="problem">Point 1 at \((0,\,1.0)\) has \(M=1.9\) and \(\theta=8^\circ\). Point 2 at \((0.1,\,0.6)\) has \(M=2.1\) and \(\theta=2^\circ\). Find the flow at point 3 and its place.</p>
+    <table><tr><th>Quantity</th><th>Relation</th><th>Result</th></tr>
+      <tr><td>\(K_1^-\)</td><td>\(8^\circ+\nu(1.9)=8^\circ+{{v:e3.n1}}^\circ\)</td><td>{{v:e3.K1}}°</td></tr>
+      <tr><td>\(K_2^+\)</td><td>\(2^\circ-\nu(2.1)=2^\circ-{{v:e3.n2}}^\circ\)</td><td>{{v:e3.K2}}°</td></tr>
+      <tr><td>\(\theta_3\)</td><td>\(\frac12(K_1^-+K_2^+)\)</td><td><b>{{v:e3.t}}°</b></td></tr>
+      <tr><td>\(\nu_3\)</td><td>\(\frac12(K_1^--K_2^+)\)</td><td>{{v:e3.n}}°</td></tr>
+      <tr><td>\(M_3\)</td><td>\(\nu(M_3)={{v:e3.n}}^\circ\)</td><td><b>{{v:e3.M}}</b></td></tr>
+      <tr><td>Slope of \(C^-\)</td><td>\(\tan\) of the mean of \({{v:e3.a1}}^\circ\) and \({{v:e3.a3}}^\circ\)</td><td>{{v:e3.s1}}</td></tr>
+      <tr><td>Slope of \(C^+\)</td><td>\(\tan\) of the mean of \({{v:e3.b2}}^\circ\) and \({{v:e3.b3}}^\circ\)</td><td>{{v:e3.s2}}</td></tr>
+      <tr><td>Point 3</td><td>where the lines meet</td><td><b>({{v:e3.x}}, {{v:e3.y}})</b></td></tr></table>
+  </div><aside>The flow at point 3 is faster than at both points, because both lines carry an expansion to it.<br><br>For the first guess of the slopes use the known ends alone.</aside></div>
+  <h3>At a boundary</h3>
+  <div class="r"><div>
+    <ul>
+      <li><b>Wall:</b> the direction \(\theta\) is given. The line that arrives gives \(\nu\).</li>
+      <li><b>Axis:</b> \(\theta=0\), so \(\nu=K^-\).</li>
+      <li><b>Edge of a jet:</b> the pressure is given, so \(\nu\) is. The arriving line gives \(\theta\).</li>
+      <li><b>A wall that cancels waves:</b> turn the wall by just the angle of the arriving wave. Then nothing is reflected. This is how a nozzle is designed.</li>
+    </ul>
+    <p><b>Warning.</b> If two lines of the same family meet, the flow has no single value there. A shock forms, and the method has to treat it as one.</p>
+  </div><aside>Where lines of one family spread, the flow expands. Where they come together, it is compressed.</aside></div>
+</section>
+
+<section class="slide" id="s-example3" data-title="Example 3: an interior point">
+  <h2>Example 3: one new point</h2>
+  <p>Point 1 \((0,\,1.0)\): \(M=1.9\), \(\theta=8^\circ\). Point 2 \((0.1,\,0.6)\): \(M=2.1\), \(\theta=2^\circ\).</p>
+  <div class="space" style="height:470px"><span>Solution</span></div>
+  <p class="foot">Answers: \(\theta_3={{v:e3.t}}^\circ\), \(M_3={{v:e3.M}}\), at ({{v:e3.x}}, {{v:e3.y}})</p>
+</section>
+
+<!-- ===================================================== the nozzle ===================================================== -->
+<section class="page" id="n-nozzle" data-title="The shortest nozzle">
+  <h2>The shortest nozzle</h2>
+  <div class="r"><div>
+    <p>A tunnel needs a uniform, parallel stream. The shortest contour starts with a sharp corner in the sonic throat. A fan leaves it, reflects on the axis, and the curved wall cancels every wave that arrives.</p>
+  </div><aside>Orange: \(C^-\) from the corner. Blue: \(C^+\) after the reflection.</aside></div>
+  {{fig:nozzle}}
+  <div class="r"><div>
+    <p>The last wave of the fan has \(\theta=\nu=\theta_{\max}\) at the corner, so \(K^-=2\theta_{\max}\). On the axis \(\theta=0\), and \(\nu\) must be the value at the exit:</p>
+    {{eq:top}}
+    <h3>Example 4: a tunnel for Mach 2.2</h3>
+    <p class="problem">The test section is to be 0.30 m high. Find the wall angle at the throat, the height of the throat, and the length of the nozzle.</p>
+    <p>\(\nu(2.2)={{v:e4.nu}}^\circ\), so \(\theta_{\max}=\mathbf{{{v:e4.t}}^\circ}\). The area ratio is {{v:e4.A}}, so the throat is \(0.30/{{v:e4.A}}=\mathbf{{{v:e4.h}}}\) m high. A fine net gives a length of {{v:e4.k}} half-heights of the throat, or \(\mathbf{{{v:e4.L}}}\) m.</p>
+  </div><aside>The net is a check of itself: its exit height must agree with the exact area ratio. With 6 waves it is {{v:e4.e6}}% too low, with 16 waves {{v:e4.e16}}%.</aside></div>
+</section>
+
+<section class="slide" id="s-nozzle" data-title="Live: the shortest nozzle">
+  <h2>The wall cancels the waves</h2>
+  {{fig:nozzle}}
+</section>
+
+<section class="slide" id="s-example4" data-title="Example 4: a tunnel for Mach 2.2">
+  <h2>Example 4: a tunnel for Mach 2.2</h2>
+  {{eq:top}}
+  <p>The test section is 0.30 m high. Find \(\theta_{\max}\) and the height of the throat.</p>
+  <div class="space" style="height:370px"><span>Solution</span></div>
+  <p class="foot">Answers: {{v:e4.t}}°, {{v:e4.h}} m. The nozzle is {{v:e4.L}} m long.</p>
+</section>
+
+<!-- ===================================================== axisymmetric ===================================================== -->
+<section class="page" id="n-axi" data-title="Round flows, and real ones">
+  <h2>Round flows, and real ones</h2>
+  <div class="r"><div>
+    <p>In axisymmetric flow the area grows with the distance \(r\) from the axis. The sums \(\theta\pm\nu\) then change along the lines. With \(s\) as the length along the characteristic,</p>
+    {{eq:axi}}
+    <p>The equations are solved for each step with mean values, and repeated until nothing changes. On the axis use \(\sin\theta/r\to d\theta/dr\).</p>
+    <h3>Example 5: one step in the flow over a cone</h3>
+    <p class="problem">A cone of 15° flies at Mach 3. At \(x=1\) the flow is known on the rays 23° and 17°. Find point 3 with one step, and compare with the Taylor–Maccoll solution.</p>
+    <table><tr><th></th><th>\(\theta_3\)</th><th>\(M_3\)</th></tr>
+      <tr><td>Plane equations, no source term</td><td>{{v:e5.pt}}°</td><td>{{v:e5.pM}}</td></tr>
+      <tr><td>Axisymmetric equations</td><td><b>{{v:e5.t}}°</b></td><td><b>{{v:e5.M}}</b></td></tr>
+      <tr><td>Taylor–Maccoll, same place</td><td>{{v:e5.xt}}°</td><td>{{v:e5.xM}}</td></tr></table>
+  </div><aside>The place is \(x={{v:e5.x}}\), \(r={{v:e5.r}}\), on the ray {{v:e5.ray}}°.<br><br>Without the source term the step gives too large a flow direction and too low a Mach number.</aside></div>
+  <h3>What the method leaves out</h3>
+  <div class="r"><div>
+    <ul>
+      <li><b>Vorticity.</b> Behind a curved shock the entropy differs from streamline to streamline. The streamlines then are a third family of characteristics, which carry the entropy.</li>
+      <li><b>Boundary layer.</b> It displaces the stream. The contour of a tunnel nozzle is moved outward by the displacement thickness, and in hypersonic nozzles this is a large part of the contour.</li>
+      <li><b>Sharp corners.</b> Tunnel nozzles usually have a smooth, longer expansion. In a round nozzle small errors of the wall focus on the axis and disturb the stream there.</li>
+      <li><b>Subsonic regions.</b> The throat, a strong shock or a blunt nose need another method to start from.</li>
+    </ul>
+  </div><aside>Today such flows are computed by finite volume methods. Many of them use the same idea at each cell face: waves decide from which side the information comes.</aside></div>
+</section>
+
+<section class="slide" id="s-axi" data-title="Round flows">
+  <h2>In a round flow the invariants change</h2>
+  {{eq:axi}}
+  <table><tr><td>One step on a cone, Mach 3</td><td>\(\theta_3\)</td><td>\(M_3\)</td></tr>
+    <tr><td>Plane equations</td><td>{{v:e5.pt}}°</td><td>{{v:e5.pM}}</td></tr>
+    <tr><td>Axisymmetric equations</td><td>{{v:e5.t}}°</td><td>{{v:e5.M}}</td></tr>
+    <tr><td>Taylor–Maccoll</td><td>{{v:e5.xt}}°</td><td>{{v:e5.xM}}</td></tr></table>
+  <p class="ask">What happens to \(\sin\theta/r\) on the axis?</p>
+</section>
+
+<section class="slide" id="s-summary" data-title="Summary">
+  <h2>Summary</h2>
+  <div class="c2"><div>
+    {{eq:irr}}
+    <div class="eq">\[ \theta\pm\nu=K^\mp \]</div>
+    {{eq:top}}
+  </div><div>
+    <ul>
+      <li>Conical flow depends on the ray only.</li>
+      <li>Start at the shock, stop where \(v_\theta=0\).</li>
+      <li>A cone has a weaker shock than a wedge.</li>
+      <li>Any stream surface can be a wall.</li>
+      <li>Two characteristics give one new point.</li>
+      <li>A wall can cancel the waves that arrive.</li>
+    </ul>
+  </div></div>
+</section>
+<section class="slide" id="s-board" data-title="Empty slide">
+  <div class="space all"><span>Work space</span></div>
+</section>
+
+<!-- ===================================================== practice ===================================================== -->
+<section class="page" id="n-practice1" data-title="Practice: cones">
+  <h2>Practice</h2>
+  <p class="intro">Work on the page, then enter your answer. Each problem has hints and a full solution.</p>
+  {{prob:1}}
+  {{prob:2}}
+</section>
+<section class="page" id="n-practice2" data-title="Practice: behind the conical shock">
+  {{prob:3}}
+  {{prob:4}}
+</section>
+<section class="page" id="n-practice3" data-title="Practice: characteristics">
+  {{prob:5}}
+  {{prob:6}}
+</section>
+<section class="page" id="n-practice4" data-title="Practice: inlets and nozzles">
+  {{prob:7}}
+  {{prob:8}}
+</section>
+
+<!-- ===================================================== reference ===================================================== -->
+<section class="page" id="n-reference" data-title="Key equations and further reading">
+  <h2>Key equations</h2>
+  <h3>Conical flow</h3>
+  {{tex:tm}}{{tex:irr}}{{tex:start}}
+  <h3>Characteristics</h3>
+  {{tex:dirs}}{{tex:inv}}{{tex:axi}}
+  <h3>Symbols</h3>
+  <table class="sym"><tr><td>\(v_r\), \(v_\theta\)</td><td>velocity along and normal to a ray, over \(\sqrt{2c_pT_0}\)</td><td>\(\beta\), \(\delta\)</td><td>shock angle, turning angle at the shock</td></tr>
+    <tr><td>\(\theta\)</td><td>angle of the ray (cone), direction of the flow (characteristics)</td><td>\(\mu\), \(\nu\)</td><td>Mach angle, Prandtl–Meyer function</td></tr>
+    <tr><td>\(C^\pm\), \(K^\pm\)</td><td>characteristics and their constants</td><td>\(r\), \(s\)</td><td>distance from the axis, length along \(C^\pm\)</td></tr></table>
+  <h3>Go further</h3>
+  <ul class="refs">
+    <li><b>Playground:</b> <a href="../playgrounds/cones-and-wedges.html">cones and wedges</a>. <b>Colab notebook:</b> <a href="{{notebook}}">cone flow, nozzle design and an axisymmetric step in Python</a>.</li>
+    <li>G. I. Taylor and J. W. Maccoll, “The air pressure on a cone moving at high speeds,” <i>Proceedings of the Royal Society A</i> 139, 1933.</li>
+    <li>J. L. Sims, <i>Tables for Supersonic Flow Around Right Circular Cones at Zero Angle of Attack</i>, NASA SP-3004, 1964.</li>
+    <li>A. Ferri, <i>Application of the Method of Characteristics to Supersonic Rotational Flow</i>, NACA Report 841, 1946.</li>
+    <li>S. Mölder and E. J. Szpiro, “Busemann inlet for hypersonic speeds,” <i>Journal of Spacecraft and Rockets</i> 3, 1966.</li>
+    <li>M. J. Zucrow and J. D. Hoffman, <i>Gas Dynamics</i>, volumes 1 and 2, Wiley, 1976 and 1977.</li>
+  </ul>
+</section>
