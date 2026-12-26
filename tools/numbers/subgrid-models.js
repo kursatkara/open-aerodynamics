@@ -1,0 +1,27 @@
+/* Methods: the constants from numerical integrals of the spectrum, the three models from full 3 x 3 velocity gradients, the filters by
+   direct averaging of waves, the widths by adding second moments. The results of our simulations are only tested for plausibility. */
+module.exports = ({ HIT, near, num, shown, mid, answers }) => {
+  const { sqrt, PI, cos, exp, log, cbrt } = Math, C = 1.5;
+  // the mean of a wave over a box; the same for the Gaussian weight
+  const box = l => mid(r => cos(2 * PI * r / l), -0.05, 0.05) / 0.1; shown('e1.a', box(0.2) ** 2); shown('e1.b', box(0.8) ** 2);
+  const gauss = k => mid(r => sqrt(6 / PI) * exp(-6 * r * r) * cos(k * r), -4, 4, 8000); near(gauss(1), exp(-1 / 24), 1e-6, 'Gaussian transfer'); near(mid(r => sqrt(6 / PI) * exp(-6 * r * r) * r * r, -4, 4), 1 / 12, 1e-6, 'second moment of the Gaussian'); near(mid(r => r * r, -0.5, 0.5), 1 / 12, 1e-6, 'second moment of the box');
+  // energy above a wavenumber and strain below it, by integration in log k
+  const above = (e, q) => mid(z => C * e ** (2 / 3) * exp(z) ** (-2 / 3), log(q), log(q) + 30, 60000), strain = (e, q) => 2 * mid(z => C * e ** (2 / 3) * exp(z) ** (4 / 3), log(q) - 30, log(q), 60000);
+  const kr = above(0.02, PI / 2); shown('e2.k', kr); shown('e2.p', kr / 2 * 100); const S = sqrt(strain(0.02, PI / 2)), n = (0.17 * 2) ** 2 * S; shown('e3.s', S); shown('e3.n', n); near(num('e3.r'), n / 1.5e-5, 60, 'ratio to air'); near(num('e3.e'), n * S * S, 1.1e-3, 'energy balance'); near(num('e3.e'), 0.02, 1.5e-3, 'the dissipation');
+  const cs = 1 / sqrt(strain(1, PI) ** 1.5); shown('l.c', cs); { const k = above(1, PI), Ce = 1 / k ** 1.5, Ck = 1 / strain(1, PI) / sqrt(k); shown('k.e', Ce); shown('k.k', Ck); near(sqrt(Ck * sqrt(Ck / Ce)), cs, 1e-3, 'both forms'); }
+  // the models with full gradients, delta = 1, constant 1
+  const R = [0, 1, 2], mul = (a, b) => R.map(i => R.map(j => R.reduce((s, k) => s + a[i][k] * b[k][j], 0))), T = a => R.map(i => R.map(j => a[j][i])), dd = a => R.reduce((s, i) => s + R.reduce((t, j) => t + a[i][j] ** 2, 0), 0), sym = a => R.map(i => R.map(j => (a[i][j] + a[j][i]) / 2));
+  const smag = g => sqrt(2 * dd(sym(g))), wale = g => { const q = sym(mul(g, g)), t = (q[0][0] + q[1][1] + q[2][2]) / 3, d = dd(R.map(i => R.map(j => q[i][j] - (i === j ? t : 0)))), s = dd(sym(g)); return d ? d ** 1.5 / (s ** 2.5 + d ** 1.25) : 0; }, vre = g => { const b = mul(g, T(g)), B = b[0][0] * b[1][1] - b[0][1] ** 2 + b[0][0] * b[2][2] - b[0][2] ** 2 + b[1][1] * b[2][2] - b[1][2] ** 2; return sqrt(Math.max(0, B) / dd(g)); };
+  [[[0, 1, 0], [0, 0, 0], [0, 0, 0]], [[0, -1, 0], [1, 0, 0], [0, 0, 0]], [[1, 0, 0], [0, -1, 0], [0, 0, 0]]].forEach((g, i) => { shown('w.s' + (i + 1), smag(g)); shown('w.w' + (i + 1), wale(g)); shown('w.v' + (i + 1), vre(g)); });
+  const tip = 0.07 * 0.002 ** 2 * vre([[0, -400, 0], [400, 0, 0], [0, 0, 0]]); shown('e6.n', tip * 1e5); shown('e6.r', tip / 1.5e-5);
+  // two Gaussian filters after one another: the second moments add
+  shown('e5.a', sqrt(12 * (1 / 12 + 4 / 12))); shown('e7.a', 6 * 16); shown('e7.b', 6 * 81);
+  // simulations: ranges that published tests show, and sums from the stored spectra
+  { const E = HIT.E3[0], k = E.reduce((a, b) => a + b, 0), d = E.reduce((a, b, i) => a + 0.0062 * i * i * b, 0); shown('p.T', 1.2 * d / k); num('p.k'); const s = l => l.reduce((a, b, i) => a + (i > 0 && i < 16 ? b : 0), 0); [['none', 0], ['low', 1], ['smag', 2]].forEach(([m, i]) => shown('p.e' + i, 100 * s(HIT.les[m + '32'][1]) / s(HIT.les.ref32[2]))); near(s(HIT.les.ref32[2]) / s(HIT.E3[2]), 1, 0.03, 'the filtered simulation against the full one'); near(num('p.e0') > num('p.e1') && num('p.e1') > num('p.e2') ? 1 : 0, 1, 0, 'order of the models'); }
+  const G = HIT.prior.filter(q => q.name === 'gauss'), r = (k, l = G) => l.map(q => q[k]).sort((a, b) => a - b), ends = (a, b, l, s = 1) => { shown(a, s * l[0]); shown(b, s * l[l.length - 1]); }, X = HIT.prior.filter(q => q.name === 'box'), Z = HIT.prior.filter(q => q.name === 'sharp'); shown('d.R', HIT.Rl); shown('d.D', 12 * 2 * PI / HIT.N / HIT.eta);
+  ends('a.lo', 'a.hi', r('Cs')); ends('a.s0', 'a.s1', r('cor')); ends('a.b0', 'a.b1', r('back'), 100); ends('a.g0', 'a.g1', r('clark')); { const N = X.slice(0, 5), W = X[6]; ends('y.lo', 'y.hi', r('Cd', N)); ends('y.elo', 'y.ehi', r('Cs', N)); N.forEach(q => near(q.Cd / q.Cs, 1.31, 0.08, 'dynamic against exact')); shown('y.D', N[4].De); shown('y.D2', 32 * 2 * PI / HIT.N / HIT.eta); shown('y.w', W.Cd); shown('y.we', W.Cs); } ends('a.c0', 'a.c1', r('back', Z), 100); near(num('e4.s'), 0.3, 0.1, 'read from the figure'); near(num('e4.g'), 0.88, 0.08, 'read from the figure');
+  // problems
+  const w = sqrt(12 * (1 / 12 + 9 / 12)), e = 100 * gauss(1) ** 2 * gauss(3) ** 2, c2 = 1 / sqrt((2 * mid(z => 1.6 * exp(z) ** (4 / 3), log(PI) - 30, log(PI), 60000)) ** 1.5), k3 = above(0.004, PI / 0.04), sm = (0.17 * 0.004) ** 2 * smag([[50, 0, 0], [0, -50, 0], [0, 0, 0]]) * 1e5, ve = 0.07 * 0.004 ** 2 * vre([[50, 0, 0], [0, -50, 0], [0, 0, 0]]) * 1e5;
+  shown('p1.w', w); shown('p1.e', e); shown('p2.c', c2); shown('p2.f', 169 / 289); shown('p3.k', 1e3 * k3); shown('p3.r', 100 - 5000 * k3); shown('p4.p', 0.12); shown('p4.c', 200 * sqrt(0.12 / 216000)); shown('p5.a', cbrt(4)); shown('p5.c', sqrt(2.4e-6 / 3e-4)); shown('p6.s', sm); shown('p6.v', ve);
+  answers([[w, e], [c2, 169 / 289], [1e3 * k3, 100 - 5000 * k3], [0.12, 200 * sqrt(0.12 / 216000)], [cbrt(4), sqrt(0.008)], [sm, ve]], 2e-3);
+};

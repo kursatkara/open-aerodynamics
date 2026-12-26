@@ -1,0 +1,307 @@
+<!-- One source for the notes and the slides. The comment at the top of ../thin-airfoil-theory/section.html lists what can be used. -->
+
+<section class="page" id="n-idea" data-title="The idea">
+  <div class="first">
+  <p class="eyebrow">Turbulence and large-eddy simulation</p>
+  <h1>Filtering and Subgrid Models</h1>
+  <dl class="facts"><div><dt>Level</dt><dd>Graduate.</dd></div><div><dt>Before you start</dt><dd>Turbulence statistics and spectra. RANS, LES and DNS. Index notation.</dd></div><div><dt>Afterwards you can</dt><dd>derive the filtered equations, explain the constant of a subgrid model, test a model against direct simulation, and choose one for a flow with walls.</dd></div></dl>
+  </div>
+  <div class="r"><div>
+    <h2>The idea</h2>
+    <p>The grid of an LES cannot hold the small eddies. They still act on the large ones, mainly by <b>taking energy out</b>. A subgrid model replaces this action. It never sees the small eddies, only the velocity on the grid.</p>
+    <p>We treat three questions in this order. What exactly is missing? How much energy must a model take out? And how do we find out whether it is good?</p>
+  </div><aside>In this section a bar is a <b>filter</b> and \(\langle\;\rangle\) is a mean. In the section before, the bar was the mean.</aside></div>
+  {{fig:field}}
+  <div class="r"><div>
+    <p>A cut through our direct simulation of isotropic turbulence. Left: one velocity component. Middle: the same after a box filter, which is the best that an LES could give. Right: the energy that passes the filter size at each point. Red goes to the small eddies, blue comes back.</p>
+  </div><aside>\(192^3\) points, \(Re_\lambda={{v:d.R}}\). The filter is 12 grid points wide, or \({{v:d.D}}\,\eta\).</aside></div>
+</section>
+
+<section class="slide title" id="s-title" data-title="Filtering and subgrid models">
+  <p class="eyebrow">Turbulence and large-eddy simulation</p>
+  <h2>Filtering and Subgrid Models</h2>
+  <p class="big">What must a model do for eddies that nobody sees?</p>
+  {{fig:field}}
+</section>
+
+<section class="page" id="n-filter" data-title="Filters">
+  <h2>Filters</h2>
+  <div class="r"><div>
+    <p>A. Leonard (1974) defined the large eddies by a moving average with a weight \(G\) of the width \(\Delta\):</p>
+    {{eq:filter}}
+    <p>In Fourier space the convolution is a product, \(\hat{\overline u}=\hat G(\kappa)\,\hat u\). Three filters are common:</p>
+    {{eq:transfer}}
+  </div><aside><p>The box and the Gaussian filter have the same second moment, \(\Delta^2/12\) per direction.</p><p>\(\hat G^2E\) is the spectrum of the filtered field.</p></aside></div>
+  {{fig:kernel}}
+  <div class="r"><div>
+    <ul>
+      <li><b>A filter is not a mean.</b> In general \(\overline{\overline u}\ne\overline u\) and \(\overline{u'}\ne0\) with \(u'=u-\overline u\). Only the sharp cut-off can be repeated without change.</li>
+      <li><b>Filters commute with derivatives</b> only if \(\Delta\) is constant. On a stretched grid \(\overline{\partial u/\partial x}\ne\partial\overline u/\partial x\). The error is of the order \(\Delta^2\) with smooth stretching. At a jump of the cell size by two it is not small.</li>
+      <li><b>Most codes never filter.</b> The grid and the scheme together are the filter, and nobody knows its exact form. \(\Delta=(\Delta x\Delta y\Delta z)^{1/3}\) is a convention.</li>
+    </ul>
+    <h3>Example 1: what passes?</h3>
+    <p class="problem">A box filter has \(\Delta=0.10\) m. Which part of the energy of waves with the length 0.20 m remains, and which part of those with 0.80 m?</p>
+    <p>\(\kappa\Delta/2=\pi\Delta/\ell=\pi/2\) and \(\pi/8\). \(\hat G^2=(2/\pi)^2=\mathbf{{{v:e1.a}}}\) and \(\mathbf{{{v:e1.b}}}\).</p>
+  </div><aside>So a filtered field has already lost part of the energy of the waves that the grid can show. Compare an LES with a <b>filtered</b> direct simulation or experiment, not with the raw one.</aside></div>
+</section>
+
+<section class="slide" id="s-filter" data-title="Three filters">
+  <h2>Three filters</h2>
+  {{fig:kernel}}
+  <p class="ask">Which filter can be applied twice without a further change?</p>
+</section>
+
+<section class="page" id="n-equations" data-title="The filtered equations">
+  <h2>The filtered equations</h2>
+  <div class="r"><div>
+    <p>Filter the equations for constant density and constant \(\Delta\). Only the product needs care. We add and subtract \(\overline u_i\overline u_j\):</p>
+    {{eq:les}}
+    <p>The <b>subgrid stress</b> is what the product of the filtered velocities lacks:</p>
+    {{eq:tau}}
+    <p>It looks like the Reynolds stress, but it is a random field of its own at each moment. It depends on the filter. And it contains the large eddies as well: with \(u=\overline u+u'\),</p>
+    <div class="eq">\[ \tau_{ij}=\underbrace{\overline{\overline u_i\overline u_j}-\overline u_i\overline u_j}_{\text{Leonard}}+\underbrace{\overline{\overline u_iu'_j}+\overline{u'_i\overline u_j}}_{\text{cross}}+\underbrace{\overline{u'_iu'_j}}_{\text{small eddies}} \]</div>
+  </div><aside><p>The sum \(\tau_{ij}\) is the same for observers that move at different constant speeds. The Leonard and the cross terms alone are not (C. G. Speziale, 1985). This is a reason to model the sum.</p><p>Only the part of \(\tau_{ij}\) without the trace needs a model for constant density. \(\tfrac13\tau_{kk}\) goes into the pressure.</p></aside></div>
+  <div class="r"><div>
+    <p><b>The energy of the large eddies.</b> Multiply by \(\overline u_i\):</p>
+    {{eq:energy}}
+    <p>\(\Pi\) is the energy per unit mass and time that passes the size \(\Delta\). Its sign is not fixed. \(\Pi<0\) at a point is called <b>backscatter</b>. If \(\Delta\gg\eta\), the viscous term is negligible. In steady turbulence the mean transfer is then the dissipation, \(\langle\Pi\rangle=\varepsilon\).</p>
+    <h3>Example 2: how much is hidden?</h3>
+    <p class="problem">In the wind above a town \(\varepsilon=0.020\) m²/s³ and \(k=2.0\) m²/s². The cells measure 2 m. Estimate the energy \(k_r\) of the eddies below the grid with \(C=1.5\).</p>
+    {{eq:residual}}
+    <p>\(k_r=2.25\left(\dfrac{0.020(2)}{\pi}\right)^{2/3}=\mathbf{{{v:e2.k}}}\) m²/s², which is {{v:e2.p}}% of \(k\).</p>
+  </div><aside>The formula assumes that \(\pi/\Delta\) lies in the inertial range. Near the ground, where the eddies are as small as their height, it does not hold.</aside></div>
+</section>
+
+<section class="slide" id="s-equations" data-title="The filtered equations">
+  <h2>One new term</h2>
+  <div class="c2 w">
+    <div>
+      {{tex:les}}
+      {{tex:tau}}
+      <p class="ask">What does \(\tau_{ij}\) become when \(\Delta\to0\)? And when \(\Delta\) is larger than all eddies?</p>
+    </div>
+    <div class="space"><span>\(\Pi=-\tau_{ij}\overline S_{ij}\)</span></div>
+  </div>
+</section>
+
+<section class="page" id="n-smagorinsky" data-title="The Smagorinsky model">
+  <h2>The Smagorinsky model</h2>
+  <div class="r"><div>
+    <p>J. Smagorinsky wrote it down in 1963 for a model of the atmosphere. A mixing length \(C_s\Delta\) and the strain on the grid give a viscosity:</p>
+    {{eq:smag}}
+    <p>Now \(\Pi=\nu_s|\overline S|^2\ge0\) at every point. The model only takes energy out.</p>
+    <p><b>The constant</b> follows from the energy balance (D. K. Lilly, 1967). For a sharp cut-off in the inertial range, the strain on the grid is known:</p>
+    {{eq:strain}}
+    <p>The model must take out \(\varepsilon\). We replace \(\langle|\overline S|^3\rangle\) by \(\langle|\overline S|^2\rangle^{3/2}\):</p>
+    {{eq:lilly}}
+    <p>\(C=1.5\) gives \(C_s=\mathbf{{{v:l.c}}}\).</p>
+  </div><aside><p>\(\langle|\overline S|^3\rangle\) is larger than \(\langle|\overline S|^2\rangle^{3/2}\), so the true constant is a little lower.</p><p>In flows with mean shear, codes use 0.1 or less. J. W. Deardorff (1970) found 0.1 in the first LES of a channel. The mean shear is a part of \(|\overline S|\), but the turbulence does not take energy from the grid at that rate.</p></aside></div>
+  <div class="r"><div>
+    <h3>Example 3: the size of the model</h3>
+    <p class="problem">Use the wind of example 2 with \(C_s=0.17\). Find \(|\overline S|\) and \(\nu_s\), and compare \(\nu_s\) with \(\nu=1.5\times10^{-5}\) m²/s.</p>
+    <p>\(|\overline S|=\sqrt{2.25}\,(0.020)^{1/3}\left(\dfrac\pi2\right)^{2/3}={{v:e3.s}}\) s⁻¹ and \(\nu_s=(0.34)^2|\overline S|=\mathbf{{{v:e3.n}}}\) m²/s, {{v:e3.r}} times \(\nu\).</p>
+    <p>Check: \(\nu_s|\overline S|^2={{v:e3.e}}\) m²/s³. This is \(\varepsilon\), as it must be.</p>
+  </div><aside>With \(\nu_s\sim\Delta^{4/3}\) the grid sets the viscosity. The smallest eddies on the grid always have a Reynolds number of the same order, whatever the air is.</aside></div>
+  <div class="lines"><span>Half the cell size: how do \(\nu_s\), \(|\overline S|\) and \(\langle\Pi\rangle\) change?</span></div>
+</section>
+
+<section class="slide" id="s-smagorinsky" data-title="The Smagorinsky model">
+  <h2>One constant from the energy balance</h2>
+  <div class="c2 w">
+    <div>
+      {{tex:smag}}
+      {{tex:lilly}}
+    </div>
+    <div class="space"><span>Derive \(C_s\) for \(C=1.5\)</span></div>
+  </div>
+</section>
+
+<section class="page" id="n-prior" data-title="Test 1: against filtered data">
+  <h2>Test 1: against filtered data</h2>
+  <div class="r"><div>
+    <p>A direct simulation knows \(\tau_{ij}\) at every point. Filter its velocity, compute the exact stress and the stress of the model, and compare. This is an <b>a priori test</b> (R. A. Clark, J. H. Ferziger and W. C. Reynolds, 1979).</p>
+  </div><aside>Correlation: mean over the six components, all points of the box. Gaussian filter.</aside></div>
+  {{fig:prior}}
+  <div class="r"><div>
+    <ul>
+      <li>The <b>mean</b> transfer is right with \(C_s={{v:a.lo}}\) for the narrowest filter and {{v:a.hi}} for the widest. For narrow filters the viscosity still takes a part of the energy, and the constant is lower than Lilly’s.</li>
+      <li>The stress at a <b>point</b> is wrong. The correlation with the Smagorinsky model is only {{v:a.s0}} to {{v:a.s1}}. The stress is not parallel to the strain.</li>
+      <li>Energy comes back at {{v:a.b0}} to {{v:a.b1}}% of all points with the Gaussian filter, and at {{v:a.c0}} to {{v:a.c1}}% with the sharp cut-off. How much backscatter there is depends on the filter.</li>
+      <li>A Taylor series of the filter gives the <b>gradient model</b>:</li>
+    </ul>
+    {{eq:clark}}
+    <p>Its correlation is {{v:a.g1}} for a narrow filter and still {{v:a.g0}} for the widest one. Is it the better model? In a simulation it is unstable: it takes out too little energy, and it can amplify small waves without limit.</p>
+  </div><aside><p>The lesson of forty years of such tests: <b>a high correlation does not make a good model, and a low one does not make a bad model.</b></p><p>It holds for models trained by machine learning as well.</p></aside></div>
+  <div class="r"><div>
+    <h3>Example 4: read the figure</h3>
+    <p class="problem">An LES has cells of \(20\eta\). Which correlation do you expect for both models?</p>
+    <p>About {{v:e4.s}} for Smagorinsky and {{v:e4.g}} for the gradient model.</p>
+  </div></div>
+</section>
+
+<section class="slide" id="s-prior" data-title="Test against filtered data">
+  <h2>Right on average, wrong at every point</h2>
+  {{fig:prior}}
+  <p class="ask">Which of the two models would you put into a code?</p>
+</section>
+
+<section class="page" id="n-post" data-title="Test 2: run the model">
+  <h2>Test 2: run the model</h2>
+  <div class="r"><div>
+    <p>The test that counts is the <b>a posteriori test</b>: start an LES from the filtered field, let it run, and compare the statistics with the filtered direct simulation. We did this for three grids and three models, for {{v:p.T}} turnover times.</p>
+  </div><aside>One turnover time is \(k/\varepsilon\) at the start. The code has no numerical dissipation (Fourier series in all directions), so the model acts alone.</aside></div>
+  {{fig:post}}
+  <div class="r"><div>
+    <h3>Try this</h3>
+    <ol>
+      <li>Which model is best on \(32^3\) points? Is it the same on \(64^3\)?</li>
+      <li>Without a model, where does the energy collect? Why there?</li>
+      <li>Which part of the spectrum is nearly right in all cases?</li>
+    </ol>
+    <p><b>Without a model</b> the energy arrives at the smallest waves of the grid and cannot leave. It piles up. In a code with numerical dissipation the error is hidden: the scheme removes it, at a rate that nobody has chosen.</p>
+    <p><b>With \(C_s=0.17\)</b> the energy at the end is {{v:p.e2}}% of the filtered value on \(32^3\) points, with \(C_s=0.10\) {{v:p.e1}}%, and without a model {{v:p.e0}}%. \(C_s=0.17\) takes out too much here, because the viscosity already does a part of the work. On \(64^3\) points the run without a model has the best total energy. Its smallest waves still hold several times too much.</p>
+  </div><aside><p>Note what we compare: the energy of the first {{v:p.k}} wavenumbers, which all grids hold.</p><p>A mean profile is less sensitive than a spectrum, and a spectrum less than a skewness. Compare the statistic that you need.</p></aside></div>
+</section>
+
+<section class="slide" id="s-post" data-title="Live: run the model">
+  <h2>LES against filtered direct simulation</h2>
+  {{fig:post}}
+</section>
+
+<section class="page" id="n-dynamic" data-title="The dynamic procedure">
+  <h2>The dynamic procedure</h2>
+  <div class="r"><div>
+    <p>M. Germano, U. Piomelli, P. Moin and W. H. Cabot (1991): the smallest eddies on the grid can tell the constant. Apply a second, wider filter \(\widehat{\;\;}\) of the width \(\alpha\Delta\) to the LES velocity. The stress between the two filters is <b>known</b>:</p>
+    {{eq:germano}}
+    <p>\(T_{ij}=\widehat{\overline{u_iu_j}}-\widehat{\overline u}_i\widehat{\overline u}_j\) is the subgrid stress for the wide filter. Use the Smagorinsky model with the <b>same</b> constant for \(T_{ij}\) and \(\tau_{ij}\). Least squares then give the constant from six equations (D. K. Lilly, 1992):</p>
+    {{eq:dynamic}}
+  </div><aside><p>Check it: write out \(\widehat\tau_{ij}=\widehat{\overline{u_iu_j}}-\widehat{\overline u_i\overline u_j}\) and subtract.</p><p>The trace of \(L_{ij}\) is left out, as in \(\tau_{ij}\). It drops out of the product, because \(M_{ii}=0\).</p></aside></div>
+  {{fig:two}}
+  <div class="r"><div>
+    <p>The mean \(\langle\;\rangle\) is needed. At a single point the ratio changes sign, and a viscosity that stays negative is unstable. One averages over homogeneous directions, over a few cells, or along the path of a fluid particle (C. Meneveau and coworkers, 1996).</p>
+    <p>In our simulation, for box filters up to \(\Delta={{v:y.D}}\,\eta\), it finds \(C_s={{v:y.lo}}\) to {{v:y.hi}} without any tuning. The exact transfer needs {{v:y.elo}} to {{v:y.ehi}}. This is the right size, but too high by a quarter to a third.</p>
+    <p><b>What is assumed:</b> the constant is the same at \(\Delta\) and \(\alpha\Delta\). Next to a wall, or when \(\alpha\Delta\) is as large as the eddies, this fails. At \(\Delta={{v:y.D2}}\,\eta\) the procedure gives {{v:y.w}} instead of {{v:y.we}}. Scale-dependent models measure the change with a third filter (F. Porté-Agel and coworkers, 2000).</p>
+    <h3>Example 5: which \(\alpha\)?</h3>
+    <p class="problem">Both filters are Gaussian, the test filter with twice the width. Which width does the double filter have?</p>
+    <p>The squares add: \(\sqrt{1^2+2^2}\,\Delta=\mathbf{{{v:e5.a}}}\,\Delta\), so \(\alpha^2=5\) and not 4.</p>
+  </div><aside><p>The procedure is not a model. It finds the constant of any model.</p><p>The constant goes to zero in laminar flow and at a wall by itself. This is its main advantage.</p></aside></div>
+</section>
+
+<section class="slide" id="s-dynamic" data-title="The dynamic procedure">
+  <h2>Ask the smallest eddies on the grid</h2>
+  <div class="c2 w">
+    <div>
+      {{tex:germano}}
+      {{tex:dynamic}}
+      <p class="ask">What happens if the constant is computed at each point, without a mean?</p>
+    </div>
+    <div class="space"><span>Between the two filters everything is known</span></div>
+  </div>
+</section>
+
+<section class="page" id="n-walls" data-title="Shear, rotation and walls">
+  <h2>Shear, rotation and walls</h2>
+  <div class="r"><div>
+    <p>At a smooth wall \(u'\sim y\), \(w'\sim y\) and, by continuity, \(v'\sim y^2\). So \(\tau_{12}\sim y^3\) and \(\nu_s\) must fall as \(y^3\). In the Smagorinsky model \(|\overline S|\) is largest at the wall, and \(\nu_s\) does not vanish there. The first remedy was a damping function, \(\Delta\left(1-e^{-y^+/25}\right)\). It needs the distance to the wall and \(u_\tau\), which are awkward on complex shapes.</p>
+    <p>Two models use other invariants of the velocity gradient \(g_{ij}=\partial\overline u_i/\partial x_j\), with \(g^2_{ij}=g_{ik}g_{kj}\). <b>WALE</b> (F. Nicoud and F. Ducros, 1999):</p>
+    {{eq:wale}}
+    <p><b>Vreman</b> (A. W. Vreman, 2004), with \(c\approx2.5\,C_s^2\):</p>
+    {{eq:vreman}}
+  </div><aside><p>WALE falls as \(y^3\), Vreman’s model as \(y\). Both vanish in a laminar shear flow, so transition is possible without a switch.</p><p>If the grid does not resolve the wall layer, a model that vanishes at the wall is not enough. The section on walls treats this.</p></aside></div>
+  <table class="words">
+    <tr><th>\(\nu_s/(\text{constant}\cdot\Delta^2a)\)</th><th>Smagorinsky</th><th>WALE</th><th>Vreman</th></tr>
+    <tr><td>shear, \(g_{12}=a\)</td><td>{{v:w.s1}}</td><td>{{v:w.w1}}</td><td>{{v:w.v1}}</td></tr>
+    <tr><td>rotation, \(g_{12}=-a\), \(g_{21}=a\)</td><td>{{v:w.s2}}</td><td>{{v:w.w2}}</td><td>{{v:w.v2}}</td></tr>
+    <tr><td>plane strain, \(g_{11}=a\), \(g_{22}=-a\)</td><td>{{v:w.s3}}</td><td>{{v:w.w3}}</td><td>{{v:w.v3}}</td></tr>
+  </table>
+  <div class="r"><div>
+    <p>No model is right in all rows. In the core of a strong vortex, which is close to solid rotation, the exact transfer is small. WALE and Vreman’s model damp the vortex there, the Smagorinsky model does not. In a plane shear layer the reverse holds. The \(\sigma\) model (F. Nicoud and coworkers, 2011) uses the singular values of \(g_{ij}\) and vanishes in all three rows.</p>
+    <h3>Example 6: a tip vortex</h3>
+    <p class="problem">The core rotates with \(a=400\) s⁻¹, the cells measure 2 mm. Find \(\nu_s\) of Vreman’s model with \(c=0.07\), and compare with air.</p>
+    <p>\(\nu_s=0.07(0.002)^2(400)(0.707)=\mathbf{{{v:e6.n}}}\times10^{-5}\) m²/s, {{v:e6.r}} times \(\nu\). The core diffuses faster than it should.</p>
+  </div><aside>For a wing tip or a rotor wake, plot \(\nu_s/\nu\) in the core before you trust the decay of the vortex.</aside></div>
+</section>
+
+<section class="slide" id="s-walls" data-title="Three simple flows">
+  <h2>Three simple flows, three models</h2>
+  <table class="words">
+    <tr><th>\(\nu_s/(\text{constant}\cdot\Delta^2a)\)</th><th>Smagorinsky</th><th>WALE</th><th>Vreman</th></tr>
+    <tr><td>shear</td><td>{{v:w.s1}}</td><td>{{v:w.w1}}</td><td>{{v:w.v1}}</td></tr>
+    <tr><td>rotation</td><td>{{v:w.s2}}</td><td>{{v:w.w2}}</td><td>{{v:w.v2}}</td></tr>
+    <tr><td>plane strain</td><td>{{v:w.s3}}</td><td>{{v:w.w3}}</td><td>{{v:w.v3}}</td></tr>
+  </table>
+  <p class="ask">Which model for a laminar boundary layer before transition? Which for a vortex core?</p>
+</section>
+
+<section class="page" id="n-more" data-title="Beyond one viscosity">
+  <h2>Beyond one viscosity</h2>
+  <div class="r"><div>
+    <p><b>An equation for the hidden energy.</b> The Smagorinsky model assumes that transfer and dissipation balance at each moment. With a transport equation for \(k_s=\tfrac12\tau_{ii}\) they need not:</p>
+    {{eq:ksgs}}
+    <p>The inertial range gives both constants: \(C_e=\pi\left(\dfrac2{3C}\right)^{3/2}={{v:k.e}}\) and \(C_k=\dfrac1\pi\left(\dfrac2{3C}\right)^{3/2}={{v:k.k}}\) for \(C=1.5\). This form is common in models of the atmosphere, where buoyancy adds a term.</p>
+    <p><b>Mixed models</b> add a similarity or gradient term for the structure of the stress to a viscosity that takes out the energy (J. Bardina and coworkers, 1980).</p>
+    <p><b>Implicit LES</b> has no model. An upwind or filtered scheme damps the smallest waves. This can work well if the damping acts only close to the cut-off, which needs a scheme of high order. But the “model” then changes with the grid, the time step and the Mach number.</p>
+    <p><b>Learned models.</b> A network can be trained to give \(\tau_{ij}\) or a constant from the filtered velocity. The tests are the same as for all models, and the second one is the harder: stable in a run, at another Reynolds number, on another grid, near a wall.</p>
+  </div><aside><p>Derive \(C_e\): put \(k_r\) of page 3 into \(\varepsilon=C_ek_r^{3/2}/\Delta\).</p><p>\(C_s^2=C_k\sqrt{C_k/C_e}\) connects both forms, and returns {{v:l.c}}.</p></aside></div>
+  <div class="r"><div>
+    <p><b>Does an LES converge?</b> If \(\Delta\) is tied to the grid, a finer grid changes the equations as well. The solution moves toward DNS and never settles before it. S. B. Pope (2004) calls this <b>numerical LES</b>. In <b>physical LES</b> \(\Delta\) is fixed and the grid is refined until the numerical error is small. This is a clean test, and it costs 16 times the work for \(h=\Delta/2\).</p>
+    <h3>Example 7: the price of a clean test</h3>
+    <p class="problem">An LES with \(h=\Delta\) took 6 hours. How long does it take with \(h=\Delta/2\) and \(h=\Delta/3\), at the same \(\Delta\)?</p>
+    <p>\(2^4(6)=\mathbf{{{v:e7.a}}}\) hours and \(3^4(6)=\mathbf{{{v:e7.b}}}\) hours, for cells in three directions and the time step.</p>
+  </div><aside>For the same price, \(h=\Delta\) with half the \(\Delta\) resolves more of the energy. This is why most people take the finer \(\Delta\), and then cannot say how large the numerical error is.</aside></div>
+</section>
+
+<section class="slide" id="s-summary" data-title="Summary">
+  <h2>What we know now</h2>
+  <div class="c2">
+    <div>
+      <ul>
+        <li>\(\tau_{ij}=\overline{u_iu_j}-\overline u_i\overline u_j\) is a property of the flow and of the filter.</li>
+        <li>First duty of a model: \(\langle\Pi\rangle=\varepsilon\)</li>
+        <li>\(C_s=0.17\) from the inertial range, less with shear</li>
+      </ul>
+    </div>
+    <div>
+      <ul>
+        <li>Correlation with data is not enough. Run the model.</li>
+        <li>The dynamic procedure finds the constant.</li>
+        <li>WALE and Vreman vanish in laminar shear.</li>
+      </ul>
+      <p class="ask">Your LES agrees with the experiment for the mean and not for the spectrum. What do you change first?</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="s-blank" data-title="Work space">
+  <div class="space tall"><span>Work space</span></div>
+</section>
+
+<section class="page" id="n-practice1" data-title="Practice: filters and the constant">
+  <h2>Practice</h2>
+  <p class="intro">Work on the page, then enter your answer. Each problem has hints and a full solution.</p>
+  {{prob:1}}
+  {{prob:2}}
+</section>
+
+<section class="page" id="n-practice2" data-title="Practice: energy">
+  {{prob:3}}
+  {{prob:4}}
+</section>
+
+<section class="page" id="n-practice3" data-title="Practice: models">
+  {{prob:5}}
+  {{prob:6}}
+</section>
+
+<section class="page" id="n-reference" data-title="Key equations and further reading">
+  <h2>Key equations</h2>
+  <div class="keyeq"><div><h3>Subgrid stress</h3>{{tex:tau}}<h3>Lilly’s constant</h3><div class="eq">\[ C_s=\frac1\pi\left(\frac2{3C}\right)^{3/4} \]</div></div><div><h3>Smagorinsky model</h3><div class="eq">\[ \nu_s=(C_s\Delta)^2\sqrt{2\overline S_{ij}\overline S_{ij}} \]</div><h3>Transfer</h3><div class="eq">\[ \Pi=-\tau_{ij}\overline S_{ij} \]</div></div></div>
+  <h3>Symbols</h3>
+  <table class="sym">
+    <tr><td>\(\Delta\), \(h\)</td><td>filter width, cell size</td><td>\(\overline S_{ij}\)</td><td>strain rate of the filtered field</td></tr>
+    <tr><td>\(\nu_s\)</td><td>subgrid viscosity</td><td>\(\langle\;\rangle\)</td><td>mean over homogeneous directions</td></tr>
+    <tr><td>\(k_r\), \(k_s\)</td><td>energy below the filter</td><td>\(C\)</td><td>1.5, constant of the spectrum</td></tr>
+  </table>
+  <h3>Go further</h3>
+  <ul class="refs"><li><b>Playground:</b> <a href="../playgrounds/what-the-grid-sees.html">what the grid sees</a>.</li><li><b>Colab notebook:</b> <a href="{{notebook}}">a small spectral code: direct simulation, filtering, tests of three models, and an LES</a>, with exercises.</li><li>S. B. Pope, <i>Turbulent Flows</i>, Cambridge University Press, 2000. Chapter 13.</li><li>C. Meneveau and J. Katz, “Scale-invariance and turbulence models for large-eddy simulation,” <i>Annual Review of Fluid Mechanics</i> 32, 2000.</li><li>M. Germano, U. Piomelli, P. Moin and W. H. Cabot, “A dynamic subgrid-scale eddy viscosity model,” <i>Physics of Fluids A</i> 3, 1760–1765, 1991.</li><li>S. B. Pope, “Ten questions concerning the large-eddy simulation of turbulent flows,” <i>New Journal of Physics</i> 6, 35, 2004.</li><li>A. W. Vreman, “An eddy-viscosity subgrid-scale model for turbulent shear flow,” <i>Physics of Fluids</i> 16, 3670, 2004.</li><li>F. Nicoud, H. Baya Toda, O. Cabrit, S. Bose and J. Lee, “Using singular values to build a subgrid-scale model for large eddy simulations,” <i>Physics of Fluids</i> 23, 085106, 2011.</li></ul>
+</section>

@@ -1,0 +1,319 @@
+<!-- One source for the notes and the slides. The comment at the top of ../thin-airfoil-theory/section.html lists what can be used. -->
+
+<section class="page" id="n-idea" data-title="The idea">
+  <div class="first">
+  <p class="eyebrow">Turbulence and large-eddy simulation</p>
+  <h1>RANS, LES and DNS</h1>
+  <dl class="facts"><div><dt>Level</dt><dd>Undergraduate. Three pages are for graduate students.</dd></div><div><dt>Before you start</dt><dd>Turbulence statistics and spectra.</dd></div><div><dt>Afterwards you can</dt><dd>say what each method computes and what it guesses, estimate its cost, and question a CFD result.</dd></div></dl>
+  </div>
+  <div class="r"><div>
+    <h2>The idea</h2>
+    <p>The eddies behind a building range from tens of meters to less than a millimeter. A computer can rarely hold all of them. There are three answers, and they differ in what is computed and what is replaced by a model:</p>
+    <ul>
+      <li><b>DNS</b>, direct numerical simulation: every eddy is computed. No turbulence model.</li>
+      <li><b>LES</b>, large-eddy simulation: eddies larger than the grid are computed. The effect of the smaller ones is modeled.</li>
+      <li><b>RANS</b>, Reynolds-averaged Navier–Stokes equations: only the mean flow is computed. The effect of all eddies is modeled.</li>
+    </ul>
+  </div><aside>The large eddies carry the energy and depend on the shape of the body. The small ones are more alike in all flows. So a model for only the small ones can be simple. This is the case for LES.</aside></div>
+  {{fig:three}}
+  <div class="r"><div>
+    <p>The same record of the wind as the three methods would see it. RANS gives one number, the mean, and a second one from its model, the strength \(k\) of the fluctuations. LES gives a record, but without the fast part.</p>
+  </div><aside>Computed from the record of the first section. For LES all waves shorter than \(2h\) are left out, with cells of \(h=L/15\).</aside></div>
+</section>
+
+<section class="slide title" id="s-title" data-title="RANS, LES and DNS">
+  <p class="eyebrow">Turbulence and large-eddy simulation</p>
+  <h2>RANS, LES and DNS</h2>
+  <p class="big">What is computed, and what is guessed?</p>
+  {{fig:three}}
+</section>
+
+<section class="page" id="n-rans" data-title="RANS: model all eddies">
+  <h2>RANS: model all eddies</h2>
+  <div class="r"><div>
+    <p>Average the momentum equation. The mean flow then obeys</p>
+    {{eq:rans}}
+    <p>The <b>Reynolds stress</b> \(-\overline{u'_iu'_j}\) has six new unknowns. Most models follow J. Boussinesq (1877). Eddies mix momentum as molecules do, only much more strongly:</p>
+    {{eq:boussinesq}}
+    <p>One unknown is left, the <b>eddy viscosity</b> \(\nu_t\). It is a property of the flow and not of the air. It has the unit of a velocity times a length, and a two-equation model finds these from two transport equations. In the \(k\)–\(\varepsilon\) model:</p>
+    {{eq:nut}}
+  </div><aside><p>An index that occurs twice in a product is summed over 1, 2, 3.</p><p>\(k\)–\(\omega\) models use \(\omega\sim\varepsilon/k\). The model of P. Spalart and S. Allmaras has one equation, for \(\nu_t\) itself.</p></aside></div>
+  <div class="r"><div>
+    <h3>Example 1: how strong is the mixing?</h3>
+    <p class="problem">Behind the building of the first section \(u'=2.0\) m/s in all directions and \(\varepsilon=0.53\) m²/s³. Find \(k\) and \(\nu_t\), and compare \(\nu_t\) with \(\nu=1.5\times10^{-5}\) m²/s.</p>
+    <p>\(k=\tfrac32(2.0)^2=6.0\) m²/s² and \(\nu_t=\dfrac{0.09(6.0)^2}{0.53}=\mathbf{{{v:e1.n}}}\) m²/s. This is {{v:e1.r}} times \(\nu\).</p>
+  </div><aside>RANS sees air that is thicker than honey. This is why its solutions are smooth and steady, and why a coarse grid is enough.</aside></div>
+  <table class="words">
+    <tr><th>RANS works well for</th><th>RANS is unreliable for</th></tr>
+    <tr><td>attached boundary layers, wings in cruise</td><td>stall and flow behind blunt bodies</td></tr>
+    <tr><td>comparing similar shapes</td><td>gusts, peak loads, noise: anything that needs a record in time</td></tr>
+    <tr><td>many cases at low cost</td><td>strong swirl, corners, strong curvature</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="s-rans" data-title="RANS">
+  <h2>RANS: one viscosity for all eddies</h2>
+  <div class="c2 w">
+    <div>
+      {{tex:boussinesq}}
+      {{tex:nut}}
+      <p class="ask">Is \(\nu_t\) a property of the air?</p>
+    </div>
+    <div class="space"><span>Where is it large?</span></div>
+  </div>
+</section>
+
+<section class="page" id="n-les" data-title="LES: compute the large eddies">
+  <h2>LES: compute the large eddies</h2>
+  <div class="r"><div>
+    <p>A grid with cells of the size \(h\) cannot show a wave shorter than \(2h\), so the largest wavenumber is \(\pi/h\). The spectrum tells how much of the energy is on the grid:</p>
+    {{eq:resolved}}
+    <p>S. B. Pope suggests to call a simulation an LES if about <b>80%</b> of the energy is resolved everywhere. The rest passes its energy to the smallest eddies in a way that a simple model can describe.</p>
+  </div></div>
+  <div class="pair">
+    {{fig:cut}}
+    <div>
+      <p>For a high Reynolds number, 80% needs cells of about \(L/{{v:s.n}}\), where \(L=k^{3/2}/\varepsilon\). 90% needs \(L/{{v:s.m}}\), {{v:s.q}} times as many cells in three dimensions. The last few percent are the expensive ones.</p>
+      <p><b>The Reynolds number does not appear.</b> Away from walls, the cost of LES depends on the size of the large eddies only. Near a wall this is no longer true, because there the large eddies are small.</p>
+    </div>
+  </div>
+  <div class="r"><div>
+    <h3>Example 2: a grid for the wind behind a building</h3>
+    <p class="problem">The large eddies behind a building have \(k=6.0\) m²/s² and \(\varepsilon=0.53\) m²/s³. Which cells resolve 80% of the energy? How many are in a box of 200 m by 100 m by 80 m?</p>
+    <p>\(L=\dfrac{6.0^{3/2}}{0.53}={{v:e2.L}}\) m, so \(h=\dfrac L{ {{v:s.n}} }=\mathbf{{{v:e2.h}}}\) m. The box needs \(\mathbf{{{v:e2.n}}}\) million cells. With 90% it would be {{v:e2.m}} million.</p>
+  </div><aside>In practice one uses smaller cells near the edges of the building, where the shear layers begin and the eddies are thinner. The scheme also damps waves of a few cells, so the real limit is coarser than \(2h\).</aside></div>
+</section>
+
+<section class="slide" id="s-les" data-title="Live: what the grid holds">
+  <h2>How much of the energy is on the grid?</h2>
+  {{fig:share}}
+</section>
+
+<section class="page" id="n-dns" data-title="DNS and its price">
+  <h2>DNS and its price</h2>
+  <div class="r"><div>
+    <p>DNS must hold the largest eddies in its box and the smallest in its cells. With \(L/\eta\sim Re_L^{3/4}\) and a time step that shrinks with the cells:</p>
+    {{eq:dns}}
+    <p>Ten times the Reynolds number costs a thousand times the work. DNS is a tool for research. It gives every quantity at every point, also those that no probe can measure, at moderate Reynolds numbers.</p>
+  </div><aside>The largest simulation of a channel flow by M. Lee and R. D. Moser (2015) had \(10\,240\times1536\times7680\) points, for \(Re_\tau=5200\). The boundary layer on the wing of an airliner reaches higher values.</aside></div>
+  {{fig:share}}
+  <div class="r"><div>
+    <h3>Try this</h3>
+    <ol>
+      <li>Set 80% at \(Re_L=10^4\). Raise the Reynolds number to \(10^7\). What happens to the share of the energy, and what to the number of cells for DNS?</li>
+      <li>Which share do cells of the size \(L\) hold? Is this an LES?</li>
+    </ol>
+    <h3>Example 3: one day</h3>
+    <p class="problem">A DNS at \(Re_L=2000\) takes one day. How long does the same flow take at \(Re_L=10\,000\) on the same machine?</p>
+    <p>\(5^3=\mathbf{125}\) days, with \(5^{9/4}=\mathbf{{{v:e3.n}}}\) times the memory.</p>
+  </div><aside>The number of cells for DNS in the figure uses \(h=2\eta\). This is enough for most statistics of second order.</aside></div>
+</section>
+
+<section class="page" id="n-wall" data-title="What walls cost">
+  <h2>What walls cost</h2>
+  <div class="r"><div>
+    <p>Near a wall the largest eddies are as large as their distance to the wall. An LES that resolves them needs cells in wall units, almost as small as DNS. An LES with a <b>wall model</b> resolves only eddies of the size \(\delta\). We count cells on a plate with the length \(L\) and the span \(b\), and use</p>
+    {{eq:layer}}
+    <p><b>With a wall model:</b> \(n\) cells in a cube with the side \(\delta\), from \(x_0\) on:</p>
+    {{eq:wm}}
+    <p><b>Resolved:</b> add \(n_y\) layers of cells with \(\Delta x^+\Delta z^+\) at the wall:</p>
+    {{eq:wr}}
+  </div><aside><p>D. R. Chapman made this estimate in 1979, H. Choi and P. Moin repeated it in 2012 with better formulas for the layer. X. I. A. Yang and K. P. Griffin (2021) added the time steps.</p><p>The integral uses \(u_\tau^2=U^2c_f/2\) and \(\int_0^LRe_x^{-1/7}dx=\tfrac76L\,Re_L^{-1/7}\).</p></aside></div>
+  {{fig:cost}}
+  <div class="r"><div>
+    <h3>Example 4: one meter of wing</h3>
+    <p class="problem">The upper side of a wing has a chord of \(L=1\) m, and we simulate a span of 0.25 m at \(Re_L=10^7\), turbulent from \(x_0=0.05\) m. Take \(n=2500\), and \(\Delta x^+=50\), \(\Delta z^+=20\), \(n_y=30\). How many cells do both methods need?</p>
+    <p>\(N_{\text{WM}}=54.7(2500)(0.25)(100)(20^{5/7}-1)=\mathbf{{{v:e4.w}}}\) million. The wall layer needs \(0.01575(0.03)(0.25)(10^{13})=\mathbf{{{v:e4.r}}}\) million more.</p>
+  </div><aside>Time steps make the difference larger. The smallest cells set the time step for all of them, unless the method can use different steps.</aside></div>
+</section>
+
+<section class="slide" id="s-wall" data-title="What walls cost">
+  <h2>Cells for a wing of 1 m by 0.25 m</h2>
+  {{fig:cost}}
+  <p class="foot">Without walls the cost of LES does not depend on \(Re\). Walls bring it back.</p>
+</section>
+
+<section class="page" id="n-choose" data-title="Choosing a method, judging a result">
+  <h2>Choosing a method, judging a result</h2>
+  <table class="words">
+    <tr><th>question</th><th>method</th></tr>
+    <tr><td>drag of twenty similar wings in cruise</td><td>RANS</td></tr>
+    <tr><td>maximum lift; flow behind a building; gusts on a deck</td><td>LES with a wall model, or a hybrid of RANS near walls and LES outside</td></tr>
+    <tr><td>why a sublayer model fails; transition on a small part</td><td>LES with resolved walls, or DNS</td></tr>
+  </table>
+  <div class="r"><div>
+    <p><b>Two different questions</b> about a result:</p>
+    <ul>
+      <li><b>Verification:</b> are the equations solved correctly? Compare with finer grids and exact solutions.</li>
+      <li><b>Validation:</b> are they the right equations? Compare with measurements, and with their uncertainty.</li>
+    </ul>
+    <p>Verification comes first. Agreement with an experiment on a coarse grid may be two errors that cancel.</p>
+    <p><b>Three grids</b> with the ratio \(r\) of the cell sizes, from fine (1) to coarse (3), give the observed order \(p\) and an estimate \(f_0\) for infinitely small cells:</p>
+    {{eq:order}}
+    <p>P. J. Roache’s <b>grid convergence index</b> turns the last change into an error bar:</p>
+    {{eq:gci}}
+  </div><aside><p><b>Ask of every CFD figure:</b></p><p>Which method, and why this one? How large are the cells, and what changes with half of them? How far away are the boundaries? What comes in at the inlet? How long was the average? Which measurement, with which uncertainty?</p><p>Colors prove nothing.</p></aside></div>
+  <div class="pair">
+    {{fig:gci}}
+    <div>
+      <h3>Example 5: three drag values</h3>
+      <p class="problem">RANS gives \(c_d=0.02180\), 0.02110 and 0.02090 on three grids, each with half the cell size of the one before. Find \(p\), \(f_0\) and the GCI.</p>
+      <p>\(p=\log_2\dfrac{0.00070}{0.00020}=\mathbf{{{v:e5.p}}}\), \(r^p=3.5\), \(f_0=0.02090-\dfrac{0.00020}{2.5}=\mathbf{{{v:e5.f}}}\) and \(\text{GCI}=\mathbf{{{v:e5.g}}}\)%.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="s-judge" data-title="Judging a result">
+  <h2>Six questions for every CFD result</h2>
+  <div class="c2">
+    <div>
+      <ul>
+        <li>Which method, and why?</li>
+        <li>How large are the cells? What changes with half of them?</li>
+        <li>How far away are the boundaries?</li>
+      </ul>
+    </div>
+    <div>
+      <ul>
+        <li>What comes in at the inlet?</li>
+        <li>How long was the average?</li>
+        <li>Which measurement, with which uncertainty?</li>
+      </ul>
+      <p class="ask">A result on a coarse grid agrees with the test. Is it right?</p>
+    </div>
+  </div>
+</section>
+
+<section class="page" id="n-anisotropy" data-title="Graduate: where the eddy viscosity fails">
+  <p class="eyebrow">Graduate</p>
+  <h2>Where the eddy viscosity fails</h2>
+  <div class="r"><div>
+    <p>Boussinesq’s relation makes two claims: the stress depends on the <b>local</b> strain at this moment, and it is <b>parallel</b> to it. Test the second in a plane channel. The mean strain has only \(\overline S_{12}\). So the model predicts \(\overline{u'^2}=\overline{v'^2}=\overline{w'^2}=\tfrac23k\).</p>
+  </div><aside>Our own direct simulation of a channel at \(Re_\tau=180\), with \(96\times80\times96\) cells and second-order differences.</aside></div>
+  {{fig:normal}}
+  <div class="r"><div>
+    <p>They are not equal. At \(y^+={{v:a.y}}\) the ratios to \(\tfrac23k\) are {{v:a.u}}, {{v:a.v}} and {{v:a.w}}. In a channel this does no harm: only \(\overline{u'v'}\) enters the mean equation, and one value of \(\nu_t\) can always fit it. In a square duct the difference \(\overline{v'^2}-\overline{w'^2}\) drives a secondary flow into the corners. Linear eddy-viscosity models give none at all.</p>
+    <p>The reason lies in the exact equation for the stresses:</p>
+    {{eq:stress}}
+    <p>The mean shear feeds only \(\overline{u'^2}\): \(P_{11}=-2\overline{u'v'}\,\partial\overline u/\partial y\) and \(P_{22}=P_{33}=0\). The pressure–strain term \(\Pi_{ij}\) then passes energy to the other two. No local, algebraic relation contains this. Rotation and curvature enter \(P_{ij}\) as well, but not \(\overline S_{ij}\).</p>
+    <p><b>History.</b> Suppose that the strain is switched off suddenly. The model stress vanishes at once. The real one decays over a time \(k/\varepsilon\).</p>
+  </div><aside><p>Reynolds-stress models solve these equations with models for \(\Pi_{ij}\), \(\varepsilon_{ij}\) and transport. They need seven equations and are harder to converge.</p><p>Quadratic relations between stress and strain cost little and give the flow in corners.</p></aside></div>
+</section>
+
+<section class="page" id="n-constants" data-title="Graduate: where the constants come from">
+  <p class="eyebrow">Graduate</p>
+  <h2>Where the constants come from</h2>
+  <div class="r"><div>
+    <p>The standard \(k\)–\(\varepsilon\) model (B. E. Launder and D. B. Spalding, 1974) has five constants: \(C_\mu=0.09\), \(C_{\varepsilon1}=1.44\), \(C_{\varepsilon2}=1.92\), \(\sigma_k=1.0\), \(\sigma_\varepsilon=1.3\).</p>
+    {{eq:ke}}
+    <p>The equation for \(k\) is modeled term by term. The one for \(\varepsilon\) is built by analogy. Simple flows fix the constants.</p>
+    <p><b>Decaying turbulence.</b> With \(P=0\) and no gradients, \(dk/dt=-\varepsilon\) and \(d\varepsilon/dt=-C_{\varepsilon2}\,\varepsilon^2/k\). The solution is a power law:</p>
+    {{eq:decay}}
+    <p>Experiments behind grids give \(n\approx1.1\) to 1.4. \(C_{\varepsilon2}=1.92\) gives {{v:c.n}}.</p>
+    <p><b>The logarithmic layer.</b> There \(P=\varepsilon=u_\tau^3/(\kappa y)\) and \(-\overline{u'v'}=u_\tau^2\). From \(\nu_t=\kappa u_\tau y\) follows \(k=u_\tau^2/\sqrt{C_\mu}\), so \(C_\mu=0.09\) means \(-\overline{u'v'}=0.3\,k\), as measured. Put this into the equation for \(\varepsilon\). Diffusion balances the rest:</p>
+    {{eq:kappa}}
+  </div><aside><p>To derive the last result: diffusion gives \(u_\tau^4/(\sigma_\varepsilon y^2)\), and the source terms give \((C_{\varepsilon2}-C_{\varepsilon1})\,\varepsilon^2/k\) with \(\varepsilon^2/k=\sqrt{C_\mu}\,u_\tau^4/(\kappa y)^2\).</p><p>\(C_{\varepsilon1}\) also controls how fast a mixing layer spreads.</p></aside></div>
+  <div class="r"><div>
+    <h3>Example 6: is the model consistent?</h3>
+    <p class="problem">Which von Kármán constant do the standard constants contain?</p>
+    <p>\(\kappa=\sqrt{1.3(0.3)(1.92-1.44)}=\mathbf{{{v:e6.k}}}\), a little above the measured 0.38 to 0.41. The constants are a compromise. A model that is tuned for one flow can be wrong in the next, and no grid repairs this.</p>
+  </div><aside>A coarse RANS grid has a numerical error. A fine one shows the error of the model. More cells take you to the solution of the model equations, not to the real flow.</aside></div>
+  <div class="lines"><span>The flow behind a cube is unsteady. What does a steady RANS solution of it mean?</span></div>
+</section>
+
+<section class="page" id="n-hybrid" data-title="Graduate: between RANS and LES">
+  <p class="eyebrow">Graduate</p>
+  <h2>Between RANS and LES</h2>
+  <div class="r"><div>
+    <p><b>Unsteady RANS</b> keeps the time derivative. It describes motions that are much slower than the eddies, such as a pitching airfoil. Behind a blunt body the vortex street has nearly the same frequency as the large eddies. Then the split into “mean” and “turbulence” has no clear meaning, and the model damps what the equations try to compute.</p>
+    <p><b>Detached-eddy simulation</b> (P. R. Spalart and coworkers, 1997) uses one model with two lengths: the distance to the wall in the attached layer, and the cell size away from it,</p>
+    <div class="eq">\[ \tilde d=\min(d_w,\;C_{\text{DES}}\,\Delta),\quad\Delta=\max(\Delta x,\Delta y,\Delta z),\quad C_{\text{DES}}=0.65 \]</div>
+    <p>Three known problems, and they apply to all hybrids:</p>
+    <ul>
+      <li><b>Gray area.</b> Where RANS ends, the flow has no eddies. LES needs them at once. The first part of the shear layer is too smooth and stays attached to the model too long.</li>
+      <li><b>Modeled-stress depletion.</b> If \(\Delta x\) is smaller than \(\delta\) in an attached layer, the switch comes too early: \(\nu_t\) falls, no eddies replace it, the friction is too low, and the flow separates because of the grid. Delayed DES shields the layer.</li>
+      <li><b>Logarithmic-layer mismatch.</b> The modeled and the resolved logarithm have different constants. The section on walls treats this.</li>
+    </ul>
+  </div><aside><p>A finer grid can make a hybrid <b>worse</b>. Refine only with the switch in mind, and always plot where the model is in which mode.</p><p>One of K. Kara’s papers shows a hybrid of another kind: a rotor in hover with a detached-eddy model near the blades and a method of up to eighth order, with a Smagorinsky model, in the wake (Kara, Kirby and Mavriplis, AIAA 2020-0771).</p></aside></div>
+  <div class="r"><div>
+    <h3>Example 7: a gray cell</h3>
+    <p class="problem">An attached layer has \(\delta=20\) mm. The cells at the wall measure 8 mm along the stream, 8 mm across and much less in height. From which distance on does DES use the LES length? Is this a problem?</p>
+    <p>\(C_{\text{DES}}\Delta=0.65(8)=\mathbf{{{v:e7.d}}}\) mm, only {{v:e7.p}}% of \(\delta\). The eddy viscosity is reduced in most of the layer, and 8 mm cells do not resolve its eddies well. This grid needs the shield, or \(\Delta x>{{v:e7.x}}\) mm.</p>
+  </div><aside>\(C_{\text{DES}}\Delta>\delta\) keeps the whole layer in RANS mode.</aside></div>
+</section>
+
+<section class="slide" id="s-eddy" data-title="Where the eddy viscosity fails">
+  <p class="eyebrow">Graduate</p>
+  <h2>Three normal stresses that should be equal</h2>
+  {{fig:normal}}
+</section>
+
+<section class="slide" id="s-hybrid" data-title="Between RANS and LES">
+  <p class="eyebrow">Graduate</p>
+  <h2>Why a finer grid can make a hybrid worse</h2>
+  <div class="c2 w">
+    <div>
+      <ul>
+        <li>gray area: no eddies where LES begins</li>
+        <li>stress depletion: LES mode inside the layer</li>
+        <li>mismatch of two logarithms</li>
+      </ul>
+      <p class="ask">\(\delta=20\) mm and \(\Delta x=8\) mm. Which mode is active at \(y=\delta/2\)?</p>
+    </div>
+    <div class="space"><span>\(\tilde d=\min(d_w,0.65\Delta)\)</span></div>
+  </div>
+</section>
+
+<section class="slide" id="s-summary" data-title="Summary">
+  <h2>What we know now</h2>
+  <div class="c2">
+    <div>
+      <ul>
+        <li>DNS computes all eddies, LES the large ones, RANS none.</li>
+        <li>DNS work grows as \(Re_L^3\).</li>
+        <li>LES: about 80% of the energy on the grid</li>
+      </ul>
+    </div>
+    <div>
+      <ul>
+        <li>Walls make LES expensive. Wall models remove this cost and add an assumption.</li>
+        <li>Verify first, then validate.</li>
+      </ul>
+      <p class="ask">You want the strongest gust in a street. Which method?</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="s-blank" data-title="Work space">
+  <div class="space tall"><span>Work space</span></div>
+</section>
+
+<section class="page" id="n-practice1" data-title="Practice: methods">
+  <h2>Practice</h2>
+  <p class="intro">Work on the page, then enter your answer. Each problem has hints and a full solution.</p>
+  {{prob:1}}
+  {{prob:2}}
+</section>
+
+<section class="page" id="n-practice2" data-title="Practice: grids">
+  {{prob:3}}
+  {{prob:4}}
+</section>
+
+<section class="page" id="n-practice3" data-title="Practice: graduate problems">
+  {{prob:5}}
+  {{prob:6}}
+</section>
+
+<section class="page" id="n-reference" data-title="Key equations and further reading">
+  <h2>Key equations</h2>
+  <div class="keyeq"><div><h3>Eddy viscosity</h3>{{tex:nut}}<h3>Share on the grid</h3>{{tex:resolved}}</div><div><h3>Observed order</h3>{{tex:order}}<h3>Error bar</h3>{{tex:gci}}</div></div>
+  <h3>Symbols</h3>
+  <table class="sym">
+    <tr><td>\(\nu_t\)</td><td>eddy viscosity</td><td>\(h\), \(\Delta\)</td><td>cell size</td></tr>
+    <tr><td>\(\overline S_{ij}\)</td><td>mean strain rate</td><td>\(r\), \(p\)</td><td>ratio of cell sizes, order of accuracy</td></tr>
+    <tr><td>\(\delta_{ij}\)</td><td>1 for \(i=j\), otherwise 0</td><td>\(N\)</td><td>number of cells</td></tr>
+  </table>
+  <h3>Go further</h3>
+  <ul class="refs"><li><b>Playground:</b> <a href="../playgrounds/what-the-grid-sees.html">what the grid sees</a>.</li><li><b>Colab notebook:</b> <a href="{{notebook}}">resolved energy, cells for a wing, the k–ε model in a channel, grid convergence</a>, with exercises.</li><li>S. B. Pope, <i>Turbulent Flows</i>, Cambridge University Press, 2000. Chapters 10, 11 and 13.</li><li>H. Choi and P. Moin, “Grid-point requirements for large eddy simulation: Chapman’s estimates revisited,” <i>Physics of Fluids</i> 24, 011702, 2012.</li><li>X. I. A. Yang and K. P. Griffin, “Grid-point and time-step requirements for direct numerical simulation and large-eddy simulation,” <i>Physics of Fluids</i> 33, 015108, 2021.</li><li>P. J. Roache, <i>Verification and Validation in Computational Science and Engineering</i>, Hermosa, 1998.</li><li>P. R. Spalart, “Detached-eddy simulation,” <i>Annual Review of Fluid Mechanics</i> 41, 2009.</li></ul>
+</section>
