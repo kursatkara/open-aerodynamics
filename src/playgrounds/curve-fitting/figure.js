@@ -1,5 +1,5 @@
 (function () {
-  const { K, BLUE, RED, ORANGE, GRAY, range, fx, num, terms, rows, OLD, tx, n, wrap } = Play.kit, { sqrt, max, min, abs, log10, round } = Math;
+  const { K, BLUE, RED, ORANGE, GRAY, range, fx, num, whole, terms, rows, OLD, tx, n, wrap } = Play.kit, { sqrt, max, min, abs, log10, round } = Math;
   /* ---------- polynomials through the measured lift and drag of the NACA 0012 ---------- */
   /* x is mapped to z in -1..1 over the points used, and the columns are powers of z. The penalty leaves out the constant. The error of
      "leave one out" comes from the leverages. Drag in counts, 1 count = 0.0001. */
@@ -15,7 +15,7 @@
   const BASE = { what: 'Drag', d: 2, a: 12.5, lam: -6, i: 7, dy: 0 };
   Play.add({
     id: 'curve-fitting', name: 'Curve fitting', theory: { fit, data },
-    params: [{ name: 'what', label: 'Quantity', v: 'Drag', of: ['Drag', 'Lift'] }, num('d', 'Degree of the polynomial', 2, 0, 9, 1), num('a', 'Largest α used, degrees', 12.5, 6.5, 15.5, 1), num('lam', 'Penalty λ, power of ten (−6 = none)', -6, -6, 2, 0.1), num('dy', 'Shift of the marked point (counts, or 0.01 in lift)', 0, -30, 30, 1), num('i', 'Number of the marked point', 7, 0, 14, 1)],
+    params: [{ name: 'what', label: 'Quantity', v: 'Drag', of: ['Drag', 'Lift'] }, whole(num('d', 'Degree of the polynomial', 2, 0, 9, 1)), num('a', 'Largest α used, degrees', 12.5, 6.5, 15.5, 1), num('lam', 'Penalty λ, power of ten (−6 = none)', -6, -6, 2, 0.1), num('dy', 'Shift of the marked point (counts, or 0.01 in lift)', 0, -30, 30, 1), whole(num('i', 'Number of the marked point', 7, 0, 14, 1))],
     play: {
       about: 'Fit a polynomial to measured lift or drag. Change its degree, leave out points, move one of them, and compare the two errors.', still: true, glide: ['dy', 'lam'],
       carry: v => ({ ...v, d: round(v.d), i: round(v.i) }),

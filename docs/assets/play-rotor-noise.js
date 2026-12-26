@@ -214,6 +214,7 @@ const Play = (function () {
   }
 
   const num = (name, label, v, lo, hi, step, slide) => ({ name, label, v, lo, hi, step, slide });   // slide = [from, to, step] of its slider, where that differs
+  const whole = p => ({ ...p, whole: true });      // for a number of things: a typed fraction goes to the nearest step
   const CODE = { name: 'code', label: 'NACA airfoil, 4 or 5 digits', v: '2412', text: true };
   const stalls = v => (abs(v.a) > 12 ? ' At such an angle most real airfoils have stalled, which inviscid theory cannot show.' : '');
   const list = [];
@@ -224,7 +225,7 @@ const Play = (function () {
     const t = list.find(x => x.id === id), read = from => {
       const v = {}; t.params.forEach(p => {
         let x = from && from[p.name] != null ? from[p.name] : p.v;
-        if (p.lo != null) { x = Number(x); if (!isFinite(x) || x < p.lo || x > p.hi) no(`${p.label} must be from ${p.lo} to ${p.hi}.`.replace(/-/g, '−')); }
+        if (p.lo != null) { x = Number(x); if (!isFinite(x) || x < p.lo || x > p.hi) no(`${p.label} must be from ${p.lo} to ${p.hi}.`.replace(/-/g, '−')); if (p.whole) x = Math.min(p.hi, p.lo + p.step * Math.round((x - p.lo) / p.step)); }
         v[p.name] = typeof x === 'string' ? x.trim() : x;
       }); return v;
     }, v = read(values);
@@ -258,7 +259,7 @@ const Play = (function () {
   const mix = (k, from, to) => `color-mix(in srgb, var(--${to}) ${(100 * max(0, min(1, k || 0))).toFixed(1)}%, var(--${from}))`;
   const tint = M => (M <= 1 ? mix(M, 'flow-slow', 'flow-sub') : mix((M - 1) / 3, 'flow-super', 'flow-fast'));
 
-  const kit = { G, nice, K, BLUE, RED, GREEN, ORANGE, GRAY, BODY, rad, deg, range, fx, solve, stream, cut, stalls, num, CODE, T0, p0, ease, slope, terms, rows, OLD, tx, n, sci, wrap, mix, tint, beyond };
+  const kit = { G, nice, K, BLUE, RED, GREEN, ORANGE, GRAY, BODY, rad, deg, range, fx, solve, stream, cut, stalls, num, whole, CODE, T0, p0, ease, slope, terms, rows, OLD, tx, n, sci, wrap, mix, tint, beyond };
   const calc = { foil, shock, fan, nu: nuOf, mu, diamond, panels, machOf, areaRatio, pShock, mShock, p0Shock, turn: turnOf, betaMax: betaOf };
   return { kit, calc, list, build, refuse, add: t => list.push(t) };
 })();
@@ -351,7 +352,7 @@ const SN = (() => {
 })();
 
 (function () {
-  const { K, BLUE, RED, GREEN, ORANGE, GRAY, BODY, range, fx, num, terms, rows, OLD, tx, n } = Play.kit, { sqrt, max, min, abs, PI, cos, sin, hypot, atan2, log10 } = Math, RD = PI / 180, C0 = 343, RHO = 1.2, FM = 0.6, DIST = 10, N = 6;
+  const { K, BLUE, RED, GREEN, ORANGE, GRAY, BODY, range, fx, num, whole, terms, rows, OLD, tx, n } = Play.kit, { sqrt, max, min, abs, PI, cos, sin, hypot, atan2, log10 } = Math, RD = PI / 180, C0 = 343, RHO = 1.2, FM = 0.6, DIST = 10, N = 6;
   /* ---------- a rotor in hover with the thrust T; power from the figure of merit, tones from Gutin's formula ---------- */
   const solve = v => { const om = v.M * C0 / v.R, P = v.T ** 1.5 / sqrt(2 * RHO * PI * v.R * v.R) / FM, o = { B: v.B, T: v.T, Q: P / om, R: v.R, om, r: DIST }, tone = (m, d) => SN.spl(max(SN.gutin({ ...o, m, th: d * RD }), 1e-9)), l = range(N, i => tone(i + 1, v.th)).slice(0, N), f1 = v.B * om / 2 / PI, all = SN.sum(l), A = SN.sum(l.map((q, i) => q + SN.aw((i + 1) * f1)));
     // chord that carries the thrust with a mean lift coefficient of 0.6: T = ρ B c R V²/6 cl
@@ -359,7 +360,7 @@ const SN = (() => {
   const A = { T: 4, R: 0.12, M: 0.25, B: 2, th: 90 };
   Play.add({
     id: 'rotor-noise', name: 'Rotor noise', theory: { solve },
-    params: [num('B', 'Blades', 2, 2, 8, 1), num('R', 'Radius, m', 0.12, 0.06, 0.4, 0.01), num('M', 'Tip Mach number', 0.25, 0.1, 0.85, 0.01), num('T', 'Thrust, N', 4, 1, 20, 1), num('th', 'Direction from the thrust, degrees', 90, 5, 175, 5)],
+    params: [whole(num('B', 'Blades', 2, 2, 8, 1)), num('R', 'Radius, m', 0.12, 0.06, 0.4, 0.01), num('M', 'Tip Mach number', 0.25, 0.1, 0.85, 0.01), num('T', 'Thrust, N', 4, 1, 20, 1), num('th', 'Direction from the thrust, degrees', 90, 5, 175, 5)],
     play: {
       about: 'Choose a rotor for a given thrust and see its tones, its direction of loudest sound, its power and the blades it needs.', still: true, glide: ['R', 'M', 'th'],
       runs: [{ name: 'Speed up the tips', path: v => [{ set: { M: 0.15 }, s: 0 }, { set: { M: 0.8 }, s: 7 }, { set: { M: v.M }, s: 0.5 }] }, { name: 'Walk around the rotor', path: v => [{ set: { th: 5 }, s: 0 }, { set: { th: 175 }, s: 7 }, { set: { th: v.th }, s: 0.5 }] }],

@@ -20,7 +20,7 @@
   "hints":["\\(N=p(1-p)/\\varepsilon^2\\)","\\(M=2\\pi\\sqrt{p(1-p)}/\\varepsilon\\)"],
   "solution":"<div class=\"eq\">\\[ N=\\frac{0.25}{10^{-6}}=\\mathbf{250\\,000},\\qquad M=\\frac{\\pi}{0.001}=\\mathbf{3142} \\]</div><p>But the 3142 calls must run one after the other in a single circuit, without a failure. The 250 000 runs are short and independent.</p>"},
  {"title":"Step after step","graduate":true,"text":"<p>A circuit advances a flow by one time step and succeeds with the probability 0.9. We need 50 steps in a row. How often does everything succeed? How many runs are needed on average?</p>",
-  "parts":[{"label":"All 50","unit":"%","ans":0.515378,"tol":0.005},{"label":"Runs","unit":"","ans":194.033,"tol":0.005}],
+  "parts":[{"label":"All 50","unit":"%","ans":0.515378,"tol":0.01},{"label":"Runs","unit":"","ans":194.033,"tol":0.005}],
   "hints":["\\(0.9^{50}\\)"],
   "solution":"<div class=\"eq\">\\[ 0.9^{50}=\\mathbf{0.52\\%},\\qquad\\frac1{0.00515}=\\mathbf{194} \\]</div><p>With 500 steps nothing would be left. If the 0.9 is a property of the method and not of the flow, the method has to be changed.</p>"}
 ]

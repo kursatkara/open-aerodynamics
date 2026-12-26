@@ -322,7 +322,7 @@ const FIG = (() => {
     return text([70, 16], 'fewer operations by the factor', { cls: 'state' }) + P.svg + P.curve([[2, 2.25], [10, 11.25]], 'exp', 2.6) + P.curve([[2, 0.62], [10, 3.1]], 'accent', 2.8) + line([P.X(2), P.Y(7)], [P.X(10), P.Y(7)], 'comp', 2.2, '6 4') + text([512, P.Y(11.25) + 5], 'upper bound', { c: 'exp' }) + text([512, P.Y(7) + 5], 'a gate is slower', { c: 'comp' }) + text([512, P.Y(3.1) + 5], 'estimate with gates', { c: 'accent' }); } });
 
   add('live', { w: 704, h: 380, label: 'Time of an ordinary and a quantum computer against the size of the problem, for a chosen speedup, time per call, number of cores and number of runs. The point where the lines cross is marked.',
-    specs: [{ k: 'p', label: 'Speedup, power p', unit: '', min: 1.5, max: 4, step: 0.5, v: 2, dec: 1 }, { k: 'q', label: 'Time per quantum call, power of 10', unit: '', min: -6, max: 0, step: 0.5, v: -2, dec: 1 }, { k: 'c', label: 'Cores, power of 10', unit: '', min: 0, max: 6, step: 1, v: 0, dec: 0 }, { k: 'r', label: 'Runs, power of 10', unit: '', min: 0, max: 8, step: 1, v: 0, dec: 0 }],
+    specs: [{ k: 'p', label: 'Speedup, power p', unit: '', min: 1.5, max: 4, step: 0.5, v: 2, dec: 1 }, { k: 'q', label: 'Time per call, 10ˣ s', unit: '', min: -6, max: 0, step: 0.5, v: -2, dec: 1 }, { k: 'c', label: 'Cores, 10ˣ', unit: '', min: 0, max: 6, step: 1, v: 0, dec: 0 }, { k: 'r', label: 'Runs, 10ˣ', unit: '', min: 0, max: 8, step: 1, v: 0, dec: 0 }],
     draw(V) { const P = axes({ x0: 70, y0: 14, w: 600, h: 220 }), a = V.q + V.r, b = log10(TC) - V.c, z = race({ p: V.p, tq: 10 ** a, cores: 10 ** V.c }), x = log10(z.N), y = log10(z.t); return P.svg + ray(P, b, 1, 'ink', 2.6) + ray(P, a, 1 / V.p, 'accent', 3) + (x <= 20 && y <= 12 ? dot([P.X(x), P.Y(y)], 'accent', 6) : '') + rows(70, 308, 280, [['Quantum wins above', 'N = ' + big(z.N), 'accent'], ['After a run time of', span(z.t), 'accent']], 32) + rows(390, 308, 280, [['One call, all runs', span(10 ** a)], ['One evaluation, all cores', 10 ** b < 1e-9 ? '< 1 ns' : span(10 ** b)]], 32); } });
   FIG.qa = { cut, wild, ranks, need, race, span, big, TQ, TC };
 })();
@@ -1210,7 +1210,7 @@ const Export = (() => {
   const figs = [...document.querySelectorAll('figure[data-fig]')].map(el => {
     const name = el.dataset.fig, def = FIG.list[name], F = { el, name, key: el.closest('.page,.slide').id + '/' + name, svg: el.querySelector('svg'), S: FIG.initial(name), first: FIG.initial(name) }, rail = el.querySelector('.rail'); if (!def.specs) return F;
     const syncs = def.specs.map(s => { const c = document.createElement('div'), i = document.createElement('input'), l = document.createElement('label'), o = document.createElement('output'); c.className = 'ctl'; i.type = 'range'; i.min = s.min; i.max = s.max; i.step = s.step; i.id = F.key.replace('/', '-') + '-' + s.k; l.htmlFor = i.id; l.textContent = s.label; l.append(o); c.append(l, i); rail.prepend(c); if (rail.children.length > 1) rail.insertBefore(c, rail.querySelector('.online'));
-      i.oninput = () => { F.S[s.k] = +i.value; F.soon(); keepFigs(); }; return () => { i.value = F.S[s.k]; o.textContent = FIG.f(F.S[s.k], s.dec) + (s.unit === '°' ? '°' : ' ' + s.unit); i.setAttribute('aria-valuetext', o.textContent); }; });
+      i.oninput = () => { F.S[s.k] = +i.value; F.soon(); keepFigs(); }; return () => { i.value = F.S[s.k]; o.textContent = s.show ? s.show(F.S[s.k]) : FIG.f(F.S[s.k], s.dec) + (s.unit === '°' ? '°' : ' ' + s.unit); i.setAttribute('aria-valuetext', o.textContent); }; });
     let wait = 0; F.draw = () => { wait = 0; F.svg.innerHTML = FIG.svg(name, F.S); syncs.forEach(f => f()); }; F.soon = () => { if (!wait) wait = requestAnimationFrame(F.draw); }; F.set = v => { for (const s of def.specs) if (v && isFinite(v[s.k])) F.S[s.k] = min(s.max, max(s.min, +v[s.k])); F.draw(); }; F.draw(); return F;
   }), changed = F => F.draw && Object.keys(F.first).some(k => F.first[k] !== F.S[k]);
   const fields = [...document.querySelectorAll('.ans input')];
@@ -1221,7 +1221,7 @@ const Export = (() => {
   const dlg = $('dlg'), show = (title, html) => { $('dlgT').textContent = title; $('dlgB').replaceChildren(html); dlg.showModal(); dlg.scrollTop = 0; }; $('dlgX').onclick = () => dlg.close(); dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
   document.querySelectorAll('.prob').forEach(p => {
     const n = p.dataset.n, name = `Problem ${n}`, l = [...p.querySelectorAll('.ans input')], fb = p.querySelector('.fb'), hints = [...$('hints' + n).content.children]; let k = 0, tries = 0;
-    const read = i => parseFloat(i.value.replace(/[−–]/g, '-').replace(',', '.'));
+    const read = i => { const t = i.value.replace(/[−–]/g, '-').replace(/,/g, '.'), q = /^\s*(-?[\d.]+)\s*\/\s*([\d.]+)\s*$/.exec(t); return q ? q[1] / q[2] : parseFloat(t); };
     const judge = () => {
       const ok = l.map(i => { const v = read(i), a = +i.dataset.a; return !i.value.trim() ? null : Math.abs(v - a) <= Math.abs(a) * i.dataset.tol; }); l.forEach((i, j) => { i.classList.toggle('ok', ok[j] === true); i.classList.toggle('no', ok[j] === false); }); if (ok.every(x => x === null)) { fb.textContent = 'Enter an answer first.'; return; } tries++;
       const bad = l.find((i, j) => ok[j] === false), sign = bad && Math.abs(read(bad) + +bad.dataset.a) <= Math.abs(+bad.dataset.a) * bad.dataset.tol;

@@ -1,5 +1,5 @@
 (function () {
-  const { K, BLUE, ORANGE, RED, GRAY, range, fx, num, terms, OLD, tx, n } = Play.kit, { sqrt, max, min, abs, round, log, log10 } = Math, NU = 1.5e-5, RHO = 1.2;
+  const { K, BLUE, ORANGE, RED, GRAY, range, fx, num, whole, terms, OLD, tx, n } = Play.kit, { sqrt, max, min, abs, round, log, log10 } = Math, NU = 1.5e-5, RHO = 1.2;
   /* ---------- inside the wall model ---------- */
   /* One velocity of an LES at the height y goes in, the wall stress comes out. Smooth wall: law of the wall or logarithmic law; rough wall: z0 = ks/30. */
   const LAWS = ['Law of the wall', 'Logarithmic law'];
@@ -11,7 +11,7 @@
   const BASE = { law: LAWS[0], U: 20, y: 10, c: 3, ks: 0, e: 0 };
   Play.add({
     id: 'inside-the-wall-model', name: 'Inside the wall model', theory: { solve },
-    params: [{ name: 'law', label: 'Smooth wall', v: LAWS[0], of: LAWS }, num('U', 'True velocity at the point, m/s', 20, 1, 60, 0.5), num('y', 'Height of the point, mm', 10, 0.2, 50, 0.2), num('c', 'Which cell feeds the model', 3, 1, 8, 1), num('ks', 'Sand roughness, mm', 0, 0, 5, 0.1), num('e', 'Error of the LES velocity, percent', 0, -20, 20, 1)],
+    params: [{ name: 'law', label: 'Smooth wall', v: LAWS[0], of: LAWS }, num('U', 'True velocity at the point, m/s', 20, 1, 60, 0.5), num('y', 'Height of the point, mm', 10, 0.2, 50, 0.2), whole(num('c', 'Which cell feeds the model', 3, 1, 8, 1)), num('ks', 'Sand roughness, mm', 0, 0, 5, 0.1), num('e', 'Error of the LES velocity, percent', 0, -20, 20, 1)],
     play: {
       about: 'Give the wall model one velocity, and see the stress that it returns.', still: true, glide: ['U', 'y', 'e'],
       carry: v => ({ ...v, c: round(v.c) }),

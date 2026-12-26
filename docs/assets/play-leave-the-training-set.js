@@ -214,6 +214,7 @@ const Play = (function () {
   }
 
   const num = (name, label, v, lo, hi, step, slide) => ({ name, label, v, lo, hi, step, slide });   // slide = [from, to, step] of its slider, where that differs
+  const whole = p => ({ ...p, whole: true });      // for a number of things: a typed fraction goes to the nearest step
   const CODE = { name: 'code', label: 'NACA airfoil, 4 or 5 digits', v: '2412', text: true };
   const stalls = v => (abs(v.a) > 12 ? ' At such an angle most real airfoils have stalled, which inviscid theory cannot show.' : '');
   const list = [];
@@ -224,7 +225,7 @@ const Play = (function () {
     const t = list.find(x => x.id === id), read = from => {
       const v = {}; t.params.forEach(p => {
         let x = from && from[p.name] != null ? from[p.name] : p.v;
-        if (p.lo != null) { x = Number(x); if (!isFinite(x) || x < p.lo || x > p.hi) no(`${p.label} must be from ${p.lo} to ${p.hi}.`.replace(/-/g, '−')); }
+        if (p.lo != null) { x = Number(x); if (!isFinite(x) || x < p.lo || x > p.hi) no(`${p.label} must be from ${p.lo} to ${p.hi}.`.replace(/-/g, '−')); if (p.whole) x = Math.min(p.hi, p.lo + p.step * Math.round((x - p.lo) / p.step)); }
         v[p.name] = typeof x === 'string' ? x.trim() : x;
       }); return v;
     }, v = read(values);
@@ -258,7 +259,7 @@ const Play = (function () {
   const mix = (k, from, to) => `color-mix(in srgb, var(--${to}) ${(100 * max(0, min(1, k || 0))).toFixed(1)}%, var(--${from}))`;
   const tint = M => (M <= 1 ? mix(M, 'flow-slow', 'flow-sub') : mix((M - 1) / 3, 'flow-super', 'flow-fast'));
 
-  const kit = { G, nice, K, BLUE, RED, GREEN, ORANGE, GRAY, BODY, rad, deg, range, fx, solve, stream, cut, stalls, num, CODE, T0, p0, ease, slope, terms, rows, OLD, tx, n, sci, wrap, mix, tint, beyond };
+  const kit = { G, nice, K, BLUE, RED, GREEN, ORANGE, GRAY, BODY, rad, deg, range, fx, solve, stream, cut, stalls, num, whole, CODE, T0, p0, ease, slope, terms, rows, OLD, tx, n, sci, wrap, mix, tint, beyond };
   const calc = { foil, shock, fan, nu: nuOf, mu, diamond, panels, machOf, areaRatio, pShock, mShock, p0Shock, turn: turnOf, betaMax: betaOf };
   return { kit, calc, list, build, refuse, add: t => list.push(t) };
 })();
@@ -498,7 +499,7 @@ const OPER = (() => {
 })();
 
 (function () {
-  const { K, BLUE, ORANGE, RED, GRAY, range, fx, num, terms, rows, OLD, tx, n } = Play.kit, { max, min, round, abs, sqrt, cos, sin, PI, log10 } = Math;
+  const { K, BLUE, ORANGE, RED, GRAY, range, fx, num, whole, terms, rows, OLD, tx, n } = Play.kit, { max, min, round, abs, sqrt, cos, sin, PI, log10 } = Math;
   /* ---------- leave the training set ---------- */
   /* A Fourier neural operator for Burgers' equation, trained on sums of four waves with the size 0.5 and no mean velocity (operator.js), against the
      pseudo-spectral solver of the same file. The operator can be applied up to five times, each time to its own output. */
@@ -508,7 +509,7 @@ const OPER = (() => {
   const BASE = { t: 1, s: 3, w: 4, z: 0.5, c: 0, sym: false }, same = v => v.w <= 4 && abs(v.z - 0.5) < 0.026 && (abs(v.c) < 0.001 || v.sym) && v.t === 1;
   Play.add({
     id: 'leave-the-training-set', name: 'Leave the training set', theory: { runs, spec, same },
-    params: [num('t', 'Applied how many times', 1, 0, 5, 1), num('s', 'Input function', 3, 1, 30, 1), num('w', 'Waves in the input', 4, 1, 8, 1), num('z', 'Size of the input', 0.5, 0.1, 1, 0.05), num('c', 'Mean velocity', 0, -0.5, 0.5, 0.05), { name: 'sym', label: 'Take the mean out first', v: false }],
+    params: [whole(num('t', 'Applied how many times', 1, 0, 5, 1)), whole(num('s', 'Input function', 3, 1, 30, 1)), whole(num('w', 'Waves in the input', 4, 1, 8, 1)), num('z', 'Size of the input', 0.5, 0.1, 1, 0.05), num('c', 'Mean velocity', 0, -0.5, 0.5, 0.05), { name: 'sym', label: 'Take the mean out first', v: false }],
     play: {
       about: 'A neural operator predicts how waves steepen. It was trained on four waves of the size 0.5. Change the input until it fails.', still: true, glide: ['z', 'c'], carry: v => ({ ...v, t: round(v.t), s: round(v.s), w: round(v.w) }),
       runs: [{ name: 'Change the size', path: () => [{ set: { z: 0.1 }, s: 0 }, { set: { z: 1 }, s: 6 }] }],

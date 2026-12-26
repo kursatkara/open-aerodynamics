@@ -1,5 +1,5 @@
 (function () {
-  const { K, BLUE, ORANGE, RED, GRAY, range, fx, num, terms, rows, OLD, tx, n } = Play.kit, { sqrt, max, min, round, tanh, abs, log10 } = Math;
+  const { K, BLUE, ORANGE, RED, GRAY, range, fx, num, whole, terms, rows, OLD, tx, n } = Play.kit, { sqrt, max, min, round, tanh, abs, log10 } = Math;
   /* ---------- two neurons and a stall ---------- */
   /* c_l = b + v1 tanh k1(a - c1) + v2 tanh k2(a - c2), set by hand, and then improved by steps of the Levenberg-Marquardt method on all seven numbers. */
   const A = LADSON.map(q => q[0]), C = LADSON.map(q => q[1]), sc = a => [(a - 7.5) / 12], X = A.map(sc), Y = C.map(c => [c]), clip = (x, a, b, s) => max(a, min(b, round(x / s) * s));
@@ -9,7 +9,7 @@
   const BASE = { c1: 2, k1: 0.05, v1: 2.3, c2: 10, k2: 0.3, v2: -0.3, b: 0.3, t: 0 }, GOOD = { ...BASE, c2: 17.5, k2: 1.5 };
   Play.add({
     id: 'two-neurons', name: 'Two neurons and a stall', theory: { net, trained, err },
-    params: [num('t', 'Training steps', 0, 0, 60, 1), num('c2', 'Neuron 2: place, degrees', 10, -4, 20, 0.1), num('k2', 'Neuron 2: sharpness k', 0.3, 0.02, 4, 0.01), num('v2', 'Neuron 2: height v', -0.3, -2, 2, 0.01), num('c1', 'Neuron 1: place, degrees', 2, -4, 20, 0.1), num('k1', 'Neuron 1: sharpness k', 0.05, 0.02, 4, 0.01), num('v1', 'Neuron 1: height v', 2.3, -4, 4, 0.01), num('b', 'Offset b', 0.3, -1, 2, 0.01)],
+    params: [whole(num('t', 'Training steps', 0, 0, 60, 1)), num('c2', 'Neuron 2: place, degrees', 10, -4, 20, 0.1), num('k2', 'Neuron 2: sharpness k', 0.3, 0.02, 4, 0.01), num('v2', 'Neuron 2: height v', -0.3, -2, 2, 0.01), num('c1', 'Neuron 1: place, degrees', 2, -4, 20, 0.1), num('k1', 'Neuron 1: sharpness k', 0.05, 0.02, 4, 0.01), num('v1', 'Neuron 1: height v', 2.3, -4, 4, 0.01), num('b', 'Offset b', 0.3, -1, 2, 0.01)],
     play: {
       about: 'Place two bends so that their sum follows a measured lift curve. Then let the training finish, and see whether it can.', still: true, glide: ['c1', 'k1', 'v1', 'c2', 'k2', 'v2', 'b', 't'],
       carry: v => ({ ...v, t: round(v.t) }),

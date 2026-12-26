@@ -1,5 +1,5 @@
 (function () {
-  const { K, BLUE, ORANGE, RED, GRAY, range, fx, num, terms, OLD, tx, n } = Play.kit, { sqrt, max, min, abs, round, sin } = Math, S = SINDY, H = 0.05;
+  const { K, BLUE, ORANGE, RED, GRAY, range, fx, num, whole, terms, OLD, tx, n } = Play.kit, { sqrt, max, min, abs, round, sin } = Math, S = SINDY, H = 0.05;
   /* ---------- find the law ---------- */
   /* A model swings with the angle x and the rate y, both measured with noise. The equations are found by sparse regression among ten terms. */
   const SYS = {
@@ -16,7 +16,7 @@
   const BASE = { sys: 'Capsule', s: 2, t: 30, k: 2, cut: 0.05, weak: false, a: 1.6 };
   Play.add({
     id: 'find-the-law', name: 'Find the law', theory: { solve },
-    params: [{ name: 'sys', label: 'What swings', v: NAMES[0], of: NAMES }, num('s', 'Noise, percent', 2, 0, 15, 0.5), num('t', 'Length of the record', 30, 4, 30, 1), num('a', 'Start angle', 1.6, 0.3, 1.8, 0.05), num('k', 'Smoothing, half width', 2, 0, 15, 1), num('cut', 'Threshold', 0.05, 0, 1.2, 0.01), { name: 'weak', label: 'Weak form, no derivatives', v: false }],
+    params: [{ name: 'sys', label: 'What swings', v: NAMES[0], of: NAMES }, num('s', 'Noise, percent', 2, 0, 15, 0.5), num('t', 'Length of the record', 30, 4, 30, 1), num('a', 'Start angle', 1.6, 0.3, 1.8, 0.05), whole(num('k', 'Smoothing, half width', 2, 0, 15, 1)), num('cut', 'Threshold', 0.05, 0, 1.2, 0.01), { name: 'weak', label: 'Weak form, no derivatives', v: false }],
     play: {
       about: 'Measure a swinging model, and let sparse regression write down its equation of motion.', still: true, glide: [],
       carry: v => ({ ...v, t: round(v.t), k: round(v.k) }),

@@ -1,5 +1,5 @@
 (function () {
-  const { K, BLUE, RED, GREEN, ORANGE, GRAY, range, fx, num, terms, rows, OLD, tx, n } = Play.kit, { shoot, fitShot, information, inverse, rnd, normal, critical, perD } = ENTRY, { sin, cos, sqrt, abs, log, min, max, exp, PI } = Math;
+  const { K, BLUE, RED, GREEN, ORANGE, GRAY, range, fx, num, whole, terms, rows, OLD, tx, n } = Play.kit, { shoot, fitShot, information, inverse, rnd, normal, critical, perD } = ENTRY, { sin, cos, sqrt, abs, log, min, max, exp, PI } = Math;
   /* ---------- a shot in a ballistic range, and what it tells about two damping coefficients ----------
      Synthetic data: the motion of the model with known coefficients, plus random errors of the angles. */
   const BODY0 = { m: 0.584, I: 1.55e-4, d: 0.07, S: 0.00385, V: 858, Cma: -0.09, CA: 1.58, CLa: -1.58 }, made = {};
@@ -13,7 +13,7 @@
   const base = { C0: 0.3, C2: -0.47, a: 5, N: 30, L: 150, e: 0.5, rho: 1.2, seed: 3, shots: 'One shot' };
   Play.add({
     id: 'ballistic-range', name: 'Ballistic range', theory: { shot },
-    params: [num('C0', 'True damping at small angles C₀', 0.3, -0.8, 0.6, 0.02), num('C2', 'True change to 10°, C₂', -0.47, -1, -0.1, 0.01), num('a', 'Angle at the first station, degrees', 5, 1, 24, 0.5), num('N', 'Stations', 30, 20, 48, 1), num('L', 'Length of the range, m', 150, 60, 200, 5), num('e', 'Error of one angle, degrees', 0.5, 0.1, 1.5, 0.1), num('rho', 'Density of the air, kg/m³', 1.2, 0.6, 1.6, 0.1), { name: 'shots', label: 'Plan', v: 'One shot', of: ['One shot', 'The same shot twice', 'Two amplitudes'] }, num('seed', 'Number of the shot', 3, 1, 40, 1)],
+    params: [num('C0', 'True damping at small angles C₀', 0.3, -0.8, 0.6, 0.02), num('C2', 'True change to 10°, C₂', -0.47, -1, -0.1, 0.01), num('a', 'Angle at the first station, degrees', 5, 1, 24, 0.5), whole(num('N', 'Stations', 30, 20, 48, 1)), num('L', 'Length of the range, m', 150, 60, 200, 5), num('e', 'Error of one angle, degrees', 0.5, 0.1, 1.5, 0.1), num('rho', 'Density of the air, kg/m³', 1.2, 0.6, 1.6, 0.1), { name: 'shots', label: 'Plan', v: 'One shot', of: ['One shot', 'The same shot twice', 'Two amplitudes'] }, whole(num('seed', 'Number of the shot', 3, 1, 40, 1))],
     play: {
       still: true,
       about: 'Fire a model, measure its angle at the stations, and see how well the damping is known afterward.',

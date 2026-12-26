@@ -214,6 +214,7 @@ const Play = (function () {
   }
 
   const num = (name, label, v, lo, hi, step, slide) => ({ name, label, v, lo, hi, step, slide });   // slide = [from, to, step] of its slider, where that differs
+  const whole = p => ({ ...p, whole: true });      // for a number of things: a typed fraction goes to the nearest step
   const CODE = { name: 'code', label: 'NACA airfoil, 4 or 5 digits', v: '2412', text: true };
   const stalls = v => (abs(v.a) > 12 ? ' At such an angle most real airfoils have stalled, which inviscid theory cannot show.' : '');
   const list = [];
@@ -224,7 +225,7 @@ const Play = (function () {
     const t = list.find(x => x.id === id), read = from => {
       const v = {}; t.params.forEach(p => {
         let x = from && from[p.name] != null ? from[p.name] : p.v;
-        if (p.lo != null) { x = Number(x); if (!isFinite(x) || x < p.lo || x > p.hi) no(`${p.label} must be from ${p.lo} to ${p.hi}.`.replace(/-/g, '−')); }
+        if (p.lo != null) { x = Number(x); if (!isFinite(x) || x < p.lo || x > p.hi) no(`${p.label} must be from ${p.lo} to ${p.hi}.`.replace(/-/g, '−')); if (p.whole) x = Math.min(p.hi, p.lo + p.step * Math.round((x - p.lo) / p.step)); }
         v[p.name] = typeof x === 'string' ? x.trim() : x;
       }); return v;
     }, v = read(values);
@@ -258,7 +259,7 @@ const Play = (function () {
   const mix = (k, from, to) => `color-mix(in srgb, var(--${to}) ${(100 * max(0, min(1, k || 0))).toFixed(1)}%, var(--${from}))`;
   const tint = M => (M <= 1 ? mix(M, 'flow-slow', 'flow-sub') : mix((M - 1) / 3, 'flow-super', 'flow-fast'));
 
-  const kit = { G, nice, K, BLUE, RED, GREEN, ORANGE, GRAY, BODY, rad, deg, range, fx, solve, stream, cut, stalls, num, CODE, T0, p0, ease, slope, terms, rows, OLD, tx, n, sci, wrap, mix, tint, beyond };
+  const kit = { G, nice, K, BLUE, RED, GREEN, ORANGE, GRAY, BODY, rad, deg, range, fx, solve, stream, cut, stalls, num, whole, CODE, T0, p0, ease, slope, terms, rows, OLD, tx, n, sci, wrap, mix, tint, beyond };
   const calc = { foil, shock, fan, nu: nuOf, mu, diamond, panels, machOf, areaRatio, pShock, mShock, p0Shock, turn: turnOf, betaMax: betaOf };
   return { kit, calc, list, build, refuse, add: t => list.push(t) };
 })();
@@ -378,7 +379,7 @@ const ROTOR = (() => {
 })();
 
 (function () {
-  const { K, BLUE, RED, GREEN, ORANGE, GRAY, range, fx, num, terms, rows, OLD, tx, n } = Play.kit, { sqrt, max, min, abs, PI, cos, sin, hypot } = Math, RD = PI / 180;
+  const { K, BLUE, RED, GREEN, ORANGE, GRAY, range, fx, num, whole, terms, rows, OLD, tx, n } = Play.kit, { sqrt, max, min, abs, PI, cos, sin, hypot } = Math, RD = PI / 180;
   /* ---------- a rotor in axial flight: blade element momentum theory with tip loss ---------- */
   const kept = new Map(), A = 5.7, CLM = 1.2, chord = v => x => v.c * (1 - (1 - v.k) * (x - 0.75) / 0.85), sig = v => { let s = 0; for (let i = 0; i < 50; i++) { const x = 0.15 + 0.85 * (i + 0.5) / 50; s += 3 * chord(v)(x) * x * x * 0.85 / 50; } return v.B * s / PI; };      // solidity weighted with x²
   const run = (v, t = v.t) => ROTOR.bemt({ B: v.B, a: A, clm: CLM, cd0: v.d, cd2: 0.012, root: 0.15, lc: v.l, chord: chord(v), pitch: x => (t - v.w * (x - 0.75)) * RD });
@@ -389,7 +390,7 @@ const ROTOR = (() => {
   const ONE = { t: 10, w: 0, c: 0.12, k: 1, B: 2, d: 0.012, l: 0 };
   Play.add({
     id: 'blade-design', name: 'Blade design', theory: { solve },
-    params: [num('t', 'Pitch at 0.75 R, degrees', 10, 2, 20, 0.5), num('w', 'Twist from hub to tip, degrees', 0, 0, 35, 1), num('c', 'Chord at 0.75 R, c/R', 0.12, 0.04, 0.25, 0.01), num('k', 'Taper: chord at the tip / hub side', 1, 0.3, 1, 0.05), num('B', 'Number of blades', 2, 1, 6, 1), num('d', 'Drag of the section c_d0', 0.012, 0.006, 0.04, 0.001), num('l', 'Climb speed / tip speed', 0, 0, 0.1, 0.005)],
+    params: [num('t', 'Pitch at 0.75 R, degrees', 10, 2, 20, 0.5), num('w', 'Twist from hub to tip, degrees', 0, 0, 35, 1), num('c', 'Chord at 0.75 R, c/R', 0.12, 0.04, 0.25, 0.01), num('k', 'Taper: chord at the tip / hub side', 1, 0.3, 1, 0.05), whole(num('B', 'Number of blades', 2, 1, 6, 1)), num('d', 'Drag of the section c_d0', 0.012, 0.006, 0.04, 0.001), num('l', 'Climb speed / tip speed', 0, 0, 0.1, 0.005)],
     play: {
       about: 'Shape a rotor blade and look for the best figure of merit.', still: true, glide: ['t', 'w', 'c', 'l'],
       runs: [{ name: 'Raise the pitch', path: v => [{ set: { t: 2 }, s: 0 }, { set: { t: 20 }, s: 8 }, { set: { t: v.t }, s: 0.5 }] }, { name: 'Add twist', path: v => [{ set: { w: 0 }, s: 0 }, { set: { w: 35 }, s: 7 }, { set: { w: v.w }, s: 0.5 }] }],

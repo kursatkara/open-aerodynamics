@@ -1,5 +1,5 @@
 (function () {
-  const { K, BLUE, RED, ORANGE, GRAY, range, fx, num, terms, rows, OLD, tx, n } = Play.kit, { sqrt, max, min, abs, round, PI, cos, sin, hypot, floor } = Math;
+  const { K, BLUE, RED, ORANGE, GRAY, range, fx, num, whole, terms, rows, OLD, tx, n } = Play.kit, { sqrt, max, min, abs, round, PI, cos, sin, hypot, floor } = Math;
   /* ---------- DMD of a cylinder wake ---------- */
   /* Snapshots of u and v at 81 x 33 points with random errors in % of the rms fluctuation. With eight probes only their 16 values
      decide which rule is found; the fields drawn for it are the same sums of the full snapshots. */
@@ -14,7 +14,7 @@
   const BASE = { t: 30, r: 2, m: 24, dt: 0.5, noise: 0, j: 1, see: 'Whole field', how: 'Ordinary DMD' }, FEW = { ...BASE, see: 'Eight probes', m: 40, dt: 0.2 };
   Play.add({
     id: 'dynamic-modes', name: 'Dynamic modes', theory: { solve },
-    params: [num('t', 'Time tU/D', 30, 0, END, 0.25), num('r', 'Rank r', 2, 1, 10, 1), num('m', 'Pairs of snapshots m', 24, 4, 50, 1), num('dt', 'Time step, D/U', 0.5, 0.1, 6, 0.05), num('noise', 'Noise, % of the fluctuation', 0, 0, 100, 5), num('j', 'Mode shown', 1, 1, 10, 1), { name: 'see', label: 'Measured', v: 'Whole field', of: ['Whole field', 'Eight probes'] }, { name: 'how', label: 'Method', v: 'Ordinary DMD', of: ['Ordinary DMD', 'Total least squares'] }],
+    params: [num('t', 'Time tU/D', 30, 0, END, 0.25), whole(num('r', 'Rank r', 2, 1, 10, 1)), whole(num('m', 'Pairs of snapshots m', 24, 4, 50, 1)), num('dt', 'Time step, D/U', 0.5, 0.1, 6, 0.05), num('noise', 'Noise, % of the fluctuation', 0, 0, 100, 5), whole(num('j', 'Mode shown', 1, 1, 10, 1)), { name: 'see', label: 'Measured', v: 'Whole field', of: ['Whole field', 'Eight probes'] }, { name: 'how', label: 'Method', v: 'Ordinary DMD', of: ['Ordinary DMD', 'Total least squares'] }],
     play: {
       about: 'Let dynamic mode decomposition learn a vortex street from a few snapshots, read its eigenvalues, and test the forecast.', still: true, glide: ['t', 'noise'],
       carry: v => ({ ...v, r: round(v.r), m: round(v.m), j: round(v.j) }),

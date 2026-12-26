@@ -214,6 +214,7 @@ const Play = (function () {
   }
 
   const num = (name, label, v, lo, hi, step, slide) => ({ name, label, v, lo, hi, step, slide });   // slide = [from, to, step] of its slider, where that differs
+  const whole = p => ({ ...p, whole: true });      // for a number of things: a typed fraction goes to the nearest step
   const CODE = { name: 'code', label: 'NACA airfoil, 4 or 5 digits', v: '2412', text: true };
   const stalls = v => (abs(v.a) > 12 ? ' At such an angle most real airfoils have stalled, which inviscid theory cannot show.' : '');
   const list = [];
@@ -224,7 +225,7 @@ const Play = (function () {
     const t = list.find(x => x.id === id), read = from => {
       const v = {}; t.params.forEach(p => {
         let x = from && from[p.name] != null ? from[p.name] : p.v;
-        if (p.lo != null) { x = Number(x); if (!isFinite(x) || x < p.lo || x > p.hi) no(`${p.label} must be from ${p.lo} to ${p.hi}.`.replace(/-/g, '−')); }
+        if (p.lo != null) { x = Number(x); if (!isFinite(x) || x < p.lo || x > p.hi) no(`${p.label} must be from ${p.lo} to ${p.hi}.`.replace(/-/g, '−')); if (p.whole) x = Math.min(p.hi, p.lo + p.step * Math.round((x - p.lo) / p.step)); }
         v[p.name] = typeof x === 'string' ? x.trim() : x;
       }); return v;
     }, v = read(values);
@@ -258,7 +259,7 @@ const Play = (function () {
   const mix = (k, from, to) => `color-mix(in srgb, var(--${to}) ${(100 * max(0, min(1, k || 0))).toFixed(1)}%, var(--${from}))`;
   const tint = M => (M <= 1 ? mix(M, 'flow-slow', 'flow-sub') : mix((M - 1) / 3, 'flow-super', 'flow-fast'));
 
-  const kit = { G, nice, K, BLUE, RED, GREEN, ORANGE, GRAY, BODY, rad, deg, range, fx, solve, stream, cut, stalls, num, CODE, T0, p0, ease, slope, terms, rows, OLD, tx, n, sci, wrap, mix, tint, beyond };
+  const kit = { G, nice, K, BLUE, RED, GREEN, ORANGE, GRAY, BODY, rad, deg, range, fx, solve, stream, cut, stalls, num, whole, CODE, T0, p0, ease, slope, terms, rows, OLD, tx, n, sci, wrap, mix, tint, beyond };
   const calc = { foil, shock, fan, nu: nuOf, mu, diamond, panels, machOf, areaRatio, pShock, mShock, p0Shock, turn: turnOf, betaMax: betaOf };
   return { kit, calc, list, build, refuse, add: t => list.push(t) };
 })();
@@ -477,7 +478,7 @@ const WAKE = (() => {
 })();
 
 (function () {
-  const { K, BLUE, RED, ORANGE, GRAY, range, fx, num, terms, rows, OLD, tx, n } = Play.kit, { sqrt, max, min, abs, round, PI, cos, sin, hypot, floor } = Math;
+  const { K, BLUE, RED, ORANGE, GRAY, range, fx, num, whole, terms, rows, OLD, tx, n } = Play.kit, { sqrt, max, min, abs, round, PI, cos, sin, hypot, floor } = Math;
   /* ---------- DMD of a cylinder wake ---------- */
   /* Snapshots of u and v at 81 x 33 points with random errors in % of the rms fluctuation. With eight probes only their 16 values
      decide which rule is found; the fields drawn for it are the same sums of the full snapshots. */
@@ -492,7 +493,7 @@ const WAKE = (() => {
   const BASE = { t: 30, r: 2, m: 24, dt: 0.5, noise: 0, j: 1, see: 'Whole field', how: 'Ordinary DMD' }, FEW = { ...BASE, see: 'Eight probes', m: 40, dt: 0.2 };
   Play.add({
     id: 'dynamic-modes', name: 'Dynamic modes', theory: { solve },
-    params: [num('t', 'Time tU/D', 30, 0, END, 0.25), num('r', 'Rank r', 2, 1, 10, 1), num('m', 'Pairs of snapshots m', 24, 4, 50, 1), num('dt', 'Time step, D/U', 0.5, 0.1, 6, 0.05), num('noise', 'Noise, % of the fluctuation', 0, 0, 100, 5), num('j', 'Mode shown', 1, 1, 10, 1), { name: 'see', label: 'Measured', v: 'Whole field', of: ['Whole field', 'Eight probes'] }, { name: 'how', label: 'Method', v: 'Ordinary DMD', of: ['Ordinary DMD', 'Total least squares'] }],
+    params: [num('t', 'Time tU/D', 30, 0, END, 0.25), whole(num('r', 'Rank r', 2, 1, 10, 1)), whole(num('m', 'Pairs of snapshots m', 24, 4, 50, 1)), num('dt', 'Time step, D/U', 0.5, 0.1, 6, 0.05), num('noise', 'Noise, % of the fluctuation', 0, 0, 100, 5), whole(num('j', 'Mode shown', 1, 1, 10, 1)), { name: 'see', label: 'Measured', v: 'Whole field', of: ['Whole field', 'Eight probes'] }, { name: 'how', label: 'Method', v: 'Ordinary DMD', of: ['Ordinary DMD', 'Total least squares'] }],
     play: {
       about: 'Let dynamic mode decomposition learn a vortex street from a few snapshots, read its eigenvalues, and test the forecast.', still: true, glide: ['t', 'noise'],
       carry: v => ({ ...v, r: round(v.r), m: round(v.m), j: round(v.j) }),

@@ -1,5 +1,5 @@
 (function () {
-  const { K, BLUE, ORANGE, RED, GRAY, range, fx, num, terms, rows, OLD, tx, n } = Play.kit, { max, min, round, abs, log10, PI } = Math;
+  const { K, BLUE, ORANGE, RED, GRAY, range, fx, num, whole, terms, rows, OLD, tx, n } = Play.kit, { max, min, round, abs, log10, PI } = Math;
   /* ---------- design by gradient ---------- */
   /* A camber line of sine waves is changed until its loading is the wanted one (adjoint.js). J is the mean squared distance of the two loadings, halved. */
   const lin = a => (l, x) => l * (x < a ? 1 : (1 - x) / (1 - a)), GOAL = { 'constant': (l, x) => l, 'constant to 0.5, then falling': lin(0.5), 'falling from the front': lin(0.02), 'more at the rear': (l, x) => l * min(1, x / 0.6) }, WAY = ['adjoint', 'differences'], memo = {}, keys = [];
@@ -7,7 +7,7 @@
   const BASE = { goal: 'constant', l: 0.5, m: 12, s: 0, way: 'adjoint' };
   Play.add({
     id: 'design-by-gradient', name: 'Design by gradient', theory: { state, design },
-    params: [{ name: 'goal', label: 'Wanted loading', v: 'constant', of: Object.keys(GOAL) }, num('l', 'Largest loading', 0.5, 0.1, 1, 0.1), num('m', 'Shape functions', 12, 1, 20, 1), num('s', 'Steps', 2, 0, 10, 1), { name: 'way', label: 'Derivatives from', v: 'adjoint', of: WAY }],
+    params: [{ name: 'goal', label: 'Wanted loading', v: 'constant', of: Object.keys(GOAL) }, num('l', 'Largest loading', 0.5, 0.1, 1, 0.1), whole(num('m', 'Shape functions', 12, 1, 20, 1)), whole(num('s', 'Steps', 2, 0, 10, 1)), { name: 'way', label: 'Derivatives from', v: 'adjoint', of: WAY }],
     play: {
       about: 'Choose the load that an airfoil should carry along its chord. A descent bends the camber line until it does.', still: true, glide: ['l'], carry: v => ({ ...v, s: round(v.s), m: round(v.m) }),
       runs: [{ name: 'Descend', path: () => [{ set: { s: 0 }, s: 0 }, { set: { s: 10 }, s: 7 }] }],

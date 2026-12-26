@@ -1,5 +1,5 @@
 (function () {
-  const { K, BLUE, ORANGE, RED, GRAY, BODY, range, fx, num, terms, OLD, tx, n } = Play.kit, { sqrt, max, min, abs, round, floor, exp, PI } = Math, DT = 0.5, R0 = exp(-DT), REC = 240, U = 10;
+  const { K, BLUE, ORANGE, RED, GRAY, BODY, range, fx, num, whole, terms, OLD, tx, n } = Play.kit, { sqrt, max, min, abs, round, floor, exp, PI } = Math, DT = 0.5, R0 = exp(-DT), REC = 240, U = 10;
   /* ---------- how long to average ---------- */
   /* A velocity record with a correlation exp(-t/ts), repeated 240 times. Each record gives one mean or one standard deviation. */
   const cache = {};
@@ -16,7 +16,7 @@
   const BASE = { stat: 'Mean', T: 60, ts: 1, I: 15, rec: 1 };
   Play.add({
     id: 'how-long-to-average', name: 'How long to average', theory: { solve, theory },
-    params: [{ name: 'stat', label: 'What you want to know', v: 'Mean', of: ['Mean', 'Standard deviation'] }, num('T', 'Averaging time, s', 60, 5, 600, 5), num('ts', 'Integral time scale, s', 1, 0.5, 20, 0.5), num('I', 'Turbulence intensity, percent', 15, 2, 40, 1), num('rec', 'Record number', 1, 1, 240, 1)],
+    params: [{ name: 'stat', label: 'What you want to know', v: 'Mean', of: ['Mean', 'Standard deviation'] }, num('T', 'Averaging time, s', 60, 5, 600, 5), num('ts', 'Integral time scale, s', 1, 0.5, 20, 0.5), num('I', 'Turbulence intensity, percent', 15, 2, 40, 1), whole(num('rec', 'Record number', 1, 1, 240, 1))],
     play: {
       about: 'Measure a turbulent wind of 10 m/s again and again, and see how well each record knows the answer.', still: true, glide: ['T', 'ts', 'I'],
       carry: v => ({ ...v, rec: round(v.rec) }),

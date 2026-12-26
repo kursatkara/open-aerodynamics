@@ -1,5 +1,5 @@
 (function () {
-  const { K, BLUE, RED, GREEN, ORANGE, GRAY, BODY, range, fx, num, terms, rows, OLD, tx, n } = Play.kit, { sqrt, max, min, abs, PI, cos, sin, hypot, atan2, log10 } = Math, RD = PI / 180, C0 = 343, RHO = 1.2, FM = 0.6, DIST = 10, N = 6;
+  const { K, BLUE, RED, GREEN, ORANGE, GRAY, BODY, range, fx, num, whole, terms, rows, OLD, tx, n } = Play.kit, { sqrt, max, min, abs, PI, cos, sin, hypot, atan2, log10 } = Math, RD = PI / 180, C0 = 343, RHO = 1.2, FM = 0.6, DIST = 10, N = 6;
   /* ---------- a rotor in hover with the thrust T; power from the figure of merit, tones from Gutin's formula ---------- */
   const solve = v => { const om = v.M * C0 / v.R, P = v.T ** 1.5 / sqrt(2 * RHO * PI * v.R * v.R) / FM, o = { B: v.B, T: v.T, Q: P / om, R: v.R, om, r: DIST }, tone = (m, d) => SN.spl(max(SN.gutin({ ...o, m, th: d * RD }), 1e-9)), l = range(N, i => tone(i + 1, v.th)).slice(0, N), f1 = v.B * om / 2 / PI, all = SN.sum(l), A = SN.sum(l.map((q, i) => q + SN.aw((i + 1) * f1)));
     // chord that carries the thrust with a mean lift coefficient of 0.6: T = ρ B c R V²/6 cl
@@ -7,7 +7,7 @@
   const A = { T: 4, R: 0.12, M: 0.25, B: 2, th: 90 };
   Play.add({
     id: 'rotor-noise', name: 'Rotor noise', theory: { solve },
-    params: [num('B', 'Blades', 2, 2, 8, 1), num('R', 'Radius, m', 0.12, 0.06, 0.4, 0.01), num('M', 'Tip Mach number', 0.25, 0.1, 0.85, 0.01), num('T', 'Thrust, N', 4, 1, 20, 1), num('th', 'Direction from the thrust, degrees', 90, 5, 175, 5)],
+    params: [whole(num('B', 'Blades', 2, 2, 8, 1)), num('R', 'Radius, m', 0.12, 0.06, 0.4, 0.01), num('M', 'Tip Mach number', 0.25, 0.1, 0.85, 0.01), num('T', 'Thrust, N', 4, 1, 20, 1), num('th', 'Direction from the thrust, degrees', 90, 5, 175, 5)],
     play: {
       about: 'Choose a rotor for a given thrust and see its tones, its direction of loudest sound, its power and the blades it needs.', still: true, glide: ['R', 'M', 'th'],
       runs: [{ name: 'Speed up the tips', path: v => [{ set: { M: 0.15 }, s: 0 }, { set: { M: 0.8 }, s: 7 }, { set: { M: v.M }, s: 0.5 }] }, { name: 'Walk around the rotor', path: v => [{ set: { th: 5 }, s: 0 }, { set: { th: 175 }, s: 7 }, { set: { th: v.th }, s: 0.5 }] }],

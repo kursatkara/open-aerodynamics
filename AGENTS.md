@@ -10,6 +10,7 @@ For people and AI agents who edit this repository.
   path does not name are not added to it by themselves.
 - `src/sections/<slug>/`: `section.html` (notes and slides in one file), `equations.json`, `figures.js`, `numbers.js`, `practice.json`.
 - `src/playgrounds/<slug>/figure.js`: the format is explained at the top of `src/shared/figures.js`.
+  A parameter that counts something (points, modes, blades) is written `whole(num(...))`, so that a typed fraction is rounded.
 - `src/looks.json`: the designs a reader can choose, each with light and dark colors. `build.js` turns them into CSS.
 - `src/shared/`: `ink.js` (pen, other tools and storage), `export.js` (PDFs with marks), `reader.js` (the page around them), `fig.js` (figures),
   `style.css`, `nav.js` (list of topics, search, on every page), the home page (`home.js`, `home.css`, `flowmap.js`, `thumbs.js`), and the flow models: `entry.js` (entry paths, Newtonian forces and pitching motion of capsules), `airfoil.js` (thin airfoil theory, panel method, Joukowski airfoil), `potential.js` (cylinder, vortices),
@@ -54,6 +55,8 @@ For people and AI agents who edit this repository.
 
 ## Workflow
 1. Edit `src/`, then `npm run build` and `npm run check`. Both must pass. `npm run icons` after a change to the icon or to the first slide.
+   `node tools/check-use.js [slug ...]`, the last part of the check, uses the pages as a reader does: it answers all problems, moves all
+   controls to their ends and runs all tutorials (about six minutes for the whole site).
 2. For a notebook, edit `tools/notebooks/<slug>.py` and run `python3 tools/make-notebook.py <slug>`. It executes every cell and stops at an error.
 3. Work on a branch and open a pull request. Merging to `master` publishes.
 
@@ -81,6 +84,7 @@ For people and AI agents who edit this repository.
 3. Every symbol and expression in the text is TeX: `\( ... \)` in a line, `\[ ... \]` on its own. This holds for boxes, asides, tables,
    headings, slides, problems, hints and answer labels too (bold ones with `\boldsymbol`). `{{v:name}}` works inside. A long expression
    may break after a relation sign. Plain numbers with units stay text. In `practice.json` every backslash is doubled.
+   A label of a slider has to end before the next one: keep it short. `show: v => text` in its entry sets how the value is written.
 4. Slides hold less text than the notes and leave room to write. Pages for graduate students have the eyebrow "Graduate".
 
 ## Content

@@ -227,7 +227,7 @@ const FIG = (() => {
 
   /* ---------- live: wind triangle ---------- */
   add('learn', { w: 704, h: 330, label: 'Wind triangle for a chosen speed of the ship, true wind and direction, with the speed and angle of the wind over the deck and what our simulations give at the landing spot.',
-    specs: [{ k: 's', label: 'Ship speed', unit: 'knots', min: 0, max: 30, step: 1, v: 15, dec: 0 }, { k: 'W', label: 'True wind', unit: 'knots', min: 0, max: 40, step: 1, v: 20, dec: 0 }, { k: 'b', label: 'Direction of the true wind from the bow', unit: '°', min: -180, max: 180, step: 5, v: 45, dec: 0 }],
+    specs: [{ k: 's', label: 'Ship speed', unit: 'knots', min: 0, max: 30, step: 1, v: 15, dec: 0 }, { k: 'W', label: 'True wind', unit: 'knots', min: 0, max: 40, step: 1, v: 20, dec: 0 }, { k: 'b', label: 'Angle from the bow', unit: '°', min: -180, max: 180, step: 5, v: 45, dec: 0 }],
     draw(v) {
       const [V, a, , c] = over2(v.s, v.W, v.b), U = V * 0.5144, q = min(5, 300 / max(1, v.W + v.s)), x = 170, y = 105 - q * c / 2, ok = abs(a) <= 45 && V > 2, side = a > 0.5 ? 'starboard' : a < -0.5 ? 'port' : 'ahead', g = h => f(over(h, a) * U, 1) + ' m/s';
       return text([16, 14], 'Seen from above, bow to the left, starboard up', { cls: 'state' }) + ship(520, 105, 18) + tri(v.s, v.W, v.b, x, y, q) + rows(16, 232, 320, [['Wind over the deck', f(V, 0) + ' knots', 'accent'], ['Direction', V < 0.5 ? 'none' : `${f(abs(a), 0)}°${side === 'ahead' ? ' (ahead)' : ' ' + side}`, 'accent'], ['Time scale H/U for H = 6 m', V > 2 ? f(6 / U, 2) + ' s' : '—']], 28) + rows(380, 232, 308, [['Vertical wind at the landing spot', ok ? g(SPOT.w) : 'not computed', 'comp'], ['   its fluctuation', ok ? g(SPOT.sw) : 'not computed'], ['Frequency of the gusts, St = 0.2', V > 2 ? f(0.2 * U / 6, 2) + ' Hz' : '—']], 28); } });
@@ -1124,7 +1124,7 @@ const Export = (() => {
   const figs = [...document.querySelectorAll('figure[data-fig]')].map(el => {
     const name = el.dataset.fig, def = FIG.list[name], F = { el, name, key: el.closest('.page,.slide').id + '/' + name, svg: el.querySelector('svg'), S: FIG.initial(name), first: FIG.initial(name) }, rail = el.querySelector('.rail'); if (!def.specs) return F;
     const syncs = def.specs.map(s => { const c = document.createElement('div'), i = document.createElement('input'), l = document.createElement('label'), o = document.createElement('output'); c.className = 'ctl'; i.type = 'range'; i.min = s.min; i.max = s.max; i.step = s.step; i.id = F.key.replace('/', '-') + '-' + s.k; l.htmlFor = i.id; l.textContent = s.label; l.append(o); c.append(l, i); rail.prepend(c); if (rail.children.length > 1) rail.insertBefore(c, rail.querySelector('.online'));
-      i.oninput = () => { F.S[s.k] = +i.value; F.soon(); keepFigs(); }; return () => { i.value = F.S[s.k]; o.textContent = FIG.f(F.S[s.k], s.dec) + (s.unit === '°' ? '°' : ' ' + s.unit); i.setAttribute('aria-valuetext', o.textContent); }; });
+      i.oninput = () => { F.S[s.k] = +i.value; F.soon(); keepFigs(); }; return () => { i.value = F.S[s.k]; o.textContent = s.show ? s.show(F.S[s.k]) : FIG.f(F.S[s.k], s.dec) + (s.unit === '°' ? '°' : ' ' + s.unit); i.setAttribute('aria-valuetext', o.textContent); }; });
     let wait = 0; F.draw = () => { wait = 0; F.svg.innerHTML = FIG.svg(name, F.S); syncs.forEach(f => f()); }; F.soon = () => { if (!wait) wait = requestAnimationFrame(F.draw); }; F.set = v => { for (const s of def.specs) if (v && isFinite(v[s.k])) F.S[s.k] = min(s.max, max(s.min, +v[s.k])); F.draw(); }; F.draw(); return F;
   }), changed = F => F.draw && Object.keys(F.first).some(k => F.first[k] !== F.S[k]);
   const fields = [...document.querySelectorAll('.ans input')];
@@ -1135,7 +1135,7 @@ const Export = (() => {
   const dlg = $('dlg'), show = (title, html) => { $('dlgT').textContent = title; $('dlgB').replaceChildren(html); dlg.showModal(); dlg.scrollTop = 0; }; $('dlgX').onclick = () => dlg.close(); dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
   document.querySelectorAll('.prob').forEach(p => {
     const n = p.dataset.n, name = `Problem ${n}`, l = [...p.querySelectorAll('.ans input')], fb = p.querySelector('.fb'), hints = [...$('hints' + n).content.children]; let k = 0, tries = 0;
-    const read = i => parseFloat(i.value.replace(/[−–]/g, '-').replace(',', '.'));
+    const read = i => { const t = i.value.replace(/[−–]/g, '-').replace(/,/g, '.'), q = /^\s*(-?[\d.]+)\s*\/\s*([\d.]+)\s*$/.exec(t); return q ? q[1] / q[2] : parseFloat(t); };
     const judge = () => {
       const ok = l.map(i => { const v = read(i), a = +i.dataset.a; return !i.value.trim() ? null : Math.abs(v - a) <= Math.abs(a) * i.dataset.tol; }); l.forEach((i, j) => { i.classList.toggle('ok', ok[j] === true); i.classList.toggle('no', ok[j] === false); }); if (ok.every(x => x === null)) { fb.textContent = 'Enter an answer first.'; return; } tries++;
       const bad = l.find((i, j) => ok[j] === false), sign = bad && Math.abs(read(bad) + +bad.dataset.a) <= Math.abs(+bad.dataset.a) * bad.dataset.tol;

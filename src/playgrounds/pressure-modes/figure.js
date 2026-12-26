@@ -1,5 +1,5 @@
 (function () {
-  const { K, BLUE, RED, ORANGE, GRAY, range, fx, num, terms, rows, OLD, tx, n } = Play.kit, { sqrt, max, min, abs, log10, round } = Math;
+  const { K, BLUE, RED, ORANGE, GRAY, range, fx, num, whole, terms, rows, OLD, tx, n } = Play.kit, { sqrt, max, min, abs, log10, round } = Math;
   /* ---------- airfoil pressures from a few singular vectors ---------- */
   /* Pressures of the panel method at 100 points and 17 angles of attack from -4 to 12 degrees, with random errors of the standard
      deviation s. The mean of each row can be subtracted first (PCA). */
@@ -12,7 +12,7 @@
   const BASE = { r: 3, a: 10, s: 0, m: 2, t: 12, mean: false }, upper = P => range(100, i => i).filter(i => P.up[i]), lower = P => range(100, i => i).filter(i => !P.up[i]), COL = [ORANGE, BLUE, RED];
   Play.add({
     id: 'pressure-modes', name: 'Pressure modes', theory: { solve },
-    params: [num('r', 'Number of modes r', 3, 0, 10, 1), num('a', 'Angle of attack shown, degrees', 10, -4, 12, 1), num('s', 'Noise in the pressure coefficient', 0, 0, 0.5, 0.02), num('m', 'Camber, % of the chord', 2, 0, 6, 1), num('t', 'Thickness, % of the chord', 12, 6, 21, 1), { name: 'mean', label: 'Subtract the mean first (PCA)', v: false }],
+    params: [whole(num('r', 'Number of modes r', 3, 0, 10, 1)), num('a', 'Angle of attack shown, degrees', 10, -4, 12, 1), num('s', 'Noise in the pressure coefficient', 0, 0, 0.5, 0.02), num('m', 'Camber, % of the chord', 2, 0, 6, 1), num('t', 'Thickness, % of the chord', 12, 6, 21, 1), { name: 'mean', label: 'Subtract the mean first (PCA)', v: false }],
     play: {
       about: 'Rebuild the pressure on an airfoil from a few singular vectors, add noise, and find out how many patterns the data contain.', still: true, glide: ['s'],
       carry: v => ({ ...v, r: round(v.r), a: round(v.a), m: round(v.m), t: round(v.t) }),

@@ -16,7 +16,7 @@
   "hints":["16 qubits for the points, and the next power of two above 9 for the directions"],
   "solution":"<div class=\"eq\">\\[ 16+4=\\mathbf{20},\\qquad2\\cdot20=\\mathbf{40} \\]</div><p>On an ordinary computer the products of any two points would be \\(3.5\\cdot10^{11}\\) numbers. This is why nobody uses the method there.</p>"},
  {"title":"Mach number and order","graduate":true,"text":"<p>At the velocity 0.1 the linear system has the error 8% with order 1 and 1.6% with order 2. Which errors do you expect at the velocity 0.03, from the slopes of the left figure?</p>",
-  "parts":[{"label":"Order 1","unit":"%","ans":2.4,"tol":0.01},{"label":"Order 2","unit":"%","ans":0.144,"tol":0.01}],
+  "parts":[{"label":"Order 1","unit":"%","ans":2.4,"tol":0.01},{"label":"Order 2","unit":"%","ans":0.144,"tol":0.03}],
   "hints":["Order 1: in proportion to \\(u\\). Order 2: in proportion to \\(u^2\\)."],
   "solution":"<div class=\"eq\">\\[ 8\\%\\cdot0.3=\\mathbf{2.4\\%},\\qquad1.6\\%\\cdot0.09=\\mathbf{0.14\\%} \\]</div><p>A smaller velocity per step means more steps for the same distance: more gates, and more viscosity to compensate.</p>"},
  {"title":"Measured and loaded again","graduate":true,"text":"<p>After every step the whole field on \\(M=512\\) points is measured with the error 2% and loaded again. One run in 7 succeeds. How many runs does one step need? How many do 6 steps need?</p>",

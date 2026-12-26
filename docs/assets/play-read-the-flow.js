@@ -214,6 +214,7 @@ const Play = (function () {
   }
 
   const num = (name, label, v, lo, hi, step, slide) => ({ name, label, v, lo, hi, step, slide });   // slide = [from, to, step] of its slider, where that differs
+  const whole = p => ({ ...p, whole: true });      // for a number of things: a typed fraction goes to the nearest step
   const CODE = { name: 'code', label: 'NACA airfoil, 4 or 5 digits', v: '2412', text: true };
   const stalls = v => (abs(v.a) > 12 ? ' At such an angle most real airfoils have stalled, which inviscid theory cannot show.' : '');
   const list = [];
@@ -224,7 +225,7 @@ const Play = (function () {
     const t = list.find(x => x.id === id), read = from => {
       const v = {}; t.params.forEach(p => {
         let x = from && from[p.name] != null ? from[p.name] : p.v;
-        if (p.lo != null) { x = Number(x); if (!isFinite(x) || x < p.lo || x > p.hi) no(`${p.label} must be from ${p.lo} to ${p.hi}.`.replace(/-/g, '−')); }
+        if (p.lo != null) { x = Number(x); if (!isFinite(x) || x < p.lo || x > p.hi) no(`${p.label} must be from ${p.lo} to ${p.hi}.`.replace(/-/g, '−')); if (p.whole) x = Math.min(p.hi, p.lo + p.step * Math.round((x - p.lo) / p.step)); }
         v[p.name] = typeof x === 'string' ? x.trim() : x;
       }); return v;
     }, v = read(values);
@@ -258,7 +259,7 @@ const Play = (function () {
   const mix = (k, from, to) => `color-mix(in srgb, var(--${to}) ${(100 * max(0, min(1, k || 0))).toFixed(1)}%, var(--${from}))`;
   const tint = M => (M <= 1 ? mix(M, 'flow-slow', 'flow-sub') : mix((M - 1) / 3, 'flow-super', 'flow-fast'));
 
-  const kit = { G, nice, K, BLUE, RED, GREEN, ORANGE, GRAY, BODY, rad, deg, range, fx, solve, stream, cut, stalls, num, CODE, T0, p0, ease, slope, terms, rows, OLD, tx, n, sci, wrap, mix, tint, beyond };
+  const kit = { G, nice, K, BLUE, RED, GREEN, ORANGE, GRAY, BODY, rad, deg, range, fx, solve, stream, cut, stalls, num, whole, CODE, T0, p0, ease, slope, terms, rows, OLD, tx, n, sci, wrap, mix, tint, beyond };
   const calc = { foil, shock, fan, nu: nuOf, mu, diamond, panels, machOf, areaRatio, pShock, mShock, p0Shock, turn: turnOf, betaMax: betaOf };
   return { kit, calc, list, build, refuse, add: t => list.push(t) };
 })();
@@ -374,7 +375,7 @@ const QC = (() => {
 })();
 
 (function () {
-  const { K, BLUE, ORANGE, RED, GRAY, range, fx, num, terms, rows, OLD, tx, n } = Play.kit, { max, min, round, abs, sqrt, log10, floor } = Math;
+  const { K, BLUE, ORANGE, RED, GRAY, range, fx, num, whole, terms, rows, OLD, tx, n } = Play.kit, { max, min, round, abs, sqrt, log10, floor } = Math;
   /* ---------- read the flow ---------- */
   /* A velocity profile on 2^n points is held by n qubits. N runs give N grid points at random with the probabilities u^2 / |u|^2 (qubits.js). */
   const FLOW = { 'jet': 'jet', 'shear layer': 'shear', 'wave': 'wave', 'vortex': 'vortex' }, memo = {}, keys = [], state = v => { const M = 2 ** round(v.n), N = round(10 ** v.s), k = [v.kind, M, N, round(v.seed)].join('|'); if (!memo[k]) { if (keys.length > 80) delete memo[keys.shift()]; keys.push(k); const u = QC.profile(FLOW[v.kind], M), norm = QC.encode(u).norm; memo[k] = { M, N, u, norm, ...QC.read(u, N, round(v.seed)), rule: 0.5 * sqrt(M / N), need: M / 4 / 1e-4 }; } return memo[k]; };
@@ -382,7 +383,7 @@ const QC = (() => {
   const BASE = { kind: 'jet', n: 5, s: 3, seed: 1 };
   Play.add({
     id: 'read-the-flow', name: 'Read the flow', theory: { state },
-    params: [{ name: 'kind', label: 'Flow', v: 'jet', of: Object.keys(FLOW) }, num('n', 'Qubits', 5, 3, 8, 1), num('s', 'Measurements, power of 10', 3, 1, 6, 0.25), num('seed', 'Random start', 1, 1, 9, 1)],
+    params: [{ name: 'kind', label: 'Flow', v: 'jet', of: Object.keys(FLOW) }, whole(num('n', 'Qubits', 5, 3, 8, 1)), num('s', 'Measurements, power of 10', 3, 1, 6, 0.25), whole(num('seed', 'Random start', 1, 1, 9, 1))],
     play: {
       about: 'A few qubits hold a velocity profile. Each measurement returns one grid point and ends the run. How well can you read the flow?', still: true, glide: ['s'], carry: v => ({ ...v, n: round(v.n), seed: round(v.seed) }),
       runs: [{ name: 'Measure on and on', path: () => [{ set: { s: 1 }, s: 0 }, { set: { s: 6 }, s: 10 }] }],

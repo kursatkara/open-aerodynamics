@@ -35,7 +35,7 @@
     "title": "Is the blade fed or damped?",
     "graduate": true,
     "text": "<p>An airfoil pitches with \\(\\alpha_1=5^\\circ\\). The part of the moment coefficient in phase with \\(\\cos\\omega t\\) is \\(m_2=+0.015\\). Find the damping \\(\\zeta_a\\), and the energy per cycle and span for \\(c=0.5\\) m, \\(V_\\infty=50\\) m/s and \\(\\rho=1.2\\) kg/m³.</p>",
-    "parts": [{ "label": "\\(\\zeta_a\\)", "unit": "", "ans": -0.1719, "tol": 0.01 }, { "label": "\\(\\Delta E\\)", "unit": "J/m", "ans": 1.542, "tol": 0.01 }],
+    "parts": [{ "label": "\\(\\zeta_a\\)", "unit": "", "ans": -0.1719, "tol": 0.02 }, { "label": "\\(\\Delta E\\)", "unit": "J/m", "ans": 1.542, "tol": 0.01 }],
     "hints": ["\\(\\oint c_m\\,d\\alpha=\\pi\\alpha_1m_2\\) with \\(\\alpha_1\\) in radians.", "Multiply by \\(\\tfrac12\\rho V_\\infty^2c^2\\)."],
     "solution": "<div class=\"eq\">\\[ \\oint c_m\\,d\\alpha=\\pi(0.0873)(0.015)={{v:p5.W}},\\qquad\\zeta_a=-\\frac{m_2}{\\alpha_1}=\\mathbf{{{v:p5.z}}} \\]</div><div class=\"eq\">\\[ \\Delta E=\\tfrac12(1.2)(50)^2(0.5)^2({{v:p5.W}})=\\mathbf{{{v:p5.E}}}\\text{ J/m} \\]</div><p>The air feeds the oscillation. Its amplitude grows until the damping of the structure, or a change of the loop, takes the energy away.</p>"
   },

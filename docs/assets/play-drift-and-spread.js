@@ -214,6 +214,7 @@ const Play = (function () {
   }
 
   const num = (name, label, v, lo, hi, step, slide) => ({ name, label, v, lo, hi, step, slide });   // slide = [from, to, step] of its slider, where that differs
+  const whole = p => ({ ...p, whole: true });      // for a number of things: a typed fraction goes to the nearest step
   const CODE = { name: 'code', label: 'NACA airfoil, 4 or 5 digits', v: '2412', text: true };
   const stalls = v => (abs(v.a) > 12 ? ' At such an angle most real airfoils have stalled, which inviscid theory cannot show.' : '');
   const list = [];
@@ -224,7 +225,7 @@ const Play = (function () {
     const t = list.find(x => x.id === id), read = from => {
       const v = {}; t.params.forEach(p => {
         let x = from && from[p.name] != null ? from[p.name] : p.v;
-        if (p.lo != null) { x = Number(x); if (!isFinite(x) || x < p.lo || x > p.hi) no(`${p.label} must be from ${p.lo} to ${p.hi}.`.replace(/-/g, '−')); }
+        if (p.lo != null) { x = Number(x); if (!isFinite(x) || x < p.lo || x > p.hi) no(`${p.label} must be from ${p.lo} to ${p.hi}.`.replace(/-/g, '−')); if (p.whole) x = Math.min(p.hi, p.lo + p.step * Math.round((x - p.lo) / p.step)); }
         v[p.name] = typeof x === 'string' ? x.trim() : x;
       }); return v;
     }, v = read(values);
@@ -258,7 +259,7 @@ const Play = (function () {
   const mix = (k, from, to) => `color-mix(in srgb, var(--${to}) ${(100 * max(0, min(1, k || 0))).toFixed(1)}%, var(--${from}))`;
   const tint = M => (M <= 1 ? mix(M, 'flow-slow', 'flow-sub') : mix((M - 1) / 3, 'flow-super', 'flow-fast'));
 
-  const kit = { G, nice, K, BLUE, RED, GREEN, ORANGE, GRAY, BODY, rad, deg, range, fx, solve, stream, cut, stalls, num, CODE, T0, p0, ease, slope, terms, rows, OLD, tx, n, sci, wrap, mix, tint, beyond };
+  const kit = { G, nice, K, BLUE, RED, GREEN, ORANGE, GRAY, BODY, rad, deg, range, fx, solve, stream, cut, stalls, num, whole, CODE, T0, p0, ease, slope, terms, rows, OLD, tx, n, sci, wrap, mix, tint, beyond };
   const calc = { foil, shock, fan, nu: nuOf, mu, diamond, panels, machOf, areaRatio, pShock, mShock, p0Shock, turn: turnOf, betaMax: betaOf };
   return { kit, calc, list, build, refuse, add: t => list.push(t) };
 })();
@@ -374,7 +375,7 @@ const QC = (() => {
 })();
 
 (function () {
-  const { K, BLUE, ORANGE, RED, GRAY, range, fx, num, terms, rows, OLD, tx, n } = Play.kit, { max, min, round, sqrt, exp, abs, floor, ceil } = Math;
+  const { K, BLUE, ORANGE, RED, GRAY, range, fx, num, whole, terms, rows, OLD, tx, n } = Play.kit, { max, min, round, sqrt, exp, abs, floor, ceil } = Math;
   /* ---------- drift and spread ---------- */
   /* A lattice Boltzmann method with two directions for a scalar, as a circuit with one ancilla that is measured after every step (qubits.js). */
   const N = 128, KINDS = { spot: s => i => exp(-(((i - 64) / s) ** 2) / 2), 'two spots': s => i => exp(-(((i - 44) / s) ** 2) / 2) + exp(-(((i - 84) / s) ** 2) / 2), front: s => i => (Math.tanh((i - 32) / s) - Math.tanh((i - 96) / s)) / 2 }, memo = {}, keys = [];
@@ -382,7 +383,7 @@ const QC = (() => {
   const BASE = { kind: 'spot', u: 0.2, T: 0, s: 4, b: 0 }, pc = x => `${fx(100 * x, x < 0.0995 ? 1 : 0)}%`;
   Play.add({
     id: 'drift-and-spread', name: 'Drift and spread', theory: { state },
-    params: [num('T', 'Steps', 60, 0, 300, 1), num('u', 'Velocity', 0.2, -0.9, 0.9, 0.1), num('s', 'Width at the start', 4, 1, 12, 1), num('b', 'Background', 0, 0, 1, 0.1), { name: 'kind', label: 'Field', v: 'spot', of: Object.keys(KINDS) }],
+    params: [whole(num('T', 'Steps', 60, 0, 300, 1)), num('u', 'Velocity', 0.2, -0.9, 0.9, 0.1), num('s', 'Width at the start', 4, 1, 12, 1), num('b', 'Background', 0, 0, 1, 0.1), { name: 'kind', label: 'Field', v: 'spot', of: Object.keys(KINDS) }],
     play: {
       about: 'A circuit moves and smears a warm spot. After each step an extra qubit is measured. Only if it is always 0, the run counts.', still: true, glide: ['T'], carry: v => ({ ...v, T: round(v.T) }),
       runs: [{ name: 'Let time run', path: () => [{ set: { T: 0 }, s: 0 }, { set: { T: 300 }, s: 10 }] }],

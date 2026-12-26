@@ -135,6 +135,7 @@ figure svg text{font-family:var(--f-body)}
 .fb{height:22px;font-size:14.5px;color:var(--muted)}
 dialog{border:1px solid var(--ink);border-top:3px solid var(--accent);background:var(--bg);color:var(--ink);padding:18px 22px 20px;width:min(680px,calc(100vw - 24px));max-height:calc(100dvh - 40px);overflow:auto}
 dialog::backdrop{background:rgb(0 0 0/.35)}dialog h2{font-size:21px;margin-right:44px}dialog .in{display:flex;flex-direction:column;gap:11px;margin-top:12px}dialog .eq{overflow-x:auto;justify-content:safe center}
+dialog .in p{overflow-x:auto;overflow-y:hidden;padding-block:3px}
 dialog .x{position:absolute;right:10px;top:10px}
 
 /* ---------- slides ---------- */
@@ -241,7 +242,7 @@ body:not(.deck) .deck-only{display:none}
 /* ---------- paper: tools/print.js makes the PDFs with these rules ---------- */
 @media print{
   :root{--paper:#fff}#roll{width:auto;transform:none!important;margin:0!important}#roll .sheet+.sheet{margin:0}.page,.slide{background-image:none!important}.bar,.sitemap,.crumb,.beside,.drawer,.tools,.pop,.toast,#live,.pad,.marks,.skip,dialog{display:none!important}
-  body.reader{background:#fff}#notes,#slides{display:block;padding:0;height:auto!important;overflow:visible}#notes[hidden],#slides[hidden]{display:none!important}
+  body.reader{background:#fff}#notes,.reader #notes,#slides{display:block;padding:0;height:auto!important;overflow:visible}#notes[hidden],#slides[hidden]{display:none!important}
   .sheet,#slides .sheet:not(.on){display:block;width:auto!important;height:auto!important;break-after:page;break-inside:avoid}.sheet:last-child{break-after:auto}
   .page,.slide{position:relative;transform:none!important;box-shadow:none}
   .rail{background:none;border-color:transparent;padding:0}.rail .ctl{display:none}.online{display:block}.ans .btn,.fb{visibility:hidden}

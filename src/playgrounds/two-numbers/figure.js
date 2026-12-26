@@ -1,5 +1,5 @@
 (function () {
-  const { K, BLUE, ORANGE, RED, GRAY, range, fx, num, terms, rows, OLD, tx, n } = Play.kit, { sqrt, max, min, round, hypot, atan2, tanh, PI, cos, sin } = Math, C = CODE, N = C.A.length;
+  const { K, BLUE, ORANGE, RED, GRAY, range, fx, num, whole, terms, rows, OLD, tx, n } = Play.kit, { sqrt, max, min, round, hypot, atan2, tanh, PI, cos, sin } = Math, C = CODE, N = C.A.length;
   /* ---------- a wake from two numbers ---------- */
   /* The autoencoder of the section: 12 POD coefficients -> 16 -> 2 codes -> 16 -> 12, trained on every second snapshot of a wake that begins to
      shed vortices. The error is that of both velocity components on the full grid, in parts of the fluctuation at that time. */
@@ -10,7 +10,7 @@
   const BASE = { t: 85.5, k: 2, free: false, x: 1.5, y: 0 };
   Play.add({
     id: 'two-numbers', name: 'A wake from two numbers', theory: { encode, decode, field, Z, AE, POD, RING, near, miss, cut },
-    params: [num('t', 'Time tU/D', 85.5, 50, 159.5, 0.5), num('k', 'POD modes, to compare', 2, 1, 12, 1), { name: 'free', label: 'Choose the codes by hand', v: false }, num('x', 'Code z₁, by hand', 1.5, -3.5, 3.5, 0.01), num('y', 'Code z₂, by hand', 0, -3.5, 3.5, 0.01)],
+    params: [num('t', 'Time tU/D', 85.5, 50, 159.5, 0.5), whole(num('k', 'POD modes, to compare', 2, 1, 12, 1)), { name: 'free', label: 'Choose the codes by hand', v: false }, num('x', 'Code z₁, by hand', 1.5, -3.5, 3.5, 0.01), num('y', 'Code z₂, by hand', 0, -3.5, 3.5, 0.01)],
     play: {
       about: 'An autoencoder describes a wake by two numbers. Move them, and see which flow the decoder makes.', still: true, glide: ['t', 'x', 'y'],
       carry: v => ({ ...v, t: round(2 * v.t) / 2, k: round(v.k) }),

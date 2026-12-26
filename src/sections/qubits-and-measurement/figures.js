@@ -29,7 +29,7 @@
 
   const NAMES = ['jet', 'shear', 'wave', 'vortex'];
   add('live', { w: 704, h: 340, label: 'A velocity profile and its estimate from a chosen number of measurements, for a chosen number of qubits.',
-    specs: [{ k: 'n', label: 'Qubits', unit: '', min: 3, max: 8, step: 1, v: 5, dec: 0 }, { k: 's', label: 'Measurements, power of 10', unit: '', min: 1, max: 6, step: 0.25, v: 3, dec: 2 }, { k: 'p', label: 'Profile 1 to 4', unit: '', min: 1, max: 4, step: 1, v: 1, dec: 0 }, { k: 'r', label: 'Random start', unit: '', min: 1, max: 9, step: 1, v: 1, dec: 0 }],
+    specs: [{ k: 'n', label: 'Qubits', unit: '', min: 3, max: 8, step: 1, v: 5, dec: 0 }, { k: 's', label: 'Measurements, 10ˣ', unit: '', min: 1, max: 6, step: 0.25, v: 3, dec: 2 }, { k: 'p', label: 'Profile 1 to 4', unit: '', min: 1, max: 4, step: 1, v: 1, dec: 0 }, { k: 'r', label: 'Random start', unit: '', min: 1, max: 9, step: 1, v: 1, dec: 0 }],
     draw(V) { const M = 2 ** V.n, N = Math.round(10 ** V.s), u = QC.profile(NAMES[V.p - 1], M), r = QC.read(u, N, V.r), P = frame({ x0: 44, y0: 18, w: 640, h: 180, xmin: -0.6, xmax: M - 0.4, ymin: -1.2, ymax: 1.4, xt: [0, M / 4, M / 2, 3 * M / 4, M - 1], yt: [-1, 0, 1], xlab: 'grid point' }); return P.svg + bars(P, r.v.map(v => min(1.4, v)), 'accent', 0.9) + P.curve(u.map((v, i) => [i, v]), 'ink', 2.4) + rows(50, 268, 290, [['Grid points', String(M)], ['Measurements', String(N)]], 32) + rows(400, 268, 284, [['Error of the size', f(100 * r.err, 1) + '%', 'accent'], ['Expected', f(50 * sqrt(M / N), 1) + '%']], 32) + text([400, 330], 'black: velocity, orange: estimate'); } });
   FIG.qm = { U8, JET, NS, error };
 })();

@@ -4,7 +4,7 @@
     "text": "<p>A small ornithopter flies at 8 m/s and flaps three times per second. Its chord is 0.10 m. Find the reduced frequency and the length of the wave in the wake, in chords.</p>",
     "parts": [
       { "label": "\\(k\\)", "unit": "", "ans": 0.1178, "tol": 0.01 },
-      { "label": "\\(\\lambda/c\\)", "unit": "", "ans": 26.67, "tol": 0.01 }
+      { "label": "\\(\\lambda/c\\)", "unit": "", "ans": 26.67, "tol": 0.02 }
     ],
     "hints": ["\\(\\omega=2\\pi f\\), and \\(k\\) uses half the chord.", "The wake drifts by \\(V_\\infty/f\\) in one period."],
     "solution": "<div class=\"eq\">\\[ k=\\frac{2\\pi(3)(0.05)}{8}=\\mathbf{{{v:p1.k}}},\\qquad\\frac{\\lambda}{c}=\\frac{8/3}{0.10}=\\mathbf{{{v:p1.w}}} \\]</div><p>Check: \\(\\pi/k\\) gives the same. With \\(k=0.12\\) the flow is unsteady: the wake takes about a sixth off the lift that the motion would give in steady flow.</p>"

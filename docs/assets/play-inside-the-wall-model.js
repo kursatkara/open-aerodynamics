@@ -214,6 +214,7 @@ const Play = (function () {
   }
 
   const num = (name, label, v, lo, hi, step, slide) => ({ name, label, v, lo, hi, step, slide });   // slide = [from, to, step] of its slider, where that differs
+  const whole = p => ({ ...p, whole: true });      // for a number of things: a typed fraction goes to the nearest step
   const CODE = { name: 'code', label: 'NACA airfoil, 4 or 5 digits', v: '2412', text: true };
   const stalls = v => (abs(v.a) > 12 ? ' At such an angle most real airfoils have stalled, which inviscid theory cannot show.' : '');
   const list = [];
@@ -224,7 +225,7 @@ const Play = (function () {
     const t = list.find(x => x.id === id), read = from => {
       const v = {}; t.params.forEach(p => {
         let x = from && from[p.name] != null ? from[p.name] : p.v;
-        if (p.lo != null) { x = Number(x); if (!isFinite(x) || x < p.lo || x > p.hi) no(`${p.label} must be from ${p.lo} to ${p.hi}.`.replace(/-/g, '−')); }
+        if (p.lo != null) { x = Number(x); if (!isFinite(x) || x < p.lo || x > p.hi) no(`${p.label} must be from ${p.lo} to ${p.hi}.`.replace(/-/g, '−')); if (p.whole) x = Math.min(p.hi, p.lo + p.step * Math.round((x - p.lo) / p.step)); }
         v[p.name] = typeof x === 'string' ? x.trim() : x;
       }); return v;
     }, v = read(values);
@@ -258,7 +259,7 @@ const Play = (function () {
   const mix = (k, from, to) => `color-mix(in srgb, var(--${to}) ${(100 * max(0, min(1, k || 0))).toFixed(1)}%, var(--${from}))`;
   const tint = M => (M <= 1 ? mix(M, 'flow-slow', 'flow-sub') : mix((M - 1) / 3, 'flow-super', 'flow-fast'));
 
-  const kit = { G, nice, K, BLUE, RED, GREEN, ORANGE, GRAY, BODY, rad, deg, range, fx, solve, stream, cut, stalls, num, CODE, T0, p0, ease, slope, terms, rows, OLD, tx, n, sci, wrap, mix, tint, beyond };
+  const kit = { G, nice, K, BLUE, RED, GREEN, ORANGE, GRAY, BODY, rad, deg, range, fx, solve, stream, cut, stalls, num, whole, CODE, T0, p0, ease, slope, terms, rows, OLD, tx, n, sci, wrap, mix, tint, beyond };
   const calc = { foil, shock, fan, nu: nuOf, mu, diamond, panels, machOf, areaRatio, pShock, mShock, p0Shock, turn: turnOf, betaMax: betaOf };
   return { kit, calc, list, build, refuse, add: t => list.push(t) };
 })();
@@ -347,7 +348,7 @@ const WALLS = (() => {
 })();
 
 (function () {
-  const { K, BLUE, ORANGE, RED, GRAY, range, fx, num, terms, OLD, tx, n } = Play.kit, { sqrt, max, min, abs, round, log, log10 } = Math, NU = 1.5e-5, RHO = 1.2;
+  const { K, BLUE, ORANGE, RED, GRAY, range, fx, num, whole, terms, OLD, tx, n } = Play.kit, { sqrt, max, min, abs, round, log, log10 } = Math, NU = 1.5e-5, RHO = 1.2;
   /* ---------- inside the wall model ---------- */
   /* One velocity of an LES at the height y goes in, the wall stress comes out. Smooth wall: law of the wall or logarithmic law; rough wall: z0 = ks/30. */
   const LAWS = ['Law of the wall', 'Logarithmic law'];
@@ -359,7 +360,7 @@ const WALLS = (() => {
   const BASE = { law: LAWS[0], U: 20, y: 10, c: 3, ks: 0, e: 0 };
   Play.add({
     id: 'inside-the-wall-model', name: 'Inside the wall model', theory: { solve },
-    params: [{ name: 'law', label: 'Smooth wall', v: LAWS[0], of: LAWS }, num('U', 'True velocity at the point, m/s', 20, 1, 60, 0.5), num('y', 'Height of the point, mm', 10, 0.2, 50, 0.2), num('c', 'Which cell feeds the model', 3, 1, 8, 1), num('ks', 'Sand roughness, mm', 0, 0, 5, 0.1), num('e', 'Error of the LES velocity, percent', 0, -20, 20, 1)],
+    params: [{ name: 'law', label: 'Smooth wall', v: LAWS[0], of: LAWS }, num('U', 'True velocity at the point, m/s', 20, 1, 60, 0.5), num('y', 'Height of the point, mm', 10, 0.2, 50, 0.2), whole(num('c', 'Which cell feeds the model', 3, 1, 8, 1)), num('ks', 'Sand roughness, mm', 0, 0, 5, 0.1), num('e', 'Error of the LES velocity, percent', 0, -20, 20, 1)],
     play: {
       about: 'Give the wall model one velocity, and see the stress that it returns.', still: true, glide: ['U', 'y', 'e'],
       carry: v => ({ ...v, c: round(v.c) }),

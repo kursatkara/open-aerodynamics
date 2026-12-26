@@ -1,5 +1,5 @@
 (function () {
-  const { K, BLUE, ORANGE, RED, GRAY, range, fx, num, terms, rows, OLD, tx, n } = Play.kit, { max, min, round, abs, log10, log } = Math;
+  const { K, BLUE, ORANGE, RED, GRAY, range, fx, num, whole, terms, rows, OLD, tx, n } = Play.kit, { max, min, round, abs, log10, log } = Math;
   /* ---------- train the closure ---------- */
   /* Channel flow in wall units. A network with five hidden units learns the eddy viscosity of a reference formula (Cess) at some Reynolds numbers, from two
      kinds of inputs. Then the flow is solved with it at any Reynolds number (closure.js). */
@@ -9,7 +9,7 @@
   const BASE = { inputs: 'y/h and Reynolds number', data: '180 to 590', r: 2.6, seed: 1 }, WALL = { ...BASE, inputs: 'y⁺ and y/h, scaled' };
   Play.add({
     id: 'train-the-closure', name: 'Train the closure', theory: { solve, curve, inside, net, ref },
-    params: [{ name: 'inputs', label: 'Inputs of the network', v: BASE.inputs, of: Object.keys(KIND) }, { name: 'data', label: 'Training Reynolds numbers', v: BASE.data, of: Object.keys(DATA) }, num('r', 'Test: Reynolds number, power of 10', 2.6, 2.2, 4, 0.05), num('seed', 'Random start', 1, 1, 9, 1)],
+    params: [{ name: 'inputs', label: 'Inputs of the network', v: BASE.inputs, of: Object.keys(KIND) }, { name: 'data', label: 'Training Reynolds numbers', v: BASE.data, of: Object.keys(DATA) }, num('r', 'Test: Reynolds number, power of 10', 2.6, 2.2, 4, 0.05), whole(num('seed', 'Random start', 1, 1, 9, 1))],
     play: {
       about: 'A small network learns the turbulence of a channel. Choose what it sees, and test it at Reynolds numbers where it has no data.', still: true, glide: ['r'], carry: v => ({ ...v, seed: round(v.seed) }),
       runs: [{ name: 'Raise the Reynolds number', path: () => [{ set: { r: 2.2 }, s: 0 }, { set: { r: 4 }, s: 8 }] }],
