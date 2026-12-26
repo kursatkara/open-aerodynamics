@@ -112,16 +112,22 @@ const Ink = (() => {
 
   /* ---------- the stroke being drawn, on one canvas over the window ---------- */
   let cv = null, cx = null, frame = 0;
-  function canvas() { if (!cv) { cv = document.createElement('canvas'); cv.id = 'live'; cv.setAttribute('aria-hidden', 'true'); document.body.append(cv); cx = cv.getContext('2d'); } const k = min(2, devicePixelRatio || 1), w = round(innerWidth * k), h = round(innerHeight * k); if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; } return k; }
+  // How the canvas lies on the window is measured, not assumed: in Safari on the iPad 100vh is more than innerHeight while its bars show, and
+  // a bitmap of innerHeight stretched over 100vh puts the stroke below the tip of the pen. Returns pixels per CSS px, and the corner.
+  function canvas() {
+    if (!cv) { cv = document.createElement('canvas'); cv.id = 'live'; cv.setAttribute('aria-hidden', 'true'); document.body.append(cv); cx = cv.getContext('2d'); }
+    const r = cv.getBoundingClientRect(), k = min(2, devicePixelRatio || 1), w = max(1, round(r.width * k)), h = max(1, round(r.height * k)); if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
+    return { kx: r.width ? w / r.width : k, ky: r.height ? h / r.height : k, x: r.left, y: r.top };
+  }
   const soon = () => { if (!frame) frame = requestAnimationFrame(paint); };
   function paint() {
-    frame = 0; const k = canvas(); cx.setTransform(1, 0, 0, 1, 0, 0); cx.clearRect(0, 0, cv.width, cv.height); cx.lineCap = cx.lineJoin = 'round';
+    frame = 0; const { kx, ky, x, y } = canvas(); cx.setTransform(1, 0, 0, 1, 0, 0); cx.clearRect(0, 0, cv.width, cv.height); cx.lineCap = cx.lineJoin = 'round';
     if (active && active.m) {
-      const { P, m } = active, r = P.el.getBoundingClientRect(), s = r.width / P.w; cx.setTransform(k * s, 0, 0, k * s, k * r.left, k * r.top); cx.save(); cx.beginPath(); cx.rect(0, 0, P.w, P.h); cx.clip();
+      const { P, m } = active, r = P.el.getBoundingClientRect(), s = r.width / P.w; cx.setTransform(kx * s, 0, 0, ky * s, kx * (r.left - x), ky * (r.top - y)); cx.save(); cx.beginPath(); cx.rect(0, 0, P.w, P.h); cx.clip();
       const o = outline(m), path = new Path2D(o.d); cx.fillStyle = cx.strokeStyle = css(token(m)); if (m.t === 'hl') cx.globalAlpha = 0.45; if (o.fill) cx.fill(path); else { cx.lineWidth = o.w; cx.stroke(path); } cx.restore();
     }
     const now = performance.now(); laser = laser.filter(q => now - q[2] < 900); if (laser.length) {
-      cx.setTransform(k, 0, 0, k, 0, 0); for (let i = 1; i < laser.length; i++) { const a = laser[i - 1], b = laser[i]; if (b[3]) continue; const f = 1 - (now - b[2]) / 900; for (const [w, c] of [[11 * f, `rgba(255,30,30,${0.3 * f})`], [4 * f + 1, `rgba(255,40,40,${f})`]]) { cx.strokeStyle = c; cx.lineWidth = w; cx.beginPath(); cx.moveTo(a[0], a[1]); cx.lineTo(b[0], b[1]); cx.stroke(); } }
+      cx.setTransform(kx, 0, 0, ky, -kx * x, -ky * y); for (let i = 1; i < laser.length; i++) { const a = laser[i - 1], b = laser[i]; if (b[3]) continue; const f = 1 - (now - b[2]) / 900; for (const [w, c] of [[11 * f, `rgba(255,30,30,${0.3 * f})`], [4 * f + 1, `rgba(255,40,40,${f})`]]) { cx.strokeStyle = c; cx.lineWidth = w; cx.beginPath(); cx.moveTo(a[0], a[1]); cx.lineTo(b[0], b[1]); cx.stroke(); } }
       const q = laser[laser.length - 1]; cx.fillStyle = '#ff2020'; cx.beginPath(); cx.arc(q[0], q[1], 5, 0, 7); cx.fill(); soon();
     }
   }
