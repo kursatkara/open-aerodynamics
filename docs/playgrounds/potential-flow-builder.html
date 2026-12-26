@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="root" content="../">
+<title>Potential Flow Builder Playground · Open Aerodynamics</title>
+<link rel="canonical" href="https://kursatkara.github.io/open-aerodynamics/playgrounds/potential-flow-builder.html">
+<meta name="description" content="Interactive potential flow by superposition: drag sources, sinks, vortices and doublets in a uniform stream and see streamlines, stagnation points, dividing streamlines, half-bodies, Rankine ovals, cylinders, and walls by images.">
+<meta name="author" content="Kursat Kara">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Open Aerodynamics">
+<meta property="og:title" content="Potential Flow Builder Playground · Open Aerodynamics">
+<meta property="og:description" content="Interactive potential flow by superposition: drag sources, sinks, vortices and doublets in a uniform stream and see streamlines, stagnation points, dividing streamlines, half-bodies, Rankine ovals, cylinders, and walls by images.">
+<meta property="og:url" content="https://kursatkara.github.io/open-aerodynamics/playgrounds/potential-flow-builder.html">
+<meta property="og:image" content="https://kursatkara.github.io/open-aerodynamics/assets/vorticity-and-circulation-preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="../assets/icon.svg">
+<link rel="apple-touch-icon" href="../assets/icon-180.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="Open Aerodynamics">
+<script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);var k=JSON.parse(localStorage.getItem("oa-look")||"{}");if(k.look)document.documentElement.setAttribute("data-look",k.look);if(k.lines)document.documentElement.setAttribute("data-lines",k.lines);}catch(e){}</script>
+<link rel="stylesheet" href="../assets/style.css?v=3f5e4ddd">
+<link rel="stylesheet" href="../assets/playground.css?v=91fcf894">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="bar">
+  <a class="brand" href="../index.html">Open Aerodynamics</a>
+  <nav class="menu" aria-label="Site"><a href="../index.html#learn">Learn</a><a href="../index.html#playgrounds">Playgrounds</a><a href="../index.html#tools">Tools</a><a href="../index.html#reference">Reference</a></nav>
+  <button type="button" class="btn" id="bTheme" aria-label="Light or dark"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.800"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button>
+</header>
+<main id="main" class="wrap playwrap">
+<div><p class="eyebrow">Playground</p><h1>Potential Flow Builder</h1></div>
+      <section class="playsec" id="play" aria-label="Playground">
+        <div class="lab playlab">
+          <div class="labmain">
+            <div class="playbar">
+              <div class="seg" id="pg_modes" role="group" aria-label="Ways to use the playground">
+                <button type="button" data-mode="explore" aria-pressed="true">Explore</button>
+                <button type="button" data-mode="tutorial" aria-pressed="false">Tutorial</button>
+                <button type="button" data-mode="questions" aria-pressed="false">Guess first</button>
+              </div>
+              <div class="playrun" id="pg_runs"></div>
+              <div class="playrun">
+                <button type="button" class="mini" id="pg_compare" aria-pressed="false">Compare two cases</button>
+                <button type="button" class="mini" id="pg_swap" hidden>Change case A</button>
+              </div>
+            </div>
+            <div class="playsay" id="pg_say" aria-live="polite"></div>
+            <div class="fig" id="pg_fig">
+              <div class="stage" id="pg_stage" tabindex="0" role="application" aria-label="Figure. The arrow keys move a crosshair, Enter explains the point under it with its equation, and Escape closes the explanation.">
+                <svg id="pg_svg" viewBox="0 0 1600 900" role="img" aria-label="Streamlines of a source in a uniform stream, with its stagnation point and the half-body it makes, the pressure coefficient along the body and a table of strengths"></svg>
+                <canvas id="pg_flow" aria-hidden="true"></canvas>
+                <div class="playtip" id="pg_tip" role="status" hidden></div>
+              </div>
+            </div>
+            <p class="note" id="pg_note"></p>
+          </div>
+          <aside class="rail" aria-label="Values">
+            <div id="pg_controls" class="playctl"></div>
+            <p class="note playbad" id="pg_bad" role="alert" hidden></p>
+            <div class="sep"></div>
+            <label class="check" id="pg_tracebox"><input type="checkbox" id="pg_trace"> Moving tracers</label>
+            <button type="button" class="mini" id="pg_reset">Back to the first values</button>
+          </aside>
+        </div>
+      </section>
+<section aria-labelledby="h-more">
+  <h2 id="h-more">Behind this figure</h2>
+  <ul class="plain"><li><a href="../learn/vorticity-and-circulation.html">Vorticity and Circulation</a><span>The section with the derivation, examples and practice problems.</span></li><li><a href="../learn/vorticity-and-circulation.html#n-reference">Key equations</a><span>The relations used here, on one page.</span></li></ul>
+</section>
+<footer class="site"><span>Open Aerodynamics. Kursat Kara, Oklahoma State University.</span><span>Text and figures: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Code: <a href="https://github.com/kursatkara/open-aerodynamics/blob/master/LICENSE">MIT</a>. <a href="https://github.com/kursatkara/open-aerodynamics">Source</a> · <a href="https://github.com/kursatkara/open-aerodynamics/issues/new?title=Question%3A%20">Ask or comment</a> · <a href="https://github.com/kursatkara/open-aerodynamics/blob/master/THIRD-PARTY.md">Third-party parts</a></span></footer>
+</main>
+
+<script src="../assets/play-potential-flow-builder.js?v=1a16bc0f"></script>
+</body>
+</html>

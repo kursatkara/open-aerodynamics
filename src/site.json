@@ -30,7 +30,53 @@
     {
       "n": 1,
       "group": "Fundamentals",
-      "title": "Foundations"
+      "title": "Foundations",
+      "summary": "What the air is, which numbers describe a flow, and the laws and measurements that everything else rests on.",
+      "sections": [
+        {
+          "slug": "similarity-and-atmosphere",
+          "title": "Similarity and the Atmosphere",
+          "level": "Undergraduate, with two graduate pages",
+          "summary": "When a model in a tunnel tells the truth about an airplane, and what the air is like where the airplane flies.",
+          "description": "Dimensional analysis, Reynolds and Mach numbers, and the standard atmosphere: notes and slides to write on, live figures, practice problems with worked solutions and a Colab notebook. Buckingham’s theorem, pressure and density altitude, equivalent airspeed, and cryogenic wind tunnels.",
+          "playground": "low-speed-wind-tunnel",
+          "figure": "atmos",
+          "notebook": "notebooks/similarity-and-atmosphere.ipynb",
+          "scripts": [
+            "atmosphere.js"
+          ]
+        },
+        {
+          "slug": "conservation-laws",
+          "title": "Conservation Laws",
+          "level": "Undergraduate, with two graduate pages",
+          "summary": "Mass and momentum for a volume of any size: the drag of a plate, Bernoulli’s equation, the thrust of a propeller, and the Navier–Stokes equations.",
+          "description": "Control volumes in aerodynamics: notes and slides to write on, live figures, practice problems with worked solutions and a Colab notebook. Mass and momentum balance, momentum thickness, Bernoulli’s equation, the actuator disk, the Navier–Stokes equations and channel flow.",
+          "playground": "pitot-tube-venturi",
+          "figure": "volume",
+          "notebook": "notebooks/conservation-laws.ipynb"
+        },
+        {
+          "slug": "vorticity-and-circulation",
+          "title": "Vorticity and Circulation",
+          "level": "Undergraduate, with three graduate pages",
+          "summary": "When air turns and when it only goes around: rotation and strain, circulation, the line vortex, and the wake behind an airliner.",
+          "description": "Vorticity, circulation and vortices: notes and slides to write on, live figures, practice problems with worked solutions and a Colab notebook. Stokes’ theorem, vortex cores and their pressure, stream function and potential, the theorems of Kelvin and Helmholtz, the Burgers vortex and the Q criterion.",
+          "playground": "potential-flow-builder",
+          "figure": "pair",
+          "notebook": "notebooks/vorticity-and-circulation.ipynb"
+        },
+        {
+          "slug": "wind-tunnels-and-measurement",
+          "title": "Wind Tunnels and Measurement",
+          "level": "Undergraduate, with four graduate pages",
+          "summary": "How a tunnel sets its speed, what can be measured and how, and how far a result can be from the truth.",
+          "description": "Wind-tunnel methods and uncertainty: notes and slides to write on, live figures, practice problems with worked solutions and a Colab notebook. Contraction and manometer, the Pitot-static tube, random and systematic errors, propagation of uncertainty, wall corrections and averaging time.",
+          "playground": "low-speed-wind-tunnel",
+          "figure": "tunnel",
+          "notebook": "notebooks/wind-tunnels-and-measurement.ipynb"
+        }
+      ]
     },
     {
       "n": 2,
@@ -43,6 +89,15 @@
       "title": "Airfoils",
       "summary": "Lift and moment of a wing section: what the shape of the airfoil does, and what the boundary layer changes.",
       "sections": [
+        {
+          "slug": "thin-airfoil-theory",
+          "title": "Thin Airfoil Theory",
+          "level": "Undergraduate, with two graduate pages",
+          "summary": "Lift, moment and flaps of a thin airfoil in closed form, from a vortex sheet on the chord line, compared with a panel method and a wind-tunnel test.",
+          "description": "Thin airfoil theory: notes and slides to write on, live figures, practice problems with worked solutions, a playground and a Colab notebook. The vortex sheet, symmetric and cambered airfoils, flaps, leading-edge suction, and a comparison with measured data.",
+          "playground": "thin-airfoil-theory",
+          "notebook": "notebooks/thin-airfoil-theory.ipynb"
+        },
         {
           "slug": "airfoil-shapes-and-forces",
           "title": "Airfoil Shapes and Forces",
@@ -63,15 +118,6 @@
           "scripts": [
             "potential.js"
           ]
-        },
-        {
-          "slug": "thin-airfoil-theory",
-          "title": "Thin Airfoil Theory",
-          "level": "Undergraduate, with two graduate pages",
-          "summary": "Lift, moment and flaps of a thin airfoil in closed form, from a vortex sheet on the chord line, compared with a panel method and a wind-tunnel test.",
-          "description": "Thin airfoil theory: notes and slides to write on, live figures, practice problems with worked solutions, a playground and a Colab notebook. The vortex sheet, symmetric and cambered airfoils, flaps, leading-edge suction, and a comparison with measured data.",
-          "playground": "thin-airfoil-theory",
-          "notebook": "notebooks/thin-airfoil-theory.ipynb"
         },
         {
           "slug": "panel-methods",
@@ -213,6 +259,42 @@
   ],
   "playgrounds": [
     {
+      "slug": "low-speed-wind-tunnel",
+      "title": "Low-Speed Wind Tunnel",
+      "summary": "Set the test-section speed with the contraction and the pressure drop, read the water manometer, and turn an airfoil in the flow.",
+      "description": "Interactive low-speed wind tunnel: the test-section speed from Bernoulli’s equation and continuity, a water manometer, and the pressure distribution and lift of a NACA airfoil from a panel method.",
+      "image_alt": "Low-speed wind tunnel with a contraction, a water manometer and an airfoil in the test section, the pressure coefficient along the airfoil, and a table of speeds and lift",
+      "section": "similarity-and-atmosphere",
+      "scripts": [
+        "core.js",
+        "quasi1d.js"
+      ]
+    },
+    {
+      "slug": "pitot-tube-venturi",
+      "title": "Pitot Tube and Venturi",
+      "summary": "Measure the speed of air from a pressure difference. Move a Pitot-static tube along a duct, narrow the throat, and read two water manometers.",
+      "description": "Interactive Venturi and Pitot-static tube in incompressible flow: static and total pressure along a duct, two water manometers, and the speeds that follow from Bernoulli and continuity.",
+      "image_alt": "Duct with a throat, streamlines, wall pressure taps and a Pitot-static tube, the static and total pressure along the duct, two water manometers and a table of values",
+      "section": "conservation-laws"
+    },
+    {
+      "slug": "potential-flow-builder",
+      "title": "Potential Flow Builder",
+      "summary": "Place sources, sinks, vortices and doublets in a stream and drag them. Watch the streamlines, the stagnation points and the body they make.",
+      "description": "Interactive potential flow by superposition: drag sources, sinks, vortices and doublets in a uniform stream and see streamlines, stagnation points, dividing streamlines, half-bodies, Rankine ovals, cylinders, and walls by images.",
+      "image_alt": "Streamlines of a source in a uniform stream, with its stagnation point and the half-body it makes, the pressure coefficient along the body and a table of strengths",
+      "section": "vorticity-and-circulation"
+    },
+    {
+      "slug": "thin-airfoil-theory",
+      "title": "Thin Airfoil Theory",
+      "summary": "Bend a camber line and turn a flap. Read lift and moment from the coefficients A₀, A₁ and A₂, and check them against a panel method.",
+      "description": "Interactive thin airfoil theory: drag the camber line of a NACA 4-digit airfoil and a plain flap, and compare lift, moment and center of pressure with a vortex panel method.",
+      "image_alt": "Airfoil with its camber line and vortex sheet, the load along the chord from thin airfoil theory and from a panel method, two lift curves and a table with the coefficients",
+      "section": "thin-airfoil-theory"
+    },
+    {
       "slug": "airfoil-forces",
       "title": "Airfoil Forces",
       "summary": "Shape an airfoil, read its forces as areas between pressure curves, and take the moment about any point of the chord.",
@@ -227,14 +309,6 @@
       "description": "Interactive Joukowski transformation: a lifting cylinder mapped to an airfoil with matching streamlines, the Kutta condition at the trailing edge, the exact pressure coefficient, lift and moment, and the lift curve against thin airfoil theory.",
       "image_alt": "Circle with streamlines beside the Joukowski airfoil it maps to, the pressure coefficient along the chord, the lift coefficient against angle of attack and a table of values",
       "section": "circulation-and-kutta-condition"
-    },
-    {
-      "slug": "thin-airfoil-theory",
-      "title": "Thin Airfoil Theory",
-      "summary": "Bend a camber line and turn a flap. Read lift and moment from the coefficients A₀, A₁ and A₂, and check them against a panel method.",
-      "description": "Interactive thin airfoil theory: drag the camber line of a NACA 4-digit airfoil and a plain flap, and compare lift, moment and center of pressure with a vortex panel method.",
-      "image_alt": "Airfoil with its camber line and vortex sheet, the load along the chord from thin airfoil theory and from a panel method, two lift curves and a table with the coefficients",
-      "section": "thin-airfoil-theory"
     },
     {
       "slug": "panel-method",
@@ -299,6 +373,21 @@
   ],
   "tools": [
     [
+      "Colab notebook: thin airfoil theory",
+      "https://colab.research.google.com/github/kursatkara/open-aerodynamics/blob/master/notebooks/thin-airfoil-theory.ipynb",
+      "Coefficients for any camber line, a discrete-vortex check, and exercises, in Python."
+    ],
+    [
+      "Slide Writer",
+      "https://kursatkara.github.io/slide-writer/",
+      "Blank slides for derivations, with aerodynamics figures and PDF export."
+    ],
+    [
+      "Compressible-flow calculators",
+      "https://kursatkara.github.io/MAE3293_Fundamentals_of_Aerodynamics/#calculators",
+      "Isentropic flow, normal, oblique and conical shocks, Prandtl–Meyer expansion and supersonic airfoils, on the MAE 3293 course site."
+    ],
+    [
       "Colab notebook: airfoil shapes and forces",
       "https://colab.research.google.com/github/kursatkara/open-aerodynamics/blob/master/notebooks/airfoil-shapes-and-forces.ipynb",
       "Draw a NACA airfoil, integrate pressures, and count the holes that this needs."
@@ -307,11 +396,6 @@
       "Colab notebook: circulation and the Kutta condition",
       "https://colab.research.google.com/github/kursatkara/open-aerodynamics/blob/master/notebooks/circulation-and-kutta-condition.ipynb",
       "All flows around a Joukowski airfoil, and a sudden start with its wake of vortices."
-    ],
-    [
-      "Colab notebook: thin airfoil theory",
-      "https://colab.research.google.com/github/kursatkara/open-aerodynamics/blob/master/notebooks/thin-airfoil-theory.ipynb",
-      "Coefficients for any camber line, a discrete-vortex check, and exercises, in Python."
     ],
     [
       "Colab notebook: panel methods",
@@ -327,16 +411,6 @@
       "Colab notebook: SVD and PCA",
       "https://colab.research.google.com/github/kursatkara/open-aerodynamics/blob/master/notebooks/svd-and-pca.ipynb",
       "Patterns in airfoil pressures, principal components, noise thresholds and moving fronts, in Python."
-    ],
-    [
-      "Slide Writer",
-      "https://kursatkara.github.io/slide-writer/",
-      "Blank slides for derivations, with aerodynamics figures and PDF export."
-    ],
-    [
-      "Compressible-flow calculators",
-      "https://kursatkara.github.io/MAE3293_Fundamentals_of_Aerodynamics/#calculators",
-      "Isentropic flow, normal, oblique and conical shocks, Prandtl–Meyer expansion and supersonic airfoils, on the MAE 3293 course site."
     ]
   ]
 }

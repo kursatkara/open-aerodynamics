@@ -1,0 +1,336 @@
+<!-- One source for the notes and the slides. The comment at the top of ../thin-airfoil-theory/section.html lists what can be used. -->
+
+<section class="page" id="n-idea" data-title="The idea">
+  <div class="first">
+  <p class="eyebrow">Foundations</p>
+  <h1>Conservation Laws</h1>
+  <dl class="facts"><div><dt>Level</dt><dd>Undergraduate. Two pages near the end are for graduate students.</dd></div><div><dt>Before you start</dt><dd>Newton’s second law, and integrals over a surface.</dd></div><div><dt>Afterwards you can</dt><dd>find forces from the flow far away from a body, use Bernoulli’s equation where it holds, and compute the thrust and the power of a propeller.</dd></div></dl>
+  </div>
+  <div class="r"><div>
+    <h2>The idea</h2>
+    <p>Air that flows past a body obeys three bookkeeping rules. Mass is neither made nor destroyed. Momentum changes only through forces. Energy changes only through work and heat.</p>
+    <p>Draw an imaginary closed surface in the flow, a <b>control volume</b>. The rules then connect what crosses the surface with the forces inside, whatever happens in between. A force can be found without knowing the flow at the body at all.</p>
+  </div><aside>The control volume stays where it is, and air passes through it. Its surface may cut through the flow, but it must not cut through a solid body without counting the force there.</aside></div>
+  {{fig:volume}}
+  <div class="r"><div>
+    <p>The figure shows the most useful case. Uniform air enters on the left. Behind the body the air is slower. The momentum that is missing on the right is the drag of the body.</p>
+    <p>This section uses the rules three times: for the friction of a plate, for the pressure in a moving fluid, and for the thrust of a propeller. The graduate pages apply them to a very small volume. This gives the Navier–Stokes equations.</p>
+  </div></div>
+</section>
+
+<section class="slide title" id="s-title" data-title="Conservation laws">
+  <p class="eyebrow">Foundations</p>
+  <h2>Conservation Laws</h2>
+  <p class="big">How can we find a force without looking at the body?</p>
+  {{fig:volume}}
+</section>
+
+<section class="page" id="n-mass" data-title="Mass">
+  <h2>Mass</h2>
+  <div class="r"><div>
+    <p>Through a small piece \(dS\) of the surface, with the unit vector \(\mathbf n\) pointing outward, the mass \(\rho\,\mathbf V\cdot\mathbf n\,dS\) leaves per second. What leaves in total must come from inside:</p>
+    {{eq:mass}}
+    <p>In a steady flow the first term is zero. For a duct or a stream tube with uniform flow at its two ends 1 and 2,</p>
+    {{eq:tube}}
+    <p>and at constant density \(A_1V_1=A_2V_2\).</p>
+  </div><aside>\(\mathbf V\cdot\mathbf n\) is positive where air leaves and negative where it enters. No sign has to be added by hand.</aside></div>
+  <h2>Momentum</h2>
+  <div class="r"><div>
+    <p>The same count for momentum: every kilogram that leaves carries the momentum \(\mathbf V\) with it. The change is caused by the pressure on the surface, by the shear stress on the surface, by gravity, and by the body inside. Let \(\mathbf F\) be the force that the <b>air exerts on the body</b>. The body then exerts \(-\mathbf F\) on the air:</p>
+    {{eq:momentum}}
+    <p>Here gravity is left out, and the surface lies where the viscous stresses are negligible.</p>
+    <div class="key"><b>How to use it.</b> 1. Draw the surface where the flow is known: far away, along streamlines, or along walls. 2. Choose a direction. 3. Add up \(\rho V_x(\mathbf V\cdot\mathbf n)\,dS\) over the parts that air crosses. 4. Add the pressure forces. 5. What is missing is the force.</div>
+  </div></div>
+  <div class="r"><div>
+    <p>Only pressure differences count. A constant pressure all around a closed surface gives no force, so \(p\) may be replaced by \(p-p_\infty\).</p>
+  </div></div>
+</section>
+
+<section class="slide" id="s-laws" data-title="Mass and momentum">
+  <h2>What leaves the volume, and what acts on it</h2>
+  <div class="c2">
+    <div>
+      <p class="tag">Mass, steady flow</p>
+      <div class="eq">\[ \oint_S\rho\,\mathbf V\cdot\mathbf n\,dS=0 \]</div>
+      <p class="tag">Momentum, steady flow</p>
+      <div class="eq">\[ \oint_S\rho\mathbf V(\mathbf V\cdot\mathbf n)\,dS=-\oint_Sp\,\mathbf n\,dS-\mathbf F \]</div>
+      <p>\(\mathbf F\) is the force of the air on the body.</p>
+    </div>
+    <div>
+      <p class="ask">A jet of water hits a wall and flows off along it. Which way does the momentum change? Which way does the force on the wall point?</p>
+      <div class="space"><span>Sketch the control volume</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="page" id="n-plate" data-title="Friction on a flat plate">
+  <h2>Friction on a flat plate</h2>
+  <div class="r"><div>
+    <p>A thin plate lies along the stream. Friction slows the air close to it, in a boundary layer of thickness \(\delta\). The pressure is the same everywhere. Find the force on one side from the velocity \(u(y)\) at the end of the plate.</p>
+  </div></div>
+  {{fig:plate}}
+  <div class="r"><div>
+    <p>Choose the volume between the plate and a <b>streamline</b> that ends at the edge of the layer. No air crosses this streamline. Mass that enters over the height \(h\) leaves over the larger height \(\delta\):</p>
+    <div class="eq">\[ \rho V_\infty h=\rho\int_0^\delta u\,dy \]</div>
+    <p>Momentum enters at the rate \(\rho V_\infty^2h\) and leaves at the rate \(\rho\int u^2dy\). The difference is the drag per unit span:</p>
+    <div class="eq">\[ D'=\rho V_\infty^2h-\rho\int_0^\delta u^2\,dy \]</div>
+    <p>Insert \(h\) from the first equation:</p>
+    {{eq:theta}}
+  </div><aside>\(\theta\) is the <b>momentum thickness</b>: a layer of undisturbed air of this thickness carries the momentum that the plate has taken away. It is a length, not an angle.</aside></div>
+  <div class="r"><div>
+    <p>A plain box instead of the streamline gives the same result, but then the air that is pushed out through the top must be counted. It leaves with the momentum \(V_\infty\) per kilogram.</p>
+    <h3>Example 1: drag from one velocity profile</h3>
+    <p class="problem">At the end of a plate in sea-level air at 15 m/s the layer is 8 mm thick, and the velocity is roughly \(u=V_\infty\,y/\delta\). Find \(\theta\) and the drag of one side per meter of span.</p>
+    <p>\(\theta=\int_0^\delta\frac y\delta\left(1-\frac y\delta\right)dy=\frac\delta6={{v:e1.th}}\) mm, and \(D'=1.225(15)^2({{v:e1.th}}\times10^{-3})=\mathbf{{{v:e1.D}}}\) N/m.</p>
+  </div><aside>A thickness \(h=\delta/2=4\) mm of the oncoming air has passed through this layer. The streamline was pushed outward by the same 4 mm.</aside></div>
+</section>
+
+<section class="slide" id="s-plate" data-title="The drag of a plate">
+  <h2>The missing momentum is the drag</h2>
+  {{fig:plate}}
+  <div class="c2">
+    <div>
+      <div class="eq">\[ \rho V_\infty h=\rho\int_0^\delta u\,dy \]</div>
+    </div>
+    <div>
+      {{eq:theta}}
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="s-example1" data-title="Example 1">
+  <h2>Example 1: drag from one velocity profile</h2>
+  <p>\(u=V_\infty\,y/\delta\), \(\delta=8\) mm, \(V_\infty=15\) m/s, \(\rho=1.225\) kg/m³. Find \(h\), \(\theta\) and \(D'\) for one side of the plate.</p>
+  <div class="space tall"><span>Solution</span></div>
+  <p class="foot">Answers: \(h=4\) mm, \(\theta={{v:e1.th}}\) mm, \(D'={{v:e1.D}}\) N/m</p>
+</section>
+
+<section class="page" id="n-bernoulli" data-title="Bernoulli’s equation">
+  <h2>Bernoulli’s equation</h2>
+  <div class="pair">
+    {{fig:tube}}
+    <div>
+      <p>Take a thin stream tube of length \(ds\) in a steady flow without friction. Mass flow \(\dot m=\rho VA\). The pressure force is \(-A\,dp\), the component of the weight along the tube is \(-\rho gA\,dz\), and the momentum changes by \(\dot m\,dV\):</p>
+      <div class="eq">\[ \rho V\,dV=-dp-\rho g\,dz \]</div>
+    </div>
+  </div>
+  <div class="r"><div>
+    <p>This is Euler’s equation along a streamline. For constant density it can be integrated:</p>
+    {{eq:bernoulli}}
+    <p>In the air the term with \(z\) is dropped, because it only balances the weight of the air at rest. The sum of static pressure \(p\) and dynamic pressure \(\tfrac12\rho V^2\) is the <b>total pressure</b> \(p_0\).</p>
+    <p><b>It holds</b> when the flow is steady, incompressible and frictionless, along one streamline. When the flow also has no vorticity, as in a uniform stream that meets a body, the constant is the same for all streamlines.</p>
+    <p><b>It fails</b></p>
+    <ul>
+      <li>inside boundary layers and wakes, where friction takes away total pressure,</li>
+      <li>across a propeller or a fan, which adds energy,</li>
+      <li>in unsteady flow, where a term with \(\partial\phi/\partial t\) joins,</li>
+      <li>above \(M\approx0.3\), where the density changes. The compressible relation replaces it.</li>
+    </ul>
+  </div><aside>It is an equation of momentum. For constant density it says the same as the conservation of mechanical energy per volume: \(p\) is the work done on the fluid, and \(\tfrac12\rho V^2\) its kinetic energy.</aside></div>
+  <div class="key"><b>To remember.</b> Air does not have a low pressure because it is fast. It is fast because it came from a region of higher pressure and was accelerated on the way.</div>
+</section>
+
+<section class="slide" id="s-bernoulli" data-title="Bernoulli’s equation">
+  <h2>Pressure differences accelerate the air</h2>
+  <div class="c2">
+    <div>
+      {{fig:tube}}
+    </div>
+    <div>
+      <div class="eq">\[ \rho V\,dV=-dp-\rho g\,dz \]</div>
+      <div class="eq">\[ p+\tfrac12\rho V^2+\rho gz=\text{const} \]</div>
+      <p>Steady, constant density, no friction, along a streamline.</p>
+      <p class="ask">Where around a flying airplane does it fail?</p>
+    </div>
+  </div>
+</section>
+
+<section class="page" id="n-disk" data-title="The propeller as a disk">
+  <h2>The propeller as a disk</h2>
+  <div class="r"><div>
+    <p>Replace the propeller by a thin disk of area \(A\) that raises the pressure of the air passing through it by \(\Delta p\). The thrust is \(T=A\,\Delta p\). The air arrives with \(V_\infty\), passes the disk with \(V_\infty+v\), and leaves far behind with \(V_\infty+w\). How are \(v\) and \(w\) related?</p>
+    <p><b>Momentum</b>, for the stream tube that passes through the disk:</p>
+    <div class="eq">\[ T=\rho A(V_\infty+v)\,w \]</div>
+    <p><b>Bernoulli’s equation</b>, once ahead of the disk and once behind it, but not across it. The two constants differ by \(\Delta p\):</p>
+    <div class="eq">\[ \Delta p=\tfrac12\rho\left[(V_\infty+w)^2-V_\infty^2\right]=\rho w\left(V_\infty+\tfrac w2\right) \]</div>
+    <p>With \(T=A\,\Delta p\) the two agree only if \(v=w/2\). <b>Half of the extra speed is gained ahead of the disk</b>:</p>
+    {{eq:thrust}}
+  </div><aside><p>\(v\) is the <b>induced velocity</b>. W. J. M. Rankine and R. E. Froude developed this theory for ship propellers in the 19th century.</p><p>The pressure on the curved side of the stream tube gives no net force. This is shown with a second, wide control volume.</p></aside></div>
+  <div class="r"><div>
+    <p>The power given to the air is the force times the speed at the disk, and the useful power is \(TV_\infty\). Their ratio is the ideal efficiency:</p>
+    {{eq:eta}}
+    <p>In hover, \(V_\infty=0\), the efficiency is zero by this definition, but the power is not:</p>
+    {{eq:hover}}
+  </div><aside>Real propellers need more: friction on the blades, swirl in the wake, and an uneven load cost another 10 to 20%, in good designs.</aside></div>
+  <h3>Example 2: a propeller</h3>
+  <div class="r"><div>
+    <p class="problem">A propeller with a diameter of 2.0 m gives a thrust of 2000 N at 50 m/s at sea level. Find the induced velocity, the ideal power and the ideal efficiency.</p>
+    <p>{{ref:thrust}} is a quadratic equation: \(v=-\dfrac{V_\infty}2+\sqrt{\dfrac{V_\infty^2}4+\dfrac T{2\rho A}}=\mathbf{{{v:e2.v}}}\) m/s. Then \(P=2000(50+{{v:e2.v}})=\mathbf{{{v:e2.P}}}\) kW and \(\eta=\mathbf{{{v:e2.eta}}}\).</p>
+  </div></div>
+</section>
+
+<section class="page" id="n-explore" data-title="See it change">
+  <h2>See it change</h2>
+  <p>The disk stands in the middle. Upper plot: speed on the axis. Lower plot: pressure. The stream tube narrows as the air speeds up.</p>
+  {{fig:disk}}
+  <div class="r"><div>
+    <h3>Try this</h3>
+    <ol>
+      <li>Keep the disk loading and raise the speed of flight. What happens to \(v\) and to the efficiency?</li>
+      <li>Set the speed to 0. This is hover. How wide is the tube far ahead, and far behind?</li>
+      <li>Where is the pressure lowest, and where highest? What is the jump at the disk?</li>
+      <li>Two disks give the same thrust, and one has twice the area. Which needs less power?</li>
+    </ol>
+  </div><aside>The curves use the speed on the axis of a semi-infinite tube of vortices behind the disk. It has exactly half of its final value at the disk.</aside></div>
+  <div class="lines"><span>What I found</span></div>
+</section>
+
+<section class="slide" id="s-disk" data-title="The propeller as a disk">
+  <h2>Half of the speed is gained ahead of the disk</h2>
+  <div class="c2 w">
+    <div>
+      <p class="tag">Momentum</p>
+      <div class="eq">\[ T=\rho A(V_\infty+v)\,w \]</div>
+      <p class="tag">Bernoulli, ahead of and behind the disk</p>
+      <div class="eq">\[ \Delta p=\rho w\left(V_\infty+\tfrac w2\right) \]</div>
+      <p class="tag">Together</p>
+      {{eq:thrust}}
+    </div>
+    <div class="space"><span>Show that \(v=w/2\)</span></div>
+  </div>
+</section>
+
+<section class="slide" id="s-live" data-title="Live: the actuator disk">
+  <h2>A large slow jet is cheaper than a small fast one</h2>
+  {{fig:disk}}
+</section>
+
+<section class="slide" id="s-example2" data-title="Example 2">
+  <h2>Example 2: a propeller</h2>
+  <p>\(D=2.0\) m, \(T=2000\) N, \(V_\infty=50\) m/s, \(\rho=1.225\) kg/m³. Find \(v\), the ideal power and the ideal efficiency.</p>
+  <div class="space tall"><span>Solution</span></div>
+  <p class="foot">Answers: \(v={{v:e2.v}}\) m/s, \(P={{v:e2.P}}\) kW, \(\eta={{v:e2.eta}}\)</p>
+</section>
+
+<section class="page" id="n-ns" data-title="Graduate: the Navier–Stokes equations">
+  <p class="eyebrow">Graduate</p>
+  <h2>The Navier–Stokes equations</h2>
+  <div class="r"><div>
+    <p>The laws hold for every volume, however small. Gauss’ theorem turns surface integrals into volume integrals, so the integrands balance at each point. Mass:</p>
+    {{eq:cont}}
+    <p>Momentum, with the stress tensor \(\boldsymbol\sigma\), the force per area on a small surface being \(\boldsymbol\sigma\cdot\mathbf n\):</p>
+    {{eq:cauchy}}
+    <p>The left side of the second line uses {{ref:cont}}. \(D/Dt\) follows a particle.</p>
+  </div><aside>\(\boldsymbol\sigma\) is symmetric. Otherwise a small cube of fluid would get an infinite angular acceleration as its size goes to zero.</aside></div>
+  <div class="pair">
+    <div>
+      <p><b>Closure.</b> These laws hold for water, steel and honey. The material enters through \(\boldsymbol\sigma\). For a Newtonian fluid the stress is linear in the rate of strain \(\mathbf S=\tfrac12(\nabla\mathbf V+\nabla\mathbf V^{\mathsf T})\) and has no preferred direction:</p>
+      {{eq:newton}}
+    </div>
+    {{fig:stress}}
+  </div>
+  <div class="r"><div>
+    <p>With \(\nabla\cdot\mathbf V=0\) and constant \(\mu\) this leaves the incompressible Navier–Stokes equations:</p>
+    {{eq:ns}}
+    <p><b>What the pressure does.</b> There is no equation for the evolution of \(p\). The divergence of {{ref:ns}} gives \(\nabla^2p=-\rho\,\nabla\cdot(\mathbf V\cdot\nabla\mathbf V)\): at each moment the pressure takes the value that keeps the velocity free of divergence. It responds to changes everywhere at once. In many incompressible codes the pressure solver therefore takes most of the time.</p>
+  </div><aside><p>Boundary conditions: \(\mathbf V=\mathbf V_{\text{wall}}\) at a solid wall. Without viscosity only the normal component can be prescribed.</p><p>Stokes’ hypothesis sets the bulk viscosity to zero. It drops out for constant density.</p></aside></div>
+  <div class="key"><b>For a finite-volume method</b>, {{ref:mass}} and {{ref:momentum}} are not a step on the way. They are applied directly to every cell. What leaves one cell enters its neighbor, so mass and momentum are conserved to round-off, on any grid.</div>
+</section>
+
+<section class="page" id="n-channel" data-title="Graduate: an exact solution">
+  <p class="eyebrow">Graduate</p>
+  <h2>An exact solution: flow between two walls</h2>
+  <div class="r"><div>
+    <p>The convective term makes {{ref:ns}} nonlinear. In a long channel with parallel flow, \(\mathbf V=(u(y),0,0)\), it is zero exactly. The lower wall is at rest, the upper wall at \(y=h\) moves with \(U\), and the pressure gradient \(dp/dx\) is constant:</p>
+    <div class="eq">\[ \mu\frac{d^2u}{dy^2}=\frac{dp}{dx},\qquad u(0)=0,\quad u(h)=U \]</div>
+    <p>Two integrations give</p>
+    {{eq:channel}}
+  </div><aside>\(P\) measures the pressure gradient. \(P>0\) means that the pressure falls in the direction of \(U\) and helps the motion.</aside></div>
+  {{fig:channel}}
+  <div class="r"><div>
+    <p><b>What to see in it.</b></p>
+    <ul>
+      <li>The wall shear stress at \(y=0\) is \(\tau_0=\mu(U/h)(1+P)\). At \(P=-1\) it vanishes, and beyond that the air near the lower wall flows backward. A boundary layer separates for the same reason.</li>
+      <li>The flow rate is \(Q=Uh\left(\tfrac12+\tfrac P6\right)\).</li>
+      <li>The control volume checks it: over a length \(l\) the pressure force \(-(dp/dx)\,l\,h\) equals the friction \((\tau_0-\tau_h)\,l\) on the fluid at the two walls. With \(\tau_h=\mu(U/h)(1-P)\) both are \(2P\mu Ul/h\).</li>
+    </ul>
+  </div><aside>With \(U=0\) this is plane Poiseuille flow, with the largest speed at mid-height. An exact solution need not be stable: Poiseuille flow in experiments becomes turbulent when \(u_{\max}h/(2\nu)\) exceeds about 1000.</aside></div>
+</section>
+
+<section class="slide" id="s-ns" data-title="Graduate: the Navier–Stokes equations">
+  <p class="eyebrow">Graduate</p>
+  <h2>The laws for a small volume</h2>
+  {{eq:ns}}
+  <div class="c2 w">
+    <div>
+      {{eq:newton}}
+      <ul>
+        <li>The pressure keeps \(\nabla\cdot\mathbf V=0\).</li>
+        <li>At a solid wall \(\mathbf V=\mathbf V_{\text{wall}}\).</li>
+      </ul>
+    </div>
+    <div>
+      {{fig:stress}}
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="s-channel" data-title="Graduate: an exact solution">
+  <p class="eyebrow">Graduate</p>
+  <h2>A pressure rise can turn the flow at the wall</h2>
+  {{fig:channel}}
+</section>
+
+<section class="slide" id="s-recap" data-title="What we know now">
+  <h2>What we know now</h2>
+  <div class="c2">
+    <div>
+      <ul>
+        <li>A control volume gives forces from the flow at its surface.</li>
+        <li>The drag of a plate is \(\rho V_\infty^2\theta\).</li>
+        <li>Bernoulli’s equation needs steady, frictionless flow of constant density.</li>
+      </ul>
+    </div>
+    <div>
+      <ul>
+        <li>A disk gains half of the speed ahead of it: \(T=2\rho A(V_\infty+v)v\).</li>
+        <li>A large disk with a small \(v\) needs the least power.</li>
+      </ul>
+      <p class="ask">Next: what does it mean that a fluid element turns?</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="s-board" data-title="Empty slide">
+  <div class="space all"><span>Work space</span></div>
+</section>
+
+<section class="page" id="n-practice1" data-title="Practice: forces from momentum">
+  <h2>Practice</h2>
+  <p class="intro">Work on the page, then enter your answer. Each problem has hints and a full solution.</p>
+  {{prob:1}}
+  {{prob:2}}
+</section>
+
+<section class="page" id="n-practice2" data-title="Practice: wake and hover">
+  {{prob:3}}
+  {{prob:4}}
+</section>
+
+<section class="page" id="n-practice3" data-title="Practice: boundary layer, and a graduate problem">
+  {{prob:5}}
+  {{prob:6}}
+</section>
+
+<section class="page" id="n-reference" data-title="Key equations and further reading">
+  <h2>Key equations</h2>
+  <div class="keyeq"><div><h3>For a volume</h3>{{tex:tube}}{{tex:theta}}{{tex:bernoulli}}<h3>Disk</h3>{{tex:thrust}}{{tex:eta}}</div><div><h3>At a point</h3>{{tex:cont}}{{tex:ns}}{{tex:newton}}<h3>Channel</h3>{{tex:channel}}</div></div>
+  <h3>Symbols</h3>
+  <table class="sym">
+    <tr><td>\(\mathbf n\), \(\mathbf F\)</td><td>outward unit normal, force of the air on the body</td><td>\(\dot m\)</td><td>mass flow</td></tr>
+    <tr><td>\(\delta\), \(\theta\)</td><td>boundary-layer and momentum thickness</td><td>\(v\), \(w\)</td><td>extra speed at the disk and far behind it</td></tr>
+    <tr><td>\(\boldsymbol\sigma\), \(\mathbf S\)</td><td>stress and rate of strain</td><td>\(p_0\)</td><td>total pressure</td></tr>
+  </table>
+  <h3>Go further</h3>
+  <ul class="refs"><li><b>Playground:</b> <a href="../playgrounds/pitot-tube-venturi.html">a Venturi and a Pitot tube</a>, where continuity and Bernoulli’s equation work together.</li><li><b>Colab notebook:</b> <a href="{{notebook}}">forces from velocity fields, and the channel flow by finite volumes</a>, with exercises.</li><li>G. K. Batchelor, <i>An Introduction to Fluid Dynamics</i>, Cambridge University Press, 1967. Chapters 3 and 4.</li><li>J. D. Anderson, <i>Fundamentals of Aerodynamics</i>, McGraw-Hill. Control volumes and the drag of a body.</li><li>H. Glauert, “Airplane propellers,” in W. F. Durand (ed.), <i>Aerodynamic Theory</i>, vol. IV, Springer, 1935.</li></ul>
+</section>

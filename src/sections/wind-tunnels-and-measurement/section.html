@@ -1,0 +1,356 @@
+<!-- One source for the notes and the slides. The comment at the top of ../thin-airfoil-theory/section.html lists what can be used. -->
+
+<section class="page" id="n-idea" data-title="The idea">
+  <div class="first">
+  <p class="eyebrow">Foundations</p>
+  <h1>Wind Tunnels and Measurement</h1>
+  <dl class="facts"><div><dt>Level</dt><dd>Undergraduate. Four pages near the end are for graduate students.</dd></div><div><dt>Before you start</dt><dd>Similarity, conservation of mass, and Bernoulli’s equation.</dd></div><div><dt>Afterwards you can</dt><dd>set and measure the speed of a tunnel, choose a method of measurement, and state a result with its uncertainty.</dd></div></dl>
+  </div>
+  <div class="r"><div>
+    <h2>The idea</h2>
+    <p>In a wind tunnel the model stands still and the air moves. Only the relative motion counts, so the forces are the same as in flight, if the Reynolds and Mach numbers agree and if the walls are far enough away.</p>
+    <p>Two questions decide what a test is worth. Is the flow in the tunnel the flow that we want to know? And how far can the measured number be from the true one? This section is about both.</p>
+  </div><aside>Section 1.1 of these notes covers the first condition, similarity. The walls are treated on the graduate pages.</aside></div>
+  {{fig:tunnel}}
+  <div class="r"><div>
+    <p>The figure shows an open tunnel. A <b>contraction</b> accelerates the air, which makes the stream uniform and reduces its turbulence. The model stands in the <b>test section</b>. The <b>diffuser</b> slows the air down again and recovers pressure, so that the fan needs less power. In a closed tunnel the air returns to the contraction through a duct.</p>
+  </div><aside>Screens and honeycombs ahead of the contraction remove swirl and small-scale turbulence.</aside></div>
+</section>
+
+<section class="slide title" id="s-title" data-title="Wind tunnels and measurement">
+  <p class="eyebrow">Foundations</p>
+  <h2>Wind Tunnels and Measurement</h2>
+  <p class="big">How far can a measured number be from the truth?</p>
+  {{fig:tunnel}}
+</section>
+
+<section class="page" id="n-speed" data-title="The speed of the tunnel">
+  <h2>The speed of the tunnel</h2>
+  <div class="r"><div>
+    <p>The settling chamber 1 has the area \(A_1\) and the test section 2 has the area \(A_2\). With the contraction ratio \(C=A_1/A_2\), continuity gives \(V_1=V_2/C\). Bernoulli’s equation between two holes in the wall gives</p>
+    {{eq:speed}}
+    <p>The speed follows from one pressure difference. A fan speed or a motor current would not do, because they depend on the model and on the density of the air.</p>
+    <p>The pressure difference is read with a manometer or a pressure sensor. In a U tube filled with a liquid of density \(\rho_l\)</p>
+    {{eq:manometer}}
+    <h3>Example 1: a manometer</h3>
+    <p class="problem">A tunnel has a contraction ratio of 9 and a test section of 0.80 m². A water manometer (\(\rho_l=998\) kg/m³) shows 150 mm. Find the speed and the mass flow with sea-level air.</p>
+    <p>\(p_1-p_2=998(9.807)(0.150)=\mathbf{{{v:e1.dp}}}\) Pa. With \(1-1/81={{v:e1.k}}\),</p>
+    <p>\(V_2=\sqrt{\dfrac{2({{v:e1.dp}})}{1.225({{v:e1.k}})}}=\mathbf{{{v:e1.V}}}\) m/s, and \(\dot m=1.225({{v:e1.V}})(0.80)=\mathbf{{{v:e1.m}}}\) kg/s.</p>
+  </div><aside><p>The equation holds for \(M<0.3\), with a uniform stream at both stations.</p><p>Without the term \(1/C^2\) the speed would come out {{v:e1.err}}% too low. In practice the constant is found by a calibration with a Pitot-static tube in the empty test section.</p></aside></div>
+  <div class="r"><div>
+    <p><b>Power.</b> The test section passes the kinetic energy \(\tfrac12\rho V^3A\) each second. A good closed tunnel needs less power than this, because most of the energy goes around. The <b>energy ratio</b> compares the two:</p>
+    {{eq:power}}
+    <p>The power grows with the cube of the speed.</p>
+  </div><aside>Typical values are \(\lambda\approx1\) for simple open tunnels and 3 to 7 for closed ones.</aside></div>
+</section>
+
+<section class="slide" id="s-speed" data-title="The speed of the tunnel">
+  <h2>One pressure difference gives the speed</h2>
+  <div class="c2 w">
+    <div>
+      <div class="eq">\[ V_2=\sqrt{\frac{2(p_1-p_2)}{\rho\,(1-1/C^2)}} \]</div>
+      {{eq:manometer}}
+      <p class="ask">Why not measure the fan speed instead?</p>
+    </div>
+    <div class="space"><span>Derive the speed from continuity and Bernoulli’s equation</span></div>
+  </div>
+</section>
+
+<section class="slide" id="s-example1" data-title="Example 1">
+  <h2>Example 1: a manometer</h2>
+  <p>\(C=9\), \(A_2=0.80\) m², \(\Delta h=150\) mm of water. Find the speed and the mass flow at sea level.</p>
+  <div class="space tall"><span>Solution</span></div>
+  <p class="foot">Answers: \(V_2={{v:e1.V}}\) m/s, \(\dot m={{v:e1.m}}\) kg/s</p>
+</section>
+
+<section class="page" id="n-pitot" data-title="The Pitot-static tube">
+  <h2>The Pitot-static tube</h2>
+  <div class="r"><div>
+    <p>The hole in the nose brings the air to rest and feels the total pressure \(p_0\). The small holes on the side lie parallel to the stream and feel the static pressure \(p\). In incompressible flow</p>
+    {{eq:pitot}}
+    <p>An airplane carries the same instrument. Its airspeed indicator only knows \(p_0-p\) and uses the density at sea level. It shows the <b>equivalent airspeed</b> \(V_e\) (at low Mach number), and the true airspeed is</p>
+    {{eq:tas}}
+  </div><aside>A few degrees between the tube and the stream hardly matter. Close to a wall, in strong turbulence and at very low Reynolds number, corrections are needed.</aside></div>
+  {{fig:probe}}
+  <div class="r"><div>
+    <h3>Example 2: airspeed at altitude</h3>
+    <p class="problem">At 3000 m in the standard atmosphere (\(\rho=0.909\) kg/m³) a Pitot-static tube shows 4.00 kPa. Find the true and the equivalent airspeed.</p>
+    <p>\(V_\infty=\sqrt{2(4000)/0.909}=\mathbf{{{v:e2.V}}}\) m/s and \(V_e=\sqrt{2(4000)/1.225}=\mathbf{{{v:e2.Ve}}}\) m/s.</p>
+    <h3>When the air is compressible</h3>
+    <p>Up to \(M\approx0.5\) the difference of the pressures is</p>
+    {{eq:pitotM}}
+    <p>At \(M=0.3\) it is {{v:e2.c}}% larger than \(\tfrac12\rho V_\infty^2\), and {{ref:pitot}} gives a speed that is {{v:e2.cV}}% too high.</p>
+  </div><aside>In example 2 the Mach number is {{v:e2.M}}, so the speed is really about {{v:e2.cor}}% lower than computed.</aside></div>
+</section>
+
+<section class="slide" id="s-pitot" data-title="The Pitot-static tube">
+  <h2>Two pressures, one speed</h2>
+  {{fig:probe}}
+  <div class="c2">
+    <div>
+      {{eq:pitot}}
+    </div>
+    <div>
+      {{eq:tas}}
+    </div>
+  </div>
+</section>
+
+<section class="page" id="n-methods" data-title="What can be measured">
+  <h2>What can be measured</h2>
+  <table class="words">
+    <tr><th>Quantity</th><th>Method</th><th>What it does</th><th>Take care of</th></tr>
+    <tr><td>force, moment</td><td>balance</td><td>strain gauges measure the force that holds the model</td><td>the supports have drag too</td></tr>
+    <tr><td>pressure</td><td>wall taps</td><td>small holes connected to sensors</td><td>size of the holes, delay in the tubes</td></tr>
+    <tr><td>pressure on a surface</td><td>pressure-sensitive paint</td><td>light emission falls with the oxygen pressure</td><td>temperature, low speeds</td></tr>
+    <tr><td>velocity at a point</td><td>hot wire</td><td>the flow cools a heated wire</td><td>calibration, reversed flow</td></tr>
+    <tr><td>velocity in a plane</td><td>particle image velocimetry (PIV)</td><td>two images of small particles show their displacement</td><td>size of particles and of the averaging window</td></tr>
+    <tr><td>wall shear stress</td><td>oil film</td><td>an oil film gets thinner at a rate set by \(\tau_w\)</td><td>temperature of the oil</td></tr>
+    <tr><td>transition</td><td>infrared camera</td><td>a turbulent layer transfers more heat</td><td>reflections</td></tr>
+    <tr><td>streamlines</td><td>smoke, tufts, oil flow</td><td>makes the flow visible</td><td>streaklines are streamlines only in steady flow</td></tr>
+  </table>
+  <div class="r"><div>
+    <p><b>Forces or pressures?</b> A balance measures the total force. Pressures at many points show where the lift comes from, but not the friction drag. For the drag of an airfoil a survey of the wake is the most exact method. It is described with the airfoil topics of these notes.</p>
+    <p><b>What the tunnel must tell with every result.</b> Reynolds number, Mach number, turbulence intensity, whether transition was fixed by roughness and where, how the walls were corrected, and the uncertainty. Without these, a number cannot be compared with another one.</p>
+  </div><aside>For a simulation the same list applies: Reynolds and Mach numbers, inflow turbulence, treatment of transition, size of the domain, and the uncertainty from grid and averaging time.</aside></div>
+</section>
+
+<section class="slide" id="s-methods" data-title="What can be measured">
+  <h2>Choose the method for the quantity</h2>
+  <table>
+    <tr><td>force</td><td>balance</td><td>drag of the supports</td></tr>
+    <tr><td>pressure</td><td>wall taps</td><td>size of the holes</td></tr>
+    <tr><td>velocity at a point</td><td>hot wire</td><td>calibration, reversed flow</td></tr>
+    <tr><td>velocity in a plane</td><td>PIV</td><td>averaging window</td></tr>
+    <tr><td>transition</td><td>infrared camera</td><td>reflections</td></tr>
+  </table>
+  <p class="ask">Which method shows where the lift comes from?</p>
+</section>
+
+<section class="page" id="n-repeat" data-title="Random and systematic errors">
+  <h2>Random and systematic errors</h2>
+  <div class="r"><div>
+    <p>Measure the same lift coefficient \(N\) times and get \(N\) slightly different values \(x_1,\dots,x_N\). Their mean and their standard deviation are</p>
+    {{eq:mean}}
+    <p>\(s\) describes the scatter of <b>one</b> reading. The mean is better than one reading. Its own standard deviation is the <b>standard uncertainty of the mean</b>:</p>
+    {{eq:sem}}
+    <p>The true value lies in \(\bar x\pm t\,u_{\bar x}\) with a probability of 95%, if there is no other error. For large \(N\) the factor \(t\) is 2. For few readings it is larger, because \(s\) itself is uncertain: \(t=2.78\) for \(N=5\), and 2.26 for \(N=10\).</p>
+    <p>A <b>systematic</b> error is the same in all readings: a wrong zero, a model at a slightly wrong angle, the effect of the walls. More readings do not reduce it, and the scatter does not show it.</p>
+  </div><aside><p>To halve the uncertainty of the mean, take four times as many readings.</p><p>Systematic errors are found by changing something: another instrument, another model, another tunnel, or the angle of attack with the model upside down.</p></aside></div>
+  <div class="r"><div>
+    <h3>Example 3: five readings</h3>
+    <p class="problem">A lift coefficient is measured five times: 0.652, 0.648, 0.661, 0.655, 0.649. Give the mean and its 95% interval.</p>
+    <p>\(\bar x={{v:e3.m}}\), \(s={{v:e3.s}}\), \(u_{\bar x}=s/\sqrt5={{v:e3.u}}\). The result is \(c_l=\mathbf{{{v:e3.m}}}\pm\mathbf{{{v:e3.U}}}\).</p>
+  </div><aside>Write the uncertainty with one or two digits, and the value with the same number of decimals.</aside></div>
+</section>
+
+<section class="slide" id="s-repeat" data-title="Random and systematic">
+  <h2>Averaging removes scatter, not bias</h2>
+  <div class="c2 w">
+    <div>
+      {{eq:mean}}
+      {{eq:sem}}
+      <ul>
+        <li>95% interval: \(\bar x\pm t\,u_{\bar x}\)</li>
+        <li>\(t=2.78\) for \(N=5\), and 2 for large \(N\)</li>
+      </ul>
+    </div>
+    <div>
+      <p class="ask">Name a systematic error in a wind tunnel. How could you find it?</p>
+      <div class="space"><span>Notes</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="page" id="n-explore" data-title="See it change">
+  <h2>See it change</h2>
+  <p>The same measurement, repeated \(N\) times. The true value is 0.650. Each reading has a random error with the standard deviation that you choose, and a bias that is the same for all.</p>
+  {{fig:repeat}}
+  <div class="r"><div>
+    <h3>Try this</h3>
+    <ol>
+      <li>Raise \(N\) from 5 to 200 with a bias of 0. How does the width of the interval change?</li>
+      <li>Now set the bias to 0.01. For which \(N\) does the interval no longer contain the true value? Is a narrow interval a good sign?</li>
+      <li>Move the slider “set of readings” with \(N=5\) and no bias. How often is the true value outside?</li>
+    </ol>
+  </div><aside>Each set has other random numbers. About 1 of 20 intervals misses the true value, even without a bias.</aside></div>
+  <div class="lines"><span>What I found</span></div>
+</section>
+
+<section class="slide" id="s-live" data-title="Live: repeated readings">
+  <h2>A narrow interval can still be wrong</h2>
+  {{fig:repeat}}
+</section>
+
+<section class="page" id="n-propagate" data-title="Uncertainty of a result">
+  <h2>Uncertainty of a result</h2>
+  <div class="r"><div>
+    <p>A lift coefficient is not read from an instrument. It is computed from other measurements, \(c_L=L/(qS)\). If the result \(R\) depends on the measured \(x_1,x_2,\dots\) with independent uncertainties \(u_1,u_2,\dots\), then</p>
+    {{eq:prop}}
+    <p>For products and powers this becomes simple with relative values. If \(R=x^ay^b\), then</p>
+    {{eq:rel}}
+    <p>The squares are added, so the largest contribution dominates. To improve the others is a waste of effort.</p>
+  </div><aside>{{ref:prop}} is a first-order Taylor series. It needs small and independent errors. Combine random and systematic parts of each quantity first, \(u^2=u_{\text{random}}^2+u_{\text{sys}}^2\).</aside></div>
+  <div class="lines"><span>Derive the equation for \(R=x^ay^b\) from the general one</span></div>
+</section>
+
+<section class="page" id="n-example4" data-title="Example 4: speed and lift">
+  <h3>Example 4: speed and lift</h3>
+  <div class="r"><div>
+    <p class="problem">(a) The pressure difference of a Pitot-static tube is known to 2%, and the density to 0.5%. How well is the speed known? (b) The lift is 60.0 N with an uncertainty of 0.4 N, \(q\) is 500 Pa with 6 Pa, and \(S=0.200\) m² with 0.0005 m². Find \(c_L\) and its uncertainty.</p>
+    <p>(a) \(V\propto\Delta p^{1/2}\rho^{-1/2}\), so \(u_V/V=\sqrt{1.0^2+0.25^2}=\mathbf{{{v:e4.a}}}\)%. The square root halves the errors.</p>
+    <p>(b) \(c_L=60.0/(500\times0.200)=\mathbf{0.600}\). The relative contributions are {{v:e4.L}}%, {{v:e4.q}}% and {{v:e4.S}}%. Together {{v:e4.r}}%, so \(u_{c_L}=\mathbf{{{v:e4.u}}}\). The dynamic pressure dominates.</p>
+  </div><aside>Often a result is stated with twice this value. This is the 95% interval. Always say which one is meant.</aside></div>
+  {{fig:budget}}
+</section>
+
+<section class="slide" id="s-propagate" data-title="Uncertainty of a result">
+  <h2>The largest contribution dominates</h2>
+  <div class="c2 w">
+    <div>
+      {{eq:prop}}
+      {{eq:rel}}
+    </div>
+    <div class="space"><span>\(c_L=L/(qS)\) with \(L=60.0\pm0.4\) N, \(q=500\pm6\) Pa, \(S=0.200\pm0.0005\) m²</span></div>
+  </div>
+</section>
+
+<section class="slide" id="s-budget" data-title="Live: which error dominates?">
+  <h2>At low speed the pressure sensor sets the limit</h2>
+  {{fig:budget}}
+</section>
+
+<section class="page" id="n-walls" data-title="Graduate: the effect of the walls">
+  <p class="eyebrow">Graduate</p>
+  <h2>The effect of the walls</h2>
+  <div class="r"><div>
+    <p>The walls of a closed test section of height \(h\) keep the air from moving up and down. In plane flow they are replaced by <b>images</b>: the airfoil and its mirror images at the distances \(\pm h,\pm2h,\dots\). Three effects follow, all proportional to a power of \(c/h\).</p>
+    <p><b>Curvature.</b> The images of the bound vortex \(\Gamma\) have alternating signs. At the distance \(x\) behind the vortex they cause the upwash</p>
+    <div class="eq">\[ w=\frac{\Gamma x}{\pi}\left(\frac1{h^2}-\frac1{(2h)^2}+\frac1{(3h)^2}-\dots\right)=\frac{\pi\,\Gamma x}{12\,h^2} \]</div>
+    <p>At the three-quarter point, \(x=c/2\), with \(\Gamma=\tfrac12V_\infty c\,c_l\), this is an additional angle of attack. The lift in the tunnel is too large by</p>
+    {{eq:curv}}
+  </div><aside>For \(x\ll h\). Image vortices of the row at \(\pm nh\) have the sign \((-1)^n\). The full sum is known: a flat plate represented by one vortex has the ratio \(\sinh(s)/s\) of the lift with and without walls, with \(s=\pi c/(2h)\). Its expansion gives the same \(2\sigma\).</aside></div>
+  {{fig:walls}}
+</section>
+
+<section class="page" id="n-blockage" data-title="Graduate: blockage">
+  <p class="eyebrow">Graduate</p>
+  <h2>Blockage</h2>
+  <div class="r"><div>
+    <p><b>Solid blockage.</b> The body takes up room and the air next to it is faster. Far away a body looks like a doublet. The images of a cylinder with radius \(r\) raise the speed by the first expression below. For an ellipse with the chord \(c\) and the thickness \(t\) it is the second one.</p>
+    {{eq:solid}}
+    <p><b>Wake blockage.</b> The wake looks like a source of strength \(\tfrac12V_\infty c\,c_d\). Its images raise the speed at the model by</p>
+    {{eq:wake}}
+    <p>The corrected speed is \(V_\infty(1+\varepsilon)\) with \(\varepsilon=\varepsilon_s+\varepsilon_w\), and \(q\) grows by \(1+2\varepsilon\). At the same angle of attack</p>
+    {{eq:corr}}
+  </div><aside><p>H. J. Allen and W. G. Vincenti, NACA Report 782, 1944. The last term, \(\varepsilon_s\), is a buoyancy: the images of the wake make the pressure fall along the body. They split the effect of curvature into a correction of \(c_l\) by \(\sigma\) and of \(\alpha\) by \(\sigma c_l/(2\pi)\). Along a lift curve this is the same.</p><p>First order only: it does not hold near stall or for \(c/h\) above about 0.4.</p></aside></div>
+  <h3>Example 5: correct a measured lift coefficient</h3>
+  <div class="r"><div>
+    <p class="problem">An airfoil with a chord of 0.25 m and a thickness of 12% is tested between walls 1.0 m apart. At some angle the measured coefficients are \(c_l'=1.000\) and \(c_d'=0.0100\). Find the corrected lift coefficient at the same angle of attack. Use the ellipse for the solid blockage.</p>
+    <p>\(\sigma=\dfrac{\pi^2}{48}(0.25)^2={{v:e5.s}}\) and \(\varepsilon_w=\dfrac14(0.25)(0.0100)={{v:e5.ew}}\).</p>
+    <p>\(\varepsilon_s=\dfrac{\pi^2}{24}(0.12)(1.12)(0.25)^2={{v:e5.es}}\), so \(\varepsilon={{v:e5.e}}\).</p>
+    <p>\(c_l=1-2({{v:e5.s}})-2({{v:e5.e}})=\mathbf{{{v:e5.cl}}}\).</p>
+    <p>The correction of {{v:e5.pc}}% is larger than the random error of a good balance. It is a systematic error that no repetition would show.</p>
+  </div><aside>A quarter of the tunnel height is a common choice for the chord. It is a compromise between the Reynolds number and the walls.</aside></div>
+</section>
+
+<section class="page" id="n-time" data-title="Graduate: how long to average">
+  <p class="eyebrow">Graduate</p>
+  <h2>How long to average</h2>
+  <div class="r"><div>
+    <p>A signal \(u(t)\) in a turbulent flow does not give independent readings. Values that follow each other quickly are correlated. The time over which the signal remembers its past is the <b>integral time scale</b></p>
+    {{eq:Tint}}
+    <p>where \(\rho_{uu}\) is the autocorrelation coefficient. For an averaging time \(T\gg T_u\) the variance of the mean is</p>
+    <div class="eq">\[ u_{\bar u}^2=\frac{\sigma_u^2}{T}\int_{-T}^{T}\left(1-\frac{|\tau|}T\right)\rho_{uu}(\tau)\,d\tau\;\longrightarrow\;\frac{2T_u}T\,\sigma_u^2 \]</div>
+    <p>So the record holds only \(N_{\text{eff}}\) independent values, however fast the sampling is:</p>
+    {{eq:Neff}}
+  </div><aside>The same holds for a large eddy simulation. The averaging time in units of the integral time scale decides how good the mean is, not the number of time steps.</aside></div>
+  <div class="r"><div>
+    <h3>Example 6: a hot wire</h3>
+    <p class="problem">In a wake the turbulence intensity is 10% and the integral time scale is 5 ms. How long must the signal be averaged for a mean velocity with a standard uncertainty of 0.1%?</p>
+    <p>\(T=2T_u\left(\dfrac{\sigma_u}{u_{\bar u}}\right)^2=2(0.005)\left(\dfrac{10}{0.1}\right)^2=\mathbf{{{v:e6.T}}}\) s, that is {{v:e6.N}} independent values.</p>
+  </div><aside>For a variance the factor is different: with a Gaussian signal its relative uncertainty is about \(\sqrt{2/N_{\text{eff}}}\), with an integral scale formed from \(\rho_{uu}^2\).</aside></div>
+</section>
+
+<section class="slide" id="s-walls" data-title="The effect of the walls">
+  <p class="eyebrow">Graduate</p>
+  <h2>Walls make the lift too large</h2>
+  {{fig:walls}}
+</section>
+
+<section class="page" id="n-average" data-title="Graduate: a signal and its mean">
+  <p class="eyebrow">Graduate</p>
+  <h2>A signal and its mean</h2>
+  <p>The upper plot shows a signal with the mean 0, the standard deviation 1 and the integral time scale that you choose. The lower plot shows its mean up to the time \(T\), and the band \(\pm2\sigma_u\sqrt{2T_u/T}\).</p>
+  {{fig:average}}
+  <div class="r"><div>
+    <h3>Try this</h3>
+    <ol>
+      <li>Raise the integral time scale. What happens to the mean at the end of the record?</li>
+      <li>Where does the mean leave the band? How often should this happen?</li>
+      <li>How would you find \(T_u\) if you had only the signal?</li>
+    </ol>
+  </div><aside><p>The signal is a first-order autoregressive process, for which \(\rho_{uu}=e^{-|\tau|/T_u}\).</p><p>The answer to 3 in practice: integrate the measured autocorrelation to its first zero, or compare the scatter of means over blocks of growing length.</p></aside></div>
+  <div class="lines"><span>What I found</span></div>
+</section>
+
+<section class="slide" id="s-average" data-title="How long to average">
+  <p class="eyebrow">Graduate</p>
+  <h2>Fast sampling does not replace a long record</h2>
+  {{fig:average}}
+</section>
+
+<section class="slide" id="s-summary" data-title="Summary">
+  <h2>What we know now</h2>
+  <div class="c2">
+    <div>
+      <ul>
+        <li>One pressure difference gives the speed of the tunnel, and one gives the airspeed.</li>
+        <li>The mean of \(N\) readings is uncertain by \(s/\sqrt N\). A bias stays.</li>
+        <li>Relative uncertainties of a product add as squares.</li>
+      </ul>
+    </div>
+    <div>
+      <ul>
+        <li>Walls raise the measured lift by a factor \(1+2\sigma+2\varepsilon\).</li>
+        <li>A turbulent record holds \(T/(2T_u)\) independent values.</li>
+      </ul>
+      <p class="ask">Next: flows that are built from simple solutions of \(\nabla^2\phi=0\).</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="s-blank" data-title="Work space">
+  <div class="space tall"><span>Work space</span></div>
+</section>
+
+<section class="page" id="n-practice1" data-title="Practice: speed and pressure">
+  <h2>Practice</h2>
+  <p class="intro">Work on the page, then enter your answer. Each problem has hints and a full solution.</p>
+  {{prob:1}}
+  {{prob:2}}
+</section>
+
+<section class="page" id="n-practice2" data-title="Practice: power and uncertainty">
+  {{prob:3}}
+  {{prob:4}}
+</section>
+
+<section class="page" id="n-practice3" data-title="Practice: graduate problems">
+  {{prob:5}}
+  {{prob:6}}
+</section>
+
+<section class="page" id="n-reference" data-title="Key equations and further reading">
+  <h2>Key equations</h2>
+  <div class="keyeq"><div><h3>Speed</h3><p>\(V_2=\sqrt{\dfrac{2(p_1-p_2)}{\rho\,(1-1/C^2)}}\)</p><p>\(p_0-p=\tfrac12\rho V_\infty^2\)</p>{{tex:tas}}{{tex:power}}</div><div><h3>Uncertainty</h3>{{tex:sem}}{{tex:rel}}{{tex:Neff}}<h3>Walls</h3>{{tex:curv}}{{tex:wake}}</div></div>
+  <h3>Symbols</h3>
+  <table class="sym">
+    <tr><td>\(C\)</td><td>contraction ratio</td><td>\(\lambda\)</td><td>energy ratio of a tunnel</td></tr>
+    <tr><td>\(s\), \(u\)</td><td>standard deviation of the readings, standard uncertainty</td><td>\(N\), \(N_{\text{eff}}\)</td><td>number of readings, of independent values</td></tr>
+    <tr><td>\(\sigma\), \(\varepsilon\)</td><td>corrections for curvature and blockage</td><td>\(T_u\)</td><td>integral time scale</td></tr>
+    <tr><td>\(V_e\)</td><td>equivalent airspeed</td><td>\(h\)</td><td>height of the test section</td></tr>
+  </table>
+  <h3>Go further</h3>
+  <ul class="refs"><li><b>Playgrounds:</b> <a href="../playgrounds/low-speed-wind-tunnel.html">a low-speed wind tunnel</a>, and <a href="../playgrounds/pitot-tube-venturi.html">a Venturi and a Pitot tube</a>.</li><li><b>Colab notebook:</b> <a href="{{notebook}}">uncertainty by formula and by random numbers, wall corrections, averaging time</a>, with exercises.</li><li>J. B. Barlow, W. H. Rae and A. Pope, <i>Low-Speed Wind Tunnel Testing</i>, 3rd ed., Wiley, 1999.</li><li>H. J. Allen and W. G. Vincenti, “Wall interference in a two-dimensional-flow wind tunnel, with consideration of the effect of compressibility,” NACA Report 782, 1944.</li><li>H. W. Coleman and W. G. Steele, <i>Experimentation, Validation, and Uncertainty Analysis for Engineers</i>, Wiley.</li></ul>
+</section>
