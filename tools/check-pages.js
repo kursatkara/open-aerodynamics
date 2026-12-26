@@ -16,7 +16,7 @@ const fs = require('fs'), path = require('path'), { chromium } = require('playwr
         all('svg').forEach(e => { if (/NaN|undefined|Infinity/.test(e.outerHTML)) out.push('not a number in a figure: ' + (e.getAttribute('aria-label') || '').slice(0, 60)); if (e.getAttribute('role') === 'img' && !e.getAttribute('aria-label')) out.push('figure without a description'); });
         if (all('h1').length !== 1) out.push('h1: ' + all('h1').length); let was = 0; all('#notes h1,#notes h2,#notes h3,.wrap h1,.wrap h2,.wrap h3,.wrap h4').forEach(h => { const l = +h.tagName[1]; if (l > was + 1) out.push('heading level skipped at ' + h.textContent.slice(0, 40)); was = l; });
         if (document.documentElement.scrollWidth > innerWidth) out.push(`scrolls sideways: ${document.documentElement.scrollWidth} px`);
-        return { out, ids: Object.keys(seen), links: all('a[href]').map(a => a.href) };
+        return { out, ids: Object.keys(seen), links: all('a[href]').map(a => (typeof a.href === 'string' ? a.href : new URL(a.href.baseVal, location).href)) };
       }, name === 'phone'); r.out.forEach(say); ids[f] = r.ids; for (const l of r.links) if (l.startsWith(url)) { const [p, h] = l.slice(url.length).split('#'), g = (p || 'index.html').split('?')[0]; if (!fs.existsSync(path.join(OUT, g))) say('no such file: ' + l); else if (h && g.endsWith('.html')) (ids.todo = ids.todo || []).push([f, g, h]); }
       // room at the bottom of each page: Safari may break a line elsewhere, so a line has to be left over
       if (f.startsWith('learn/') && name === 'wide') for (const view of ['notes', 'slides']) {

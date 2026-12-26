@@ -29,11 +29,30 @@ function fonts() {
   return out.join('\n');
 }
 
+/* ---------- finding the way: themes, the menu, the line that says where a page is, and the words for the search ---------- */
+// a part belongs to a theme (its group), and a theme has the color --t1 ... --t4 (class t1 ... t4)
+const themes = site.themes.map((g, i) => ({ ...g, cls: 't' + (i + 1), parts: site.parts.filter(p => p.group === g.name) })), themeOf = p => themes.find(g => g.name === p.group), partOf = P => (P.part ? site.parts.find(p => p.n === P.part) : sections.find(s => s.slug === P.section).part);
+if (themes.reduce((n, g) => n + g.parts.length, 0) !== site.parts.length) throw new Error('a part has a group that is not in themes');
+const plays = site.playgrounds.map(P => ({ ...P, of: partOf(P) })).sort((a, b) => a.of.n - b.of.n);
+const NAV = ['src/shared/nav.js', 'src/shared/theme.js'], words = [];
+const trail = (l, side) => `<nav class="crumb" aria-label="You are here"><ol>${l.map(([t, u, c]) => `<li${c ? ` class="${c}"` : ''}>${u ? `<a href="${u}">${t}</a>` : `<span aria-current="page">${t}</span>`}</li>`).join('')}</ol>${side || ''}</nav>`;
+const step = (q, what, cls) => (q ? `<a class="${cls}" href="${q.url}"><small>${what}</small>${q.title}</a>` : '<span></span>');
+const beside = (a, b, label) => `<nav class="beside" aria-label="${label}">${step(a, 'Previous', 'was')}${step(b, 'Next', 'next')}</nav>`;
+const sitemap = root => themes.map(g => `<div class="${g.cls}"><p><a href="${root}index.html#theme-${g.cls}">${g.name}</a></p><ul>${g.parts.map(p => `<li><a href="${root}index.html#part-${p.n}" data-part="${p.n}">${p.title}</a></li>`).join('')}</ul></div>`).join('');
+// [title, address, kind, where, theme, more words]
+function searchIndex() {
+  const plain = t => String(t).replace(/<[^>]+>/g, '').replace(/\\[()]/g, '').replace(/&amp;/g, '&'), l = site.parts.map(p => [p.title, `index.html#part-${p.n}`, 'Topic', p.group, themeOf(p).cls, p.summary]);
+  for (const S of sections) l.push([S.title, `learn/${S.slug}.html`, 'Section', S.part.title, themeOf(S.part).cls, S.summary]);
+  for (const P of plays) l.push([P.title, `playgrounds/${P.slug}.html`, 'Playground', P.of.title, themeOf(P.of).cls, P.summary]);
+  for (const P of site.paths) l.push([P.title, `paths/${P.slug}.html`, 'Path', '', '', P.summary]); for (const [t, u, d] of site.tools) l.push([t, u, /^Colab/.test(t) ? 'Notebook' : 'Tool', '', '', d]);
+  return asset('search.js', 'window.OASEARCH=' + JSON.stringify([...l, ...words].map(r => r.map(plain))).replace(/</g, '\\u003c') + ';\n');
+}
+
 /* ---------- a page around its content ---------- */
 function shell(o) {
   const root = '../'.repeat(o.out.split('/').length - 1);
   return fill(rd('src/templates/page.html'), { ...site, root, title: esc(o.title), description: esc(o.description), url: site.base + (o.out === 'index.html' ? '' : o.out), image: o.image, bodyclass: o.body ? ` class="${o.body}"` : '',
-    styles: o.styles.map(s => `<link rel="stylesheet" href="${root}${s}">`).join('\n'), menu: site.menu.map(([t, u]) => `<a href="${root}${u}">${t}</a>`).join(''), controls: o.controls || '', main: o.main, scripts: o.scripts.map(s => `<script src="${root}${s}"></script>`).join('\n') });
+    styles: o.styles.map(s => `<link rel="stylesheet" href="${root}${s}">`).join('\n'), part: o.part ? ` data-part="${o.part}"` : '', here: o.here || '', search: assets['search.js'], sitemap: sitemap(root), menu: site.menu.map(([t, u]) => `<a href="${root}${u}"${t === o.here ? ' aria-current="true"' : ''}>${t}</a>`).join(''), controls: o.controls || '', main: o.main, scripts: o.scripts.map(s => `<script src="${root}${s}"></script>`).join('\n') });
 }
 
 /* ---------- a section ---------- */
@@ -76,40 +95,45 @@ function section(S, set) {
   const toc = l => l.map(p => `<li><a href="#${p.id}">${p.title}</a></li>`).join('');
   // from a page to the slide on the same subject, and back
   const near = {}; pages.forEach((p, i) => { const other = q => q.slide !== p.slide; near[p.id] = ((p.slide ? pages.slice(0, i).reverse().find(other) : pages.slice(i, pages.length).slice(1, 2).find(other) || pages.slice(0, i).reverse().find(other)) || pages.find(other)).id; });
-  const js = script(`${S.slug}.js`, ['src/shared/airfoil.js', ...(S.scripts || []).map(f => 'src/shared/' + f), 'src/shared/fig.js', dir + 'figures.js', 'src/shared/ink-shapes.js', 'src/shared/ink.js', 'src/shared/export.js', 'src/shared/reader.js', 'src/shared/theme.js']);
+  const js = script(`${S.slug}.js`, ['src/shared/airfoil.js', ...(S.scripts || []).map(f => 'src/shared/' + f), 'src/shared/fig.js', dir + 'figures.js', 'src/shared/ink-shapes.js', 'src/shared/ink.js', 'src/shared/export.js', 'src/shared/reader.js', ...NAV]);
   const stamp = f => (has('docs/' + f) ? '?v=' + hash(fs.readFileSync(path.join(OUT, f))) : ''), pdf = k => `${S.slug}-${k}.pdf`, map = `assets/${S.slug}.map.json`;
   const data = { slug: S.slug, title: S.title, near, pdf: { notes: pdf('notes') + stamp('learn/' + pdf('notes')), slides: pdf('slides') + stamp('learn/' + pdf('slides')) }, map: '../' + map + stamp(map), lib: '../' + assets['pdf-lib.min.js'] };
   const controls = `<button type="button" class="btn" id="bContents" aria-expanded="false" aria-controls="drawer">Contents</button><div class="seg" role="group" aria-label="View"><button type="button" class="btn" id="vNotes" aria-pressed="true">Notes</button><button type="button" class="btn" id="vSlides" aria-pressed="false">Slides</button></div><div class="seg" id="zoomer" role="group" aria-label="Size"><button type="button" class="btn" id="zOut" aria-label="Smaller">−</button><button type="button" class="btn" id="zIn" aria-label="Larger">+</button></div><button type="button" class="btn" id="bLook" aria-expanded="false" aria-controls="look">Design</button>`;
   // the sections before and after it in the same part
-  const l = S.part.sections, i = l.findIndex(q => q.slug === S.slug), beside = [[l[i - 1], 'Before'], [l[i + 1], 'Next']].filter(([q]) => q).map(([q, t]) => `<li><a href="${q.slug}.html">${t}: ${q.title}</a></li>`).join('');
-  const main = fill(rd('src/templates/section.html'), { ...S, beside, looks: Object.entries(JSON.parse(rd('src/looks.json'))).map(([k, v]) => `<button type="button" data-look="${k}" data-lines="${v.lines}" aria-pressed="false"><i style="background:${v.l.paper};--b:${v.l.bar};--a:${v.l.accent}"></i>${v.name}</button>`).join(''), notebook: colab(S.notebook), ask: esc(ask(S.title)), license: LICENSE, notes: wrap(notes), slides: wrap(slides), notes_toc: toc(notes), slides_toc: toc(slides), dialogs: val(dialogs.join('\n')), data: JSON.stringify(data).replace(/</g, '\\u003c') });
-  let html = shell({ out, title: `${S.title} · ${site.name}`, description: S.description, image: S.slug + '-preview.png', body: 'reader', styles: [assets.style, set.css], controls, main, scripts: [js] });
+  const l = S.part.sections, i = l.findIndex(q => q.slug === S.slug), inPart = [[l[i - 1], 'Before'], [l[i + 1], 'Next']].filter(([q]) => q).map(([q, t]) => `<li><a href="${q.slug}.html">${t}: ${q.title}</a></li>`).join('');
+  const g = themeOf(S.part), all = sections.map(q => ({ title: q.title, url: q.slug + '.html' })), k = sections.indexOf(S), crumb = trail([['Home', '../index.html'], [g.name, `../index.html#theme-${g.cls}`, g.cls], [S.part.title, `../index.html#part-${S.part.n}`], [S.title]], `<span class="count">Section ${i + 1} of ${l.length}</span>`);
+  const main = fill(rd('src/templates/section.html'), { ...S, crumb, steps: beside(all[k - 1], all[k + 1], 'Sections before and after'), beside: inPart, looks: Object.entries(JSON.parse(rd('src/looks.json'))).map(([k, v]) => `<button type="button" data-look="${k}" data-lines="${v.lines}" aria-pressed="false"><i style="background:${v.l.paper};--b:${v.l.bar};--a:${v.l.accent}"></i>${v.name}</button>`).join(''), notebook: colab(S.notebook), ask: esc(ask(S.title)), license: LICENSE, notes: wrap(notes), slides: wrap(slides), notes_toc: toc(notes), slides_toc: toc(slides), dialogs: val(dialogs.join('\n')), data: JSON.stringify(data).replace(/</g, '\\u003c') });
+  let html = shell({ out, title: `${S.title} · ${site.name}`, description: S.description, image: S.slug + '-preview.png', body: 'reader', here: 'Topics', part: S.part.n, styles: [assets.style, set.css], controls, main, scripts: [js] });
   write(out, set(html, S.slug)); return { out, notes: notes.length, slides: slides.length };
 }
 
 /* ---------- playgrounds and the home page ---------- */
 function playground(P) {
   const S = sections.find(s => s.slug === P.section), dir = `src/playgrounds/${P.slug}/`, out = `playgrounds/${P.slug}.html`;
-  const js = script(`play-${P.slug}.js`, ['src/shared/figures.js', 'src/shared/airfoil.js', ...(P.scripts || []).map(f => 'src/shared/' + f), dir + 'figure.js', 'src/shared/texmath.js', 'src/shared/theme.js', 'src/shared/playground.js']);
+  const js = script(`play-${P.slug}.js`, ['src/shared/figures.js', 'src/shared/airfoil.js', ...(P.scripts || []).map(f => 'src/shared/' + f), dir + 'figure.js', 'src/shared/texmath.js', ...NAV, 'src/shared/playground.js']);
   const related = `<li><a href="../learn/${S.slug}.html">${S.title}</a><span>The section with the derivation, examples and practice problems.</span></li><li><a href="../learn/${S.slug}.html#n-reference">Key equations</a><span>The relations used here, on one page.</span></li>`;
-  write(out, shell({ out, title: `${P.title} Playground · ${site.name}`, description: P.description, image: S.slug + '-preview.png', styles: [assets.style, asset('playground.css', rd('src/shared/playground.css'))], main: fill(rd('src/templates/playground.html'), { title: P.title, image_alt: esc(P.image_alt), related, footer: FOOT }), scripts: [js] }));
+  const p = partOf(P), g = themeOf(p), i = plays.findIndex(q => q.slug === P.slug), to = q => q && { title: q.title, url: q.slug + '.html' }, crumb = trail([['Home', '../index.html'], ['Playgrounds', '../index.html#playgrounds'], [g.name, `../index.html#play-${g.cls}`, g.cls], [P.title]]);
+  write(out, shell({ out, here: 'Playgrounds', part: p.n, title: `${P.title} Playground · ${site.name}`, description: P.description, image: S.slug + '-preview.png', styles: [assets.style, asset('playground.css', rd('src/shared/playground.css'))], main: fill(rd('src/templates/playground.html'), { title: P.title, crumb, steps: beside(to(plays[i - 1]), to(plays[i + 1]), 'Playgrounds before and after'), image_alt: esc(P.image_alt), related, footer: FOOT }), scripts: [js] }));
 }
 // a path: sections of several parts in the order of a course
 function coursePath(P) {
   const S = k => { const s = sections.find(q => q.slug === k); if (!s) throw new Error(`path ${P.slug}: no section ${k}`); return s; }, out = `paths/${P.slug}.html`, item = k => `<li><a href="../learn/${k}.html">${S(k).title}</a><span>${S(k).summary}</span></li>`;
   const steps = P.steps.map((q, i) => `<section aria-labelledby="step-${i + 1}"><h2 id="step-${i + 1}">${i + 1}. ${q.title}</h2><p>${q.about}</p>${q.course.length ? `<p class="note">On the course site: ${q.course.map(([t, u]) => `<a class="inl" href="${u}">${t}</a>`).join(', ')}.</p>` : ''}<ol class="plain">${q.sections.map(item).join('')}</ol></section>`).join('\n');
-  write(out, shell({ out, title: `${P.short} path · ${site.name}`, description: P.description, image: site.cover + '-preview.png', styles: [assets.style], main: fill(rd('src/templates/path.html'), { ...P, steps, further: P.further.map(item).join(''), footer: FOOT }), scripts: [assets['theme.js']] }));
+  write(out, shell({ out, here: 'Paths', title: `${P.short} path · ${site.name}`, description: P.description, image: site.cover + '-preview.png', styles: [assets.style], main: fill(rd('src/templates/path.html'), { ...P, crumb: trail([['Home', '../index.html'], ['Paths', '../index.html#paths'], [P.short]]), steps, further: P.further.map(item).join(''), footer: FOOT }), scripts: [assets['theme.js']] }));
 }
-function home(set) {
-  const first = sections.find(s => s.slug === site.cover), { FIG } = load(first), thumb = k => `<svg viewBox="0 0 ${FIG.list[k].w} ${FIG.list[k].h}" aria-hidden="true">${FIG.svg(k, {})}</svg>`;
-  // the picture of a section: one of its own figures (S.figure), or the picture of its playground
-  const pic = S => { if (!S.figure) return rd(`src/playgrounds/${S.playground}/thumb.svg`); const { FIG } = load(S), d = FIG.list[S.figure]; return `<svg viewBox="0 0 ${d.w} ${d.h}" aria-hidden="true">${FIG.svg(S.figure, {})}</svg>`; };
-  const cards = sections.map(S => `<article class="card"${S.part.sections[0].slug === S.slug ? ` id="part-${S.part.n}"` : ''}><a class="thumb" href="learn/${S.slug}.html" tabindex="-1" aria-hidden="true">${pic(S)}</a><div class="txt"><p class="eyebrow">${S.part.title}</p><h3><a href="learn/${S.slug}.html">${S.title}</a></h3><p>${S.summary}</p><p class="note">${S.level}</p><p class="acts"><a class="btn" href="learn/${S.slug}.html">Notes</a><a class="btn" href="learn/${S.slug}.html#slides">Slides</a><a class="btn" href="playgrounds/${S.playground}.html">Playground</a><a class="btn" href="learn/${S.slug}.html#n-practice1">Practice</a><a class="btn" href="${colab(S.notebook)}">Notebook</a></p></div></article>`).join('\n');
-  const groups = [...new Set(site.parts.map(p => p.group))], topics = groups.map(g => `<div><h4>${g}</h4><ul>${site.parts.filter(p => p.group === g).map(p => `<li>${p.sections ? `<a href="#part-${p.n}">${p.title}</a>, ${p.sections.length} section${p.sections.length > 1 ? 's' : ''}` : p.title}</li>`).join('')}</ul></div>`).join('');
-  const item = ([t, u, d]) => `<li><a href="${esc(u)}">${t}</a><span>${d}</span></li>`;
-  const plays = `<ul class="plain">${site.playgrounds.map(P => item([P.title, `playgrounds/${P.slug}.html`, P.summary])).join('')}</ul>`;
-  const reference = sections.map(S => item([S.title, `learn/${S.slug}.html#n-reference`, `Key equations, symbols and further reading. As PDF: <a class="inl" href="learn/${S.slug}-notes.pdf">notes</a> and <a class="inl" href="learn/${S.slug}-slides.pdf">slides</a>.`])).join('');
-  write('index.html', shell({ out: 'index.html', title: `${site.name}: ${site.tagline.toLowerCase()}`, description: `${site.tagline}. Notes and slides to write on, live figures, playgrounds, practice problems and notebooks in aerodynamics, by ${site.author}, ${site.affiliation}.`, image: first.slug + '-preview.png', styles: [assets.style], main: fill(rd('src/templates/home.html'), { ...site, hero: thumb('model'), cards, topics, plays, tools: site.tools.map(item).join(''), paths: site.paths.map(P => item([P.title, `paths/${P.slug}.html`, P.summary])).join(''), reference, footer: FOOT }), scripts: [assets['theme.js']] }));
+function home() {
+  const FLOWMAP = require('../src/shared/flowmap.js'), item = ([t, u, d]) => `<li><a href="${esc(u)}">${t}</a><span>${d}</span></li>`, chip = (u, t, of) => `<a href="${u}" aria-label="${t}: ${of}">${t}</a>`;
+  // the picture of a playground; the names in it get a prefix, because it can be on the page twice
+  const picture = (slug, id) => { const pre = (id || 'pt-' + slug) + '-'; return rd(`src/playgrounds/${slug}/thumb.svg`).trim().replace(/\n/g, '').replace(/\bid="/g, 'id="' + pre).replace(/url\((["']?)#/g, (m, q) => `url(${q}#${pre}`).replace(/xlink:href="#|href="#/g, m => m + pre).replace(/^<svg/, `<svg${id ? ` id="${id}"` : ''}`).replace(/ xmlns="[^"]*"| focusable="false"/g, ''); };
+  const row = S => { const u = `learn/${S.slug}`, c = (h, t) => chip(h, t, S.title); return `<li><p>${S.title}<small>${S.level}</small></p><p>${S.summary}</p><p class="chips">${c(u + '.html', 'Notes')}${c(u + '.html#slides', 'Slides')}${c(`playgrounds/${S.playground}.html`, 'Playground')}${c(u + '.html#n-practice1', 'Practice')}${c(colab(S.notebook), 'Notebook')}${c(u + '-notes.pdf', 'Notes as PDF')}${c(u + '-slides.pdf', 'Slides as PDF')}</p></li>`; };
+  const part = p => `<article class="part" id="part-${p.n}" data-pic="${p.picture}"><div class="pic" aria-hidden="true">${picture(p.picture)}</div><div class="txt"><h4><span>${p.n}</span> ${p.title}</h4><p class="about">${p.summary}</p><ol class="secs">${p.sections.map(S => `<li><a href="learn/${S.slug}.html">${S.title}</a></li>`).join('')}</ol></div><details><summary>Slides, practice, notebooks and PDFs</summary><ul class="rows">${sections.filter(S => S.part.n === p.n).map(row).join('')}</ul></details></article>`;
+  const jump = pre => themes.map(g => `<a class="${g.cls}" href="#${pre}-${g.cls}">${g.name}</a>`).join('');
+  const topics = themes.map(g => `<section class="theme ${g.cls}" id="theme-${g.cls}" aria-labelledby="h-${g.cls}"><header><h3 id="h-${g.cls}">${g.name}</h3><p>${g.about}</p></header><div class="parts">${g.parts.map(part).join('')}</div></section>`).join('\n');
+  const tile = P => `<li><a class="tile" href="playgrounds/${P.slug}.html">${picture(P.slug, 'th-' + P.slug)}<span><b>${P.title}</b><small>${P.of.title}</small></span></a></li>`;
+  const playgrounds = themes.map(g => { const l = plays.filter(P => themeOf(P.of) === g); return `<section class="theme ${g.cls}" id="play-${g.cls}" aria-labelledby="p-${g.cls}"><header><h3 id="p-${g.cls}">${g.name}</h3><p>${l.length} playgrounds</p></header><ul class="tiles">${l.map(tile).join('')}</ul></section>`; }).join('\n');
+  const keys = themes.map(g => `<div class="${g.cls}"><h3>${g.name}</h3>${g.parts.map(p => `<p><b>${p.title}</b> ${p.sections.map(S => `<a href="learn/${S.slug}.html#n-reference">${S.title}</a>`).join(', ')}</p>`).join('')}</div>`).join('');
+  const list = themes.map(g => ({ name: g.map, parts: g.parts.map(p => ({ n: p.n, title: p.title, short: p.short, count: p.sections.length })) })), first = site.parts[0], nb = site.tools.filter(([t]) => /^Colab/.test(t)).length;
+  write('index.html', shell({ out: 'index.html', title: `${site.name}: ${site.tagline.toLowerCase()}`, description: `${site.tagline}. Notes and slides to write on, live figures, playgrounds, practice problems and notebooks in aerodynamics, by ${site.author}, ${site.affiliation}.`, image: 'home-preview.png', styles: [assets.style, asset('home.css', rd('src/shared/home.css'))], main: fill(rd('src/templates/home.html'), { ...site, count: `${site.parts.length} topics, ${sections.length} sections with notes, slides and practice, ${plays.length} playgrounds`, map: FLOWMAP.svg(list, 5 * Math.PI / 180), box: `0 0 ${FLOWMAP.W} ${FLOWMAP.H}`, themes: JSON.stringify(list), first: `${first.n} · ${first.group}`, first_title: first.title, first_text: first.summary, first_pic: picture(first.picture, 'show-' + first.picture), first_url: `playgrounds/${first.picture}.html`, first_go: `See its ${first.sections.length} sections`, topics, jump_topics: jump('theme'), jump_plays: jump('play'), playgrounds, notebooks: nb, tools: site.tools.filter(([t]) => !/^Colab/.test(t)).map(item).join(''), paths: site.paths.map(P => item([P.title, `paths/${P.slug}.html`, P.summary])).join(''), keys, footer: FOOT }), scripts: [script('home.js', ['src/shared/flowmap.js', 'src/shared/thumbs.js', 'src/shared/home.js', ...NAV])] }));
 }
 
 /* ---------- what the offline copy holds ---------- */
@@ -139,8 +163,8 @@ function looks() {
 
 async function main() {
   fs.mkdirSync(path.join(OUT, 'assets'), { recursive: true }); write('.nojekyll', ''); asset('icon.svg', rd('src/shared/icon.svg'));
-  assets.style = asset('style.css', fonts() + '\n' + rd('src/shared/style.css').replace('/*{{looks}}*/', looks())); asset('theme.js', rd('src/shared/theme.js')); asset('pdf-lib.min.js', rd('src/vendor/pdf-lib.min.js'));
-  write('manifest.webmanifest', JSON.stringify({ name: site.name, short_name: site.name, description: site.tagline, start_url: './index.html', scope: './', display: 'standalone', background_color: '#fcfcfb', theme_color: '#fcfcfb', icons: [{ src: 'assets/icon-180.png', sizes: '180x180', type: 'image/png' }, { src: 'assets/icon-512.png', sizes: '512x512', type: 'image/png' }] }, null, 1));
+  assets.style = asset('style.css', fonts() + '\n' + rd('src/shared/style.css').replace('/*{{looks}}*/', looks())); asset('theme.js', NAV.map(rd).join('\n')); for (const n of [32, 48]) if (!has(`docs/assets/icon-${n}.png`)) console.warn('run npm run icons: no icon of ' + n + ' px'); asset('pdf-lib.min.js', rd('src/vendor/pdf-lib.min.js'));
+  write('manifest.webmanifest', JSON.stringify({ name: site.name, short_name: site.name, description: site.tagline, start_url: './index.html', scope: './', display: 'standalone', background_color: '#fcfcfb', theme_color: '#fcfcfb', icons: [{ src: 'assets/icon.svg', sizes: 'any', type: 'image/svg+xml' }, { src: 'assets/icon-180.png', sizes: '180x180', type: 'image/png' }, { src: 'assets/icon-512.png', sizes: '512x512', type: 'image/png' }] }, null, 1));
   const MJ = await require('mathjax').init({ loader: { load: ['input/tex', 'output/svg', '[tex]/boldsymbol'] }, tex: { packages: { '[+]': ['ams', 'boldsymbol'] } }, svg: { fontCache: 'local' } }), A = MJ.startup.adaptor;
   const set = (html, where) => {
     const bad = [], one = (tex, display) => { const src = tex.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').replace(/−/g, '-').trim(), s = A.outerHTML(MJ.tex2svg(src, { display })); if (/data-mjx-error|merror/.test(s)) bad.push(src); return s.replace('<svg ', `<svg aria-label="${esc(src.replace(/\s+/g, ' ')).replace(/>/g, '&gt;')}" `); };
@@ -157,7 +181,8 @@ async function main() {
     const ids = new Map(); return html.replace(/MJX-(\d+)-/g, (m, n) => { if (!ids.has(n)) ids.set(n, ids.size + 1); return `MJX-${ids.get(n)}-`; });      // numbered by page, so that one page does not change with another
   };
   MJ.tex2svg('x'); set.css = asset('math.css', A.textContent(MJ.svgStylesheet()));
-  for (const S of sections) { const r = section(S, set); console.log(r.out, r.notes, 'pages,', r.slides, 'slides'); } site.playgrounds.forEach(playground); site.paths.forEach(coursePath); home(); offline(); console.log('docs/ written');
+  for (const S of sections) for (const [, id, t] of rd(`src/sections/${S.slug}/section.html`).replace(/<!--[\s\S]*?-->/g, '').matchAll(/<section class="page[^"]*" id="([\w-]+)" data-title="([^"]*)"/g)) if (t !== S.title && !/^n-(practice|reference)/.test(id)) words.push([t, `learn/${S.slug}.html#${id}`, 'Page', S.title, themeOf(S.part).cls, '']);
+  searchIndex(); for (const S of sections) { const r = section(S, set); console.log(r.out, r.notes, 'pages,', r.slides, 'slides'); } site.playgrounds.forEach(playground); site.paths.forEach(coursePath); home(); offline(); console.log('docs/ written');
 }
 module.exports = { site, sections, OUT, ROOT, load, build: main };
 if (require.main === module) main().catch(e => { console.error(e.message || e); process.exit(1); });

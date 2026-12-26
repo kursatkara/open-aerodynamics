@@ -1,7 +1,6 @@
 {
   "name": "Open Aerodynamics",
   "tagline": "Interactive lessons from fundamentals to research",
-  "verbs": "Read. Write. Experiment. Practice.",
   "author": "Kursat Kara",
   "affiliation": "Oklahoma State University",
   "base": "https://kursatkara.github.io/open-aerodynamics/",
@@ -10,16 +9,12 @@
   "cover": "thin-airfoil-theory",
   "menu": [
     [
-      "Learn",
-      "index.html#learn"
+      "Playgrounds",
+      "index.html#playgrounds"
     ],
     [
       "Paths",
       "index.html#paths"
-    ],
-    [
-      "Playgrounds",
-      "index.html#playgrounds"
     ],
     [
       "Tools",
@@ -29,6 +24,28 @@
       "Reference",
       "index.html#reference"
     ]
+  ],
+  "themes": [
+    {
+      "name": "Fundamentals",
+      "map": "Fundamentals",
+      "about": "The first course and what follows from it: from the forces on a body to shock waves."
+    },
+    {
+      "name": "Advanced flow physics",
+      "map": "Advanced|flow physics",
+      "about": "Flows that change in time, flows that are controlled, and flows that are very fast."
+    },
+    {
+      "name": "Simulation and real environments",
+      "map": "Simulation and|environments",
+      "about": "Turbulence and how to compute it, in the wind near the ground, over cities and behind ships."
+    },
+    {
+      "name": "Data, AI and quantum methods",
+      "map": "Data, AI|and quantum",
+      "about": "Learning from data, networks next to solvers, and what quantum computers could do."
+    }
   ],
   "parts": [
     {
@@ -80,7 +97,9 @@
           "figure": "tunnel",
           "notebook": "notebooks/wind-tunnels-and-measurement.ipynb"
         }
-      ]
+      ],
+      "short": "Foundations",
+      "picture": "pitot-tube-venturi"
     },
     {
       "n": 2,
@@ -127,7 +146,9 @@
             "potential.js"
           ]
         }
-      ]
+      ],
+      "short": "Potential|flow",
+      "picture": "lifting-cylinder"
     },
     {
       "n": 3,
@@ -200,7 +221,9 @@
             "polars.js"
           ]
         }
-      ]
+      ],
+      "short": "Airfoils",
+      "picture": "joukowski-airfoil"
     },
     {
       "n": 4,
@@ -260,7 +283,9 @@
             "wing.js"
           ]
         }
-      ]
+      ],
+      "short": "Wings",
+      "picture": "finite-wing"
     },
     {
       "n": 5,
@@ -321,7 +346,9 @@
           ]
         }
       ],
-      "summary": "Where friction acts: laminar and turbulent layers, transition between them, separation, and ways to reduce drag."
+      "summary": "Where friction acts: laminar and turbulent layers, transition between them, separation, and ways to reduce drag.",
+      "short": "Viscous|flow",
+      "picture": "boundary-layer"
     },
     {
       "n": 6,
@@ -425,7 +452,9 @@
             "gas.js"
           ]
         }
-      ]
+      ],
+      "short": "Compressible|flow",
+      "picture": "oblique-shocks-expansion-fans"
     },
     {
       "n": 7,
@@ -493,7 +522,9 @@
             "sound.js"
           ]
         }
-      ]
+      ],
+      "short": "Unsteady flow|and sound",
+      "picture": "oscillating-airfoil"
     },
     {
       "n": 8,
@@ -537,7 +568,9 @@
             "control.js"
           ]
         }
-      ]
+      ],
+      "short": "Flow|control",
+      "picture": "jet-flap"
     },
     {
       "n": 9,
@@ -623,7 +656,9 @@
             "quiet.js"
           ]
         }
-      ]
+      ],
+      "short": "Hypersonic|flow",
+      "picture": "blunt-cone"
     },
     {
       "n": 10,
@@ -679,7 +714,9 @@
             "entry.js"
           ]
         }
-      ]
+      ],
+      "short": "Entry|vehicles",
+      "picture": "atmospheric-entry"
     },
     {
       "n": 11,
@@ -771,7 +808,9 @@
             "channel.js"
           ]
         }
-      ]
+      ],
+      "short": "Turbulence|and LES",
+      "picture": "what-the-grid-sees"
     },
     {
       "n": 12,
@@ -833,7 +872,9 @@
             "town.js"
           ]
         }
-      ]
+      ],
+      "short": "Wind and|cities",
+      "picture": "a-street-in-the-wind"
     },
     {
       "n": 13,
@@ -880,7 +921,9 @@
             "ship.js"
           ]
         }
-      ]
+      ],
+      "short": "Ship|airwakes",
+      "picture": "flight-deck"
     },
     {
       "n": 14,
@@ -940,7 +983,9 @@
             "drone.js"
           ]
         }
-      ]
+      ],
+      "short": "Air mobility|and drones",
+      "picture": "two-rotors"
     },
     {
       "n": 15,
@@ -1075,7 +1120,9 @@
             "ladson.js"
           ]
         }
-      ]
+      ],
+      "short": "Data-driven|methods",
+      "picture": "wake-modes"
     },
     {
       "n": 16,
@@ -1189,7 +1236,9 @@
             "agent.js"
           ]
         }
-      ]
+      ],
+      "short": "AI for|simulation",
+      "picture": "fool-the-surrogate"
     },
     {
       "n": 17,
@@ -1246,7 +1295,9 @@
             "qubits.js"
           ]
         }
-      ]
+      ],
+      "short": "Quantum|computing",
+      "picture": "read-the-flow"
     }
   ],
   "paths": [
@@ -1453,7 +1504,8 @@
       "scripts": [
         "boundary.js",
         "layers.js"
-      ]
+      ],
+      "part": 5
     },
     {
       "slug": "viscous-airfoil",

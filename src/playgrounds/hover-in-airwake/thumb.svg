@@ -1,0 +1,11 @@
+<svg viewBox="0 0 400 210" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+<polyline points="8,40 96,42 96,42 111.3,49.3 126.5,55.9 141.8,61 157.1,64.3 172.3,66 187.6,66.5 202.8,66.4 218.1,66.6 233.4,68 248.6,70.8 263.9,75.5 279.2,81.7 294.4,88.9 309.7,96.3 324.9,103.1 340.2,108.6 355.5,112.5 370.7,114.6 386,115.3" style="fill:none;stroke:var(--exp);stroke-width:2;stroke-linejoin:round;stroke-linecap:round;stroke-dasharray:7 6"/>
+<polygon points="8,190 8,70 96,70 96,140 330,140 322,190" style="fill:var(--soft);stroke:var(--body);stroke-width:3;stroke-linejoin:round"/>
+<path d="M150 74C190 78 214 104 206 124C180 134 128 134 108 126C104 100 120 76 150 74Z" style="fill:none;stroke:var(--exp);stroke-width:2.2"/>
+<g transform="translate(250 84)">
+<polygon points="-26,-4 -8,-14 16,-10 62,-14 62,-9 20,4 8,14 -14,14" style="fill:var(--paper);stroke:var(--ink);stroke-width:2.4;stroke-linejoin:round"/>
+<polyline points="0,-14 0,-24" style="fill:none;stroke:var(--ink);stroke-width:2.4;stroke-linejoin:round;stroke-linecap:round"/>
+<polyline points="-58,-24 58,-24" style="fill:none;stroke:var(--accent);stroke-width:4;stroke-linejoin:round;stroke-linecap:round"/>
+</g>
+<polyline points="10,196 10,196 23.1,198.5 36.2,199.9 49.3,199.5 62.4,197.5 75.5,194.8 88.6,192.6 101.7,192 114.8,193.2 127.9,195.7 141,198.3 154.1,199.9 167.2,199.6 180.3,197.8 193.4,195.1 206.6,192.8 219.7,192 232.8,193 245.9,195.4 259,198 272.1,199.8 285.2,199.8 298.3,198 311.4,195.4 324.5,193 337.6,192 350.7,192.8 363.8,195.1 376.9,197.8 390,199.7" style="fill:none;stroke:var(--exp);stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round"/>
+</svg>

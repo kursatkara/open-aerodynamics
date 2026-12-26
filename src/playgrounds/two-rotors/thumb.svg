@@ -1,0 +1,12 @@
+<svg viewBox="0 0 400 210" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+<polyline points="90,62 95.1,70.7 98.9,79.3 101.9,88 104.2,96.7 105.9,105.3 107.2,114 108.3,122.7 109,131.3 109.6,140 110.1,148.7 110.5,157.3 110.7,166 110.9,174.7 111.1,183.3 111.2,192" style="fill:none;stroke:var(--exp);stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round"/>
+<polyline points="250,62 244.9,70.7 241.1,79.3 238.1,88 235.8,96.7 234.1,105.3 232.8,114 231.7,122.7 231,131.3 230.4,140 229.9,148.7 229.5,157.3 229.3,166 229.1,174.7 228.9,183.3 228.8,192" style="fill:none;stroke:var(--exp);stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round"/>
+<polyline points="158,112 163.1,117.6 166.9,123.2 169.9,128.8 172.2,134.4 173.9,140 175.2,145.6 176.3,151.2 177,156.8 177.6,162.4 178.1,168 178.5,173.6 178.7,179.2 178.9,184.8 179.1,190.4 179.2,196" style="fill:none;stroke:var(--stream);stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round"/>
+<polyline points="318,112 312.9,117.6 309.1,123.2 306.1,128.8 303.8,134.4 302.1,140 300.8,145.6 299.7,151.2 299,156.8 298.4,162.4 297.9,168 297.5,173.6 297.3,179.2 297.1,184.8 296.9,190.4 296.8,196" style="fill:none;stroke:var(--stream);stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round"/>
+<polyline points="90,62 250,62" style="fill:none;stroke:var(--ink);stroke-width:5;stroke-linejoin:round;stroke-linecap:round"/>
+<polyline points="158,112 318,112" style="fill:none;stroke:var(--ink);stroke-width:5;stroke-linejoin:round;stroke-linecap:round"/>
+<polyline points="170,62 170,24" style="fill:none;stroke:var(--accent);stroke-width:3.6;stroke-linejoin:round;stroke-linecap:round"/>
+<polygon points="170,16 174.5,26 165.5,26" style="fill:var(--accent)"/>
+<polyline points="238,112 238,82" style="fill:none;stroke:var(--accent);stroke-width:3.6;stroke-linejoin:round;stroke-linecap:round"/>
+<polygon points="238,74 242.5,84 233.5,84" style="fill:var(--accent)"/>
+</svg>
