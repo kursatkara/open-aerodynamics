@@ -4,10 +4,10 @@
   /* An ensemble Kalman filter with 200 members estimates the lift slope a and the sensor error b from c = a α + b + noise, one reading per second (assim.js). */
   const ALLOW = { 'the wing': [0.03, 0], 'the sensor': [0, 0.003], 'both': [0.03, 0.003], 'nothing': [0, 0], 'the wing, very much': [0.3, 0] }, memo = {}, keys = [], run = v => { const k = [v.q, v.amp, v.sd, round(v.seed)].join('|'); if (!memo[k]) { if (keys.length > 60) delete memo[keys.shift()]; keys.push(k); memo[k] = DA.twin({ q: ALLOW[v.q][0], qb: ALLOW[v.q][1], amp: v.amp, sd: v.sd, seed: round(v.seed) }); } return memo[k]; };
   const state = v => { const M = run(v), i = max(0, min(599, round(v.t) - 1)), o = M.out[i], W = M.out.slice(max(0, i - 99), i + 1), k = W.reduce((s, w) => s + (w.d / w.s) ** 2, 0) / W.length, lo = max(1, o.a - 2 * o.sa); return { M, i, o, k, speed: 60 * sqrt(5 / lo), need: 60 * sqrt(5 / o.true) }; };
-  const BASE = { q: 'the wing', amp: 0.5, sd: 0.02, t: 600, seed: 1 };
+  const BASE = { q: 'the wing', amp: 0.5, sd: 0.02, t: 600, seed: 3 };
   Play.add({
     id: 'ice-on-the-wing', name: 'Ice on the wing', theory: { state, ALLOW },
-    params: [{ name: 'q', label: 'What may change in the twin', v: 'the wing', of: Object.keys(ALLOW) }, num('amp', 'Motion of the aircraft, degrees', 0.5, 0, 3, 0.5), num('sd', 'Noise of the sensor', 0.02, 0.01, 0.06, 0.01), num('t', 'Time, s', 600, 10, 600, 10), num('seed', 'Random start', 1, 1, 9, 1)],
+    params: [{ name: 'q', label: 'What may change in the twin', v: 'the wing', of: Object.keys(ALLOW) }, num('amp', 'Motion of the aircraft, degrees', 0.5, 0, 3, 0.5), num('sd', 'Noise of the sensor', 0.02, 0.01, 0.06, 0.01), num('t', 'Time, s', 600, 10, 600, 10), num('seed', 'Random start', 3, 1, 9, 1)],
     play: {
       about: 'Ice forms on a wing between 200 and 400 seconds. A digital twin has only noisy readings of the lift. Does it notice?', still: true, glide: ['t'], carry: v => ({ ...v, seed: round(v.seed) }),
       runs: [{ name: 'Fly', path: () => [{ set: { t: 10 }, s: 0 }, { set: { t: 600 }, s: 10 }] }],
@@ -33,7 +33,7 @@
       const top = 12, y = k => 420 - min(top, k) / top * 300; f.text(1060, 50, 'Consistency, should be 1', { at: 0, size: 26 }); f.line([[1060, 120], [1520, 120], [1520, 420], [1060, 420]], { c: 'soft', w: 0.1, area: true }); f.line([[1060, y(1)], [1520, y(1)]], { c: K, w: 3 }); if (Q) f.line([[1180, 420], [1240, 420], [1240, y(Q.k)], [1180, y(Q.k)]], { c: GRAY, w: 0.1, area: true }); f.line([[1270, 420], [1330, 420], [1330, y(q.k)], [1270, y(q.k)]], { c: q.k > 2 ? RED : BLUE, w: 0.1, area: true }); f.text(1360, max(150, y(q.k) - 14), fx(q.k, 1), { at: 0, size: 30, c: q.k > 2 ? RED : BLUE });
       const list = s => [['Lift slope', `${fx(s.o.a, 2)} ± ${fx(2 * s.o.sa, 2)}`, ORANGE], ['True lift slope', fx(s.o.true, 2), K], ['Safe speed from the twin', `${fx(s.speed, 0)} m/s`, ORANGE], ['Speed at stall', `${fx(s.need, 0)} m/s`, K]]; rows(f, 1060, 520, list(q), v, Q && list(Q));
       f.tip = (x, yy) => { if (x > 100 && x < 920 && yy > 80 && yy < 720) { const o = q.M.out[max(0, min(q.i, round((x - 100) / 820 * 600) - 1))], up = yy < 440; return { title: `At ${o.t} s`, tex: tx`c_l=a\,\alpha+b=${n(o.a, 2)}\cdot${n(o.al, 3)}+${n(o.b, 3)}=${n(o.a * o.al + o.b, 3)}`, say: `The sensor reads ${fx(o.y, 3)} at the angle of attack ${fx(o.al * 180 / PI, 1)}°.`, at: up ? A(o.t, ca(o.a)) : B(o.t, cb(o.b)) }; } if (x > 1050 && x < 1530 && yy > 110 && yy < 430) return { title: 'Consistency', tex: tx`\overline{\left(\frac{y-\bar h}{s}\right)^2}=${n(q.k, 2)}`, say: 'Difference between reading and prediction, over its expected size, squared, averaged over the last 100 s.', at: [1300, y(q.k)] }; return null; };
-      terms(f, 'Linear lift, 200 members, one reading per second, sensor error 0.02. Stall at 60 m/s without ice, at a fixed angle of attack.');
+      terms(f, '± is two standard deviations. Linear lift, 200 members, one reading per second, sensor error 0.02. Stall at 60 m/s without ice, at a fixed angle of attack.');
       return `At ${round(v.t)} s the twin estimates the lift slope ${fx(q.o.a, 2)}, the truth is ${fx(q.o.true, 2)}, and the consistency is ${fx(q.k, 1)}.`;
     }
   });

@@ -60,7 +60,7 @@
   <h2>What has been measured?</h2>
   {{fig:bench}}
   <div class="r"><div>
-    <p><b>Running is not right.</b> Foam-Agent (Yue et al. 2025) completed 88% of 110 OpenFOAM cases with one language model. The benchmark from which these cases come (CFDLLMBench 2025) asked for more: the result must also lie within 10% of a reference. With the same framework and the same model it counted <b>34%</b>. On 16 harder cases, with own meshes and turbulence models, it was 25%.</p>
+    <p><b>Running is not right.</b> The authors of Foam-Agent (Yue et al. 2025) report that it completed 88% of 110 OpenFOAM cases with one language model. The benchmark from which these cases come (CFDLLMBench 2025) tested the same framework with the same model. It counted 84% that ran, but only <b>34%</b> with a result within 10% of a reference. On 16 harder cases, with own meshes and turbulence models, it was 25%.</p>
     <p><b>Wrong equations.</b> Song et al. (2026) translated the input files of 220 simulations back into equations. When the agent only repaired error messages, about 40% ran and solved <b>other equations</b> than the request asked for. Feedback about the equations lowered this to about 30%.</p>
     <p><b>“Done.”</b> Rodrigues et al. (2026) let agents build CAD parts. One attempt without tools: 14% were wrong and reported as finished. Agents that had to measure their part before they reported: 3%.</p>
     <h3>How to read such numbers</h3>
@@ -70,7 +70,7 @@
       <li>Who chose the cases, and who built the agent?</li>
       <li>Which year? Models change every few months. The question stays.</li>
     </ul>
-  </div><aside>We read all three groups of papers through automatic summaries of their text. The first two groups used Claude 3.5 Sonnet for the numbers shown.<br><br>MOOSE is a finite-element framework. The bar shows one of three models, the others were similar.<br><br>State of the literature: December 2026.</aside></div>
+  </div><aside>We read all three groups of papers through automatic summaries of their text. The numbers for OpenFOAM are for Claude 3.5 Sonnet. Song et al. used Claude Sonnet 4.6, GPT-5.4 and DeepSeek V4 Flash.<br><br>MOOSE is a finite-element framework. The bar shows one of three models, the others were similar.<br><br>State of the literature: December 2026.</aside></div>
 </section>
 
 <section class="slide" id="s-evidence" data-title="What has been measured?">
@@ -92,8 +92,8 @@
   {{fig:checks}}
   <div class="r"><div>
     <p>Orange: the check finds the mistake. The <b>residual</b> finds nothing. It says that the equations were solved, not that they were the right ones. The <b>finer grid</b> finds the coarse grid, where the drag jumps by {{v:g.grid}}%, and the <b>larger box</b> finds the small box. The <b>Reynolds number</b>, one line in the output, finds wrong units and sizes. The <b>formula</b> finds almost everything.</p>
-    <p>The last row is another request: 30 m/s. The agent keeps the laminar model. The formula agrees perfectly, because it makes <b>the same assumption</b>. But at \(Re=2\cdot10^6\) the boundary layer is normally turbulent, and the drag is about {{v:r.phys}} times higher. Only someone who looks at the Reynolds number and knows this will stop.</p>
-  </div><aside>Truth in the last row: turbulent plate, \(C_F=0.074/Re^{1/5}\).<br><br>A mark means a difference of more than 5%, or a Reynolds number that does not fit the request or the model.</aside></div>
+    <p>The last row is another request: 30 m/s. The agent keeps the laminar model. The formula agrees perfectly, because it makes <b>the same assumption</b>. But at \(Re=2\cdot10^6\) the boundary layer is normally turbulent, and the drag is {{v:r.late}} to {{v:r.phys}} times higher. Only someone who looks at the Reynolds number and knows this will stop.</p>
+  </div><aside>Truth in the last row: turbulent from the front edge, \(C_F=0.074/Re^{1/5}\). If the layer becomes turbulent only at \(Re_x=5\cdot10^5\), the factor is {{v:r.late}}.<br><br>A mark means a difference of more than 5%, or a Reynolds number that does not fit the request or the model.</aside></div>
 </section>
 
 <section class="slide" id="s-checks" data-title="Seven agents, one plate">
