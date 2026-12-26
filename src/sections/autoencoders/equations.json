@@ -1,0 +1,10 @@
+{
+  "ae": "\\boldsymbol z=\\boldsymbol e(\\boldsymbol x),\\qquad\\hat{\\boldsymbol x}=\\boldsymbol d(\\boldsymbol z)",
+  "loss": "J=\\frac1m\\sum_{k=1}^m\\left\\|\\boldsymbol x_k-\\boldsymbol d\\left(\\boldsymbol e(\\boldsymbol x_k)\\right)\\right\\|^2",
+  "lin": "\\boldsymbol z=\\mathbf E\\boldsymbol x,\\quad\\hat{\\boldsymbol x}=\\mathbf D\\boldsymbol z\\qquad\\Rightarrow\\qquad\\mathbf D\\mathbf E=\\mathbf U_c\\mathbf U_c^{\\mathsf T}",
+  "enc": "\\boldsymbol z=\\mathbf W_2\\tanh\\left(\\mathbf W_1\\boldsymbol x+\\boldsymbol b_1\\right)+\\boldsymbol b_2",
+  "dec": "\\hat{\\boldsymbol x}=\\mathbf W_4\\tanh\\left(\\mathbf W_3\\boldsymbol z+\\boldsymbol b_3\\right)+\\boldsymbol b_4",
+  "count": "p=(n+1)h+(h+1)c+(c+1)h+(h+1)n",
+  "err": "\\varepsilon=\\sqrt{\\frac{\\sum_k\\|\\boldsymbol x_k-\\hat{\\boldsymbol x}_k\\|^2}{\\sum_k\\|\\boldsymbol x_k-\\overline{\\boldsymbol x}\\|^2}}",
+  "same": "\\boldsymbol d(\\boldsymbol z)=\\boldsymbol d\\left(\\mathbf T^{-1}\\mathbf T\\boldsymbol z\\right)"
+}
