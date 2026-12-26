@@ -157,7 +157,36 @@
     {
       "n": 15,
       "group": "Data, AI and quantum methods",
-      "title": "Data-driven aerodynamics"
+      "title": "Data-driven aerodynamics",
+      "summary": "Laws, patterns and predictions from measured and computed flows, and how far they can be trusted.",
+      "sections": [
+        {
+          "slug": "least-squares",
+          "title": "Fitting Data with Least Squares",
+          "level": "Undergraduate, with two graduate pages",
+          "summary": "From a table of measurements to a lift slope or a drag polar, with the uncertainty of every coefficient and a fair test of the model.",
+          "description": "Least squares for aerodynamic data: notes and slides to write on, live figures, practice problems with worked solutions, a playground and a Colab notebook. Normal equations, projection, confidence intervals, overfitting and cross-validation, QR factorization and ridge regression, with NACA 0012 wind-tunnel data.",
+          "playground": "curve-fitting",
+          "notebook": "notebooks/least-squares.ipynb",
+          "scripts": [
+            "numerics.js",
+            "ladson.js"
+          ]
+        },
+        {
+          "slug": "svd-and-pca",
+          "title": "Patterns in Data: SVD and PCA",
+          "level": "Undergraduate, with two graduate pages",
+          "summary": "How to split a table of data into patterns ordered by size, keep the few that matter, and tell them from noise.",
+          "description": "The singular value decomposition and principal component analysis for aerodynamic data: notes and slides to write on, live figures, practice problems with worked solutions, a playground and a Colab notebook. Low-rank approximation, airfoil pressures, principal axes, the pseudoinverse, noise thresholds and moving fronts.",
+          "playground": "pressure-modes",
+          "notebook": "notebooks/svd-and-pca.ipynb",
+          "scripts": [
+            "numerics.js",
+            "pressures.js"
+          ]
+        }
+      ]
     },
     {
       "n": 16,
@@ -205,9 +234,9 @@
       "scripts": [
         "boundary.js",
         "layers.js"
-        ]
-      },
-      {
+      ]
+    },
+    {
       "slug": "mach-waves-sonic-boom",
       "title": "Mach Waves and the Sonic Boom",
       "summary": "Fly an airplane past an observer below and above the speed of sound. See the Mach cone form, and find out when and why the boom is heard.",
@@ -217,6 +246,30 @@
       "scripts": [
         "gas.js",
         "gas-names.js"
+      ]
+    },
+    {
+      "slug": "curve-fitting",
+      "title": "Curve Fitting",
+      "summary": "Fit a polynomial to measured lift or drag, move a point, add a penalty, and see which degree predicts best.",
+      "description": "Interactive least squares with wind-tunnel data of the NACA 0012: choose the degree of the polynomial, the range of the data and a ridge penalty, and compare the error at the points with the leave-one-out error.",
+      "image_alt": "Measured drag polar with a fitted parabola, its residuals and confidence band, the two errors against the degree of the polynomial, and a table of results",
+      "section": "least-squares",
+      "scripts": [
+        "numerics.js",
+        "ladson.js"
+      ]
+    },
+    {
+      "slug": "pressure-modes",
+      "title": "Pressure Modes",
+      "summary": "Rebuild the pressure on an airfoil from a few singular vectors, add noise, and find how many patterns the data contain.",
+      "description": "Interactive singular value decomposition of airfoil pressures: choose the number of modes, the noise, the camber and the thickness, subtract the mean, and compare the rebuilt pressure with the data.",
+      "image_alt": "Pressure on an airfoil rebuilt from singular vectors, the singular values on a logarithmic scale, the first modes along the chord, and a table of results",
+      "section": "svd-and-pca",
+      "scripts": [
+        "numerics.js",
+        "pressures.js"
       ]
     }
   ],
@@ -240,6 +293,16 @@
       "Colab notebook: panel methods",
       "https://colab.research.google.com/github/kursatkara/open-aerodynamics/blob/master/notebooks/panel-methods.ipynb",
       "A vortex panel method in PyTorch, its tests, and gradients through the solver."
+    ],
+    [
+      "Colab notebook: least squares",
+      "https://colab.research.google.com/github/kursatkara/open-aerodynamics/blob/master/notebooks/least-squares.ipynb",
+      "Fits of measured lift and drag, their uncertainty, cross-validation and ridge regression, in Python."
+    ],
+    [
+      "Colab notebook: SVD and PCA",
+      "https://colab.research.google.com/github/kursatkara/open-aerodynamics/blob/master/notebooks/svd-and-pca.ipynb",
+      "Patterns in airfoil pressures, principal components, noise thresholds and moving fronts, in Python."
     ],
     [
       "Slide Writer",
