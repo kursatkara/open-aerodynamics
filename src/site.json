@@ -558,6 +558,21 @@
             "gas.js",
             "hyper.js"
           ]
+        },
+        {
+          "slug": "aerodynamic-heating",
+          "title": "Aerodynamic Heating",
+          "level": "Undergraduate, with two graduate pages",
+          "summary": "Why the air next to the skin is hot, how much heat reaches the wall, and how the nose and the boundary layer decide the temperature of a vehicle.",
+          "description": "Aerodynamic heating at high speed: notes and slides to write on, live figures, practice problems with worked solutions, a playground and a Colab notebook. Recovery temperature, compressible boundary layers, the reference temperature method, radiating skins, blunt and sharp noses, laminar and turbulent heating, viscous interaction.",
+          "playground": "hot-skin",
+          "figure": "places",
+          "notebook": "notebooks/aerodynamic-heating.ipynb",
+          "scripts": [
+            "gas.js",
+            "hyper.js",
+            "mack.js"
+          ]
         }
       ]
     },
@@ -708,6 +723,32 @@
           "notebook": "notebooks/blade-element-theory.ipynb",
           "scripts": [
             "rotor.js"
+          ]
+        },
+        {
+          "slug": "rotors-close-together",
+          "title": "Rotors Close Together",
+          "level": "Undergraduate, with two graduate pages",
+          "summary": "What the wake of a rotor costs its neighbors: coaxial rotors, rotors side by side and one behind the other, the ground, and a wing in the jet.",
+          "description": "Rotor interactions: notes and slides to write on, live figures, practice problems with worked solutions, a playground and a Colab notebook. Coaxial and overlapping rotors, tandem rotors in forward flight, ground effect, outwash, download on a wing, Munk’s stagger theorem.",
+          "playground": "two-rotors",
+          "figure": "layouts",
+          "notebook": "notebooks/rotors-close-together.ipynb",
+          "scripts": [
+            "rotor.js"
+          ]
+        },
+        {
+          "slug": "drones-in-urban-wind",
+          "title": "Drones in Urban Wind",
+          "level": "Undergraduate, with three graduate pages",
+          "summary": "What a gust does to a light aircraft, which eddies shake it, how a drone holds its place, which routes use the wind, and where a landing site is open on most days.",
+          "description": "Flight of drones and air taxis in urban wind: notes and slides to write on, live figures, practice problems with worked solutions, a playground and a Colab notebook. Wind triangle, gust load factor, response to turbulence, hover in gusts, wind-aware routes, vertiport siting, loads on the structure.",
+          "playground": "hover-in-gusts",
+          "figure": "city",
+          "notebook": "notebooks/drones-in-urban-wind.ipynb",
+          "scripts": [
+            "drone.js"
           ]
         }
       ]
@@ -1263,6 +1304,20 @@
       ]
     },
     {
+      "slug": "hot-skin",
+      "title": "Hot Skin",
+      "summary": "Fly a pointed vehicle at Mach 4 to 15 and see how hot its nose and its skin become, with a laminar and a turbulent boundary layer.",
+      "description": "Interactive aerodynamic heating: radiation equilibrium temperature of the nose and the skin of a hypersonic vehicle for a chosen Mach number, altitude, nose radius, surface angle and point of transition.",
+      "image_alt": "Hypersonic vehicle colored by the temperature of its skin, with the temperature along the lower side for a laminar and a turbulent boundary layer",
+      "section": "aerodynamic-heating",
+      "scripts": [
+        "core.js",
+        "quasi1d.js",
+        "gas.js",
+        "hyper.js"
+      ]
+    },
+    {
       "slug": "oscillating-airfoil",
       "title": "Oscillating Airfoil",
       "summary": "Let an airfoil pitch and plunge. See the wake it writes, the loop of its lift, and why the lift comes late.",
@@ -1546,6 +1601,28 @@
       "section": "rans-les-dns",
       "scripts": [
         "turb.js"
+      ]
+    },
+    {
+      "slug": "two-rotors",
+      "title": "Two Rotors",
+      "summary": "Place a second rotor above, beside or behind the first, in hover or in cruise, and see how much power the pair needs.",
+      "description": "Interactive interference of two rotors: wakes from above and from the side, velocities through both disks and induced power over the flight speed for a chosen position of the second rotor, computed with vortex rings.",
+      "image_alt": "Two rotors with their wakes from the side and from above, the power factor over the flight speed and a table of values",
+      "section": "rotors-close-together",
+      "scripts": [
+        "rotor.js"
+      ]
+    },
+    {
+      "slug": "hover-in-gusts",
+      "title": "Hover in Gusts",
+      "summary": "Let a drone hold its place in gusty wind. Change the wind, the eddies, the drone and its controller, and see how far it is pushed away.",
+      "description": "Interactive position control of a multirotor in artificial turbulence: wind, tilt and path from above for a chosen mean wind, turbulence intensity, eddy length, mass, drag area, controller bandwidth and largest tilt.",
+      "image_alt": "Wind and tilt of a drone over one minute, its path seen from above inside a circle, and a table with the deviations",
+      "section": "drones-in-urban-wind",
+      "scripts": [
+        "drone.js"
       ]
     },
     {

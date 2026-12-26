@@ -358,7 +358,23 @@ const ROTOR = (() => {
   /* Wake of a hovering rotor as a cylinder of rings with the sheet strength g (per length), from the disk at z = 0 down to -L, radius rad(s) at the distance s below.
      Velocities downward positive, in units of the induced velocity vi for g = 2vi. */
   const wakeAt = (r, z, { L = 12, n = 240, rad = () => 1 } = {}) => { let u = 0, w = 0; const h = L / n; for (let i = 0; i < n; i++) { const s = (i + 0.5) * h, q = ring(rad(s), r, z + s); u += q[0]; w += q[1]; } return [-2 * u * h, 2 * w * h]; };
-  return { RHO, G0, hover, climb, glauert, level, bemt, trim, KE, ring, wakeAt };
+  /* ---------- two equal rotors with parallel disks ----------
+     The wake of a rotor is a stack of vortex rings that starts at the disk, is carried along with the stream and with the induced velocity, and narrows as the
+     flow in it speeds up. Lengths in units of R, velocities in units of vh. V = horizontal speed (the stream goes to +x), v = own induced velocity, u = the whole
+     downward velocity at the disk. Returns the downward velocity, over v, averaged over a disk of the same size at [x, y, z] from the center. The strength of the rings is set so that
+     the rotor finds the average v at its own disk in hover. */
+  function felt(V, u, v, [x, y, z], { L = 14, n = 170, m = 4 } = {}) {
+    const P = [], J = 3 * m, U0 = hypot(V, u), e = 0.5 * (u / U0) ** 2; let X = 0, Z = 0, w = 0; for (let i = 0; i < m; i++) for (let j = 0; j < J; j++) { const r = sqrt((i + 0.5) / m), a = 2 * PI * (j + 0.5) / J; P.push([x + r * cos(a), y + r * sin(a)]); }
+    for (let i = 0; i < n; i++) { const s0 = L * (i / n) ** 2, ds = L * ((i + 1) / n) ** 2 - s0, s = s0 + ds / 2, k = 1 + s / sqrt(1 + s * s), dn = u - v + v * k, U = hypot(V, dn), r = sqrt(U0 / U), cx = X + V / U * ds / 2, cz = Z - dn / U * ds / 2, g = 2 * ds * (2 / k) ** e; X += V / U * ds; Z -= dn / U * ds; for (const q of P) w += g * ring(r, hypot(q[0] - cx, q[1]), z - cz)[1]; }
+    return w / P.length;
+  }
+  // both rotors carry the same thrust. Rotor 2 is at d = [x behind, y beside, z above] rotor 1. a, b: own induced velocities, wa, wb: what comes from the other one. k: induced power over that of two rotors alone
+  function pair(V, d, o) {
+    const v0 = glauert(1, V), own = w => { let a = 0, b = 2; for (let i = 0; i < 50; i++) { const m = (a + b) / 2; if (m * hypot(V, m + w) > 1) b = m; else a = m; } return a; }, back = d.map(t => -t); let a = v0, b = v0, wa = 0, wb = 0;
+    for (let i = 0; i < 6; i++) { const A = b * felt(V, max(b + wb, 0.02), b, back, o), B = a * felt(V, max(a + wa, 0.02), a, d, o); wa = i ? (wa + A) / 2 : A; wb = i ? (wb + B) / 2 : B; a = own(wa); b = own(wb); }
+    return { v0, a, b, wa, wb, Pa: a + wa, Pb: b + wb, k: (a + wa + b + wb) / 2 / v0 };
+  }
+  return { RHO, G0, hover, climb, glauert, level, bemt, trim, KE, ring, wakeAt, felt, pair };
 })();
 
 (function () {
