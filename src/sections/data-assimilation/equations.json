@@ -1,0 +1,7 @@
+{
+  "horizon": "\\varepsilon(t)\\approx\\varepsilon_0\\,e^{\\Lambda t}\\quad\\Rightarrow\\quad T=\\frac1\\Lambda\\,\\ln\\frac{\\varepsilon_{\\max}}{\\varepsilon_0}",
+  "gain": "\\boldsymbol x_j\\leftarrow\\boldsymbol x_j+\\boldsymbol K\\left(y+e_j-h(\\boldsymbol x_j)\\right),\\qquad\\boldsymbol K=\\frac{\\text{cov}(\\boldsymbol x,h)}{\\text{var}(h)+\\sigma^2}",
+  "twin": "c_l=a\\,\\alpha+b+e,\\qquad a_{k+1}=a_k+q\\,w_k,\\qquad b_{k+1}=b_k+q_b\\,w_k'",
+  "check": "\\frac1M\\sum_{k=1}^{M}\\frac{\\left(y_k-\\bar h_k\\right)^2}{\\text{var}(h_k)+\\sigma^2}\\approx1",
+  "infl": "\\boldsymbol x_j\\leftarrow\\bar{\\boldsymbol x}+\\rho\\,(\\boldsymbol x_j-\\bar{\\boldsymbol x}),\\qquad\\rho>1"
+}
