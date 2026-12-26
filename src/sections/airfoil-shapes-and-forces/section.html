@@ -1,0 +1,372 @@
+<!-- One source for the notes and the slides. The comment at the top of ../thin-airfoil-theory/section.html lists what can be used. -->
+
+<!-- ===================================================== the idea ===================================================== -->
+<section class="page" id="n-idea" data-title="The idea">
+  <div class="first">
+    <p class="eyebrow">Airfoils</p>
+    <h1>Airfoil Shapes and Forces</h1>
+    <dl class="facts">
+      <div><dt>Level</dt><dd>Undergraduate. Two pages near the end are for graduate students.</dd></div>
+      <div><dt>Before you start</dt><dd>Bernoulli’s equation, integrals along a curve, and the moment of a force.</dd></div>
+      <div><dt>Afterwards you can</dt><dd>draw a NACA 4-digit airfoil from its number, find lift, drag and moment from a pressure distribution, and move a moment from one point to another.</dd></div>
+    </dl>
+  </div>
+  <div class="r"><div>
+    <h2>The idea</h2>
+    <p>An <b>airfoil</b> is the cross-section of a wing, a propeller blade or a sail. In this part of the course the wing has no tips: it extends to infinity on both sides, the flow is the same in every cross-section, and all forces are given <b>per unit span</b>, with a prime: \(L'\) in N/m.</p>
+    <p>The air acts on a surface in two ways only. The <b>pressure</b> \(p\) pushes at right angles to it, and the <b>shear stress</b> \(\tau\) pulls along it. Lift, drag and moment are integrals of these two over the surface. Everything that follows in this part is a way of finding \(p\) and \(\tau\).</p>
+  </div><aside>A wing of finite span is the subject of the next part. Near its midspan each section behaves like an airfoil at a slightly smaller angle of attack.</aside></div>
+  {{fig:names}}
+  <div class="r"><div>
+    <ul>
+      <li>The <b>chord line</b> is the straight line from the leading edge to the trailing edge. Its length is the chord \(c\).</li>
+      <li>The <b>camber line</b> lies halfway between the upper and the lower surface. Its largest distance from the chord line is the camber \(m\), at the position \(p\).</li>
+      <li>The <b>thickness</b> \(t\) is the largest distance between the two surfaces.</li>
+      <li>The <b>angle of attack</b> \(\alpha\) is the angle between the freestream and the chord line.</li>
+    </ul>
+  </div><aside>In \(z_c(x)\) and in the NACA formulas \(m\), \(p\) and \(t\) are fractions of the chord. The letter \(p\) also stands for the pressure; the context tells which is meant.</aside></div>
+</section>
+
+<section class="slide title" id="s-title" data-title="Airfoil shapes and forces">
+  <p class="eyebrow">Airfoils</p>
+  <h2>Airfoil Shapes and Forces</h2>
+  <p class="big">How is an airfoil described, and how do pressure and friction add up to lift, drag and moment?</p>
+  {{fig:names}}
+</section>
+
+<!-- ===================================================== shape ===================================================== -->
+<section class="page" id="n-shape" data-title="NACA 4-digit airfoils">
+  <h2>NACA 4-digit airfoils</h2>
+  <div class="r"><div>
+    <p>Around 1930 the National Advisory Committee for Aeronautics tested a family of airfoils that is still the common language of the subject. Each is a camber line with a thickness laid over it, and the number is the recipe. For the <b>NACA 2412</b>:</p>
+    <ul><li>first digit: largest camber \(m\) in percent of the chord, 2%,</li><li>second digit: its position \(p\) in tenths of the chord, \(0.4c\),</li><li>last two digits: thickness \(t\) in percent of the chord, 12%.</li></ul>
+    <p>With \(X=x/c\), the camber line consists of two parabolas that meet at the highest point with the slope zero:</p>
+    {{eq:camber}}
+    <p>The half thickness is the same function for the whole family, scaled with \(t\). Its largest value is \(t/2\), at \(X=0.30\):</p>
+    {{eq:thickness}}
+  </div><aside>The term \(\sqrt X\) makes the nose round. With the last coefficient \(-0.1015\) of the original formula the trailing edge is open by {{v:e1.te%}}% of the chord at \(t=12\%\). The value \(-0.1036\) used here closes it, as most calculations require.</aside></div>
+  <div class="pair">{{fig:build}}<div>
+    <p>The thickness is laid off at right angles to the camber line, whose slope angle is \(\theta\). The upper signs belong to the upper surface:</p>
+    {{eq:surface}}
+    <p>Near \(X=0\) the thickness is a parabola on its side, and its radius of curvature is the <b>nose radius</b></p>
+    {{eq:nose}}
+  </div></div>
+  <div class="r"><div>
+    <p>The round nose is what lets one airfoil work at many angles: the stagnation point can move around it without a sharp edge in the way of the air.</p>
+  </div></div>
+</section>
+
+<section class="slide" id="s-naca" data-title="The NACA recipe">
+  <h2>A camber line, a thickness, and a number: NACA 2412</h2>
+  <div class="c2" style="grid-template-columns:1.4fr .6fr"><div>
+    {{eq:camber}}
+    {{eq:thickness}}
+    <p>\(m=0.02\), \(p=0.4\), \(t=0.12\), \(X=x/c\)</p>
+  </div><div>{{fig:build}}</div></div>
+</section>
+
+<section class="page" id="n-example1" data-title="Example 1 and other families">
+  <h3 class="lead">Example 1: two points of the NACA 2412</h3>
+  <div class="r"><div>
+    <p class="problem">Find the points of the upper and the lower surface that belong to \(X=0.30\), and the nose radius. How large is the error if the thickness is simply added to the camber line in the vertical direction?</p>
+    <table><tr><th>Quantity</th><th>Relation</th><th>Result</th></tr>
+      <tr><td>\(z_c/c\)</td><td>\(\dfrac{0.02}{0.16}\left(2(0.4)(0.3)-0.3^2\right)\)</td><td>{{v:e1.zc}}</td></tr>
+      <tr><td>\(y_t/c\)</td><td>{{ref:thickness}} with \(t=0.12\)</td><td>{{v:e1.yt}}</td></tr>
+      <tr><td>\(\tan\theta\)</td><td>\(\dfrac{2m}{p^2}(p-X)=\dfrac{0.04}{0.16}(0.1)\)</td><td>{{v:e1.sl}}, \(\theta={{v:e1.th}}^\circ\)</td></tr>
+      <tr><td>upper point</td><td>\((X-y_t\sin\theta,\;z_c+y_t\cos\theta)\)</td><td>({{v:e1.xu}}, {{v:e1.zu}})</td></tr>
+      <tr><td>lower point</td><td>\((X+y_t\sin\theta,\;z_c-y_t\cos\theta)\)</td><td>({{v:e1.xl}}, {{v:e1.zl}})</td></tr>
+      <tr><td>\(r/c\)</td><td>\(1.1019\,(0.12)^2\)</td><td>{{v:e1.r%}}%</td></tr></table>
+    <p>The simple sum gives \(z_u/c={{v:e1.simple}}\) in place of {{v:e1.zu}}. The shift in \(x\) is 0.15% of the chord. It matters near the nose, where the surface is steep, and for strongly cambered airfoils.</p>
+  </div><aside>Points for a calculation should lie close together where the surface curves most. A common choice is \(X=\tfrac12(1-\cos\beta)\) with equal steps of \(\beta\).</aside></div>
+  <h2>Other families</h2>
+  <div class="r"><div>
+    <table><tr><th>Family</th><th>Idea</th><th>Example</th></tr>
+      <tr><td>NACA 5-digit</td><td>camber far forward: higher \(c_{l,\max}\) and little moment, with an abrupt stall</td><td>NACA 23012</td></tr>
+      <tr><td>NACA 6-series</td><td>the pressure distribution is chosen first, to keep a long laminar layer at small \(c_l\)</td><td>NACA 65<sub>1</sub>-412</td></tr>
+      <tr><td>Supercritical</td><td>flat top and load at the rear, for flight just below the speed of sound</td><td>SC(2)-0714</td></tr>
+      <tr><td>Low Reynolds number</td><td>shaped for laminar separation bubbles at \(Re\) of \(10^5\), for drones and models</td><td>SD7003, E387</td></tr></table>
+    <p>Today an airfoil is rarely picked from a catalog. A designer prescribes a pressure distribution and computes the shape, or lets an optimizer move the points of the surface. The names, the coefficients and the reasoning on these pages stay the same.</p>
+  </div><aside>The NACA report of Abbott, von Doenhoff and Stivers (1945) collects measured characteristics of the NACA families. It is still a good place to check a calculation.</aside></div>
+</section>
+
+<section class="slide" id="s-example1" data-title="Example 1">
+  <h2>Example 1: draw the NACA 2412 at \(\boldsymbol{x/c=0.30}\)</h2>
+  <p>Find \(z_c\), \(y_t\), the slope angle \(\theta\) and the two points of the surface.</p>
+  <div class="space tall"><span>Solution</span></div>
+  <p class="foot">Answers: \(z_c/c={{v:e1.zc}}\), \(y_t/c={{v:e1.yt}}\), \(\theta={{v:e1.th}}^\circ\), upper ({{v:e1.xu}}, {{v:e1.zu}}), lower ({{v:e1.xl}}, {{v:e1.zl}})</p>
+</section>
+
+<!-- ===================================================== forces ===================================================== -->
+<section class="page" id="n-forces" data-title="From stress to force">
+  <h2>From stress to force</h2>
+  <div class="pair">{{fig:stress}}<div>
+    <p>On a piece \(ds\) of the surface, per unit span, the air exerts the force</p>
+    {{eq:element}}
+    <p>where \(\mathbf n\) is the unit normal that points into the air and \(\boldsymbol\tau\) the shear stress vector, tangent to the surface. The sum over the whole surface is the resultant \(\mathbf R'\).</p>
+  </div></div>
+  <div class="r"><div>
+    <p>Take components along the chord and normal to it. With \(\theta\) the angle between the surface and the chord, positive where the surface falls toward the rear, the <b>normal force</b> \(N'\) and the <b>axial force</b> \(A'\) are</p>
+  </div></div>
+  {{eq:normal}}
+  <div class="pair"><div>
+    <p>These components turn with the airfoil. An airplane needs the ones that belong to its path. <b>Lift</b> is the component at right angles to the freestream, <b>drag</b> the one along it:</p>
+    {{eq:rotate}}
+    <p>Lift is not “up” and drag is not “backward along the wing”. In a climb the lift leans back, and on a propeller blade it points mostly forward.</p>
+  </div>{{fig:resultant}}</div>
+  <div class="r"><div>
+    <div class="key"><b>To remember.</b> A constant pressure gives no force on a closed body: \(\oint p_\infty\mathbf n\,ds=0\). Only the difference \(p-p_\infty\) counts, which is why every calculation uses it.</div>
+  </div></div>
+</section>
+
+<section class="slide" id="s-forces" data-title="From stress to force">
+  <h2>Pressure and shear stress are the only two sources of force</h2>
+  <div class="c2"><div>{{fig:stress}}</div><div>
+    {{eq:element}}
+    <p>Integrated over the surface: the resultant \(\mathbf R'\), per unit span.</p>
+    <p>A constant pressure adds nothing: \(\oint p_\infty\mathbf n\,ds=0\).</p>
+    <p class="ask">Which of the two makes most of the lift? Which makes most of the drag of a thin airfoil?</p>
+  </div></div>
+</section>
+
+<section class="slide" id="s-components" data-title="Lift and drag">
+  <h2>One force, two pairs of components</h2>
+  <div class="c2"><div>{{fig:resultant}}</div><div>
+    <p>\(N'\) and \(A'\) turn with the chord. \(L'\) and \(D'\) belong to the freestream.</p>
+    <div class="eq">\[ L'=N'\cos\alpha-A'\sin\alpha \]</div>
+    <div class="eq">\[ D'=N'\sin\alpha+A'\cos\alpha \]</div>
+    <p class="ask">At \(\alpha=10^\circ\), can the axial force of a real airfoil point forward?</p>
+  </div></div>
+</section>
+
+<!-- ===================================================== coefficients ===================================================== -->
+<section class="page" id="n-coefficients" data-title="Coefficients">
+  <h2>Coefficients</h2>
+  <div class="r"><div>
+    <p>Divide by the dynamic pressure \(q_\infty\) and the chord, and the size of the model and the speed of the test drop out:</p>
+    {{eq:coeff}}
+    <p>The pressure is treated in the same way. For incompressible flow outside of the boundary layer Bernoulli’s equation relates the <b>pressure coefficient</b> to the local speed \(V\):</p>
+    {{eq:cp}}
+    <p>It is 1 at a stagnation point, 0 where the speed is \(V_\infty\), and negative where the air is faster. On the surface \(ds\cos\theta=dx\), so the area between the curves of the lower and the upper surface is the normal force:</p>
+    {{eq:cn}}
+    {{eq:cmle}}
+    <p>The axial force needs the slopes of the two surfaces:</p>
+    {{eq:ca}}
+  </div><aside>\(c_l\), \(c_d\), \(c_m\) in lower case belong to an airfoil, \(C_L\), \(C_D\), \(C_M\) to a wing. The formulas for \(c_n\), \(c_a\) and \(c_{m,\text{LE}}\) keep only the pressure. The friction adds little to \(c_n\), but it is most of \(c_d\).</aside></div>
+  <h3>Example 2: a load that falls to zero at the trailing edge</h3>
+  <div class="r"><div>
+    <p class="problem">A measurement at \(\alpha=4^\circ\) is fitted by \(C_{p,l}=0.2\) and \(C_{p,u}=-1.2+1.4X\), and gives the axial force \(c_a=-0.040\). Find \(c_n\), \(c_l\), \(c_d\), the moment and the center of pressure.</p>
+    <p>\(C_{p,l}-C_{p,u}=1.4(1-X)\), so \(c_n=1.4/2=\mathbf{{{v:e2.cn}}}\) and \(c_{m,\text{LE}}=-1.4/6=\mathbf{{{v:e2.mle}}}\). Then</p>
+    <div class="eq">\[ \begin{aligned}c_l&=0.7\cos4^\circ+0.04\sin4^\circ=\mathbf{{{v:e2.cl}}}\\c_d&=0.7\sin4^\circ-0.04\cos4^\circ={{v:e2.n}}-{{v:e2.a}}=\mathbf{{{v:e2.cd}}}\end{aligned} \]</div>
+    <p>The force acts at \(x_{cp}/c=0.2333/0.7=\mathbf{{{v:e2.xcp}}}\).</p>
+  </div><aside><b>The forward axial force.</b> Without it the drag coefficient would be {{v:e2.cd0}}, five times as large. The suction on the front of the round nose pulls the airfoil forward. The drag is a small difference of two larger numbers, so pressure measurements are a poor way to find it.</aside></div>
+</section>
+
+<section class="slide" id="s-coefficients" data-title="Coefficients">
+  <h2>The area between the \(\boldsymbol{C_p}\) curves is the lift</h2>
+  {{eq:coeff}}
+  <div class="c2"><div>
+    {{eq:cp}}
+    <p>\(C_p=1\) at a stagnation point, \(C_p<0\) where the air is faster than \(V_\infty\).</p>
+  </div><div>
+    {{eq:cn}}
+    {{eq:cmle}}
+    <p>At small \(\alpha\), \(c_l\approx c_n\).</p>
+  </div></div>
+</section>
+
+<section class="slide" id="s-example2" data-title="Example 2">
+  <h2>Example 2: from pressures to lift, drag and moment</h2>
+  <p>\(\alpha=4^\circ\), \(C_{p,l}=0.2\), \(C_{p,u}=-1.2+1.4X\), \(c_a=-0.040\). Find \(c_n\), \(c_l\), \(c_d\), \(c_{m,\text{LE}}\) and \(x_{cp}\).</p>
+  <div class="space tall"><span>Solution</span></div>
+  <p class="foot">Answers: \(c_n={{v:e2.cn}}\), \(c_l={{v:e2.cl}}\), \(c_d={{v:e2.cd}}\), \(c_{m,\text{LE}}={{v:e2.mle}}\), \(x_{cp}/c={{v:e2.xcp}}\)</p>
+</section>
+
+<section class="page" id="n-explore" data-title="See it change">
+  <h2>See it change</h2>
+  <p>Blue arrows point away from the surface where the pressure is below \(p_\infty\), red ones toward it where it is above. The shaded area in the plot is \(c_n\).</p>
+  {{fig:pressure}}
+  <div class="r"><div>
+    <h3>Try this</h3>
+    <ol>
+      <li>Set \(m=0\) and \(\alpha=0\). The arrows are strong, yet the lift is zero. Lift needs a difference between the two sides.</li>
+      <li>Raise \(\alpha\) to 10°. Where does the new load appear? Follow the lowest \(C_p\).</li>
+      <li>At \(\alpha=10^\circ\) compare \(t=6\%\) with \(t=18\%\). The lift hardly changes, but the peak does. Which nose would you give to an airfoil that must reach a high \(\alpha\)?</li>
+      <li>Set \(m=4\%\) and lower \(\alpha\) until \(c_l\) is close to zero. What happens to the center of pressure?</li>
+    </ol>
+  </div><aside>By tradition the axis of \(C_p\) points down, so that the suction side is on top, as it is on the airfoil.</aside></div>
+  <div class="lines"><span>What I found</span></div>
+</section>
+
+<section class="slide" id="s-live" data-title="Live: pressure on an airfoil">
+  <h2>Where does the lift come from?</h2>
+  {{fig:pressure}}
+</section>
+
+<!-- ===================================================== moment ===================================================== -->
+<section class="page" id="n-moment" data-title="Moment, center of pressure, aerodynamic center">
+  <h2>Moment, center of pressure, aerodynamic center</h2>
+  <div class="r"><div>
+    <p>A distributed load can be replaced by a force at any point, if the moment about that point is given with it. A moment is positive when it raises the nose. For small \(\alpha\), moving the point from \(x_a\) back to \(x_b\) puts the lift ahead of the new point, and it raises the nose more:</p>
+    {{eq:move}}
+    <p>Two special points answer two different questions.</p>
+    <p><b>Where can the force act alone?</b> At the <b>center of pressure</b>, where the moment is zero. From {{ref:move}} with \(a\) at the quarter chord,</p>
+    {{eq:xcp}}
+    <p><b>About which point does the moment stay the same when the lift changes?</b> About the <b>aerodynamic center</b>. Differentiate {{ref:move}} with respect to \(c_l\) and set the result to zero:</p>
+    {{eq:ac}}
+    <div class="key"><b>To remember.</b> The center of pressure moves with \(c_l\) and goes to infinity when \(c_l\to0\). The aerodynamic center stays where it is, near \(c/4\) in subsonic flow. So data are given as \(c_{m,c/4}\), and airplanes are balanced about aerodynamic centers.</div>
+  </div><aside>With \(c_l\) in {{ref:move}} the drag and the height \(z\) are left out. Exactly, \(c_n\) takes the place of \(c_l\) for points on the chord line. At \(\alpha=10^\circ\) the difference is 1 to 2%.</aside></div>
+  <h3>Example 3: two readings of a balance</h3>
+  <div class="r"><div>
+    <p class="problem">A model is held at \(x/c=0.30\). The balance reads \(c_m=-0.040\) at \(c_l=0.2\) and \(c_m=-0.010\) at \(c_l=0.8\). Find the aerodynamic center, the moment about it, and the center of pressure in both cases.</p>
+    <p>\(dc_m/dc_l=0.030/0.6={{v:e3.s}}\), so \(x_{ac}/c=0.30-0.05=\mathbf{{{v:e3.xac}}}\) and \(c_{m,ac}=-0.040+0.2(-0.05)=\mathbf{{{v:e3.cm}}}\).</p>
+    <p>The center of pressure lies at \(0.25+0.05/0.2=\mathbf{{{v:e3.x1}}}\) at the low lift, and at \(0.25+0.05/0.8=\mathbf{{{v:e3.x2}}}\) at the high lift. It moves forward as the lift grows.</p>
+  </div><aside>The forward motion of the center of pressure makes a cambered wing alone unstable: a gust that raises \(\alpha\) also raises the nose. The tail takes care of it.</aside></div>
+</section>
+
+<section class="slide" id="s-moment" data-title="Two special points">
+  <h2>Two special points on the chord</h2>
+  {{eq:move}}
+  <div class="c2"><div>
+    <p class="tag">Center of pressure: \(\boldsymbol{c_m=0}\)</p>
+    {{eq:xcp}}
+    <p>It moves with \(c_l\).</p>
+  </div><div>
+    <p class="tag">Aerodynamic center: \(\boldsymbol{dc_m/dc_l=0}\)</p>
+    {{eq:ac}}
+    <p>It stays near \(c/4\) in subsonic flow.</p>
+  </div></div>
+  <p class="ask">A cambered airfoil has \(c_{m,ac}<0\). Which way does its center of pressure move when \(\alpha\) grows?</p>
+</section>
+
+<section class="slide" id="s-example3" data-title="Example 3">
+  <h2>Example 3: find the aerodynamic center from two readings</h2>
+  <p>About \(x/c=0.30\): \(c_m=-0.040\) at \(c_l=0.2\), and \(c_m=-0.010\) at \(c_l=0.8\).</p>
+  <div class="space tall"><span>Solution</span></div>
+  <p class="foot">Answers: \(x_{ac}/c={{v:e3.xac}}\), \(c_{m,ac}={{v:e3.cm}}\), \(x_{cp}/c={{v:e3.x1}}\) and \({{v:e3.x2}}\)</p>
+</section>
+
+<!-- ===================================================== data ===================================================== -->
+<section class="page" id="n-data" data-title="What the coefficients depend on">
+  <h2>What the coefficients depend on</h2>
+  <div class="r"><div>
+    <p>For a given shape and a smooth surface the force depends on \(\alpha\), \(V_\infty\), \(\rho_\infty\), \(\mu_\infty\), \(c\) and the speed of sound. Dimensional analysis leaves three numbers:</p>
+    {{eq:similar}}
+    <p>Two flows with the same three numbers have the same coefficients, whatever their size. This is why a wind-tunnel test of a small model is worth anything.</p>
+  </div><aside>Three more influences often explain why two tunnels disagree: the turbulence of the stream, the roughness of the surface, and the walls.</aside></div>
+  {{fig:measured}}
+  <div class="r"><div>
+    <p>The data are for the NACA 0012 at \(Re=6\times10^6\). The lift rises on a straight line, reaches \(c_{l,\max}={{v:d.max}}\) at \(\alpha={{v:d.amax}}^\circ\) and drops to {{v:d.after}} within one degree. At small \(\alpha\) the drag coefficient stays near {{v:d.cd0}}. At its best, at \(\alpha\) near {{v:d.lda}}°, this section lifts {{v:d.ld}} times its drag. After the stall \(c_d\) is {{v:d.cd1}}.</p>
+    <h3>Example 4: which lift coefficient does an airplane need?</h3>
+    <p class="problem">A light airplane weighs 10 kN, has a wing area of 16 m² and a chord of 1.5 m. Find the mean lift coefficient and the Reynolds number at 60 m/s and at 28 m/s, with \(\rho=1.225\) kg/m³ and \(\nu=1.46\times10^{-5}\) m²/s.</p>
+    <p>In level flight \(C_L=W/(q_\infty S)\). At 60 m/s: \(q_\infty={{v:e4.q}}\) Pa, \(C_L=\mathbf{{{v:e4.cl}}}\), \(Re={{v:e4.Re}}\times10^6\). At 28 m/s: \(q_\infty={{v:e4.ql}}\) Pa, \(C_L=\mathbf{{{v:e4.cll}}}\), \(Re={{v:e4.Rel}}\times10^6\).</p>
+  </div><aside>Data: C. L. Ladson, NASA TM 4074 (1988), M = 0.15, transition fixed with grit. At 28 m/s the wing is close to its maximum lift, and the maximum of a whole wing is lower than that of its airfoil. Flaps give the margin.</aside></div>
+</section>
+
+<section class="slide" id="s-data" data-title="Measured characteristics">
+  <h2>\(\boldsymbol{c_l}\), \(\boldsymbol{c_d}\) and \(\boldsymbol{c_m}\) depend on \(\boldsymbol\alpha\), \(\boldsymbol{Re}\) and \(\boldsymbol{M_\infty}\)</h2>
+  {{fig:measured}}
+  <p class="foot">NACA 0012, \(Re=6\times10^6\), M = 0.15. Data: C. L. Ladson, NASA TM 4074 (1988)</p>
+</section>
+
+<section class="slide" id="s-example4" data-title="Example 4">
+  <h2>Example 4: the lift coefficient in cruise and on landing</h2>
+  <p>\(W=10\) kN, \(S=16\) m², \(c=1.5\) m, \(\rho=1.225\) kg/m³, \(\nu=1.46\times10^{-5}\) m²/s. Find \(C_L\) and \(Re\) at 60 m/s and at 28 m/s.</p>
+  <div class="space tall"><span>Solution</span></div>
+  <p class="foot">Answers: \(C_L={{v:e4.cl}}\) and {{v:e4.cll}}, \(Re={{v:e4.Re}}\times10^6\) and \({{v:e4.Rel}}\times10^6\)</p>
+</section>
+
+<!-- ===================================================== graduate ===================================================== -->
+<section class="page" id="n-farfield" data-title="Forces from far away">
+  <p class="eyebrow">Graduate</p>
+  <h2>Forces from far away</h2>
+  <div class="pair">{{fig:wake}}<div>
+    <p>The force on the airfoil can also be read from the flow around it. Newton’s second law for a control volume that encloses the airfoil gives, for steady flow, the force as the momentum lost by the air plus the pressure on the boundary.</p>
+    <p><b>Drag.</b> Far behind the airfoil the pressure is \(p_\infty\) again, and only the wake is left:</p>
+    {{eq:wake}}
+  </div></div>
+  <div class="r"><div>
+    <p>So \(c_d=2\theta_\infty/c\), where \(\theta_\infty\) is the momentum thickness of the wake far downstream. A row of Pitot tubes behind the model measures it, more accurately than an integral of pressures. Closer to the airfoil the static pressure in the wake differs from \(p_\infty\). B. M. Jones assumed that the total pressure \(H\) stays constant along each streamline from the survey plane, with static pressure \(p\), to infinity:</p>
+    <div class="eq">\[ c_d=2\int\sqrt{\frac{H-p}{q_\infty}}\left(1-\sqrt{\frac{H-p_\infty}{q_\infty}}\right)\frac{dy}c \]</div>
+    <h3>Example 5: a wake survey</h3>
+    <p class="problem">Far downstream the profile is \(u/V_\infty=1-0.1\,e^{-(y/b)^2}\) with \(b=0.05c\). Find \(c_d\).</p>
+    <p>With \(\int e^{-(y/b)^2}dy=b\sqrt\pi\), \(\theta_\infty/c=0.05\sqrt\pi\,(0.1-0.1^2/\sqrt2)={{v:g.th}}\), and \(c_d=\mathbf{{{v:g.cd}}}\). Without the square of the velocity defect it would be {{v:g.lin}}.</p>
+  </div><aside>The same idea is used on computed flows. In a simulation the pressure drag on the surface is again a small difference of large numbers, so a far-field integral over the wake is a good check. In unsteady flow, as in an LES, the integral also needs the Reynolds stresses in the wake and an average over a long enough time.</aside></div>
+</section>
+
+<section class="page" id="n-farlift" data-title="Lift from far away">
+  <p class="eyebrow">Graduate</p>
+  <h2>Where is the lift?</h2>
+  <div class="r"><div>
+    <p>Seen from far away the airfoil is a vortex of circulation \(\Gamma\). On a rectangle of half length \(a\) and half height \(b\) around it, part of the lift appears as pressure on the top and the bottom, and the rest as vertical momentum through the two sides:</p>
+    {{eq:share}}
+    <p>The sum is always 1, and \(L'=\rho_\infty V_\infty\Gamma\). For a square, as for a circle, each part is one half. For a long flat box all of the lift is pressure; for a tall narrow one all of it is momentum. Both explanations of lift are one law on different surfaces.</p>
+    <p><b>Where this comes from.</b> On the top and the bottom of the box Bernoulli’s equation, to first order, gives \(p-p_\infty=-\rho_\infty V_\infty u'\), and on the sides the vertical momentum leaves at the rate \(\rho_\infty V_\infty w'\) per unit area. The vortex induces</p>
+    <div class="eq">\[ u'=\frac{\Gamma}{2\pi}\frac z{x^2+z^2},\qquad w'=-\frac{\Gamma}{2\pi}\frac x{x^2+z^2} \]</div>
+    <p>and each of the two horizontal faces contributes</p>
+    <div class="eq">\[ \rho_\infty V_\infty\frac\Gamma{2\pi}\int_{-a}^a\frac{b\,dx}{x^2+b^2}=\frac{\rho_\infty V_\infty\Gamma}\pi\arctan\frac ab \]</div>
+    <div class="key"><b>To remember.</b> “The wing pushes air down” and “the pressure below is higher than above” are not two competing explanations. They are the momentum and the pressure terms of one balance, and the chosen control volume decides how much falls to each.</div>
+  </div><aside>In a wind tunnel the floor and the ceiling carry the lift of the model. A row of pressure taps along both walls measures it without a balance. Problem 8 asks how long such a row must be.</aside></div>
+  <div class="lines"><span>Do the same for the two vertical faces</span></div>
+</section>
+
+<section class="slide" id="s-farfield" data-title="Drag from the wake">
+  <p class="eyebrow">Graduate</p>
+  <h2>The drag is written in the wake</h2>
+  <div class="c2"><div>{{fig:wake}}</div><div>
+    {{eq:wake}}
+    <p>Far downstream, \(c_d=2\theta_\infty/c\).</p>
+    <p>The lift is there too. On a box of half length \(a\) and half height \(b\):</p>
+    {{eq:share}}
+  </div></div>
+</section>
+
+<!-- ===================================================== practice ===================================================== -->
+<section class="page" id="n-practice1" data-title="Practice: shape and load">
+  <h2>Practice</h2>
+  <p class="intro">Work on the page, then enter your answer. Each problem has hints and a full solution.</p>
+  {{prob:1}}
+  {{prob:2}}
+</section>
+<section class="page" id="n-practice2" data-title="Practice: components and moment">
+  {{prob:3}}
+  {{prob:4}}
+</section>
+<section class="page" id="n-practice3" data-title="Practice: aerodynamic center and similarity">
+  {{prob:5}}
+  {{prob:6}}
+</section>
+<section class="page" id="n-practice4" data-title="Practice: graduate">
+  {{prob:7}}
+  {{prob:8}}
+</section>
+
+<section class="slide" id="s-recap" data-title="What we know now">
+  <h2>What we know now</h2>
+  <div class="c2"><div>
+    <ul><li>Shape: camber line, thickness, nose radius</li><li>Force: the integral of pressure and shear stress</li><li>\(c_n\) is the area between the curves of \(C_p\)</li><li>\(L'\) and \(D'\) belong to the freestream, \(N'\) and \(A'\) to the chord</li></ul>
+  </div><div>
+    <ul><li>The center of pressure moves with \(c_l\)</li><li>The aerodynamic center stays near \(c/4\)</li><li>Coefficients depend on \(\alpha\), \(Re\) and \(M_\infty\)</li></ul>
+    <p class="ask">What fixes the pressure on the surface? Next: circulation and the Kutta condition.</p>
+  </div></div>
+</section>
+
+<section class="page" id="n-reference" data-title="Key equations and further reading">
+  <h2>Key equations</h2>
+  <div class="keyeq">
+    <div><h3>Shape</h3>{{tex:camber}}{{tex:thickness}}{{tex:nose}}<h3>Forces</h3>{{tex:rotate}}{{tex:coeff}}</div>
+    <div><h3>From the pressure</h3>{{tex:cp}}{{tex:cn}}{{tex:cmle}}<h3>Moment</h3>{{tex:move}}{{tex:xcp}}{{tex:ac}}</div>
+  </div>
+  <h3>Symbols</h3>
+  <table class="sym"><tr><td>\(c\), \(X=x/c\)</td><td>chord, position along it</td><td>\(L'\), \(D'\), \(N'\), \(A'\), \(M'\)</td><td>lift, drag, normal force, axial force, moment per unit span; nose-up positive</td></tr>
+    <tr><td>\(z_c\), \(y_t\), \(\theta\)</td><td>camber line, half thickness, slope angle</td><td>\(q_\infty\), \(C_p\)</td><td>dynamic pressure, pressure coefficient</td></tr>
+    <tr><td>\(m\), \(p\), \(t\), \(r\)</td><td>camber, its position, thickness, nose radius</td><td>\(x_{cp}\), \(x_{ac}\)</td><td>center of pressure, aerodynamic center</td></tr></table>
+  <h3>Go further</h3>
+  <ul class="refs">
+    <li><b>Playground:</b> <a href="../playgrounds/airfoil-forces.html">shape an airfoil and read its forces as areas</a>, with a moment point to drag.</li>
+    <li><b>Colab notebook:</b> <a href="{{notebook}}">coordinates, forces and moments from a pressure distribution in Python</a>, with exercises.</li>
+    <li>J. D. Anderson, <i>Fundamentals of Aerodynamics</i>, chapters on aerodynamic forces and on airfoils.</li>
+    <li>I. H. Abbott, A. E. von Doenhoff and L. S. Stivers, <i>Summary of Airfoil Data</i>, NACA Report 824, 1945.</li>
+    <li>E. N. Jacobs, K. E. Ward and R. M. Pinkerton, <i>The Characteristics of 78 Related Airfoil Sections from Tests in the Variable-Density Wind Tunnel</i>, NACA Report 460, 1933.</li>
+    <li>C. L. Ladson, NASA TM 4074, 1988. <a href="https://tmbwg.github.io/turbmodels/naca0012_val.html">Data files</a>.</li>
+  </ul>
+</section>

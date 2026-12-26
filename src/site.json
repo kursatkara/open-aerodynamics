@@ -44,6 +44,15 @@
       "summary": "Lift and moment of a wing section: what the shape of the airfoil does, and what the boundary layer changes.",
       "sections": [
         {
+          "slug": "airfoil-shapes-and-forces",
+          "title": "Airfoil Shapes and Forces",
+          "level": "Undergraduate, with one graduate page",
+          "summary": "The names and numbers of airfoils, and how pressure and friction add up to lift, drag and moment.",
+          "description": "Airfoil geometry and aerodynamic forces: notes and slides to write on, live figures, practice problems with worked solutions, a playground and a Colab notebook. NACA 4-digit airfoils, pressure and force coefficients, center of pressure, aerodynamic center, similarity, and forces from a wake survey.",
+          "playground": "airfoil-forces",
+          "notebook": "notebooks/airfoil-shapes-and-forces.ipynb"
+        },
+        {
           "slug": "thin-airfoil-theory",
           "title": "Thin Airfoil Theory",
           "level": "Undergraduate, with two graduate pages",
@@ -126,6 +135,14 @@
     }
   ],
   "playgrounds": [
+    {
+      "slug": "airfoil-forces",
+      "title": "Airfoil Forces",
+      "summary": "Shape an airfoil, read its forces as areas between pressure curves, and take the moment about any point of the chord.",
+      "description": "Interactive forces on an airfoil: change camber, thickness and angle of attack, read normal and axial force as areas of the pressure coefficient, and drag the point about which the moment is taken.",
+      "image_alt": "Airfoil with arrows for the pressure on its surface, the pressure coefficient plotted over x and over z with the areas that give normal and axial force, a table of coefficients, and the moment against the lift",
+      "section": "airfoil-shapes-and-forces"
+    },
     {
       "slug": "thin-airfoil-theory",
       "title": "Thin Airfoil Theory",
