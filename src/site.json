@@ -81,7 +81,49 @@
     {
       "n": 2,
       "group": "Fundamentals",
-      "title": "Potential flow"
+      "title": "Potential flow",
+      "summary": "Flows without friction and vorticity, built from simple solutions, and where the lift of a body comes from.",
+      "sections": [
+        {
+          "slug": "elementary-flows",
+          "title": "Elementary Flows",
+          "level": "Undergraduate, with two graduate pages",
+          "summary": "Streams, sources, vortices and doublets, and the bodies and walls that appear when they are added.",
+          "description": "Plane potential flow by superposition: notes and slides to write on, live figures, practice problems with worked solutions and a Colab notebook. Pressure coefficient, elementary flows, half-body and Rankine oval, walls by images, axisymmetric bodies and sources on a surface.",
+          "playground": "potential-flow-builder",
+          "figure": "four",
+          "notebook": "notebooks/elementary-flows.ipynb",
+          "scripts": [
+            "potential.js"
+          ]
+        },
+        {
+          "slug": "lifting-cylinder",
+          "title": "The Lifting Cylinder",
+          "level": "Undergraduate, with two graduate pages",
+          "summary": "A doublet, a vortex and a stream: pressure, stagnation points, and the theorem that gives the lift of every wing section.",
+          "description": "Flow around a circular cylinder with and without circulation: notes and slides to write on, live figures, practice problems with worked solutions and a Colab notebook. d’Alembert’s paradox, the Kutta–Joukowski theorem, rotating cylinders and added mass.",
+          "playground": "lifting-cylinder",
+          "figure": "three",
+          "notebook": "notebooks/lifting-cylinder.ipynb",
+          "scripts": [
+            "potential.js"
+          ]
+        },
+        {
+          "slug": "complex-potential",
+          "title": "Complex Potential and Conformal Mapping",
+          "level": "Graduate",
+          "summary": "One complex function for a plane flow, forces from contour integrals, and the change of a circle into other shapes.",
+          "description": "Complex methods for plane potential flow: notes and slides to write on, live figures, practice problems with worked solutions and a Colab notebook. Complex velocity, corner flows, the circle theorem, Blasius’ theorem, the Joukowski mapping, leading-edge suction, Schwarz–Christoffel mapping and a vortex between walls.",
+          "playground": "lifting-cylinder",
+          "figure": "map",
+          "notebook": "notebooks/complex-potential.ipynb",
+          "scripts": [
+            "potential.js"
+          ]
+        }
+      ]
     },
     {
       "n": 3,
@@ -322,7 +364,15 @@
       "summary": "Place sources, sinks, vortices and doublets in a stream and drag them. Watch the streamlines, the stagnation points and the body they make.",
       "description": "Interactive potential flow by superposition: drag sources, sinks, vortices and doublets in a uniform stream and see streamlines, stagnation points, dividing streamlines, half-bodies, Rankine ovals, cylinders, and walls by images.",
       "image_alt": "Streamlines of a source in a uniform stream, with its stagnation point and the half-body it makes, the pressure coefficient along the body and a table of strengths",
-      "section": "vorticity-and-circulation"
+      "section": "elementary-flows"
+    },
+    {
+      "slug": "lifting-cylinder",
+      "title": "Lifting Cylinder",
+      "summary": "Give a cylinder circulation and drag its stagnation points. See the pressure on the surface change and the lift grow, while the drag stays zero.",
+      "description": "Interactive lifting flow over a circular cylinder: streamlines, stagnation points on and off the surface, the pressure coefficient around the cylinder and the lift from the Kutta-Joukowski theorem for any circulation, free stream and radius.",
+      "image_alt": "Circular cylinder with circulation, its streamlines, stagnation points and pressure arrows, the pressure coefficient around the surface, the height of the stagnation point against circulation and a table of values",
+      "section": "lifting-cylinder"
     },
     {
       "slug": "thin-airfoil-theory",
