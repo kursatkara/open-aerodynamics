@@ -22,7 +22,8 @@ For people and AI agents who edit this repository.
   codes in `tools/les/`, see the README there),
   `hyper.js` (atmosphere to 84 km, equilibrium air, heating of plates, cones and noses), `mack.js` (laminar layers at high Mach number and
   their stability),
-  `walls.js` (wall models, a pipe on a square grid), `schemes.js` (difference schemes for waves, cost of a run), `trust.js` (error bars of a
+  `walls.js` (wall models, a pipe on a square grid), `schemes.js` (difference schemes for waves, cost of a run), `wind.js` (wind profiles, gusts, statistics), `windles.js` (results of our LES of the open wind),
+  `trust.js` (error bars of a
   record, grid studies with noise).
 - `scripts` in an entry of `site.json` names the models that a section or playground needs beyond `airfoil.js` (and `core.js`). A new model
   also needs its global name in `LIBS` in `build.js`. `cover` is the section shown at the top of the home page.

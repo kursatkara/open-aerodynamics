@@ -727,7 +727,24 @@
     {
       "n": 12,
       "group": "Simulation and real environments",
-      "title": "Atmospheric and urban wind"
+      "title": "Atmospheric and urban wind",
+      "summary": "Wind profiles and gusts, the flow around buildings, turbulent inflow for tunnels and simulations, and the wind in streets and cities.",
+      "sections": [
+        {
+          "slug": "wind-near-the-ground",
+          "title": "Wind near the Ground",
+          "level": "Undergraduate, with two graduate pages",
+          "summary": "How fast and how turbulent the wind is at a given height, over a given ground, by day and by night.",
+          "description": "Wind near the ground: notes and slides to write on, live figures, practice problems with worked solutions, a playground and a Colab notebook. Logarithmic and power law, roughness, turbulence intensity, gusts, stable and unstable air, change of roughness, Weibull statistics, and the Kaimal spectrum.",
+          "playground": "wind-from-the-ground-up",
+          "notebook": "notebooks/wind-near-the-ground.ipynb",
+          "scripts": [
+            "wind.js",
+            "windles.js",
+            "turb.js"
+          ]
+        }
+      ]
     },
     {
       "n": 13,
@@ -1712,6 +1729,17 @@
       "section": "walls-in-les",
       "scripts": [
         "walls.js"
+      ]
+    },
+    {
+      "slug": "wind-from-the-ground-up",
+      "title": "Wind from the Ground Up",
+      "summary": "Take the wind from a weather station to your own site: another ground, another height, another hour of the day.",
+      "description": "Interactive wind profile: carry a measured wind speed from a station to a site with another roughness, by day or at night, and find the mean, the turbulence and the gust at the height you need.",
+      "image_alt": "Wind profiles at a weather station and at a site in rougher ground, with the mean and the gust at one height",
+      "section": "wind-near-the-ground",
+      "scripts": [
+        "wind.js"
       ]
     }
   ],
