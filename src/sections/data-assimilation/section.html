@@ -118,7 +118,7 @@
   </div><aside>An invented and strong case, to show the method. Real ice also lowers the largest lift and raises the drag.<br><br>\(e\): noise, 0.02. \(w_k\), \(w_k'\): random numbers of size 1. \(q=0.03\) or 0, \(q_b=0.003\) or 0. 200 members.<br><br>\(\alpha\) swings by less than a degree around 4°.</aside></div>
   {{fig:ice}}
   <div class="r"><div>
-    <p>The first twin follows the ice. At the end it says \(a={{v:i.a}}\pm{{v:i.s}}\). The one without any change was certain after 200 s, new readings hardly count, and at 400 s it still says {{v:i.stiff}}. The one with the changing sensor is the most dangerous. It explains the missing lift by a drift of the sensor to \({{v:i.db}}\) and reports a healthy wing with \(a={{v:i.da}}\). <b>A twin finds only what it is allowed to find.</b></p>
+    <p>The first twin follows the ice. At the end it says \(a={{v:i.a}}\pm{{v:i.s}}\) (two standard deviations). The one without any change was certain after 200 s, new readings hardly count, and at 400 s it still says {{v:i.stiff}}. The one with the changing sensor is the most dangerous. It explains the missing lift by a drift of the sensor to \({{v:i.db}}\) and reports a healthy wing with \(a={{v:i.da}}\). <b>A twin finds only what it is allowed to find.</b></p>
     <h3>The way back: a decision</h3>
     <p>The stall speed grows as \(1/\sqrt a\), if the largest angle of attack stays the same. From 5.0 to 3.5 it rises by {{v:i.v}}%. A twin that uses the lower end of its band, \(a-2\) standard deviations, gives the pilot a safe minimum speed. Its uncertainty is a part of the answer, not a detail.</p>
   </div><aside>\(a\) and \(b\) can be separated only if \(\alpha\) changes. In steady flight many pairs fit the readings. Then a gentle motion of the aircraft helps more than a better sensor.</aside></div>
@@ -147,8 +147,8 @@
     <h3>A test without knowing the truth</h3>
     <p>In real life nobody knows the error. But we know every difference between a reading and its prediction, and the ensemble says how large it should be:</p>
     {{eq:check}}
-    <p>With 20 members we find {{v:k.20}}, with 5 members {{v:k.5}}. It also reveals a wrong model: \(r=34\) in place of 28 gives {{v:w.k}}. And the wing? During the ice the twin without change has {{v:i.k0}}: an alarm. But the twin that blames the sensor has {{v:i.kd}}, as good as the right one. <b>A bad number proves that a twin is wrong. A good one does not prove that it is right.</b></p>
-  </div><aside>Medians of 6 random starts, inflation 1.05.<br><br>Correlation by chance: about \(1/\sqrt{m-1}\), or 0.23 for 20 members.<br><br>\(M\): number of readings, \(\bar h_k\): the mean prediction.</aside></div>
+    <p>With 20 members we find {{v:k.20}}, with 5 members {{v:k.5}}. A model with a wrong constant, \(r=34\) in place of 28, gives {{v:w.k}}: a sign, but a weak one, because single runs scatter. And the wing? During the ice the twin without change has {{v:i.k0}}: an alarm. But the twin that blames the sensor has {{v:i.kd}}, as good as the right one. <b>A bad number proves that a twin is wrong. A good one does not prove that it is right.</b></p>
+  </div><aside>Medians of 100 random starts, inflation 1.05.<br><br>From 10 to 90% of the starts the number is {{v:k.lo}} to {{v:k.hi}} for the right model and {{v:w.lo}} to {{v:w.hi}} for the wrong one.<br><br>Correlation by chance: about \(1/\sqrt{m-1}\), or 0.23 for 20 members.<br><br>\(M\): number of readings, \(\bar h_k\): the mean prediction.</aside></div>
 </section>
 
 <section class="slide" id="s-trust" data-title="When the twin is wrong and sure">
@@ -160,8 +160,8 @@
 <section class="page" id="n-evidence" data-title="What has been shown so far?">
   <h2>What has been shown so far?</h2>
   <div class="r"><div>
-    <p><b>Data assimilation in LES.</b> Villanueva et al. (2025) let 35 coarse simulations of an intake flow with 9 million cells learn from a fine one with 132 million. Hundreds of sensors corrected the inlet and the flow, each only in its neighborhood. The error of the flow fell by at least 60% when the readings came every 10 time steps. Every 250 steps they hardly helped. The “sensors” were points of the fine simulation, not of an experiment. The authors note that such rates are far above those of usual measurements.</p>
-    <p><b>Learning from the corrections.</b> Valero and Meldi (2025) trained decision trees on the corrections of an ensemble filter in a turbulent channel. The trees then replaced the filter, at a fifth of the time. Outside their range of Reynolds numbers they became worse.</p>
+    <p><b>Data assimilation in LES.</b> Villanueva et al. (2025) let 35 coarse simulations of an intake flow with 9 million cells learn from a fine one with 132 million. Hundreds of sensors corrected the inlet and the flow, each only in its neighborhood. The error of the flow fell by at least 60% when the readings came every 10 time steps. Every 250 steps they hardly helped. The “sensors” were points of the fine simulation, not of an experiment. The authors note that every 50 steps corresponds to the number of readings per oscillation in experiments. In seconds even that is 200 kHz, far above high-speed cameras with 1 to 10 kHz.</p>
+    <p><b>Learning from the corrections.</b> Valero and Meldi (2025) trained decision trees on the corrections of an ensemble filter in a turbulent channel. The trees then replaced the filter, at a fifth of the time. At the friction Reynolds number 395 they still worked, at 950 they became worse.</p>
     <p><b>Twins of aircraft.</b> Kapteyn, Pretorius and Willcox (2021) describe the loop of this section, from readings to decisions, as one chain of probabilities, and show it for the structure of a small unmanned aircraft.</p>
     <p><b>What is missing.</b> The National Academies (2024) see verification, validation and uncertainty as tasks that never end for a twin, because the machine, the model and the question keep changing. They miss standards for how to report them.</p>
     <h3>Questions for anyone who offers a digital twin</h3>
