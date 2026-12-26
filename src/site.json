@@ -494,6 +494,18 @@
           "scripts": [
             "entry.js"
           ]
+        },
+        {
+          "slug": "dynamic-stability",
+          "title": "Dynamic Stability of Capsules",
+          "level": "Undergraduate, with two graduate pages",
+          "summary": "Why a stable capsule can swing more and more: damping, lift slope and drag, limit cycles, and why a wind tunnel test differs from free flight.",
+          "description": "Dynamic stability of entry capsules: notes and slides to write on, live figures, practice problems with worked solutions, a playground and a Colab notebook. Pitch damping, the effect of a negative lift slope and of drag, limit cycles, swinging through the atmosphere, and the delay of the wake.",
+          "playground": "capsule-swing",
+          "notebook": "notebooks/dynamic-stability.ipynb",
+          "scripts": [
+            "entry.js"
+          ]
         }
       ]
     },
@@ -932,6 +944,17 @@
       ]
     },
     {
+      "slug": "capsule-swing",
+      "title": "Swinging Capsule",
+      "summary": "Let a capsule swing on an axle, free across the stream, or in free flight, and find where its swing stops growing.",
+      "description": "Interactive dynamic stability of entry capsules: pitch oscillation in three experiments, thresholds of the damping coefficient, damping that depends on the angle, and limit cycles in the phase plane.",
+      "image_alt": "A swinging capsule along its path, its angle of attack against the distance flown, and its motion in the phase plane",
+      "section": "dynamic-stability",
+      "scripts": [
+        "entry.js"
+      ]
+    },
+    {
       "slug": "curve-fitting",
       "title": "Curve Fitting",
       "summary": "Fit a polynomial to measured lift or drag, move a point, add a penalty, and see which degree predicts best.",
@@ -1120,6 +1143,11 @@
       "Colab notebook: discovering governing equations",
       "https://colab.research.google.com/github/kursatkara/open-aerodynamics/blob/master/notebooks/governing-equations.ipynb",
       "Sparse regression in twenty lines, noisy derivatives, the weak form, and the onset of vortex shedding."
+    ],
+    [
+      "Colab notebook: dynamic stability",
+      "https://colab.research.google.com/github/kursatkara/open-aerodynamics/blob/master/notebooks/dynamic-stability.ipynb",
+      "Pitching motion of a capsule in three experiments, limit cycles, an entry path and a moment with a delay, in Python."
     ]
   ]
 }
