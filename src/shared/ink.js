@@ -1,18 +1,25 @@
 /* Writing on pages. A page is any element of fixed size (816 x 1056 or 1600 x 900 units) that reader.js scales. What is written on it
    is kept in the page's own units, so it stays in place at every zoom, and export.js lays it over the same page of the PDF.
 
-   A mark: { i: id, t: 'pen' | 'hl', c: color name, w: width, p: [[x, y, pressure?], ...], s: 1 for a clean shape,
-             b: the block of the page it was begun on, y: where the top of that block was }
+   A mark: { i: id, t: 'pen' | 'pc' (pencil) | 'hl' | 'tx' (text), c: color name, w: width or size of the text,
+             p: [[x, y, pressure?], ...], s: 1 for a clean shape, d: 'dash' | 'dot', x: the words of a text,
+             b: the block of the page nearest to its middle, y: where the top of that block was }
+   It belongs to the page that holds its middle. In the continuous notes it can reach into the page above or below: that page shows
+   its part of it.
    When the text above a block changes, or another browser breaks its lines elsewhere, the mark moves with its block.
 
    ribbon() and samples() come from Slide Writer (github.com/kursatkara/slide-writer), after js/ink.js of ml-to-genai by Sabit Ekin; so do
    the rules for the hand and the Pencil on an iPad. MIT License, see THIRD-PARTY.md. */
 const Ink = (() => {
   const { hypot, min, max, ceil, round, abs } = Math, NS = 'http://www.w3.org/2000/svg';
-  const COLORS = { pen: ['black', 'blue', 'red', 'green', 'orange', 'purple'], hl: ['yellow', 'green', 'blue', 'pink'] }, WIDTHS = { pen: [1.6, 2.6, 4.2], hl: [12, 19, 28] };
-  const pages = new Map(), state = { tool: null, pen: { c: 'blue', w: 1 }, hl: { c: 'yellow', w: 1 }, pencil: false, finger: false };
+  const INKS = ['black', 'gray', 'blue', 'teal', 'green', 'red', 'orange', 'brown', 'purple', 'pink'], COLORS = { pen: INKS, pc: INKS, shape: INKS, tx: INKS, hl: ['yellow', 'green', 'blue', 'pink', 'orange', 'purple'], laser: ['red', 'green'] };
+  const LINES = [1, 1.6, 2.6, 4.2, 6.5], WIDTHS = { pen: LINES, pc: [1.4, 2.2, 3.4, 5.5, 9], shape: LINES, hl: [8, 12, 19, 28, 40], tx: [14, 17, 21, 27, 36], eraser: [4, 8, 14, 22, 34] };
+  const KINDS = ['line', 'arrow', 'curve', 'rect', 'square', 'ellipse', 'circle', 'triangle', 'right', 'diamond'], TYPES = ['pen', 'pc', 'hl', 'tx'];
+  // how each tool is set; pencil = an Apple Pencil or another stylus was used, finger = a finger may write all the same
+  const LOOK = { pen: { c: 'blue', w: 2, d: '' }, pc: { c: 'gray', w: 2 }, hl: { c: 'yellow', w: 2 }, shape: { k: 'arrow', c: 'blue', w: 2, d: '' }, tx: { c: 'blue', w: 2 }, eraser: { m: 'whole', w: 2 }, laser: { c: 'red' } };
+  const pages = new Map(), state = { tool: null, ...JSON.parse(JSON.stringify(LOOK)), pencil: false, finger: false, flow: false, sel: null };
   let undo = [], redo = [], onChange = () => {}, active = null, penT = -1e9, laser = [];
-  const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim(), token = m => `--${m.t}-${m.c}`;
+  const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim(), token = m => `--${m.t === 'hl' ? 'hl' : 'pen'}-${m.c}`;
 
   /* ---------- what is kept on the device: a record for each page, in IndexedDB ---------- */
   const DB = 'open-aerodynamics', ROOM = 'oa-pending:';
@@ -43,7 +50,7 @@ const Ink = (() => {
   if (chan) chan.onmessage = async e => { if (e.data.prefix !== prefix) return; for (const k of e.data.keys) { const P = pages.get(k); if (P && !dirty.has(k) && !(active && active.P === P)) { const v = await read(k); if (v) { P.marks = clean(v.marks); settle(P); draw(P); } } } onChange(); };
   const num = x => (typeof x === 'number' && isFinite(x) && abs(x) < 1e5 ? x : 0);
   // marks from storage or from a file, with everything in them checked
-  const clean = l => (Array.isArray(l) ? l : []).filter(m => m && (m.t === 'pen' || m.t === 'hl') && Array.isArray(m.p) && m.p.length).map(m => ({ i: String(m.i || id()).slice(0, 24), t: m.t, c: COLORS[m.t].includes(m.c) ? m.c : COLORS[m.t][0], w: min(60, max(0.5, num(m.w))), p: m.p.map(q => q.slice(0, 3).map(num)), ...(m.s ? { s: 1 } : {}), ...(m.b ? { b: String(m.b).slice(0, 24), y: num(m.y) } : {}) }));
+  const clean = l => (Array.isArray(l) ? l : []).filter(m => m && TYPES.includes(m.t) && Array.isArray(m.p) && m.p.length && (m.t !== 'tx' || (typeof m.x === 'string' && m.x.trim()))).map(m => ({ i: String(m.i || id()).slice(0, 24), t: m.t, c: COLORS[m.t].includes(m.c) ? m.c : COLORS[m.t][0], w: min(120, max(0.5, num(m.w))), p: m.p.map(q => q.slice(0, 3).map(num)), ...(m.s ? { s: 1 } : {}), ...(m.d === 'dash' || m.d === 'dot' ? { d: m.d } : {}), ...(m.t === 'tx' ? { x: m.x.slice(0, 2000) } : {}), ...(m.b ? { b: String(m.b).slice(0, 24), y: num(m.y) } : {}) }));
   const id = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
 
   /* ---------- the outline of a mark, as the d of a path ---------- */
@@ -76,18 +83,46 @@ const Ink = (() => {
     }
     stop(); if (N > 1) disc(S[N - 1], rad(S[N - 1])); return d;
   }
-  const rad = m => q => m.w * (m.s || q[2] == null ? 0.5 : 0.24 + 0.62 * q[2]);
-  // { d, fill } for the pen, { d, w } for a line of even width: the highlighter and clean shapes
+  const rad = m => q => m.w * (m.t === 'pc' && q[2] != null ? 0.3 + 0.35 * q[2] : m.s || q[2] == null ? 0.5 : 0.24 + 0.62 * q[2]);
+  // { d, fill } for the pen, { d, w, dash? } for a line of even width: the highlighter, clean shapes, and dashed or dotted lines
   function outline(m, dy = 0) {
     const p = dy ? m.p.map(q => [q[0], q[1] + dy, ...q.slice(2)]) : m.p, join = l => l.map(v => (typeof v === 'number' ? r2(v) : v)).join(' ');
-    if (m.t === 'hl' || m.s) { const S = m.s ? p : samples(p), l = S.length > 1 ? S : [S[0], [S[0][0] + 0.1, S[0][1]]]; return { d: join(l.flatMap((q, i) => [i ? 'L' : 'M', q[0], q[1]])), w: m.w }; }
+    if (m.t === 'hl' || m.s || m.d) { const S = m.s ? p : samples(p), l = S.length > 1 ? S : [S[0], [S[0][0] + 0.1, S[0][1]]]; return { d: join(l.flatMap((q, i) => [i ? 'L' : 'M', q[0], q[1]])), w: m.w, ...(m.d ? { dash: m.d === 'dot' ? [0.01, r2(m.w * 2.3)] : [r2(m.w * 3 + 3), r2(m.w * 2.4 + 2)] } : {}) }; }
     return { d: join(ribbon(samples(p), rad(m))), fill: true };
   }
-  function element(m) {
-    const e = document.createElementNS(NS, 'path'), o = outline(m), c = `var(${token(m)})`; e.setAttribute('d', o.d); e.dataset.i = m.i;
-    e.setAttribute('style', o.fill ? `fill:${c}` : `fill:none;stroke:${c};stroke-width:${o.w};stroke-linecap:round;stroke-linejoin:round`); return e;
+  const OPACITY = { pc: 0.62 };
+  /* a text: its lines, its size on the page, and how far below the top of a line the letters stand */
+  const LEAD = 1.25, pen2d = document.createElement('canvas').getContext('2d');
+  function words(m) {
+    pen2d.font = `${m.w}px ${css('--f-body')}`; const l = m.x.split('\n'), M = pen2d.measureText('x'), up = M.fontBoundingBoxAscent || m.w, down = M.fontBoundingBoxDescent || m.w * 0.3;
+    return { l, w: max(...l.map(t => pen2d.measureText(t).width)), h: l.length * m.w * LEAD, base: (m.w * LEAD - up - down) / 2 + up };
   }
-  function draw(P) { P.hl.replaceChildren(...P.marks.filter(m => m.t === 'hl').map(element)); P.pen.replaceChildren(...P.marks.filter(m => m.t === 'pen').map(element)); }
+  const boxes = new WeakMap();
+  function boxOf(m) {                  // [x0, y0, x1, y1]
+    let b = boxes.get(m); if (b) return b;
+    if (m.t === 'tx') { const t = words(m), [x, y] = m.p[0]; b = [x, y, x + t.w, y + t.h]; } else { const r = m.w / 2; b = [1e9, 1e9, -1e9, -1e9]; for (const [x, y] of m.p) { b[0] = min(b[0], x - r); b[1] = min(b[1], y - r); b[2] = max(b[2], x + r); b[3] = max(b[3], y + r); } }
+    boxes.set(m, b); return b;
+  }
+  const made = new WeakMap();          // the element of a mark; a mark never changes, it is replaced
+  function element(m) {
+    let e = made.get(m); if (e) return e; const c = `var(${token(m)})`;
+    if (m.t === 'tx') {
+      e = document.createElementNS(NS, 'text'); const t = words(m); t.l.forEach((x, i) => { const s = document.createElementNS(NS, 'tspan'); s.setAttribute('x', m.p[0][0]); s.setAttribute('y', r2(m.p[0][1] + t.base + i * m.w * LEAD)); s.textContent = x; e.append(s); }); e.setAttribute('style', `fill:${c};font:${m.w}px var(--f-body);white-space:pre`);
+    } else {
+      e = document.createElementNS(NS, 'path'); const o = outline(m); e.setAttribute('d', o.d);
+      e.setAttribute('style', (o.fill ? `fill:${c}` : `fill:none;stroke:${c};stroke-width:${o.w};stroke-linecap:round;stroke-linejoin:round${o.dash ? `;stroke-dasharray:${o.dash.join(' ')}` : ''}`) + (OPACITY[m.t] ? `;opacity:${OPACITY[m.t]}` : ''));
+    }
+    e.dataset.i = m.i; made.set(m, e); return e;
+  }
+  /* In the continuous notes a page also shows the parts of its neighbors' marks that reach into it. */
+  const tall = P => P.el.offsetHeight, offset = (P, Q) => (P === Q ? 0 : (P.el.getBoundingClientRect().top - Q.el.getBoundingClientRect().top) / scaleOf(Q));      // of page P below page Q
+  const beside = P => (state.flow ? [P.prev, P.next].filter(Boolean) : []), reaches = (Q, P) => { const h = tall(Q); return Q.marks.filter(m => (Q === P.prev ? boxOf(m)[3] > h : boxOf(m)[1] < 0)); };
+  function show(P) {
+    const l = P.marks.map(m => [m, element(m)]); P.guests = new Set();
+    for (const Q of beside(P)) { const g = reaches(Q, P); if (g.length) { const dy = r2(offset(Q, P)); P.guests.add(Q); for (const m of g) { const e = element(m).cloneNode(true); e.setAttribute('transform', `translate(0 ${dy})`); l.push([m, e]); } } }
+    P.hl.replaceChildren(...l.filter(q => q[0].t === 'hl').map(q => q[1])); P.pen.replaceChildren(...l.filter(q => q[0].t !== 'hl').map(q => q[1]));
+  }
+  function draw(P) { show(P); for (const Q of beside(P)) if ((Q.guests && Q.guests.has(P)) || reaches(P, Q).length) show(Q); }
 
   /* ---------- blocks: what a mark is tied to ---------- */
   const scaleOf = P => P.el.getBoundingClientRect().width / P.w;
@@ -105,8 +140,14 @@ const Ink = (() => {
     });
   }
 
+  // the page that holds the height y of page P, and how far it is below P
+  function pageAt(P, y) { let Q = P, dy = 0; if (state.flow) { while (Q.next && y - dy > tall(Q)) { Q = Q.next; dy = offset(Q, P); } while (Q.prev && y - dy < 0) { Q = Q.prev; dy = offset(Q, P); } } return [Q, dy]; }
+  const shifted = (m, dx, dy) => (dx || dy ? { ...m, p: m.p.map(q => [r2(q[0] + dx), r2(q[1] + dy), ...q.slice(2)]) } : m);
+  // [page, mark]: a mark drawn on P, on the page and tied to the block that hold its middle
+  function home(P, m) { const q = boxOf(m), [Q, dy] = pageAt(P, (q[1] + q[3]) / 2), n = { ...shifted(m, 0, -dy) }, b = blockAt(Q, [(q[0] + q[2]) / 2, (q[1] + q[3]) / 2 - dy]); if (b) { n.b = b.dataset.b; n.y = r2(topOf(Q, b)); } else { delete n.b; delete n.y; } return [Q, n]; }
+
   /* ---------- changes ---------- */
-  function set(list, now) { list.forEach(([k, l]) => { const P = pages.get(k); if (!P) return; P.marks = l; draw(P); keep(k); }); if (now) onChange('page', list[0] && list[0][0]); else onChange(); }
+  function set(list, now) { list.forEach(([k, l]) => { const P = pages.get(k); if (!P) return; P.marks = l; draw(P); keep(k); }); frameSel(); if (now) onChange('page', list[0] && list[0][0]); else onChange(); }
   function change(list) { undo.push(list.map(([k]) => [k, pages.get(k).marks])); if (undo.length > 200) undo.shift(); redo = []; set(list); }
   function step(from, to) { const l = from.pop(); if (!l) return; to.push(l.map(([k]) => [k, pages.get(k).marks])); set(l, true); }
 
@@ -123,12 +164,13 @@ const Ink = (() => {
   function paint() {
     frame = 0; const { kx, ky, x, y } = canvas(); cx.setTransform(1, 0, 0, 1, 0, 0); cx.clearRect(0, 0, cv.width, cv.height); cx.lineCap = cx.lineJoin = 'round';
     if (active && active.m) {
-      const { P, m } = active, r = P.el.getBoundingClientRect(), s = r.width / P.w; cx.setTransform(kx * s, 0, 0, ky * s, kx * (r.left - x), ky * (r.top - y)); cx.save(); cx.beginPath(); cx.rect(0, 0, P.w, P.h); cx.clip();
-      const o = outline(m), path = new Path2D(o.d); cx.fillStyle = cx.strokeStyle = css(token(m)); if (m.t === 'hl') cx.globalAlpha = 0.45; if (o.fill) cx.fill(path); else { cx.lineWidth = o.w; cx.stroke(path); } cx.restore();
+      const { P, m } = active, r = P.el.getBoundingClientRect(), s = r.width / P.w; cx.setTransform(kx * s, 0, 0, ky * s, kx * (r.left - x), ky * (r.top - y)); cx.save(); if (!state.flow || !P.flows) { cx.beginPath(); cx.rect(0, 0, P.w, P.h); cx.clip(); }
+      const o = outline(m), path = new Path2D(o.d); cx.fillStyle = cx.strokeStyle = css(token(m)); cx.globalAlpha = m.t === 'hl' ? 0.45 : OPACITY[m.t] || 1; if (o.fill) cx.fill(path); else { cx.lineWidth = o.w; cx.setLineDash(o.dash || []); cx.stroke(path); } cx.restore();
     }
-    const now = performance.now(); laser = laser.filter(q => now - q[2] < 900); if (laser.length) {
-      cx.setTransform(kx, 0, 0, ky, -kx * x, -ky * y); for (let i = 1; i < laser.length; i++) { const a = laser[i - 1], b = laser[i]; if (b[3]) continue; const f = 1 - (now - b[2]) / 900; for (const [w, c] of [[11 * f, `rgba(255,30,30,${0.3 * f})`], [4 * f + 1, `rgba(255,40,40,${f})`]]) { cx.strokeStyle = c; cx.lineWidth = w; cx.beginPath(); cx.moveTo(a[0], a[1]); cx.lineTo(b[0], b[1]); cx.stroke(); } }
-      const q = laser[laser.length - 1]; cx.fillStyle = '#ff2020'; cx.beginPath(); cx.arc(q[0], q[1], 5, 0, 7); cx.fill(); soon();
+    if (active && active.loop) { const r = active.P.el.getBoundingClientRect(), s = r.width / active.P.w; cx.setTransform(kx * s, 0, 0, ky * s, kx * (r.left - x), ky * (r.top - y)); cx.strokeStyle = css('--accent'); cx.lineWidth = 1.6 / s; cx.setLineDash([6 / s, 5 / s]); cx.beginPath(); active.loop.forEach((q, i) => (i ? cx.lineTo(...q) : cx.moveTo(...q))); cx.stroke(); cx.setLineDash([]); }
+    const now = performance.now(); laser = laser.filter(q => now - q[2] < 900); const beam = state.laser.c === 'green' ? '20,190,60' : '255,32,32'; if (laser.length) {
+      cx.setTransform(kx, 0, 0, ky, -kx * x, -ky * y); for (let i = 1; i < laser.length; i++) { const a = laser[i - 1], b = laser[i]; if (b[3]) continue; const f = 1 - (now - b[2]) / 900; for (const [w, c] of [[11 * f, `rgba(${beam},${0.3 * f})`], [4 * f + 1, `rgba(${beam},${f})`]]) { cx.strokeStyle = c; cx.lineWidth = w; cx.beginPath(); cx.moveTo(a[0], a[1]); cx.lineTo(b[0], b[1]); cx.stroke(); } }
+      const q = laser[laser.length - 1]; cx.fillStyle = `rgb(${beam})`; cx.beginPath(); cx.arc(q[0], q[1], 5, 0, 7); cx.fill(); soon();
     }
   }
 
@@ -139,12 +181,92 @@ const Ink = (() => {
   for (const t of ['pointerdown', 'pointermove', 'pointerup', 'pointercancel']) addEventListener(t, e => { if (e.pointerType === 'pen') penT = performance.now(); }, { capture: true, passive: true });
   addEventListener('pointerdown', e => { if (e.pointerType !== 'touch') return; if (e.isPrimary) touches.clear(); touches.add(e.pointerId); if (touches.size > 1 && active && active.type === 'touch' && e.timeStamp - active.t0 < 500) drop(); }, { capture: true, passive: true });   // a second finger: zoom or scroll, not writing
   for (const t of ['pointerup', 'pointercancel']) addEventListener(t, e => touches.delete(e.pointerId), { capture: true, passive: true });
-  function drop() { if (!active) return; clearTimeout(active.timer); if (active.was) { active.P.marks = active.was; draw(active.P); } active = null; soon(); }
+  function drop() { if (!active) return; clearTimeout(active.timer); if (active.was) back(active.was); active = null; frameSel(); soon(); }
   const place = (P, e) => { const r = P.el.getBoundingClientRect(), s = r.width / P.w; return [r2((e.clientX - r.left) / s), r2((e.clientY - r.top) / s)]; };
   const near = (q, a, b) => { const dx = b[0] - a[0], dy = b[1] - a[1], l = dx * dx + dy * dy, t = l ? max(0, min(1, ((q[0] - a[0]) * dx + (q[1] - a[1]) * dy) / l)) : 0; return hypot(q[0] - a[0] - t * dx, q[1] - a[1] - t * dy); };
-  function rub(P, q) { const r = 9 / scaleOf(P), hit = m => (m.p.length < 2 ? hypot(q[0] - m.p[0][0], q[1] - m.p[0][1]) < r + m.w / 2 : m.p.some((b, i) => i && near(q, m.p[i - 1], b) < r + m.w / 2)), l = P.marks.filter(m => !hit(m)); if (l.length !== P.marks.length) { P.marks = l; draw(P); } }
+  const hits = (m, q, r) => { if (m.t === 'tx') { const b = boxOf(m); return q[0] > b[0] - r && q[0] < b[2] + r && q[1] > b[1] - r && q[1] < b[3] + r; } const R = r + m.w / 2; return m.p.length < 2 ? hypot(q[0] - m.p[0][0], q[1] - m.p[0][1]) < R : m.p.some((b, i) => i && near(q, m.p[i - 1], b) < R); };
+  const back = was => was.forEach((l, P) => { P.marks = l; draw(P); });      // the pages as they were when the gesture began
+  const alter = (P, l) => { if (!active.was.has(P)) active.was.set(P, P.marks); P.marks = l; draw(P); };
+  function cut(m, q, r) {              // what is left of a stroke when a round eraser has been at q
+    if (m.t === 'tx') return []; const R = r + m.w / 2, S = m.s || m.t === 'hl' || m.d ? (m.s ? m.p : samples(m.p)) : samples(m.p), D = [S[0]];
+    for (let i = 1; i < S.length; i++) { const a = S[i - 1], b = S[i], k = max(1, ceil(hypot(b[0] - a[0], b[1] - a[1]) / 2.5)); for (let j = 1; j <= k; j++) D.push(b.map((v, d) => r2((a[d] == null ? v : a[d]) + (v - (a[d] == null ? v : a[d])) * j / k))); }
+    const out = [[]]; for (const p of D) if (hypot(p[0] - q[0], p[1] - q[1]) > R) out[out.length - 1].push(p); else if (out[out.length - 1].length) out.push([]);
+    return out.filter(l => l.length > 1).map(l => ({ ...m, i: id(), p: l }));
+  }
+  function rub(P, q) {
+    const whole = state.tool !== 'eraser' || state.eraser.m === 'whole', r = whole ? 9 / scaleOf(P) : WIDTHS.eraser[state.eraser.w] * (P.w > 1000 ? 1.75 : 1), [Q, dy] = pageAt(P, q[1]);
+    for (const N of [Q, ...beside(Q)]) { const at = [q[0], q[1] - dy - offset(N, Q)]; if (N.marks.some(m => hits(m, at, r))) alter(N, N.marks.flatMap(m => (!hits(m, at, r) ? [m] : whole ? [] : cut(m, at, r)))); }
+  }
+  const commit = was => { const l = [...was].map(([P, old]) => { const now = P.marks; P.marks = old; return [P.key, now]; }); if (l.length) change(l); };
+
+  /* ---------- select: a loop around marks, or a tap on one; then move, resize, turn, recolor, repeat or delete them ---------- */
+  // state.sel = { B: the page whose units are used, l: [[page, id of the mark]] }
+  const picked = () => { if (!state.sel) return []; const l = state.sel.l.map(([P, i]) => [P, P.marks.find(m => m.i === i)]).filter(q => q[1]); if (!l.length) state.sel = null; return l; };
+  function selBox() { const b = [1e9, 1e9, -1e9, -1e9]; for (const [P, m] of picked()) { const q = boxOf(m), o = offset(P, state.sel.B); b[0] = min(b[0], q[0]); b[1] = min(b[1], q[1] + o); b[2] = max(b[2], q[2]); b[3] = max(b[3], q[3] + o); } const z = 7 / scaleOf(state.sel.B); return [b[0] - z, b[1] - z, b[2] + z, b[3] + z]; }
+  function grips() { const [a, b, c, d] = selBox(), z = scaleOf(state.sel.B); return [['nw', a, b], ['ne', c, b], ['se', c, d], ['sw', a, d], ...(picked().some(q => q[1].t === 'tx') ? [] : [['turn', (a + c) / 2, b - 30 / z]])]; }
+  let frameEl = null;
+  function frameSel() {
+    if (frameEl) { frameEl.remove(); frameEl = null; } if (!picked().length) return; const { B } = state.sel, [a, b, c, d] = selBox(), z = scaleOf(B); frameEl = document.createElementNS(NS, 'svg'); frameEl.setAttribute('class', 'marks sel'); frameEl.setAttribute('aria-hidden', 'true');
+    frameEl.innerHTML = `<rect x="${a}" y="${b}" width="${c - a}" height="${d - b}" style="fill:none;stroke:var(--accent);stroke-width:${1.5 / z};stroke-dasharray:${6 / z} ${4 / z}"/>` + grips().map(([k, x, y]) => (k === 'turn' ? `<path d="M${x} ${b}V${y}" style="stroke:var(--accent);stroke-width:${1.5 / z}"/>` : '') + `<circle cx="${x}" cy="${y}" r="${7 / z}" style="fill:var(--paper);stroke:var(--accent);stroke-width:${2 / z}"/>`).join(''); B.el.append(frameEl);
+  }
+  const letGo = () => { state.sel = null; frameSel(); };
+  function selDown(P, e) {
+    const q = place(P, e), z = scaleOf(P);
+    if (picked().length) {
+      const { B } = state.sel, p = [q[0], q[1] + offset(P, B)], b = selBox(), g = grips().find(([, x, y]) => hypot(p[0] - x, p[1] - y) < 20 / z), inside = p[0] > b[0] && p[0] < b[2] && p[1] > b[1] && p[1] < b[3];
+      if (g || inside) { active.was = new Map(); active.drag = { k: g ? g[0] : 'move', from: p, box: b, items: picked().map(([Q, m]) => [Q, m, offset(Q, B)]) }; return; }
+    }
+    letGo(); active.loop = [q]; onChange();
+  }
+  // the marks of a drag that is under way, with the pen at p (in the units of the page state.sel.B)
+  function selMove(p) {
+    const { k, from, box: [a, b, c, d], items } = active.drag; let f, g = 1;
+    if (k === 'move') f = (x, y) => [x + p[0] - from[0], y + p[1] - from[1]];
+    else if (k === 'turn') { const X = (a + c) / 2, Y = (b + d) / 2; let t = Math.atan2(p[1] - Y, p[0] - X) - Math.atan2(from[1] - Y, from[0] - X); const near45 = round(t / (Math.PI / 4)) * Math.PI / 4; if (abs(t - near45) < 0.05) t = near45; const C = Math.cos(t), S = Math.sin(t); f = (x, y) => [X + (x - X) * C - (y - Y) * S, Y + (x - X) * S + (y - Y) * C]; }
+    else { const X = k.includes('w') ? c : a, Y = k.includes('n') ? d : b, u = [from[0] - X, from[1] - Y]; g = max(0.12, ((p[0] - X) * u[0] + (p[1] - Y) * u[1]) / (u[0] * u[0] + u[1] * u[1])); f = (x, y) => [X + (x - X) * g, Y + (y - Y) * g]; }
+    const news = new Map(); for (const [Q, m, o] of items) { if (!news.has(Q)) news.set(Q, new Map()); news.get(Q).set(m.i, { ...m, ...(m.t === 'tx' ? { w: max(6, r2(m.w * g)) } : {}), p: m.p.map(q => { const [x, y] = f(q[0], q[1] + o); return [r2(x), r2(y - o), ...q.slice(2)]; }) }); }
+    news.forEach((l, Q) => alter(Q, (active.was.get(Q) || Q.marks).map(m => l.get(m.i) || m))); frameSel();
+  }
+  function selUp(e) {
+    const { P, loop, drag, was } = active; active = null; soon();
+    if (drag) {                        // a mark that was moved onto another page goes there
+      const moved = picked(); if (!was.size) return; const B = state.sel.B, l = new Map(), get = Q => { if (!l.has(Q)) l.set(Q, Q.marks); return l.get(Q); }, sel = [];
+      for (const [Q, m] of moved) { const [H, n] = home(Q, m); if (H === Q) l.set(Q, get(Q).map(x => (x === m ? n : x))); else { l.set(Q, get(Q).filter(x => x !== m)); l.set(H, [...get(H), n]); } sel.push([H, n.i]); }
+      was.forEach((old, Q) => { Q.marks = old; }); state.sel = { B, l: sel }; change([...l].map(([Q, m]) => [Q.key, m])); return;
+    }
+    const xs = loop.map(q => q[0]), ys = loop.map(q => q[1]), small = max(...xs) - min(...xs) < 8 / scaleOf(P) && max(...ys) - min(...ys) < 8 / scaleOf(P), l = [];
+    const within = (x, y) => { let c = false; for (let i = 0, j = loop.length - 1; i < loop.length; j = i++) { const [a, b] = loop[i], [u, v] = loop[j]; if ((b > y) !== (v > y) && x < (u - a) * (y - b) / (v - b) + a) c = !c; } return c; };
+    if (small) { const [Q, dy] = pageAt(P, loop[0][1]); for (const N of [Q, ...beside(Q)]) { const at = [loop[0][0], loop[0][1] - dy - offset(N, Q)], m = [...N.marks].reverse().find(m => hits(m, at, 9 / scaleOf(P))); if (m) { l.push([N, m.i]); break; } } }
+    else for (const [N, dy] of [pageAt(P, min(...ys)), pageAt(P, max(...ys))].flatMap(([Q]) => [Q, ...beside(Q)]).filter((q, i, a) => a.indexOf(q) === i).map(Q => [Q, offset(Q, P)])) for (const m of N.marks) { const b = boxOf(m), pts = m.t === 'tx' ? [[b[0], b[1]], [b[2], b[1]], [b[2], b[3]], [b[0], b[3]]] : m.p; if (pts.filter(q => within(q[0], q[1] + dy)).length >= 0.6 * pts.length) l.push([N, m.i]); }
+    state.sel = l.length ? { B: P, l } : null; frameSel(); onChange();
+  }
+  const redo1 = f => { const l = new Map(); for (const [P, m] of picked()) l.set(P, (l.get(P) || P.marks).flatMap(x => (x === m ? f(m) : [x]))); if (l.size) change([...l].map(([P, m]) => [P.key, m])); };
+  function remove() { redo1(() => []); letGo(); onChange(); }
+  function repeat() {
+    const l = new Map(), sel = []; for (const [P, m] of picked()) { const [Q, n] = home(P, { ...shifted(m, 18, 18), i: id() }); l.set(Q, [...(l.get(Q) || Q.marks), n]); sel.push([Q, n.i]); } if (!l.size) return; const { B } = state.sel; change([...l].map(([P, m]) => [P.key, m])); state.sel = { B, l: sel }; frameSel(); onChange();
+  }
+  // o = { c }, { w: step } or { d }, for the marks picked
+  const restyle = o => redo1(m => { const n = { ...m }; if (o.c && COLORS[m.t].includes(o.c)) n.c = o.c; if (o.w != null) n.w = r2(WIDTHS[m.t][o.w] * (state.sel.B.w > 1000 ? 1.75 : 1)); if (o.d != null && (m.t === 'pen')) { if (o.d) n.d = o.d; else delete n.d; } return [n]; });
+
+  /* ---------- text ---------- */
+  let ed = null, spot = null;          // the text being typed; where the text tool was tapped
+  // Safari on the iPad shows its keyboard only for a focus set in the tap itself, so the box opens in the touchend or in the click
+  function openText() {
+    if (!spot || state.tool !== 'tx') return; const { P, q } = spot; spot = null; endText(); const [Q, dy] = pageAt(P, q[1]), at = [q[0], q[1] - dy], old = [...Q.marks].reverse().find(m => m.t === 'tx' && hits(m, at, 3)), w = old ? old.w : WIDTHS.tx[state.tx.w] * (P.w > 1000 ? 1.75 : 1), el = document.createElement('textarea');
+    ed = { P: Q, old, w, c: old ? old.c : state.tx.c, x: old ? old.p[0][0] : max(4, at[0]), y: old ? old.p[0][1] : at[1] - w * 0.6, el }; el.className = 'typing'; el.setAttribute('aria-label', 'Text'); el.value = old ? old.x : ''; el.spellcheck = false; el.wrap = 'off'; el.rows = 1;
+    const fit = () => { const t = words({ x: el.value || ' ', w }); Object.assign(el.style, { left: ed.x + 'px', top: ed.y + 'px', fontSize: w + 'px', width: t.w + w + 'px', height: t.h + 2 + 'px', color: `var(--pen-${ed.c})` }); };
+    el.oninput = fit; el.onkeydown = e => { e.stopPropagation(); if (e.key === 'Escape') endText(); }; el.onblur = endText; if (old) element(old).style.visibility = 'hidden'; Q.el.append(el); fit(); el.focus();
+  }
+  function endText() {
+    if (!ed) return; const { P, old, w, c, x, y, el } = ed, room = P.w - x - 8; ed = null; el.onblur = null; el.remove(); if (old) element(old).style.visibility = '';
+    // a line that would leave the page is broken between two words
+    const wide = t => { pen2d.font = `${w}px ${css('--f-body')}`; return pen2d.measureText(t).width; }, text = el.value.replace(/\r/g, '').replace(/\s+$/, '').split('\n').flatMap(line => { const out = []; let now = ''; for (const t of line.split(/(?<= )/)) { if (now && wide((now + t).trimEnd()) > room) { out.push(now.trimEnd()); now = ''; } now += t; } return [...out, now]; }).join('\n').slice(0, 2000);
+    if (old && (text === old.x)) return; if (!text.trim()) { if (old) change([[P.key, P.marks.filter(m => m !== old)]]); return; }
+    const [Q, m] = home(P, { i: old ? old.i : id(), t: 'tx', c, w: r2(w), x: text, p: [[r2(x), r2(y)]] }); if (Q === P) change([[P.key, old ? P.marks.map(k => (k === old ? m : k)) : [...P.marks, m]]]); else change([[P.key, P.marks.filter(k => k !== old)], [Q.key, [...Q.marks, m]]]);
+  }
+
   function add(e) {
-    const { P, m, soft } = active, raw = place(P, e), pr = e.pointerType === 'pen' && e.pressure > 0 && m.t === 'pen' ? e.pressure : null;
+    const { P, m, soft } = active, raw = place(P, e), pr = e.pointerType === 'pen' && e.pressure > 0 && (m.t === 'pen' || m.t === 'pc') && !m.d ? e.pressure : null;
     if (!active.soft) active.soft = [...raw, pr]; else { soft[0] += (raw[0] - soft[0]) * 0.55; soft[1] += (raw[1] - soft[1]) * 0.55; if (pr != null) soft[2] += (pr - soft[2]) * 0.3; }      // takes out the tremor of a fast stylus
     const s = active.soft, l = m.p[m.p.length - 1]; if (l && hypot(s[0] - l[0], s[1] - l[1]) * scaleOf(P) < 0.6) return; m.p.push([r2(s[0]), r2(s[1]), ...(s[2] == null ? [] : [r2(s[2])])]);
   }
@@ -160,41 +282,62 @@ const Ink = (() => {
     if (isHand(e) || (e.pointerType === 'touch' && touches.size > 1)) return;
     if (active) { if (e.pointerType === 'pen' && active.type !== 'pen') drop(); else return; }
     e.preventDefault(); try { P.pad.setPointerCapture(e.pointerId); } catch (x) { /* already gone */ }
-    active = { P, id: e.pointerId, type: e.pointerType, t0: e.timeStamp };
-    if (side || state.tool === 'eraser') { active.was = P.marks; active.rub = true; rub(P, place(P, e)); return; }
-    if (state.tool === 'laser') { active.laser = true; laser.push([e.clientX, e.clientY, performance.now(), 1]); soon(); return; }
-    const s = state[state.tool]; active.m = { i: id(), t: state.tool, c: s.c, w: r2(WIDTHS[state.tool][s.w] * (P.w > 1000 ? 1.75 : 1)), p: [] }; add(e); hold(e); soon();
+    active = { P, id: e.pointerId, type: e.pointerType, t0: e.timeStamp, at0: [e.clientX, e.clientY], far: 0, undo: undo.length }; const { tool } = state;
+    if (side || tool === 'eraser') { active.was = new Map(); active.rub = true; rub(P, place(P, e)); return; }
+    if (tool === 'laser') { active.laser = true; laser.push([e.clientX, e.clientY, performance.now(), 1]); soon(); return; }
+    if (tool === 'tx') { active.type2 = 'tx'; active.q = place(P, e); return; }
+    if (tool === 'select') { selDown(P, e); return; }
+    const s = state[tool], big = P.w > 1000 ? 1.75 : 1; active.m = { i: id(), t: tool === 'shape' ? 'pen' : tool, c: s.c, w: r2(WIDTHS[tool][s.w] * big), ...(s.d ? { d: s.d } : {}), p: [] };
+    if (tool === 'shape') { active.from = place(P, e); active.m.s = 1; active.m.p = [active.from]; } else { add(e); hold(e); } soon();
   }
   function move(e) {
-    if (!active || active.id !== e.pointerId) return; const l = e.getCoalescedEvents ? e.getCoalescedEvents() : [], all = l.length ? l : [e];
-    if (active.rub) all.forEach(q => rub(active.P, place(active.P, q))); else if (active.laser) { all.forEach(q => laser.push([q.clientX, q.clientY, performance.now()])); soon(); } else { if (!active.m.s) all.forEach(add); hold(e); soon(); }
+    if (!active || active.id !== e.pointerId) return; const l = e.getCoalescedEvents ? e.getCoalescedEvents() : [], all = l.length ? l : [e], { P } = active; active.far = max(active.far, hypot(e.clientX - active.at0[0], e.clientY - active.at0[1]));
+    if (active.rub) all.forEach(q => rub(P, place(P, q))); else if (active.laser) { all.forEach(q => laser.push([q.clientX, q.clientY, performance.now()])); soon(); }
+    else if (active.q) return; else if (active.loop) { all.forEach(q => active.loop.push(place(P, q))); soon(); } else if (active.drag) { if (active.far > 3) { const q = place(P, e); selMove([q[0], q[1] + offset(P, state.sel.B)]); } }
+    else if (active.from) { const { m, from } = active, q = place(P, e); m.p = InkShapes.path(InkShapes.make(state.shape.k, from, q, { h: max(11 * (P.w > 1000 ? 1.75 : 1), m.w * 4.5), least: 2, even: e.shiftKey })).map(v => [r2(v[0]), r2(v[1])]); soon(); }
+    else { if (!active.m.s) all.forEach(add); hold(e); soon(); }
+  }
+  /* Two quick taps of the Pencil on one spot change to the eraser, and back to the tool before it. The two dots do not stay. The spot is
+     small and the time short, so that the dots of a colon are not taken for it. After js/ink.js of ml-to-genai by Sabit Ekin. */
+  let tap = null, before = 'pen';
+  function flips(a, e) {
+    const p = tap; tap = null; if (a.type !== 'pen' || a.far > 5 || e.timeStamp - a.t0 > 220 || !['pen', 'pc', 'hl', 'eraser'].includes(state.tool) || (a.rub && undo.length > a.undo)) return false;
+    if (!p || a.t0 - p.t > 300 || hypot(a.at0[0] - p.at[0], a.at0[1] - p.at[1]) > 8) { tap = { at: a.at0, t: e.timeStamp, undo: a.undo }; return false; }
+    while (undo.length > p.undo) step(undo, redo); redo = []; if (state.tool === 'eraser') state.tool = before; else { before = state.tool; state.tool = 'eraser'; } onChange('flip'); return true;
   }
   function up(e) {
     if (!active || active.id !== e.pointerId) return; const { P, m, was } = active; if (e.type === 'pointercancel' && active.type === 'touch') { drop(); return; }
-    clearTimeout(active.timer); if (active.rub) { const l = P.marks; active = null; if (l !== was) { P.marks = was; change([[P.key, l]]); } return; }
-    if (m) { if (!m.s && e.type === 'pointerup') { active.soft = null; add(e); } const b = blockAt(P, m.p[0]); if (b) { m.b = b.dataset.b; m.y = r2(topOf(P, b)); } }
-    active = null; soon(); if (m) change([[P.key, [...P.marks, m]]]);
+    clearTimeout(active.timer); const a = active; if (a.loop || a.drag) { selUp(e); return; } if (a.q) { active = null; if (a.far < 12 && e.type === 'pointerup') spot = { P, q: a.q }; return; }
+    if (a.rub) { active = null; commit(was); flips(a, e); return; }
+    if (a.from && a.far < 5) { active = null; soon(); return; }
+    if (m && !m.s && e.type === 'pointerup') { active.soft = null; add(e); } active = null; soon(); if (m) { const [Q, n] = home(P, m); change([[Q.key, [...Q.marks, n]]]); flips(a, e); }
   }
 
   function attach(el, key, w, h) {
-    const svg = c => { const s = document.createElementNS(NS, 'svg'); s.setAttribute('viewBox', `0 0 ${w} ${h}`); s.setAttribute('class', 'marks ' + c); s.setAttribute('aria-hidden', 'true'); el.append(s); return s; };
-    const P = { el, key, w, h, marks: [], hl: svg('hl'), pen: svg('pen'), pad: document.createElement('div') }; P.pad.className = 'pad'; el.append(P.pad); pages.set(key, P);
+    const svg = c => { const s = document.createElementNS(NS, 'svg'); s.setAttribute('class', 'marks ' + c); s.setAttribute('aria-hidden', 'true'); el.append(s); return s; };
+    const P = { el, key, w, h, prev: null, next: null, flows: h > w, marks: [], hl: svg('hl'), pen: svg('pen'), pad: document.createElement('div') }; P.pad.className = 'pad'; el.append(P.pad); pages.set(key, P);
     P.pad.addEventListener('pointerdown', e => down(P, e)); P.pad.addEventListener('pointermove', move); P.pad.addEventListener('pointerup', up); P.pad.addEventListener('pointercancel', up);
-    P.pad.addEventListener('contextmenu', e => e.preventDefault());
+    P.pad.addEventListener('click', openText); P.pad.addEventListener('contextmenu', e => e.preventDefault());
     // iPad Safari takes quick touches for taps, a text selection or Scribble and then drops their pointer events. Claiming the touch stops that,
     // and keeps the Pencil from scrolling. A finger's touch is left alone, so that it can scroll and zoom.
-    const claim = e => { if (state.tool && e.cancelable && (performance.now() - penT < REST || [...e.touches, ...e.changedTouches].some(t => t.touchType === 'stylus' || (state.pencil && 2 * max(t.radiusX || 0, t.radiusY || 0) > PALM)))) e.preventDefault(); };
+    const claim = e => { if (e.type === 'touchend') openText(); if (state.tool && e.cancelable && (performance.now() - penT < REST || [...e.touches, ...e.changedTouches].some(t => t.touchType === 'stylus' || (state.pencil && 2 * max(t.radiusX || 0, t.radiusY || 0) > PALM)))) e.preventDefault(); };
     ['touchstart', 'touchmove', 'touchend'].forEach(t => P.pad.addEventListener(t, claim, { passive: false }));
   }
-  const saveLook = () => { try { localStorage.setItem('oa-ink', JSON.stringify({ pen: state.pen, hl: state.hl })); } catch (e) { /* none */ } };
+  const saveLook = () => { try { localStorage.setItem('oa-ink2', JSON.stringify(Object.fromEntries(Object.keys(LOOK).map(t => [t, state[t]])))); } catch (e) { /* none */ } };
+  function readLook() { const v = JSON.parse(localStorage.getItem('oa-ink2') || '{}'); for (const t in LOOK) { const o = v[t] || {}, s = state[t]; if (COLORS[t] && COLORS[t].includes(o.c)) s.c = o.c; if (WIDTHS[t] && WIDTHS[t][o.w]) s.w = o.w; if (['', 'dash', 'dot'].includes(o.d) && 'd' in s) s.d = o.d; if (KINDS.includes(o.k)) s.k = o.k; if (o.m === 'part' || o.m === 'whole') s.m = o.m; } }
   return {
-    state, COLORS, WIDTHS, pages, attach, outline, token, css, change, extras,
-    async start(name, keys, tell) {
-      prefix = name + '/'; onChange = tell; try { state.pencil = sessionStorage.getItem('oa-pencil') === '1'; const v = JSON.parse(localStorage.getItem('oa-ink') || '{}'); for (const t of ['pen', 'hl']) if (v[t] && COLORS[t].includes(v[t].c) && WIDTHS[t][v[t].w]) state[t] = { c: v[t].c, w: v[t].w }; } catch (e) { /* none */ }
-      for (const k of keys) extras[k] = await read(k); await Promise.all([...pages.values()].map(async P => { const v = await read(P.key); if (v) { const had = P.marks; P.marks = [...clean(v.marks), ...had]; } }));
+    state, COLORS, WIDTHS, KINDS, OPACITY, pages, attach, outline, words, boxOf, token, css, change, extras, picked, remove, repeat, restyle,
+    // made() runs when the extras are known and before the marks are read: it can add the reader's own pages
+    async start(name, keys, tell, made) {
+      prefix = name + '/'; onChange = tell; try { state.pencil = sessionStorage.getItem('oa-pencil') === '1'; readLook(); } catch (e) { /* none */ }
+      for (const k of keys) extras[k] = await read(k); if (made) made(); await Promise.all([...pages.values()].map(P => this.load(P)));
     },
-    settle: () => { if (!active) pages.forEach(P => { if (P.marks.length) settle(P); draw(P); }); },
-    pick(tool) { if (active) drop(); state.tool = tool; onChange(); }, look(t, o) { Object.assign(state[t], o); saveLook(); onChange(); },
+    async load(P) { const v = await read(P.key); if (v) { const had = P.marks; P.marks = [...clean(v.marks), ...had]; } },
+    // which pages follow each other without a gap (none: the pages are apart)
+    link(l) { pages.forEach(P => { P.prev = P.next = null; }); state.flow = l.length > 0; l.forEach((P, i) => { P.prev = l[i - 1] || null; P.next = l[i + 1] || null; }); },
+    detach(k) { const P = pages.get(k); if (P) { pages.delete(k); if (state.sel) letGo(); } }, offset, tall, near: blockAt, topOf,
+    settle: () => { if (!active) pages.forEach(P => { if (P.marks.length) settle(P); }); pages.forEach(P => { if (!P.flows || P.el.getClientRects().length) draw(P); }); frameSel(); },
+    pick(tool) { if (active) drop(); endText(); if (tool !== 'select') letGo(); state.tool = tool; onChange(); }, look(t, o) { Object.assign(state[t], o); saveLook(); onChange(); },
     finger(on) { state.finger = on; onChange(); }, undo: () => step(undo, redo), redo: () => step(redo, undo), can: () => [undo.length, redo.length], busy: () => !!active,
     keep(k, v) { extras[k] = v; keep(k); }, flush, clean, redraw: soon
   };

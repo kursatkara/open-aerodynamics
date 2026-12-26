@@ -15,19 +15,23 @@
   <p class="note">Marks stay on this device, in this browser. {{license}}</p>
 </aside>
 <main id="main">
-<div id="notes">
+<div id="notes"><div id="roll">
 {{notes}}
-</div>
+</div></div>
 <div id="slides" hidden>
 {{slides}}
 </div>
 </main>
 <div class="tools" id="tools" role="toolbar" aria-label="Pen and pages">
   <button type="button" class="btn pen-only" id="tPen" aria-label="Pen" title="Pen (P)"></button>
+  <button type="button" class="btn pen-only" id="tPencil" aria-label="Pencil" title="Pencil (B)"></button>
   <button type="button" class="btn pen-only" id="tHl" aria-label="Highlighter" title="Highlighter (H)"></button>
+  <button type="button" class="btn pen-only" id="tShape" aria-label="Shapes" title="Shapes (U)"></button>
+  <button type="button" class="btn pen-only" id="tText" aria-label="Text" title="Text (T)"></button>
   <button type="button" class="btn pen-only" id="tEraser" aria-label="Eraser" title="Eraser (E)"></button>
+  <button type="button" class="btn pen-only" id="tSelect" aria-label="Select marks" title="Select marks (V)"></button>
   <button type="button" class="btn pen-only" id="tLaser" aria-label="Laser pointer" title="Laser pointer (K)"></button>
-  <button type="button" class="btn pen-only swatch" id="bColor" aria-label="Color and width" title="Color and width" hidden><i></i></button>
+  <button type="button" class="btn pen-only swatch" id="bColor" aria-label="Settings of this tool" title="Color, thickness and style" hidden><i></i></button>
   <span class="sep pen-only"></span>
   <button type="button" class="btn pen-only" id="bUndo" aria-label="Undo" title="Undo"></button>
   <button type="button" class="btn pen-only" id="bRedo" aria-label="Redo" title="Redo"></button>
@@ -35,11 +39,20 @@
   <button type="button" class="btn deck-only" id="bPrev" aria-label="Previous slide"></button>
   <span class="pos" id="pos" aria-live="off"></span>
   <button type="button" class="btn deck-only" id="bNext" aria-label="Next slide"></button>
+  <button type="button" class="btn deck-only pen-only" id="bAdd" aria-label="Add an empty slide" title="Add an empty slide after this one (N)"></button>
   <span class="sep"></span>
   <button type="button" class="btn" id="bPdf">Save PDF</button>
   <button type="button" class="btn" id="bMore" aria-label="More" title="More"></button>
 </div>
 <div class="pop" id="pop" role="group" aria-label="Options" hidden></div>
+<section class="look" id="look" aria-label="Design" hidden>
+  <div class="set"><h2>Design</h2><div class="cards" id="lookCards" role="group" aria-label="Design">{{looks}}</div></div>
+  <div class="set"><h2>Lines on the paper</h2><div class="seg" id="lookLines" role="group" aria-label="Lines on the paper"><button type="button" class="btn" data-v="none">None</button><button type="button" class="btn" data-v="ruled">Ruled</button><button type="button" class="btn" data-v="grid">Grid</button><button type="button" class="btn" data-v="eng">Fine grid</button><button type="button" class="btn" data-v="dots">Dots</button></div></div>
+  <div class="set"><h2>Light or dark</h2><div class="seg" id="lookTheme" role="group" aria-label="Light or dark"><button type="button" class="btn" data-v="">Like the device</button><button type="button" class="btn" data-v="light">Light</button><button type="button" class="btn" data-v="dark">Dark</button></div></div>
+  <div class="set" id="lookFlow"><h2>Notes</h2><div class="seg" id="lookLayout" role="group" aria-label="Layout of the notes"><button type="button" class="btn" data-v="flow">One continuous page</button><button type="button" class="btn" data-v="pages">Separate pages</button></div></div>
+  <label class="on"><input type="checkbox" id="lookPdf">Use this design in saved PDFs too</label>
+  <p class="note">Figures keep their own colors, because red and blue stand for high and low pressure. The size of the text follows the − and + buttons, so that your marks stay on the same words.</p>
+</section>
 <div class="toast" id="toast" role="status" hidden></div>
 <input type="file" id="file" accept=".json,application/json" hidden aria-label="Backup of marks">
 <dialog id="dlg" aria-labelledby="dlgT"><h2 id="dlgT"></h2><button type="button" class="btn x" id="dlgX" aria-label="Close">✕</button><div id="dlgB"></div></dialog>

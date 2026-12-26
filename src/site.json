@@ -30,7 +30,33 @@
     {
       "n": 1,
       "group": "Fundamentals",
-      "title": "Foundations"
+      "title": "Foundations",
+      "summary": "What the air is, which numbers describe a flow, and the laws and measurements that everything else rests on.",
+      "sections": [
+        {
+          "slug": "similarity-and-atmosphere",
+          "title": "Similarity and the Atmosphere",
+          "level": "Undergraduate, with two graduate pages",
+          "summary": "When a model in a tunnel tells the truth about an airplane, and what the air is like where the airplane flies.",
+          "description": "Dimensional analysis, Reynolds and Mach numbers, and the standard atmosphere: notes and slides to write on, live figures, practice problems with worked solutions and a Colab notebook. Buckingham’s theorem, pressure and density altitude, equivalent airspeed, and cryogenic wind tunnels.",
+          "playground": "low-speed-wind-tunnel",
+          "figure": "atmos",
+          "notebook": "notebooks/similarity-and-atmosphere.ipynb",
+          "scripts": [
+            "atmosphere.js"
+          ]
+        },
+        {
+          "slug": "conservation-laws",
+          "title": "Conservation Laws",
+          "level": "Undergraduate, with two graduate pages",
+          "summary": "Mass and momentum for a volume of any size: the drag of a plate, Bernoulli’s equation, the thrust of a propeller, and the Navier–Stokes equations.",
+          "description": "Control volumes in aerodynamics: notes and slides to write on, live figures, practice problems with worked solutions and a Colab notebook. Mass and momentum balance, momentum thickness, Bernoulli’s equation, the actuator disk, the Navier–Stokes equations and channel flow.",
+          "playground": "pitot-tube-venturi",
+          "figure": "volume",
+          "notebook": "notebooks/conservation-laws.ipynb"
+        }
+      ]
     },
     {
       "n": 2,
@@ -126,6 +152,26 @@
     }
   ],
   "playgrounds": [
+    {
+      "slug": "low-speed-wind-tunnel",
+      "title": "Low-Speed Wind Tunnel",
+      "summary": "Set the test-section speed with the contraction and the pressure drop, read the water manometer, and turn an airfoil in the flow.",
+      "description": "Interactive low-speed wind tunnel: the test-section speed from Bernoulli’s equation and continuity, a water manometer, and the pressure distribution and lift of a NACA airfoil from a panel method.",
+      "image_alt": "Low-speed wind tunnel with a contraction, a water manometer and an airfoil in the test section, the pressure coefficient along the airfoil, and a table of speeds and lift",
+      "section": "similarity-and-atmosphere",
+      "scripts": [
+        "core.js",
+        "quasi1d.js"
+      ]
+    },
+    {
+      "slug": "pitot-tube-venturi",
+      "title": "Pitot Tube and Venturi",
+      "summary": "Measure the speed of air from a pressure difference. Move a Pitot-static tube along a duct, narrow the throat, and read two water manometers.",
+      "description": "Interactive Venturi and Pitot-static tube in incompressible flow: static and total pressure along a duct, two water manometers, and the speeds that follow from Bernoulli and continuity.",
+      "image_alt": "Duct with a throat, streamlines, wall pressure taps and a Pitot-static tube, the static and total pressure along the duct, two water manometers and a table of values",
+      "section": "conservation-laws"
+    },
     {
       "slug": "thin-airfoil-theory",
       "title": "Thin Airfoil Theory",

@@ -3,7 +3,7 @@
   "remach": "Re=\\frac{\\rho_\\infty V_\\infty c}{\\mu_\\infty},\\qquad M_\\infty=\\frac{V_\\infty}{a_\\infty}",
   "hydro": "dp=-\\rho g_0\\,dh",
   "gas": "p=\\rho RT",
-  "gradient": "\\frac p{p_1}=\\left(\\frac T{T_1}\\right)^{-g_0/(\\lambda R)},\\qquad\\frac\\rho{\\rho_1}=\\left(\\frac T{T_1}\\right)^{-g_0/(\\lambda R)-1}",
+  "gradient": "\\frac p{p_1}=\\left(\\frac T{T_1}\\right)^n,\\quad\\frac\\rho{\\rho_1}=\\left(\\frac T{T_1}\\right)^{n-1},\\quad n=-\\frac{g_0}{\\lambda R}",
   "iso": "\\frac p{p_1}=\\frac\\rho{\\rho_1}=e^{-g_0(h-h_1)/(RT)}",
   "sound": "a=\\sqrt{\\gamma RT},\\qquad\\gamma=1.4",
   "sutherland": "\\mu=1.458\\times10^{-6}\\,\\frac{T^{3/2}}{T+110.4}",

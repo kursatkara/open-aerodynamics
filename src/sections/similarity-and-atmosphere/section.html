@@ -153,7 +153,7 @@
       <tr><td>\(V_\infty\)</td><td>\(0.80\,a\)</td><td>{{v:e2.V}} m/s</td></tr>
       <tr><td>\(Re\)</td><td>\(\rho V_\infty c/\mu\)</td><td>{{v:e2.Re}} million</td></tr>
     </table>
-  </div><aside><p>The exponent is \(-g_0/(\lambda R)=5.2559\).</p><p>At 9000 m the density is {{v:e2.s%}}% of the sea-level value, but the viscosity has fallen by only {{v:e2.m%}}%. The kinematic viscosity \(\nu=\mu/\rho\) is {{v:e2.nu}} times as large.</p></aside></div>
+  </div><aside><p>The exponent is \(n=-g_0/(\lambda R)=5.2559\).</p><p>At 9000 m the density is {{v:e2.s%}}% of the sea-level value, but the viscosity has fallen by only {{v:e2.m%}}%. The kinematic viscosity \(\nu=\mu/\rho\) is {{v:e2.nu}} times as large.</p></aside></div>
   <div class="key"><b>To remember.</b> Pressure and density fall to about one half at 5.5 and 6.7 km. The speed of sound falls from 340 to 295 m/s and stays there in the lower stratosphere.</div>
 </section>
 
@@ -164,7 +164,7 @@
       {{eq:hydro}}
       {{eq:gas}}
       <p>Below 11 km, with \(\lambda=-0.0065\) K/m:</p>
-      {{eq:gradient}}
+      <div class="eq">\[ \frac p{p_1}=\left(\frac T{T_1}\right)^n,\qquad n=-\frac{g_0}{\lambda R}=5.256 \]</div>
     </div>
     <div class="space"><span>Integrate \(dp/p=-g_0\,dh/(RT)\) for \(T=T_1+\lambda(h-h_1)\)</span></div>
   </div>
@@ -215,7 +215,7 @@
       <tr><td>Density altitude</td><td>\(\dfrac{288.15}{0.0065}\left[1-\left(\dfrac{{{v:e3.rho}}}{1.225}\right)^{0.23496}\right]\)</td><td>{{v:e3.hd}} m</td></tr>
       <tr><td>\(V_\infty\)</td><td>\(35\sqrt{1.225/{{v:e3.rho}}}\)</td><td>{{v:e3.V}} m/s</td></tr>
     </table>
-  </div><aside><p>The exponents are the inverses of 5.2559 and 4.2559. The density falls with the lower power because \(T\) in \(\rho=p/(RT)\) falls too.</p><p>The heat adds {{v:e3.d}} m to the altitude that the wing feels.</p></aside></div>
+  </div><aside><p>The exponents are \(1/n\) and \(1/(n-1)\), with \(n=5.2559\). The density falls with the lower power because \(T\) in \(\rho=p/(RT)\) falls too.</p><p>The heat adds {{v:e3.d}} m to the altitude that the wing feels.</p></aside></div>
   <div class="r"><div>
     <p>The airplane has to reach a speed that is {{v:e3.v%}}% higher than at sea level. At the same acceleration this takes {{v:e3.r%}}% more runway, since the distance grows with \(V_\infty^2\). The engine also has less air to work with.</p>
   </div></div>
@@ -345,7 +345,7 @@
 
 <section class="page" id="n-reference" data-title="Key equations and further reading">
   <h2>Key equations</h2>
-  <div class="keyeq"><div><h3>Similarity</h3>{{tex:cl}}{{tex:remach}}{{tex:nondim}}{{tex:rem}}</div><div><h3>Atmosphere</h3>{{tex:hydro}}{{tex:gas}}{{tex:gradient}}{{tex:iso}}{{tex:sound}}{{tex:sutherland}}{{tex:eas}}</div></div>
+  <div class="keyeq"><div><h3>Similarity</h3>{{tex:cl}}{{tex:remach}}{{tex:rem}}{{tex:level}}</div><div><h3>Atmosphere</h3>{{tex:hydro}}{{tex:gas}}{{tex:gradient}}{{tex:iso}}{{tex:sound}}{{tex:sutherland}}{{tex:eas}}</div></div>
   <h3>Symbols</h3>
   <table class="sym">
     <tr><td>\(\rho\), \(p\), \(T\)</td><td>density, pressure, temperature</td><td>\(a\), \(\mu\), \(\nu\)</td><td>speed of sound, viscosity, \(\mu/\rho\)</td></tr>
