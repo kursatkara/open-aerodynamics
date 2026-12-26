@@ -37,9 +37,15 @@ function shell(o) {
 }
 
 /* ---------- a section ---------- */
+// its shared scripts, its own list of figures and its numbers. S.scripts names shared scripts beyond airfoil.js and fig.js
+const LIBS = { 'airfoil.js': 'AF', 'boundary.js': 'BL', 'potential.js': 'PF', 'viscous.js': 'VI', 'polars.js': 'POLARS', 'gas.js': 'GAS' }, loaded = {};
+function load(S) {
+  if (loaded[S.slug]) return loaded[S.slug]; const dir = `src/sections/${S.slug}/`, box = { module: {}, Math }; vm.runInNewContext(rd('src/shared/fig.js'), box);
+  const L = { FIG: box.module.exports }; for (const f of ['airfoil.js', ...(S.scripts || [])]) L[LIBS[f]] = require('../src/shared/' + f);
+  vm.runInNewContext(rd(dir + 'figures.js'), { ...L, Math, console, isFinite, Object, Array, Number, Float64Array }); return (loaded[S.slug] = { ...L, v: require('../' + dir + 'numbers.js')(L) });
+}
 function section(S, set) {
-  const dir = `src/sections/${S.slug}/`, FIG = require('../src/shared/fig.js'), AF = require('../src/shared/airfoil.js'); vm.runInNewContext(rd(dir + 'figures.js'), { FIG, AF, Math, console, isFinite, Object, Array });
-  const v = require('../' + dir + 'numbers.js')({ AF, FIG }), eqs = JSON.parse(rd(dir + 'equations.json')), probs = JSON.parse(rd(dir + 'practice.json')), out = `learn/${S.slug}.html`, live = site.base + out;
+  const dir = `src/sections/${S.slug}/`, { FIG, v } = load(S), eqs = JSON.parse(rd(dir + 'equations.json')), probs = JSON.parse(rd(dir + 'practice.json')), out = `learn/${S.slug}.html`, live = site.base + out;
   const pick = (o, k, what) => { if (!(k in o)) throw new Error(`${S.slug}: unknown ${what} "${k}"`); return o[k]; }, val = t => t.replace(/\{\{v:([^}]+)\}\}/g, (m, k) => pick(v, k, 'number'));
   let src = rd(dir + 'section.html').replace(/<!--[\s\S]*?-->/g, '');
   // every block gets a name made from its source text, to which the marks on it are tied; the same text twice on a page gets a, b, ...
@@ -70,11 +76,13 @@ function section(S, set) {
   const toc = l => l.map(p => `<li><a href="#${p.id}">${p.title}</a></li>`).join('');
   // from a page to the slide on the same subject, and back
   const near = {}; pages.forEach((p, i) => { const other = q => q.slide !== p.slide; near[p.id] = ((p.slide ? pages.slice(0, i).reverse().find(other) : pages.slice(i, pages.length).slice(1, 2).find(other) || pages.slice(0, i).reverse().find(other)) || pages.find(other)).id; });
-  const js = script(`${S.slug}.js`, ['src/shared/airfoil.js', 'src/shared/fig.js', dir + 'figures.js', 'src/shared/ink-shapes.js', 'src/shared/ink.js', 'src/shared/export.js', 'src/shared/reader.js', 'src/shared/theme.js']);
+  const js = script(`${S.slug}.js`, ['src/shared/airfoil.js', ...(S.scripts || []).map(f => 'src/shared/' + f), 'src/shared/fig.js', dir + 'figures.js', 'src/shared/ink-shapes.js', 'src/shared/ink.js', 'src/shared/export.js', 'src/shared/reader.js', 'src/shared/theme.js']);
   const stamp = f => (has('docs/' + f) ? '?v=' + hash(fs.readFileSync(path.join(OUT, f))) : ''), pdf = k => `${S.slug}-${k}.pdf`, map = `assets/${S.slug}.map.json`;
   const data = { slug: S.slug, title: S.title, near, pdf: { notes: pdf('notes') + stamp('learn/' + pdf('notes')), slides: pdf('slides') + stamp('learn/' + pdf('slides')) }, map: '../' + map + stamp(map), lib: '../' + assets['pdf-lib.min.js'] };
   const controls = `<button type="button" class="btn" id="bContents" aria-expanded="false" aria-controls="drawer">Contents</button><div class="seg" role="group" aria-label="View"><button type="button" class="btn" id="vNotes" aria-pressed="true">Notes</button><button type="button" class="btn" id="vSlides" aria-pressed="false">Slides</button></div><div class="seg" id="zoomer" role="group" aria-label="Size"><button type="button" class="btn" id="zOut" aria-label="Smaller">−</button><button type="button" class="btn" id="zIn" aria-label="Larger">+</button></div><button type="button" class="btn" id="bLook" aria-expanded="false" aria-controls="look">Design</button>`;
-  const main = fill(rd('src/templates/section.html'), { ...S, looks: Object.entries(JSON.parse(rd('src/looks.json'))).map(([k, v]) => `<button type="button" data-look="${k}" data-lines="${v.lines}" aria-pressed="false"><i style="background:${v.l.paper};--b:${v.l.bar};--a:${v.l.accent}"></i>${v.name}</button>`).join(''), notebook: colab(S.notebook), ask: esc(ask(S.title)), license: LICENSE, notes: wrap(notes), slides: wrap(slides), notes_toc: toc(notes), slides_toc: toc(slides), dialogs: val(dialogs.join('\n')), data: JSON.stringify(data).replace(/</g, '\\u003c') });
+  // the sections before and after it in the same part
+  const l = S.part.sections, i = l.findIndex(q => q.slug === S.slug), beside = [[l[i - 1], 'Before'], [l[i + 1], 'Next']].filter(([q]) => q).map(([q, t]) => `<li><a href="${q.slug}.html">${t}: ${q.title}</a></li>`).join('');
+  const main = fill(rd('src/templates/section.html'), { ...S, beside, looks: Object.entries(JSON.parse(rd('src/looks.json'))).map(([k, v]) => `<button type="button" data-look="${k}" data-lines="${v.lines}" aria-pressed="false"><i style="background:${v.l.paper};--b:${v.l.bar};--a:${v.l.accent}"></i>${v.name}</button>`).join(''), notebook: colab(S.notebook), ask: esc(ask(S.title)), license: LICENSE, notes: wrap(notes), slides: wrap(slides), notes_toc: toc(notes), slides_toc: toc(slides), dialogs: val(dialogs.join('\n')), data: JSON.stringify(data).replace(/</g, '\\u003c') });
   let html = shell({ out, title: `${S.title} · ${site.name}`, description: S.description, image: S.slug + '-preview.png', body: 'reader', styles: [assets.style, set.css], controls, main, scripts: [js] });
   write(out, set(html, S.slug)); return { out, notes: notes.length, slides: slides.length };
 }
@@ -82,18 +90,18 @@ function section(S, set) {
 /* ---------- playgrounds and the home page ---------- */
 function playground(P) {
   const S = sections.find(s => s.slug === P.section), dir = `src/playgrounds/${P.slug}/`, out = `playgrounds/${P.slug}.html`;
-  const js = script(`play-${P.slug}.js`, ['src/shared/figures.js', 'src/shared/airfoil.js', dir + 'figure.js', 'src/shared/texmath.js', 'src/shared/theme.js', 'src/shared/playground.js']);
+  const js = script(`play-${P.slug}.js`, ['src/shared/figures.js', 'src/shared/airfoil.js', ...(P.scripts || []).map(f => 'src/shared/' + f), dir + 'figure.js', 'src/shared/texmath.js', 'src/shared/theme.js', 'src/shared/playground.js']);
   const related = `<li><a href="../learn/${S.slug}.html">${S.title}</a><span>The section with the derivation, examples and practice problems.</span></li><li><a href="../learn/${S.slug}.html#n-reference">Key equations</a><span>The relations used here, on one page.</span></li>`;
   write(out, shell({ out, title: `${P.title} Playground · ${site.name}`, description: P.description, image: P.slug + '-preview.png', styles: [assets.style, asset('playground.css', rd('src/shared/playground.css'))], main: fill(rd('src/templates/playground.html'), { title: P.title, image_alt: esc(P.image_alt), related, footer: FOOT }), scripts: [js] }));
 }
 function home(set) {
-  const FIG = require('../src/shared/fig.js'), thumb = k => `<svg viewBox="0 0 ${FIG.list[k].w} ${FIG.list[k].h}" aria-hidden="true">${FIG.svg(k, {})}</svg>`;
+  const first = sections.find(s => s.slug === site.cover), { FIG } = load(first), thumb = k => `<svg viewBox="0 0 ${FIG.list[k].w} ${FIG.list[k].h}" aria-hidden="true">${FIG.svg(k, {})}</svg>`;
   const cards = sections.map(S => `<article class="card"><a class="thumb" href="learn/${S.slug}.html" tabindex="-1" aria-hidden="true">${rd(`src/playgrounds/${S.playground}/thumb.svg`)}</a><div class="txt"><p class="eyebrow">${S.part.title}</p><h3><a href="learn/${S.slug}.html">${S.title}</a></h3><p>${S.summary}</p><p class="note">${S.level}</p><p class="acts"><a class="btn" href="learn/${S.slug}.html">Notes</a><a class="btn" href="learn/${S.slug}.html#slides">Slides</a><a class="btn" href="playgrounds/${S.playground}.html">Playground</a><a class="btn" href="learn/${S.slug}.html#n-practice1">Practice</a><a class="btn" href="${colab(S.notebook)}">Notebook</a></p></div></article>`).join('\n');
   const groups = [...new Set(site.parts.map(p => p.group))], topics = groups.map(g => `<div><h4>${g}</h4><ul>${site.parts.filter(p => p.group === g).map(p => `<li>${p.title}</li>`).join('')}</ul></div>`).join('');
   const item = ([t, u, d]) => `<li><a href="${esc(u)}">${t}</a><span>${d}</span></li>`;
   const plays = `<ul class="plain">${site.playgrounds.map(P => item([P.title, `playgrounds/${P.slug}.html`, P.summary])).join('')}</ul>`;
   const reference = sections.map(S => item([`Key equations: ${S.title.toLowerCase()}`, `learn/${S.slug}.html#n-reference`, 'Equations, symbols and further reading on one page.']) + item([`${S.title}: notes and slides as PDF`, `learn/${S.slug}-notes.pdf`, `The notes, without marks. <a class="inl" href="learn/${S.slug}-slides.pdf">The slides</a> are a separate file.`])).join('');
-  write('index.html', shell({ out: 'index.html', title: `${site.name}: ${site.tagline.toLowerCase()}`, description: `${site.tagline}. Notes and slides to write on, live figures, playgrounds, practice problems and notebooks in aerodynamics, by ${site.author}, ${site.affiliation}.`, image: sections[0].slug + '-preview.png', styles: [assets.style], main: fill(rd('src/templates/home.html'), { ...site, hero: thumb('model'), cards, topics, plays, tools: site.tools.map(item).join(''), reference, footer: FOOT }), scripts: [assets['theme.js']] }));
+  write('index.html', shell({ out: 'index.html', title: `${site.name}: ${site.tagline.toLowerCase()}`, description: `${site.tagline}. Notes and slides to write on, live figures, playgrounds, practice problems and notebooks in aerodynamics, by ${site.author}, ${site.affiliation}.`, image: first.slug + '-preview.png', styles: [assets.style], main: fill(rd('src/templates/home.html'), { ...site, hero: thumb('model'), cards, topics, plays, tools: site.tools.map(item).join(''), reference, footer: FOOT }), scripts: [assets['theme.js']] }));
 }
 
 /* ---------- what the offline copy holds ---------- */
@@ -143,5 +151,5 @@ async function main() {
   MJ.tex2svg('x'); set.css = asset('math.css', A.textContent(MJ.svgStylesheet()));
   for (const S of sections) { const r = section(S, set); console.log(r.out, r.notes, 'pages,', r.slides, 'slides'); } site.playgrounds.forEach(playground); home(); offline(); console.log('docs/ written');
 }
-module.exports = { site, sections, OUT, ROOT, build: main };
+module.exports = { site, sections, OUT, ROOT, load, build: main };
 if (require.main === module) main().catch(e => { console.error(e.message || e); process.exit(1); });

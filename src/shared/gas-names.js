@@ -1,0 +1,2 @@
+/* the functions of gas.js as plain names, for the figure engine of the playgrounds */
+const { Ag, AoAs, Mfromarea, Mfromp, Mofnu, Mstar, NS, T0T, TT0, betaMax, betaSonic, coneAt, coneFromBeta, coneMax, coneMaxOf, coneShock, coneState, critical, nozzle, nsFromMn, nu, numax, oblique, obliqueClosed, p0p, pitot, pm, pp0, rr0, shockFromBeta, slip, thetaMax, thetaOf, tmSlope, tmStep, turn, vOfM, valid, fanno, rayleigh } = GAS;
