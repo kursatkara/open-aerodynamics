@@ -1,0 +1,9 @@
+{
+  "encode": "a_j=\\frac{u_j}{\\|\\boldsymbol u\\|},\\qquad\\|\\boldsymbol u\\|^2=\\sum_{j=0}^{M-1}u_j^2,\\qquad M=2^n",
+  "qubit": "|\\psi\\rangle=a_0\\,|0\\rangle+a_1\\,|1\\rangle,\\qquad a_0^2+a_1^2=1",
+  "gates": "\\mathbf R(\\theta)=\\begin{pmatrix}\\cos\\frac\\theta2&-\\sin\\frac\\theta2\\\\[2pt]\\sin\\frac\\theta2&\\cos\\frac\\theta2\\end{pmatrix},\\qquad\\mathbf H=\\frac1{\\sqrt2}\\begin{pmatrix}1&1\\\\1&-1\\end{pmatrix}",
+  "born": "P(j)=a_j^2=\\frac{u_j^2}{\\|\\boldsymbol u\\|^2}",
+  "advect": "\\frac{\\partial u}{\\partial t}+c\\,\\frac{\\partial u}{\\partial x}=0,\\qquad c\\,\\Delta t=\\Delta x\\quad\\Rightarrow\\quad u_{j+1}(t+\\Delta t)=u_j(t)",
+  "read": "|u_j|\\approx\\|\\boldsymbol u\\|\\,\\sqrt{\\frac{h_j}{N}},\\qquad\\varepsilon\\approx\\frac12\\sqrt{\\frac MN}",
+  "mean": "P(0)=\\Big(\\frac1{\\sqrt M}\\sum_ja_j\\Big)^2=\\Big(\\frac{\\bar u}{u_{\\text{rms}}}\\Big)^2"
+}

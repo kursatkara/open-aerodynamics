@@ -1,0 +1,79 @@
+<svg viewBox="0 0 400 210" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+<polygon points="40,180 56,180 56,180 40,180" style="fill:var(--accent);stroke:none" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="60.5,180 76.5,180 76.5,180 60.5,180" style="fill:var(--accent);stroke:none" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="81,180 97,180 97,180 81,180" style="fill:var(--accent);stroke:none" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="101.5,180 117.5,180 117.5,156.2 101.5,156.2" style="fill:var(--accent);stroke:none" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="122,180 138,180 138,129.6 122,129.6" style="fill:var(--accent);stroke:none" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="142.5,180 158.5,180 158.5,106.7 142.5,106.7" style="fill:var(--accent);stroke:none" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="163,180 179,180 179,69.8 163,69.8" style="fill:var(--accent);stroke:none" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="183.5,180 199.5,180 199.5,36.4 183.5,36.4" style="fill:var(--accent);stroke:none" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="204,180 220,180 220,46.6 204,46.6" style="fill:var(--accent);stroke:none" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="224.5,180 240.5,180 240.5,63.6 224.5,63.6" style="fill:var(--accent);stroke:none" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="245,180 261,180 261,91.1 245,91.1" style="fill:var(--accent);stroke:none" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="265.5,180 281.5,180 281.5,124.3 265.5,124.3" style="fill:var(--accent);stroke:none" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="286,180 302,180 302,156.2 286,156.2" style="fill:var(--accent);stroke:none" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="306.5,180 322.5,180 322.5,156.2 306.5,156.2" style="fill:var(--accent);stroke:none" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="327,180 343,180 343,180 327,180" style="fill:var(--accent);stroke:none" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="347.5,180 363.5,180 363.5,180 347.5,180" style="fill:var(--accent);stroke:none" stroke-width="2" stroke-linejoin="round"/>
+<line x1="40" y1="177.6" x2="45.5" y2="176.9" style="stroke:var(--ink)" stroke-width="4"/>
+<line x1="45.5" y1="176.9" x2="50.9" y2="176" style="stroke:var(--ink)" stroke-width="4"/>
+<line x1="50.9" y1="176" x2="56.4" y2="174.9" style="stroke:var(--ink)" stroke-width="4"/>
+<line x1="56.4" y1="174.9" x2="61.9" y2="173.6" style="stroke:var(--ink)" stroke-width="4"/>
+<line x1="61.9" y1="173.6" x2="67.3" y2="171.9" style="stroke:var(--ink)" stroke-width="4"/>
+<line x1="67.3" y1="171.9" x2="72.8" y2="170" style="stroke:var(--ink)" stroke-width="4"/>
+<line x1="72.8" y1="170" x2="78.3" y2="167.6" style="stroke:var(--ink)" stroke-width="4"/>
+<line x1="78.3" y1="167.6" x2="83.7" y2="164.9" style="stroke:var(--ink)" stroke-width="4"/>
+<line x1="83.7" y1="164.9" x2="89.2" y2="161.7" style="stroke:var(--ink)" stroke-width="4"/>
+<line x1="89.2" y1="161.7" x2="94.7" y2="158" style="stroke:var(--ink)" stroke-width="4"/>
+<line x1="94.7" y1="158" x2="100.1" y2="153.9" style="stroke:var(--ink)" stroke-width="4"/>
+<line x1="100.1" y1="153.9" x2="105.6" y2="149.2" style="stroke:var(--ink)" stroke-width="4"/>
+<line x1="105.6" y1="149.2" x2="111.1" y2="144" style="stroke:var(--ink)" stroke-width="4"/>
+<line x1="111.1" y1="144" x2="116.5" y2="138.3" style="stroke:var(--ink)" stroke-width="4"/>
+<line x1="116.5" y1="138.3" x2="122" y2="132.2" style="stroke:var(--ink)" stroke-width="4"/>
+<line x1="122" y1="132.2" x2="127.5" y2="125.6" style="stroke:var(--ink)" stroke-width="4"/>
+<line x1="127.5" y1="125.6" x2="132.9" y2="118.7" style="stroke:var(--ink)" stroke-width="4"/>
+<line x1="132.9" y1="118.7" x2="138.4" y2="111.5" style="stroke:var(--ink)" stroke-width="4"/>
+<line x1="138.4" y1="111.5" x2="143.9" y2="104.1" style="stroke:var(--ink)" stroke-width="4"/>
+<line x1="143.9" y1="104.1" x2="149.3" y2="96.6" style="stroke:var(--ink)" stroke-width="4"/>
+<line x1="149.3" y1="96.6" x2="154.8" y2="89.3" style="stroke:var(--ink)" stroke-width="4"/>
+<line x1="154.8" y1="89.3" x2="160.3" y2="82.2" style="stroke:var(--ink)" stroke-width="4"/>
+<line x1="160.3" y1="82.2" x2="165.7" y2="75.4" style="stroke:var(--ink)" stroke-width="4"/>
+<line x1="165.7" y1="75.4" x2="171.2" y2="69.2" style="stroke:var(--ink)" stroke-width="4"/>
+<line x1="171.2" y1="69.2" x2="176.7" y2="63.7" style="stroke:var(--ink)" stroke-width="4"/>
+<line x1="176.7" y1="63.7" x2="182.1" y2="58.9" style="stroke:var(--ink)" stroke-width="4"/>
+<line x1="182.1" y1="58.9" x2="187.6" y2="55.1" style="stroke:var(--ink)" stroke-width="4"/>
+<line x1="187.6" y1="55.1" x2="193.1" y2="52.3" style="stroke:var(--ink)" stroke-width="4"/>
+<line x1="193.1" y1="52.3" x2="198.5" y2="50.6" style="stroke:var(--ink)" stroke-width="4"/>
+<line x1="198.5" y1="50.6" x2="204" y2="50" style="stroke:var(--ink)" stroke-width="4"/>
+<line x1="204" y1="50" x2="209.5" y2="50.6" style="stroke:var(--ink)" stroke-width="4"/>
+<line x1="209.5" y1="50.6" x2="214.9" y2="52.3" style="stroke:var(--ink)" stroke-width="4"/>
+<line x1="214.9" y1="52.3" x2="220.4" y2="55.1" style="stroke:var(--ink)" stroke-width="4"/>
+<line x1="220.4" y1="55.1" x2="225.9" y2="58.9" style="stroke:var(--ink)" stroke-width="4"/>
+<line x1="225.9" y1="58.9" x2="231.3" y2="63.7" style="stroke:var(--ink)" stroke-width="4"/>
+<line x1="231.3" y1="63.7" x2="236.8" y2="69.2" style="stroke:var(--ink)" stroke-width="4"/>
+<line x1="236.8" y1="69.2" x2="242.3" y2="75.4" style="stroke:var(--ink)" stroke-width="4"/>
+<line x1="242.3" y1="75.4" x2="247.7" y2="82.2" style="stroke:var(--ink)" stroke-width="4"/>
+<line x1="247.7" y1="82.2" x2="253.2" y2="89.3" style="stroke:var(--ink)" stroke-width="4"/>
+<line x1="253.2" y1="89.3" x2="258.7" y2="96.6" style="stroke:var(--ink)" stroke-width="4"/>
+<line x1="258.7" y1="96.6" x2="264.1" y2="104.1" style="stroke:var(--ink)" stroke-width="4"/>
+<line x1="264.1" y1="104.1" x2="269.6" y2="111.5" style="stroke:var(--ink)" stroke-width="4"/>
+<line x1="269.6" y1="111.5" x2="275.1" y2="118.7" style="stroke:var(--ink)" stroke-width="4"/>
+<line x1="275.1" y1="118.7" x2="280.5" y2="125.6" style="stroke:var(--ink)" stroke-width="4"/>
+<line x1="280.5" y1="125.6" x2="286" y2="132.2" style="stroke:var(--ink)" stroke-width="4"/>
+<line x1="286" y1="132.2" x2="291.5" y2="138.3" style="stroke:var(--ink)" stroke-width="4"/>
+<line x1="291.5" y1="138.3" x2="296.9" y2="144" style="stroke:var(--ink)" stroke-width="4"/>
+<line x1="296.9" y1="144" x2="302.4" y2="149.2" style="stroke:var(--ink)" stroke-width="4"/>
+<line x1="302.4" y1="149.2" x2="307.9" y2="153.9" style="stroke:var(--ink)" stroke-width="4"/>
+<line x1="307.9" y1="153.9" x2="313.3" y2="158" style="stroke:var(--ink)" stroke-width="4"/>
+<line x1="313.3" y1="158" x2="318.8" y2="161.7" style="stroke:var(--ink)" stroke-width="4"/>
+<line x1="318.8" y1="161.7" x2="324.3" y2="164.9" style="stroke:var(--ink)" stroke-width="4"/>
+<line x1="324.3" y1="164.9" x2="329.7" y2="167.6" style="stroke:var(--ink)" stroke-width="4"/>
+<line x1="329.7" y1="167.6" x2="335.2" y2="170" style="stroke:var(--ink)" stroke-width="4"/>
+<line x1="335.2" y1="170" x2="340.7" y2="171.9" style="stroke:var(--ink)" stroke-width="4"/>
+<line x1="340.7" y1="171.9" x2="346.1" y2="173.6" style="stroke:var(--ink)" stroke-width="4"/>
+<line x1="346.1" y1="173.6" x2="351.6" y2="174.9" style="stroke:var(--ink)" stroke-width="4"/>
+<line x1="351.6" y1="174.9" x2="357.1" y2="176" style="stroke:var(--ink)" stroke-width="4"/>
+<line x1="357.1" y1="176" x2="362.5" y2="176.9" style="stroke:var(--ink)" stroke-width="4"/>
+<line x1="362.5" y1="176.9" x2="368" y2="177.6" style="stroke:var(--ink)" stroke-width="4"/>
+<line x1="36" y1="180" x2="372" y2="180" style="stroke:var(--ink)" stroke-width="3"/>
+</svg>

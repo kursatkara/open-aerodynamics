@@ -1,0 +1,7 @@
+<svg viewBox="0 0 400 210" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+<line x1="40" y1="184" x2="376" y2="184" style="stroke:var(--ink)" stroke-width="2" />
+<line x1="40" y1="184" x2="40" y2="22" style="stroke:var(--ink)" stroke-width="2" />
+<line x1="40" y1="176" x2="330" y2="30" style="stroke:var(--ink)" stroke-width="6" />
+<line x1="40" y1="120" x2="376" y2="62" style="stroke:var(--accent)" stroke-width="6" />
+<circle cx="239" cy="85.7" r="9" style="fill:var(--accent)"/>
+</svg>

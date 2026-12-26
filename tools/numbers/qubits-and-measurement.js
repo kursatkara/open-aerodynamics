@@ -1,0 +1,13 @@
+/* Checks of the section on qubits and measurement: circuits as full matrices, measurements drawn with other random numbers, and the problems by plain arithmetic. */
+const NU = require('../../src/shared/numerics.js');
+module.exports = ({ QC, near, num, shown, answers, FIG }) => {
+  const { sqrt, PI, acos, exp, log, abs, cos } = Math, R = QC.range, s2 = Math.SQRT1_2;
+  // the shift circuit as a product of 8 x 8 permutation matrices
+  { const G = (t, cs) => R(8, i => R(8, j => +(i === (cs.every(c => j & (1 << c)) ? j ^ (1 << t) : j)))), S = NU.mul(G(0, []), NU.mul(G(1, [0]), G(2, [0, 1]))); R(8, j => near(S[(j + 1) % 8][j], 1, 0, 'shift')); const a = QC.encode(FIG.qm.U8).a, b = QC.run(a, QC.shiftGates(3)); R(8, j => near(b[(j + 1) % 8][0], a[j], 1e-12, 'circuit')); R(5, n => { const M = 2 ** (n + 1), e = QC.run(R(M, i => i), QC.shiftGates(n + 1)); near(e[0][0], M - 1, 0, 'any size'); near(e[M - 1][0], M - 2, 0, 'any size'); }); }
+  { const t = 2 * acos(0.6), g = QC.run([1, 0], [{ m: QC.GATES.RY(t), q: 0 }]); near(g[0][0], 0.6, 1e-12, 'example 1'); near(g[1][0], 0.8, 1e-12, 'example 1'); near(t * 180 / PI, 106, 0.4, 'angle'); [[1, 1, 1, 0], [1, -1, 0, 1]].forEach(([a, b, c, d]) => { const h = QC.run([a * s2, b * s2], [{ m: QC.GATES.H, q: 0 }]); near(h[0][0], c, 1e-12, 'example 4'); near(h[1][0], d, 1e-12, 'example 4'); }); }
+  // error of the estimate: own sampling with another generator
+  { const u = R(64, i => exp(-((4 * ((i + 0.5) / 64 - 0.5)) ** 2))), S = u.reduce((s, x) => s + x * x, 0), g = NU.random(77), one = N => { const h = new Array(64).fill(0); for (let k = 0; k < N; k++) { let r = g() * S, j = 0; while (j < 63 && (r -= u[j] ** 2) > 0) j++; h[j]++; } return sqrt(u.reduce((s, x, j) => s + (sqrt(S * h[j] / N) - x) ** 2, 0) / S); }; near(100 * (one(100) + one(100) + one(100)) / 3, num('e.0'), 13, '100 shots'); near(100 * (one(1e4) + one(1e4)) / 2, num('e.1'), 1.2, '10 000 shots'); near(100 * one(1e6), num('e.2'), 0.12, 'a million shots'); near(one(1e6), 0.5 * sqrt(64 / 1e6), 6e-4, 'formula'); u.forEach((x, j) => near(FIG.qm.JET[j], x, 1e-12, 'jet')); FIG.qm.NS.forEach((N, k) => shown('e.' + k, 100 * FIG.qm.error(N))); }
+  shown('big.n', 1073741824 / 4e-4 / 1e12); shown('big.d', 1073741824 / 4e-4 / 1e6 / 86400); shown('fid', 100 * exp(300 * log(0.998)));
+  { const u = [1, 1, 1, 3], a = QC.encode(u).a, h = QC.run(a, [0, 1].map(q => ({ m: QC.GATES.H, q }))); near(h[0][0] ** 2, 0.75, 1e-12, 'mean of four'); near(h[0][0], (6 / 4) / sqrt(12 / 4), 1e-12, 'mean over rms'); }
+  answers([[3600 / 49, 400 / 49], [36, 38], [256 / 0.0016, 2 ** 20 / 0.0016 / 1e6], [0.98, 0.02], [0.75, 1875], [100 * 0.998 ** 300, Math.floor(log(0.9) / log(0.998))]], 1e-4);
+};
