@@ -1,0 +1,270 @@
+<!-- One source for the notes and the slides. The comment at the top of ../thin-airfoil-theory/section.html lists what can be used. -->
+
+<!-- ===================================================== the idea ===================================================== -->
+<section class="page" id="n-idea" data-title="The idea">
+  <div class="first">
+    <p class="eyebrow">AI for simulation and design</p>
+    <h1>Physics-Informed Networks</h1>
+    <dl class="facts">
+      <div><dt>Level</dt><dd>Graduate. The first five pages are also for advanced undergraduates.</dd></div>
+      <div><dt>Before you start</dt><dd>Neural networks. Derivatives and simple differential equations.</dd></div>
+      <div><dt>Afterwards you can</dt><dd>write the loss of such a network, notice a wrong solution with a small loss, find a coefficient from data, and say when another method is better.</dd></div>
+    </dl>
+  </div>
+  <div class="r"><div>
+    <h2>The idea</h2>
+    <p>So far a network learned from examples. Now we have a differential equation and no examples. We let a network \(\hat u(x)\) be the solution, and ask how badly it violates the equation. Take a scalar that is carried by a flow and spread by diffusion:</p>
+    {{eq:ad}}
+    <p>The network is a formula, so its derivatives are exact, by the chain rule. The <b>residual</b> is what is left of the equation:</p>
+    {{eq:res}}
+    <p>We compute it at \(N\) <b>collocation points</b> \(x_k\), add the errors of the boundary values, and minimize:</p>
+    {{eq:loss}}
+    <p>This is a <b>physics-informed neural network</b>, or PINN.</p>
+  </div><aside>\(\varepsilon\) is diffusion over convection, \(1/Pe\).<br><br>The method was made popular by Raissi, Perdikaris and Karniadakis (2019).<br><br>\(\lambda\): weight of the boundary conditions, here \(100\).<br><br>Our network: one hidden layer with \(h=8\) units.</aside></div>
+  {{fig:learn}}
+</section>
+
+<section class="slide title" id="s-title" data-title="Physics-informed networks">
+  <p class="eyebrow">AI for simulation and design</p>
+  <h2>Physics-Informed Networks</h2>
+  <p class="big">Can a network learn a flow from its equation alone?</p>
+  {{fig:learn}}
+</section>
+
+<section class="slide" id="s-loss" data-title="The loss">
+  <h2>The equation becomes the loss</h2>
+  {{eq:ad}}
+  {{eq:res}}
+  {{eq:loss}}
+  <p class="ask">Which of these numbers can you check after the training, and which one do you really want to know?</p>
+</section>
+
+<!-- ===================================================== by hand ===================================================== -->
+<section class="page" id="n-hand" data-title="The same thing by hand">
+  <h2>The same thing by hand</h2>
+  <div class="r"><div>
+    <p>The idea is older than neural networks. Instead of a network we can take any function with free coefficients, and make the residual zero at chosen points. This is the <b>collocation method</b>.</p>
+    <h3>Example 1: one coefficient</h3>
+    <p class="problem">Solve \(u'=\varepsilon u''\), \(u(0)=0\), \(u(1)=1\) for \(\varepsilon=0.5\) with \(\hat u=x+a\,x(1-x)\). Test the equation at \(x=0.5\).</p>
+    <p>Both boundary values are right for every \(a\), so the loss has only the residual:</p>
+    <div class="eq">\[ \hat u'=1+a(1-2x),\qquad\hat u''=-2a,\qquad r(x)=1+a(1-2x)+2\varepsilon a \]</div>
+    <p>At \(x=0.5\) this is \(1+2\varepsilon a=0\). It gives \(a=-1/(2\varepsilon)=-1\) and</p>
+    <div class="eq">\[ \hat u(0.5)=0.5-0.25=0.25,\qquad u(0.5)=\frac1{e+1}={{v:h.ex}} \]</div>
+    <p>One coefficient and one point bring us to within 7% of the solution. Now make the layer thinner: for \(\varepsilon=0.05\) the same steps give \(a=-10\) and \(\hat u(0.5)=-2\), while the solution is almost 0. The residual at the point is still exactly zero.</p>
+  </div><aside>The exact solution is<br>\(\dfrac{e^{(x-1)/\varepsilon}-e^{-1/\varepsilon}}{1-e^{-1/\varepsilon}}\)<br><br>A trial function that satisfies the boundary conditions by its form is called a <b>hard constraint</b>. Networks can be built in the same way: \(\hat u=x+x(1-x)\,N(x)\). Then \(\lambda\) is not needed.</aside></div>
+  <div class="key">
+    <h3>To remember</h3>
+    <p>The loss says how well the equation holds <b>at the points</b>. It does not say how far \(\hat u\) is from the solution.</p>
+  </div>
+  <div class="lines"><span>Try \(\varepsilon=1\)</span></div>
+</section>
+
+<section class="slide" id="s-example1" data-title="Example 1">
+  <h2>Example 1: one coefficient, one point</h2>
+  <p>\(u'=0.5\,u''\), \(u(0)=0\), \(u(1)=1\). Trial function \(\hat u=x+a\,x(1-x)\), residual zero at \(x=0.5\).</p>
+  <div class="space"><span>Notes</span></div>
+</section>
+
+<!-- ===================================================== wrong ===================================================== -->
+<section class="page" id="n-miss" data-title="A tiny loss and a wrong solution">
+  <h2>A tiny loss and a wrong solution</h2>
+  <div class="r"><div>
+    <p>Now the layer is thin, \(\varepsilon=0.01\), and we test the equation at 31 points. The training ends with the loss \({{v:b.loss}}\). The error of the solution is {{v:b.err}}, about as large as it can be:</p>
+  </div><aside>Error: root mean square of \(\hat u-u\) over the whole length.</aside></div>
+  {{fig:miss}}
+  <div class="r"><div>
+    <p>What happened? Every constant satisfies \(u'=\varepsilon u''\). The network takes \(\hat u=1\) nearly everywhere and must still reach 0 at the left end. It does so by a steep jump <b>between the first two points</b>, where nobody looks. The true solution has its layer at the right end. The loss cannot tell the difference.</p>
+    <p>With at least 45 intervals the points are close enough to see such a jump, and the error falls to {{v:m.45}} and less. As a rule for this problem, the distance between the points should not exceed about \(2\varepsilon\), and this <b>everywhere</b>. We also tried 20 additional points only in the true layer. From five of six random starts, the network still hid its jump at the other end.</p>
+    <p>Even close points are <b>no guarantee</b>. In the notebook, with another optimizer, two of five trainings with 60 intervals end with a wrong solution.</p>
+  </div><aside>Medians of five random starts.<br><br>Central differences on a mesh that is too coarse fail too. But their wiggles are easy to see.</aside></div>
+  <div class="key">
+    <h3>To remember</h3>
+    <p>Check a trained network at <b>other points</b> than those of the training. If the residual is large there, the solution is not finished.</p>
+  </div>
+</section>
+
+<section class="slide" id="s-miss" data-title="A tiny loss and a wrong solution">
+  <h2>Loss \({{v:b.loss}}\), and wrong everywhere</h2>
+  {{fig:miss}}
+  <p class="ask">Where did the network hide the jump? How would you find this error without the exact solution?</p>
+</section>
+
+<!-- ===================================================== cost ===================================================== -->
+<section class="page" id="n-cost" data-title="Against finite differences">
+  <h2>Against finite differences</h2>
+  <div class="r"><div>
+    <p>With \(\varepsilon=0.05\) and enough points our network is accurate: after 100 steps the error is \({{v:c.err}}\). Is this good? We ask what an old method needs for the same error.</p>
+    <table><tr><th></th><th>Network</th><th>Central differences</th></tr>
+      <tr><td>Unknowns</td><td>\(25\)</td><td>\({{v:c.N}}\)</td></tr>
+      <tr><td>Error</td><td>\({{v:c.err}}\)</td><td>\({{v:c.err}}\)</td></tr>
+      <tr><td>Operations, about</td><td>\({{v:c.pinn}}\)</td><td>\({{v:c.fd}}\)</td></tr></table>
+    <p>The network describes the solution with few numbers, but finding them takes about {{v:c.r}} times as many operations. The differences lead to a <b>linear</b> system with three entries per row. The network turns a linear problem into a nonlinear one.</p>
+    <p>This is not only true for our small example. Grossmann et al. (2024) compared PINNs with the finite element method for the Poisson, Allen–Cahn and Schrödinger equations. For equal or better accuracy the finite elements were faster in all cases, if the training is counted. Only the evaluation of a trained network was sometimes faster.</p>
+  </div><aside>We count multiplications: \(8\) per interval for the differences. For the network, \(100\) steps, each with a system of \(25\) equations made from \(33\) residuals.<br><br>With 30 intervals the differences have the error {{v:c.fd30}}, enough for many purposes.</aside></div>
+  <div class="key">
+    <h3>To remember</h3>
+    <p>For a known equation with known boundary conditions, use a standard solver. It is faster, and its errors are understood.</p>
+  </div>
+  <div class="lines"><span>Notes</span></div>
+</section>
+
+<section class="slide" id="s-cost" data-title="Against finite differences">
+  <h2>Same error: which cost?</h2>
+  <table><tr><td></td><td><b>Network</b></td><td><b>Central differences</b></td></tr>
+    <tr><td>Unknowns</td><td>\(25\)</td><td>\({{v:c.N}}\)</td></tr>
+    <tr><td>Operations, about</td><td>\({{v:c.pinn}}\)</td><td>\({{v:c.fd}}\)</td></tr></table>
+  <p class="ask">Then why does anyone use these networks?</p>
+</section>
+
+<!-- ===================================================== inverse ===================================================== -->
+<section class="page" id="n-inverse" data-title="When something is unknown">
+  <h2>When something is unknown</h2>
+  <div class="r"><div>
+    <p>The method becomes interesting when a standard solver cannot start: a coefficient is unknown, or a boundary condition, but we have some measurements. Then the data and the equation share one loss. Take a model that swings in a wind tunnel:</p>
+    {{eq:osc}}
+    <p>We know 40 noisy angles, but neither the damping ratio \(\zeta\) nor the frequency \(\omega\). With \(g=2\zeta\omega\) and \(k=\omega^2\) as two more unknowns beside the weights, we minimize</p>
+    {{eq:inv}}
+  </div><aside>Synthetic data: amplitude 10°, noise with the standard deviation 0.5°, 20 s, \(\zeta=0.04\), \(\omega=1.2\) rad/s.</aside></div>
+  {{fig:inverse}}
+  <div class="r"><div>
+    <p>For eight sets of noise the network finds \(\zeta={{v:t.zeta}}\pm{{v:t.zetas}}\). But here we know the solution, a decaying cosine. A direct fit of it by least squares finds \({{v:t.direct}}\pm{{v:t.directs}}\). The network is <b>not better</b>. Its advantage is another one: it needed only the equation, not the solution. The same few lines work for a nonlinear damping, for which no formula exists.</p>
+    <p>But a third way remains: a time integration inside a least-squares fit also needs no formula. It is the honest comparison for such a problem.</p>
+  </div><aside>The section on pitch damping from flight data treats the same question with real difficulties. Romeo et al. (2024) use an extended PINN for the motion of blunt bodies.</aside></div>
+</section>
+
+<section class="slide" id="s-inverse" data-title="When something is unknown">
+  <h2>Data and equation in one loss</h2>
+  {{eq:osc}}
+  {{fig:inverse}}
+  <p class="ask">The direct fit is as good. For which equation of motion would it not be possible?</p>
+</section>
+
+<section class="page" id="n-explore" data-title="See it change">
+  <h2>See it change</h2>
+  {{fig:live}}
+  <div class="r"><div>
+    <h3>Try this</h3>
+    <ol>
+      <li>Move the training steps from 0 to 100. Which part of the solution comes last?</li>
+      <li>Set \(\varepsilon=0.01\) with 30 intervals. Compare the loss with the error.</li>
+      <li>Increase the number of intervals until the solution is right. What is the distance divided by \(\varepsilon\)?</li>
+      <li>Repeat this for \(\varepsilon=0.02\), and for another random start.</li>
+      <li>When is the network better than central differences with the same number of points?</li>
+    </ol>
+  </div><aside>The network is trained on this page each time you move a slider.</aside></div>
+  <div class="lines"><span>What I found</span></div>
+</section>
+
+<section class="slide" id="s-live" data-title="Live: train on the equation">
+  <h2>Train on the equation</h2>
+  {{fig:live}}
+</section>
+
+<!-- ===================================================== graduate ===================================================== -->
+<section class="page" id="n-weights" data-title="Graduate: weights and conditioning">
+  <p class="eyebrow">Graduate</p>
+  <h2>Weights and conditioning</h2>
+  <div class="r"><div>
+    <p>The loss adds things with different units: a residual and an error of a boundary value. The weight \(\lambda\) decides which one the training takes seriously.</p>
+  </div></div>
+  {{fig:weight}}
+  <div class="r"><div>
+    <p>With \(\lambda=10^{-4}\) the constant \(\hat u=\tfrac12\) has a loss of only \(\lambda/2\), and the training stays there: the error is {{v:w.lo}}. With a very large \(\lambda\) only the boundary values are learned in the available steps, and the error is {{v:w.hi}}. Between them lie four powers of ten with good results. In a flow problem with five or six terms in the loss, this window can be much smaller, and nobody knows it in advance. Wang, Yu and Perdikaris (2022) study this imbalance, and adapt the weights during the training.</p>
+    <h3>The square of a hard problem</h3>
+    <p>A sum of squared residuals has a second difficulty. If the equation were discretized as \(\mathbf A\boldsymbol u=\boldsymbol f\), minimizing the squares would mean</p>
+    {{eq:square}}
+    <p>A second derivative already gives a large condition number \(\kappa\), and the square is far worse. Gradient descent needs a number of steps in proportion to it. This is why PINNs are trained with second-order methods, or for very many steps. Krishnapriyan et al. (2021) show failures already for simple convection, reaction and diffusion, and trace them to the loss, not to a network that is too small.</p>
+  </div><aside>\(\varepsilon=0.05\), 100 steps, medians of five starts.<br><br>We use the Levenberg–Marquardt method, a second-order method for least squares. It suits 25 weights. It does not suit millions.</aside></div>
+</section>
+
+<section class="slide" id="s-weights" data-title="Graduate: weights and conditioning">
+  <p class="eyebrow">Graduate</p>
+  <h2>Who decides the weight \(\lambda\)?</h2>
+  {{fig:weight}}
+  {{eq:square}}
+</section>
+
+<section class="page" id="n-flows" data-title="Graduate: networks for flows">
+  <p class="eyebrow">Graduate</p>
+  <h2>Networks for flows</h2>
+  <div class="r"><div>
+    <p>For an incompressible flow the network has the inputs \(\boldsymbol x\) and \(t\), and the outputs \(\hat{\boldsymbol u}\) and \(\hat p\). The residuals are</p>
+    {{eq:ns}}
+    <p>The derivatives come from automatic differentiation. No mesh is needed, but points are, and for them holds what we found above: as the Reynolds number grows, the layers become thin, and the points must be close together where they are.</p>
+    <h3>Where such a network is worth a try</h3>
+    <ul>
+      <li>There are measurements inside the flow, but the boundary conditions are not known. The equation then fills the gaps. An example is the pressure from measured velocities.</li>
+      <li>A coefficient or a source is unknown, and there is one problem to solve, not hundreds.</li>
+      <li>The geometry is hard to mesh, and moderate accuracy is enough.</li>
+    </ul>
+    <h3>Where it is not</h3>
+    <ul>
+      <li>A forward problem that a standard solver can solve.</li>
+      <li>Shocks. The equation in its differential form does not hold across them.</li>
+      <li>Turbulence at high Reynolds number, resolved in space and time.</li>
+      <li>Many similar problems: a PINN has to be trained again for each. Neural operators, the next section, are made for this.</li>
+    </ul>
+    <h3>What to report</h3>
+    <p>The residual at points that were not used in the training. The error against a converged reference solution. The results of several random starts, not of the best one. The time of the training, beside the time of an efficient solver <b>at the same accuracy</b>.</p>
+  </div><aside>\(\rho\): density, \(\nu\): kinematic viscosity, \(\boldsymbol r\): residual of the momentum equation, \(s\): of the continuity equation.<br><br>For shocks, forms of the method with integrals over small volumes or with added viscosity exist.<br><br>This list is our judgment, from the examples of this section and the papers at the end.</aside></div>
+</section>
+
+<section class="slide" id="s-flows" data-title="Graduate: networks for flows">
+  <p class="eyebrow">Graduate</p>
+  <h2>When is it worth a try?</h2>
+  {{eq:ns}}
+  <div class="c2"><div><h3>Perhaps</h3><ul><li>Data inside, boundary unknown</li><li>An unknown coefficient</li><li>One problem, moderate accuracy</li></ul></div><div><h3>Rather not</h3><ul><li>A standard forward problem</li><li>Shocks, resolved turbulence</li><li>Hundreds of similar cases</li></ul></div></div>
+</section>
+
+<section class="slide" id="s-summary" data-title="Summary">
+  <h2>Summary</h2>
+  <div class="c2 w"><div>
+    {{eq:res}}
+    {{eq:loss}}
+  </div><div>
+    <ul><li>The network is the solution, the equation is the loss.</li><li>A small loss is not a small error.</li><li>Points must be close where the solution is steep, and where it could be.</li><li>Standard solvers are faster for forward problems.</li><li>Useful when data and equation must be joined.</li></ul>
+  </div></div>
+</section>
+
+<section class="slide" id="s-board" data-title="Empty slide">
+  <div class="space all"><span>Work space</span></div>
+</section>
+
+<!-- ===================================================== practice ===================================================== -->
+<section class="page" id="n-practice1" data-title="Practice: collocation by hand">
+  <h2>Practice</h2>
+  <p class="intro">Work on the page, then enter your answer. Each problem has hints and a full solution.</p>
+  {{prob:1}}
+  {{prob:2}}
+</section>
+<section class="page" id="n-practice2" data-title="Practice: losses and points">
+  {{prob:3}}
+  {{prob:4}}
+</section>
+<section class="page" id="n-practice3" data-title="Practice: graduate">
+  {{prob:5}}
+  {{prob:6}}
+</section>
+
+<!-- ===================================================== reference ===================================================== -->
+<section class="page" id="n-reference" data-title="Key equations and further reading">
+  <h2>Key equations</h2>
+  <div class="keyeq">
+    <div><h3>Model equation</h3>{{tex:ad}}{{tex:exact}}</div>
+    <div><h3>Residual and loss</h3>{{tex:res}}{{tex:net}}</div>
+  </div>
+  <h3>Symbols</h3>
+  <table class="sym"><tr><td>\(u\), \(\hat u\)</td><td>solution, network</td><td>\(N\)</td><td>number of points</td></tr>
+    <tr><td>\(\varepsilon\)</td><td>diffusion over convection</td><td>\(\lambda\)</td><td>weight in the loss</td></tr>
+    <tr><td>\(r\), \(J\)</td><td>residual, loss</td><td>\(\zeta\), \(\omega\)</td><td>damping ratio, natural frequency</td></tr></table>
+  <h3>Go further</h3>
+  <ul class="refs">
+    <li><b>Playground:</b> <a href="../playgrounds/place-the-points.html">place the points</a>: decide where the equation is tested, and catch a wrong solution.</li>
+    <li><b>Colab notebook:</b> <a href="{{notebook}}">Physics-informed networks in PyTorch</a>, with automatic derivatives, the hidden jump, the comparison with finite differences, and the damping from data.</li>
+    <li>M. Raissi, P. Perdikaris and G. E. Karniadakis, “Physics-informed neural networks: A deep learning framework for solving forward and inverse problems involving nonlinear partial differential equations,” <i>Journal of Computational Physics</i> 378, 2019.</li>
+    <li>A. S. Krishnapriyan, A. Gholami, S. Zhe, R. M. Kirby and M. W. Mahoney, “Characterizing possible failure modes in physics-informed neural networks,” <i>NeurIPS</i>, 2021.</li>
+    <li>S. Wang, X. Yu and P. Perdikaris, “When and why PINNs fail to train: A neural tangent kernel perspective,” <i>Journal of Computational Physics</i> 449, 2022.</li>
+    <li>T. G. Grossmann, U. J. Komorowska, J. Latz and C.-B. Schönlieb, “Can physics-informed neural networks beat the finite element method?” <i>IMA Journal of Applied Mathematics</i> 89, 2024.</li>
+    <li>C. Romeo, F. Oz, A. Kassem, K. Kara and O. San, “An augmented physics informed neural network approach for blunt-body dynamics,” <i>Physics of Fluids</i> 36, 017140, 2024.</li>
+  </ul>
+</section>

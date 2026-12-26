@@ -14,7 +14,9 @@ For people and AI agents who edit this repository.
   `unsteady.js` (oscillating airfoils, gusts, a vortex method in time, dynamic stall), `sound.js` (point sources, rotating forces),
   `control.js` (boundary layer with suction, jet flap, wake oscillator),
   `boundary.js` (boundary layers), `stability.js` (waves in laminar layers), `viscous.js` (panel method coupled with integral boundary layers), `polars.js` (its results, written by
-  `tools/make-polars.js` in about three minutes), `layers.js` (parts of two playgrounds).
+  `tools/make-polars.js` in about three minutes), `mlp.js` (small neural networks), `pinn.js` (networks trained on an equation), `surrogates.js` (runs of the viscous solver and networks
+  trained on them, written by `tools/make-surrogates.js` in about five minutes),
+  `layers.js` (parts of two playgrounds).
 - `scripts` in an entry of `site.json` names the models that a section or playground needs beyond `airfoil.js` (and `core.js`). A new model
   also needs its global name in `LIBS` in `build.js`. `cover` is the section shown at the top of the home page.
 - `tools/`: `build.js`, `print.js` (PDFs), `icons.js` (icons and link previews), `make-notebook.py`, `serve.js` and the checks.

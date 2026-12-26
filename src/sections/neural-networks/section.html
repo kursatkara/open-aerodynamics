@@ -1,0 +1,313 @@
+<!-- One source for the notes and the slides. The comment at the top of ../thin-airfoil-theory/section.html lists what can be used. -->
+
+<!-- ===================================================== the idea ===================================================== -->
+<section class="page" id="n-idea" data-title="The idea">
+  <div class="first">
+    <p class="eyebrow">AI for simulation and design</p>
+    <h1>Neural Networks</h1>
+    <dl class="facts">
+      <div><dt>Level</dt><dd>Undergraduate. Two pages near the end are for graduate students.</dd></div>
+      <div><dt>Before you start</dt><dd>Least squares, derivatives and the chain rule.</dd></div>
+      <div><dt>Afterwards you can</dt><dd>build a small network, train it by hand and by computer, choose the step size, and judge the result with data it has not seen.</dd></div>
+    </dl>
+  </div>
+  <div class="r"><div>
+    <h2>The idea</h2>
+    <p>A lift curve is nearly straight, and then it breaks at the stall. A polynomial cannot follow both parts, because each of its terms acts everywhere. A <b>neural network</b> builds the curve from terms that it can <b>move</b>: bends whose place, sharpness and height are all fitted to the data.</p>
+    {{eq:sum}}
+    <p>One term is called a <b>neuron</b>. The numbers \(v_i\), \(k_i\), \(c_i\) and \(b_0\) are found from the measurements. This is called <b>training</b>.</p>
+  </div><aside>NACA 0012 at \(Re=6\cdot10^6\), measured at NASA (Ladson 1988). Network and polynomial both have seven coefficients.</aside></div>
+  {{fig:bends}}
+  <div class="r"><div>
+    <p>With two neurons the network misses the measured lift coefficients by {{v:e2}} on average (root mean square), the polynomial by {{v:ep}}. The second neuron <b>is</b> the stall: it sits at {{v:c2}}° and takes {{v:drop}} away from the lift coefficient.</p>
+  </div><aside>The angle {{v:c2}}° is less certain than it looks. The points at 17.2° and 18.2° only say that the lift falls somewhere between them.</aside></div>
+</section>
+
+<section class="slide title" id="s-title" data-title="Neural networks">
+  <p class="eyebrow">AI for simulation and design</p>
+  <h2>Neural Networks</h2>
+  <p class="big">Curves made of bends that can move</p>
+  {{fig:bends}}
+</section>
+
+<section class="slide" id="s-idea" data-title="Bends that move">
+  <h2>Bends that can move</h2>
+  {{eq:sum}}
+  <p class="ask">A polynomial has coefficients too. What can the numbers \(c_i\) and \(k_i\) do that the coefficients of a polynomial cannot?</p>
+  <div class="space tall"><span>Notes</span></div>
+</section>
+
+<!-- ===================================================== neuron ===================================================== -->
+<section class="page" id="n-neuron" data-title="From a neuron to a network">
+  <h2>From a neuron to a network</h2>
+  {{fig:neuron}}
+  <div class="r"><div>
+    <p>A neuron takes a number, stretches and shifts it, and bends it with a fixed function, here \(\tanh\). It is usually written</p>
+    {{eq:neuron}}
+    <p>with the <b>weights</b> \(w=k\) and \(b=-kc\). Without the \(\tanh\), a sum of neurons would be a straight line, however many we take.</p>
+  </div><aside>Other functions in use: \(\max(0,z)\), called ReLU, which gives straight pieces with kinks, and smooth versions of it.</aside></div>
+  <h3>Several inputs, several layers</h3>
+  {{fig:net}}
+  <div class="r"><div>
+    <p>The lift also depends on the Mach and Reynolds numbers. Then \(\boldsymbol x\) is a vector, and every neuron takes a weighted sum of all inputs. A second layer takes the results of the first one as its inputs:</p>
+    {{eq:layer}}
+    <p>With \(n_\ell\) units in layer \(\ell\), the number of weights is</p>
+    {{eq:count}}
+  </div><aside>\(\mathbf W_\ell\) is a matrix with \(n_\ell\) rows and \(n_{\ell-1}\) columns. The last layer has no \(\tanh\), so that the output can take any value. The network in the figure has \(4\cdot5+6\cdot5+6\cdot1=56\) weights.</aside></div>
+</section>
+
+<section class="slide" id="s-neuron" data-title="One neuron">
+  <h2>One neuron: where, how sharp, how high</h2>
+  {{fig:neuron}}
+  <p class="ask">What remains of the network if we leave out the \(\tanh\)?</p>
+</section>
+
+<section class="slide" id="s-net" data-title="Layers">
+  <h2>Many inputs, several layers</h2>
+  {{fig:net}}
+  {{eq:layer}}
+  {{eq:count}}
+</section>
+
+<!-- ===================================================== training ===================================================== -->
+<section class="page" id="n-train" data-title="Training: downhill in the weights">
+  <h2>Training: downhill in the weights</h2>
+  <div class="r"><div>
+    <p>We have \(m\) measurements \(\boldsymbol y_k\) at the points \(\boldsymbol x_k\). The <b>loss</b> is the mean squared error, now a function of all weights \(\boldsymbol p\):</p>
+    {{eq:loss}}
+    <p>The weights stand inside the \(\tanh\), so no linear system gives the solution. We go downhill in small steps, by <b>gradient descent</b>:</p>
+    {{eq:gd}}
+  </div><aside>\(\eta\) is the <b>step size</b>, also called the learning rate.<br><br>For large data sets each step uses only a small random part of the data. The method Adam (Kingma and Ba 2015) also adjusts the step for every weight.</aside></div>
+  {{fig:rate}}
+  <div class="r"><div>
+    <p>Near a minimum the loss is a parabola in each of its main directions, with the second derivatives \(\lambda\). A step changes the distance to the minimum by the factor \(1-\eta\lambda\). It must lie between \(-1\) and 1 for <b>all</b> of them:</p>
+    {{eq:limit}}
+  </div></div>
+  <h3>Example 1: why we scale the inputs</h3>
+  <div class="r"><div>
+    <p class="problem">We fit a straight line \(c_l=w\alpha+b\) to the 15 points before the stall, with \(\alpha\) in degrees. How many steps reduce the error in the slowest direction to 1%?</p>
+    <p>The second derivatives of \(J\) are \(\lambda_\text{max}={{v:h.l}}\) and \(\lambda_\text{min}={{v:h.s}}\), so \(\eta\) must stay below {{v:h.max}}. With \(\eta=1/\lambda_\text{max}\) the factor is \(1-\lambda_\text{min}/\lambda_\text{max}\):</p>
+    <div class="eq">\[ \left(1-\tfrac1{{{v:h.c}}}\right)^n=0.01\quad\Rightarrow\quad n=\mathbf{ {{v:h.n}} } \]</div>
+    <p>With angles scaled to mean 0 and variance 1, both derivatives are 2, and <b>one</b> step is enough.</p>
+  </div><aside>\(\lambda\) are the eigenvalues of the matrix \(2\begin{pmatrix}\overline{\alpha^2}&amp;\overline\alpha\\\overline\alpha&amp;1\end{pmatrix}\). The bar is the mean over the points.</aside></div>
+</section>
+
+<section class="slide" id="s-train" data-title="Going downhill">
+  <h2>Training goes downhill in small steps</h2>
+  <div class="c2 w"><div>{{eq:loss}}</div><div>{{eq:gd}}</div></div>
+  {{fig:rate}}
+</section>
+
+<section class="slide" id="s-example1" data-title="Example 1">
+  <h2>Example 1: why we scale the inputs</h2>
+  {{eq:limit}}
+  <p>A line through 15 points with \(\alpha\) in degrees: \(\lambda_\text{max}={{v:h.l}}\), \(\lambda_\text{min}={{v:h.s}}\). How many steps to 1%? And with scaled angles?</p>
+  <div class="space"><span>Solution</span></div>
+  <p class="foot">Answers: {{v:h.n}} steps, and one step</p>
+</section>
+
+<!-- ===================================================== chain rule ===================================================== -->
+<section class="page" id="n-chain" data-title="The chain rule, from the output back">
+  <h2>The chain rule, from the output back</h2>
+  <div class="r"><div>
+    <p>Training needs the derivative of \(J\) for every weight. The chain rule gives them all in one pass from the output back to the input. This is called <b>backpropagation</b>.</p>
+    {{eq:chain}}
+  </div></div>
+  <h3>Example 2: one step by hand</h3>
+  <div class="r"><div>
+    <p class="problem">A network has one neuron: \(\hat y=v\tanh(wx+b)\) with \(v=2\), \(w=0.5\), \(b=0\). For \(x=1\) it should give \(y=1.5\). Take one step with \(\eta=0.1\).</p>
+    <p><b>Forward.</b> We keep every value on the way:</p>
+    <div class="eq">\[ a=\tanh0.5={{v:x.a}},\quad\hat y=2a={{v:x.y}},\quad J={{v:x.J}} \]</div>
+    <p><b>Back.</b> We start at the output and use the kept values:</p>
+    <div class="eq">\[ \frac{\partial J}{\partial\hat y}=2(\hat y-1.5)={{v:x.d}},\qquad\frac{\partial J}{\partial v}={{v:x.d}}\cdot a={{v:x.gv}} \]</div>
+    <div class="eq">\[ \frac{\partial J}{\partial w}={{v:x.d}}\cdot v\,(1-a^2)\,x={{v:x.gw}},\qquad\frac{\partial J}{\partial b}={{v:x.gw}} \]</div>
+    <p><b>Step.</b></p>
+    <div class="eq">\[ v={{v:x.v}},\;\;w={{v:x.w}},\;\;b={{v:x.b}}\;\;\Rightarrow\;\;\hat y={{v:x.y2}},\;\;J=\mathbf{ {{v:x.J2}} } \]</div>
+    <p>One step has brought the output from {{v:x.y}} to {{v:x.y2}}.</p>
+  </div><aside>The derivative of \(\tanh z\) is \(1-\tanh^2z\), so it comes for free from the value \(a\).<br><br>The derivatives for \(w\) and \(b\) are equal here because \(x=1\).</aside></div>
+  <div class="key">
+    <h3>To remember</h3>
+    <p>One pass forward and one pass back give the derivatives for <b>all</b> weights. Trying each of the \(p\) weights in turn would take \(p+1\) passes forward.</p>
+  </div>
+  <div class="lines"><span>Notes</span></div>
+</section>
+
+<section class="slide" id="s-example2" data-title="Example 2">
+  <h2>Example 2: one step by hand</h2>
+  <p>\(\hat y=v\tanh(wx+b)\) with \(v=2\), \(w=0.5\), \(b=0\). For \(x=1\) it should give 1.5. Step size \(\eta=0.1\).</p>
+  {{eq:chain}}
+  <div class="space"><span>Solution</span></div>
+  <p class="foot">Answers: \(\partial J/\partial v={{v:x.gv}}\), \(\partial J/\partial w=\partial J/\partial b={{v:x.gw}}\), then \(\hat y={{v:x.y2}}\)</p>
+</section>
+
+<!-- ===================================================== starts and tests ===================================================== -->
+<section class="page" id="n-test" data-title="A poor minimum">
+  <h2>When the training ends in a poor minimum</h2>
+  {{fig:starts}}
+  <div class="r"><div>
+    <p>The loss has more than one minimum. From nine random starts, {{v:good}} networks find the stall. The other {{v:bad}} stop at an error of {{v:ebad}}: both of their neurons are wide bends, and no small step improves them. <b>Train several times, and compare.</b></p>
+  </div><aside>We use the Levenberg–Marquardt method here, a damped least-squares step. For few weights it needs far fewer steps than gradient descent.</aside></div>
+  <h3>What helps</h3>
+  <ul>
+    <li><b>Several random starts.</b> Compare their errors, and report how many were good.</li>
+    <li><b>More units than needed.</b> With more bends, one of them is more likely to begin near the stall.</li>
+    <li><b>Known physics in the start.</b> We know roughly where an airfoil stalls, so a neuron can begin there. The playground shows it.</li>
+  </ul>
+  <div class="lines"><span>Notes</span></div>
+</section>
+
+<section class="page" id="n-gap" data-title="Training points and test points">
+  <h2>What the data do not show</h2>
+  {{fig:gap}}
+  <div class="r"><div>
+    <p>Now a network with four neurons sees only every second point. The error on these <b>training points</b> is almost zero. On the other eight, the <b>test points</b>, it is {{v:g.te}}, and nearly all of this comes from one point, at 18°. The training points say that the stall lies between 17.2° and 19.3°. Nothing says where, so the network guesses.</p>
+    <p>Straight lines from point to point also miss the lift at 18°, and at the other test points they are as good as the network: {{v:g.lb}} against {{v:g.be}}. For one input and good data, simple interpolation is hard to beat. Networks pay off when there are <b>many inputs</b>.</p>
+  </div><aside>The network with the median training error of nine random starts.</aside></div>
+  <div class="key">
+    <h3>To remember</h3>
+    <p>A small error on the training points says nothing about the places between them. Keep some data away from the training, and use them once, for the final test.</p>
+  </div>
+  <div class="lines"><span>Notes</span></div>
+</section>
+
+<section class="slide" id="s-starts" data-title="A poor minimum">
+  <h2>Same network, same data, other random start</h2>
+  {{fig:starts}}
+  <p class="ask">How would you notice a poor minimum if you could not draw the curve?</p>
+</section>
+
+<section class="slide" id="s-gap" data-title="Test points">
+  <h2>What the data do not show, the network guesses</h2>
+  {{fig:gap}}
+  <p class="ask">Where would you measure one more point?</p>
+</section>
+
+<section class="page" id="n-explore" data-title="See it change">
+  <h2>See it change</h2>
+  {{fig:live}}
+  <div class="r"><div>
+    <h3>Try this</h3>
+    <ol>
+      <li>With two hidden units, raise the training steps from 0. Which part of the curve is learned first?</li>
+      <li>Change the random start. How many of the nine find the stall?</li>
+      <li>Take one hidden unit. What does it use its only bend for?</li>
+      <li>Take six. Look between the points: can you believe every wiggle?</li>
+    </ol>
+  </div><aside>The network learns in your browser, from the 17 measured points.</aside></div>
+  <div class="lines"><span>What I found</span></div>
+</section>
+
+<section class="slide" id="s-live" data-title="Live: learn a lift curve">
+  <h2>Hidden units, training steps and random starts</h2>
+  {{fig:live}}
+</section>
+
+<!-- ===================================================== graduate ===================================================== -->
+<section class="page" id="n-can" data-title="Graduate: what a network can represent">
+  <p class="eyebrow">Graduate</p>
+  <h2>What a network can represent</h2>
+  <div class="r"><div>
+    <p>A network with <b>one</b> hidden layer can approximate every continuous function on a closed and bounded region as closely as we like, if it has enough units (Cybenko 1989). This theorem is often quoted for more than it says. It does not say how many units are needed, and not that training finds the weights.</p>
+    <h3>How many units?</h3>
+    <p>With \(\max(0,z)\) and one input, the network is a chain of straight pieces, at most one more than it has units. For pieces of length \(H\), interpolation has the known bound</p>
+    {{eq:interp}}
+    <p>So the error falls with the square of the number of units, no faster than for the linear finite elements that we know from simulation. With \(d\) inputs, a regular grid of pieces needs \(H^{-d}\) of them. Networks are useful where the function depends on few combinations of its many inputs, and training can find these.</p>
+    <h3>What depth adds</h3>
+  </div><aside>\(\max(0,z)\) with one input: each unit adds at most one kink.<br><br>The theorem is for functions like \(\tanh\). It holds for \(\max(0,z)\) as well.</aside></div>
+  {{fig:tent}}
+  <div class="r"><div>
+    <p>Two units make a tent. If the next layer applies the same tent to the result, it runs through the tent twice. After \(L\) layers there are \(2^L\) pieces from \(2L\) units, while a single layer needs \(2^L-1\) units (Telgarsky 2016).</p>
+  </div></div>
+</section>
+
+<section class="slide" id="s-can" data-title="Graduate: width and depth">
+  <p class="eyebrow">Graduate</p>
+  <h2>Width adds pieces, depth multiplies them</h2>
+  {{fig:tent}}
+  {{eq:interp}}
+  <p class="ask">What does the approximation theorem promise, and what not?</p>
+</section>
+
+<section class="page" id="n-back" data-title="Graduate: backpropagation, and what is learned first">
+  <p class="eyebrow">Graduate</p>
+  <h2>Backpropagation, and what is learned first</h2>
+  <div class="r"><div>
+    <p>For a network with \(L\) layers, let \(\boldsymbol\delta_\ell\) be the derivative of \(J\) with respect to the input of the \(\tanh\) in layer \(\ell\). For one training point:</p>
+    {{eq:backout}}
+    {{eq:backgrad}}
+    <p>The products are the same as in the pass forward, so the pass back costs about as much. But all \(\boldsymbol a_\ell\) must be kept in memory. PyTorch does this for any chain of operations, not only for networks. The section on differentiable solvers uses it for a whole flow solver.</p>
+  </div><aside>\(\odot\) multiplies element by element, and \(\boldsymbol a^2\) is meant the same way.</aside></div>
+  <h3>Long waves first</h3>
+  {{fig:waves}}
+  <div class="r"><div>
+    <p>A network with 40 units learns a sum of three waves. After 100 steps the long wave is there, after 1000 the middle one. The short one takes 10 000 steps. This <b>spectral bias</b> (Rahaman et al. 2019) is seen in many networks. It protects against learning noise. But it also makes thin layers, shocks and small eddies the last thing that a network learns, if it learns them at all.</p>
+  </div><aside>64 points, method Adam with \(\eta=0.01\), one random start. The short wave is resolved by 8 points per period, so the data are not the reason.</aside></div>
+</section>
+
+<section class="slide" id="s-back" data-title="Graduate: backpropagation">
+  <p class="eyebrow">Graduate</p>
+  <h2>Backpropagation in matrix form</h2>
+  {{eq:backout}}
+  {{eq:backgrad}}
+  <p class="ask">What must be kept from the pass forward? What does this mean for a network with 100 layers?</p>
+</section>
+
+<section class="slide" id="s-waves" data-title="Graduate: long waves first">
+  <p class="eyebrow">Graduate</p>
+  <h2>Long waves are learned first</h2>
+  {{fig:waves}}
+  <p class="ask">Which parts of a flow field would a network learn last?</p>
+</section>
+
+<section class="slide" id="s-summary" data-title="Summary">
+  <h2>Summary</h2>
+  <div class="c2 w"><div>
+    {{eq:sum}}
+    {{eq:gd}}
+  </div><div>
+    <ul><li>A network is a sum of bends that can move.</li><li>Scale the inputs before training.</li><li>One pass back gives all derivatives.</li><li>Train several times, and test with other data.</li><li>What the data do not show, the network guesses.</li></ul>
+  </div></div>
+</section>
+
+<section class="slide" id="s-board" data-title="Empty slide">
+  <div class="space all"><span>Work space</span></div>
+</section>
+
+<!-- ===================================================== practice ===================================================== -->
+<section class="page" id="n-practice1" data-title="Practice: weights and neurons">
+  <h2>Practice</h2>
+  <p class="intro">Work on the page, then enter your answer. Each problem has hints and a full solution.</p>
+  {{prob:1}}
+  {{prob:2}}
+</section>
+<section class="page" id="n-practice2" data-title="Practice: steps and derivatives">
+  {{prob:3}}
+  {{prob:4}}
+</section>
+<section class="page" id="n-practice3" data-title="Practice: graduate">
+  {{prob:5}}
+  {{prob:6}}
+</section>
+
+<!-- ===================================================== reference ===================================================== -->
+<section class="page" id="n-reference" data-title="Key equations and further reading">
+  <h2>Key equations</h2>
+  <div class="keyeq">
+    <div><h3>Network</h3>{{tex:layer}}{{tex:count}}</div>
+    <div><h3>Training</h3>{{tex:loss}}{{tex:gd}}</div>
+  </div>
+  <h3>Symbols</h3>
+  <table class="sym"><tr><td>\(\boldsymbol x\), \(\boldsymbol y\)</td><td>input, measured output</td><td>\(\hat{\boldsymbol y}\)</td><td>output of the network</td></tr>
+    <tr><td>\(\mathbf W_\ell\), \(\boldsymbol b_\ell\)</td><td>weights of layer \(\ell\)</td><td>\(\boldsymbol p\), \(p\)</td><td>all weights, their number</td></tr>
+    <tr><td>\(J\), \(m\)</td><td>loss, number of points</td><td>\(\eta\), \(\lambda\)</td><td>step size, second derivatives of \(J\)</td></tr></table>
+  <h3>Go further</h3>
+  <ul class="refs">
+    <li><b>Playground:</b> <a href="../playgrounds/two-neurons.html">two neurons and a stall</a>: place the bends by hand, then let the training finish.</li>
+    <li><b>Colab notebook:</b> <a href="{{notebook}}">Neural networks in PyTorch</a>, with the lift curve, backpropagation by hand, and the three waves.</li>
+    <li>G. Cybenko, “Approximation by superpositions of a sigmoidal function,” <i>Mathematics of Control, Signals and Systems</i> 2, 1989.</li>
+    <li>D. P. Kingma and J. Ba, “Adam: A method for stochastic optimization,” <i>International Conference on Learning Representations</i>, 2015.</li>
+    <li>M. Telgarsky, “Benefits of depth in neural networks,” <i>Conference on Learning Theory</i>, 2016.</li>
+    <li>N. Rahaman et al., “On the spectral bias of neural networks,” <i>International Conference on Machine Learning</i>, 2019.</li>
+    <li>C. L. Ladson, “Effects of independent variation of Mach and Reynolds numbers on the low-speed aerodynamic characteristics of the NACA 0012 airfoil section,” NASA TM 4074, 1988.</li>
+  </ul>
+</section>
