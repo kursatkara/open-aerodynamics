@@ -84,9 +84,9 @@
     {{eq:synthetic}}
     <p>The matrix \(a\) is the Cholesky factor of the Reynolds stresses \(R_{ij}=\overline{u_i'u_j'}\). With \(u\) along the wind, \(w\) up, and only one shear stress:</p>
     {{eq:cholesky}}
-    <p>This gives the right stresses at one point. The <b>sizes</b> of the eddies are in \(\psi\). The digital filter (M. Klein and coworkers, 2003) adds neighbors with weights \(b_n\):</p>
+    <p>This gives the right stresses at one point. The <b>sizes</b> of the eddies are in \(\psi\). The digital filter (M. Klein and coworkers, 2003, with Gaussian weights) adds neighbors with weights \(b_n\). In the exponential form of Z.-T. Xie and I. P. Castro (2008):</p>
     {{eq:filter}}
-    <p>In time the field gets a memory (Z.-T. Xie and I. P. Castro, 2008):</p>
+    <p>In time the field gets a memory, also after Xie and Castro:</p>
     {{eq:memory}}
   </div><aside><p>\(r\) are independent random numbers. The sum of the squares of the \(b_n\) is 1, so the variance stays 1. \(L\) is the size of the eddies across the wind. The integral length is \(2L/\pi\).</p><p>\(T_L=L_x/U\) is the time that an eddy of the length \(L_x\) needs to pass the inlet.</p></aside></div>
   <div class="r"><div>
@@ -116,7 +116,7 @@
     <h3>Example 3: from the inlet to the building</h3>
     <p class="problem">\(I=15\)%, \(C_\varepsilon=1\). How far from the inlet has the variance fallen to one half, (a) for random numbers on a grid of 5 m, (b) for eddies of 100 m?</p>
     <p>Set the variance to \(\tfrac12\): \(x_{1/2}=3(\sqrt2-1)\,\dfrac{L}{C_\varepsilon I}=8.3\,L\). (a) \(\mathbf{{{v:e3.a}}}\) m. (b) \(\mathbf{{{v:e3.b}}}\) m. If the building stands 1 km behind the inlet, neither will do by itself. Shear and the rough ground have to make new turbulence on the way.</p>
-  </div><aside>The size matters more than the variance. An inlet with twice the size and half the variance brings more turbulence to the building.</aside></div>
+  </div><aside>The size matters more than the variance. An inlet with twice the size and half the variance brings more turbulence to the building, if this stands far enough downstream: beyond \(x\approx2.5\,L/(C_\varepsilon I)\).</aside></div>
 </section>
 
 <section class="slide" id="s-decay" data-title="Live: how far do eddies travel?">
@@ -144,7 +144,7 @@
   <h2>Walls of small fans</h2>
   <div class="r"><div>
     <p>A <b>fan array</b> is a wall of tens to thousands of small fans, each with its own speed. Rows with different speeds make a mean profile in one step. Speeds that change in time make gusts. This is a good tool for drones, which need a strong and quickly changing wind and little space.</p>
-    <p>S. Cao and coworkers (2025) drove 100 fans in different ways. All fans at the same speed gave an intensity of about 5%, a fixed checkerboard of fast and slow fans 14%, and patterns in time found by an optimizer 23% to 28%.</p>
+    <p>G. Cao and coworkers (2025) drove 100 fans in different ways. All fans at the same speed gave an intensity of about 5%, a fixed checkerboard of fast and slow fans 14%, and patterns in time found by an optimizer 23% on average over the core and 28% at the sensors.</p>
     <p>Two limits are the same as those of an LES inlet:</p>
     <ol>
       <li><b>Size.</b> Differences between two neighbors of the width \(w\) make eddies of the size \(w\). By the estimate for eddies on their way, half of their variance is gone after some \(10w\). Large eddies need large groups of fans that act together.</li>

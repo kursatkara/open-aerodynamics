@@ -48,7 +48,7 @@
     <h3>Example 1: a hot evening</h3>
     <p class="problem">Buildings of 20 m, wind of 5 m/s at 40 m across the street. Find the strongest mean wind at 2 m in a street of 10 m, and in one of 40 m.</p>
     <p>\(h/W=2\): \({{v:s.u0}}(5)=\mathbf{{{v:e1.a}}}\) m/s, no wind that anybody feels. \(h/W=1/2\): \({{v:s.u2}}(5)=\mathbf{{{v:e1.b}}}\) m/s, a light breeze from the wrong side.</p>
-  </div><aside><p>All values are divided by \(U_{2h}\). They come from one LES for each street, with the depth of the layer only \(4h\). Another depth changes them.</p><p>If the wind blows along the street, it is channeled and can be faster than over open ground. At an angle the vortex and the channel flow add up to a spiral.</p><p>Real streets have ends, trees, cars and roofs of different height. All of these disturb the vortex.</p></aside></div>
+  </div><aside><p>All values are divided by \(U_{2h}\). They come from one LES for each street, with the depth of the layer only \(4h\). Another depth changes them.</p><p>The last column describes our five runs. In the diagram of Oke for long streets the limits are at about \(h/W=0.65\) and 0.3.</p><p>If the wind blows along the street, it is channeled and can be faster than over open ground. At an angle the vortex and the channel flow add up to a spiral.</p><p>Real streets have ends, trees, cars and roofs of different height. All of these disturb the vortex.</p></aside></div>
 </section>
 
 <section class="slide" id="s-regimes" data-title="Three kinds of street flow">
@@ -101,7 +101,7 @@
   </div><aside>\(A=4.43\) for staggered and 3.59 for aligned cubes, \(C_D=1.2\), \(\beta=1\) or 0.55.</aside></div>
   {{fig:lambda}}
   <div class="r"><div>
-    <p>\(z_0\) has a maximum near \(\lambda_f\approx0.2\). With few buildings each new one adds drag. With many, they shelter each other, and the wind skims over the roofs.</p>
+    <p>\(z_0\) has a maximum at \(\lambda_f\approx0.15\) to 0.2. With few buildings each new one adds drag. With many, they shelter each other, and the wind skims over the roofs.</p>
     <h3>Example 3: a downtown</h3>
     <p class="problem">Blocks of 25 m by 25 m, on average 31 m high, streets of 20 m. Find \(\lambda_p\), \(\lambda_f\), \(d\) and \(z_0\) (staggered, \(\beta=1\)).</p>
     <p>\(\lambda_p=25^2/45^2=\mathbf{{{v:e3.p}}}\), \(\lambda_f=25(31)/45^2=\mathbf{{{v:e3.f}}}\). \(d=\mathbf{{{v:e3.d}}}\) m and \(z_0=\mathbf{{{v:e3.z}}}\) m.</p>
@@ -112,7 +112,7 @@
   <p class="eyebrow">Graduate</p>
   <h2>One tall building in a town</h2>
   <div class="r"><div>
-    <p>Our second LES has 28 blocks of 25 m by 25 m with streets of 20 m. They are 20 m to 40 m high, except one tower of 90 m. The map shows the mean speed at 6 m, divided by the speed of the open country at the same height.</p>
+    <p>Our second LES has 28 blocks of 25 m by 25 m with streets of 20 m. They are 20 m to 40 m high, except one tower of 90 m. The map shows the size of the mean horizontal velocity at 6 m, divided by its value in the open country.</p>
   </div><aside>One cell is 2.5 m. The wind comes from open country with \(z_0=0.16\) m. Numbers in the blocks are heights in meters.</aside></div>
   {{fig:town}}
   <div class="r"><div>
@@ -195,7 +195,7 @@
       <ul>
         <li>\(h/W\) decides the flow in a street.</li>
         <li>\(c=\dfrac{E}{w_eW}\)</li>
-        <li>\(z_0\) is largest for \(\lambda_f\approx0.2\).</li>
+        <li>\(z_0\) is largest for \(\lambda_f\approx0.15\) to 0.2.</li>
       </ul>
     </div>
     <div>
