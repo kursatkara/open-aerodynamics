@@ -113,7 +113,22 @@
     {
       "n": 6,
       "group": "Fundamentals",
-      "title": "Compressible flow"
+      "title": "Compressible flow",
+      "summary": "Air at high speed: when its density matters, and how shock waves and expansions change it.",
+      "sections": [
+        {
+          "slug": "isentropic-flow",
+          "title": "Sound, Energy and Isentropic Flow",
+          "level": "Undergraduate, with two graduate pages",
+          "summary": "When a flow becomes compressible, how fast sound is, and what total temperature and total pressure say about a flow.",
+          "description": "Compressible flow basics: notes and slides to write on, live figures, practice problems with worked solutions, a playground and a Colab notebook. The speed of sound, the Mach cone, total temperature and pressure, isentropic relations, airspeed, and Crocco’s theorem.",
+          "playground": "mach-waves-sonic-boom",
+          "notebook": "notebooks/isentropic-flow.ipynb",
+          "scripts": [
+            "gas.js"
+          ]
+        }
+      ]
     },
     {
       "n": 7,
@@ -193,6 +208,14 @@
       "section": "conservation-laws"
     },
     {
+      "slug": "potential-flow-builder",
+      "title": "Potential Flow Builder",
+      "summary": "Place sources, sinks, vortices and doublets in a stream and drag them. Watch the streamlines, the stagnation points and the body they make.",
+      "description": "Interactive potential flow by superposition: drag sources, sinks, vortices and doublets in a uniform stream and see streamlines, stagnation points, dividing streamlines, half-bodies, Rankine ovals, cylinders, and walls by images.",
+      "image_alt": "Streamlines of a source in a uniform stream, with its stagnation point and the half-body it makes, the pressure coefficient along the body and a table of strengths",
+      "section": "vorticity-and-circulation"
+    },
+    {
       "slug": "thin-airfoil-theory",
       "title": "Thin Airfoil Theory",
       "summary": "Bend a camber line and turn a flap. Read lift and moment from the coefficients A₀, A₁ and A₂, and check them against a panel method.",
@@ -201,12 +224,16 @@
       "section": "thin-airfoil-theory"
     },
     {
-      "slug": "potential-flow-builder",
-      "title": "Potential Flow Builder",
-      "summary": "Place sources, sinks, vortices and doublets in a stream and drag them. Watch the streamlines, the stagnation points and the body they make.",
-      "description": "Interactive potential flow by superposition: drag sources, sinks, vortices and doublets in a uniform stream and see streamlines, stagnation points, dividing streamlines, half-bodies, Rankine ovals, cylinders, and walls by images.",
-      "image_alt": "Streamlines of a source in a uniform stream, with its stagnation point and the half-body it makes, the pressure coefficient along the body and a table of strengths",
-      "section": "vorticity-and-circulation"
+      "slug": "mach-waves-sonic-boom",
+      "title": "Mach Waves and the Sonic Boom",
+      "summary": "Fly an airplane past an observer below and above the speed of sound. See the Mach cone form, and find out when and why the boom is heard.",
+      "description": "Interactive Mach waves: sound waves from an airplane at subsonic and supersonic speed, the Mach cone and Mach angle, the arrival time of sound at an observer on the ground, and the delay of the sonic boom.",
+      "image_alt": "Airplane above the ground with circular sound waves and the Mach cone, an observer below, the arrival time of the sound against the place where it was sent, and the Mach angle against Mach number",
+      "section": "isentropic-flow",
+      "scripts": [
+        "gas.js",
+        "gas-names.js"
+      ]
     }
   ],
   "tools": [

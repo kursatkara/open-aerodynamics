@@ -38,7 +38,7 @@ function shell(o) {
 
 /* ---------- a section ---------- */
 // its shared scripts, its own list of figures and its numbers. S.scripts names shared scripts beyond airfoil.js and fig.js
-const LIBS = { 'airfoil.js': 'AF', 'boundary.js': 'BL', 'potential.js': 'PF', 'viscous.js': 'VI', 'polars.js': 'POLARS', 'wing.js': 'WG', 'atmosphere.js': 'ATM' }, loaded = {};
+const LIBS = { 'airfoil.js': 'AF', 'boundary.js': 'BL', 'potential.js': 'PF', 'viscous.js': 'VI', 'polars.js': 'POLARS', 'wing.js': 'WG', 'atmosphere.js': 'ATM', 'gas.js': 'GAS' }, loaded = {};
 function load(S) {
   if (loaded[S.slug]) return loaded[S.slug]; const dir = `src/sections/${S.slug}/`, box = { module: {}, Math }; vm.runInNewContext(rd('src/shared/fig.js'), box);
   const L = { FIG: box.module.exports }; for (const f of ['airfoil.js', ...(S.scripts || [])]) L[LIBS[f]] = require('../src/shared/' + f);
@@ -102,7 +102,7 @@ function home(set) {
   const groups = [...new Set(site.parts.map(p => p.group))], topics = groups.map(g => `<div><h4>${g}</h4><ul>${site.parts.filter(p => p.group === g).map(p => `<li>${p.sections ? `<a href="#part-${p.n}">${p.title}</a>, ${p.sections.length} section${p.sections.length > 1 ? 's' : ''}` : p.title}</li>`).join('')}</ul></div>`).join('');
   const item = ([t, u, d]) => `<li><a href="${esc(u)}">${t}</a><span>${d}</span></li>`;
   const plays = `<ul class="plain">${site.playgrounds.map(P => item([P.title, `playgrounds/${P.slug}.html`, P.summary])).join('')}</ul>`;
-  const reference = sections.map(S => item([`Key equations: ${S.title.toLowerCase()}`, `learn/${S.slug}.html#n-reference`, 'Equations, symbols and further reading on one page.']) + item([`${S.title}: notes and slides as PDF`, `learn/${S.slug}-notes.pdf`, `The notes, without marks. <a class="inl" href="learn/${S.slug}-slides.pdf">The slides</a> are a separate file.`])).join('');
+  const reference = sections.map(S => item([S.title, `learn/${S.slug}.html#n-reference`, `Key equations, symbols and further reading. As PDF: <a class="inl" href="learn/${S.slug}-notes.pdf">notes</a> and <a class="inl" href="learn/${S.slug}-slides.pdf">slides</a>.`])).join('');
   write('index.html', shell({ out: 'index.html', title: `${site.name}: ${site.tagline.toLowerCase()}`, description: `${site.tagline}. Notes and slides to write on, live figures, playgrounds, practice problems and notebooks in aerodynamics, by ${site.author}, ${site.affiliation}.`, image: first.slug + '-preview.png', styles: [assets.style], main: fill(rd('src/templates/home.html'), { ...site, hero: thumb('model'), cards, topics, plays, tools: site.tools.map(item).join(''), reference, footer: FOOT }), scripts: [assets['theme.js']] }));
 }
 

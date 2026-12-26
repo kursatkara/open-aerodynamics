@@ -1,0 +1,22 @@
+{
+  "state": "p=\\rho RT,\\quad e=c_vT,\\quad h=e+\\frac p\\rho=c_pT",
+  "cp": "c_p=\\frac{\\gamma R}{\\gamma-1},\\qquad c_v=\\frac R{\\gamma-1},\\qquad\\gamma=\\frac{c_p}{c_v}",
+  "ds": "s_2-s_1=c_p\\ln\\frac{T_2}{T_1}-R\\ln\\frac{p_2}{p_1}",
+  "isen": "\\frac{p_2}{p_1}=\\left(\\frac{\\rho_2}{\\rho_1}\\right)^{\\gamma}=\\left(\\frac{T_2}{T_1}\\right)^{\\gamma/(\\gamma-1)}",
+  "a2": "a^2=\\left(\\frac{\\partial p}{\\partial\\rho}\\right)_{\\!s}",
+  "a": "a=\\sqrt{\\frac{\\gamma p}\\rho}=\\sqrt{\\gamma RT}",
+  "mach": "M=\\frac Va",
+  "mu": "\\sin\\mu=\\frac1M\\qquad(M\\ge1)",
+  "energy": "h+\\tfrac12V^2=h_0=\\text{constant}",
+  "T0": "\\frac{T_0}T=1+\\frac{\\gamma-1}2M^2",
+  "p0": "\\frac{p_0}p=\\left(1+\\frac{\\gamma-1}2M^2\\right)^{\\gamma/(\\gamma-1)}",
+  "r0": "\\frac{\\rho_0}\\rho=\\left(1+\\frac{\\gamma-1}2M^2\\right)^{1/(\\gamma-1)}",
+  "loss": "s_2-s_1=-R\\ln\\frac{p_{0,2}}{p_{0,1}}\\quad(T_{0,2}=T_{0,1})",
+  "star": "\\frac{T^*}{T_0}=\\frac2{\\gamma+1}={{v:s.T}},\\qquad\\frac{p^*}{p_0}={{v:s.p}},\\qquad\\frac{\\rho^*}{\\rho_0}={{v:s.r}}",
+  "vmax": "V_{\\max}=\\sqrt{2c_pT_0}",
+  "q": "q=\\tfrac12\\rho V^2=\\tfrac12\\gamma pM^2",
+  "series": "\\frac{p_0-p}q=1+\\frac{M^2}4+\\frac{2-\\gamma}{24}M^4+\\dots",
+  "machpitot": "M^2=\\frac2{\\gamma-1}\\left[\\left(\\frac{p_0}p\\right)^{(\\gamma-1)/\\gamma}-1\\right]",
+  "cp2": "C_p=\\frac{p-p_\\infty}{q_\\infty}=\\frac2{\\gamma M_\\infty^2}\\left(\\frac p{p_\\infty}-1\\right)",
+  "crocco": "T\\,\\nabla s=\\nabla h_0-\\mathbf V\\times\\boldsymbol\\omega"
+}
