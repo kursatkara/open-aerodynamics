@@ -69,7 +69,7 @@
         {
           "slug": "wind-tunnels-and-measurement",
           "title": "Wind Tunnels and Measurement",
-          "level": "Undergraduate, with five graduate pages",
+          "level": "Undergraduate, with four graduate pages",
           "summary": "How a tunnel sets its speed, what can be measured and how, and how far a result can be from the truth.",
           "description": "Wind-tunnel methods and uncertainty: notes and slides to write on, live figures, practice problems with worked solutions and a Colab notebook. Contraction and manometer, the Pitot-static tube, random and systematic errors, propagation of uncertainty, wall corrections and averaging time.",
           "playground": "low-speed-wind-tunnel",

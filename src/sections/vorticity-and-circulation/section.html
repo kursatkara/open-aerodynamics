@@ -112,9 +112,9 @@
 <section class="page" id="n-vortex" data-title="The line vortex">
   <h2>The line vortex</h2>
   <div class="r"><div>
-    <p>Let air move in circles around a point with a speed that falls as \(1/r\):</p>
+    <p>Let air move clockwise in circles around a point with a speed that falls as \(1/r\):</p>
     {{eq:line}}
-    <p>The circulation around every circle is \(2\pi rV_\theta=\Gamma\), for a small and for a large radius. By Stokes’ theorem there is no vorticity between two circles. All of it is concentrated at the center.</p>
+    <p>In this section \(V_\theta\) is counted in the sense of the vortex, here clockwise. The circulation around every circle is \(2\pi rV_\theta=\Gamma\), for a small and for a large radius. By Stokes’ theorem there is no vorticity between two circles. All of it is concentrated at the center.</p>
     <p>So the elements move on circles and do not turn. The side of an element that is closer to the center moves faster, and this just balances the turning of the path.</p>
     <p>At \(r=0\) the speed would be infinite. Real vortices have a <b>core</b>, in which the air turns almost like a solid. The simplest model is the Rankine vortex: solid rotation for \(r<r_c\), and {{ref:line}} outside.</p>
   </div><aside>In a bathtub vortex a small floating cross goes around the center, but it keeps pointing in nearly the same direction. In the core it begins to spin.</aside></div>
@@ -258,7 +258,7 @@
     {{eq:source}}
     <p>The left side is the flux of \(\omega_z\) out of the wall. A falling pressure along the wall adds vorticity of the sign that the boundary layer already has, and a rising pressure adds the opposite sign.</p>
     <h3>Example: a vortex that decays</h3>
-    <p>A line vortex released at \(t=0\) spreads by diffusion alone (C. W. Oseen, 1911):</p>
+    <p>A line vortex released at \(t=0\) spreads by diffusion alone (C. W. Oseen, 1911). With \(V_\theta\) in the sense of the vortex:</p>
     {{eq:lamb}}
     <p>Its largest speed lies at \(r_c={{v:g.k}}\sqrt{\nu t}\) and is \({{v:g.V}}\,\Gamma/(2\pi r_c)\). The pressure in the center is \({{v:g.p}}\,\rho V_{\max}^2\) below \(p_\infty\). The live figure of the vortex core uses this solution.</p>
   </div><aside><p>Derivation: the equation \(\partial_t\omega=\nu\nabla^2\omega\) has the solution of a heat source, \(\omega\propto\frac1t\,e^{-r^2/(4\nu t)}\). Integrate it over a circle.</p><p>In air at sea level laminar diffusion gives \(r_c={{v:g.rc}}\) mm after one minute. Measured cores are larger, because the wake is turbulent while it rolls up.</p></aside></div>
@@ -284,7 +284,7 @@
   <p class="eyebrow">Graduate</p>
   <h2>Stretching against diffusion</h2>
   <div class="r"><div>
-    <p>Put a vortex into a flow that draws air in from the side and out along the axis: \(V_r=-\tfrac12ar\), \(V_z=az\) with a constant rate \(a\). Diffusion widens the core, and the inflow carries vorticity back. J. M. Burgers found in 1948 that the two balance in an exact solution of the Navier–Stokes equations:</p>
+    <p>Put a vortex into a flow that draws air in from the side and out along the axis: \(V_r=-\tfrac12ar\), \(V_z=az\) with a constant rate \(a\). Diffusion widens the core, and the inflow carries vorticity back. J. M. Burgers found in 1948 that the two balance in an exact solution of the Navier–Stokes equations, with \(V_\theta\) in the sense of the vortex:</p>
     {{eq:burgers}}
     <p>The core has a fixed size, {{v:g.k}}\(\sqrt{\nu/a}\). Stronger stretching makes it thinner and faster. The circulation far away does not change.</p>
   </div><aside>With \(a=1/t\) this has the form of the decaying vortex. Vortices of this kind, with a radius of a few Kolmogorov lengths, are found in simulations of isotropic turbulence.</aside></div>
@@ -384,5 +384,5 @@
     <tr><td>\(\psi\), \(\phi\)</td><td>stream function, velocity potential</td><td>\(a\)</td><td>rate of stretching</td></tr>
   </table>
   <h3>Go further</h3>
-  <ul class="refs"><li><b>Playground:</b> <a href="../playgrounds/potential-flow-builder.html">build a flow</a> from vortices, sources and a stream.</li><li><b>Colab notebook:</b> <a href="{{notebook}}">vorticity from velocity data, moving vortices, and the Q criterion</a>, with exercises.</li><li>P. G. Saffman, <i>Vortex Dynamics</i>, Cambridge University Press, 1992.</li><li>J. Jeong and F. Hussain, “On the identification of a vortex,” <i>J. Fluid Mech.</i> 285, 1995, pp. 69–94.</li><li>J. M. Burgers, “A mathematical model illustrating the theory of turbulence,” <i>Adv. Appl. Mech.</i> 1, 1948, pp. 171–199.</li></ul>
+  <ul class="refs"><li><b>Playground:</b> <a href="../playgrounds/potential-flow-builder.html">build a flow</a> from vortices, sources and a stream.</li><li><b>Colab notebook:</b> <a href="{{notebook}}">vorticity from velocity data, moving vortices, and the Q criterion</a>, with exercises.</li><li>P. G. Saffman, <i>Vortex Dynamics</i>, Cambridge University Press, 1992.</li><li>J. C. R. Hunt, A. A. Wray and P. Moin, “Eddies, streams, and convergence zones in turbulent flows,” Center for Turbulence Research Report CTR-S88, 1988, pp. 193–208.</li><li>J. Jeong and F. Hussain, “On the identification of a vortex,” <i>J. Fluid Mech.</i> 285, 1995, pp. 69–94.</li><li>J. M. Burgers, “A mathematical model illustrating the theory of turbulence,” <i>Adv. Appl. Mech.</i> 1, 1948, pp. 171–199.</li></ul>
 </section>
