@@ -635,7 +635,36 @@
     {
       "n": 14,
       "group": "Simulation and real environments",
-      "title": "Air mobility and drones"
+      "title": "Air mobility and drones",
+      "summary": "Aircraft that hover: how rotors make thrust, what happens when they are close together, and how drones fly in the wind of a city.",
+      "sections": [
+        {
+          "slug": "rotor-momentum-theory",
+          "title": "How a Rotor Makes Thrust",
+          "level": "Undergraduate, with two graduate pages",
+          "summary": "Why a large rotor needs less power, how long a battery lasts, what is dangerous about a slow descent, and why flying forward is cheaper than hovering.",
+          "description": "Momentum theory of rotors: notes and slides to write on, live figures, practice problems with worked solutions, a playground and a Colab notebook. Actuator disk, disk loading, figure of merit, battery mass, climb, vortex ring state, forward flight, inflow lag.",
+          "playground": "rotor-power",
+          "figure": "tube",
+          "notebook": "notebooks/rotor-momentum-theory.ipynb",
+          "scripts": [
+            "rotor.js"
+          ]
+        },
+        {
+          "slug": "blade-element-theory",
+          "title": "Blade Elements and Tip Loss",
+          "level": "Undergraduate, with two graduate pages",
+          "summary": "How the shape of a blade makes thrust: pitch, twist, tip loss and blade loading, what a gust does to a hovering rotor, and what changes in forward flight.",
+          "description": "Blade element theory of rotors: notes and slides to write on, live figures, practice problems with worked solutions, a playground and a Colab notebook. Inflow angle, blade element momentum theory, ideal twist, Prandtl’s tip loss, blade loading, gust response, advancing and retreating blade.",
+          "playground": "blade-design",
+          "figure": "triangle",
+          "notebook": "notebooks/blade-element-theory.ipynb",
+          "scripts": [
+            "rotor.js"
+          ]
+        }
+      ]
     },
     {
       "n": 15,
@@ -1383,6 +1412,28 @@
       "section": "feedback-and-learning",
       "scripts": [
         "control.js"
+      ]
+    },
+    {
+      "slug": "rotor-power",
+      "title": "Rotor Power",
+      "summary": "Give a drone or an air taxi its mass and rotors, fly it from hover to cruise, and see where the power goes and how long the battery lasts.",
+      "description": "Interactive momentum theory of rotors: slipstream, induced velocity, induced, profile and parasite power, longest flight and longest range for a chosen mass, rotor size, drag area and battery.",
+      "image_alt": "Rotor with its slipstream tilted by the forward speed, the power over the speed with its three parts, and a table of values",
+      "section": "rotor-momentum-theory",
+      "scripts": [
+        "rotor.js"
+      ]
+    },
+    {
+      "slug": "blade-design",
+      "title": "Blade Design",
+      "summary": "Shape a rotor blade with pitch, twist, chord and taper. See its thrust, angle of attack and inflow from hub to tip, and look for the best figure of merit.",
+      "description": "Interactive blade element momentum theory: thrust, inflow and angle of attack along a rotor blade with tip loss and stall, thrust and power coefficients and figure of merit for a chosen pitch, twist, chord, taper and number of blades.",
+      "image_alt": "Rotor from above, the thrust and the angle of attack along the blade, the figure of merit over the blade loading and a table of values",
+      "section": "blade-element-theory",
+      "scripts": [
+        "rotor.js"
       ]
     }
   ],
