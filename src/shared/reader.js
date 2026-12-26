@@ -85,9 +85,13 @@
     back.push(() => { if (l.every(i => i.value.trim() && Math.abs(read(i) - i.dataset.a) <= Math.abs(i.dataset.a) * i.dataset.tol)) { l.forEach(i => i.classList.add('ok')); fb.textContent = 'Correct.'; } });
     p.querySelector('.go').onclick = judge; l.forEach(i => { i.oninput = () => { i.classList.remove('ok', 'no'); keepFigs(); }; i.onkeydown = e => { if (e.key === 'Enter') judge(); }; });
     p.querySelector('.hint').onclick = () => { k = min(k + 1, hints.length); const d = document.createElement('div'); d.className = 'in'; hints.slice(0, k).forEach(h => d.append(h.cloneNode(true))); show(`${name}: hint ${k} of ${hints.length}`, d); };
-    p.querySelector('.sol').onclick = () => { const d = document.createElement('div'); d.className = 'in'; d.append($('sol' + n).content.cloneNode(true)); show(`${name}: solution`, d); };
+    const solution = () => { const d = document.createElement('div'); d.className = 'in'; d.append($('sol' + n).content.cloneNode(true)); show(`${name}: solution`, d); };
+    p.querySelector('.sol').onclick = () => {      // after one attempt, or at once if the reader insists
+      if (tries || l.every(i => i.classList.contains('ok'))) return solution();
+      const d = document.createElement('div'), t = document.createElement('p'), b = document.createElement('button'); d.className = 'in'; t.textContent = 'Try it first: enter an answer and check it. A wrong attempt also helps you to remember the solution.'; b.type = 'button'; b.className = 'btn'; b.id = 'bAnyway'; b.textContent = 'Show the solution anyway'; b.onclick = () => { dlg.close(); solution(); }; d.append(t, b); show(name, d); };
   });
 
+  if ($('bTry')) $('bTry').onclick = () => { const d = document.createElement('div'); d.className = 'in'; d.append($('try').content.cloneNode(true)); show('Try this: answers', d); };
   { const b = $('bDone'), done = () => Progress.of(DATA.slug).done, paint = () => { b.textContent = done() ? '✓ Finished' : 'Mark this section as finished'; b.setAttribute('aria-pressed', done()); }; b.onclick = () => { Progress.finish(DATA.slug, !done()); paint(); }; paint(); }
 
   /* ---------- the toolbar ---------- */

@@ -1,0 +1,88 @@
+{
+ "questions": [
+  {
+   "ask": "The pressure everywhere around an airfoil rises by the same amount. What happens to its lift?",
+   "choices": [
+    {
+     "text": "It grows.",
+     "reply": "The larger pressure pushes down on the upper side as much as it pushes up on the lower side."
+    },
+    {
+     "text": "It falls.",
+     "reply": "The added pressure pushes on both sides alike, so its sum over the closed surface is zero."
+    },
+    {
+     "text": "It stays the same.",
+     "reply": "A constant pressure gives no force on a closed body. Only differences count.",
+     "right": true
+    }
+   ]
+  },
+  {
+   "ask": "A NACA 2412 flies at an angle of attack of \\(4^\\circ\\). Which side makes more of the lift?",
+   "choices": [
+    {
+     "text": "The upper side, with a pressure below that of the freestream.",
+     "reply": "About {{v:q.up}}% of the normal force comes from there.",
+     "right": true
+    },
+    {
+     "text": "The lower side, where the air pushes up.",
+     "reply": "The lower side helps, but with only about {{v:q.low}}% of the normal force."
+    },
+    {
+     "text": "Both sides, half each.",
+     "reply": "The pressure falls much further below the freestream value on the upper side than it rises on the lower side."
+    }
+   ]
+  },
+  {
+   "ask": "An airplane in level flight doubles its speed at the same height. What happens to the lift coefficient it needs?",
+   "choices": [
+    {
+     "text": "It doubles.",
+     "reply": "The lift has to stay equal to the weight. The faster air makes the same force with a smaller coefficient."
+    },
+    {
+     "text": "It falls to a half.",
+     "reply": "The lift depends on the square of the speed, so the coefficient falls faster than that."
+    },
+    {
+     "text": "It falls to a quarter.",
+     "reply": "The lift stays the same, and \\(q_\\infty\\) is four times as large.",
+     "right": true
+    }
+   ]
+  },
+  {
+   "ask": "Two tables give different moments for the same airfoil in the same flow. One uses the leading edge, the other the quarter chord. What does this mean?",
+   "choices": [
+    {
+     "text": "One of the tables is wrong.",
+     "reply": "Both can be right. A moment has a value only together with its reference point."
+    },
+    {
+     "text": "Both describe the same load.",
+     "reply": "The value depends on the point. The load on the airfoil does not.",
+     "right": true
+    },
+    {
+     "text": "The load depends on the reference point.",
+     "reply": "The air does not know the point. It is chosen by the person who writes the table."
+    }
+   ]
+  }
+ ],
+ "try": [
+  "The pressure is below that of the freestream over most of both sides, but it is the same above and below. The two sides cancel.",
+  "Near the nose on the upper side. The lowest \\(C_p\\) moves to the first percent of the chord and becomes much lower.",
+  "The thicker one, with the larger nose radius. The lowest \\(C_p\\) is about \\({{v:q.t6}}\\) for \\(t=6\\%\\) and \\({{v:q.t18}}\\) for \\(t=18\\%\\) with the camber of 2%, and the air has to climb back from it.",
+  "It moves far away. The moment stays nose-down while the lift goes to zero, so the arm \\(-c_{m}/c_n\\) grows without limit."
+ ],
+ "photo": {
+  "alt": "An airfoil that stands upright in a wind tunnel, lit by a thin sheet of green laser light. The sheet draws a bright line across the surface and makes the turbulent mist beside it visible.",
+  "credit": "Particle image velocimetry at an airfoil in the Icing Research Tunnel of NASA Glenn, 2015. Photo: NASA, GRC-2015-C-03761.",
+  "text": "<p>How do we know the flow around an airfoil? Here a thin sheet of laser light cuts through the air, which carries fine particles. The bright line is the place where the sheet meets the surface.</p><p>A camera takes two pictures shortly after each other. The distance that the particles have moved between them gives the velocity at many points at once. The method is called <b>particle image velocimetry</b>.</p>",
+  "ask": "Suppose you know the velocity just outside of the boundary layer. Which part of the force can you find from it, and which part is missing?"
+ }
+}

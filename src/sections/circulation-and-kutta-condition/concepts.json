@@ -1,0 +1,82 @@
+{
+ "questions": [
+  {
+   "ask": "Two particles of air part at the nose of a lifting airfoil. One goes above, one below. Which one reaches the trailing edge first?",
+   "choices": [
+    {
+     "text": "Both together, so the upper one must be faster.",
+     "reply": "This explanation is common and wrong. No law makes them meet again. The upper one is so much faster that it arrives first."
+    },
+    {
+     "text": "The upper one.",
+     "reply": "The air above is faster by more than the longer way needs. The two never meet again.",
+     "right": true
+    },
+    {
+     "text": "The lower one, because its way is shorter.",
+     "reply": "Its way is a little shorter, but the air above is much faster."
+    }
+   ]
+  },
+  {
+   "ask": "In a theory without friction, how many steady flows past a given airfoil at a given angle are possible?",
+   "choices": [
+    {
+     "text": "One.",
+     "reply": "That is what experiments show. The theory without friction needs one more rule to select it."
+    },
+    {
+     "text": "Two, one with lift and one without.",
+     "reply": "Any amount of circulation can be added, and the surface still stays a streamline."
+    },
+    {
+     "text": "Infinitely many, each with its own lift.",
+     "reply": "They differ in their circulation. This section shows which one appears in reality.",
+     "right": true
+    }
+   ]
+  },
+  {
+   "ask": "Which part of the shape fixes the lift of an airfoil at a given angle?",
+   "choices": [
+    {
+     "text": "The sharp trailing edge.",
+     "reply": "The air has to leave it smoothly, and only one circulation makes this possible.",
+     "right": true
+    },
+    {
+     "text": "The round nose.",
+     "reply": "The nose lets the stagnation point move, which makes many angles possible. It does not select the circulation."
+    },
+    {
+     "text": "The thickness.",
+     "reply": "Even a thin flat plate lifts, with almost the same value. The thickness changes the lift by some percent."
+    }
+   ]
+  },
+  {
+   "ask": "An airfoil starts from rest and then lifts. What stays behind in the air at the place where it started?",
+   "choices": [
+    {
+     "text": "Nothing.",
+     "reply": "The airfoil has gained circulation, and the total has to stay zero. Something must carry the opposite amount."
+    },
+    {
+     "text": "A vortex that turns the same way as the flow around the airfoil.",
+     "reply": "Then the total circulation would not be zero, as it was before the start."
+    },
+    {
+     "text": "A vortex that turns the opposite way.",
+     "reply": "Its strength equals the circulation around the airfoil.",
+     "right": true
+    }
+   ]
+  }
+ ],
+ "try": [
+  "It leaves from the upper side, ahead of the trailing edge. The air from below turns around the edge, and \\(C_p\\) there goes to minus infinity.",
+  "At 100%, the value of the Kutta condition.",
+  "On the lower side. Now the air from above turns around the edge.",
+  "At \\(\\alpha=-\\beta\\), where \\(\\beta\\) belongs to the center of the circle. For \\(h/b=0.05\\) this is \\({{v:q.b}}^\\circ\\)."
+ ]
+}

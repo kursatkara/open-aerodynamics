@@ -11,5 +11,7 @@ module.exports = ({ FIG, near, shown, mid, answers }) => {
   const t5 = th(x => sin(PI * x / 2), 5); shown('p5.k', t5 / 5); shown('p5.th', t5); shown('p5.D', 1.225 * 0.4 * t5);
   // the channel with dp/dx = 25 kPa/m by finite differences (exact for a parabola)
   const N = 200, h = 0.002, d = h / N, g = 25000 * d * d / 0.1, c = Array(N + 1).fill(0), e = Array(N + 1).fill(0); for (let i = 1; i < N; i++) { const m = 2 - (c[i - 1] || 0); c[i] = 1 / m; e[i] = (-g + e[i - 1]) / m; } const w = Array(N + 1).fill(0); w[N] = 0.5; for (let i = N - 1; i > 0; i--) w[i] = e[i] + c[i] * w[i + 1]; const Q = w.reduce((s, x, i) => s + x * (i === 0 || i === N ? 0.5 : 1), 0) * d; near((4 * w[1] - w[2]) / (2 * d), 0, 1e-6, 'no friction at the lower wall'); near(Q * 1e4, 10 / 3, 1e-3, 'flow rate'); shown('p6.dp', 25); shown('p6.Q', Q * 1e4); shown('p6.Qm', Q * 1e4);
-  answers([[p1 / 1000, F], [9.8, 19.6 * sqrt(3) / 2], [D3, D3 / 220.5], [v4, T * v4], [t5, 1.225 * 0.4 * t5], [25, 10 / 3]]);
+  // the drone: power against diameter with the disk of above, until 150 W are reached
+  const W7 = 3 * 9.80665, pw = (d, T = W7) => T * find(0, T / (PI * d * d)), v7 = 150 / W7; let d7 = 0.1; while (pw(d7) > 150) d7 += 2e-6; shown('p7.T', W7); shown('p7.v', v7); shown('p7.A', PI * d7 * d7); shown('p7.d', d7); shown('p7.big', 100 * (1 - pw(1.1 * d7) / 150)); shown('p7.light', 100 * (1 - pw(d7, 0.9 * W7) / 150)); near(100 * (1 - sqrt(0.5)), 29, 0.5, 'power with twice the area'); near(sqrt(0.5), 0.71, 0.005, 'diameter of the wake in hover');
+  answers([[p1 / 1000, F], [9.8, 19.6 * sqrt(3) / 2], [D3, D3 / 220.5], [v4, T * v4], [t5, 1.225 * 0.4 * t5], [25, 10 / 3], [v7, d7]]);
 };

@@ -481,12 +481,12 @@ const Progress = (() => {
   /* ---------- search: the titles and terms are loaded when it is opened for the first time, then the text of all pages ----------
      An entry is [title, address, kind, where, theme, more words or the definition, other names]. A word of the question has to be
      in the title, the entry or the text of the page, at the beginning of a word. Words such as "why" and "the" do not count. */
-  let list = null, texts = null; const KIND = { Definition: 6, Topic: 5, Section: 4, Playground: 3, Path: 2, Tool: 2, Notebook: 0, Page: 1 }, SMALL = new Set('a an and are as at be by calculate can compute do does explain for find from get how i in is it its me mean means my of on or s that the this to was what when where which why with you your'.split(' '));
+  let list = null, texts = null; const KIND = { Definition: 6, 'Start here': 6, Topic: 5, Section: 4, Playground: 3, Path: 2, Tool: 2, Notebook: 0, Page: 1 }, SMALL = new Set('a an and are as at be by calculate can compute do does explain for find from get how i in is it its me mean means my of on or s that the this to was what when where which why with you your'.split(' '));
   const flat = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[’‘']/g, '').toLowerCase(), clean = s => ' ' + flat(s).replace(/[^a-z0-9α-ω+]+/g, ' ').trim() + ' ';
   const stem = x => (x.length > 3 && /[^s]s$/.test(x) ? x.slice(0, -1) : x), script = (src, done) => { const s = document.createElement('script'); s.src = root + src; s.onload = done; s.onerror = () => { if (!list || !list.length) { list = null; $('found').textContent = 'The search could not be loaded.'; } }; document.head.append(s); };
   function load() {
     if (list) return; list = [];
-    script(body.dataset.search, () => { list = window.OASEARCH.map(r => ({ r, title: clean(r[0]), names: (r[6] || []).map(clean), all: clean(r.slice(0, 6).concat(r[6] || []).join(' ')), text: r[2] === 'Page' ? r[1] : '' }));
+    script(body.dataset.search, () => { list = window.OASEARCH.map(r => ({ r, title: clean(r[0]), names: (r[6] || []).map(clean), all: clean(r.slice(0, 6).concat(r[6] || []).join(' ')), text: r[2] === 'Page' || r[2] === 'Start here' ? r[1] : '' }));
       const at = new Map(list.filter(o => o.r[2] === 'Section').map(o => [o.r[1], o])); list = list.filter(o => { const s = o.text && at.get(o.r[1].split('#')[0]); if (!s || s.title !== o.title) return true; s.text = o.text; return false; });      // the first page of a section is the section
       look(); script(body.dataset.words, () => { texts = {}; for (const k in window.OATEXT) texts[k] = clean(window.OATEXT[k]); look(); }); });
   }

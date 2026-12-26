@@ -17,5 +17,9 @@ module.exports = ({ AF, FIG }) => {
   { put('p4.m', -0.08 - 0.9 / 4, 3); put('p4.x', 0.25 + 0.08 / 0.9, 3); put('p5.s', 0.144 / 0.6, 2); put('p5.x', 0.5 - 0.24, 2); put('p5.m', 0.04 - 0.3 * 0.24, 3); }
   { put('p6.V', 150, 0); put('p6.M', 150 / 340, 2); put('p6.Mf', 30 / 340, 2); }
   { put('p7.th', 0.17 * 0.03, 4); put('p7.cd', 0.34 * 0.03, 4); put('p8.s%', 200 / PI * atan(3), 1); put('p8.r', Math.tan(0.95 * PI / 2), 1); }
+  { const q = 0.5 * 1.225 * 900; put('p9.q', q, 1); put('p9.S', 12000 / q / 1.5, 1); put('p9.cl', 1.5 * (30 / 65) ** 2, 3); }
+  // the questions: the share of the two sides in the normal force, and the lowest pressure for two thicknesses
+  { const at = (t, a) => AF.panels(AF.naca(0.02, 0.4, t).outline(200)).at(a * D).mid, l = at(0.12, 4), up = l.filter(q => q.up).reduce((s, q) => s - q.cp * q.s * Math.abs(q.c), 0), low = l.filter(q => !q.up).reduce((s, q) => s + q.cp * q.s * Math.abs(q.c), 0), least = t => Math.min(...at(t, 10).map(q => q.cp));
+    put('q.up', 100 * up / (up + low), 0); put('q.low', 100 * low / (up + low), 0); put('q.t6', least(0.06), 0); put('q.t18', least(0.18), 1); }
   return v;
 };

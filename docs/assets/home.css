@@ -36,3 +36,4 @@
 @media (max-width:699px){.front{gap:40px;padding-top:22px}.hero{grid-template-columns:minmax(0,1fr)}.hero .count{text-align:left;max-width:none}.show{display:flex;min-height:430px}.theme{padding:14px 12px 16px}.part{grid-template-columns:minmax(0,1fr)}.part .pic{display:none}.tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.tile b{font-size:15px}.keys{grid-template-columns:minmax(0,1fr)}
   /* the names of the stops would be too small to read: the panel names them one by one */
   .sn,.tn{display:none}.legend{display:flex;margin-top:10px}.hero h1{font-size:min(9.6vw,42px)}.stop .dot{r:15px;stroke-width:6px}.stop .halo{r:28px}.ln{stroke-width:6px}.thin path{stroke-width:2}.jump a{padding:9px 11px}}
+.begin{border-left:4px solid var(--accent);padding:8px 0 8px 14px;margin:0;font-size:18px}

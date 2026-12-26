@@ -1,0 +1,188 @@
+{
+ "forces-on-an-airplane": [
+  {
+   "ask": "An airplane flies level at a constant speed. How large is the thrust?",
+   "choices": [
+    {
+     "text": "Larger than the drag, or it would not move forward.",
+     "reply": "A force is needed to change the speed, not to keep it. At constant speed the forces balance."
+    },
+    {
+     "text": "Equal to the drag.",
+     "reply": "The speed stays the same, so the forces along the path add up to zero.",
+     "right": true
+    },
+    {
+     "text": "Equal to the weight.",
+     "reply": "The weight is balanced by the lift. The thrust only has to balance the drag, which is much smaller."
+    }
+   ]
+  },
+  {
+   "ask": "Which way does the lift point when an airplane climbs steadily?",
+   "choices": [
+    {
+     "text": "At right angles to the flight path.",
+     "reply": "This is how lift is defined. In a climb it leans back a little.",
+     "right": true
+    },
+    {
+     "text": "Straight up.",
+     "reply": "Only in level flight. Lift is defined by the direction of flight, not by the direction of gravity."
+    },
+    {
+     "text": "At right angles to the wing surface.",
+     "reply": "The total air force has parts along and across the flight path. Lift is the part across the path."
+    }
+   ]
+  }
+ ],
+ "pressure-and-speed": [
+  {
+   "ask": "Air flows without friction toward a narrow throat and speeds up. What makes it speed up?",
+   "choices": [
+    {
+     "text": "The low pressure is caused by the high speed.",
+     "reply": "This turns cause and effect around. The air needs a push to gain speed."
+    },
+    {
+     "text": "The pressure behind it is higher than the pressure ahead.",
+     "reply": "A difference in pressure pushes the air forward, as in Newton’s second law.",
+     "right": true
+    },
+    {
+     "text": "The walls squeeze the air.",
+     "reply": "At low speed the density of the air stays almost the same. A difference in pressure speeds it up."
+    }
+   ]
+  },
+  {
+   "ask": "A car drives twice as fast. How does the pressure of the air on its front change, compared with the air at rest?",
+   "choices": [
+    {
+     "text": "It is twice as high above it.",
+     "reply": "The dynamic pressure grows with the square of the speed."
+    },
+    {
+     "text": "It does not change.",
+     "reply": "The front brings the air to rest, and this raises the pressure by \\(\\tfrac12\\rho V^2\\)."
+    },
+    {
+     "text": "It is four times as high above it.",
+     "reply": "\\(\\tfrac12\\rho V^2\\) contains the square of the speed.",
+     "right": true
+    }
+   ]
+  }
+ ],
+ "why-a-wing-lifts": [
+  {
+   "ask": "Does the air above the wing have to reach the trailing edge together with the air below?",
+   "choices": [
+    {
+     "text": "Yes. This is why it is faster.",
+     "reply": "This is a common mistake. Nothing makes them meet, and in fact the air above arrives first."
+    },
+    {
+     "text": "No. It arrives earlier.",
+     "reply": "The air above is faster than any “equal time” would need.",
+     "right": true
+    },
+    {
+     "text": "No. It arrives later, because its way is longer.",
+     "reply": "The air above is so much faster that it arrives first."
+    }
+   ]
+  },
+  {
+   "ask": "Some people say that lift comes from the pressure on the wing, others that it comes from air pushed down. Who is right?",
+   "choices": [
+    {
+     "text": "Those who say pressure.",
+     "reply": "The pressure is how the air pushes on the wing. The wing also pushes on the air, which then moves down."
+    },
+    {
+     "text": "Those who say air pushed down.",
+     "reply": "This is right too, but the wing feels the air only through pressure and a little friction."
+    },
+    {
+     "text": "Both. They describe the same force.",
+     "reply": "The wing pushes the air down, and the air pushes the wing up. The pressure is how they push.",
+     "right": true
+    }
+   ]
+  }
+ ],
+ "coefficients-and-plots": [
+  {
+   "ask": "A model and an airplane have the same shape and the same lift coefficient. Do they have the same lift?",
+   "choices": [
+    {
+     "text": "No. The lift also depends on the size, the speed and the density.",
+     "reply": "The coefficient leaves these out on purpose, so that a model can tell us about an airplane.",
+     "right": true
+    },
+    {
+     "text": "Yes. This is what the coefficient means.",
+     "reply": "The coefficient is the lift divided by \\(q_\\infty S\\). A small model in slow air has a small lift."
+    }
+   ]
+  },
+  {
+   "ask": "In the left plot the lift coefficient falls suddenly at a high angle. What has happened?",
+   "choices": [
+    {
+     "text": "The airplane has become too slow.",
+     "reply": "The plot belongs to one fixed speed. What changes along it is only the angle."
+    },
+    {
+     "text": "The flow has left the upper side of the airfoil.",
+     "reply": "This is the stall. The air no longer follows the surface.",
+     "right": true
+    },
+    {
+     "text": "The airfoil has reached the speed of sound.",
+     "reply": "The test was made at a low speed. The angle alone makes the flow leave the surface."
+    }
+   ]
+  }
+ ],
+ "mathematics": [
+  {
+   "ask": "The angle \\(5^\\circ\\) goes into the formula \\(c_l=2\\pi\\alpha\\) for a thin airfoil. Which number do you insert for \\(\\alpha\\)?",
+   "choices": [
+    {
+     "text": "5",
+     "reply": "The formula needs radians. With 5 the lift coefficient would be 31, about twenty times what an airfoil can reach."
+    },
+    {
+     "text": "0.0873",
+     "reply": "This is \\(5\\pi/180\\), the angle in radians. The lift coefficient is {{v:m.cl}}.",
+     "right": true
+    },
+    {
+     "text": "0.996",
+     "reply": "This is the cosine of the angle. The formula needs the angle itself, in radians."
+    }
+   ]
+  },
+  {
+   "ask": "The pressure on a surface is plotted over its length. What is the area under the curve?",
+   "choices": [
+    {
+     "text": "The largest pressure.",
+     "reply": "That is the highest point of the curve. The area adds up all the small pieces."
+    },
+    {
+     "text": "The slope of the pressure.",
+     "reply": "The slope is the derivative. The area is the integral."
+    },
+    {
+     "text": "The force per meter of width.",
+     "reply": "Pressure times a small length, added up over the whole length.",
+     "right": true
+    }
+   ]
+  }
+ ]
+}
