@@ -1,0 +1,16 @@
+{
+  "tri": "\\phi=\\arctan\\frac{V_c+v_i}{\\Omega r},\\qquad\\alpha=\\theta-\\phi",
+  "forces": "\\begin{aligned}dT&=B\\,\\tfrac12\\rho U^2c\\,(c_l\\cos\\phi-c_d\\sin\\phi)\\,dr\\\\ dQ&=B\\,\\tfrac12\\rho U^2c\\,(c_l\\sin\\phi+c_d\\cos\\phi)\\,r\\,dr\\end{aligned}",
+  "small": "dC_T=\\tfrac12\\sigma a\\,(\\theta x^2-\\lambda x)\\,dx,\\qquad x=\\frac rR,\\quad\\lambda=\\frac{V_c+v_i}{\\Omega R}",
+  "ct": "C_T=\\frac{\\sigma a}2\\Bigl(\\frac{\\theta_{75}}3-\\frac\\lambda2\\Bigr),\\qquad\\lambda=\\sqrt{\\frac{C_T}2}",
+  "ring": "dC_T=4\\lambda^2x\\,dx",
+  "lam": "\\lambda(x)=\\frac{\\sigma a}{16}\\Bigl[\\sqrt{1+\\frac{32}{\\sigma a}\\,\\theta x}-1\\Bigr]",
+  "ideal": "\\theta(x)=\\frac{\\theta_\\text{tip}}x\\quad\\Rightarrow\\quad\\lambda=\\text{constant}",
+  "prandtl": "F=\\frac2\\pi\\arccos e^{-f},\\qquad f=\\frac B2\\,\\frac{1-x}{x\\sin\\phi}",
+  "loss": "dC_T=4F\\lambda^2x\\,dx",
+  "fmb": "\\mathrm{FM}=\\frac{C_T^{3/2}/\\sqrt2}{\\kappa\\,C_T^{3/2}/\\sqrt2+\\sigma\\overline{c_d}/8},\\qquad\\overline{c_l}=6\\,\\frac{C_T}\\sigma",
+  "freeze": "\\frac{\\partial T}{\\partial w}=\\rho A\\,\\Omega R\\,\\frac{\\sigma a}4\\qquad\\text{(fast gust)}",
+  "slow": "\\frac{\\partial T}{\\partial w}=\\rho A\\,\\Omega R\\,\\frac{2\\sigma a\\lambda_h}{16\\lambda_h+\\sigma a}\\qquad\\text{(slow gust)}",
+  "fwd": "U_T=\\Omega r+V_\\infty\\sin\\psi,\\qquad\\mu=\\frac{V_\\infty}{\\Omega R}",
+  "opt": "c(x)=\\frac{c_\\text{tip}}x,\\qquad\\theta(x)=\\alpha_\\text{best}+\\frac{\\lambda}{x}"
+}

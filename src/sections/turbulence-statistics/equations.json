@@ -1,0 +1,18 @@
+{
+  "split": "u(t)=\\overline u+u'(t),\\qquad\\overline{u'}=0,\\qquad\\sigma_u^2=\\overline{u'^2}",
+  "intensity": "I_u=\\frac{\\sigma_u}{\\overline u},\\qquad k=\\tfrac12\\left(\\overline{u'^2}+\\overline{v'^2}+\\overline{w'^2}\\right)",
+  "corr": "\\rho(\\tau)=\\frac{\\overline{u'(t)\\,u'(t+\\tau)}}{\\sigma_u^2},\\qquad\\mathcal T=\\int_0^\\infty\\rho(\\tau)\\,d\\tau",
+  "taylor": "L_{11}=\\overline u\\,\\mathcal T",
+  "error": "\\sigma_{\\langle u\\rangle}=\\sigma_u\\sqrt{\\frac{2\\mathcal T}{T}}",
+  "eps": "\\varepsilon\\approx C_\\varepsilon\\frac{u'^3}{L},\\qquad C_\\varepsilon\\approx0.5\\text{ to }1",
+  "kolmogorov": "\\eta=\\left(\\frac{\\nu^3}\\varepsilon\\right)^{1/4},\\qquad\\tau_\\eta=\\left(\\frac\\nu\\varepsilon\\right)^{1/2},\\qquad u_\\eta=(\\nu\\varepsilon)^{1/4}",
+  "ratio": "\\frac L\\eta\\sim Re_L^{3/4},\\qquad\\frac{L/u'}{\\tau_\\eta}\\sim Re_L^{1/2},\\qquad Re_L=\\frac{u'L}\\nu",
+  "energy": "k=\\int_0^\\infty E(\\kappa)\\,d\\kappa,\\qquad\\varepsilon=\\int_0^\\infty2\\nu\\kappa^2E(\\kappa)\\,d\\kappa",
+  "fivethirds": "E(\\kappa)=C\\,\\varepsilon^{2/3}\\kappa^{-5/3},\\qquad C\\approx1.5",
+  "one": "S_u(f)=\\frac{2\\pi}{\\overline u}E_{11}(\\kappa_1),\\qquad\\kappa_1=\\frac{2\\pi f}{\\overline u},\\qquad\\int_0^\\infty S_u\\,df=\\sigma_u^2",
+  "iso": "E_{11}(\\kappa_1)=\\int_{\\kappa_1}^\\infty\\frac{E(\\kappa)}\\kappa\\left(1-\\frac{\\kappa_1^2}{\\kappa^2}\\right)d\\kappa",
+  "surrogate": "\\begin{gathered}\\varepsilon=15\\,\\nu\\,\\overline{\\left(\\frac{\\partial u'}{\\partial x}\\right)^2}\\\\\\lambda=u'\\sqrt{\\frac{15\\nu}\\varepsilon},\\qquad Re_\\lambda=\\frac{u'\\lambda}\\nu=\\sqrt{\\frac{20}3}\\,\\frac k{\\sqrt{\\nu\\varepsilon}}\\end{gathered}",
+  "howarth": "\\overline{(\\delta u)^3}-6\\nu\\frac{d}{dr}\\overline{(\\delta u)^2}=-\\frac45\\,\\varepsilon r",
+  "estimate": "\\hat S(f_n)=\\frac{2\\,\\Delta t}{N}\\left|\\sum_{m=0}^{N-1}u'_m\\,e^{-2\\pi i\\,nm/N}\\right|^2,\\qquad f_n=\\frac{n}{N\\,\\Delta t}",
+  "variance": "\\frac{\\sigma_{\\langle u'^2\\rangle}}{\\sigma_u^2}=\\sqrt{\\frac{4\\mathcal T_2}T},\\qquad\\mathcal T_2=\\int_0^\\infty\\rho^2\\,d\\tau"
+}

@@ -1,0 +1,313 @@
+<!-- One source for the notes and the slides. The comment at the top of ../thin-airfoil-theory/section.html lists what can be used. -->
+
+<!-- ===================================================== the idea ===================================================== -->
+<section class="page" id="n-idea" data-title="The idea">
+  <div class="first">
+    <p class="eyebrow">Air mobility and drones</p>
+    <h1>Blade Elements and Tip Loss</h1>
+    <dl class="facts">
+      <div><dt>Level</dt><dd>Undergraduate. Two pages near the end are for graduate students.</dd></div>
+      <div><dt>Before you start</dt><dd>Lift and drag coefficients of an airfoil, and the section on how a rotor makes thrust.</dd></div>
+      <div><dt>Afterwards you can</dt><dd>find the pitch, the thrust and the power of a rotor from the shape of its blades, and say what a gust does to its thrust.</dd></div>
+    </dl>
+  </div>
+  <div class="r"><div>
+    <h2>The idea</h2>
+    <p>Momentum theory tells how much power a thrust costs. It does not say how a blade must look to make this thrust. For that we cut the blade into short pieces, the <b>blade elements</b>, and treat each one as an airfoil in a flow of its own.</p>
+    <p>Two velocities meet at an element at the radius \(r\): the speed \(\Omega r\) of its rotation, and the air that comes down through the disk, \(V_c+v_i\).</p>
+  </div><aside>W. Froude (1878) and S. Drzewiecki (from 1892) developed the blade element method for propellers.</aside></div>
+  {{fig:triangle}}
+  <div class="r"><div>
+    <p>The inflow turns the flow by the angle \(\phi\). It reduces the angle of attack below the pitch \(\theta\) of the blade:</p>
+    {{eq:tri}}
+    <p class="problem"><b>Example 1.</b> A helicopter rotor turns with \(\Omega=28\) rad/s and has \(v_i=10.6\) m/s in hover. At \(r=5.6\) m the pitch is 9°. Find the angle of attack.</p>
+    <p>\(\Omega r={{v:e1.u}}\) m/s, \(\phi={{v:e1.p}}^\circ\) and \(\alpha=9^\circ-{{v:e1.p}}^\circ=\mathbf{{{v:e1.a}}^\circ}\). Almost half of the pitch only makes up for the inflow.</p>
+  </div></div>
+</section>
+
+<section class="slide title" id="s-title" data-title="Blade elements and tip loss">
+  <p class="eyebrow">Air mobility and drones</p>
+  <h2>Blade Elements and Tip Loss</h2>
+  <p class="big">A blade is a wing in which every section has its own speed.</p>
+  {{fig:triangle}}
+</section>
+
+<!-- ===================================================== forces ===================================================== -->
+<section class="page" id="n-forces" data-title="From the section to the rotor">
+  <h2>From the section to the rotor</h2>
+  <div class="r"><div>
+    <p>With \(U^2=(\Omega r)^2+(V_c+v_i)^2\) the \(B\) elements at the radius \(r\) give the thrust and the torque</p>
+    {{eq:forces}}
+    <p>The torque has two parts. The lift leans back by \(\phi\), which gives the <b>induced</b> power. The drag gives the <b>profile</b> power.</p>
+    <p>For a helicopter \(\phi\) is small and \(c_l=a(\theta-\phi)\) with the lift slope \(a\). In coefficients:</p>
+    {{eq:small}}
+    <p>If the chord and \(\lambda\) are constant, the integral from hub to tip is</p>
+    {{eq:ct}}
+    <p>This holds for blades with linear twist too, when \(\theta_{75}\) is the pitch at three quarters of the radius. This is why the pitch of a rotor is always quoted there.</p>
+    <p class="problem"><b>Example 2.</b> The helicopter has 5000 kg, \(R=7.5\) m, four blades with \(c=0.45\) m and \(\Omega R=210\) m/s. Find the pitch in hover with \(a=5.7\).</p>
+    <p>\(\sigma=Bc/(\pi R)={{v:e2.s}}\), \(C_T={{v:e2.CT}}\) and \(\lambda={{v:e2.l}}\). Solved for the pitch, \(\theta_{75}=3\bigl(\tfrac{2C_T}{\sigma a}+\tfrac\lambda2\bigr)=\mathbf{{{v:e2.t}}^\circ}\).</p>
+  </div><aside><p>\(\lambda\) is the <b>inflow ratio</b>. In hover it is \(\sqrt{C_T/2}\), from momentum theory.</p><p>\(a=5.7\) per radian is a common value for blade sections. It is a little below \(2\pi\).</p></aside></div>
+  <div class="lines"><span>Show that the twist cancels in \(C_T\) if the pitch is measured at \(0.75R\).</span></div>
+</section>
+
+<section class="slide" id="s-forces" data-title="From the section to the rotor">
+  <h2>Add up the elements</h2>
+  {{eq:forces}}
+  {{eq:ct}}
+  <p class="ask">Which term gives the induced power, which one the profile power?</p>
+</section>
+
+<section class="slide" id="s-example2" data-title="Example 2">
+  <h2>Example 2: pitch of a helicopter in hover</h2>
+  <p>5000 kg, \(R=7.5\) m, \(B=4\), \(c=0.45\) m, \(\Omega R=210\) m/s, \(a=5.7\). Find \(\sigma\), \(C_T\), \(\lambda\) and \(\theta_{75}\).</p>
+  <div class="space tall"><span>Solution</span></div>
+  <p class="foot">Answers: {{v:e2.s}}, {{v:e2.CT}}, {{v:e2.l}} and {{v:e2.t}}°</p>
+</section>
+
+<!-- ===================================================== twist ===================================================== -->
+<section class="page" id="n-twist" data-title="Inflow along the blade, and twist">
+  <h2>Inflow along the blade, and twist</h2>
+  <div class="r"><div>
+    <p>So far the inflow was the same everywhere. Now each ring of the disk gets its own momentum law:</p>
+    {{eq:ring}}
+    <p>Equal to the thrust of the blade elements in the ring, this is a quadratic equation for \(\lambda(x)\). In hover its solution is</p>
+    {{eq:lam}}
+    <p>This is <b>blade element momentum theory</b>, in short BEMT. The pitch enters only as \(\theta x\). So the inflow is uniform, and the induced power as small as possible, if</p>
+    {{eq:ideal}}
+  </div><aside>The <b>ideal twist</b> is infinite at the hub. Real blades use linear twist and start at 10 to 20% of the radius.</aside></div>
+  {{fig:twist}}
+  <div class="r"><div>
+    <p>All three blades have \(C_T=0.006\) and \(\sigma=0.1\). The untwisted one has \(\kappa={{v:k0}}\) and the one with 10° of linear twist only {{v:k1}}. A little twist gains most of what can be gained.</p>
+    <p>Propellers of drones and airplanes have far more twist, 15 to 30°, because they also work in forward flight along their axis, where \(\phi\) changes strongly from hub to tip. In a helicopter in fast forward flight strong twist causes vibration, so 8 to 14° is a compromise.</p>
+  </div><aside>These values of \(\kappa\) hold without tip loss. With it they are higher by several percent.</aside></div>
+</section>
+
+<section class="slide" id="s-twist" data-title="Twist">
+  <h2>Twist makes the inflow even</h2>
+  {{fig:twist}}
+  {{eq:lam}}
+</section>
+
+<!-- ===================================================== tip loss ===================================================== -->
+<section class="page" id="n-tip" data-title="Tip loss">
+  <h2>Tip loss</h2>
+  <div class="r"><div>
+    <p>BEMT lets the blade carry lift right up to its tip. As on a wing, this cannot be: the lift has to fall to zero where the blade ends. L. Prandtl (1919) replaced the vortex sheets behind the blades by a stack of flat plates that move down, and found how much of the air between them slips around the edges:</p>
+    {{eq:prandtl}}
+    <p>The momentum law of the ring becomes</p>
+    {{eq:loss}}
+    <p>With more blades, or a smaller inflow angle, the sheets are closer together, and less air slips by. At \(r=0.95R\) and \(\lambda=0.055\), \(F\) is {{v:F2}} for two blades and {{v:F4}} for four.</p>
+  </div><aside>The equation for \(\lambda\) then contains \(F(\lambda)\) and is solved by iteration, ring by ring.</aside></div>
+  {{fig:tip}}
+  <div class="r"><div>
+    <h3>Comparison with a measurement</h3>
+    <p>F. X. Caradonna and C. Tung (1981) measured a rotor in hover that is still used to test codes: two untwisted blades, NACA 0012, \(R=1.143\) m, \(c=0.191\) m.</p>
+    <table><tr><th>Pitch</th><th>\(C_T\), without loss</th><th>\(C_T\), with tip loss</th><th>Measured</th></tr>
+      <tr><td>5°</td><td>{{v:n5}}</td><td>{{v:c5}}</td><td>{{v:m5}}</td></tr>
+      <tr><td>8°</td><td>{{v:n8}}</td><td>{{v:c8}}</td><td>{{v:m8}}</td></tr>
+      <tr><td>12°</td><td>{{v:n12}}</td><td>{{v:c12}}</td><td>{{v:m12}}</td></tr></table>
+    <p>Even with tip loss the theory gives {{v:r8}}% too much thrust at 8°. The blades are only six chords long, and the tip vortex of one blade passes close under the next one. BEMT contains neither.</p>
+  </div><aside>Computed with \(a=5.7\) and blades that begin at \(0.17R\). The measured values are for low tip Mach numbers, rounded.</aside></div>
+</section>
+
+<section class="slide" id="s-tip" data-title="Tip loss">
+  <h2>The lift must vanish at the tip</h2>
+  {{fig:tip}}
+  {{eq:prandtl}}
+</section>
+
+<!-- ===================================================== design ===================================================== -->
+<section class="page" id="n-design" data-title="How to choose a rotor">
+  <h2>How to choose a rotor</h2>
+  <div class="r"><div>
+    <p>The mean lift coefficient of the blades follows from the <b>blade loading</b> \(C_T/\sigma\), and with it the figure of merit:</p>
+    {{eq:fmb}}
+    <p>If the blade loading is low, the drag of the blades is paid for without much lift. If it is higher than about 0.15, the blades stall. The best rotor in hover works just below.</p>
+  </div><aside>For constant \(c_l\) the thrust integral gives \(C_T=\sigma c_l/6\).</aside></div>
+  {{fig:merit}}
+  <div class="r"><div>
+    <p>At \(C_T/\sigma=0.08\) the figure of merit is {{v:fm1}} for the large helicopter and {{v:fm3}} for the small drone. The difference is the drag of the section at a low Reynolds number.</p>
+    <p>The steps of a design:</p>
+    <ol>
+      <li>Choose the radius as large as the aircraft allows. It sets the ideal power.</li>
+      <li>Choose the tip speed. Noise and the Mach number limit it from above, energy stored in the rotor and forward speed from below.</li>
+      <li>Choose the solidity so that \(C_T/\sigma\) leaves a margin to stall for maneuvers and gusts.</li>
+      <li>Choose twist and taper for an even inflow.</li>
+    </ol>
+    <h3>Two ways to control thrust</h3>
+    <p>A helicopter keeps \(\Omega\) and changes the pitch. A small drone has fixed blades and changes \(\Omega\). With constant \(C_T\) and \(C_P\), \(T\propto\Omega^2\) and \(P\propto\Omega^3\): for 10% more speed the thrust grows by a factor of {{v:d.r}} and the power by {{v:d.p}}. The motor must speed up the rotor first. This is quick for a small propeller and slow for a large one, which is why large rotors have pitch control.</p>
+  </div></div>
+</section>
+
+<section class="slide" id="s-design" data-title="Blade loading">
+  <h2>Good blades work hard, but not too hard</h2>
+  {{fig:merit}}
+  {{eq:fmb}}
+</section>
+
+<section class="page" id="n-explore" data-title="See it change">
+  <h2>See it change</h2>
+  {{fig:learn}}
+  <div class="r"><div>
+    <h3>Try this</h3>
+    <ol>
+      <li>Add twist. How does the angle of attack near the hub change? Which twist gives the highest figure of merit?</li>
+      <li>Set the chord to 0.06 and raise the pitch until a part of the blade stalls. Where does it begin without twist, and where with 20°?</li>
+      <li>Compare two blades with \(c/R=0.2\) and four with 0.1. The solidity is the same. What is different, and why?</li>
+      <li>Find a rotor with \(C_T=0.006\) and a figure of merit above 0.68.</li>
+    </ol>
+  </div><aside>BEMT with tip loss. \(a=5.7\), \(c_d=0.013+0.012\,c_l^2\), stall at \(c_l=1.2\), blades from \(0.15R\).</aside></div>
+  <div class="lines"><span>What I found</span></div>
+</section>
+
+<section class="slide" id="s-live" data-title="Live: design a blade">
+  <h2>Pitch, twist, chord and number of blades</h2>
+  {{fig:learn}}
+</section>
+
+<!-- ===================================================== gust ===================================================== -->
+<section class="page" id="n-gust" data-title="What a gust does to the thrust">
+  <h2>What a gust does to the thrust</h2>
+  <div class="r"><div>
+    <p>Air that rises with the speed \(w\) reduces the inflow and so raises the angle of attack along the blade. How much thrust does it add? From the equation for \(C_T\) with \(\lambda\) lowered by \(w/(\Omega R)\):</p>
+    {{eq:freeze}}
+    <p>This holds for a gust that is so fast that the induced velocity does not follow. In a slow gust it does. The additional thrust draws in more air, and part of the effect is lost. We combine both laws, \(\delta C_T=-\tfrac{\sigma a}4\,\delta\lambda\) for the blades and \(\delta C_T=2\lambda_h(2\,\delta\lambda_i-w/\Omega R)\) for the momentum, with \(\delta\lambda=\delta\lambda_i-w/\Omega R\):</p>
+    {{eq:slow}}
+    <p class="problem"><b>Example 3.</b> By how much does the thrust of the helicopter change in an upward gust of 1 m/s?</p>
+    <p>Fast gust: \({{v:g.f}}\) kN, or {{v:g.fp}}% of the weight. Slow gust: \({{v:g.s}}\) kN, {{v:g.sp}}%. The border between the two is the time constant of the inflow. For a prescribed thrust it is \(\tau=\tfrac2{3\pi}R/v_h={{v:g.tau}}\) s. With a fixed pitch the blades push back, and it is shorter by the factor \(1+\sigma a/(16\lambda_h)={{v:g.b}}\), so {{v:g.tf}} s.</p>
+    <div class="key"><b>To remember.</b> A rotor feels a vertical gust in proportion to its <b>tip speed</b> and <b>blade area</b>, \(\Omega R\,\sigma A\), not to its flight speed. It therefore reacts to gusts even in hover.</div>
+    <p>An airplane at rest in the wind does not exist, but a hovering helicopter or drone does. The sections on ship airwakes and on drones in urban wind use these two formulas.</p>
+  </div><aside><p>\(w\) is positive upward here.</p><p>\(\lambda_h=\sqrt{C_T/2}\) is the inflow ratio in hover.</p><p>A <b>horizontal</b> gust also changes the thrust of a hovering rotor, but only in second order of the wind speed as long as it is small.</p></aside></div>
+  <div class="lines"><span>Derive the formula for the slow gust.</span></div>
+</section>
+
+<section class="slide" id="s-gust" data-title="Gusts and thrust">
+  <h2>Even in hover a rotor feels every gust</h2>
+  {{eq:freeze}}
+  {{eq:slow}}
+  <p class="ask">Why is the change smaller in a slow gust?</p>
+</section>
+
+<!-- ===================================================== forward flight ===================================================== -->
+<section class="page" id="n-forward" data-title="Blades in forward flight">
+  <h2>Blades in forward flight</h2>
+  <div class="r"><div>
+    <p>When a helicopter flies forward, the speed of the air at a blade changes during each turn. With the azimuth \(\psi\) counted from the tail in the direction of rotation:</p>
+    {{eq:fwd}}
+  </div><aside>\(U_T\) is the part of the velocity that is perpendicular to the leading edge.</aside></div>
+  {{fig:forward}}
+  <div class="r"><div>
+    <p>At \(\mu=0.3\) the dynamic pressure at \(0.75R\) goes from 0.36 to 1.96 of the value in hover. With a constant pitch the aircraft would roll over. J. de la Cierva solved this for his autogiro in 1923: he fixed the blades to the hub with hinges, so that they <b>flap</b>. A blade that rises has a smaller angle of attack, and the lift evens out by itself. Helicopters also change the pitch once per turn, the <b>cyclic</b> pitch.</p>
+    <p class="problem"><b>Example 4.</b> The helicopter (\(\Omega R=210\) m/s) flies at 70 m/s where the speed of sound is 343 m/s. Find the Mach numbers of the two tips.</p>
+    <p>\(\mu={{v:f.mu}}\). The advancing tip has \(M=280/343=\mathbf{{{v:f.a}}}\), the retreating one {{v:f.r}}. The dynamic pressures differ by a factor of {{v:f.q}}. Flying faster brings shock waves on one side and stall on the other. This limits the speed of helicopters to about 80 to 90 m/s.</p>
+    <p>A drone with rigid propellers has no hinges. The moments of neighboring rotors that turn in opposite directions cancel in the frame, but each blade root bends once per turn.</p>
+  </div></div>
+</section>
+
+<section class="slide" id="s-forward" data-title="Blades in forward flight">
+  <h2>One side meets fast air, the other slow air</h2>
+  {{fig:forward}}
+  {{eq:fwd}}
+</section>
+
+<!-- ===================================================== graduate ===================================================== -->
+<section class="page" id="n-optimum" data-title="Graduate: the optimum rotor in hover">
+  <p class="eyebrow">Graduate</p>
+  <h2>The optimum rotor in hover</h2>
+  <div class="r"><div>
+    <p>Ideal twist gives the least induced power, but the elements then work at different angles of attack. The profile power is least if each element works at \(\alpha_\text{best}\), the angle where \(c_l^{3/2}/c_d\) of the section is largest. Can one blade do both?</p>
+    <p>Uniform inflow needs \(dC_T=4\lambda^2x\,dx\). With the constant lift coefficient \(c_l^*\) the elements give \(\tfrac12\sigma(x)c_l^*x^2dx\). The two agree if \(\sigma(x)\,x=8\lambda^2/c_l^*\) is constant:</p>
+    {{eq:opt}}
+    <p>The chord grows toward the hub, like the twist. Real blades approach this with linear taper. For such a rotor</p>
+    \[ C_{P,0}=\tfrac12\int_0^1\sigma c_d\,x^3dx=\frac{4\lambda^2}3\,\frac{c_d}{c_l^*},\qquad\mathrm{FM}=\Bigl[1+\frac2{3\lambda}\,\frac{c_d}{c_l^*}\Bigr]^{-1}. \]
+    <p>Why \(c_l^{3/2}/c_d\) and not \(c_l/c_d\)? If the solidity is given and the tip speed is free, a higher lift coefficient allows slower blades. With \(P_0\propto\sigma c_d(\Omega R)^3\) and \(T\propto\sigma c_l(\Omega R)^2\), the profile power at fixed thrust goes as \(c_d/c_l^{3/2}\). With the tip speed given, it is \(c_l/c_d\) that counts.</p>
+  </div><aside>The same argument holds for an airplane: longest flight at the largest \(C_L^{3/2}/C_D\).</aside></div>
+  <div class="lines"><span>Derive the figure of merit from \(C_T=2\lambda^2\) and \(C_{P,i}=C_T\lambda\).</span></div>
+</section>
+
+<section class="slide" id="s-optimum" data-title="Graduate: the optimum rotor">
+  <p class="eyebrow">Graduate</p>
+  <h2>Uniform inflow and the best angle of attack</h2>
+  {{eq:opt}}
+  <div class="space"><span>Derive \(c(x)\) and \(\theta(x)\)</span></div>
+</section>
+
+<section class="page" id="n-beyond" data-title="Graduate: beyond blade elements">
+  <p class="eyebrow">Graduate</p>
+  <h2>Beyond blade elements</h2>
+  <div class="r"><div>
+    <p>BEMT gives an answer in a millisecond. What it leaves out is the wake as it really is: a strong tip vortex from each blade, which moves down slowly, contracts, and passes the following blade at a distance of a few chords or less. The methods that include it differ in what they compute and what they model:</p>
+    <table class="words"><tr><th>Method</th><th>Blade</th><th>Wake</th></tr>
+      <tr><td>Blade elements with momentum theory</td><td>airfoil tables</td><td>rings of the disk</td></tr>
+      <tr><td>Lifting line with prescribed wake</td><td>airfoil tables</td><td>vortex lines with a measured shape</td></tr>
+      <tr><td>Lifting line with free wake</td><td>airfoil tables</td><td>vortex lines that move with the flow</td></tr>
+      <tr><td>Actuator line in a simulation</td><td>airfoil tables, as a force on the fluid</td><td>computed on the mesh</td></tr>
+      <tr><td>Simulation with resolved blades</td><td>computed, boundary layer modeled or resolved</td><td>computed on the mesh</td></tr></table>
+    <p>In the last two the <b>numerical dissipation</b> of the scheme decides how long the tip vortex lives. In hover the vortices stay near the rotor for many turns, so an error in the wake returns to the blades. This is why hover, which looks so simple, is one of the hardest cases for CFD.</p>
+    <p>One remedy is a method of high order away from the blades. K. Kara, A. C. Kirby and D. J. Mavriplis (2020) computed a model S-76 rotor in hover with a discontinuous Galerkin method for the wake. The figure of merit agreed well with the measured values over a range of pitch angles from 4 to 12°. At 10°, raising the polynomial degree of the wake solution from 3 to 7 changed it very little.</p>
+    <p><b>How to judge a result for hover.</b> The thrust alone says little, since the pitch can be adjusted. Compare the figure of merit at the same \(C_T/\sigma\), the thrust along the blade, and the path and the core of the tip vortex.</p>
+  </div><aside>Differences of 0.01 in the figure of merit matter in practice: for a large helicopter they are worth the weight of a passenger.</aside></div>
+  <div class="lines"><span>For which question about a drone would BEMT be enough? For which one would I need a simulation?</span></div>
+</section>
+
+<section class="slide" id="s-beyond" data-title="Graduate: beyond blade elements">
+  <p class="eyebrow">Graduate</p>
+  <h2>In hover the wake stays, and so do its errors</h2>
+  <table class="words"><tr><td>Blade elements</td><td>tables, rings of the disk</td></tr><tr><td>Lifting line</td><td>tables, vortex lines, prescribed or free</td></tr><tr><td>Actuator line</td><td>tables, wake on the mesh</td></tr><tr><td>Resolved blades</td><td>everything on the mesh</td></tr></table>
+  <p class="ask">What should be compared with a measurement: thrust, power or figure of merit?</p>
+</section>
+
+<section class="slide" id="s-summary" data-title="Summary">
+  <h2>Summary</h2>
+  <div class="c2 w"><div>
+    {{eq:ct}}
+    {{eq:prandtl}}
+    {{eq:freeze}}
+  </div><div>
+    <ul><li>The inflow takes away a large part of the pitch.</li><li>Twist evens out the inflow.</li><li>Few blades lose more lift at the tips.</li><li>Blade loading decides between drag and stall.</li><li>In forward flight the two sides of the disk differ.</li></ul>
+  </div></div>
+</section>
+
+<section class="slide" id="s-board" data-title="Empty slide">
+  <div class="space all"><span>Work space</span></div>
+</section>
+
+<!-- ===================================================== practice ===================================================== -->
+<section class="page" id="n-practice1" data-title="Practice: angles and pitch">
+  <h2>Practice</h2>
+  <p class="intro">Work on the page, then enter your answer. Each problem has hints and a full solution.</p>
+  {{prob:1}}
+  {{prob:2}}
+</section>
+<section class="page" id="n-practice2" data-title="Practice: tip loss and power">
+  {{prob:3}}
+  {{prob:4}}
+</section>
+<section class="page" id="n-practice3" data-title="Practice: control and gusts">
+  {{prob:5}}
+  {{prob:6}}
+</section>
+
+<!-- ===================================================== reference ===================================================== -->
+<section class="page" id="n-reference" data-title="Key equations and further reading">
+  <h2>Key equations</h2>
+  <div class="keyeq">
+    <div><h3>Blade elements</h3>{{tex:tri}}{{tex:ct}}{{tex:lam}}</div>
+    <div><h3>Tip loss and gusts</h3>{{tex:prandtl}}{{tex:freeze}}{{tex:slow}}</div>
+  </div>
+  <h3>Symbols</h3>
+  <table class="sym"><tr><td>\(\theta\), \(\phi\), \(\alpha\)</td><td>pitch, inflow angle, angle of attack</td><td>\(\sigma\)</td><td>solidity \(Bc/(\pi R)\)</td></tr>
+    <tr><td>\(x\)</td><td>\(r/R\)</td><td>\(\lambda\), \(\lambda_h\)</td><td>inflow ratio, its value in hover</td></tr>
+    <tr><td>\(a\)</td><td>lift slope per radian</td><td>\(F\)</td><td>Prandtl’s tip loss factor</td></tr>
+    <tr><td>\(\psi\), \(\mu\)</td><td>azimuth, advance ratio</td><td>\(\kappa\), \(\mathrm{FM}\)</td><td>induced power factor, figure of merit</td></tr></table>
+  <h3>Go further</h3>
+  <ul class="refs">
+    <li><b>Playground:</b> <a href="../playgrounds/blade-design.html">design a blade</a>.</li>
+    <li><b>Colab notebook:</b> <a href="{{notebook}}">a blade element program in Python</a>, compared with measured values.</li>
+    <li>F. X. Caradonna and C. Tung, “Experimental and analytical studies of a model helicopter rotor in hover,” NASA TM 81232, 1981.</li>
+    <li>K. Kara, A. C. Kirby and D. J. Mavriplis, “Hover predictions of S-76 rotor using a high-order discontinuous Galerkin off-body discretization,” AIAA Paper 2020-0771, 2020.</li>
+    <li>R. W. Deters, S. Kleinke and M. S. Selig, “Static testing of propulsion elements for small multirotor unmanned aerial vehicles,” AIAA Paper 2017-3743, 2017.</li>
+    <li>L. Prandtl and A. Betz, <i>Vier Abhandlungen zur Hydrodynamik und Aerodynamik</i>, Göttingen, 1927. With the 1919 paper on propellers.</li>
+    <li>J. G. Leishman, <i>Principles of Helicopter Aerodynamics</i>, Cambridge University Press.</li>
+  </ul>
+</section>
