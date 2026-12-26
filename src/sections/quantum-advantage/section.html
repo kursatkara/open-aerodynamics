@@ -136,16 +136,16 @@
 <section class="page" id="n-turbulence" data-title="Turbulent flow">
   <h2>Turbulent flow</h2>
   <div class="r"><div>
-    <p>A direct simulation of turbulence needs a number of operations of about \(Re^3\). Two studies follow the whole chain for the drag of a body or a similar mean value, with a linearized lattice Boltzmann method:</p>
+    <p>A direct simulation of turbulence needs a number of operations of about \(Re^3\). Two studies follow the whole chain with a linearized lattice Boltzmann method, for the drag of a body and for averages over the flow:</p>
     {{eq:re}}
     {{eq:bound}}
   </div><aside>\(Re^{9/4}\) points times \(Re^{3/4}\) time steps.<br><br>Lewis et al. (2024): for the state itself, chaos makes the cost of every quantum method exponential in the simulated time.</aside></div>
   {{fig:gain}}
   <div class="r"><div>
     <p><b>Penuel et al. (2024)</b> counted the gates for the drag of a sphere, with ship hulls in mind. They found \(10^{21}\) to \(10^{39}\) logical qubits times gates. Suppose a machine has 10,000 logical qubits and does one of these gates every microsecond. Then the smallest case takes {{v:pen}}&nbsp;000 years. The reason is general: a finer grid needs smaller time steps, and the steps have to be done one after the other. This removes the exponential advantage.</p>
-    <p><b>Jennings et al. (2025)</b> proved an upper limit for the gain of their method, \(Re^{9/8}\) in three dimensions. Their numerical tests in two dimensions gave a much smaller gain, \(Re^{0.31}\). They expect a modest advantage at best, for selected mean values and if large errors are allowed.</p>
+    <p><b>Jennings et al. (2025)</b> proved an upper limit for the gain of their method, \(Re^{9/8}\) in three dimensions. Their numerical tests in two dimensions gave a much smaller gain, \(Re^{0.31}\), and only for averages over the whole flow. For the <b>drag</b> the cost grows as \(Re^{2.31}\), faster than the \(Re^{2.25}\) of an ordinary computer. <b>There is no gain at all.</b> They expect a modest advantage at best, for selected averages and if large errors are allowed.</p>
     <p>Ten times the Reynolds number gives a factor of {{v:g}} with the estimate. At \(Re=10^8\) the gain is {{v:g8}}, while a gate is millions of times slower than an ordinary operation. <b>And nobody computes a ship with a direct simulation.</b> Large eddy simulation with wall models, or averaged equations, give the drag with far less work. This is the comparison that counts.</p>
-  </div><aside>The figure sets all constant factors to 1. The red line is a gate that is \(10^7\) times slower.<br><br>In two dimensions: \(Re^{2.25}\) against \(Re^{1.936}\).<br><br>Both methods work only while the linearized equations converge.<br><br>We read these papers through automatic summaries of their text.</aside></div>
+  </div><aside>The figure sets all constant factors to 1. The red line is a gate that is \(10^7\) times slower.<br><br>In two dimensions, averages: \(Re^{2.25}\) against \(Re^{1.936}\). The drag costs a further \(Re^{3/8}\), because it is a small number to read.<br><br>Both methods work only while the linearized equations converge.<br><br>We read these papers through automatic summaries of their text.</aside></div>
 </section>
 
 <section class="slide" id="s-turbulence" data-title="Turbulent flow">

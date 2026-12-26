@@ -10,7 +10,7 @@ module.exports = ({ QC, near, num, shown, answers, FIG }) => {
   // the signal has the spectrum k^(-5/3): amplitudes squared fall by 2^(-5/3) per octave (mean of 200 signals)
   { let a = 0, b = 0; const M = 256; for (let s = 0; s < 60; s++) { const u = qa.wild(1000 + s, 5 / 6, 1024); const pw = k => { let c = 0, d = 0; for (let i = 0; i < 1024; i++) { const x = 2 * Math.PI * ((k * i) % 1024) / 1024; c += u[i] * Math.cos(x); d += u[i] * Math.sin(x); } return c * c + d * d; }; for (let k = 8; k < 16; k++) { a += pw(k); b += pw(2 * k); } } near(log10(b / a) / log10(2), -5 / 3, 0.25, 'slope of the spectrum'); }
   // crossing of the two curves
-  const cross = (p, tq, tc) => { let a = 0, b = 60; const d = x => x + log10(tc) - (x / p + log10(tq)); for (let i = 0; i < 200; i++) { const m = (a + b) / 2; if (d(m) > 0) b = m; else a = m; } return [10 ** a, 10 ** (a + log10(tc))]; }, tq = 100 * 170e-6, tc = 1e-6 / 30;
+  const cross = (p, tq, tc) => { let a = 0, b = 60; const d = x => x + log10(tc) - (x / p + log10(tq)); for (let i = 0; i < 200; i++) { const m = (a + b) / 2; if (d(m) > 0) b = m; else a = m; } return [10 ** a, 10 ** (a + log10(tc))]; }, tq = 100 * 170e-6, tc = 33e-9;
   { const [N, t] = cross(2, tq, tc); shown('q.h', t / 3600); shown('q.n', N / 1e11); shown('q.calls', sqrt(N) / 1e5); shown('c.s', cross(3, tq, tc)[1]); shown('k.d', cross(2, tq, tc / 1000)[1] / 86400); near(cross(3, tq, tc / 1000)[1] / 60, 6, 0.5, 'six minutes'); }
   shown('pen', 1e21 / 1e4 / 1e6 / year / 1000); shown('g', 10 ** 0.31); shown('g8', 10 ** (8 * 0.31));
   near(2.25 - 1.936, 0.31, 0.006, 'two dimensions'); near(3 - 2.69, 0.31, 1e-9, 'three dimensions');

@@ -17,6 +17,7 @@ module.exports = ({ QC, near, num, shown, answers, FIG }) => {
     for (let t = 1; t <= T; t++) { const y1 = lin(two), qq = Q.map(r => r.reduce((s, [j, k, c]) => s + c * Y[j][k], 0)); two = y1.map((v, i) => v + qq[i]); const H = Y.map(r => lin(r)); Y = L.map(r => R(D, b => r.reduce((s, [j, c]) => s + c * H[j][b], 0))); one = lin(one); const el = lin(e), eq = Q.map(r => r.reduce((s, [j, k, c]) => s + c * e[j] * e[k], 0)); e = el.map((v, i) => v + eq[i]); const ue = vel(e), d = f => sqrt(sq(vel(f).map((v, i) => v - ue[i]))) / n0; m1 = max(m1, d(one)); m2 = max(m2, d(two)); out[t] = [m1, m2]; } return out; };
   for (const a of [0.05, 0.1, 0.2]) { const k = String(a).replace('.', ''), q = errs(0.8, a, 40)[40]; shown('o.' + k, 100 * q[0]); shown('t.' + k, 100 * q[1]); }
   for (const [tau, k] of [[0.8, 'a'], [0.55, 'b'], [0.51, 'c']]) { shown('r.' + k, 100 * errs(tau, 0.05, 200)[200][1]); shown('re.' + k, 0.05 * 16 * 3 / (tau - 0.5)); }
+  for (const k of [2, 4]) { shown('m.' + k, 100 * errs(0.5 + 0.01 / k, 0.05 / k, 200 * k)[200 * k][1]); near(0.05 / k * 16 * 3 / (0.01 / k), 240, 1e-9, 'same Reynolds number'); }
   // equal times: 2 n 1e4 / 0.5 * 1e7 = 3 * 2^n
   { let n = 40; for (let i = 0; i < 50; i++) n = log2(4e11 * n / 3); shown('even', ceil(n)); shown('evenM', 2 ** ceil(n) / 1e12); }
   answers([[0.75 * 2, (0.25 + 0.0625 + 2.25 + 0.5625) / 5], [sqrt(0.64), 2 * acos(0.8) * 180 / PI], [75, 100 * 0.75 ** 3], [16 + 4, 40], [8 * 0.3, 1.6 * 0.09], [7 * 512 / (4 * 0.0004), 6 * 2.24]]);

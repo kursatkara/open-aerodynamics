@@ -133,14 +133,14 @@
   <div class="r"><div>
     <p>For a flow the velocity is not given. It is computed from the \(f_i\), and it appears squared in the equilibrium. For one dimension with three directions:</p>
     {{eq:eq}}
-    <p>The square is made linear as on the pages about quantum solvers: products of two \(f_i\) become new unknowns. Order 1 drops the square. Order 2 keeps the products and drops the products of three. Here is a remarkable point. The squared term is small when the <b>velocity per step</b> is small, that is, at a low Mach number.</p>
+    <p>The square is made linear as on the pages about quantum solvers: products of two \(f_i\) become new unknowns. Order 1 drops the square. Order 2 keeps the products and drops the products of three. The squared term is small when the <b>velocity per step</b> is small, that is, at a low Mach number.</p>
   </div><aside>\(\rho\): density. \(w_0=\tfrac23\), \(w_\pm=\tfrac16\). The viscosity is \(\nu=(\tau-\tfrac12)/3\), and the Mach number is \(\sqrt3\,u\).<br><br>We set \(\rho=1\) in the squared term.</aside></div>
   {{fig:flow}}
   <div class="r"><div>
     <p>Left: within 40 steps the error of order 1 is {{v:o.005}}, {{v:o.01}} and {{v:o.02}}% at the velocities 0.05, 0.1 and 0.2. That of order 2 is {{v:t.005}}, {{v:t.01}} and {{v:t.02}}%. So the errors grow with \(u\) and with \(u^2\).</p>
-    <p>Li et al. (2023) conclude from this that the Mach number, and not the Reynolds number, limits the method. Our small test supports only the first half. Right: with the same velocity but less viscosity, the error after 200 steps is {{v:r.a}}% at \(Re={{v:re.a}}\), {{v:r.b}}% at \(Re={{v:re.b}}\) and {{v:r.c}}% at \(Re={{v:re.c}}\). The small errors of each step add up, and less viscosity removes less of them.</p>
+    <p>Right: with the same velocity but less viscosity, the error after 200 steps is {{v:r.a}}% at \(Re={{v:re.a}}\), {{v:r.b}}% at \(Re={{v:re.b}}\) and {{v:r.c}}% at \(Re={{v:re.c}}\). Small errors add up, and less viscosity removes less of them. A lower velocity per step helps. For the same flow at \(Re={{v:re.c}}\) and the same physical time, half the velocity gives {{v:m.2}}%, and a quarter {{v:m.4}}%, with two and four times as many steps. So both numbers matter: <b>a low Mach number buys accuracy with time steps.</b> Li et al. (2025) build on this and make the Mach number the small parameter.</p>
     <h3>The price</h3>
-    <p>Streaming moves the two factors of a product to <b>different</b> points. So order 2 needs the products of all pairs of points. For a quantum computer this doubles the number of qubits, which is little. But the collision then is no longer local, and the circuits become long. Bastida Zamora et al. (2025) propose an encoding with a local collision.</p>
+    <p>Streaming moves the two factors of a product to <b>different</b> points. So order 2 needs the products of all pairs of points. For a quantum computer this only doubles the number of qubits. But the collision then is no longer local, and the circuits become long. Bastida Zamora et al. (2025) propose an encoding with a local collision.</p>
   </div><aside>One sine wave of velocity on 16 points. \(Re\) is built with its amplitude, its length and \(\nu\).<br><br>Error: root mean square of the velocity, relative to the start, largest value so far, against the same method with the squared term.<br><br>One wave of sound in one dimension is not a turbulent flow. It is only a test that we can compute completely.</aside></div>
 </section>
 
@@ -160,12 +160,12 @@
     <ul>
       <li><b>Budinski (2021)</b> gave a circuit for drift and diffusion with two directions in one dimension and five in two. It was tested on a simulated quantum computer.</li>
       <li><b>Sanavio and Succi (2024)</b> studied order 2 for a two-dimensional flow. It was accurate for Reynolds numbers up to about 100. One collision needs about 30&nbsp;000 gates, whatever the size of the grid. For several steps the circuit was too long.</li>
-      <li><b>Bastida Zamora et al. (2025)</b> report a probability of success near 1% for their local encoding, on a simulated quantum computer.</li>
+      <li><b>Bastida Zamora et al. (2025)</b> report a probability of success near 1% for their local encoding on 16 points, on a simulated quantum computer. It falls with more steps.</li>
       <li><b>Ueno et al. (2026)</b> built a complete circuit for the flow around an obstacle with inlet, outlet and walls, on up to \(32\times32\) points at \(Re=1\), with order 1. It would need \(10^{10}\) to \(10^{12}\) of the expensive gates of an error-corrected machine.</li>
       <li><b>Ray et al. (2026)</b> ran drift and diffusion in a given three-dimensional wind on trapped ions: \(8^3\) points, 6 steps, about 300 gates with two qubits per circuit. About 7500 of 50&nbsp;000 runs could be used. The field was read and loaded again between the steps.</li>
     </ul>
-    <p>None of these papers shows a flow solver that is faster than an ordinary one. Li et al. (2023) call the advantage “potential”: they assume that the state can be prepared efficiently, and that only a few numbers are read.</p>
-  </div><aside>We read these papers through automatic summaries of their text, that of Budinski and that of Bastida Zamora et al. in parts only.<br><br>State of the literature: December 2026. The field moves fast.<br><br>For comparison: \(32\times32\) points with an ordinary lattice Boltzmann method need about a hundred thousand operations per step.</aside></div>
+    <p>None of these papers shows a flow solver that is faster than an ordinary one. Li et al. (2025) call the advantage “potential”: they assume that the state can be prepared efficiently, and that only a few numbers are read.</p>
+  </div><aside>We read these papers through automatic summaries of their text, that of Budinski and that of Bastida Zamora et al. in parts only.<br><br>Ray et al. also ran \(16^3\) points for 10 steps on another machine, and read only a sample of the field.<br><br>State of the literature: December 2026.<br><br>For comparison: \(32\times32\) points with an ordinary lattice Boltzmann method need about a hundred thousand operations per step.</aside></div>
   <div class="key">
     <h3>To remember</h3>
     <p>Streaming costs almost nothing. Ask how often the collision succeeds, and how the velocity squared is treated.</p>
@@ -224,7 +224,7 @@
     <li><b>Playground:</b> <a href="../playgrounds/drift-and-spread.html">drift and spread</a>: watch the field and the chance of success, step by step.</li>
     <li><b>Colab notebook:</b> <a href="{{notebook}}">a quantum lattice Boltzmann method in NumPy</a>, with the circuit gate by gate and the linear system for a flow.</li>
     <li>L. Budinski, “Quantum algorithm for the advection–diffusion equation simulated with the lattice Boltzmann method,” <i>Quantum Information Processing</i> 20, 57, 2021.</li>
-    <li>X. Li et al., “Potential quantum advantage for simulation of fluid dynamics,” arXiv:2303.16550, 2023.</li>
+    <li>X. Li et al., “Potential quantum advantage for simulation of fluid dynamics,” <i>Physical Review Research</i> 7, 013036, 2025.</li>
     <li>C. Sanavio and S. Succi, “Lattice Boltzmann–Carleman quantum algorithm and circuit for fluid flows at moderate Reynolds number,” arXiv:2310.17973, 2024.</li>
     <li>A. D. Bastida Zamora, L. Budinski, V. Lahtinen and P. Sagaut, “Quantum lattice Boltzmann method for several time steps: A local Carleman linearization algorithm,” arXiv:2511.13072, 2025.</li>
     <li>K. Ueno, K. Kanno and Y. Lee, “A demonstration of quantum circuit implementation for obstacle flow using Carleman-linearized lattice Boltzmann method,” arXiv:2605.28135, 2026.</li>
