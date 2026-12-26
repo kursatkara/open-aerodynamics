@@ -1,0 +1,318 @@
+<!-- One source for the notes and the slides. The comment at the top of ../thin-airfoil-theory/section.html lists what can be used. -->
+
+<section class="page" id="n-idea" data-title="The idea">
+  <div class="first">
+  <p class="eyebrow">Viscous flow</p>
+  <h1>Laminar Boundary Layers</h1>
+  <dl class="facts"><div><dt>Level</dt><dd>Undergraduate. Three pages are for graduate students.</dd></div><div><dt>Before you start</dt><dd>The momentum equation, and the Reynolds number.</dd></div><div><dt>Afterwards you can</dt><dd>compute thickness, friction and drag of a laminar layer, and predict where it separates.</dd></div></dl>
+  </div>
+  <div class="r"><div>
+    <h2>The idea</h2>
+    <p>A stream touches a wall, and the air at the wall does not move. This is the <b>no-slip condition</b>. At high Reynolds number the velocity rises from zero to that of the outer flow within a thin <b>boundary layer</b>. Friction matters only there.</p>
+    {{eq:tau}}
+    <p>L. Prandtl described this in 1904. It divides a hard problem into two easier ones: a flow without friction outside, and a thin layer that can be computed step by step from the nose to the tail.</p>
+  </div><aside>\(u\) is the velocity along the wall, \(y\) the distance from it, and \(\mu\) the viscosity. \(u_e\) is the speed at the edge of the layer. \(\tau_w\) is the friction force per area on the wall.</aside></div>
+  {{fig:layer}}
+  <div class="r"><div>
+    <p><b>How thick?</b> Friction spreads across the stream by diffusion. In the time \(t\) it reaches a distance of about \(\sqrt{\nu t}\), with \(\nu=\mu/\rho\). The air needs \(t=x/u_e\) to arrive at \(x\). So</p>
+    <div class="eq">\[ \delta\sim\sqrt{\frac{\nu x}{u_e}},\qquad\frac\delta x\sim\frac1{\sqrt{Re_x}},\qquad Re_x=\frac{u_ex}{\nu} \]</div>
+  </div><aside><p>At \(Re_x=10^6\) the layer is about 200 times thinner than its length.</p><p>In all figures of boundary layers \(y\) is stretched.</p></aside></div>
+</section>
+
+<section class="slide title" id="s-title" data-title="Laminar boundary layers">
+  <p class="eyebrow">Viscous flow</p>
+  <h2>Laminar Boundary Layers</h2>
+  <p class="big">Where friction acts, and how much it costs</p>
+  {{fig:layer}}
+</section>
+
+<section class="page" id="n-equations" data-title="The boundary-layer equations">
+  <h2>The boundary-layer equations</h2>
+  <div class="r"><div>
+    <p>In the Navier–Stokes equations we compare the size of the terms. Lengths along the wall are of the size \(L\), lengths across it of the size \(\delta\ll L\). Continuity makes the velocity \(v\) small, of the size \(u_e\delta/L\).</p>
+    <p><b>Along the wall</b>, friction from \(\partial^2u/\partial x^2\) is smaller than that from \(\partial^2u/\partial y^2\) by \((\delta/L)^2\). We drop it.</p>
+    <p><b>Across the wall</b>, every term contains the small \(v\). What remains is</p>
+    <div class="eq">\[ \frac{\partial p}{\partial y}=0 \]</div>
+    <p>The pressure goes through the layer unchanged. The outer flow sets it: \(dp/dx=-\rho u_e\,du_e/dx\).</p>
+    <p>For steady plane flow with constant density this leaves</p>
+    {{eq:bl}}
+    <p>with \(u=v=0\) at the wall and \(u\to u_e(x)\) far from it.</p>
+  </div><aside>This is why pressure holes in the wall of an airfoil measure the pressure of the outer flow, and why potential flow gives the lift although it ignores the layer.</aside></div>
+  <div class="r"><div>
+    <p><b>What has changed.</b> The full equations need conditions on all sides. The new ones contain no second derivative along \(x\). They are parabolic, like the equation of heat conduction, with \(x\) in place of time: the solution at \(x\) depends only on what lies upstream. A program solves them in one sweep from the nose to the tail.</p>
+    <p><b>Where they fail:</b> very near a leading edge, where \(Re_x\) is not large, and at separation, where the layer is no longer thin.</p>
+  </div><aside>A sweep takes milliseconds. The full equations for the same airfoil take hours, because the grid must resolve the layer and the outer flow together.</aside></div>
+  <div class="lines"><span>Compare the terms of the momentum equation yourself: sizes with \(L\), \(\delta\) and \(u_e\)</span></div>
+</section>
+
+<section class="slide" id="s-equations" data-title="Boundary-layer equations">
+  <h2>What is left when the layer is thin</h2>
+  <div class="c2 w">
+    <div>
+      {{eq:bl}}
+      <p class="tag">\(\boldsymbol{\partial p/\partial y=0}\): the pressure goes through</p>
+      <p class="ask">Which term has disappeared, and what does this change?</p>
+    </div>
+    <div class="space"><span>Sizes of the terms</span></div>
+  </div>
+</section>
+
+<section class="page" id="n-thickness" data-title="Three thicknesses">
+  <h2>Three thicknesses</h2>
+  <div class="r"><div>
+    <p>The velocity approaches \(u_e\) slowly, so the edge of the layer is a matter of definition. The usual \(\delta\), or \(\delta_{99}\), is the distance where \(u=0.99u_e\). Two other thicknesses have a physical meaning:</p>
+    {{eq:thick}}
+    <p><b>Displacement thickness.</b> The slow air near the wall carries less mass. The mass that is missing would flow through a gap of the height \(\delta^*\) at the speed \(u_e\). The outer flow is pushed away from the wall by \(\delta^*\).</p>
+    <p><b>Momentum thickness.</b> The momentum lost by the air is \(\rho u_e^2\theta\). On a plate it can only have been lost to friction, so \(\theta\) measures the drag up to this point.</p>
+  </div><aside>\(H\) is the <b>shape factor</b>. It is about 2.6 for a laminar layer on a plate, 1.3 to 1.4 for a turbulent one, and it rises before separation.</aside></div>
+  {{fig:thick}}
+  <div class="r"><div>
+    <h3>Example 1: a parabolic profile</h3>
+    <p class="problem">Take \(u/u_e=2s-s^2\) with \(s=y/\delta\). Find \(\delta^*\), \(\theta\) and \(H\).</p>
+    <p>\(\dfrac{\delta^*}\delta=\displaystyle\int_0^1(1-s)^2ds=\tfrac13\), \(\;\dfrac\theta\delta=\displaystyle\int_0^1(2s-s^2)(1-s)^2ds=\mathbf{\tfrac2{15}}\), so \(H=\mathbf{2.5}\).</p>
+  </div><aside>The exact profile of the plate has {{v:b.H}}.</aside></div>
+</section>
+
+<section class="slide" id="s-thickness" data-title="Three thicknesses">
+  <h2>Missing mass, missing momentum</h2>
+  {{fig:thick}}
+  <p class="foot">\(H=\delta^*/\theta\): 2.6 laminar plate, 1.3 to 1.4 turbulent</p>
+</section>
+
+<section class="page" id="n-blasius" data-title="The flat plate">
+  <h2>The flat plate</h2>
+  <div class="r"><div>
+    <p>On a thin plate along the stream \(u_e=V_\infty\) is constant. No length is given except \(x\) itself. So the profiles at all \(x\) must be the same curve if \(y\) is measured with \(\sqrt{\nu x/V_\infty}\). H. Blasius (1908) wrote</p>
+    {{eq:blasius}}
+    <p>Two partial differential equations have become one ordinary equation. It is solved numerically: guess \(f''(0)\), integrate, and correct the guess until \(f'(\infty)=1\). The result is \(f''(0)={{v:b.f}}\), and</p>
+    {{eq:plate}}
+  </div><aside><p>\(c_f=\tau_w/(\tfrac12\rho u_e^2)\) is the local friction coefficient, and \(C_f\) its average over the length \(L\), for one side of the plate.</p><p>The average is twice the local value at the end.</p></aside></div>
+  <div class="pair">
+    {{fig:blasius}}
+    <div>
+      <p><b>Reading the results.</b> The layer grows like \(\sqrt x\). The friction falls like \(1/\sqrt x\), because the same change of velocity is spread over a thicker layer.</p>
+      <p>The drag of the plate grows with \(V_\infty^{3/2}\), not with the square.</p>
+    </div>
+  </div>
+  <div class="r"><div>
+    <h3>Example 2: a glass plate in a small tunnel</h3>
+    <p class="problem">A plate 0.40 m long and 0.30 m wide stands in air at 12 m/s, with \(\rho=1.20\) kg/m³ and \(\nu=1.51\times10^{-5}\) m²/s. Find \(\delta\) and \(\tau_w\) at its end, and the drag of both sides.</p>
+    <p>\(Re_L=12(0.40)/\nu={{v:e2.R}}\times10^5\), laminar. \(\delta=4.91(0.40)/\sqrt{Re_L}=\mathbf{{{v:e2.d}}}\) mm.</p>
+    <p>\(\tau_w=\tfrac12\rho V_\infty^2\,\dfrac{0.664}{\sqrt{Re_L}}={{v:e2.t}}\) Pa, and \(D=2(0.30)(0.40)(2\tau_w)=\mathbf{{{v:e2.D}}}\) N.</p>
+  </div><aside>The drag is about the weight of {{v:e2.g}} grams. Friction of laminar flow is hard to measure for this reason. An error of 1° in the angle of the plate changes the pressure force much more.</aside></div>
+</section>
+
+<section class="slide" id="s-blasius" data-title="The flat plate">
+  <h2>The same profile everywhere</h2>
+  <div class="c2 w">
+    <div>
+      <div class="eq">\[ f'''+\tfrac12ff''=0,\qquad\frac u{V_\infty}=f'(\eta) \]</div>
+      <div class="eq">\[ c_f=\frac{0.664}{\sqrt{Re_x}},\qquad C_f=\frac{1.328}{\sqrt{Re_L}} \]</div>
+      <ul>
+        <li>\(\delta\approx4.91\,x/\sqrt{Re_x}\)</li>
+      </ul>
+    </div>
+    <div>
+      {{fig:blasius}}
+    </div>
+  </div>
+</section>
+
+<section class="page" id="n-explore" data-title="See it change">
+  <h2>See it change</h2>
+  {{fig:wedge}}
+  <div class="r"><div>
+    <h3>Try this</h3>
+    <ol>
+      <li>Set \(m=0\). Which flow is this? Compare the numbers with the page before.</li>
+      <li>Increase \(m\) to 1. What happens to the thickness and to the friction?</li>
+      <li>Decrease \(m\) slowly below 0. Where does the friction become zero?</li>
+      <li>Which sign has the curvature of the profile at the wall in each case?</li>
+    </ol>
+  </div><aside>These are the flows \(u_e\propto x^m\) of V. M. Falkner and S. W. Skan (1931): a stream on a wedge for \(m>0\), and one that slows down for \(m<0\). \(m=1\) is the flow near a stagnation point.</aside></div>
+  <div class="lines"><span>What I found</span></div>
+</section>
+
+<section class="slide" id="s-live" data-title="Live: pressure gradient">
+  <h2>The pressure changes the profile</h2>
+  {{fig:wedge}}
+</section>
+
+<section class="page" id="n-integral" data-title="The momentum integral">
+  <h2>The momentum integral</h2>
+  <div class="r"><div>
+    <p>Often only friction and thickness are needed, not every velocity. T. von Kármán (1921) integrated the momentum equation across the layer:</p>
+    {{eq:karman}}
+    <p>On the left is the growth of the lost momentum. It comes from friction, on the right, and from a rising pressure, in the second term. When the outer flow slows down, \(\theta\) grows even without friction.</p>
+    <p><b>The plate.</b> With \(u_e\) constant, \(c_f=2\,d\theta/dx\) and \(C_f=2\theta(L)/L\). The drag can be measured in the wake, without touching the wall.</p>
+  </div><aside>The equation is exact. It holds for laminar and turbulent layers. But it has three unknowns: \(\theta\), \(H\) and \(c_f\). Each method adds two relations between them.</aside></div>
+  <div class="r"><div>
+    <p><b>Thwaites’ method.</b> B. Thwaites (1949) compared all known laminar solutions. In all of them \(H\) and \(c_f\) depend almost only on one number, \(\lambda\). The equation can then be integrated:</p>
+    {{eq:thwaites}}
+    <p>The layer separates near \(\lambda=-0.09\). A table or a fit gives \(H(\lambda)\) and \(c_f\).</p>
+    <h3>Example 3: a flow that slows down</h3>
+    <p class="problem">The speed outside falls as \(u_e=U(1-x/L)\). Find where a laminar layer separates.</p>
+    <p>\(\theta^2=\dfrac{0.45\nu}{U(1-x/L)^6}\displaystyle\int_0^x(1-x/L)^5dx=\dfrac{0.075\nu L}{U}\left[\left(1-\tfrac xL\right)^{-6}-1\right]\).</p>
+    <p>With \(\dfrac{du_e}{dx}=-\dfrac UL\) we get \(\lambda=-0.075\left[\left(1-\tfrac xL\right)^{-6}-1\right]\), and \(\lambda=-0.09\) gives \(x/L=\mathbf{{{v:e3.x}}}\).</p>
+  </div><aside><p>L. Howarth computed 0.120 from the differential equations in 1938.</p><p>After a loss of only {{v:e3.u}}% of the speed the layer separates, <b>at every Reynolds number</b>. The viscosity has disappeared from the result.</p></aside></div>
+  {{fig:howarth}}
+</section>
+
+<section class="slide" id="s-integral" data-title="Momentum integral">
+  <h2>One equation for the whole layer</h2>
+  <div class="c2 w">
+    <div>
+      {{eq:karman}}
+      {{eq:thwaites}}
+      <p class="ask">\(u_e=U(1-x/L)\). Where is the separation?</p>
+    </div>
+    <div class="space"><span>Solve for \(\lambda=-0.09\)</span></div>
+  </div>
+</section>
+
+<section class="page" id="n-similar" data-title="Graduate: when are profiles similar?">
+  <p class="eyebrow">Graduate</p>
+  <h2>When are profiles similar?</h2>
+  <div class="r"><div>
+    <p>Seek \(u=u_e(x)f'(\eta)\) with \(\eta=y/g(x)\). Put it into the boundary-layer equations with the stream function \(\psi=u_e\,g\,f\):</p>
+    <div class="eq">\[ f'''+\underbrace{\frac{g}{\nu}\frac{d(u_eg)}{dx}}_{a}\,ff''+\underbrace{\frac{g^2}{\nu}\frac{du_e}{dx}}_{b}\,(1-f'^2)=0 \]</div>
+    <p>A similar solution exists if \(a\) and \(b\) do not depend on \(x\). The first two choices are powers and exponentials. With \(g=\sqrt{\nu x/u_e}\) and \(u_e=Cx^m\)</p>
+    {{eq:fs}}
+    <p><b>Friction and shape.</b> \(m=1\) gives \(f''(0)={{v:s.f1}}\) and \(H={{v:s.H1}}\). At \(m={{v:s.m}}\) the friction is zero and \(H={{v:s.Hs}}\). For slightly larger negative values there is no solution of this type. For \(-0.0904<m<0\) there are two: K. Stewartson found the second, with reversed flow, in 1954.</p>
+  </div><aside><p>\(m=\beta/(2-\beta)\) is the flow on a wedge with the full angle \(\beta\pi\).</p><p>Often \(\eta\) is defined with \(\sqrt{(m+1)/2}\) in addition. Then the first coefficient is 1 and the second \(\beta\). Always check the definition before you compare numbers.</p></aside></div>
+  <div class="r"><div>
+    <p><b>Stagnation point.</b> For \(u_e=kx\) the thickness is constant along the wall. The potential flow outside of a cylinder has \(k=4V_\infty/D\). This gives the starting value of every airfoil calculation: Thwaites’ integral at \(x\to0\) is \(\theta^2=0.075\,\nu/k\).</p>
+    <p><b>Marching for any \(u_e(x)\).</b> In general the profile changes its shape. Use \(\eta\) as coordinate and keep \(\partial/\partial x\). This removes the singular start at \(x=0\), and the grid stays fixed in \(\eta\). With implicit differences across the layer each step solves a tridiagonal system. One Newton iteration or a few repetitions treat the product \(uu_x\).</p>
+  </div><aside><p>Step by step in Julia, with finite differences and the Thomas algorithm: the tutorial <a href="https://doi.org/10.3390/fluids6060207">Fluids 6(6), 207</a>, 2021. The notebook of this section does it in Python.</p><p>The exact solution at a stagnation point has \(\theta\sqrt{k/\nu}={{v:s.th1}}\). Thwaites gives {{v:s.tw}}.</p></aside></div>
+</section>
+
+<section class="page" id="n-compressible" data-title="Graduate: compressible layers">
+  <p class="eyebrow">Graduate</p>
+  <h2>Compressible layers</h2>
+  <div class="r"><div>
+    <p>At high speed friction heats the air. On a wall without heat transfer, and for the Prandtl number \(Pr=1\), the total temperature is constant across the layer (A. Busemann, L. Crocco):</p>
+    {{eq:crocco}}
+    <p>At \(M_e=3\) the wall is {{v:c.T3}} times as warm as the outer air. The warm air is thin, so the layer gets thicker.</p>
+    <p><b>A transformation removes the density.</b> With \(\bar\eta=\sqrt{\dfrac{u_e}{\nu_ex}}\displaystyle\int_0^y\frac{\rho}{\rho_e}dy\) and the assumption \(\rho\mu=\rho_e\mu_e\), the equation for \(f\) is again that of Blasius. The solution is known, only the scale of \(y\) changes:</p>
+    {{eq:cthick}}
+    <p>The integral is 2.385, so for air the right side is \(4.91+0.477\,M_e^2\).</p>
+  </div><aside><p>\(M_e\) and \(T_e\) belong to the edge of the layer, \(\gamma=1.4\).</p><p>For air \(Pr\approx0.71\). The wall is then a little colder: \(T_{aw}=T_e\left(1+r\,\tfrac{\gamma-1}2M_e^2\right)\) with \(r\approx\sqrt{Pr}=0.84\) in laminar flow and \(\sqrt[3]{Pr}\approx0.89\) in turbulent flow.</p></aside></div>
+  <div class="pair">
+    {{fig:mach}}
+    <div>
+      <p><b>Numbers.</b> At \(M_e=3\) the layer is {{v:c.d3}} times as thick as at low speed for the same \(Re_x\), at \(M_e=6\) {{v:c.d6}} times. The friction coefficient would not change at all with \(\rho\mu\) constant. With the real viscosity it falls by some percent.</p>
+    </div>
+  </div>
+  <div class="r"><div>
+    <h3>Example 4: the wall of a fast airplane</h3>
+    <p class="problem">An airplane flies at \(M_\infty=2.0\) at 18 km, where \(T=216.7\) K. Find the wall temperature of a laminar layer with \(r=0.84\), and with a turbulent layer, \(r=0.89\).</p>
+    <p>\(T_{aw}=216.7\,[1+0.84(0.2)(4)]=\mathbf{{{v:e4.a}}}\) K, and with 0.89 \(\mathbf{{{v:e4.b}}}\) K. The stagnation temperature is {{v:e4.c}} K.</p>
+  </div><aside>The compressible equations, their transformation and a solver are derived step by step in <a href="https://doi.org/10.3390/fluids6110400">Fluids 6(11), 400</a>, 2021.</aside></div>
+</section>
+
+<section class="page" id="n-limits" data-title="Graduate: at the point of separation">
+  <p class="eyebrow">Graduate</p>
+  <h2>At the point of separation</h2>
+  <div class="r"><div>
+    <p>Prescribe a pressure that rises, and march to the point where \(\tau_w=0\). S. Goldstein showed in 1948 that the solution is singular there:</p>
+    <div class="eq">\[ \tau_w\sim\sqrt{x_s-x},\qquad v\sim\frac1{\sqrt{x_s-x}} \]</div>
+    <p>The solution cannot be continued. No refinement of the grid helps. The fault is not in the flow but in the problem: near separation the layer pushes the outer flow away, so its pressure cannot be prescribed.</p>
+    <p><b>Three decks.</b> K. Stewartson, V. Y. Neiland and A. F. Messiter found the right scaling around 1969. In a region of the length \(L\,Re^{-3/8}\) around separation three layers act together:</p>
+  </div><aside><p>The section on viscous–inviscid coupling shows how methods for airfoils pass this point.</p><p>The same structure appears at trailing edges, at small humps and steps, and where a shock meets a laminar layer.</p></aside></div>
+  <table class="words">
+    <tr><th>deck</th><th>thickness</th><th>what happens</th></tr>
+    <tr><td>lower</td><td>\(L\,Re^{-5/8}\)</td><td>friction and nonlinear inertia; the flow turns back here</td></tr>
+    <tr><td>middle</td><td>\(L\,Re^{-1/2}\)</td><td>the old boundary layer, displaced but without friction</td></tr>
+    <tr><td>upper</td><td>\(L\,Re^{-3/8}\)</td><td>potential flow that answers with a pressure of the size \(\rho u_e^2Re^{-1/4}\)</td></tr>
+  </table>
+  <div class="r"><div>
+    <h3>Example 5: the size of the region</h3>
+    <p class="problem">Estimate its length and the height of the lower deck for \(L=1\) m and \(Re=10^6\).</p>
+    <p>\(Re^{-3/8}={{v:e5.a}}\), so about {{v:e5.am}} mm along the wall. \(Re^{-5/8}={{v:e5.b}}\), about {{v:e5.bm}} mm in height, a fifth of the scale \(L\,Re^{-1/2}=1\) mm of the layer. A grid that is coarser than this cannot show how a laminar layer separates.</p>
+  </div><aside><b>Direct consequence.</b> The pressure needed to separate a laminar layer is only of the size \(Re^{-1/4}\). It becomes smaller when the Reynolds number grows.</aside></div>
+  <div class="lines"><span>Sketch the three decks</span></div>
+</section>
+
+<section class="slide" id="s-similar" data-title="Similar solutions">
+  <p class="eyebrow">Graduate</p>
+  <h2>Which outer flows give similar profiles?</h2>
+  <div class="c2 w">
+    <div>
+      {{eq:fs}}
+      <ul>
+        <li>\(m=1\): stagnation point</li>
+        <li>\(m=0\): plate</li>
+        <li>\(m=-0.0904\): no friction at the wall</li>
+      </ul>
+    </div>
+    <div class="space"><span>\(u_e=Cx^m\): which wedge is it?</span></div>
+  </div>
+</section>
+
+<section class="slide" id="s-compressible" data-title="Compressible layers">
+  <p class="eyebrow">Graduate</p>
+  <h2>Friction heats the layer</h2>
+  <div class="c2 w">
+    <div>
+      {{eq:crocco}}
+      {{eq:cthick}}
+    </div>
+    <div>
+      {{fig:mach}}
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="s-summary" data-title="Summary">
+  <h2>What we know now</h2>
+  <div class="c2">
+    <div>
+      <ul>
+        <li>Thin layer: \(\delta/x\sim1/\sqrt{Re_x}\), and \(\partial p/\partial y=0\).</li>
+        <li>\(\delta^*\) displaces the outer flow, \(\theta\) counts the drag.</li>
+        <li>Plate: \(c_f=0.664/\sqrt{Re_x}\)</li>
+      </ul>
+    </div>
+    <div>
+      <ul>
+        <li>A falling pressure makes the profile full, a rising one leads to separation.</li>
+        <li>Thwaites: \(\lambda=-0.09\)</li>
+      </ul>
+      <p class="ask">Why does the position of laminar separation not depend on \(Re\)?</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="s-blank" data-title="Work space">
+  <div class="space tall"><span>Work space</span></div>
+</section>
+
+<section class="page" id="n-practice1" data-title="Practice: the plate">
+  <h2>Practice</h2>
+  <p class="intro">Work on the page, then enter your answer. Each problem has hints and a full solution.</p>
+  {{prob:1}}
+  {{prob:2}}
+</section>
+
+<section class="page" id="n-practice2" data-title="Practice: integral methods">
+  {{prob:3}}
+  {{prob:4}}
+</section>
+
+<section class="page" id="n-practice3" data-title="Practice: graduate problems">
+  {{prob:5}}
+  {{prob:6}}
+</section>
+
+<section class="page" id="n-reference" data-title="Key equations and further reading">
+  <h2>Key equations</h2>
+  <div class="keyeq"><div><h3>Layer</h3>{{tex:bl}}<h3>Thicknesses</h3>{{tex:thick}}</div><div><h3>Plate</h3>{{tex:plate}}<h3>Momentum</h3>{{tex:karman}}{{tex:thwaites}}</div></div>
+  <h3>Symbols</h3>
+  <table class="sym">
+    <tr><td>\(\delta\), \(\delta^*\), \(\theta\)</td><td>99%, displacement and momentum thickness</td><td>\(H\)</td><td>shape factor \(\delta^*/\theta\)</td></tr>
+    <tr><td>\(u_e\)</td><td>speed at the edge</td><td>\(\tau_w\), \(c_f\), \(C_f\)</td><td>wall friction, local and mean coefficient</td></tr>
+    <tr><td>\(\eta\), \(f\)</td><td>similarity variable and stream function</td><td>\(\lambda\)</td><td>\((\theta^2/\nu)\,du_e/dx\)</td></tr>
+  </table>
+  <h3>Go further</h3>
+  <ul class="refs"><li><b>Playground:</b> <a href="../playgrounds/boundary-layer.html">the boundary layer</a> on a plate, a cylinder and an airfoil.</li><li><b>Colab notebook:</b> <a href="{{notebook}}">shooting, a marching solver for any outer flow, and Thwaites’ method</a>, with exercises.</li><li>F. Oz and K. Kara, “A CFD tutorial in Julia: introduction to laminar boundary-layer theory,” <a href="https://doi.org/10.3390/fluids6060207">Fluids 6(6), 207</a>, 2021, and “Introduction to compressible laminar boundary-layer flows,” <a href="https://doi.org/10.3390/fluids6110400">Fluids 6(11), 400</a>, 2021.</li><li>F. M. White, <i>Viscous Fluid Flow</i>, McGraw-Hill.</li><li>H. Schlichting and K. Gersten, <i>Boundary-Layer Theory</i>, Springer.</li><li>J. D. Anderson, <i>Fundamentals of Aerodynamics</i>, McGraw-Hill, chapters on viscous flow.</li></ul>
+</section>

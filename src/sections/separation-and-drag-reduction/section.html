@@ -1,0 +1,327 @@
+<!-- One source for the notes and the slides. The comment at the top of ../thin-airfoil-theory/section.html lists what can be used. -->
+
+<section class="page" id="n-idea" data-title="The idea">
+  <div class="first">
+  <p class="eyebrow">Viscous flow</p>
+  <h1>Separation and Drag Reduction</h1>
+  <dl class="facts"><div><dt>Level</dt><dd>Undergraduate. Three pages are for graduate students.</dd></div><div><dt>Before you start</dt><dd>Laminar and turbulent boundary layers.</dd></div><div><dt>Afterwards you can</dt><dd>predict where a flow leaves the surface, explain the drag of blunt bodies, and compare ways to reduce drag.</dd></div></dl>
+  </div>
+  <div class="r"><div>
+    <h2>The idea</h2>
+    <p>Behind the thickest part of a body the outer flow slows down and the pressure rises. All air in the boundary layer is pushed back by the same pressure. The fast air at the edge can bear it. The slow air at the wall comes to rest and turns around. The layer then leaves the surface. This is <b>separation</b>.</p>
+    <p>In steady plane flow the point of separation is where the friction is zero:</p>
+    {{eq:sep}}
+    <p>Behind it the pressure no longer rises as in potential flow. The low pressure on the rear of the body pulls it back. For a cylinder this <b>pressure drag</b> is more than 95% of the total drag at high Reynolds number.</p>
+  </div><aside>Two conditions are needed: a wall with friction, <b>and</b> a pressure that rises. Without friction there is no slow air. Without a pressure rise nothing stops it.</aside></div>
+  {{fig:leave}}
+  <div class="r"><div>
+    <p>So there are two tasks. Slender bodies have mostly friction drag: keep the layer laminar, or make turbulent friction smaller. Blunt bodies have mostly pressure drag: delay the separation. A measure that helps one can harm the other.</p>
+  </div><aside>A turbulent layer has more friction, but it stays attached longer. On a golf ball this is a good trade, on a sailplane wing a bad one.</aside></div>
+</section>
+
+<section class="slide title" id="s-title" data-title="Separation and drag reduction">
+  <p class="eyebrow">Viscous flow</p>
+  <h2>Separation and Drag Reduction</h2>
+  <p class="big">When the flow leaves the wall, and what it costs</p>
+  {{fig:leave}}
+</section>
+
+<section class="page" id="n-pressure" data-title="How much pressure rise?">
+  <h2>How much pressure rise can a layer bear?</h2>
+  <div class="r"><div>
+    <p>At the wall the velocity is zero, and the momentum equation reduces to</p>
+    {{eq:wall}}
+    <p>When the pressure rises, the profile is curved the other way at the wall. Farther out the curvature must be negative. So the profile has a point of inflection inside of the layer, and it becomes the more S-shaped the longer the pressure rises.</p>
+    <p>Compare the two kinds of layers in a flow that slows down linearly, \(u_e=U(1-x/L)\):</p>
+  </div><aside>The pressure coefficient based on the speed at the start, \(C_p=1-(u_e/U)^2\), is the share of the dynamic pressure that has been recovered.</aside></div>
+  <table class="sym">
+    <tr><th>layer</th><th>separates at \(x/L\)</th><th>\(u_e/U\)</th><th>recovered \(C_p\)</th></tr>
+    <tr><td>laminar, any \(Re\)</td><td>{{v:h.x}}</td><td>{{v:h.u}}</td><td>{{v:h.c}}</td></tr>
+    <tr><td>turbulent, \(Re_L=10^6\)</td><td>{{v:h.x6}}</td><td>{{v:h.u6}}</td><td>{{v:h.c6}}</td></tr>
+    <tr><td>turbulent, \(Re_L=10^7\)</td><td>{{v:h.x7}}</td><td>{{v:h.u7}}</td><td>{{v:h.c7}}</td></tr>
+  </table>
+  <div class="r"><div>
+    <p>The turbulent layer bears about three times the pressure rise. The Reynolds number has only a small influence, and a higher one helps.</p>
+    <h3>Example 1: how short can a tail be?</h3>
+    <p class="problem">The speed on the rear part of a body has to fall from 1.3 \(V_\infty\) to 1.0 \(V_\infty\) along a straight line. Use the limits of the table to find the smallest ratio of its length \(l\) to that of a layer that would slow down to rest, \(l/L\), and decide if a laminar layer can do it.</p>
+    <p>The speed must fall to \(1/1.3={{v:e1.u}}\) of its first value, so \(l/L={{v:e1.l}}\). This is more than {{v:h.x}}: a laminar layer separates. The turbulent layer, with a limit of {{v:h.x7}}, stays attached.</p>
+  </div><aside><p>Turbulent values: the method of Head with a layer that is turbulent from the start (separation at \(H=2.4\)).</p><p>B. S. Stratford found in 1959 the shape of the fastest pressure rise: steep first, while the layer is thin, then slower and slower. The friction is almost zero all along. R. H. Liebeck used it for airfoils with very high lift.</p></aside></div>
+  <div class="lines"><span>Draw the profile and its curvature for falling, constant and rising pressure</span></div>
+</section>
+
+<section class="slide" id="s-pressure" data-title="Pressure rise">
+  <h2>The wall value of the curvature</h2>
+  <div class="c2 w">
+    <div>
+      {{eq:wall}}
+      <ul>
+        <li>laminar: \(C_p\approx{{v:h.c}}\) can be recovered</li>
+        <li>turbulent: about {{v:h.c7}}</li>
+      </ul>
+      <p class="ask">Which of the two layers would you want on the rear of a car?</p>
+    </div>
+    <div class="space"><span>Three profiles</span></div>
+  </div>
+</section>
+
+<section class="page" id="n-explore" data-title="See it change">
+  <h2>See it change</h2>
+  {{fig:march}}
+  <div class="r"><div>
+    <h3>Try this</h3>
+    <ol>
+      <li>Set the slowdown to 0. Which value does \(H\) have in the laminar and in the turbulent part?</li>
+      <li>Increase the slowdown. When does separation appear, with transition near the front?</li>
+      <li>Now move the trip to the rear. What happens at low Reynolds number?</li>
+      <li>Which position of the trip gives the smallest \(\theta\) at the end without separation?</li>
+    </ol>
+  </div><aside>Thwaites’ method for the laminar part and Head’s for the turbulent one. Where a laminar layer separates at a sufficient Reynolds number, a short bubble is assumed, and the layer continues turbulent.</aside></div>
+  <div class="lines"><span>What I found</span></div>
+</section>
+
+<section class="slide" id="s-live" data-title="Live: slowing down">
+  <h2>How much can the flow slow down?</h2>
+  {{fig:march}}
+</section>
+
+<section class="page" id="n-blunt" data-title="Blunt bodies">
+  <h2>Blunt bodies</h2>
+  {{fig:blunt}}
+  <div class="r"><div>
+    <p><b>A cylinder below the critical Reynolds number.</b> The layer is laminar and separates at about 80°, even before the widest point. The pressure behind stays low, and \(c_d\approx1.2\) over a wide range of \(Re\).</p>
+    <p><b>Above it,</b> near \(Re=3\times10^5\), the layer becomes turbulent before it separates. Separation moves to 120° or more, the wake gets narrow, and the drag coefficient falls to about 0.3. This is the <b>drag crisis</b>. The drag itself can fall while the speed rises.</p>
+    <p>Roughness brings the crisis to lower Reynolds numbers. The dimples of a golf ball do this: with them it flies about twice as far.</p>
+  </div><aside><p>The curves are drawn after well-known measurements and simplified. The values near the crisis depend strongly on roughness and on the turbulence of the stream.</p><p>G. Eiffel and L. Prandtl found the effect for spheres in 1912 to 1914. Prandtl proved the reason with a thin wire ring on the front of a sphere.</p></aside></div>
+  <div class="r"><div>
+    <h3>Example 2: a golf ball</h3>
+    <p class="problem">A golf ball has a diameter of 42.7 mm and a mass of 45.9 g. It flies at 60 m/s in air with \(\rho=1.2\) kg/m³. Compare its deceleration for \(c_D=0.50\) (smooth) and 0.25 (dimples).</p>
+    <p>\(q_\infty S=\tfrac12(1.2)(60)^2\dfrac{\pi(0.0427)^2}4={{v:e2.q}}\) N. \(D={{v:e2.a}}\) N and {{v:e2.b}} N, so the ball slows down with \(\mathbf{{{v:e2.c}}}\) or \(\mathbf{{{v:e2.d}}}\) m/s².</p>
+    <h3>Example 3: a wire and a wing</h3>
+    <p class="problem">A wire has a diameter of 5 mm and \(c_d=1.2\). How long is the chord of a wing section with \(c_d=0.007\) that has the same drag?</p>
+    <p>\(c=1.2(5)/0.007=\mathbf{{{v:e3.c}}}\) mm. A section almost 0.9 m long has the drag of a 5 mm wire.</p>
+  </div><aside><p>\(Re={{v:e2.R}}\times10^5\) for \(\nu=1.5\times10^{-5}\) m²/s. For a smooth sphere this is below the crisis, for one with dimples above it.</p><p>The wires of the early biplanes were a large part of their drag. A fairing around a wire with a length of a few diameters reduces its drag by a factor of about ten.</p></aside></div>
+</section>
+
+<section class="slide" id="s-blunt" data-title="Blunt bodies">
+  <h2>The drag crisis</h2>
+  {{fig:blunt}}
+  <p class="foot">Sketch after measurements on smooth cylinders</p>
+</section>
+
+<section class="page" id="n-delay" data-title="How to delay separation">
+  <h2>How to delay separation</h2>
+  <div class="r"><div>
+    <p><b>Shape.</b> Let the pressure rise slowly. The rear of a slender body is longer than its front. In a diffuser the full angle should stay below about 7° to 10°.</p>
+    <p><b>Make the layer turbulent.</b> A trip, a strip of tape or dimples. This works when the layer would separate while laminar.</p>
+    <p><b>Vortex generators.</b> Small plates stand on the surface at an angle of 10° to 20° to the flow. Each sheds a vortex along the stream, which carries fast air to the wall over some tens of heights. After about 100 heights little of it is left. They stand on many wings ahead of the ailerons and the flaps, and on wind turbine blades.</p>
+    <p><b>Blowing and suction.</b> Blowing a thin jet along the wall gives new momentum. Suction removes the slow air. Slots of high-lift systems start a new layer.</p>
+  </div><aside>Generators only 0.1 to 0.5 \(\delta\) high work almost as well as those of the full height \(\delta\) if they stand close to the place of separation. They have much less drag in cruise.</aside></div>
+  <table class="words">
+    <tr><th>measure</th><th>cost</th><th>where it is used</th></tr>
+    <tr><td>shape</td><td>length, weight</td><td>everywhere</td></tr>
+    <tr><td>trip</td><td>friction</td><td>drones, gliders, golf balls</td></tr>
+    <tr><td>vortex generators</td><td>drag of the plates in cruise</td><td>wings, tails, turbine blades</td></tr>
+    <tr><td>suction, blowing</td><td>power, pipes, maintenance</td><td>fighters with blown flaps, research airplanes</td></tr>
+  </table>
+  <div class="r"><div>
+    <h3>Example 4: is suction expensive?</h3>
+    <p class="problem">A wall with an area of 2.0 m² has suction with \(v_0=0.05\) m/s. Find the mass flow at \(\rho=1.2\) kg/m³, and the power to bring this air from rest at the wall to the flight speed of 60 m/s, with an efficiency of 0.6.</p>
+    <p>\(\dot m=\rho v_0S=\mathbf{{{v:e4.m}}}\) kg/s. \(P=\dfrac{\tfrac12\dot mV_\infty^2}{0.6}=\mathbf{{{v:e4.P}}}\) W. To this the losses in the holes and pipes have to be added.</p>
+  </div><aside>If the sucked air is not accelerated again, its momentum is lost, and this is a drag of \(\dot mV_\infty={{v:e4.D}}\) N. The balance of a suction system must contain one or the other.</aside></div>
+</section>
+
+<section class="page" id="n-friction" data-title="How to reduce friction">
+  <h2>How to reduce friction</h2>
+  <div class="r"><div>
+    <p>In cruise about half of the drag of an airliner is friction, more than a third is induced drag, and the rest comes from shocks, separation and small parts. So a reduction of the friction by 10% saves about 5% of the drag.</p>
+    <p><b>Less wetted area.</b> This is the first and most certain measure.</p>
+    <p><b>Laminar flow.</b> Laminar friction is several times lower. The section on transition shows what it needs.</p>
+    <p><b>Steady suction</b> makes a layer that stops growing. Far downstream, for a constant \(v_0\), the momentum equation has an exact solution:</p>
+    {{eq:suction}}
+    <p>Its shape factor is 2. It is extremely stable: waves grow only above \(Re_{\delta^*}\approx54\,000\), in place of 520.</p>
+    <p><b>Riblets.</b> Fine grooves along the stream hold the vortices near the wall away from most of the surface. The best distance is about 15 wall units. In wind tunnels they reduce turbulent friction by up to 8 to 10%.</p>
+  </div><aside><p>Put \(\partial/\partial x=0\) and \(v=-v_0\) in the boundary-layer equation: \(-v_0u'=\nu u''\). This is one of very few exact solutions.</p><p>D. W. Bechert and coworkers measured many shapes in an oil channel (1997): about 5% for simple grooves, at best 9.9%. Films with riblets fly on airliners now. The makers report about 1% less fuel, because only a part of the surface is covered.</p></aside></div>
+  {{fig:riblets}}
+  <div class="r"><div>
+    <h3>Example 5: the size of riblets</h3>
+    <p class="problem">Find the best distance of riblets on an airliner with \(u_\tau=7.4\) m/s and \(\nu=3.5\times10^{-5}\) m²/s, and on a model in water with \(u_\tau=0.10\) m/s and \(\nu=1.0\times10^{-6}\) m²/s.</p>
+    <p>\(s=15\nu/u_\tau=\mathbf{{{v:e5.a}}}\) µm in flight, and \(\mathbf{{{v:e5.b}}}\) µm in water.</p>
+  </div><aside>Grooves as wide as a hair. Their tips must stay sharp, and rain, dust and washing must not fill them.</aside></div>
+</section>
+
+<section class="slide" id="s-friction" data-title="Reduce friction">
+  <h2>Make friction smaller</h2>
+  <div class="c2">
+    <div>
+      <div class="eq">\[ u=u_e\left(1-e^{-v_0y/\nu}\right) \]</div>
+    </div>
+    <div>
+      <ul>
+        <li>laminar flow</li>
+        <li>suction: \(H=2\), very stable</li>
+        <li>riblets: \(s^+\approx15\)</li>
+      </ul>
+    </div>
+  </div>
+  {{fig:riblets}}
+</section>
+
+<section class="page" id="n-three" data-title="Graduate: three-dimensional layers">
+  <p class="eyebrow">Graduate</p>
+  <h2>Three-dimensional layers</h2>
+  <div class="r"><div>
+    <p>With \(x\) and \(z\) along the wall the layer has two momentum equations with the same pressure:</p>
+    {{eq:three}}
+    <p><b>A wing of infinite span</b> with sweep: nothing depends on \(z\). The flow normal to the leading edge can be computed alone, and then \(w\) from a linear equation. This is the <b>independence principle</b> of laminar flow with constant density. It fails in turbulent flow, because the eddies couple all directions.</p>
+    <p>For \(u_e=Cx^m\) and constant \(w_e\) there are similar solutions (J. C. Cooke, 1950): \(f\) from Falkner and Skan, and</p>
+    <div class="eq">\[ g''+\frac{m+1}2f\,g'=0,\qquad w=w_e\,g(\eta) \]</div>
+  </div><aside><p>\(x\) is normal to the leading edge, \(z\) along the span.</p><p>For \(m=0\) the solution is \(g=f'\): on a swept flat plate the velocity has the same direction everywhere in the layer. Sweep alone does not turn the flow. It needs a pressure gradient.</p></aside></div>
+  <div class="pair">
+    {{fig:skew}}
+    <div>
+      <p><b>Friction has its own direction.</b> At the wall the flow turns by the angle between \((u,w)\) at the edge and \((f''(0),\,w_eg'(0)/u_e)\). For the figure this is {{v:k.a}}° in a falling and {{v:k.b}}° in a rising pressure, in opposite directions.</p>
+      <p>In <b>turbulent layers</b> the direction of the Reynolds stress lags behind that of the mean shear. A scalar eddy viscosity puts both in the same direction.</p>
+    </div>
+  </div>
+  <div class="r"><div>
+    <h3>Example 6: the wall streamline</h3>
+    <p class="problem">A swept wing has \(u_e=w_e\) at one place, a flow at 45° to the leading edge. There \(m=-0.05\), with \(f''(0)={{v:k.f}}\) and \(g'(0)={{v:k.g}}\). Find the direction of the friction.</p>
+    <p>\(\tan\beta=\dfrac{w_eg'(0)}{u_ef''(0)}={{v:k.t}}\), so \(\beta=\mathbf{{{v:k.B}}}\)°: at the wall the air turns by {{v:k.d}}° toward the tip.</p>
+  </div><aside>Oil on the surface shows these lines.</aside></div>
+</section>
+
+<section class="page" id="n-lines" data-title="Graduate: separation in three dimensions">
+  <p class="eyebrow">Graduate</p>
+  <h2>Separation in three dimensions</h2>
+  <div class="r"><div>
+    <p>In three dimensions the friction is a vector \(\boldsymbol\tau_w\). It is zero only at single points, so \(\tau_w=0\) cannot define a line of separation. Look at the <b>friction lines</b>, the curves that follow \(\boldsymbol\tau_w\), as oil on the wall shows them. The flow leaves the wall along a line toward which the friction lines converge.</p>
+    <p><b>Why it must rise there.</b> Consider two neighboring friction lines with the distance \(h\). Close to the wall the mass flow between them up to the height \(y\) is \(\tfrac12\rho\,(\tau_w/\mu)\,y^2h\). It is constant, so</p>
+    {{eq:light}}
+    <p>Where the lines run together, \(h\to0\), the flow moves away from the wall, although \(\tau_w\) is not zero (M. J. Lighthill, 1963).</p>
+  </div><aside>A line of attachment is the opposite: the friction lines diverge from it. The leading edge of a swept wing is one.</aside></div>
+  <table class="words">
+    <tr><th>point with \(\boldsymbol\tau_w=0\)</th><th>friction lines</th><th>example</th></tr>
+    <tr><td>node of attachment</td><td>all lines go out from it</td><td>nose of a fuselage</td></tr>
+    <tr><td>node or focus of separation</td><td>all lines run into it, or spiral into it</td><td>foot of a tornado-like vortex</td></tr>
+    <tr><td>saddle point</td><td>two lines pass through it, the others turn away</td><td>in front of a wing root</td></tr>
+  </table>
+  <div class="r"><div>
+    <p><b>A rule for counting.</b> On the surface of a closed body the number of nodes and foci minus the number of saddles is 2. This checks if a drawing or a computed field is complete.</p>
+    <p><b>Horseshoe vortex.</b> In front of a wing root the layer of the fuselage meets a pressure rise. It separates at a saddle point and rolls up into a vortex around the root. A fairing at the root, or a small strake, weakens it.</p>
+    <p><b>Unsteady flow.</b> When the outer flow changes in time, zero friction and separation are also different things in two dimensions. N. Rott, W. R. Sears and F. K. Moore proposed: separation is where the shear is zero at a point <b>inside</b> of the layer that moves with the speed of the separation.</p>
+  </div><aside><p>From the topology of smooth vector fields (H. Poincaré, H. Hopf). R. Legendre brought this view to aerodynamics in 1956, and M. Tobak and D. J. Peake described it for engineers in 1982.</p><p>Time averages of a turbulent flow follow the same rule. But the mean flow may look like nothing that ever exists at one moment.</p></aside></div>
+  <h3>Example 7: count the points</h3>
+  <p class="problem">The oil pattern on a smooth closed body shows one node of attachment at the nose, two foci of separation on the rear, and one node of separation at the tail. How many saddle points must there be?</p>
+  <p>Nodes and foci: \(1+2+1=4\). Saddles: \(4-2=\mathbf{2}\).</p>
+</section>
+
+<section class="page" id="n-control" data-title="Graduate: control of turbulent friction">
+  <p class="eyebrow">Graduate</p>
+  <h2>Control of turbulent friction</h2>
+  <div class="r"><div>
+    <p><b>Where does friction come from?</b> For a channel with the half-height \(h\) and the mean speed \(U_b\), multiply the balance of stress \(\tau_w(1-y/h)=\mu\,\overline u'-\rho\overline{u'v'}\) by \((1-y/h)\) and integrate:</p>
+    {{eq:fik}}
+    <p>This is an identity (K. Fukagata, K. Iwamoto and N. Kasagi, 2002). The first part is the friction of laminar flow at the same flow rate. The second is the price of the eddies, weighted with the distance from the center. Reynolds stress near the wall costs most.</p>
+  </div><aside><p>\(C_f=\tau_w/(\tfrac12\rho U_b^2)\) and \(Re_b=U_bh/\nu\).</p><p>For boundary layers a similar identity contains the growth along the stream.</p></aside></div>
+  <div class="r"><div>
+    <h3>Example 8: the share of the eddies</h3>
+    <p class="problem">A direct simulation of a channel at \(Re_b=2800\) gives \(C_f=0.0082\). Which part of the friction comes from the Reynolds stress?</p>
+    <p>Laminar part: \(6/2800={{v:e8.l}}\). The eddies give the rest, \(\mathbf{{{v:e8.p}}}\)%. At \(Re_b=10^5\), with \(C_f\approx0.0035\), it is {{v:e8.q}}%.</p>
+  </div><aside>These are the values of J. Kim, P. Moin and R. Moser (1987), at \(Re_\tau=180\). It was the first direct simulation of a turbulent channel with all scales resolved.</aside></div>
+  <table class="words">
+    <tr><th>method</th><th>how it works</th><th>less friction, low \(Re\)</th></tr>
+    <tr><td>opposition control</td><td>blowing and suction, sensors at \(y^+\approx10\) to 15</td><td>about 20 to 25%</td></tr>
+    <tr><td>oscillating wall</td><td>shifts the streaks, period about 100 wall units</td><td>up to about 45%</td></tr>
+    <tr><td>riblets</td><td>passive</td><td>up to about 10%</td></tr>
+    <tr><td>polymers in water</td><td>long molecules damp the vortices</td><td>up to about 80%</td></tr>
+  </table>
+  <div class="r"><div>
+    <p><b>Count the power.</b> The net saving is the power saved minus the power of the control. For the oscillating wall it is at best about 7% (M. Quadrio and P. Ricco, 2004).</p>
+    <p><b>Reynolds number.</b> Most results come from simulations at \(Re_\tau<1000\). The effect falls with \(Re\), because it acts on the near-wall cycle, while large eddies carry a growing part of the friction. An airplane has \(Re_\tau\) above \(10^4\).</p>
+    <p><b>Learning methods.</b> Reinforcement learning can find control laws in simulations. The questions stay the same: net power, sensors, higher \(Re\), and real walls.</p>
+  </div><aside><p>A sensor and an actuator would have the size of the streaks: a tenth of a millimeter on an airplane, with frequencies above 10 kHz.</p><p>The section on data-driven methods and that on flow control go further.</p></aside></div>
+</section>
+
+<section class="slide" id="s-three" data-title="Three-dimensional layers">
+  <p class="eyebrow">Graduate</p>
+  <h2>The wall flows in another direction</h2>
+  <div class="c2">
+    <div>
+      {{fig:skew}}
+    </div>
+    <div>
+      <ul>
+        <li>independence principle: laminar, constant density</li>
+        <li>the pressure turns the slow air more</li>
+      </ul>
+      <p class="ask">What does this mean for the tip of a swept wing?</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="s-lines" data-title="Separation in 3-D">
+  <p class="eyebrow">Graduate</p>
+  <h2>Follow the friction lines</h2>
+  <div class="c2 w">
+    <div>
+      {{eq:light}}
+      <p class="tag">Nodes minus saddles = 2 on a closed body</p>
+      <p class="ask">What happens where the lines converge?</p>
+    </div>
+    <div class="space"><span>Friction lines on a fuselage with a wing</span></div>
+  </div>
+</section>
+
+<section class="slide" id="s-summary" data-title="Summary">
+  <h2>What we know now</h2>
+  <div class="c2">
+    <div>
+      <ul>
+        <li>Separation needs friction <b>and</b> a rising pressure.</li>
+        <li>Turbulent layers bear about three times the pressure rise.</li>
+        <li>Drag crisis: \(c_d\) from 1.2 to 0.3</li>
+      </ul>
+    </div>
+    <div>
+      <ul>
+        <li>Slender: reduce friction. Blunt: delay separation.</li>
+        <li>Riblets, suction and laminar flow reduce friction.</li>
+      </ul>
+      <p class="ask">Would you trip the layer on a drone, a bus, and a glider?</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="s-blank" data-title="Work space">
+  <div class="space tall"><span>Work space</span></div>
+</section>
+
+<section class="page" id="n-practice1" data-title="Practice: drag">
+  <h2>Practice</h2>
+  <p class="intro">Work on the page, then enter your answer. Each problem has hints and a full solution.</p>
+  {{prob:1}}
+  {{prob:2}}
+</section>
+
+<section class="page" id="n-practice2" data-title="Practice: friction">
+  {{prob:3}}
+  {{prob:4}}
+</section>
+
+<section class="page" id="n-practice3" data-title="Practice: graduate problems">
+  {{prob:5}}
+  {{prob:6}}
+</section>
+
+<section class="page" id="n-reference" data-title="Key equations and further reading">
+  <h2>Key equations</h2>
+  <div class="keyeq"><div><h3>Separation</h3>{{tex:sep}}{{tex:wall}}<h3>Three dimensions</h3>{{tex:light}}</div><div><h3>Suction</h3>{{tex:suction}}<h3>Friction in a channel</h3>{{tex:fik}}</div></div>
+  <h3>Symbols</h3>
+  <table class="sym">
+    <tr><td>\(c_d\), \(c_D\)</td><td>drag coefficient in two and three dimensions</td><td>\(v_0\)</td><td>speed of suction</td></tr>
+    <tr><td>\(s^+\)</td><td>distance of riblets in wall units</td><td>\(\boldsymbol\tau_w\)</td><td>friction vector</td></tr>
+    <tr><td>\(f\), \(g\)</td><td>profiles normal to and along the leading edge</td><td>\(U_b\)</td><td>mean speed in a channel</td></tr>
+  </table>
+  <h3>Go further</h3>
+  <ul class="refs"><li><b>Playground:</b> <a href="../playgrounds/boundary-layer.html">the boundary layer</a> on a plate, a cylinder and an airfoil, with a trip.</li><li><b>Colab notebook:</b> <a href="{{notebook}}">integral methods up to separation, the swept layer, and friction lines</a>, with exercises.</li><li>D. W. Bechert et al., “Experiments on drag-reducing surfaces and their optimization with an adjustable geometry,” <i>Journal of Fluid Mechanics</i> 338, 1997.</li><li>K. Fukagata, K. Iwamoto and N. Kasagi, “Contribution of Reynolds stress distribution to the skin friction in wall-bounded flows,” <i>Physics of Fluids</i> 14, 2002.</li><li>J. Délery, <i>Three-dimensional Separated Flow Topology</i>, Wiley, 2013.</li><li>H. Schlichting and K. Gersten, <i>Boundary-Layer Theory</i>, Springer.</li></ul>
+</section>

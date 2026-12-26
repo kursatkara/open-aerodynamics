@@ -1,0 +1,304 @@
+<!-- One source for the notes and the slides. The comment at the top of ../thin-airfoil-theory/section.html lists what can be used. -->
+
+<section class="page" id="n-idea" data-title="The idea">
+  <div class="first">
+  <p class="eyebrow">Viscous flow</p>
+  <h1>Turbulent Boundary Layers</h1>
+  <dl class="facts"><div><dt>Level</dt><dd>Undergraduate. Three pages are for graduate students.</dd></div><div><dt>Before you start</dt><dd>Laminar boundary layers and transition.</dd></div><div><dt>Afterwards you can</dt><dd>compute the friction of smooth and rough plates, use the law of the wall, and choose the first cell of a grid.</dd></div></dl>
+  </div>
+  <div class="r"><div>
+    <h2>The idea</h2>
+    <p>Most boundary layers in practice are turbulent. Eddies of many sizes move through the layer. They carry fast air toward the wall and slow air away from it. This mixing is much stronger than viscosity, except very close to the wall, where the wall stops the eddies.</p>
+    <p>Two things follow:</p>
+    <ul>
+      <li>The mean velocity is almost uniform over most of the layer, and falls to zero in a very thin region at the wall. The slope at the wall, and the <b>friction</b>, are high.</li>
+      <li>Air near the wall has more momentum. The layer can go further against a <b>rising pressure</b> before it separates.</li>
+    </ul>
+  </div><aside>There is no exact solution. The formulas of this section come from dimensional reasoning and from measurements.</aside></div>
+  {{fig:eddies}}
+  <div class="r"><div>
+    <p>On the left is one moment in time: the edge of the layer is ragged, and clear air reaches deep into it. On the right are the mean profiles of a laminar and a turbulent layer with the same thickness.</p>
+  </div><aside>Computed: Blasius, and the law of the wall with a wake for \(Re_\theta\approx{{v:i.R}}\). The slope of the turbulent profile at the wall is {{v:i.s}} times as large.</aside></div>
+</section>
+
+<section class="slide title" id="s-title" data-title="Turbulent boundary layers">
+  <p class="eyebrow">Viscous flow</p>
+  <h2>Turbulent Boundary Layers</h2>
+  <p class="big">Mixing, friction, and the law of the wall</p>
+  {{fig:eddies}}
+</section>
+
+<section class="page" id="n-stress" data-title="The stress of the eddies">
+  <h2>The stress of the eddies</h2>
+  <div class="r"><div>
+    <p>Split the velocity into mean and fluctuation, \(u=\overline u+u'\) and \(v=\overline v+v'\), and average the momentum equation. The products of fluctuations do not average to zero. In a thin layer one of them remains:</p>
+    {{eq:rans}}
+    <p>\(-\rho\overline{u'v'}\) is the <b>Reynolds stress</b>. It acts like friction, but it is a transport of momentum. An eddy that moves toward the wall, \(v'<0\), brings air that is too fast, \(u'>0\). So \(u'v'\) is mostly negative, and the stress is positive.</p>
+  </div><aside><p>The bar is an average over time at a fixed point, or over many repetitions.</p><p>The equation has one more unknown than before. This is the <b>closure problem</b>. A turbulence model is a rule for this unknown.</p></aside></div>
+  <div class="pair">
+    {{fig:share}}
+    <div>
+      <p><b>Who carries the stress?</b> Close to the wall the total stress is nearly constant and equal to \(\tau_w\). At the wall itself \(u'=v'=0\), and viscosity carries all of it. A short distance away the eddies carry almost all.</p>
+      <p>Both parts are equal at a distance of about 11 of the units that are defined on the next page. For a plate at 50 m/s in air this is about {{v:s.mm}} mm.</p>
+    </div>
+  </div>
+  <div class="lines"><span>Why is \(\overline{u'v'}\) negative also for an eddy that moves away from the wall?</span></div>
+</section>
+
+<section class="slide" id="s-stress" data-title="Reynolds stress">
+  <h2>Eddies carry momentum to the wall</h2>
+  <div class="c2 w">
+    <div>
+      <div class="eq">\[ \tau=\mu\frac{\partial\overline u}{\partial y}-\rho\overline{u'v'} \]</div>
+      <p class="tag">One new unknown: \(\boldsymbol{\overline{u'v'}}\)</p>
+      <p class="ask">An eddy moves away from the wall. Which sign has \(u'\)?</p>
+    </div>
+    <div class="space"><span>Two eddies, two signs</span></div>
+  </div>
+</section>
+
+<section class="page" id="n-wall" data-title="The law of the wall">
+  <h2>The law of the wall</h2>
+  <div class="r"><div>
+    <p>Near the wall only \(\tau_w\), \(\rho\), \(\nu\) and the distance \(y\) matter. The outer speed and the thickness of the layer do not. From these four one can make one velocity and one length:</p>
+    {{eq:units}}
+    <p>Everything near the wall is a function of \(y^+\) only. This holds for plates, pipes and wings.</p>
+    <p><b>Viscous sublayer</b>, \(y^+<5\): only viscosity, so \(u^+=y^+\).</p>
+    <p><b>Logarithmic layer</b>, \(y^+>30\) up to about 15% of \(\delta\): viscosity no longer matters. The slope \(d\overline u/dy\) can only be a constant times \(u_\tau/y\), so</p>
+    {{eq:log}}
+    <p>Between them lies the <b>buffer layer</b>, where most of the turbulence is produced.</p>
+  </div><aside><p>\(u_\tau\) is the <b>friction velocity</b>. It is not a velocity of the flow, but the size of \(u'\) near the wall is close to it.</p><p>\(\kappa\approx0.41\) is named after T. von Kármán. Measured values lie between 0.38 and 0.42. \(B\approx5.0\) holds for smooth walls.</p></aside></div>
+  {{fig:law}}
+  <div class="r"><div>
+    <h3>Example 1: wall units on a wing</h3>
+    <p class="problem">At one point of a wing \(u_e=70\) m/s, \(c_f=0.0030\) and \(\nu=1.5\times10^{-5}\) m²/s. Find \(u_\tau\), the length \(\nu/u_\tau\), and the mean velocity 1 mm above the wall.</p>
+    <p>\(u_\tau=70\sqrt{0.0015}=\mathbf{{{v:e1.u}}}\) m/s, and \(\nu/u_\tau=\mathbf{{{v:e1.l}}}\) µm. At 1 mm \(y^+={{v:e1.y}}\), \(u^+=\dfrac{\ln {{v:e1.y}}}{0.41}+5.0={{v:e1.p}}\) and \(\overline u=\mathbf{{{v:e1.v}}}\) m/s, which is {{v:e1.q}}% of \(u_e\).</p>
+  </div><aside>The sublayer ends at 5 units, here {{v:e1.s}} µm. This is thinner than a human hair.</aside></div>
+</section>
+
+<section class="slide" id="s-wall" data-title="The law of the wall">
+  <h2>One curve for all smooth walls</h2>
+  {{fig:law}}
+  <p class="foot">\(u^+=\overline u/u_\tau\) and \(y^+=yu_\tau/\nu\) with \(u_\tau=\sqrt{\tau_w/\rho}\)</p>
+</section>
+
+<section class="page" id="n-plate" data-title="Friction of a smooth plate">
+  <h2>Friction of a smooth plate</h2>
+  <div class="r"><div>
+    <p>Measured friction of plates is described by simple formulas. For \(Re_x\) from \(5\times10^5\) to \(10^7\), turbulent from the leading edge:</p>
+    {{eq:plate}}
+    <p>For larger Reynolds numbers use the formula of H. Schlichting for the average, valid up to \(10^9\):</p>
+    {{eq:schlichting}}
+    <p>The laminar layer grows as \(x^{1/2}\), the turbulent one as \(x^{4/5}\). The mean profile is close to \(\overline u/u_e=(y/\delta)^{1/7}\) over most of the layer.</p>
+    <p><b>With transition</b> at \(x_{cr}\): take the turbulent friction of the whole plate, subtract the one of the front part, and add the laminar friction there,</p>
+    {{eq:mixed}}
+  </div><aside><p>These formulas are for one side of the plate and for low speed. At \(M_\infty=0.8\) friction is about 5% lower, at Mach 3 about 40%, on a wall without heat transfer.</p><p>The first method assumes that the turbulent layer behaves as if it had started at the leading edge. It is simple and good to a few percent.</p></aside></div>
+  {{fig:friction}}
+  <div class="r"><div>
+    <h3>Example 2: the hull of a glider</h3>
+    <p class="problem">A smooth fuselage is treated as a plate with a length of 5.5 m and a wetted area of 7.0 m². It flies at 28 m/s with \(\rho=1.10\) kg/m³ and \(\nu=1.6\times10^{-5}\) m²/s. Find the friction drag, turbulent from the nose, and with transition at \(Re_{x,cr}=2\times10^6\).</p>
+    <p>\(Re_L={{v:e2.R}}\times10^6\). All turbulent: \(C_f=0.074Re_L^{-1/5}={{v:e2.a}}\) and \(D=\tfrac12\rho V_\infty^2SC_f=\mathbf{{{v:e2.D}}}\) N. With transition: \(C_f={{v:e2.b}}\) and \(\mathbf{{{v:e2.E}}}\) N, {{v:e2.p}}% less.</p>
+  </div><aside>Transition is {{v:e2.x}} m behind the nose. Glider fuselages are smooth and get narrow behind the cabin to keep the wetted area in the turbulent part small.</aside></div>
+</section>
+
+<section class="slide" id="s-plate" data-title="Friction of a plate">
+  <h2>Friction against Reynolds number</h2>
+  {{fig:friction}}
+</section>
+
+<section class="page" id="n-explore" data-title="See it change">
+  <h2>See it change</h2>
+  {{fig:profile}}
+  <div class="r"><div>
+    <h3>Try this</h3>
+    <ol>
+      <li>Raise the Reynolds number. Which part of the profile grows in wall units, and which stays the same?</li>
+      <li>Read \(H\). Why does it fall?</li>
+      <li>How many wall units is the layer thick at \(10^6\) and at \(10^9\)? What does this mean for a simulation?</li>
+      <li>Compare the speed at 1% of \(\delta\) in both cases.</li>
+    </ol>
+  </div><aside>The profile is the law of the wall with a wake function for the outer part, as proposed by D. Coles in 1956. The friction follows from the condition that \(u=u_e\) at the edge.</aside></div>
+  <div class="lines"><span>What I found</span></div>
+</section>
+
+<section class="slide" id="s-live" data-title="Live: mean profile">
+  <h2>A thinner and thinner wall layer</h2>
+  {{fig:profile}}
+</section>
+
+<section class="page" id="n-rough" data-title="Rough walls and the first cell">
+  <h2>Rough walls, and the first cell of a grid</h2>
+  <div class="r"><div>
+    <p><b>Roughness</b> matters only if it is larger than the viscous sublayer. Its height \(k_s\) is measured in wall units:</p>
+  </div></div>
+  <table class="words">
+    <tr><th>\(k_s^+=k_su_\tau/\nu\)</th><th>wall</th><th>friction depends on</th></tr>
+    <tr><td>below about 5</td><td>smooth: the sublayer covers the grains</td><td>\(Re\)</td></tr>
+    <tr><td>5 to 70</td><td>between</td><td>\(Re\) and \(k_s/x\)</td></tr>
+    <tr><td>above 70</td><td>fully rough: pressure forces on the grains</td><td>\(k_s/x\) only</td></tr>
+  </table>
+  <div class="r"><div>
+    <p>On a fully rough wall \(u^+=\dfrac1\kappa\ln\dfrac y{k_s}+8.5\). Viscosity has disappeared. The friction coefficient no longer falls with \(Re\), and the drag grows with the square of the speed.</p>
+    <h3>Example 3: how smooth is smooth?</h3>
+    <p class="problem">An airliner cruises at 240 m/s with \(\nu=3.5\times10^{-5}\) m²/s. 10 m behind the nose \(c_f\approx0.0019\). Which height of roughness is allowed?</p>
+    <p>\(u_\tau=240\sqrt{0.00095}={{v:e3.u}}\) m/s. \(k_s^+=5\) gives \(k_s=\dfrac{5\nu}{u_\tau}=\mathbf{{{v:e3.k}}}\) µm. A good paint is about as smooth as this. Dirt and insects are not.</p>
+  </div><aside><p>\(k_s\) is the size of sand grains with the same effect, from the pipe experiments of J. Nikuradse, 1933. For other shapes it has to be measured. It can be larger or smaller than the real height.</p><p>On ships the growth of plants and shells can raise friction by more than half.</p></aside></div>
+  <div class="r"><div>
+    <p><b>The first cell.</b> Many simulations need the first point at \(y^+\approx1\). The friction formula gives an estimate before the grid is made:</p>
+    {{eq:first}}
+    <h3>Example 4: a grid for a wing</h3>
+    <p class="problem">A wing with a chord of 0.50 m is tested at 45 m/s with \(\nu=1.5\times10^{-5}\) m²/s. Find the height of \(y^+=1\) at midchord, and the number of layers up to \(\delta\) if each is 20% thicker than the one before.</p>
+    <p>\(Re_x={{v:e4.R}}\times10^5\), \(c_f=0.0592Re_x^{-1/5}={{v:e4.c}}\), \(u_\tau={{v:e4.u}}\) m/s, so \(y_1=\mathbf{{{v:e4.y}}}\) µm. \(\delta=0.37xRe_x^{-1/5}={{v:e4.d}}\) mm \(=y_1\dfrac{1.2^n-1}{0.2}\) gives \(n=\mathbf{{{v:e4.n}}}\).</p>
+  </div><aside><p>With a wall model the first point is in the logarithmic layer, \(y^+\approx30\) to some hundred, and at least ten cells should lie across \(\delta\).</p><p>Check \(y^+\) after the simulation. The estimate does not know the pressure gradient.</p></aside></div>
+</section>
+
+<section class="page" id="n-overlap" data-title="Graduate: why a logarithm?">
+  <p class="eyebrow">Graduate</p>
+  <h2>Why a logarithm?</h2>
+  <div class="r"><div>
+    <p>C. B. Millikan gave this argument in 1938. It needs no model of the eddies.</p>
+    <p>Near the wall \(\overline u/u_\tau=F(y^+)\), for every \(\delta\). In the outer part the difference to the edge does not feel viscosity: \((u_e-\overline u)/u_\tau=G(y/\delta)\). If \(Re_\tau=\delta u_\tau/\nu\) is large, there is a region where <b>both</b> hold. The slopes must agree there:</p>
+    {{eq:overlap}}
+    <p>The left side depends on \(y^+\) only and the right side on \(y/\delta\) only. These can be varied independently, so both are constant, \(1/\kappa\). Integration gives two logarithms. Adding them gives a law for the friction:</p>
+    {{eq:friction}}
+  </div><aside><p>The outer layer is called the <b>defect layer</b>. \(B_1\) depends on the flow: it contains the wake of the profile, about \(2\Pi/\kappa\) with \(\Pi\approx0.55\) on a plate.</p><p>\(Re_\tau\) is the thickness of the layer in wall units, the ratio of the largest to the smallest eddies.</p></aside></div>
+  <div class="r"><div>
+    <p>Friction falls only with the logarithm of the Reynolds number. This is the reason why turbulent friction at high \(Re\) is so hard to escape.</p>
+    <p><b>The mixing length.</b> L. Prandtl assumed that an eddy at the distance \(y\) has the size \(\kappa y\). With the damping of E. R. van Driest near the wall</p>
+    {{eq:mixing}}
+    <p>With a constant total stress \(\tau_w\) this gives \(\dfrac{du^+}{dy^+}=\dfrac{2}{1+\sqrt{1+4(l^+)^2}}\). Integration from the wall with \(A^+=26\) gives the whole curve of the figure, and \(B={{v:o.B}}\). The notebook does this.</p>
+  </div><aside><p>For \(l^+\gg1\) the formula gives \(1/(\kappa y^+)\), the logarithmic law again. Many algebraic turbulence models are built on this one formula.</p><p>Some data are fitted as well by a power law with an exponent that depends on \(Re\). The logarithm is the better founded limit for high \(Re\).</p></aside></div>
+  <div class="r"><div>
+    <h3>Example 5: friction ten times further</h3>
+    <p class="problem">Use \(\sqrt{2/c_f}=\dfrac1\kappa\ln Re_\tau+B+B_1\) with \(B+B_1=7.7\). Find \(c_f\) for \(Re_\tau=2000\) and for \(20\,000\).</p>
+    <p>\(\sqrt{2/c_f}={{v:e5.a}}\) and \({{v:e5.b}}\), so \(c_f=\mathbf{{{v:e5.c}}}\) and \(\mathbf{{{v:e5.d}}}\): only {{v:e5.p}}% less.</p>
+  </div><aside>\(Re_\tau=2000\) is a good wind tunnel, \(20\,000\) the fuselage of an airliner far behind the nose.</aside></div>
+</section>
+
+<section class="page" id="n-structure" data-title="Graduate: the structure near the wall">
+  <p class="eyebrow">Graduate</p>
+  <h2>The structure near the wall</h2>
+  <div class="r"><div>
+    <p><b>Energy.</b> Multiply the Reynolds stress by the mean shear. This is the rate at which the mean flow feeds the turbulence:</p>
+    {{eq:production}}
+    <p>In the layer of constant stress \(-\overline{u'v'}^+=1-du^+/dy^+\). So \(P^+=s(1-s)\) with \(s=du^+/dy^+\), and it has its maximum <b>1/4</b> where \(s=\tfrac12\): where viscous and turbulent stress are equal, at \(y^+\approx11\). The peak of \(\overline{u'^2}\) is near it, at \(y^+\approx15\).</p>
+  </div><aside>In the logarithmic layer \(P\approx\varepsilon=u_\tau^3/(\kappa y)\): production and dissipation balance.</aside></div>
+  {{fig:streaks}}
+  <div class="r"><div>
+    <p><b>Streaks.</b> S. J. Kline and coworkers saw long streaks of slow air near the wall in 1967. Their distance across the stream is about 100 wall units, for all Reynolds numbers, and their length about 1000. Vortices along the stream lift slow air from the wall and make the streaks. The streaks break, and new vortices arise. This cycle keeps itself alive.</p>
+    <p><b>Attached eddies.</b> A. A. Townsend described the logarithmic layer as a set of eddies that touch the wall, of all sizes up to \(\delta\). This gives \(\overline{u'^2}^+=B_u-A_u\ln(y/\delta)\) with \(A_u\approx1.26\), which experiments at high \(Re\) confirm.</p>
+  </div><aside>J. Jiménez and P. Moin (1991) found the smallest box in which turbulence near a wall survives: about 100 wall units wide and 300 long.</aside></div>
+  <div class="r"><div>
+    <h3>Example 6: cells for the streaks</h3>
+    <p class="problem">Wall-resolved LES needs about \(\Delta x^+=50\), \(\Delta z^+=20\). The wing of example 1 has a turbulent area of 0.5 m by 0.2 m. How many cells lie on it?</p>
+    <p>One cell is {{v:e6.x}} mm by {{v:e6.z}} mm, so \(\mathbf{{{v:e6.n}}}\) million cells lie in <b>one</b> layer at the wall.</p>
+  </div><aside>This is the reason for wall models. They replace this layer by a law for \(\tau_w\), and the cells can then grow with \(\delta\).</aside></div>
+</section>
+
+<section class="page" id="n-pressure" data-title="Graduate: pressure gradients and wall models">
+  <p class="eyebrow">Graduate</p>
+  <h2>Pressure gradients and wall models</h2>
+  <div class="r"><div>
+    <p><b>Equilibrium.</b> F. H. Clauser (1954) asked when turbulent layers stay similar. The pressure force on the layer must be a constant multiple of the friction:</p>
+    {{eq:clauser}}
+    <p>A plate has \(\beta=0\) and \(H\approx1.3\) to 1.4. At \(\beta\approx2\) the wake part is about three times as strong. When the friction approaches zero, \(\beta\to\infty\) and \(H\) grows beyond 2.</p>
+    <p>The logarithmic law remains near the wall under a moderate pressure gradient, over a smaller part of the layer. Close to separation it fails. \(u_\tau\) is then no useful scale, because it goes to zero.</p>
+  </div><aside>Layers have a <b>memory</b>. The outer eddies need a distance of many \(\delta\) to adjust. Two layers with the same \(\beta\) and \(Re\) can differ if their histories differ. Models with one or two local equations do not contain this fully.</aside></div>
+  <div class="r"><div>
+    <p><b>Wall-stress models for LES.</b> The first grid point lies at \(y_m\) in the logarithmic layer. The model takes the velocity of the LES there and returns \(\tau_w\).</p>
+    <ol>
+      <li><b>Algebraic:</b> solve the law of the wall for \(u_\tau\). One equation, a few Newton steps.</li>
+      <li><b>Ordinary differential equation:</b> integrate the momentum equation with a mixing length between wall and \(y_m\). Compressible flow adds the energy equation.</li>
+      <li><b>Non-equilibrium:</b> keep the pressure gradient and the time derivative.</li>
+    </ol>
+  </div><aside>S. Kawai and J. Larsson (2012) showed that the velocity should be taken from the <b>third to fifth</b> cell from the wall, not from the first one. In the first cells the LES itself is wrong, because it cannot resolve eddies that are as small as the distance to the wall.</aside></div>
+  <div class="r"><div>
+    <h3>Example 7: one step of a wall model</h3>
+    <p class="problem">An LES gives \(\overline u=30\) m/s at \(y_m=2\) mm, with \(\nu=1.5\times10^{-5}\) m²/s. Find \(u_\tau\) from the logarithmic law with one correction from the start \(u_\tau=1.2\) m/s.</p>
+    <p>\(f(u_\tau)=u_\tau\left[\tfrac1\kappa\ln\tfrac{y_mu_\tau}\nu+B\right]-30\): \(f(1.2)={{v:e7.f}}\) and \(f'={{v:e7.d}}\), so \(u_\tau=1.2-({{v:e7.f}})/{{v:e7.d}}=\mathbf{{{v:e7.u}}}\) m/s. A second step gives {{v:e7.w}}. \(y_m^+={{v:e7.y}}\) is in the logarithmic layer.</p>
+  </div><aside><b>A test of the assumption.</b> If \(y_m\) is above 15% of \(\delta\), or \(y_m^+\) below 30, or the flow is separated or laminar there, then the model has no basis at this point. Report where this happens.</aside></div>
+</section>
+
+<section class="slide" id="s-overlap" data-title="Why a logarithm?">
+  <p class="eyebrow">Graduate</p>
+  <h2>Two laws that hold in the same place</h2>
+  <div class="c2 w">
+    <div>
+      {{eq:overlap}}
+      {{eq:friction}}
+    </div>
+    <div class="space"><span>Integrate both sides</span></div>
+  </div>
+</section>
+
+<section class="slide" id="s-models" data-title="Wall models">
+  <p class="eyebrow">Graduate</p>
+  <h2>What a wall model does</h2>
+  <div class="c2">
+    <div>
+      <ul>
+        <li>velocity at \(y_m\) goes in</li>
+        <li>the law of the wall is solved for \(u_\tau\)</li>
+        <li>\(\tau_w=\rho u_\tau^2\) comes out</li>
+      </ul>
+    </div>
+    <div>
+      <p class="ask">Name three places on a wing where this has no basis.</p>
+      <div class="space"><span>Places</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="s-summary" data-title="Summary">
+  <h2>What we know now</h2>
+  <div class="c2">
+    <div>
+      <ul>
+        <li>Eddies carry momentum: high friction, late separation.</li>
+        <li>\(u^+=y^+\) below 5, a logarithm above 30</li>
+        <li>\(C_f=0.455/(\log_{10}Re_L)^{2.58}\)</li>
+      </ul>
+    </div>
+    <div>
+      <ul>
+        <li>Smooth means \(k_s^+<5\).</li>
+        <li>Friction falls only slowly with \(Re\).</li>
+      </ul>
+      <p class="ask">Which length do you need to know before you make a grid?</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="s-blank" data-title="Work space">
+  <div class="space tall"><span>Work space</span></div>
+</section>
+
+<section class="page" id="n-practice1" data-title="Practice: friction">
+  <h2>Practice</h2>
+  <p class="intro">Work on the page, then enter your answer. Each problem has hints and a full solution.</p>
+  {{prob:1}}
+  {{prob:2}}
+</section>
+
+<section class="page" id="n-practice2" data-title="Practice: walls">
+  {{prob:3}}
+  {{prob:4}}
+</section>
+
+<section class="page" id="n-practice3" data-title="Practice: graduate problems">
+  {{prob:5}}
+  {{prob:6}}
+</section>
+
+<section class="page" id="n-reference" data-title="Key equations and further reading">
+  <h2>Key equations</h2>
+  <div class="keyeq"><div><h3>Wall units</h3>{{tex:units}}<h3>Logarithmic law</h3>{{tex:log}}</div><div><h3>Plate</h3>{{tex:schlichting}}<h3>First cell</h3>{{tex:first}}</div></div>
+  <h3>Symbols</h3>
+  <table class="sym">
+    <tr><td>\(u'\), \(v'\)</td><td>fluctuations of the velocity</td><td>\(u_\tau\)</td><td>friction velocity</td></tr>
+    <tr><td>\(y^+\), \(u^+\)</td><td>distance and velocity in wall units</td><td>\(\kappa\), \(B\)</td><td>constants of the logarithmic law</td></tr>
+    <tr><td>\(k_s\)</td><td>equivalent sand roughness</td><td>\(Re_\tau\)</td><td>\(\delta u_\tau/\nu\)</td></tr>
+  </table>
+  <h3>Go further</h3>
+  <ul class="refs"><li><b>Playground:</b> <a href="../playgrounds/boundary-layer.html">the boundary layer</a>, laminar and turbulent.</li><li><b>Colab notebook:</b> <a href="{{notebook}}">the law of the wall from the mixing length, friction of a plate, and a wall model</a>, with exercises.</li><li>S. B. Pope, <i>Turbulent Flows</i>, Cambridge University Press, 2000.</li><li>D. Coles, “The law of the wake in the turbulent boundary layer,” <i>Journal of Fluid Mechanics</i> 1, 1956.</li><li>S. Kawai and J. Larsson, “Wall-modeling in large eddy simulation,” <i>Physics of Fluids</i> 24, 015105, 2012.</li><li>F. M. White, <i>Viscous Fluid Flow</i>, McGraw-Hill.</li></ul>
+</section>
