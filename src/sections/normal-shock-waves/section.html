@@ -1,0 +1,380 @@
+<!-- One source for the notes and the slides. The comment at the top of ../thin-airfoil-theory/section.html lists what can be used. -->
+
+<!-- ===================================================== the idea ===================================================== -->
+<section class="page" id="n-idea" data-title="The idea">
+  <div class="first">
+    <p class="eyebrow">Compressible flow</p>
+    <h1>Normal Shock Waves</h1>
+    <dl class="facts">
+      <div><dt>Level</dt><dd>Undergraduate. Two pages near the end are for graduate students.</dd></div>
+      <div><dt>Before you start</dt><dd>The speed of sound, total temperature and pressure, entropy: the section <a href="isentropic-flow.html">Sound, Energy and Isentropic Flow</a>.</dd></div>
+      <div><dt>Afterwards you can</dt><dd>find the state behind a shock, say what it costs, measure a supersonic Mach number, and follow a blast wave or the flow in a shock tube.</dd></div>
+    </dl>
+  </div>
+  <div class="r"><div>
+    <h2>The idea</h2>
+    <p>Sound is a weak wave, and all its parts travel at nearly the same speed. In a strong compression the crest is hotter than the foot, and the air there already moves forward. So the crest gains on the foot. After some time the front is vertical, and it stays that way: a <b>shock wave</b>.</p>
+  </div><aside>For an expansion the same argument works the other way. It gets wider with time, and there is no expansion shock.</aside></div>
+  {{fig:steep}}
+  <div class="r"><div>
+    <p>A shock is only a few mean free paths thick. For most purposes it is a surface at which pressure, density, temperature and velocity jump. A <b>normal</b> shock is at right angles to the flow. It stands ahead of the nose of a blunt body, inside nozzles, and at the head of every blast wave.</p>
+    <p>What happens inside the shock is complicated. What happens <i>across</i> it is not: mass, momentum and energy are conserved, and these three laws alone give the state behind the shock.</p>
+  </div></div>
+</section>
+
+<section class="slide title" id="s-title" data-title="Normal shock waves">
+  <p class="eyebrow">Compressible flow</p>
+  <h2>Normal Shock Waves</h2>
+  <p class="big">Supersonic air cannot be warned. How does it slow down?</p>
+  {{fig:shock}}
+</section>
+
+<section class="slide" id="s-steep" data-title="Why shocks form">
+  <h2>A strong compression becomes a shock by itself</h2>
+  {{fig:steep}}
+  <div class="c2"><div><p>The crest is hotter, so sound is faster there, and the air at the crest already moves forward.</p></div><div><p class="ask">What does the same argument say about an expansion?</p></div></div>
+</section>
+
+<!-- ===================================================== relations ===================================================== -->
+<section class="page" id="n-relations" data-title="The shock relations">
+  <h2>The shock relations</h2>
+  {{fig:shock}}
+  <div class="r"><div>
+    <p>Move with the shock, so that it is at rest. Air enters at the speed \(u_1\) and leaves at \(u_2\). For a thin control volume around the shock:</p>
+    {{eq:mass}}
+    {{eq:mom}}
+    {{eq:energy}}
+    <p>With \(p=\rho RT\) and \(h=c_pT\) they determine \(p_2\), \(\rho_2\), \(T_2\) and \(u_2\).</p>
+    <p><b>Prandtl’s relation.</b> Divide the momentum equation by the mass flow: \(u_1-u_2=p_2/(\rho_2u_2)-p_1/(\rho_1u_1)\). Here \(p/\rho=a^2/\gamma\), and the energy equation gives \(a^2=\tfrac{\gamma+1}2a^{*2}-\tfrac{\gamma-1}2u^2\) on both sides, with the same \(a^*\). After division by \(u_1-u_2\) what remains is</p>
+    {{eq:prandtl}}
+    <p>If one speed is above \(a^*\), the other is below. <b>A normal shock always joins supersonic and subsonic flow.</b></p>
+  </div><aside>\(a^*\) is the speed of sound at the point where \(M=1\). It depends only on \(T_0\), and \(T_0\) does not change across the shock, because no heat is added.</aside></div>
+  <div class="r"><div>
+    <p>In terms of the Mach number ahead of the shock:</p>
+    {{eq:M2}}
+    {{eq:rho}}
+    {{eq:p}}
+    {{eq:T}}
+    <div class="key"><b>To remember.</b> Everything behind a normal shock depends on \(M_1\) alone. The pressure ratio grows without limit, but the density ratio cannot exceed \((\gamma+1)/(\gamma-1)\), which is 6 for air.</div>
+  </div><aside>For \(M_1\to\infty\) the Mach number behind the shock approaches \(\sqrt{(\gamma-1)/(2\gamma)}=0.378\) in air.</aside></div>
+</section>
+
+<section class="slide" id="s-laws" data-title="Three conservation laws">
+  <h2>Three conservation laws are enough</h2>
+  <div class="c2"><div>
+    {{eq:mass}}
+    {{eq:mom}}
+    {{eq:energy}}
+    <p>They lead to Prandtl’s relation:</p>
+    {{eq:prandtl}}
+  </div><div class="space"><span>Derive Prandtl’s relation</span></div></div>
+</section>
+
+<section class="slide" id="s-relations" data-title="The shock relations">
+  <h2>Everything depends on \(\boldsymbol{M_1}\)</h2>
+  <div class="c2"><div>
+    {{eq:M2}}
+    {{eq:rho}}
+  </div><div>
+    {{eq:p}}
+    {{eq:T}}
+    <p class="ask">What are the largest possible density ratio and pressure ratio in air?</p>
+  </div></div>
+</section>
+
+<section class="page" id="n-second" data-title="Direction and price">
+  <h2>The direction and the price of a shock</h2>
+  <div class="r"><div>
+    <p>The equations also have a solution with \(M_1\lt1\): subsonic flow that jumps to supersonic flow. The conservation laws allow it. The second law does not. With the same \(T_0\) on both sides</p>
+    {{eq:p0}}
+    <p>and this is smaller than 1, that is \(s_2\gt s_1\), only for \(M_1\gt1\). So shocks compress, and never expand.</p>
+    <p>For weak shocks an expansion of {{ref:p0}} in powers of \(M_1^2-1\) begins with the third power:</p>
+    {{eq:weak}}
+    <p>while the pressure jump is of first order. Weak shocks are cheap: at \(M_1=1.2\) the pressure rises by a factor of {{v:w.p12}} and only {{v:w.12}}% of the total pressure is lost. At \(M_1=2\) it is {{v:w.2}}%, at \(M_1=4\) {{v:w.4}}%.</p>
+    <div class="key"><b>To remember.</b> A supersonic inlet slows the air with several weak shocks, not with one strong shock.</div>
+  </div><aside>Where does the entropy come from, if the equations contain no friction? From the inside of the shock, where viscosity and heat conduction are strong. The conservation laws fix how much there is, whatever the viscosity.</aside></div>
+  <h3>Example 1: across a shock at \(\boldsymbol{M_1=2.4}\)</h3>
+  <div class="r"><div>
+    <p class="problem">Air with \(M_1=2.4\), \(p_1=20\) kPa and \(T_1=220\) K passes a normal shock. Find the state behind it, both speeds, and the loss.</p>
+    <table><tr><th>Quantity</th><th>From</th><th>Result</th></tr>
+      <tr><td>\(M_2\)</td><td>{{ref:M2}}</td><td>{{v:e1.M2}}</td></tr>
+      <tr><td>\(p_2=20({{v:e1.p}})\)</td><td>{{ref:p}}</td><td>{{v:e1.p2}} kPa</td></tr>
+      <tr><td>\(\rho_2/\rho_1=u_1/u_2\)</td><td>{{ref:rho}}</td><td>{{v:e1.r}}</td></tr>
+      <tr><td>\(T_2=220({{v:e1.T}})\)</td><td>{{ref:T}}</td><td>{{v:e1.T2}} K</td></tr>
+      <tr><td>\(u_1\), \(u_2\)</td><td>\(M_1a_1\), \(u_1/{{v:e1.r}}\)</td><td>{{v:e1.u1}}, {{v:e1.u2}} m/s</td></tr>
+      <tr><td>\(p_{0,2}/p_{0,1}\)</td><td>{{ref:p0}}</td><td>{{v:e1.p0}}</td></tr>
+      <tr><td>\(s_2-s_1\)</td><td>\(-287\ln{{v:e1.p0}}\)</td><td>{{v:e1.ds}} J/(kg·K)</td></tr></table>
+  </div><aside>Check: \(u_2/a_2={{v:e1.u2}}/{{v:e1.a2}}\) is again {{v:e1.M2}}. The shock costs {{v:e1.loss}}% of the total pressure, from {{v:e1.p01}} to {{v:e1.p02}} kPa.</aside></div>
+</section>
+
+<section class="slide" id="s-second" data-title="The price">
+  <h2>A shock costs total pressure. Weak shocks are cheap</h2>
+  <div class="c2 w"><div>
+    <div class="eq">\[ \frac{p_{0,2}}{p_{0,1}}=e^{-(s_2-s_1)/R} \]</div>
+    {{eq:weak}}
+    <p>Lost at \(M_1=1.2\): {{v:w.12}}%. At 2: {{v:w.2}}%. At 4: {{v:w.4}}%.</p>
+    <p class="ask">You have to slow air from \(M=2\) to \(M\lt1\). One shock or several?</p>
+  </div><div class="space"><span>Why is there no expansion shock?</span></div></div>
+</section>
+
+<section class="slide" id="s-example1" data-title="Example 1">
+  <h2>Example 1: across a shock at \(\boldsymbol{M_1=2.4}\)</h2>
+  <p>\(p_1=20\) kPa, \(T_1=220\) K. Find \(M_2\), \(p_2\), \(T_2\), \(u_1\), \(u_2\), \(p_{0,2}/p_{0,1}\) and \(s_2-s_1\).</p>
+  <div class="space tall"><span>Solution</span></div>
+  <p class="foot">Answers: {{v:e1.M2}}, {{v:e1.p2}} kPa, {{v:e1.T2}} K, {{v:e1.u1}} and {{v:e1.u2}} m/s, {{v:e1.p0}}, {{v:e1.ds}} J/(kg·K)</p>
+</section>
+
+<!-- ===================================================== explore ===================================================== -->
+<section class="page" id="n-explore" data-title="See it change">
+  <h2>See it change</h2>
+  {{fig:ratios}}
+  <div class="r"><div>
+    <h3>Try this</h3>
+    <ol>
+      <li>Move \(M_1\) to 1.2. Which of the curves have hardly changed from 1?</li>
+      <li>Find the Mach number at which half of the total pressure is lost.</li>
+      <li>Go to \(M_1=5\). How far is the density ratio from its limit of 6? How does the temperature go on?</li>
+      <li>\(M_2\) falls as \(M_1\) grows, but \(T_2\) rises. Does the speed \(u_2\) rise or fall, if \(a_1\) is fixed?</li>
+    </ol>
+  </div><aside>\(u_2/a_1=M_1\rho_1/\rho_2\). For air this has a smallest value, at \(M_1=\sqrt5\).</aside></div>
+  <div class="lines"><span>What I found</span></div>
+</section>
+
+<section class="slide" id="s-live" data-title="Live: the ratios">
+  <h2>What grows without limit, and what does not?</h2>
+  {{fig:ratios}}
+</section>
+
+<!-- ===================================================== Hugoniot ===================================================== -->
+<section class="page" id="n-hugoniot" data-title="Shock against isentropic compression">
+  <h2>Shock against isentropic compression</h2>
+  <div class="pair">{{fig:hugoniot}}<div>
+    <p>Eliminate both velocities from the conservation laws. What is left contains only thermodynamic quantities:</p>
+    {{eq:hugoniot}}
+    <p>This is the <b>Hugoniot equation</b>. It holds for any gas, and it lists all states that a shock can reach from state 1.</p>
+  </div></div>
+  <div class="r"><div>
+    <p>For a gas with constant specific heats it gives the density for a pressure ratio, without the Mach number:</p>
+    {{eq:hrho}}
+    <p>The figure compares it with \(p\propto\rho^\gamma\). Near state 1 the two curves have the same slope and the same curvature, which is again the third order of {{ref:weak}}. For strong compression they part: heating by the shock makes it hard to compress the gas further.</p>
+  </div><aside>At very high temperature molecules vibrate and dissociate. This takes up energy, and the density ratio can become larger than 6, above 10 in air during entry into the atmosphere.</aside></div>
+  <h3>Example 2: the same pressure in two ways</h3>
+  <div class="r"><div>
+    <p class="problem">Air at 300 K is compressed to 5 times its pressure, by a shock and without losses. Compare density, temperature and the energy needed.</p>
+    <table><tr><th>\(p_2/p_1=5\)</th><th>Shock</th><th>Isentropic</th></tr>
+      <tr><td>\(\rho_2/\rho_1\)</td><td>{{v:e2.r}}</td><td>{{v:e2.rs}}</td></tr>
+      <tr><td>\(T_2/T_1\)</td><td>{{v:e2.T}}</td><td>{{v:e2.Ts}}</td></tr>
+      <tr><td>\(T_2\)</td><td>{{v:e2.dT}} K</td><td>{{v:e2.dTs}} K</td></tr></table>
+    <p>The enthalpy \(c_p(T_2-T_1)\) rises by a third more in the shock. As a compressor it has an efficiency of {{v:e2.eta}}%. Its Mach number is \(M_1={{v:e2.M}}\), from {{ref:p}}.</p>
+  </div><aside>75% is not bad for a machine without moving parts. Some engines have used moving shocks in this way, in so-called wave rotors.</aside></div>
+</section>
+
+<section class="slide" id="s-hugoniot" data-title="The Hugoniot curve">
+  <h2>A shock heats more and compresses less</h2>
+  <div class="c2"><div>{{fig:hugoniot}}</div><div>
+    {{eq:hugoniot}}
+    {{eq:hrho}}
+    <p class="tag">Example 2: \(p_2/p_1=5\) from 300 K</p>
+    <p>Shock {{v:e2.dT}} K, isentropic {{v:e2.dTs}} K</p>
+  </div></div>
+</section>
+
+<!-- ===================================================== Pitot ===================================================== -->
+<section class="page" id="n-pitot" data-title="The Pitot tube in supersonic flow">
+  <h2>The Pitot tube in supersonic flow</h2>
+  <div class="r"><div>
+    <p>A Pitot tube in a supersonic stream has a curved shock ahead of it. On the axis the shock is normal. The air that reaches the opening passes through this normal part, and then comes to rest without further losses. The tube therefore measures the total pressure <i>behind</i> the shock, \(p_{0,2}\).</p>
+  </div><aside>The static pressure \(p_1\) has to be measured where the shock has no influence, for example at the wall of a wind tunnel.</aside></div>
+  {{fig:pitot}}
+  <div class="r"><div>
+    <p>Write \(p_{0,2}/p_1=(p_{0,2}/p_2)(p_2/p_1)\), insert {{ref:M2}} into the isentropic relation for the first factor and {{ref:p}} for the second. The result is <b>Rayleigh’s Pitot formula</b>:</p>
+    {{eq:pitot}}
+    <p>It cannot be solved for \(M_1\) by hand. Use a table, a few steps of trial, or the notebook. At \(M_1=1\) both formulas give {{v:pit1}}: a larger ratio means that the stream is supersonic.</p>
+  </div></div>
+  <h3>Example 3: a supersonic Mach number</h3>
+  <div class="r"><div>
+    <p class="problem">A probe on a supersonic airplane reads 110 kPa where \(p_1=12\) kPa and \(T_1=216.7\) K. Find the Mach number and the speed. What would the isentropic formula give?</p>
+    <p>The ratio is {{v:e3.r}}, larger than {{v:pit1}}, so there is a shock. Solving {{ref:pitot}} gives \(M_1=\mathbf{{{v:e3.M}}}\) and \(V=\mathbf{{{v:e3.V}}}\) m/s. The isentropic formula would give {{v:e3.w}}, which is {{v:e3.err}}% too low.</p>
+  </div></div>
+  <div class="lines"><span>Two steps of trial for \(p_{0,2}/p_1=8\) (problem 3)</span></div>
+</section>
+
+<section class="slide" id="s-pitot" data-title="The Pitot tube">
+  <h2>A Pitot tube measures behind its own shock</h2>
+  {{fig:pitot}}
+  {{eq:pitot}}
+</section>
+
+<section class="slide" id="s-example3" data-title="Example 3">
+  <h2>Example 3: a supersonic Mach number</h2>
+  <p>The probe reads 110 kPa, \(p_1=12\) kPa, \(T_1=216.7\) K. First decide whether there is a shock. Then find \(M_1\) and \(V\).</p>
+  <div class="space tall"><span>Solution</span></div>
+  <p class="foot">Answers: \(p_{0,2}/p_1={{v:e3.r}}\), \(M_1={{v:e3.M}}\), \(V={{v:e3.V}}\) m/s</p>
+</section>
+
+<!-- ===================================================== moving shocks ===================================================== -->
+<section class="page" id="n-moving" data-title="Moving shocks">
+  <h2>Moving shocks</h2>
+  <div class="r"><div>
+    <p>A blast wave runs into air at rest at the speed \(W\). Move along with it, and it is a shock at rest with \(u_1=W\) and \(u_2=W-u_p\), where \(u_p\) is the speed at which the air behind the shock follows.</p>
+  </div><aside>Static pressure, density and temperature do not depend on the observer. Speeds do, and so do total pressure and total temperature.</aside></div>
+  {{fig:moving}}
+  <div class="r"><div>
+    <p>All shock relations hold with the shock Mach number \(M_s\) in the place of \(M_1\). Often the pressure ratio is known, and {{ref:p}} is solved for \(M_s\):</p>
+    {{eq:ms}}
+    {{eq:up}}
+    <p>In the laboratory \(T_0\) is <i>not</i> the same on both sides. The shock does work on the air, and the air behind it is both hotter and in motion.</p>
+    <h3>Example 4: a blast wave</h3>
+    <p class="problem">A blast wave raises the pressure by 50 kPa over sea-level conditions (101.3 kPa, 288 K). How fast does it travel, and how strong is the wind behind it?</p>
+    <p>\(p_2/p_1={{v:e4.r}}\) gives \(M_s=\mathbf{{{v:e4.M}}}\) and \(W={{v:e4.M}}({{v:e4.a}})=\mathbf{{{v:e4.W}}}\) m/s. The wind is \(u_p=\mathbf{{{v:e4.u}}}\) m/s, or {{v:e4.kmh}} km/h, in air at {{v:e4.T}} K.</p>
+    <p><b>Reflection.</b> At a wall the air has to stop again. A second shock runs back and leaves the gas at rest, with the pressure</p>
+    {{eq:reflect}}
+    <p>For the blast wave above the wall feels {{v:e4.5}} kPa over the outside pressure, more than twice 50 kPa. For very strong shocks the factor \(p_5/p_2\) approaches 8 in air.</p>
+  </div><aside>The two halves of {{ref:reflect}}: the same \(u_p\) appears across both shocks, once to start the gas and once to stop it. Region 5 is the gas between the reflected shock and the wall.</aside></div>
+</section>
+
+<section class="slide" id="s-moving" data-title="Moving shocks">
+  <h2>A moving shock is a shock at rest, seen by another observer</h2>
+  {{fig:moving}}
+  <div class="c2"><div>{{eq:ms}}</div><div><div class="eq">\[ u_p=\frac{2a_1}{\gamma+1}\left(M_s-\frac1{M_s}\right) \]</div></div></div>
+</section>
+
+<section class="slide" id="s-example4" data-title="Example 4">
+  <h2>Example 4: a blast wave</h2>
+  <p>50 kPa over 101.3 kPa, \(T_1=288\) K. Find \(W\), \(u_p\) and \(T_2\), and the pressure on a wall that the wave hits head-on.</p>
+  <div class="space tall"><span>Solution</span></div>
+  <p class="foot">Answers: \(W={{v:e4.W}}\) m/s, \(u_p={{v:e4.u}}\) m/s, \(T_2={{v:e4.T}}\) K, {{v:e4.5}} kPa over the outside pressure</p>
+</section>
+
+<section class="page" id="n-tube" data-title="The shock tube">
+  <h2>The shock tube</h2>
+  <div class="r"><div>
+    <p>A diaphragm separates gas at high pressure (4) from gas at low pressure (1). When it bursts, a shock runs into gas 1 and an expansion into gas 4. Between them the two gases touch at the <b>contact surface</b>. There pressure and speed are equal, but temperature and density are not.</p>
+  </div><aside>Shock tubes give known, very hot gas for some milliseconds. They also are a standard first test of a new flow solver.</aside></div>
+  {{fig:tube}}
+  <div class="r"><div>
+    <p>The shock gives \(u_p\) from \(p_2/p_1\). The expansion accelerates gas 4 to the same \(u_p\) without losses, so that \(a+\tfrac{\gamma-1}2u\) stays constant through it. Equal pressure at the contact surface then gives one equation for \(p_2/p_1\):</p>
+    {{eq:tube}}
+    <h3>Example 5: \(\boldsymbol{p_4/p_1=10}\)</h3>
+    <p class="problem">Both sides are filled with air at 300 K. Find the shock and the temperatures on both sides of the contact surface.</p>
+    <p>By trial \(p_2/p_1=\mathbf{{{v:e5.r}}}\), so \(M_s=\mathbf{{{v:e5.M}}}\), \(W={{v:e5.W}}\) m/s and \(u_p={{v:e5.up}}\) m/s. The bracket is \({{v:e5.b}}\), and \({{v:e5.r}}({{v:e5.b}})^{-7}=10\) confirms it. The air heated by the shock has \(\mathbf{{{v:e5.T2}}}\) K, the air cooled by the expansion \(\mathbf{{{v:e5.T3}}}\) K.</p>
+  </div><aside>For very large \(p_4/p_1\) the shock is limited by the expansion: gas 4 cannot flow faster than \(2a_4/(\gamma_4-1)\). A light or hot driver gas has a larger \(a_4\) and gives a stronger shock.</aside></div>
+</section>
+
+<section class="slide" id="s-tube" data-title="Live: the shock tube">
+  <h2>One pressure ratio makes a shock and an expansion</h2>
+  {{fig:tube}}
+</section>
+
+<!-- ===================================================== graduate ===================================================== -->
+<section class="page" id="n-inside" data-title="Graduate: inside the shock">
+  <p class="eyebrow">Graduate</p>
+  <h2>Inside the shock</h2>
+  <div class="r"><div>
+    <p>Keep viscosity and heat conduction in one-dimensional steady flow. For a Prandtl number of \(\tfrac34\), close to that of air, the energy equation has a surprising solution: \(h_0\) is constant <i>through</i> the shock (Becker, 1922). The momentum equation becomes</p>
+    {{eq:becker}}
+    <p>For constant \(\mu\) it can be integrated in closed form. In a weak shock the \(u\) in the denominator is nearly constant, and</p>
+    {{eq:tanh}}
+    <p>with the thickness \(\delta=\dfrac{32\gamma}{3(\gamma+1)}\dfrac{\mu}{\rho_1(u_1-u_2)}\).</p>
+  </div><aside>\(\delta\) is defined by the steepest slope: \(\delta=(u_1-u_2)/|du/dx|_{\max}\). A weaker shock is thicker.</aside></div>
+  {{fig:inside}}
+  <div class="r"><div>
+    <p><b>Entropy has a maximum inside.</b> Friction only produces entropy, but heat conduction also moves it from the hot to the cold side.</p>
+    <p><b>The jump does not depend on \(\boldsymbol\mu\).</b> Viscosity sets the thickness, the conservation laws set the entropy. This is why an Euler solver with artificial dissipation finds the right state behind a shock.</p>
+    <p><b>Limits.</b> At \(M_1=2\) this solution is only {{v:g.d2}} mean free paths thick, or {{v:g.um}} µm at sea level. The Navier–Stokes equations are no longer accurate on this scale. Measured shocks are thicker (Alsmeyer, 1976).</p>
+  </div><aside>The mean free path is \(\lambda=(\mu/p)\sqrt{\pi RT/2}\), {{v:g.l}} nm at sea level. All values here take \(\mu\) as constant. In air it grows with \(T\), which makes strong shocks thicker.</aside></div>
+</section>
+
+<section class="slide" id="s-inside" data-title="Graduate: inside the shock">
+  <p class="eyebrow">Graduate</p>
+  <h2>Viscosity sets the thickness, not the jump</h2>
+  {{fig:inside}}
+</section>
+
+<section class="page" id="n-capture" data-title="Graduate: shocks in a computation">
+  <p class="eyebrow">Graduate</p>
+  <h2>Shocks in a computation</h2>
+  <div class="r"><div>
+    <p>In one dimension the Euler equations are \(\partial\mathbf U/\partial t+\partial\mathbf F/\partial x=0\) with \(\mathbf U=(\rho,\rho u,\rho E)\). At a discontinuity the derivatives do not exist. Integrate over a small box that moves with the shock instead:</p>
+    {{eq:rh}}
+    <p>These <b>Rankine–Hugoniot conditions</b> are {{ref:mass}} to {{ref:energy}} for a moving shock. A solution that satisfies the integral form with such jumps is called a weak solution. Weak solutions are not unique: {{ref:rh}} allows expansion shocks. An <b>entropy condition</b> removes them. For the wave of the family \(\lambda=u+a\) it reads \(\lambda(\mathbf U_2)\gt W\gt\lambda(\mathbf U_1)\), with 1 ahead of the shock: characteristics run into the shock from both sides (Lax, 1957).</p>
+  </div><aside>\(E=e+u^2/2\) is the total energy per unit mass. The three parts of \(\mathbf F\) are \(\rho u\), \(\rho u^2+p\) and \((\rho E+p)u\).</aside></div>
+  <h3>Why the form of the equations matters</h3>
+  <div class="r"><div>
+    <p>For smooth solutions \(u_t+uu_x=0\) and \(u_t+(u^2/2)_x=0\) are the same equation (Burgers’ equation). Multiply it by \(2u\), and \((u^2)_t+(\tfrac23u^3)_x=0\) is also the same. Their shocks are not. The jump conditions give</p>
+    <div class="eq">\[ W=\tfrac12(u_1+u_2)\qquad\text{and}\qquad W=\frac23\,\frac{u_1^2+u_1u_2+u_2^2}{u_1+u_2} \]</div>
+    <p>The physics decides which quantity is conserved, and the computation has to respect it. Lax and Wendroff (1960) proved that a scheme written with fluxes between cells, <i>if</i> it converges, converges to a weak solution. A scheme for the primitive variables \((\rho,u,p)\) can converge to a shock at the wrong speed.</p>
+    <div class="key"><b>In practice.</b> A finite-volume code computes the flux at each cell face from a shock-tube problem between the two neighboring states (Godunov, 1959), exactly or approximately. Its captured shock is two or three cells wide, far thicker than the real one, but the states on both sides and the speed are right. For LES this has a price: the dissipation that captures the shock also damps turbulence, so it has to be limited to the cells near the shock.</div>
+  </div><aside>The notebook shows it: the same shock tube solved in conservative and in primitive variables.</aside></div>
+  <div class="lines"><span>Check both shock speeds for \(u_1=0\), \(u_2=1\)</span></div>
+</section>
+
+<section class="slide" id="s-capture" data-title="Graduate: shocks in a computation">
+  <p class="eyebrow">Graduate</p>
+  <h2>Only the conservative form gives the right shock speed</h2>
+  <div class="c2 w"><div>
+    {{eq:rh}}
+    <p>\(u_t+(u^2/2)_x=0\) and \((u^2)_t+(\tfrac23u^3)_x=0\) agree where \(u\) is smooth. For a shock from \(u_1=0\) to \(u_2=1\) they give \(W=\tfrac12\) and \(W=\tfrac23\).</p>
+    <p class="ask">Which of the two should a code solve?</p>
+  </div><div class="space"><span>Derive the jump condition with a small moving box</span></div></div>
+</section>
+
+<section class="slide" id="s-summary" data-title="Summary">
+  <h2>Summary</h2>
+  <div class="c2"><div>
+    {{eq:M2}}
+    {{eq:p}}
+    {{eq:rho}}
+  </div><div>
+    <ul><li>Supersonic to subsonic, never the reverse.</li><li>\(T_0\) stays, \(p_0\) falls.</li><li>\(\rho_2/\rho_1\le6\) in air.</li><li>The loss of a weak shock is of third order.</li><li>A Pitot tube reads \(p_{0,2}\).</li><li>Moving shocks: change the observer first.</li></ul>
+  </div></div>
+</section>
+
+<section class="slide" id="s-board" data-title="Empty slide">
+  <div class="space all"><span>Work space</span></div>
+</section>
+
+<!-- ===================================================== practice ===================================================== -->
+<section class="page" id="n-practice1" data-title="Practice: shock relations">
+  <h2>Practice</h2>
+  <p class="intro">Work on the page, then enter your answer. Each problem has hints and a full solution.</p>
+  {{prob:1}}
+  {{prob:2}}
+</section>
+<section class="page" id="n-practice2" data-title="Practice: Pitot tube and blast wave">
+  {{prob:3}}
+  {{prob:4}}
+</section>
+<section class="page" id="n-practice3" data-title="Practice: entropy and reflection">
+  {{prob:5}}
+  {{prob:6}}
+</section>
+<section class="page" id="n-practice4" data-title="Practice: graduate">
+  {{prob:7}}
+  {{prob:8}}
+</section>
+
+<!-- ===================================================== reference ===================================================== -->
+<section class="page" id="n-reference" data-title="Key equations and further reading">
+  <h2>Key equations</h2>
+  <div class="keyeq">
+    <div><h3>Shock at rest</h3>{{tex:M2}}{{tex:p}}{{tex:rho}}{{tex:hugoniot}}</div>
+    <div><h3>Moving shock and tube</h3>{{tex:ms}}{{tex:up}}{{tex:tube}}{{tex:reflect}}</div>
+  </div>
+  {{tex:pitot}}{{tex:p0}}
+  <h3>Symbols</h3>
+  <table class="sym"><tr><td>index 1, 2</td><td>ahead of and behind the shock</td><td>\(u\), \(W\), \(u_p\)</td><td>speed relative to the shock, of the shock, of the gas</td></tr>
+    <tr><td>index 3, 4, 5</td><td>expanded driver gas, driver gas, after reflection</td><td>\(M_s\)</td><td>shock Mach number \(W/a_1\)</td></tr>
+    <tr><td>\(a^*\)</td><td>speed of sound where \(M=1\)</td><td>\(\delta\), \(\lambda\), \(\mu\)</td><td>thickness, mean free path, viscosity</td></tr></table>
+  <h3>Go further</h3>
+  <ul class="refs">
+    <li><b>Playground:</b> <a href="../playgrounds/shock-tube.html">burst the diaphragm of a shock tube</a>. <b>Colab notebook:</b> <a href="{{notebook}}">shock relations, a shock tube and the inside of a shock in Python</a>.</li>
+    <li>J. D. Anderson, <i>Modern Compressible Flow: With Historical Perspective</i>, McGraw-Hill.</li>
+    <li>Ames Research Staff, <i>Equations, Tables, and Charts for Compressible Flow</i>, NACA Report 1135, 1953.</li>
+    <li>R. Becker, “Stosswelle und Detonation,” <i>Zeitschrift für Physik</i> 8, 1922.</li>
+    <li>H. Alsmeyer, “Density profiles in argon and nitrogen shock waves measured by the absorption of an electron beam,” <i>Journal of Fluid Mechanics</i> 74, 1976.</li>
+    <li>P. D. Lax, “Hyperbolic systems of conservation laws II,” <i>Communications on Pure and Applied Mathematics</i> 10, 1957; P. Lax and B. Wendroff, “Systems of conservation laws,” the same journal, 13, 1960.</li>
+    <li>S. K. Godunov, “A difference method for numerical calculation of discontinuous solutions of the equations of hydrodynamics,” <i>Mat. Sbornik</i> 47, 1959.</li>
+    <li>E. F. Toro, <i>Riemann Solvers and Numerical Methods for Fluid Dynamics</i>, 3rd ed., Springer, 2009.</li>
+  </ul>
+</section>
