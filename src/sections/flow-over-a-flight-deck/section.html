@@ -84,11 +84,11 @@
   {{fig:length}}
   <div class="r"><div>
     <p>For the turbulent step an experiment of Driver and Seegmiller (1985) gave \(6.26\,h\) and a direct simulation of Le, Moin and Kim (1997) \(6.28\,h\), at Reynolds numbers that differ by a factor of seven. This is good news for ships: if the edges are sharp and the flow is turbulent, a small model shows nearly the same bubble as the ship.</p>
-    <p>But behind the hangar the bubble is only two to three heights long. The Reynolds number is not the reason. A look at the mass balance shows what is.</p>
-    <h3>A bubble must be fed</h3>
+    <p>But behind the hangar the bubble is only two to three heights long. The Reynolds number is not the reason. The main difference is the width.</p>
+    <h3>A bubble with open sides</h3>
     <p>The shear layer carries air out of the bubble all along its length. In a steady mean flow the same amount has to come back:</p>
     {{eq:bubble}}
-    <p>Behind a long step the air can only return at the reattachment, \(q_s=0\). The hangar is little wider than two heights. Air flows in from both <b>sides</b>, the shear layer is drawn down earlier, and the bubble is short.</p>
+    <p>Behind a long step the air can only return at the reattachment, \(q_s=0\). The hangar is little wider than two heights, and its bubble is open at the <b>sides</b>, where air flows in as well. The balance alone does not give the length. But it is observed that wakes of narrow bodies are short: they close from the sides and from above at the same time.</p>
   </div><aside><p>\(v_e\) is the velocity with which the shear layer draws in air from below. All terms are volume flows per unit width.</p></aside></div>
 </section>
 
@@ -215,7 +215,7 @@
   {{fig:lean}}
   <div class="r"><div>
     <p>The wake leans to one side for twenty to thirty time units, and then to the other. Behind blunt bodies near a wall this is known as <b>bistability</b>: two mirrored states, each stable for a while, and rare switches between them.</p>
-    <p>K. Xu, X. Su and others (2024) studied it for a generic ship with large-eddy simulations and wind-tunnel tests, at a Reynolds number of \(8\times10^4\) with the width of the ship. In a simulation of more than 1100 time units they saw seven switches. With a rounded front of the superstructure the wake hardly switched at all, and the flow reattached later. </p>
+    <p>K. Xu, X. Su and others (2024) studied it for a generic ship with large-eddy simulations and wind-tunnel tests, at a Reynolds number of \(8\times10^4\) with the width of the ship. In a simulation of more than 1100 time units, counted with the width of the ship instead of \(H\), they saw seven switches. With a rounded front of the superstructure the wake hardly switched at all, and the flow reattached later. </p>
     <h3>What follows for averages</h3>
     <p>If the signal has the integral time scale \(T_i\), the mean over the time \(T\) has the standard error</p>
     {{eq:err}}
@@ -245,7 +245,7 @@
     <p>We used a lattice Boltzmann method with a recursive regularized collision model on 19 velocities and the Smagorinsky model with \(C_s=0.12\). The mesh is uniform, with 12 cells per \(H\) and no refinement at the walls. The box is \(28H\) long, \(14H\) wide and \(7H\) high. The mean was taken over 130 time units \(H/U\) after 40 for the start.</p>
     <p>Its limits:</p>
     <ul>
-      <li>12 cells per \(H\) resolve eddies down to about \(H/3\). The shear layer directly behind the edge is too thick.</li>
+      <li>12 cells per \(H\) resolve eddies down to about \(H/3\). The shear layer directly behind the edge is too thick. A run with 8 cells gave \(x_r=3.2\,H\) instead of {{v:xr}}.</li>
       <li>\(Re_H=10^4\) instead of several millions. The positions of separation are fixed by the edges, but not all details of the turbulence.</li>
       <li>The wind has no turbulence and no boundary layer over the sea.</li>
     </ul>
@@ -272,7 +272,7 @@
     {{eq:cp}}
     {{eq:st}}
   </div><div>
-    <ul><li>The flow separates at the edge and reattaches downstream.</li><li>Laminar: the bubble grows with \(Re\). Turbulent: about six heights.</li><li>Behind a hangar two to three heights, because air comes from the sides.</li><li>Above the deck: less headwind, downwash, turbulence.</li><li>Frequencies scale with \(U/H\) and fall into the band of the pilot’s work.</li></ul>
+    <ul><li>The flow separates at the edge and reattaches downstream.</li><li>Laminar: the bubble grows with \(Re\). Turbulent: about six heights.</li><li>Behind a hangar two to three heights: the wake is narrow and also closes from the sides.</li><li>Above the deck: less headwind, downwash, turbulence.</li><li>Frequencies scale with \(U/H\) and fall into the band of the pilot’s work.</li></ul>
   </div></div>
 </section>
 

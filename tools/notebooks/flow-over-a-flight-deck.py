@@ -110,7 +110,7 @@ print(dict(zip(Re_list, np.round(length, 2))))
 fig, ax = plt.subplots(figsize=(6, 4)); ax.plot(Re_list, length, "o-", color=BLUE); ax.set(xlabel="Reynolds number", ylabel="length / h", ylim=(0, None)); plt.show()
 ''')
 md(r"""
-The bubble of the laminar flow grows with $Re$. In turbulent flow behind a step it stays near $6h$, and behind the hangar of a ship it is only two to three hangar heights long, because air flows in from the sides.
+The bubble of the laminar flow grows with $Re$. In turbulent flow behind a step it stays near $6h$, and behind the hangar of a ship it is only two to three hangar heights long: this wake is narrow and also closes from the sides.
 
 ## 3. A signal from the airwake: spectrum and Strouhal number
 
