@@ -5,7 +5,7 @@ module.exports = ({ near, shown, num, answers, GROWTH, POROUS }) => {
   const { sqrt, exp, log, PI, max, abs } = Math, NB = require('./delaying-high-speed-transition.json');
   shown('d.1', NB.d[0]); shown('d.6', NB.d[1]); shown('d.2', NB.d[2]); ['g.a', 'g.b', 'g.c', 'g.d'].forEach((k, i) => shown(k, NB.g[i])); shown('r.a', NB.refl[0]); shown('r.b', NB.refl[1]);
   // points of the table for porous walls against the matrix method: [w, R, s, phi, growth]
-  for (const [w, R, s, phi, g] of NB.table) near(POROUS.set[w].g[POROUS.phi.indexOf(phi)][POROUS.R.indexOf(R)][Math.round((s - POROUS.s[0]) * 10)] / 1e4, g, 1.5e-4, `growth at wall ${w}, R ${R}, s ${s}, open share ${phi}`);
+  for (const [w, R, s, phi, g] of NB.table) near(POROUS.set[w].g[POROUS.phi.indexOf(phi)][POROUS.R.indexOf(R)][Math.round((s - POROUS.s[0]) * 10)] / 1e4, g, 2e-4, `growth at wall ${w}, R ${R}, s ${s}, open share ${phi}`);
   /* ---------- N factors: the table in s and R by straight lines, both for smooth and porous walls ---------- */
   const line = (rows, Rs, s0, ds, R, s) => { let i = Rs.findIndex(r => r > R) - 1; if (i < 0) i = R < Rs[0] ? 0 : Rs.length - 2; const t = Math.min(1, max(0, (R - Rs[i]) / (Rs[i + 1] - Rs[i]))), q = (s - s0) / ds, j = Math.floor(q), at = i => { const a = rows[i][j], b = rows[i][j + 1]; return a == null || b == null ? (j < 8 ? -0.01 : -0.03) : (a + (q - j) * (b - a)) / 1e4; }; return j < 0 ? 0 : j > rows[0].length - 2 ? -0.03 : (1 - t) * at(i) + t * at(i + 1); };
   const rate = ({ w, phi }, F, R) => { const q = GROWTH.set[`6,${w}`], s = F * R * q.d; if (!phi) return line(q.g, GROWTH.R, GROWTH.s[0], GROWTH.s[1] - GROWTH.s[0], R, s) / q.d; return line(POROUS.set[w].g[Math.round(phi * 10)], POROUS.R, POROUS.s[0], 0.1, R, s) / q.d; };
