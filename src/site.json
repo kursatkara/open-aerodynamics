@@ -396,6 +396,18 @@
           "scripts": [
             "sound.js"
           ]
+        },
+        {
+          "slug": "jet-and-rotor-noise",
+          "title": "Jet and Rotor Noise",
+          "level": "Undergraduate, with four graduate pages",
+          "summary": "The tones of a propeller or drone, how a rotor becomes quieter, the eighth power law of jets, two sources in a jet, shock cells and screech.",
+          "description": "Rotor and jet noise: notes and slides to write on, live figures, practice problems with worked solutions, a playground and a Colab notebook. Blade passing frequency, Gutin’s formula, quieter rotors, jet mixing noise, Mach waves, shock-associated noise, screech, blade and vane interaction and simulation.",
+          "playground": "rotor-noise",
+          "notebook": "notebooks/jet-and-rotor-noise.ipynb",
+          "scripts": [
+            "sound.js"
+          ]
         }
       ]
     },
@@ -925,6 +937,17 @@
       "description": "Interactive sound sources: monopole, two sources in phase, dipole and quadrupole. Pressure field, directivity, radiated power and the level at a listener for any distance between the sources.",
       "image_alt": "Map of the sound pressure around sources of opposite sign with waves in red and blue, the directivity as a polar curve, the power over the distance of the sources and a table of values",
       "section": "sound-from-flow",
+      "scripts": [
+        "sound.js"
+      ]
+    },
+    {
+      "slug": "rotor-noise",
+      "title": "Rotor Noise",
+      "summary": "Design a rotor for a given thrust. Change its size, tip speed and number of blades and hear on paper how loud it is, in which direction and with which tones.",
+      "description": "Interactive rotor noise: sound pressure over one turn, tones, directivity and A-weighted level of a rotor with steady thrust and torque, from forces that move on a circle, compared with Gutin’s formula.",
+      "image_alt": "Rotor with its blades and the pattern of its first tone, the sound pressure over one turn, the levels of the tones and a table with tip speed, power and level",
+      "section": "jet-and-rotor-noise",
       "scripts": [
         "sound.js"
       ]

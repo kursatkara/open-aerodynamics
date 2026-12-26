@@ -1,0 +1,47 @@
+[
+  {
+    "title": "The tone of a propeller",
+    "text": "<p>A propeller with 5 blades and a radius of 1 m turns at 1200 rpm. Find the frequency of its first tone and its tip Mach number at rest. \\(c_0=343\\) m/s.</p>",
+    "parts": [{ "label": "\\(f_1\\)", "unit": "Hz", "ans": 100, "tol": 0.005 }, { "label": "\\(M_t\\)", "unit": "", "ans": 0.3664, "tol": 0.01 }],
+    "hints": ["The propeller makes 20 turns in a second.", "\\(\\Omega=2\\pi\\cdot20\\) s⁻¹"],
+    "solution": "<div class=\"eq\">\\[ f_1=5\\cdot\\frac{1200}{60}=\\mathbf{ {{v:p1.f}}}\\text{ Hz},\\qquad M_t=\\frac{125.7(1)}{343}=\\mathbf{ {{v:p1.M}}} \\]</div><p>The wavelength is {{v:p1.l}} m. The whole propeller is smaller than that, so the forces of its blades cancel in large part.</p>"
+  },
+  {
+    "title": "A larger rotor",
+    "text": "<p>The radius of a rotor grows by 20%, with the same thrust and the same shape of the blades. Find the ratio of the new to the old rate of rotation, and the ratio of the ideal power in hover.</p>",
+    "parts": [{ "label": "\\(\\Omega_2/\\Omega_1\\)", "unit": "", "ans": 0.6944, "tol": 0.01 }, { "label": "\\(P_2/P_1\\)", "unit": "", "ans": 0.8333, "tol": 0.01 }],
+    "hints": ["\\(T\\propto\\Omega^2R^4\\)", "\\(P\\propto T^{3/2}/R\\)"],
+    "solution": "<div class=\"eq\">\\[ \\frac{\\Omega_2}{\\Omega_1}=\\frac1{1.2^2}=\\mathbf{ {{v:p2.o}}},\\qquad\\frac{P_2}{P_1}=\\frac1{1.2}=\\mathbf{ {{v:p2.P}}} \\]</div><p>The tip speed also falls to {{v:p2.t}} of its first value. The larger rotor is quieter and needs less power. Size and weight set the limit.</p>"
+  },
+  {
+    "title": "A model of a jet",
+    "text": "<p>A jet with \\(D=0.8\\) m and \\(V_j=300\\) m/s has its loudest sound at \\(St=0.2\\). Find this frequency, and the one of a model with \\(D=40\\) mm at the same speed.</p>",
+    "parts": [{ "label": "full size", "unit": "Hz", "ans": 75, "tol": 0.005 }, { "label": "model", "unit": "Hz", "ans": 1500, "tol": 0.005 }],
+    "hints": ["\\(f=St\\,V_j/D\\)"],
+    "solution": "<div class=\"eq\">\\[ f=\\frac{0.2(300)}{0.8}=\\mathbf{ {{v:p3.f}}}\\text{ Hz},\\qquad f_{\\text{model}}=\\frac{0.2(300)}{0.04}=\\mathbf{ {{v:p3.m}}}\\text{ Hz} \\]</div><p>To cover the full-size spectrum up to 5 kHz the microphones at the model must measure up to 100 kHz. The air absorbs much of this sound, and the data have to be corrected for it.</p>"
+  },
+  {
+    "title": "Mach waves of a rocket jet",
+    "graduate": true,
+    "text": "<p>A hot jet has \\(V_j=900\\) m/s. Its large structures move at \\(0.7\\,V_j\\). The air at rest has \\(c_0=343\\) m/s. Find the Mach number of the structures and the angle at which their Mach waves leave.</p>",
+    "parts": [{ "label": "\\(M_c\\)", "unit": "", "ans": 1.837, "tol": 0.01 }, { "label": "\\(\\theta\\)", "unit": "°", "ans": 57.0, "tol": 0.01 }],
+    "hints": ["\\(\\cos\\theta=c_0/U_c\\), from the direction downstream."],
+    "solution": "<div class=\"eq\">\\[ U_c=0.7(900)={{v:p4.U}}\\text{ m/s},\\qquad M_c=\\mathbf{ {{v:p4.M}}},\\qquad\\theta=\\arccos\\frac{343}{630}=\\mathbf{ {{v:p4.t}}^\\circ} \\]</div><p>For a cold jet of the same Mach number the speed is lower, and the waves leave closer to the axis or not at all.</p>"
+  },
+  {
+    "title": "A jet that screeches",
+    "graduate": true,
+    "text": "<p>A cold jet with \\(M_j=1.3\\), \\(T_0=293\\) K and \\(D_j=40\\) mm leaves a nozzle at the wrong pressure ratio. Take \\(\\gamma=1.4\\), \\(R=287\\) J/(kg K), \\(U_c=0.7\\,V_j\\) and \\(c_0=343\\) m/s. Find the length of the shock cells and the frequency of the screech.</p>",
+    "parts": [{ "label": "\\(L_s\\)", "unit": "mm", "ans": 43.4, "tol": 0.015 }, { "label": "\\(f_s\\)", "unit": "kHz", "ans": 3.48, "tol": 0.02 }],
+    "hints": ["\\(T_j=T_0/(1+0.2M_j^2)\\)", "\\(L_s=1.306\\,D_j\\sqrt{M_j^2-1}\\)"],
+    "solution": "<div class=\"eq\">\\[ V_j={{v:p5.V}}\\text{ m/s},\\qquad U_c={{v:p5.U}}\\text{ m/s},\\qquad M_c={{v:p5.M}},\\qquad L_s=\\mathbf{ {{v:p5.L}}}\\text{ mm} \\]</div><div class=\"eq\">\\[ f_s=\\frac{U_c}{L_s(1+M_c)}=\\mathbf{ {{v:p5.f}}}\\text{ kHz} \\]</div><p>Measured tones lie near this value, but jump between several modes when the pressure ratio changes.</p>"
+  },
+  {
+    "title": "A quiet number of vanes",
+    "graduate": true,
+    "text": "<p>A fan with 22 blades runs in front of 50 vanes. Its tip Mach number is 0.6. For the first and the second tone, find the smallest \\(\\lvert m\\rvert\\) of the patterns that the blades and vanes make.</p>",
+    "parts": [{ "label": "first tone", "unit": "", "ans": 22, "tol": 0.001 }, { "label": "second tone", "unit": "", "ans": 6, "tol": 0.001 }],
+    "hints": ["\\(m=nB+jV_s\\) with any whole number \\(j\\)", "For \\(n=1\\) compare \\(j=0\\) and \\(j=-1\\)."],
+    "solution": "<p>First tone: \\(22\\) for \\(j=0\\) and \\(22-50=-28\\) for \\(j=-1\\). The smallest is \\(\\mathbf{22}\\), the field of the rotor alone, which turns with the rotor at a tip Mach number of 0.6. The pattern \\(-28\\) turns at \\({{v:p6.r}}\\,\\Omega\\). Both are slower than sound and decay in the duct.</p><p>Second tone: \\(44-50=-6\\), so \\(\\lvert m\\rvert=\\mathbf6\\). This pattern turns {{v:p6.r2}} times as fast as the rotor, with a tip Mach number of {{v:p6.t}}. It is not silenced by the choice of the numbers.</p>"
+  }
+]
