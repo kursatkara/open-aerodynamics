@@ -4,8 +4,9 @@
    integral equations, for the momentum thickness θ and for the kinetic-energy shape parameter H*, with the closure relations of M. Drela
    and M. B. Giles (AIAA Journal 25(10), 1987) for incompressible flow. The shear stress is that of an equilibrium layer: their lag
    equation is left out. Transition: their envelope form of the e^N method, or a trip.
-   The two are solved together by the quasi-simultaneous method of A. E. P. Veldman (AIAA Journal 19(1), 1981): at each station the
-   speed ue is an unknown beside θ and δ*, tied to the local mass defect ue δ* by the diagonal of the influence matrix.
+   The outer flow and both layers are one system of nonlinear equations, solved by Newton's method with all unknowns together, as Drela and
+   Giles do. The first guess comes from the quasi-simultaneous method of A. E. P. Veldman (AIAA Journal 19(1), 1981): at each station ue is
+   an unknown beside θ and δ*, tied to the local mass defect ue δ* by the diagonal of the influence matrix.
    Needs no other script. Compared with measurements in tools/check-numbers.js. */
 const VI = (() => {
   const { PI, sin, cos, sqrt, hypot, log, log10, exp, tanh, atan2, abs, min, max } = Math;

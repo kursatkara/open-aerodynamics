@@ -1,0 +1,17 @@
+{
+  "blow": "v_n=\\frac{d}{ds}\\left(u_e\\,\\delta^*\\right)=\\frac{dm}{ds},\\qquad m=u_e\\,\\delta^*",
+  "outer": "u_{e,i}=u_{e,i}^{(0)}+\\sum_j D_{ij}\\,m_j",
+  "mom": "\\frac{d\\theta}{ds}+(H+2)\\,\\frac{\\theta}{u_e}\\frac{du_e}{ds}=\\frac{c_f}2",
+  "energy": "\\theta\\,\\frac{dH^*}{ds}+H^*(1-H)\\,\\frac{\\theta}{u_e}\\frac{du_e}{ds}=2C_{\\mathcal D}-H^*\\frac{c_f}2",
+  "defs": "\\begin{gathered}H^*=\\frac{\\theta^*}\\theta,\\qquad\\theta^*=\\int_0^\\infty\\frac u{u_e}\\left(1-\\frac{u^2}{u_e^2}\\right)dy\\\\C_{\\mathcal D}=\\frac1{\\rho u_e^3}\\int_0^\\infty\\tau\\,\\frac{\\partial u}{\\partial y}\\,dy\\end{gathered}",
+  "closure": "\\begin{gathered}H^*=H^*(H,Re_\\theta),\\quad c_f=c_f(H,Re_\\theta)\\\\C_{\\mathcal D}=C_{\\mathcal D}(H,Re_\\theta)\\end{gathered}",
+  "sing": "\\begin{aligned}\\frac{dH^*}{dH}\\,\\frac{dH}{ds}={}&\\frac1\\theta\\left(2C_{\\mathcal D}-H^*\\frac{c_f}2\\right)\\\\&+H^*\\,\\frac{H-1}{u_e}\\frac{du_e}{ds}\\end{aligned}",
+  "local": "u_e=U(s)+D\\,m,\\qquad\\varepsilon=\\frac{D\\,m}{u_e}",
+  "coef": "A\\,\\frac{dH}{ds}=R,\\qquad A=\\frac1{H^*}\\frac{dH^*}{dH}-\\frac{H-1}{H\\left(H+1+1/\\varepsilon\\right)}",
+  "factor": "e_{k+1}=-DK\\,e_k",
+  "newton": "\\mathbf J\\,\\Delta\\mathbf x=-\\mathbf R(\\mathbf x),\\qquad\\mathbf x=(\\theta_1,\\dots,\\theta_n,\\,m_1,\\dots,m_n)",
+  "en": "\\begin{gathered}\\frac{dn}{ds}=\\frac{dn}{dRe_\\theta}(H)\\,\\frac{dRe_\\theta}{ds}\\\\Re_\\theta>Re_{\\theta_0}(H),\\qquad\\text{transition: }n=N\\end{gathered}",
+  "mack": "N=-8.43-2.4\\,\\ln Tu",
+  "decks": "\\begin{gathered}\\frac{\\Delta s}c\\sim Re^{-3/8},\\qquad\\frac{y_{\\text{lower}}}c\\sim Re^{-5/8}\\\\\\frac{\\Delta p}{\\rho V_\\infty^2}\\sim Re^{-1/4}\\end{gathered}",
+  "adjoint": "\\mathbf J^{\\mathsf T}\\boldsymbol\\lambda=-\\left(\\frac{\\partial c_d}{\\partial\\mathbf x}\\right)^{\\mathsf T},\\qquad\\frac{dc_d}{d\\mathbf b}=\\frac{\\partial c_d}{\\partial\\mathbf b}+\\boldsymbol\\lambda^{\\mathsf T}\\frac{\\partial\\mathbf R}{\\partial\\mathbf b}"
+}
