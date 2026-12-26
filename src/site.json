@@ -520,6 +520,18 @@
           "scripts": [
             "control.js"
           ]
+        },
+        {
+          "slug": "feedback-and-learning",
+          "title": "Feedback, Models and Learning",
+          "level": "Graduate",
+          "summary": "A wake as an oscillator, feedback and why delay ruins it, reduced models of actuators, and control laws learned from trials.",
+          "description": "Closed-loop flow control: notes and slides to write on, live figures, practice problems with worked solutions, a playground and a Colab notebook. Stuart–Landau model of a wake, feedback with delay, the least effort to stabilize a flow, dynamic mode decomposition for actuators, and reinforcement learning.",
+          "playground": "wake-control",
+          "notebook": "notebooks/feedback-and-learning.ipynb",
+          "scripts": [
+            "control.js"
+          ]
         }
       ]
     },
@@ -1166,6 +1178,17 @@
       "description": "Interactive jet flap in linear theory: streamlines, path of the jet, pressure loading, lift and its two parts over the momentum coefficient, jet angle and angle of attack, compared with the formula of Spence.",
       "image_alt": "Streamlines around a plate with a jet from its trailing edge, the loading along the chord, and the lift over the momentum coefficient",
       "section": "jets-and-actuators",
+      "scripts": [
+        "control.js"
+      ]
+    },
+    {
+      "slug": "wake-control",
+      "title": "Wake Control",
+      "summary": "Close the loop on a wake that oscillates. Set the gain and the phase, and see what a late signal does.",
+      "description": "Interactive feedback control of a wake model: oscillation and action over time, path in the plane of the state, and growth rate over the delay for a chosen gain, phase, delay and limit of the actuator.",
+      "image_alt": "Oscillation of a wake that decays after the feedback is switched on, its path in the plane, and the growth rate over the delay",
+      "section": "feedback-and-learning",
       "scripts": [
         "control.js"
       ]
