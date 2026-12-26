@@ -69,7 +69,7 @@
   <div class="r"><div>
     <p class="problem">Viking had \(\theta=70^\circ\) and \(b=0.5\). Find \(C_A\) and \(C_{N\alpha}\) for a wind tunnel with air.</p>
     <p>\(\sin^270^\circ={{v:e1.s2}}\) and \(\tfrac{0.25}2\cos^470^\circ={{v:e1.c4}}\), so \(C_A={{v:air.ex}}({{v:e1.k}})=\mathbf{{{v:e1.A}}}\) and \(C_{N\alpha}=\mathbf{{{v:e1.N}}}\) per radian. The nose hardly matters for the drag of so blunt a cone.</p>
-    <p>All vehicles for Mars since then have used this shape. For Pathfinder \(C_D=1.718\) was computed with the full equations at 4.5 km/s. With \(C_{p,\max}=1.94\) for hot carbon dioxide Newton gives {{v:e1.mars}}.</p>
+    <p>Most capsules for Mars since then have used this shape. For Pathfinder \(C_D=1.718\) was computed with the full equations at 4.5 km/s. With \(C_{p,\max}=1.94\) for hot carbon dioxide Newton gives {{v:e1.mars}}.</p>
   </div><aside>Coefficients use the base area \(S=\pi d^2/4\) and the diameter \(d\).</aside></div>
 </section>
 
@@ -129,7 +129,7 @@
     <tr><td>\(\theta=60^\circ\)</td><td>{{v:s.l60}} \(d\)</td><td>{{v:s.x60}} \(d\)</td></tr>
     <tr><td>\(\theta=70^\circ\)</td><td>{{v:s.l70}} \(d\)</td><td>{{v:s.x70}} \(d\)</td></tr></table>
   <div class="r"><div>
-    <p>The force on a cone of 70° acts as if it were applied a whole diameter behind the tip, five times the length of the cone. This is why a capsule is stable without fins, although its center of gravity lies behind most of the heat shield.</p>
+    <p>The force on a cone of 70° acts as if it were applied a whole diameter behind the tip, almost six times the length of the cone. This is why a capsule is stable without fins, although its center of gravity lies behind most of the heat shield.</p>
     <div class="key"><b>To remember.</b> For cones beyond 45°, the blunter the heat shield, the farther back its center of pressure. But \(C_{N\alpha}\) falls too, so the moment \(C_{N\alpha}(x_{cp}-x_{cg})\) does not grow without limit.</div>
     <p>A flat disk is the extreme case. Its center of pressure is at infinity, its normal force is zero, and Newton gives no moment at all.</p>
   </div><aside>On a real disk the pressure is not uniform, and a small moment remains.</aside></div>
@@ -195,7 +195,7 @@
     <tr><td>Slope \(C_{m\alpha}\), per degree</td><td>−0.00198</td><td>−0.00210</td><td>{{v:n.m}}</td></tr></table>
   <div class="r"><div>
     <p><b>What works.</b> The axial force is right to {{v:n.CA%}}%, and with it drag, lift and \(L/D\) <b>at a given angle</b>, because all three come from the axial force.</p>
-    <p><b>What fails.</b> The normal force is {{v:n.CN%}}% too large, and the stability {{v:n.m%}}% too large. Newton’s capsule holds its axis too firmly, and so it trims at {{v:e2.a}}° in place of 11°. With the measured slope {{ref:trim}} gives {{v:n.fix}}°, close to the test.</p>
+    <p><b>What fails.</b> The normal force is {{v:n.CN%}}% too large, and the stability {{v:n.m%}}% too large. Newton’s capsule holds its axis too firmly, and so it trims at {{v:e2.a}}° in place of 11°. With the measured slope {{ref:trim}} gives {{v:n.fix}}°, close to the test. For the cone of 45° of the Mars Microprobe the error has the other sign: there Newton’s moment is up to 14% too small.</p>
     <p><b>Why.</b> The layer behind the bow shock of so blunt a body is subsonic. There the pressure at a point depends on the whole shape and not on the local slope alone. Newton has one constant pressure on the cone. In the real flow the pressure falls toward the shoulder, where the air accelerates to the speed of sound. The axial force is a sum over the whole face and hardly notices. The normal force is a small difference between the upper and the lower side, and it does.</p>
     <div class="key"><b>To remember.</b> Trust Newton for drag, and for \(L/D\) at a known angle. Do not trust it for the trim angle of a very blunt body. That needs a test or a solution of the flow equations.</div>
     <p>In flight the trim angle of Viking 1 grew from 10.5° to 12° between Mach 25 and Mach 14, with \(L/D\) between 0.16 and 0.19.</p>
@@ -216,7 +216,7 @@
   {{fig:turn}}
   <div class="r"><div>
     <p>Before entry there is no air to hold the attitude. A probe that has lost its attitude control may arrive tumbling, or with its back forward. Then its unprotected side would be heated.</p>
-    <p>The orange curve shows a capsule with a conical back cover. The moment is negative at small angles: the capsule turns back to nose forward. Beyond about {{v:e3.turn}}° it is positive and turns the capsule the other way, to 180°. This is a second stable position. Tests with the Apollo capsule found one with its tip forward, near 50° from the tip, and a series of flaps and strakes was tried against it. Viking, Pathfinder and Galileo were stable in hypersonic flow both ways.</p>
+    <p>The orange curve shows a capsule with a conical back cover. The moment is negative at small angles: the capsule turns back to nose forward. Beyond about {{v:e3.turn}}° it is positive and turns the capsule the other way, to 180°. This is a second stable position. The Apollo capsule had one with its tip 40° to 80° off the stream, in tests from Mach 0.4 to 3.27, and flaps and strakes were tried against it. Viking, Pathfinder and Galileo were stable in hypersonic flow both ways.</p>
     <h3>Example 3: a back that leaves no choice</h3>
     <p>Replace the back by part of a sphere with its center <b>at the center of gravity</b>. All its normals pass through this point, so its pressure can never produce a moment. Only the heat shield can. The blue curve has no place where it is positive, and any small disturbance turns the probe around. The Mars Microprobes of 1999 had this shape, with a cone of 45° in front.</p>
     <div class="key"><b>To remember.</b> Pressure on a sphere makes no moment about its center. A back shaped like this allows only one stable position.</div>
@@ -242,7 +242,7 @@
     {{eq:meanN}}
     <p>The two add up to a constant, for <b>every</b> shape:</p>
     {{eq:sum}}
-    <p>So \(C_{L\alpha}=C_{p,\max}-2C_A\). The lift slope is negative as soon as \(C_A>C_{p,\max}/2\). A hemisphere has exactly \(C_A=C_{p,\max}/2\), and by symmetry no lift at all.</p>
+    <p>So \(C_{L\alpha}=C_{p,\max}-2C_A\). The lift slope is negative as soon as \(C_A>C_{p,\max}/2\). A hemisphere has exactly \(C_A=C_{p,\max}/2\), and so no lift slope.</p>
     <p>The force on a surface element acts along the normal, which crosses the axis at \(x+r\tan\delta\). Its moment about this point is zero. The whole normal force therefore acts at the average</p>
     {{eq:center}}
     <p>For a sphere the bracket is the constant \(R_n\). For a sharp cone \(\delta=\theta\) is constant, \(x=r/\tan\theta\), and \(\langle r\rangle=\tfrac23R\) gives \(x_{cp}=\tfrac23R(\cot\theta+\tan\theta)\), which is {{ref:xcp}}. For the sphere-cone split the averages at \(r=R_n\cos\theta\).</p>
