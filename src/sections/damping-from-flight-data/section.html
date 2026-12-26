@@ -175,7 +175,7 @@
     <p>The ellipse assumes that the motion is linear in \(\mathbf p\) and that nothing else is known. Bayes’ rule needs neither:</p>
     {{eq:bayes}}
     <p>\(p(\mathbf p)\) is the <b>prior</b>, what we know before the test. The <b>Metropolis</b> algorithm draws samples: propose a random step, accept it always if \(p\) grows, and otherwise with the probability \(p_{new}/p_{old}\). The samples visit each region in proportion to its probability (Markov chain Monte Carlo, MCMC).</p>
-  </div><aside>Here: 5000 steps, proposals from the covariance of the least squares fit, scaled by \(2.38/\sqrt5\), a flat prior with wide limits, {{v:b.rate}}% accepted. The first tenth is dropped.</aside></div>
+  </div><aside>Here: 5000 steps, proposals from the covariance of the least squares fit, scaled by \(2.38/\sqrt5\), a flat prior with wide limits, {{v:b.rate}}% accepted. The first tenth is dropped. Another chain can move the middle of the limit cycle by up to one degree.</aside></div>
   {{fig:post}}
   <div class="r"><div>
     <p>The samples (blue) agree with the ellipse (orange). The gain appears in what follows from them, such as the amplitude of the limit cycle:</p>
@@ -265,7 +265,7 @@
     <ul>
       <li><b>Six degrees of freedom.</b> Real shots pitch, yaw and roll. A. Kassem and others (2025) estimate stability derivatives in a model with six degrees of freedom. Nonlinear least squares gives the start of a Markov chain. The method was tested on synthetic flights of the Genesis capsule, as we did here.</li>
       <li><b>Sparse stations.</b> S. A. S. Romeo and others (2025) reconstruct the motion between the stations with multifidelity Gaussian processes. Free-flight CFD supplies the prior.</li>
-      <li><b>Fusion with a bias.</b> F. Oz and others (2024) combine range data and free-flight CFD in three steps: reconstruct, fuse, and estimate by MCMC. S. A. S. Romeo and others (2026) extend this to coefficients that depend on the angle.</li>
+      <li><b>Fusion of test and simulation.</b> F. Oz and others (2024) combine range data and free-flight CFD in three steps: reconstruct, fuse, and estimate by MCMC. S. A. S. Romeo and others (2026) extend this to coefficients that depend on the angle.</li>
       <li><b>A moment with a delay.</b> C. D. Kazemba and others (2013) replace the damping coefficient by a delayed moment of the back, and fit its four parameters to simulated range data.</li>
       <li><b>Reduced models of the motion.</b> A. Kassem and others (2026) apply dynamic mode decomposition to simulated flights, for damped and for growing oscillations.</li>
     </ul>
