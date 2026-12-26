@@ -1,0 +1,255 @@
+<!-- One source for the notes and the slides. The comment at the top of ../thin-airfoil-theory/section.html lists what can be used. -->
+
+<!-- ===================================================== the idea ===================================================== -->
+<section class="page" id="n-idea" data-title="The idea">
+  <div class="first">
+    <p class="eyebrow">AI for simulation and design</p>
+    <h1>Differentiable Solvers</h1>
+    <dl class="facts">
+      <div><dt>Level</dt><dd>Graduate.</dd></div>
+      <div><dt>Before you start</dt><dd>Neural networks (the chain rule backward), panel methods or thin airfoil theory, linear algebra.</dd></div>
+      <div><dt>Afterwards you can</dt><dd>derive and test an adjoint, say what it costs in time and memory, and recognize flows where the derivative has no use.</dd></div>
+    </dl>
+  </div>
+  <div class="r"><div>
+    <h2>The idea</h2>
+    <p>A flow solver turns inputs into a result: shape in, drag out. A design needs the opposite. By how much does the drag change when we move this point of the surface? And that one? With 1000 shape parameters these are 1000 questions.</p>
+    <p>A solver is <b>differentiable</b> if it also returns the derivative of a result \(J\) with respect to all of its inputs \(\boldsymbol p\). It does so by the chain rule through every step of the computation, not by trying each input. Networks are trained in the same way. So a network and a solver can be joined, and trained together.</p>
+    <p>For one linear system the question reads</p>
+    {{eq:prob}}
+    <h2>Three ways to the derivative</h2>
+    <table class="sym"><tr><td><b>Way</b></td><td><b>Work for \(n\) parameters</b></td><td><b>Limits</b></td></tr>
+      <tr><td>Differences</td><td>\(n+1\) flow solutions</td><td>depends on the step \(h\)</td></tr>
+      <tr><td>Tangent (forward)</td><td>1 flow, then \(n\) linear systems</td><td>grows with \(n\)</td></tr>
+      <tr><td>Adjoint (backward)</td><td>1 flow, then 1 linear system</td><td>one more for each result \(J\)</td></tr></table>
+    <p>Many inputs and one result: this is the usual case in design and in training, and the adjoint wins by a factor of about \(n/2\).</p>
+  </div><aside>\(\mathbf A\): the matrix of the flow problem, \(\boldsymbol u\): the solution, \(\boldsymbol b\): the right side.<br><br>Adjoint methods entered aerodynamic design with Pironneau in the 1970s and Jameson (1988). They are standard in shape optimization today.<br><br>The word “differentiable” usually means that software creates the backward steps by itself: automatic differentiation, as in PyTorch or JAX.</aside></div>
+</section>
+
+<section class="slide title" id="s-title" data-title="Differentiable solvers">
+  <p class="eyebrow">AI for simulation and design</p>
+  <h2>Differentiable Solvers</h2>
+  <p class="big">One run gives the drag. What gives 1000 derivatives?</p>
+  {{fig:design}}
+</section>
+
+<!-- ===================================================== the adjoint ===================================================== -->
+<section class="page" id="n-adjoint" data-title="The adjoint, by hand">
+  <h2>The adjoint, by hand</h2>
+  <div class="r"><div>
+    <p>From \(\mathbf A\boldsymbol u=\boldsymbol b\) follows \(\partial\boldsymbol u/\partial p_k=\mathbf A^{-1}\,\partial\boldsymbol b/\partial p_k\), and with the chain rule</p>
+    {{eq:direct}}
+    <p>We read this product from the right, and solve one system for each \(k\). Or we read it from the <b>left</b>. The first two factors do not contain \(k\). We compute them once and call the result \(\boldsymbol\lambda^{\mathsf T}\):</p>
+    {{eq:adjoint}}
+    <p>\(\lambda_i\) has a meaning: it is the change of \(J\) when the right side of equation \(i\) grows by one.</p>
+    <h3>Example 1: two vortices</h3>
+    <p class="problem">A thin airfoil is replaced by two vortices at \(x/c=\frac18\) and \(\frac58\). The flow is tangent to the camber line at \(x/c=\frac38\) and \(\frac78\), where its slopes are \(s_1\) and \(s_2\). How does the lift coefficient \(J=2(\gamma_1+\gamma_2)\) depend on \(\alpha\), \(s_1\) and \(s_2\)?</p>
+    <p>A vortex at \(x_j\) causes the velocity \(\gamma_j/(2\pi(x_i-x_j))\). So</p>
+    <div class="eq">\[ \frac2\pi\begin{bmatrix}1&-1\\\frac13&1\end{bmatrix}\begin{bmatrix}\gamma_1\\\gamma_2\end{bmatrix}=\begin{bmatrix}\alpha-s_1\\\alpha-s_2\end{bmatrix},\qquad\frac2\pi\begin{bmatrix}1&\frac13\\-1&1\end{bmatrix}\begin{bmatrix}\lambda_1\\\lambda_2\end{bmatrix}=\begin{bmatrix}2\\2\end{bmatrix} \]</div>
+    <p>The second system gives \(\lambda_1=\frac\pi2\) and \(\lambda_2=\frac{3\pi}2\). Then</p>
+    <div class="eq">\[ \frac{dJ}{d\alpha}=\lambda_1+\lambda_2=2\pi,\qquad\frac{dJ}{ds_1}=-\frac\pi2,\qquad\frac{dJ}{ds_2}=-\frac{3\pi}2 \]</div>
+    <p>The lift slope is exact. And the slope of the camber line near the <b>trailing edge</b> counts three times as much as the one in front. This is one reason why flaps are at the back.</p>
+  </div><aside>\(\gamma_j\): strength of a vortex, divided by the free-stream speed and the chord \(c\).<br><br>Lift per span is \(\rho V\Gamma\), so \(c_l=2\sum\gamma_j\).<br><br>We solved for no flow at all. The sensitivities of a linear problem do not depend on the solution.</aside></div>
+</section>
+
+<section class="slide" id="s-adjoint" data-title="The adjoint">
+  <h2>Read the product from the left</h2>
+  {{eq:direct}}
+  {{eq:adjoint}}
+  <p class="ask">How many linear systems for 1000 parameters? And for 1000 parameters and 3 results?</p>
+</section>
+
+<section class="slide" id="s-example1" data-title="Example 1">
+  <h2>Example 1: two vortices</h2>
+  <div class="eq">\[ \frac2\pi\begin{bmatrix}1&-1\\\frac13&1\end{bmatrix}\begin{bmatrix}\gamma_1\\\gamma_2\end{bmatrix}=\begin{bmatrix}\alpha-s_1\\\alpha-s_2\end{bmatrix},\qquad J=c_l=2(\gamma_1+\gamma_2) \]</div>
+  <p>Find \(dJ/d\alpha\), \(dJ/ds_1\) and \(dJ/ds_2\) with one linear system.</p>
+  <div class="space"><span>Notes</span></div>
+</section>
+
+<!-- ===================================================== design ===================================================== -->
+<section class="page" id="n-design" data-title="From a loading to a shape">
+  <h2>From a loading to a shape</h2>
+  <div class="r"><div>
+    <p>We want an airfoil that carries the same load everywhere along the chord, \(\Delta c_p={{v:l}}\). Which camber line does this? Now we use 40 vortices and describe the shape by the angle of attack \(p_0=\alpha\) and 12 sine waves:</p>
+    {{eq:wall}}
+    <p>The loading is \(\Delta c_{p,j}=2N\gamma_j\). We minimize its distance from the goal:</p>
+    {{eq:goal}}
+    <p>We start with a flat plate at \(\alpha=0\). The adjoint gives the 13 derivatives, and a conjugate gradient step changes the shape.</p>
+  </div><aside>\(N=40\), \(n=12\).<br><br>The factor \(1/k\) in front of the waves makes all parameters about equally strong. Without it the descent is much slower.</aside></div>
+  {{fig:design}}
+  <div class="r"><div>
+    <p>After 8 steps \(J\) has fallen from {{v:d.J0}} to \({{v:d.J8}}\). The camber is {{v:d.z}}% of the chord, and the exact solution, known for a constant loading, has {{v:d.zx}}%. What remains is the trailing edge. There the load of a smooth airfoil falls to zero (Kutta condition), and the wanted one jumps. The exact camber line manages this with an infinite slope, which 12 waves cannot follow. A little angle of attack is left, \(\alpha={{v:d.a}}°\).</p>
+    <p>The cost: <b>{{v:d.adj}}</b> flow solutions, counting an adjoint as one. With differences the same descent takes <b>{{v:d.fd}}</b>. With 1000 parameters the first number would stay and the second would be about 9000.</p>
+  </div><aside>Exact solution, the NACA mean line \(a=1\):<br>\(z=-\frac{c_l}{4\pi}[(1-x)\)<br>\(\cdot\ln(1-x)+x\ln x]\).<br><br>Here \(J\) is quadratic, and one linear least-squares problem would do. A compressible or viscous flow is not linear. Then the descent can end in a local minimum.</aside></div>
+</section>
+
+<section class="slide" id="s-design" data-title="From a loading to a shape">
+  <h2>Which camber line carries a constant load?</h2>
+  {{eq:goal}}
+  {{fig:design}}
+</section>
+
+<section class="page" id="n-explore" data-title="See it change">
+  <h2>See it change</h2>
+  {{fig:live}}
+  <div class="r"><div>
+    <h3>Try this</h3>
+    <ol>
+      <li>Go from 0 to 3 steps. What does the first step repair, and what the second?</li>
+      <li>With 12 functions, how many steps are useful? Watch the cost.</li>
+      <li>Use 1, 5 and 20 functions. Which of the two numbers of flow solutions changes?</li>
+      <li>Double the wanted loading. Does the camber double? Why?</li>
+    </ol>
+  </div><aside>An optimizer cannot find a shape that the shape functions do not contain. The choice of the functions is a decision of the designer.</aside></div>
+  <div class="lines"><span>What I found</span></div>
+</section>
+
+<section class="slide" id="s-live" data-title="Live: a descent">
+  <h2>Step down the gradient</h2>
+  {{fig:live}}
+</section>
+
+<!-- ===================================================== time ===================================================== -->
+<section class="page" id="n-time" data-title="Backward through time">
+  <h2>Backward through time</h2>
+  <div class="r"><div>
+    <p>A solver in time applies the same step \(\boldsymbol F\) many times. The chain rule goes through all steps, from the last to the first:</p>
+    {{eq:back}}
+    <p>\(\boldsymbol\lambda_0\) is the derivative of \(J\) with respect to the whole initial state. Our example is Burgers’ equation on {{v:s.n}} points in {{v:s.k}} steps, and \(J\) is the energy that is left at the end. One backward sweep gives {{v:s.n}} derivatives.</p>
+    <h3>Always test an adjoint</h3>
+    <p>We compare it, in one direction, with differences and with the <b>complex step</b>:</p>
+    {{eq:cs}}
+  </div><aside>\(m=0\dots M\): the steps.<br><br>\(\frac{\partial u}{\partial t}+u\frac{\partial u}{\partial x}=\nu\frac{\partial^2u}{\partial x^2}\), periodic, \(\nu=0.02\), \(J=\frac12\int u^2dx\) at \(t=0.3\).</aside></div>
+  {{fig:steps}}
+  <div class="r"><div>
+    <p>One-sided differences reach about \(10^{{{v:s.e1}}}\) at best, at \(h\approx10^{{{v:s.h1}}}\). For smaller \(h\) we subtract two nearly equal numbers, and the digits vanish. The complex step subtracts nothing. It agrees with the adjoint to 15 digits.</p>
+    <h3>Example 2: memory</h3>
+    <p class="problem">An LES has \(10^7\) cells with 5 variables of 8 bytes. How much memory do \(10^4\) steps need?</p>
+    <div class="eq">\[ 10^7\cdot5\cdot8\text{ B}=0.4\text{ GB per step},\qquad0.4\text{ GB}\cdot10^4=4\text{ TB} \]</div>
+    <p>Backward we need every \(\boldsymbol u_m\). <b>Checkpointing</b> keeps a few and computes the rest again. With 20 stored states (8 GB) and each step computed at most 4 times again, \(\binom{24}4={{v:ck}}\) steps are possible.</p>
+  </div><aside>Griewank and Walther (2000): \(s\) stored states and \(r\) repetitions reach \(\binom{s+r}s\) steps.</aside></div>
+</section>
+
+<section class="slide" id="s-time" data-title="Backward through time">
+  <h2>Backward through time</h2>
+  {{eq:back}}
+  {{fig:steps}}
+</section>
+
+<section class="slide" id="s-memory" data-title="Example 2: memory">
+  <h2>Example 2: how much memory?</h2>
+  <p>An LES with \(10^7\) cells, 5 variables of 8 bytes, \(10^4\) steps. All states are needed backward.</p>
+  <div class="space"><span>Notes</span></div>
+</section>
+
+<!-- ===================================================== chaos ===================================================== -->
+<section class="page" id="n-chaos" data-title="When the flow is chaotic">
+  <h2>When the flow is chaotic</h2>
+  <div class="r"><div>
+    <p>Turbulence is chaotic: two nearly equal states move apart exponentially. So does the derivative. We see it in the smallest chaotic model, the three equations of Lorenz (1963), with the average \(\bar J_T\) of one variable \(z\) over the time \(T\):</p>
+    {{eq:grow}}
+  </div><aside>\(\dot x=10(y-x)\), \(\dot y=x(r-z)-y\), \(\dot z=xy-\frac83z\) with \(r=28\). \(p=r\).<br><br>\(\Lambda\): the Lyapunov exponent, about 0.9 here.</aside></div>
+  {{fig:chaos}}
+  <div class="r"><div>
+    <p>The long average depends on \(r\) in a harmless way: its slope is {{v:c.slope}}. The derivative along a path is correct as well, for this one path and this \(T\). At \(T=10\) it is typically about {{v:c.10}}, at \(T=40\) about \(10^{{{v:c.40}}}\). <b>It answers another question.</b> A shift of the start by \(10^{-13}\) also changes the path completely, but not the average.</p>
+    <p>For a design with LES this means: automatic differentiation of the solver gives numbers, but not the sensitivity of the mean drag. What people do instead:</p>
+    <ul>
+      <li><b>Short windows.</b> Cut the backward sweep after a time in which errors do not grow much. The gradient is then biased, but usable.</li>
+      <li><b>Shadowing</b> (Wang and coworkers). Compare with a path that stays close. The cost grows with the number of unstable directions, and is very high for turbulent flows.</li>
+      <li><b>Differences of long averages,</b> or a surrogate built from them. Slow, but it asks the right question.</li>
+      <li><b>RANS.</b> The equations of the mean flow are not chaotic. Most adjoint design uses them.</li>
+    </ul>
+  </div><aside>Growth of the median size for 12 starting points: \(e^{ {{v:c.rate}}\,T}\) between \(T=14\) and 40.<br><br>Lea, Allen and Haine described this problem in 2000 for models of the climate.<br><br>Blonigan et al. (2017) discuss an adjoint for LES. We read this paper through an automatic summary.</aside></div>
+</section>
+
+<section class="slide" id="s-chaos" data-title="When the flow is chaotic">
+  <h2>When the flow is chaotic</h2>
+  {{fig:chaos}}
+  <p class="ask">The derivative on the right is computed correctly. Why can we not use it?</p>
+</section>
+
+<!-- ===================================================== other traps ===================================================== -->
+<section class="page" id="n-loop" data-title="Traps, and training in the loop">
+  <h2>Other traps</h2>
+  <div class="r"><div>
+    <ul>
+      <li><b>Counting.</b> A result such as “number of cells with reversed flow” changes in jumps. Its derivative is zero almost everywhere, and the optimizer does not move.</li>
+      <li><b>Iterations that were stopped early.</b> The derivative converges later than the solution (Example 3).</li>
+      <li><b>Shocks.</b> The derivative of the discrete solution need not converge to the true one unless the shock is smeared over more and more cells (Giles and Ulbrich 2010).</li>
+      <li><b>Errors of the mesh.</b> The derivative is that of the program, including its errors. An optimizer will use them, as it uses the errors of a surrogate.</li>
+    </ul>
+    <h3>Example 3: stopped after four iterations</h3>
+    <p class="problem">A solver computes \(x=1/(1-p)\) by \(x_{m+1}=p\,x_m+1\) with \(x_0=0\). For \(p=\frac12\), how large are the errors of \(x_4\) and of \(dx_4/dp\)?</p>
+    <div class="eq">\[ x_4=1+p+p^2+p^3=1.875,\qquad\frac{dx_4}{dp}=1+2p+3p^2=2.75 \]</div>
+    <p>The exact values are 2 and 4. The solution is 6% wrong, its derivative 31%.</p>
+    <h2>Training a network inside the solver</h2>
+    <p>In the last section a network learned a closure from given stresses. With a differentiable solver it can learn from the <b>flow</b> that the solver computes with it:</p>
+    {{eq:nets}}
+    <p>List, Chen and Thuerey (2022) trained subgrid models for turbulent flows in two dimensions in this way. In their isotropic turbulence, training through one step gave an error eight times smaller than training on given stresses. Longer windows helped up to the integral time scale of the flow. Gradients through 60 steps made the training of one flow unstable, and pieces of 30 steps repaired it: this is the chaos of the last page.</p>
+    <p>Must the solver be differentiable? List et al. (2025) compared both. Letting the network run together with the solver brings much of the gain, even if no gradient passes through the solver. With the gradient the result is best.</p>
+  </div><aside>\(N_{\boldsymbol\theta}\): the network with its weights \(\boldsymbol\theta\).<br><br>Mean squared errors 0.369 and 0.046. We read both papers through automatic summaries of their text.<br><br>Kochkov et al. (2021) trained parts of the numerical scheme itself, for coarse grids.<br><br>State of the literature: December 2026.</aside></div>
+</section>
+
+<section class="slide" id="s-loop" data-title="Training in the loop">
+  <h2>Train the network inside the solver</h2>
+  {{eq:nets}}
+  <ul><li>The network sees the flow that it causes</li><li>Windows: long enough to learn, short enough for the gradient</li><li>Even without a gradient through the solver, much of the gain stays</li></ul>
+</section>
+
+<section class="slide" id="s-summary" data-title="Summary">
+  <h2>Summary</h2>
+  <div class="c2 w"><div>
+    {{eq:adjoint}}
+    <div class="eq">\[ \left|\frac{d\bar J_T}{dp}\right|\sim e^{\Lambda T} \]</div>
+  </div><div>
+    <ul><li>All derivatives for about one more run.</li><li>Test it with the complex step.</li><li>Backward in time costs memory.</li><li>In chaotic flow the gradient explodes.</li><li>The derivative belongs to the program, not to nature.</li></ul>
+  </div></div>
+</section>
+
+<section class="slide" id="s-board" data-title="Empty slide">
+  <div class="space all"><span>Work space</span></div>
+</section>
+
+<!-- ===================================================== practice ===================================================== -->
+<section class="page" id="n-practice1" data-title="Practice: cost and adjoint">
+  <h2>Practice</h2>
+  <p class="intro">Work on the page, then enter your answer. Each problem has hints and a full solution.</p>
+  {{prob:1}}
+  {{prob:2}}
+</section>
+<section class="page" id="n-practice2" data-title="Practice: memory and iterations">
+  {{prob:3}}
+  {{prob:4}}
+</section>
+<section class="page" id="n-practice3" data-title="Practice: chaos and time steps">
+  {{prob:5}}
+  {{prob:6}}
+</section>
+
+<!-- ===================================================== reference ===================================================== -->
+<section class="page" id="n-reference" data-title="Key equations and further reading">
+  <h2>Key equations</h2>
+  <div class="keyeq">
+    <div><h3>Adjoint</h3>{{tex:adjoint}}</div>
+    <div><h3>Complex step</h3><div>\(\dfrac{dJ}{dp}\approx\dfrac{\text{Im}\,J(p+ih)}h\)</div></div>
+  </div>
+  <h3>Symbols</h3>
+  <table class="sym"><tr><td>\(J\), \(\boldsymbol p\)</td><td>result, parameters</td><td>\(\boldsymbol\lambda\)</td><td>adjoint solution</td></tr>
+    <tr><td>\(\boldsymbol u\), \(\boldsymbol F\)</td><td>state, one time step</td><td>\(\Lambda\)</td><td>Lyapunov exponent</td></tr>
+    <tr><td>\(\gamma\), \(z\)</td><td>vortex strength, camber line</td><td>\(\Delta c_p\)</td><td>loading</td></tr></table>
+  <h3>Go further</h3>
+  <ul class="refs">
+    <li><b>Playground:</b> <a href="../playgrounds/design-by-gradient.html">design by gradient</a>: choose a loading and count the flow solutions.</li>
+    <li><b>Colab notebook:</b> <a href="{{notebook}}">Differentiable solvers in PyTorch</a>, with the adjoint by hand and by automatic differentiation, and the Lorenz system.</li>
+    <li>M. B. Giles and N. A. Pierce, “An introduction to the adjoint approach to design,” <i>Flow, Turbulence and Combustion</i> 65, 2000.</li>
+    <li>A. Jameson, “Aerodynamic design via control theory,” <i>Journal of Scientific Computing</i> 3, 1988.</li>
+    <li>J. R. R. A. Martins, P. Sturdza and J. J. Alonso, “The complex-step derivative approximation,” <i>ACM Transactions on Mathematical Software</i> 29, 2003.</li>
+    <li>A. Griewank and A. Walther, “Algorithm 799: revolve,” <i>ACM Transactions on Mathematical Software</i> 26, 2000.</li>
+    <li>D. J. Lea, M. R. Allen and T. W. N. Haine, “Sensitivity analysis of the climate of a chaotic system,” <i>Tellus A</i> 52, 2000.</li>
+    <li>P. J. Blonigan et al., “Toward a chaotic adjoint for LES,” arXiv:1702.06809, 2017.</li>
+    <li>M. Giles and S. Ulbrich, “Convergence of linearized and adjoint approximations for discontinuous solutions of conservation laws,” <i>SIAM Journal on Numerical Analysis</i> 48, 2010.</li>
+    <li>B. List, L.-W. Chen and N. Thuerey, “Learned turbulence modelling with differentiable fluid solvers,” <i>Journal of Fluid Mechanics</i> 949, 2022.</li>
+    <li>B. List, L.-W. Chen, K. Bali and N. Thuerey, “Differentiability in unrolled training of neural physics simulators on transient dynamics,” <i>Computer Methods in Applied Mechanics and Engineering</i> 433, 2025.</li>
+    <li>D. Kochkov et al., “Machine learning–accelerated computational fluid dynamics,” <i>Proceedings of the National Academy of Sciences</i> 118, 2021.</li>
+  </ul>
+</section>
