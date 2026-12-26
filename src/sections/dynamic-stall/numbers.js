@@ -11,7 +11,7 @@ module.exports = ({ FIG, UN, AF }) => {
   // example 3: the delay
   { const r = 100 * RD * 0.3 / 2 / 12, T = 0.0815 * r ** (-7 / 9) + 4.24; put('e3.r', r, 4); put('e3.T', T, 1); put('e3.t', T * 0.3 / 12, 3); put('e3.d', 100 * T * 0.3 / 12, 0); }
   { const l = UN.beddoes(DEEP), n = UN.beddoes({ ...DEEP, vortex: false }); put('lb.cv', max(...l.map(q => q.cv)), 2); put('lb.no', top(n, 'cn').cn, 2); put('lb.t', 7 * 0.5, 1); }
-  [[8, 'a'], [16, 'b']].forEach(([m, n]) => put('d.' + n, damp({ mean: m, amp: 3, k: 0.1 }), 2)); put('d.at', PI * 0.05, 2);
+  [[8, 'a'], [16, 'b']].forEach(([m, n]) => put('d.' + n, damp({ mean: m, amp: 3, k: 0.1 }), n === 'b' ? 1 : 2)); put('d.at', PI * 0.05, 2);
   { const W = PI * 5 * RD * 0.015; put('p5.W', W, 5); put('p5.E', 0.5 * 1.2 * 2500 * 0.25 * W, 2); put('p5.z', -0.015 / 5 / RD, 2); }
   { const V = 200 * 0.7 - 60, w = 200 / 6; put('p1.V', V, 0); put('p1.w', w, 2); put('p1.k', w * 0.4 / 2 / V, 4); put('p1.q', (200 / V) ** 2, 2); }
   { const c = 2 * PI * sin(17 * RD), X = (2 * sqrt(1.15 / c) - 1) ** 2; put('p2.c', c, 3); put('p2.X', X, 3); }
