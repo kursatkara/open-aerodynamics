@@ -104,7 +104,9 @@ const FIG = (() => {
 /* Figures of the section on panel methods. Uses fig.js (FIG) and airfoil.js (AF). Lengths in chords, speeds in V∞. */
 (() => {
   const { f, range, line, poly, area, text, dot, ring, arrow, frame, rows, add } = FIG, { PI, sin, cos, atan2, sqrt, abs, min, max, hypot, log, log10 } = Math, RD = 180 / PI, mid = { at: 'middle' }, kept = {};
-  const solve = (m, t, N) => { const k = [m, t, N].join(); return kept[k] || (kept[k] = AF.panels(AF.naca(m, 0.4, t).outline(N))); }, at = (m, t, N, deg) => solve(m, t, N).at(deg / RD);
+  const solve = (m, t, N) => { const k = [m, t, N].join(); return kept[k] || (kept[k] = AF.panels(AF.naca(m, 0.4, t).outline(N))); }, ends = r => r.mid.map((q, i) => ({ ...q, cp: 1 - ((r.g[i] + r.g[i + 1]) / 2) ** 2 }));
+  /* the solution with C_p from the strengths of the panels, eq. (9) of the notes; AF.panels adds up the velocity at the control points */
+  const at = (m, t, N, deg) => { const r = solve(m, t, N).at(deg / RD), mid = ends(r), a = deg / RD; let n = 0, x = 0; mid.forEach(q => { n -= q.cp * q.s * q.c; x += q.cp * q.s * q.n; }); return { ...r, mid, clp: n * cos(a) - x * sin(a), cd: n * sin(a) + x * cos(a), clv: r.clp }; };
   const REF = 0.74164;     // cl of the NACA 2412 at 4° with 480 panels; tools/numbers/panel-methods.js computes it again
   /* two vortices on the chord of a thin airfoil, circulations over V∞c, for the right-hand sides α - dz/dx at the control points */
   const lumps = (b, a = 1) => { const r = b[0] === 0 && b[1] === 0 ? [a, a] : b, h = PI / 2, g1 = h * (r[0] + r[1]) / (4 / 3); return { G: [g1, h * r[1] - g1 / 3] }; };
@@ -147,7 +149,7 @@ const FIG = (() => {
       return s; } });
 
   /* ---------- convergence ---------- */
-  add('order', { w: 340, h: 250, label: 'Error of the lift coefficient against the number of panels on logarithmic axes. The lift from the circulation falls with the slope minus two, the lift from the pressures with the slope minus one.', draw() {
+  add('order', { w: 340, h: 250, label: 'Error of the lift coefficient against the number of panels on logarithmic axes. The lift from the circulation and the lift from the pressures both fall with the slope minus two. The error of the second is about twice as large.', draw() {
     const N = [10, 20, 40, 80, 160], G = frame({ x0: 58, y0: 12, w: 264, h: 190, xmin: 1, xmax: 2.4, ymin: -4, ymax: -1, xt: N.map(n => log10(n)), yt: [-4, -3, -2, -1], fx: x => f(10 ** x, 0), fy: y => ['0.0001', '0.001', '0.01', '0.1'][y + 4], xlab: 'number of panels', ylab: 'error of cₗ', dx: 48 }), e = k => N.map(n => [log10(n), log10(abs(at(0.02, 0.12, n, 4)[k] - REF))]).filter(q => q[1] > -4.2);
     return G.svg + G.curve(e('cl'), 'accent', 2.4) + G.curve(e('clp'), 'exp', 2.4, '6 4') + e('cl').filter(q => q[1] > -4).map(q => dot([G.X(q[0]), G.Y(q[1])], 'accent', 4)).join('') + e('clp').map(q => dot([G.X(q[0]), G.Y(q[1])], 'exp', 4)).join('') + text([G.X(1.28), G.Y(-2.85)], 'from Γ', { c: 'accent', at: 'end', halo: true }) + text([G.X(1.95), G.Y(-1.55)], 'from pressures', { c: 'exp', at: 'middle', halo: true }); } });
 

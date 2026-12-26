@@ -175,14 +175,13 @@
       <tr><td>80</td><td>{{v:c80.cl}}</td><td>{{v:c80.cp}}</td><td>{{v:c80.cd}}</td><td>{{v:c80.min}}</td></tr>
       <tr><td>160</td><td>{{v:c160.cl}}</td><td>{{v:c160.cp}}</td><td>{{v:c160.cd}}</td><td>{{v:c160.min}}</td></tr></table>
     <p>With 40 panels the lift from \(\Gamma\) is within {{v:c40.e%}}% of the value for very many panels, {{v:ref}}. The drag of a potential flow is zero, so \(c_d\) in the table is pure numerical error. It is a free check that every solution should pass.</p>
-    <p>Some programs add up the velocity at the control points instead of using \(|\gamma|=V\). The order is then only one: \(c_l={{v:c40.v}}\) with 40 panels. Flat panels leave out the curvature of the surface, so the air inside is not quite at rest.</p>
     <h3>What goes wrong in practice</h3>
     <ul>
       <li><b>Uneven panels.</b> Neighbors that differ in length by more than a factor of two give wiggles in \(C_p\).</li>
       <li><b>A thin trailing edge.</b> Where the two sides are closer together than a panel is long, their equations become nearly the same, and the matrix is close to singular.</li>
       <li><b>A coarse or noisy outline.</b> \(C_p\) shows the curvature of the surface. Three digits in the coordinates are not enough.</li>
     </ul>
-  </div></div>
+  </div><aside><b>Another way to the speed.</b> Some programs add up the velocity at the control points instead of using \(|\gamma|=V\). The order is then only one: \(c_l={{v:c40.v}}\) with 40 panels. Flat panels leave out the curvature of the surface, so the air inside is not quite at rest.</aside></div>
 </section>
 
 <section class="slide" id="s-error" data-title="Check the answer">
