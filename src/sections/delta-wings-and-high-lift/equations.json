@@ -1,0 +1,9 @@
+{
+  "polhamus": "C_L=K_p\\sin\\alpha\\cos^2\\alpha+K_v\\cos\\alpha\\sin^2\\alpha",
+  "stall": "V_s=\\sqrt{\\frac{2W}{\\rho_\\infty S\\,C_{L,\\max}}}",
+  "flap": "\\Delta c_l=2\\left[(\\pi-\\theta_h)+\\sin\\theta_h\\right]\\eta",
+  "slender": "\\frac{dL}{dx}=V_\\infty\\frac{d}{dx}\\left(\\rho\\pi s^2\\,V_\\infty\\alpha\\right)=2\\pi\\rho V_\\infty^2\\alpha\\;s\\,\\frac{ds}{dx}",
+  "jones": "C_L=\\frac\\pi2A\\!R\\;\\alpha,\\qquad C_{D,i}=\\frac{C_L^2}{\\pi A\\!R}=\\tfrac12C_L\\,\\alpha",
+  "kv": "K_v=\\frac{K_p-K_p^2K_i}{\\cos\\Lambda}",
+  "cost": "N_{\\text{resolved}}\\sim Re_L^{13/7},\\qquad N_{\\text{modeled}}\\sim Re_L"
+}

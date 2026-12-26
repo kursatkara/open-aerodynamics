@@ -201,7 +201,62 @@
     {
       "n": 4,
       "group": "Fundamentals",
-      "title": "Wings"
+      "title": "Wings",
+      "summary": "Wings with tips: trailing vortices, induced drag, and what span, sweep and flaps do.",
+      "sections": [
+        {
+          "slug": "downwash-and-trailing-vortices",
+          "title": "Downwash and Trailing Vortices",
+          "level": "Undergraduate, with two graduate pages",
+          "summary": "Why a wing with tips has drag without friction, and how its wake acts on other airplanes and on the ground.",
+          "description": "Trailing vortices and downwash of a finite wing: notes and slides to write on, live figures, practice problems with worked solutions and a Colab notebook. Induced drag, the law of Biot and Savart, horseshoe vortices, wakes, ground effect, the Trefftz plane and formation flight.",
+          "playground": "finite-wing",
+          "figure": "behind",
+          "notebook": "notebooks/downwash-and-trailing-vortices.ipynb",
+          "scripts": [
+            "wing.js"
+          ]
+        },
+        {
+          "slug": "lifting-line-theory",
+          "title": "Lifting-Line Theory and Induced Drag",
+          "level": "Undergraduate, with two graduate pages",
+          "summary": "The lift distribution of a straight wing, why the ellipse is best, and what aspect ratio, taper and twist change.",
+          "description": "Prandtl’s lifting-line theory: notes and slides to write on, live figures, practice problems with worked solutions and a Colab notebook. Elliptic and general loads, induced drag, taper and twist, lift slope, drag in level flight, the best load with a bending limit, and very slender wings.",
+          "playground": "finite-wing",
+          "figure": "load",
+          "notebook": "notebooks/lifting-line-theory.ipynb",
+          "scripts": [
+            "wing.js"
+          ]
+        },
+        {
+          "slug": "vortex-lattice-and-swept-wings",
+          "title": "Vortex Lattice and Swept Wings",
+          "level": "Undergraduate, with two graduate pages",
+          "summary": "A wing as a net of horseshoe vortices, and what sweep does to lift, Mach number, stall and stability.",
+          "description": "The vortex lattice method: notes and slides to write on, live figures, practice problems with worked solutions and a Colab notebook. Quarter-point rule, lift slope of short and swept wings, normal Mach number, tip stall and pitch-up, the Prandtl–Glauert rule for wings, induced drag and cost.",
+          "playground": "finite-wing",
+          "figure": "lattice",
+          "notebook": "notebooks/vortex-lattice-and-swept-wings.ipynb",
+          "scripts": [
+            "wing.js"
+          ]
+        },
+        {
+          "slug": "delta-wings-and-high-lift",
+          "title": "Delta Wings and High Lift",
+          "level": "Undergraduate, with three graduate pages",
+          "summary": "How the vortices of a slender wing, and the flaps and slats of an airliner, give enough lift to land.",
+          "description": "Delta wings and high-lift systems: notes and slides to write on, live figures, practice problems with worked solutions and a Colab notebook. Vortex lift and the suction analogy, vortex breakdown, stall speed, flaps, slats and slots, slender-wing theory, and simulations of maximum lift.",
+          "playground": "finite-wing",
+          "figure": "delta",
+          "notebook": "notebooks/delta-wings-and-high-lift.ipynb",
+          "scripts": [
+            "wing.js"
+          ]
+        }
+      ]
     },
     {
       "n": 5,
@@ -474,6 +529,17 @@
         "boundary.js",
         "layers.js"
       ]
+    },
+    {
+      "slug": "finite-wing",
+      "title": "Finite Wing",
+      "scripts": [
+        "wing.js"
+      ],
+      "summary": "Change the aspect ratio, taper and twist, and watch the lift along the span, the downwash and the induced drag.",
+      "description": "Interactive finite wing by Prandtl’s lifting-line theory: circulation, section lift and induced angle along the span, the flow in the wake, and induced drag for tapered, twisted and elliptic wings.",
+      "image_alt": "Finite wing planform with its lift distribution along the span, the flow in the wake behind it, and a table with induced drag and span efficiency",
+      "section": "lifting-line-theory"
     },
     {
       "slug": "mach-waves-sonic-boom",
