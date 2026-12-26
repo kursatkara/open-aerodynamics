@@ -1,0 +1,14 @@
+{
+  "tri": "\\mathbf V_g=\\mathbf V_a+\\mathbf W,\\qquad\\sin\\beta=\\frac{W_\\perp}{V_a},\\qquad V_g=V_a\\cos\\beta+W_\\parallel",
+  "trip": "t=\\frac D{V_a-W}+\\frac D{V_a+W}=\\frac{2D}{V_a}\\,\\frac1{1-(W/V_a)^2}",
+  "wing": "\\Delta n=\\frac{\\rho aV_a}{2\\,m/S}\\,\\frac wg",
+  "rotor": "\\Delta n=\\frac{\\rho A\\,\\Omega R\\,\\sigma a}{4m}\\,\\frac wg",
+  "heave": "m\\dot z_v=\\tfrac12\\rho V_aSa\\,(w-z_v)\\quad\\Rightarrow\\quad\\tau_h=\\frac{2\\,m/S}{\\rho aV_a}",
+  "rms": "\\sigma_n=\\frac{\\sigma_w}{g\\,\\tau_h}\\sqrt{\\frac{\\tau_h}{\\tau_h+T_w}},\\qquad T_w=\\frac L{V_a}",
+  "tilt": "\\tan\\theta=\\frac{\\rho fW^2}{2mg},\\qquad W_\\text{max}=\\sqrt{\\frac{2mg\\tan\\theta_\\text{max}}{\\rho f}}",
+  "hold": "\\ddot x+2\\zeta\\omega_c\\dot x+\\omega_c^2x=\\frac{\\Delta D}m\\quad\\Rightarrow\\quad\\delta x=\\frac{\\Delta D}{m\\,\\omega_c^2}",
+  "rice": "N(n)=N_0\\,e^{-n^2/2\\sigma_n^2}",
+  "snell": "\\frac{\\cos\\theta}{V_a+U(z)\\cos\\theta}=\\text{constant}",
+  "weib": "P(U>u)=\\exp\\Bigl[-\\Bigl(\\frac uc\\Bigr)^k\\Bigr],\\qquad c=\\frac{\\overline U}{\\Gamma(1+1/k)}",
+  "sixdof": "\\begin{aligned}m(\\dot{\\mathbf v}+\\boldsymbol\\omega\\times\\mathbf v)&=\\mathbf F_\\text{aero}(\\mathbf v_a,\\boldsymbol\\omega_a,\\delta)+m\\mathbf R^{\\mathsf T}\\mathbf g\\\\ \\mathbf J\\dot{\\boldsymbol\\omega}+\\boldsymbol\\omega\\times\\mathbf J\\boldsymbol\\omega&=\\mathbf M_\\text{aero}(\\mathbf v_a,\\boldsymbol\\omega_a,\\delta)\\\\ \\mathbf v_a&=\\mathbf v-\\mathbf R^{\\mathsf T}\\mathbf W(\\mathbf x,t)\\end{aligned}"
+}
