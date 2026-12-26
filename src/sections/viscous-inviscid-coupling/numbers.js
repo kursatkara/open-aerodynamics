@@ -10,7 +10,7 @@ module.exports = ({ VI, FIG }) => {
   // the coefficient of dH/ds for prescribed speed, for the coupled problem and for prescribed mass defect
   const hs = H => VI.tur.Hs(H, 3000), g = H => (hs(H + 1e-4) - hs(H - 1e-4)) / 2e-4 / hs(H), A = (H, e) => g(H) - (e ? (H - 1) / (H * (H + 1 + 1 / e)) : 0);
   put('h.min', lowest(3000), 1); [2, 3.1, 4].forEach((H, i) => { put(`c${i}.d`, A(H, 0), 3); put(`c${i}.e`, A(H, 0.5), 3); put(`c${i}.i`, A(H, 1e12), 3); }); put('c.eps', 1 / (3 / (4 * g(4)) - 5), 2);
-  put('d.x4', 100 * direct(0.02, 4, 1e6, 0.4).stop, 0); put('d.x8', 100 * direct(0.02, 8, 1e6, 0.4).stop, 0); put('d.H', last(r8.upper).H, 1);
+  put('d.x4', 100 * direct(0.02, 4, 1e6, 0.4).stop, 0); put('d.x8', 100 * direct(0.02, 8, 1e6, 0.4).stop, 0); put('d.H', last(r8.upper).H, 1); put('d.H8', last(direct(0.02, 8, 1e6, 0.4).out).H, 1);
   // example 3
   { const { U, D: d, K, M } = model, lay = u => M - K * (u - U), out = m => U + d * m; let u = U; for (let i = 1; i < 4; i++) { u = out(lay(u)); put(`e3.u${i}`, u, 2); } put('e3.DK', d * K, 1); put('e3.u', U + d * M / (1 + d * K), 2); put('e3.m', 1e3 * M / (1 + d * K), 1); u = U; for (let i = 1; i < 4; i++) { u += 0.5 * (out(lay(u)) - u); put(`e3.r${i}`, u, 3); } put('e3.f', 1 - 0.5 * (1 + d * K), 2); }
   put('n.st', r4.state.m.length, 0); put('n.un', 2 * r4.state.m.length, 0); put('n.it', r4.iter + 1, 0);

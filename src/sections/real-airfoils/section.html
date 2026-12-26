@@ -13,7 +13,7 @@
   </div>
   <div class="r"><div>
     <h2>The idea</h2>
-    <p>Inviscid theory gives the lift of an airfoil within a few percent, and it is silent about two questions: how large is the <b>drag</b>, and at which angle does the lift end, the <b>stall</b>? Both answers lie in a layer that covers a few percent of the chord.</p>
+    <p>Inviscid theory gives the lift of an airfoil at small angles, some 10% too high, and it is silent about two questions: how large is the <b>drag</b>, and at which angle does the lift end, the <b>stall</b>? Both answers lie in a layer that covers a few percent of the chord.</p>
   </div><aside>The figure is computed and drawn at its true thickness: NACA 2412, \(\alpha=6^\circ\), \(Re=10^6\).</aside></div>
   {{fig:layer}}
   <div class="r"><div>
@@ -50,7 +50,7 @@
       <tr><td>Thickness, turbulent</td><td>\(0.37\,c/Re^{1/5}\)</td><td><b>{{v:e1.d}} mm</b></td></tr>
       <tr><td>Displacement, \(u/u_e=(y/\delta)^{1/7}\)</td><td>\(\delta^*=\delta/8\)</td><td>{{v:e1.ds}} mm</td></tr>
       <tr><td>Thickness, if laminar</td><td>\(5c/\sqrt{Re}\)</td><td>{{v:e1.lam}} mm</td></tr></table>
-    <p>The turbulent layer is {{v:e1.p}}% of the chord thick, and the outer flow sees an airfoil that is a few millimeters thicker. This is why the inviscid pressures are so good.</p>
+    <p>The turbulent layer is {{v:e1.p}}% of the chord thick, and the outer flow sees an airfoil that is a few millimeters thicker. This is why inviscid pressures are close to the measured ones.</p>
   </div></div>
 </section>
 
@@ -80,7 +80,7 @@
     <p>In two-dimensional flow at low speed there is no wave drag and no induced drag. What remains is called <b>profile drag</b>, and it has two parts:</p>
     {{eq:split}}
     <p><b>Friction drag</b> is the sum of \(\tau_w\). <b>Pressure drag</b> appears because the layer displaces the outer flow, most of all near the trailing edge. The pressure there stays below its inviscid value and no longer balances the pressure at the nose.</p>
-    <p>For the NACA 0012 at \(\alpha=0\) friction makes up {{v:d.share}}% of the drag. From 0° to 14° it hardly changes, while the pressure drag grows from {{v:d.p0}} to {{v:d.p14}}.</p>
+    <p>For the NACA 0012 at \(\alpha=0\) friction makes up {{v:d.share}}% of the drag. From 0° to 14° it falls from {{v:d.f0}} to {{v:d.f14}}, while the pressure drag grows from {{v:d.p0}} to {{v:d.p14}}.</p>
   </div>{{fig:split}}</div>
   <div class="r"><div>
     <h3>The drag is in the wake</h3>
@@ -90,7 +90,7 @@
   </div><aside>Curves: coupled calculation, \(Re=6\times10^6\), layers tripped at 5% of the chord. Circles: C. L. Ladson, NASA TM 4074 (1988).</aside></div>
   <h3>Example 2: NACA 0012 at \(\boldsymbol{\alpha=0}\)</h3>
   <div class="r"><div>
-    <p class="problem">At \(Re=6\times10^6\), with turbulent layers, a calculation gives at the trailing edge of each side \(\theta_{te}={{v:e2.th}}\,c\), \(H_{te}={{v:e2.H}}\) and \(u_{e,te}={{v:e2.u}}\,V_\infty\). Find the drag coefficient, and compare it with the flat plate.</p>
+    <p class="problem">At \(Re=6\times10^6\), with turbulent layers, a calculation gives on each side, at \(x/c={{v:e2.x}}\) where it is ended ahead of the trailing edge, \(\theta_{te}={{v:e2.th}}\,c\), \(H_{te}={{v:e2.H}}\) and \(u_{e,te}={{v:e2.u}}\,V_\infty\). Find the drag coefficient, and compare it with the flat plate.</p>
     <p>\(c_d=2(2)({{v:e2.th}})({{v:e2.u}})^{{{v:e2.n}}}=\mathbf{{{v:e2.cd}}}\). The measured value is 0.0081.</p>
     <p>The plate gives \(2C_f=2(0.074)/(6\times10^6)^{1/5}={{v:e2.plate}}\), less by a factor of {{v:e2.f}}. The air flows faster than \(V_\infty\) over most of the airfoil, and a plate has no pressure drag.</p>
   </div></div>
@@ -108,7 +108,7 @@
 <section class="slide" id="s-example2" data-title="Example 2">
   <h2>Example 2: drag from the trailing edge</h2>
   {{eq:sy}}
-  <p>NACA 0012, \(\alpha=0\), each side: \(\theta_{te}={{v:e2.th}}\,c\), \(H_{te}={{v:e2.H}}\), \(u_{e,te}={{v:e2.u}}\,V_\infty\)</p>
+  <p>NACA 0012, \(\alpha=0\), each side at \(x/c={{v:e2.x}}\): \(\theta_{te}={{v:e2.th}}\,c\), \(H_{te}={{v:e2.H}}\), \(u_{e,te}={{v:e2.u}}\,V_\infty\)</p>
   <div class="space"><span>Solution</span></div>
   <p class="foot">Answer: \(c_d={{v:e2.cd}}\). Measured: 0.0081. Flat plate: {{v:e2.plate}}</p>
 </section>
@@ -241,7 +241,7 @@
   {{fig:compare}}
   <div class="r"><div>
     <p>NACA 0012 at \(Re=6\times10^6\), with grit near the nose so that both layers are turbulent. The line on the right is the calculation of the live figure: inviscid pressures, then the layers, then the formula of Squire and Young.</p>
-    <p>Up to about 8° both the lift and the drag agree within some percent. Above that the measured lift falls below the inviscid line. It reaches {{v:s.max}} at {{v:s.a}}°, and one degree later it is {{v:s.after}}, while the drag has jumped from {{v:s.cd0}} to {{v:s.cd1}}.</p>
+    <p>Up to about 8° the drag agrees within some percent. The inviscid lift is {{v:l.4}}% too high at 4° and {{v:l.8}}% at 8°, and the gap widens above that. The measured lift reaches {{v:s.max}} at {{v:s.a}}°, and one degree later it is {{v:s.after}}, while the drag has jumped from {{v:s.cd0}} to {{v:s.cd1}}.</p>
     <h3>What the simple calculation cannot do</h3>
     <p>It follows the flow in one direction: outer flow first, then the layer. For the NACA 2412 at \(Re=10^6\) it puts separation at {{v:sep.8}}% of the chord at 8°, {{v:sep.12}}% at 12° and {{v:sep.16}}% at 16°. This is a warning, not a prediction. A separated layer is thick. It changes the outer flow, the suction falls, and with it the pressure rise that caused the separation. To find the lift near stall the outer flow and the layer have to be solved <b>together</b>. The next section does this.</p>
   </div><aside>Data: C. L. Ladson, NASA TM 4074 (1988), as given by NASA’s Turbulence Modeling Resource. Even in a good tunnel \(c_{l,max}\) differs from test to test, because the stalled flow is three-dimensional and touches the side walls.</aside></div>

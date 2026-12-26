@@ -22,7 +22,7 @@
     return s + arrow([2, 62], [44, 62], 'stream', 2.6) + text([2, 50], 'V∞', { c: 'stream' }); } });
 
   /* ---------- drag, split ---------- */
-  add('split', { w: 340, h: 250, label: 'Drag coefficient of the NACA 0012 at a Reynolds number of 6 million with tripped layers against the angle of attack. The friction part stays near 0.0067, the pressure part grows from 0.0012 to 0.012. Measured values lie close to the sum.', draw() {
+  add('split', { w: 340, h: 250, label: 'Drag coefficient of the NACA 0012 at a Reynolds number of 6 million with tripped layers against the angle of attack. The friction part falls slowly from 0.0068 to 0.0058, the pressure part grows from 0.0012 to 0.012. Measured values lie close to the sum.', draw() {
     const l = polar('0012 6 trip').filter(q => q.a >= 0 && q.a <= 14), G = frame({ x0: 50, y0: 14, w: 276, h: 190, xmin: 0, xmax: 14, ymin: 0, ymax: 0.02, xt: range(0, 14, 2), yt: range(0, 0.02, 0.005), fy: y => f(y, 3), xlab: 'angle of attack α, degrees', ylab: 'drag', dx: 42 }), p = k => l.map(q => [G.X(q.a), G.Y(q[k])]);
     return G.svg + area([...p('cf'), [G.X(14), G.Y(0)], [G.X(0), G.Y(0)]], 'turbulent', 'none', 0) + area([...p('cd'), ...p('cf').reverse()], 'soft', 'none', 0) + G.curve(l.map(q => [q.a, q.cf]), 'turbulent-ink', 1.6) + G.curve(l.map(q => [q.a, q.cd]), 'accent', 2.6) + FORCE.filter(q => q[0] > -0.5 && q[0] < 14.1).map(q => dot([G.X(max(0, q[0])), G.Y(q[2])], 'ink', 3.6, true)).join('') + text([G.X(5), G.Y(0.003)], 'friction', { c: 'turbulent-ink', at: 'middle' }) + text([G.X(12.1), G.Y(0.0088)], 'pressure', mid) + text([G.X(4), G.Y(0.0112)], 'total', { c: 'accent', at: 'middle' }); } });
 
@@ -35,7 +35,7 @@
   add('profiles', { w: 340, h: 250, label: 'Laminar velocity profiles: on a flat plate, in an outer flow that slows down, and at separation, where the profile leaves the wall with zero slope.', draw() {
     const G = frame({ x0: 40, y0: 12, w: 286, h: 194, xmin: 0, xmax: 1, ymin: 0, ymax: 8, xt: [0, 0.5, 1], yt: [0, 2, 4, 6, 8], fx: x => f(x, 1), xlab: 'u / uₑ', ylab: 'distance from the wall', dx: 32 }); let s = G.svg;
     for (const [m, c, w] of [[0, 'mach', 2.2], [-0.06, 'exp', 2.2], [BL.SEP, 'accent', 2.8]]) { const q = BL.similar(m); s += G.curve(range(0, 8, 0.1).map(e => [q.u(e), e]), c, w); }
-    return s + text([G.X(0.58), G.Y(1.35)], 'flat plate', { c: 'mach', halo: true }) + text([G.X(0.36), G.Y(4.45)], 'at separation', { c: 'accent', at: 'end', halo: true }) + text([G.X(0.36), G.Y(3.6)], 'zero slope at the wall', { c: 'accent', at: 'end', halo: true, cls: 'tick' }); } });
+    return s + text([G.X(0.58), G.Y(1.35)], 'flat plate', { c: 'mach', halo: true }) + text([G.X(0.36), G.Y(5.5)], 'at separation', { c: 'accent', at: 'end', halo: true }) + text([G.X(0.36), G.Y(4.9)], 'zero slope', { c: 'accent', at: 'end', halo: true, cls: 'tick' }) + text([G.X(0.36), G.Y(4.35)], 'at the wall', { c: 'accent', at: 'end', halo: true, cls: 'tick' }); } });
 
   /* ---------- three types of stall ---------- */
   add('stalls', { w: 704, h: 252, label: 'Sketches of three types of stall. Trailing-edge stall: separation creeps forward from the trailing edge and the lift curve bends over gently. Leading-edge stall: the flow leaves the nose suddenly and the lift drops at once. Thin-airfoil stall: a long bubble grows from the leading edge, the slope falls early and the maximum is low.', draw() {

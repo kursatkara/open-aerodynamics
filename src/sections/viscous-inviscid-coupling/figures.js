@@ -10,7 +10,10 @@
   /* C. L. Ladson, NASA TM 4074 (1988): NACA 0012, Re = 6 million, M = 0.15, transition fixed with 120 grit: [α in degrees, cl, cd] */
   const FORCE = [[-0.01, -0.0120, 0.00811], [2.15, 0.2236, 0.00823], [4.11, 0.4397, 0.00879], [6.01, 0.6487, 0.00842], [8.08, 0.8701, 0.00995], [10.10, 1.0775, 0.01175], [11.23, 1.1849, 0.01248], [12.13, 1.2720, 0.01282], [13.26, 1.3699, 0.01408], [14.30, 1.4571, 0.01628], [15.27, 1.5280, 0.01790], [16.16, 1.5838, 0.02093], [17.24, 1.6347, 0.02519], [18.18, 1.1886, 0.25194]];
   /* the boundary layer equations marched along the upper side with the inviscid speed prescribed, from the turbulent station of r at x0 */
-  const direct = (m, a, Re, x0) => { const r = solve(m, a, Re), g = r.inv.g, l = r.upper, i0 = l.findIndex(q => q.turb && q.x >= x0); let st = l[i0]; const out = [{ x: st.x, H: st.H }]; for (const p of l.slice(i0 + 1)) { const n = VI.step(st, abs(g[p.i]), 0, p.s - st.s, 1 / Re, 'tur'); if (!n.ok) return { out, stop: p.x }; st = { ...n, s: p.s }; out.push({ x: p.x, H: n.H }); } return { out, stop: null }; };
+  const direct = (m, a, Re, x0) => { const r = solve(m, a, Re), g = r.inv.g, l = r.upper, i0 = l.findIndex(q => q.turb && q.x >= x0); let st = l[i0]; const out = [{ x: st.x, H: st.H }], M = 64;
+    // steps much shorter than a panel, so that the march comes close to the singularity before it fails
+    for (let k = i0 + 1; k < l.length; k++) for (let j = 1; j <= M; j++) { const a = l[k - 1], b = l[k], t = j / M, mix = (p, q) => p + t * (q - p), s = mix(a.s, b.s), x = mix(a.x, b.x), n = VI.step(st, mix(abs(g[a.i]), abs(g[b.i])), 0, s - st.s, 1 / Re, 'tur'); if (!n.ok) return { out, stop: x }; st = { ...n, s }; out.push({ x, H: n.H }); }
+    return { out, stop: null }; };
   /* a model of the coupling: outer flow u = U + D m, layer m = M - K (u - U) */
   const model = { U: 0.9, D: 50, K: 0.03, M: 0.004 };
 
@@ -41,7 +44,7 @@
   const lowest = R => { let b = [9, 0]; for (let H = 2; H < 5; H += 0.001) { const v = VI.tur.Hs(H, R); if (v < b[0]) b = [v, H]; } return b[1]; };
 
   /* ---------- the direct method stops ---------- */
-  add('direct', { w: 340, h: 256, label: 'Shape factor on the rear upper side of the NACA 2412 at 8 degrees. With the inviscid speed prescribed it grows without bound and the calculation stops at 98 percent of the chord. The coupled solution passes the trailing edge with H = 2.2.', draw() {
+  add('direct', { w: 340, h: 256, label: 'Shape factor on the rear upper side of the NACA 2412 at 8 degrees. With the inviscid speed prescribed its slope grows without bound, and the calculation stops with H = 3 at 98 percent of the chord. The coupled solution passes the trailing edge with H = 2.2.', draw() {
     const G = frame({ x0: 46, y0: 12, w: 280, h: 200, xmin: 0.8, xmax: 1, ymin: 1, ymax: 4, xt: range(0.8, 1, 0.05), yt: range(1, 4, 1), fx: x => f(x, 2), xlab: 'x/c', ylab: 'shape factor H', dx: 28 }), d = direct(0.02, 8, 1e6, 0.4), r = solve(0.02, 8, 1e6), e = d.out[d.out.length - 1];
     return G.svg + G.curve(d.out.filter(q => q.x >= 0.8).map(q => [q.x, q.H]), 'comp', 2.6) + ring([G.X(e.x), G.Y(e.H)], 6, 'comp', 2.4) + G.curve(r.upper.filter(q => q.x >= 0.8).map(q => [q.x, q.H]), 'accent', 2.8) + text([G.X(0.962), G.Y(3.1)], 'uₑ prescribed: no', { c: 'comp', at: 'end', halo: true }) + text([G.X(0.962), G.Y(2.88)], 'solution beyond', { c: 'comp', at: 'end', halo: true }) + text([G.X(0.90), G.Y(1.3)], 'coupled', { c: 'accent', at: 'middle', halo: true }); } });
 
