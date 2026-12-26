@@ -1,0 +1,388 @@
+<!-- One source for the notes and the slides. The comment at the top of ../thin-airfoil-theory/section.html lists what can be used. -->
+
+<section class="page" id="n-idea" data-title="The idea">
+  <div class="first">
+  <p class="eyebrow">Foundations</p>
+  <h1>Vorticity and Circulation</h1>
+  <dl class="facts"><div><dt>Level</dt><dd>Undergraduate. Three pages near the end are for graduate students.</dd></div><div><dt>Before you start</dt><dd>Conservation of mass, and partial derivatives.</dd></div><div><dt>Afterwards you can</dt><dd>say whether a flow turns, compute the circulation around a curve, and find the velocity and the pressure of a vortex.</dd></div></dl>
+  </div>
+  <div class="r"><div>
+    <h2>The idea</h2>
+    <p>Mark a small square of air and follow it for a moment. It moves to a new place, and it may also turn and change its shape. In general it does all of this at once.</p>
+  </div><aside>Turning means turning of the element itself, not motion along a curved path. The seats of a Ferris wheel go around in a circle and do not turn.</aside></div>
+  {{fig:motions}}
+  <div class="r"><div>
+    <p>How fast the element turns is measured by the <b>vorticity</b>. It is a property of each point. The total turning inside a closed curve is the <b>circulation</b>. It is a property of the curve. Lift, induced drag and boundary layers are all described with these two quantities.</p>
+    <p>Outside boundary layers and wakes the air does not turn at all. There a much simpler theory is enough, potential flow. This section shows why.</p>
+  </div></div>
+</section>
+
+<section class="slide title" id="s-title" data-title="Vorticity and circulation">
+  <p class="eyebrow">Foundations</p>
+  <h2>Vorticity and Circulation</h2>
+  <p class="big">Air can go around in a circle without turning. How?</p>
+  {{fig:motions}}
+</section>
+
+<section class="page" id="n-element" data-title="Rotation and strain">
+  <h2>Rotation and strain</h2>
+  <div class="r"><div>
+    <p>In a plane flow with the velocity \((u,v)\) take two short lines in the element, one along \(x\) and one along \(y\). The line along \(x\) turns counterclockwise at the rate \(\partial v/\partial x\). The line along \(y\) turns counterclockwise at the rate \(-\partial u/\partial y\). Their mean is the angular velocity of the element, and the vorticity is defined as twice this value:</p>
+    {{eq:vort}}
+    <p>In three dimensions the vorticity is a vector, \(\boldsymbol\omega=\nabla\times\mathbf V\). Its direction is the axis of the turning.</p>
+  </div><aside>The factor 2 is only a convention. It saves writing \(\tfrac12\) in all later equations.</aside></div>
+  <div class="r"><div>
+    <p>The two lines also turn relative to each other. Their angle closes at the rate \(2\varepsilon_{xy}\), where</p>
+    {{eq:strain}}
+    <p>is the <b>rate of shear strain</b>. Strain changes the shape of the element, and viscous stresses are proportional to it. Rotation alone causes no stress.</p>
+    <h3>Example 1: three simple flows</h3>
+    <p class="problem">Find the vorticity and the shear strain of (a) a shear flow \(u=ky\), \(v=0\); (b) a body of fluid that turns like a solid, \(u=-\Omega y\), \(v=\Omega x\); (c) the flow \(u=ky\), \(v=kx\).</p>
+    <p>(a) \(\omega_z=-k\) and \(\varepsilon_{xy}=k/2\). The flow is straight, and still each element turns clockwise.</p>
+    <p>(b) \(\omega_z=2\Omega\) and \(\varepsilon_{xy}=0\). Elements turn and keep their shape.</p>
+    <p>(c) \(\omega_z=0\) and \(\varepsilon_{xy}=k\). Elements are only stretched along the diagonal \(y=x\).</p>
+    <p>Shear (a) is the sum of (b) with \(\Omega=-k/2\) and (c) with \(k/2\): half turning, half stretching.</p>
+  </div><aside>In a boundary layer \(\partial u/\partial y\) is large, so the vorticity is about \(-\partial u/\partial y\). A boundary layer is a layer of vorticity.</aside></div>
+</section>
+
+<section class="slide" id="s-element" data-title="Rotation and strain">
+  <h2>An element turns and is sheared</h2>
+  <div class="c2 w">
+    <div>
+      <p class="tag">Vorticity: twice the angular velocity</p>
+      <div class="eq">\[ \omega_z=\frac{\partial v}{\partial x}-\frac{\partial u}{\partial y} \]</div>
+      <p class="tag">Rate of shear strain</p>
+      <div class="eq">\[ \varepsilon_{xy}=\frac12\left(\frac{\partial v}{\partial x}+\frac{\partial u}{\partial y}\right) \]</div>
+    </div>
+    <div class="space"><span>Sketch an element in \(u=ky\), \(v=0\) at two times</span></div>
+  </div>
+</section>
+
+<section class="page" id="n-linear" data-title="See it change">
+  <h2>See it change</h2>
+  <p>Every smooth flow looks like this near a point, seen from an observer who moves along: \(u=ay\), \(v=bx\). The dashed square is an element at the start, the orange shape is the same element a little later.</p>
+  {{fig:linear}}
+  <div class="r"><div>
+    <h3>Try this</h3>
+    <ol>
+      <li>Set \(a=1\), \(b=0\). This is the shear flow. Do the elements turn, although all streamlines are straight?</li>
+      <li>Set \(b=-a\). What happens to the shape of the element?</li>
+      <li>Set \(b=a\). What are the streamlines now? In which direction is the element stretched?</li>
+      <li>Hold \(a=1\) and lower \(b\) from 1 to \(-1\). Where do the streamlines close?</li>
+    </ol>
+  </div><aside>The streamlines are the lines \(ay^2-bx^2=\) const. They are closed when \(ab<0\), that is, when the rotation is stronger than the strain.</aside></div>
+  <div class="lines"><span>What I found</span></div>
+</section>
+
+<section class="slide" id="s-linear" data-title="Live: flow near a point">
+  <h2>Shear is half turning and half stretching</h2>
+  {{fig:linear}}
+</section>
+
+<section class="page" id="n-circulation" data-title="Circulation">
+  <h2>Circulation</h2>
+  <div class="r"><div>
+    <p>Walk once around a closed curve \(C\) and add up the velocity along the way. With the sign that is usual in aerodynamics, where a <b>clockwise</b> circulation is positive, this sum is</p>
+    {{eq:gamma}}
+    <p>The integral itself goes around counterclockwise. The minus sign makes \(\Gamma\) positive for a wing that lifts in a stream from left to right.</p>
+    <p><b>Stokes’ theorem</b> connects the curve with everything inside it:</p>
+    {{eq:stokes}}
+    <p>The reason is simple. Divide the area into small cells. Along every inner edge two neighbors contribute with opposite signs, and only the outer edges remain.</p>
+  </div><aside><p>Many books on fluid mechanics leave out the minus sign. Check the convention before you compare results.</p><p>The unit is m²/s.</p></aside></div>
+  {{fig:stokes}}
+  <div class="r"><div>
+    <h3>Example 2: circulation of a boundary layer</h3>
+    <p class="problem">The speed outside a boundary layer is 40 m/s. Find the circulation around a rectangle that is 10 mm long, stands on the wall and reaches out of the layer.</p>
+    <p>Along the wall the velocity is zero, and on the two short sides the contributions cancel. Only the top counts: \(\Gamma=40(0.010)=\mathbf{{{v:e2.G}}}\) m²/s, whatever the profile looks like.</p>
+  </div><aside>Per unit length the layer carries the circulation \(V_e\). Panel methods use this: they replace the boundary layer by a vortex sheet of strength \(\gamma=V_e\).</aside></div>
+</section>
+
+<section class="slide" id="s-circulation" data-title="Circulation">
+  <h2>Add up the velocity around a closed curve</h2>
+  {{fig:stokes}}
+  <div class="c2">
+    <div>
+      {{eq:gamma}}
+    </div>
+    <div>
+      {{eq:stokes}}
+    </div>
+  </div>
+</section>
+
+<section class="page" id="n-vortex" data-title="The line vortex">
+  <h2>The line vortex</h2>
+  <div class="r"><div>
+    <p>Let air move in circles around a point with a speed that falls as \(1/r\):</p>
+    {{eq:line}}
+    <p>The circulation around every circle is \(2\pi rV_\theta=\Gamma\), for a small and for a large radius. By Stokes’ theorem there is no vorticity between two circles. All of it is concentrated at the center.</p>
+    <p>So the elements move on circles and do not turn. The side of an element that is closer to the center moves faster, and this just balances the turning of the path.</p>
+    <p>At \(r=0\) the speed would be infinite. Real vortices have a <b>core</b>, in which the air turns almost like a solid. The simplest model is the Rankine vortex: solid rotation for \(r<r_c\), and {{ref:line}} outside.</p>
+  </div><aside>In a bathtub vortex a small floating cross goes around the center, but it keeps pointing in nearly the same direction. In the core it begins to spin.</aside></div>
+  <div class="r"><div>
+    <p><b>Pressure.</b> The air stays on its circle because the pressure is lower toward the center:</p>
+    {{eq:radial}}
+    <p>Outside the core Bernoulli’s equation gives the same result, and the pressure at the edge is \(p_\infty-\tfrac12\rho V_c^2\) with \(V_c=\Gamma/(2\pi r_c)\). Inside, \(V_\theta=V_cr/r_c\), and integration gives another \(\tfrac12\rho V_c^2\). In the center of a Rankine vortex</p>
+    {{eq:center}}
+    <h3>Example 3: a tornado</h3>
+    <p class="problem">The largest wind speed is 80 m/s at a radius of 100 m. Find the circulation and the pressure drop in the center, with \(\rho=1.1\) kg/m³.</p>
+    <p>\(\Gamma=2\pi(100)(80)=\mathbf{{{v:e3.G}}}\) m²/s, and \(p_\infty-p(0)=1.1(80)^2=\mathbf{{{v:e3.p}}}\) kPa, about 7% of an atmosphere.</p>
+  </div><aside>Bernoulli’s equation may not be used across the core. There the flow has vorticity, and the constant differs from streamline to streamline.</aside></div>
+</section>
+
+<section class="slide" id="s-vortex" data-title="The line vortex">
+  <h2>Around in circles, without turning</h2>
+  <div class="c2 w">
+    <div>
+      {{eq:line}}
+      <p class="tag">Pressure in the center of a Rankine core</p>
+      {{eq:center}}
+      <p class="ask">Why may Bernoulli’s equation not be used from the outside to the center?</p>
+    </div>
+    <div class="space"><span>Integrate \(dp/dr=\rho V_\theta^2/r\)</span></div>
+  </div>
+</section>
+
+<section class="page" id="n-core" data-title="See it change">
+  <h2>See it change: a vortex with a core</h2>
+  <p>Speed and pressure along a line through the center. The core is smooth, as viscosity makes it (the graduate pages explain it). The dashed lines are the Rankine vortex with the same circulation and core radius.</p>
+  {{fig:core}}
+  <div class="r"><div>
+    <h3>Try this</h3>
+    <ol>
+      <li>Keep \(\Gamma\) and halve the core radius. What happens to the largest speed, and to the pressure in the center?</li>
+      <li>How far from the center is the difference between the two models still visible?</li>
+      <li>In damp air the low pressure cools the core until water condenses. Which vortices become visible first?</li>
+    </ol>
+  </div><aside>The preset values belong to a tip vortex of an airliner on approach.</aside></div>
+  <div class="lines"><span>What I found</span></div>
+</section>
+
+<section class="slide" id="s-core" data-title="Live: a vortex core">
+  <h2>A smaller core is faster and has a lower pressure</h2>
+  {{fig:core}}
+</section>
+
+<section class="page" id="n-potential" data-title="Stream function and potential">
+  <h2>Stream function and potential</h2>
+  <div class="r"><div>
+    <p><b>The stream function.</b> In plane flow of constant density, define \(\psi\) by</p>
+    {{eq:psi}}
+    <p>Then \(\partial u/\partial x+\partial v/\partial y=0\) holds automatically. Lines of constant \(\psi\) are streamlines, and the volume flow between two streamlines, per unit span, is the difference of their values.</p>
+    <p><b>The velocity potential.</b> Where the vorticity is zero, and only there, the velocity is the gradient of a function \(\phi\):</p>
+    {{eq:phi}}
+    <p>Insert the one into the condition of the other. Both functions satisfy <b>Laplace’s equation</b>:</p>
+    {{eq:laplace}}
+  </div><aside><p>\(\psi\) needs constant density and works with vorticity. \(\phi\) needs zero vorticity and works in three dimensions.</p><p>Lines of constant \(\phi\) and of constant \(\psi\) cross at right angles.</p></aside></div>
+  <div class="r"><div>
+    <p>This is a great simplification. The Navier–Stokes equations are nonlinear, with four unknowns. Laplace’s equation is linear, with one unknown. Solutions can be added. Bernoulli’s equation then gives the pressure. Part 2 of these notes, potential flow, is built on this.</p>
+  </div></div>
+  <div class="key"><b>To remember.</b> Vorticity \(\omega_z\) is twice the angular velocity of an element. The circulation \(\Gamma\) is the vorticity added up over an area. Where \(\boldsymbol\omega=0\) there is a potential, \(\mathbf V=\nabla\phi\), and \(\nabla^2\phi=0\).</div>
+</section>
+
+<section class="slide" id="s-potential" data-title="Stream function and potential">
+  <h2>Without vorticity, one linear equation is enough</h2>
+  <div class="c2 w">
+    <div>
+      <p class="tag">Constant density</p>
+      {{eq:psi}}
+      <p class="tag">No vorticity</p>
+      {{eq:phi}}
+      <p class="tag">Both</p>
+      {{eq:laplace}}
+    </div>
+    <div class="space"><span>Find \(\psi\) for the line vortex</span></div>
+  </div>
+</section>
+
+<section class="page" id="n-theorems" data-title="Vortex lines">
+  <h2>How vortices behave</h2>
+  <div class="r"><div>
+    <p><b>Kelvin’s theorem.</b> Follow a closed curve that moves with the air. If viscosity has no effect along the curve, and the density is constant or depends only on the pressure, then its circulation does not change:</p>
+    {{eq:kelvin}}
+    <p>Air that comes from a uniform stream has no vorticity and stays free of it, until it passes through a boundary layer. This justifies potential flow around airplanes.</p>
+    <p><b>Helmholtz’ theorems</b> follow for vortex lines in such a flow:</p>
+    <ul>
+      <li>The circulation \(\Gamma\) is the same all along a vortex.</li>
+      <li>A vortex cannot end inside the air. It ends at a wall, or it closes to a ring.</li>
+      <li>A vortex moves with the air.</li>
+    </ul>
+  </div><aside>Lord Kelvin, 1869. Hermann von Helmholtz, 1858. The vortices behind a wing exist because of the second statement: the circulation of the wing cannot simply end at the tip.</aside></div>
+  <div class="r"><div>
+    <p><b>The Biot–Savart law</b> gives the velocity that a vortex line causes at a point \(P\). For a straight piece, seen from \(P\) at the distance \(h\),</p>
+    {{eq:segment}}
+    <p>where \(\beta_1\) and \(\beta_2\) are the angles at the two ends, between the vortex and the lines to \(P\).</p>
+    <p>An infinitely long vortex has \(\beta_1=\beta_2=0\) and gives \(\Gamma/(2\pi h)\). A vortex that begins next to \(P\) and extends to infinity has \(\beta_1=90^\circ\), and gives half as much.</p>
+  </div><aside>The word “cause” is short for “go together with”. Velocity and vorticity are two descriptions of one flow. \(\mathbf V\) follows from \(\boldsymbol\omega\) because \(\nabla\cdot\mathbf V=0\).</aside></div>
+  {{fig:segment}}
+</section>
+
+<section class="page" id="n-pair" data-title="A pair of vortices">
+  <h2>A pair of vortices</h2>
+  <div class="r"><div>
+    <p>Far behind an airplane its wake has rolled up into two vortices, with equal and opposite circulation, at the distance \(b_0\). Each moves with the velocity that the other one causes at its center. So the pair sinks with</p>
+    {{eq:pair}}
+  </div><aside>Around the pair an oval of air sinks with it. Outside of the oval the air flows around, like around a body.</aside></div>
+  {{fig:pair}}
+  <div class="r"><div>
+    <h3>Example 4: the wake of an airliner</h3>
+    <p class="problem">An airplane with a mass of 60 000 kg and a span of 34 m approaches at 70 m/s at sea level. For an elliptic lift distribution \(b_0=\pi b/4\). The lift is \(L=\rho V_\infty\Gamma b_0\). Find \(\Gamma\), the speed of descent of the wake, and how far it sinks in one minute.</p>
+    <p>\(b_0=\pi(34)/4={{v:e4.b0}}\) m, and \(\Gamma=\dfrac{60\,000(9.807)}{1.225(70)({{v:e4.b0}})}=\mathbf{{{v:e4.G}}}\) m²/s.</p>
+    <p>\(w=\dfrac{{{v:e4.G}}}{2\pi({{v:e4.b0}})}=\mathbf{{{v:e4.w}}}\) m/s, so {{v:e4.h}} m in one minute, if nothing disturbs the pair.</p>
+  </div><aside><p>Close to the ground the pair does not sink further. By the images of the vortices in the ground each one then moves sideways.</p><p>This is why airplanes keep a distance on approach. In turbulent air the wake breaks up earlier.</p></aside></div>
+</section>
+
+<section class="slide" id="s-pair" data-title="A pair of vortices">
+  <h2>Each vortex moves with the flow of the other one</h2>
+  {{fig:pair}}
+  {{eq:pair}}
+</section>
+
+<section class="slide" id="s-example4" data-title="Example 4">
+  <h2>Example 4: the wake of an airliner</h2>
+  <p>\(m=60\,000\) kg, \(b=34\) m, \(V_\infty=70\) m/s, sea level, \(b_0=\pi b/4\), \(L=\rho V_\infty\Gamma b_0\). Find \(\Gamma\) and the speed of descent of the wake.</p>
+  <div class="space tall"><span>Solution</span></div>
+  <p class="foot">Answers: \(b_0={{v:e4.b0}}\) m, \(\Gamma={{v:e4.G}}\) m²/s, \(w={{v:e4.w}}\) m/s</p>
+</section>
+
+<section class="page" id="n-transport" data-title="Graduate: the vorticity equation">
+  <p class="eyebrow">Graduate</p>
+  <h2>The vorticity equation</h2>
+  <div class="r"><div>
+    <p>Take the curl of the Navier–Stokes equations with constant density and viscosity. The pressure disappears:</p>
+    {{eq:transport}}
+    <p>The left side follows a fluid particle. The first term on the right is <b>stretching and tilting</b>. A vortex tube that is stretched becomes thinner and turns faster, as a skater does. The second term is <b>diffusion</b> by viscosity.</p>
+    <p>In plane flow \(\boldsymbol\omega\) is normal to \(\nabla\mathbf V\), and the first term is zero. Vorticity is then only carried along and diffused, like heat. Turbulence needs the first term, and so turbulence is three-dimensional.</p>
+  </div><aside>If the density varies, the term \(\nabla\rho\times\nabla p/\rho^2\) appears. It creates vorticity where density and pressure gradients are not parallel, for example behind a curved shock wave.</aside></div>
+  <div class="r"><div>
+    <p><b>Where does the vorticity come from?</b> There is no source in {{ref:transport}}. All vorticity in a flow of constant density enters at the walls. At a flat wall at rest the velocity is zero, and the \(x\) momentum equation there reads</p>
+    {{eq:source}}
+    <p>The left side is the flux of \(\omega_z\) out of the wall. A falling pressure along the wall adds vorticity of the sign that the boundary layer already has, and a rising pressure adds the opposite sign.</p>
+    <h3>Example: a vortex that decays</h3>
+    <p>A line vortex released at \(t=0\) spreads by diffusion alone (C. W. Oseen, 1911):</p>
+    {{eq:lamb}}
+    <p>Its largest speed lies at \(r_c={{v:g.k}}\sqrt{\nu t}\) and is \({{v:g.V}}\,\Gamma/(2\pi r_c)\). The pressure in the center is \({{v:g.p}}\,\rho V_{\max}^2\) below \(p_\infty\). The live figure of the vortex core uses this solution.</p>
+  </div><aside><p>Derivation: the equation \(\partial_t\omega=\nu\nabla^2\omega\) has the solution of a heat source, \(\omega\propto\frac1t\,e^{-r^2/(4\nu t)}\). Integrate it over a circle.</p><p>In air at sea level laminar diffusion gives \(r_c={{v:g.rc}}\) mm after one minute. Measured cores are larger, because the wake is turbulent while it rolls up.</p></aside></div>
+</section>
+
+<section class="slide" id="s-transport" data-title="The vorticity equation">
+  <p class="eyebrow">Graduate</p>
+  <h2>Vorticity is carried, stretched and diffused</h2>
+  <div class="c2 w">
+    <div>
+      {{eq:transport}}
+      <ul>
+        <li>No source inside a flow of constant density</li>
+        <li>Plane flow: no stretching</li>
+        <li>At a wall: the pressure gradient is the source</li>
+      </ul>
+    </div>
+    <div class="space"><span>Take the curl of the momentum equation</span></div>
+  </div>
+</section>
+
+<section class="page" id="n-burgers" data-title="Graduate: stretching against diffusion">
+  <p class="eyebrow">Graduate</p>
+  <h2>Stretching against diffusion</h2>
+  <div class="r"><div>
+    <p>Put a vortex into a flow that draws air in from the side and out along the axis: \(V_r=-\tfrac12ar\), \(V_z=az\) with a constant rate \(a\). Diffusion widens the core, and the inflow carries vorticity back. J. M. Burgers found in 1948 that the two balance in an exact solution of the Navier–Stokes equations:</p>
+    {{eq:burgers}}
+    <p>The core has a fixed size, {{v:g.k}}\(\sqrt{\nu/a}\). Stronger stretching makes it thinner and faster. The circulation far away does not change.</p>
+  </div><aside>With \(a=1/t\) this has the form of the decaying vortex. Vortices of this kind, with a radius of a few Kolmogorov lengths, are found in simulations of isotropic turbulence.</aside></div>
+  {{fig:burgers}}
+  <div class="r"><div>
+    <p><b>Dissipation.</b> With \(s=ar^2/(4\nu)\) the rate per unit length of the vortex, without the part of the straining flow, is</p>
+    <div class="eq">\[ \rho\nu\int_0^\infty\left(r\frac{d}{dr}\frac{V_\theta}r\right)^{\!2}2\pi r\,dr=\frac{\rho a\Gamma^2}{8\pi} \]</div>
+    <p>The viscosity has dropped out. A smaller \(\nu\) makes the core thinner and the gradients steeper, until the same energy is dissipated. This is the simplest picture of why the dissipation in turbulence does not depend on the viscosity.</p>
+  </div><aside>Integral: the bracket is \(\frac{\Gamma}{\pi r^2}\left[(1+s)e^{-s}-1\right]\), and \(\int_0^\infty\frac{[1-(1+s)e^{-s}]^2}{s^2}\,ds=\frac12\).</aside></div>
+</section>
+
+<section class="page" id="n-identify" data-title="Graduate: finding vortices in data">
+  <p class="eyebrow">Graduate</p>
+  <h2>Finding vortices in data</h2>
+  <div class="r"><div>
+    <p>Large vorticity does not mean a vortex. A boundary layer has much more vorticity than the vortices above it. Criteria for a vortex compare rotation with strain. Split the velocity gradient into its symmetric and its antisymmetric part, \(\nabla\mathbf V=\mathbf S+\boldsymbol\Omega\):</p>
+    {{eq:Q}}
+    <p><b>The \(Q\) criterion</b> (Hunt, Wray and Moin, 1988) calls a region with \(Q>0\) a vortex. There the rotation is stronger than the strain. In a flow of constant density \(\nabla^2p=2\rho Q\), so \(Q>0\) is a source of low pressure.</p>
+    <p><b>The \(\lambda_2\) criterion</b> (Jeong and Hussain, 1995) uses the eigenvalues \(\lambda_1\ge\lambda_2\ge\lambda_3\) of \(\mathbf S^2+\boldsymbol\Omega^2\), and asks for \(\lambda_2<0\). It looks for a minimum of the pressure in a plane, without the parts that come from unsteady strain and from viscosity.</p>
+  </div><aside>Surfaces of constant \(Q\) or \(\lambda_2\) are the usual way to show vortices in simulations. The chosen value changes the picture, so it has to be stated.</aside></div>
+  <h3>The flow \(\boldsymbol{u=ay}\), \(\boldsymbol{v=bx}\)</h3>
+  <div class="r"><div>
+    <p>Here \(\omega_z=b-a\), \(\varepsilon_{xy}=\tfrac12(a+b)\), and</p>
+    <div class="eq">\[ Q=\left(\frac{\omega_z}2\right)^2-\varepsilon_{xy}^2=-ab,\qquad\lambda_2=-Q \]</div>
+    <p>In plane flow both criteria say the same: closed streamlines, \(ab<0\). The shear flow \(b=0\) lies exactly on the border.</p>
+  </div><aside>In three dimensions they differ, for example in a vortex with strong stretching along its axis.</aside></div>
+  <div class="r"><div>
+    <p><b>A caution.</b> Both criteria use velocity gradients at one instant. They do not change when the observer moves at constant velocity, but they do change when the observer rotates. On a coarse grid the gradients in a core are too small, and \(Q\), which is quadratic in them, suffers twice. Compare vortices only on equal grids or with equal filters.</p>
+    <p>Check your own code first with a flow for which \(Q\) is known, such as the Burgers vortex. The notebook of this section does this.</p>
+  </div></div>
+</section>
+
+<section class="slide" id="s-identify" data-title="Finding vortices">
+  <p class="eyebrow">Graduate</p>
+  <h2>Rotation against strain</h2>
+  <div class="c2 w">
+    <div>
+      {{eq:Q}}
+      <ul>
+        <li>\(Q>0\): rotation is stronger than strain</li>
+        <li>\(\nabla^2p=2\rho Q\) for constant density</li>
+        <li>A boundary layer has much vorticity and little \(Q\)</li>
+      </ul>
+    </div>
+    <div class="space"><span>Find \(Q\) for \(u=ay\), \(v=bx\)</span></div>
+  </div>
+</section>
+
+<section class="slide" id="s-summary" data-title="Summary">
+  <h2>What we know now</h2>
+  <div class="c2">
+    <div>
+      <ul>
+        <li>\(\omega_z\) is twice the angular velocity of an element.</li>
+        <li>\(\Gamma\) is the vorticity added up over an area.</li>
+        <li>A line vortex has \(V_\theta=\Gamma/(2\pi r)\) and turns only in its core.</li>
+      </ul>
+    </div>
+    <div>
+      <ul>
+        <li>A vortex cannot end in the air, and it moves with the air.</li>
+        <li>Without vorticity, \(\mathbf V=\nabla\phi\) and \(\nabla^2\phi=0\).</li>
+      </ul>
+      <p class="ask">Next: how do we measure a flow in a wind tunnel?</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="s-blank" data-title="Work space">
+  <div class="space tall"><span>Work space</span></div>
+</section>
+
+<section class="page" id="n-practice1" data-title="Practice: vorticity and circulation">
+  <h2>Practice</h2>
+  <p class="intro">Work on the page, then enter your answer. Each problem has hints and a full solution.</p>
+  {{prob:1}}
+  {{prob:2}}
+</section>
+
+<section class="page" id="n-practice2" data-title="Practice: vortices">
+  {{prob:3}}
+  {{prob:4}}
+</section>
+
+<section class="page" id="n-practice3" data-title="Practice: graduate problems">
+  {{prob:5}}
+  {{prob:6}}
+</section>
+
+<section class="page" id="n-reference" data-title="Key equations and further reading">
+  <h2>Key equations</h2>
+  <div class="keyeq"><div><h3>At a point</h3>{{tex:vort}}{{tex:strain}}<h3>Around a curve</h3>{{tex:gamma}}{{tex:stokes}}</div><div><h3>Vortices</h3>{{tex:line}}{{tex:segment}}{{tex:pair}}<h3>Without vorticity</h3>{{tex:phi}}{{tex:laplace}}</div></div>
+  <h3>Symbols</h3>
+  <table class="sym">
+    <tr><td>\(\omega_z\), \(\boldsymbol\omega\)</td><td>vorticity, positive counterclockwise</td><td>\(\Gamma\)</td><td>circulation, positive clockwise</td></tr>
+    <tr><td>\(\varepsilon_{xy}\), \(\mathbf S\)</td><td>rate of strain</td><td>\(r_c\)</td><td>radius of the core</td></tr>
+    <tr><td>\(\psi\), \(\phi\)</td><td>stream function, velocity potential</td><td>\(a\)</td><td>rate of stretching</td></tr>
+  </table>
+  <h3>Go further</h3>
+  <ul class="refs"><li><b>Playground:</b> <a href="../playgrounds/potential-flow-builder.html">build a flow</a> from vortices, sources and a stream.</li><li><b>Colab notebook:</b> <a href="{{notebook}}">vorticity from velocity data, moving vortices, and the Q criterion</a>, with exercises.</li><li>P. G. Saffman, <i>Vortex Dynamics</i>, Cambridge University Press, 1992.</li><li>J. Jeong and F. Hussain, “On the identification of a vortex,” <i>J. Fluid Mech.</i> 285, 1995, pp. 69–94.</li><li>J. M. Burgers, “A mathematical model illustrating the theory of turbulence,” <i>Adv. Appl. Mech.</i> 1, 1948, pp. 171–199.</li></ul>
+</section>

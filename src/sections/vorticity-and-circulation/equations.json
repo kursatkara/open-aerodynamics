@@ -1,0 +1,20 @@
+{
+  "vort": "\\omega_z=\\frac{\\partial v}{\\partial x}-\\frac{\\partial u}{\\partial y}",
+  "strain": "\\varepsilon_{xy}=\\frac12\\left(\\frac{\\partial v}{\\partial x}+\\frac{\\partial u}{\\partial y}\\right)",
+  "gamma": "\\Gamma=-\\oint_C\\mathbf V\\cdot d\\mathbf s",
+  "stokes": "\\Gamma=-\\iint_A\\omega_z\\,dA",
+  "line": "V_\\theta=\\frac{\\Gamma}{2\\pi r}",
+  "radial": "\\frac{dp}{dr}=\\rho\\,\\frac{V_\\theta^2}r",
+  "center": "p_\\infty-p(0)=\\rho V_c^2",
+  "psi": "u=\\frac{\\partial\\psi}{\\partial y},\\qquad v=-\\frac{\\partial\\psi}{\\partial x}",
+  "phi": "u=\\frac{\\partial\\phi}{\\partial x},\\qquad v=\\frac{\\partial\\phi}{\\partial y},\\qquad\\mathbf V=\\nabla\\phi",
+  "laplace": "\\nabla^2\\phi=0,\\qquad\\nabla^2\\psi=0",
+  "kelvin": "\\frac{D\\Gamma}{Dt}=0",
+  "segment": "V=\\frac{\\Gamma}{4\\pi h}\\left(\\cos\\beta_1+\\cos\\beta_2\\right)",
+  "pair": "w=\\frac{\\Gamma}{2\\pi b_0}",
+  "transport": "\\frac{D\\boldsymbol\\omega}{Dt}=(\\boldsymbol\\omega\\cdot\\nabla)\\mathbf V+\\nu\\nabla^2\\boldsymbol\\omega",
+  "source": "-\\nu\\left.\\frac{\\partial\\omega_z}{\\partial y}\\right|_{y=0}=\\frac1\\rho\\frac{dp}{dx}",
+  "lamb": "V_\\theta=\\frac{\\Gamma}{2\\pi r}\\left(1-e^{-r^2/(4\\nu t)}\\right)",
+  "burgers": "V_\\theta=\\frac{\\Gamma}{2\\pi r}\\left(1-e^{-ar^2/(4\\nu)}\\right)",
+  "Q": "Q=\\tfrac12\\left(\\|\\boldsymbol\\Omega\\|^2-\\|\\mathbf S\\|^2\\right)"
+}

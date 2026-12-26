@@ -1,0 +1,18 @@
+{
+  "speed": "p_1-p_2=\\tfrac12\\rho V_2^2\\left(1-\\frac1{C^2}\\right)\\;\\Rightarrow\\;V_2=\\sqrt{\\frac{2(p_1-p_2)}{\\rho\\,(1-1/C^2)}}",
+  "manometer": "p_1-p_2=\\rho_lg\\,\\Delta h",
+  "power": "\\lambda=\\frac{\\tfrac12\\rho V^3A}{P}",
+  "pitot": "p_0-p=\\tfrac12\\rho V_\\infty^2\\;\\Rightarrow\\;V_\\infty=\\sqrt{\\frac{2(p_0-p)}\\rho}",
+  "tas": "V_\\infty=V_e\\sqrt{\\frac{\\rho_{SL}}{\\rho}}",
+  "pitotM": "p_0-p=\\tfrac12\\rho V_\\infty^2\\left(1+\\frac{M^2}4+\\frac{M^4}{40}+\\dots\\right)",
+  "mean": "\\bar x=\\frac1N\\sum_{i=1}^Nx_i,\\qquad s^2=\\frac1{N-1}\\sum_{i=1}^N(x_i-\\bar x)^2",
+  "sem": "u_{\\bar x}=\\frac s{\\sqrt N}",
+  "prop": "u_R^2=\\left(\\frac{\\partial R}{\\partial x_1}u_1\\right)^2+\\left(\\frac{\\partial R}{\\partial x_2}u_2\\right)^2+\\dots",
+  "rel": "\\left(\\frac{u_R}R\\right)^2=a^2\\left(\\frac{u_x}x\\right)^2+b^2\\left(\\frac{u_y}y\\right)^2",
+  "curv": "\\frac{\\Delta c_l}{c_l}=2\\sigma,\\qquad\\sigma=\\frac{\\pi^2}{48}\\left(\\frac ch\\right)^2",
+  "solid": "\\varepsilon_s=\\frac{\\pi^2}3\\left(\\frac rh\\right)^2,\\qquad\\varepsilon_s=\\frac{\\pi^2}{24}\\,\\frac tc\\left(1+\\frac tc\\right)\\left(\\frac ch\\right)^2",
+  "wake": "\\varepsilon_w=\\frac14\\,\\frac ch\\,c_d",
+  "corr": "c_l=c_l'\\,(1-2\\sigma-2\\varepsilon),\\qquad c_d=c_d'\\,(1-2\\varepsilon-\\varepsilon_s)",
+  "Tint": "T_u=\\int_0^\\infty\\rho_{uu}(\\tau)\\,d\\tau",
+  "Neff": "N_{\\text{eff}}=\\frac T{2T_u},\\qquad u_{\\bar u}=\\frac{\\sigma_u}{\\sqrt{N_{\\text{eff}}}}"
+}
