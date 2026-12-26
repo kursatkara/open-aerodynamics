@@ -169,6 +169,18 @@
           "scripts": [
             "gas.js"
           ]
+        },
+        {
+          "slug": "oblique-shocks-expansion-waves",
+          "title": "Oblique Shocks and Expansion Waves",
+          "level": "Undergraduate, with two graduate pages",
+          "summary": "What supersonic flow does at a corner: shock angles, Prandtl–Meyer expansion, reflection from walls and shocks that meet.",
+          "description": "Oblique shock waves and Prandtl-Meyer expansions with notes, slides, a live shock angle chart, shock reflection and interaction, examples, practice problems and a notebook.",
+          "playground": "oblique-shocks-expansion-fans",
+          "notebook": "notebooks/oblique-shocks-expansion-waves.ipynb",
+          "scripts": [
+            "gas.js"
+          ]
         }
       ]
     },
@@ -367,6 +379,30 @@
       "description": "Interactive shock tube: the moving shock, contact surface and expansion wave after a diaphragm bursts, the reflected shock, and the x-t diagram, for air or helium as driver gas.",
       "image_alt": "Shock tube with the shock, contact surface and expansion wave after the diaphragm bursts, its x-t diagram, the pressure along the tube and a table of the states",
       "section": "normal-shock-waves",
+      "scripts": [
+        "gas.js",
+        "gas-names.js"
+      ]
+    },
+    {
+      "slug": "oblique-shocks-expansion-fans",
+      "title": "Oblique Shocks and Expansion Fans",
+      "summary": "Bend a wall at two corners in supersonic flow. Each turn makes an oblique shock or an expansion fan; compare pressure, Mach number and total pressure.",
+      "description": "Interactive supersonic flow over a wall with two corners: oblique shocks from the theta-beta-M relation and Prandtl-Meyer expansion fans, with pressure, Mach number and total pressure along the wall.",
+      "image_alt": "Supersonic flow over a wall with two corners: an oblique shock at the first, streamlines, the pressure along the wall, the theta-beta curve and a table of Mach numbers and pressure ratios",
+      "section": "oblique-shocks-expansion-waves",
+      "scripts": [
+        "gas.js",
+        "gas-names.js"
+      ]
+    },
+    {
+      "slug": "shock-reflection-interaction",
+      "title": "Shock Reflection and Interaction",
+      "summary": "Send an oblique shock against a wall or into another shock. Follow it on the shock polars from regular to Mach reflection, with the triple point and the slip line.",
+      "description": "Interactive shock reflection and interaction: regular and Mach reflection from a wall, crossing and merging oblique shocks, slip lines, shock polars and the range with two solutions.",
+      "image_alt": "Oblique shock from a ramp reflected from the opposite wall, with streamlines, the shock polars, a map of regular and Mach reflection, and a table of Mach numbers and pressure ratios",
+      "section": "oblique-shocks-expansion-waves",
       "scripts": [
         "gas.js",
         "gas-names.js"
