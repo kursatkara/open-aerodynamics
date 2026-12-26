@@ -12,7 +12,7 @@ For people and AI agents who edit this repository.
 - `src/playgrounds/<slug>/figure.js`: the format is explained at the top of `src/shared/figures.js`.
 - `src/looks.json`: the designs a reader can choose, each with light and dark colors. `build.js` turns them into CSS.
 - `src/shared/`: `ink.js` (pen, other tools and storage), `export.js` (PDFs with marks), `reader.js` (the page around them), `fig.js` (figures),
-  `style.css`, and the flow models: `entry.js` (entry paths, Newtonian forces and pitching motion of capsules), `airfoil.js` (thin airfoil theory, panel method, Joukowski airfoil), `potential.js` (cylinder, vortices),
+  `style.css`, `nav.js` (list of topics, search, on every page), the home page (`home.js`, `home.css`, `flowmap.js`, `thumbs.js`), and the flow models: `entry.js` (entry paths, Newtonian forces and pitching motion of capsules), `airfoil.js` (thin airfoil theory, panel method, Joukowski airfoil), `potential.js` (cylinder, vortices),
   `unsteady.js` (oscillating airfoils, gusts, a vortex method in time, dynamic stall), `sound.js` (point sources, rotating forces),
   `control.js` (boundary layer with suction, jet flap, wake oscillator),
   `boundary.js` (boundary layers), `stability.js` (waves in laminar layers), `viscous.js` (panel method coupled with integral boundary layers), `polars.js` (its results, written by
@@ -32,7 +32,7 @@ For people and AI agents who edit this repository.
   `bluff.js` (loads, sway and comfort at buildings), `urban.js` (streets, building density, heat, nesting), `inles.js`, `streets.js`, `blockles.js` and
   `town.js` (results of our LES of turbulent inflow, street canyons, a cube, a tower and a small town, see `tools/les/README.md`).
 - `scripts` in an entry of `site.json` names the models that a section or playground needs beyond `airfoil.js` (and `core.js`). A new model
-  also needs its global name in `LIBS` in `build.js`. `cover` is the section shown at the top of the home page.
+  also needs its global name in `LIBS` in `build.js`. `cover` is the section whose picture stands for a path in link previews.
 - Models of parts 16 and 17: `mlp.js` (small neural networks), `pinn.js` (networks trained on an equation), `surrogates.js` (runs of the viscous
   solver and networks trained on them, written by `tools/make-surrogates.js` in about five minutes), `operator.js` (Burgers’ equation and a neural operator;
   `operator-data.js` holds its weights, written by `tools/make-operator.py`), `closure.js` (channel flow with learned eddy viscosities), `adjoint.js` (derivatives of the panel method and of a marching solver),
@@ -40,6 +40,17 @@ For people and AI agents who edit this repository.
   `qubits.js` (small quantum computers, linearized flow equations, a lattice Boltzmann method as a circuit).
 - `tools/`: `build.js`, `print.js` (PDFs), `icons.js` (icons and link previews), `make-notebook.py`, `serve.js` and the checks.
   `tools/numbers/<slug>.js` holds the independent calculations of a section, `tools/notebooks/<slug>.py` the cells of its notebook.
+
+## Home page and finding the way
+- `themes` in `site.json`: the four themes of the topic map, in order. A part belongs to the theme that its `group` names. The colors are
+  `--t1` to `--t4` in `style.css` (light and dark), used through the classes `t1` to `t4`; `check-tools.js` tests their contrast.
+- The figure at the top is a table of contents: each theme a streamline, each part a stop. `flowmap.js` computes the flow (ideal flow around a
+  Joukowski airfoil). A part needs `short` (its name there; `|` breaks the line) and `picture` (a playground whose picture stands for it).
+- Every playground needs `src/playgrounds/<slug>/thumb.svg` (400 x 210) and a line in `PLAN` of `thumbs.js` that says how it moves. It is
+  listed under the part of its `section`, or under `part` if it has that. All movement stops with one button and with reduced motion.
+- Every page has the bar, the line that says where it is (`trail` in `build.js`) and links to the pages before and after. They are outside
+  the pages of the notes, so marks and PDFs do not depend on them. The words of the search are collected in `build.js`.
+- `check-home.js` tests all of this. `node tools/icons.js site` makes only the icons and the link preview of the home page.
 
 ## Workflow
 1. Edit `src/`, then `npm run build` and `npm run check`. Both must pass. `npm run icons` after a change to the icon or to the first slide.

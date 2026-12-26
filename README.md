@@ -1,6 +1,6 @@
 # Open Aerodynamics
 
-**Interactive lessons from fundamentals to research.** Read. Write. Experiment. Practice.
+**Interactive lessons from fundamentals to research.**
 
 Kursat Kara, Oklahoma State University · https://kursatkara.github.io/open-aerodynamics/
 

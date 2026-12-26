@@ -1,0 +1,15 @@
+<svg viewBox="0 0 400 210" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+<polygon points="122,62 390,38 390,172 122,148" style="fill:color-mix(in srgb,var(--accent) 14%,var(--paper))"/>
+<polygon points="122,84 330,88 330,122 122,126" style="fill:color-mix(in srgb,var(--accent) 32%,var(--paper))"/>
+<polyline points="18,48 270,48 270,162 18,162" style="fill:none;stroke:var(--ink);stroke-width:3;stroke-linejoin:round;stroke-linecap:round"/>
+<polyline points="122,48 122,162" style="fill:none;stroke:var(--ink);stroke-width:3;stroke-linejoin:round;stroke-linecap:round"/>
+<circle cx="196" cy="105" r="46" style="fill:none;stroke:var(--ink);stroke-width:2.2;stroke-dasharray:8 6"/>
+<g>
+<polyline points="150,105 242,105" style="fill:none;stroke:var(--ink);stroke-width:3;stroke-linejoin:round;stroke-linecap:round"/>
+<polyline points="196,59 196,151" style="fill:none;stroke:var(--ink);stroke-width:3;stroke-linejoin:round;stroke-linecap:round"/>
+</g>
+<polyline points="20,22 76,22" style="fill:none;stroke:var(--exp);stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round"/>
+<polygon points="84,22 74,26.5 74,17.5" style="fill:var(--exp)"/>
+<polyline points="20,188 76,188" style="fill:none;stroke:var(--exp);stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round"/>
+<polygon points="84,188 74,192.5 74,183.5" style="fill:var(--exp)"/>
+</svg>

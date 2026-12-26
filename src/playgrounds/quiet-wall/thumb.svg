@@ -1,0 +1,23 @@
+<svg viewBox="0 0 400 210" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+<polyline points="20,60 380,60" style="fill:none;stroke:var(--ink);stroke-width:4;stroke-linejoin:round;stroke-linecap:round"/>
+<rect x="110" y="62" width="4" height="16" style="fill:var(--exp)"/>
+<rect x="118" y="62" width="4" height="16" style="fill:var(--exp)"/>
+<rect x="126" y="62" width="4" height="16" style="fill:var(--exp)"/>
+<rect x="134" y="62" width="4" height="16" style="fill:var(--exp)"/>
+<rect x="142" y="62" width="4" height="16" style="fill:var(--exp)"/>
+<rect x="150" y="62" width="4" height="16" style="fill:var(--exp)"/>
+<rect x="158" y="62" width="4" height="16" style="fill:var(--exp)"/>
+<rect x="166" y="62" width="4" height="16" style="fill:var(--exp)"/>
+<rect x="174" y="62" width="4" height="16" style="fill:var(--exp)"/>
+<rect x="182" y="62" width="4" height="16" style="fill:var(--exp)"/>
+<rect x="190" y="62" width="4" height="16" style="fill:var(--exp)"/>
+<rect x="198" y="62" width="4" height="16" style="fill:var(--exp)"/>
+<rect x="206" y="62" width="4" height="16" style="fill:var(--exp)"/>
+<rect x="214" y="62" width="4" height="16" style="fill:var(--exp)"/>
+<rect x="222" y="62" width="4" height="16" style="fill:var(--exp)"/>
+<rect x="230" y="62" width="4" height="16" style="fill:var(--exp)"/>
+<polyline points="20,56 29.2,50.6 38.5,48.3 47.7,46.6 56.9,45.1 66.2,43.8 75.4,42.7 84.6,41.6 93.8,40.6 103.1,39.7 112.3,38.8 121.5,37.9 130.8,37.1 140,36.4 149.2,35.6 158.5,34.9 167.7,34.2 176.9,33.6 186.2,32.9 195.4,32.3 204.6,31.7 213.8,31.1 223.1,30.5 232.3,29.9 241.5,29.3 250.8,28.8 260,28.2 269.2,27.7 278.5,27.2 287.7,26.7 296.9,26.2 306.2,25.7 315.4,25.2 324.6,24.7 333.8,24.3 343.1,23.8 352.3,23.3 361.5,22.9 370.8,22.4 380,22" style="fill:none;stroke:var(--body);stroke-width:2;stroke-linejoin:round;stroke-linecap:round"/>
+<polyline points="30,192 380,192" style="fill:none;stroke:var(--mach);stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round"/>
+<polyline points="30,189.7 39,189.5 47.9,189.3 56.9,188.9 65.9,188.4 74.9,187.7 83.8,186.6 92.8,185.2 101.8,183.4 110.8,181.1 119.7,178.1 128.7,174.5 137.7,170.2 146.7,165.1 155.6,159.3 164.6,153 173.6,146.2 182.6,139.1 191.5,132.1 200.5,125.3 209.5,119.1 218.5,113.9 227.4,109.8 236.4,107.1 245.4,106 254.4,106.5 263.3,108.7 272.3,112.3 281.3,117.1 290.3,123 299.2,129.6 308.2,136.6 317.2,143.7 326.2,150.6 335.1,157.1 344.1,163.1 353.1,168.4 362.1,173 371,176.9 380,180.1" style="fill:none;stroke:var(--mach);stroke-width:2.4;stroke-linejoin:round;stroke-linecap:round;stroke-dasharray:7 6"/>
+<polyline points="30,190 39,190 47.9,189.9 56.9,189.9 65.9,189.8 74.9,189.7 83.8,189.5 92.8,189.2 101.8,188.8 110.8,188.3 119.7,187.5 128.7,186.5 137.7,185.1 146.7,183.4 155.6,181.3 164.6,178.7 173.6,175.8 182.6,172.4 191.5,168.8 200.5,165 209.5,161.2 218.5,157.5 227.4,154.2 236.4,151.4 245.4,149.4 254.4,148.3 263.3,148 272.3,148.8 281.3,150.4 290.3,152.8 299.2,155.9 308.2,159.4 317.2,163.1 326.2,167 335.1,170.7 344.1,174.2 353.1,177.4 362.1,180.1 371,182.4 380,184.4" style="fill:none;stroke:var(--accent);stroke-width:3.6;stroke-linejoin:round;stroke-linecap:round"/>
+</svg>
