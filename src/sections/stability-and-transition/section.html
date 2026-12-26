@@ -1,0 +1,339 @@
+<!-- One source for the notes and the slides. The comment at the top of ../thin-airfoil-theory/section.html lists what can be used. -->
+
+<section class="page" id="n-idea" data-title="The idea">
+  <div class="first">
+  <p class="eyebrow">Viscous flow</p>
+  <h1>Stability and Transition</h1>
+  <dl class="facts"><div><dt>Level</dt><dd>Undergraduate. Four pages are for graduate students.</dd></div><div><dt>Before you start</dt><dd>Laminar layers on a plate and with a pressure gradient.</dd></div><div><dt>Afterwards you can</dt><dd>explain how a laminar layer becomes turbulent, estimate where, and say what keeps a wing laminar.</dd></div></dl>
+  </div>
+  <div class="r"><div>
+    <h2>The idea</h2>
+    <p>A laminar layer has low friction. At a Reynolds number of ten million a turbulent layer on a plate has about seven times as much. So it matters where a layer changes from laminar to turbulent. This change is called <b>transition</b>.</p>
+    <p>It does not happen because the laminar solution stops to exist. The solution of Blasius is valid at every Reynolds number. But every real flow has small disturbances: sound, dust, vibration, turbulence in the stream. Beyond a certain Reynolds number the layer <b>amplifies</b> some of them.</p>
+  </div><aside><p>Computed with \(C_f\) of both cases from the leading edge: {{v:i.t}} against {{v:i.l}} at \(Re=10^7\).</p><p>O. Reynolds saw transition in a pipe in 1883, with a thread of dye.</p></aside></div>
+  {{fig:stages}}
+  <div class="r"><div>
+    <ol>
+      <li><b>Receptivity.</b> A disturbance from outside becomes a wave in the layer.</li>
+      <li><b>Linear growth.</b> Waves grow slowly and regularly, over a long distance. They are named after W. Tollmien and H. Schlichting.</li>
+      <li><b>Breakdown.</b> At an amplitude of about 1% of the speed the waves bend and form vortices in three dimensions.</li>
+      <li><b>Spots.</b> Small turbulent areas appear, spread and join. The layer is turbulent.</li>
+    </ol>
+  </div><aside>The second step takes most of the way and can be computed. This is why methods for transition are built on it.</aside></div>
+</section>
+
+<section class="slide title" id="s-title" data-title="Stability and transition">
+  <p class="eyebrow">Viscous flow</p>
+  <h2>Stability and Transition</h2>
+  <p class="big">Why a smooth flow does not stay smooth</p>
+  {{fig:stages}}
+</section>
+
+<section class="page" id="n-waves" data-title="Waves in a layer">
+  <h2>Waves in a layer</h2>
+  <div class="r"><div>
+    <p>Add a small wave to the laminar flow and ask if it grows. The wave travels along the wall. Its stream function is</p>
+    {{eq:wave}}
+    <p>\(\alpha\) is the wave number, so the length of the wave is \(2\pi/\alpha\). \(\omega\) is the frequency and \(c\) the speed of the wave crests. In a real flow a disturbance at a fixed place has a fixed frequency, so \(\omega\) is real and \(\alpha=\alpha_r+i\alpha_i\) is complex. The amplitude changes as \(e^{-\alpha_ix}\):</p>
+    <ul>
+      <li>\(\alpha_i<0\): the wave grows. The layer is <b>unstable</b> for it.</li>
+      <li>\(\alpha_i>0\): the wave decays.</li>
+      <li>\(\alpha_i=0\): the wave is <b>neutral</b>.</li>
+    </ul>
+  </div><aside><p>Only the linear terms in the small wave are kept. Each frequency then behaves independently.</p><p>\(\varphi(y)\) is the shape of the wave across the layer. Lengths are measured in \(\delta^*\) and speeds in \(u_e\).</p></aside></div>
+  <div class="pair">
+    {{fig:neutral}}
+    <div>
+      <p><b>The neutral curve</b> encloses all growing waves. The solution of the stability equation for the plate shows that it begins at</p>
+      {{eq:crit}}
+      <p>This is at \(Re_x=(520/1.72)^2=\mathbf{ {{v:n.Rx}}\times10^4}\). Below it every small wave decays. The wave there has a length of {{v:n.l}} \(\delta^*\), about {{v:n.ld}} times \(\delta\), and travels with {{v:n.c}} \(u_e\).</p>
+      <p>Waves are long and slow. Short disturbances are damped by friction.</p>
+    </div>
+    <div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="s-waves" data-title="Waves in a layer">
+  <h2>Which waves grow?</h2>
+  <div class="c2">
+    <div>
+      {{fig:neutral}}
+    </div>
+    <div>
+      {{eq:wave}}
+      {{eq:crit}}
+      <p class="ask">Transition is seen at \(Re_x\approx3\times10^6\). Why not here?</p>
+    </div>
+  </div>
+</section>
+
+<section class="page" id="n-explore" data-title="See it change">
+  <h2>See it change</h2>
+  {{fig:grow}}
+  <div class="r"><div>
+    <h3>Try this</h3>
+    <ol>
+      <li>Follow one wave downstream. Why does it decay again in the end?</li>
+      <li>Find the frequency that reaches \(N=9\) first. At which \(Re_x\)?</li>
+      <li>Compare with \(N=6\). How much earlier is this?</li>
+    </ol>
+  </div><aside>\(F=\omega\nu/u_e^2\) is constant for a wave of fixed frequency on a plate. \(F=25\times10^{-6}\) is {{v:n.Hz}} Hz at 30 m/s in air.</aside></div>
+  <div class="lines"><span>What I found</span></div>
+</section>
+
+<section class="slide" id="s-live" data-title="Live: one wave on its way">
+  <h2>One wave on its way downstream</h2>
+  {{fig:grow}}
+</section>
+
+<section class="page" id="n-en" data-title="How far until transition?">
+  <h2>How far until transition?</h2>
+  <div class="r"><div>
+    <p>Growth starts at \(Re_x\approx10^5\), but transition is seen much later. The wave needs a distance to grow from an invisible to a visible amplitude. Call \(A_0\) the amplitude where the wave is neutral. The growth up to \(x\) is</p>
+    {{eq:N}}
+    <p>The \(\boldsymbol{e^N}\) <b>method</b> says: transition occurs where the most amplified wave reaches a certain \(N\). Measurements in quiet wind tunnels fit \(N\approx9\), a growth by a factor of {{v:e.9}}.</p>
+  </div><aside><p>A. M. O. Smith and N. Gamberoni, and J. L. van Ingen, independently in 1956.</p><p>The method does not compute the amplitude, only its ratio. The disturbances from outside are hidden in the choice of \(N\).</p></aside></div>
+  <table class="sym">
+    <tr><th>\(F\times10^6\)</th><th>grows from \(Re_x\times10^{-6}\)</th><th>until \(Re_x\times10^{-6}\)</th><th>largest \(N\)</th><th>\(N=9\) at \(Re_x\times10^{-6}\)</th></tr>
+    <tr><td>20</td><td>{{v:t.a20}}</td><td>{{v:t.b20}}</td><td>{{v:t.n20}}</td><td>{{v:t.x20}}</td></tr>
+    <tr><td>25</td><td>{{v:t.a25}}</td><td>{{v:t.b25}}</td><td>{{v:t.n25}}</td><td>{{v:t.x25}}</td></tr>
+    <tr><td>30</td><td>{{v:t.a30}}</td><td>{{v:t.b30}}</td><td>{{v:t.n30}}</td><td>not reached</td></tr>
+    <tr><td>40</td><td>{{v:t.a40}}</td><td>{{v:t.b40}}</td><td>{{v:t.n40}}</td><td>not reached</td></tr>
+    <tr><td>60</td><td>{{v:t.a60}}</td><td>{{v:t.b60}}</td><td>{{v:t.n60}}</td><td>not reached</td></tr>
+  </table>
+  <div class="r"><div>
+    <h3>Example 1: two tunnels</h3>
+    <p class="problem">In a quiet tunnel transition on a plate occurs at \(N=9\), in a noisier one at \(N=6\). Use the most amplified waves, \(Re_x={{v:e1.a}}\times10^6\) and \({{v:e1.b}}\times10^6\), to find the distance from the leading edge at 40 m/s with \(\nu=1.5\times10^{-5}\) m²/s.</p>
+    <p>\(x=Re_x\,\nu/V_\infty\): \(\mathbf{{{v:e1.xa}}}\) m and \(\mathbf{{{v:e1.xb}}}\) m.</p>
+  </div><aside><p>G. B. Schubauer and H. K. Skramstad found these waves in 1943 in a tunnel with a turbulence level below 0.1%. There transition was at \(Re_x\approx2.8\times10^6\). Theory had predicted the waves 14 years earlier.</p><p><b>The usual \(5\times10^5\)</b> is a value for ordinary streams and surfaces.</p></aside></div>
+</section>
+
+<section class="slide" id="s-en" data-title="The e^N method">
+  <h2>Transition: the first wave that has grown by \(\boldsymbol{e^N}\)</h2>
+  <div class="c2 w">
+    <div>
+      {{eq:N}}
+      <p class="tag">Quiet tunnel: \(\boldsymbol{N\approx9}\), a factor of {{v:e.9}}</p>
+      <p class="ask">What is hidden in the number \(N\)?</p>
+    </div>
+    <div class="space"><span>Growth on a logarithmic scale</span></div>
+  </div>
+</section>
+
+<section class="page" id="n-gradient" data-title="What the pressure does">
+  <h2>What the pressure does</h2>
+  <div class="pair">
+    {{fig:critical}}
+    <div>
+      <p>The strongest influence on stability is the shape of the profile, and this is set by the pressure gradient. We solve the stability equation for the Falkner–Skan profiles.</p>
+      <p><b>Pressure falls</b> (\(m>0\)): the profile is full, \(H\) is small, and the critical Reynolds number rises fast.</p>
+      <p><b>Pressure rises</b> (\(m<0\)): the profile has a point of inflection. The critical value falls to {{v:g.sep}} at separation, and the growth is many times stronger.</p>
+    </div>
+  </div>
+  <table class="sym">
+    <tr><th>\(m\)</th><th>\(H\)</th><th>critical \(Re_{\delta^*}\)</th><th>flow</th></tr>
+    <tr><td>\(-0.0904\)</td><td>{{v:g.h1}}</td><td>{{v:g.r1}}</td><td>separation</td></tr>
+    <tr><td>\(-0.05\)</td><td>{{v:g.h2}}</td><td>{{v:g.r2}}</td><td>pressure rises</td></tr>
+    <tr><td>\(0\)</td><td>{{v:g.h3}}</td><td>{{v:g.r3}}</td><td>plate</td></tr>
+    <tr><td>\(0.05\)</td><td>{{v:g.h4}}</td><td>{{v:g.r4}}</td><td>pressure falls slightly</td></tr>
+    <tr><td>\(0.11\)</td><td>{{v:g.h5}}</td><td>{{v:g.r5}}</td><td>wedge of 36°</td></tr>
+    <tr><td>\(1\)</td><td>{{v:g.h6}}</td><td>{{v:g.r6}}</td><td>stagnation point</td></tr>
+  </table>
+  <div class="r"><div>
+    <p><b>A rule for airfoils.</b> The layer stays laminar about as long as the pressure falls, and becomes turbulent soon after the lowest pressure. Moving the lowest pressure back moves transition back.</p>
+    <p><b>Suction</b> through the wall has the same effect as a falling pressure: it makes the profile full and the layer thin. <b>Cooling</b> the wall helps in air, because the viscosity is then smaller near the wall. In water heating helps.</p>
+  </div><aside><p>A change of \(m\) from 0 to 0.05 makes the critical value {{v:g.f}} times as large. The difference in \(H\) is only {{v:g.dh}}.</p><p>This is why transition is so sensitive, and why measured \(H\) alone cannot predict it well.</p></aside></div>
+</section>
+
+<section class="slide" id="s-gradient" data-title="Pressure gradient">
+  <h2>A falling pressure calms the layer</h2>
+  <div class="c2">
+    <div>
+      {{fig:critical}}
+    </div>
+    <div>
+      <ul>
+        <li>full profile: stable</li>
+        <li>point of inflection: strongly unstable</li>
+      </ul>
+      <p class="tag">Where the pressure begins to rise, transition is near</p>
+      <p class="ask">Where would you put the lowest pressure of a wing?</p>
+    </div>
+  </div>
+</section>
+
+<section class="page" id="n-nlf" data-title="Laminar wings">
+  <h2>Laminar wings</h2>
+  <div class="r"><div>
+    <p>Friction is about half of the drag of an airliner in cruise. A wing with a laminar layer over half of its chord saves a part of it. There are three ways:</p>
+    <ul>
+      <li><b>Natural laminar flow:</b> shape the airfoil so that the pressure falls over a long distance.</li>
+      <li><b>Suction:</b> take away the slow air through millions of small holes near the nose.</li>
+      <li><b>Both:</b> suction near the nose, a falling pressure behind it. This is called hybrid laminar flow control.</li>
+    </ul>
+  </div><aside>Sailplanes have used natural laminar flow since the 1950s, on modern ones with transition behind about 60% of the chord on the upper side and close to the trailing edge on the lower side.</aside></div>
+  <h3>Example 2: how much friction is saved?</h3>
+  <p class="problem">The wing of a small airplane has \(Re=8\times10^6\). Compare the friction coefficient of a flat plate that is turbulent from the leading edge with one that is laminar up to \(x/c=0.5\). Use \(C_f=0.074Re^{-1/5}\) and \(1.328Re^{-1/2}\), and let \(\theta\) be continuous at transition.</p>
+  <p>All turbulent: \(C_f=0.074(8\times10^6)^{-1/5}={{v:e2.t}}\). Laminar part: at \(x_t\), \(Re_t=4\times10^6\) and \(\theta_t/c=0.664(0.5)/\sqrt{Re_t}={{v:e2.th}}\times10^{-4}\). A turbulent layer with this \(\theta\) starts at the distance \(s\) ahead of \(x_t\) with \(0.037\,s^{4/5}Re^{-1/5}=\theta_t/c\), so \(s={{v:e2.s}}\). At the end \(\theta/c=0.037(0.5+{{v:e2.s}})^{4/5}Re^{-1/5}\) and \(C_f=2\theta/c=\mathbf{{{v:e2.c}}}\), which is {{v:e2.p}}% less.</p>
+  <div class="r"><div>
+    <p><b>What makes it difficult</b></p>
+    <ul>
+      <li><b>Size.</b> Waves have a longer way to grow. Natural laminar flow is common up to \(Re\approx2\times10^7\). Larger wings need more.</li>
+      <li><b>Sweep.</b> It adds another instability, which a falling pressure makes worse. This is on the next pages.</li>
+      <li><b>The surface.</b> Insects, ice, steps and rivets can trip the layer. The allowed height is a few tenths of a millimeter and less.</li>
+    </ul>
+    <h3>Example 3: an insect on the wing</h3>
+    <p class="problem">A small bump trips a layer if \(Re_k=u_kk/\nu\) exceeds about 600, with \(u_k\) the speed in the layer at its height \(k\). Use \(u_k=0.332\,V_\infty\,k\sqrt{V_\infty/(\nu x)}\) to find the critical \(k\) at \(x=0.10\) m for 70 m/s and \(\nu=1.6\times10^{-5}\) m²/s.</p>
+    <p>\(k^2=\dfrac{600\,\nu}{0.332\,V_\infty\sqrt{V_\infty/(\nu x)}}\), so \(k=\mathbf{{{v:e3.k}}}\) mm.</p>
+  </div><aside><p>Airbus flew an A340 with laminar outer wings in the project BLADE from 2017. Its aim: half of the friction of the wing, and up to 5% less CO₂ (press release, April 2018).</p><p>The value 600 is for single bumps with a height near their width. Long wires trip at a much smaller \(Re_k\) and flat ones at a larger one.</p><p>The bump is within the linear part of the profile: \(\eta=k\sqrt{V_\infty/(\nu x)}={{v:e3.eta}}\), so the formula for \(u_k\) is good.</p></aside></div>
+</section>
+
+<section class="page" id="n-orr" data-title="Graduate: the equation of Orr and Sommerfeld">
+  <p class="eyebrow">Graduate</p>
+  <h2>The equation of Orr and Sommerfeld</h2>
+  <div class="r"><div>
+    <p>Write \(u=U(y)+u'\), \(v=v'\), and keep linear terms of the Navier–Stokes equations. Take the curl to remove the pressure. Assume that \(U\) does not change along \(x\), the <b>parallel flow</b> assumption. For the wave of the page before</p>
+    {{eq:os}}
+    <p>with \(\varphi=\varphi'=0\) at the wall and at infinity. This is an eigenvalue problem: solutions exist only for certain combinations of \(\alpha\), \(\omega\) and \(Re\).</p>
+    <p>H. B. Squire showed in 1933 that a plane wave becomes unstable at a lower \(Re\) than any oblique one. So plane waves are enough to find the critical value of a two-dimensional incompressible layer.</p>
+  </div><aside><p>\(D=d/dy\) and \(c=\omega/\alpha\). Lengths in \(\delta^*\), speeds in \(u_e\), \(Re=Re_{\delta^*}\).</p><p>W. M. Orr 1907, A. Sommerfeld 1908. The first solution for a boundary layer came from W. Tollmien in 1929.</p></aside></div>
+  <div class="r"><div>
+    <p><b>Without friction</b> the right side is zero. Multiply by the conjugate \(\varphi^*\), integrate, and take the imaginary part:</p>
+    {{eq:rayleigh}}
+    <p>A growing wave, \(c_i>0\), needs \(U''\) of both signs: a <b>point of inflection</b> in the profile. This is Lord Rayleigh’s theorem of 1880. The profile of a plate has none. Its waves grow <b>because of</b> friction. At the critical layer, where \(U=c\), and near the wall, viscosity shifts the phase between \(u'\) and \(v'\). Then \(-\overline{u'v'}\,U'\) is positive, and the wave takes energy from the mean flow.</p>
+  </div><aside>Viscous waves grow slowly: at most about {{v:o.g}} per \(\delta^*\) on a plate. At \(Re_{\delta^*}=1000\) the profile at separation has waves that grow {{v:o.r}} times as fast in time as those on the plate. This is why transition follows soon after the pressure begins to rise, or in the shear layer of a separation bubble.</aside></div>
+  <div class="r"><div>
+    <p><b>Numbers.</b> The equation is stiff. For large \(y\) two solutions decay, as \(e^{-\alpha y}\) and \(e^{-\gamma y}\) with \(\gamma^2=\alpha^2+i\alpha Re(1-c)\), and \(\gamma\gg\alpha\). Shooting loses the slow one in rounding errors. Two remedies:</p>
+    <ul>
+      <li><b>Compound matrices:</b> integrate the \(2\times2\) minors of the two solutions. The figures of this section use this method.</li>
+      <li><b>Chebyshev collocation:</b> write \(\varphi\) as a sum of polynomials, which gives a matrix eigenvalue problem with all modes at once. The notebook uses this.</li>
+    </ul>
+  </div><aside><p>Test your code with \(\alpha=0.308\), \(Re=998\): \(c=0.3641+0.0080i\) (R. Jordinson, 1970).</p><p>The growth of the layer along \(x\) adds corrections. The <b>parabolized stability equations</b> (Th. Herbert, F. P. Bertolotti) include them and the first nonlinear effects.</p></aside></div>
+</section>
+
+<section class="slide" id="s-orr" data-title="Orr–Sommerfeld">
+  <p class="eyebrow">Graduate</p>
+  <h2>An eigenvalue problem</h2>
+  {{eq:os}}
+  {{eq:rayleigh}}
+  <p class="ask">The profile of a plate has no point of inflection. Why do its waves grow?</p>
+</section>
+
+<section class="page" id="n-crossflow" data-title="Graduate: swept wings">
+  <p class="eyebrow">Graduate</p>
+  <h2>Swept wings</h2>
+  <div class="pair">
+    {{fig:cross}}
+    <div>
+      <p>On a swept wing the streamlines outside the layer are curved. The pressure that bends them also acts on the slow air in the layer, and bends its path more. So the velocity in the layer has a part normal to the outer streamline, the <b>crossflow</b>.</p>
+      <p>It is zero at the wall and at the edge, so its profile must have a point of inflection. By Rayleigh’s theorem it is unstable without help of friction.</p>
+    </div>
+  </div>
+  <div class="r"><div>
+    <p><b>Crossflow vortices</b> lie almost along the stream, side by side, with a distance of a few \(\delta\). They rotate in the same direction. Many of them stand still with respect to the wing, and they start from the smallest roughness of the nose, a few micrometers high. In low turbulence the standing ones win, otherwise the traveling ones.</p>
+    <p><b>The conflict.</b> A falling pressure calms the waves of Tollmien and Schlichting and drives the crossflow. For sweep below about 15° the first matter most, above 25° to 30° the crossflow. The design then needs a short, strong pressure fall at the nose, followed by a flat part.</p>
+  </div><aside><p>W. S. Saric showed that small dots of roughness with a distance smaller than that of the most unstable vortices can delay transition: they excite harmless vortices, which use up the shear.</p><p>This works in flight at moderate \(Re\) and has not become a standard.</p></aside></div>
+  <div class="r"><div>
+    <p><b>The attachment line.</b> On a swept wing the air flows along the leading edge from the root to the tip. Turbulence from the fuselage can travel along this line and make the whole wing turbulent. This is avoided if</p>
+    {{eq:rbar}}
+    <h3>Example 4: is the leading edge safe?</h3>
+    <p class="problem">A wing has a sweep of \(30^\circ\) and a nose radius of \(r=0.10\) m, and flies at 230 m/s with \(\nu=3.5\times10^{-5}\) m²/s. Use \(k=2V_\infty\cos\Lambda/r\) for the flow around the nose.</p>
+    <p>\(w=230\sin30^\circ=115\) m/s, \(k={{v:e4.k}}\) 1/s, so \(\bar R=\dfrac{115}{\sqrt{\nu k}}=\mathbf{{{v:e4.R}}}\). This is above 245, so turbulence of the fuselage would spread.</p>
+  </div><aside><p>\(w\) is the speed along the leading edge and \(k\) the velocity gradient normal to it. The limit for large disturbances, about 245 to 250, goes back to experiments of W. Pfenninger and of D. I. A. Poll (1979).</p><p>A bump on the leading edge near the root, named after M. Gaster, stops the turbulent layer, and a new laminar one begins.</p></aside></div>
+</section>
+
+<section class="page" id="n-paths" data-title="Graduate: other paths, and models">
+  <p class="eyebrow">Graduate</p>
+  <h2>Other paths, and models</h2>
+  <div class="r"><div>
+    <p><b>Bypass.</b> With a turbulence level above about 1% the slow growth of waves is skipped. The stream pushes streaks of fast and slow air into the layer. Every eigenvalue may be stable, but the modes are not orthogonal, and their sum can grow for some time. This <b>transient growth</b> of the amplitude is proportional to \(Re\), that of the energy to \(Re^2\): about 1500 times at \(Re_{\delta^*}=1000\) (K. M. Butler and B. F. Farrell, 1992). It is the usual path in gas turbines.</p>
+    <p><b>High Mach numbers.</b> Above \(M_e\approx4\) a second family of waves dominates, found by L. M. Mack: sound waves trapped between the wall and the line where the flow relative to the wave is sonic. Their frequency is high, of the size \(u_e/(2\delta)\). Cooling the wall makes them <b>stronger</b>. They are treated with hypersonic flow.</p>
+  </div><aside>Example: \(u_e=1000\) m/s and \(\delta=2\) mm give {{v:q.f}} kHz.</aside></div>
+  <table class="words">
+    <tr><th>method</th><th>what it computes</th><th>what it needs</th></tr>
+    <tr><td>\(e^N\) with linear theory</td><td>growth of each wave</td><td>exact profiles, and \(N\) from tests</td></tr>
+    <tr><td>transport equations in RANS</td><td>fraction of time that the flow is turbulent</td><td>correlations inside, tuned for some paths</td></tr>
+    <tr><td>wall-resolved LES</td><td>large waves, breakdown</td><td>fine grid, and the right disturbances at the inflow</td></tr>
+    <tr><td>direct simulation</td><td>everything</td><td>the same, at a much higher cost</td></tr>
+  </table>
+  <div class="r"><div>
+    <p><b>Large-eddy simulation needs care.</b> In the laminar part a model of the small eddies must give no viscosity. The model of Smagorinsky with a constant does, and it damps the waves. Use a model that vanishes in laminar shear: a dynamic one, WALE or Vreman’s. A wall model that assumes the logarithmic law is wrong upstream of transition.</p>
+    <p><b>The inflow decides.</b> A perfect simulation without disturbances stays laminar until numerical errors trip it. So state which disturbances you introduce, and show that the result does not change with the grid.</p>
+    <h3>Example 5: a grid for the waves</h3>
+    <p class="problem">A layer has \(\delta^*=0.5\) mm and \(Re_{\delta^*}=1500\). The most amplified wave has \(\alpha\delta^*\approx0.2\). How long is the wave, and how large is a cell with 12 cells per wave?</p>
+    <p>\(\lambda=2\pi(0.5)/0.2=\mathbf{{{v:e5.l}}}\) mm, and the cell is {{v:e5.d}} mm long.</p>
+  </div><aside>Transition is a problem of <b>initial values</b>, not only of equations. The spectrum of the disturbances in flight is known only roughly. This is one reason why wind-tunnel results are difficult to transfer to flight.</aside></div>
+</section>
+
+<section class="slide" id="s-crossflow" data-title="Swept wings">
+  <p class="eyebrow">Graduate</p>
+  <h2>Two instabilities with opposite wishes</h2>
+  <div class="c2">
+    <div>
+      {{fig:cross}}
+    </div>
+    <div>
+      <ul>
+        <li>waves: want a falling pressure</li>
+        <li>crossflow: wants none</li>
+        <li>attachment line: \(\bar R<245\)</li>
+      </ul>
+      <p class="ask">Which pressure distribution is a good compromise?</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="s-summary" data-title="Summary">
+  <h2>What we know now</h2>
+  <div class="c2">
+    <div>
+      <ul>
+        <li>Small waves grow above \(Re_{\delta^*}=520\) on a plate.</li>
+        <li>Transition: about \(N=9\) in a quiet stream</li>
+        <li>A falling pressure and suction delay it.</li>
+      </ul>
+    </div>
+    <div>
+      <ul>
+        <li>A rising pressure, roughness and noise bring it forward.</li>
+        <li>Swept wings: crossflow</li>
+      </ul>
+      <p class="ask">Why is \(Re_x=5\times10^5\) not a law of nature?</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="s-blank" data-title="Work space">
+  <div class="space tall"><span>Work space</span></div>
+</section>
+
+<section class="page" id="n-practice1" data-title="Practice: waves">
+  <h2>Practice</h2>
+  <p class="intro">Work on the page, then enter your answer. Each problem has hints and a full solution.</p>
+  {{prob:1}}
+  {{prob:2}}
+</section>
+
+<section class="page" id="n-practice2" data-title="Practice: transition on wings">
+  {{prob:3}}
+  {{prob:4}}
+</section>
+
+<section class="page" id="n-practice3" data-title="Practice: graduate problems">
+  {{prob:5}}
+  {{prob:6}}
+</section>
+
+<section class="page" id="n-reference" data-title="Key equations and further reading">
+  <h2>Key equations</h2>
+  <div class="keyeq"><div><h3>Wave</h3>{{tex:wave}}<h3>Growth</h3>{{tex:N}}</div><div><h3>Plate</h3>{{tex:crit}}<h3>Attachment line</h3>{{tex:rbar}}</div></div>
+  <h3>Symbols</h3>
+  <table class="sym">
+    <tr><td>\(\alpha\), \(\omega\), \(c\)</td><td>wave number, frequency, speed of the wave</td><td>\(N\)</td><td>logarithm of the growth</td></tr>
+    <tr><td>\(\varphi\)</td><td>shape of the wave across the layer</td><td>\(F\)</td><td>\(\omega\nu/u_e^2\)</td></tr>
+    <tr><td>\(Re_{\delta^*}\)</td><td>\(u_e\delta^*/\nu\)</td><td>\(\bar R\)</td><td>Reynolds number of the attachment line</td></tr>
+  </table>
+  <h3>Go further</h3>
+  <ul class="refs"><li><b>Playground:</b> <a href="../playgrounds/boundary-layer.html">the boundary layer</a>, with transition on a plate and an airfoil.</li><li><b>Colab notebook:</b> <a href="{{notebook}}">the Orr–Sommerfeld equation with Chebyshev polynomials</a>, the neutral curve and \(N\), with exercises.</li><li>L. M. Mack, “Boundary-layer linear stability theory,” AGARD Report 709, 1984.</li><li>W. S. Saric, H. L. Reed and E. B. White, “Stability and transition of three-dimensional boundary layers,” <i>Annual Review of Fluid Mechanics</i> 35, 2003.</li><li>P. J. Schmid and D. S. Henningson, <i>Stability and Transition in Shear Flows</i>, Springer, 2001.</li><li>F. M. White, <i>Viscous Fluid Flow</i>, McGraw-Hill.</li></ul>
+</section>

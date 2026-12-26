@@ -1,0 +1,8 @@
+{
+  "wave": "\\psi'=\\varphi(y)\\,e^{i(\\alpha x-\\omega t)},\\qquad c=\\frac\\omega\\alpha",
+  "crit": "Re_{\\delta^*}=\\frac{u_e\\delta^*}\\nu\\approx520",
+  "N": "N(x)=\\ln\\frac{A(x)}{A_0}=\\int_{x_0}^x-\\alpha_i\\,dx",
+  "os": "(U-c)(D^2-\\alpha^2)\\varphi-U''\\varphi=\\frac1{i\\alpha Re}\\,(D^2-\\alpha^2)^2\\varphi",
+  "rayleigh": "c_i\\int_0^\\infty\\frac{U''}{|U-c|^2}\\,|\\varphi|^2\\,dy=0",
+  "rbar": "\\bar R=\\frac{w}{\\sqrt{\\nu k}}<245"
+}

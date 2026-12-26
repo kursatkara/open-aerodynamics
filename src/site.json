@@ -261,7 +261,63 @@
     {
       "n": 5,
       "group": "Fundamentals",
-      "title": "Viscous flow"
+      "title": "Viscous flow",
+      "sections": [
+        {
+          "slug": "laminar-boundary-layers",
+          "title": "Laminar Boundary Layers",
+          "level": "Undergraduate, with three graduate pages",
+          "summary": "The thin layer where friction acts: its equations, the flat plate, and where a slowing flow separates.",
+          "description": "Laminar boundary layers: notes and slides to write on, live figures, practice problems with worked solutions and a Colab notebook. Prandtl’s equations, displacement and momentum thickness, the Blasius and Falkner–Skan solutions, the momentum integral, Thwaites’ method, compressible layers, and the point of separation.",
+          "playground": "boundary-layer",
+          "figure": "layer",
+          "notebook": "notebooks/laminar-boundary-layers.ipynb",
+          "scripts": [
+            "boundary.js"
+          ]
+        },
+        {
+          "slug": "stability-and-transition",
+          "title": "Stability and Transition",
+          "level": "Undergraduate, with four graduate pages",
+          "summary": "How small waves grow in a laminar layer until it becomes turbulent, and what keeps a wing laminar.",
+          "description": "Stability and transition of boundary layers: notes and slides to write on, live figures, practice problems with worked solutions and a Colab notebook. Tollmien–Schlichting waves, the neutral curve, the e^N method, pressure gradients, natural laminar flow, roughness, the Orr–Sommerfeld equation, crossflow, bypass transition and models.",
+          "playground": "boundary-layer",
+          "figure": "stages",
+          "notebook": "notebooks/stability-and-transition.ipynb",
+          "scripts": [
+            "boundary.js",
+            "stability.js"
+          ]
+        },
+        {
+          "slug": "turbulent-boundary-layers",
+          "title": "Turbulent Boundary Layers",
+          "level": "Undergraduate, with three graduate pages",
+          "summary": "Why eddies raise the friction, the law of the wall, and friction formulas for smooth and rough plates.",
+          "description": "Turbulent boundary layers: notes and slides to write on, live figures, practice problems with worked solutions and a Colab notebook. Reynolds stress, wall units and the logarithmic law, friction of plates with transition, roughness, the first cell of a grid, the overlap argument, mixing length, near-wall structures, and wall models.",
+          "playground": "boundary-layer",
+          "figure": "eddies",
+          "notebook": "notebooks/turbulent-boundary-layers.ipynb",
+          "scripts": [
+            "boundary.js"
+          ]
+        },
+        {
+          "slug": "separation-and-drag-reduction",
+          "title": "Separation and Drag Reduction",
+          "level": "Undergraduate, with three graduate pages",
+          "summary": "Why a flow leaves the surface, the drag of blunt and slender bodies, and ways to reduce friction.",
+          "description": "Separation and drag reduction: notes and slides to write on, live figures, practice problems with worked solutions and a Colab notebook. Rising pressure, laminar and turbulent separation, the drag crisis of cylinders and spheres, vortex generators, suction, riblets, laminar flow, three-dimensional boundary layers and active control.",
+          "playground": "boundary-layer",
+          "figure": "leave",
+          "notebook": "notebooks/separation-and-drag-reduction.ipynb",
+          "scripts": [
+            "boundary.js"
+          ]
+        }
+      ],
+      "summary": "Where friction acts: laminar and turbulent layers, transition between them, separation, and ways to reduce drag."
     },
     {
       "n": 6,
@@ -657,14 +713,6 @@
       "section": "lifting-cylinder"
     },
     {
-      "slug": "thin-airfoil-theory",
-      "title": "Thin Airfoil Theory",
-      "summary": "Bend a camber line and turn a flap. Read lift and moment from the coefficients A₀, A₁ and A₂, and check them against a panel method.",
-      "description": "Interactive thin airfoil theory: drag the camber line of a NACA 4-digit airfoil and a plain flap, and compare lift, moment and center of pressure with a vortex panel method.",
-      "image_alt": "Airfoil with its camber line and vortex sheet, the load along the chord from thin airfoil theory and from a panel method, two lift curves and a table with the coefficients",
-      "section": "thin-airfoil-theory"
-    },
-    {
       "slug": "airfoil-forces",
       "title": "Airfoil Forces",
       "summary": "Shape an airfoil, read its forces as areas between pressure curves, and take the moment about any point of the chord.",
@@ -681,6 +729,14 @@
       "section": "circulation-and-kutta-condition"
     },
     {
+      "slug": "thin-airfoil-theory",
+      "title": "Thin Airfoil Theory",
+      "summary": "Bend a camber line and turn a flap. Read lift and moment from the coefficients A₀, A₁ and A₂, and check them against a panel method.",
+      "description": "Interactive thin airfoil theory: drag the camber line of a NACA 4-digit airfoil and a plain flap, and compare lift, moment and center of pressure with a vortex panel method.",
+      "image_alt": "Airfoil with its camber line and vortex sheet, the load along the chord from thin airfoil theory and from a panel method, two lift curves and a table with the coefficients",
+      "section": "thin-airfoil-theory"
+    },
+    {
       "slug": "panel-method",
       "title": "Panel Method",
       "summary": "Drag an airfoil into shape and watch its pressure distribution, lift, pitching moment and critical Mach number follow.",
@@ -690,29 +746,6 @@
       "scripts": [
         "boundary.js",
         "layers.js"
-      ]
-    },
-    {
-      "slug": "finite-wing",
-      "title": "Finite Wing",
-      "scripts": [
-        "wing.js"
-      ],
-      "summary": "Change the aspect ratio, taper and twist, and watch the lift along the span, the downwash and the induced drag.",
-      "description": "Interactive finite wing by Prandtl’s lifting-line theory: circulation, section lift and induced angle along the span, the flow in the wake, and induced drag for tapered, twisted and elliptic wings.",
-      "image_alt": "Finite wing planform with its lift distribution along the span, the flow in the wake behind it, and a table with induced drag and span efficiency",
-      "section": "lifting-line-theory"
-    },
-    {
-      "slug": "mach-waves-sonic-boom",
-      "title": "Mach Waves and the Sonic Boom",
-      "summary": "Fly an airplane past an observer below and above the speed of sound. See the Mach cone form, and find out when and why the boom is heard.",
-      "description": "Interactive Mach waves: sound waves from an airplane at subsonic and supersonic speed, the Mach cone and Mach angle, the arrival time of sound at an observer on the ground, and the delay of the sonic boom.",
-      "image_alt": "Airplane above the ground with circular sound waves and the Mach cone, an observer below, the arrival time of the sound against the place where it was sent, and the Mach angle against Mach number",
-      "section": "isentropic-flow",
-      "scripts": [
-        "gas.js",
-        "gas-names.js"
       ]
     },
     {
@@ -736,6 +769,29 @@
       "section": "viscous-inviscid-coupling",
       "scripts": [
         "polars.js"
+      ]
+    },
+    {
+      "slug": "finite-wing",
+      "title": "Finite Wing",
+      "scripts": [
+        "wing.js"
+      ],
+      "summary": "Change the aspect ratio, taper and twist, and watch the lift along the span, the downwash and the induced drag.",
+      "description": "Interactive finite wing by Prandtl’s lifting-line theory: circulation, section lift and induced angle along the span, the flow in the wake, and induced drag for tapered, twisted and elliptic wings.",
+      "image_alt": "Finite wing planform with its lift distribution along the span, the flow in the wake behind it, and a table with induced drag and span efficiency",
+      "section": "lifting-line-theory"
+    },
+    {
+      "slug": "mach-waves-sonic-boom",
+      "title": "Mach Waves and the Sonic Boom",
+      "summary": "Fly an airplane past an observer below and above the speed of sound. See the Mach cone form, and find out when and why the boom is heard.",
+      "description": "Interactive Mach waves: sound waves from an airplane at subsonic and supersonic speed, the Mach cone and Mach angle, the arrival time of sound at an observer on the ground, and the delay of the sonic boom.",
+      "image_alt": "Airplane above the ground with circular sound waves and the Mach cone, an observer below, the arrival time of the sound against the place where it was sent, and the Mach angle against Mach number",
+      "section": "isentropic-flow",
+      "scripts": [
+        "gas.js",
+        "gas-names.js"
       ]
     },
     {
