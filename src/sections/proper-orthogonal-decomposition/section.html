@@ -1,0 +1,324 @@
+<!-- One source for the notes and the slides. The comment at the top of ../thin-airfoil-theory/section.html lists what can be used. -->
+
+<!-- ===================================================== the idea ===================================================== -->
+<section class="page" id="n-idea" data-title="The idea">
+  <div class="first">
+    <p class="eyebrow">Data-driven aerodynamics</p>
+    <h1>Proper Orthogonal Decomposition</h1>
+    <dl class="facts">
+      <div><dt>Level</dt><dd>Graduate. The first four pages are also for advanced undergraduates.</dd></div>
+      <div><dt>Before you start</dt><dd>The SVD and principal components, and the kinetic energy of a flow.</dd></div>
+      <div><dt>Afterwards you can</dt><dd>find the modes with the most energy in an unsteady flow, read them, and rebuild the flow from a few of them.</dd></div>
+    </dl>
+  </div>
+  <div class="r"><div>
+    <h2>The idea</h2>
+    <p>Behind a cylinder, vortices leave the upper and the lower side in turn. A simulation of this flow stores thousands of velocities at each moment. Still the motion looks simple. <b>Proper orthogonal decomposition</b> (POD) finds a small set of fixed velocity fields, the <b>modes</b>, whose weighted sum follows the flow as closely as possible:</p>
+    {{eq:split}}
+    <p>The mean \(\overline{\boldsymbol u}\) is taken off first. The modes \(\boldsymbol\phi_j\) depend only on position, the <b>coefficients</b> \(a_j\) only on time. “As closely as possible” is measured by the kinetic energy.</p>
+  </div><aside>Our own computation: \(Re=UD/\nu=100\), two-dimensional, after the vortex street repeats itself. The Strouhal number is \(St=fD/U=0.168\).</aside></div>
+  {{fig:split}}
+  <p>POD is principal component analysis for velocity fields. Lumley brought it to turbulence in 1967, to give the word “eddy” a precise meaning.</p>
+</section>
+
+<section class="slide title" id="s-title" data-title="Proper orthogonal decomposition">
+  <p class="eyebrow">Data-driven aerodynamics</p>
+  <h2>Proper Orthogonal Decomposition</h2>
+  <p class="big">The few velocity fields that carry most of the kinetic energy</p>
+  {{fig:split}}
+</section>
+
+<!-- ===================================================== definition ===================================================== -->
+<section class="page" id="n-definition" data-title="Modes with the most energy">
+  <h2>Modes with the most energy</h2>
+  <div class="r"><div>
+    <p>To compare two velocity fields we need a product of them. The one that belongs to the kinetic energy is</p>
+    {{eq:inner}}
+    <p>On a grid, \(\mathbf W\) is diagonal and holds the size of each cell. With it, \(\tfrac12\langle\boldsymbol u',\boldsymbol u'\rangle\) is the kinetic energy of the fluctuation per unit density. We look for the field \(\boldsymbol\phi\) on which the flow has, on average, the largest projection:</p>
+    {{eq:max}}
+    <p>The bar is the mean over time. Let the columns of \(\mathbf X\) be \(M\) snapshots of \(\boldsymbol u'\). A Lagrange multiplier \(\lambda\) for the condition turns the search into an eigenvalue problem:</p>
+    {{eq:space}}
+    <p>The matrix \(\mathbf X\mathbf X^{\mathsf T}/M\) holds the correlations between all pairs of points, the Reynolds stresses among them. The modes come out perpendicular in the product above, and the coefficients follow by projection:</p>
+    {{eq:coef}}
+    <p>Two coefficients are uncorrelated, and \(\lambda_j\) is the mean square of \(a_j\). So the energy is a sum over modes:</p>
+    {{eq:energy}}
+  </div><aside>The weights matter. Without \(\mathbf W\), a region with a fine grid counts more only because it has more points.<br><br>For compressible flow, a product with velocity and speed of sound is common. The choice belongs in every report of POD results.</aside></div>
+  <h3>The link to the SVD</h3>
+  <p>\(\mathbf W^{1/2}\mathbf X=\mathbf U\boldsymbol\Sigma\mathbf V^{\mathsf T}\) gives everything at once: \(\boldsymbol\phi_j=\mathbf W^{-1/2}\boldsymbol u_j\) and \(\lambda_j=\sigma_j^2/M\). By the Eckart–Young theorem no other \(r\) modes keep more energy.</p>
+</section>
+
+<section class="slide" id="s-definition" data-title="Modes with the most energy">
+  <h2>Which field catches the most energy?</h2>
+  <div class="c2 w"><div>
+    {{eq:inner}}
+    {{eq:max}}
+    {{eq:space}}
+    {{eq:energy}}
+  </div><div>
+    <ul><li>\(\mathbf X\): \(M\) snapshots of \(\boldsymbol u'\) as columns</li><li>\(\mathbf W\): the size of each cell</li><li>\(\lambda_j=\overline{a_j^2}\): twice the energy of mode \(j\)</li></ul>
+    <p class="ask">A grid is refined near the wall. What happens to the modes if \(\mathbf W\) is forgotten?</p>
+  </div></div>
+</section>
+
+<section class="page" id="n-snapshots" data-title="The method of snapshots">
+  <h2>The method of snapshots</h2>
+  <div class="r"><div>
+    <p>With \(N\) values in each snapshot, the matrix in {{ref:space}} is \(N\times N\). For a simulation \(N\) is in the millions, and the matrix does not fit into any memory. But \(M\) snapshots span at most \(M\) dimensions. Every mode is a combination of snapshots, \(\boldsymbol\phi=\mathbf X\boldsymbol\psi\), and its weights solve a problem of the size \(M\times M\):</p>
+    {{eq:snap}}
+    <p>Sirovich introduced this <b>method of snapshots</b> in 1987. The matrix holds the products of all pairs of snapshots. The snapshots can be read from disk two at a time.</p>
+  </div><aside>The eigenvalues of both problems are the same. With the mean taken off, at most \(M-1\) of them are not zero.</aside></div>
+  <h3>Example 1: three snapshots, two cells</h3>
+  <div class="r"><div>
+    <p class="problem">A fluctuation is known in two cells with the areas 1 and 4. In cell A it is \(2,\,-2,\,0\) at three times, in cell B \(1,\,1,\,-2\). Find the modes and their \(\lambda\). What changes without the weights?</p>
+    <p>The products of the snapshots, for instance \(1(2)(2)+4(1)(1)=8\), are</p>
+    <div class="eq">\[ \mathbf X^{\mathsf T}\mathbf W\mathbf X=\begin{bmatrix}8&amp;0&amp;-8\\0&amp;8&amp;-8\\-8&amp;-8&amp;16\end{bmatrix} \]</div>
+    <p>with the eigenvalues 24, 8 and 0, so \(\lambda_1=24/3=\mathbf 8\) and \(\lambda_2=8/3=\mathbf{2.67}\). The first eigenvector is \((1,1,-2)/\sqrt6\), and \(\mathbf X\boldsymbol\psi_1\) is not zero only in cell B. The first mode lives in B, with 75% of the energy.</p>
+    <p>Without the weights the sums of squares are 8 in A and 6 in B. The order is reversed: the first mode would be the small cell.</p>
+  </div><aside>Check with {{ref:energy}}: the mean of \(1(u_A^2)+4(u_B^2)\) is \((8+24)/3=10.67\), equal to \(\lambda_1+\lambda_2\).</aside></div>
+</section>
+
+<section class="slide" id="s-snapshots" data-title="The method of snapshots">
+  <h2>Solve the small problem, not the large one</h2>
+  <div class="c2 w"><div>
+    {{eq:snap}}
+    <p>\(M\times M\) in place of \(N\times N\). Every mode is a combination of snapshots.</p>
+    <table><tr><td></td><td>Size</td><td>Memory</td></tr>
+      <tr><td>\(\mathbf X\mathbf X^{\mathsf T}\)</td><td>3 million squared</td><td>{{v:p4.t}} TB</td></tr>
+      <tr><td>\(\mathbf X^{\mathsf T}\mathbf W\mathbf X\)</td><td>500 squared</td><td>2 MB</td></tr></table>
+  </div><div class="space"><span>Insert \(\boldsymbol\phi=\mathbf X\boldsymbol\psi\) into the large problem</span></div></div>
+</section>
+
+<section class="slide" id="s-example1" data-title="Example 1">
+  <h2>Example 1: three snapshots, two cells</h2>
+  <p>Cell A, area 1: \(2,\,-2,\,0\). Cell B, area 4: \(1,\,1,\,-2\). Find \(\lambda_1\), \(\lambda_2\) and the first mode, with and without the weights.</p>
+  <div class="space tall"><span>Solution</span></div>
+  <p class="foot">Answers: \(\lambda_1=8\) in cell B, \(\lambda_2=2.67\) in cell A. Without weights the order is reversed.</p>
+</section>
+
+<!-- ===================================================== wake ===================================================== -->
+<section class="page" id="n-wake" data-title="The modes of a wake">
+  <h2>The modes of a wake</h2>
+  <p>{{v:n}} velocities for each of 36 snapshots, taken over two shedding periods. The colors show the \(v\) component, red up and blue down.</p>
+  {{fig:modes}}
+  <div class="r"><div>
+    <p>The first two modes carry {{v:c2}}% of the energy, the first six {{v:c6}}%. Three things can be read from the picture:</p>
+    <ul>
+      <li><b>Modes come in pairs</b> with nearly equal energy. The second one is the first one shifted downstream by a quarter wavelength.</li>
+      <li><b>The coefficients of a pair</b> are a cosine and a sine: \(a_2\) follows \(a_1\) by a quarter period.</li>
+      <li><b>The next pair is the second harmonic:</b> half the wavelength and twice the frequency.</li>
+    </ul>
+  </div><aside>\(\lambda_1={{v:l1}}\), \(\lambda_2={{v:l2}}\) and \(\sum\lambda_j={{v:all}}\), all in \(U^2D^2\). Half the sum over the area is \(\overline{k}={{v:area}}\,U^2\), the mean kinetic energy of the fluctuation in this window.</aside></div>
+</section>
+
+<section class="slide" id="s-wake" data-title="The modes of a wake">
+  <h2>Two modes carry {{v:c2}}% of the energy</h2>
+  {{fig:modes}}
+</section>
+
+<section class="page" id="n-pairs" data-title="Why pairs?">
+  <h2>Why pairs? A traveling wave needs two modes</h2>
+  <div class="pair">{{fig:energy}}<div>
+    <p>A fixed pattern times a coefficient can only grow, shrink and change its sign. It cannot travel. A wave that moves is a sum of two such products:</p>
+    {{eq:wave}}
+    <p>Two patterns a quarter wavelength apart, and two coefficients a quarter period apart. A pair with equal energy and this shift is the sign of a <b>traveling structure</b>.</p>
+  </div></div>
+  <h3>Example 2: the POD of a wave</h3>
+  <div class="r"><div>
+    <p class="problem">\(u'=0.3\,U\sin(kx-\omega t)\) on a line of the length \(L=2D\) that holds a whole number of wavelengths. Find the modes and \(\lambda_1\), \(\lambda_2\).</p>
+    <p>\(\int_0^L\sin^2kx\,dx=L/2\), so the modes of unit length are \(\sqrt{2/L}\,\sin kx\) and \(\sqrt{2/L}\,\cos kx\). They are perpendicular. The coefficients are \(a_1=A\sqrt{L/2}\,\cos\omega t\) and \(a_2=-A\sqrt{L/2}\,\sin\omega t\), and with \(\overline{\cos^2}=\tfrac12\)</p>
+    <div class="eq">\[ \lambda_1=\lambda_2=\frac{A^2L}4=\frac{0.3^2(2)}4=\mathbf{{{v:x1}}}\ U^2D \]</div>
+    <p>With two equal eigenvalues the modes are not unique: any shift of both along \(x\) is just as good.</p>
+  </div><aside>In the wake \(\lambda_1\) and \(\lambda_2\) differ by 5%, because the vortices grow and change on their way through the window.</aside></div>
+  <div class="key"><b>To remember.</b>
+    <ol><li>POD modes are the eigenvectors of the correlation between points, weighted with the cell size.</li><li>\(\lambda_j=\overline{a_j^2}\), and half the sum of all \(\lambda_j\) is the kinetic energy.</li><li>The method of snapshots gives the same modes from an \(M\times M\) matrix.</li><li>A pair with equal \(\lambda\), shifted by a quarter wavelength, is a traveling wave. Do not cut it in two.</li></ol></div>
+</section>
+
+<section class="slide" id="s-pairs" data-title="Why pairs?">
+  <h2>A traveling wave needs two modes</h2>
+  <div class="c2"><div>{{fig:energy}}</div><div>
+    {{eq:wave}}
+    <p>One product cannot travel. Two can: a quarter wavelength and a quarter period apart.</p>
+    <p class="ask">How many modes does a standing wave need?</p>
+  </div></div>
+</section>
+
+<section class="slide" id="s-example2" data-title="Example 2">
+  <h2>Example 2: the POD of a wave</h2>
+  <p>\(u'=0.3\,U\sin(kx-\omega t)\), length \(L=2D\) with whole wavelengths. Find the modes, \(\lambda_1\) and \(\lambda_2\).</p>
+  <div class="space tall"><span>Solution</span></div>
+  <p class="foot">Answer: \(\lambda_1=\lambda_2=A^2L/4={{v:x1}}\,U^2D\)</p>
+</section>
+
+<section class="page" id="n-explore" data-title="See it change">
+  <h2>See it change: rebuild the wake</h2>
+  {{fig:rebuild}}
+  <div class="r"><div>
+    <h3>Try this</h3>
+    <ol>
+      <li>Move the time through one period with \(r=2\). What path does the point \((a_1,a_2)\) take, and why?</li>
+      <li>Set \(r=1\). At which moments is the rebuilt flow almost right, and when is it almost zero?</li>
+      <li>Raise \(r\) from 2 to 6. What does the missing part look like after each pair?</li>
+      <li>With \(r=3\), does the error at every moment lie between those of \(r=2\) and \(r=4\)?</li>
+    </ol>
+  </div><aside>On average over a period the error is {{v:e2}}% with two modes, {{v:e4}}% with four and {{v:e6}}% with six: \(\sqrt{1-E_r}\), where \(E_r\) is the share of the energy.</aside></div>
+  <div class="lines"><span>What I found</span></div>
+</section>
+
+<section class="slide" id="s-live" data-title="Live: rebuild the wake">
+  <h2>One flow, two numbers</h2>
+  {{fig:rebuild}}
+</section>
+
+<!-- ===================================================== limits ===================================================== -->
+<section class="page" id="n-limits" data-title="What POD does not tell">
+  <h2>What POD does not tell</h2>
+  <div class="r"><div>
+    <p><b>Nothing about time.</b> The order of the snapshots does not enter. Shuffle them, and the modes stay the same. So POD needs no time-resolved data: snapshots at random moments are even better, because they are independent. But it also cannot predict the next moment. For this we need a model of the coefficients, or dynamic mode decomposition.</p>
+    <p><b>Energy is not importance.</b> A weak instability at the lip of a jet can control the whole flow. Sound carries a tiny share of the energy. Modes ordered by energy put such things last. If the aim is lift or noise, choose a product or a quantity that contains it.</p>
+    <p><b>A mode is not a vortex.</b> Modes are perpendicular and cover the whole domain. In turbulence one mode contains many events, and one event needs many modes.</p>
+  </div><aside>In a direction in which the statistics do not change, such as the span of a channel, the POD modes are sines and cosines. This follows from the symmetry and holds for any flow. The modes then tell nothing about the structures.</aside></div>
+  <h3>How many snapshots?</h3>
+  <div class="r"><div>
+    <p>The wake repeats itself, and one period is enough. Turbulence does not. If \(a_j\) is roughly normally distributed, an average over \(M\) independent snapshots gives \(\lambda_j\) with the relative standard error \(\sqrt{2/M}\). For 5% this is \(M=2/0.05^2=\mathbf{{{v:x.n}}}\) snapshots, each at least two integral time scales after the one before. Modes converge later than eigenvalues, and those with nearly equal \(\lambda\) last of all.</p>
+    <p>A simple test: compute the modes from each half of the data. For a mode that has converged, \(\lvert\langle\boldsymbol\phi_j^{(1)},\boldsymbol\phi_j^{(2)}\rangle\rvert\) is close to 1.</p>
+  </div><aside>For a pair with equal \(\lambda\), compare the planes that the two modes span, not the single modes.</aside></div>
+  <div class="lines"><span>Notes</span></div>
+</section>
+
+<section class="slide" id="s-limits" data-title="What POD does not tell">
+  <h2>What POD does not tell</h2>
+  <div class="c2"><div>
+    <p class="tag">Shuffle the snapshots</p>
+    <p>The modes stay the same. POD knows nothing about time.</p>
+    <p class="tag">Energy is not importance</p>
+    <p>Weak instabilities and sound come last.</p>
+    <p class="tag">A mode is not a vortex</p>
+    <p>One event needs many modes.</p>
+  </div><div>
+    <p class="tag">How many snapshots?</p>
+    <div class="eq">\[ \frac{s_\lambda}{\lambda}\approx\sqrt{\frac2M}\qquad5\%:\ M={{v:x.n}} \]</div>
+    <p>They must be independent: two integral time scales apart.</p>
+    <p class="ask">How would you test whether a mode has converged?</p>
+  </div></div>
+</section>
+
+<!-- ===================================================== Galerkin ===================================================== -->
+<section class="page" id="n-galerkin" data-title="Graduate: a model of the coefficients">
+  <p class="eyebrow">Graduate</p>
+  <h2>From modes to a model: Galerkin projection</h2>
+  <div class="r"><div>
+    <p>Insert {{ref:split}} with \(r\) modes into the Navier–Stokes equations and take the product with each mode. The convective term is quadratic in the velocity, so the coefficients obey ordinary differential equations with a quadratic right side:</p>
+    {{eq:galerkin}}
+    <p>\(C\), \(L\) and \(Q\) are integrals of the mean, the modes and their derivatives, computed once. If the modes vanish at the walls and the flow at the outer boundary is steady, the pressure term is zero, because the modes have no divergence. In place of millions of unknowns there are \(r\).</p>
+  </div><aside>The modes inherit linear properties of the snapshots: zero divergence and zero velocity at the wall.</aside></div>
+  <h3>Example 3: a wave that travels and decays</h3>
+  <div class="r"><div>
+    <p class="problem">\(u_t+Uu_x=\nu u_{xx}\) with \(U=8\) m/s, \(\nu=0.02\) m²/s, and a wave of the length 0.4 m. Project on the modes \(\cos kx\) and \(\sin kx\), and find the growth rate and the frequency.</p>
+    <p>With \(u=a_1\cos kx+a_2\sin kx\) the products of the equation with the two modes give</p>
+    <div class="eq">\[ \frac d{dt}\begin{bmatrix}a_1\\a_2\end{bmatrix}=\begin{bmatrix}-\nu k^2&amp;-Uk\\Uk&amp;-\nu k^2\end{bmatrix}\begin{bmatrix}a_1\\a_2\end{bmatrix} \]</div>
+    <p>The eigenvalues are \(-\nu k^2\pm iUk\). With \(k=2\pi/0.4={{v:g.k}}\) m⁻¹ the growth rate is \(\mathbf{{{v:g.s}}}\) s⁻¹ and the frequency \(U/0.4=\mathbf{{{v:g.f}}}\) Hz. This is exact, because the two modes contain the whole solution.</p>
+  </div></div>
+  <h3>Why it is harder for a real flow</h3>
+  <ul>
+    <li><b>Lost dissipation.</b> The small scales that take up the energy are the modes that were cut off. The model can then grow without bound unless an eddy viscosity or a closure replaces them.</li>
+    <li><b>A moving mean.</b> While a wake develops, its mean changes too. The modes of the final state do not contain this change. A “shift mode” from the steady to the mean flow repairs it (Noack et al., 2003).</li>
+    <li><b>Other parameters.</b> Modes from one Reynolds number or angle of attack may miss the flow at another.</li>
+  </ul>
+</section>
+
+<section class="slide" id="s-galerkin" data-title="Graduate: Galerkin projection">
+  <p class="eyebrow">Graduate</p>
+  <h2>From modes to a model</h2>
+  <div class="c2 w"><div>
+    {{eq:galerkin}}
+    <p>\(r\) ordinary differential equations in place of a flow solver.</p>
+    <ul><li>The modes that were cut off took up the energy: add a closure.</li><li>The mean changes while the wake develops: add a shift mode.</li></ul>
+  </div><div class="space"><span>Example 3: \(u_t+Uu_x=\nu u_{xx}\) with \(\cos kx\) and \(\sin kx\)</span></div></div>
+</section>
+
+<!-- ===================================================== SPOD ===================================================== -->
+<section class="page" id="n-spod" data-title="Graduate: spectral POD">
+  <p class="eyebrow">Graduate</p>
+  <h2>One frequency at a time: spectral POD</h2>
+  <div class="r"><div>
+    <p>A turbulent jet or a wake at a high Reynolds number contains many frequencies. Ordinary POD mixes them in one mode if this gives more energy. When time-resolved data are available and the statistics are steady, Lumley’s idea can be applied to each frequency by itself.</p>
+    <p>Cut the record into \(N_b\) blocks that overlap by half, multiply each by a window, and take its Fourier transform. At each frequency the vectors \(\hat{\boldsymbol x}_b(f)\) are the snapshots of a separate POD:</p>
+    {{eq:spod}}
+    <p>The star is the conjugate transpose. A mode \(\boldsymbol\varphi_j(f)\) is complex: its phase tells how the structure travels, so <b>one</b> mode describes a traveling wave. If \(\lambda_1(f)\gg\lambda_2(f)\), a single structure dominates at this frequency.</p>
+  </div><aside>Welch’s method, known from spectra, with a matrix in place of a number. The number of modes at each frequency is at most \(N_b\).</aside></div>
+  {{fig:spod}}
+  <div class="r"><div>
+    <p>The figure shows a test with a known answer: two waves of equal mean energy with the frequencies {{v:sp.f1}} and {{v:sp.f2}}, slowly changing amplitudes, and noise. The first ordinary mode contains both waves. Spectral POD separates them. At the two peaks the first eigenvalue is {{v:sp.1}} and {{v:sp.2}} times the second.</p>
+    <p>The price is data. With blocks of \(N_f\) samples the resolution is \(\Delta f=f_s/N_f\), with the sampling rate \(f_s\). Long blocks resolve sharp peaks but leave few blocks to average. Always state \(N_f\), the overlap, the window and \(N_b\).</p>
+  </div><aside>Here 2048 samples, \(N_f=64\), 50% overlap, a \(\sin^2\) window, \(N_b={{v:sp.B}}\). Towne, Schmidt and Colonius (2018) show how spectral POD, dynamic mode decomposition and resolvent analysis are related.</aside></div>
+</section>
+
+<section class="slide" id="s-spod" data-title="Graduate: spectral POD">
+  <p class="eyebrow">Graduate</p>
+  <h2>Spectral POD separates two waves</h2>
+  {{fig:spod}}
+</section>
+
+<section class="slide" id="s-spod2" data-title="Graduate: spectral POD, the method">
+  <p class="eyebrow">Graduate</p>
+  <h2>A POD at each frequency</h2>
+  {{eq:spod}}
+  <div class="c2"><ol><li>Cut the record into overlapping blocks</li><li>Window and Fourier transform each block</li><li>At each frequency: POD of the block transforms</li></ol><div>
+    <p>Resolution \(\Delta f=f_s/N_f\)</p>
+    <p class="ask">A record is fixed. What do you gain and lose with blocks twice as long?</p>
+  </div></div>
+</section>
+
+<section class="slide" id="s-summary" data-title="Summary">
+  <h2>Summary</h2>
+  <div class="c2 w"><div>
+    {{eq:split}}
+    {{eq:snap}}
+    {{eq:energy}}
+  </div><div>
+    <ul><li>POD modes keep the most kinetic energy.</li><li>Weigh each point with its cell size.</li><li>A traveling structure is a pair of modes.</li><li>POD knows nothing about time.</li><li>Galerkin projection gives a model, spectral POD a mode for each frequency.</li></ul>
+  </div></div>
+</section>
+
+<section class="slide" id="s-board" data-title="Empty slide">
+  <div class="space all"><span>Work space</span></div>
+</section>
+
+<!-- ===================================================== practice ===================================================== -->
+<section class="page" id="n-practice1" data-title="Practice: weights and a wave">
+  <h2>Practice</h2>
+  <p class="intro">Work on the page, then enter your answer. Each problem has hints and a full solution.</p>
+  {{prob:1}}
+  {{prob:2}}
+</section>
+<section class="page" id="n-practice2" data-title="Practice: two waves and the memory">
+  {{prob:3}}
+  {{prob:4}}
+</section>
+<section class="page" id="n-practice3" data-title="Practice: graduate">
+  {{prob:5}}
+  {{prob:6}}
+</section>
+
+<!-- ===================================================== reference ===================================================== -->
+<section class="page" id="n-reference" data-title="Key equations and further reading">
+  <h2>Key equations</h2>
+  <div class="keyeq">
+    <div><h3>The decomposition</h3>{{tex:split}}{{tex:coef}}{{tex:energy}}</div>
+    <div><h3>How to compute it</h3>{{tex:space}}{{tex:snap}}</div>
+  </div>
+  <h3>Symbols</h3>
+  <table class="sym"><tr><td>\(\boldsymbol\phi_j\), \(a_j\), \(\lambda_j\)</td><td>mode, its coefficient, mean square of the coefficient</td><td>\(\mathbf X\), \(\mathbf W\)</td><td>snapshots of the fluctuation, cell sizes</td></tr>
+    <tr><td>\(N\), \(M\)</td><td>values in a snapshot, number of snapshots</td><td>\(\boldsymbol\psi_j\)</td><td>eigenvector of the small problem</td></tr>
+    <tr><td>\(\mathbf S(f)\), \(\boldsymbol\varphi_j(f)\)</td><td>cross-spectral density, spectral mode</td><td>\(N_f\), \(N_b\)</td><td>samples in a block, number of blocks</td></tr></table>
+  <h3>Go further</h3>
+  <ul class="refs">
+    <li><b>Playground:</b> <a href="../playgrounds/wake-modes.html">the modes of a cylinder wake, with noise and too few snapshots</a>.</li>
+    <li><b>Colab notebook:</b> <a href="{{notebook}}">POD in Python</a>, with the wake data, a Galerkin model and spectral POD.</li>
+    <li>G. Berkooz, P. Holmes and J. L. Lumley, “The proper orthogonal decomposition in the analysis of turbulent flows,” <i>Annual Review of Fluid Mechanics</i> 25, 1993.</li>
+    <li>L. Sirovich, “Turbulence and the dynamics of coherent structures, Part I: Coherent structures,” <i>Quarterly of Applied Mathematics</i> 45, 1987.</li>
+    <li>K. Taira et al., “Modal analysis of fluid flows: An overview,” <i>AIAA Journal</i> 55, 2017.</li>
+    <li>B. R. Noack, K. Afanasiev, M. Morzyński, G. Tadmor and F. Thiele, “A hierarchy of low-dimensional models for the transient and post-transient cylinder wake,” <i>Journal of Fluid Mechanics</i> 497, 2003.</li>
+    <li>A. Towne, O. T. Schmidt and T. Colonius, “Spectral proper orthogonal decomposition and its relationship to dynamic mode decomposition and resolvent analysis,” <i>Journal of Fluid Mechanics</i> 847, 2018.</li>
+  </ul>
+</section>

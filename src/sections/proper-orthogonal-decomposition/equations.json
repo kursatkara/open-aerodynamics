@@ -1,0 +1,12 @@
+{
+  "split": "\\boldsymbol u(\\boldsymbol x,t)=\\overline{\\boldsymbol u}(\\boldsymbol x)+\\sum_{j}a_j(t)\\,\\boldsymbol\\phi_j(\\boldsymbol x)",
+  "inner": "\\langle\\boldsymbol a,\\boldsymbol b\\rangle=\\int_\\Omega\\boldsymbol a\\cdot\\boldsymbol b\\,dV\\approx\\boldsymbol a^{\\mathsf T}\\mathbf W\\,\\boldsymbol b",
+  "max": "\\max_{\\boldsymbol\\phi}\\ \\overline{\\langle\\boldsymbol u',\\boldsymbol\\phi\\rangle^2}\\qquad\\text{with }\\langle\\boldsymbol\\phi,\\boldsymbol\\phi\\rangle=1",
+  "space": "\\frac1M\\,\\mathbf X\\mathbf X^{\\mathsf T}\\mathbf W\\,\\boldsymbol\\phi_j=\\lambda_j\\,\\boldsymbol\\phi_j",
+  "snap": "\\frac1M\\,\\mathbf X^{\\mathsf T}\\mathbf W\\mathbf X\\,\\boldsymbol\\psi_j=\\lambda_j\\,\\boldsymbol\\psi_j,\\qquad\\boldsymbol\\phi_j=\\frac{\\mathbf X\\boldsymbol\\psi_j}{\\sqrt{M\\lambda_j}}",
+  "coef": "a_j(t)=\\langle\\boldsymbol u'(t),\\boldsymbol\\phi_j\\rangle,\\qquad\\overline{a_ia_j}=\\lambda_j\\,\\delta_{ij}",
+  "energy": "\\int_\\Omega\\tfrac12\\,\\overline{\\boldsymbol u'\\cdot\\boldsymbol u'}\\,dV=\\tfrac12\\sum_j\\lambda_j",
+  "wave": "\\begin{aligned}\\sin(kx-\\omega t)&=\\sin kx\\,\\cos\\omega t\\\\&\\quad-\\cos kx\\,\\sin\\omega t\\end{aligned}",
+  "galerkin": "\\frac{da_i}{dt}=C_i+\\sum_jL_{ij}a_j+\\sum_{j,k}Q_{ijk}a_ja_k",
+  "spod": "\\mathbf S(f)\\,\\mathbf W\\,\\boldsymbol\\varphi_j(f)=\\lambda_j(f)\\,\\boldsymbol\\varphi_j(f),\\qquad\\mathbf S(f)=\\frac1{N_b}\\sum_{b=1}^{N_b}\\hat{\\boldsymbol x}_b\\hat{\\boldsymbol x}_b^{\\,*}"
+}
