@@ -1,0 +1,387 @@
+<!-- One source for the notes and the slides. The comment at the top of ../thin-airfoil-theory/section.html lists what can be used. -->
+
+<!-- ===================================================== the idea ===================================================== -->
+<section class="page" id="n-idea" data-title="The idea">
+  <div class="first">
+    <p class="eyebrow">Entry vehicles</p>
+    <h1>Ballistic Entry</h1>
+    <dl class="facts">
+      <div><dt>Level</dt><dd>Undergraduate. Two pages near the end are for graduate students.</dd></div>
+      <div><dt>Before you start</dt><dd>Newton’s second law, the drag coefficient, the Mach number, and what a shock wave and a boundary layer are.</dd></div>
+      <div><dt>Afterwards you can</dt><dd>estimate how hard and how hot an entry is, say which quantities decide it, and explain why capsules are blunt.</dd></div>
+    </dl>
+  </div>
+  <div class="r"><div>
+    <h2>The idea</h2>
+    <p>A spacecraft that returns from orbit moves at 7.8 km/s, and one that comes back from the Moon or from deep space at 11 km/s or more. At 11 km/s each kilogram carries a kinetic energy of {{v:en.11}} MJ. This is {{v:en.n}} times the energy that heats a kilogram of water from 20 °C to its boiling point and turns it into steam.</p>
+    <p>There is no fuel to brake with. The atmosphere has to take the energy, within a minute or two. The question of this section is how much of it reaches the vehicle.</p>
+  </div><aside>An entry is <b>ballistic</b> when the vehicle has no lift. Most probes have flown like this.</aside></div>
+  {{fig:overview}}
+  <div class="r"><div>
+    <p>The figure shows the typical order of events. High up the air is too thin to slow the vehicle, and nothing happens. Then heating comes first, deceleration follows, and both are over before the vehicle is near the ground. We derive these curves in closed form, and then compare the result with six capsules that have flown.</p>
+  </div></div>
+</section>
+
+<section class="slide title" id="s-title" data-title="Ballistic entry">
+  <p class="eyebrow">Entry vehicles</p>
+  <h2>Ballistic Entry</h2>
+  <p class="big">How does a capsule survive {{v:en.11}} MJ per kilogram?</p>
+  {{fig:overview}}
+</section>
+
+<!-- ===================================================== forces ===================================================== -->
+<section class="page" id="n-forces" data-title="The forces and the ballistic coefficient">
+  <h2>The forces and the ballistic coefficient</h2>
+  <div class="pair"><div>
+    <p>Follow the vehicle along its path. \(V\) is its speed relative to the air, \(\gamma\) the <b>flight-path angle</b> between the velocity and the local horizon, negative on the way down, and \(r\) the distance to the center of the planet.</p>
+    {{eq:motionV}}
+    {{eq:motiong}}
+    <p>The altitude changes at the rate \(dh/dt=V\sin\gamma\).</p>
+  </div>{{fig:forces}}</div>
+  <div class="r"><div>
+    <p>In the first equation the drag \(D=\tfrac12\rho V^2C_DS\) is divided by the mass \(m\). Mass, size and shape appear only in one combination, the <b>ballistic coefficient</b>:</p>
+    {{eq:beta}}
+    <p>\(S\) is the base area. Two vehicles with the same \(\beta\) and the same entry conditions fly the same path, whatever their size. A heavy vehicle with little drag has a large \(\beta\) and brakes late, in dense air.</p>
+  </div><aside>In the second equation \(V^2/r\) comes from the curved horizon. In a circular orbit it balances \(g\).</aside></div>
+  <table><tr><th>Capsule</th><th>Planet</th><th>\(\beta\), kg/m²</th><th>\(V_E\), km/s</th><th>\(|\gamma_E|\)</th><th>Peak deceleration</th></tr>
+    <tr><td>Viking 1, 1976</td><td>Mars</td><td>{{v:f1.B}}</td><td>{{v:f1.V}}</td><td>{{v:f1.g}}°</td><td>{{v:f1.a}} g</td></tr>
+    <tr><td>Mars Pathfinder, 1997</td><td>Mars</td><td>{{v:f3.B}}</td><td>{{v:f3.V}}</td><td>{{v:f3.g}}°</td><td>{{v:f3.a}} g</td></tr>
+    <tr><td>Mars Exploration Rover B, 2004</td><td>Mars</td><td>{{v:f2.B}}</td><td>{{v:f2.V}}</td><td>{{v:f2.g}}°</td><td>{{v:f2.a}} g</td></tr>
+    <tr><td>Genesis, 2004</td><td>Earth</td><td>{{v:f4.B}}</td><td>{{v:f4.V}}</td><td>{{v:f4.g}}°</td><td>{{v:f4.a}} g</td></tr>
+    <tr><td>Stardust, 2006</td><td>Earth</td><td>{{v:f5.B}}</td><td>{{v:f5.V}}</td><td>{{v:f5.g}}°</td><td>{{v:f5.a}} g</td></tr>
+    <tr><td>Hayabusa, 2010</td><td>Earth</td><td>{{v:f6.B}}</td><td>{{v:f6.V}}</td><td>{{v:f6.g}}°</td><td>{{v:f6.a}} g</td></tr></table>
+  <div class="r"><div>
+    <p>The index \(E\) marks the values at entry, here at an altitude of 125 km. For four of the capsules the guide does not say whether its angle is inertial or relative to the air. We take it as inertial.</p>
+  </div><aside>From NASA/SP-20230010341. Speed and angle are relative to the atmosphere, which turns with the planet, and were moved to 125 km along an orbit without drag. The guide gives no altitude for Genesis; 125 km is assumed.</aside></div>
+</section>
+
+<section class="slide" id="s-forces" data-title="The forces">
+  <h2>Mass, size and shape enter as one number</h2>
+  <div class="c2"><div>
+    {{eq:motionV}}
+    {{eq:beta}}
+    <p>Same \(\beta\) and same entry conditions: same path, whatever the size.</p>
+    <p class="ask">A capsule is built twice as large, of the same materials. Does it brake higher or lower?</p>
+  </div><div>{{fig:forces}}</div></div>
+</section>
+
+<!-- ===================================================== the solution ===================================================== -->
+<section class="page" id="n-solution" data-title="The straight-path solution">
+  <h2>The straight-path solution</h2>
+  <div class="r"><div>
+    <p>Where the braking happens, drag is much larger than weight. H. J. Allen and A. J. Eggers used this in the 1950s and obtained the whole entry in closed form. Four assumptions are needed:</p>
+    <ul>
+      <li>gravity is left out, so the path is a straight line at the angle \(\gamma_E\),</li>
+      <li>the horizon is flat over the length of the braking,</li>
+      <li>the density is exponential, with the <b>scale height</b> \(H\),</li>
+      <li>\(\beta\) is constant.</li>
+    </ul>
+    {{eq:rho}}
+  </div><aside>Earth: \(\rho_0=1.225\) kg/m³, \(H=7.2\) km. Compared with the standard atmosphere this density is {{v:atm.50}}% too high at 50 km and {{v:atm.60}}% too low at 60 km. Mars: about 0.020 kg/m³ and 11.1 km.</aside></div>
+  <div class="r"><div>
+    <p>The trick is to use the density in place of the time. The height falls at the rate \(V\sin|\gamma_E|\), and {{ref:rho}} gives \(d\rho=-\rho\,dh/H\), so</p>
+    <div class="eq">\[ d\rho=\frac{\rho V\sin|\gamma_E|}H\,dt \]</div>
+    <p>Insert this in \(dV=-\rho V^2/(2\beta)\,dt\). The density \(\rho\) cancels:</p>
+    {{eq:dVdrho}}
+    <p>The integral from the top, where \(\rho\approx0\) and \(V=V_E\), is an exponential function of the density:</p>
+    {{eq:V}}
+    <p>\(\rho_*\) is a density made of the vehicle, the angle and the atmosphere. The deceleration follows from \(a=\rho V^2/(2\beta)\):</p>
+    {{eq:a}}
+  </div><aside>The mass of air that a vertical column above the altitude \(h\) holds per unit area is \(\rho H\). Along the slanted path it is \(\rho H/\sin|\gamma_E|\). So {{ref:V}} says: the speed falls by the factor \(e\) when the vehicle has met an air mass of \(2\beta\) per unit area.</aside></div>
+  <div class="lines"><span>Show that the speed does not depend on the entry speed other than as a factor</span></div>
+</section>
+
+<section class="slide" id="s-solution" data-title="The straight-path solution">
+  <h2>Use the density in place of the time</h2>
+  <div class="c2"><div>
+    <p>No gravity, straight path, \(\rho=\rho_0e^{-h/H}\):</p>
+    {{eq:dVdrho}}
+    {{eq:V}}
+    <p class="foot">H. J. Allen and A. J. Eggers, NACA Report 1381, 1958</p>
+  </div><div class="space"><span>Derive \(d\rho=(\rho V\sin|\gamma_E|/H)\,dt\), then integrate</span></div></div>
+</section>
+
+<section class="page" id="n-live" data-title="What decides the path">
+  <h2>What decides the path</h2>
+  {{fig:entry}}
+  <div class="r"><div>
+    <p>Change one value at a time and look at the two dots.</p>
+    <ul>
+      <li><b>The ballistic coefficient moves the curves up and down.</b> The largest deceleration keeps its size. Doubling \(\beta\) lowers the whole event by \(H\ln2\), which is 5 km at the Earth.</li>
+      <li><b>The angle decides how hard it is.</b> A steep path crosses the atmosphere quickly, and the same speed has to be lost in less time.</li>
+      <li><b>The speed enters as its square,</b> but the altitude of the peak does not depend on it.</li>
+    </ul>
+    <p>At 8 km/s the dashed and the solid lines nearly coincide above about 5°. This is close to the speed of a circular orbit, where gravity and the curved horizon balance. At 12 km/s and less than about 15° the integrated deceleration is clearly smaller. The vehicle is too fast for gravity to hold it to the horizon, and its path becomes flatter on the way down. The graduate page on shallow entry gives the correction.</p>
+  </div><aside>The altitude of the peak depends on the product \(\beta\sin|\gamma_E|\). A steeper path moves the peak down, just as a larger \(\beta\) does.</aside></div>
+  <div class="lines"><span>Find the angle at which the two peaks differ by 20%, for 10 km/s and for 12 km/s</span></div>
+</section>
+
+<section class="slide" id="s-live" data-title="Live: an entry">
+  <h2>\(\boldsymbol\beta\) decides where, the angle decides how hard</h2>
+  {{fig:entry}}
+</section>
+
+<!-- ===================================================== deceleration ===================================================== -->
+<section class="page" id="n-peak" data-title="The largest deceleration">
+  <h2>The largest deceleration</h2>
+  <div class="r"><div>
+    <p>\(xe^{-x}\) has its maximum \(1/e\) at \(x=1\). With \(x=\rho/\rho_*\) in {{ref:a}}:</p>
+    {{eq:amax}}
+    <p>It occurs at \(\rho=\rho_*\), where the speed is \(e^{-1/2}V_E=0.607V_E\), and at the altitude</p>
+    {{eq:hstar}}
+    <div class="key"><b>To remember.</b> The largest deceleration depends on the entry speed, the entry angle and the scale height. Mass, size and shape of the vehicle do not change it. They only decide the altitude at which it occurs.</div>
+    <p>This is an unusual result. A better shape cannot make the entry softer for the crew. Only a smaller angle can, or lift.</p>
+  </div><aside>If \(h_*\) comes out negative, the vehicle reaches the ground before the peak. Then the largest value is the one at \(\rho_0\).</aside></div>
+  <h3>Example 1: a probe for Mars</h3>
+  <div class="r"><div>
+    <p class="problem">A probe with a mass of 300 kg and a base diameter of 2 m has \(C_D=1.5\). It enters the atmosphere of Mars at 6 km/s, 15° below the horizon. Find the ballistic coefficient, the largest deceleration, and the altitude and speed at which it occurs.</p>
+    <table><tr><th>Quantity</th><th>Relation</th><th>Result</th></tr>
+      <tr><td>\(\beta\)</td><td>\(300/(1.5\,\pi\,1^2)\)</td><td>{{v:e1.B}} kg/m²</td></tr>
+      <tr><td>\(a_{\max}\)</td><td>\(6000^2({{v:e1.s}})/(2e\cdot11\,100)\)</td><td>{{v:e1.a}} m/s² = {{v:e1.g}} g</td></tr>
+      <tr><td>\(\rho_*\)</td><td>\({{v:e1.B}}({{v:e1.s}})/11\,100\)</td><td>{{v:e1.r}} × 10⁻³ kg/m³</td></tr>
+      <tr><td>\(h_*\)</td><td>\(11.1\ln(0.020/\rho_*)\)</td><td>{{v:e1.h}} km</td></tr>
+      <tr><td>\(V\)</td><td>\(0.607(6)\)</td><td>{{v:e1.V}} km/s</td></tr></table>
+    <p>The heat shield carries a force of {{v:e1.F}} kN. The integrated path gives {{v:e1.n}} g. The path is flatter there, {{v:e1.ng}}° in place of 15°.</p>
+  </div><aside>Here g = 9.81 m/s², the gravity of the Earth, also on Mars. It is a unit in which the load on structure and crew is given.</aside></div>
+  <div class="lines"><span>The same probe with twice the mass: what changes?</span></div>
+</section>
+
+<section class="slide" id="s-peak" data-title="The largest deceleration">
+  <h2>The shape of the vehicle does not change the peak</h2>
+  <div class="c2"><div>
+    {{eq:a}}
+    {{eq:amax}}
+    <p>at \(\rho=\rho_*\) and \(V=0.607V_E\). \(\beta\) only sets the altitude:</p>
+    {{eq:hstar}}
+  </div><div>{{fig:universal}}</div></div>
+</section>
+
+<section class="slide" id="s-example1" data-title="Example 1">
+  <h2>Example 1: a probe for Mars</h2>
+  <p>300 kg, base diameter 2 m, \(C_D=1.5\), entry at 6 km/s and 15° below the horizon. \(\rho_0=0.020\) kg/m³, \(H=11.1\) km. Find \(\beta\), \(a_{\max}\), and the altitude and speed there.</p>
+  <div class="space tall"><span>Solution</span></div>
+  <p class="foot">Answers: {{v:e1.B}} kg/m², {{v:e1.g}} g, {{v:e1.h}} km, {{v:e1.V}} km/s</p>
+</section>
+
+<!-- ===================================================== heating ===================================================== -->
+<section class="page" id="n-heating" data-title="Heating at the nose">
+  <h2>Heating at the nose</h2>
+  <div class="pair"><div>
+    <p>Behind the bow shock almost all of the kinetic energy has become enthalpy, \(h_0\approx\tfrac12V^2\). At 6 km/s this is 18 MJ/kg. The gas there is far hotter than any wall could stand.</p>
+    <p>But the hot gas does not touch the wall. Between them lies a thin boundary layer, and heat has to be conducted and to diffuse through it.</p>
+  </div>{{fig:layer}}</div>
+  <div class="r"><div>
+    <p>Three steps show how the heat flux \(\dot q\) per unit area depends on speed, density and size:</p>
+    <ul>
+      <li>The flux is conductivity times temperature gradient, so \(\dot q\sim\mu\,h_0/\delta\) with the viscosity \(\mu\) and the thickness \(\delta\) of the layer.</li>
+      <li>Near a stagnation point the outer flow is \(u_e=(du_e/dx)\,x\), and the layer has the thickness \(\delta\sim\sqrt{\mu/(\rho_e\,du_e/dx)}\).</li>
+      <li>From the pressure around a sphere (Newtonian theory, next section) \(du_e/dx\sim\sqrt{p_e/\rho_e}/R_n\), and \(p_e\approx\rho V^2\).</li>
+    </ul>
+    <p>Together \(\dot q\sim\sqrt{\mu\rho V/R_n}\;V^2\), up to a weak dependence on the density ratio of the shock. This is \(V^{2.5}\). The rest comes from the viscosity: the gas behind the shock is hotter at a higher speed, and \(\sqrt\mu\) grows roughly as \(V^{0.5}\). All properties of the gas go into one constant:</p>
+    {{eq:sg}}
+    <p>\(k=1.74\times10^{-4}\) for air and \(1.90\times10^{-4}\) for the atmosphere of Mars, with all quantities in SI units and \(\dot q\) in W/m². \(R_n\) is the radius of the nose.</p>
+    <div class="key"><b>To remember.</b> Heating grows with the cube of the speed, but only with the square root of the density. And it <b>falls</b> when the nose gets larger. A sharp nose burns.</div>
+  </div><aside>The form and the constants follow from K. Sutton and R. A. Graves, NASA TR R-376 (1971), who give \(\dot q=K\sqrt{p_0/R_n}\,(h_0-h_w)\) for many gas mixtures. Here \(p_0=\rho V^2\), \(h_0=V^2/2\), and the enthalpy \(h_w\) at the wall is left out. For air \(K=0.1113\) kg/(s·m³ᐟ²·atm¹ᐟ²). The value of \(k\) for Mars is the one in common use.</aside></div>
+</section>
+
+<section class="slide" id="s-heating" data-title="Heating at the nose">
+  <h2>A blunt nose heats less</h2>
+  <div class="c2"><div>
+    {{eq:sg}}
+    <p>\(\dot q\sim\mu h_0/\delta\), and a larger nose has a thicker boundary layer, \(\delta\sim\sqrt{R_n}\).</p>
+    <p class="ask">What reduces the heating more: half the density, or 20% less speed?</p>
+  </div><div>{{fig:layer}}</div></div>
+</section>
+
+<section class="page" id="n-heatpeak" data-title="Peak heating and heat load">
+  <h2>Peak heating and heat load</h2>
+  <div class="pair"><div>
+    <p>Put {{ref:V}} into {{ref:sg}}. The heating is proportional to \(\sqrt\rho\,e^{-3\rho/(2\rho_*)}\), which is largest at \(\rho=\rho_*/3\):</p>
+    {{eq:qmax}}
+  </div>{{fig:universal}}</div>
+  <div class="r"><div>
+    <p>So the heating peaks earlier than the deceleration, higher by \(H\ln3\), when the vehicle still has 85% of its speed. The <b>heat load</b> \(Q\) is the heat per unit area over the whole entry. With \(dt=H\,d\rho/(\rho V\sin|\gamma_E|)\) the integral has a closed form:</p>
+    {{eq:load}}
+    <p>The two ask for opposite angles. A steep entry is short and hot, \(\dot q_{\max}\propto\sqrt{\sin|\gamma_E|}\). A shallow one is mild but long, \(Q\propto1/\sqrt{\sin|\gamma_E|}\). The first decides the material of the heat shield, the second its thickness.</p>
+  </div></div>
+  <h3>Example 2: the probe again</h3>
+  <div class="r"><div>
+    <p class="problem">The probe of example 1 has a nose radius of 0.5 m. Find the peak heating at its nose, where it occurs, the heat load, and the temperature of a wall that radiates all of this heat away with an emissivity of 0.85.</p>
+    <table><tr><th>Quantity</th><th>Relation</th><th>Result</th></tr>
+      <tr><td>\(\rho\) at the peak</td><td>\(\rho_*/3\)</td><td>{{v:e2.r}} × 10⁻³ kg/m³</td></tr>
+      <tr><td>\(\dot q_{\max}\)</td><td>\(k\,V_E^3e^{-1/2}\sqrt{\rho_*/(3R_n)}\)</td><td>{{v:e2.q}} W/cm²</td></tr>
+      <tr><td>altitude, speed</td><td>\(h_*+H\ln3,\;0.846V_E\)</td><td>{{v:e2.h}} km, {{v:e2.V}} km/s</td></tr>
+      <tr><td>\(Q\)</td><td>\(k\,V_E^2\sqrt{\pi\beta H/(R_n\sin|\gamma_E|)}\)</td><td>{{v:e2.Q}} J/cm²</td></tr>
+      <tr><td>\(T_w\)</td><td>\((\dot q/\varepsilon\sigma)^{1/4}\)</td><td>{{v:e2.T}} K</td></tr></table>
+    <p>The integrated path gives {{v:e2.n}} W/cm² and {{v:e2.nQ}} J/cm². {{v:e2.T}} K is above the melting point of steel. Entry capsules therefore use an <b>ablator</b>, a material that chars and gives off gas, and takes the heat with it.</p>
+  </div><aside>1 W/cm² = 10⁴ W/m². Bright sunlight has 0.1 W/cm².</aside></div>
+</section>
+
+<section class="slide" id="s-heatpeak" data-title="Peak heating and heat load">
+  <h2>Steep is hot, shallow is long</h2>
+  <div class="c2"><div>
+    {{eq:qmax}}
+    <p>at \(\rho=\rho_*/3\) and \(V=0.846V_E\)</p>
+    {{eq:load}}
+    <p>Peak heating picks the material. Heat load sets its thickness.</p>
+  </div><div class="space"><span>Find the density at which \(\sqrt\rho\,e^{-3\rho/(2\rho_*)}\) is largest</span></div></div>
+</section>
+
+<section class="slide" id="s-example2" data-title="Example 2">
+  <h2>Example 2: how hot does the nose get?</h2>
+  <p>The probe of example 1 with \(R_n=0.5\) m and \(k=1.90\times10^{-4}\). Find the peak heating, the heat load, and the temperature of a wall that radiates all the heat, \(\varepsilon=0.85\).</p>
+  <div class="space tall"><span>Solution</span></div>
+  <p class="foot">Answers: {{v:e2.q}} W/cm², {{v:e2.Q}} J/cm², {{v:e2.T}} K</p>
+</section>
+
+<!-- ===================================================== why blunt ===================================================== -->
+<section class="page" id="n-blunt" data-title="Why capsules are blunt">
+  <h2>Why capsules are blunt</h2>
+  {{fig:bodies}}
+  <div class="r"><div>
+    <p>Until the early 1950s the noses of missiles were drawn slender, like those of supersonic airplanes. Allen found that this is wrong for entry. {{ref:sg}} gives one reason, the radius of the nose. The other concerns the whole body.</p>
+    <p>The vehicle loses its energy at the rate \(DV=\tfrac12\rho V^3C_DS\). The heat that enters through the boundary layer over the wetted area \(S_w\) is, for slender shapes with a laminar or turbulent layer, tied to the skin friction. The Reynolds analogy gives \(\tfrac14\rho V^3C_FS_w\). The ratio of the two does not contain speed or density:</p>
+    {{eq:share}}
+    <p>The body gets a small share if its drag comes from pressure and not from friction. A strong shock heats a large mass of air, and this air flows past and stays behind in the wake.</p>
+    <p class="problem">Compare a cone with a half angle of 10° with a capsule that has \(C_D=1.6\) and \(S_w=2S\). Take \(C_F=0.003\) for both.</p>
+    <p>For the cone \(S_w/S=1/\sin10^\circ={{v:b.S}}\). The pressure gives \(2\sin^210^\circ={{v:b.cd}}\) by Newtonian theory, and the friction \(C_F(S_w/S)\cos10^\circ={{v:b.cf}}\). The share of the heat is \(\mathbf{{{v:b.c}}}\)% for the cone and \(\mathbf{{{v:b.b}}}\)% for the capsule, {{v:b.r}} times less.</p>
+    <div class="key"><b>To remember.</b> A capsule is blunt for three reasons: a large nose radius lowers the peak heating, a large pressure drag leaves the energy in the air, and a small \(\beta\) moves the braking to thin air, where heating is weaker.</div>
+  </div><aside>Allen and Eggers note that this holds for relatively light vehicles. A heavy, slender body with little friction may cross the atmosphere so quickly that it takes up less heat in total. Warheads fly like that. They are not meant to arrive slowly.</aside></div>
+</section>
+
+<section class="slide" id="s-blunt" data-title="Why capsules are blunt">
+  <h2>Put the energy into the air, not into the body</h2>
+  {{fig:bodies}}
+  <p class="ask">Share of the heat: \(\tfrac12C_FS_w/(C_DS)\). About {{v:b.c}}% for the slender cone, {{v:b.b}}% for the capsule.</p>
+</section>
+
+<!-- ===================================================== flight ===================================================== -->
+<section class="page" id="n-flown" data-title="Can we trust it?">
+  <h2>Can we trust it?</h2>
+  {{fig:flown}}
+  <div class="r"><div>
+    <p>The figure compares the theory with the values that NASA lists for the six capsules. Two things were computed for each: the straight-path formulas, and the integrated equations of motion with the same exponential atmosphere.</p>
+    <ul>
+      <li><b>Deceleration.</b> The integrated values lie between {{v:fl.a0}}% below and {{v:fl.a}}% above the published ones. The straight path is up to {{v:fl.ae}} times the integrated value, most at the shallow entries.</li>
+      <li><b>Heating.</b> The integrated values lie between {{v:fl.q0}}% below and {{v:fl.q}}% above. Two lines of algebra reach the right size from 21 to 1050 W/cm².</li>
+    </ul>
+    <p>Why not better? The real atmosphere has no single scale height, and it changes with season and weather. Capsules such as Viking fly with some lift. The published heating values were computed by different methods, with and without ablation, so they are not measurements in the strict sense.</p>
+    <p><b>What the heating law leaves out:</b></p>
+    <ul>
+      <li>the downstream parts of the heat shield, where a turbulent layer can be hotter than the nose,</li>
+      <li>the heat that the glowing gas <b>radiates</b> to the wall. For Apollo 4, with 10.7 km/s and a large nose, NASA lists 219 W/cm² by convection and 317 W/cm² by radiation. Radiation grows with the size of the nose, so at very high speed the bluntest shape is no longer the coolest.</li>
+    </ul>
+  </div><aside>Genesis is the largest miss in heating: {{v:f4.qn}} W/cm² against {{v:f4.q}}. Its published value is itself a computed one.</aside></div>
+</section>
+
+<section class="slide" id="s-flown" data-title="Theory and flight">
+  <h2>Six capsules against the theory</h2>
+  {{fig:flown}}
+</section>
+
+<!-- ===================================================== graduate ===================================================== -->
+<section class="page" id="n-shallow" data-title="Graduate: shallow entry">
+  <p class="eyebrow">Graduate</p>
+  <h2>Shallow entry: the path bends</h2>
+  <div class="r"><div>
+    <p>For capsules that return from deep space, with entry angles near 8°, the straight path gives a deceleration that is far too high. The loss of accuracy happens before the braking, on the way through the thin upper air. There the speed is still \(V_E\) and lift is zero, so {{ref:motiong}} gives</p>
+    <div class="eq">\[ \frac{d\gamma}{dh}=\frac{\dot\gamma}{\dot h}=\left(\frac1r-\frac g{V_E^2}\right)\frac{\cos\gamma}{\sin\gamma} \]</div>
+    <p>\(\sin\gamma\,d\gamma=-d(\cos\gamma)\) separates the variables. With \(r\) and \(g\) taken as constant:</p>
+    {{eq:bend}}
+    <p>The first term in the bracket is geometry. Even on a straight line the angle to the horizon changes, because the horizon turns. The second term is gravity, which bends the path down. They cancel at \(V_E^2=gr\), the speed of a circular orbit. A faster vehicle flattens its path as it descends, a slower one steepens it.</p>
+  </div><aside>A first-order solution of the whole entry uses the same idea: match the thin upper part, where gravity and geometry act, to the dense part, where drag acts. See Vinh, Busemann and Culp.</aside></div>
+  <h3>Example 3: Genesis</h3>
+  <div class="r"><div>
+    <p class="problem">Genesis entered at 10.8 km/s, {{v:c.g}}° below the horizon, both relative to the air. Find the angle at 50 km, where the deceleration peaks, and correct the largest deceleration.</p>
+    <p>With \(r=6431\) km and \(g=9.63\) m/s² the bracket is \({{v:c.E}}\times10^{-8}\) 1/m, and over 75 km the exponent is {{v:c.x}}. So \(\cos\gamma={{v:c.c}}\) and \(|\gamma|=\mathbf{{{v:c.a}}}^\circ\). Used in {{ref:amax}} in place of \(\gamma_E\), it gives <b>{{v:c.b}} g</b>. The straight path gives {{v:c.ae}} g, the integrated equations {{v:c.n}} g at an angle of {{v:c.na}}°, and the published value is {{v:f4.a}} g.</p>
+    <p>{{ref:bend}} also contains a limit. If its right-hand side times \(\cos\gamma_E\) reaches 1, the path becomes level above the braking region. For Genesis this happens at \(|\gamma_E|={{v:c.min}}^\circ\). A shallower entry passes through the upper atmosphere, and may leave it again.</p>
+    <div class="key"><b>To remember.</b> For an entry faster than a circular orbit and shallower than about 15°, first correct the angle, then use the closed formulas.</div>
+  </div><aside>Small angles make this sensitive. Because \(\cos\gamma\approx1-\gamma^2/2\), a shift of 0.0055 in the cosine means little at 30° and everything at 6°.</aside></div>
+</section>
+
+<section class="slide" id="s-shallow" data-title="Graduate: shallow entry">
+  <p class="eyebrow">Graduate</p>
+  <h2>At 8° the horizon matters</h2>
+  <div class="c2"><div>
+    {{eq:bend}}
+    <p>Genesis at 50 km: \(|\gamma|={{v:c.a}}^\circ\), not {{v:c.g}}°.</p>
+    <table><tr><td>Straight path</td><td>{{v:c.ae}} g</td></tr><tr><td>Corrected angle</td><td>{{v:c.b}} g</td></tr><tr><td>Integrated</td><td>{{v:c.n}} g</td></tr><tr><td>Published</td><td>{{v:f4.a}} g</td></tr></table>
+  </div><div class="space"><span>Derive \(d\gamma/dh\) and separate the variables</span></div></div>
+</section>
+
+<section class="page" id="n-lift" data-title="Graduate: lift and the entry corridor">
+  <p class="eyebrow">Graduate</p>
+  <h2>Lift and the entry corridor</h2>
+  {{fig:corridor}}
+  <div class="r"><div>
+    <p>An entry can fail in two ways. If it is too shallow, the vehicle leaves the atmosphere again. If it is too steep, the deceleration or the heating is too large. The range of angles between the two is the <b>entry corridor</b>. Take 11 km/s, \(\beta=300\) kg/m² and a limit of 12 g. Without lift the corridor reaches from {{v:k.0a}}° to {{v:k.0b}}°.</p>
+    <p>Lift that points up holds the vehicle longer in thin air, and the deceleration falls. With \(L/D=0.3\) the steep limit moves to {{v:k.ub}}°. But the vehicle also leaves the atmosphere more easily, already up to {{v:k.ua}}°, so lift that always points up does not widen the corridor. Lift that points <b>down</b> moves the shallow limit to {{v:k.da}}°. A capsule that can choose has both, from {{v:k.da}}° to {{v:k.ub}}°. It chooses by <b>rolling</b> about its velocity.</p>
+    <p><b>Equilibrium glide.</b> On a flat path, \(\gamma\approx0\) and \(d\gamma/dt\approx0\), {{ref:motiong}} becomes a balance of lift, weight and curvature, and the drag follows from \(L/D\):</p>
+    {{eq:glide}}
+    <p>With \(L/D=0.3\) the deceleration along the path is \({{v:g.a}}\) g at 5 km/s and never more than {{v:g.0}} g. A ballistic entry from orbit takes about 8 g. This is why capsules with a crew fly with lift. The next section shows how they get it.</p>
+  </div><aside>\(V_c={{v:g.Vc}}\) km/s near 60 km altitude. Above \(V_c\) the glide needs lift that points <i>down</i>, to hold the vehicle in the atmosphere. Apollo 4 flew with \(L/D\approx0.37\) at lunar speed, and its mission report gives a peak of 7.3 g.</aside></div>
+</section>
+
+<section class="slide" id="s-lift" data-title="Graduate: the entry corridor">
+  <p class="eyebrow">Graduate</p>
+  <h2>Too shallow, too steep, and what lift does</h2>
+  {{fig:corridor}}
+</section>
+
+<section class="slide" id="s-summary" data-title="Summary">
+  <h2>Summary</h2>
+  <div class="c2"><div>
+    {{eq:V}}
+    {{eq:amax}}
+    {{eq:sg}}
+  </div><div>
+    <ul><li>\(\beta=m/(C_DS)\) sets the altitude of the braking, not its strength.</li><li>Heating peaks before deceleration, at 85% of the entry speed.</li><li>Steep: high peak heating. Shallow: high heat load.</li><li>Blunt shapes leave the energy in the air.</li><li>Fast and shallower than 15°: correct the angle first.</li></ul>
+  </div></div>
+</section>
+
+<section class="slide" id="s-board" data-title="Empty slide">
+  <div class="space all"><span>Work space</span></div>
+</section>
+
+<!-- ===================================================== practice ===================================================== -->
+<section class="page" id="n-practice1" data-title="Practice: ballistic coefficient and deceleration">
+  <h2>Practice</h2>
+  <p class="intro">Work on the page, then enter your answer. Each problem has hints and a full solution. Use \(\rho_0=1.225\) kg/m³ and \(H=7.2\) km for the Earth, 0.020 kg/m³ and 11.1 km for Mars.</p>
+  {{prob:1}}
+  {{prob:2}}
+</section>
+<section class="page" id="n-practice2" data-title="Practice: landing on Mars">
+  {{prob:3}}
+  {{prob:4}}
+</section>
+<section class="page" id="n-practice3" data-title="Practice: heating">
+  {{prob:5}}
+  {{prob:6}}
+</section>
+<section class="page" id="n-practice4" data-title="Practice: graduate">
+  {{prob:7}}
+  {{prob:8}}
+</section>
+
+<!-- ===================================================== reference ===================================================== -->
+<section class="page" id="n-reference" data-title="Key equations and further reading">
+  <h2>Key equations</h2>
+  <div class="keyeq">
+    <div><h3>Path</h3>{{tex:beta}}{{tex:V}}{{tex:amax}}{{tex:hstar}}</div>
+    <div><h3>Heating</h3>{{tex:sg}}{{tex:qmax}}{{tex:load}}{{tex:share}}</div>
+  </div>
+  <h3>Symbols</h3>
+  <table class="sym"><tr><td>\(V\), \(\gamma\), \(h\)</td><td>speed, flight-path angle, altitude</td><td>\(\dot q\), \(Q\)</td><td>heat flux, heat load, per unit area</td></tr>
+    <tr><td>\(\beta\), \(S\)</td><td>ballistic coefficient, base area</td><td>\(R_n\), \(k\)</td><td>nose radius, constant of the heating law</td></tr>
+    <tr><td>\(\rho_0\), \(H\), \(\rho_*\)</td><td>density at the ground, scale height, density at the largest deceleration</td><td>\(C_F\), \(S_w\)</td><td>skin friction coefficient, wetted area</td></tr>
+    <tr><td>index \(E\)</td><td>value at entry</td><td>\(V_c\), \(r\)</td><td>speed of a circular orbit, distance to the center of the planet</td></tr></table>
+  <h3>Go further</h3>
+  <ul class="refs">
+    <li><b>Playground:</b> <a href="../playgrounds/atmospheric-entry.html">fly a capsule into the atmosphere of the Earth or Mars</a>.</li>
+    <li><b>Colab notebook:</b> <a href="{{notebook}}">entry paths in Python</a>, with the check against six capsules and an entry corridor.</li>
+    <li>H. J. Allen and A. J. Eggers, <i>A Study of the Motion and Aerodynamic Heating of Ballistic Missiles Entering the Earth’s Atmosphere at High Supersonic Speeds</i>, NACA Report 1381, 1958.</li>
+    <li>K. Sutton and R. A. Graves, <i>A General Stagnation-Point Convective-Heating Equation for Arbitrary Gas Mixtures</i>, NASA TR R-376, 1971.</li>
+    <li>K. Parcero and others, <i>Planetary Mission Entry Vehicles Quick Reference Guide</i>, version 4.1, NASA/SP-20230010341. All flight values in this section.</li>
+    <li>N. X. Vinh, A. Busemann and R. D. Culp, <i>Hypersonic and Planetary Entry Flight Mechanics</i>, University of Michigan Press, 1980.</li>
+  </ul>
+</section>

@@ -1,0 +1,715 @@
+/* Playgrounds: the figure engine. A playground is a figure of 1600 x 900 units (y down) made anew from its values each time one
+   changes; shared/playground.js puts it on the page as SVG. The engine and the first six playgrounds come from Slide Writer
+   (github.com/kursatkara/slide-writer, js/aero.js and js/play.js), by the same author; the gas dynamics here is that of
+   core.js and quasi1d.js with gamma = 1.4, so tools/check-tables.js covers it.
+
+   A figure is a list of marks:
+     { pts, c, w, dash, fill, area }   a line through points; area = only its inside, in a flat color; c = a token of style.css or a CSS color
+     { arrow: [from, to], c, w }       { x, y, text, size, c }
+
+   Play.add({ id, params, play, make }) registers a playground. params: num(name, label, value, lo, hi, step, [slider lo, hi, step]),
+   { name, label, v, of: [...] } for a choice, { name, label, v: true } for a switch, hidden: true for what has no control.
+   make(f, v) draws on the Fig f with the values v and returns a sentence about the result. It throws an Error with
+   theory = true where the theory has no answer. play:
+     about    one sentence on what can be done
+     steps    questions: { name, ask, pick, right, from, set, then, vs }; pick = the guesses, right = the number of the right one,
+              from = the values it begins with, set = the values that show the answer, vs = true to keep the first values as case A
+     lesson   the steps of the tutorial: { say, set, from, vs }
+     runs     what the buttons play: { name, path(v) } gives [{ set, s }], values to go to and in how many seconds
+     glide    the only values that a question or the tutorial changes little by little; the others are then set at once
+     carry    (v, was) => v, for what depends on the values before, such as whether a tunnel has started
+     still    true when there are no moving tracers
+   and make() may set
+     f.flow = { at(x, y), inlet: [x, top, bottom], out }   the velocity in units per second, for the moving tracers; null outside the
+              flow. With box: [x0, y0, x1, y1] instead of inlet and out they start anywhere in it and live a few seconds
+     f.handles = [{ name, x, y, to(x, y) }]      points to drag: to() gives the new value of the parameter,
+              or an object with the new values of several
+     f.tip = (x, y) => ({ title, tex, say, at })  the equation behind a point of the figure, with its numbers; null for nothing.
+              shared/texmath.js sets tex, and knows the commands listed there
+     v.ref = the values of a second case, drawn in gray behind the one of v, with v.tag = 'A' or 'B' for the one of v */
+const Play = (function () {
+  const { sin, cos, tan, asin, atan, atan2, sqrt, abs, PI, log, hypot, min, max } = Math;
+  const G = 1.4, rad = d => d * PI / 180, deg = r => r * 180 / PI;
+  // Colors of the figures: names of the tokens in style.css
+  const K = 'ink', BLUE = 'exp', RED = 'comp', GREEN = 'stream', ORANGE = 'accent', GRAY = 'mach';
+  const no = m => { throw new Error(m); }, beyond = m => { throw Object.assign(new Error(m), { theory: true }); };
+  const range = (n, f) => Array.from({ length: n }, (_, i) => f(i));
+  const fx = (v, d) => (abs(v) < 0.5 * 10 ** -d ? 0 : v).toFixed(d).replace('-', '−');
+  function solve(f, a, b) {            // the root between a and b, by bisection
+    let fa = f(a); for (let i = 0; i < 80; i++) { const m = (a + b) / 2, v = f(m); if ((v > 0) === (fa > 0)) { a = m; fa = v; } else b = m; }
+    return (a + b) / 2;
+  }
+
+  /* ---------- gas dynamics: core.js and quasi1d.js for gamma = 1.4, angles in radians ---------- */
+  const T0 = M => T0T(M, G), p0 = M => p0p(M, G);                                                  // total to static
+  const areaRatio = M => AoAs(M, G), machOf = (A, sup) => Mfromarea(A, G, sup);                    // A/A*
+  const pShock = Mn => nsFromMn(Mn, G).p21, mShock = Mn => nsFromMn(Mn, G).Mn2, p0Shock = Mn => nsFromMn(Mn, G).p0r;
+  const turnOf = (M, b) => thetaOf(M, b, G), mu = M => asin(1 / M), betaOf = M => betaMax(M, G), nuOf = M => nu(M, G);
+  function shock(M, th) {              // the weak oblique shock: { b, M, p, p0 }, p = p2/p1; null when it is detached or the flow is subsonic
+    if (M <= 1) return null; if (th < 1e-9) return { b: mu(M), M, p: 1, p0: 1 };
+    const w = oblique(M, th, G, false); return w.type === 'shock' ? { b: w.beta, M: w.M2, p: w.p21, p0: w.p0r } : null;
+  }
+  function fan(M, th) {                // Prandtl-Meyer expansion through th
+    const w = pm(M, th, G); return w.type === 'exp' && w.nu2 < numax(G) - 0.02 ? { M: w.M2, p: w.p21, p0: 1 } : null;
+  }
+  const wave = (M, th) => (th >= 0 ? shock(M, th) : fan(M, -th));     // th > 0 turns the flow into itself
+  const needFan = (M, th) => fan(M, th) || beyond('The flow cannot expand through such a large angle.');
+
+  /* Shock-expansion theory for a diamond (half angle e; e = 0 is a flat plate) at angle of attack a. */
+  function diamond(M, a, e) {
+    const one = (th, name) => { const w = wave(M, th) || (th > 0 ? beyond(`The shock on the ${name} side is detached. Raise the Mach number or lower the angles.`) : beyond('The expansion is too strong.')); return w; };
+    const f1 = one(e - a, 'upper'), f3 = one(e + a, 'lower');
+    if (min(f1.M, f3.M) <= 1.0001) beyond('The flow behind the shock is subsonic, so shock-expansion theory does not apply.');
+    const e2 = needFan(f1.M, 2 * e), e4 = needFan(f3.M, 2 * e);
+    const f2 = { M: e2.M, p: f1.p * e2.p }, f4 = { M: e4.M, p: f3.p * e4.p };
+    // Behind the trailing edge both sides have one direction, d (up is positive), and one pressure.
+    const up = -a - e, lo = -a + e;    // directions of the rear faces
+    const pu = d => { const w = wave(f2.M, d - up); return w ? f2.p * w.p : Infinity; }, pl = d => { const w = wave(f4.M, lo - d); return w ? f4.p * w.p : Infinity; };
+    const d = solve(x => { const u = pu(x), l = pl(x); return u === Infinity ? 1 : l === Infinity ? -1 : u - l; }, -0.8, 0.8);
+    if (!(abs(pu(d) - pl(d)) < 1e-6 * (pu(d) + pl(d)))) beyond('The shock at the trailing edge is detached. Raise the Mach number or lower the angles.');
+    const t = tan(e), q = G / 2 * M * M;
+    const cn = ((f3.p - f1.p) + (f4.p - f2.p)) / 2 / q, ca = (f1.p + f3.p - f2.p - f4.p) * t / 2 / q;
+    return { f: [f1, f2, f3, f4], d, up, lo, cp: [f1, f2, f3, f4].map(v => (v.p - 1) / q), cl: cn * cos(a) - ca * sin(a), cd: cn * sin(a) + ca * cos(a) };
+  }
+
+  /* ---------- airfoils ---------- */
+  // NACA 5-digit camber lines at a design lift coefficient of 0.3 (Jacobs and Pinkerton): [m, k1, k2/k1], by the second and third digits
+  const FIVE = { 10: [0.058, 361.4], 20: [0.126, 51.64], 30: [0.2025, 15.957], 40: [0.29, 6.643], 50: [0.391, 3.23], 21: [0.13, 51.99, 0.000764], 31: [0.217, 15.793, 0.00677], 41: [0.318, 6.52, 0.0303], 51: [0.441, 3.191, 0.1355] };
+  function camber(code) {              // [height, slope] of the camber line, as functions of x
+    if (code.length === 4) {
+      const m = +code[0] / 100, p = +code[1] / 10;
+      if (!m) return [() => 0, () => 0];
+      if (!p) no('A cambered airfoil needs a camber position: the second digit cannot be 0.');
+      return [x => (x < p ? m / (p * p) * (2 * p * x - x * x) : m / ((1 - p) ** 2) * (1 - 2 * p + 2 * p * x - x * x)), x => (x < p ? 2 * m / (p * p) * (p - x) : 2 * m / ((1 - p) ** 2) * (p - x))];
+    }
+    const c = FIVE[+code.slice(1, 3)]; if (!c || !+code[0]) no('This five-digit number is not in the series. The first digit is 1 to 9, and the next two are 10, 20, 30, 40 or 50, or 21, 31, 41 or 51 for a reflexed camber line. Example: 23012.');
+    const [m, k1, q] = c, k = k1 / 6 * +code[0] / 2, z = q ? q * (1 - m) ** 3 : 0;
+    if (q) return [x => k * ((x < m ? 1 : q) * (x - m) ** 3 - z * x - m ** 3 * x + m ** 3), x => k * ((x < m ? 3 : 3 * q) * (x - m) ** 2 - z - m ** 3)];
+    return [x => (x < m ? k * (x ** 3 - 3 * m * x * x + m * m * (3 - m) * x) : k * m ** 3 * (1 - x)), x => (x < m ? k * (3 * x * x - 6 * m * x + m * m * (3 - m)) : -k * m ** 3)];
+  }
+  function naca(code) {
+    if (!/^\d{4,5}$/.test(code)) no('Type a NACA number with four or five digits, such as 2412 or 23012.');
+    const t = +code.slice(-2) / 100; if (t < 0.01 || t > 0.4) no('Choose a thickness, the last two digits, from 01 to 40.');
+    const [yc, dy] = camber(code), yt = x => 5 * t * (0.2969 * sqrt(x) - 0.126 * x - 0.3516 * x * x + 0.2843 * x ** 3 - 0.1036 * x ** 4);
+    const side = (x, s) => { const a = atan(dy(x)); return [x - s * yt(x) * sin(a), yc(x) + s * yt(x) * cos(a)]; };
+    // from the trailing edge along the lower side to the nose and back along the upper side
+    const outline = n => { const X = range(n / 2 + 1, i => (1 + cos(2 * PI * i / n)) / 2); return [...X.map(x => side(x, -1)), ...X.slice(0, -1).reverse().map(x => side(x, 1))]; };
+    return about({ label: 'NACA ' + code, yc, side, outline, t, tx: 0.3 });
+  }
+  function about(n) {                  // the largest camber and where it is
+    n.m = 0; n.p = 0; for (let i = 1; i < 400; i++) { const y = n.yc(i / 400); if (abs(y) > abs(n.m)) { n.m = y; n.p = i / 400; } }
+    if (abs(n.m) < 2e-4) n.m = 0;
+    return n;
+  }
+
+  const foil = naca;
+  /* The panel strengths are linear in the free stream, so an airfoil is solved once, for a stream along x and one along y.
+     Any angle of attack is then a sum of the two, which is quick enough to follow a slider. */
+  const cache = {}, bases = {};
+  const few = (o, n) => { const k = Object.keys(o); if (k.length > n) delete o[k[0]]; };
+  function basis(airfoil) {
+    const N = airfoil.panels || 140, P = airfoil.outline(N), X = P.map(q => q[0]), Y = P.map(q => q[1]), mid = [];
+    for (let j = 0; j < N; j++) { const dx = X[j + 1] - X[j], dy = Y[j + 1] - Y[j], th = atan2(dy, dx); mid.push({ x: (X[j] + X[j + 1]) / 2, y: (Y[j] + Y[j + 1]) / 2, s: hypot(dx, dy), th, c: cos(th), n: sin(th), c2: cos(2 * th), n2: sin(2 * th) }); }
+    // influence of panel j on a point (x, y), on the direction th: [n1, n2, t1, t2] for the strengths at its two ends
+    const act = (x, y, th, j) => {
+      const { s: S, th: tj } = mid[j], dx = x - X[j], dy = y - Y[j];
+      const A = -dx * cos(tj) - dy * sin(tj), B = dx * dx + dy * dy, C = sin(th - tj), D = cos(th - tj), E = dx * sin(tj) - dy * cos(tj);
+      const F = log(1 + S * (S + 2 * A) / B), g = atan2(E * S, B + A * S), P1 = dx * sin(th - 2 * tj) + dy * cos(th - 2 * tj), Q = dx * cos(th - 2 * tj) - dy * sin(th - 2 * tj);
+      const n2 = D + 0.5 * Q * F / S - (A * C + D * E) * g / S, t2 = C + 0.5 * P1 * F / S + (A * D - C * E) * g / S;
+      return [0.5 * D * F + C * g - n2, n2, 0.5 * C * F - D * g - t2, t2];
+    };
+    const M = range(N + 1, () => new Float64Array(N + 3)), T = range(N, () => new Float64Array(N + 1));
+    for (let i = 0; i < N; i++) {
+      for (let j = 0; j < N; j++) { const v = i === j ? [-1, 1, PI / 2, PI / 2] : act(mid[i].x, mid[i].y, mid[i].th, j); M[i][j] += v[0]; M[i][j + 1] += v[1]; T[i][j] += v[2]; T[i][j + 1] += v[3]; }
+      M[i][N + 1] = mid[i].n; M[i][N + 2] = -mid[i].c;
+    }
+    M[N][0] = M[N][N] = 1;             // Kutta condition
+    for (let c = 0; c <= N; c++) {     // Gauss elimination with pivoting
+      let b = c; for (let r = c + 1; r <= N; r++) if (abs(M[r][c]) > abs(M[b][c])) b = r;
+      [M[c], M[b]] = [M[b], M[c]];
+      for (let r = c + 1; r <= N; r++) { const f = M[r][c] / M[c][c]; if (f) for (let k = c; k <= N + 2; k++) M[r][k] -= f * M[c][k]; }
+    }
+    const G = [1, 2].map(m => {        // the strengths for each stream
+      const g = new Float64Array(N + 1);
+      for (let r = N; r >= 0; r--) { let s = M[r][N + m]; for (let k = r + 1; k <= N; k++) s -= M[r][k] * g[k]; g[r] = s / M[r][r]; }
+      return g;
+    });
+    const V = G.map((g, m) => mid.map((q, i) => { let v = m ? q.n : q.c; for (let j = 0; j <= N; j++) v += T[i][j] * g[j]; return v; }));   // along each panel
+    return { N, P, X, Y, mid, G, V };
+  }
+  function panels(code, alpha, given) {   // alpha in radians
+    const key = code + '|' + alpha; if (!given && cache[key]) return cache[key];
+    let b = !given && bases[code]; if (given) b = given.base; if (!b) { b = basis(given || foil(code)); if (given) given.base = b; else { bases[code] = b; few(bases, 12); } }
+    const { N, X, Y, mid, G, V } = b, ca = cos(alpha), sa = sin(alpha), g = G[0].map((q, j) => q * ca + G[1][j] * sa);
+    const pts = mid.map((m, i) => { const v = V[0][i] * ca + V[1][i] * sa; return { x: m.x, y: m.y, th: m.th, s: m.s, cp: 1 - v * v, up: i >= N / 2 }; });
+    let cx = 0, cy = 0; pts.forEach(q => { cx += q.cp * q.s * sin(q.th); cy -= q.cp * q.s * cos(q.th); });
+    let gam = 0; mid.forEach((m, j) => { gam += (g[j] + g[j + 1]) / 2 * m.s; });
+    const at = (x, y) => {             // the velocity at a point: act() for th = 0 and th = 90 degrees, tangential parts only
+      let u = ca, v = sa;
+      for (let j = 0; j < N; j++) {
+        const { s: S, c, n, c2, n2 } = mid[j], dx = x - X[j], dy = y - Y[j], A = -dx * c - dy * n, B = dx * dx + dy * dy, E = dx * n - dy * c;
+        const F = log(1 + S * (S + 2 * A) / B) / 2, h = atan2(E * S, B + A * S), p = dx * c2 + dy * n2, q = dy * c2 - dx * n2;
+        const u2 = -n + (q * F + (A * c + n * E) * h) / S, v2 = c + (p * F + (A * n - c * E) * h) / S;
+        u += (-n * F - c * h - u2) * g[j] + u2 * g[j + 1]; v += (c * F - n * h - v2) * g[j] + v2 * g[j + 1];
+      }
+      return [u, v];
+    };
+    const out = { pts, at, outline: b.P, cl: cy * ca - cx * sa, clGamma: 4 * PI * gam }; if (given) return out;
+    cache[key] = out; few(cache, 20); return out;
+  }
+
+  /* ---------- drawing ---------- */
+  let measure = (t, size) => t.length * size * 0.55;
+  class Fig {
+    constructor(held) { this.m = []; this.held = held; this.next = held ? held.slice() : []; }
+    // The end of an axis. While values are changed the axis must not follow every step, or the curve would seem to
+    // stand still: it then changes only when the curve no longer fits or has become small. held[i] is how far axis i reached before.
+    reach(i, x) { if (!this.held) return x; const h = this.held[i]; return (this.next[i] = h != null && h >= x - 1e-9 && x > h / 3 ? h : level(x)); }
+    line(pts, o) { if (pts.length > 1) this.m.push({ pts: pts.map(q => [q[0], q[1]]), c: K, w: 4.5, ...o }); return this; }
+    arrow(a, b, o) { if (hypot(b[0] - a[0], b[1] - a[1]) > 3) this.m.push({ arrow: [a, b], c: K, w: 4.5, ...o }); return this; }
+    double(a, b, o) { const c = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]; return this.arrow(c, a, o).arrow(c, b, o); }
+    dot(p, o) { return this.line(range(13, i => [p[0] + 3.5 * cos(i * PI / 6), p[1] + 3.5 * sin(i * PI / 6)]), { w: 8, ...o }); }
+    // text centered on y; at = 0 left, 0.5 centered, 1 right; halo: true keeps it readable over lines. "C_p" and "p_{0,1}" have subscripts.
+    text(x, y, t, o = {}) {
+      const size = o.size || 30, c = o.c || K, parts = t.split(/(_\{[^}]*\}|_.)/).filter(Boolean).map(s => (s[0] === '_' && s.length > 1 ? { s: s[1] === '{' ? s.slice(2, -1) : s[1], z: size * 0.7, d: size * 0.32 } : { s, z: size, d: 0 }));
+      const w = parts.map(p => measure(p.s, p.z)); let at = x - (o.at == null ? 0.5 : o.at) * w.reduce((a, b) => a + b, 0);
+      parts.forEach((p, i) => { this.m.push({ x: at, y: y - size * 0.62 + p.d + (size - p.z) * 0.6, text: p.s, size: p.z, c, halo: o.halo }); at += w[i]; });
+      return this;
+    }
+    arc(c, r, a, b, o) { const n = max(8, Math.ceil(abs(b - a) * 18)); return this.line(range(n + 1, i => { const t = a + (b - a) * i / n; return [c[0] + r * cos(t), c[1] - r * sin(t)]; }), { w: 2.5, ...o }); }   // angles counterclockwise
+    wall(a, b, o) {                    // a wall from a to b with hatching on its right-hand side, seen along a-b
+      const l = hypot(b[0] - a[0], b[1] - a[1]), u = [(b[0] - a[0]) / l, (b[1] - a[1]) / l], n = Math.floor(l / 26), s = o && o.flip ? -1 : 1;
+      this.line([a, b], { w: 7 }); const h = [];
+      for (let i = 0; i < n; i++) { const p = [a[0] + u[0] * (i + 0.6) * 26, a[1] + u[1] * (i + 0.6) * 26]; h.push([p, [p[0] - u[0] * 14 - s * u[1] * 16, p[1] - u[1] * 14 + s * u[0] * 16]]); }
+      h.forEach(q => this.line(q, { w: 2.5, c: GRAY })); return this;
+    }
+    key(x, y, rows) { rows.forEach(([t, o], i) => this.line([[x, y + i * 40], [x + 56, y + i * 40]], o).text(x + 70, y + i * 40, t, { at: 0, size: 26, c: o.c })); return this; }
+    box(p, o) { return this.line([...p, p[0]], { w: 3, dash: 'dash', c: ORANGE, ...o }); }   // a control volume
+    // axes with ticks; returns the function from values to slide units
+    axes({ x, y, w, h, xr, yr, xt = [], yt = [], xl, yl, dx = 1, dy = 1, zero, grid, base }) {
+      const P = (a, b) => [x + (a - xr[0]) / (xr[1] - xr[0]) * w, y + h - (b - yr[0]) / (yr[1] - yr[0]) * h], floor = base == null ? yr[0] : base, y0 = P(0, floor)[1];
+      if (grid) { xt.forEach(v => this.line([P(v, yr[0]), P(v, yr[1])], { w: 1.2, c: 'line' })); yt.forEach(v => this.line([P(xr[0], v), P(xr[1], v)], { w: 1.2, c: 'line' })); }
+      this.arrow([x, y0], [x + w + 34, y0], { w: 3 }).arrow([x, y + h], [x, y - 34], { w: 3 });
+      if (zero) this.line([P(xr[0], 0), P(xr[1], 0)], { w: 2, c: GRAY, dash: 'dash' });
+      xt.forEach(v => { const q = P(v, floor); this.line([q, [q[0], q[1] + 9]], { w: 3 }); if (!(base != null && v === xr[0])) this.text(q[0], q[1] + 28, fx(v, dx), { size: 24 }); });
+      yt.forEach(v => { const q = P(xr[0], v); this.line([q, [q[0] - 9, q[1]]], { w: 3 }); this.text(q[0] - 16, q[1], fx(v, dy), { size: 24, at: 1 }); });
+      if (xl) this.text(x + w + 44, y0, xl, { at: 0 }); if (yl) this.text(x, y - 56, yl);
+      return P;
+    }
+  }
+  const level = x => { const k = 10 ** Math.floor(Math.log10(x)); return +(k * [1, 1.5, 2, 3, 4, 6, 8, 10].find(m => m * k >= x - 1e-9)).toPrecision(3); };
+  const nice = x => { const k = 10 ** Math.floor(Math.log10(x)), m = x / k; return (m <= 1 ? 1 : m <= 2 ? 2 : m <= 5 ? 5 : 10) * k; };
+  const ticks = (a, b, st) => range(Math.floor((b - a) / st + 1e-6) + 1, i => +(a + i * st).toFixed(6));
+  const cut = (p, step) => p.filter((q, i) => i % step === 0 || i === p.length - 1);
+  const poly = (p, c, a, s) => p.map(([x, y]) => [c[0] + s * (x * cos(a) + y * sin(a)), c[1] - s * (y * cos(a) - x * sin(a))]);   // airfoil units, turned nose up by a
+  const BODY = { fill: true, w: 5 };
+  // Streamlines by a second-order Runge-Kutta march; vel gives [u, v], inside says when to stop.
+  function stream(vel, p, end, h, inside) {
+    const out = [p]; let q = p;
+    for (let i = 0; i < 1500; i++) {
+      const a = vel(...q), l = hypot(...a) || 1e-9, m = [q[0] + h / 2 * a[0] / l, q[1] + h / 2 * a[1] / l], b = vel(...m), k = hypot(...b) || 1e-9;
+      q = [q[0] + h * b[0] / k, q[1] + h * b[1] / k]; if (inside && inside(...q)) break; out.push(q); if (end(q)) break;
+    }
+    return out;
+  }
+
+  const num = (name, label, v, lo, hi, step, slide) => ({ name, label, v, lo, hi, step, slide });   // slide = [from, to, step] of its slider, where that differs
+  const CODE = { name: 'code', label: 'NACA airfoil, 4 or 5 digits', v: '2412', text: true };
+  const stalls = v => (abs(v.a) > 12 ? ' At such an angle most real airfoils have stalled, which inviscid theory cannot show.' : '');
+  const list = [];
+
+  // held: how far the axes reached before, see reach(). Gives the marks, a note, the values used and how far the axes reach now.
+  function build(id, values, widthOf, held) {
+    if (widthOf) measure = widthOf;
+    const t = list.find(x => x.id === id), read = from => {
+      const v = {}; t.params.forEach(p => {
+        let x = from && from[p.name] != null ? from[p.name] : p.v;
+        if (p.lo != null) { x = Number(x); if (!isFinite(x) || x < p.lo || x > p.hi) no(`${p.label} must be from ${p.lo} to ${p.hi}.`.replace(/-/g, '−')); }
+        v[p.name] = typeof x === 'string' ? x.trim() : x;
+      }); return v;
+    }, v = read(values);
+    if (t.play && values && values.ref) { v.ref = read(values.ref); v.tag = values.tag === 'A' ? 'A' : 'B'; }      // a second case, to compare with
+    const f = new Fig(held), note = t.make(f, v); return { marks: f.m, note, v, held: f.next, flow: f.flow, tip: f.tip, handles: f.handles };
+  }
+  // In place of a figure whose values the theory does not cover: a frame as large as the usual figure, with the values and the reason.
+  function refuse(id, values, message, widthOf) {
+    const t = list.find(x => x.id === id), b = [Infinity, Infinity, -Infinity, -Infinity], f = new Fig(), see = (x, y) => { b[0] = min(b[0], x); b[1] = min(b[1], y); b[2] = max(b[2], x); b[3] = max(b[3], y); };
+    build(id, {}, widthOf).marks.forEach(m => (m.pts || m.arrow || [[m.x, m.y], [m.x + measure(m.text, m.size), m.y + m.size]]).forEach(q => see(...q)));
+    const x = (b[0] + b[2]) / 2, y = (b[1] + b[3]) / 2, wide = (b[2] - b[0]) * 0.86, lines = [''];
+    message.split(' ').forEach(w => { const l = lines[lines.length - 1], n = l ? l + ' ' + w : w; if (l && measure(n, 30) > wide) lines.push(w); else lines[lines.length - 1] = n; });
+    const set = t.params.filter(p => p.lo != null).map(p => p.label.replace(', degrees', '') + ' = ' + String(values[p.name] != null ? values[p.name] : p.v).replace('-', '−') + (/degrees/.test(p.label) ? '°' : '')).join(', ');
+    f.box([[b[0], b[1]], [b[2], b[1]], [b[2], b[3]], [b[0], b[3]]], { c: GRAY });
+    const top = y - (lines.length * 40 + 50) / 2 + 20; f.text(x, top, set, { size: 30 }); lines.forEach((l, i) => f.text(x, top + 56 + i * 40, l, { c: RED }));
+    return f.m;
+  }
+  /* ---------- parts that the playgrounds share ---------- */
+  const ease = t => (1 - cos(PI * max(0, min(1, t)))) / 2, slope = (t, l) => (t > 0 && t < 1 ? PI * sin(PI * t) / 2 / l : 0);
+  const terms = (f, t) => f.text(30, 880, 'Model: ' + t, { at: 0, size: 20, c: GRAY });      // what is left out stays on the figure
+  // The table of values, a line every 40 units: [name, value, color]. With a second case there are two columns, A and B.
+  const rows = (f, x, y, list, v, other) => {
+    const two = !!other, size = two ? 22 : 26, far = x + 460, near = x + 330, mine = !two || v.tag === 'B' ? far : near;
+    if (two) f.text(near, y - 36, 'A', { at: 1, size: 26, c: v.tag === 'A' ? BLUE : GRAY }).text(far, y - 36, 'B', { at: 1, size: 26, c: v.tag === 'B' ? BLUE : GRAY });
+    list.forEach(([name, value, c], i) => { f.text(x, y + i * 40, name, { at: 0, size, c: c || K }); f.text(mine, y + i * 40, value, { at: 1, size, c: c || K }); if (two) f.text(mine === far ? near : far, y + i * 40, other[i][1], { at: 1, size, c: GRAY }); });
+  };
+  const OLD = { c: GRAY, dash: 'dash', w: 3 };             // the lines of the second case
+  const tx = String.raw, n = (x, d) => (abs(x) < 0.5 * 10 ** -d ? 0 : x).toFixed(d), sci = x => { const e = Math.floor(Math.log10(abs(x))); return `${n(x / 10 ** e, 2)}\\times10^{${e}}`; };      // numbers for the equations
+  const wrap = (f, x, y, words, o) => words.forEach((t, i) => f.text(x, y + i * 34, t, { at: 0, size: 26, ...o }));
+  // the color of the flow by its Mach number: blue below 1, orange above
+  const mix = (k, from, to) => `color-mix(in srgb, var(--${to}) ${(100 * max(0, min(1, k || 0))).toFixed(1)}%, var(--${from}))`;
+  const tint = M => (M <= 1 ? mix(M, 'flow-slow', 'flow-sub') : mix((M - 1) / 3, 'flow-super', 'flow-fast'));
+
+  const kit = { G, nice, K, BLUE, RED, GREEN, ORANGE, GRAY, BODY, rad, deg, range, fx, solve, stream, cut, stalls, num, CODE, T0, p0, ease, slope, terms, rows, OLD, tx, n, sci, wrap, mix, tint, beyond };
+  const calc = { foil, shock, fan, nu: nuOf, mu, diamond, panels, machOf, areaRatio, pShock, mShock, p0Shock, turn: turnOf, betaMax: betaOf };
+  return { kit, calc, list, build, refuse, add: t => list.push(t) };
+})();
+
+/* ---------- airfoils in incompressible flow: NACA 4-digit geometry, thin airfoil theory, a vortex panel method, the Joukowski airfoil ---------- */
+/* Lengths are in chords, speeds in units of V∞ and angles in radians. A circulation is positive clockwise, a moment positive nose-up.
+   The panel method is written apart from the one in figures.js, and tools/check-tables.js compares the two. Needs no other script. */
+const AF=(()=>{
+  const PI=Math.PI,{sin,cos,tan,atan,atan2,acos,asin,sqrt,hypot,log,abs,min,max}=Math;
+  /* NACA 4-digit series: largest camber m at x = p, thickness t (all as fractions of the chord), with a closed trailing edge */
+  function naca(m,p,t){
+    const zc=x=>!m?0:x<p?m/(p*p)*(2*p*x-x*x):m/((1-p)**2)*(1-2*p+2*p*x-x*x), slope=x=>!m?0:2*m/(x<p?p*p:(1-p)**2)*(p-x);
+    const half=x=>5*t*(0.2969*sqrt(x)-0.126*x-0.3516*x*x+0.2843*x**3-0.1036*x**4);
+    const side=(x,s)=>{const a=atan(slope(x)),y=half(x);return [x-s*y*sin(a),zc(x)+s*y*cos(a)];};
+    /* n panels (even), closer together at both edges: from the trailing edge along the lower side to the nose and back along the upper side */
+    const outline=n=>{const o=[];for(let i=0;i<=n;i++)o.push(side((1+cos(2*PI*i/n))/2,i<=n/2?-1:1));return o;};
+    return {m,p,t,zc,slope,half,side,outline,nose:1.1019*t*t};}
+  /* thin airfoil theory for the same camber lines. With x = (1 - cos θ)/2 the slope is a + b cos θ on each of the two arcs, so the
+     integrals for A0, A1, A2, ... are exact. */
+  function thin(alpha,m,p,terms=60){
+    const tp=m?acos(1-2*p):PI,arc=(k,t0,t1)=>[k*(p-0.5),k/2,t0,t1],arcs=m?[arc(2*m/(p*p),0,tp),arc(2*m/((1-p)**2),tp,PI)]:[];
+    const S=(k,t)=>k?sin(k*t)/k:t,I=n=>arcs.reduce((s,[a,b,u,v])=>s+a*(S(n,v)-S(n,u))+b/2*(S(n-1,v)-S(n-1,u)+S(n+1,v)-S(n+1,u)),0);   // ∫ (dz/dx) cos nθ dθ
+    const A=[alpha-I(0)/PI];for(let n=1;n<=terms;n++)A.push(2/PI*I(n));
+    const cl=PI*(2*A[0]+A[1]),cm=PI/4*(A[2]-A[1]);
+    const first=t=>2*A[0]*(1+cos(t))/sin(t),rest=t=>{let s=0;for(let n=1;n<=terms;n++)s+=A[n]*sin(n*t);return 2*s;};       // the two parts of γ/V∞
+    return {A,tp,cl,cm,cmle:cm-cl/4,a0:(I(0)-I(1))/PI,first,rest,gamma:t=>first(t)+rest(t),xcp:0.25-cm/cl};}
+  /* vortex panel method: straight panels whose strength γ varies linearly between their ends, no flow through the N midpoints, and
+     the Kutta condition that the strengths at the two ends of the outline add up to zero. pts = outline as above. */
+  function panels(pts){
+    const N=pts.length-1,P=[];for(let j=0;j<N;j++){const [x,y]=pts[j],dx=pts[j+1][0]-x,dy=pts[j+1][1]-y,s=hypot(dx,dy);P.push({x0:x,y0:y,s,c:dx/s,n:dy/s,x:x+dx/2,y:y+dy/2});}
+    /* velocity at (x, y) for unit strength at the first and at the second end of panel q: [u1, v1, u2, v2] */
+    const unit=(q,x,y,self)=>{const dx=x-q.x0,dy=y-q.y0,a=dx*q.c+dy*q.n,b=self?0:dy*q.c-dx*q.n,r1=a*a+b*b,B=self?PI:atan2(b*q.s,r1-a*q.s),L=self?0:0.5*log(r1/((a-q.s)**2+b*b));
+      const u2=(a*B-b*L)/q.s,v2=-(a*L-q.s+b*B)/q.s,u1=B-u2,v1=-L-v2,k=1/(2*PI),t=(u,v)=>[k*(u*q.c-v*q.n),k*(u*q.n+v*q.c)];return [...t(u1,v1),...t(u2,v2)];};
+    const M=[];for(let i=0;i<N;i++){const r=new Float64Array(N+3),e=P[i];P.forEach((q,j)=>{const w=unit(q,e.x,e.y,i===j);r[j]+=-w[0]*e.n+w[1]*e.c;r[j+1]+=-w[2]*e.n+w[3]*e.c;});r[N+1]=e.n;r[N+2]=-e.c;M.push(r);}
+    const K=new Float64Array(N+3);K[0]=K[N]=1;M.push(K);const raw=M.slice(0,2).map(r=>Array.from(r));
+    for(let c=0;c<=N;c++){let b=c;for(let r=c+1;r<=N;r++)if(abs(M[r][c])>abs(M[b][c]))b=r;[M[c],M[b]]=[M[b],M[c]];for(let r=c+1;r<=N;r++){const f=M[r][c]/M[c][c];if(f)for(let k=c;k<=N+2;k++)M[r][k]-=f*M[c][k];}}
+    const G=[1,2].map(m=>{const g=new Float64Array(N+1);for(let r=N;r>=0;r--){let s=M[r][N+m];for(let k=r+1;k<=N;k++)s-=M[r][k]*g[k];g[r]=s/M[r][r];}return g;});
+    /* the strengths are linear in the free stream, so any angle of attack is a sum of the two solutions */
+    const at=alpha=>{const ca=cos(alpha),sa=sin(alpha),g=G[0].map((v,i)=>v*ca+G[1][i]*sa);
+      const vel=(x,y,k=-1)=>{let u=ca,v=sa;for(let j=0;j<N;j++){const w=unit(P[j],x,y,j===k);u+=w[0]*g[j]+w[2]*g[j+1];v+=w[1]*g[j]+w[3]*g[j+1];}return [u,v];};
+      const mid=P.map((q,i)=>{const [u,v]=vel(q.x,q.y,i),w=u*q.c+v*q.n;return {x:q.x,y:q.y,s:q.s,c:q.c,n:q.n,cp:1-w*w,up:i>=N/2,leak:-u*q.n+v*q.c};});
+      let cn=0,ca2=0,cm=0;mid.forEach(q=>{const fx=q.cp*q.s*q.n,fy=-q.cp*q.s*q.c;ca2+=fx;cn+=fy;cm-=(q.x-0.25)*fy-q.y*fx;});
+      let circ=0;P.forEach((q,j)=>{circ+=(g[j]+g[j+1])/2*q.s;});
+      return {g,vel,mid,circ,cl:2*circ,clp:cn*ca-ca2*sa,cd:ca2*ca+cn*sa,cm};};
+    return {N,P,at};}
+  /* Joukowski airfoil z = ζ + 1/ζ of a circle through ζ = 1 with its center at (-e, h), with the fraction k of the Kutta circulation.
+     circle: the lifting cylinder in coordinates X at its center with the stream along the real axis; place(X): the point of the airfoil,
+     turned so that the stream is level, in chords from the quarter chord. */
+  function joukowski(e,h,alpha,k,cylinder){
+    const a=hypot(1+e,h),beta=asin(h/a),map=(x,y)=>{const q=x*x+y*y;return [x+x/q,y-y/q];},circ=4*PI*a*sin(alpha+beta)*k,C=cylinder(1,a,circ);
+    let lo=9,hi=-9;for(let i=0;i<=1440;i++){const t=2*PI*i/1440,x=map(-e+a*cos(t),h+a*sin(t))[0];lo=min(lo,x);hi=max(hi,x);}const c=hi-lo;
+    const zeta=(x,y)=>[-e+x*cos(alpha)-y*sin(alpha),h+x*sin(alpha)+y*cos(alpha)],foil=(x,y)=>{const [u,v]=map(...zeta(x,y));return [(u-lo)/c,v/c];};
+    const place=(x,y)=>{const [u,v]=foil(x,y),d=u-0.25;return [d*cos(alpha)+v*sin(alpha),v*cos(alpha)-d*sin(alpha)];};
+    const te=-(alpha+beta),edge=abs(k-1)<1e-9||abs(sin(alpha+beta))<1e-12?cos(alpha+beta)/a:Infinity;      // angle of the trailing edge on the circle, and the speed there
+    const speed=t=>{const [x,y]=zeta(a*cos(t),a*sin(t)),q=x*x+y*y,w=hypot(1-(x*x-y*y)/(q*q),2*x*y/(q*q));return w<1e-6?edge:abs(C.vt(t))/w;};
+    return {a,beta,c,circ:circ/c,cl:2*circ/c,C,foil,place,te,edge,speed,stag:[PI+asin(min(1,C.g)),-asin(min(1,C.g))]};}
+  return {naca,thin,panels,joukowski};
+})();
+
+/* Entry vehicles: the path through an exponential atmosphere, the pressure on blunt bodies from modified Newtonian theory, and the
+   pitching motion of a capsule. SI units, angles in radians. The flight-path angle is negative below the horizon.
+   tools/numbers/<section>.js of the four sections on entry vehicles compares these functions with independent calculations. */
+const ENTRY = (() => {
+  const { sin, cos, tan, asin, atan2, exp, sqrt, log, abs, PI, max, min, hypot, E } = Math, rad = PI / 180;
+  /* ---------- planets: density rho0 exp(-h/H), gravity g at the surface, radius R, constant k of the heating law, top of the atmosphere ---------- */
+  const PLANET = {
+    Earth: { rho0: 1.225, H: 7200, g: 9.81, R: 6371e3, k: 1.7415e-4, top: 125e3 },
+    Mars: { rho0: 0.020, H: 11100, g: 3.71, R: 3390e3, k: 1.9027e-4, top: 125e3 }
+  };
+  const density = (P, h) => P.rho0 * exp(-h / P.H), altitude = (P, rho) => P.H * log(P.rho0 / rho);
+  /* Allen and Eggers: a straight path and no gravity. gam = angle below the horizon as a positive number, B = m/(CD S) */
+  function allen(P, B, V, gam) {
+    const rs = B * sin(gam) / P.H, amax = V * V * sin(gam) / (2 * E * P.H);      // rs = the density at which the deceleration is largest
+    return { rs, amax, Vof: rho => V * exp(-rho / (2 * rs)), aof: rho => rho * V * V * exp(-rho / rs) / (2 * B), ha: altitude(P, rs), Va: V * exp(-0.5), hq: altitude(P, rs / 3), Vq: V * exp(-1 / 6),
+      qmax: Rn => P.k * V ** 3 * exp(-0.5) * sqrt(rs / (3 * Rn)), Q: Rn => P.k * V * V * sqrt(PI * B * P.H / (Rn * sin(gam))) };
+  }
+  /* Point mass over a sphere that does not turn, by the fourth-order Runge-Kutta method. gam < 0 downward, LD = lift over drag.
+     Returns rows [t, h, V, gam, deceleration of drag and lift in m/s^2, distance]. Ends on the ground, below Vend, or when it leaves the atmosphere. */
+  function path(P, B, V, gam, { LD = 0, dt = 0.25, Vend = 150, tmax = 3000, gravity = true } = {}) {
+    const rate = ([h, v, a]) => { const D = density(P, h) * v * v / (2 * B), r = P.R + h, g = gravity ? P.g * (P.R / r) ** 2 : 0; return [v * sin(a), -D - g * sin(a), gravity ? (LD * D - (g - v * v / r) * cos(a)) / v : LD * D / v, v * cos(a) * P.R / r]; };
+    let y = [P.top, V, gam, 0], t = 0; const out = [], add = (a, b, h) => a.map((q, i) => q + h * b[i]), keep = () => out.push([t, y[0], y[1], y[2], density(P, y[0]) * y[1] * y[1] / (2 * B) * sqrt(1 + LD * LD), y[3]]); keep();
+    while (t < tmax) { const a = rate(y), b = rate(add(y, a, dt / 2)), c = rate(add(y, b, dt / 2)), d = rate(add(y, c, dt)); y = y.map((q, i) => q + dt / 6 * (a[i] + 2 * b[i] + 2 * c[i] + d[i])); t += dt; keep(); if (y[0] < 0 || y[1] < Vend || (y[0] > P.top + 1 && y[2] > 0)) break; }
+    return out;
+  }
+  const heat = (P, Rn, rho, V) => P.k * sqrt(rho / Rn) * V ** 3;
+  // the largest deceleration and heating along a path, with where they occur, and the heat load
+  function peaks(P, Rn, l) { const o = { a: 0, q: 0, Q: 0 }; l.forEach((r, i) => { const q = heat(P, Rn, density(P, r[1]), r[2]); if (r[4] > o.a) Object.assign(o, { a: r[4], ha: r[1], Va: r[2], ta: r[0], ga: r[3] }); if (q > o.q) Object.assign(o, { q, hq: r[1], Vq: r[2], tq: r[0] }); if (i) o.Q += (q + o.was) / 2 * (r[0] - l[i - 1][0]); o.was = q; }); return o; }
+
+  /* ---------- modified Newtonian theory: Cp = Cpm (V.n)^2 on faces that see the stream, 0 on the others ----------
+     Lengths in base diameters d, area pi d^2/4. x runs from the nose toward the back, along the axis; the stream at the angle a comes
+     toward +x and +z. CN is positive toward +z, Cm is positive nose up. */
+  // sphere-cone: th = half angle, rn = nose radius over base radius
+  const coneCA = (th, rn, Cpm) => Cpm * (0.5 * rn * rn * (1 - sin(th) ** 4) + sin(th) ** 2 * (1 - (rn * cos(th)) ** 2));      // at zero angle
+  // outline [x, r] of a sphere-cone forebody, then a cone frustum as a back cover: ab = its angle to the axis, rb = radius of its flat end
+  function outline(th, rn, back) {
+    const R = 0.5, N = rn * R, l = [], n = 24; for (let i = 0; i <= n; i++) { const p = (PI / 2 - th) * i / n; l.push([N * (1 - cos(p)), N * sin(p)]); }
+    const [x, r] = l[l.length - 1]; if (R > r + 1e-9) for (let i = 1; i <= 12; i++) l.push([x + (R - r) * i / 12 / tan(th), r + (R - r) * i / 12]);
+    if (back) { const e = l[l.length - 1][0]; for (let i = 1; i <= 10; i++) l.push([e + (R - back.r) * i / 10 / tan(back.a), R + (back.r - R) * i / 10]); l.push([l[l.length - 1][0], 0]); } return l;
+  }
+  // a spherical heat shield of the radius Rs (in diameters)
+  const cap = Rs => { const e = asin(0.5 / Rs), l = []; for (let i = 0; i <= 40; i++) l.push([Rs * (1 - cos(e * i / 40)), Rs * sin(e * i / 40)]); return l; };
+  /* forces by adding up rings of a body of revolution, in body axes, with the moment about the nose */
+  function newton(l, a, Cpm, m = 72) {
+    let CA = 0, CN = 0, Cm = 0; const c = cos(a), s = sin(a);
+    for (let i = 1; i < l.length; i++) {
+      const [x0, r0] = l[i - 1], [x1, r1] = l[i], dx = x1 - x0, dr = r1 - r0, L = hypot(dx, dr); if (L < 1e-12) continue;
+      const nx = -dr / L, nr = dx / L;                                    // the normal, out of the body
+      for (const g of [0.5 - sqrt(3) / 6, 0.5 + sqrt(3) / 6]) {           // two Gauss points along the ring
+        const x = x0 + g * dx, r = r0 + g * dr;
+        for (let j = 0; j < m; j++) { const f = PI * (j + 0.5) / m, vn = c * nx + s * nr * cos(f); if (vn >= 0) continue; const w = Cpm * vn * vn * r * (L / 2) * (2 * PI / m) / (PI / 4); CA -= w * nx; CN -= w * nr * cos(f); Cm += w * (nr * cos(f) * x - nx * r * cos(f)); }
+      }
+    }
+    return { CA, CN, Cm };
+  }
+  // about a center of gravity at x = xc, z = zc
+  const about = (F, xc, zc = 0) => F.Cm + F.CN * xc - F.CA * zc;
+  const wind = (F, a) => ({ CL: F.CN * cos(a) - F.CA * sin(a), CD: F.CA * cos(a) + F.CN * sin(a) });
+  const slope = (l, Cpm, xc) => { const e = 0.01, F = newton(l, e, Cpm); return { CNa: F.CN / e, Cma: about(F, xc) / e }; };
+
+  /* ---------- pitching motion ----------
+     Values of a body: d, S, m, I, CA (= CD), CLa, Cma, damping C(a) = Cmq + Cma-dot for the rate a' d/(2V). mode 0: held at its center of
+     gravity at a constant speed; 1: free to move sideways, constant speed; 2: free flight with drag. Rows [t, a, a', V]. */
+  function swing(b, a0, w0, T, { mode = 2, n = 2000, rho = b.rho, V = b.V, lag = 0 } = {}) {
+    const C = typeof b.C === 'function' ? b.C : () => b.C, h = T / n, out = [[0, a0, w0, V]];
+    const f = ([a, w, v]) => { const q = rho * v * v * b.S * b.d / (2 * b.I); return [w, q * (b.Cma * a + C(a, v) * w * b.d / (2 * v)) - (mode ? rho * v * b.S * b.CLa / (2 * b.m) * w : 0), mode === 2 ? -rho * v * v * b.S * b.CA / (2 * b.m) : 0]; };
+    let y = [a0, w0, V]; for (let i = 0; i < n; i++) { const add = (k, z) => y.map((q, j) => q + z * k[j]), k1 = f(y), k2 = f(add(k1, h / 2)), k3 = f(add(k2, h / 2)), k4 = f(add(k3, h)); y = y.map((q, j) => q + h / 6 * (k1[j] + 2 * k2[j] + 2 * k3[j] + k4[j])); out.push([(i + 1) * h, ...y]); }
+    return out;
+  }
+  // per diameter flown: k = rho S d/(2m), kI = rho S d^3/(2I), growth rate and wave number of a'' - 2 g a' + w^2 a = 0
+  const perD = (b, rho = b.rho) => { const k = rho * b.S * b.d / (2 * b.m), kI = rho * b.S * b.d ** 3 / (2 * b.I); return { k, kI, w: sqrt(-kI * b.Cma), g: C => 0.5 * (k * (b.CA - b.CLa) + kI * C / 2), gT: C => kI * C / 4, gH: C => 0.5 * (-k * b.CLa + kI * C / 2) }; };
+  // damping at which the amplitude neither grows nor shrinks: free to heave, and in free flight with drag
+  const critical = b => ({ heave: 2 * b.I * b.CLa / (b.m * b.d * b.d), flight: -2 * b.I * (b.CA - b.CLa) / (b.m * b.d * b.d) });
+  const rnd = seed => () => { seed = (seed + 0x6D2B79F5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };      // the same numbers on every computer
+  const normal = u => sqrt(-2 * log(1 - u())) * cos(2 * PI * u());
+  return { rad, PLANET, density, altitude, allen, path, heat, peaks, coneCA, outline, cap, newton, about, wind, slope, swing, perD, critical, rnd, normal };
+})();
+
+(function () {
+  const { K, BLUE, RED, GREEN, ORANGE, GRAY, range, fx, num, terms, rows, OLD, tx, n } = Play.kit, { PLANET, rad, allen, path, peaks, density, altitude, heat } = ENTRY, { sin, cos, min, max, abs, sqrt, hypot, exp } = Math;
+  /* ---------- a point mass in an exponential atmosphere, integrated, against the straight path of Allen and Eggers ---------- */
+  const G0 = 9.81, SB = 5.670374e-8, made = {};
+  function entry(v) {
+    const id = [v.p, v.B, v.V, v.g, v.LD, v.Rn].join('|'); if (made[id]) return made[id]; const old = Object.keys(made); if (old.length > 6) delete made[old[0]];
+    const P = PLANET[v.p], l = path(P, v.B, v.V * 1000, -v.g * rad, { LD: v.LD, dt: 0.25, tmax: 1500 }), k = peaks(P, v.Rn, l), e = l[l.length - 1], out = e[1] > 100e3, A = allen(P, v.B, v.V * 1000, v.g * rad);
+    const at = h => { const i = l.findIndex(r => r[1] <= h); if (i < 1) return i ? null : l[0]; const a = l[i - 1], b = l[i], s = (a[1] - h) / (a[1] - b[1]); return a.map((q, j) => q + s * (b[j] - q)); };
+    return (made[id] = { P, l, k, out, A, at, end: e, low: Math.min(...l.map(r => r[1])) });
+  }
+  const nice = x => { const p = 10 ** Math.floor(Math.log10(x)), m = x / p; return (m <= 1 ? 1 : m <= 2 ? 2 : m <= 5 ? 5 : 10) * p; };
+  Play.add({
+    id: 'atmospheric-entry', name: 'Atmospheric entry', theory: { entry },
+    params: [{ name: 'p', label: 'Planet', v: 'Earth', of: ['Earth', 'Mars'] }, num('V', 'Entry speed, km/s', 11, 3, 14, 0.1), num('g', 'Entry angle below the horizon, degrees', 10, 3, 60, 0.5), num('B', 'Ballistic coefficient β, kg/m²', 100, 20, 1000, 5), num('LD', 'Lift/drag (+ up, − down)', 0, -0.5, 0.5, 0.05), num('Rn', 'Nose radius, m', 0.5, 0.1, 6, 0.1), num('h', 'Look at the altitude, km', 60, 0, 120, 1)],
+    play: {
+      still: true, glide: ['V', 'g', 'B', 'LD', 'Rn', 'h'],
+      about: 'A capsule enters the atmosphere of the Earth or Mars. Drag the dot along its path, and change the angle, the mass and the lift.',
+      runs: [
+        { name: 'Follow the entry', path: () => [{ set: { h: 120 }, s: 0.5 }, { set: { h: 0 }, s: 9 }] },
+        { name: 'Steeper', path: v => [{ set: { g: 5 }, s: 1 }, { set: { g: 40 }, s: 7 }, { set: { g: v.g }, s: 1.5 }] }
+      ],
+      steps: [
+        { name: 'A heavier capsule', ask: 'We double β from 100 to 200 kg/m². Entry speed and angle stay, 8 km/s and 20°. What happens to the largest deceleration?', pick: ['It doubles', 'It hardly changes', 'It halves'], right: 1, from: { p: 'Earth', V: 8, g: 20, B: 100, LD: 0, Rn: 0.5, h: 45 }, set: { p: 'Earth', V: 8, g: 20, B: 200, LD: 0, Rn: 0.5, h: 40 }, vs: true, then: 'It hardly changes, 59 g in both cases. The heavier capsule brakes 5 km lower, in air of twice the density.' },
+        { name: 'A steeper path', ask: 'At 8 km/s the angle grows from 10° to 30°. What happens to the largest deceleration?', pick: ['It grows by 20%', 'It nearly triples', 'It stays'], right: 1, from: { p: 'Earth', V: 8, g: 10, B: 100, LD: 0, Rn: 0.5, h: 50 }, set: { p: 'Earth', V: 8, g: 30, B: 100, LD: 0, Rn: 0.5, h: 42 }, vs: true, then: 'It nearly triples, from 30 to 86 g. The theory has sin |γ| in it, and sin 30° is 2.9 times sin 10°.' },
+        { name: 'What is first?', ask: 'Which peak does the capsule meet first?', pick: ['Heating', 'Deceleration', 'Both together'], right: 0, from: { p: 'Earth', V: 11, g: 10, B: 100, LD: 0, Rn: 0.5, h: 100 }, set: { p: 'Earth', V: 11, g: 10, B: 100, LD: 0, Rn: 0.5, h: 54 }, then: 'Heating. It grows with V³ but only with the square root of the density, so it peaks high up, while the capsule is still fast.' },
+        { name: 'A blunter nose', ask: 'The nose radius grows from 0.5 m to 2 m. What happens to the heating at the nose?', pick: ['It halves', 'It stays', 'It doubles'], right: 0, from: { p: 'Earth', V: 11, g: 10, B: 100, LD: 0, Rn: 0.5, h: 54 }, set: { p: 'Earth', V: 11, g: 10, B: 100, LD: 0, Rn: 2, h: 54 }, vs: true, then: 'It halves, because it goes with one over the square root of the radius. The path does not change, since β is the same. Radiation from the hot gas, left out here, would grow.' },
+        { name: 'Lift', ask: 'We return from the Moon at 11 km/s and 7.5°. Now the capsule gets a lift of 0.3 times its drag, pointed up. What does it do to the deceleration?', pick: ['Nothing', 'It halves', 'It doubles'], right: 1, from: { p: 'Earth', V: 11, g: 7.5, B: 300, LD: 0, Rn: 5, h: 50 }, set: { p: 'Earth', V: 11, g: 7.5, B: 300, LD: 0.3, Rn: 5, h: 55 }, vs: true, then: 'It halves, from 25 to 13 g. Lift holds the capsule longer in thin air. Make the path half a degree shallower now, and it leaves the atmosphere again.' }
+      ],
+      lesson: [
+        { say: 'Far up there is almost no air. The speed stays, and deceleration and heating are close to zero. Drag the orange dot down along the curve.', set: { p: 'Earth', V: 11, g: 10, B: 100, LD: 0, Rn: 0.5, h: 100 } },
+        { say: 'The heating comes first. Here the capsule has lost only a seventh of its speed.', set: { p: 'Earth', V: 11, g: 10, B: 100, LD: 0, Rn: 0.5, h: 54 } },
+        { say: 'Then the deceleration, at about 60% of the entry speed. Below this point the speed falls quickly.', set: { p: 'Earth', V: 11, g: 10, B: 100, LD: 0, Rn: 0.5, h: 46 } },
+        { say: 'The dashed line is the straight path without gravity. Case B is a steeper entry, where the two agree better.', from: { p: 'Earth', V: 11, g: 8, B: 100, LD: 0, Rn: 0.5, h: 50 }, set: { p: 'Earth', V: 11, g: 30, B: 100, LD: 0, Rn: 0.5, h: 42 }, vs: true },
+        { say: 'Mars has about 1/60 of our density at the ground. A capsule with β = 60 has slowed to 0.4 km/s at 10 km, in time for a parachute.', set: { p: 'Mars', V: 5.5, g: 15, B: 60, LD: 0, Rn: 0.7, h: 10 } },
+        { say: 'With β = 200 it still flies at 1.7 km/s there, more than seven times the speed of sound. This is the difficulty of landing heavy loads on Mars.', set: { p: 'Mars', V: 5.5, g: 15, B: 200, LD: 0, Rn: 0.7, h: 10 } }
+      ]
+    },
+    make(f, v) {
+      const S = entry(v), T = v.ref && entry(v.ref), km = 1000, top = 120, every = Math.ceil(S.l.length / 420), thin = l => l.filter((r, i) => i % Math.ceil(l.length / 420) === 0 || i === l.length - 1), here = S.at(v.h * km) || S.end, look = max(0, min(top, here[1] / km)), q = r => heat(S.P, v.Rn, density(S.P, r[1]), r[2]);
+      // altitude and speed
+      const W = f.axes({ x: 130, y: 80, w: 400, h: 690, xr: [0, 14], yr: [0, top], xt: [0, 2, 4, 6, 8, 10, 12, 14], yt: range(7, i => 20 * i), dx: 0, dy: 0, xl: '', yl: '' }), hs = range(121, i => i); f.text(130, 34, 'Altitude, km, against speed, km/s', { at: 0, size: 26 });
+      const cut = (l, put) => { let part = []; const go = o => { if (part.length > 1) f.line(part, o); part = []; }; return o => { l.forEach(r => { const p = put(r); if (p) part.push(p); else go(o); }); go(o); }; };
+      const inside = r => r[1] >= 0 && r[1] <= top * km; if (T) cut(thin(T.l), r => (inside(r) ? W(r[2] / km, r[1] / km) : null))({ c: GRAY, w: 3 });
+      f.line(hs.map(h => W(S.A.Vof(density(S.P, h * km)) / km, h)), OLD); cut(thin(S.l), r => (inside(r) ? W(r[2] / km, r[1] / km) : null))({ c: ORANGE, w: 5 });
+      // deceleration and heating against altitude, each on its own scale
+      const amax = max(S.k.a, T ? T.k.a : 0) / G0, qmax = max(S.k.q, T ? T.k.q : 0) / 1e4, sa = nice(amax / 3.6), sq = nice(qmax / 3.6), D = f.axes({ x: 640, y: 80, w: 400, h: 690, xr: [0, 4], yr: [0, top], xt: [], yt: range(7, i => 20 * i), dx: 0, dy: 0, xl: '', yl: '' });
+      f.text(640, 34, 'Deceleration, g', { at: 0, size: 26, c: BLUE }).text(1040, 34, 'Heating, W/cm²', { at: 1, size: 26, c: RED }); range(5, i => i).forEach(i => { const u = D(i, 0); f.text(u[0], u[1] + 24, n(i * sa, sa < 1 ? 1 : 0), { size: 22, c: BLUE }).text(u[0], u[1] + 52, n(i * sq, sq < 1 ? 1 : 0), { size: 22, c: RED }); });
+      const load = (S, Rn, o1, o2) => { const l = thin(S.l), Q = r => heat(S.P, Rn, density(S.P, r[1]), r[2]) / 1e4 / sq; cut(l, r => (inside(r) ? D(r[4] / G0 / sa, r[1] / km) : null))(o1); cut(l, r => (inside(r) ? D(Q(r), r[1] / km) : null))(o2); };
+      if (T) load(T, v.ref.Rn, { c: GRAY, w: 3 }, { c: GRAY, w: 3, dash: 'dash' }); f.line(hs.filter(h => S.A.aof(density(S.P, h * km)) / G0 / sa <= 4).map(h => D(S.A.aof(density(S.P, h * km)) / G0 / sa, h)), OLD); load(S, v.Rn, { c: BLUE, w: 5 }, { c: RED, w: 5 });
+      // the chosen altitude
+      f.line([W(0, look), W(14, look)], { c: GRAY, w: 1.5 }).line([D(0, look), D(4, look)], { c: GRAY, w: 1.5 }); const p = W(here[2] / km, look), E = W(v.V, top); f.dot(p, { c: ORANGE, w: 18 }).dot(D(here[4] / G0 / sa, look), { c: BLUE, w: 14 }).dot(D(q(here) / 1e4 / sq, look), { c: RED, w: 14 });
+      // the table
+      const state = (S, v) => (S.out ? 'leaves again' : S.end[1] <= 0 && S.end[2] > 1000 ? `ground at ${fx(S.end[2] / km, 1)} km/s` : 'stays'), facts = (S, v) => [['Largest deceleration', `${fx(S.k.a / G0, 1)} g`, BLUE], ['at altitude', `${fx(S.k.ha / km, 1)} km`], ['straight path', S.A.ha > 0 ? `${fx(S.A.amax / G0, 1)} g` : 'at the ground', GRAY], ['Largest heating', `${fx(S.k.q / 1e4, 0)} W/cm²`, RED], ['at altitude', `${fx(S.k.hq / km, 1)} km`], ['Heat load', `${fx(S.k.Q / 1e7, 1)} kJ/cm²`], ['The capsule', state(S, v)]];
+      rows(f, 1130, 70, facts(S, v), v, T && facts(T, v.ref));
+      // at the chosen altitude
+      const now = [['Time from 125 km', `${fx(here[0], 0)} s`], ['Speed', `${fx(here[2] / km, 2)} km/s`, ORANGE], ['Angle to the horizon', `${fx(here[3] / rad, 1)}°`], ['Air density, g/m³', density(S.P, here[1]) * 1000 < 0.01 ? '< 0.01' : fx(density(S.P, here[1]) * 1000, 2)]]; f.text(1130, 415, `At ${fx(look, 0)} km`, { at: 0, size: 26, c: ORANGE }); now.forEach(([a, b, c], i) => f.text(1130, 455 + 38 * i, a, { at: 0, size: 24 }).text(1550, 455 + 38 * i, b, { at: 1, size: 24, c: c || K }));
+      // altitude against the distance over the ground
+      const far = max(...S.l.map(r => r[5])) / km, step = nice(far / 3), X = f.axes({ x: 1190, y: 640, w: 340, h: 150, xr: [0, max(far, step)], yr: [0, 125], xt: range(Math.floor(far / step) + 1, i => i * step), yt: [0, 50, 100], dx: 0, dy: 0, xl: '', yl: '' }); f.text(1206, 612, 'Path over the ground, km', { at: 0, size: 24 }).line(thin(S.l).filter(r => r[1] >= 0 && r[1] <= 125e3).map(r => X(r[5] / km, r[1] / km)), { c: ORANGE, w: 4 }).dot(X(here[5] / km, look), { c: ORANGE, w: 12 });
+      f.handles = [{ name: 'h', x: p[0], y: p[1], to: (x, y) => Math.round(max(0, min(120, 120 * (770 - y) / 690))) }, { name: 'V', x: E[0], y: E[1] - 14, to: x => +max(3, min(14, 14 * (x - 130) / 400)).toFixed(1) }];
+      // what a tap explains
+      const sg = sin(v.g * rad), N = (x, d = 2) => n(x, d);
+      const speed = r => ({ title: `Speed at ${fx(r[1] / km, 0)} km`, tex: tx`V=V_E\,e^{-\rho/(2\rho_*)},\qquad\rho_*=\frac{\beta\sin|\gamma_E|}{H}=${N(S.A.rs * 1000)}\ \text{g/m}^3\\ V=${N(S.A.Vof(density(S.P, r[1])) / km)}\ \text{km/s straight},\quad ${N(r[2] / km)}\ \text{integrated}`, say: 'The dashed line leaves out gravity and the curved horizon.' });
+      const dec = () => ({ title: 'Largest deceleration', tex: tx`a_{max}=\frac{V_E^2\sin|\gamma_E|}{2eH}=\frac{${n(v.V * km, 0)}^2(${N(sg, 3)})}{2e(${n(S.P.H, 0)})}=${N(S.A.amax / G0, 1)}\ \text{g}`, say: `For the straight path. Neither mass nor size is in it. The integrated path gives ${fx(S.k.a / G0, 1)} g.` });
+      const hot = () => ({ title: 'Largest heating at the nose', tex: tx`\dot q=k\sqrt{\frac{\rho}{R_n}}\,V^3,\qquad\dot q_{max}=${n(S.k.q / 1e4, 0)}\ \text{W/cm}^2`, say: `By convection only, for a nose radius of ${fx(v.Rn, 1)} m. A wall that radiates all of it away would have ${n((S.k.q / 0.85 / SB) ** 0.25, 0)} K.` });
+      const height = () => ({ title: 'Where the peak lies', tex: tx`h_*=H\ln\frac{\rho_0H}{\beta\sin|\gamma_E|}=${N(S.A.ha / km, 1)}\ \text{km}`, say: S.A.ha > 0 ? 'Straight path. The heating peaks higher by H ln 3.' : 'Below the ground: the vehicle hits the surface before the deceleration has reached its peak.' });
+      const total = () => ({ title: 'Heat load', tex: tx`Q=\int\dot q\,\mathrm dt=${N(S.k.Q / 1e7, 1)}\ \text{kJ/cm}^2`, say: 'The heat per area over the whole path. It decides the thickness of the heat shield. A shallow entry has more of it.' });
+      const fate = () => ({ title: 'Gravity and the horizon', tex: tx`V\,\dot\gamma=\frac Lm-\left(g-\frac{V^2}{r}\right)\cos\gamma,\qquad\sqrt{gr}=${N(sqrt(S.P.g * S.P.R) / km, 1)}\ \text{km/s}`, say: S.out ? 'The path became level before the capsule had lost enough speed. It leaves the atmosphere.' : 'Faster than √(gr) the path becomes flatter on the way down, slower it becomes steeper.' });
+      const table = [dec, height, dec, hot, height, total, fate];
+      f.tip = (x, y) => {
+        if (x > 1115 && y > 48 && y < 335) return table[max(0, min(6, Math.round((y - 70) / 40)))](); if (x > 1115 && y > 395 && y < 590) return speed(here); if (x > 1150 && y > 600) return fate(); if (y < 80 || y > 770) return null; const h = 120 * (770 - y) / 690, r = S.at(h * km);
+        if (x > 130 && x < 530) return r ? { ...speed(r), at: W(r[2] / km, min(top, r[1] / km)) } : null; if (x > 640 && x < 1040) { if (!r) return null; const a = r[4] / G0 / sa, b = q(r) / 1e4 / sq, u = (x - 640) / 100; return abs(u - a) < abs(u - b) ? { title: `Deceleration at ${fx(h, 0)} km`, tex: tx`a=\frac{\rho V^2}{2\beta}${v.LD ? tx`\sqrt{1+(L/D)^2}` : ''}=${N(r[4] / G0, 1)}\ \text{g}`, say: 'What an instrument on board measures: drag and lift over mass, without gravity.', at: D(a, h) } : { title: `Heating at ${fx(h, 0)} km`, tex: tx`\dot q=k\sqrt{\frac{\rho}{R_n}}\,V^3=${N(q(r) / 1e4, 1)}\ \text{W/cm}^2`, say: 'The law of Sutton and Graves for the stagnation point.', at: D(b, h) }; } return null;
+      };
+      terms(f, `point mass, planet at rest, ${v.p === 'Earth' ? 'ρ = 1.225 exp(−h/7.2 km)' : 'ρ = 0.020 exp(−h/11.1 km)'} kg/m³, constant β. Heating by convection only. Dashed: straight path, no gravity.`);
+      return S.out ? `The capsule leaves the atmosphere again. Its lowest altitude is ${fx(S.low / km, 0)} km and its largest deceleration ${fx(S.k.a / G0, 1)} g.` : `The largest deceleration is ${fx(S.k.a / G0, 1)} g at ${fx(S.k.ha / km, 0)} km, and the largest heating ${fx(S.k.q / 1e4, 0)} W/cm² at ${fx(S.k.hq / km, 0)} km.`;
+    }
+  });
+})();
+
+/* ---------- TeX to MathML, for equations whose numbers change on the page ----------
+   The build sets the fixed equations of a page with MathJax. Those of the playgrounds carry the current numbers, so they are set
+   here, in the browser, as MathML. Only the commands below are known; any other throws, and tools/check-playgrounds.js reads
+   the equations of every playground at many points. A line break \\ starts a new row. */
+const texToMathML = (function () {
+  const SYMBOL = { alpha: 'α', beta: 'β', gamma: 'γ', delta: 'δ', varepsilon: 'ε', zeta: 'ζ', theta: 'θ', lambda: 'λ', mu: 'μ', nu: 'ν', pi: 'π', rho: 'ρ', sigma: 'σ', tau: 'τ', phi: 'φ', psi: 'ψ', kappa: 'κ', omega: 'ω', Gamma: 'Γ', Lambda: 'Λ', Delta: 'Δ', Sigma: 'Σ', infty: '∞' };
+  const OPERATOR = { times: '×', cdot: '⋅', Rightarrow: '⇒', rightarrow: '→', ge: '≥', le: '≤', ne: '≠', approx: '≈', propto: '∝', circ: '∘', dots: '…', '%': '%', '{': '{', '}': '}' };
+  const SPACE = { ',': 0.167, ':': 0.222, ';': 0.278, '!': -0.167, ' ': 0.25, quad: 1, qquad: 2 };
+  const BIG = { sum: '∑', int: '∫', oint: '∮' }, WORD = ['sin', 'cos', 'tan', 'cot', 'ln', 'max', 'min'];
+  const ACCENT = { dot: '˙', hat: '^', tilde: '~', overline: '¯' };
+  const STYLE = { mathrm: 'normal', mathbf: 'bold', boldsymbol: 'bold' };
+  const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const mo = (s, more = '') => `<mo${more}>${esc(s)}</mo>`, row = l => (l.length === 1 ? l[0] : `<mrow>${l.join('')}</mrow>`);
+  const PRIMES = ['', '′', '″', '‴'];
+  return function (tex) {
+    const t = tex.match(/\\text\{[^}]*\}|\\[a-zA-Z]+|\\[\s\S]|\d+(?:\.\d+)?|\s+|[\s\S]/g).filter(x => x.trim() || x[0] === '\\'); let i = 0;
+    const fail = m => { throw new Error(`${m} in the equation ${tex}`); };
+    const raw = () => { if (t[i++] !== '{') fail('A { is missing'); let s = '', d = 1; for (; i < t.length; i++) { if (t[i] === '{') d++; if (t[i] === '}' && !--d) { i++; return s; } s += t[i]; } return fail('A } is missing'); };
+    const delim = () => { const x = t[i++]; return x === '.' ? '' : x === '\\{' ? '{' : x === '\\}' ? '}' : x; };
+    const arg = () => { if (t[i] !== '{') return atom(); i++; const l = list(x => x === '}'); if (t[i++] !== '}') fail('A } is missing'); return row(l); };
+    function atom() {
+      const x = t[i++]; if (x == null) fail('Something is missing');
+      if (x === '{') { i--; return arg(); }
+      if (/^\d/.test(x)) return `<mn>${x}</mn>`;
+      if (/^[a-zA-ZͰ-Ͽ]$/.test(x)) return `<mi>${x}</mi>`;
+      if (x[0] !== '\\') return x === '-' ? mo('−') : '()[]|'.includes(x) ? mo(x, ' stretchy="false"') : /^[=+/<>,.:;'−–*]$/.test(x) ? mo(x) : fail(`${x} is not known`);
+      const c = x.slice(1);
+      if (SYMBOL[c]) return `<mi${/[A-Z]/.test(c) ? ' mathvariant="normal"' : ''}>${SYMBOL[c]}</mi>`;
+      if (OPERATOR[c]) return mo(OPERATOR[c]); if (c in SPACE) return `<mspace width="${SPACE[c]}em"></mspace>`;
+      if (BIG[c]) return mo(BIG[c], ' largeop="true"'); if (WORD.includes(c)) return `<mi>${c}</mi>`;
+      if (c === 'dd') return '<mi mathvariant="normal">d</mi>';
+      if (c === 'frac') { const a = arg(); return `<mfrac>${a}${arg()}</mfrac>`; }
+      if (c === 'tfrac') { const a = arg(); return `<mstyle displaystyle="false" scriptlevel="0"><mfrac>${a}${arg()}</mfrac></mstyle>`; }
+      if (c === 'sqrt') return `<msqrt>${arg()}</msqrt>`;
+      if (c.startsWith('text{')) return `<mtext>${esc(c.slice(5, -1)).replace(/^ | $/g, '\u00a0')}</mtext>`;
+      if (ACCENT[c]) return `<mover accent="true">${arg()}<mo${c === 'overline' ? ' stretchy="true"' : ''}>${ACCENT[c]}</mo></mover>`;
+      if (STYLE[c]) { const s = t[i] === '{' ? raw() : t[i++]; return s.length === 1 && c === 'mathrm' ? `<mi mathvariant="normal">${s}</mi>` : `<mi style="font-weight:${STYLE[c]};font-style:normal">${esc(SYMBOL[s.slice(1)] || s)}</mi>`; }
+      if (c === 'left') { const a = delim(), l = list(q => q === '\\right'); if (t[i++] !== '\\right') fail('A \\right is missing'); const b = delim(), side = (d, f) => (d ? mo(d, ` stretchy="true" form="${f}"`) : ''); return `<mrow>${side(a, 'prefix')}${l.join('')}${side(b, 'postfix')}</mrow>`; }
+      if (c === 'bigg') return mo(delim(), ' stretchy="true" minsize="2.4em"');
+      return fail(`${x} is not known`);
+    }
+    function list(end) {
+      const out = [];
+      while (i < t.length && !end(t[i])) {
+        const at = t[i], under = at === '\\sum' || at === '\\max' || at === '\\min'; let base = atom(), sub = null, sup = null, prime = 0;
+        while (t[i] === '_' || t[i] === '^' || t[i] === "'") { if (t[i] === "'") { prime++; i++; } else if (t[i++] === '_') sub = arg(); else sup = arg(); }
+        if (prime) sup = row([mo(PRIMES[prime]), ...(sup ? [sup] : [])]);
+        const k = under ? ['munder', 'mover', 'munderover'] : ['msub', 'msup', 'msubsup'];
+        if (sub || sup) base = `<${k[sub ? (sup ? 2 : 0) : 1]}>${base}${sub || ''}${sup || ''}</${k[sub ? (sup ? 2 : 0) : 1]}>`; out.push(base);
+      }
+      return out;
+    }
+    const lines = []; while (i < t.length) { lines.push(row(list(x => x === '\\\\'))); i++; }
+    return `<math display="block">${lines.length > 1 ? `<mtable displaystyle="true" columnalign="left" rowspacing="0.6em">${lines.map(l => `<mtr><mtd style="text-align:left">${l}</mtd></mtr>`).join('')}</mtable>` : lines[0]}</math>`;
+  };
+})();
+
+/* The theme button and the offline copy, on every page. */
+(() => {
+  const root = document.documentElement, dark = () => (root.dataset.theme || (matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light')) === 'dark', b = document.getElementById('bTheme');
+  if (b) b.onclick = () => { root.dataset.theme = dark() ? 'light' : 'dark'; try { localStorage.setItem('theme', root.dataset.theme); } catch (e) { /* none */ } };
+  if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) navigator.serviceWorker.register(document.querySelector('meta[name=root]').content + 'sw.js').catch(() => {});
+})();
+
+/* =====================================================================
+   The page of a playground: controls, figure, moving tracers, the equation
+   behind a point, two cases, tutorial and questions. The figure itself is
+   made by the playground's figure.js; its format is in figures.js.
+   ===================================================================== */
+(function () {
+  const $ = id => document.getElementById(id), W = 1600, H = 900, { abs, min, max, hypot } = Math;
+  const game = Play.list[0], { runs = [], steps = [], lesson = [], glide } = game.play, SVG = 'http://www.w3.org/2000/svg';
+  const svg = $('pg_svg'), stage = $('pg_stage'), scroller = $('pg_fig'), tip = $('pg_tip'), esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const make = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.innerHTML = rich(text); return e; };
+  // Symbols in running text: p₀, Cp, pB, Ae/At and the like get real subscripts
+  const DIGIT = { '₀': '0', '₁': '1', '₂': '2', '₃': '3', '₄': '4', '₅': '5', 'ₓ': 'x', 'ₛ': 's', 'ₙ': 'n' };
+  const rich = t => esc(t).replace(/[₀-₉ₓₛₙ]+(?:,[₀-₉ₓₛₙ]+)*/g, s => `<sub>${[...s].map(c => DIGIT[c] || c).join('')}</sub>`).replace(/\bV∞/g, 'V<sub>∞</sub>')
+    .replace(/\b[Cc][pldf]\b|\bC(?:L|Di?)\b|\bp[Be]\b|\bAe\b|\bAt(?=<sub>)|(?<=\/)At\b|\bc[tr]\b/g, m => `${m[0]}<sub>${m.slice(1)}</sub>`).replace(/<\/sub><sub>/g, '');
+  const button = (text, fn, cls = '') => { const b = make('button', ('mini ' + cls).trim(), text); b.type = 'button'; b.onclick = fn; return b; };
+
+  /* ---------- the figure ---------- */
+  const ruler = document.createElement('canvas').getContext('2d'), widthOf = (t, size) => { ruler.font = `100px "Source Sans 3", system-ui, sans-serif`; return ruler.measureText(t).width * size / 100; };
+  const color = c => (/^[a-z-]+$/.test(c) ? `var(--${c})` : c), r1 = x => +x.toFixed(1), points = l => l.map(q => r1(q[0]) + ',' + r1(q[1])).join(' ');
+  function mark(m) {
+    const c = color(m.c);
+    if (m.text != null) return `<text x="${r1(m.x)}" y="${r1(m.y + 0.97 * m.size)}" style="fill:${c};font-size:${r1(m.size)}px${m.halo ? ';paint-order:stroke;stroke:var(--bg);stroke-width:7px;stroke-linejoin:round' : ''}">${esc(m.text)}</text>`;
+    const dash = m.dash === 'dash' ? ` stroke-dasharray="${r1(1.6 * m.w + 8)} ${r1(2.4 * m.w + 8)}"` : m.dash ? ` stroke-dasharray="0.01 ${r1(1.6 * m.w + 7)}"` : '';
+    if (m.arrow) {
+      const [a, b] = m.arrow, l = hypot(b[0] - a[0], b[1] - a[1]), h = min(0.5 * l, 8 + 2.8 * m.w), u = [(b[0] - a[0]) / l, (b[1] - a[1]) / l], e = [b[0] - 0.9 * h * u[0], b[1] - 0.9 * h * u[1]], s = 0.38 * h;
+      return `<polyline points="${points([a, e])}" fill="none" style="stroke:${c}" stroke-width="${m.w}" stroke-linecap="butt"${dash}/><polygon points="${points([b, [b[0] - h * u[0] - s * u[1], b[1] - h * u[1] + s * u[0]], [b[0] - h * u[0] + s * u[1], b[1] - h * u[1] - s * u[0]]])}" style="fill:${c}"/>`;
+    }
+    if (m.area) return `<polygon points="${points(m.pts)}" style="fill:${c}"/>`;
+    return `<polyline points="${points(m.pts)}" style="fill:${m.fill ? 'color-mix(in srgb,' + c + ' 14%,var(--bg))' : 'none'};stroke:${c}" stroke-width="${m.w}" stroke-linejoin="round" stroke-linecap="round"${dash}/>`;
+  }
+  const first = Object.fromEntries(game.params.map(p => [p.name, p.v]));
+  const now = { v: { ...first }, held: [], flow: null, tip: null, handles: [], bad: false };     // what is on the page
+  let run = null, next = null, mode = 'explore', dragged = null;
+
+  function show(v, asIs) {             // draws the figure for the values v; false when they cannot be used
+    if (game.play.carry && !asIs) v = game.play.carry(v, now.v);
+    let marks, note; $('pg_bad').hidden = true;
+    try {
+      const b = Play.build(game.id, v, widthOf, now.held); marks = b.marks; note = b.note;
+      Object.assign(now, { v: b.v, held: b.held, flow: b.flow || null, tip: b.tip || null, handles: b.handles || [], bad: false });
+    } catch (e) {
+      if (!e.theory) { $('pg_bad').innerHTML = rich(e.message + ' The figure is unchanged.'); $('pg_bad').hidden = false; return false; }
+      marks = Play.refuse(game.id, v, e.message, widthOf); note = e.message; Object.assign(now, { v, flow: null, tip: null, bad: true });      // the handles stay, to go back
+    }
+    svg.innerHTML = marks.map(mark).join('') + now.handles.map(h => `<circle class="grip${dragged === h.name ? ' on' : ''}" data-name="${h.name}" cx="${r1(h.x)}" cy="${r1(h.y)}" r="11"/>`).join('');
+    $('pg_note').innerHTML = rich(note); $('pg_note').classList.toggle('playbad', now.bad); sync(); if (tipAt) explain(tipAt); stir(); return true;
+  }
+  const plain = v => { const o = { ...v }; delete o.ref; delete o.tag; return o; };
+  function set(name, x) {             // one value, or an object of several
+     stop(); if (!next) requestAnimationFrame(() => { const v = next; next = null; if (v) show(v); }); next = { ...(next || now.v), ...(typeof name === 'object' ? name : { [name]: x }) }; }
+  function jump(v) { next = null; show(v, true); }      // to values that are right as they are
+
+  /* ---------- controls ---------- */
+  const syncs = [];
+  function sync() { syncs.forEach(f => f()); const ref = now.v.ref; $('pg_compare').setAttribute('aria-pressed', !!ref); $('pg_compare').textContent = ref ? 'Stop comparing' : 'Compare two cases'; $('pg_swap').hidden = !ref; if (ref) $('pg_swap').textContent = `Change case ${now.v.tag === 'A' ? 'B' : 'A'}`; }
+  game.params.filter(p => !p.hidden).forEach(p => {
+    const id = 'pg_' + p.name, box = make('div', 'ctl'), label = make('label'); label.append(make('span', '', p.label)); label.htmlFor = id;
+    if (p.lo != null) {
+      const [a, b, st] = p.slide || [p.lo, p.hi, p.step], row = make('div', 'row'), r = make('input'), t = make('input');
+      Object.assign(r, { type: 'range', min: a, max: b, step: st }); r.setAttribute('aria-label', p.label + ', slider'); Object.assign(t, { type: 'number', id, min: p.lo, max: p.hi, step: 'any' });
+      r.oninput = () => set(p.name, +r.value); t.oninput = () => { const x = parseFloat(t.value); if (isFinite(x) && x >= p.lo && x <= p.hi) set(p.name, x); }; t.onblur = () => sync();
+      row.append(r, t); box.append(label, row); syncs.push(() => { r.value = now.v[p.name]; if (document.activeElement !== t) t.value = +(+now.v[p.name]).toFixed(3); });
+    } else if (p.of) {
+      const s = make('select'); s.id = id; p.of.forEach(o => { const e = document.createElement('option'); e.textContent = e.value = o; s.append(e); }); s.onchange = () => set(p.name, s.value);
+      box.append(label, s); syncs.push(() => { s.value = now.v[p.name]; });
+    } else if (p.text) {
+      const t = make('input'); Object.assign(t, { type: 'text', id, inputMode: 'numeric', maxLength: 5, autocomplete: 'off' }); t.oninput = () => { if (/^\d{4,5}$/.test(t.value.trim())) set(p.name, t.value.trim()); }; t.onchange = () => set(p.name, t.value.trim());
+      box.append(label, t); syncs.push(() => { if (document.activeElement !== t) t.value = now.v[p.name]; });
+    } else {
+      const c = make('input'); c.type = 'checkbox'; c.id = id; box.className = 'check'; c.onchange = () => set(p.name, c.checked); box.append(c, label); syncs.push(() => { c.checked = !!now.v[p.name]; });
+    }
+    $('pg_controls').append(box);
+  });
+  $('pg_reset').onclick = () => { stop(); now.held = []; jump({ ...first }); };
+
+  /* ---------- runs: through [{ set, s }], to the values set in s seconds ---------- */
+  function play(path, label) {
+    stop(); next = null; const me = run = { label }; let i = 0, from = now.v, t0 = performance.now(); runButtons();
+    const step = t => {
+      if (run !== me) return; const { set: to, s } = path[i], k = s ? min(1, max(0, t - t0) / 1000 / s) : 1, v = { ...from };
+      for (const n in to) v[n] = k === 1 ? to[n] : typeof to[n] === 'number' ? from[n] + (to[n] - from[n]) * k : from[n];
+      show(v, path[i].asIs); if (k === 1) { from = now.v; t0 = t; if (++i === path.length) { stop(); return; } } requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }
+  function stop() { if (run) { run = null; runButtons(); } }
+  function runButtons() { [...$('pg_runs').children].forEach(b => { const on = !!run && run.label === b.dataset.name; b.textContent = on ? 'Stop' : b.dataset.name; b.setAttribute('aria-pressed', on); }); }
+  runs.forEach(r => { const b = button(r.name, () => { if (run && run.label === r.name) stop(); else play(r.path(now.v), r.name); }); b.dataset.name = r.name; $('pg_runs').append(b); });
+
+  /* ---------- two cases: the one shown is changed by the controls, the other stays behind it in gray ---------- */
+  $('pg_compare').onclick = () => { stop(); const v = now.v; jump(v.ref ? plain(v) : { ...v, ref: v, tag: 'B' }); if (mode === 'explore') explore(v.ref ? '' : 'Case A is kept in gray. The controls now change case B.'); };
+  $('pg_swap').onclick = () => { stop(); const v = now.v; jump({ ...v.ref, ref: plain(v), tag: v.tag === 'A' ? 'B' : 'A' }); };
+  // To the values of a question or a step of the tutorial. from = where it begins; vs = keep that beside the result, as case A.
+  function toCase(q, begun) {
+    let v = plain(now.v); if (q.from && !begun) v = { ...v, ...q.from };
+    jump(q.vs ? { ...v, ref: v, tag: 'B' } : v); const n = Object.fromEntries(Object.entries(q.set).filter(([k, x]) => typeof x === 'number' && x !== v[k] && (!glide || glide.includes(k))));
+    play([...(Object.keys(n).length ? [{ set: n, s: 1.2 }] : []), { set: q.set, s: 0, asIs: !!glide }], '');
+  }
+
+  /* ---------- explore, tutorial, questions ---------- */
+  const say = (text, acts) => { const l = [make('p', '', text)]; if (acts) { const a = make('div', 'acts'); a.append(...acts); l.push(a); } $('pg_say').replaceChildren(...l); };
+  function explore(text) { say(text || `${game.play.about} Select any part of the figure for the equation behind it.`); }
+  function tutorial(i, focus) {
+    const q = lesson[i], back = button('Back', () => tutorial(i - 1, true)), go = i < lesson.length - 1 ? button('Next', () => tutorial(i + 1, true), 'go') : button('Finish', () => pick('explore'), 'go'); back.disabled = !i;
+    say(q.say, [back, make('span', 'note num', `${i + 1} of ${lesson.length}`), go]); toCase(q); if (focus) go.focus({ preventScroll: true });
+  }
+  function question(i) {
+    const q = steps[i]; stop(); jump({ ...plain(now.v), ...q.from });
+    const others = steps.map((s, j) => { const b = button(String(j + 1), () => question(j)); b.setAttribute('aria-label', `Question ${j + 1}: ${s.name}`); if (j === i) b.setAttribute('aria-current', 'true'); return b; });
+    const answer = k => {
+      picks.forEach((b, j) => { b.disabled = true; if (j === q.right) b.classList.add('yes'); else if (j === k) b.classList.add('no'); }); see.remove();
+      $('pg_say').append(make('p', '', (k == null ? '' : k === q.right ? 'Right. ' : 'Not this one. ') + q.then)); toCase(q, true);
+      if (i < steps.length - 1) { const n = button('Next question', () => question(i + 1), 'go'); picks[picks.length - 1].after(n); n.focus({ preventScroll: true }); }
+    };
+    const picks = q.pick.map((p, k) => button(p, () => answer(k))), see = button('Show the answer', () => answer());
+    const nav = make('span', 'nav'); nav.append(make('span', 'note', 'Question'), ...others); say(q.ask, [...picks, see, nav]);
+  }
+  function pick(m) {
+    stop(); mode = m; document.querySelectorAll('#pg_modes button').forEach(b => b.setAttribute('aria-pressed', b.dataset.mode === m)); noTip();
+    if (m === 'explore') { if (now.v.ref) jump(plain(now.v)); explore(); } else if (m === 'tutorial') tutorial(0); else question(0);
+  }
+  document.querySelectorAll('#pg_modes button').forEach(b => { b.onclick = () => pick(b.dataset.mode); });
+
+  /* ---------- the equation behind a point ---------- */
+  let tipAt = null, cross = null;      // the point explained, and the crosshair of the keyboard
+  const place = e => { const b = svg.getBoundingClientRect(); return [(e.clientX - b.left) / b.width * W, (e.clientY - b.top) / b.height * H]; };
+  function noTip() { tipAt = null; tip.hidden = true; pointer(); }
+  function pointer(p) {                // a ring at the point explained, and the crosshair
+    svg.querySelectorAll('.spot').forEach(e => e.remove()); const g = document.createElementNS(SVG, 'g'); g.setAttribute('class', 'spot');
+    g.innerHTML = (p ? `<circle cx="${r1(p[0])}" cy="${r1(p[1])}" r="9" style="fill:none;stroke:var(--accent)" stroke-width="4"/>` : '') + (cross ? `<path d="M${cross[0] - 24} ${cross[1]}h48M${cross[0]} ${cross[1] - 24}v48" style="stroke:var(--accent)" stroke-width="3"/>` : ''); svg.append(g);
+  }
+  function explain(p) {
+    const q = now.tip && now.tip(...p); if (!q) { noTip(); return; } tipAt = p;
+    const eq = make('div', 'eq'); eq.innerHTML = texToMathML(q.tex); const shut = make('button', 'shut', '×'); shut.type = 'button'; shut.setAttribute('aria-label', 'Close the explanation'); shut.onclick = e => { e.stopPropagation(); noTip(); };
+    tip.replaceChildren(make('b', '', q.title), eq, make('p', '', q.say || ''), shut); tip.hidden = false; pointer(q.at || p);
+    const k = stage.clientWidth / W, [x, y] = (q.at || p).map(z => z * k), left = scroller.scrollLeft, right = left + scroller.clientWidth; tip.style.left = tip.style.top = 0; tip.style.maxWidth = min(560, scroller.clientWidth - 12) + 'px';
+    const w = tip.offsetWidth, h = tip.offsetHeight, end = stage.clientHeight, up = y - h - 16, down = y + 16;
+    let a = max(left + 4, min(right - w - 4, x - w / 2)), b = up >= 4 ? up : down; if (up < 4 && down + h > end - 4) { b = max(4, end - h - 4); a = x > (left + right) / 2 ? max(left + 4, x - w - 18) : min(right - w - 4, x + 18); }
+    tip.style.left = a + 'px'; tip.style.top = b + 'px';
+  }
+  stage.addEventListener('click', e => { if (tip.contains(e.target) || e.target.classList.contains('grip')) return; cross = null; explain(place(e)); });
+  stage.addEventListener('keydown', e => {
+    if (e.target !== stage) { if (e.key === 'Escape') { noTip(); stage.focus(); } return; }
+    const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key], s = e.shiftKey ? 80 : 20;
+    if (d) { cross = cross ? [max(0, min(W, cross[0] + d[0] * s)), max(0, min(H, cross[1] + d[1] * s))] : [W / 3, H / 4]; pointer(); e.preventDefault(); } else if (e.key === 'Enter' && cross) explain(cross); else if (e.key === 'Escape') { cross = null; noTip(); }
+  });
+  stage.addEventListener('blur', () => { if (cross) { cross = null; pointer(tipAt); } });
+
+  /* ---------- points to drag ---------- */
+  svg.addEventListener('pointerdown', e => { const n = e.target.dataset && e.target.dataset.name; if (!n) return; dragged = n; stop(); noTip(); svg.setPointerCapture(e.pointerId); e.preventDefault(); });
+  svg.addEventListener('pointermove', e => { const h = dragged && now.handles.find(q => q.name === dragged); if (!h) return; const q = h.to(...place(e)); set(...(typeof q === 'object' ? [q] : [h.name, q])); });
+  ['pointerup', 'pointercancel'].forEach(k => svg.addEventListener(k, () => { if (dragged) { dragged = null; svg.querySelectorAll('.grip.on').forEach(c => c.classList.remove('on')); } }));
+  // A finger on a handle moves it, not the page
+  svg.addEventListener('touchstart', e => { if (e.target.classList.contains('grip')) e.preventDefault(); }, { passive: false });
+
+  /* ---------- tracers that move with the flow ---------- */
+  const cv = $('pg_flow'), trace = $('pg_trace'); let specks = null, seen = true; trace.checked = !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  $('pg_tracebox').hidden = !!game.play.still; trace.onchange = () => stir(); if (window.IntersectionObserver) new IntersectionObserver(l => { seen = l[l.length - 1].isIntersecting; stir(); }).observe(cv);
+  function stir() { if (!specks && now.flow && trace.checked && seen) { specks = { list: [], t: 0 }; requestAnimationFrame(drift); } }
+  function drift(t) {
+    const c = cv.getContext('2d'), f = now.flow; if (!f || !trace.checked || !seen) { cv.width = cv.width; specks = null; return; }
+    requestAnimationFrame(drift); if (document.hidden) return;
+    const w = Math.round(cv.clientWidth * min(2, window.devicePixelRatio || 1)), h = Math.round(w * H / W); if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
+    const dt = min(0.05, (t - specks.t) / 1000 || 0), [x0, y0, y1] = f.inlet || [], any = Math.random, born = f.box ? () => ({ x: f.box[0] + (f.box[2] - f.box[0]) * any(), y: f.box[1] + (f.box[3] - f.box[1]) * any(), on: 0, left: 1 + 4 * any() }) : () => ({ x: x0, y: y0 + (y1 - y0) * any(), on: any() * 0.2 }); specks.t = t;
+    const go = (p, h) => { const a = f.at(p.x, p.y); if (!a) return false; const b = f.at(p.x + a[0] * h / 2, p.y + a[1] * h / 2) || a; p.u = b; p.x += b[0] * h; p.y += b[1] * h; return f.box ? (p.left -= h) > 0 : p.x < f.out; };
+    if (!specks.list.length) for (let i = 0; i < 170; i++) { const p = born(), k = any() * 320; for (let j = 0; j < k; j++) if (!go(p, 0.05)) Object.assign(p, born()); specks.list.push(p); }
+    c.setTransform(w / W, 0, 0, w / W, 0, 0); c.clearRect(0, 0, W, H); c.strokeStyle = getComputedStyle(cv).getPropertyValue('--stream'); c.lineWidth = 3.4; c.lineCap = 'round'; c.globalAlpha = 0.65; c.beginPath();
+    for (const p of specks.list) { if (p.on > 0) { p.on -= dt; continue; } if (!go(p, dt)) { Object.assign(p, born()); continue; } c.moveTo(p.x - p.u[0] * 0.045, p.y - p.u[1] * 0.045); c.lineTo(p.x, p.y); }
+    c.stroke();
+  }
+
+  /* ---------- first paint, and again once the font that sets the widths is there ---------- */
+  explore(); show(now.v); window.PlayPage = { game, now, show, pick, question, tutorial, explain, noTip };      // for the checks in tools/
+  if (document.fonts && document.fonts.load) document.fonts.load('100px "Source Sans 3"', 'ABab01θρ').then(() => { if (!run) show(now.v, true); });
+})();
