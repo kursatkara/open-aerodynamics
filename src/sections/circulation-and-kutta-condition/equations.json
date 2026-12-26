@@ -1,0 +1,22 @@
+{
+  "def": "\\Gamma=-\\oint_C\\mathbf V\\cdot d\\mathbf s",
+  "stokes": "\\Gamma=-\\iint_S\\omega\\,dS,\\qquad\\omega=\\frac{\\partial v}{\\partial x}-\\frac{\\partial u}{\\partial y}",
+  "sheetc": "\\Gamma=\\int_{\\text{LE}}^{\\text{TE}}(u_{\\text{upper}}-u_{\\text{lower}})\\,ds",
+  "kj": "L'=\\rho_\\infty V_\\infty\\Gamma",
+  "clg": "c_l=\\frac{2\\Gamma}{V_\\infty c}",
+  "vt": "V_\\theta=-2V_\\infty\\sin\\theta-\\frac\\Gamma{2\\pi R}",
+  "stag": "\\sin\\theta_s=-\\frac\\Gamma{4\\pi V_\\infty R}",
+  "cylcp": "C_p=1-\\left(2\\sin\\theta+\\frac\\Gamma{2\\pi RV_\\infty}\\right)^2",
+  "kutta": "\\begin{aligned}\\text{edge with an angle:}\\quad&V_{\\text{upper}}=V_{\\text{lower}}=0\\\\\\text{cusp:}\\quad&V_{\\text{upper}}=V_{\\text{lower}}\\ne0\\end{aligned}",
+  "map": "z=\\zeta+\\frac{b^2}\\zeta",
+  "speed": "V_z=\\frac{V_\\zeta}{\\left|dz/d\\zeta\\right|},\\qquad\\frac{dz}{d\\zeta}=1-\\frac{b^2}{\\zeta^2}",
+  "circle": "a=\\sqrt{(b+\\varepsilon)^2+h^2},\\qquad\\sin\\beta=\\frac ha",
+  "gammak": "\\Gamma=4\\pi aV_\\infty\\sin(\\alpha+\\beta)",
+  "clj": "c_l=8\\pi\\,\\frac ac\\,\\sin(\\alpha+\\beta),\\qquad\\alpha_{L=0}=-\\beta",
+  "kelvin": "\\frac{D\\Gamma}{Dt}=0",
+  "start": "\\Gamma_{\\text{start}}=-\\Gamma_{\\text{airfoil}}",
+  "wash": "w=\\frac{\\Gamma}{2\\pi d},\\qquad\\Delta\\alpha=\\frac w{V_\\infty}=\\frac{c_l}{4\\pi}\\frac cd",
+  "wagner": "\\frac{L'(s)}{L'(\\infty)}=\\Phi(s)\\approx1-0.165\\,e^{-0.0455s}-0.335\\,e^{-0.300s}",
+  "flux": "\\int_0^\\delta u\\,\\omega\\,dy\\approx-\\int_0^\\delta u\\frac{\\partial u}{\\partial y}\\,dy=-\\tfrac12u_e^2",
+  "shed": "\\frac{d\\Gamma}{dt}=-\\tfrac12\\left(u_{e,\\text{upper}}^2-u_{e,\\text{lower}}^2\\right)"
+}

@@ -85,6 +85,7 @@ mjx-container{line-height:0}mjx-container svg [stroke-width="0"]{stroke:none}/* 
 .problem{border-left:2px solid var(--line);padding-left:14px}
 table{border-collapse:collapse;width:100%;font-size:15px}td,th{padding:4px 8px 4px 0;text-align:left;border-bottom:1px solid var(--line);vertical-align:baseline}th{font-size:12.5px;color:var(--muted);font-weight:600}
 table td:last-child{font-family:var(--f-num)}.r table td:last-child,.r table th:last-child{text-align:right;padding-right:0;white-space:nowrap}
+.r table.words td:last-child,.r table.words th:last-child{font-family:inherit;text-align:left;white-space:normal}
 .lines{flex:1;min-height:60px;position:relative;overflow:hidden}.lines i{display:block;height:32px;border-bottom:1px solid var(--line)}
 .lines>span{position:absolute;left:0;top:4px}.lines>span,.space>span{font-size:12.5px;color:var(--muted);background:var(--paper);padding-right:8px}
 .keyeq{display:grid;grid-template-columns:1fr 1fr;gap:0 34px;font-size:14.5px}.keyeq>div{display:flex;flex-direction:column;gap:9px}.keyeq .eq{justify-content:flex-start}

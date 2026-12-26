@@ -8,7 +8,7 @@ Every section has notes and slides that can be written on with a Pencil and save
 playground, practice problems with hints and worked solutions, and a Python notebook. After the first visit the site also works
 without a connection. What a reader writes stays on their own device.
 
-The first section is [Thin Airfoil Theory](https://kursatkara.github.io/open-aerodynamics/learn/thin-airfoil-theory.html).
+A good place to start: [Thin Airfoil Theory](https://kursatkara.github.io/open-aerodynamics/learn/thin-airfoil-theory.html).
 
 ## Build
 

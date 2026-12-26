@@ -35,5 +35,5 @@ DEALINGS IN THE SOFTWARE.
 
 ## Data
 
-NACA 0012 measurements: C. L. Ladson, NASA TM 4074 (1988), from the data files of NASA's
-[Turbulence Modeling Resource](https://tmbwg.github.io/turbmodels/naca0012_val.html).
+NACA 0012 measurements: C. L. Ladson, NASA TM 4074 (1988), and N. Gregory and C. L. O'Reilly, ARC R&M 3726 (1970), from the data
+files of NASA's [Turbulence Modeling Resource](https://tmbwg.github.io/turbmodels/naca0012_val.html).

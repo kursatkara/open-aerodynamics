@@ -1,0 +1,333 @@
+<!-- One source for the notes and the slides. The comment at the top of ../thin-airfoil-theory/section.html lists what can be used. -->
+
+<!-- ===================================================== the idea ===================================================== -->
+<section class="page" id="n-idea" data-title="The idea">
+  <div class="first">
+    <p class="eyebrow">Airfoils</p>
+    <h1>Panel Methods</h1>
+    <dl class="facts">
+      <div><dt>Level</dt><dd>Undergraduate. Two pages near the end are for graduate students.</dd></div>
+      <div><dt>Before you start</dt><dd>The vortex sheet, the Kutta condition, and systems of linear equations.</dd></div>
+      <div><dt>Afterwards you can</dt><dd>set up and solve a vortex panel method, judge its error, and say what its pressures mean for a real airfoil.</dd></div>
+    </dl>
+  </div>
+  <div class="r"><div>
+    <h2>The idea</h2>
+    <p>Thin airfoil theory puts a vortex sheet on the chord and leaves the thickness out. A <b>panel method</b> puts the sheet where it belongs, on the surface itself, and needs no small angles. The price is that the strength \(\gamma\) can no longer be found with pencil and paper.</p>
+    <p>The potential flow is governed by a linear equation, and only the surface has to satisfy a condition:</p>
+    {{eq:laplace}}
+    <p>So nothing has to be computed in the air around the airfoil. Cut the surface into \(N\) straight <b>panels</b>, put a vortex sheet of unknown strength on each, and ask for no flow through the panels. The result is a system of about \(N\) linear equations.</p>
+  </div><aside>A finite-volume solver needs cells in the whole flow field. A panel method needs unknowns on the surface only. This is why it takes milliseconds.</aside></div>
+  {{fig:panels}}
+  <div class="r"><div>
+    <p>The assumptions are those of potential flow: inviscid, incompressible and attached. Within them the solution becomes exact as \(N\to\infty\).</p>
+  </div></div>
+</section>
+
+<section class="slide title" id="s-title" data-title="Panel methods">
+  <p class="eyebrow">Airfoils</p>
+  <h2>Panel Methods</h2>
+  <p class="big">The flow around any airfoil, from one system of linear equations</p>
+  {{fig:panels}}
+</section>
+
+<!-- ===================================================== one panel ===================================================== -->
+<section class="page" id="n-panel" data-title="The flow of one panel">
+  <h2>The flow of one panel</h2>
+  <div class="r"><div>
+    <p>A piece \(ds\) of a vortex sheet, clockwise positive, moves the air at a point \(P\) that lies at the distance \((\Delta x,\Delta y)\) from it by</p>
+    {{eq:induced}}
+    <p>For a straight panel of constant strength the sum of all pieces has a simple form. In coordinates along and normal to the panel:</p>
+    {{eq:panelv}}
+  </div><aside>\(u\) points along the panel, \(v\) normal to it. The angle \(\beta\) is measured in radians and is negative below the panel.</aside></div>
+  <div class="pair">{{fig:field}}<div>
+    <p>\(\beta\) is the angle under which the panel is seen from \(P\), and \(r_1\), \(r_2\) are the distances to its first and last point.</p>
+    <p>Close to the middle of the panel \(\beta\to\pi\) from above and \(-\pi\) from below. The velocity jumps across the panel by \(\gamma\):</p>
+    {{eq:jump}}
+    <p>At the middle the normal velocity of the panel itself is zero, since \(r_1=r_2\). At its ends \(v\) is infinite. So the condition is imposed at the middle.</p>
+  </div></div>
+  <div class="r"><div>
+    <h3>A strength that varies</h3>
+    <p>With constant strengths \(\gamma\) jumps from panel to panel, and each jump is a small error with an infinite velocity. It is better to let \(\gamma\) vary linearly between its values \(\gamma_j\) at the nodes. The sheet is then continuous, and the unknowns are the \(N+1\) values at the nodes. The formulas contain the same two quantities, \(\beta\) and \(\ln(r_2/r_1)\).</p>
+    <div class="key"><b>Inside is at rest.</b> In a vortex panel method the air inside of the airfoil does not move. The jump across the sheet is then the whole speed outside: \(|\gamma|=V\) at the surface. The solution of the system gives the pressures at once.</div>
+  </div><aside>Why at rest? Inside, the flow has no normal velocity at the whole boundary and no vorticity. The only such flow is no flow.</aside></div>
+</section>
+
+<section class="slide" id="s-panel" data-title="One panel">
+  <h2>One panel: an angle and a logarithm</h2>
+  <div class="c2"><div>{{fig:field}}</div><div>
+    {{eq:panelv}}
+    {{eq:jump}}
+    <p>The middle of a panel feels no normal velocity from the panel itself.</p>
+    <p class="ask">What does a panel look like from far away?</p>
+  </div></div>
+</section>
+
+<!-- ===================================================== the smallest ===================================================== -->
+<section class="page" id="n-lumped" data-title="The smallest panel method">
+  <h2>The smallest panel method</h2>
+  <div class="pair"><div>
+    <p>One panel is enough for a flat plate. Replace its sheet by a single vortex \(\Gamma\) at the quarter chord, where the lift acts. Ask for no flow through the plate at one point, three quarters of the chord behind the leading edge:</p>
+    {{eq:lumped}}
+    <p>This is the exact result. The Kutta condition does not appear, yet it is there: the point at \(3c/4\) is the one for which the answer is right.</p>
+  </div>{{fig:lump}}</div>
+  <h3>Example 1: a flat plate with two vortices</h3>
+  <div class="r"><div>
+    <p class="problem">Divide the plate into two panels of the length \(c/2\), with a vortex at 1/4 and a control point at 3/4 of each. Find both circulations at a small angle \(\alpha\), and the moment about \(c/4\).</p>
+    <p>The vortices are at \(x/c=1/8\) and \(5/8\), the control points at \(3/8\) and \(7/8\). A vortex moves a point behind it down and a point ahead of it up. With \(g=\Gamma/(V_\infty c)\):</p>
+    <div class="eq">\[ \frac1{2\pi}\begin{bmatrix}\dfrac1{1/4}&-\dfrac1{1/4}\\[8pt]\dfrac1{3/4}&\dfrac1{1/4}\end{bmatrix}\begin{bmatrix}g_1\\g_2\end{bmatrix}=\begin{bmatrix}\alpha\\\alpha\end{bmatrix}\quad\Rightarrow\quad\begin{aligned}g_1-g_2&=\tfrac\pi2\alpha\\\tfrac13g_1+g_2&=\tfrac\pi2\alpha\end{aligned} \]</div>
+    <p>Adding the two equations gives \(g_1=\mathbf{{{v:e2.G1}}}\,\pi\alpha\), and then \(g_2=\mathbf{{{v:e2.G2}}}\,\pi\alpha\). The lift is \(c_l=2(g_1+g_2)=2\pi\alpha\), again exact. The moment about the quarter chord is</p>
+    <div class="eq">\[ c_{m,c/4}=-2\left[g_1\left(\tfrac18-\tfrac14\right)+g_2\left(\tfrac58-\tfrac14\right)\right]=-2\pi\alpha\left(-\tfrac3{32}+\tfrac3{32}\right)=0 \]</div>
+    <p>which is exact too. The front half of the plate carries three quarters of the lift. The exact load \(\propto\sqrt{(c-x)/x}\) gives {{v:e2.front}}%: two vortices get the lift and the moment right, not the distribution.</p>
+  </div><aside>For the flat plate this rule is exact for every number of panels (James, 1972). For wings the same rule gives the <b>vortex-lattice method</b>, with horseshoe vortices in place of points. It is still the workhorse of conceptual design.</aside></div>
+</section>
+
+<section class="slide" id="s-lumped" data-title="The smallest panel method">
+  <h2>One vortex at \(\boldsymbol{c/4}\), one control point at \(\boldsymbol{3c/4}\)</h2>
+  <div class="c2"><div>{{fig:lump}}</div><div>
+    <div class="eq">\[ \frac{\Gamma}{\pi c}=V_\infty\sin\alpha\ \Rightarrow\ c_l=2\pi\sin\alpha \]</div>
+    <p>Exact for the flat plate, with a single unknown.</p>
+    <p class="ask">What would you get with the control point at midchord?</p>
+  </div></div>
+</section>
+
+<section class="slide" id="s-example1" data-title="Example 1">
+  <h2>Example 1: a flat plate with two vortices</h2>
+  <p>Vortices at \(x/c=1/8\) and \(5/8\), control points at \(3/8\) and \(7/8\). Find \(\Gamma_1\), \(\Gamma_2\), \(c_l\) and \(c_{m,c/4}\).</p>
+  <div class="space tall"><span>Solution</span></div>
+  <p class="foot">Answers: \(\Gamma_1={{v:e2.G1}}\,\pi\alpha V_\infty c\), \(\Gamma_2={{v:e2.G2}}\,\pi\alpha V_\infty c\), \(c_l=2\pi\alpha\), \(c_{m,c/4}=0\)</p>
+</section>
+
+<!-- ===================================================== the system ===================================================== -->
+<section class="page" id="n-system" data-title="The linear system">
+  <h2>The linear system</h2>
+  <div class="r"><div>
+    <p>Number the nodes from the trailing edge along the lower side to the nose and back along the upper side. Let \(A_{ij}\) be the normal velocity at the control point of panel \(i\) when \(\gamma_j=1\) and all other strengths are zero. No flow through panel \(i\) means</p>
+    {{eq:tangency}}
+    <p>These are \(N\) equations for \(N+1\) unknowns. One equation is missing, and that is as it should be: the circulation is still free. The <b>Kutta condition</b> closes the system. The sheet has zero strength at the trailing edge, where the first and the last node meet:</p>
+    {{eq:kutta}}
+    {{eq:system}}
+    <p>After the solution the pressures and the lift follow without any further velocity:</p>
+    {{eq:surface}}
+    {{eq:lift}}
+  </div><aside>The right-hand side is linear in \(\cos\alpha\) and \(\sin\alpha\). Solve once for \(0^\circ\) and once for \(90^\circ\), and every angle of attack is a sum: {{ref:super}}. A whole lift curve costs one factorization.</aside></div>
+  <div class="r"><div>
+    {{eq:super}}
+    <h3>The steps of a program</h3>
+    <ol>
+      <li>Place the nodes, close together at the nose and at the trailing edge.</li>
+      <li>For each panel: length, direction, control point, normal.</li>
+      <li>For each pair \((i,j)\): the velocity of panel \(j\) at control point \(i\). Fill the matrix.</li>
+      <li>Replace the last row by the Kutta condition. Solve.</li>
+      <li>Compute \(C_p\), \(c_l\), \(c_m\), and check them.</li>
+    </ol>
+    <p>The notebook of this section does this in about 40 lines.</p>
+  </div></div>
+</section>
+
+<section class="slide" id="s-system" data-title="The linear system">
+  <h2>\(\boldsymbol N\) conditions on the surface, and the Kutta condition</h2>
+  {{eq:system}}
+  <div class="c2"><div>
+    {{eq:surface}}
+  </div><div>
+    {{eq:super}}
+    <p>One factorization gives every \(\alpha\).</p>
+  </div></div>
+</section>
+
+<section class="page" id="n-explore" data-title="See it converge">
+  <h2>See it converge</h2>
+  <p>The circles are the control points of your solution; the line is a solution with 160 panels. The lift is computed in two ways, from the circulation and from the pressures. Their difference measures the error.</p>
+  {{fig:solve}}
+  <div class="r"><div>
+    <h3>Try this</h3>
+    <ol>
+      <li>Raise \(N\) from 8 to 40. Where do the circles reach the line first, and where last?</li>
+      <li>At \(\alpha=12^\circ\), how many panels does the suction peak need?</li>
+      <li>Which of the two values of \(c_l\) settles sooner?</li>
+      <li>The drag should be zero. Is it, and what does its size tell?</li>
+    </ol>
+  </div><aside>The suction peak is about as wide as the radius of the nose, 1.6% of the chord here. Panels must be shorter than that.</aside></div>
+  <div class="lines"><span>What I found</span></div>
+</section>
+
+<section class="slide" id="s-live" data-title="Live: how many panels?">
+  <h2>How many panels are enough?</h2>
+  {{fig:solve}}
+</section>
+
+<!-- ===================================================== error ===================================================== -->
+<section class="page" id="n-error" data-title="How good is the answer?">
+  <h2>How good is the answer?</h2>
+  <div class="pair"><div>
+    <p>Two different errors have to be kept apart. The <b>numerical error</b> is the distance from the exact solution of the equations. It falls with \(N\). The <b>modeling error</b> is the distance of the equations from the real flow. No number of panels reduces it.</p>
+    <p>Halve the panels and compare the errors \(e\). The order of the method is</p>
+    {{eq:order}}
+    <p>The lift from \(\Gamma\) converges with \(p\approx{{v:ord}}\), the lift from the pressures of {{ref:surface}} with \(p\approx{{v:ordp}}\). Its error is about {{v:c40.x}} times as large, because it has to resolve the suction peak too.</p>
+  </div>{{fig:order}}</div>
+  <h3>Example 2: NACA 2412 at \(\boldsymbol{\alpha=4^\circ}\)</h3>
+  <div class="r"><div>
+    <table><tr><th>\(N\)</th><th>\(c_l\) from \(\Gamma\)</th><th>\(c_l\) from \(C_p\)</th><th>\(c_d\)</th><th>lowest \(C_p\)</th></tr>
+      <tr><td>10</td><td>{{v:c10.cl}}</td><td>{{v:c10.cp}}</td><td>{{v:c10.cd}}</td><td>{{v:c10.min}}</td></tr>
+      <tr><td>20</td><td>{{v:c20.cl}}</td><td>{{v:c20.cp}}</td><td>{{v:c20.cd}}</td><td>{{v:c20.min}}</td></tr>
+      <tr><td>40</td><td>{{v:c40.cl}}</td><td>{{v:c40.cp}}</td><td>{{v:c40.cd}}</td><td>{{v:c40.min}}</td></tr>
+      <tr><td>80</td><td>{{v:c80.cl}}</td><td>{{v:c80.cp}}</td><td>{{v:c80.cd}}</td><td>{{v:c80.min}}</td></tr>
+      <tr><td>160</td><td>{{v:c160.cl}}</td><td>{{v:c160.cp}}</td><td>{{v:c160.cd}}</td><td>{{v:c160.min}}</td></tr></table>
+    <p>With 40 panels the lift from \(\Gamma\) is within {{v:c40.e%}}% of the value for very many panels, {{v:ref}}. The drag of a potential flow is zero, so \(c_d\) in the table is pure numerical error. It is a free check that every solution should pass.</p>
+    <h3>What goes wrong in practice</h3>
+    <ul>
+      <li><b>Uneven panels.</b> Neighbors that differ in length by more than a factor of two give wiggles in \(C_p\).</li>
+      <li><b>A thin trailing edge.</b> Where the two sides are closer together than a panel is long, their equations become nearly the same, and the matrix is close to singular.</li>
+      <li><b>A coarse or noisy outline.</b> \(C_p\) shows the curvature of the surface. Three digits in the coordinates are not enough.</li>
+    </ul>
+  </div><aside><b>Another way to the speed.</b> Some programs add up the velocity at the control points instead of using \(|\gamma|=V\). The order is then only one: \(c_l={{v:c40.v}}\) with 40 panels. Flat panels leave out the curvature of the surface, so the air inside is not quite at rest.</aside></div>
+</section>
+
+<section class="slide" id="s-error" data-title="Check the answer">
+  <h2>Check every solution: two lifts, zero drag, more panels</h2>
+  <div class="c2"><div>{{fig:order}}</div><div>
+    {{eq:order}}
+    <table><tr><td>\(N\)</td><td>\(c_l\) from \(\Gamma\)</td><td>\(c_l\) from \(C_p\)</td></tr><tr><td>20</td><td>{{v:c20.cl}}</td><td>{{v:c20.cp}}</td></tr><tr><td>40</td><td>{{v:c40.cl}}</td><td>{{v:c40.cp}}</td></tr><tr><td>80</td><td>{{v:c80.cl}}</td><td>{{v:c80.cp}}</td></tr><tr><td>160</td><td>{{v:c160.cl}}</td><td>{{v:c160.cp}}</td></tr></table>
+    <p>NACA 2412 at \(\alpha=4^\circ\)</p>
+  </div></div>
+</section>
+
+<!-- ===================================================== measurement ===================================================== -->
+<section class="page" id="n-data" data-title="Theory and measurement">
+  <h2>Theory and measurement</h2>
+  <p>Pressures on the upper surface of the NACA 0012, computed with 160 panels and measured in a wind tunnel:</p>
+  {{fig:data}}
+  <div class="r"><div>
+    <p>As long as the flow is attached the agreement is close. This is remarkable for a theory without friction, and it has a reason: through a thin boundary layer the pressure hardly changes, so the wall feels the pressure of the outer, inviscid flow.</p>
+    <p>The differences are systematic. The measured suction peak is lower: {{v:d.m10}} at 10°, where a solution with 400 panels gives {{v:d.p10}}, and {{v:d.m15}} against {{v:d.p15}} at 15°. Near the trailing edge the theory lets the pressure rise to the stagnation value, \(C_p=1\). In the experiment it reaches 0.1 to 0.2 at 0° and 10°. The boundary layer rounds off the edge and lowers the circulation.</p>
+    <div class="key"><b>What a panel method can say.</b> Pressures, lift and moment of attached flow at high Reynolds number, within some percent. It gives no drag, no stall and no transition. But its pressures are the input from which a boundary-layer method finds all three.</div>
+  </div><aside>Data: N. Gregory and C. L. O’Reilly, R&amp;M 3726 (1970), \(Re=2.88\times10^6\), as given by NASA’s Turbulence Modeling Resource.</aside></div>
+</section>
+
+<section class="page" id="n-family" data-title="All angles, and a family of methods">
+  <h2>All angles from two solutions</h2>
+  <h3>Example 3: NACA 2412, the whole lift curve</h3>
+  <div class="r"><div>
+    <p class="problem">A program with 160 panels gives \(c_l={{v:e3.c0}}\) at \(\alpha=0^\circ\) and \(c_l={{v:e3.c9}}\) at \(\alpha=90^\circ\). Find \(c_l\) at 6°, the angle of zero lift, and the slope of the lift curve there.</p>
+    <p>The strengths follow {{ref:super}}, and \(c_l\) is a sum of strengths. So</p>
+    <div class="eq">\[ c_l(\alpha)={{v:e3.c0}}\cos\alpha+{{v:e3.c9}}\sin\alpha\quad\Rightarrow\quad c_l(6^\circ)=\mathbf{{{v:e3.cl}}} \]</div>
+    <p>Zero lift needs \(\tan\alpha_{L=0}=-{{v:e3.c0}}/{{v:e3.c9}}\), or \(\alpha_{L=0}=\mathbf{{{v:e3.z}}}^\circ\). The slope is \({{v:e3.c9}}\) per radian, larger than \(2\pi\) by the factor {{v:e3.r}}. Thin airfoil theory gives \(2\pi\): the thickness of 12% makes the difference.</p>
+  </div><aside>The value at 90° has no meaning for a real airfoil, which has stalled long before. It is only the second basis solution.</aside></div>
+  <h3>A family of methods</h3>
+  <div class="r"><div>
+    <table class="words"><tr><th>Singularities</th><th>Use</th></tr>
+      <tr><td>Sources only</td><td>bodies without lift: fuselages, struts</td></tr>
+      <tr><td>Sources, one vortex strength</td><td>the classical method of Hess and Smith (1967)</td></tr>
+      <tr><td>Linear vortices</td><td>this section, and the inviscid part of XFOIL</td></tr>
+      <tr><td>Sources and doublets</td><td>complete airplanes in three dimensions, with wake panels</td></tr>
+      <tr><td>Lattice of vortices</td><td>thin wings, also in unsteady flow</td></tr></table>
+  </div><aside>Compressibility at subsonic speed can be included with the Prandtl–Glauert transformation, because the equation stays linear.</aside></div>
+  <div class="lines"><span>Which method would you choose for a wing with a flap?</span></div>
+</section>
+
+<section class="slide" id="s-data" data-title="Theory and measurement">
+  <h2>Attached flow: the pressures agree</h2>
+  {{fig:data}}
+  <p class="foot">NACA 0012, upper surface. Line: 160 panels. Circles: Gregory and O’Reilly (1970), \(Re=2.88\times10^6\)</p>
+</section>
+
+<!-- ===================================================== graduate ===================================================== -->
+<section class="page" id="n-green" data-title="The integral equation behind it">
+  <p class="eyebrow">Graduate</p>
+  <h2>The integral equation behind it</h2>
+  <div class="r"><div>
+    <p>Why may we choose vortices, or sources, or doublets? Green’s third identity writes the potential in a region as an integral over its boundary. Subtract the identity for a second, fictitious flow inside of the body, and only the jumps remain:</p>
+    {{eq:green}}
+    <p>\(\sigma\) is the jump of the normal velocity and \(\mu\) the jump of the potential. The flow outside is fixed, but the flow inside may be chosen freely, and every choice is a method:</p>
+    <ul>
+      <li><b>The same normal velocity inside and outside:</b> \(\sigma=0\), a pure doublet or vortex method.</li>
+      <li><b>The same potential inside and outside:</b> \(\mu=0\), a pure source method. It cannot carry circulation.</li>
+      <li><b>No disturbance inside:</b> \(\sigma=-\mathbf V_\infty\cdot\mathbf n\) is known in advance, and \(\mu=\phi\) on the surface. This is the choice of Morino and of most programs for whole airplanes.</li>
+    </ul>
+    <p><b>Doublets are vortices.</b> A doublet distribution is equivalent to a vortex sheet with its gradient as strength. A panel of constant \(\mu\) is a pair of opposite point vortices at its ends. For an airfoil with lift, \(\mu\) jumps at the trailing edge, and the jump continues as a wake:</p>
+    {{eq:doublet}}
+    <p><b>First kind and second kind.</b> The condition of no normal flow with a vortex sheet is a singular integral equation of the first kind. The condition of zero disturbance potential inside gives a Fredholm equation of the second kind,</p>
+    <div class="eq">\[ \tfrac12\mu(P)+\frac1{2\pi}\oint\mu\,\frac{\partial\ln r}{\partial n}\,ds=\text{known} \]</div>
+    <p>The \(\tfrac12\) on the diagonal keeps the condition number bounded when \(N\) grows, so iterative solvers converge in a few steps, whatever the resolution. For thin bodies the bound gets worse: on two facing panels the kernel tends to \(\pm\tfrac12\), and the system for a thin trailing edge degenerates.</p>
+  </div><aside>With no circulation the potential is single-valued. With lift, the domain outside of the airfoil is doubly connected, and a cut from the trailing edge to infinity makes it simply connected. The wake sheet is this cut.</aside></div>
+</section>
+
+<section class="page" id="n-beyond" data-title="Cost, wakes and design">
+  <p class="eyebrow">Graduate</p>
+  <h2>Cost, wakes and design</h2>
+  <div class="r"><div>
+    <p><b>Cost.</b> The matrix is full: \(N^2\) numbers to store and about \(\tfrac23N^3\) operations to factorize. For an airfoil this is nothing. For an airplane with 50,000 panels it is 20 GB. The fast multipole method of Greengard and Rokhlin (1987) replaces the influence of a distant group of panels by a short series. A product of the matrix with a vector then costs \(O(N)\), and with an iterative solver so does the whole solution.</p>
+    <p><b>Unsteady flow.</b> The equation stays Laplace’s; time enters only through the boundary conditions, the pressure and the wake. In each step the change of \(\Gamma\) is shed as a new wake panel or vortex, which then moves with the local velocity. A program of this kind reproduces Wagner’s function for a sudden start, and serves for flapping wings, wind turbines and rotors. Modern versions add viscous diffusion with vortex particles.</p>
+    <p><b>Ground and neighbors.</b> A flat ground is a mirror image of the airfoil with the opposite circulation. A second airfoil, such as a flap with a slot, is another set of rows with its own Kutta condition.</p>
+    <p><b>Design.</b> The inverse problem asks for the shape that has a given pressure distribution. For the fixed outer flow \(|\gamma|=V\) is then known, and the surface is the unknown. Lighthill (1945) showed that not every distribution has a closed airfoil: three integral conditions must hold, one for the freestream speed and two for a closed trailing edge.</p>
+    <p><b>Gradients.</b> With \(\mathbf A(\mathbf x)\,\boldsymbol\gamma=\mathbf b(\mathbf x)\) for the shape parameters \(\mathbf x\), the derivative of the lift \(c_l=\mathbf g^T\boldsymbol\gamma\) needs one extra solution, with the transposed matrix:</p>
+    <div class="eq">\[ \frac{dc_l}{dx_k}=\frac{\partial\mathbf g^T}{\partial x_k}\boldsymbol\gamma+\boldsymbol\lambda^T\left(\frac{\partial\mathbf b}{\partial x_k}-\frac{\partial\mathbf A}{\partial x_k}\boldsymbol\gamma\right),\qquad\mathbf A^T\boldsymbol\lambda=\mathbf g \]</div>
+    <p>This <b>adjoint</b> gives all derivatives at the cost of one solution. In PyTorch or JAX the same result comes from automatic differentiation through the linear solver, and the panel method becomes a layer in a learning problem.</p>
+  </div><aside>The matrix \(\mathbf A\) is factorized already for the flow. The adjoint uses the same factors, so the gradient is nearly free, for any number of shape parameters.</aside></div>
+  <div class="lines"><span>Derive the adjoint equation from \(\mathbf A\boldsymbol\gamma=\mathbf b\)</span></div>
+</section>
+
+<section class="slide" id="s-green" data-title="Sources, doublets, vortices">
+  <p class="eyebrow">Graduate</p>
+  <h2>Every panel method is a choice for the flow inside</h2>
+  {{eq:green}}
+  <div class="c2"><div>
+    <ul><li>\(\sigma=0\): doublets or vortices</li><li>\(\mu=0\): sources, no lift</li><li>no disturbance inside: \(\sigma\) known, \(\mu=\phi\)</li></ul>
+  </div><div>
+    <div class="eq">\[ \gamma=\frac{d\mu}{ds},\qquad\Gamma=\mu_{\text{upper}}-\mu_{\text{lower}} \]</div>
+    <p class="ask">Why does a source method alone give no lift?</p>
+  </div></div>
+</section>
+
+<!-- ===================================================== practice ===================================================== -->
+<section class="page" id="n-practice1" data-title="Practice: panels">
+  <h2>Practice</h2>
+  <p class="intro">Work on the page, then enter your answer. Each problem has hints and a full solution.</p>
+  {{prob:1}}
+  {{prob:2}}
+</section>
+<section class="page" id="n-practice2" data-title="Practice: camber and pressure">
+  {{prob:3}}
+  {{prob:4}}
+</section>
+<section class="page" id="n-practice3" data-title="Practice: cost and convergence">
+  {{prob:5}}
+  {{prob:6}}
+</section>
+<section class="page" id="n-practice4" data-title="Practice: graduate">
+  {{prob:7}}
+  {{prob:8}}
+</section>
+
+<section class="slide" id="s-recap" data-title="What we know now">
+  <h2>What we know now</h2>
+  <div class="c2"><div>
+    <ul><li>Unknowns on the surface only</li><li>\(N\) conditions of no flow, one Kutta condition</li><li>\(|\gamma|=V\): the solution is the pressure</li></ul>
+  </div><div>
+    <ul><li>Error of \(c_l\) like \(1/N^2\)</li><li>Good pressures in attached flow, no drag, no stall</li></ul>
+    <p class="ask">What does the boundary layer do with these pressures? Next: real airfoils.</p>
+  </div></div>
+</section>
+
+<section class="page" id="n-reference" data-title="Key equations and further reading">
+  <h2>Key equations</h2>
+  <div class="keyeq">
+    <div><h3>One panel</h3>{{tex:panelv}}{{tex:jump}}{{tex:lumped}}<h3>Solution</h3>{{tex:surface}}{{tex:lift}}</div>
+    <div><h3>System</h3>{{tex:tangency}}{{tex:kutta}}{{tex:super}}<h3>Error</h3>{{tex:order}}<h3>Doublets</h3>{{tex:doublet}}</div>
+  </div>
+  <h3>Symbols</h3>
+  <table class="sym"><tr><td>\(N\), \(s_j\), \(\mathbf n_i\)</td><td>number of panels, length of a panel, its normal</td><td>\(\beta\), \(r_1\), \(r_2\)</td><td>angle and distances from a point to a panel</td></tr>
+    <tr><td>\(\gamma_j\), \(\Gamma\)</td><td>strength at node \(j\), circulation; clockwise positive</td><td>\(\sigma\), \(\mu\)</td><td>strength of sources, of doublets</td></tr>
+    <tr><td>\(A_{ij}\)</td><td>normal velocity at panel \(i\) for \(\gamma_j=1\)</td><td>\(e\), \(p\)</td><td>error, order of convergence</td></tr></table>
+  <h3>Go further</h3>
+  <ul class="refs">
+    <li><b>Playground:</b> <a href="../playgrounds/panel-method.html">drag an airfoil into shape</a> and watch its pressures.</li>
+    <li><b>Colab notebook:</b> <a href="{{notebook}}">write a panel method in Python</a> and differentiate through it, with exercises.</li>
+    <li>J. Katz and A. Plotkin, <i>Low-Speed Aerodynamics</i>, 2nd ed., Cambridge University Press, 2001.</li>
+    <li>J. L. Hess and A. M. O. Smith, “Calculation of potential flow about arbitrary bodies,” <i>Progress in Aeronautical Sciences</i> 8, 1967.</li>
+    <li>R. M. James, “On the remarkable accuracy of the vortex lattice method,” <i>Computer Methods in Applied Mechanics and Engineering</i> 1, 1972.</li>
+    <li>L. Greengard and V. Rokhlin, “A fast algorithm for particle simulations,” <i>Journal of Computational Physics</i> 73, 1987.</li>
+    <li>N. Gregory and C. L. O’Reilly, ARC R&amp;M 3726, 1970. <a href="https://tmbwg.github.io/turbmodels/naca0012_val.html">Data files</a>.</li>
+  </ul>
+</section>

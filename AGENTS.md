@@ -10,12 +10,17 @@ For people and AI agents who edit this repository.
 - `src/playgrounds/<slug>/figure.js`: the format is explained at the top of `src/shared/figures.js`.
 - `src/looks.json`: the designs a reader can choose, each with light and dark colors. `build.js` turns them into CSS.
 - `src/shared/`: `ink.js` (pen, other tools and storage), `export.js` (PDFs with marks), `reader.js` (the page around them), `fig.js` (figures),
-  `airfoil.js` (thin airfoil theory and the panel method), `style.css`.
+  `style.css`, and the flow models: `airfoil.js` (thin airfoil theory, panel method, Joukowski airfoil), `potential.js` (cylinder, vortices),
+  `boundary.js` (boundary layers), `viscous.js` (panel method coupled with integral boundary layers), `polars.js` (its results, written by
+  `tools/make-polars.js` in about three minutes), `layers.js` (parts of two playgrounds).
+- `scripts` in an entry of `site.json` names the models that a section or playground needs beyond `airfoil.js` (and `core.js`). A new model
+  also needs its global name in `LIBS` in `build.js`. `cover` is the section shown at the top of the home page.
 - `tools/`: `build.js`, `print.js` (PDFs), `icons.js` (icons and link previews), `make-notebook.py`, `serve.js` and the checks.
+  `tools/numbers/<slug>.js` holds the independent calculations of a section, `tools/notebooks/<slug>.py` the cells of its notebook.
 
 ## Workflow
 1. Edit `src/`, then `npm run build` and `npm run check`. Both must pass. `npm run icons` after a change to the icon or to the first slide.
-2. For a notebook, edit `tools/make-notebook.py` and run it. It executes every cell and stops at an error.
+2. For a notebook, edit `tools/notebooks/<slug>.py` and run `python3 tools/make-notebook.py <slug>`. It executes every cell and stops at an error.
 3. Work on a branch and open a pull request. Merging to `master` publishes.
 
 ## Pages and marks: what must stay as it is
@@ -37,7 +42,8 @@ For people and AI agents who edit this repository.
 ## Adding a section
 1. Add it to its part in `src/site.json` and create the five files after the pattern of `thin-airfoil-theory`. Comments at the top of
    `section.html` and `fig.js` list what can be used. Then add its notebook and playground.
-2. Every number in the text comes from `numbers.js` as `{{v:name}}`. Add an independent calculation to `tools/check-numbers.js`.
+2. Every number in the text comes from `numbers.js` as `{{v:name}}`. Add an independent calculation to `tools/numbers/<slug>.js`;
+   `node tools/check-numbers.js <slug>` also lists the numbers that have none.
 3. Every symbol and expression in the text is TeX: `\( ... \)` in a line, `\[ ... \]` on its own. This holds for boxes, asides, tables,
    headings, slides, problems, hints and answer labels too (bold ones with `\boldsymbol`). `{{v:name}}` works inside. A long expression
    may break after a relation sign. Plain numbers with units stay text. In `practice.json` every backslash is doubled.

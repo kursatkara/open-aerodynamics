@@ -1,0 +1,16 @@
+{
+  "laplace": "\\nabla^2\\phi=0,\\qquad\\mathbf V=\\mathbf V_\\infty+\\nabla\\phi,\\qquad\\mathbf V\\cdot\\mathbf n=0\\ \\text{on the surface}",
+  "induced": "d\\mathbf V=\\frac{\\gamma\\,ds}{2\\pi r^2}\\,(\\Delta y,\\,-\\Delta x)",
+  "panelv": "u=\\frac\\gamma{2\\pi}\\,\\beta,\\qquad v=\\frac\\gamma{2\\pi}\\ln\\frac{r_2}{r_1}",
+  "jump": "u(0^\\pm)=\\pm\\frac\\gamma2",
+  "tangency": "\\sum_{j=1}^{N+1}A_{ij}\\,\\gamma_j=-\\mathbf V_\\infty\\cdot\\mathbf n_i,\\qquad i=1,\\dots,N",
+  "kutta": "\\gamma_1+\\gamma_{N+1}=0",
+  "system": "\\begin{bmatrix}A_{11}&\\cdots&A_{1,N+1}\\\\\\vdots&&\\vdots\\\\A_{N1}&\\cdots&A_{N,N+1}\\\\1&\\cdots&1\\end{bmatrix}\\begin{bmatrix}\\gamma_1\\\\\\vdots\\\\\\gamma_N\\\\\\gamma_{N+1}\\end{bmatrix}=\\begin{bmatrix}-\\mathbf V_\\infty\\cdot\\mathbf n_1\\\\\\vdots\\\\-\\mathbf V_\\infty\\cdot\\mathbf n_N\\\\0\\end{bmatrix}",
+  "surface": "\\frac{V_i}{V_\\infty}=\\frac{|\\gamma_i|}{V_\\infty},\\qquad C_{p,i}=1-\\left(\\frac{\\gamma_i}{V_\\infty}\\right)^2",
+  "lift": "c_l=\\frac{2\\Gamma}{V_\\infty c},\\qquad\\Gamma=\\sum_{j=1}^N\\tfrac12(\\gamma_j+\\gamma_{j+1})\\,s_j",
+  "lumped": "\\frac{\\Gamma}{2\\pi(c/2)}=V_\\infty\\sin\\alpha\\quad\\Rightarrow\\quad c_l=2\\pi\\sin\\alpha",
+  "super": "\\gamma_j(\\alpha)=\\gamma_j(0^\\circ)\\cos\\alpha+\\gamma_j(90^\\circ)\\sin\\alpha",
+  "order": "p=\\log_2\\frac{e(N)}{e(2N)}",
+  "green": "\\phi(P)=\\frac1{2\\pi}\\oint\\left(\\sigma\\ln r-\\mu\\,\\frac{\\partial\\ln r}{\\partial n}\\right)ds,\\qquad\\sigma=\\left[\\frac{\\partial\\phi}{\\partial n}\\right],\\quad\\mu=[\\phi]",
+  "doublet": "\\gamma=\\frac{d\\mu}{ds},\\qquad\\mu_{\\text{wake}}=\\mu_{\\text{upper}}-\\mu_{\\text{lower}}=\\Gamma"
+}
