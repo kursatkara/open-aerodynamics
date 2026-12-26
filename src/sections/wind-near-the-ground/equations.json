@@ -1,0 +1,14 @@
+{
+  "log": "U(z)=\\frac{u_*}{\\kappa}\\ln\\frac{z}{z_0}",
+  "ratio": "\\frac{U(z_2)}{U(z_1)}=\\frac{\\ln(z_2/z_0)}{\\ln(z_1/z_0)}",
+  "power": "\\frac{U(z_2)}{U(z_1)}=\\left(\\frac{z_2}{z_1}\\right)^{\\alpha}",
+  "alpha": "\\alpha=\\frac{z}{U}\\frac{dU}{dz}=\\frac1{\\ln(z/z_0)}",
+  "intensity": "I_u=\\frac{\\sigma_u}{U}\\approx\\frac{2.5\\,u_*}{2.5\\,u_*\\ln(z/z_0)}=\\frac1{\\ln(z/z_0)}",
+  "gust": "\\hat U=\\overline U+g\\,\\sigma_u=\\overline U\\,(1+g\\,I_u)",
+  "obukhov": "L=-\\frac{u_*^3}{\\kappa\\,\\dfrac gT\\,\\dfrac{H}{\\rho c_p}}",
+  "stable": "U(z)=\\frac{u_*}{\\kappa}\\left[\\ln\\frac z{z_0}-\\psi\\!\\left(\\frac zL\\right)+\\psi\\!\\left(\\frac{z_0}L\\right)\\right]",
+  "inner": "\\delta_i\\approx0.28\\,z_0\\left(\\frac x{z_0}\\right)^{0.8}",
+  "weibull": "P(U)=e^{-(U/c)^k}",
+  "kaimal": "\\frac{f\\,S(f)}{u_*^2}=\\frac{105\\,n}{(1+33\\,n)^{5/3}},\\qquad n=\\frac{f\\,z}{U}",
+  "depth": "\\delta\\approx0.2\\,\\frac{u_*}{f_c}"
+}
