@@ -1,0 +1,13 @@
+{
+  "neuron": "a=\\tanh\\left(wx+b\\right)",
+  "sum": "c_l(\\alpha)\\approx b_0+\\sum_{i=1}^{h}v_i\\tanh\\left(k_i(\\alpha-c_i)\\right)",
+  "layer": "\\boldsymbol a_\\ell=\\tanh\\left(\\mathbf W_\\ell\\,\\boldsymbol a_{\\ell-1}+\\boldsymbol b_\\ell\\right),\\qquad\\boldsymbol a_0=\\boldsymbol x,\\qquad\\hat{\\boldsymbol y}=\\mathbf W_L\\,\\boldsymbol a_{L-1}+\\boldsymbol b_L",
+  "count": "p=\\sum_{\\ell=1}^{L}(n_{\\ell-1}+1)\\,n_\\ell",
+  "loss": "J(\\boldsymbol p)=\\frac1m\\sum_{k=1}^{m}\\left\\|\\hat{\\boldsymbol y}(\\boldsymbol x_k;\\boldsymbol p)-\\boldsymbol y_k\\right\\|^2",
+  "gd": "\\boldsymbol p_\\text{new}=\\boldsymbol p-\\eta\\,\\frac{\\partial J}{\\partial\\boldsymbol p}",
+  "limit": "0\\lt\\eta\\lt\\frac{2}{\\lambda_\\text{max}}",
+  "chain": "\\frac{\\partial J}{\\partial w}=\\frac{\\partial J}{\\partial\\hat y}\\,\\frac{\\partial\\hat y}{\\partial a}\\,\\frac{\\partial a}{\\partial w}",
+  "backout": "\\boldsymbol\\delta_L=\\frac{\\partial J}{\\partial\\hat{\\boldsymbol y}},\\qquad\\boldsymbol\\delta_{\\ell}=\\left(1-\\boldsymbol a_{\\ell}^2\\right)\\odot\\left(\\mathbf W_{\\ell+1}^{\\mathsf T}\\,\\boldsymbol\\delta_{\\ell+1}\\right)",
+  "backgrad": "\\frac{\\partial J}{\\partial\\mathbf W_\\ell}=\\boldsymbol\\delta_\\ell\\,\\boldsymbol a_{\\ell-1}^{\\mathsf T},\\qquad\\frac{\\partial J}{\\partial\\boldsymbol b_\\ell}=\\boldsymbol\\delta_\\ell",
+  "interp": "\\max|f-\\hat y|\\le\\frac{H^2}{8}\\,\\max|f''|"
+}

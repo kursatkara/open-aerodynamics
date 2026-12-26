@@ -932,7 +932,51 @@
     {
       "n": 16,
       "group": "Data, AI and quantum methods",
-      "title": "AI for simulation and design"
+      "title": "AI for simulation and design",
+      "summary": "Networks that stand in for a simulation, help it or steer it, and how to find out whether they can be trusted.",
+      "sections": [
+        {
+          "slug": "neural-networks",
+          "title": "Neural Networks",
+          "level": "Undergraduate, with two graduate pages",
+          "summary": "Curves made of bends that can move: neurons, layers, training by the chain rule, and tests with data that the network has not seen.",
+          "description": "Neural networks for aerodynamics: notes and slides to write on, live figures, practice problems with worked solutions, a playground and a Colab notebook in PyTorch. A lift curve with stall from two neurons, gradient descent and the step size, backpropagation by hand, local minima, test data, width and depth, spectral bias.",
+          "playground": "two-neurons",
+          "notebook": "notebooks/neural-networks.ipynb",
+          "scripts": [
+            "numerics.js",
+            "mlp.js",
+            "ladson.js"
+          ]
+        },
+        {
+          "slug": "surrogate-models",
+          "title": "Surrogate Models",
+          "level": "Undergraduate, with two graduate pages",
+          "summary": "A cheap function in place of a flow solver: when it pays, what it cannot know, and why an optimizer finds its errors.",
+          "description": "Surrogate models for aerodynamics: notes and slides to write on, live figures, practice problems with worked solutions, a playground and a Colab notebook in PyTorch. Networks and polynomials trained on 317 runs of a flow solver, errors inside and outside the data, the search for the best airfoil, honest tests, and how to read a claim of speed.",
+          "playground": "fool-the-surrogate",
+          "notebook": "notebooks/surrogate-models.ipynb",
+          "scripts": [
+            "numerics.js",
+            "mlp.js",
+            "surrogates.js"
+          ]
+        },
+        {
+          "slug": "physics-informed-networks",
+          "title": "Physics-Informed Networks",
+          "level": "Graduate. The first five pages are also for advanced undergraduates",
+          "summary": "A network that is trained on the equation itself: how it works, how it can be wrong with a tiny loss, and where it helps.",
+          "description": "Physics-informed neural networks for aerodynamics: notes and slides to write on, live figures, practice problems with worked solutions, a playground and a Colab notebook in PyTorch. An advection-diffusion layer, collocation points, comparison with finite differences, pitch damping from noisy angles, loss weights and conditioning.",
+          "playground": "place-the-points",
+          "notebook": "notebooks/physics-informed-networks.ipynb",
+          "scripts": [
+            "numerics.js",
+            "pinn.js"
+          ]
+        }
+      ]
     },
     {
       "n": 17,
@@ -1620,6 +1664,43 @@
       "section": "drones-in-urban-wind",
       "scripts": [
         "drone.js"
+      ]
+    },
+    {
+      "slug": "two-neurons",
+      "title": "Two Neurons and a Stall",
+      "summary": "Place two bends so that their sum follows a measured lift curve. Then let the training finish, and see whether it can.",
+      "description": "Interactive neural network with two hidden units: move the neurons by hand, train them on the measured lift curve of the NACA 0012, and see good and poor minima.",
+      "image_alt": "Measured lift coefficients with the curve of a small network, its two neurons, and the error over the training steps",
+      "section": "neural-networks",
+      "scripts": [
+        "numerics.js",
+        "mlp.js",
+        "ladson.js"
+      ]
+    },
+    {
+      "slug": "fool-the-surrogate",
+      "title": "Fool the Surrogate",
+      "summary": "Three networks answer in place of a flow solver. Find a question that they answer wrongly, then show the solver.",
+      "description": "Interactive surrogate model for airfoil drag: choose an airfoil, an angle and the number of training runs, compare three networks with the flow solver, and see where they fail together.",
+      "image_alt": "Drag against the angle of attack from three networks and a flow solver, and the training runs in the plane of camber and thickness",
+      "section": "surrogate-models",
+      "scripts": [
+        "numerics.js",
+        "surrogates.js"
+      ]
+    },
+    {
+      "slug": "place-the-points",
+      "title": "Place the Points",
+      "summary": "A network solves a flow equation that is only tested at some points. Move them, and watch it find a wrong answer with a tiny loss.",
+      "description": "Interactive physics-informed neural network for advection and diffusion: choose the layer thickness, place the points where the equation is tested, train the network, and compare the loss with the true error.",
+      "image_alt": "A network solution with a thin layer, the points where the equation is tested, the residual, and the loss and error over the training steps",
+      "section": "physics-informed-networks",
+      "scripts": [
+        "numerics.js",
+        "pinn.js"
       ]
     },
     {
