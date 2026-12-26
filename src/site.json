@@ -474,6 +474,18 @@
           "scripts": [
             "entry.js"
           ]
+        },
+        {
+          "slug": "dynamic-stability",
+          "title": "Dynamic Stability of Capsules",
+          "level": "Undergraduate, with two graduate pages",
+          "summary": "Why a stable capsule can swing more and more: damping, lift slope and drag, limit cycles, and why a wind tunnel test differs from free flight.",
+          "description": "Dynamic stability of entry capsules: notes and slides to write on, live figures, practice problems with worked solutions, a playground and a Colab notebook. Pitch damping, the effect of a negative lift slope and of drag, limit cycles, swinging through the atmosphere, and the delay of the wake.",
+          "playground": "capsule-swing",
+          "notebook": "notebooks/dynamic-stability.ipynb",
+          "scripts": [
+            "entry.js"
+          ]
         }
       ]
     },
@@ -868,28 +880,6 @@
       ]
     },
     {
-      "slug": "atmospheric-entry",
-      "title": "Atmospheric Entry",
-      "summary": "Send a capsule into the atmosphere of the Earth or Mars. Change its angle, mass and lift, and watch the deceleration and the heating.",
-      "description": "Interactive atmospheric entry: choose planet, entry speed, angle, ballistic coefficient, nose radius and lift, and compare the integrated path with the closed solution of Allen and Eggers.",
-      "image_alt": "Altitude against speed of an entering capsule, its deceleration and heating against altitude, and a table with peak values",
-      "section": "ballistic-entry",
-      "scripts": [
-        "entry.js"
-      ]
-    },
-    {
-      "slug": "capsule-shapes",
-      "title": "Capsule Shapes",
-      "summary": "Change the heat shield, the back and the center of gravity of a capsule, and see at which angles it can fly.",
-      "description": "Interactive static stability of entry capsules: pressure on a sphere-cone by modified Newtonian theory, the resultant force, the moment over a full turn, trim angle and lift-to-drag ratio.",
-      "image_alt": "A capsule at an angle of attack with pressure arrows and its resultant force, and its moment coefficient over a full turn",
-      "section": "capsule-shapes-and-stability",
-      "scripts": [
-        "entry.js"
-      ]
-    },
-    {
       "slug": "curve-fitting",
       "title": "Curve Fitting",
       "summary": "Fit a polynomial to measured lift or drag, move a point, add a penalty, and see which degree predicts best.",
@@ -1010,6 +1000,39 @@
       ]
     },
     {
+      "slug": "atmospheric-entry",
+      "title": "Atmospheric Entry",
+      "summary": "Send a capsule into the atmosphere of the Earth or Mars. Change its angle, mass and lift, and watch the deceleration and the heating.",
+      "description": "Interactive atmospheric entry: choose planet, entry speed, angle, ballistic coefficient, nose radius and lift, and compare the integrated path with the closed solution of Allen and Eggers.",
+      "image_alt": "Altitude against speed of an entering capsule, its deceleration and heating against altitude, and a table with peak values",
+      "section": "ballistic-entry",
+      "scripts": [
+        "entry.js"
+      ]
+    },
+    {
+      "slug": "capsule-shapes",
+      "title": "Capsule Shapes",
+      "summary": "Change the heat shield, the back and the center of gravity of a capsule, and see at which angles it can fly.",
+      "description": "Interactive static stability of entry capsules: pressure on a sphere-cone by modified Newtonian theory, the resultant force, the moment over a full turn, trim angle and lift-to-drag ratio.",
+      "image_alt": "A capsule at an angle of attack with pressure arrows and its resultant force, and its moment coefficient over a full turn",
+      "section": "capsule-shapes-and-stability",
+      "scripts": [
+        "entry.js"
+      ]
+    },
+    {
+      "slug": "capsule-swing",
+      "title": "Swinging Capsule",
+      "summary": "Let a capsule swing on an axle, free across the stream, or in free flight, and find where its swing stops growing.",
+      "description": "Interactive dynamic stability of entry capsules: pitch oscillation in three experiments, thresholds of the damping coefficient, damping that depends on the angle, and limit cycles in the phase plane.",
+      "image_alt": "A swinging capsule along its path, its angle of attack against the distance flown, and its motion in the phase plane",
+      "section": "dynamic-stability",
+      "scripts": [
+        "entry.js"
+      ]
+    },
+    {
       "slug": "dynamic-stall",
       "title": "Dynamic Stall",
       "summary": "Pitch an airfoil through its stall angle. Watch the separation come late, the vortex form and leave, and the moment feed or damp the motion.",
@@ -1085,16 +1108,6 @@
       "A coupled airfoil solver in PyTorch, with Newton’s method and the gradient of the drag."
     ],
     [
-      "Colab notebook: ballistic entry",
-      "https://colab.research.google.com/github/kursatkara/open-aerodynamics/blob/master/notebooks/ballistic-entry.ipynb",
-      "Entry paths, a check against six capsules, heating and an entry corridor, in Python."
-    ],
-    [
-      "Colab notebook: capsule shapes and static stability",
-      "https://colab.research.google.com/github/kursatkara/open-aerodynamics/blob/master/notebooks/capsule-shapes-and-stability.ipynb",
-      "Newtonian forces on any outline, a comparison with Viking, trim angles and backward stability, in Python."
-    ],
-    [
       "Colab notebook: least squares",
       "https://colab.research.google.com/github/kursatkara/open-aerodynamics/blob/master/notebooks/least-squares.ipynb",
       "Fits of measured lift and drag, their uncertainty, cross-validation and ridge regression, in Python."
@@ -1133,6 +1146,21 @@
       "Colab notebook: discovering governing equations",
       "https://colab.research.google.com/github/kursatkara/open-aerodynamics/blob/master/notebooks/governing-equations.ipynb",
       "Sparse regression in twenty lines, noisy derivatives, the weak form, and the onset of vortex shedding."
+    ],
+    [
+      "Colab notebook: ballistic entry",
+      "https://colab.research.google.com/github/kursatkara/open-aerodynamics/blob/master/notebooks/ballistic-entry.ipynb",
+      "Entry paths, a check against six capsules, heating and an entry corridor, in Python."
+    ],
+    [
+      "Colab notebook: capsule shapes and static stability",
+      "https://colab.research.google.com/github/kursatkara/open-aerodynamics/blob/master/notebooks/capsule-shapes-and-stability.ipynb",
+      "Newtonian forces on any outline, a comparison with Viking, trim angles and backward stability, in Python."
+    ],
+    [
+      "Colab notebook: dynamic stability",
+      "https://colab.research.google.com/github/kursatkara/open-aerodynamics/blob/master/notebooks/dynamic-stability.ipynb",
+      "Pitching motion of a capsule in three experiments, limit cycles, an entry path and a moment with a delay, in Python."
     ]
   ]
 }
