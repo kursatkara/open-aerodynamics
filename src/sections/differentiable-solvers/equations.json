@@ -1,0 +1,11 @@
+{
+  "prob": "\\mathbf A\\,\\boldsymbol u=\\boldsymbol b(\\boldsymbol p),\\qquad J=J(\\boldsymbol u),\\qquad\\frac{dJ}{dp_k}=\\;?",
+  "direct": "\\frac{dJ}{dp_k}=\\frac{\\partial J}{\\partial\\boldsymbol u}^{\\!\\mathsf T}\\mathbf A^{-1}\\,\\frac{\\partial\\boldsymbol b}{\\partial p_k}",
+  "adjoint": "\\mathbf A^{\\mathsf T}\\boldsymbol\\lambda=\\frac{\\partial J}{\\partial\\boldsymbol u},\\qquad\\frac{dJ}{dp_k}=\\boldsymbol\\lambda^{\\mathsf T}\\,\\frac{\\partial\\boldsymbol b}{\\partial p_k}",
+  "wall": "\\sum_{j=1}^{N}\\frac{\\gamma_j}{2\\pi(x_i-x_j)}=\\alpha-z'(x_i),\\qquad z(x)=\\sum_{k=1}^{n}\\frac{p_k}k\\sin k\\pi x",
+  "goal": "J=\\frac1{2N}\\sum_{j=1}^{N}\\left(\\Delta c_{p,j}-\\Delta c_{p,j}^{\\,\\text{goal}}\\right)^2",
+  "back": "\\boldsymbol u_{m+1}=\\boldsymbol F(\\boldsymbol u_m),\\qquad\\boldsymbol\\lambda_M=\\frac{\\partial J}{\\partial\\boldsymbol u_M},\\qquad\\boldsymbol\\lambda_m=\\left(\\frac{\\partial\\boldsymbol F}{\\partial\\boldsymbol u}\\bigg|_{\\boldsymbol u_m}\\right)^{\\!\\mathsf T}\\boldsymbol\\lambda_{m+1}",
+  "cs": "\\frac{dJ}{dp}\\approx\\frac{J(p+h)-J(p)}h,\\qquad\\frac{dJ}{dp}\\approx\\frac{\\text{Im}\\,J(p+ih)}h",
+  "grow": "\\left|\\frac{d\\bar J_T}{dp}\\right|\\sim e^{\\Lambda T},\\qquad\\text{but}\\quad\\frac{d\\bar J_\\infty}{dp}\\approx{{v:c.slope}}",
+  "nets": "\\min_{\\boldsymbol\\theta}\\;\\sum_{m=1}^{M}\\left\\|\\boldsymbol u_m(\\boldsymbol\\theta)-\\boldsymbol u_m^{\\text{ref}}\\right\\|^2,\\qquad\\boldsymbol u_{m+1}=\\boldsymbol F\\left(\\boldsymbol u_m,\\,N_{\\boldsymbol\\theta}(\\boldsymbol u_m)\\right)"
+}

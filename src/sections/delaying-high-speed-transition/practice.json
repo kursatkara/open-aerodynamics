@@ -1,0 +1,136 @@
+[
+ {
+  "title": "The place of a wave",
+  "text": "<p>A wave with \\(F=10^{-4}\\) runs along a sharp cone. On an insulated wall \\(\\delta/\\ell=19.5\\) and the strongest growth is at \\(\\omega\\delta/u_e=2.4\\). With a cold wall the values are 9.95 and 1.8. Find \\(Re_x\\) of the strongest growth for both.</p>",
+  "parts": [
+   {
+    "label": "insulated",
+    "unit": "million",
+    "ans": 4.544,
+    "tol": 0.02
+   },
+   {
+    "label": "cold",
+    "unit": "million",
+    "ans": 9.818,
+    "tol": 0.02
+   }
+  ],
+  "hints": [
+   "\\(R=s^*/(F\\,\\delta/\\ell)\\).",
+   "On the cone \\(Re_x=3R^2\\)."
+  ],
+  "solution": "<p>Insulated: \\(R=2.4/(10^{-4}\\times19.5)={{v:p1.R}}\\) and \\(Re_x=\\mathbf{{{v:p1.x}}}\\) million. Cold: \\(R={{v:p1.S}}\\) and \\(Re_x=\\mathbf{{{v:p1.y}}}\\) million.</p><p>Cooling moves this wave back. But waves of higher frequency take its place near the nose, and they grow faster.</p>"
+ },
+ {
+  "title": "Two walls together",
+  "text": "<p>In a published calculation a cooled strip lowers the amplitude of a wave by a factor of 10, a strip of pores by 14, and both together by 270. Find \\(\\Delta N\\) for both together, and by which factor this is better than the product of the two alone.</p>",
+  "parts": [
+   {
+    "label": "\\(\\Delta N\\)",
+    "unit": "",
+    "ans": 5.598,
+    "tol": 0.01
+   },
+   {
+    "label": "factor",
+    "unit": "",
+    "ans": 1.929,
+    "tol": 0.01
+   }
+  ],
+  "hints": [
+   "\\(\\Delta N=\\ln(A_{\\text{plain}}/A)\\)."
+  ],
+  "solution": "<p>\\(\\Delta N=\\ln270=\\mathbf{{{v:p2.n}}}\\). The product of the single effects is \\(10\\times14=140\\), so together they are \\(270/140=\\mathbf{{{v:p2.f}}}\\) times better.</p><p>If \\(N=10\\) marks transition, a gain of 5.6 is large. It holds for the one wave that was computed.</p>"
+ },
+ {
+  "title": "Drill the wall",
+  "text": "<p>A wall shall have pores with \\(u_er/\\nu_e=1000\\) and \\(u_eh/\\nu_e=10\\,000\\) and an open share of 20%. The unit Reynolds number is \\(10\\times10^6\\) per meter. Find the radius, the depth and the number of holes per square centimeter.</p>",
+  "parts": [
+   {
+    "label": "\\(r\\)",
+    "unit": "µm",
+    "ans": 100,
+    "tol": 0.01
+   },
+   {
+    "label": "\\(h\\)",
+    "unit": "mm",
+    "ans": 1,
+    "tol": 0.01
+   },
+   {
+    "label": "holes",
+    "unit": "per cm²",
+    "ans": 636.6,
+    "tol": 0.02
+   }
+  ],
+  "hints": [
+   "\\(\\varphi=n\\pi r^2\\) with \\(n\\) holes per area."
+  ],
+  "solution": "<p>\\(r=1000/10^7=\\mathbf{{{v:p3.r}}}\\) µm, \\(h=\\mathbf{{{v:p3.h}}}\\) mm and \\(n=0.2/(\\pi r^2)=\\mathbf{{{v:p3.n}}}\\) per cm².</p><p>On one square meter this makes more than six million holes. They must stay open in flight and must not act as roughness.</p>"
+ },
+ {
+  "title": "A quarter of a wave",
+  "text": "<p>Without friction a blind hole takes in most sound when its depth is a quarter of the wavelength of sound in it. Find this depth for \\(f=250\\) kHz in air at a wall of 430 K, and at a wall of 86 K.</p>",
+  "parts": [
+   {
+    "label": "430 K",
+    "unit": "mm",
+    "ans": 0.4157,
+    "tol": 0.01
+   },
+   {
+    "label": "86 K",
+    "unit": "mm",
+    "ans": 0.1859,
+    "tol": 0.01
+   }
+  ],
+  "hints": [
+   "\\(a=\\sqrt{\\gamma R_{gas}T}\\) with \\(R_{gas}=287\\) J/(kg K)."
+  ],
+  "solution": "<p>\\(a={{v:p4.a}}\\) m/s and \\(h=a/(4f)=\\mathbf{{{v:p4.h}}}\\) mm. At 86 K \\(a={{v:p4.b}}\\) m/s and \\(h=\\mathbf{{{v:p4.k}}}\\) mm.</p><p>With friction the depth matters less: in narrow and deep holes the wave dies out before it reaches the bottom.</p>"
+ },
+ {
+  "title": "What it is worth",
+  "text": "<p>On a panel the turbulent heat flux is 4 times the laminar one. Take both as constant along the panel. Transition is at 40% of the length. A better wall moves it to 80%. By how many percent does the heat load fall?</p>",
+  "parts": [
+   {
+    "label": "reduction",
+    "unit": "%",
+    "ans": 42.86,
+    "tol": 0.01
+   }
+  ],
+  "hints": [
+   "\\(\\bar q/q_{lam}=\\xi+4(1-\\xi)\\) with transition at the share \\(\\xi\\)."
+  ],
+  "solution": "<p>Before: \\(0.4+4(0.6)={{v:p5.a}}\\). After: \\(0.8+4(0.2)={{v:p5.b}}\\). The load falls by \\(\\mathbf{{{v:p5.r}}}\\)%.</p>"
+ },
+ {
+  "title": "The grid of a direct simulation",
+  "text": "<p>A second-mode wave of 3 mm length runs over a model of 0.4 m. A simulation uses 20 points per wavelength along the body, 60 points across a strip of 6 mm width, and 300 points normal to the wall. How many points are this? How many if the turbulent part, the last quarter of the length, needs points 4 times closer along the body and across?</p>",
+  "parts": [
+   {
+    "label": "first grid",
+    "unit": "million",
+    "ans": 48,
+    "tol": 0.02
+   },
+   {
+    "label": "second grid",
+    "unit": "million",
+    "ans": 228,
+    "tol": 0.02
+   }
+  ],
+  "hints": [
+   "Points along the body: \\(0.4/0.003\\times20\\).",
+   "The last quarter becomes \\(4\\times4\\) times larger."
+  ],
+  "solution": "<p>\\(2667\\times60\\times300=\\mathbf{{{v:p6.a}}}\\) million. With the finer part \\(\\tfrac34(48)+16\\times\\tfrac14(48)=\\mathbf{{{v:p6.b}}}\\) million.</p><p>Three quarters of the points stand in the last quarter of the model. For the full circumference of a cone the number grows by the ratio of the circumference to 6 mm.</p>"
+ }
+]

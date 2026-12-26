@@ -1,0 +1,10 @@
+{
+  "A": "A(x)=A_0\\,e^{N(x)},\\quad A_0=C\\,\\varepsilon",
+  "speeds": "\\frac{c}{u_e}=1\\pm\\frac1{M_e}\\;\\text{ sound},\\qquad\\frac{c}{u_e}=1\\;\\text{ vorticity, entropy}",
+  "C": "C=\\frac{\\left|p'_w\\right|\\text{ at the neutral point}}{\\left|p'_\\infty\\right|\\text{ of the sound wave}}",
+  "loss": "\\begin{aligned}\\frac{p_{02}}{p_{01}}&=\\left[\\frac{(\\gamma+1)M_n^2}{2+(\\gamma-1)M_n^2}\\right]^{\\frac{\\gamma}{\\gamma-1}}\\left[\\frac{\\gamma+1}{2\\gamma M_n^2-(\\gamma-1)}\\right]^{\\frac1{\\gamma-1}}\\\\M_n&=M_\\infty\\sin\\beta\\end{aligned}",
+  "Me": "1+\\frac{\\gamma-1}2M_e^2=\\left(\\frac{p_{02}}{p_c}\\right)^{(\\gamma-1)/\\gamma}",
+  "mass": "\\rho_\\infty u_\\infty\\,\\pi y^2=2\\pi r_c\\;m\\,\\rho_eu_e\\,\\ell",
+  "swallow": "\\frac{x_s}{r}=K\\,Re_r^{1/3},\\quad x_s\\sim r^{4/3}\\left(\\frac{u_\\infty}{\\nu_\\infty}\\right)^{1/3}",
+  "Ntr": "N_{tr}=\\ln\\frac{A_{tr}}{C\\,\\varepsilon}"
+}

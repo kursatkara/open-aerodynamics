@@ -1,0 +1,220 @@
+<!-- One source for the notes and the slides. The comment at the top of ../thin-airfoil-theory/section.html lists what can be used. -->
+
+<!-- ===================================================== the idea ===================================================== -->
+<section class="page" id="n-idea" data-title="The idea">
+  <div class="first">
+    <p class="eyebrow">AI for simulation and design</p>
+    <h1>AI Agents That Run CFD</h1>
+    <dl class="facts">
+      <div><dt>Level</dt><dd>Advanced undergraduate and graduate.</dd></div>
+      <div><dt>Before you start</dt><dd>Laminar boundary layers. Any first experience with a flow solver helps.</dd></div>
+      <div><dt>Afterwards you can</dt><dd>say what an agent does, read a published success rate with care, and choose checks that find a wrong result.</dd></div>
+    </dl>
+  </div>
+  <div class="r"><div>
+    <h2>The idea</h2>
+    <p>“Compute the drag of this plate at 5 m/s.” An <b>agent</b> takes this sentence and does the rest. A language model plans the steps, writes the input files, starts the mesh generator and the solver, reads their messages, repairs the files, and starts again.</p>
+  </div><aside>A chat alone gives text. An agent also has tools: it can write files, run programs and read their output.</aside></div>
+  {{fig:loop}}
+  <div class="r"><div>
+    <p>The flow is still computed by the <b>solver</b>. The model replaces the hours of setup, not the equations. This is a different use of AI than in the other sections of this part, where a network replaces the solver or a piece of it.</p>
+    <p>Where this helps today: finding the right tutorial, writing the many small files of a case, scripts for plots, series of similar runs, and repairing what the solver refuses.</p>
+    <p>The difficulty is in the loop itself. The agent repairs what gives an <b>error message</b>. A wrong viscosity gives none. The solver computes the wrong flow with great care, and the result looks as good as a right one. So this section is mostly about checking.</p>
+  </div><aside>Everything here holds for students, engineers and professors as well. People also make these mistakes. But an agent makes them faster, and in clean sentences.</aside></div>
+</section>
+
+<section class="slide title" id="s-title" data-title="AI agents that run CFD">
+  <p class="eyebrow">AI for simulation and design</p>
+  <h2>AI Agents That Run CFD</h2>
+  <p class="big">It ran. Is it right?</p>
+  {{fig:loop}}
+</section>
+
+<!-- ===================================================== chain ===================================================== -->
+<section class="page" id="n-chain" data-title="Many steps, one result">
+  <h2>Many steps, one result</h2>
+  <div class="r"><div>
+    <p>A simulation needs many decisions in a row: geometry, units, mesh, model, boundaries, scheme, output. Let each of \(n\) steps be right with the probability \(p\). The result is right only if all of them are:</p>
+    {{eq:chain}}
+    <p>In the second form a mistake is noticed with the probability \(c\), and the step is tried once more.</p>
+    <h3>Example 1: twenty good steps</h3>
+    <p class="problem">Each of 20 steps is right in 98% of the cases. How often is the whole simulation right?</p>
+    <div class="eq">\[ 0.98^{20}=0.67 \]</div>
+    <p>Excellent steps, and one simulation in three is wrong.</p>
+  </div><aside>The formula takes the steps as independent. Real mistakes are not: a misunderstood request spoils all steps at once. So this is a picture, not a prediction.</aside></div>
+  {{fig:chain}}
+  <div class="r"><div>
+    <p>The right figure shows the power of the loop. Steps that are right in only 90% of the cases give {{v:c.90}}% after 20 steps. If the agent notices 80% of its mistakes, this rises to {{v:c.80}}%, and with 95% to {{v:c.95}}%. In published tests, too, the step that reads the error messages and repairs the case brings the largest gain.</p>
+    <p>The key number is therefore \(c\): <b>which mistakes can be noticed at all?</b> A solver notices a missing file. It does not notice a wrong Reynolds number.</p>
+  </div></div>
+</section>
+
+<section class="slide" id="s-chain" data-title="Many steps, one result">
+  <h2>Many steps, one result</h2>
+  {{eq:chain}}
+  {{fig:chain}}
+</section>
+
+<!-- ===================================================== evidence ===================================================== -->
+<section class="page" id="n-evidence" data-title="What has been measured?">
+  <h2>What has been measured?</h2>
+  {{fig:bench}}
+  <div class="r"><div>
+    <p><b>Running is not right.</b> The authors of Foam-Agent (Yue et al. 2025) report that it completed 88% of 110 OpenFOAM cases with one language model. The benchmark from which these cases come (CFDLLMBench 2025) tested the same framework with the same model. It counted 84% that ran, but only <b>34%</b> with a result within 10% of a reference. On 16 harder cases, with own meshes and turbulence models, it was 25%.</p>
+    <p><b>Wrong equations.</b> Song et al. (2026) translated the input files of 220 simulations back into equations. When the agent only repaired error messages, about 40% ran and solved <b>other equations</b> than the request asked for. Feedback about the equations lowered this to about 30%.</p>
+    <p><b>“Done.”</b> Rodrigues et al. (2026) let agents build CAD parts. One attempt without tools: 14% were wrong and reported as finished. Agents that had to measure their part before they reported: 3%.</p>
+    <h3>How to read such numbers</h3>
+    <ul>
+      <li>What counts as success: a run, a picture that looks right, or a number within a tolerance?</li>
+      <li>Were the cases close to published tutorials? The model may have read them in its training.</li>
+      <li>Who chose the cases, and who built the agent?</li>
+      <li>Which year? Models change every few months. The question stays.</li>
+    </ul>
+  </div><aside>We read all three groups of papers through automatic summaries of their text. The numbers for OpenFOAM are for Claude 3.5 Sonnet. Song et al. used Claude Sonnet 4.6, GPT-5.4 and DeepSeek V4 Flash.<br><br>MOOSE is a finite-element framework. The bar shows one of three models, the others were similar.<br><br>State of the literature: December 2026.</aside></div>
+</section>
+
+<section class="slide" id="s-evidence" data-title="What has been measured?">
+  <h2>Running is not right</h2>
+  {{fig:bench}}
+  <p class="ask">“Our agent succeeds in 88% of all cases.” What do you ask first?</p>
+</section>
+
+<!-- ===================================================== our test ===================================================== -->
+<section class="page" id="n-checks" data-title="Seven agents, one plate">
+  <h2>Seven agents, one plate</h2>
+  <div class="r"><div>
+    <p>We test the checks ourselves. The request: the drag of a flat plate, 1 m long, in air at 5 m/s, both sides, per meter of width. We solve the boundary layer equations, once correctly and six times with one mistake that an agent or a student could make. All seven runs end <b>without any message</b>.</p>
+    <h3>Example 2: a formula on paper</h3>
+    <p class="problem">Estimate the drag. \(\nu=1.5\cdot10^{-5}\) m²/s, \(\rho=1.2\) kg/m³.</p>
+    {{eq:hand}}
+    <div class="eq">\[ Re=\frac{5\cdot1}{1.5\cdot10^{-5}}={{v:Re}},\qquad D'=2\cdot0.0023\cdot15\cdot1={{v:hand}}\text{ N/m} \]</div>
+  </div><aside>Laminar boundary layer (Blasius), \(Re&lt;5\cdot10^5\).<br><br>The correct run gives {{v:D}} N/m.</aside></div>
+  {{fig:checks}}
+  <div class="r"><div>
+    <p>Orange: the check finds the mistake. The <b>residual</b> finds nothing. It says that the equations were solved, not that they were the right ones. The <b>finer grid</b> finds the coarse grid, where the drag jumps by {{v:g.grid}}%, and the <b>larger box</b> finds the small box. The <b>Reynolds number</b>, one line in the output, finds wrong units and sizes. The <b>formula</b> finds almost everything.</p>
+    <p>The last row is another request: 30 m/s. The agent keeps the laminar model. The formula agrees perfectly, because it makes <b>the same assumption</b>. But at \(Re=2\cdot10^6\) the boundary layer is normally turbulent, and the drag is {{v:r.late}} to {{v:r.phys}} times higher. Only someone who looks at the Reynolds number and knows this will stop.</p>
+  </div><aside>Truth in the last row: turbulent from the front edge, \(C_F=0.074/Re^{1/5}\). If the layer becomes turbulent only at \(Re_x=5\cdot10^5\), the factor is {{v:r.late}}.<br><br>A mark means a difference of more than 5%, or a Reynolds number that does not fit the request or the model.</aside></div>
+</section>
+
+<section class="slide" id="s-checks" data-title="Seven agents, one plate">
+  <h2>All seven ran. Which check finds what?</h2>
+  {{fig:checks}}
+</section>
+
+<section class="slide" id="s-example2" data-title="Example 2">
+  <h2>Example 2: a formula on paper</h2>
+  {{eq:hand}}
+  <p>Plate of 1 m, 5 m/s, \(\nu=1.5\cdot10^{-5}\) m²/s, \(\rho=1.2\) kg/m³. An agent reports 0.216 N/m. What went wrong?</p>
+  <div class="space"><span>Notes</span></div>
+</section>
+
+<!-- ===================================================== bayes ===================================================== -->
+<section class="page" id="n-trust" data-title="What is a passed check worth?">
+  <h2>What is a passed check worth?</h2>
+  {{fig:live}}
+  <div class="r"><div>
+    <p>Bayes’ rule answers. Let \(b\) be the share of right results before any check, \(g\) the share of right results that pass, and \(s\) the share of wrong ones that slip through:</p>
+    {{eq:bayesk}}
+    <h3>Example 3: from 34% upward</h3>
+    <p class="problem">An agent is right in 34% of the cases. A check passes 95% of the right results and 30% of the wrong ones. How sure are we after one passed check?</p>
+    <div class="eq">\[ \frac{0.34\cdot0.95}{0.34\cdot0.95+0.66\cdot0.30}=\frac{0.323}{0.521}=0.62 \]</div>
+    <p>After two such checks it is {{v:t.2}}%, after three {{v:t.3}}%. Cheap checks add up, if they are <b>independent</b>. If a second language model with the same training reviews the first, both can share the same error.</p>
+    <h3>Try this</h3>
+    <ol>
+      <li>Let all wrong results pass. What is such a check worth?</li>
+      <li>What helps more: 50% in place of 34%, or 10% in place of 30%?</li>
+    </ol>
+  </div><aside>\(k\): number of checks passed.<br><br>“The residuals have converged” is a check with \(s\) near 1.</aside></div>
+</section>
+
+<section class="slide" id="s-live" data-title="Live: what is a passed check worth?">
+  <h2>What is a passed check worth?</h2>
+  {{fig:live}}
+</section>
+
+<!-- ===================================================== practice of work ===================================================== -->
+<section class="page" id="n-work" data-title="How to work with an agent">
+  <h2>How to work with an agent</h2>
+  <div class="r"><div>
+    <h3>Before</h3>
+    <ol>
+      <li><b>Write the answer first.</b> A rough value from a formula, with the Reynolds and Mach numbers. Do it before you see the result, or you will find reasons to believe it.</li>
+      <li><b>State the physics,</b> not only the shape: steady or not, laminar or turbulent, what is measured, and which accuracy the decision needs.</li>
+    </ol>
+    <h3>During</h3>
+    <ol start="3">
+      <li><b>Let it report its assumptions:</b> units, models, boundary conditions, sizes, as a table that takes one minute to read.</li>
+      <li><b>Let it run the dull checks</b> each time: finer grid, larger box, balance of mass and momentum, a known case with the same setup.</li>
+      <li><b>Limit what it may do.</b> An agent that runs programs can also delete files or fill a cluster. Give it its own folder, a budget, and no passwords.</li>
+    </ol>
+    <h3>After</h3>
+    <ol start="6">
+      <li><b>Compare with something that does not share its assumptions:</b> an experiment, another model, a colleague.</li>
+      <li><b>Keep the record:</b> request, files, versions, all attempts. An agent that tries 20 setups and shows the one that fits the experiment has not predicted anything.</li>
+    </ol>
+    <h2>Agents that do research</h2>
+    <p>Newer systems search on their own: they propose a design or a turbulence model, test it, and go on. In Liu et al. (2026) language models propose the form of a closure, and a differentiable solver trains it. An agent that searches is an optimizer, and it finds the weak places of its judge, as in the section on surrogate models. The better the search, the stronger the check must be.</p>
+  </div><aside>For a report or a thesis: the person who signs is responsible, whichever tool wrote the input files.<br><br>Point 4 is the subject of the section on trusting a simulation in the part on turbulence and LES.<br><br>Liu et al.: we read only the abstract.</aside></div>
+  <div class="key">
+    <h3>To remember</h3>
+    <p>The agent saves the time of the setup. Spend a part of it on checks that it could not have passed by accident.</p>
+  </div>
+</section>
+
+<section class="slide" id="s-work" data-title="How to work with an agent">
+  <h2>How to work with an agent</h2>
+  <ul><li>Write down your estimate first</li><li>Read its table of assumptions</li><li>Finer grid, larger box, balances, a known case</li><li>One check that does not share its assumptions</li><li>Keep all attempts, not only the best</li></ul>
+</section>
+
+<section class="slide" id="s-summary" data-title="Summary">
+  <h2>Summary</h2>
+  <div class="c2 w"><div>
+    <div class="eq">\[ P(\text{all right})=p^{\,n} \]</div>
+    {{eq:bayes}}
+  </div><div>
+    <ul><li>The solver computes, the agent sets up.</li><li>No error message is no proof.</li><li>Estimate and Reynolds number find most mistakes.</li><li>A shared assumption hides its own error.</li><li>You sign.</li></ul>
+  </div></div>
+</section>
+
+<section class="slide" id="s-board" data-title="Empty slide">
+  <div class="space all"><span>Work space</span></div>
+</section>
+
+<!-- ===================================================== practice ===================================================== -->
+<section class="page" id="n-practice1" data-title="Practice: chains and checks">
+  <h2>Practice</h2>
+  <p class="intro">Work on the page, then enter your answer. Each problem has hints and a full solution.</p>
+  {{prob:1}}
+  {{prob:2}}
+</section>
+<section class="page" id="n-practice2" data-title="Practice: a suspicious drag, a sample">
+  {{prob:3}}
+  {{prob:4}}
+</section>
+<section class="page" id="n-practice3" data-title="Practice: shared errors and many tries">
+  {{prob:5}}
+  {{prob:6}}
+</section>
+
+<!-- ===================================================== reference ===================================================== -->
+<section class="page" id="n-reference" data-title="Key equations and further reading">
+  <h2>Key equations</h2>
+  <div class="keyeq">
+    <div><h3>Chain</h3><div>\(P=p^{\,n}\)</div></div>
+    <div><h3>Passed checks</h3>{{tex:bayesk}}</div>
+  </div>
+  <h3>Symbols</h3>
+  <table class="sym"><tr><td>\(p\), \(n\)</td><td>chance of a right step, number of steps</td><td>\(c\)</td><td>share of mistakes that are noticed</td></tr>
+    <tr><td>\(b\)</td><td>share of right results before checks</td><td>\(g\), \(s\)</td><td>right and wrong results that pass</td></tr>
+    <tr><td>\(D'\)</td><td>drag per meter of width</td><td>\(k\)</td><td>number of checks</td></tr></table>
+  <h3>Go further</h3>
+  <ul class="refs">
+    <li><b>Playground:</b> <a href="../playgrounds/check-the-agent.html">check the agent</a>: seven results, some checks, and one question: which would you sign?</li>
+    <li><b>Colab notebook:</b> <a href="{{notebook}}">Checking simulations in Python</a>, with the plate solver, a set of automatic checks, and an agent without a language model that tries setups.</li>
+    <li>L. Yue et al., “Foam-Agent: a large language model-based multi-agent framework for automating computational fluid dynamics workflows,” arXiv:2505.04997, 2025.</li>
+    <li>N. Somasekharan et al., “CFDLLMBench: a benchmark suite for evaluating large language models in computational fluid dynamics,” arXiv:2509.20374, 2025.</li>
+    <li>Z. Song et al., “Your simulation runs but solves the wrong physics: verifying what LLM-generated simulation code encodes,” arXiv:2605.09360, 2026.</li>
+    <li>C. Rodrigues, C. Rodrigues and A. Reddy G, “Done is not correct: measuring silent failures and self-verification calibration when LLM agents take CAD actions,” arXiv:2611.10063, 2026.</li>
+    <li>Y. Liu, X. Fan, M. Xu and J.-X. Wang, “Gradient-aware AI agents for autonomous turbulence model discovery via differentiable CFD,” arXiv:2611.16082, 2026.</li>
+  </ul>
+</section>
