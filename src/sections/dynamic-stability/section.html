@@ -1,0 +1,349 @@
+<!-- One source for the notes and the slides. The comment at the top of ../thin-airfoil-theory/section.html lists what can be used. -->
+
+<!-- ===================================================== the idea ===================================================== -->
+<section class="page" id="n-idea" data-title="The idea">
+  <div class="first">
+    <p class="eyebrow">Entry vehicles</p>
+    <h1>Dynamic Stability of Capsules</h1>
+    <dl class="facts">
+      <div><dt>Level</dt><dd>Undergraduate. Two pages near the end are for graduate students.</dd></div>
+      <div><dt>Before you start</dt><dd>Static stability of capsules, and the free vibration of a mass on a spring with a damper.</dd></div>
+      <div><dt>Afterwards you can</dt><dd>predict whether the swing of a capsule grows or decays, tell how a wind tunnel test differs from free flight, and find the amplitude at which the growth stops.</dd></div>
+    </dl>
+  </div>
+  <div class="r"><div>
+    <h2>The idea</h2>
+    <p>A statically stable capsule turns back after a disturbance. It then swings past zero, to the other side, and back again. Static stability says nothing about the next question: does each swing become smaller or larger?</p>
+  </div><aside>The figure shows a small model that is fired through still air: 70 mm wide, 0.58 kg, 858 m/s at the start. Its data were published by M. Schoenenberger and E. M. Queen (2008).</aside></div>
+  {{fig:swing}}
+  <div class="r"><div>
+    <p>With \(C=0\) the air neither damps nor drives the turning itself. Still the swing grows, by {{v:m.per}}% each time. The model loses speed, and a capsule has a negative lift slope. Both feed the motion. We take the three effects one after the other.</p>
+  </div></div>
+</section>
+
+<section class="slide title" id="s-title" data-title="Dynamic stability of capsules">
+  <p class="eyebrow">Entry vehicles</p>
+  <h2>Dynamic Stability of Capsules</h2>
+  <p class="big">Does the next swing grow?</p>
+  {{fig:swing}}
+</section>
+
+<!-- ===================================================== one degree of freedom ===================================================== -->
+<section class="page" id="n-axle" data-title="A capsule on an axle">
+  <h2>A capsule on an axle</h2>
+  <div class="pair"><div>
+    <p>In the simplest test the capsule sits on an axle through its center of gravity, in a stream of constant speed. Only the angle of attack \(\alpha\) can change.</p>
+    <p>Two moments act. The first is proportional to the angle. The second is proportional to the rate \(\dot\alpha\).</p>
+  </div>{{fig:axle}}</div>
+  <div class="r"><div>
+    {{eq:pitch}}
+    <p>\(C\) is the <b>damping coefficient</b>. It is the sum \(C_{mq}+C_{m\dot\alpha}\): the first part comes from the rotation of the body, the second from the delay of the flow behind it. In this test they always act together. The solution is a swing \(\alpha=A_0e^{\sigma t}\cos\omega t\) with</p>
+    {{eq:omega}}
+    {{eq:sigT}}
+    <p>\(C<0\) takes energy out of the motion, and the swing decays. \(C>0\) puts energy in. An airplane has a large negative \(C\), of the order of −10, mainly from its tail. For a capsule \(C\) is only a few tenths, and between Mach 1 and Mach 3 it can be positive.</p>
+    <h3>Example 1: how fast it swings</h3>
+    <p class="problem">The range model has \(d=0.07\) m, \(S=0.00385\) m², \(I=1.55\times10^{-4}\) kg m², and \(C_{m\alpha}=-0.09\). Find its frequency at 858 m/s in air with \(\rho=1.20\) kg/m³.</p>
+    <p>\(\omega\) is proportional to \(V\), so the length of one swing does not depend on the speed: \(2\pi V/\omega=2\pi\sqrt{2I/(-C_{m\alpha}\rho Sd)}=\mathbf{{{v:m.L}}}\) m, or {{v:m.nd}} diameters. At 858 m/s this is \(\mathbf{{{v:m.f}}}\) swings per second.</p>
+  </div><aside>\(\dot\alpha d/(2V)\) has no unit. Some authors divide by \(V\) and not by \(2V\). Their \(C\) is half as large. Check this before you compare values.</aside></div>
+</section>
+
+<section class="slide" id="s-axle" data-title="A capsule on an axle">
+  <h2>On an axle: only the angle can change</h2>
+  <div class="c2"><div>
+    {{eq:omega}}
+    {{eq:sigT}}
+    <ul><li>\(C=C_{mq}+C_{m\dot\alpha}\)</li><li>\(C<0\): decays. \(C>0\): grows.</li></ul>
+  </div><div>{{fig:axle}}</div></div>
+</section>
+
+<section class="slide" id="s-example1" data-title="Example 1">
+  <h2>Example 1: how long is one swing?</h2>
+  <p>\(d=0.07\) m, \(S=0.00385\) m², \(I=1.55\times10^{-4}\) kg m², \(C_{m\alpha}=-0.09\), \(\rho=1.20\) kg/m³, \(V=858\) m/s.</p>
+  <div class="space"><span>Solution</span></div>
+  <p class="small">Answers: {{v:m.L}} m, {{v:m.f}} Hz</p>
+</section>
+
+<!-- ===================================================== lift ===================================================== -->
+<section class="page" id="n-heave" data-title="The path swings too">
+  <h2>The path swings too</h2>
+  <div class="pair"><div>
+    <p>Without the axle the lift moves the capsule across the stream. Its path has the angle \(\gamma\), its axis the angle \(\theta\), and</p>
+    <p>\(\alpha=\theta-\gamma\).</p>
+    <p>The lift turns the path. With \(L=qSC_{L\alpha}\alpha\):</p>
+    {{eq:gamma}}
+  </div>{{fig:heave}}</div>
+  <div class="r"><div>
+    <p>Take a moment with the nose up, \(\alpha>0\). A wing has \(C_{L\alpha}>0\). Its path turns up as well, follows the nose, and the angle of attack shrinks. This damps the motion.</p>
+    <p>A capsule has \(C_{L\alpha}<0\). Its path turns <b>down</b>, away from the nose, and the angle of attack grows. The growth rate gets a second part:</p>
+    {{eq:sigH}}
+    <p>The factor \(md^2/(2I)\) compares the two parts. It is about 8 to 9 for the capsules of this section. A model on an axle never shows the first part. This is why a capsule that is damped in such a test may still be unstable in flight.</p>
+    <div class="key"><b>To remember.</b> For a blunt capsule \(C_{L\alpha}\approx-C_D\). Its motion across the path feeds the swing as much as a damping coefficient of \(C=2IC_D/(md^2)\) would.</div>
+    <p>For the range model \(2I/(md^2)={{v:m.r1}}\) and \(C_{L\alpha}=-1.58\). Free to move across the stream, it needs \(C<\mathbf{{{v:m.heave}}}\) for a decay.</p>
+  </div><aside>We leave out gravity, which turns the path slowly and evenly, and small products of the two effects.</aside></div>
+  <div class="lines"><span>Insert \(\theta=\alpha+\gamma\) into \(I\ddot\theta=\dots\) and find {{ref:sigH}}. Leave out products of small terms</span></div>
+</section>
+
+<section class="slide" id="s-heave" data-title="The path swings too">
+  <h2>Negative lift slope: the path runs away from the nose</h2>
+  <div class="c2"><div>
+    {{eq:gamma}}
+    {{eq:sigH}}
+    <div class="ask">Why does the same effect damp the motion of an airplane?</div>
+  </div><div>{{fig:heave}}</div></div>
+</section>
+
+<!-- ===================================================== drag ===================================================== -->
+<section class="page" id="n-drag" data-title="Slowing down">
+  <h2>Slowing down</h2>
+  <div class="r"><div>
+    <p>In free flight the drag reduces the speed. The restoring moment falls with \(V^2\), like a spring that becomes softer. The energy of the swing falls only with \(V\), so its amplitude has to grow.</p>
+    <p>The calculation is short if we count the distance \(s\) in <b>diameters flown</b> and not in seconds. Then \(\dot\alpha=\alpha'V/d\), and the speed drops out of the equation:</p>
+    {{eq:ode}}
+    {{eq:kk}}
+    <p>The bracket is twice the growth per diameter. All three effects stand side by side: drag, lift slope, and damping coefficient. The swing decays only if</p>
+    {{eq:crit}}
+  </div><aside>\(V'=-kC_DV\), so \(\ddot\alpha=(V/d)^2(\alpha''-kC_D\alpha')\). This is where the drag enters.</aside></div>
+  {{fig:three}}
+  <div class="r"><div>
+    <div class="key"><b>To remember.</b> Three experiments with one capsule have three thresholds. For the range model they are 0 on an axle, {{v:m.heave}} if it can move across the stream, and {{v:m.flight}} in free flight.</div>
+  </div><aside>Schoenenberger and Queen give −0.171 and −0.342 for this model.</aside></div>
+</section>
+
+<section class="slide" id="s-ode" data-title="Per diameter flown">
+  <h2>Count diameters, not seconds</h2>
+  {{eq:ode}}
+  <div class="c2"><div>
+    {{eq:kk}}
+    {{eq:crit}}
+  </div><div class="space"><span>Derive the term with the drag from \(V'=-kC_DV\)</span></div></div>
+</section>
+
+<section class="slide" id="s-three" data-title="Three experiments">
+  <h2>One capsule, three experiments</h2>
+  {{fig:three}}
+</section>
+
+<!-- ===================================================== power law ===================================================== -->
+<section class="page" id="n-power" data-title="Growth between two speeds">
+  <h2>Growth between two speeds</h2>
+  <div class="pair"><div>
+    <p>Both the growth and the loss of speed are proportional to the distance and to the density. Dividing one by the other removes both. With</p>
+    {{eq:K}}
+    <p>the amplitude between two speeds grows by</p>
+    {{eq:power}}
+  </div>{{fig:power}}</div>
+  <div class="r"><div>
+    <p>With \(C=0\) and \(C_{L\alpha}=-C_D\) we get \(K=2\), and the amplitude is <b>proportional to</b> \(1/V\). The range model keeps {{v:m.V%}}% of its speed over 100 m, and its angle grows by a factor of {{v:m.100}}, just as the first figure shows.</p>
+    <h3>Example 2: from Mach 3 to Mach 1.5</h3>
+    <p class="problem">A capsule has \(m=50\) kg, \(d=0.9\) m, \(I=2.4\) kg m², \(C_D=1.5\) and \(C_{L\alpha}=-1.5\). It swings by 5° at Mach 3. How far does it swing at Mach 1.5, if \(C=0.2\)? And if \(C=-0.2\)?</p>
+    <p>\(md^2/(2I)={{v:e2.mm}}\). With \(C=0.2\), \(K=1+1+{{v:e2.mm}}(0.2)/1.5={{v:e2.K}}\), and the amplitude grows by \(2^{K/2}=\mathbf{{{v:e2.G}}}\), to about {{v:e2.10}}°.</p>
+    <p>With \(C=-0.2\), \(K={{v:e2.K-}}\) and the factor is {{v:e2.G-}}. The swing still grows, although the coefficient has the sign of damping. The threshold of this capsule is \(C={{v:e2.c}}\).</p>
+    <div class="key"><b>To remember.</b> The growth between two speeds does not depend on the density or on the altitude, only on \(K\). A large \(md^2/(2I)\), with the mass close to the center, makes a damping coefficient count more, for good and for bad.</div>
+  </div><aside>This holds for a steady descent with small angles, as long as gravity is small compared with the drag, and while the coefficients stay the same.</aside></div>
+</section>
+
+<section class="slide" id="s-power" data-title="Growth between two speeds">
+  <h2>Growth depends on the speed ratio only</h2>
+  <div class="c2"><div>
+    {{eq:K}}
+    {{eq:power}}
+    <p>\(C=0\), \(C_{L\alpha}=-C_D\): \(\;A\propto1/V\).</p>
+  </div><div>{{fig:power}}</div></div>
+</section>
+
+<section class="slide" id="s-example2" data-title="Example 2">
+  <h2>Example 2: from Mach 3 to Mach 1.5</h2>
+  <p>\(m=50\) kg, \(d=0.9\) m, \(I=2.4\) kg m², \(C_D=1.5\), \(C_{L\alpha}=-1.5\), \(C=0.2\). It swings by 5° at Mach 3.</p>
+  <div class="space"><span>Solution</span></div>
+  <p class="small">Answers: \(K={{v:e2.K}}\), factor {{v:e2.G}}, about {{v:e2.10}}°</p>
+</section>
+
+<!-- ===================================================== limit cycle ===================================================== -->
+<section class="page" id="n-limit" data-title="Limit cycle">
+  <h2>Why it does not grow forever</h2>
+  <div class="r"><div>
+    <p>Tests of blunt capsules often give a positive coefficient at small angles and a negative one at larger angles. The simplest such curve is</p>
+    {{eq:curve}}
+    <p>A small swing stays in the region that feeds it. A large one reaches into the region that damps it. Averaged over a swing with the amplitude \(A\), weighted with \(\dot\alpha^2\), the coefficient is</p>
+    {{eq:mean}}
+    <p>The amplitude settles where this mean meets the threshold \(C_{crit}\) of {{ref:crit}}:</p>
+    {{eq:limit}}
+  </div><aside>The weight is \(\dot\alpha^2\), because the work of the damping moment in a time \(dt\) is \(C\dot\alpha^2dt\). With \(\alpha=A\cos\phi\), the mean of \(\cos^2\phi\sin^2\phi\) is a quarter of the mean of \(\sin^2\phi\).</aside></div>
+  {{fig:limit}}
+  <h3>Example 3: on an axle and in flight</h3>
+  <div class="r"><div>
+    <p>With \(C_0=0.6\) and \(\alpha_0=8^\circ\), an axle (\(C_{crit}=0\)) gives \(2\alpha_0={{v:e3.t}}^\circ\). Free flight (\(C_{crit}={{v:m.flight}}\)) gives \(16^\circ({{v:e3.q}})=\mathbf{{{v:e3.f}}^\circ}\).</p>
+  </div></div>
+</section>
+
+<section class="slide" id="s-mean" data-title="Damping that depends on the angle">
+  <h2>Driven at small angles, damped at large ones</h2>
+  <div class="c2"><div>
+    {{eq:curve}}
+    {{eq:mean}}
+    {{eq:limit}}
+  </div><div class="space"><span>Sketch \(C(\alpha)\), and mark where the motion gains energy</span></div></div>
+</section>
+
+<section class="slide" id="s-limit" data-title="Limit cycle">
+  <h2>Two starts, one end: a limit cycle</h2>
+  {{fig:limit}}
+</section>
+
+<!-- ===================================================== the flight ===================================================== -->
+<section class="page" id="n-flight" data-title="When it matters in flight">
+  <h2>When it matters in flight</h2>
+  <div class="r"><div>
+    <p>A survey of tests and flights of blunt capsules by C. D. Kazemba and others (2012) gives this picture:</p>
+    <ul>
+      <li><b>Hypersonic speed:</b> the damping coefficient is nearly constant, and stable or neutral.</li>
+      <li><b>About Mach 3 to Mach 1:</b> most shapes become unstable at small angles, with a peak in this range.</li>
+      <li><b>Larger angles:</b> the coefficient becomes negative again, and limit cycles appear.</li>
+    </ul>
+    <p>Three observations from single vehicles agree with it:</p>
+    <ul>
+      <li><b>Genesis.</b> Twelve shots of a model in a ballistic range, between Mach 1.4 and Mach 3.5, showed instability at small angles at all Mach numbers. Amplitudes reached 40°.</li>
+      <li><b>Mars Microprobe.</b> Wind tunnel tests found an instability at small angles at Mach 1.2 and Mach 1.4.</li>
+      <li><b>Galileo.</b> The angle of its probe rose to about 15° near Mach 1, just before the parachute.</li>
+    </ul>
+    <h3>What designers do</h3>
+    <ul>
+      <li>They open a small <b>drogue parachute</b> before the swing becomes too large. It pulls the back of the capsule into line with the path. Stardust opened it at about Mach 1.4, Genesis was planned to open it at about Mach 1.8.</li>
+      <li>They limit the angle at that moment, often to about 10°, since a parachute has to open behind the capsule and not beside it.</li>
+      <li>They place the center of gravity well forward. In tests this made the range of unstable angles smaller.</li>
+      <li>They shape the back. Part of a sphere around the center of gravity removed the instability in one test series: the pressure there makes no moment, late or not.</li>
+      <li>They spin the capsule or control it with small jets.</li>
+    </ul>
+    <div class="key"><b>To remember.</b> The largest heating and the largest load come first. The swing becomes a problem later, between Mach 3 and Mach 1.</div>
+  </div><aside>Sources: the survey, AIAA 2012-4509, also for the center of gravity and the round back; Genesis, AIAA 2000-1009; Microprobe and Galileo, AIAA 97-3658; drogues, IAF-00-Q.2.04.</aside></div>
+</section>
+
+<section class="slide" id="s-flight" data-title="When it matters">
+  <h2>From Mach 3 to Mach 1</h2>
+  <div class="c2"><div>
+    <ul><li>Hypersonic: stable or neutral</li><li>Mach 3 to Mach 1: driven at small angles</li><li>Large angles: damped</li></ul>
+    <p>Remedies: drogue parachute, center of gravity forward, spin, jets.</p>
+  </div><div class="space"><span>Sketch the amplitude from Mach 5 to the parachute</span></div></div>
+</section>
+
+<!-- ===================================================== graduate ===================================================== -->
+<section class="page" id="n-entry" data-title="Graduate: through the atmosphere">
+  <p class="eyebrow">Graduate</p>
+  <h2>Swinging through the atmosphere</h2>
+  <div class="r"><div>
+    <p>During the entry the density grows by orders of magnitude. The spring becomes stiffer, and this alone reduces the swing. H. J. Allen studied this case in 1957.</p>
+    <p>In {{ref:ode}} both \(k\) and \(\kappa\) are proportional to \(\rho(s)\), which changes little during one swing. For \(\alpha''-2g\alpha'+w^2\alpha=0\) with slowly varying \(g\) and \(w\) the WKB method gives the amplitude \(A\propto w^{-1/2}\exp\int g\,ds\). On a straight path \(d\rho/ds=\rho\,d\sin\gamma_E/H\), and the integral can be solved:</p>
+    {{eq:env}}
+    <p>\(\rho_s\) is the density at the largest deceleration of a ballistic entry.</p>
+  </div><aside>Here \(g=\tfrac12kC_DK\) with \(K\) from {{ref:K}}, and \(w^2=-\kappa C_{m\alpha}\).</aside></div>
+  {{fig:entry}}
+  <div class="r"><div>
+    <p>Set the derivative to zero: the swing is smallest at \(\rho=\rho_s/K\). For \(K=2\) this is half the density of the largest deceleration, {{v:g.hm}} km against {{v:g.hs}} km in the figure. After that it grows. With \(V=V_Ee^{-\rho/(2\rho_s)}\) and \(K=2\) the exponential is simply \(V_1/V\). In general \(A\propto\rho^{-1/4}V^{-K/2}\): the law from before, times the effect of the density.</p>
+  </div><aside>The orange curve is the numerical solution of {{ref:ode}} along the path, the dashed one is {{ref:env}}. Here the coefficients are constant. In a real flight \(C\) changes with the Mach number.</aside></div>
+</section>
+
+<section class="slide" id="s-entry" data-title="Graduate: through the atmosphere">
+  <p class="eyebrow">Graduate</p>
+  <h2>The air tightens the spring</h2>
+  {{fig:entry}}
+</section>
+
+<section class="slide" id="s-wkb" data-title="Graduate: WKB solution">
+  <p class="eyebrow">Graduate</p>
+  <h2>Amplitude by the WKB method</h2>
+  {{eq:env}}
+  <div class="space"><span>Find the density at which the swing is smallest</span></div>
+</section>
+
+<section class="page" id="n-lag" data-title="Graduate: the wake comes late">
+  <p class="eyebrow">Graduate</p>
+  <h2>The wake comes late</h2>
+  <div class="pair"><div>
+    <p>Where does a positive \(C\) come from? The heat shield faces a fast stream, and its pressure follows the motion almost at once. The back lies in the wake. The news of a new angle must travel through a slow, recirculating flow.</p>
+    <p>Let the moment of the back answer with a delay \(\tau\):</p>
+  </div>{{fig:lag}}</div>
+  <div class="r"><div>
+    {{eq:late}}
+    <p>The second term is proportional to \(\dot\alpha\), so it acts as damping. Compare it with {{ref:pitch}}:</p>
+    {{eq:lag}}
+    <p>If the back alone is statically stabilizing, \(C_{m\alpha,a}<0\), the delay <b>drives</b> the motion. The loop in the figure is run through clockwise, and its area is the energy that one swing gains.</p>
+    <p>Small numbers are enough. With \(C_{m\alpha,a}=-0.01\) and a delay of four diameters, \(V\tau/d=4\), the result is \(C=+{{v:l.C}}\). For the range model this delay is only {{v:l.ph}}° of the phase of one swing.</p>
+    <h3>What follows from it</h3>
+    <ul>
+      <li>The shape of the <b>back</b> matters for dynamic stability, although it adds little to drag and static stability.</li>
+      <li>In hypersonic flow the pressure on the back is a very small part of the total, and so is this effect. At Mach 1.5 it is not.</li>
+      <li>A model on a sting has a changed wake. In tests a sting across the stream reduced the damping, and one along the axis increased it.</li>
+      <li>A computation has to resolve the unsteady wake over many swings. A steady solution at each angle contains no delay at all.</li>
+    </ul>
+  </div><aside>C. D. Kazemba and others (2013) built a model on a delayed moment of the back, with four parameters, and fitted it to data from a ballistic range. The expansion needs \(\omega\tau\ll1\). A constant \(\tau\) is an assumption: it stands for a whole range of time scales of the wake.</aside></div>
+</section>
+
+<section class="slide" id="s-lag" data-title="Graduate: the wake comes late">
+  <p class="eyebrow">Graduate</p>
+  <h2>A stabilizing moment that comes late drives the motion</h2>
+  <div class="c2"><div>
+    {{eq:lag}}
+    <p>\(V\tau/d=4\) and \(C_{m\alpha,a}=-0.01\) give \(C=+{{v:l.C}}\).</p>
+    <div class="ask">What does a steady computation at each angle miss?</div>
+  </div><div>{{fig:lag}}</div></div>
+</section>
+
+<section class="slide" id="s-summary" data-title="Summary">
+  <h2>Summary</h2>
+  <div class="c2"><div>
+    {{eq:crit}}
+    {{eq:power}}
+    {{eq:limit}}
+  </div><div>
+    <ul><li>Static stability sets the frequency, not the growth.</li><li>Drag and a negative lift slope feed the swing.</li><li>A test on an axle shows neither of them.</li><li>Between Mach 3 and Mach 1 the wake drives small swings.</li><li>Damping at large angles leads to a limit cycle.</li></ul>
+  </div></div>
+</section>
+
+<section class="slide" id="s-board" data-title="Empty slide">
+  <div class="space all"><span>Work space</span></div>
+</section>
+
+<!-- ===================================================== practice ===================================================== -->
+<section class="page" id="n-practice1" data-title="Practice: in the wind tunnel">
+  <h2>Practice</h2>
+  <p class="intro">Work on the page, then enter your answer. Each problem has hints and a full solution. The damping coefficient \(C\) refers to the rate \(\dot\alpha d/(2V)\).</p>
+  {{prob:1}}
+  {{prob:2}}
+</section>
+<section class="page" id="n-practice2" data-title="Practice: in free flight">
+  {{prob:3}}
+  {{prob:4}}
+</section>
+<section class="page" id="n-practice3" data-title="Practice: limit cycles and range data">
+  {{prob:5}}
+  {{prob:6}}
+</section>
+<section class="page" id="n-practice4" data-title="Practice: graduate">
+  {{prob:7}}
+  {{prob:8}}
+</section>
+
+<!-- ===================================================== reference ===================================================== -->
+<section class="page" id="n-reference" data-title="Key equations and further reading">
+  <h2>Key equations</h2>
+  <div class="keyeq">
+    <div><h3>On an axle</h3>{{tex:omega}}{{tex:sigT}}</div>
+    <div><h3>In free flight</h3>{{tex:crit}}{{tex:power}}{{tex:limit}}</div>
+  </div>
+  <h3>Symbols</h3>
+  <table class="sym"><tr><td>\(C\)</td><td>damping coefficient \(C_{mq}+C_{m\dot\alpha}\), for the rate \(\dot\alpha d/(2V)\)</td><td>\(A\)</td><td>amplitude of the swing</td></tr>
+    <tr><td>\(I\)</td><td>moment of inertia about the axis of the swing</td><td>\(\omega\), \(\sigma\)</td><td>frequency in rad/s, growth rate in 1/s</td></tr>
+    <tr><td>\(s\)</td><td>distance flown in diameters; \(\alpha'=d\alpha/ds\)</td><td>\(k\), \(\kappa\)</td><td>mass and inertia of the air against those of the capsule</td></tr>
+    <tr><td>\(\theta\), \(\gamma\)</td><td>angles of the axis and of the path</td><td>\(\tau\)</td><td>delay of the flow behind the capsule</td></tr></table>
+  <h3>Go further</h3>
+  <ul class="refs">
+    <li><b>Playground:</b> <a href="../playgrounds/capsule-swing.html">let a capsule swing in three experiments</a>.</li>
+    <li><b>Colab notebook:</b> <a href="{{notebook}}">dynamic stability in Python</a>: integrate the motion, find limit cycles, fly through the atmosphere, and test the model with a delay.</li>
+    <li>M. Schoenenberger and E. M. Queen, <i>Limit Cycle Analysis Applied to the Oscillations of Decelerating Blunt-Body Entry Vehicles</i>, NATO RTO-MP-AVT-152, 2008, NTRS 20080018707.</li>
+    <li>C. D. Kazemba, R. D. Braun, I. G. Clark and M. Schoenenberger, <i>Survey of Blunt Body Dynamic Stability in Supersonic Flow</i>, AIAA 2012-4509.</li>
+    <li>C. D. Kazemba and others, <i>Dynamic Stability Analysis of Blunt Body Entry Vehicles Using Time-Lagged Aftbody Pitching Moments</i>, 2013, NTRS 20140011217.</li>
+    <li>H. J. Allen, <i>Motion of a Ballistic Missile Angularly Misaligned with the Flight Path upon Entering the Atmosphere</i>, NACA TN 4048, 1957.</li>
+    <li>S. C. Sommer and M. Tobak, <i>Study of the Oscillatory Motion of Manned Vehicles Entering the Earth’s Atmosphere</i>, NASA Memo 3-2-59A, 1959. The law for paths of any shape.</li>
+    <li>R. A. Mitcheltree and others, <i>Aerodynamics of the Mars Microprobe Entry Vehicles</i>, AIAA 97-3658.</li>
+  </ul>
+</section>

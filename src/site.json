@@ -375,6 +375,18 @@
           "scripts": [
             "entry.js"
           ]
+        },
+        {
+          "slug": "dynamic-stability",
+          "title": "Dynamic Stability of Capsules",
+          "level": "Undergraduate, with two graduate pages",
+          "summary": "Why a stable capsule can swing more and more: damping, lift slope and drag, limit cycles, and why a wind tunnel test differs from free flight.",
+          "description": "Dynamic stability of entry capsules: notes and slides to write on, live figures, practice problems with worked solutions, a playground and a Colab notebook. Pitch damping, the effect of a negative lift slope and of drag, limit cycles, swinging through the atmosphere, and the delay of the wake.",
+          "playground": "capsule-swing",
+          "notebook": "notebooks/dynamic-stability.ipynb",
+          "scripts": [
+            "entry.js"
+          ]
         }
       ]
     },
@@ -809,6 +821,17 @@
       "scripts": [
         "entry.js"
       ]
+    },
+    {
+      "slug": "capsule-swing",
+      "title": "Swinging Capsule",
+      "summary": "Let a capsule swing on an axle, free across the stream, or in free flight, and find where its swing stops growing.",
+      "description": "Interactive dynamic stability of entry capsules: pitch oscillation in three experiments, thresholds of the damping coefficient, damping that depends on the angle, and limit cycles in the phase plane.",
+      "image_alt": "A swinging capsule along its path, its angle of attack against the distance flown, and its motion in the phase plane",
+      "section": "dynamic-stability",
+      "scripts": [
+        "entry.js"
+      ]
     }
   ],
   "tools": [
@@ -891,6 +914,11 @@
       "Colab notebook: capsule shapes and static stability",
       "https://colab.research.google.com/github/kursatkara/open-aerodynamics/blob/master/notebooks/capsule-shapes-and-stability.ipynb",
       "Newtonian forces on any outline, a comparison with Viking, trim angles and backward stability, in Python."
+    ],
+    [
+      "Colab notebook: dynamic stability",
+      "https://colab.research.google.com/github/kursatkara/open-aerodynamics/blob/master/notebooks/dynamic-stability.ipynb",
+      "Pitching motion of a capsule in three experiments, limit cycles, an entry path and a moment with a delay, in Python."
     ]
   ]
 }

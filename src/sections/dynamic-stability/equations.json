@@ -1,0 +1,18 @@
+{
+  "pitch": "I\\,\\ddot\\alpha=qSd\\left[C_{m\\alpha}\\,\\alpha+C\\,\\frac{\\dot\\alpha\\,d}{2V}\\right],\\qquad q=\\tfrac12\\rho V^2",
+  "omega": "\\omega=\\sqrt{\\frac{-C_{m\\alpha}\\,qSd}{I}}",
+  "sigT": "\\sigma=\\frac{\\rho VSd^2}{8I}\\,C",
+  "gamma": "\\dot\\gamma=\\frac{L}{mV}=\\frac{\\rho VS}{2m}\\,C_{L\\alpha}\\,\\alpha",
+  "sigH": "\\sigma=\\frac{\\rho VS}{4m}\\left[-C_{L\\alpha}+\\frac{md^2}{2I}\\,C\\right]",
+  "ode": "\\alpha''-\\left[k\\,(C_D-C_{L\\alpha})+\\frac{\\kappa}{2}\\,C\\right]\\alpha'-\\kappa\\,C_{m\\alpha}\\,\\alpha=0",
+  "kk": "k=\\frac{\\rho Sd}{2m},\\qquad\\kappa=\\frac{\\rho Sd^3}{2I}",
+  "crit": "C<-\\frac{2I}{md^2}\\,(C_D-C_{L\\alpha})",
+  "K": "K=1-\\frac{C_{L\\alpha}}{C_D}+\\frac{md^2}{2I}\\,\\frac{C}{C_D}",
+  "power": "\\frac{A_2}{A_1}=\\left(\\frac{V_1}{V_2}\\right)^{K/2}",
+  "curve": "C(\\alpha)=C_0\\left[1-\\left(\\frac\\alpha{\\alpha_0}\\right)^2\\right]",
+  "mean": "\\overline C(A)=C_0\\left[1-\\frac{A^2}{4\\alpha_0^2}\\right]",
+  "limit": "A=2\\alpha_0\\sqrt{1-\\frac{C_{crit}}{C_0}}",
+  "env": "\\frac{A}{A_1}=\\left(\\frac{\\rho_1}{\\rho}\\right)^{1/4}\\exp\\left[\\frac{K\\,(\\rho-\\rho_1)}{4\\rho_s}\\right],\\qquad\\rho_s=\\frac{m\\sin\\gamma_E}{C_DS\\,H}",
+  "late": "C_{m,a}(t)=C_{m\\alpha,a}\\,\\alpha(t-\\tau)\\approx C_{m\\alpha,a}\\,(\\alpha-\\tau\\dot\\alpha)",
+  "lag": "C_{lag}=-2\\,\\frac{V\\tau}d\\,C_{m\\alpha,a}"
+}
