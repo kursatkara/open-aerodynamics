@@ -284,7 +284,7 @@
       <li><b>Compressibility.</b> Pressure waves need time. The condition \(kM\ll1\) says that sound crosses the chord fast against the period. Otherwise the added mass becomes a pressure pulse that dies out, and the lift needs another theory.</li>
     </ul>
     <h3>In a simulation</h3>
-    <p>Theodorsen’s solution is the first test for any solver with moving bodies. Choose \(k=0.1\) to 0.5 and an amplitude of 1° to 2°. Compare amplitude and phase of the lift after the first periods have died out. The domain needs room for the wake: at \(k=0.1\) one wavelength is 31 chords long. If the mesh loses the vortices after five chords, \(\lvert C\rvert\) comes out too large and the lag too small.</p>
+    <p>Theodorsen’s solution is the first test for any solver with moving bodies. Choose \(k=0.1\) to 0.5 and an amplitude of 1° to 2°. Compare amplitude and phase of the lift after the first periods have died out. The domain needs room for the wake: at \(k=0.1\) one wavelength is 31 chords long. If the mesh loses the vortices after five chords, both \(\lvert C\rvert\) and the lag come out wrong.</p>
   </div><aside><p>A vortex method needs no mesh in the wake. The notebook of this section contains one in 40 lines and compares it with \(\Phi(s)\) and \(C(k)\).</p></aside></div>
   <div class="lines"><span>My solver: which period, time step and domain would I choose for \(k=0.2\)?</span></div>
 </section>
