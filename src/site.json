@@ -477,6 +477,20 @@
             "glide.js",
             "ladson.js"
           ]
+        },
+        {
+          "slug": "governing-equations",
+          "title": "Discovering Governing Equations",
+          "level": "Graduate, with five pages for advanced undergraduates",
+          "summary": "A short differential equation from measured data: a library of terms, a threshold, and care with noise.",
+          "description": "Sparse identification of nonlinear dynamics (SINDy) for aerodynamics: notes and slides to write on, live figures, practice problems with worked solutions, a playground and a Colab notebook. Libraries, thresholds, derivatives of noisy data, the onset of vortex shedding, the weak form, and the limits of a law found from data.",
+          "playground": "find-the-law",
+          "notebook": "notebooks/governing-equations.ipynb",
+          "scripts": [
+            "numerics.js",
+            "sindy.js",
+            "onset.js"
+          ]
         }
       ]
     },
@@ -790,6 +804,18 @@
         "numerics.js",
         "bayes.js"
       ]
+    },
+    {
+      "slug": "find-the-law",
+      "title": "Find the Law",
+      "summary": "Measure a swinging model and let sparse regression write its equation of motion. Then break it with noise.",
+      "description": "Interactive sparse regression for a capsule, a stiff spring and a pendulum: change noise, record length, smoothing and threshold, and compare the law found with the true one.",
+      "image_alt": "A measured oscillation, its spiral in the plane of angle and rate, and bars for the coefficients of ten candidate terms with a threshold",
+      "section": "governing-equations",
+      "scripts": [
+        "numerics.js",
+        "sindy.js"
+      ]
     }
   ],
   "tools": [
@@ -872,6 +898,11 @@
       "Colab notebook: Bayesian estimation",
       "https://colab.research.google.com/github/kursatkara/open-aerodynamics/blob/master/notebooks/bayesian-estimation.ipynb",
       "The posterior of a damping ratio on a grid, with the Metropolis algorithm and with a linear approximation, and a model that is wrong."
+    ],
+    [
+      "Colab notebook: discovering governing equations",
+      "https://colab.research.google.com/github/kursatkara/open-aerodynamics/blob/master/notebooks/governing-equations.ipynb",
+      "Sparse regression in twenty lines, noisy derivatives, the weak form, and the onset of vortex shedding."
     ]
   ]
 }

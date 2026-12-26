@@ -1,0 +1,271 @@
+<!-- One source for the notes and the slides. The comment at the top of ../thin-airfoil-theory/section.html lists what can be used. -->
+
+<!-- ===================================================== the idea ===================================================== -->
+<section class="page" id="n-idea" data-title="The idea">
+  <div class="first">
+    <p class="eyebrow">Data-driven aerodynamics</p>
+    <h1>Discovering Governing Equations</h1>
+    <dl class="facts">
+      <div><dt>Level</dt><dd>Graduate. The first five pages are also for advanced undergraduates.</dd></div>
+      <div><dt>Before you start</dt><dd>Least squares and ordinary differential equations.</dd></div>
+      <div><dt>Afterwards you can</dt><dd>find a short differential equation from measured data, handle noise, and say where the equation can be trusted.</dd></div>
+    </dl>
+  </div>
+  <div class="r"><div>
+    <h2>The idea</h2>
+    <p>Dynamic mode decomposition finds the best <b>linear</b> law for data. But a wake that saturates and a capsule that never comes to rest are nonlinear. Can we find a nonlinear law without knowing its form?</p>
+    <p>Yes, if we expect the law to be <b>short</b>. We offer a list of possible terms and let the data choose the few that are needed. The result is an equation that we can read, solve and extrapolate, with care.</p>
+  </div><aside>Synthetic data of a capsule-like model with \(\dot x=y\) and \(\dot y=-x+0.1\,y-x^2y\): \(x\) is a scaled pitch angle, \(y\) its rate, both with errors of 0.02. The time is in units of \(1/\omega\).</aside></div>
+  {{fig:idea}}
+  <div class="r"><div>
+    <p>From these dots alone, and ten candidates for each equation, the method finds</p>
+    <div class="eq">\[ \dot x={{v:i.r}}\,y,\qquad\dot y={{v:i.x}}\,x+{{v:i.y}}\,y{{v:i.c}}\,x^2y \]</div>
+  </div></div>
+</section>
+
+<section class="slide title" id="s-title" data-title="Discovering governing equations">
+  <p class="eyebrow">Data-driven aerodynamics</p>
+  <h2>Discovering Governing Equations</h2>
+  <p class="big">Offer many terms, keep the few that the data need</p>
+  {{fig:idea}}
+</section>
+
+<!-- ===================================================== library ===================================================== -->
+<section class="page" id="n-library" data-title="A library of terms">
+  <h2>A library of terms</h2>
+  <div class="r"><div>
+    <p>We look for the law \(\dot{\boldsymbol x}=\boldsymbol f(\boldsymbol x)\) of a few variables, here \(x\) and \(y\). Each equation is written as a sum of candidate terms:</p>
+    {{eq:lib}}
+    <p>The \(\theta_j\) may be nonlinear, but the unknown coefficients \(c_j\) enter <b>linearly</b>. With the values at all times \(t_i\) this is a least-squares problem for each equation:</p>
+    {{eq:lsq}}
+    <p>\(\dot{\boldsymbol x}\) is now the list of the derivatives at the times \(t_i\), and \(\boldsymbol\Theta\) has one column for each candidate.</p>
+  </div><aside>Which candidates? Polynomials are a common start. Physics helps: a symmetric body has no even terms in \(\dot y\), and a periodic angle asks for sines.</aside></div>
+  <div class="key">
+    <h3>To remember</h3>
+    <p>The law is nonlinear in \(\boldsymbol x\), but linear in \(\boldsymbol c\). So finding it is a least-squares problem.</p>
+  </div>
+  <h3>Example 1: two terms, two points</h3>
+  <div class="r"><div>
+    <p class="problem">A bubble of separated flow has the length \(x\). We measure \(\dot x=0.6\) at \(x=1\) and \(\dot x=-0.4\) at \(x=2\), and try \(\dot x=c_1x+c_2x^2\).</p>
+    <div class="eq">\[ \begin{bmatrix}1&amp;1\\2&amp;4\end{bmatrix}\begin{bmatrix}c_1\\c_2\end{bmatrix}=\begin{bmatrix}0.6\\-0.4\end{bmatrix}\;\Rightarrow\;c_1=\mathbf{1.4},\quad c_2=\mathbf{-0.8} \]</div>
+    <p>The law predicts a steady length, \(x=1.4/0.8=1.75\), at which nothing was measured.</p>
+  </div></div>
+</section>
+
+<section class="slide" id="s-library" data-title="A library of terms">
+  <h2>Nonlinear in \(\boldsymbol x\), linear in \(\boldsymbol c\)</h2>
+  {{eq:lib}}
+  {{eq:lsq}}
+  <p class="ask">A symmetric body: which of the ten terms can we leave out of \(\dot y\)?</p>
+</section>
+
+<section class="slide" id="s-example1" data-title="Example 1">
+  <h2>Example 1: two terms, two points</h2>
+  <p>\(\dot x=0.6\) at \(x=1\), \(\dot x=-0.4\) at \(x=2\). Find \(\dot x=c_1x+c_2x^2\), and the steady length.</p>
+  <div class="space tall"><span>Solution</span></div>
+  <p class="foot">Answers: 1.4, −0.8 and 1.75</p>
+</section>
+
+<!-- ===================================================== sparse ===================================================== -->
+<section class="page" id="n-sparse" data-title="Keep only what is needed">
+  <h2>Keep only what is needed</h2>
+  <div class="r"><div>
+    <p>With noise, least squares uses all ten terms a little. We want the shortest law that still fits:</p>
+    {{eq:sparse}}
+    <p>Trying all \(2^{10}\) subsets is possible here, but not for large libraries. A simple iteration works well:</p>
+    <ol>
+      <li>Fit all terms by least squares.</li>
+      <li>Remove the terms with \(|c_j|\lt\lambda\).</li>
+      <li>Fit the remaining terms again. Repeat until nothing changes.</li>
+    </ol>
+    <p>This is <b>SINDy</b>, the sparse identification of nonlinear dynamics by Brunton, Proctor and Kutz (2016).</p>
+  </div><aside>Scale the variables first, so that \(x\) and \(y\) are of the order 1. Otherwise one \(\lambda\) for all terms makes no sense.</aside></div>
+  {{fig:cut}}
+  <div class="r"><div>
+    <p>Data with 3% noise. For every \(\lambda\) between {{v:s.lo}} and {{v:s.hi}} the four right terms remain, and the error in \(\dot y\) is {{v:s.e}}%, as small as with all terms. It does not reach zero because the derivatives themselves are noisy. Above {{v:s.hi}} the term \(0.1\,y\) is lost.</p>
+    <p><b>Choose \(\lambda\) at the edge</b> where the error begins to rise. And note what is lost there: \(0.1\,y\) is the smallest term, but without it the oscillation dies out. <b>A small coefficient is not an unimportant one.</b></p>
+  </div><aside>Test the law on data that were not used: start the found equation at a new point, and compare the paths.</aside></div>
+</section>
+
+<section class="slide" id="s-sparse" data-title="Keep only what is needed">
+  <h2>Fit, cut, fit again</h2>
+  {{fig:cut}}
+  <p class="ask">Which term is lost first when \(\lambda\) grows, and what does the model then do?</p>
+</section>
+
+<!-- ===================================================== noise ===================================================== -->
+<section class="page" id="n-noise" data-title="The trouble with derivatives">
+  <h2>The trouble with derivatives</h2>
+  <div class="r"><div>
+    <p>We measure \(x\), not \(\dot x\). A central difference with the time step \(h\) has two errors:</p>
+    {{eq:noise}}
+    <p>With \(h=0.05\), noise of 1% becomes an error of {{v:n.s}} in \(\dot x\), and noise of 5% an error of {{v:n.b}}, as large as \(\dot x\) itself. A shorter time step makes it <b>worse</b>.</p>
+    <p>The remedy is to fit a parabola to the \(2k+1\) nearest points and to use its slope:</p>
+  </div><aside>This filter is known by the names of Savitzky and Golay. For the slope, the weights of the neighbors are proportional to their distance.</aside></div>
+  {{fig:window}}
+  <div class="r"><div>
+    <p>Right: the error of all coefficients together, as the median over 50 sequences of noise. A short window leaves the noise in. A long one cuts off the peaks of the motion, and <b>the method then finds the law of the smoothed data</b>. The best window grows with the noise. With 10% noise no window gives a good law from this record.</p>
+  </div><aside>Error: root of the summed squares of all 20 differences between found and true coefficients. \(\lambda=0.05\).</aside></div>
+</section>
+
+<section class="slide" id="s-noise" data-title="The trouble with derivatives">
+  <h2>Too little smoothing, too much smoothing</h2>
+  {{fig:window}}
+  {{eq:noise}}
+</section>
+
+<!-- ===================================================== wake ===================================================== -->
+<section class="page" id="n-wake" data-title="How vortex shedding begins">
+  <h2>How vortex shedding begins</h2>
+  <div class="r"><div>
+    <p>A cylinder at \(Re=100\) starts from rest. At first the flow is symmetric. Then the lift begins to oscillate, grows, and saturates. Which law does its amplitude \(A\) obey? By symmetry the growth rate depends on \(A^2\):</p>
+    {{eq:landau}}
+    <p>With two terms this is the <b>Landau equation</b>. We take the {{v:w.n}} growth rates between neighboring extremes of the lift, and fit two, three and four terms:</p>
+  </div><aside>Our own computation with a lattice Boltzmann method. The lift coefficient saturates at the amplitude {{v:w.A}}.</aside></div>
+  {{fig:wake}}
+  <div class="r"><div>
+    <table><tr><th>Terms</th><th>\(c_0\)</th><th>Largest error of \(g\)</th><th>\(A=0.17\) reached at</th><th>Final \(A\)</th></tr>
+      <tr><td>2</td><td>{{v:w2.c}}</td><td>{{v:w2.e}}</td><td>{{v:w2.h}}</td><td>{{v:w2.A}}</td></tr>
+      <tr><td>3</td><td>{{v:w3.c}}</td><td>{{v:w3.e}}</td><td>{{v:w3.h}}</td><td>{{v:w3.A}}</td></tr>
+      <tr><td>4</td><td>{{v:w4.c}}</td><td>{{v:w4.e}}</td><td>{{v:w4.h}}</td><td>{{v:w4.A}}</td></tr>
+      <tr><td>computed flow</td><td>{{v:w.g0}}</td><td>–</td><td>{{v:w.h}}</td><td>{{v:w.A}}</td></tr></table>
+    <p>The Landau equation gets the beginning and the end about right, and the way between them wrong: the growth slows down much earlier. It is exact only close to the Reynolds number where shedding begins, about 47. The extra terms describe the way at \(Re=100\), but they have no simple meaning. They replace a variable that we left out: the mean flow, which changes while the vortices grow.</p>
+  </div><aside>With the mean flow as another variable, a law with quadratic terms describes both (Noack et al. 2003). <b>A long law can mean that a variable is missing.</b></aside></div>
+</section>
+
+<section class="slide" id="s-wake" data-title="How vortex shedding begins">
+  <h2>Two terms or four?</h2>
+  {{fig:wake}}
+  {{eq:landau}}
+</section>
+
+<section class="slide" id="s-example2" data-title="Example 2">
+  <h2>Example 2: the Landau equation by hand</h2>
+  <p>The growth rate of small disturbances is 0.13, and the final amplitude 0.338. Which growth rate does the Landau equation give at \(A=0.2\)? The flow has {{v:e2.m}}.</p>
+  <div class="space tall"><span>Solution</span></div>
+  <p class="foot">Answer: \(c_1=-{{v:e2.l}}\), \(g={{v:e2.g}}\)</p>
+</section>
+
+<section class="page" id="n-explore" data-title="See it change">
+  <h2>See it change</h2>
+  {{fig:live}}
+  <div class="r"><div>
+    <h3>Try this</h3>
+    <ol>
+      <li>Without noise and with \(k=0\), find the shortest record that gives the right terms. How much of one turn is it?</li>
+      <li>With 3% noise, change \(\lambda\). In which range are the right terms found?</li>
+      <li>Raise the noise to 8%. Is there a pair of \(k\) and \(\lambda\) that works?</li>
+      <li>Set \(k=15\) without noise. Which wrong terms appear, and why?</li>
+    </ol>
+  </div><aside>Dots: data. Dashed: true path. Orange: path of the law found. Gray bars are removed.</aside></div>
+  <div class="lines"><span>What I found</span></div>
+</section>
+
+<section class="slide" id="s-live" data-title="Live: noise, smoothing and threshold">
+  <h2>Noise, smoothing and threshold</h2>
+  {{fig:live}}
+</section>
+
+<!-- ===================================================== weak ===================================================== -->
+<section class="page" id="n-weak" data-title="Graduate: integrals instead of derivatives">
+  <p class="eyebrow">Graduate</p>
+  <h2>Integrals instead of derivatives</h2>
+  <div class="r"><div>
+    <p>Finite element methods know how to get rid of a derivative. Multiply the law \(\dot x=\sum c_j\theta_j\) by a smooth test function \(\varphi_k(t)\) that is zero at both ends of its interval, and integrate by parts:</p>
+    {{eq:weak}}
+    <p>The derivative now acts on \(\varphi_k\), which we know exactly:</p>
+    {{eq:bump}}
+    <p>Each test function gives one equation for the \(c_j\). We place many of them along the record, compute the integrals as sums, and solve the same sparse problem as before.</p>
+  </div><aside>The <b>weak form</b> of SINDy: Messenger and Bortz (2021). For partial differential equations the test functions extend in space as well.</aside></div>
+  {{fig:weak}}
+  <div class="r"><div>
+    <p>Here the half width is \(w=25\) steps, a fifth of a turn. The weak form is the best at every noise level. With 2% noise it finds exactly the right terms in 49 of 50 cases, the central differences in only 29. With 10% noise all three fail, the weak form least.</p>
+    <p>One error stays. Noise in \(\theta_j(x,y)\) does not average out for nonlinear terms: the mean of \((x+e)^2\) is \(x^2+\sigma^2\), not \(x^2\).</p>
+  </div><aside>A second remedy is to repeat the fit on random parts of the data, and to keep the terms that appear most of the time (Fasel et al. 2022).</aside></div>
+</section>
+
+<section class="slide" id="s-weak" data-title="Graduate: integrals instead of derivatives">
+  <p class="eyebrow">Graduate</p>
+  <h2>Let the test function take the derivative</h2>
+  {{fig:weak}}
+  {{eq:weak}}
+</section>
+
+<!-- ===================================================== limits ===================================================== -->
+<section class="page" id="n-limits" data-title="Graduate: a law is only as wide as its data">
+  <p class="eyebrow">Graduate</p>
+  <h2>A law is only as wide as its data</h2>
+  {{fig:limits}}
+  <div class="r"><div>
+    <p><b>Left: only the beginning.</b> A two-term law fitted to the {{v:w.en}} wake points with \(A\lt0.2\) describes them well. It predicts saturation at \(A={{v:w.ea}}\). The flow goes on to {{v:w.A}}.</p>
+    <p><b>Right: only the end.</b> Data from the closed loop alone, with 1% noise, give a law with {{v:c.n}} terms. It follows the loop, and fails from any other start. On the loop \(x^2+y^2\) is almost constant, and so \(y\), \(x^2y\) and \(y^3\) are nearly dependent: \(x^2y+y^3\approx\text{constant}\cdot y\). The condition number of the scaled \(\boldsymbol\Theta\) is {{v:c.loop}} on the loop, and {{v:c.all}} with the approach to it.</p>
+    <p>A flow that has settled tells us little about its law. <b>Transients are the best data.</b> Start from several states, or disturb the flow.</p>
+    <h3>Before you believe a law</h3>
+    <ul>
+      <li>Is it stable? Start it at new points and integrate for a long time.</li>
+      <li>Does it change when you leave out part of the data, or change \(\lambda\) a little?</li>
+      <li>Are the units, symmetries and conservation laws right? They can be built into the fit as constraints (Loiseau and Brunton 2018).</li>
+      <li>Are the variables right? For a flow field, the amplitudes of POD modes are a first choice.</li>
+    </ul>
+  </div><aside>On the right, the library does contain the true terms. The data do not contain the information that tells them apart.</aside></div>
+</section>
+
+<section class="slide" id="s-limits" data-title="Graduate: a law is only as wide as its data">
+  <p class="eyebrow">Graduate</p>
+  <h2>Fits its data, fails elsewhere</h2>
+  {{fig:limits}}
+  <p class="ask">Which experiment would you add in each case?</p>
+</section>
+
+<section class="slide" id="s-summary" data-title="Summary">
+  <h2>Summary</h2>
+  <div class="c2 w"><div>
+    {{eq:lsq}}
+    {{eq:sparse}}
+  </div><div>
+    <ul><li>A library makes the search linear.</li><li>Fit, cut, fit again: a short law remains.</li><li>Derivatives amplify noise. Smooth with care, or use the weak form.</li><li>A long law can mean a missing variable.</li><li>Use transients, and test the law on new data.</li></ul>
+  </div></div>
+</section>
+
+<section class="slide" id="s-board" data-title="Empty slide">
+  <div class="space all"><span>Work space</span></div>
+</section>
+
+<!-- ===================================================== practice ===================================================== -->
+<section class="page" id="n-practice1" data-title="Practice: laws from data">
+  <h2>Practice</h2>
+  <p class="intro">Work on the page, then enter your answer. Each problem has hints and a full solution.</p>
+  {{prob:1}}
+  {{prob:2}}
+</section>
+<section class="page" id="n-practice2" data-title="Practice: derivatives and libraries">
+  {{prob:3}}
+  {{prob:4}}
+</section>
+<section class="page" id="n-practice3" data-title="Practice: graduate">
+  {{prob:5}}
+  {{prob:6}}
+</section>
+
+<!-- ===================================================== reference ===================================================== -->
+<section class="page" id="n-reference" data-title="Key equations and further reading">
+  <h2>Key equations</h2>
+  <div class="keyeq">
+    <div><h3>Sparse regression</h3>{{tex:dyn}}{{tex:lsq}}{{tex:sparse}}</div>
+    <div><h3>Wake and weak form</h3>{{tex:landau}}{{tex:weak}}</div>
+  </div>
+  <h3>Symbols</h3>
+  <table class="sym"><tr><td>\(\boldsymbol\Theta\), \(\theta_j\)</td><td>library, candidate term</td><td>\(\lambda\)</td><td>threshold</td></tr>
+    <tr><td>\(\boldsymbol c\), \(c_j\)</td><td>coefficients</td><td>\(h\), \(k\), \(\sigma\)</td><td>time step, half width, noise</td></tr>
+    <tr><td>\(A\), \(g\)</td><td>amplitude, growth rate</td><td>\(\varphi_k\), \(w\)</td><td>test function, half width</td></tr></table>
+  <h3>Go further</h3>
+  <ul class="refs">
+    <li><b>Playground:</b> <a href="../playgrounds/find-the-law.html">find the law of a capsule, a spring and a pendulum</a>.</li>
+    <li><b>Colab notebook:</b> <a href="{{notebook}}">Governing equations in Python</a>, with sparse regression in twenty lines, the weak form, and the onset of vortex shedding.</li>
+    <li>S. L. Brunton, J. L. Proctor and J. N. Kutz, “Discovering governing equations from data by sparse identification of nonlinear dynamical systems,” <i>PNAS</i> 113, 2016.</li>
+    <li>B. R. Noack, K. Afanasiev, M. Morzyński, G. Tadmor and F. Thiele, “A hierarchy of low-dimensional models for the transient and post-transient cylinder wake,” <i>Journal of Fluid Mechanics</i> 497, 2003.</li>
+    <li>J.-C. Loiseau and S. L. Brunton, “Constrained sparse Galerkin regression,” <i>Journal of Fluid Mechanics</i> 838, 2018.</li>
+    <li>D. A. Messenger and D. M. Bortz, “Weak SINDy: Galerkin-based data-driven model selection,” <i>Multiscale Modeling &amp; Simulation</i> 19, 2021.</li>
+    <li>U. Fasel, J. N. Kutz, B. W. Brunton and S. L. Brunton, “Ensemble-SINDy: Robust sparse model discovery in the low-data, high-noise limit,” <i>Proceedings of the Royal Society A</i> 478, 2022.</li>
+  </ul>
+</section>
