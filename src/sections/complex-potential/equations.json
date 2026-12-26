@@ -1,0 +1,16 @@
+{
+  "F": "F(z)=\\phi(x,y)+i\\,\\psi(x,y)",
+  "W": "W(z)=\\frac{dF}{dz}=u-iv",
+  "corner": "|W|=n\\,|A|\\,r^{\\,n-1},\\qquad n=\\frac{\\pi}{\\beta}",
+  "circle": "F(z)=f(z)+\\overline f\\!\\left(\\frac{R^2}{z}\\right)",
+  "blasius": "X-iY=\\frac{i\\rho}{2}\\oint W^2\\,dz,\\qquad M_0=-\\frac\\rho2\\,\\mathrm{Re}\\oint z\\,W^2\\,dz",
+  "moment": "M_0=2\\pi\\rho V_\\infty\\,\\mathrm{Im}\\!\\left(e^{-i\\alpha}B\\right)",
+  "chain": "W=\\frac{dF}{dz}=\\frac{dF/d\\zeta}{dz/d\\zeta}",
+  "jouk": "z=\\zeta+\\frac{c^2}{\\zeta}",
+  "vmax": "V_{\\max}=V_\\infty\\left(1+\\frac tc\\right)",
+  "cl": "c_l=2\\pi\\left(1+\\frac tc\\right)\\sin\\alpha",
+  "suction": "S=\\pi\\rho\\,C^2",
+  "sc": "\\frac{dz}{d\\zeta}=K\\prod_k(\\zeta-\\xi_k)^{\\beta_k/\\pi-1}",
+  "tunnel": "W=V_\\infty+\\frac{i\\Gamma}{2h\\,\\sinh(\\pi z/h)}",
+  "walls": "\\int_{-\\infty}^{\\infty}\\frac{\\rho V_\\infty\\Gamma}{h\\cosh(\\pi x/h)}\\,dx=\\rho V_\\infty\\Gamma=L'"
+}

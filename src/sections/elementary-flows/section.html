@@ -1,0 +1,320 @@
+<!-- One source for the notes and the slides. The comment at the top of ../thin-airfoil-theory/section.html lists what can be used. -->
+
+<section class="page" id="n-idea" data-title="The idea">
+  <div class="first">
+  <p class="eyebrow">Potential flow</p>
+  <h1>Elementary Flows</h1>
+  <dl class="facts"><div><dt>Level</dt><dd>Undergraduate. Two pages near the end are for graduate students.</dd></div><div><dt>Before you start</dt><dd>Vorticity, the stream function and the velocity potential.</dd></div><div><dt>Afterwards you can</dt><dd>turn a velocity into a pressure coefficient, and build flows around simple bodies and walls by adding elementary flows.</dd></div></dl>
+  </div>
+  <div class="r"><div>
+    <h2>The idea</h2>
+    <p>Air that comes from a uniform stream does not turn, except in boundary layers and wakes. If its density is constant as well, the whole flow is described by one function that satisfies Laplace’s equation, \(\nabla^2\phi=0\).</p>
+    <p>This equation is linear. If \(\phi_1\) and \(\phi_2\) are solutions, so is \(\phi_1+\phi_2\), and the velocities simply add. So we need only a few simple flows. Everything else is made by adding them.</p>
+  </div><aside>Three assumptions: no vorticity, constant density (Mach number below about 0.3), and no friction at the wall. The air slides along the surface.</aside></div>
+  {{fig:four}}
+  <div class="r"><div>
+    <p><b>What this theory can do.</b> It gives the velocity and the pressure outside of the boundary layer, and the lift of a body on which the flow stays attached.</p>
+    <p><b>What it cannot do.</b> It gives no friction, no separation and no drag in plane flow. For these, part 5 of the notes is needed.</p>
+  </div><aside>The pressures do not add. They depend on the square of the velocity. Always add the velocities first.</aside></div>
+</section>
+
+<section class="slide title" id="s-title" data-title="Elementary flows">
+  <p class="eyebrow">Potential flow</p>
+  <h2>Elementary Flows</h2>
+  <p class="big">Four simple flows, and a rule: add them</p>
+  {{fig:four}}
+</section>
+
+<section class="page" id="n-cp" data-title="The pressure coefficient">
+  <h2>The pressure coefficient</h2>
+  <div class="r"><div>
+    <p>In potential flow Bernoulli’s equation holds everywhere with one constant. With the freestream values \(p_\infty\) and \(V_\infty\),</p>
+    <div class="eq">\[ p+\tfrac12\rho V^2=p_\infty+\tfrac12\rho V_\infty^2 \]</div>
+    <p>Divide the pressure difference by the dynamic pressure \(q_\infty=\tfrac12\rho V_\infty^2\):</p>
+    {{eq:cp}}
+    <p>The pressure coefficient depends only on the ratio of the speeds. It is the same for a model and for the full-size body, and the same at 20 and at 60 m/s.</p>
+    <ul>
+      <li>\(C_p=1\) at a <b>stagnation point</b>, where \(V=0\). No higher value is possible in this flow.</li>
+      <li>\(C_p=0\) where the speed equals \(V_\infty\).</li>
+      <li>\(C_p<0\) where the air is faster. There is no lower limit in this theory.</li>
+    </ul>
+  </div><aside>The last form holds only for constant density. The definition holds for every flow.</aside></div>
+  <div class="r"><div>
+    <h3>Example 1: suction on a wing</h3>
+    <p class="problem">A glider flies at 30 m/s at sea level. At one point on the upper side the air moves at 45 m/s. Find the pressure coefficient there, and the pressure relative to \(p_\infty\).</p>
+    <p>\(C_p=1-(45/30)^2=\mathbf{{{v:e1.cp}}}\), and \(p-p_\infty=\tfrac12(1.225)(30)^2({{v:e1.cp}})=\mathbf{{{v:e1.p}}}\) Pa.</p>
+    <p>This is a small part of the atmospheric pressure, only {{v:e1.r}}%. Over a wing area of 10 m² it is a force of nearly 7000 N.</p>
+  </div><aside>Measured pressures are often plotted with \(-C_p\) upward, so that the upper side of a wing is also the upper curve.</aside></div>
+  <div class="key"><b>To remember.</b> First add the velocities. Then compute the pressure from \(C_p=1-(V/V_\infty)^2\).</div>
+</section>
+
+<section class="slide" id="s-cp" data-title="The pressure coefficient">
+  <h2>Speed gives pressure</h2>
+  <div class="c2 w">
+    <div>
+      {{eq:cp}}
+      <ul>
+        <li>stagnation point: \(C_p=1\)</li>
+        <li>undisturbed speed: \(C_p=0\)</li>
+        <li>faster: \(C_p<0\)</li>
+      </ul>
+    </div>
+    <div class="space"><span>\(V_\infty=30\) m/s, \(V=45\) m/s: find \(C_p\) and \(p-p_\infty\)</span></div>
+  </div>
+</section>
+
+<section class="page" id="n-laplace" data-title="The four elementary flows">
+  <h2>The four elementary flows</h2>
+  <div class="r"><div>
+    <p>Which conditions belong to Laplace’s equation? At a solid wall no air passes, \(\partial\phi/\partial n=0\), so the wall is a streamline. Far away the flow is the uniform stream. In plane flow the circulation around the body has to be given in addition. Then the solution is unique.</p>
+  </div><aside>The tangential velocity at the wall cannot be prescribed. Laplace’s equation has no room for a second condition.</aside></div>
+  <table>
+    <tr><th>Flow</th><th>\(\phi\)</th><th>\(\psi\)</th><th>Velocity</th></tr>
+    <tr><td>Uniform stream \(V_\infty\)</td><td>\(V_\infty x\)</td><td>\(V_\infty y\)</td><td>\(u=V_\infty\)</td></tr>
+    <tr><td>Source \(\Lambda\)</td><td>\(\dfrac\Lambda{2\pi}\ln r\)</td><td>\(\dfrac\Lambda{2\pi}\theta\)</td><td>\(V_r=\dfrac\Lambda{2\pi r}\)</td></tr>
+    <tr><td>Vortex \(\Gamma\) (clockwise)</td><td>\(-\dfrac\Gamma{2\pi}\theta\)</td><td>\(\dfrac\Gamma{2\pi}\ln r\)</td><td>\(V_\theta=-\dfrac\Gamma{2\pi r}\)</td></tr>
+    <tr><td>Doublet \(\kappa\)</td><td>\(\dfrac\kappa{2\pi}\dfrac{\cos\theta}r\)</td><td>\(-\dfrac\kappa{2\pi}\dfrac{\sin\theta}r\)</td><td>\(V_r=-\dfrac\kappa{2\pi}\dfrac{\cos\theta}{r^2}\)</td></tr>
+  </table>
+  <div class="r"><div>
+    <p><b>Source.</b> Air appears at a point and flows out in all directions. \(\Lambda\) is the volume flow per unit span. Through every circle passes the same amount, \(2\pi rV_r=\Lambda\). A negative \(\Lambda\) is a <b>sink</b>.</p>
+    <p><b>Vortex.</b> The exchange of \(\phi\) and \(\psi\) turns a source into a vortex. \(\phi\) increases with each turn: it has many values, because the vortex has circulation.</p>
+    <p><b>Doublet.</b> Bring a source and a sink of strength \(\Lambda\) together, the source on the upstream side, and let their distance \(l\) go to zero while \(\kappa=\Lambda l\) stays constant.</p>
+  </div><aside><p>At its center each of these flows has an infinite velocity. This is no problem as long as the center lies inside the body, where there is no air.</p><p>Here \(V_\theta\) is positive counterclockwise, as usual for polar coordinates.</p></aside></div>
+</section>
+
+<section class="slide" id="s-table" data-title="The four elementary flows">
+  <h2>Each one satisfies Laplace’s equation</h2>
+  <table>
+    <tr><td>Uniform stream</td><td>\(\psi=V_\infty y\)</td><td>\(u=V_\infty\)</td></tr>
+    <tr><td>Source</td><td>\(\psi=\dfrac\Lambda{2\pi}\theta\)</td><td>\(V_r=\dfrac\Lambda{2\pi r}\)</td></tr>
+    <tr><td>Vortex, clockwise</td><td>\(\psi=\dfrac\Gamma{2\pi}\ln r\)</td><td>\(V_\theta=-\dfrac\Gamma{2\pi r}\)</td></tr>
+    <tr><td>Doublet</td><td>\(\psi=-\dfrac\kappa{2\pi}\dfrac{\sin\theta}r\)</td><td>\(V_r=-\dfrac\kappa{2\pi}\dfrac{\cos\theta}{r^2}\)</td></tr>
+  </table>
+  <p class="ask">Which of them changes the volume flow through a circle, and which the circulation around it?</p>
+</section>
+
+<section class="page" id="n-halfbody" data-title="A source in a stream">
+  <h2>A source in a stream</h2>
+  <div class="r"><div>
+    <p>Put a source at the origin into a uniform stream from the left:</p>
+    {{eq:halfpsi}}
+    <p>Ahead of the source the two flows oppose each other. They cancel at the <b>stagnation point</b></p>
+    {{eq:halfstag}}
+    <p>The streamline that arrives there splits. On it \(\psi=\Lambda/2\). It separates the air of the source from the air of the stream. Since no air crosses it, we may replace it by a solid wall. Then the outer flow is the flow around a body: a <b>half-body</b>, with a round nose and no end.</p>
+    <p>Far downstream the air of the source moves with \(V_\infty\) and fills the width \(\Lambda/V_\infty\).</p>
+  </div><aside><p>To find \(\psi=\Lambda/2\), insert \(\theta=\pi\), \(y=0\): the line from the left to the stagnation point.</p><p>The flow inside the body has no meaning.</p></aside></div>
+  <div class="r"><div>
+    <p><b>Pressure.</b> With the angle \(\beta=\pi-\theta\), measured from the upstream direction, the surface is \(r=b\,\beta/\sin\beta\) and</p>
+    {{eq:halfcp}}
+    <p>It falls from 1 at the nose to its lowest value \({{v:h.cp}}\) at \(\beta={{v:h.beta}}^\circ\) and then returns slowly to 0.</p>
+    <h3>Example 2: the nose of a long body</h3>
+    <p class="problem">The front of a long body has the height \(h=0.30\) m far downstream. The stream has 40 m/s. Which source makes this shape, how far ahead of it is the nose, and what is the highest speed on the surface?</p>
+    <p>\(\Lambda=V_\infty h=\mathbf{{{v:e2.L}}}\) m²/s, and \(b=\Lambda/(2\pi V_\infty)=h/(2\pi)=\mathbf{{{v:e2.b}}}\) mm.</p>
+    <p>\(V_{\max}=V_\infty\sqrt{1-C_{p,\min}}=40\sqrt{{{v:h.one}}}=\mathbf{{{v:e2.V}}}\) m/s, whatever the height of the body is.</p>
+  </div><aside>The pressure is lower than \(p_\infty\) over most of the front. Integrated over the whole surface, the high pressure at the nose and the suction behind it balance exactly: the half-body has no drag.</aside></div>
+</section>
+
+<section class="slide" id="s-half" data-title="A source in a stream">
+  <h2>The dividing streamline can be a wall</h2>
+  <div class="c2 w">
+    <div>
+      {{eq:halfpsi}}
+      {{eq:halfstag}}
+      <p>Width far downstream: \(\Lambda/V_\infty\)</p>
+      <p class="ask">Where is the lowest pressure?</p>
+    </div>
+    <div class="space"><span>Find the stagnation point and the value of \(\psi\) on the dividing streamline</span></div>
+  </div>
+</section>
+
+<section class="page" id="n-explore" data-title="See it change">
+  <h2>See it change: half-body and oval</h2>
+  <p>A source at the origin and a sink of the same strength at the distance \(L\) behind it. With \(L=0\) there is no sink, and the body stays open.</p>
+  {{fig:body}}
+  <div class="r"><div>
+    <h3>Try this</h3>
+    <ol>
+      <li>Keep \(L=0\) and double \(\Lambda/V_\infty\). What changes in the shape, and what in the lowest \(C_p\)?</li>
+      <li>Now add the sink. Why does the body close?</li>
+      <li>Let \(L\) become small. Which simple shape does the body approach? What is the lowest \(C_p\) then?</li>
+      <li>Compare the pressure at the front and at the back of the oval. What does this say about the drag?</li>
+    </ol>
+  </div><aside>With \(\Lambda/V_\infty\) and \(L\) in meters, the picture does not depend on the speed.</aside></div>
+  <div class="lines"><span>What I found</span></div>
+</section>
+
+<section class="slide" id="s-live" data-title="Live: half-body and oval">
+  <h2>Add a sink, and the body closes</h2>
+  {{fig:body}}
+</section>
+
+<section class="page" id="n-closed" data-title="Closed bodies">
+  <h2>Closed bodies</h2>
+  <div class="r"><div>
+    <p>A body in a stream lets no air appear or disappear. So the strengths of all sources and sinks inside a closed body add up to zero:</p>
+    {{eq:closed}}
+    <p>A source and a sink on a line along the stream give the <b>Rankine oval</b>. Its nose and tail are the two stagnation points. For the source at \(x=0\) and the sink at \(x=L\) they lie at</p>
+    {{eq:oval}}
+    <p>More sources and sinks along the axis give other shapes. W. J. M. Rankine used this for the hulls of ships, and early airships were computed in this way.</p>
+  </div><aside><p>W. J. M. Rankine, 1871.</p><p>With surface sources and vortices, instead of a few points inside, the shape can be prescribed. This is a <b>panel method</b>.</p></aside></div>
+  <div class="r"><div>
+    <p><b>From the oval to the circle.</b> Let \(L\to0\) with \(\kappa=\Lambda L\) constant. The oval becomes a circle. A doublet in a uniform stream is the flow around a circular cylinder with the radius</p>
+    {{eq:radius}}
+    <p>This flow is so important that it has its own section, together with the lift that arises when a vortex is added.</p>
+    <h3>Example 3: a thin oval</h3>
+    <p class="problem">A source and a sink of 6.0 m²/s are 1.0 m apart in a stream of 30 m/s. Find the length and the height of the oval, and \(C_p\) at the middle of its side.</p>
+    <p>Length: \(\sqrt{L^2+4\,\dfrac{\Lambda L}{2\pi V_\infty}}=\sqrt{1+4({{v:e3.m}})}=\mathbf{{{v:e3.l}}}\) m.</p>
+    <p>At \(x=L/2\) the height \(h/2\) satisfies \(V_\infty\dfrac h2=\dfrac{\Lambda}{\pi}\arctan\dfrac Lh\). Iteration gives \(h=\mathbf{{{v:e3.h}}}\) m.</p>
+    <p>\(u=V_\infty+\dfrac{\Lambda}{2\pi}\cdot\dfrac{L}{(L/2)^2+(h/2)^2}={{v:e3.u}}\) m/s, so \(C_p=\mathbf{{{v:e3.cp}}}\).</p>
+  </div><aside>The equation for \(h\): on the body \(\psi\) is zero. Start with \(h=\Lambda/V_\infty\) on the right side and repeat.</aside></div>
+</section>
+
+<section class="page" id="n-images" data-title="Walls by images">
+  <h2>Walls by images</h2>
+  <div class="r"><div>
+    <p>A flat wall is easy to add. Put the mirror image of every element on the other side of the wall. By symmetry no air passes through the plane of the mirror, so this plane is a streamline.</p>
+    <ul>
+      <li>The image of a source is a source of the same sign.</li>
+      <li>The image of a vortex is a vortex of the opposite sign.</li>
+      <li>A stream parallel to the wall needs no image.</li>
+    </ul>
+  </div><aside>Uses: an airplane near the ground, a model between the walls of a wind tunnel, a jet that hits the ground.</aside></div>
+  {{fig:images}}
+  <div class="r"><div>
+    <h3>Example 4: a source near a wall</h3>
+    <p class="problem">A source \(\Lambda\) stands at the distance \(h\) from a wall, in air at rest. Find the velocity along the wall, the place where it is highest, and the force on the wall.</p>
+    <p>At the wall the normal parts of source and image cancel, and the parallel parts are equal:</p>
+    <div class="eq">\[ V_w=\frac{\Lambda}{\pi}\,\frac{x}{x^2+h^2} \]</div>
+    <p>It is highest at \(x=h\), with \(V_w=\Lambda/(2\pi h)\). The pressure at the wall is lower than \(p_\infty\) by \(\tfrac12\rho V_w^2\). Integration gives</p>
+    <div class="eq">\[ F'=\int_{-\infty}^\infty\tfrac12\rho V_w^2\,dx=\frac{\rho\Lambda^2}{4\pi h} \]</div>
+    <p>The wall is <b>pulled</b> toward the source, although air is blown at it.</p>
+  </div><aside><p>Integral: \(\int_{-\infty}^\infty\frac{x^2}{(x^2+h^2)^2}\,dx=\frac{\pi}{2h}\).</p><p><b>A vortex near a wall</b> is moved by its own image at the distance \(2h\) with the speed \(\Gamma/(4\pi h)\). The wake vortices of an airplane drift sideways in this way when they come close to the ground.</p></aside></div>
+</section>
+
+<section class="slide" id="s-images" data-title="Walls by images">
+  <h2>A mirror makes a wall</h2>
+  {{fig:images}}
+  <p class="ask">Which sign has the image of a source, and which that of a vortex?</p>
+</section>
+
+<section class="slide" id="s-example4" data-title="Example 4">
+  <h2>Example 4: a source near a wall</h2>
+  <p>A source \(\Lambda\) at the distance \(h\) from a wall. Find the velocity along the wall, its largest value, and the force on the wall.</p>
+  <div class="space tall"><span>Solution</span></div>
+  <p class="foot">Answers: \(V_w=\Lambda x/[\pi(x^2+h^2)]\), largest at \(x=h\), \(F'=\rho\Lambda^2/(4\pi h)\) toward the source</p>
+</section>
+
+<section class="page" id="n-three" data-title="Graduate: three dimensions">
+  <p class="eyebrow">Graduate</p>
+  <h2>Three dimensions</h2>
+  <div class="r"><div>
+    <p>In space a point source sends the volume flow \(\Lambda\) through every sphere, so the velocity falls faster, with \(1/r^2\):</p>
+    <div class="eq">\[ \phi=-\frac{\Lambda}{4\pi r},\qquad V_r=\frac{\Lambda}{4\pi r^2} \]</div>
+    <p><b>Axisymmetric half-body.</b> In a uniform stream the stagnation point is at the distance \(b=\sqrt{\Lambda/(4\pi V_\infty)}\) ahead of the source. Continuity in terms of the Stokes stream function gives the surface \(r=b/\sin(\theta/2)\) and the final radius \(2b\). With \(s=\sin(\theta/2)\) the pressure on it is</p>
+    {{eq:half3}}
+    <p>The lowest value is exactly \(-\tfrac13\), at \(s^2=\tfrac13\). The plane half-body reaches \({{v:h.cp}}\).</p>
+    <p><b>Sphere.</b> A three-dimensional doublet in a stream gives</p>
+    <div class="eq">\[ V_\theta=-\tfrac32V_\infty\sin\theta,\qquad C_p=1-\tfrac94\sin^2\theta \]</div>
+    <p>The highest speed is \(\tfrac32V_\infty\), against \(2V_\infty\) on a circular cylinder.</p>
+  </div><aside><p>The air can move aside in all directions, so it is disturbed less. For the same reason a pointed nose of revolution is less critical at transonic speed than a wing of the same thickness.</p><p>The Stokes stream function of a stream is \(\tfrac12V_\infty r^2\sin^2\theta\), that of the source \(-\frac{\Lambda}{4\pi}\cos\theta\).</p></aside></div>
+  {{fig:three}}
+  <div class="r"><div>
+    <p>In general the disturbance of a body far away is that of a doublet. It falls with \(1/r^2\) in plane flow and with \(1/r^3\) in space. This is why the side boundaries of a plane simulation must lie much farther away than those of a three-dimensional one. With lift, a plane flow even falls only with \(1/r\).</p>
+  </div><aside>For a plane airfoil with lift a far-field boundary at 20 chords still changes the angle of attack by about \(c_l/(4\pi\cdot20)\), a fourth of a degree at \(c_l=1\), unless a vortex is included in the boundary condition.</aside></div>
+</section>
+
+<section class="page" id="n-boundary" data-title="Graduate: sources on the surface">
+  <p class="eyebrow">Graduate</p>
+  <h2>Sources on the surface</h2>
+  <div class="r"><div>
+    <p>Which sources make a <b>given</b> shape? Cover its surface \(S\) with sources of strength \(\sigma(s)\) per unit length:</p>
+    <div class="eq">\[ \phi(\mathbf x)=\mathbf V_\infty\cdot\mathbf x+\frac1{2\pi}\oint_S\sigma(s)\,\ln|\mathbf x-\mathbf x(s)|\,ds \]</div>
+    <p>This satisfies Laplace’s equation and the condition far away. The condition at the wall gives \(\sigma\). Close to the surface a sheet of sources makes a jump of the normal velocity by \(\sigma\), one half to each side. So on the outer side</p>
+    {{eq:fredholm}}
+    <p>This is a Fredholm integral equation of the second kind. The body is replaced by its surface, and the whole space outside need not be divided into cells. A panel method solves it with \(\sigma\) constant on each of \(N\) short pieces. The result is a full, but well-conditioned system of \(N\) equations.</p>
+  </div><aside><p>J. L. Hess and A. M. O. Smith, 1967, solved this equation for general bodies.</p><p>Sources alone give a flow without circulation. For lift, vortices or doublets are added on the surface, together with the Kutta condition.</p></aside></div>
+  <div class="r"><div>
+    <h3>Example 5: the exact solution for a circle</h3>
+    <p class="problem">Solve {{ref:fredholm}} for a circular cylinder of radius \(R\) in a stream \(V_\infty\) along \(x\).</p>
+    <p>For two points on a circle \(\dfrac{\partial}{\partial n}\ln r=\dfrac{1}{2R}\), the same for every pair. The integral is therefore \(\dfrac{1}{4\pi R}\oint\sigma\,ds\), and it vanishes because the body is closed. What remains is</p>
+    <div class="eq">\[ \sigma=-2\mathbf V_\infty\cdot\mathbf n=-2V_\infty\cos\theta \]</div>
+    <p>Sources on the front, sinks on the back. The tangential velocity follows as \(-2V_\infty\sin\theta\): half from the stream and half from the sources.</p>
+  </div><aside><p>Geometry: with the angle \(\delta\) between the two points as seen from the center, their distance is \(2R\sin(\delta/2)\), and the angle between \(\mathbf n\) and the connecting line gives the factor \(\sin(\delta/2)\). The ratio is constant.</p><p>A good test for a new panel program: for the circle it must return \(-2V_\infty\cos\theta\).</p></aside></div>
+  <div class="space tall"><span>Check \(\oint\sigma\,ds=0\), and derive the tangential velocity from the sources</span></div>
+</section>
+
+<section class="slide" id="s-three" data-title="Three dimensions">
+  <p class="eyebrow">Graduate</p>
+  <h2>In space the air can move aside in all directions</h2>
+  {{fig:three}}
+</section>
+
+<section class="slide" id="s-boundary" data-title="Sources on the surface">
+  <p class="eyebrow">Graduate</p>
+  <h2>The shape is given, the sources are unknown</h2>
+  <div class="c2 w">
+    <div>
+      <div class="eq">\[ \frac\sigma2+\frac1{2\pi}\oint_S\sigma\,\frac{\partial\ln r}{\partial n}\,ds'=-\mathbf V_\infty\cdot\mathbf n \]</div>
+      <ul>
+        <li>One unknown function on the surface</li>
+        <li>Closed body: \(\oint\sigma\,ds=0\)</li>
+        <li>Circle: \(\sigma=-2V_\infty\cos\theta\)</li>
+      </ul>
+    </div>
+    <div class="space"><span>Solve it for the circle</span></div>
+  </div>
+</section>
+
+<section class="slide" id="s-summary" data-title="Summary">
+  <h2>What we know now</h2>
+  <div class="c2">
+    <div>
+      <ul>
+        <li>Laplace’s equation is linear: velocities add, pressures do not.</li>
+        <li>\(C_p=1-(V/V_\infty)^2\)</li>
+        <li>A streamline can be replaced by a wall.</li>
+      </ul>
+    </div>
+    <div>
+      <ul>
+        <li>A closed body contains sources of total strength zero.</li>
+        <li>A mirror image makes a flat wall.</li>
+      </ul>
+      <p class="ask">Next: a doublet and a vortex in a stream. Where does lift come from?</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="s-blank" data-title="Work space">
+  <div class="space tall"><span>Work space</span></div>
+</section>
+
+<section class="page" id="n-practice1" data-title="Practice: pressure and half-body">
+  <h2>Practice</h2>
+  <p class="intro">Work on the page, then enter your answer. Each problem has hints and a full solution.</p>
+  {{prob:1}}
+  {{prob:2}}
+</section>
+
+<section class="page" id="n-practice2" data-title="Practice: superposition and walls">
+  {{prob:3}}
+  {{prob:4}}
+</section>
+
+<section class="page" id="n-practice3" data-title="Practice: graduate problems">
+  {{prob:5}}
+  {{prob:6}}
+</section>
+
+<section class="page" id="n-reference" data-title="Key equations and further reading">
+  <h2>Key equations</h2>
+  <div class="keyeq"><div><h3>Pressure</h3>{{tex:cp}}<h3>Half-body</h3>{{tex:halfstag}}{{tex:halfcp}}</div><div><h3>Closed bodies</h3>{{tex:closed}}{{tex:radius}}<h3>In space</h3>{{tex:half3}}</div></div>
+  <h3>Symbols</h3>
+  <table class="sym">
+    <tr><td>\(\Lambda\)</td><td>strength of a source, volume flow per unit span</td><td>\(\kappa\)</td><td>strength of a doublet</td></tr>
+    <tr><td>\(\Gamma\)</td><td>circulation, positive clockwise</td><td>\(\phi\), \(\psi\)</td><td>velocity potential, stream function</td></tr>
+    <tr><td>\(C_p\)</td><td>pressure coefficient</td><td>\(\sigma\)</td><td>source strength per unit length of a surface</td></tr>
+  </table>
+  <h3>Go further</h3>
+  <ul class="refs"><li><b>Playground:</b> <a href="../playgrounds/potential-flow-builder.html">build a flow</a> from sources, vortices, doublets and a stream.</li><li><b>Colab notebook:</b> <a href="{{notebook}}">superposition, a body of prescribed shape, and a source panel method</a>, with exercises.</li><li>J. Katz and A. Plotkin, <i>Low-Speed Aerodynamics</i>, 2nd ed., Cambridge University Press, 2001.</li><li>J. D. Anderson, <i>Fundamentals of Aerodynamics</i>, McGraw-Hill. Elementary flows and their superposition.</li><li>J. L. Hess and A. M. O. Smith, “Calculation of potential flow about arbitrary bodies,” <i>Prog. Aeronaut. Sci.</i> 8, 1967, pp. 1–138.</li></ul>
+</section>

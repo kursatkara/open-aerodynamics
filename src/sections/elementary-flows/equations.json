@@ -1,0 +1,11 @@
+{
+  "cp": "C_p=\\frac{p-p_\\infty}{q_\\infty}=1-\\left(\\frac V{V_\\infty}\\right)^2",
+  "halfpsi": "\\psi=V_\\infty r\\sin\\theta+\\frac{\\Lambda}{2\\pi}\\,\\theta",
+  "halfstag": "x=-b,\\qquad b=\\frac{\\Lambda}{2\\pi V_\\infty}",
+  "halfcp": "C_p=\\frac{\\sin2\\beta}\\beta-\\frac{\\sin^2\\beta}{\\beta^2}",
+  "closed": "\\sum_i\\Lambda_i=0",
+  "oval": "x=\\frac L2\\pm\\sqrt{\\left(\\frac L2\\right)^2+\\frac{\\Lambda L}{2\\pi V_\\infty}}",
+  "radius": "R=\\sqrt{\\frac{\\kappa}{2\\pi V_\\infty}}",
+  "half3": "C_p=3s^4-2s^2",
+  "fredholm": "\\frac{\\sigma(s)}2+\\frac1{2\\pi}\\oint_S\\sigma(s')\\,\\frac{\\partial}{\\partial n}\\ln r(s,s')\\,ds'=-\\mathbf V_\\infty\\cdot\\mathbf n(s)"
+}

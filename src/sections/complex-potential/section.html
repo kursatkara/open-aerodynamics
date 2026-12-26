@@ -1,0 +1,340 @@
+<!-- One source for the notes and the slides. The comment at the top of ../thin-airfoil-theory/section.html lists what can be used. -->
+
+<section class="page" id="n-idea" data-title="The idea">
+  <div class="first">
+  <p class="eyebrow">Potential flow</p>
+  <h1>Complex Potential and Conformal Mapping</h1>
+  <dl class="facts"><div><dt>Level</dt><dd>Graduate.</dd></div><div><dt>Before you start</dt><dd>Elementary flows, the lifting cylinder, and functions of a complex variable.</dd></div><div><dt>Afterwards you can</dt><dd>write a plane flow as one complex function, compute forces and moments from it, and turn the flow around a circle into the flow around another shape.</dd></div></dl>
+  </div>
+  <div class="r"><div>
+    <h2>The idea</h2>
+    <p>In plane potential flow the velocity potential \(\phi\) and the stream function \(\psi\) both satisfy Laplace’s equation, and their lines cross at right angles. Exactly such pairs are the real and the imaginary part of a differentiable function of \(z=x+iy\).</p>
+    <p>So every differentiable function \(F(z)\) is a plane potential flow. A change of the variable \(z\) gives a new flow around a new shape. The flow around a circle, which is known, becomes the flow around an ellipse, a plate or an airfoil.</p>
+  </div><aside><p>The notation follows aerodynamics: \(\Gamma\) is positive clockwise, and the stream comes from the left.</p><p>In this section \(i=\sqrt{-1}\), and \(\overline{z}=x-iy\) is the conjugate of \(z\).</p></aside></div>
+  {{fig:map}}
+  <div class="r"><div>
+    <p>The method is exact, and it gives formulas. Computers now solve such flows for any shape in a fraction of a second. Mapping is still used to understand the flow at edges and corners, to derive forces, to correct for the walls of a wind tunnel, and to test numerical methods.</p>
+  </div><aside>All three pictures have the same circulation and the same angle of attack, \(10^\circ\).</aside></div>
+</section>
+
+<section class="slide title" id="s-title" data-title="Complex potential and conformal mapping">
+  <p class="eyebrow">Potential flow</p>
+  <h2>Complex Potential and Conformal Mapping</h2>
+  <p class="big">One function, one flow. A new variable, a new shape.</p>
+  {{fig:map}}
+</section>
+
+<section class="page" id="n-potential" data-title="The complex potential">
+  <h2>The complex potential</h2>
+  <div class="r"><div>
+    <p>Combine the potential and the stream function in one function of \(z=x+iy\):</p>
+    {{eq:F}}
+    <p>The derivative of \(F\) must not depend on the direction of \(dz\). Along \(x\) it is \(\phi_x+i\psi_x=u-iv\). Along \(y\) it is \((\phi_y+i\psi_y)/i=\psi_y-i\phi_y\), which is \(u-iv\) again. The two agree because \(u=\phi_x=\psi_y\) and \(v=\phi_y=-\psi_x\), the equations of Cauchy and Riemann. So</p>
+    {{eq:W}}
+    <p>\(W\) is the <b>complex velocity</b>. Its size is the speed, and its imaginary part is \(-v\).</p>
+  </div><aside><p>\(\phi_x\) stands for \(\partial\phi/\partial x\).</p><p>\(|W|^2=W\overline W=u^2+v^2\), which is all that the pressure needs.</p></aside></div>
+  <table>
+    <tr><th>flow</th><th>\(F(z)\)</th><th>\(W(z)\)</th></tr>
+    <tr><td>stream \(V_\infty\) at the angle \(\alpha\)</td><td>\(V_\infty e^{-i\alpha}z\)</td><td>\(V_\infty e^{-i\alpha}\)</td></tr>
+    <tr><td>source \(\Lambda\)</td><td>\(\dfrac{\Lambda}{2\pi}\ln z\)</td><td>\(\dfrac{\Lambda}{2\pi z}\)</td></tr>
+    <tr><td>clockwise vortex \(\Gamma\)</td><td>\(\dfrac{i\Gamma}{2\pi}\ln z\)</td><td>\(\dfrac{i\Gamma}{2\pi z}\)</td></tr>
+    <tr><td>doublet \(\kappa\)</td><td>\(\dfrac{\kappa}{2\pi z}\)</td><td>\(-\dfrac{\kappa}{2\pi z^2}\)</td></tr>
+  </table>
+  <div class="r"><div>
+    <p>Replace \(z\) by \(z-z_0\) to move a flow to the point \(z_0\). A source and a vortex at the same point have the common strength \(\Lambda+i\Gamma\).</p>
+    <h3>Example 1: a velocity from the complex potential</h3>
+    <p class="problem">Find the velocity of \(F=8z+\dfrac{4+i\,9}{2\pi}\ln z\) at \(z=1+i\). Lengths are in m, speeds in m/s.</p>
+    <p>\(W=8+\dfrac{4+9i}{2\pi(1+i)}=8+\dfrac{(4+9i)(1-i)}{4\pi}=8+\dfrac{13+5i}{4\pi}={{v:e1.a}}+{{v:e1.b}}\,i\), so \(u=\mathbf{{{v:e1.a}}}\) m/s and \(v=\mathbf{{{v:e1.v}}}\) m/s.</p>
+  </div><aside>It is a stream of 8 m/s, a source of 4 m²/s and a clockwise vortex of 9 m²/s.</aside></div>
+</section>
+
+<section class="slide" id="s-potential" data-title="The complex potential">
+  <h2>One function for both</h2>
+  <div class="c2 w">
+    <div>
+      {{eq:F}}
+      {{eq:W}}
+      <ul>
+        <li>source: \(W=\Lambda/(2\pi z)\)</li>
+        <li>clockwise vortex: \(W=i\Gamma/(2\pi z)\)</li>
+      </ul>
+      <p class="ask">Why is it \(u-iv\) and not \(u+iv\)?</p>
+    </div>
+    <div class="space"><span>Differentiate along \(x\) and along \(y\)</span></div>
+  </div>
+</section>
+
+<section class="page" id="n-corner" data-title="Corners and edges">
+  <h2>Corners and edges</h2>
+  <div class="r"><div>
+    <p>The power \(F=A\,z^n\) has the stream function \(\psi=A\,r^n\sin n\theta\). It is zero on the rays \(\theta=0\) and \(\theta=\pi/n\). Both can be walls, and the flow between them turns through a corner:</p>
+    {{eq:corner}}
+    <p>where \(\beta=\pi/n\) is the angle that is filled with air.</p>
+  </div><aside>\(\beta=180^\circ\) is a flat wall, \(90^\circ\) an inside corner, \(270^\circ\) an outside corner, \(360^\circ\) the edge of a thin plate.</aside></div>
+  {{fig:corner}}
+  <div class="r"><div>
+    <ul>
+      <li><b>Inside corner</b>, \(\beta<180^\circ\): the speed falls to zero. The corner is a stagnation point.</li>
+      <li><b>Outside corner</b>, \(\beta>180^\circ\): the speed grows without limit. A real flow separates there, or the corner has a small radius.</li>
+      <li><b>Edge of a plate</b>, \(\beta=360^\circ\): the speed grows as \(1/\sqrt r\). This is the singular pressure at the leading edge in thin airfoil theory.</li>
+    </ul>
+    <p>The same powers appear in boundary layers: on a wedge the outer speed is \(U\sim x^{m}\) with \(m=n-1\).</p>
+  </div><aside><p>The strength \(A\) is not fixed by the corner. The rest of the flow decides it.</p><p>The law of the speed near a corner is useful for grids: there the cells must be small, or the error spreads into the whole flow.</p></aside></div>
+</section>
+
+<section class="slide" id="s-corner" data-title="Live: corners">
+  <h2>Slow inside, fast outside</h2>
+  {{fig:corner}}
+</section>
+
+<section class="page" id="n-circle" data-title="A circle in any flow">
+  <h2>A circle in any flow</h2>
+  <div class="r"><div>
+    <p>Let \(f(z)\) be the potential of a flow without the cylinder, with all its sources and vortices outside of \(|z|=R\). Then</p>
+    {{eq:circle}}
+    <p>is the flow with the cylinder in it. On the circle \(\overline z=R^2/z\), so the second term is the conjugate of the first. The sum is real, \(\psi=0\), and the circle is a streamline. This is the <b>circle theorem</b> of Milne-Thomson.</p>
+    <p><b>A stream at the angle \(\alpha\)</b> gives, with a vortex at the center,</p>
+    <div class="eq">\[ F=V_\infty\left(z\,e^{-i\alpha}+\frac{R^2}{z}\,e^{i\alpha}\right)+\frac{i\Gamma}{2\pi}\ln\frac zR \]</div>
+    <p><b>A vortex at \(z=b\)</b> gives two images: one of strength \(-\Gamma\) at \(R^2/b\) and one of strength \(+\Gamma\) at the center. The total circulation of the cylinder stays zero.</p>
+  </div><aside><p>\(\overline f\) is the function with all its coefficients conjugated.</p><p>L. M. Milne-Thomson, 1940.</p><p>The point \(R^2/b\) is the mirror image of \(b\) in the circle.</p></aside></div>
+  {{fig:images}}
+  <div class="r"><div>
+    <h3>Example 2: a vortex passes a pillar</h3>
+    <p class="problem">A vortex with \(\Gamma=15\) m²/s is 3 m from the axis of a round pillar with the radius 2 m, in air at rest. How fast does it move, and where?</p>
+    <p>Its images move it, not the vortex itself:</p>
+    <div class="eq">\[ V=\frac{\Gamma}{2\pi}\left(\frac{1}{b-R^2/b}-\frac1b\right)=\frac{\Gamma R^2}{2\pi\,b\,(b^2-R^2)} \]</div>
+    <p>With the numbers \(V=\dfrac{15(4)}{2\pi(3)(5)}=\mathbf{{{v:e2.V}}}\) m/s. It circles around the pillar at a constant distance, once in {{v:e2.T}} s.</p>
+  </div><aside>The nearer image is stronger, so a clockwise vortex goes counterclockwise around the pillar. In the picture it moves up.</aside></div>
+</section>
+
+<section class="slide" id="s-circle" data-title="The circle theorem">
+  <h2>Put a circle into any flow</h2>
+  <div class="c2 w">
+    <div>
+      {{eq:circle}}
+      <p class="tag">On the circle the sum is real</p>
+      <p class="ask">A vortex near a cylinder: where are its images?</p>
+    </div>
+    <div class="space"><span>Show that \(\psi=0\) on \(|z|=R\)</span></div>
+  </div>
+</section>
+
+<section class="page" id="n-blasius" data-title="Forces from the complex velocity">
+  <h2>Forces from the complex velocity</h2>
+  <div class="r"><div>
+    <p>Bernoulli’s equation gives the pressure from \(W\overline W\). On the wall the velocity is parallel to \(dz\), and the force \((X,Y)\) and the moment about the origin become integrals of \(W^2\) (H. Blasius, 1910):</p>
+    {{eq:blasius}}
+    <p>\(M_0\) is positive counterclockwise. \(W\) is differentiable outside of the body, so the contour may be any curve around it.</p>
+    <p>Far away every flow around a closed body has the form</p>
+    <div class="eq">\[ W=V_\infty e^{-i\alpha}+\frac{i\Gamma}{2\pi z}+\frac{B}{z^2}+\dots \]</div>
+    <p>Only the terms with \(1/z\) contribute to an integral around a closed curve, and \(\oint dz/z=2\pi i\). In \(W^2\) this term is \(iV_\infty e^{-i\alpha}\Gamma/(\pi z)\). Therefore</p>
+    <div class="eq">\[ X-iY=-i\rho V_\infty\Gamma\,e^{-i\alpha},\qquad X+iY=\rho V_\infty\Gamma\,e^{i(\alpha+\pi/2)} \]</div>
+    <p>The force is \(\rho V_\infty\Gamma\), normal to the stream. This is the Kutta–Joukowski theorem for every shape.</p>
+  </div><aside>The contour runs counterclockwise. No fluid is created inside the body, so the term with \(1/z\) has no source.</aside></div>
+  <div class="r"><div>
+    <p><b>The moment</b> needs the term with \(1/z\) in \(zW^2\):</p>
+    {{eq:moment}}
+    <p>The coefficient \(B\) depends on the shape. For the circle \(B=-V_\infty R^2e^{i\alpha}\), and the moment is zero.</p>
+    <h3>Example 3: the moment of an ellipse</h3>
+    <p class="problem">An elliptic strut has a chord of 0.30 m and a thickness of 0.06 m. Without circulation, at 40 m/s and 5° at sea level, find its moment per unit span.</p>
+    <p>The next page gives \(B=-V_\infty\,(a^2e^{i\alpha}-c^2e^{-i\alpha})\). With the half-axes \(A_1\) and \(B_1\) and \(4c^2=A_1^2-B_1^2\) the moment is</p>
+    <div class="eq">\[ M_0=-\tfrac12\pi\rho V_\infty^2\,(A_1^2-B_1^2)\sin2\alpha \]</div>
+    <p>\(A_1^2-B_1^2=0.15^2-0.03^2=0.0216\) m², so \(M_0=-\tfrac12\pi(1.225)(1600)(0.0216)\sin10^\circ=\mathbf{{{v:e3.M}}}\) N·m/m.</p>
+  </div><aside>The minus sign means nose up in a stream from the left. The moment turns a slender body across the flow. A falling sheet of paper turns broadside for this reason, and a fuselage reduces the stability of an airplane.</aside></div>
+</section>
+
+<section class="slide" id="s-blasius" data-title="Forces">
+  <h2>Forces from one integral</h2>
+  <div class="c2 w">
+    <div>
+      <div class="eq">\[ X-iY=\frac{i\rho}{2}\oint W^2\,dz \]</div>
+      <p class="tag">Only \(\boldsymbol{1/z}\) counts</p>
+      <div class="eq">\[ \oint\frac{dz}{z}=2\pi i \]</div>
+      <p class="ask">What does the \(1/z^2\) term of \(W\) do?</p>
+    </div>
+    <div class="space"><span>Square \(W=V_\infty+\dfrac{i\Gamma}{2\pi z}+\dots\)</span></div>
+  </div>
+</section>
+
+<section class="page" id="n-mapping" data-title="Conformal mapping">
+  <h2>Conformal mapping</h2>
+  <div class="r"><div>
+    <p>Let \(\zeta\) be the plane of the circle and \(z=g(\zeta)\) the plane of the body. Points that correspond to each other get the same potential \(F\). Then the streamlines go over into streamlines, and</p>
+    {{eq:chain}}
+    <p>Near a point where \(g'\ne0\) the mapping only turns and enlarges. Angles are preserved: it is <b>conformal</b>. Circulations and source strengths do not change, because they are differences of \(\phi\) and \(\psi\).</p>
+    <p><b>At a point with \(g'=0\)</b> angles are not preserved. If \(g'\) has a simple zero there, angles are doubled. A smooth wall, \(180^\circ\), becomes the edge of a plate, \(360^\circ\). There \(W\) is infinite, unless \(dF/d\zeta\) is also zero. This is the Kutta condition in the plane of the circle: the rear stagnation point must be at the point that becomes the trailing edge.</p>
+  </div><aside><p>For the same flow far away, \(g(\zeta)\to\zeta\) for large \(\zeta\).</p><p>Lift needs only \(\rho\), \(V_\infty\) and \(\Gamma\). None of them changes, so the body has the lift of its circle.</p></aside></div>
+  <div class="r"><div>
+    <h3>The mapping of Joukowski</h3>
+    {{eq:jouk}}
+    <p>A circle with the radius \(a>c\) around the origin becomes an ellipse with the half-axes</p>
+    <div class="eq">\[ A_1=a+\frac{c^2}{a},\qquad B_1=a-\frac{c^2}{a} \]</div>
+    <p>For \(a=c\) the ellipse is a flat plate with the chord \(4c\). A circle whose center is moved off the origin becomes an airfoil with a cusp at the trailing edge.</p>
+    <p><b>Ellipse at zero angle.</b> The highest speed is at the thickest point:</p>
+    {{eq:vmax}}
+  </div><aside><p>Put \(\zeta=ae^{i\theta}\) into the mapping: \(x=A_1\cos\theta\), \(y=B_1\sin\theta\).</p><p>Joukowski airfoils and their pressures: <a href="circulation-and-kutta-condition.html">the section on circulation and the Kutta condition</a>.</p><p>For the circle \(t/c=1\), and the speed is \(2V_\infty\).</p></aside></div>
+  <div class="lines"><span>Derive \(V_{\max}\) from the chain rule at \(\zeta=ia\)</span></div>
+</section>
+
+<section class="slide" id="s-mapping" data-title="Conformal mapping">
+  <h2>The same potential in a new plane</h2>
+  <div class="c2 w">
+    <div>
+      {{eq:chain}}
+      {{eq:jouk}}
+      <ul>
+        <li>circle \(a>c\): ellipse</li>
+        <li>circle \(a=c\): flat plate</li>
+      </ul>
+      <p class="ask">Where is \(dz/d\zeta=0\)?</p>
+    </div>
+    <div class="space"><span>Map the circle \(\zeta=ae^{i\theta}\)</span></div>
+  </div>
+</section>
+
+<section class="page" id="n-explore" data-title="See it change">
+  <h2>See it change</h2>
+  {{fig:ellipse}}
+  <div class="r"><div>
+    <h3>Try this</h3>
+    <ol>
+      <li>Set the angle to \(0\). Compare the lowest \(C_p\) with \(1-(1+t/c)^2\).</li>
+      <li>Set \(t/c=1\). Which flow is this?</li>
+      <li>Make the ellipse thin at a small angle. What happens at the leading edge?</li>
+      <li>Compare the lift coefficients of a thin and of a thick ellipse at the same angle.</li>
+    </ol>
+  </div><aside><p>The circulation is chosen so that the rear stagnation point is at the rear end of the long axis.</p><p>A real ellipse has a round rear, and the boundary layer decides where the flow leaves it. Its lift is smaller.</p></aside></div>
+  <div class="lines"><span>What I found</span></div>
+</section>
+
+<section class="slide" id="s-live" data-title="Live: ellipse and plate">
+  <h2>From a circle to a plate</h2>
+  {{fig:ellipse}}
+</section>
+
+<section class="page" id="n-plate" data-title="The force on a leading edge">
+  <h2>The force on a leading edge</h2>
+  <div class="r"><div>
+    <p>With \(\Gamma=4\pi V_\infty a\sin\alpha\) the ellipse has the lift coefficient</p>
+    {{eq:cl}}
+    <p>For the plate \(c_l=2\pi\sin\alpha\), as in thin airfoil theory, but now for any angle.</p>
+    <p>There seems to be a contradiction. The pressure acts normal to the plate, so the force should lean back and have a drag. The theorem says that the force is normal to the stream. The difference is a force along the plate at its leading edge, the <b>leading-edge suction</b>.</p>
+    <p>Near an edge the speed is \(V=C/\sqrt s\) at the distance \(s\). On a small circle around the edge, Blasius’ theorem with \(W^2=C^2/s\) gives the finite force</p>
+    {{eq:suction}}
+    <p>Infinite pressure on an edge of zero thickness gives a finite force.</p>
+  </div><aside><p>The integral of \(W^2=C^2/s\) around the edge is \(2\pi i\,C^2\), and \(\tfrac12\rho\cdot2\pi C^2=\pi\rho C^2\).</p><p>On the plate \(C=V_\infty\sin\alpha\sqrt c\).</p></aside></div>
+  <div class="r"><div>
+    <h3>Example 4: a plate at 6°</h3>
+    <p class="problem">A flat plate with a chord of 0.5 m is at 6° in a stream of 30 m/s at sea level. Find the lift, the normal force and the suction per unit span.</p>
+    <p>\(L'=\tfrac12(1.225)(900)(0.5)(2\pi\sin6^\circ)=\mathbf{{{v:e4.L}}}\) N/m. The pressure gives the normal force \(N'=L'\cos\alpha={{v:e4.N}}\) N/m. The suction is \(S=L'\sin\alpha=\mathbf{{{v:e4.S}}}\) N/m.</p>
+    <p>Along the stream: \(N'\sin\alpha-S\cos\alpha=0\).</p>
+    <p><b>A sharp edge loses the suction.</b> The flow separates there. If the normal force stays the same, a drag \(N'\sin\alpha\) appears, here {{v:e4.D}} N/m. A rounded nose keeps most of the suction, and this is one reason for the shape of airfoils at low speed.</p>
+  </div><aside>On highly swept wings the lost suction appears again as lift of a vortex above the wing. In unsteady flow the suction is used to predict when a vortex forms at the leading edge.</aside></div>
+</section>
+
+<section class="slide" id="s-plate" data-title="Leading-edge suction">
+  <h2>A force on an edge without thickness</h2>
+  <div class="c2 w">
+    <div>
+      {{eq:suction}}
+      {{eq:cl}}
+      <p class="ask">What is lost when the edge is sharp?</p>
+    </div>
+    <div class="space"><span>Balance the forces on the plate at the angle \(\alpha\)</span></div>
+  </div>
+</section>
+
+<section class="page" id="n-channel" data-title="Polygons and channels">
+  <h2>Polygons and channels</h2>
+  <div class="r"><div>
+    <p>The boundary of a polygon is also a mapped line. <b>Schwarz and Christoffel</b> found the mapping of the upper half of the \(\zeta\) plane into a polygon with the angles \(\beta_k\) at the images of the points \(\xi_k\):</p>
+    {{eq:sc}}
+    <p>A strip of height \(h\) is a polygon with two corners at infinity. Its mapping is \(z=\frac h\pi\ln\zeta\). A vortex in the middle of the strip becomes</p>
+    {{eq:tunnel}}
+    <p>This is an airfoil in a wind tunnel, seen from far away.</p>
+  </div><aside>The angles near each \(\xi_k\) are the corner flows of an earlier page.</aside></div>
+  {{fig:channel}}
+  <div class="r"><div>
+    <p>On the walls the vortex adds the speed \(\pm\Gamma/[2h\cosh(\pi x/h)]\). The pressure difference between the walls, added over \(x\):</p>
+    {{eq:walls}}
+    <p>In a tunnel the walls carry the entire lift, and pressure holes in the walls can measure it.</p>
+    <h3>Example 5: how long must the row of holes be?</h3>
+    <p class="problem">A test section is 1.0 m high. The holes reach 0.5 m, or 1.5 m, before and behind the model. Which part of the lift do they measure?</p>
+    <p>The share between \(-\ell\) and \(\ell\) is \(\dfrac2\pi\arctan\!\left(\sinh\dfrac{\pi\ell}h\right)\): <b>{{v:e5.a}}%</b> for 0.5 m and <b>{{v:e5.b}}%</b> for 1.5 m.</p>
+  </div><aside>The same mapping gives a row of equal vortices, with \(\cot\) in place of \(1/\sinh\). It is the simplest model of a cascade of blades.</aside></div>
+</section>
+
+<section class="slide" id="s-channel" data-title="Walls carry the lift">
+  <h2>A vortex between two walls</h2>
+  {{fig:channel}}
+</section>
+
+<section class="slide" id="s-summary" data-title="Summary">
+  <h2>What we know now</h2>
+  <div class="c2">
+    <div>
+      <ul>
+        <li>\(W=dF/dz=u-iv\)</li>
+        <li>The circle theorem puts a cylinder into any flow.</li>
+        <li>Blasius: forces need only the terms with \(1/z\).</li>
+      </ul>
+    </div>
+    <div>
+      <ul>
+        <li>A mapping changes the shape. \(\Gamma\), and so the lift, stays.</li>
+        <li>Edges have a finite suction force.</li>
+      </ul>
+      <p class="ask">Which flows cannot be treated in this way?</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="s-blank" data-title="Work space">
+  <div class="space tall"><span>Work space</span></div>
+</section>
+
+<section class="page" id="n-limits" data-title="Where the method ends">
+  <h2>Where the method ends</h2>
+  <div class="r"><div>
+    <p>The method needs a plane, steady, irrotational flow of constant density. Complex numbers have two components, so there is no such method for a wing of finite span or for a round body. The flow of a gas at high subsonic speed does not satisfy Laplace’s equation. Unsteady flow is possible if the vortices in the wake are added.</p>
+    <p><b>What is it used for today?</b></p>
+    <ul>
+      <li><b>Exact test cases.</b> A panel method or an Euler solver must reproduce the ellipse or the Joukowski airfoil. The error against the exact solution shows its order of accuracy.</li>
+      <li><b>Grids.</b> Mappings of a circle give smooth orthogonal grids around airfoils.</li>
+      <li><b>Theory.</b> The unsteady airfoil theories of Theodorsen and of Wagner, and models of the leading-edge vortex, are written in the plane of the circle.</li>
+      <li><b>Design.</b> The inverse methods of Lighthill and of Eppler find the shape that has a given speed on its surface.</li>
+    </ul>
+  </div><aside><p>A numerical method can find the mapping for any airfoil: the method of Theodorsen, 1931, was the first with practical accuracy.</p><p>Inverse design has three conditions: the speed far away must be \(V_\infty\), and the contour must close in \(x\) and in \(y\).</p></aside></div>
+  <div class="lines"><span>Derive the potential of a row of vortices with the distance \(s\)</span></div>
+</section>
+
+<section class="page" id="n-practice1" data-title="Practice: complex velocity">
+  <h2>Practice</h2>
+  <p class="intro">Work on the page, then enter your answer. Each problem has hints and a full solution.</p>
+  {{prob:1}}
+  {{prob:2}}
+</section>
+
+<section class="page" id="n-practice2" data-title="Practice: circles and ellipses">
+  {{prob:3}}
+  {{prob:4}}
+</section>
+
+<section class="page" id="n-practice3" data-title="Practice: edges and walls">
+  {{prob:5}}
+  {{prob:6}}
+</section>
+
+<section class="page" id="n-reference" data-title="Key equations and further reading">
+  <h2>Key equations</h2>
+  <div class="keyeq"><div><h3>Flow</h3>{{tex:W}}{{tex:circle}}{{tex:chain}}</div><div><h3>Force</h3>{{tex:blasius}}<h3>Mapping</h3>{{tex:jouk}}{{tex:cl}}</div></div>
+  <h3>Symbols</h3>
+  <table class="sym">
+    <tr><td>\(F\), \(W\)</td><td>complex potential, complex velocity</td><td>\(z\), \(\zeta\)</td><td>planes of the body and of the circle</td></tr>
+    <tr><td>\(X\), \(Y\), \(M_0\)</td><td>force and moment per unit span</td><td>\(\Gamma\), \(\Lambda\), \(\kappa\)</td><td>circulation (clockwise), source, doublet</td></tr>
+    <tr><td>\(a\), \(c\)</td><td>radius of the circle, constant of the mapping</td><td>\(A_1\), \(B_1\)</td><td>half-axes of the ellipse</td></tr>
+    <tr><td>\(S\), \(C\)</td><td>suction force, strength of the edge</td><td>\(h\)</td><td>distance of the walls</td></tr>
+  </table>
+  <h3>Go further</h3>
+  <ul class="refs"><li><b>Colab notebook:</b> <a href="{{notebook}}">mapped streamlines, forces by contour integrals, and an exact test for a panel method</a>, with exercises.</li><li>L. M. Milne-Thomson, <i>Theoretical Aerodynamics</i>, 4th ed., Macmillan, 1966 (Dover, 1973).</li><li>H. Glauert, <i>The Elements of Aerofoil and Airscrew Theory</i>, 2nd ed., Cambridge University Press, 1947.</li><li>J. Katz and A. Plotkin, <i>Low-Speed Aerodynamics</i>, 2nd ed., Cambridge University Press, 2001.</li><li>T. A. Driscoll and L. N. Trefethen, <i>Schwarz–Christoffel Mapping</i>, Cambridge University Press, 2002.</li></ul>
+</section>
