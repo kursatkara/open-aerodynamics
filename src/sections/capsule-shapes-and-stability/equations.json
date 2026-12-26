@@ -1,0 +1,18 @@
+{
+  "newton": "C_p=C_{p,\\max}\\sin^2\\delta",
+  "cpmax": "C_{p,\\max}=2-\\varepsilon,\\qquad\\varepsilon=\\frac{\\rho_\\infty}{\\rho_2}",
+  "CA": "C_A=C_{p,\\max}\\left[\\sin^2\\theta+\\frac{b^2}2\\cos^4\\theta\\right],\\qquad b=\\frac{R_n}{R}",
+  "CNa": "C_{N\\alpha}=C_{p,\\max}\\cos^2\\theta\\left[1-\\frac{b^2}2\\cos^2\\theta\\right]",
+  "CL": "C_L=C_N\\cos\\alpha-C_A\\sin\\alpha",
+  "CD": "C_D=C_A\\cos\\alpha+C_N\\sin\\alpha",
+  "CLa": "C_{L\\alpha}=C_{N\\alpha}-C_A",
+  "xcp": "\\frac{x_{cp}}d=\\frac2{3\\sin2\\theta}\\quad\\text{(sharp cone, from its tip)}",
+  "Cma": "C_{m\\alpha}=-C_{N\\alpha}\\,\\frac{x_{cp}-x_{cg}}d",
+  "Cm": "C_m=C_{m\\alpha}\\,\\alpha-C_A\\,\\frac{z_{cg}}d",
+  "trim": "\\alpha_T=\\frac{C_A}{C_{m\\alpha}}\\,\\frac{z_{cg}}d",
+  "LD": "\\frac LD\\approx-\\left(1-\\frac{C_{N\\alpha}}{C_A}\\right)\\alpha",
+  "meanA": "C_A=C_{p,\\max}\\,\\langle\\sin^2\\delta\\rangle",
+  "meanN": "C_{N\\alpha}=C_{p,\\max}\\,\\langle\\cos^2\\delta\\rangle",
+  "sum": "C_A+C_{N\\alpha}=C_{p,\\max}",
+  "center": "x_{cp}=\\frac{\\langle\\cos^2\\delta\\,(x+r\\tan\\delta)\\rangle}{\\langle\\cos^2\\delta\\rangle}"
+}

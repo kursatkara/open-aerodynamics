@@ -1,0 +1,336 @@
+<!-- One source for the notes and the slides. The comment at the top of ../thin-airfoil-theory/section.html lists what can be used. -->
+
+<!-- ===================================================== the idea ===================================================== -->
+<section class="page" id="n-idea" data-title="The idea">
+  <div class="first">
+    <p class="eyebrow">Compressible flow</p>
+    <h1>Supersonic Airfoils</h1>
+    <dl class="facts">
+      <div><dt>Level</dt><dd>Undergraduate. Two pages near the end are for graduate students.</dd></div>
+      <div><dt>Before you start</dt><dd><a href="oblique-shocks-expansion-waves.html">Oblique shocks and expansion waves</a>.</dd></div>
+      <div><dt>Afterwards you can</dt><dd>find lift and wave drag of a thin supersonic airfoil with linear theory and with shock-expansion theory, choose its thickness, and say where the lift acts.</dd></div>
+    </dl>
+  </div>
+  <div class="r"><div>
+    <h2>The idea</h2>
+    <p>A supersonic stream gets no warning of the airfoil. Each piece of the surface turns the flow that arrives, through a shock or a fan, and the pressure on it depends only on what lies <i>ahead</i> of it. The upper and the lower side do not know of each other.</p>
+  </div><aside>In subsonic flow every part of the airfoil acts on every other. A panel method has to solve for all of them at once.</aside></div>
+  {{fig:plate}}
+  <div class="r"><div>
+    <p>A flat plate shows what follows. The pressure is constant on each side, low above and high below. The force is normal to the plate, so it leans backward by \(\alpha\). There is no friction and no separation in this picture, and still there is drag:</p>
+    <div class="eq">\[ c_d=c_l\tan\alpha \]</div>
+    <p>This is <b>wave drag</b>. The shocks raise the entropy, and the waves carry momentum away from the plate.</p>
+    <div class="key"><b>To remember.</b> In supersonic flow both lift and thickness cost wave drag, even without friction. So supersonic airfoils are thin, with sharp edges.</div>
+  </div><aside>A subsonic flat plate has no drag in ideal flow. There the suction at the rounded path around the nose pulls it forward. In supersonic flow nothing goes around the nose.</aside></div>
+</section>
+
+<section class="slide title" id="s-title" data-title="Supersonic airfoils">
+  <p class="eyebrow">Compressible flow</p>
+  <h2>Supersonic Airfoils</h2>
+  <p class="big">Why does a wing have drag without friction?</p>
+  {{fig:plate}}
+</section>
+
+<section class="slide" id="s-plate" data-title="The flat plate">
+  <h2>The force leans backward</h2>
+  {{fig:plate}}
+  <div class="c2"><div><p>\(c_d=c_l\tan\alpha\), without friction</p></div><div><p class="ask">Which wave stands at each of the four places, and why?</p></div></div>
+</section>
+
+<!-- ===================================================== linear theory ===================================================== -->
+<section class="page" id="n-linear" data-title="Linear theory">
+  <h2>Linear theory</h2>
+  <div class="r"><div>
+    <p>A weak wave that turns the flow by a small angle changes the pressure by \(dp/p=\gamma M^2\,d\theta/\sqrt{M^2-1}\). For a thin airfoil at a small angle we use the free stream value everywhere. With \(\theta\) as the angle between surface and stream, positive if the surface faces the stream,</p>
+    {{eq:ack}}
+  </div><aside>\(C_p=\dfrac{p-p_\infty}{\frac12\gamma p_\infty M_\infty^2}\). Ackeret published this in 1925. The angle is in radians.</aside></div>
+  <div class="pair">{{fig:slope}}<div>
+    <p><b>Lift.</b> The plate has \(\theta=\alpha\) below and \(-\alpha\) above, so</p>
+    {{eq:cl}}
+    <p>Thickness adds the same pressure on both sides. Camber turns the flow as much one way as the other. Neither changes the lift.</p>
+    <p>Near Mach 1 the theory fails: small changes of area then change the flow strongly.</p>
+  </div></div>
+  <p><b>Drag.</b> Split the airfoil into angle of attack, camber line \(y_c\) and half thickness \(y_t\). The pressure times the slope, summed over both sides, is</p>
+  {{eq:cd}}
+  <h3>Example 1: a thin wing at Mach 1.6</h3>
+  <div class="r"><div>
+    <p class="problem">A thin, flat wing section flies at Mach 1.6 and 10 km (\(p_\infty=26.44\) kPa) with \(\alpha=3^\circ\). Find lift and wave drag per square meter.</p>
+    <p>\(\sqrt{M_\infty^2-1}={{v:e1.B}}\) and \(\alpha={{v:e1.a}}\), so \(c_l=\mathbf{{{v:e1.cl}}}\) and \(c_d=c_l\alpha={{v:e1.cd}}\). With \(q_\infty=0.7\,p_\infty M_\infty^2={{v:e1.q}}\) kPa the lift is \(\mathbf{{{v:e1.L}}}\) kN/m² and the wave drag \(\mathbf{{{v:e1.D}}}\) N/m².</p>
+  </div><aside>The bar is the mean over the chord. For the plate \(c_l/c_d=1/\alpha={{v:e1.i}}\), and in linear theory no section does better at this angle.</aside></div>
+</section>
+
+<section class="slide" id="s-linear" data-title="Linear theory">
+  <h2>The pressure depends on the local angle only</h2>
+  <div class="c2"><div>{{fig:slope}}</div><div>
+    {{eq:ack}}
+    {{eq:cl}}
+    <p class="ask">Why does thickness not change the lift?</p>
+  </div></div>
+</section>
+
+<section class="slide" id="s-drag" data-title="Three parts of the wave drag">
+  <h2>Three parts of the wave drag</h2>
+  {{eq:cd}}
+  <div class="c2"><div><p>Angle of attack, camber, thickness</p><p class="ask">Is camber useful in supersonic flow?</p></div><div class="space"><span>Derive the thickness part</span></div></div>
+</section>
+
+<section class="slide" id="s-example1" data-title="Example 1">
+  <h2>Example 1: a thin wing at Mach 1.6</h2>
+  <p>\(M_\infty=1.6\), \(p_\infty=26.44\) kPa, \(\alpha=3^\circ\), flat. Find lift and wave drag per square meter.</p>
+  <div class="space tall"><span>Solution</span></div>
+  <p class="foot">Answers: {{v:e1.L}} kN/m² and {{v:e1.D}} N/m²</p>
+</section>
+
+<!-- ===================================================== shape ===================================================== -->
+<section class="page" id="n-shape" data-title="Which shape?">
+  <h2>Which shape?</h2>
+  <div class="r"><div>
+    <p>For a symmetric section the thickness part is a number \(K\) times \((t/c)^2\):</p>
+    <div class="eq">\[ c_{d,\text{thickness}}=\frac{K\,(t/c)^2}{\sqrt{M_\infty^2-1}},\qquad K=\frac{4}{(t/c)^2}\,\overline{\left(\frac{dy_t}{dx}\right)^2} \]</div>
+  </div></div>
+  {{fig:shapes}}
+  <div class="r"><div>
+    <p><b>The best shape depends on what is given.</b> If the thickness is given, the slope has to be as even as possible: the diamond. If the cross-section area is given, as for fuel, two arcs are best. A wing with a spar box in the middle needs a flat middle part and pays for it.</p>
+    <p><b>Twice as thick means four times the drag.</b> Subsonic airfoils have 12% or more. Supersonic wings have about 3 to 5%, and their structure is heavier for it.</p>
+    <p><b>A round nose</b> has a detached shock ahead of it, with subsonic flow and a high pressure behind. Linear theory does not hold there, and the drag is higher. But a sharp nose separates the flow at low speed, so real wings compromise.</p>
+  </div><aside>Among all curves through given end points and a given highest point, straight lines have the smallest mean square slope.<br><br>With a given area the condition is \(y_t''=\) constant: a parabola.</aside></div>
+  <h3>Example 2: the best angle of attack</h3>
+  <div class="r"><div>
+    <p class="problem">A biconvex section with \(t/c=4\%\) flies at Mach 1.8. Friction on both sides adds 0.005. Find the best \(c_l/c_d\) and its angle of attack.</p>
+    <p>With \(c_d=c_{d,0}+4\alpha^2/\sqrt{M_\infty^2-1}\), the ratio is best where the drag due to lift equals \(c_{d,0}\):</p>
+    {{eq:ld}}
+    <p>Here \(\sqrt{M_\infty^2-1}={{v:e2.B}}\) and \(c_{d,0}=0.005+{{v:e2.w}}={{v:e2.c0}}\). So \(c_l/c_d=\mathbf{{{v:e2.L}}}\), at \(\alpha=\mathbf{{{v:e2.a}}}^\circ\) and \(c_l={{v:e2.cl}}\).</p>
+  </div><aside>A section of 8% has the wave drag {{v:e2.w8}} at zero lift, and its best ratio is {{v:e2.L8}}. Good subsonic airfoils reach 100 and more.</aside></div>
+</section>
+
+<section class="slide" id="s-shape" data-title="Which shape?">
+  <h2>Same thickness, different drag</h2>
+  {{fig:shapes}}
+  <div class="c2"><div><p>\(c_d=\dfrac{K\,(t/c)^2}{\sqrt{M_\infty^2-1}}\)</p></div><div><p class="ask">Which shape is best if the area is given instead of the thickness?</p></div></div>
+</section>
+
+<section class="slide" id="s-example2" data-title="Example 2">
+  <h2>Example 2: the best angle of attack</h2>
+  <p>Biconvex, \(t/c=4\%\), \(M_\infty=1.8\), friction adds 0.005. Find the best \(c_l/c_d\) and its \(\alpha\).</p>
+  <div class="space tall"><span>Solution</span></div>
+  <p class="foot">Answers: {{v:e2.L}} at {{v:e2.a}}°</p>
+</section>
+
+<!-- ===================================================== live ===================================================== -->
+<section class="page" id="n-live" data-title="A diamond with its waves">
+  <h2>A diamond with its waves</h2>
+  {{fig:airfoil}}
+  <div class="r"><div>
+    <p><b>Shock-expansion theory</b> uses the exact relations of the last sections instead of the linear one. Follow the flow along each side:</p>
+    <ol>
+      <li>Find the turning angle of each face from the direction of the flow ahead of it.</li>
+      <li>Into the flow: oblique shock. Away from it: expansion fan.</li>
+      <li>Multiply the pressure ratios from the nose backward.</li>
+      <li>Add the pressure forces of all faces.</li>
+    </ol>
+    <h3>Try this</h3>
+    <ul>
+      <li>Set \(\varepsilon=0\) and \(\alpha=0\), then change one at a time. Which of them gives lift, which gives drag?</li>
+      <li>Set \(\alpha=\varepsilon\). Which wave has disappeared?</li>
+      <li>Raise all three. Where do the dashed lines of linear theory leave the full ones first: in the pressure or in the lift?</li>
+    </ul>
+  </div><aside>The waves of the nose and the shoulder meet farther out and bend each other. What comes back from there usually passes behind the trailing edge.<br><br>The theory fails if a shock is detached, or if the flow behind it is subsonic.</aside></div>
+</section>
+
+<section class="slide" id="s-live" data-title="Live: a diamond with its waves">
+  <h2>Shock-expansion theory against linear theory</h2>
+  {{fig:airfoil}}
+</section>
+
+<section class="page" id="n-example3" data-title="Example 3: four faces">
+  <h2>Four faces, four pressures</h2>
+  <h3>Example 3: a diamond in shock-expansion theory</h3>
+  <p class="problem">A diamond with the half-angle \(\varepsilon=4^\circ\) flies at Mach 2.4 with \(\alpha=3^\circ\). Find lift and wave drag, and compare with linear theory.</p>
+  <table><tr><th>Face</th><th>Turn</th><th>Wave</th><th>\(M\)</th><th>\(p/p_\infty\)</th><th>\(C_p\)</th><th>Linear \(C_p\)</th></tr>
+    <tr><td>1, upper front</td><td>\(\varepsilon-\alpha=1^\circ\)</td><td>shock</td><td>{{v:e3.M1}}</td><td>{{v:e3.p1}}</td><td>{{v:e3.c1}}</td><td>{{v:e3.l1}}</td></tr>
+    <tr><td>2, upper rear</td><td>\(-2\varepsilon=-8^\circ\)</td><td>fan</td><td>{{v:e3.M2}}</td><td>{{v:e3.p2}}</td><td>{{v:e3.c2}}</td><td>{{v:e3.l2}}</td></tr>
+    <tr><td>3, lower front</td><td>\(\varepsilon+\alpha=7^\circ\)</td><td>shock, \(\beta={{v:e3.b}}^\circ\)</td><td>{{v:e3.M3}}</td><td>{{v:e3.p3}}</td><td>{{v:e3.c3}}</td><td>{{v:e3.l3}}</td></tr>
+    <tr><td>4, lower rear</td><td>\(-2\varepsilon=-8^\circ\)</td><td>fan</td><td>{{v:e3.M4}}</td><td>{{v:e3.p4}}</td><td>{{v:e3.c4}}</td><td>{{v:e3.l4}}</td></tr></table>
+  <div class="r"><div>
+    <p>Each face covers half of the chord. Normal to the chord and along it the forces are</p>
+    {{eq:forces}}
+    <p>This gives \(c_n={{v:e3.cn}}\) and \(c_a={{v:e3.ca}}\). Turned into the direction of the stream,</p>
+    <div class="eq">\[ \begin{aligned}c_l&=c_n\cos\alpha-c_a\sin\alpha=\mathbf{{{v:e3.cl}}}\\ c_d&=c_n\sin\alpha+c_a\cos\alpha=\mathbf{{{v:e3.cd}}}\end{aligned} \]</div>
+    <p>Linear theory has \(c_l={{v:e3.lcl}}\) and \(c_d={{v:e3.lcd}}\). The forces agree within 2%, although the pressures of faces 2 and 3 are off by up to 20%. The reason is on the page about second-order theory.</p>
+  </div><aside>\(p_2/p_\infty=\dfrac{p_2}{p_1}\,\dfrac{p_1}{p_\infty}\): the fan starts from the state behind the shock.<br><br>For thin sections \(\tan\varepsilon=t/c\).</aside></div>
+  <div class="lines"><span>Do the same for \(\alpha=6^\circ\). What is the wave at the upper nose now?</span></div>
+</section>
+
+<section class="slide" id="s-example3" data-title="Example 3">
+  <h2>Example 3: a diamond in shock-expansion theory</h2>
+  <p>\(M_\infty=2.4\), \(\varepsilon=4^\circ\), \(\alpha=3^\circ\). Find the four pressures, \(c_l\) and \(c_d\).</p>
+  <div class="space tall"><span>Solution</span></div>
+  <p class="foot">Answers: \(p/p_\infty={{v:e3.p1}}\), {{v:e3.p2}}, {{v:e3.p3}}, {{v:e3.p4}}; \(c_l={{v:e3.cl}}\), \(c_d={{v:e3.cd}}\)</p>
+</section>
+
+<!-- ===================================================== center of pressure, wing ===================================================== -->
+<section class="page" id="n-center" data-title="Where the lift acts">
+  <h2>Where the lift acts</h2>
+  <div class="pair">{{fig:load}}<div>
+    <p>In subsonic flow the lift due to \(\alpha\) acts at the quarter chord. In supersonic flow the load is even, and it acts at <b>half chord</b>.</p>
+    <p>An airplane that passes Mach 1 therefore pitches nose down and becomes harder to turn. It needs a new trim. Concorde pumped fuel to a tank in the tail to move its center of gravity back as well.</p>
+  </div></div>
+  <div class="r"><div>
+    <p>Camber gives a moment, but no lift:</p>
+    {{eq:cm}}
+  </div><aside>\(\int_0^1y_c\,dx\) is positive for normal camber, and the moment is nose down.</aside></div>
+  <div class="r"><div>
+    <p><b>A long way.</b> For a chord of 8 m the lift moves back by up to 2 m. With the center of gravity unchanged the airplane becomes very stable, and the tail has to push down with a large force, which costs drag. Moving fuel is cheaper. An unstable airplane with a control computer starts from the other side: it is unstable at low speed and mildly stable above Mach 1.</p>
+  </div><aside>Between the two states, near Mach 1, shocks move along the wing and the center of pressure moves with them, forward and back.</aside></div>
+  <div class="lines"><span>Sketch the load of a plate with a flap: the last 25% of the chord turned down by \(5^\circ\). Where does the extra lift act?</span></div>
+</section>
+
+<section class="page" id="n-wing" data-title="From the section to the wing">
+  <h2>From the section to the wing</h2>
+  {{fig:planform}}
+  <div class="r"><div>
+    <p><b>Tips.</b> The pressure escapes around a tip only inside its Mach cone. A rectangular wing of aspect ratio \(A\!R\) has</p>
+    {{eq:slope}}
+    <p><b>Sweep.</b> Only the Mach number normal to the leading edge matters, \(M_\infty\cos\Lambda\). If it is below 1, the edge lies inside the Mach cone of the nose. The flow then goes around it as in subsonic flow, a round nose is allowed, and suction reduces the drag.</p>
+    <h3>Example 4: which sweep?</h3>
+    <p class="problem">For Mach 1.8, find the smallest sweep with a subsonic leading edge. A rectangular wing has \(A\!R=2.5\). How much of the lift do its tips cost?</p>
+    <p>\(\mu=\sin^{-1}(1/1.8)={{v:e4.mu}}^\circ\), so \(\Lambda\gt90^\circ-\mu=\mathbf{{{v:e4.L}}}^\circ\). With \(B\,A\!R={{v:e4.BA}}\), \(1/(2B\,A\!R)=\mathbf{{{v:e4.k}}}\%\), and the slope is {{v:e4.s}} instead of {{v:e4.s2}} per radian.</p>
+  </div><aside>The formula for the rectangular wing holds for \(B\,A\!R\ge1\).<br><br>A sweep of 60° has a normal Mach number of {{v:e4.n}} at Mach 1.8 and {{v:e4.n2}} at Mach 2.4.</aside></div>
+</section>
+
+<section class="slide" id="s-center" data-title="Where the lift acts">
+  <h2>Above Mach 1 the lift acts at half chord</h2>
+  <div class="c2"><div>{{fig:load}}</div><div>
+    <p class="ask">What does the pilot of an airplane notice when it passes Mach 1?</p>
+    <p class="ask">What can be moved to trim it again?</p>
+  </div></div>
+</section>
+
+<section class="slide" id="s-wing" data-title="From the section to the wing">
+  <h2>A wing feels its Mach cones</h2>
+  {{fig:planform}}
+  {{eq:slope}}
+</section>
+
+<section class="slide" id="s-example4" data-title="Example 4">
+  <h2>Example 4: which sweep?</h2>
+  <p>\(M_\infty=1.8\). Find the smallest sweep with a subsonic leading edge, and the share of lift that a rectangular wing with \(A\!R=2.5\) loses at its tips.</p>
+  <div class="space tall"><span>Solution</span></div>
+  <p class="foot">Answers: {{v:e4.L}}° and {{v:e4.k}}%</p>
+</section>
+
+<!-- ===================================================== graduate ===================================================== -->
+<section class="page" id="n-second" data-title="Graduate: second-order theory">
+  <p class="eyebrow">Graduate</p>
+  <h2>Why is the lift better than the pressures?</h2>
+  <div class="r"><div>
+    <p>To second order in the angle, shock and fan have the same pressure (<a href="oblique-shocks-expansion-waves.html">weak waves</a>). Busemann’s theory is</p>
+    <div class="eq">\[ \begin{gathered}C_p=C_1\theta+C_2\theta^2\\ C_1=\frac2{\sqrt{M_\infty^2-1}},\qquad C_2=\frac{(M_\infty^2-2)^2+\gamma M_\infty^4}{2(M_\infty^2-1)^2}\end{gathered} \]</div>
+    <p>The pressure at a point depends on its total angle from the free stream, and still on nothing else.</p>
+    <p><b>A plate at Mach 3 and 12°.</b> Linear theory has \(C_p=\pm{{v:g.li}}\). The exact values are {{v:g.lo}} below and \({{v:g.up}}\) above, and second-order theory gives {{v:g.lo2}} and \({{v:g.up2}}\). In the lift the term \(C_2\theta^2\) is the same on both sides and cancels: {{v:g.lc}} against {{v:g.cl}}.</p>
+  </div><aside>At Mach 2, \(C_1={{v:g.c1}}\) and \(C_2={{v:g.c2}}\).<br><br>The third-order term contains the entropy of the shock. From there on the pressure depends on the way, not only on the angle.</aside></div>
+  <div class="pair">{{fig:second}}<div>
+    <p><b>The moment does change.</b> With thickness and angle of attack, \(\theta=y_t'\pm\alpha\). The squares contain \(\pm2\alpha y_t'\). This load is positive where the section grows thicker, and negative behind. It adds no lift, but it moves the center of pressure of a symmetric section forward:</p>
+    {{eq:xcp}}
+    <p>\(A\) is the cross-section area.</p>
+  </div></div>
+  <div class="r"><div>
+    <p><b>Drag.</b> At zero lift the second-order part is \(2C_2\,\overline{(y_t')^3}\). It vanishes for every section with fore-and-aft symmetry. This is why linear theory works so well for diamonds and arcs. If the thickest point is moved back, the sum is negative: a gentler nose has a weaker shock.</p>
+    <p><b>Limits.</b> For \(M_\infty\to1\) and for large \(M_\infty\theta\) both series fail, and the transonic and hypersonic small disturbance equations replace them.</p>
+  </div><aside>Check with the live figure: at \(\alpha=3^\circ\), \(\varepsilon=4^\circ\) and Mach 2.4 the center is at {{v:e3.x}}.</aside></div>
+  <div class="lines"><span>Derive the formula for the center of pressure. Integrate \(4C_2\alpha y_t'\) times the distance from half chord by parts.</span></div>
+</section>
+
+<section class="slide" id="s-second" data-title="Graduate: second-order theory">
+  <p class="eyebrow">Graduate</p>
+  <h2>Thickness moves the center of pressure forward</h2>
+  <div class="c2"><div>{{fig:second}}</div><div>
+    <div class="eq">\[ C_p=C_1\theta+C_2\theta^2 \]</div>
+    {{eq:xcp}}
+    <p class="ask">Why does \(C_2\) cancel in the lift?</p>
+  </div></div>
+</section>
+
+<section class="page" id="n-area" data-title="Graduate: the area rule">
+  <p class="eyebrow">Graduate</p>
+  <h2>The area rule</h2>
+  <div class="r"><div>
+    <p>Far from a slender airplane only its cross-section area \(S(x)\) matters, not the shape of the cross-section. Its wave drag is that of a body of revolution with the same \(S(x)\) (von Kármán):</p>
+    {{eq:karman}}
+    <p>The drag comes from the <i>curvature</i> of the area distribution. A smooth \(S(x)\) is cheap, a bump is expensive. For given length \(l\) and volume \(V\) the smallest value belongs to the Sears–Haack body, with \(S\propto[x(l-x)]^{3/2}\):</p>
+    {{eq:haack}}
+  </div><aside>The formula has the form of the induced drag of a lifting line, with \(S'(x)\) in place of the circulation. Both have the same solution by a sine series.<br><br>Pointed ends are assumed: \(S'(0)=S'(l)=0\).</aside></div>
+  {{fig:areas}}
+  <div class="r"><div>
+    <p><b>Example 5.</b> A body with \(l=40\) m and \(V=120\) m³ has at least \(D/q_\infty={{v:e5.D}}\) m². Add a wing of 20 m³ between 40 and 75% of the length. The sum of the areas now has a bump, and \(D/q_\infty=\mathbf{{{v:e5.Db}}}\) m². Now make the fuselage narrower where the wing is, so that the <i>total</i> area is again that of the best body with 140 m³: \(D/q_\infty=\mathbf{{{v:e5.Dw}}}\) m². The waist saves a factor of {{v:e5.x}}.</p>
+    <p>Whitcomb found this in tunnel tests near Mach 1 in the early 1950s. At higher Mach numbers the area has to be cut by planes inclined at the Mach angle, and averaged over all directions around the axis (Jones). The best body then depends on the Mach number.</p>
+  </div><aside>The result does not contain the Mach number. It is the limit for very slender bodies.<br><br>The area of the wing is taken as proportional to \([s(1-s)]^2\), with \(s\) from 0 to 1 along it. Its \(S'\) is smooth. A real wing with a sharp corner in \(S'\) is worse.</aside></div>
+</section>
+
+<section class="slide" id="s-area" data-title="Graduate: the area rule">
+  <p class="eyebrow">Graduate</p>
+  <h2>The wave drag sees only the total area</h2>
+  {{fig:areas}}
+  <div class="c2"><div>{{eq:haack}}</div><div><p class="ask">Same length, twice the volume. What happens to the wave drag?</p></div></div>
+</section>
+
+<section class="slide" id="s-summary" data-title="Summary">
+  <h2>Summary</h2>
+  <div class="c2"><div>
+    {{eq:ack}}
+    {{eq:cl}}
+    <div class="eq">\[ c_d=\frac{4\alpha^2+K(t/c)^2}{\sqrt{M_\infty^2-1}} \]</div>
+  </div><div>
+    <ul><li>Each surface sees only what lies ahead of it.</li><li>Lift and thickness both cost wave drag.</li><li>Thin, sharp, straight: the diamond.</li><li>Shock-expansion theory: exact turns, face by face.</li><li>The lift acts at half chord.</li><li>Sweep makes the leading edge subsonic.</li></ul>
+  </div></div>
+</section>
+
+<section class="slide" id="s-board" data-title="Empty slide">
+  <div class="space all"><span>Work space</span></div>
+</section>
+
+<!-- ===================================================== practice ===================================================== -->
+<section class="page" id="n-practice1" data-title="Practice: linear theory">
+  <h2>Practice</h2>
+  <p class="intro">Work on the page, then enter your answer. Each problem has hints and a full solution.</p>
+  {{prob:1}}
+  {{prob:2}}
+</section>
+<section class="page" id="n-practice2" data-title="Practice: a wing and a plate">
+  {{prob:3}}
+  {{prob:4}}
+</section>
+<section class="page" id="n-practice3" data-title="Practice: sweep and tips">
+  {{prob:5}}
+  {{prob:6}}
+</section>
+<section class="page" id="n-practice4" data-title="Practice: graduate">
+  {{prob:7}}
+  {{prob:8}}
+</section>
+
+<!-- ===================================================== reference ===================================================== -->
+<section class="page" id="n-reference" data-title="Key equations and further reading">
+  <h2>Key equations</h2>
+  <div class="keyeq">
+    <div><h3>Linear theory</h3>{{tex:ack}}{{tex:cl}}{{tex:ld}}</div>
+    <div><h3>Diamond</h3>{{tex:forces}}</div>
+  </div>
+  {{tex:cd}}
+  <h3>Rectangular wing</h3>
+  {{tex:slope}}
+  <h3>Symbols</h3>
+  <table class="sym"><tr><td>\(\theta\)</td><td>angle of the surface to the stream, in radians</td><td>\(\varepsilon\)</td><td>half-angle of the diamond</td></tr>
+    <tr><td>\(y_c\), \(y_t\)</td><td>camber line, half thickness</td><td>\(K\)</td><td>drag factor of the shape</td></tr>
+    <tr><td>\(c_n\), \(c_a\)</td><td>force normal to and along the chord</td><td>\(\Lambda\), \(A\!R\)</td><td>sweep, aspect ratio</td></tr></table>
+  <h3>Go further</h3>
+  <ul class="refs">
+    <li><b>Playground:</b> <a href="../playgrounds/supersonic-airfoils.html">supersonic airfoils</a>. <b>Colab notebook:</b> <a href="{{notebook}}">shock-expansion theory, best shapes and the area rule in Python</a>.</li>
+    <li>J. D. Anderson, <i>Modern Compressible Flow: With Historical Perspective</i>, McGraw-Hill.</li>
+    <li>H. W. Liepmann and A. Roshko, <i>Elements of Gasdynamics</i>, Wiley, 1957.</li>
+    <li>H. Ashley and M. Landahl, <i>Aerodynamics of Wings and Bodies</i>, Addison-Wesley, 1965.</li>
+    <li>R. T. Whitcomb, “A study of the zero-lift drag-rise characteristics of wing-body combinations near the speed of sound,” NACA Report 1273, 1956.</li>
+    <li>R. T. Jones, “Theory of wing-body drag at supersonic speeds,” NACA Report 1284, 1956.</li>
+    <li>W. R. Sears, “On projectiles of minimum wave drag,” <i>Quarterly of Applied Mathematics</i> 4, 1947.</li>
+  </ul>
+</section>
