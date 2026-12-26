@@ -1,0 +1,250 @@
+<!-- Wind in cities. The pattern is that of thin-airfoil-theory. -->
+
+<section class="page" id="n-idea" data-title="The idea">
+  <div class="first">
+  <p class="eyebrow">Atmospheric and urban wind</p>
+  <h1>Wind in Cities</h1>
+  <dl class="facts"><div><dt>Level</dt><dd>Graduate. The first three pages are also for advanced undergraduates.</dd></div><div><dt>Before you start</dt><dd><a href="wind-near-the-ground.html">Wind near the ground</a> and <a href="buildings-in-the-wind.html">Buildings in the wind</a>.</dd></div><div><dt>Afterwards you can</dt><dd>predict the wind in a street from its shape, describe a city by two numbers, estimate how fast a street gets fresh air, and plan a simulation from the weather map down to the sidewalk.</dd></div></dl>
+  </div>
+  <div class="r"><div>
+    <h2>The idea</h2>
+    <p>In a city no building stands alone. Each one is in the wake of others. The most simple city is a row of long equal buildings with streets across the wind. One number decides most of the flow: the height of the buildings over the width of the street, \(h/W\).</p>
+  </div><aside>The figure is the mean of our own LES with 16 cells for the height. The row of buildings repeats without end, and the wind blows from the left.</aside></div>
+  {{fig:street}}
+  <div class="r"><div>
+    <h3>Try this</h3>
+    <ol>
+      <li>Move from the narrow to the wide street. When does the wind above first reach the ground?</li>
+      <li>In which direction does the wind blow at the sidewalk, compared with the wind above?</li>
+      <li>In which street is the wind near the ground strongest?</li>
+    </ol>
+  </div><aside>Speeds are divided by the mean speed \(U_{2h}\) at twice the height of the buildings.</aside></div>
+</section>
+
+<section class="slide title" id="s-title" data-title="Wind in cities">
+  <p class="eyebrow">Atmospheric and urban wind</p>
+  <h2>Wind in Cities</h2>
+  <p class="big">In the street the wind often blows the other way.</p>
+  {{fig:street}}
+</section>
+
+<section class="page" id="n-streets" data-title="Three kinds of street flow">
+  <h2>Three kinds of street flow</h2>
+  <div class="r"><div>
+    <p>T. R. Oke (1988) gave the three regimes the names that are used since then:</p>
+    <ul>
+      <li><b>Skimming flow</b>, narrow streets. The wind passes over the roofs. One vortex turns in the street, driven by the air above. The sidewalks have wind from the wrong side.</li>
+      <li><b>Wake interference</b>. The street is as long as the wake of the building in front. The downwash at the next wall makes the vortex stronger.</li>
+      <li><b>Isolated buildings</b>, wide streets. The wind comes down to the ground between two rows, as behind a single building.</li>
+    </ul>
+    <table class="words">
+      <tr><th>\(h/W\)</th><th>strongest mean wind at \(0.1h\)</th><th>rms value of \(w\) at the roof</th><th>flow</th></tr>
+      <tr><td>2</td><td>{{v:s.u0}}</td><td>{{v:s.w0}}</td><td>skimming, weak vortex</td></tr>
+      <tr><td>1</td><td>{{v:s.u1}}</td><td>{{v:s.w1}}</td><td>skimming</td></tr>
+      <tr><td>1/2</td><td>{{v:s.u2}}</td><td>{{v:s.w2}}</td><td>skimming, strong vortex</td></tr>
+      <tr><td>1/4</td><td>{{v:s.u3}}</td><td>{{v:s.w3}}</td><td>wake interference</td></tr>
+      <tr><td>1/8</td><td>{{v:s.u4}}</td><td>{{v:s.w4}}</td><td>isolated: reattachment at {{v:s.x}}\(h\)</td></tr>
+    </table>
+    <h3>Example 1: a hot evening</h3>
+    <p class="problem">Buildings of 20 m, wind of 5 m/s at 40 m across the street. Find the strongest mean wind at 2 m in a street of 10 m, and in one of 40 m.</p>
+    <p>\(h/W=2\): \({{v:s.u0}}(5)=\mathbf{{{v:e1.a}}}\) m/s, no wind that anybody feels. \(h/W=1/2\): \({{v:s.u2}}(5)=\mathbf{{{v:e1.b}}}\) m/s, a light breeze from the wrong side.</p>
+  </div><aside><p>All values are divided by \(U_{2h}\). They come from one LES for each street, with the depth of the layer only \(4h\). Another depth changes them.</p><p>If the wind blows along the street, it is channeled and can be faster than over open ground. At an angle the vortex and the channel flow add up to a spiral.</p><p>Real streets have ends, trees, cars and roofs of different height. All of these disturb the vortex.</p></aside></div>
+</section>
+
+<section class="slide" id="s-regimes" data-title="Three kinds of street flow">
+  <h2>Skimming, interfering, isolated</h2>
+  <div class="c2 w">
+    <div>
+      <ul>
+        <li>\(h/W\gtrsim0.5\): one vortex, wind from the wrong side</li>
+        <li>\(h/W\approx0.25\): wakes touch the next building</li>
+        <li>\(h/W\lesssim0.12\): each building for itself</li>
+      </ul>
+      <p class="ask">Which street would you like in summer, which in winter?</p>
+    </div>
+    <div class="space"><span>Sketch your street and its flow</span></div>
+  </div>
+</section>
+
+<section class="page" id="n-air" data-title="Fresh air">
+  <h2>Fresh air</h2>
+  <div class="r"><div>
+    <p>Cars emit \(E\) grams per second for each meter of street. The air leaves only through the open top of the width \(W\). With a mean concentration \(c\) in the street and clean air above, the balance is</p>
+    {{eq:box}}
+    <p>\(w_e\) is the <b>exchange velocity</b>. In a long street the mean flow brings as much air up as down, and turbulence at the roof does most of the work. For a normal distribution of \(w\) with the rms value \(\sigma_w\), the air that moves up is</p>
+    {{eq:exchange}}
+    <p>This is an upper limit. Some of the air that leaves comes back with the next eddy.</p>
+  </div><aside>The time to renew the air is \(h/w_e\). A street with \(w_e=0.05\) m/s and \(h=20\) m needs more than six minutes.</aside></div>
+  {{fig:air}}
+  <div class="r"><div>
+    <h3>Example 2: a narrow and a wide street</h3>
+    <p class="problem">\(E=0.02\) g/(s m) of nitrogen oxides, \(U_{2h}=4\) m/s, \(h=20\) m. Find \(w_e\) and \(c\) for \(W=20\) m and \(W=40\) m.</p>
+    <p>\(W=20\) m: \(w_e=0.40({{v:s.w1}})(4)={{v:e2.w1}}\) m/s, \(c=\dfrac{0.02}{ {{v:e2.w1}}(20)}=\mathbf{{{v:e2.c1}}}\) mg/m³. \(W=40\) m: \(w_e={{v:e2.w2}}\) m/s, \(c=\mathbf{{{v:e2.c2}}}\) mg/m³. Twice the width gives {{v:e2.r}} times cleaner air: more area, and stronger eddies.</p>
+    <p>The concentration is not even. The vortex carries the exhaust along the ground to the back wall of the upwind building, the sheltered side. The sidewalk there has the worst air.</p>
+  </div><aside><p>Exchange is slower than this estimate, so the real concentrations are higher.</p><p>Heat works in the same way: replace \(E\) by the heat of the street and \(c\) by the temperature difference.</p></aside></div>
+</section>
+
+<section class="slide" id="s-air" data-title="Fresh air">
+  <h2>How fast does a street breathe?</h2>
+  {{fig:air}}
+  {{tex:box}}
+</section>
+
+<section class="page" id="n-numbers" data-title="A city in two numbers">
+  <p class="eyebrow">Graduate</p>
+  <h2>A city in two numbers</h2>
+  <div class="r"><div>
+    <p>Far above the roofs the wind does not feel single buildings. It feels a rough wall, with a roughness length \(z_0\) and a zero that is moved up by the displacement height \(d\):</p>
+    {{eq:above}}
+    <p>Two densities describe the buildings on the ground area \(A_T\): the plan area \(\lambda_p=A_p/A_T\) and the frontal area \(\lambda_f=A_f/A_T\). R. W. Macdonald, R. F. Griffiths and D. J. Hall (1998) derived from the drag of cubes:</p>
+    {{eq:macdonald}}
+  </div><aside>\(A=4.43\) for staggered and 3.59 for aligned cubes, \(C_D=1.2\), \(\beta=1\) or 0.55.</aside></div>
+  {{fig:lambda}}
+  <div class="r"><div>
+    <p>\(z_0\) has a maximum near \(\lambda_f\approx0.2\). With few buildings each new one adds drag. With many, they shelter each other, and the wind skims over the roofs.</p>
+    <h3>Example 3: a downtown</h3>
+    <p class="problem">Blocks of 25 m by 25 m, on average 31 m high, streets of 20 m. Find \(\lambda_p\), \(\lambda_f\), \(d\) and \(z_0\) (staggered, \(\beta=1\)).</p>
+    <p>\(\lambda_p=25^2/45^2=\mathbf{{{v:e3.p}}}\), \(\lambda_f=25(31)/45^2=\mathbf{{{v:e3.f}}}\). \(d=\mathbf{{{v:e3.d}}}\) m and \(z_0=\mathbf{{{v:e3.z}}}\) m.</p>
+  </div><aside><p>Real cities have buildings of different height. The tall ones make most of the drag, and \(z_0\) can be two times larger than this formula gives.</p><p>Up to two to five building heights lies the roughness sublayer, where no single profile holds. In it lie all streets, and most flights of drones.</p></aside></div>
+</section>
+
+<section class="page" id="n-downtown" data-title="One tall building in a town">
+  <p class="eyebrow">Graduate</p>
+  <h2>One tall building in a town</h2>
+  <div class="r"><div>
+    <p>Our second LES has 28 blocks of 25 m by 25 m with streets of 20 m. They are 20 m to 40 m high, except one tower of 90 m. The map shows the mean speed at 6 m, divided by the speed of the open country at the same height.</p>
+  </div><aside>One cell is 2.5 m. The wind comes from open country with \(z_0=0.16\) m. Numbers in the blocks are heights in meters.</aside></div>
+  {{fig:town}}
+  <div class="r"><div>
+    <p>{{v:c.text}}</p>
+  </div><aside>{{v:c.side}}</aside></div>
+  {{fig:wake}}
+</section>
+
+<section class="slide" id="s-downtown" data-title="One tall building in a town">
+  <h2>Where is it windy?</h2>
+  {{fig:town}}
+</section>
+
+<section class="page" id="n-heat" data-title="When the city is hot">
+  <p class="eyebrow">Graduate</p>
+  <h2>When the city is hot</h2>
+  <div class="r"><div>
+    <p>On a sunny day walls and asphalt are 10 to 20 K warmer than the air. At night a city stays warmer than its surroundings by some degrees, the <b>urban heat island</b>. Whether heat changes the flow in a street depends on the bulk Richardson number</p>
+    {{eq:richardson}}
+    <p>It compares the kinetic energy that buoyancy can give with that of the wind. For \(|Ri_b|\) below about 0.1 heat is carried along by the wind and does not change it. Near 1 and above it drives the flow itself.</p>
+    <p>The side matters. A hot wall that the wind sinks along (the wall that faces the wind) slows the vortex or splits it. A hot wall on the sheltered side, or hot ground, makes it faster.</p>
+    <h3>Example 4: noon in summer</h3>
+    <p class="problem">\(h=20\) m, \(T=303\) K, the ground is 12 K warmer than the air above. For which wind speed at \(2h\) is \(|Ri_b|=0.1\), and for which is it 1?</p>
+    <p>\(U=\sqrt{\dfrac{9.81(20)(12)}{303\,|Ri_b|}}\): \(\mathbf{{{v:e4.a}}}\) m/s and \(\mathbf{{{v:e4.b}}}\) m/s. So in light wind a neutral simulation of a hot street is wrong, and light wind is what makes a heat wave dangerous.</p>
+    <p><b>In a simulation</b> heat costs more than one more equation. The wall model needs a heat flux, and the surface temperature follows from sun, shadow, storage in the walls and evaporation. The inflow needs its own temperature profile. And the largest eddies are now as deep as the whole boundary layer, 1 to 2 km, so the domain must be too.</p>
+  </div><aside><p>\(T\) is the absolute temperature of the air, \(\Delta T\) the difference between surface and air.</p><p>In a wind tunnel the same \(Ri_b\) needs a very low speed or very hot walls: at a scale 1:200 and the same \(\Delta T\), \(U\) must be 14 times smaller. Then the Reynolds number is too low. This is why few tunnels do such tests.</p></aside></div>
+</section>
+
+<section class="page" id="n-weather" data-title="From the weather map to the sidewalk">
+  <p class="eyebrow">Graduate</p>
+  <h2>From the weather map to the sidewalk</h2>
+  <div class="r"><div>
+    <p>A weather model knows the storm, but its cells are 1 to 3 km wide. A street simulation has cells of 1 m and knows no weather. To link them, simulations are nested: each inner domain takes its boundary values from the next larger one.</p>
+  </div><aside>One-way nesting: the outer model does not learn from the inner one. For a city of a few kilometers this is usually enough.</aside></div>
+  {{fig:scales}}
+  <div class="r"><div>
+    <p>Three problems lie on the way:</p>
+    <ol>
+      <li><b>The gray zone</b> (J. C. Wyngaard, 2004: <i>terra incognita</i>). Between cells of about 1 km and 100 m the largest eddies of the boundary layer are partly resolved. Models for the mean count them twice, and models for LES assume that they are all resolved. Many jump over this zone in one step.</li>
+      <li><b>No small eddies at the boundary.</b> The outer model gives a smooth wind. The inner LES needs distance until turbulence has grown, as in the section on <a href="turbulent-inflow.html">inflow</a>. Small random changes of temperature near the inlet shorten it.</li>
+      <li><b>Errors come along.</b> If the weather model has the wind direction wrong by 20°, the street simulation has it too, however fine its grid.</li>
+    </ol>
+    <h3>Example 5: how many steps?</h3>
+    <p class="problem">Outer cells 3 km, inner cells 3 m, ratio 5 from one domain to the next. How many nested domains? Which would have cells in the gray zone?</p>
+    <p>\(\ln(1000)/\ln5={{v:e5.n}}\): \(\mathbf{{{v:e5.k}}}\) steps, for example 3000, 600, 120, 24, 5 and 3 m. The domain with 600 m lies in the gray zone. One step from 3000 m to 120 m or less avoids it, at the price of a long way to develop turbulence.</p>
+  </div><aside><p>S. E. Haupt and coworkers (2019) compared ways to link the scales for wind farms. Disturbances at the inlet shortened the distance for new turbulence by a factor of about 4 in one of their cases.</p><p><b>Another way</b> needs no nesting: compute the city once for each of 12 to 36 wind directions in a neutral wind, store the ratios of speed, and multiply them with the measured or predicted wind. It is cheap and transparent. It fails in light wind and on hot days.</p></aside></div>
+</section>
+
+<section class="slide" id="s-weather" data-title="From the weather map to the sidewalk">
+  <h2>From 3 km to 3 m</h2>
+  {{fig:scales}}
+  <p class="ask">Your street simulation is 30% too fast at one mast. Name three places where the error could come from.</p>
+</section>
+
+<section class="page" id="n-trust" data-title="Can we check it?">
+  <p class="eyebrow">Graduate</p>
+  <h2>Can we check it?</h2>
+  <div class="r"><div>
+    <p>Tests in a tunnel are repeatable, and all boundary values are known. The real city has neither. A sensor on a lamp post stands in a flow that changes strongly within a few meters, and the wind above changes during the test. Three rules help:</p>
+    <ol>
+      <li><b>Compare ratios.</b> Divide by a sensor high above the roofs at the same time, and sort by wind direction.</li>
+      <li><b>Compare many points.</b> One sensor shows little. Look at the scatter of many, and at which kinds of places the simulation fails.</li>
+      <li><b>Allow for the position.</b> Search the simulation in a circle of a few meters around the sensor. If the measured value lies inside the range, the difference may be one of place only.</li>
+    </ol>
+    <p>Two simple measures for \(N\) pairs of observed \(O\) and predicted \(P\) speeds:</p>
+    {{eq:measures}}
+    <p>FAC2 is the share of points with \(0.5\le P/O\le2\).</p>
+    <h3>Example 6: four sensors</h3>
+    <p class="problem">Ratios to the reference: observed 0.20, 0.40, 0.15, 0.60; predicted 0.25, 0.36, 0.33, 0.66. Find FB and FAC2.</p>
+    <p>\(\overline O=0.3375\), \(\overline P=0.40\): \(FB=\dfrac{0.3375-0.40}{0.36875}=\mathbf{{{v:e6.fb}}}\).</p>
+    <p>\(P/O=1.25,\ 0.90,\ 2.2,\ 1.1\): FAC2 \(=\mathbf{{{v:e6.f}}}\). The third sensor stands in a wake. There a small error of position is a large error of speed.</p>
+    <p><b>What is open.</b> Trees, moving traffic, balconies, and the many hours of light and turning wind. City simulations with a building model from a laser scan and cells of 1 m are now possible on a few GPUs. Knowing the inflow, the surface temperatures and the vegetation is harder than the computation.</p>
+  </div><aside><p>Tests with open data exist, for example Joint Urban 2003 in Oklahoma City, with tracer gas and many wind sensors in downtown, and MUST with 120 containers in the desert of Utah.</p><p>Limits for FB and FAC2 come from the study of pollutants, where a factor of 2 is good. For wind speed one expects better.</p></aside></div>
+</section>
+
+<section class="slide" id="s-summary" data-title="Summary">
+  <h2>What we know now</h2>
+  <div class="c2">
+    <div>
+      <ul>
+        <li>\(h/W\) decides the flow in a street.</li>
+        <li>\(c=\dfrac{E}{w_eW}\)</li>
+        <li>\(z_0\) is largest for \(\lambda_f\approx0.2\).</li>
+      </ul>
+    </div>
+    <div>
+      <ul>
+        <li>Light wind and heat go together.</li>
+        <li>Weather errors arrive at the sidewalk.</li>
+      </ul>
+      <p class="ask">A city wants to know where drones can land. Which simulation do you plan, and what do you leave out?</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="s-equations" data-title="Heat and roughness">
+  <h2>Two more numbers</h2>
+  {{tex:richardson}}
+  {{tex:above}}
+  <p class="ask">On which day of the year is your city hardest to simulate?</p>
+</section>
+
+<section class="slide" id="s-blank" data-title="Work space">
+  <div class="space tall"><span>Work space</span></div>
+</section>
+
+<section class="page" id="n-practice1" data-title="Practice: streets">
+  <h2>Practice</h2>
+  <p class="intro">Work on the page, then enter your answer. Each problem has hints and a full solution.</p>
+  {{prob:1}}
+  {{prob:2}}
+</section>
+
+<section class="page" id="n-practice2" data-title="Practice: roughness and heat">
+  {{prob:3}}
+  {{prob:4}}
+</section>
+
+<section class="page" id="n-practice3" data-title="Practice: scales and tests">
+  {{prob:5}}
+  {{prob:6}}
+</section>
+
+<section class="page" id="n-reference" data-title="Key equations and further reading">
+  <h2>Key equations</h2>
+  <div class="keyeq"><div><h3>Fresh air</h3>{{tex:box}}{{tex:exchange}}<h3>Above the roofs</h3>{{tex:above}}</div><div><h3>Heat</h3>{{tex:richardson}}<h3>Tests</h3>{{tex:measures}}</div></div>
+  <h3>Symbols</h3>
+  <table class="sym">
+    <tr><td>\(h\), \(W\)</td><td>height of the buildings, width of the street</td><td>\(U_{2h}\)</td><td>mean speed at twice the building height</td></tr>
+    <tr><td>\(E\), \(c\)</td><td>emission for each meter, concentration</td><td>\(w_e\), \(\sigma_w\)</td><td>exchange velocity, rms value of \(w\)</td></tr>
+    <tr><td>\(\lambda_p\), \(\lambda_f\)</td><td>plan and frontal area densities</td><td>\(d\), \(z_0\)</td><td>displacement height, roughness length</td></tr>
+  </table>
+  <h3>Go further</h3>
+  <ul class="refs"><li><b>Playground:</b> <a href="../playgrounds/a-street-in-the-wind.html">a street in the wind</a>.</li><li><b>Colab notebook:</b> <a href="{{notebook}}">streets from our LES, fresh air, roughness of a city, tests</a>, with exercises.</li><li><a href="drones-in-urban-wind.html">Drones in urban wind</a>: what this wind does to small aircraft.</li><li>T. R. Oke, G. Mills, A. Christen and J. A. Voogt, <i>Urban Climates</i>, Cambridge University Press, 2017.</li><li>T. R. Oke, “Street design and urban canopy layer climate,” <i>Energy and Buildings</i> 11, 1988.</li><li>R. W. Macdonald, R. F. Griffiths and D. J. Hall, “An improved method for the estimation of surface roughness of obstacle arrays,” <i>Atmospheric Environment</i> 32, 1998.</li><li>J. C. Wyngaard, “Toward numerical modeling in the ‘terra incognita’,” <i>Journal of the Atmospheric Sciences</i> 61, 2004.</li><li>S. E. Haupt and coworkers, “On bridging a modeling scale gap,” <i>Bulletin of the American Meteorological Society</i> 100, 2019.</li></ul>
+</section>

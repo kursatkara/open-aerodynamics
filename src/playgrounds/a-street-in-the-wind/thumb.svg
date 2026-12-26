@@ -1,0 +1,9 @@
+<svg viewBox="0 0 400 210" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+<path d="M20 28H88" stroke="var(--mach)" stroke-width="4"/><path d="M84 19L102 28L84 37Z" fill="var(--mach)"/>
+<path d="M20 60H380V60" stroke="var(--mach)" stroke-width="2.5" stroke-dasharray="8 6" fill="none"/>
+<path d="M20 78H128V185H20ZM272 78H380V185H272Z" fill="var(--soft)" stroke="var(--ink)" stroke-width="4"/>
+<path d="M158 84H242C256 84 262 92 262 106V152C262 166 256 172 242 172H158C144 172 138 166 138 152V106C138 92 144 84 158 84Z" fill="none" stroke="var(--exp)" stroke-width="3"/>
+<path d="M178 104H222C232 104 238 110 238 120V136C238 146 232 152 222 152H178C168 152 162 146 162 136V120C162 110 168 104 178 104Z" fill="none" stroke="var(--exp)" stroke-width="3"/>
+<path d="M232 172H176" stroke="var(--comp)" stroke-width="5"/><path d="M180 162L160 172L180 182Z" fill="var(--comp)"/>
+<path d="M10 187H390" stroke="var(--ink)" stroke-width="5"/>
+</svg>
