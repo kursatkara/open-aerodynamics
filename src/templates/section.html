@@ -1,0 +1,46 @@
+<aside class="drawer" id="drawer" aria-label="Contents">
+  <h2>{{title}}</h2>
+  <ol data-view="notes">{{notes_toc}}</ol>
+  <ol data-view="slides" hidden>{{slides_toc}}</ol>
+  <h2>Go on with</h2>
+  <ol>
+    <li><a href="#n-practice1">Practice problems</a></li>
+    <li><a href="../playgrounds/{{playground}}.html">Playground</a></li>
+    <li><a href="{{notebook}}">Colab notebook</a></li>
+    <li><a href="{{slug}}-notes.pdf">Notes as a PDF, without marks</a></li>
+    <li><a href="{{slug}}-slides.pdf">Slides as a PDF, without marks</a></li>
+    <li><a href="{{ask}}">Ask or comment</a></li>
+  </ol>
+  <p class="note">Marks stay on this device, in this browser. {{license}}</p>
+</aside>
+<main id="main">
+<div id="notes">
+{{notes}}
+</div>
+<div id="slides" hidden>
+{{slides}}
+</div>
+</main>
+<div class="tools" id="tools" role="toolbar" aria-label="Pen and pages">
+  <button type="button" class="btn pen-only" id="tPen" aria-label="Pen" title="Pen (P)"></button>
+  <button type="button" class="btn pen-only" id="tHl" aria-label="Highlighter" title="Highlighter (H)"></button>
+  <button type="button" class="btn pen-only" id="tEraser" aria-label="Eraser" title="Eraser (E)"></button>
+  <button type="button" class="btn pen-only" id="tLaser" aria-label="Laser pointer" title="Laser pointer (K)"></button>
+  <button type="button" class="btn pen-only swatch" id="bColor" aria-label="Color and width" title="Color and width" hidden><i></i></button>
+  <span class="sep pen-only"></span>
+  <button type="button" class="btn pen-only" id="bUndo" aria-label="Undo" title="Undo"></button>
+  <button type="button" class="btn pen-only" id="bRedo" aria-label="Redo" title="Redo"></button>
+  <span class="sep pen-only"></span>
+  <button type="button" class="btn deck-only" id="bPrev" aria-label="Previous slide"></button>
+  <span class="pos" id="pos" aria-live="off"></span>
+  <button type="button" class="btn deck-only" id="bNext" aria-label="Next slide"></button>
+  <span class="sep"></span>
+  <button type="button" class="btn" id="bPdf">Save PDF</button>
+  <button type="button" class="btn" id="bMore" aria-label="More" title="More"></button>
+</div>
+<div class="pop" id="pop" role="group" aria-label="Options" hidden></div>
+<div class="toast" id="toast" role="status" hidden></div>
+<input type="file" id="file" accept=".json,application/json" hidden aria-label="Backup of marks">
+<dialog id="dlg" aria-labelledby="dlgT"><h2 id="dlgT"></h2><button type="button" class="btn x" id="dlgX" aria-label="Close">✕</button><div id="dlgB"></div></dialog>
+{{dialogs}}
+<script type="application/json" id="data">{{data}}</script>

@@ -1,0 +1,16 @@
+{
+  "name": "open-aerodynamics",
+  "private": true,
+  "description": "Open Aerodynamics: interactive lessons from fundamentals to research",
+  "scripts": {
+    "build": "node tools/build.js && node tools/print.js",
+    "pages": "node tools/build.js",
+    "check": "node tools/check-numbers.js && node tools/check-pages.js && node tools/check-ink.js",
+    "icons": "node tools/icons.js"
+  },
+  "devDependencies": {
+    "@fontsource-variable/source-sans-3": "5.1.0",
+    "@fontsource-variable/source-serif-4": "5.1.0",
+    "mathjax": "3.2.2"
+  }
+}

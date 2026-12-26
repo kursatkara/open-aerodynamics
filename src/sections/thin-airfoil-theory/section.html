@@ -1,0 +1,451 @@
+<!-- One source for the notes and the slides. <section class="page"> is a page of the notes (816 x 1056), <section class="slide"> a slide
+     (1600 x 900). Give each one an id and keep it: pen marks are stored under it. {{eq:name}} sets a numbered equation from
+     equations.json, {{ref:name}} its number, {{tex:name}} the equation without a number, {{v:name}} a value from numbers.js,
+     {{fig:name}} a figure, {{prob:n}} a problem from practice.json. -->
+
+<!-- ===================================================== the idea ===================================================== -->
+<section class="page" id="n-idea" data-title="The idea">
+  <div class="first">
+    <p class="eyebrow">Airfoils</p>
+    <h1>Thin Airfoil Theory</h1>
+    <dl class="facts">
+      <div><dt>Level</dt><dd>Undergraduate. Two pages near the end are for graduate students.</dd></div>
+      <div><dt>Before you start</dt><dd>Bernoulli’s equation, circulation, the Kutta–Joukowski theorem and the Kutta condition.</dd></div>
+      <div><dt>Afterwards you can</dt><dd>find the lift, the moment and the zero-lift angle of any thin airfoil, size a flap, and say when the answer can be trusted.</dd></div>
+    </dl>
+  </div>
+  <div class="r"><div>
+    <h2>The idea</h2>
+    <p>The lift of an airfoil per unit span is L′ = ρ<sub>∞</sub>V<sub>∞</sub>Γ. The Kutta condition says that one value of the circulation Γ is right, the one with which the air leaves the trailing edge smoothly. It does not say what that value is. Thin airfoil theory finds it with pencil and paper.</p>
+    <p>Seen from a distance, a thin airfoil looks like its <b>camber line</b> z(x), the curve halfway between the upper and the lower surface. The theory replaces the airfoil by a <b>vortex sheet</b>, a continuous row of small vortices, and asks for the strength γ(x) that turns the camber line into a streamline.</p>
+  </div><aside>The camber line lies close to the chord, so the sheet is placed on the chord itself.</aside></div>
+  {{fig:model}}
+  <div class="r"><div>
+    <p>Three assumptions make the problem linear:</p>
+    <ul>
+      <li>the flow is inviscid, incompressible and attached,</li>
+      <li>the airfoil is thin, and its thickness is left out,</li>
+      <li>the angle of attack α and the slope dz/dx are small.</li>
+    </ul>
+    <p>The result: the lift slope is the same for every thin airfoil, camber only shifts the lift curve, and the lift added by α acts at the quarter chord.</p>
+  </div></div>
+</section>
+
+<section class="slide title" id="s-title" data-title="Thin airfoil theory">
+  <p class="eyebrow">Airfoils</p>
+  <h2>Thin Airfoil Theory</h2>
+  <p class="big">How much lift does a given shape have at a given angle?</p>
+  {{fig:model}}
+</section>
+
+<section class="slide" id="s-question" data-title="The question">
+  <h2>The Kutta condition picks one circulation. Which one?</h2>
+  <div class="c2"><div>
+    {{eq:kj}}
+    <p>We need the distribution γ(x), and it has to satisfy two conditions:</p>
+    <ul><li>the camber line is a streamline</li><li>the air leaves the trailing edge smoothly</li></ul>
+  </div><div>
+    <p class="tag">Assumptions</p>
+    <ul><li>Inviscid, incompressible, attached flow</li><li>Thin airfoil: only its camber line z(x) counts</li><li>Small α and small slope dz/dx</li></ul>
+    <p class="ask">Before we start: which would you expect to raise the lift slope, more camber or a longer chord?</p>
+  </div></div>
+</section>
+
+<!-- ===================================================== the sheet ===================================================== -->
+<section class="page" id="n-sheet" data-title="The vortex sheet">
+  <h2>The vortex sheet</h2>
+  <div class="r"><div>
+    <p>A vortex sheet has the strength γ per unit length, positive clockwise. A piece dx carries the circulation γ dx, so the whole sheet has</p>
+    {{eq:kj}}
+    <p>Take the circulation around a flat rectangle that encloses a short piece ds. When its height goes to zero, only the two long sides count: (u<sub>upper</sub> − u<sub>lower</sub>) ds = γ ds. The strength is the jump in the velocity along the sheet:</p>
+    {{eq:jump}}
+  </div><aside>γ has the unit of a velocity, m/s. Here it is never the ratio of specific heats.</aside></div>
+  <div class="pair">{{fig:sheet}}<div>
+    <p>A jump in velocity is a jump in pressure. Bernoulli’s equation on both sides, with a mean velocity close to V<sub>∞</sub>, gives the load on the airfoil:</p>
+    {{eq:load}}
+    <p>To find γ(x) is to find the load.</p>
+  </div></div>
+  <h3>The camber line is a streamline</h3>
+  <div class="r"><div>
+    <p>At each point of the camber line, the velocity normal to it must be zero. For small angles the freestream contributes V<sub>∞</sub>(α − dz/dx). A piece of the sheet at ξ induces at x the velocity γ dξ/(2π(x − ξ)), directed downward when x is behind ξ. All pieces together must cancel the freestream:</p>
+    {{eq:fundamental}}
+    <p>This is the <b>fundamental equation of thin airfoil theory</b>. The camber line z(x) and α are given, and γ is unknown. The Kutta condition selects one of its solutions:</p>
+    {{eq:kutta}}
+  </div><aside>At x = ξ the integrand is infinite. The integral is a Cauchy principal value: a small gap around x is left out evenly on both sides.</aside></div>
+</section>
+
+<section class="slide" id="s-sheet" data-title="The vortex sheet">
+  <h2>A vortex sheet carries the load</h2>
+  <div class="c2"><div>{{fig:sheet}}</div><div>
+    <p>Around the rectangle: (u<sub>upper</sub> − u<sub>lower</sub>) ds = γ ds</p>
+    {{eq:jump}}
+    <p>By Bernoulli’s equation, a jump in velocity is a jump in pressure:</p>
+    {{eq:load}}
+  </div></div>
+</section>
+
+<section class="slide" id="s-fundamental" data-title="The fundamental equation">
+  <h2>No flow through the camber line</h2>
+  <div class="c2 w"><div>
+    <p>Freestream, normal to the camber line: V<sub>∞</sub>(α − dz/dx)</p>
+    <p>Velocity induced at x by the sheet, downward:</p>
+    <div class="eq">\[ \frac1{2\pi}\int_0^c\frac{\gamma(\xi)\,d\xi}{x-\xi} \]</div>
+    <p>They cancel at every x:</p>
+    {{eq:fundamental}}
+    <p>and at the trailing edge</p>
+    {{eq:kutta}}
+  </div><div class="space"><span>Sketch: the velocity that a vortex at ξ induces at x</span></div></div>
+</section>
+
+<!-- ===================================================== symmetric ===================================================== -->
+<section class="page" id="n-symmetric" data-title="The symmetric airfoil">
+  <h2>The symmetric airfoil</h2>
+  <div class="pair"><div>
+    <p>A change of variable makes the integral manageable:</p>
+    {{eq:theta}}
+    <p>θ runs from 0 at the leading edge to π at the trailing edge. Equal steps of θ put the points close together at both edges, where γ changes fastest.</p>
+  </div>{{fig:theta}}</div>
+  <div class="r"><div>
+    <p>With ξ = (c/2)(1 − cos θ) and θ<sub>0</sub> for the point x, equation {{ref:fundamental}} becomes, for a symmetric airfoil with dz/dx = 0,</p>
+    <div class="eq">\[ \frac1{2\pi}\int_0^\pi\frac{\gamma(\theta)\sin\theta\,d\theta}{\cos\theta-\cos\theta_0}=V_\infty\alpha \]</div>
+    <p>Glauert’s integral solves it:</p>
+    {{eq:glauert}}
+    <p>The value is 0 for n = 0 and π for n = 1. So the numerator γ sin θ has to contain 1 + cos θ:</p>
+    {{eq:symgamma}}
+  </div><aside><b>Why 1 + cos θ</b> and not cos θ alone? Both satisfy the equation, because the 1 adds nothing to the integral. Only the sum is zero at the trailing edge, so the 1 is the Kutta condition at work.</aside></div>
+  <div class="r"><div>
+    <p><b>Check.</b> Inserting {{ref:symgamma}} gives (V<sub>∞</sub>α/π)(0 + π) = V<sub>∞</sub>α, as required. At θ = π the fraction is 0/0, and L’Hôpital’s rule gives −sin π/cos π = 0: the Kutta condition holds.</p>
+    <p><b>At the leading edge</b> γ → ∞, because a line without thickness has a sharp nose. The infinity is weak enough that the lift and the moment stay finite. A round nose turns it into a finite suction peak.</p>
+  </div></div>
+</section>
+
+<section class="slide" id="s-theta" data-title="A change of variable">
+  <h2>A change of variable</h2>
+  <div class="c2"><div>{{fig:theta}}</div><div>
+    {{eq:theta}}
+    <p>Glauert’s integral does the rest:</p>
+    {{eq:glauert}}
+    <p>n = 0 gives 0, and n = 1 gives π.</p>
+  </div></div>
+</section>
+
+<section class="page" id="n-lift" data-title="Lift and moment">
+  <h2>Lift and moment of the symmetric airfoil</h2>
+  <div class="r"><div>
+    <p><b>Lift.</b> With dx = (c/2) sin θ dθ the circulation is</p>
+    <div class="eq">\[ \Gamma=\frac c2\int_0^\pi\gamma\sin\theta\,d\theta=\alpha cV_\infty\int_0^\pi(1+\cos\theta)\,d\theta=\pi\alpha cV_\infty \]</div>
+    <p>and c<sub>l</sub> = 2Γ/(V<sub>∞</sub>c), so</p>
+    {{eq:symlift}}
+    <p>The lift slope is 2π per radian, or {{v:deg}} per degree. Neither the chord nor the speed enters.</p>
+    <p><b>Moment.</b> The load ρ<sub>∞</sub>V<sub>∞</sub>γ dx at a distance x behind the leading edge lowers the nose. A moment that raises the nose is positive, so</p>
+    <div class="eq">\[ M'_{\text{LE}}=-\rho_\infty V_\infty\int_0^cx\,\gamma\,dx=-\tfrac12\rho_\infty V_\infty^2c^2\,\alpha\int_0^\pi(1-\cos^2\theta)\,d\theta \]</div>
+    <p>The last integral is π/2, which gives c<sub>m,LE</sub> = −πα/2. In terms of the lift, and moved to the quarter chord:</p>
+    {{eq:symmoment}}
+    <div class="key"><b>To remember.</b> c<sub>l</sub> = 2πα, and the lift acts at the quarter chord at every α. For a symmetric airfoil this point is both the center of pressure and the aerodynamic center.</div>
+  </div><aside>α is in radians in every formula of this section.</aside></div>
+  <h3>Example 1: a symmetric airfoil</h3>
+  <div class="r"><div>
+    <p class="problem">A thin symmetric airfoil with a chord of 2 m is at α = 4° in air of density 1.225 kg/m³ that moves at 50 m/s. Find the lift and the moment about the leading edge per unit span, and the pressure difference at x/c = 0.25.</p>
+    <table><tr><th>Quantity</th><th>Relation</th><th>Result</th></tr>
+      <tr><td>c<sub>l</sub></td><td>2π({{v:e1.a}})</td><td>{{v:e1.cl}}</td></tr>
+      <tr><td>L′</td><td>½ρ<sub>∞</sub>V<sub>∞</sub>²c c<sub>l</sub> = {{v:e1.q}}(2)({{v:e1.cl}})</td><td>{{v:e1.L}} N/m</td></tr>
+      <tr><td>M′<sub>LE</sub></td><td>½ρ<sub>∞</sub>V<sub>∞</sub>²c²(−c<sub>l</sub>/4)</td><td>{{v:e1.M}} N·m/m</td></tr>
+      <tr><td>θ at x/c = 0.25</td><td>cos θ = 1 − 2(0.25)</td><td>60°</td></tr>
+      <tr><td>γ</td><td>2αV<sub>∞</sub>(1 + cos 60°)/sin 60°</td><td>{{v:e1.g}} m/s</td></tr>
+      <tr><td>p<sub>lower</sub> − p<sub>upper</sub></td><td>ρ<sub>∞</sub>V<sub>∞</sub>γ</td><td>{{v:e1.dp}} Pa</td></tr></table>
+  </div><aside>The front half of the chord carries {{v:half%}}% of the lift: the integral of 1 + cos θ from 0 to π/2 is ½ + 1/π of the whole.</aside></div>
+</section>
+
+<section class="slide" id="s-symmetric" data-title="The symmetric airfoil">
+  <h2>The symmetric airfoil: lift slope 2π, lift at the quarter chord</h2>
+  <div class="c2"><div>
+    {{eq:symgamma}}
+    <p>Γ = παcV<sub>∞</sub>, and with it</p>
+    {{eq:symlift}}
+    {{eq:symmoment}}
+  </div><div class="space"><span>Derive the circulation from γ(θ)</span></div></div>
+</section>
+
+<section class="slide" id="s-example1" data-title="Example 1">
+  <h2>Example 1: lift, moment and load</h2>
+  <p>Thin symmetric airfoil, c = 2 m, α = 4°, V<sub>∞</sub> = 50 m/s, ρ<sub>∞</sub> = 1.225 kg/m³. Find L′, M′<sub>LE</sub>, and p<sub>lower</sub> − p<sub>upper</sub> at x/c = 0.25.</p>
+  <div class="space tall"><span>Solution</span></div>
+  <p class="foot">Answers: c<sub>l</sub> = {{v:e1.cl}}, L′ = {{v:e1.L}} N/m, M′<sub>LE</sub> = {{v:e1.M}} N·m/m, {{v:e1.dp}} Pa</p>
+</section>
+
+<!-- ===================================================== camber ===================================================== -->
+<section class="page" id="n-camber" data-title="The cambered airfoil">
+  <h2>The cambered airfoil</h2>
+  <div class="r"><div>
+    <p>With a slope dz/dx ≠ 0, keep the solution of the symmetric airfoil and add a Fourier sine series. Each term of the series is zero at the trailing edge, so the Kutta condition still holds:</p>
+    {{eq:series}}
+    <p>Insert it into {{ref:fundamental}}. The first term gives A<sub>0</sub>, as before. For the series use sin nθ sin θ = ½[cos (n − 1)θ − cos (n + 1)θ] with {{ref:glauert}}:</p>
+    <div class="eq">\[ \int_0^\pi\frac{\sin n\theta\sin\theta\,d\theta}{\cos\theta-\cos\theta_0}=-\pi\cos n\theta_0 \]</div>
+    <p>The fundamental equation turns into a Fourier cosine series for the slope of the camber line,</p>
+    <div class="eq">\[ \frac{dz}{dx}=(\alpha-A_0)+\sum_{n=1}^\infty A_n\cos n\theta \]</div>
+    <p>and its coefficients follow in the usual way:</p>
+    {{eq:A0}}
+    {{eq:An}}
+  </div><aside><b>Only A<sub>0</sub> contains α.</b> A<sub>1</sub>, A<sub>2</sub>, … depend on the shape of the camber line alone. This is why the moment about the quarter chord will not depend on α.</aside></div>
+  <h3>Lift</h3>
+  <div class="r"><div>
+    <p>In Γ = (c/2)∫γ sin θ dθ only the terms with A<sub>0</sub> and A<sub>1</sub> survive: Γ = cV<sub>∞</sub>(πA<sub>0</sub> + πA<sub>1</sub>/2). So</p>
+    {{eq:lift}}
+    {{eq:alpha0}}
+    <p>The slope is 2π again. Camber changes only the <b>zero-lift angle</b> α<sub>L=0</sub>.</p>
+  </div><aside>cos θ − 1 grows from 0 at the nose to −2 at the trailing edge. The slope near the trailing edge counts most, and that is what makes flaps effective.</aside></div>
+</section>
+
+<section class="slide" id="s-camber" data-title="Camber as a Fourier series">
+  <h2>Camber adds a Fourier series</h2>
+  {{eq:series}}
+  <div class="c2"><div>
+    <p>The fundamental equation becomes</p>
+    <div class="eq">\[ \frac{dz}{dx}=(\alpha-A_0)+\sum_{n=1}^\infty A_n\cos n\theta \]</div>
+  </div><div>
+    {{eq:A0}}
+    {{eq:An}}
+  </div></div>
+  <p class="ask">Which of the coefficients change when the airfoil pitches up?</p>
+</section>
+
+<section class="slide" id="s-lift" data-title="Lift of a cambered airfoil">
+  <h2>Camber moves the lift curve and leaves its slope at 2π</h2>
+  <div class="c2 w"><div>
+    {{eq:lift}}
+    {{eq:alpha0}}
+    <p>The slope of the camber line near the trailing edge counts most.</p>
+  </div><div class="space"><span>Sketch c<sub>l</sub> against α: symmetric and cambered</span></div></div>
+</section>
+
+<section class="page" id="n-moment" data-title="Moment and centers">
+  <h2>Moment, center of pressure and aerodynamic center</h2>
+  <div class="r"><div>
+    <p>The moment about the leading edge needs one more coefficient:</p>
+    <div class="eq">\[ c_{m,\text{LE}}=-\frac\pi2\left(A_0+A_1-\frac{A_2}2\right)=-\frac{c_l}4+\frac\pi4(A_2-A_1) \]</div>
+    <p>Moving it to the quarter chord adds c<sub>l</sub>/4, and α drops out:</p>
+    {{eq:moment}}
+    <p>The <b>center of pressure</b> is the point about which the moment is zero:</p>
+    {{eq:xcp}}
+    <p>It moves with α, and leaves the airfoil when c<sub>l</sub> → 0. The <b>aerodynamic center</b> is the point about which the moment does not change with α. By {{ref:moment}} it is the quarter chord, for every thin airfoil.</p>
+    <div class="key"><b>What camber does.</b> It gives lift at α = 0 without a suction peak at the nose, and it costs a nose-down moment that is the same at every α. On an airplane the tail has to balance this moment.</div>
+  </div><aside>A camber line that is bent up near the trailing edge, called <b>reflexed</b>, can make this moment zero or positive. Tailless aircraft use it. See problem 6.</aside></div>
+  <h3>Example 2: NACA 2412 at α = 4°</h3>
+  <div class="r"><div>
+    <p class="problem">The camber line of the NACA 2412 consists of two parabolas that meet at the highest point, m = 0.02 at p = 0.4. Find α<sub>L=0</sub>, c<sub>l</sub>, c<sub>m,c/4</sub> and x<sub>cp</sub>.</p>
+    <p>The slopes, with x/c = (1 − cos θ)/2, are</p>
+    <div class="eq">\[ \frac{dz}{dx}=\begin{cases}\dfrac{2m}{p^2}\left(p-\dfrac xc\right)=-0.0250+0.1250\cos\theta,&\theta\le\theta_p\\[8pt]\dfrac{2m}{(1-p)^2}\left(p-\dfrac xc\right)=-0.0111+0.0556\cos\theta,&\theta\ge\theta_p\end{cases} \]</div>
+    <p>and cos θ<sub>p</sub> = 1 − 2p gives θ<sub>p</sub> = {{v:e2.tp}}. Splitting the integrals there:</p>
+    <table><tr><th>Quantity</th><th>From</th><th>Result</th></tr>
+      <tr><td>A<sub>0</sub>, A<sub>1</sub>, A<sub>2</sub></td><td>{{ref:A0}}, {{ref:An}}</td><td>{{v:e2.A0}}, {{v:e2.A1}}, {{v:e2.A2}}</td></tr>
+      <tr><td>α<sub>L=0</sub></td><td>{{ref:alpha0}}</td><td>{{v:e2.a0}}°</td></tr>
+      <tr><td>c<sub>l</sub></td><td>{{ref:lift}}</td><td>{{v:e2.cl}}</td></tr>
+      <tr><td>c<sub>m,c/4</sub></td><td>{{ref:moment}}</td><td>{{v:e2.cm}}</td></tr>
+      <tr><td>x<sub>cp</sub>/c</td><td>{{ref:xcp}}</td><td>{{v:e2.xcp}}</td></tr></table>
+  </div><aside>The symmetric airfoil has c<sub>l</sub> = {{v:e2.sym}} at the same α. Two percent of camber adds {{v:e2.gain}}%.</aside></div>
+</section>
+
+<section class="slide" id="s-moment" data-title="Moment">
+  <h2>The quarter chord is the aerodynamic center</h2>
+  <div class="c2"><div>
+    {{eq:moment}}
+    <p>No α: the moment about c/4 is the same at every angle.</p>
+    {{eq:xcp}}
+    <p>The center of pressure moves with α.</p>
+  </div><div>
+    <p class="tag">Example 2 · NACA 2412 at α = 4°</p>
+    <table><tr><td>A<sub>0</sub>, A<sub>1</sub>, A<sub>2</sub></td><td>{{v:e2.A0}}, {{v:e2.A1}}, {{v:e2.A2}}</td></tr><tr><td>α<sub>L=0</sub></td><td>{{v:e2.a0}}°</td></tr><tr><td>c<sub>l</sub></td><td>{{v:e2.cl}}</td></tr><tr><td>c<sub>m,c/4</sub></td><td>{{v:e2.cm}}</td></tr><tr><td>x<sub>cp</sub>/c</td><td>{{v:e2.xcp}}</td></tr></table>
+  </div></div>
+</section>
+
+<section class="page" id="n-explore" data-title="See it change">
+  <h2>See it change</h2>
+  <p>The area of each circle is the circulation of that piece of the sheet; red circles turn counterclockwise. Change one value at a time and watch which curves respond.</p>
+  {{fig:load}}
+  <div class="r"><div>
+    <h3>Try this</h3>
+    <ol>
+      <li>Set m = 0. Only the dashed load is left, and the lift acts at the quarter chord for every α.</li>
+      <li>Set α = 0 and m = 4% at p = 0.5. The peak at the nose disappears, since A<sub>0</sub> = 0, and the load sits around midchord.</li>
+      <li>Now change α. Only the dashed part grows. The blue part does not move.</li>
+      <li>Move the highest point back, from p = 0.3 to 0.7. The lift rises, and so does the nose-down moment.</li>
+      <li>Find the angle at which the NACA 2412 has no lift. What is left there?</li>
+    </ol>
+  </div><aside>The angle with A<sub>0</sub> = 0 is the <b>ideal angle of attack</b>. There the air meets the nose smoothly. For the NACA 2412 it is {{v:e2.ideal}}°.</aside></div>
+  <div class="lines"><span>What I found</span></div>
+</section>
+
+<section class="slide" id="s-live" data-title="Live: camber and angle of attack">
+  <h2>What changes with α, and what changes with camber?</h2>
+  {{fig:load}}
+</section>
+
+<!-- ===================================================== flap ===================================================== -->
+<section class="page" id="n-flap" data-title="Flaps">
+  <h2>Flaps</h2>
+  <div class="r"><div>
+    <p>A plain flap turned down by a small angle δ behind the hinge x<sub>h</sub> is a camber line too: its slope is −δ behind the hinge and zero ahead of it. With θ<sub>h</sub> from cos θ<sub>h</sub> = 1 − 2x<sub>h</sub>/c, equations {{ref:A0}} and {{ref:An}} give</p>
+    <div class="eq">\[ A_0=\alpha+\delta\,\frac{\pi-\theta_h}\pi,\qquad A_n=\frac{2\delta}{n\pi}\sin n\theta_h \]</div>
+    <p>and with {{ref:lift}} and {{ref:moment}} the flap adds</p>
+    {{eq:tau}}
+    {{eq:flapcm}}
+  </div><aside>The <b>effectiveness</b> τ compares turning the flap with turning the whole airfoil by the same angle. For a small flap it is much larger than its share E of the chord. The flap changes the flow at the trailing edge, and through the Kutta condition the load on the whole airfoil.</aside></div>
+  {{fig:flap}}
+  <h3>Example 3: a 20% flap</h3>
+  <div class="r"><div>
+    <p class="problem">A symmetric airfoil at α = 0 has a plain flap with 20% of the chord, turned down by 10°. Find the lift, the moment about the quarter chord and the center of pressure.</p>
+    <p>cos θ<sub>h</sub> = 1 − 1.6 gives θ<sub>h</sub> = {{v:e3.th}} and τ = {{v:e3.tau}}. Then c<sub>l</sub> = 2π({{v:e3.tau}})(0.1745) = <b>{{v:e3.dcl}}</b>, c<sub>m,c/4</sub> = <b>{{v:e3.cm}}</b> and x<sub>cp</sub>/c = <b>{{v:e3.xcp}}</b>. A fifth of the chord does {{v:e3.tau%}}% of the work of the whole airfoil.</p>
+  </div><aside>Real flaps give less. The boundary layer thickens ahead of the hinge, and at larger δ the flow separates from the flap.</aside></div>
+</section>
+
+<section class="slide" id="s-flap" data-title="Flaps">
+  <h2>A small flap does a large share of the work</h2>
+  <div class="c2 w"><div>
+    {{eq:tau}}
+    {{eq:flapcm}}
+    <p>A 20% flap has τ = {{v:e3.tau}}: turned by 10°, it acts like turning the whole airfoil by {{v:e3.eq}}°.</p>
+    <p class="ask">Why can a small part of the chord change the load near the nose?</p>
+  </div><div class="space"><span>Sketch: the camber line of a flap, and its slope</span></div></div>
+</section>
+
+<section class="slide" id="s-flap-live" data-title="Live: the flap">
+  <h2>The load peaks at the nose and at the hinge</h2>
+  {{fig:flap}}
+</section>
+
+<!-- ===================================================== data ===================================================== -->
+<section class="page" id="n-data" data-title="Can we trust it?">
+  <h2>Can we trust it?</h2>
+  <p>The NACA 0012 has been measured many times. The figure compares three answers: thin airfoil theory, a vortex panel method that includes the thickness, and a wind-tunnel test at a Reynolds number of 6 million.</p>
+  {{fig:data}}
+  <div class="r"><div>
+    <p><b>The lift slope.</b> The test gives {{v:d.meas}} per degree. Thin airfoil theory gives {{v:d.th}}, which is {{v:d.th%}}% more. The panel method gives {{v:d.pan}}, which is {{v:d.pan%}}% too much, although it uses the true shape. Two errors cancel in the simpler theory: thickness raises the lift, and the boundary layer lowers it by about as much.</p>
+    <p><b>Stall.</b> The measured lift reaches c<sub>l,max</sub> = {{v:d.max}} at α = {{v:d.amax}}°. One degree later it is {{v:d.after}}, and the drag coefficient has jumped from {{v:d.cd0}} to {{v:d.cd1}}: the boundary layer has separated from the upper surface.</p>
+    <p><b>Drag.</b> Both theories give c<sub>d</sub> = 0. The test gives about 0.008 at small α, mostly from skin friction.</p>
+    <div class="key"><b>When to use it.</b> Attached flow at a Reynolds number of a million or more, thickness up to about 12%, and α well below stall. At α = 10° the theory gives {{v:d.ten}}% more lift than this test. It says nothing about drag or c<sub>l,max</sub>.</div>
+  </div><aside>Data: C. L. Ladson, NASA TM 4074 (1988), M = 0.15, transition fixed with grit, as given by NASA’s Turbulence Modeling Resource.</aside></div>
+</section>
+
+<section class="slide" id="s-data" data-title="Theory and measurement">
+  <h2>The simplest theory is closest, because two errors cancel</h2>
+  {{fig:data}}
+</section>
+
+<!-- ===================================================== graduate ===================================================== -->
+<section class="page" id="n-suction" data-title="Graduate: leading-edge suction">
+  <p class="eyebrow">Graduate</p>
+  <h2>Leading-edge suction: where the drag goes</h2>
+  <div class="pair"><div>
+    <p>The pressure on a flat plate acts normal to the plate. Its resultant N′ therefore leans backward by α, which would mean a drag N′ sin α. But a two-dimensional body in a steady potential flow has no drag. What balances it?</p>
+    <p>The answer is at the nose, where γ is infinite. An infinite suction on an edge of zero thickness gives a finite force S′ along the plate.</p>
+  </div>{{fig:suction}}</div>
+  <div class="r"><div>
+    <p>Near the leading edge x ≈ cθ²/4 and (1 + cos θ)/sin θ ≈ 2/θ, so {{ref:series}} behaves as</p>
+    <div class="eq">\[ \gamma(x)\approx\frac{K}{\sqrt x},\qquad K=2V_\infty A_0\sqrt c \]</div>
+    <p>The force on an edge with this singularity follows from a momentum balance (Blasius’ theorem) on a small circle around it:</p>
+    <div class="eq">\[ S'=\frac\pi4\rho_\infty K^2=\pi\rho_\infty V_\infty^2c\,A_0^2 \]</div>
+    {{eq:suction}}
+    <p>For the flat plate A<sub>0</sub> = α. The suction coefficient 2πα² equals the drag c<sub>l</sub>α of the normal force to second order in α, and the total is zero.</p>
+  </div><aside>K is the counterpart of a stress intensity factor in fracture mechanics: one number that measures the strength of a square-root singularity.</aside></div>
+  <h3>Why it matters</h3>
+  <div class="r"><div>
+    <ul>
+      <li><b>A round nose</b> carries the same force as a finite suction peak over a finite area. If the flow separates at the nose, the suction is lost and the drag c<sub>l</sub>α appears.</li>
+      <li><b>The ideal angle of attack</b> has A<sub>0</sub> = 0: no singularity, no suction force, and the mildest pressure rise behind the nose.</li>
+      <li><b>In unsteady flow</b> A<sub>0</sub>(t) is still a good measure of how hard the nose is working. Methods for dynamic stall and gust encounters shed a leading-edge vortex when it exceeds a critical value (Ramesh et al., 2014).</li>
+    </ul>
+  </div></div>
+</section>
+
+<section class="page" id="n-limits" data-title="Graduate: a perturbation theory">
+  <p class="eyebrow">Graduate</p>
+  <h2>Thin airfoil theory as a perturbation theory</h2>
+  <div class="r"><div>
+    <p>Let ε be the largest of the thickness ratio, the camber and α. Expand the velocity potential for ε → 0:</p>
+    <div class="eq">\[ \phi=V_\infty\left(x+\varepsilon\phi_1+\varepsilon^2\phi_2+\dots\right),\qquad\nabla^2\phi_1=0 \]</div>
+    <p>To first order the boundary condition moves from the surface to the chord line, z = 0±, and C<sub>p</sub> = −2u′/V<sub>∞</sub> is linear in the disturbance velocity u′. The problem splits into two that do not interact:</p>
+    <ul>
+      <li><b>Thickness</b> is a source sheet. It is symmetric about the chord and gives neither lift nor moment.</li>
+      <li><b>Camber and angle of attack</b> are a vortex sheet. They give all of the lift: this section.</li>
+    </ul>
+    <p>So thickness enters the lift only at second order. For Joukowski airfoils, whose exact solution is known, the next term is</p>
+    <div class="eq">\[ \frac{dc_l}{d\alpha}=2\pi\left(1+\frac4{3\sqrt3}\frac tc+\dots\right)\approx2\pi\left(1+{{v:d.jk}}\,\frac tc\right) \]</div>
+    <p>With t/c = 0.12 this adds {{v:d.jk12}}%, close to what the panel method adds for the NACA 0012.</p>
+  </div><aside>“Do not interact” holds only to first order. At ε² products such as thickness times α appear, and that is the term on the left.</aside></div>
+  <h3>Where the expansion fails</h3>
+  <div class="r"><div>
+    <p>The expansion assumes that u′ is small compared with V<sub>∞</sub>. At a round nose there is a stagnation point, so u′ = −V<sub>∞</sub>, and no ε makes that small. The first-order solution is wrong in a region with the size of the nose radius, about ε²c. It is a <b>singular perturbation</b> problem. Matching the thin airfoil solution to the flow around a parabola with the same nose radius repairs it, and gives the finite suction peak (Van Dyke, 1975).</p>
+    <p>The lift survives because the bad region is small and the singularity in γ is integrable.</p>
+  </div><aside>The same pattern returns in boundary-layer theory: an outer solution that fails in a thin region, and an inner one matched to it.</aside></div>
+  <div class="lines"><span>Notes</span></div>
+</section>
+
+<section class="slide" id="s-suction" data-title="Graduate: leading-edge suction">
+  <p class="eyebrow">Graduate</p>
+  <h2>Leading-edge suction cancels the drag</h2>
+  <div class="c2"><div>{{fig:suction}}</div><div>
+    <p>Near the nose</p>
+    <div class="eq">\[ \gamma(x)\approx\frac{2V_\infty A_0\sqrt c}{\sqrt x} \]</div>
+    <p>The singularity carries a finite force along the plate:</p>
+    {{eq:suction}}
+    <p>For the flat plate c<sub>s</sub> = 2πα² = c<sub>l</sub>α, so c<sub>d</sub> = 0.</p>
+  </div></div>
+</section>
+
+<section class="slide" id="s-summary" data-title="Summary">
+  <h2>Summary</h2>
+  <div class="c2"><div>
+    {{eq:lift}}
+    {{eq:moment}}
+    {{eq:tau}}
+  </div><div>
+    <ul><li>The lift slope is 2π per radian for every thin airfoil.</li><li>Camber shifts the lift curve and adds a nose-down moment.</li><li>The quarter chord is the aerodynamic center.</li><li>The slope near the trailing edge counts most, so small flaps work.</li><li>No drag, no stall: these need the boundary layer.</li></ul>
+  </div></div>
+</section>
+
+<section class="slide" id="s-board" data-title="Empty slide">
+  <div class="space all"><span>Work space</span></div>
+</section>
+
+<!-- ===================================================== practice ===================================================== -->
+<section class="page" id="n-practice1" data-title="Practice: lift and load">
+  <h2>Practice</h2>
+  <p class="intro">Work on the page, then enter your answer. Each problem has hints and a full solution.</p>
+  {{prob:1}}
+  {{prob:2}}
+</section>
+<section class="page" id="n-practice2" data-title="Practice: load and camber">
+  {{prob:3}}
+  {{prob:4}}
+</section>
+<section class="page" id="n-practice3" data-title="Practice: flap and reflex">
+  {{prob:5}}
+  {{prob:6}}
+</section>
+<section class="page" id="n-practice4" data-title="Practice: graduate">
+  {{prob:7}}
+  {{prob:8}}
+</section>
+
+<!-- ===================================================== reference ===================================================== -->
+<section class="page" id="n-reference" data-title="Key equations and further reading">
+  <h2>Key equations</h2>
+  <div class="keyeq">
+    <div><h3>Any thin airfoil</h3>{{tex:theta}}{{tex:series}}{{tex:A0}}{{tex:An}}{{tex:lift}}{{tex:alpha0}}</div>
+    <div><h3>Moment and flap</h3>{{tex:moment}}{{tex:xcp}}{{tex:tau}}{{tex:flapcm}}<h3>Symmetric airfoil</h3>{{tex:symgamma}}{{tex:symlift}}</div>
+  </div>
+  <h3>Symbols</h3>
+  <table class="sym"><tr><td>c, x, z(x)</td><td>chord, distance from the leading edge, camber line</td><td>γ(x), Γ</td><td>strength of the vortex sheet, circulation; clockwise positive</td></tr>
+    <tr><td>α, α<sub>L=0</sub></td><td>angle of attack, zero-lift angle</td><td>L′, M′, S′</td><td>lift, moment, suction force per unit span; nose-up positive</td></tr>
+    <tr><td>δ, x<sub>h</sub>, τ</td><td>flap angle, hinge position, effectiveness</td><td>c<sub>l</sub>, c<sub>m</sub>, ΔC<sub>p</sub></td><td>lift, moment and load coefficients</td></tr></table>
+  <h3>Go further</h3>
+  <ul class="refs">
+    <li><b>Playground:</b> <a href="../playgrounds/thin-airfoil-theory.html">bend the camber line and turn the flap</a>, against a panel method.</li>
+    <li><b>Colab notebook:</b> <a href="{{notebook}}">coefficients of any camber line in Python</a>, with a discrete-vortex check and exercises.</li>
+    <li>J. D. Anderson, <i>Fundamentals of Aerodynamics</i>, chapter on incompressible flow over airfoils.</li>
+    <li>J. Katz and A. Plotkin, <i>Low-Speed Aerodynamics</i>, 2nd ed., Cambridge University Press, 2001.</li>
+    <li>M. Van Dyke, <i>Perturbation Methods in Fluid Mechanics</i>, Parabolic Press, 1975. The round nose.</li>
+    <li>K. Ramesh, A. Gopalarathnam, K. Granlund, M. V. Ol and J. R. Edwards, “Discrete-vortex method with novel shedding criterion for unsteady aerofoil flows with intermittent leading-edge vortex shedding,” <i>Journal of Fluid Mechanics</i> 751, 2014.</li>
+    <li>C. L. Ladson, <i>Effects of Independent Variation of Mach and Reynolds Numbers on the Low-Speed Aerodynamic Characteristics of the NACA 0012 Airfoil Section</i>, NASA TM 4074, 1988. <a href="https://tmbwg.github.io/turbmodels/naca0012_val.html">Data files</a>.</li>
+  </ul>
+</section>

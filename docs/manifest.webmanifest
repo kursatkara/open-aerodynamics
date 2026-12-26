@@ -1,0 +1,22 @@
+{
+ "name": "Open Aerodynamics",
+ "short_name": "Open Aerodynamics",
+ "description": "Interactive lessons from fundamentals to research",
+ "start_url": "./index.html",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#fcfcfb",
+ "theme_color": "#fcfcfb",
+ "icons": [
+  {
+   "src": "assets/icon-180.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  },
+  {
+   "src": "assets/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}

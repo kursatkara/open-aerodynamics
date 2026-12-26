@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="root" content="">
+<title>Open Aerodynamics: interactive lessons from fundamentals to research</title>
+<link rel="canonical" href="https://kursatkara.github.io/open-aerodynamics/">
+<meta name="description" content="Interactive lessons from fundamentals to research. Notes and slides to write on, live figures, playgrounds, practice problems and notebooks in aerodynamics, by Kursat Kara, Oklahoma State University.">
+<meta name="author" content="Kursat Kara">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Open Aerodynamics">
+<meta property="og:title" content="Open Aerodynamics: interactive lessons from fundamentals to research">
+<meta property="og:description" content="Interactive lessons from fundamentals to research. Notes and slides to write on, live figures, playgrounds, practice problems and notebooks in aerodynamics, by Kursat Kara, Oklahoma State University.">
+<meta property="og:url" content="https://kursatkara.github.io/open-aerodynamics/">
+<meta property="og:image" content="https://kursatkara.github.io/open-aerodynamics/assets/thin-airfoil-theory-preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="assets/icon.svg">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="Open Aerodynamics">
+<script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+<link rel="stylesheet" href="assets/style.css?v=2e106703">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="bar">
+  <a class="brand" href="index.html">Open Aerodynamics</a>
+  <nav class="menu" aria-label="Site"><a href="index.html#learn">Learn</a><a href="index.html#playgrounds">Playgrounds</a><a href="index.html#tools">Tools</a><a href="index.html#reference">Reference</a></nav>
+  <button type="button" class="btn" id="bTheme" aria-label="Light or dark"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.800"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button>
+</header>
+<main id="main" class="wrap home">
+<div class="hero">
+  <div>
+    <h1>Open Aerodynamics</h1>
+    <p class="tag">Interactive lessons from fundamentals to research</p>
+    <p class="verbs">Read. Write. Experiment. Practice.</p>
+    <p class="by">Kursat Kara, Oklahoma State University</p>
+  </div>
+  <div class="heropic"><svg viewBox="0 0 704 250" aria-hidden="true"><line x1="150" y1="176" x2="610" y2="176" style="stroke:var(--mach)" stroke-width="1.4" stroke-dasharray="6 5"/><polyline points="150,176 161.5,170.2 173,164.6 184.5,159.4 196,154.5 207.5,149.8 219,145.5 230.5,141.5 242,137.7 253.5,134.3 265,131.2 276.5,128.3 288,125.8 299.5,123.5 311,121.6 322.5,119.9 334,118.6 345.5,117.5 357,116.8 368.5,116.3 380,116.2 391.5,116.3 403,116.8 414.5,117.5 426,118.6 437.5,119.9 449,121.6 460.5,123.5 472,125.8 483.5,128.3 495,131.2 506.5,134.3 518,137.7 529.5,141.5 541,145.5 552.5,149.8 564,154.5 575.5,159.4 587,164.6 598.5,170.2 610,176" fill="none" style="stroke:var(--accent)" stroke-width="3" stroke-linejoin="round"/><circle cx="178.8" cy="176" r="9" style="fill:none;stroke:var(--exp)" stroke-width="1.5"/><line x1="175.8" y1="167" x2="179.9" y2="167" style="stroke:var(--exp)" stroke-width="1.2"/><polygon points="183.8,167 178.9,168.9 178.9,165.1" style="fill:var(--exp);stroke:none" stroke-width="2" stroke-linejoin="round"/><circle cx="207.5" cy="176" r="9" style="fill:none;stroke:var(--exp)" stroke-width="1.5"/><line x1="204.5" y1="167" x2="208.7" y2="167" style="stroke:var(--exp)" stroke-width="1.2"/><polygon points="212.5,167 207.7,168.9 207.7,165.1" style="fill:var(--exp);stroke:none" stroke-width="2" stroke-linejoin="round"/><circle cx="236.3" cy="176" r="9" style="fill:none;stroke:var(--exp)" stroke-width="1.5"/><line x1="233.3" y1="167" x2="237.4" y2="167" style="stroke:var(--exp)" stroke-width="1.2"/><polygon points="241.3,167 236.4,168.9 236.4,165.1" style="fill:var(--exp);stroke:none" stroke-width="2" stroke-linejoin="round"/><circle cx="265" cy="176" r="9" style="fill:none;stroke:var(--exp)" stroke-width="1.5"/><line x1="262" y1="167" x2="266.2" y2="167" style="stroke:var(--exp)" stroke-width="1.2"/><polygon points="270,167 265.2,168.9 265.2,165.1" style="fill:var(--exp);stroke:none" stroke-width="2" stroke-linejoin="round"/><circle cx="293.8" cy="176" r="9" style="fill:none;stroke:var(--exp)" stroke-width="1.5"/><line x1="290.8" y1="167" x2="294.9" y2="167" style="stroke:var(--exp)" stroke-width="1.2"/><polygon points="298.8,167 293.9,168.9 293.9,165.1" style="fill:var(--exp);stroke:none" stroke-width="2" stroke-linejoin="round"/><circle cx="322.5" cy="176" r="9" style="fill:none;stroke:var(--exp)" stroke-width="1.5"/><line x1="319.5" y1="167" x2="323.7" y2="167" style="stroke:var(--exp)" stroke-width="1.2"/><polygon points="327.5,167 322.7,168.9 322.7,165.1" style="fill:var(--exp);stroke:none" stroke-width="2" stroke-linejoin="round"/><circle cx="351.3" cy="176" r="9" style="fill:none;stroke:var(--exp)" stroke-width="1.5"/><line x1="348.3" y1="167" x2="352.4" y2="167" style="stroke:var(--exp)" stroke-width="1.2"/><polygon points="356.3,167 351.4,168.9 351.4,165.1" style="fill:var(--exp);stroke:none" stroke-width="2" stroke-linejoin="round"/><circle cx="380" cy="176" r="9" style="fill:none;stroke:var(--exp)" stroke-width="1.5"/><line x1="377" y1="167" x2="381.2" y2="167" style="stroke:var(--exp)" stroke-width="1.2"/><polygon points="385,167 380.2,168.9 380.2,165.1" style="fill:var(--exp);stroke:none" stroke-width="2" stroke-linejoin="round"/><circle cx="408.8" cy="176" r="9" style="fill:none;stroke:var(--exp)" stroke-width="1.5"/><line x1="405.8" y1="167" x2="409.9" y2="167" style="stroke:var(--exp)" stroke-width="1.2"/><polygon points="413.8,167 408.9,168.9 408.9,165.1" style="fill:var(--exp);stroke:none" stroke-width="2" stroke-linejoin="round"/><circle cx="437.5" cy="176" r="9" style="fill:none;stroke:var(--exp)" stroke-width="1.5"/><line x1="434.5" y1="167" x2="438.7" y2="167" style="stroke:var(--exp)" stroke-width="1.2"/><polygon points="442.5,167 437.7,168.9 437.7,165.1" style="fill:var(--exp);stroke:none" stroke-width="2" stroke-linejoin="round"/><circle cx="466.3" cy="176" r="9" style="fill:none;stroke:var(--exp)" stroke-width="1.5"/><line x1="463.3" y1="167" x2="467.4" y2="167" style="stroke:var(--exp)" stroke-width="1.2"/><polygon points="471.3,167 466.4,168.9 466.4,165.1" style="fill:var(--exp);stroke:none" stroke-width="2" stroke-linejoin="round"/><circle cx="495" cy="176" r="9" style="fill:none;stroke:var(--exp)" stroke-width="1.5"/><line x1="492" y1="167" x2="496.2" y2="167" style="stroke:var(--exp)" stroke-width="1.2"/><polygon points="500,167 495.2,168.9 495.2,165.1" style="fill:var(--exp);stroke:none" stroke-width="2" stroke-linejoin="round"/><circle cx="523.8" cy="176" r="9" style="fill:none;stroke:var(--exp)" stroke-width="1.5"/><line x1="520.8" y1="167" x2="524.9" y2="167" style="stroke:var(--exp)" stroke-width="1.2"/><polygon points="528.8,167 524,168.9 524,165.1" style="fill:var(--exp);stroke:none" stroke-width="2" stroke-linejoin="round"/><circle cx="552.5" cy="176" r="9" style="fill:none;stroke:var(--exp)" stroke-width="1.5"/><line x1="549.5" y1="167" x2="553.7" y2="167" style="stroke:var(--exp)" stroke-width="1.2"/><polygon points="557.5,167 552.7,168.9 552.7,165.1" style="fill:var(--exp);stroke:none" stroke-width="2" stroke-linejoin="round"/><circle cx="581.3" cy="176" r="9" style="fill:none;stroke:var(--exp)" stroke-width="1.5"/><line x1="578.3" y1="167" x2="582.4" y2="167" style="stroke:var(--exp)" stroke-width="1.2"/><polygon points="586.3,167 581.5,168.9 581.5,165.1" style="fill:var(--exp);stroke:none" stroke-width="2" stroke-linejoin="round"/><line x1="34" y1="214" x2="113" y2="188.9" style="stroke:var(--stream)" stroke-width="2.6"/><polygon points="122,186 112.2,194 109.4,185.1" style="fill:var(--stream);stroke:none" stroke-width="2" stroke-linejoin="round"/><text x="30" y="238" class="flab" text-anchor="start" style="fill:var(--stream)">V∞, at the angle α to the chord</text><line x1="278.8" y1="127.8" x2="266.9" y2="75.7" style="stroke:var(--ink)" stroke-width="2.2"/><polygon points="265,67.3 271.5,76.8 263.2,78.7" style="fill:var(--ink);stroke:none" stroke-width="2" stroke-linejoin="round"/><circle cx="278.8" cy="127.8" r="4" style="fill:var(--ink);stroke:none" stroke-width="1.8"/><text x="274.8" y="59.8" class="flab" text-anchor="middle">no flow through the camber line</text><text x="470" y="98" class="flab" text-anchor="start" style="fill:var(--accent)">camber line z(x)</text><text x="400" y="212" class="flab" text-anchor="middle" style="fill:var(--exp)">vortex sheet γ(x) on the chord line</text><text x="628" y="181" class="flab" text-anchor="start">x</text><text x="150" y="202" class="tick" text-anchor="middle">0</text><text x="612" y="202" class="tick" text-anchor="middle">c</text></svg></div>
+</div>
+<section id="learn" aria-labelledby="h-learn">
+  <h2 id="h-learn">Learn</h2>
+  <article class="card"><a class="thumb" href="learn/thin-airfoil-theory.html" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 400 210" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+  <polyline points="358.7,165.1 358.0,165.0 356.1,164.7 352.8,164.1 348.3,163.4 342.6,162.5 335.7,161.5 327.8,160.3 318.8,159.0 308.8,157.7 298.0,156.3 286.4,154.8 274.1,153.4 261.2,152.0 247.9,150.7 234.2,149.4 220.3,148.2 206.2,147.1 192.1,146.0 178.1,145.1 164.4,144.2 151.1,143.5 138.3,143.0 125.9,142.7 114.0,142.5 102.8,142.3 92.2,142.1 82.4,141.8 73.4,141.4 65.4,140.9 58.4,140.1 52.4,139.0 47.6,137.6 44.0,136.0 41.6,134.0 40.4,131.6 40.6,129.0 42.2,126.3 45.1,123.5 49.4,120.6 54.9,117.7 61.8,114.8 69.9,112.2 79.2,109.8 89.5,107.7 100.8,106.1 113.0,105.0 126.0,104.5 139.5,104.6 153.6,105.4 167.9,107.0 182.3,109.1 196.7,111.6 211.0,114.5 225.2,117.8 239.2,121.3 252.8,125.1 266.0,129.0 278.6,133.0 290.5,137.1 301.7,141.1 312.1,145.0 321.5,148.8 330.0,152.3 337.5,155.5 343.9,158.3 349.2,160.7 353.3,162.6 356.3,164.0 358.1,164.8 358.7,165.1" style="fill:none;stroke:var(--mach);stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round"/>
+  <polyline points="40.4,131.6 48.6,130.2 56.8,128.8 65.0,127.7 73.1,126.6 81.3,125.7 89.4,125.0 97.5,124.4 105.6,124.0 113.7,123.7 121.7,123.6 129.8,123.6 137.8,123.8 145.8,124.1 153.8,124.5 161.8,125.2 169.7,125.9 177.7,126.8 185.6,127.7 193.6,128.7 201.5,129.8 209.4,130.9 217.4,132.1 225.3,133.4 233.2,134.7 241.1,136.1 249.0,137.6 256.8,139.1 264.7,140.7 272.6,142.4 280.4,144.1 288.3,145.9 296.2,147.8 304.0,149.7 311.8,151.7 319.7,153.8 327.5,155.9 335.3,158.1 343.1,160.4 350.9,162.7 358.7,165.1" style="fill:none;stroke:var(--accent);stroke-width:2.8;stroke-linejoin:round;stroke-linecap:round"/>
+  <circle cx="41.6" cy="131.4" r="8.1" style="fill:none;stroke:var(--exp);stroke-width:1.8"/>
+  <circle cx="51.1" cy="129.7" r="8.7" style="fill:none;stroke:var(--exp);stroke-width:1.8"/>
+  <circle cx="69.4" cy="127.1" r="9.7" style="fill:none;stroke:var(--exp);stroke-width:1.8"/>
+  <circle cx="95.4" cy="124.6" r="10.6" style="fill:none;stroke:var(--exp);stroke-width:1.8"/>
+  <circle cx="127.4" cy="123.6" r="11.3" style="fill:none;stroke:var(--exp);stroke-width:1.8"/>
+  <circle cx="163.5" cy="125.3" r="11.3" style="fill:none;stroke:var(--exp);stroke-width:1.8"/>
+  <circle cx="201.5" cy="129.8" r="10.5" style="fill:none;stroke:var(--exp);stroke-width:1.8"/>
+  <circle cx="239.4" cy="135.8" r="9.7" style="fill:none;stroke:var(--exp);stroke-width:1.8"/>
+  <circle cx="274.9" cy="142.9" r="8.5" style="fill:none;stroke:var(--exp);stroke-width:1.8"/>
+  <circle cx="306.0" cy="150.2" r="7.0" style="fill:none;stroke:var(--exp);stroke-width:1.8"/>
+  <circle cx="331.1" cy="156.9" r="5.3" style="fill:none;stroke:var(--exp);stroke-width:1.8"/>
+  <circle cx="348.6" cy="162.0" r="3.2" style="fill:none;stroke:var(--exp);stroke-width:1.8"/>
+  <circle cx="357.5" cy="164.7" r="1.1" style="fill:none;stroke:var(--exp);stroke-width:1.8"/>
+</svg>
+</a><div class="txt"><p class="eyebrow">Airfoils</p><h3><a href="learn/thin-airfoil-theory.html">Thin Airfoil Theory</a></h3><p>Lift, moment and flaps of a thin airfoil in closed form, from a vortex sheet on the chord line, compared with a panel method and a wind-tunnel test.</p><p class="note">Undergraduate, with two graduate pages</p><p class="acts"><a class="btn" href="learn/thin-airfoil-theory.html">Notes</a><a class="btn" href="learn/thin-airfoil-theory.html#slides">Slides</a><a class="btn" href="playgrounds/thin-airfoil-theory.html">Playground</a><a class="btn" href="learn/thin-airfoil-theory.html#n-practice1">Practice</a><a class="btn" href="https://colab.research.google.com/github/kursatkara/open-aerodynamics/blob/master/notebooks/thin-airfoil-theory.ipynb">Notebook</a></p></div></article>
+  <div><h3>Topics</h3><p class="note">Thin airfoil theory is the first section. The other sections are in preparation.</p></div>
+  <div class="topics"><div><h4>Fundamentals</h4><ul><li>Foundations</li><li>Potential flow</li><li>Airfoils</li><li>Wings</li><li>Viscous flow</li><li>Compressible flow</li></ul></div><div><h4>Advanced flow physics</h4><ul><li>Unsteady flow and aeroacoustics</li><li>Flow control</li><li>Hypersonic flow and transition</li><li>Entry vehicles</li></ul></div><div><h4>Simulation and real environments</h4><ul><li>Turbulence and large-eddy simulation</li><li>Atmospheric and urban wind</li><li>Ship airwakes</li><li>Air mobility and drones</li></ul></div><div><h4>Data, AI and quantum methods</h4><ul><li>Data-driven aerodynamics</li><li>AI for simulation and design</li><li>Quantum computing for fluid dynamics</li></ul></div></div>
+</section>
+<section id="playgrounds" aria-labelledby="h-play">
+  <h2 id="h-play">Playgrounds</h2>
+  <ul class="plain"><li><a href="playgrounds/thin-airfoil-theory.html">Thin Airfoil Theory</a><span>Bend a camber line and turn a flap. Read lift and moment from the coefficients A₀, A₁ and A₂, and check them against a panel method.</span></li></ul>
+</section>
+<section id="tools" aria-labelledby="h-tools">
+  <h2 id="h-tools">Tools</h2>
+  <ul class="plain"><li><a href="https://colab.research.google.com/github/kursatkara/open-aerodynamics/blob/master/notebooks/thin-airfoil-theory.ipynb">Colab notebook: thin airfoil theory</a><span>Coefficients for any camber line, a discrete-vortex check, and exercises, in Python.</span></li><li><a href="https://kursatkara.github.io/slide-writer/">Slide Writer</a><span>Blank slides for derivations, with aerodynamics figures and PDF export.</span></li><li><a href="https://kursatkara.github.io/MAE3293_Fundamentals_of_Aerodynamics/#calculators">Compressible-flow calculators</a><span>Isentropic flow, normal, oblique and conical shocks, Prandtl–Meyer expansion and supersonic airfoils, on the MAE 3293 course site.</span></li></ul>
+</section>
+<section id="reference" aria-labelledby="h-ref">
+  <h2 id="h-ref">Reference</h2>
+  <ul class="plain"><li><a href="learn/thin-airfoil-theory.html#n-reference">Key equations: thin airfoil theory</a><span>Equations, symbols and further reading on one page.</span></li><li><a href="learn/thin-airfoil-theory-notes.pdf">Thin Airfoil Theory: notes and slides as PDF</a><span>The notes, without marks. <a class="inl" href="learn/thin-airfoil-theory-slides.pdf">The slides</a> are a separate file.</span></li></ul>
+</section>
+<footer class="site"><span>Open Aerodynamics. Kursat Kara, Oklahoma State University.</span><span>Text and figures: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Code: <a href="https://github.com/kursatkara/open-aerodynamics/blob/master/LICENSE">MIT</a>. <a href="https://github.com/kursatkara/open-aerodynamics">Source</a> · <a href="https://github.com/kursatkara/open-aerodynamics/issues/new?title=Question%3A%20">Ask or comment</a> · <a href="https://github.com/kursatkara/open-aerodynamics/blob/master/THIRD-PARTY.md">Third-party parts</a></span></footer>
+</main>
+
+<script src="assets/theme.js?v=843ab9da"></script>
+</body>
+</html>
