@@ -21,7 +21,7 @@
     "solution": "<p>At Mach 0.60: \\({{v:p4.a}}\\) against \\({{v:p4.b}}\\), still subsonic. At 0.65: \\({{v:p4.c}}\\) against \\({{v:p4.d}}\\), already supersonic. Between them \\(M_{cr}=\\mathbf{{{v:p4.M}}}\\).</p><p>Kármán–Tsien gives {{v:p4.k}}.</p>" },
   { "title": "Old and new sections",
     "text": "<p>An unswept wing has \\(t/c=0.12\\) and \\(c_l=0.4\\). Find \\(M_{dd}\\) for an older section (\\(\\kappa=0.87\\)), and the wave drag coefficient of this section at Mach 0.76 with Lock’s rule.</p>",
-    "parts": [{"label": "\\(M_{dd}\\)", "unit": "", "ans": 0.71, "tol": 0.005}, {"label": "\\(c_{d,w}\\)", "unit": "", "ans": 0.0124, "tol": 0.03}],
+    "parts": [{"label": "\\(M_{dd}\\)", "unit": "", "ans": 0.71, "tol": 0.005}, {"label": "\\(c_{d,w}\\)", "unit": "", "ans": 0.0125, "tol": 0.03}],
     "hints": ["\\(M_{dd}=\\kappa-t/c-c_l/10\\).", "\\(M_{cr}=M_{dd}-0.108\\)."],
     "solution": "<p>\\(M_{dd}=0.87-0.12-0.04=\\mathbf{{{v:p5.a}}}\\), and \\(M_{cr}=0.602\\). \\(c_{d,w}=20(0.76-0.602)^4=\\mathbf{{{v:p5.d}}}\\), more than the friction drag.</p><p>A supercritical section has \\(M_{dd}={{v:p5.b}}\\) and almost no wave drag at Mach 0.76.</p>" },
   { "title": "A faster airliner",

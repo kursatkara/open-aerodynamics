@@ -15,7 +15,7 @@ module.exports = ({ GAS, FIG, near, num, shown, answers }) => {
   shown('c.6', crit(0.6)); shown('c.7', crit(0.7)); shown('c.8', crit(0.8)); shown('k.m0', 0.8); shown('k.m1', 0.87); shown('k.m2', 0.9);
   shown('e1.cl', 0.5625); shown('e1.pg', -0.875); shown('e1.kt', kt(-0.7, 0.6)); shown('e1.la', la(-0.7, 0.6));
   for (const t of [6, 12, 18]) { const c = least(t / 100); near(c, num('e2.c' + t), 4e-3, 'lowest pressure'); near(first(pg, c), num('e2.p' + t), 2e-3, 'critical Mach number'); near(first(kt, c), num('e2.k' + t), 2e-3, 'critical Mach number'); }
-  const korn = (k, L, t, c) => { const a = cos(L * rad); return (k - (t + c / 10 / a) / a) / a; }, thick = (k, L, M, c) => root(t => korn(k, L, t, c) - M, 0, 0.4), d0 = root(x => 80 * x ** 3 - 0.1, 0, 1);
+  const korn = (k, L, t, c) => { const a = cos(L * rad); return (k - (t + c / 10 / a) / a) / a; }, thick = (k, L, M, c) => root(t => korn(k, L, t, c) - M, 0, 0.4), d0 = Math.round(1000 * root(x => 80 * x ** 3 - 0.1, 0, 1)) / 1000;
   shown('e3.a', 0.95 / cos(27 * rad)); shown('e3.b', 0.055 / cos(27 * rad) ** 3); shown('e3.t', thick(0.95, 27, 0.8, 0.55)); shown('e3.t0', thick(0.95, 0, 0.8, 0.55)); shown('e4.s', d0); shown('e4.m', 0.8 - d0); shown('e4.d', 20 * (0.02 + d0) ** 4); shown('e4.d0', 20 * d0 ** 4);
   const K = (M, t) => (1 / M / M - 1) * (M * M) ** (1 / 3) / (2.4 * t) ** (2 / 3), same = (M, t, s) => root(m => K(m, s) - K(M, t), 0.3, 0.999), M12 = same(0.87, 0.06, 0.12);
   shown('e5.K', K(0.87, 0.06)); shown('e5.M', M12); shown('e5.r', 2 ** (5 / 3) * (0.87 / M12) ** (2 / 3));

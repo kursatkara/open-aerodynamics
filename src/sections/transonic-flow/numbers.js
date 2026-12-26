@@ -5,7 +5,7 @@ module.exports = ({ GAS, FIG }) => {
   put('k.m0', 0.8, 2); put('k.m1', 0.87, 2); put('k.m2', 0.9, 2); put('c.6', crit(0.6), 2); put('c.7', crit(0.7), 2); put('c.8', crit(0.8), 2);
   put('e1.cl', 0.45 / 0.8, 4); put('e1.pg', pg(-0.7, 0.6), 3); put('e1.kt', kt(-0.7, 0.6), 3); put('e1.la', la(-0.7, 0.6), 3);      // example 1: corrections
   for (const t of [6, 12, 18]) { const c = least(t / 100); put('e2.c' + t, c, 3); put('e2.p' + t, mcr(pg, c), 3); put('e2.k' + t, mcr(kt, c), 3); }      // example 2: critical Mach numbers
-  const korn = (k, L, t, c) => k / cos(L) - t / cos(L) ** 2 - c / 10 / cos(L) ** 3, thick = (k, L, M, c) => cos(L) ** 2 * (k / cos(L) - c / 10 / cos(L) ** 3 - M), shift = (0.1 / 80) ** (1 / 3);
+  const korn = (k, L, t, c) => k / cos(L) - t / cos(L) ** 2 - c / 10 / cos(L) ** 3, thick = (k, L, M, c) => cos(L) ** 2 * (k / cos(L) - c / 10 / cos(L) ** 3 - M), shift = 0.108;
   { const L = 27 * rad; put('e3.a', 0.95 / cos(L), 4); put('e3.b', 0.055 / cos(L) ** 3, 4); put('e3.t', thick(0.95, L, 0.8, 0.55), 3); put('e3.t0', 0.095, 3); }      // example 3: airliner wing
   { const m = 0.8 - shift; put('e4.m', m, 3); put('e4.d', 20 * (0.82 - m) ** 4, 4); put('e4.d0', 20 * shift ** 4, 4); put('e4.s', shift, 3); }      // example 4: wave drag
   { const K = simK(0.87, 0.06), M = sameK(K, 0.12); put('e5.K', K, 3); put('e5.M', M, 3); put('e5.r', 2 ** (5 / 3) * (0.87 / M) ** (2 / 3), 2); }      // example 5: similarity
