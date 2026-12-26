@@ -1,0 +1,133 @@
+[
+  {
+    "title": "A matrix with three rows",
+    "text": "<p>Find the singular values of \\(\\mathbf X=\\begin{bmatrix}1&amp;1\\\\1&amp;-1\\\\1&amp;1\\end{bmatrix}\\).</p>",
+    "parts": [
+      {
+        "label": "\\(\\sigma_1\\)",
+        "unit": "",
+        "ans": 2,
+        "tol": 0.005
+      },
+      {
+        "label": "\\(\\sigma_2\\)",
+        "unit": "",
+        "ans": 1.4142,
+        "tol": 0.01
+      }
+    ],
+    "hints": [
+      "Use the smaller of the two products, \\(\\mathbf X^{\\mathsf T}\\mathbf X\\).",
+      "The eigenvalues of \\(\\begin{bmatrix}3&amp;1\\\\1&amp;3\\end{bmatrix}\\) are \\(3\\pm1\\)."
+    ],
+    "solution": "<div class=\"eq\">\\[ \\mathbf X^{\\mathsf T}\\mathbf X=\\begin{bmatrix}3&amp;1\\\\1&amp;3\\end{bmatrix},\\qquad\\sigma^2=3\\pm1 \\]</div><p>So \\(\\sigma_1=\\mathbf 2\\) and \\(\\sigma_2=\\sqrt2=\\mathbf{{{v:p1.b}}}\\). Check: \\(\\sigma_1^2+\\sigma_2^2=6\\), the sum of the six squared entries. The right singular vectors are \\((1,1)/\\sqrt2\\) and \\((1,-1)/\\sqrt2\\).</p>"
+  },
+  {
+    "title": "How many modes?",
+    "text": "<p>A data matrix has the singular values 12, 5, 3 and 1. How many are needed for 95% of the sum of squares? How large is the relative error \\(\\lVert\\mathbf X-\\mathbf X_2\\rVert_F/\\lVert\\mathbf X\\rVert_F\\) with two?</p>",
+    "parts": [
+      {
+        "label": "\\(r\\)",
+        "unit": "",
+        "ans": 3,
+        "tol": 0.001
+      },
+      {
+        "label": "Relative error",
+        "unit": "",
+        "ans": 0.23635,
+        "tol": 0.01
+      }
+    ],
+    "hints": [
+      "Square first: \\(144+25+9+1=179\\).",
+      "The squared error is the sum of the squares that were left out."
+    ],
+    "solution": "<p>The shares of the first one, two and three are {{v:p2.1}}%, {{v:p2.2}}% and {{v:p2.3}}%. Two are just not enough, so \\(r=\\mathbf 3\\). With two,</p><div class=\"eq\">\\[ \\frac{\\lVert\\mathbf X-\\mathbf X_2\\rVert_F}{\\lVert\\mathbf X\\rVert_F}=\\sqrt{\\frac{9+1}{179}}=\\mathbf{{{v:p2.e}}} \\]</div><p>An energy of 94% sounds good, but the error is still 24% of the size of the data. The square makes errors look small.</p>"
+  },
+  {
+    "title": "Principal axes of turbulence",
+    "text": "<p>In a shear layer \\(\\overline{u'^2}=9\\), \\(\\overline{v'^2}=4\\) and \\(\\overline{u'v'}=-3\\) m²/s². Find the largest principal variance and the angle of its axis to the \\(x\\) direction, between \\(-90^\\circ\\) and \\(90^\\circ\\).</p>",
+    "parts": [
+      {
+        "label": "\\(\\mu_1\\)",
+        "unit": "m²/s²",
+        "ans": 10.405,
+        "tol": 0.005
+      },
+      {
+        "label": "\\(\\theta\\)",
+        "unit": "°",
+        "ans": -25.1,
+        "tol": 0.01
+      }
+    ],
+    "hints": [
+      "The mean of the two variances is 6.5, half of their difference 2.5.",
+      "\\(\\tan2\\theta=2(-3)/(9-4)\\)"
+    ],
+    "solution": "<div class=\"eq\">\\[ \\mu_{1,2}=6.5\\pm\\sqrt{2.5^2+3^2}=6.5\\pm{{v:p3.h}} \\]</div><p>\\(\\mu_1=\\mathbf{{{v:p3.1}}}\\) and \\(\\mu_2={{v:p3.2}}\\) m²/s². The first component carries {{v:p3.p}}% of the variance. The angle is \\(\\theta=\\tfrac12\\arctan(-1.2)=\\mathbf{{{v:p3.t}}^\\circ}\\). The other solution of the tangent, \\(90^\\circ\\) away, belongs to \\(\\mu_2\\).</p>"
+  },
+  {
+    "title": "Storage",
+    "text": "<p>A simulation stores 400 snapshots with 200,000 values each. Ten modes describe them well enough. By which factor does the storage shrink when \\(\\mathbf X_{10}\\) is kept as singular values and vectors?</p>",
+    "parts": [
+      {
+        "label": "Factor",
+        "unit": "",
+        "ans": 39.92,
+        "tol": 0.01
+      }
+    ],
+    "hints": [
+      "One term needs \\(m\\) numbers for \\(\\boldsymbol u_j\\), \\(n\\) for \\(\\boldsymbol v_j\\) and one for \\(\\sigma_j\\)."
+    ],
+    "solution": "<div class=\"eq\">\\[ \\frac{mn}{r(m+n+1)}=\\frac{200{,}000(400)}{10(200{,}401)}=\\mathbf{{{v:p4}}} \\]</div><p>Because \\(m\\gg n\\), this is nearly \\(n/r=40\\): 10 fields in place of 400.</p>"
+  },
+  {
+    "title": "Rank from theory",
+    "text": "<p>In thin airfoil theory the load is \\(\\Delta C_p=4\\left[A_0\\frac{1+\\cos\\theta}{\\sin\\theta}+\\sum A_n\\sin n\\theta\\right]\\). A cambered airfoil has a flap with a fixed hinge. The load is stored as the columns of a matrix, without subtracting the mean. What is its rank if only \\(\\alpha\\) is varied, and if \\(\\alpha\\) and the flap angle \\(\\delta\\) are varied independently?</p>",
+    "parts": [
+      {
+        "label": "Only \\(\\alpha\\)",
+        "unit": "",
+        "ans": 2,
+        "tol": 0.001
+      },
+      {
+        "label": "\\(\\alpha\\) and \\(\\delta\\)",
+        "unit": "",
+        "ans": 3,
+        "tol": 0.001
+      }
+    ],
+    "hints": [
+      "The slope of the camber line enters the coefficients \\(A_n\\) linearly, and a flap adds \\(-\\delta\\) times a fixed function to it.",
+      "Write the load as a sum of fixed patterns times functions of \\(\\alpha\\) and \\(\\delta\\)."
+    ],
+    "solution": "<p>The coefficients are linear in \\(\\alpha\\), \\(\\delta\\) and the camber, so</p><div class=\"eq\">\\[ \\Delta C_p(\\theta)=g_0(\\theta)+\\alpha\\,g_1(\\theta)+\\delta\\,g_2(\\theta) \\]</div><p>with \\(g_0\\) from the camber, \\(g_1=4(1+\\cos\\theta)/\\sin\\theta\\) and \\(g_2\\) from the flap. With \\(\\alpha\\) alone there are the two patterns \\(g_0\\) (plus the fixed flap) and \\(g_1\\): rank <b>2</b>. With both, rank <b>3</b>. After subtracting the mean the ranks are 1 and 2: in linear theory, the number of independent parameters. The panel method gives one more than linear theory because Bernoulli’s equation squares the velocity.</p>"
+  },
+  {
+    "title": "A threshold",
+    "text": "<p>A \\(100\\times100\\) matrix of velocities contains independent errors with the standard deviation 0.02. Up to which value do the singular values of the noise alone reach, and what is the best threshold \\(\\tau\\)?</p>",
+    "parts": [
+      {
+        "label": "\\(\\sigma_{\\text{noise}}\\)",
+        "unit": "",
+        "ans": 0.4,
+        "tol": 0.005
+      },
+      {
+        "label": "\\(\\tau\\)",
+        "unit": "",
+        "ans": 0.4619,
+        "tol": 0.005
+      }
+    ],
+    "hints": [
+      "\\(\\sqrt m+\\sqrt n=20\\)",
+      "For a square matrix \\(\\beta=1\\) and \\(\\omega=\\sqrt{4+8/(2+4)}=4/\\sqrt3\\)."
+    ],
+    "solution": "<div class=\"eq\">\\[ \\sigma_{\\text{noise}}\\approx0.02(10+10)=\\mathbf{{{v:p6.f}}},\\qquad\\tau=\\frac4{\\sqrt3}\\sqrt{100}\\,(0.02)=\\mathbf{{{v:p6.t}}} \\]</div><p>Between the two values a singular value is probably more than noise, but its vectors are so disturbed that keeping it makes the rebuilt matrix worse.</p>"
+  }
+]

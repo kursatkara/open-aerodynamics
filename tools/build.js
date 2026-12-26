@@ -38,11 +38,11 @@ function shell(o) {
 
 /* ---------- a section ---------- */
 // its shared scripts, its own list of figures and its numbers. S.scripts names shared scripts beyond airfoil.js and fig.js
-const LIBS = { 'airfoil.js': 'AF', 'boundary.js': 'BL', 'potential.js': 'PF', 'viscous.js': 'VI', 'polars.js': 'POLARS', 'wing.js': 'WG', 'atmosphere.js': 'ATM', 'gas.js': 'GAS' }, loaded = {};
+const LIBS = { 'airfoil.js': 'AF', 'boundary.js': 'BL', 'potential.js': 'PF', 'viscous.js': 'VI', 'polars.js': 'POLARS', 'gas.js': 'GAS', 'wing.js': 'WG', 'atmosphere.js': 'ATM', 'numerics.js': 'NU', 'wake.js': 'WAKE', 'ladson.js': 'LADSON', 'pressures.js': 'PRES' }, loaded = {};
 function load(S) {
   if (loaded[S.slug]) return loaded[S.slug]; const dir = `src/sections/${S.slug}/`, box = { module: {}, Math }; vm.runInNewContext(rd('src/shared/fig.js'), box);
   const L = { FIG: box.module.exports }; for (const f of ['airfoil.js', ...(S.scripts || [])]) L[LIBS[f]] = require('../src/shared/' + f);
-  vm.runInNewContext(rd(dir + 'figures.js'), { ...L, Math, console, isFinite, Object, Array, Number, Float64Array }); return (loaded[S.slug] = { ...L, v: require('../' + dir + 'numbers.js')(L) });
+  vm.runInNewContext(rd(dir + 'figures.js'), { ...L, Math, console, isFinite, Object, Array, Number, Float64Array, Map }); return (loaded[S.slug] = { ...L, v: require('../' + dir + 'numbers.js')(L) });
 }
 function section(S, set) {
   const dir = `src/sections/${S.slug}/`, { FIG, v } = load(S), eqs = JSON.parse(rd(dir + 'equations.json')), probs = JSON.parse(rd(dir + 'practice.json')), out = `learn/${S.slug}.html`, live = site.base + out;
@@ -111,8 +111,7 @@ function offline() {
   const list = d => fs.readdirSync(path.join(OUT, d), { withFileTypes: true }).flatMap(e => (e.isDirectory() ? list(path.join(d, e.name)) : [path.join(d, e.name)])).filter(f => !/^\.nojekyll$|^sw\.js$|preview\.png$/.test(f)).sort(), all = list('.');
   const text = all.filter(f => /\.(html|css)$/.test(f)).map(f => fs.readFileSync(path.join(OUT, f), 'utf8')).join('\n'), version = hash(all.map(f => f + hash(fs.readFileSync(path.join(OUT, f)), 16)).join(), 10);
   // the address as the pages write it, with ?v= where there is one
-  const files = all.map(f => { const m = new RegExp(path.basename(f).replace(/[.\\]/g, '\\$&') + '\\?v=[0-9a-f]+').exec(text); return f + (m ? m[0].slice(path.basename(f).length) : ''); }); const owner = f => sections.find(S => new RegExp(`^(learn|assets)/${S.slug}(-notes\\.pdf|-slides\\.pdf|\\.html|\\.js|\\.map\\.json)(\\?|$)`).test(f)), sets = Object.fromEntries(sections.map(S => [S.slug, files.filter(f => owner(f) === S)]));
-  write('sw.js', fill(rd('src/offline/sw.js'), { version, core: JSON.stringify(files.filter(f => !owner(f))), sets: JSON.stringify(sets) }));
+  const files = all.map(f => { const m = new RegExp(path.basename(f).replace(/[.\\]/g, '\\$&') + '\\?v=[0-9a-f]+').exec(text); return f + (m ? m[0].slice(path.basename(f).length) : ''); }); write('sw.js', fill(rd('src/offline/sw.js'), { version, files: JSON.stringify(files.filter(f => !/\.pdf/.test(f))), pdfs: JSON.stringify(files.filter(f => /\.pdf/.test(f))) }));
 }
 
 // "a=b=c" -> "a=b={}", "c", and "a=b" -> "a={}", "b": cut after a relation sign, only outside of brackets
