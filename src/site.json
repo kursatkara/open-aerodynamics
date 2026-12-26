@@ -195,9 +195,24 @@
   ],
   "tools": [
     [
+      "Colab notebook: airfoil shapes and forces",
+      "https://colab.research.google.com/github/kursatkara/open-aerodynamics/blob/master/notebooks/airfoil-shapes-and-forces.ipynb",
+      "Draw a NACA airfoil, integrate pressures, and count the holes that this needs."
+    ],
+    [
+      "Colab notebook: circulation and the Kutta condition",
+      "https://colab.research.google.com/github/kursatkara/open-aerodynamics/blob/master/notebooks/circulation-and-kutta-condition.ipynb",
+      "All flows around a Joukowski airfoil, and a sudden start with its wake of vortices."
+    ],
+    [
       "Colab notebook: thin airfoil theory",
       "https://colab.research.google.com/github/kursatkara/open-aerodynamics/blob/master/notebooks/thin-airfoil-theory.ipynb",
       "Coefficients for any camber line, a discrete-vortex check, and exercises, in Python."
+    ],
+    [
+      "Colab notebook: panel methods",
+      "https://colab.research.google.com/github/kursatkara/open-aerodynamics/blob/master/notebooks/panel-methods.ipynb",
+      "A vortex panel method in PyTorch, its tests, and gradients through the solver."
     ],
     [
       "Slide Writer",
