@@ -1,0 +1,300 @@
+<!-- One source for the notes and the slides. The comment at the top of ../thin-airfoil-theory/section.html lists what can be used. -->
+
+<!-- ===================================================== the idea ===================================================== -->
+<section class="page" id="n-idea" data-title="The idea">
+  <div class="first">
+    <p class="eyebrow">Data-driven aerodynamics</p>
+    <h1>Autoencoders</h1>
+    <dl class="facts">
+      <div><dt>Level</dt><dd>Graduate. The first five pages are also for advanced undergraduates.</dd></div>
+      <div><dt>Before you start</dt><dd>Proper orthogonal decomposition (POD) and least squares.</dd></div>
+      <div><dt>Afterwards you can</dt><dd>describe a flow by a few numbers with a nonlinear map, train and test such a map, and say when POD is the better choice.</dd></div>
+    </dl>
+  </div>
+  <div class="r"><div>
+    <h2>The idea</h2>
+    <p>POD writes a flow as a <b>sum</b> of fixed modes. But vortices that move are not a sum of few fixed pictures. While vortex shedding begins, POD needs ten numbers for each instant. Yet the flow itself has only two things to tell: how strong the shedding is, and in which phase.</p>
+    <p>An <b>autoencoder</b> finds such numbers. An encoder \(\boldsymbol e\) turns the data \(\boldsymbol x\) into a short <b>code</b> \(\boldsymbol z\), and a decoder \(\boldsymbol d\) turns the code back into data. Both are trained together on one task: give back what came in.</p>
+    {{eq:ae}}
+  </div><aside>Cross-flow velocity behind a cylinder at \(Re=100\) while shedding begins, at \(tU/D={{v:w.t}}\). This snapshot was not used for training. Our own computation.</aside></div>
+  {{fig:fields}}
+</section>
+
+<section class="slide title" id="s-title" data-title="Autoencoders">
+  <p class="eyebrow">Data-driven aerodynamics</p>
+  <h2>Autoencoders</h2>
+  <p class="big">Squeeze a flow into two numbers, and get it back</p>
+  {{fig:fields}}
+</section>
+
+<section class="slide" id="s-idea" data-title="Encode and decode">
+  <h2>Give back what came in</h2>
+  {{eq:ae}}
+  {{eq:loss}}
+  <p class="ask">A wake sheds vortices. Which two numbers would you use to describe it at one instant?</p>
+  <div class="space"><span>Notes</span></div>
+</section>
+
+<!-- ===================================================== linear ===================================================== -->
+<section class="page" id="n-linear" data-title="A linear autoencoder is POD">
+  <h2>A linear autoencoder is POD</h2>
+  <div class="r"><div>
+    <p>We have \(m\) snapshots \(\boldsymbol x_k\) with \(n\) values each, and we have removed their mean. The code has \(c\) values. The best pair of maps has the smallest <b>loss</b>:</p>
+    {{eq:loss}}
+    <p>First take both maps linear, with matrices \(\mathbf E\) and \(\mathbf D\). Then \(\mathbf D\mathbf E\) has at most the rank \(c\), and we know the best matrix of this kind from the singular value decomposition: it projects on the first \(c\) POD modes \(\mathbf U_c\).</p>
+    {{eq:lin}}
+  </div><aside>This needs \(\sigma_c\gt\sigma_{c+1}\). Baldi and Hornik (1989) also showed that the loss has no other local minimum, only saddle points.</aside></div>
+  <div class="key">
+    <h3>To remember</h3>
+    <p>POD is the best <b>linear</b> autoencoder. A nonlinear one can only win where the data lie on a <b>curved</b> surface.</p>
+  </div>
+  <div class="r"><div>
+    <p>The product \(\mathbf D\mathbf E\) is unique, its factors are not. With any invertible matrix \(\mathbf T\), the code \(\mathbf T\boldsymbol z\) and the decoder \(\mathbf D\mathbf T^{-1}\) are as good:</p>
+    {{eq:same}}
+    <p>POD chooses ordered, uncorrelated numbers. A trained autoencoder does not.</p>
+  </div></div>
+  <h3>Example 1: data on a circle</h3>
+  <div class="r"><div>
+    <p class="problem">In one period of shedding, two POD coefficients run once around a circle: \(\boldsymbol x=(\cos\theta,\,\sin\theta)\). How large is the error \(\varepsilon\) with one POD mode?</p>
+    <div class="eq">\[ \overline{\cos^2\theta}=\overline{\sin^2\theta}=\tfrac12\quad\Rightarrow\quad\varepsilon=\sqrt{\frac{1/2}{1/2+1/2}}=\mathbf{0.707} \]</div>
+    <p>Yet one number, the phase \(\theta\), says everything. The map from \(\theta\) to \(\boldsymbol x\) is nonlinear.</p>
+  </div><aside>\(\varepsilon\) is the error of the data given back, divided by the size of the fluctuation: {{tex:err}}</aside></div>
+</section>
+
+<section class="slide" id="s-linear" data-title="A linear autoencoder is POD">
+  <h2>A linear autoencoder is POD</h2>
+  {{eq:lin}}
+  {{eq:same}}
+  <p class="ask">What does POD give that a trained autoencoder does not?</p>
+  <div class="space tall"><span>Notes</span></div>
+</section>
+
+<section class="slide" id="s-example1" data-title="Example 1">
+  <h2>Example 1: data on a circle</h2>
+  <p>\(\boldsymbol x=(\cos\theta,\,\sin\theta)\), all phases equally often. How large is the error with one POD mode? How many numbers are really needed?</p>
+  <div class="space tall"><span>Solution</span></div>
+  <p class="foot">Answers: 0.707, and one number</p>
+</section>
+
+<!-- ===================================================== network ===================================================== -->
+<section class="page" id="n-network" data-title="A nonlinear encoder and decoder">
+  <h2>A nonlinear encoder and decoder</h2>
+  {{fig:net}}
+  <div class="r"><div>
+    <p>We put a layer of \(h\) hidden units with a nonlinear function, here \(\tanh\), between the data and the code, and another one between the code and the output:</p>
+    {{eq:enc}}
+    {{eq:dec}}
+    <p>The matrices \(\mathbf W_i\) and the vectors \(\boldsymbol b_i\) are the <b>weights</b>. Without the \(\tanh\) we are back at POD. The number of weights is</p>
+    {{eq:count}}
+  </div><aside>The code and the output have no \(\tanh\), so that they can take any value. Scale the data to the order 1 first.</aside></div>
+  {{fig:polar}}
+  <div class="r"><div>
+    <p>A small test: the drag polar of an airfoil, \(\boldsymbol x=(c_l,c_d)\), both scaled. A straight line, one POD mode, leaves an error of {{v:p.pod}}%. A network with one code and \(h=2\) bends the line, and the error falls to {{v:p.ae}}%. Its code grows steadily with the angle of attack, <b>although the network has never seen an angle</b>.</p>
+  </div><aside>NACA 0012 at \(Re=6\cdot10^6\), measured at NASA (Ladson 1988), up to 17°. The network has {{v:p.n}} weights, and the data are 30 numbers.</aside></div>
+</section>
+
+<section class="slide" id="s-network" data-title="A nonlinear encoder and decoder">
+  <h2>A narrow place in the middle</h2>
+  {{fig:net}}
+  {{eq:enc}}
+  {{eq:dec}}
+</section>
+
+<section class="slide" id="s-polar" data-title="One number for a drag polar">
+  <h2>One number for lift and drag</h2>
+  {{fig:polar}}
+  <p class="ask">What does the code mean here? How would you find out in a new problem?</p>
+</section>
+
+<!-- ===================================================== training ===================================================== -->
+<section class="page" id="n-train" data-title="Training and testing">
+  <h2>Training and testing</h2>
+  <div class="r"><div>
+    <p>The loss is no longer quadratic in the weights. We start from random weights and go downhill, step by step. Two runs can end at different weights, so <b>train several times</b> and report the spread.</p>
+    <p>Many hidden units can bend the curve through every point. So we train on one part of the data, and measure the error on another part, the <b>test data</b>. Here every second point of the polar is used for training:</p>
+  </div><aside>Left: medians of nine random starts. For few weights we use the Levenberg–Marquardt method, a damped least-squares step. Large networks use gradients of small parts of the data.</aside></div>
+  {{fig:fit}}
+  <div class="r"><div>
+    <table><tr><th>Hidden units \(h\)</th><th>Weights</th><th>Error, training</th><th>Error, test</th></tr>
+      <tr><td>\(2\)</td><td>{{v:p.n}}</td><td>{{v:f.t2}}%</td><td>{{v:f.e2}}%</td></tr>
+      <tr><td>\(8\)</td><td>{{v:f.n8}}</td><td>{{v:f.t8}}%</td><td>{{v:f.e8}}%</td></tr></table>
+    <p>With \(h=8\) the network has {{v:f.n8}} weights for 16 numbers. It gives the training points back almost exactly, and also their measurement errors. The points between them get worse, not better.</p>
+  </div></div>
+  <div class="key">
+    <h3>To remember</h3>
+    <p>More weights lower the training error. Only the <b>test error</b> tells whether the network has learned the flow or the snapshots.</p>
+  </div>
+  <h3>Example 2: count the weights</h3>
+  <div class="r"><div>
+    <p class="problem">The wake on the next page has \(n=12\) inputs, \(h=16\) and \(c=2\). How many weights are there?</p>
+    <div class="eq">\[ p=13\cdot16+17\cdot2+3\cdot16+17\cdot12=208+34+48+204=\mathbf{494} \]</div>
+  </div></div>
+</section>
+
+<section class="slide" id="s-train" data-title="Training and testing">
+  <h2>Has it learned the flow, or the snapshots?</h2>
+  {{fig:fit}}
+  <p class="ask">Which \(h\) would you choose, and from which curve?</p>
+</section>
+
+<section class="slide" id="s-example2" data-title="Example 2">
+  <h2>Example 2: count the weights</h2>
+  {{eq:count}}
+  <p>\(n=12\), \(h=16\), \(c=2\). How many weights? Compare with 110 training snapshots of 12 numbers.</p>
+  <div class="space tall"><span>Solution</span></div>
+  <p class="foot">Answer: 494 weights, 1320 numbers</p>
+</section>
+
+<!-- ===================================================== wake ===================================================== -->
+<section class="page" id="n-wake" data-title="Two numbers for a wake">
+  <h2>Two numbers for a wake</h2>
+  <div class="r"><div>
+    <p>Back to the cylinder. We take 220 snapshots from the first weak oscillation to regular shedding. The even ones are for training, the odd ones for the test. POD of the training snapshots gives 12 coefficients for each, and these are the input \(\boldsymbol x\) of a network with \(h=16\).</p>
+  </div><aside>\(Re=100\), \(tU/D\) from 50 to 159.5, both velocity components on 2673 points. The error includes all that the 12 modes miss.</aside></div>
+  {{fig:wake}}
+  <div class="r"><div>
+    <table><tr><th>Numbers kept</th><th>POD, test</th><th>Autoencoder, training</th><th>Autoencoder, test</th></tr>
+      <tr><td>\(1\)</td><td>{{v:w.p1}}%</td><td>{{v:w.t1}}%</td><td>{{v:w.e1}}%</td></tr>
+      <tr><td>\(2\)</td><td>{{v:w.p2}}%</td><td>{{v:w.t2}}%</td><td>{{v:w.e2}}%</td></tr>
+      <tr><td>\(3\)</td><td>{{v:w.p3}}%</td><td>{{v:w.t3}}%</td><td>{{v:w.e3}}%</td></tr>
+      <tr><td>\(10\)</td><td>{{v:w.p10}}%</td><td>–</td><td>–</td></tr></table>
+    <p><b>Two codes do the work of about ten modes.</b> The right plot shows why: the flow is a point that spirals from the center out to a ring. The radius is the strength of the shedding, the angle its phase. POD also needs modes for the second harmonic and for the changing mean flow, but these follow from radius and angle. The network has learned this dependence.</p>
+    <p><b>One code fails.</b> The network lays a single curve through all training snapshots. It hits them with {{v:w.t1}}%, but the snapshots between them lie off the curve: {{v:w.lo}} to {{v:w.hi}}% in five trainings. Without test data we would have been proud of it.</p>
+    <p><b>Nothing is free.</b> The decoder still needs the 12 modes, and 252 weights besides.</p>
+  </div><aside>Autoencoder: medians of five trainings. The network drawn here and on the first page has {{v:w.bt}}% in training and {{v:w.best}}% in the test. <br><br>In the regular wake the error is {{v:w.rt}}% for training and {{v:w.re}}% for test snapshots. A period lasts six time units, so training snapshots one unit apart show only six phases.<br><br>With images of the flow as input, convolutional layers replace the POD step (Murata, Fukami and Fukagata 2020).</aside></div>
+</section>
+
+<section class="slide" id="s-wake" data-title="Two numbers for a wake">
+  <h2>Two codes do the work of ten modes</h2>
+  {{fig:wake}}
+  <p class="ask">What do the radius and the angle mean? Why does one code fail?</p>
+</section>
+
+<section class="page" id="n-explore" data-title="See it change">
+  <h2>See it change</h2>
+  {{fig:live}}
+  <div class="r"><div>
+    <h3>Try this</h3>
+    <ol>
+      <li>For the polar, what is the smallest number of hidden units that bends the line? Watch the error.</li>
+      <li>Set the training steps to 0, then raise them slowly. When does the curve find the points?</li>
+      <li>Choose the ring and 8 hidden units. Change the random start. Where does the curve break or cross?</li>
+      <li>Choose the arc, \(y=x^2\) in scaled form. Why does one POD mode do so badly here?</li>
+    </ol>
+  </div><aside>A network with one code learns in your browser. The curve shows all points that the decoder can give.</aside></div>
+  <div class="lines"><span>What I found</span></div>
+</section>
+
+<section class="slide" id="s-live" data-title="Live: a small autoencoder">
+  <h2>Hidden units, training steps and random starts</h2>
+  {{fig:live}}
+</section>
+
+<!-- ===================================================== ring ===================================================== -->
+<section class="page" id="n-ring" data-title="Graduate: the shape of the data">
+  <p class="eyebrow">Graduate</p>
+  <h2>The shape of the data</h2>
+  <div class="r"><div>
+    <p>Regular shedding is a closed loop. One number, the phase, describes it. Can an autoencoder with one code learn it?</p>
+  </div></div>
+  {{fig:ring}}
+  <div class="r"><div>
+    <p>Not without a fault. A continuous function on a closed loop takes some value twice: if \(z\) grows along one way around, it must come back on the other. Two different points then have the same code, and one decoder cannot give both. The network hides the fault in a small gap between the data. There the code runs back through all its values, and the error reaches {{v:r.max}}, almost the diameter of the ring. At the 40 training points it stays below {{v:r.pts}}, and the largest errors sit next to the gap.</p>
+    <p>The phase itself jumps from 360° to 0°. A loop needs <b>two codes</b>, such as \(\cos\theta\) and \(\sin\theta\), or a code that is made periodic by construction.</p>
+    <h3>How many codes?</h3>
+    <ul>
+      <li>The number of independent parameters of the data is a lower bound: two for the wake, one for the ring.</li>
+      <li>The shape of the data can ask for more: two for the ring. A surface like a sphere needs three.</li>
+      <li>In practice, raise \(c\) until the test error stops falling. From two to three codes the wake gains only a little: {{v:w.e2}}% to {{v:w.e3}}%.</li>
+    </ul>
+  </div><aside>Here \(h=5\), and the radius is \(\sqrt2\). Other random starts put the gap elsewhere, or make two gaps.<br><br>A continuous map with a continuous inverse keeps the topology. A loop and an interval are different: cut out one inner point, and only the interval falls apart.</aside></div>
+</section>
+
+<section class="slide" id="s-ring" data-title="Graduate: the shape of the data">
+  <p class="eyebrow">Graduate</p>
+  <h2>One code for a loop must tear somewhere</h2>
+  {{fig:ring}}
+  <p class="ask">How many codes for a loop? For a sphere? For a drag polar?</p>
+</section>
+
+<!-- ===================================================== codes ===================================================== -->
+<section class="page" id="n-codes" data-title="Graduate: what the codes mean, and where they end">
+  <p class="eyebrow">Graduate</p>
+  <h2>What the codes mean, and where they end</h2>
+  <div class="r"><div>
+    <h3>Codes are not unique</h3>
+    <p>For any invertible map \(\boldsymbol T\), also a nonlinear one, the codes \(\boldsymbol T(\boldsymbol z)\) with the decoder \(\boldsymbol d\circ\boldsymbol T^{-1}\) have the same loss. So a single code has no meaning of its own, and codes of two trainings cannot be compared one by one. We turned and scaled the wake codes so that they are uncorrelated and have the variance 1. This changes no result.</p>
+    <h3>A model in the codes</h3>
+    <p>Codes become useful when we know how they move. In the plane of the wake codes the flow spirals out and settles on a ring, as in the Landau equation of the section on governing equations. A second network, or sparse regression, can learn \(\dot{\boldsymbol z}=\boldsymbol g(\boldsymbol z)\). Better still, codes and law are trained <b>together</b>, so that the codes are chosen to make the law short (Champion et al. 2019). One can also project the equations of motion on the curved surface of the decoder (Lee and Carlberg 2020).</p>
+    <h3>No help outside the data</h3>
+    <p>We trained the wake network once more with the snapshots before \(tU/D=80\) only, when the vortices are still growing. The training error is {{v:e.t}}%. On all later snapshots it is {{v:e.lo}} and {{v:e.hi}}% in two trainings. The network has never seen a strong wake, and cannot guess it. The POD modes also came from the whole record, which makes this test still too kind.</p>
+    <h3>POD or autoencoder?</h3>
+    <table class="words"><tr><th></th><th>POD</th><th>Autoencoder</th></tr>
+      <tr><td>Solution</td><td>one, from the singular values</td><td>many, from training</td></tr>
+      <tr><td>Numbers</td><td>ordered, uncorrelated</td><td>no order, not unique</td></tr>
+      <tr><td>Error known beforehand</td><td>yes, for the training data</td><td>no</td></tr>
+      <tr><td>Data needed</td><td>few snapshots can do</td><td>enough to cover the surface</td></tr>
+      <tr><td>Moving structures</td><td>many modes</td><td>few codes</td></tr></table>
+  </div><aside><b>Before you trust a network</b><br><br>Compare it with POD for the same number of codes, on test data.<br><br>Snapshots that follow each other closely are almost equal. A test on every second one is easy. Test a whole later part, or another Reynolds number, as well.<br><br>Report several trainings.</aside></div>
+</section>
+
+<section class="slide" id="s-codes" data-title="Graduate: what the codes mean">
+  <p class="eyebrow">Graduate</p>
+  <h2>What the codes mean, and where they end</h2>
+  <ul><li>Any invertible change of the codes gives the same loss.</li><li>With a law \(\dot{\boldsymbol z}=\boldsymbol g(\boldsymbol z)\) the codes become a model of the flow.</li><li>Trained only before \(tU/D=80\): {{v:e.t}}% there, {{v:e.lo}} and {{v:e.hi}}% later.</li></ul>
+  <p class="ask">Your test snapshots lie between the training snapshots. What does the test prove, and what not?</p>
+  <div class="space"><span>Notes</span></div>
+</section>
+
+<section class="slide" id="s-summary" data-title="Summary">
+  <h2>Summary</h2>
+  <div class="c2 w"><div>
+    {{eq:ae}}
+    {{eq:loss}}
+  </div><div>
+    <ul><li>POD is the best linear autoencoder.</li><li>Moving structures lie on a curved surface: few codes, many modes.</li><li>Only the test error counts.</li><li>A loop needs two codes.</li><li>Codes are not unique, and end where the data end.</li></ul>
+  </div></div>
+</section>
+
+<section class="slide" id="s-board" data-title="Empty slide">
+  <div class="space all"><span>Work space</span></div>
+</section>
+
+<!-- ===================================================== practice ===================================================== -->
+<section class="page" id="n-practice1" data-title="Practice: weights and storage">
+  <h2>Practice</h2>
+  <p class="intro">Work on the page, then enter your answer. Each problem has hints and a full solution.</p>
+  {{prob:1}}
+  {{prob:2}}
+</section>
+<section class="page" id="n-practice2" data-title="Practice: a training step and a parabola">
+  {{prob:3}}
+  {{prob:4}}
+</section>
+<section class="page" id="n-practice3" data-title="Practice: graduate">
+  {{prob:5}}
+  {{prob:6}}
+</section>
+
+<!-- ===================================================== reference ===================================================== -->
+<section class="page" id="n-reference" data-title="Key equations and further reading">
+  <h2>Key equations</h2>
+  <div class="keyeq">
+    <div><h3>Autoencoder</h3>{{tex:ae}}{{tex:loss}}{{tex:err}}</div>
+    <div><h3>Network</h3>{{tex:enc}}{{tex:dec}}</div>
+  </div>
+  <h3>Symbols</h3>
+  <table class="sym"><tr><td>\(\boldsymbol x\), \(\hat{\boldsymbol x}\)</td><td>data, data given back</td><td>\(n\), \(m\)</td><td>values per snapshot, snapshots</td></tr>
+    <tr><td>\(\boldsymbol z\), \(c\)</td><td>code, its length</td><td>\(h\), \(p\)</td><td>hidden units, weights</td></tr>
+    <tr><td>\(\boldsymbol e\), \(\boldsymbol d\)</td><td>encoder, decoder</td><td>\(J\), \(\varepsilon\)</td><td>loss, relative error</td></tr></table>
+  <h3>Go further</h3>
+  <ul class="refs">
+    <li><b>Playground:</b> <a href="../playgrounds/two-numbers.html">a wake from two numbers</a>: move the code and see the flow.</li>
+    <li><b>Colab notebook:</b> <a href="{{notebook}}">Autoencoders in PyTorch</a>, with the linear case, the wake, and the network trained on the beginning only.</li>
+    <li>P. Baldi and K. Hornik, “Neural networks and principal component analysis: Learning from examples without local minima,” <i>Neural Networks</i> 2, 1989.</li>
+    <li>T. Murata, K. Fukami and K. Fukagata, “Nonlinear mode decomposition with convolutional neural networks for fluid dynamics,” <i>Journal of Fluid Mechanics</i> 882, 2020.</li>
+    <li>K. Lee and K. T. Carlberg, “Model reduction of dynamical systems on nonlinear manifolds using deep convolutional autoencoders,” <i>Journal of Computational Physics</i> 404, 2020.</li>
+    <li>K. Champion, B. Lusch, J. N. Kutz and S. L. Brunton, “Data-driven discovery of coordinates and governing equations,” <i>PNAS</i> 116, 2019.</li>
+    <li>C. L. Ladson, “Effects of independent variation of Mach and Reynolds numbers on the low-speed aerodynamic characteristics of the NACA 0012 airfoil section,” NASA TM 4074, 1988.</li>
+  </ul>
+</section>

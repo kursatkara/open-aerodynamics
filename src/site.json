@@ -554,6 +554,21 @@
             "sindy.js",
             "onset.js"
           ]
+        },
+        {
+          "slug": "autoencoders",
+          "title": "Autoencoders",
+          "level": "Graduate, with five pages for advanced undergraduates",
+          "summary": "A flow in a few numbers with a nonlinear map: linear autoencoders and POD, training and testing, and a wake from two numbers.",
+          "description": "Autoencoders for aerodynamics: notes and slides to write on, live figures, practice problems with worked solutions, a playground and a Colab notebook in PyTorch. The linear case and POD, a drag polar in one number, training and test error, two codes for the wake of a cylinder, the topology of the data, and the limits of a trained network.",
+          "playground": "two-numbers",
+          "notebook": "notebooks/autoencoders.ipynb",
+          "scripts": [
+            "numerics.js",
+            "net.js",
+            "code.js",
+            "ladson.js"
+          ]
         }
       ]
     },
@@ -936,6 +951,18 @@
       "scripts": [
         "unsteady.js"
       ]
+    },
+    {
+      "slug": "two-numbers",
+      "title": "A Wake from Two Numbers",
+      "summary": "Drag a point in the plane of two codes, and see which flow the decoder makes. Compare it with POD.",
+      "description": "Interactive autoencoder of a cylinder wake at Reynolds number 100: two codes describe how vortex shedding begins. Move the codes, compare with one to twelve POD modes, and find out where the network has to guess.",
+      "image_alt": "A cylinder wake decoded from two numbers, the spiral of the codes in their plane, and the error over time compared with POD",
+      "section": "autoencoders",
+      "scripts": [
+        "numerics.js",
+        "code.js"
+      ]
     }
   ],
   "tools": [
@@ -1028,6 +1055,11 @@
       "Colab notebook: discovering governing equations",
       "https://colab.research.google.com/github/kursatkara/open-aerodynamics/blob/master/notebooks/governing-equations.ipynb",
       "Sparse regression in twenty lines, noisy derivatives, the weak form, and the onset of vortex shedding."
+    ],
+    [
+      "Colab notebook: autoencoders",
+      "https://colab.research.google.com/github/kursatkara/open-aerodynamics/blob/master/notebooks/autoencoders.ipynb",
+      "The linear case, a wake with two codes in PyTorch, test errors against POD, and training on the beginning only."
     ]
   ]
 }
