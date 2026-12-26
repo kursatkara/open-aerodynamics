@@ -1,0 +1,11 @@
+{
+  "parts": "S-\\text{truth}=\\delta_{\\text{time}}+\\delta_{\\text{grid}}+\\delta_{\\text{input}}+\\delta_{\\text{model}}",
+  "bias": "\\frac{a}{T}\\int_{t_0}^{t_0+T}e^{-t/b}\\,dt\\approx\\frac{a\\,b}{T}\\,e^{-t_0/b}",
+  "mser": "t_0=\\arg\\min_d\\;\\frac1{(N-d)^2}\\sum_{j=d+1}^{N}\\left(u_j-\\overline u_d\\right)^2",
+  "sigma": "\\sigma_m=u'\\sqrt{\\frac{2\\,T_{\\text{int}}}{T}}",
+  "batch": "\\sigma_m=\\frac{s}{\\sqrt n},\\qquad s^2=\\frac1{n-1}\\sum_{i=1}^n\\left(m_i-\\overline m\\right)^2",
+  "diff": "\\sigma_\\Delta=\\sqrt{\\sigma_1^2+\\sigma_2^2}",
+  "order": "p=\\frac{\\ln\\dfrac{f_3-f_2}{f_2-f_1}}{\\ln r}",
+  "richardson": "f_0=f_1-\\frac{f_2-f_1}3,\\qquad\\sigma_0=\\tfrac13\\sqrt{16\\,\\sigma_1^2+\\sigma_2^2}",
+  "uval": "u_{\\text{val}}=\\sqrt{u_{\\text{num}}^2+u_{\\text{input}}^2+u_D^2}"
+}
