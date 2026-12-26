@@ -1,0 +1,339 @@
+<!-- One source for the notes and the slides. The comment at the top of ../thin-airfoil-theory/section.html lists what can be used. -->
+
+<!-- ===================================================== the idea ===================================================== -->
+<section class="page" id="n-idea" data-title="The idea">
+  <div class="first">
+    <p class="eyebrow">Air mobility and drones</p>
+    <h1>How a Rotor Makes Thrust</h1>
+    <dl class="facts">
+      <div><dt>Level</dt><dd>Undergraduate. Two pages near the end are for graduate students.</dd></div>
+      <div><dt>Before you start</dt><dd>Conservation of mass, momentum and energy for a control volume, and Bernoulli’s equation.</dd></div>
+      <div><dt>Afterwards you can</dt><dd>find the power that a drone, an air taxi or a helicopter needs to hover, climb and cruise, and how long its battery lasts.</dd></div>
+    </dl>
+  </div>
+  <div class="r"><div>
+    <h2>The idea</h2>
+    <p>A rotor that carries a weight must push air down. It can push a lot of air slowly or a little air fast. The thrust can be the same, but the power is not. This choice, set by the size of the rotor, decides more about an aircraft that hovers than any detail of its blades.</p>
+    <p>To see it we do not need the blades at all. We replace the rotor by an <b>actuator disk</b>, a thin disk of the area \(A\) that raises the pressure of the air passing through it.</p>
+  </div><aside>W. J. M. Rankine (1865) and R. E. Froude (1889) developed this model for ship propellers.</aside></div>
+  {{fig:tube}}
+  <div class="r"><div>
+    <p>The assumptions: the flow is steady, incompressible and without friction, the velocity is uniform across the disk, and the jet does not rotate. A real rotor violates all of them a little. The result is a lower limit for the power.</p>
+  </div><aside>The pressures on the axis are those of a disk with a cylindrical wake.</aside></div>
+</section>
+
+<section class="slide title" id="s-title" data-title="How a rotor makes thrust">
+  <p class="eyebrow">Air mobility and drones</p>
+  <h2>How a Rotor Makes Thrust</h2>
+  <p class="big">Much air slowly, or little air fast?</p>
+  {{fig:tube}}
+</section>
+
+<!-- ===================================================== hover ===================================================== -->
+<section class="page" id="n-hover" data-title="Hover">
+  <h2>Hover</h2>
+  <div class="r"><div>
+    <p>The air passes the disk with the <b>induced velocity</b> \(v_i\). The mass flow is</p>
+    {{eq:mass}}
+    <p>Far above, the air is at rest. Far below, it moves with the velocity \(w\), and its pressure is that of the surroundings. The momentum it has gained per second is the thrust:</p>
+    {{eq:thrust}}
+    <p>The work that the disk does per second is \(Tv_i\). It becomes the kinetic energy of the jet:</p>
+    {{eq:energy}}
+    <p>Half of the velocity is gained above the disk and half below. Since \(Aw/2\) is the area of the jet times \(w\), the jet narrows to half of the disk area, or to \(R/\sqrt2=0.71R\). With \(w=2v_i\) the thrust is \(T=2\rho Av_i^2\), and the induced velocity in hover is</p>
+    {{eq:vh}}
+    <p>The power follows as thrust times velocity:</p>
+    {{eq:ideal}}
+    <div class="key"><b>To remember.</b> For a given weight the ideal power falls with the square root of the <b>disk area</b>. The ratio \(T/A\) is the <b>disk loading</b>.</div>
+  </div><aside><p>\(R\) is the radius of the rotor and \(\rho\) the density of the air. In the numbers of this section \(\rho=1.225\) kg/m³.</p><p>In a real wake the jet narrows to about \(0.78R\), a little less than in theory.</p></aside></div>
+  <div class="lines"><span>Which term changes if the disk is placed inside a duct that forces the jet to keep its area?</span></div>
+</section>
+
+<section class="slide" id="s-hover" data-title="Hover: three laws">
+  <h2>Three conservation laws give the induced velocity</h2>
+  <div class="c2 w"><div>
+    {{eq:mass}}
+    {{eq:thrust}}
+    {{eq:energy}}
+  </div><div>
+    <p>Derive \(v_h\) and the power:</p>
+    <div class="space"><span>Work space</span></div>
+  </div></div>
+</section>
+
+<section class="slide" id="s-power" data-title="Ideal power">
+  <h2>The larger the disk, the smaller the power</h2>
+  {{eq:vh}}
+  {{eq:ideal}}
+  <p class="ask">Twice the weight on the same rotor: how much more power?</p>
+</section>
+
+<section class="page" id="n-loading" data-title="Disk loading">
+  <h2>Disk loading</h2>
+  <div class="r"><div>
+    <p class="problem"><b>Example 1.</b> Three aircraft hover at sea level. Find the disk loading, the induced velocity, the speed of the jet and the ideal power.</p>
+  </div></div>
+  <table><tr><th></th><th>Mass, kg</th><th>Rotors</th><th>\(R\), m</th><th>\(A\), m²</th><th>\(T/A\), N/m²</th><th>\(v_h\), m/s</th><th>\(w\), m/s</th><th>\(P_\text{ideal}\)</th><th>W per kg</th></tr>
+    <tr><td>Camera drone</td><td>1.5</td><td>4</td><td>0.12</td><td>{{v:A0}}</td><td>{{v:D0}}</td><td>{{v:v0}}</td><td>{{v:w0}}</td><td><b>{{v:P0}} W</b></td><td>{{v:m0}}</td></tr>
+    <tr><td>Air taxi</td><td>2200</td><td>6</td><td>1.45</td><td>{{v:A1}}</td><td>{{v:D1}}</td><td>{{v:v1}}</td><td>{{v:w1}}</td><td><b>{{v:P1}} kW</b></td><td>{{v:m1}}</td></tr>
+    <tr><td>Helicopter</td><td>5000</td><td>1</td><td>7.5</td><td>{{v:A2}}</td><td>{{v:D2}}</td><td>{{v:v2}}</td><td>{{v:w2}}</td><td><b>{{v:P2}} kW</b></td><td>{{v:m2}}</td></tr></table>
+  {{fig:loading}}
+  <div class="r"><div>
+    <p>Per kilogram, the ideal power is \(g_0v_h\). It depends on the disk loading alone. The small drone has a low disk loading because its weight falls with the cube of its size and its disk area only with the square. The air taxi has many small rotors, which are quieter and have no mechanism to tilt the blades, but it needs more power per kilogram than the helicopter.</p>
+    <p>The jet matters to the people below. At {{v:w1}} m/s it is a storm. After it meets the ground it flows outward along it. The next sections return to this <b>outwash</b>.</p>
+  </div><aside>The masses and sizes are round numbers, chosen for this example. They describe no particular product.</aside></div>
+</section>
+
+<section class="slide" id="s-loading" data-title="Disk loading">
+  <h2>Power per kilogram depends on the disk loading alone</h2>
+  {{fig:loading}}
+</section>
+
+<section class="slide" id="s-example1" data-title="Example 1">
+  <h2>Example 1: an air taxi hovers</h2>
+  <p>2200 kg, six rotors with \(R=1.45\) m, \(\rho=1.225\) kg/m³. Find \(T/A\), \(v_h\), \(w\) and \(P_\text{ideal}\).</p>
+  <div class="space tall"><span>Solution</span></div>
+  <p class="foot">Answers: {{v:D1}} N/m², {{v:v1}} m/s, {{v:w1}} m/s and {{v:P1}} kW</p>
+</section>
+
+<!-- ===================================================== figure of merit ===================================================== -->
+<section class="page" id="n-merit" data-title="Figure of merit">
+  <h2>Figure of merit</h2>
+  <div class="r"><div>
+    <p>A real rotor needs more power than the ideal one. Its inflow is not uniform, its blades shed tip vortices, its jet rotates, and the blades have drag. The ratio of the ideal to the true power in hover is the <b>figure of merit</b>. With the coefficients</p>
+    {{eq:coef}}
+    <p>and the rotational speed \(\Omega\) it is</p>
+    {{eq:fm}}
+    <p>Full-size helicopter rotors reach about 0.75 to 0.8. Small drone propellers work at low Reynolds numbers, where the drag of the blade is higher, and reach about 0.5 to 0.65.</p>
+    <p>For estimates the true power is split into two parts, the ideal power times an <b>induced power factor</b> \(\kappa\) of about 1.15 to 1.25, and the <b>profile power</b> that the drag of the blades takes:</p>
+    {{eq:hoverp}}
+    {{eq:profile}}
+  </div><aside><p>The <b>solidity</b> \(\sigma\) is the part of the disk that is covered by the \(B\) blades with the chord \(c\). \(\overline{c_d}\) is a mean drag coefficient of the section.</p><p>The factor \(1/8\) comes from \(\int_0^1x^3dx/2\): the drag of a blade element grows with \(r^2\) and its power with \(r^3\).</p></aside></div>
+  <div class="r"><div>
+    <h3>Two conventions</h3>
+    <p>Propeller tables use the revolutions per second \(n\) and the diameter \(D\): \(C_{T,p}=T/(\rho n^2D^4)\) and \(C_{P,p}=P/(\rho n^3D^5)\). The two are connected by \(C_{T,p}=\tfrac{\pi^3}4C_T={{v:c}}\,C_T\) and \(C_{P,p}=\tfrac{\pi^4}4C_P={{v:cp}}\,C_P\).</p>
+    <p class="problem"><b>Example 2.</b> One rotor of the camera drone turns at 6000 rpm and takes 38 W at the shaft. Find its figure of merit and coefficients.</p>
+    <p>The rotor carries \(T=1.5\,(9.81)/4={{v:e2.T}}\) N, and its ideal power is {{v:e2.i}} W, so \(\mathrm{FM}={{v:e2.i}}/38=\mathbf{{{v:e2.fm}}}\). The tip speed is \(\Omega R={{v:e2.vt}}\) m/s. This gives \(C_T={{v:e2.CT}}\) and \(C_P={{v:e2.CP}}\), or \(C_{T,p}={{v:e2.pt}}\) and \(C_{P,p}={{v:e2.pp}}\).</p>
+  </div><aside>A figure of merit compares rotors only at the same disk loading. A tiny rotor with a high figure of merit can still need far more power than a large poor one.</aside></div>
+</section>
+
+<section class="slide" id="s-merit" data-title="Figure of merit">
+  <h2>How close is a rotor to the ideal one?</h2>
+  <div class="c2 w"><div>
+    {{eq:fm}}
+    {{eq:hoverp}}
+    <table class="words"><tr><td>Helicopter rotor</td><td>about 0.75 to 0.8</td></tr><tr><td>Small drone propeller</td><td>about 0.5 to 0.65</td></tr></table>
+  </div><div>
+    <p class="ask">Why is the small one worse?</p>
+    <div class="space"><span>Notes</span></div>
+  </div></div>
+</section>
+
+<!-- ===================================================== battery ===================================================== -->
+<section class="page" id="n-battery" data-title="How large should the battery be?">
+  <h2>How large should the battery be?</h2>
+  <div class="r"><div>
+    <p>A larger battery holds more energy but also has to be carried. Let \(m_b\) be its mass, \(m_0\) the mass of everything else, \(e\) the energy per kilogram, and \(\eta\) the part that reaches the shaft. The power grows with the mass to the power \(3/2\), so the time in hover is</p>
+    {{eq:time}}
+    <p>Setting the derivative to zero gives \((m_0+m_b)=\tfrac32m_b\), so the longest time comes with \(m_b=2m_0\). Two thirds of the aircraft would then be battery.</p>
+  </div><aside>\(\mathrm{FM}\) is taken as constant while the mass changes, and the battery is emptied completely. Neither is quite true.</aside></div>
+  {{fig:battery}}
+  <div class="r"><div>
+    <p>No one builds such an aircraft. The curve shows why: with \(m_b=m_0\) the time is already {{v:b1r}}% of the largest value, and with \(m_b=m_0/2\) it is {{v:b.5r}}%. The last minutes are paid for with weight, cost and a stronger frame.</p>
+    <p class="problem"><b>Example 3.</b> A drone weighs 1 kg without its battery and has the four rotors of example 1. With \(e=200\) Wh/kg, \(\eta=0.7\) and \(\mathrm{FM}=0.6\), how long can it hover with a battery of 0.5, 1 and 2 kg?</p>
+    <p>For \(m_b=0.5\) kg the energy at the shaft is \(0.5\,(200)(3600)(0.7)=252\) kJ and the power \(P_\text{ideal}/\mathrm{FM}\) is \(85/0.6=141\) W. The time is <b>{{v:b.5}} minutes</b>. In the same way 1 kg gives <b>{{v:b1}}</b> and 2 kg <b>{{v:b2}} minutes</b>.</p>
+  </div></div>
+  <div class="lines"><span>What happens to the optimum if the motors and frame must grow with the total mass?</span></div>
+</section>
+
+<section class="slide" id="s-battery" data-title="Battery mass">
+  <h2>More battery, more time, but less and less</h2>
+  {{fig:battery}}
+  {{eq:time}}
+</section>
+
+<!-- ===================================================== vertical flight ===================================================== -->
+<section class="page" id="n-climb" data-title="Climb and descent">
+  <h2>Climb and descent</h2>
+  <div class="r"><div>
+    <p>In a climb with the speed \(V_c\) the air already moves through the disk with \(V_c\). The mass flow is \(\rho A(V_c+v_i)\), the same three laws hold, and \(T=2\rho A(V_c+v_i)v_i\). Solved for \(v_i\):</p>
+    {{eq:climb}}
+    <p>The induced velocity falls, since more air passes the disk. The power \(T(V_c+v_i)\) rises, but by less than \(TV_c\).</p>
+  </div><aside>For a slow climb \(P\approx P_h+TV_c/2\): the climb costs only half of what one would expect.</aside></div>
+  {{fig:vertical}}
+  <div class="r"><div>
+    <p>In a <b>descent</b> the air comes from below while the rotor pushes it down. If the descent is slower than \(2v_h\), there is no jet that leaves on one side, and the control volume has no meaning. The dashed line is a fit to measurements. Between about \(0.7v_h\) and \(1.5v_h\) the tip vortices are not carried away. They gather around the disk as a ring, the <b>vortex ring state</b>. Thrust fluctuates, and adding power makes the aircraft sink faster. Flying forward ends it.</p>
+    <p>If the descent is faster than \(2v_h\), the air streams up through the disk and gives energy to it. The rotor is a windmill:</p>
+    {{eq:wind}}
+    <p class="problem"><b>Example 4.</b> The camera drone climbs at 5 m/s. Find the ideal power. Which speeds of descent should it avoid?</p>
+    <p>With \(v_h={{v:vh}}\) m/s, \(V_c/v_h={{v:e4.x}}\) and \(v_i={{v:e4.v}}\) m/s. The power is \(14.7\,(5+{{v:e4.v}})=\mathbf{{{v:e4.P}}}\) W, against {{v:e4.h}} W in hover. Vertical descents between about {{v:vrs}} and {{v:vrs2}} m/s are in the vortex ring state.</p>
+  </div></div>
+</section>
+
+<section class="slide" id="s-climb" data-title="Climb and descent">
+  <h2>Descending into its own wake</h2>
+  {{fig:vertical}}
+  <p class="ask">A drone sinks at \(v_h\) and the pilot adds thrust. What happens?</p>
+</section>
+
+<!-- ===================================================== forward flight ===================================================== -->
+<section class="page" id="n-forward" data-title="Forward flight">
+  <h2>Forward flight</h2>
+  <div class="r"><div>
+    <p>In forward flight the rotor meets new air all the time. H. Glauert (1926) proposed that the mass flow is \(\rho A\) times the total velocity at the disk, where the disk is tilted forward by \(\alpha\):</p>
+    {{eq:glauert}}
+    <p>It has to be solved by iteration. In hover it gives \(v_i=v_h\), and at high speed</p>
+    {{eq:fast}}
+    <p>This is the downwash of a wing with an elliptic lift distribution and the span \(2R\). A rotor in fast forward flight is, seen from far away, a round wing.</p>
+    <p>The power in level flight has three parts:</p>
+    {{eq:level}}
+  </div><aside><p>\(\mu=V_\infty\cos\alpha/(\Omega R)\) is the <b>advance ratio</b>, \(f\) the drag area \(D/q_\infty\) of the airframe. The factor 4.65 includes the drag along the blades and holds for \(\mu\) below about 0.5.</p><p>Glauert’s formula is a hypothesis. No control volume proves it. It agrees with measurements of the mean induced power.</p></aside></div>
+  {{fig:forward}}
+  <div class="r"><div>
+    <p>The curve looks like that of an airplane. The time in the air is longest at the lowest point, here at {{v:f.ev}} m/s. The distance is longest where \(P/V_\infty\) is smallest, at the tangent from the origin, here at {{v:f.fv}} m/s.</p>
+    <div class="key"><b>To remember.</b> Hover is the most expensive way to stay in the air at low speed. At {{v:f.ev}} m/s this drone needs {{v:save}}% less power than in hover.</div>
+  </div><aside>Camera drone with \(\kappa=1.2\), \(\sigma=0.1\), \(\overline{c_d}=0.025\), \(\Omega R=75\) m/s and \(f=0.015\) m².</aside></div>
+</section>
+
+<section class="slide" id="s-forward" data-title="Forward flight">
+  <h2>Flying forward costs less than hovering</h2>
+  {{fig:forward}}
+  {{eq:level}}
+</section>
+
+<section class="page" id="n-forward2" data-title="Example: a drone in level flight">
+  <h3>Example 5: a drone in level flight</h3>
+  <div class="r"><div>
+    <p class="problem">The camera drone flies at 12 m/s. Find the tilt of the rotors, the induced velocity and the power.</p>
+    <p>The drag is \(\tfrac12(1.225)(12)^2(0.015)=1.32\) N and the weight 14.7 N. The rotors are tilted by \(\arctan(1.32/14.7)={{v:e5.al}}^\circ\).</p>
+    <p>The iteration gives \(v_i={{v:e5.v}}\) m/s. The formula for high speed gives {{v:e5.f}} m/s, already close.</p>
+    <p>Induced, profile and parasite power are {{v:e5.i}}, {{v:e5.0}} and {{v:e5.p}} W. The sum is <b>{{v:e5.P}} W</b>, against {{v:f.h}} W in hover.</p>
+  </div><aside>Drones with four rotors rarely follow the model exactly. In forward flight the rear rotors work in the downwash of the front ones. This is the subject of a later section.</aside></div>
+  {{fig:learn}}
+  <div class="r"><div>
+    <h3>Try this</h3>
+    <ol>
+      <li>Double the mass at the same radius. By which factor does the power in hover grow, and by which the best speed?</li>
+      <li>Enlarge the rotors to 0.2 m. Why does the longest flight gain more than the longest range?</li>
+      <li>Halve the drag area. Which of the two speeds moves more?</li>
+    </ol>
+  </div><aside>The battery has 30% of the mass and 200 Wh/kg, and 70% of its energy reaches the shafts. The tip speed follows the thrust, so that the lift coefficient of the blades stays the same.</aside></div>
+</section>
+
+<section class="slide" id="s-live" data-title="Live: power in level flight">
+  <h2>Mass, rotor and drag</h2>
+  {{fig:learn}}
+</section>
+
+<section class="slide" id="s-example5" data-title="Example 5">
+  <h2>Example 5: level flight at 12 m/s</h2>
+  <p>\(m=1.5\) kg, \(A=0.181\) m², \(f=0.015\) m², \(v_h=5.76\) m/s. Find the tilt, and \(v_i\) from the formula for high speed.</p>
+  <div class="space tall"><span>Solution</span></div>
+  <p class="foot">Answers: {{v:e5.al}}°, {{v:e5.f}} m/s (exact {{v:e5.v}} m/s)</p>
+</section>
+
+<!-- ===================================================== graduate ===================================================== -->
+<section class="page" id="n-uniform" data-title="Graduate: why uniform inflow is best">
+  <p class="eyebrow">Graduate</p>
+  <h2>Why uniform inflow is best</h2>
+  <div class="r"><div>
+    <p>Apply the momentum law to each ring of the disk by itself. The ring between \(r\) and \(r+dr\) gives \(dT=4\pi\rho v_i^2r\,dr\) and takes \(dP=v_i\,dT\). Which distribution \(v_i(r)\) gives the thrust \(T\) with the least power?</p>
+    <p>With a multiplier \(\Lambda\) for the constraint, the variation of \(\int(v_i^3-\Lambda v_i^2)\,r\,dr\) must vanish for every \(\delta v_i\):</p>
+    \[ 3v_i^2-2\Lambda v_i=0\quad\Rightarrow\quad v_i=\tfrac23\Lambda=\text{constant}. \]
+    <p>The second variation, \(6v_i-2\Lambda=2\Lambda>0\), confirms a minimum. For any other distribution the induced power is larger by the factor</p>
+    {{eq:kappa}}
+  </div><aside>That each ring can be treated alone is an assumption. Pressure on the sides of the ring is left out. For a lightly loaded disk the error is small.</aside></div>
+  {{fig:uniform}}
+  <div class="r"><div>
+    <p>An inflow that grows in proportion to the radius, close to that of an untwisted blade, costs {{v:k1}}. The result is the same as for a wing: there the best downwash is constant along the span. In both cases the wake moves down as a rigid surface.</p>
+    <p><b>What is still missing.</b> A rotor with few blades has discrete tip vortices and loses lift near the tips. The jet rotates, and its kinetic energy is lost. Both raise \(\kappa\) further. The next section counts them.</p>
+  </div></div>
+  <div class="lines"><span>Show that \(\kappa\ge1\) follows from an inequality between means.</span></div>
+</section>
+
+<section class="slide" id="s-uniform" data-title="Graduate: uniform inflow">
+  <p class="eyebrow">Graduate</p>
+  <h2>The least power for a given thrust</h2>
+  {{fig:uniform}}
+  {{eq:kappa}}
+</section>
+
+<section class="page" id="n-lag" data-title="Graduate: the inflow lags">
+  <p class="eyebrow">Graduate</p>
+  <h2>The inflow lags</h2>
+  <div class="r"><div>
+    <p>When the thrust changes suddenly, the air needs time to follow. P. J. Carpenter and B. Fridovich (1953) measured this on a hovering rotor and described it with an apparent mass of air \(m_a\), that of an impermeable disk accelerated along its axis:</p>
+    {{eq:lag}}
+    <p>For small changes about hover the solution is an exponential with the time constant</p>
+    {{eq:tau}}
+  </div><aside>\(\tfrac83\rho R^3\) is 0.637 times the mass of air in a sphere of the radius \(R\).</aside></div>
+  {{fig:lag}}
+  <div class="r"><div>
+    <p>For the camera drone \(\tau\) is {{v:t0}} ms. The motors are slower than that, so the lag can be left out. For the helicopter it is {{v:t2}} s, long enough for the pilot to notice: after a quick increase of the pitch the thrust is at first too large, because the inflow has not yet grown and the angle of attack is high.</p>
+    <p>In forward flight the same idea needs three states: the mean inflow and its two gradients, fore and aft and from side to side. This is the <b>dynamic inflow</b> model of D. M. Pitt and D. A. Peters (1981), which most flight simulations use. In forward flight the time constants are shorter.</p>
+    <p><b>For a rotor in a gust or behind a building</b> this sets a limit: changes of the wind that are much faster than \(1/\tau\) act on the blades as if the inflow were frozen.</p>
+  </div></div>
+  <div class="lines"><span>Linearize the equation about hover and check \(\tau\).</span></div>
+</section>
+
+<section class="slide" id="s-lag" data-title="Graduate: the inflow lags">
+  <p class="eyebrow">Graduate</p>
+  <h2>The air under the rotor has inertia</h2>
+  {{fig:lag}}
+  {{eq:tau}}
+</section>
+
+<section class="slide" id="s-summary" data-title="Summary">
+  <h2>Summary</h2>
+  <div class="c2 w"><div>
+    {{eq:ideal}}
+    {{eq:fm}}
+    {{eq:fast}}
+  </div><div>
+    <ul><li>The disk loading sets the power per kilogram.</li><li>The jet is twice as fast as the air at the disk.</li><li>A slow vertical descent meets the vortex ring state.</li><li>Forward flight needs less power than hover.</li><li>Longest flight: lowest power. Longest range: tangent from the origin.</li></ul>
+  </div></div>
+</section>
+
+<section class="slide" id="s-board" data-title="Empty slide">
+  <div class="space all"><span>Work space</span></div>
+</section>
+
+<!-- ===================================================== practice ===================================================== -->
+<section class="page" id="n-practice1" data-title="Practice: hover">
+  <h2>Practice</h2>
+  <p class="intro">Work on the page, then enter your answer. Each problem has hints and a full solution. Take \(\rho=1.225\) kg/m³ and \(g_0=9.81\) m/s² unless another value is given.</p>
+  {{prob:1}}
+  {{prob:2}}
+</section>
+<section class="page" id="n-practice2" data-title="Practice: battery and climb">
+  {{prob:3}}
+  {{prob:4}}
+</section>
+<section class="page" id="n-practice3" data-title="Practice: forward flight and lag">
+  {{prob:5}}
+  {{prob:6}}
+</section>
+
+<!-- ===================================================== reference ===================================================== -->
+<section class="page" id="n-reference" data-title="Key equations and further reading">
+  <h2>Key equations</h2>
+  <div class="keyeq">
+    <div><h3>Hover</h3>{{tex:vh}}{{tex:ideal}}{{tex:fm}}</div>
+    <div><h3>Climb and forward flight</h3>{{tex:climb}}{{tex:glauert}}{{tex:tau}}</div>
+  </div>
+  <h3>Symbols</h3>
+  <table class="sym"><tr><td>\(T\), \(P\)</td><td>thrust, power</td><td>\(C_T\), \(C_P\)</td><td>their coefficients</td></tr>
+    <tr><td>\(A\), \(R\)</td><td>area and radius of the disk</td><td>\(\Omega\), \(\mu\)</td><td>rotational speed, advance ratio</td></tr>
+    <tr><td>\(v_i\), \(v_h\)</td><td>induced velocity, its value in hover</td><td>\(\sigma\), \(\kappa\)</td><td>solidity, induced power factor</td></tr>
+    <tr><td>\(w\), \(V_c\)</td><td>speed of the jet, climb speed</td><td>\(f\), \(\tau\)</td><td>drag area, time constant of the inflow</td></tr></table>
+  <h3>Go further</h3>
+  <ul class="refs">
+    <li><b>Playground:</b> <a href="../playgrounds/rotor-power.html">power of a rotor from hover to cruise</a>.</li>
+    <li><b>Colab notebook:</b> <a href="{{notebook}}">momentum theory in Python</a>, with the battery, the vertical flight and the power curve of a drone.</li>
+    <li>W. J. M. Rankine, “On the mechanical principles of the action of propellers,” <i>Transactions of the Institution of Naval Architects</i> 6, 1865.</li>
+    <li>H. Glauert, “A general theory of the autogyro,” ARC Reports and Memoranda 1111, 1926.</li>
+    <li>P. J. Carpenter and B. Fridovich, “Effect of a rapid blade-pitch increase on the thrust and induced-velocity response of a full-scale helicopter rotor,” NACA TN 3044, 1953.</li>
+    <li>D. M. Pitt and D. A. Peters, “Theoretical prediction of dynamic-inflow derivatives,” <i>Vertica</i> 5, 1981.</li>
+    <li>J. G. Leishman, <i>Principles of Helicopter Aerodynamics</i>, Cambridge University Press. The fit for the descent is from this book.</li>
+    <li>W. Johnson, “Model for vortex ring state influence on rotorcraft flight dynamics,” NASA/TP-2005-213477, 2005.</li>
+  </ul>
+</section>
