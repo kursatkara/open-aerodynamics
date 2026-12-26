@@ -4,25 +4,27 @@
   const key = (x, y, c, t, dash = '') => line([x, y - 4], [x + 24, y - 4], c, 2.4, dash) + text([x + 30, y], t, { cls: 'axlab', halo: true }), memo = {}, once = (k, h) => (k in memo ? memo[k] : (memo[k] = h()));
   const thin = (l, n = 160) => l.filter((q, i) => i % max(1, Math.floor(l.length / n)) === 0 || i === l.length - 1);
 
-  /* capsules that have flown: NASA/SP-20230010341. V and the angle are relative to the atmosphere; where the guide gives only the inertial
-     angle it was converted with the inertial speed Vi, because the vertical speed is the same: sin(rel) = sin(inertial) Vi/V */
-  const rel = (g, Vi, V) => Math.asin(sin(g * rad) * Vi / V) / rad;
+  /* capsules that have flown: NASA/SP-20230010341, with the angle at the altitude h (km) for which the guide gives it, the inertial speed Vi and
+     the speed V relative to the atmosphere. entry() moves them to 125 km along an orbit without drag, by its energy and angular momentum, and
+     takes off the speed u of the turning atmosphere, which follows from Vi and V at h. The guide does not say in which frame the
+     angles of MER-B, Genesis, Stardust and Hayabusa are; here they are taken as inertial. It gives no altitude for Genesis; 125 km is assumed. */
+  const entry = (p, h, g, Vi, V) => { const P = PLANET[p], r = P.R + h * 1000, r1 = P.R + 125e3, mu = P.g * P.R * P.R, vh = Vi * 1000 * cos(g * rad), vz = Vi * 1000 * sin(g * rad), u = vh - sqrt((V * 1000) ** 2 - vz * vz), v1 = sqrt((Vi * 1000) ** 2 + 2 * mu * (1 / r1 - 1 / r)), h1 = vh * r / r1, z1 = sqrt(v1 * v1 - h1 * h1); return { p, V: Math.hypot(h1 - u, z1) / 1000, g: Math.atan2(z1, h1 - u) / rad }; };
   const FLOWN = [
-    { name: 'Viking 1', p: 'Mars', B: 60.4, Rn: 0.876, V: 4.418, g: 17.76, a: 6.86, q: 21.1 },
-    { name: 'MER-B', p: 'Mars', B: 89.0, Rn: 0.66, V: 5.39, g: rel(10.75, 5.78, 5.39), a: 4.78, q: 37.7 },
-    { name: 'Mars Pathfinder', p: 'Mars', B: 61.5, Rn: 0.66, V: 7.48, g: rel(14.06, 7.26, 7.48), a: 16, q: 100.7 },
-    { name: 'Genesis', p: 'Earth', B: 80, Rn: 0.43, V: 10.8, g: rel(8, 11, 10.8), a: 25.7, q: 670 },
-    { name: 'Stardust', p: 'Earth', B: 60, Rn: 0.23, V: 12.45, g: rel(8.23, 12.8, 12.45), a: 32.9, q: 817 },
-    { name: 'Hayabusa', p: 'Earth', B: 133.7, Rn: 0.202, V: 11.65, g: rel(12.79, 12.04, 11.65), a: 53.4, q: 1050 }
+    { name: 'Viking 1', B: 60.4, Rn: 0.876, ...entry('Mars', 242.8, 17, 4.61, 4.418), a: 6.86, q: 21.1 },
+    { name: 'MER-B', B: 89.0, Rn: 0.66, ...entry('Mars', 126.8, 10.75, 5.78, 5.39), a: 4.78, q: 37.7 },
+    { name: 'Mars Pathfinder', B: 61.5, Rn: 0.66, ...entry('Mars', 130.86, 14.06, 7.26, 7.48), a: 16, q: 100.7 },
+    { name: 'Genesis', B: 80, Rn: 0.43, ...entry('Earth', 125, 8, 11, 10.8), a: 25.7, q: 670 },
+    { name: 'Stardust', B: 60, Rn: 0.23, ...entry('Earth', 134.4, 8.23, 12.8, 12.45), a: 32.9, q: 817 },
+    { name: 'Hayabusa', B: 133.7, Rn: 0.202, ...entry('Earth', 199.97, 12.79, 12.04, 11.65), a: 53.4, q: 1050 }
   ];
   const theory = c => once(c.name, () => { const P = PLANET[c.p], A = allen(P, c.B, c.V * 1000, c.g * rad), k = peaks(P, c.Rn, path(P, c.B, c.V * 1000, -c.g * rad)); return { aAE: A.amax / 9.81, qAE: A.qmax(c.Rn) / 1e4, a: k.a / 9.81, q: k.q / 1e4, Q: k.Q / 1e4, k }; });
 
   /* ---------- one entry, from the top of the atmosphere ---------- */
   add('overview', { w: 704, h: 318, label: 'Speed, deceleration and heating of Mars Pathfinder against altitude, each divided by its largest value. The heating peaks near 47 kilometers, the deceleration near 36 kilometers, and most of the speed is lost between 50 and 20 kilometers.', draw() {
     const c = FLOWN[2], P = PLANET.Mars, l = once('ov', () => path(P, c.B, c.V * 1000, -c.g * rad)), k = theory(c).k, G = frame({ x0: 54, y0: 16, w: 400, h: 250, xmin: 0, xmax: 1, ymin: 0, ymax: 120, xt: range(0, 1, 0.2), yt: range(0, 120, 20), fx: v => f(v, 1), xlab: 'value / largest value', ylab: 'altitude, km', dx: 36 }), t = thin(l, 300), km = r => r[1] / 1000;
-    let s = G.svg + poly(t.map(r => [G.X(r[2] / 7480), G.Y(min(120, km(r)))]), 'ink', 2.6) + poly(t.map(r => [G.X(heat(P, c.Rn, density(P, r[1]), r[2]) / k.q), G.Y(min(120, km(r)))]), 'accent', 2.6) + poly(t.map(r => [G.X(r[4] / k.a), G.Y(min(120, km(r)))]), 'exp', 2.6);
+    let s = G.svg + poly(t.map(r => [G.X(r[2] / 1000 / c.V), G.Y(min(120, km(r)))]), 'ink', 2.6) + poly(t.map(r => [G.X(heat(P, c.Rn, density(P, r[1]), r[2]) / k.q), G.Y(min(120, km(r)))]), 'accent', 2.6) + poly(t.map(r => [G.X(r[4] / k.a), G.Y(min(120, km(r)))]), 'exp', 2.6);
     s += dot([G.X(1), G.Y(k.hq / 1000)], 'accent', 5) + dot([G.X(1), G.Y(k.ha / 1000)], 'exp', 5) + text([G.X(0.985), G.Y(104)], 'speed', { at: 'end', halo: true }) + text([G.X(0.62), G.Y(62)], 'heating', { c: 'accent', halo: true, at: 'end' }) + text([G.X(0.42), G.Y(35)], 'deceleration', { c: 'exp', halo: true, at: 'middle' });
-    return s + text([486, 34], 'Mars Pathfinder, 4 July 1997', { cls: 'axlab' }) + rows(486, 66, 204, [['Entry speed', '7.48 km/s'], ['Peak heating at', f(k.hq / 1000, 0) + ' km', 'accent'], ['Speed there', f(k.Vq / 1000, 2) + ' km/s'], ['Peak deceleration at', f(k.ha / 1000, 0) + ' km', 'exp'], ['Speed there', f(k.Va / 1000, 2) + ' km/s'], ['Time between the two', f(k.ta - k.tq, 0) + ' s'], ['Time from 125 to 15 km', f(l.find(r => r[1] < 15000)[0], 0) + ' s']], 30); } });
+    return s + text([486, 34], 'Mars Pathfinder, 4 July 1997', { cls: 'axlab' }) + rows(486, 66, 204, [['Entry speed', f(c.V, 2) + ' km/s'], ['Peak heating at', f(k.hq / 1000, 0) + ' km', 'accent'], ['Speed there', f(k.Vq / 1000, 2) + ' km/s'], ['Peak deceleration at', f(k.ha / 1000, 0) + ' km', 'exp'], ['Speed there', f(k.Va / 1000, 2) + ' km/s'], ['Time between the two', f(k.ta - k.tq, 0) + ' s'], ['Time from 125 to 15 km', f(l.find(r => r[1] < 15000)[0], 0) + ' s']], 30); } });
 
   /* ---------- the forces ---------- */
   add('forces', { w: 340, h: 230, label: 'A blunt capsule on a path that points below the horizon by the angle gamma. Drag acts against the velocity, lift at a right angle to it, and gravity straight down.', draw() {
@@ -56,12 +58,12 @@
   /* ---------- slender against blunt ---------- */
   add('bodies', { w: 704, h: 242, label: 'A slender cone with an attached shock close to its surface, and a blunt capsule with a strong bow shock ahead of it. The slender cone leaves most of the heated air in contact with its wall, the blunt body heats a large mass of air that then flows past it.', draw() {
     const y = 104, tip = 60, h = 190, t = tan(10 * PI / 180); let s = area([[tip, y], [tip + h, y - 0.255 * h], [tip + h, y - h * t], [tip, y]], 'flow-super') + area([[tip, y], [tip + h, y + 0.255 * h], [tip + h, y + h * t], [tip, y]], 'flow-super') + area([[tip, y], [tip + h, y - h * t], [tip + h, y + h * t]], 'soft', 'body', 2.4) + line([tip, y], [tip + h, y - 0.255 * h], 'comp', 2.8) + line([tip, y], [tip + h, y + 0.255 * h], 'comp', 2.8) + arrow([14, y], [tip - 8, y], 'stream', 2.4);
-    s += text([155, 186], 'slender cone, half angle 10°', mid) + text([155, 206], 'weak shock, hot air only at the wall', { cls: 'axlab', at: 'middle' }) + text([155, 224], 'drag coefficient 0.06', { cls: 'axlab', at: 'middle' });
+    s += text([155, 186], 'slender cone, half angle 10°', mid) + text([155, 206], 'weak shock, hot air only at the wall', { cls: 'axlab', at: 'middle' }) + text([155, 224], 'drag coefficient about 0.08', { cls: 'axlab', at: 'middle' });
     const b = nose(470, y, 26, 56, 70 * PI / 180), sh = range(-30, 30, 1).map(i => { const q = i / 30; return [446 + 100 * q * q, y + 98 * q]; }), back = [[540, y + 24], [540, y - 24]]; s += area([...sh, [650, y + 98], [650, y - 98]], 'flow-super') + area([...b, ...back], 'soft', 'body', 2.4) + poly(sh, 'comp', 3.4); s += arrow([380, y], [438, y], 'stream', 2.4) + poly(range(0, 16, 1).map(i => { const q = i / 16; return [486 + 150 * q, y - 62 - 40 * q * (1 - q) + 2 * q]; }), 'stream', 1.8);
     return s + text([530, 218], 'capsule', mid) + text([530, 235], 'strong shock, the hot air flows past; drag coefficient 1.6', { cls: 'axlab', at: 'middle' }) + line([344, 14], [344, 216], 'line', 1); } });
 
   /* ---------- theory and flight ---------- */
-  add('flown', { w: 704, h: 312, label: 'Peak deceleration and peak convective heating of six capsules: published values against the straight-path solution and the integrated path, on logarithmic scales. The integrated deceleration is between 11 percent below and 40 percent above the published one; the straight path is higher still at shallow entry.', draw() {
+  add('flown', { w: 704, h: 312, label: 'Peak deceleration and peak convective heating of six capsules: published values against the straight-path solution and the integrated path, on logarithmic scales. The integrated deceleration is between 16 percent below and 26 percent above the published one; the straight path is higher still at shallow entry.', draw() {
     const lg = Math.log10; let s = ''; [[58, 'a', 'aAE', 'a', 4, 100, [5, 10, 20, 50, 100], 'peak deceleration, g'], [412, 'q', 'qAE', 'q', 15, 2000, [20, 50, 100, 200, 500, 1000, 2000], 'peak heating, W/cm²']].forEach(([x0, pub, ae, num, lo, hi, tk, name]) => {
       const G = frame({ x0, y0: 14, w: 270, h: 244, xmin: lg(lo), xmax: lg(hi), ymin: lg(lo), ymax: lg(hi), xt: tk.map(lg), yt: tk.map(lg), fx: v => f(10 ** v, 0), fy: v => f(10 ** v, 0), xlab: 'published: ' + name, ylab: 'computed', dx: 40 }); s += G.svg + line([G.X(lg(lo)), G.Y(lg(lo))], [G.X(lg(hi)), G.Y(lg(hi))], 'mach', 1.6);
       FLOWN.forEach((c, i) => { const T = theory(c), X = G.X(lg(c[pub])), y1 = G.Y(lg(T[ae])), y2 = G.Y(lg(T[num])); s += line([X, y1], [X, y2], 'mach', 1.2) + dot([X, y1], 'exp', 4.5, true) + dot([X, y2], 'accent', 5) + text([X + 8, max(y1, y2) + (i === 4 ? 15 : 12)], c.name.replace('Mars ', ''), { cls: 'tick', halo: true, at: i === 5 && pub === 'q' ? 'end' : 'start' }); });

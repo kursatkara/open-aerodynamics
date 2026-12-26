@@ -51,8 +51,8 @@
     <tr><td>Stardust, 2006</td><td>Earth</td><td>{{v:f5.B}}</td><td>{{v:f5.V}}</td><td>{{v:f5.g}}°</td><td>{{v:f5.a}} g</td></tr>
     <tr><td>Hayabusa, 2010</td><td>Earth</td><td>{{v:f6.B}}</td><td>{{v:f6.V}}</td><td>{{v:f6.g}}°</td><td>{{v:f6.a}} g</td></tr></table>
   <div class="r"><div>
-    <p>The index \(E\) marks the values at entry, by convention at an altitude of about 125 km.</p>
-  </div><aside>From NASA/SP-20230010341. Speed and angle are relative to the atmosphere, which turns with the planet.</aside></div>
+    <p>The index \(E\) marks the values at entry, here at an altitude of 125 km. For four of the capsules the guide does not say whether its angle is inertial or relative to the air. We take it as inertial.</p>
+  </div><aside>From NASA/SP-20230010341. Speed and angle are relative to the atmosphere, which turns with the planet, and were moved to 125 km along an orbit without drag. The guide gives no altitude for Genesis; 125 km is assumed.</aside></div>
 </section>
 
 <section class="slide" id="s-forces" data-title="The forces">
@@ -111,7 +111,7 @@
       <li><b>The angle decides how hard it is.</b> A steep path crosses the atmosphere quickly, and the same speed has to be lost in less time.</li>
       <li><b>The speed enters as its square,</b> but the altitude of the peak does not depend on it.</li>
     </ul>
-    <p>At 8 km/s the dashed and the solid lines nearly coincide at every angle. This is close to the speed of a circular orbit, where gravity and the curved horizon balance. At 12 km/s and less than about 15° the integrated deceleration is clearly smaller. The vehicle is too fast for gravity to hold it to the horizon, and its path becomes flatter on the way down. The graduate page on shallow entry gives the correction.</p>
+    <p>At 8 km/s the dashed and the solid lines nearly coincide above about 5°. This is close to the speed of a circular orbit, where gravity and the curved horizon balance. At 12 km/s and less than about 15° the integrated deceleration is clearly smaller. The vehicle is too fast for gravity to hold it to the horizon, and its path becomes flatter on the way down. The graduate page on shallow entry gives the correction.</p>
   </div><aside>The altitude of the peak depends on the product \(\beta\sin|\gamma_E|\). A steeper path moves the peak down, just as a larger \(\beta\) does.</aside></div>
   <div class="lines"><span>Find the angle at which the two peaks differ by 20%, for 10 km/s and for 12 km/s</span></div>
 </section>
@@ -177,7 +177,7 @@
       <li>Near a stagnation point the outer flow is \(u_e=(du_e/dx)\,x\), and the layer has the thickness \(\delta\sim\sqrt{\mu/(\rho_e\,du_e/dx)}\).</li>
       <li>From the pressure around a sphere (Newtonian theory, next section) \(du_e/dx\sim\sqrt{p_e/\rho_e}/R_n\), and \(p_e\approx\rho V^2\).</li>
     </ul>
-    <p>Together \(\dot q\sim\sqrt{\mu}\,\sqrt{\rho V^2/R_n}\,\cdot V^2\), up to a weak dependence on the density ratio of the shock. All properties of the gas go into one constant:</p>
+    <p>Together \(\dot q\sim\sqrt{\mu\rho V/R_n}\;V^2\), up to a weak dependence on the density ratio of the shock. This is \(V^{2.5}\). The rest comes from the viscosity: the gas behind the shock is hotter at a higher speed, and \(\sqrt\mu\) grows roughly as \(V^{0.5}\). All properties of the gas go into one constant:</p>
     {{eq:sg}}
     <p>\(k=1.74\times10^{-4}\) for air and \(1.90\times10^{-4}\) for the atmosphere of Mars, with all quantities in SI units and \(\dot q\) in W/m². \(R_n\) is the radius of the nose.</p>
     <div class="key"><b>To remember.</b> Heating grows with the cube of the speed, but only with the square root of the density. And it <b>falls</b> when the nose gets larger. A sharp nose burns.</div>
@@ -244,10 +244,9 @@
     {{eq:share}}
     <p>The body gets a small share if its drag comes from pressure and not from friction. A strong shock heats a large mass of air, and this air flows past and stays behind in the wake.</p>
     <p class="problem">Compare a cone with a half angle of 10° with a capsule that has \(C_D=1.6\) and \(S_w=2S\). Take \(C_F=0.003\) for both.</p>
-    <p>For the cone \(C_D=2\sin^210^\circ={{v:b.cd}}\) by Newtonian theory, and \(S_w/S=1/\sin10^\circ={{v:b.S}}\). The share of the heat is \(\mathbf{{{v:b.c}}}\)% for the cone and \(\mathbf{{{v:b.b}}}\)% for the capsule, {{v:b.r}} times less.</p>
+    <p>For the cone \(S_w/S=1/\sin10^\circ={{v:b.S}}\). The pressure gives \(2\sin^210^\circ={{v:b.cd}}\) by Newtonian theory, and the friction \(C_F(S_w/S)\cos10^\circ={{v:b.cf}}\). The share of the heat is \(\mathbf{{{v:b.c}}}\)% for the cone and \(\mathbf{{{v:b.b}}}\)% for the capsule, {{v:b.r}} times less.</p>
     <div class="key"><b>To remember.</b> A capsule is blunt for three reasons: a large nose radius lowers the peak heating, a large pressure drag leaves the energy in the air, and a small \(\beta\) moves the braking to thin air, where heating is weaker.</div>
   </div><aside>Allen and Eggers note that this holds for relatively light vehicles. A heavy, slender body with little friction may cross the atmosphere so quickly that it takes up less heat in total. Warheads fly like that. They are not meant to arrive slowly.</aside></div>
-  <div class="lines"><span>Which of the three reasons do not hold for a vehicle that must reach the ground fast?</span></div>
 </section>
 
 <section class="slide" id="s-blunt" data-title="Why capsules are blunt">
@@ -320,7 +319,7 @@
     <p><b>Equilibrium glide.</b> On a flat path, \(\gamma\approx0\) and \(d\gamma/dt\approx0\), {{ref:motiong}} becomes a balance of lift, weight and curvature, and the drag follows from \(L/D\):</p>
     {{eq:glide}}
     <p>With \(L/D=0.3\) the deceleration along the path is \({{v:g.a}}\) g at 5 km/s and never more than {{v:g.0}} g. A ballistic entry from orbit takes about 8 g. This is why capsules with a crew fly with lift. The next section shows how they get it.</p>
-  </div><aside>\(V_c={{v:g.Vc}}\) km/s near 60 km altitude. Above \(V_c\) the glide needs lift that points <i>down</i>, to hold the vehicle in the atmosphere. Apollo flew with \(L/D\approx0.37\), and the peak of its entry from lunar speed was 8.8 g on Apollo 4.</aside></div>
+  </div><aside>\(V_c={{v:g.Vc}}\) km/s near 60 km altitude. Above \(V_c\) the glide needs lift that points <i>down</i>, to hold the vehicle in the atmosphere. Apollo 4 flew with \(L/D\approx0.37\) at lunar speed, and its mission report gives a peak of 7.3 g.</aside></div>
 </section>
 
 <section class="slide" id="s-lift" data-title="Graduate: the entry corridor">

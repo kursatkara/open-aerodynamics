@@ -143,24 +143,35 @@ plt.show()
 md(r"""
 ## 3. Six capsules that have flown
 
-The published values are from the *Planetary Mission Entry Vehicles Quick Reference Guide*, version 4.1, NASA/SP-20230010341. Speed and angle are relative to the atmosphere. Where the guide gives only the inertial angle, it was converted: the vertical speed is the same in both frames, so $V_\text{rel}\sin\gamma_\text{rel}=V_\text{in}\sin\gamma_\text{in}$.
+The published values are from the *Planetary Mission Entry Vehicles Quick Reference Guide*, version 4.1, NASA/SP-20230010341. The guide gives the entry angle at different altitudes, from 127 to 243 km. We move each capsule to 125 km along an orbit without drag (energy and angular momentum stay constant) and then take off the speed of the turning atmosphere. For MER-B, Genesis, Stardust and Hayabusa the guide does not say whether the angle is inertial; we take it as inertial. It gives no altitude for Genesis; we assume 125 km.
 """)
-code(r"""
-relative = lambda angle, V_in, V_rel: np.degrees(np.arcsin(np.sin(np.radians(angle)) * V_in / V_rel))
-#           name             planet  beta  R_n    V_rel  angle                         g     W/cm^2
-CAPSULES = [("Viking 1",        MARS, 60.4, 0.876, 4.418, 17.76,                         6.86, 21.1),
-            ("MER-B",           MARS, 89.0, 0.660, 5.39,  relative(10.75, 5.78, 5.39),   4.78, 37.7),
-            ("Mars Pathfinder", MARS, 61.5, 0.660, 7.48,  relative(14.06, 7.26, 7.48),   16.0, 100.7),
-            ("Genesis",         EARTH, 80.0, 0.430, 10.80, relative(8.0, 11.0, 10.8),    25.7, 670.0),
-            ("Stardust",        EARTH, 60.0, 0.230, 12.45, relative(8.23, 12.8, 12.45),  32.9, 817.0),
-            ("Hayabusa",        EARTH, 133.7, 0.202, 11.65, relative(12.79, 12.04, 11.65), 53.4, 1050.0)]
+code(r'''
+def at_125_km(planet, h, angle, V_in, V_rel):
+    """Speed (km/s) and angle (degrees) relative to the air at 125 km, from the values at the altitude h (km)."""
+    r, r1, mu = planet.R + h * 1e3, planet.R + 125e3, planet.g * planet.R**2
+    vh, vz = 1e3 * V_in * np.cos(np.radians(angle)), 1e3 * V_in * np.sin(np.radians(angle))
+    wind = vh - np.sqrt((1e3 * V_rel) ** 2 - vz**2)                      # speed of the turning atmosphere
+    v1 = np.sqrt((1e3 * V_in) ** 2 + 2 * mu * (1 / r1 - 1 / r))          # energy
+    h1 = vh * r / r1                                                     # angular momentum
+    z1 = np.sqrt(v1**2 - h1**2)
+    return np.hypot(h1 - wind, z1) / 1e3, np.degrees(np.arctan2(z1, h1 - wind))
+
+
+#           name             planet  beta   R_n    h, km   angle  V_in   V_rel    g     W/cm^2
+CAPSULES = [("Viking 1",        MARS, 60.4, 0.876, 242.8,  17.00, 4.61,  4.418,  6.86, 21.1),
+            ("MER-B",           MARS, 89.0, 0.660, 126.8,  10.75, 5.78,  5.39,   4.78, 37.7),
+            ("Mars Pathfinder", MARS, 61.5, 0.660, 130.86, 14.06, 7.26,  7.48,  16.0, 100.7),
+            ("Genesis",         EARTH, 80.0, 0.430, 125.0,  8.00, 11.0,  10.8,  25.7, 670.0),
+            ("Stardust",        EARTH, 60.0, 0.230, 134.4,  8.23, 12.8,  12.45, 32.9, 817.0),
+            ("Hayabusa",        EARTH, 133.7, 0.202, 199.97, 12.79, 12.04, 11.65, 53.4, 1050.0)]
 
 print(f"{'':16s}   deceleration, g               heating, W/cm^2")
 print(f"{'':16s} straight integrated published  straight integrated published")
-for name, planet, b, R_n, V, angle, a_pub, q_pub in CAPSULES:
+for name, planet, b, R_n, h, angle_in, V_in, V_rel, a_pub, q_pub in CAPSULES:
+    V, angle = at_125_km(planet, h, angle_in, V_in, V_rel)
     c, n = straight_path(planet, b, V * 1e3, angle, R_n), fly(planet, b, V * 1e3, angle, R_n)
     print(f"{name:16s} {c['a'] / G0:8.1f} {n['a_max'] / G0:10.1f} {a_pub:9.1f}  {c['q'] / 1e4:8.0f} {n['q_max'] / 1e4:10.0f} {q_pub:9.0f}")
-""")
+''')
 md(r"""
 The straight path is too hard for the shallow entries, because all these vehicles fly faster than a circular orbit and their paths flatten. The integrated values come closer. What remains has several sources: one exponential for the whole atmosphere, lift (Viking flew with $L/D\approx0.18$), and published heating values that are themselves computed.
 """)
