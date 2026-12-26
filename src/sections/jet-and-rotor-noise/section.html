@@ -1,0 +1,300 @@
+<!-- One source for the notes and the slides. The comment at the top of ../thin-airfoil-theory/section.html lists what can be used. -->
+
+<!-- ===================================================== the idea ===================================================== -->
+<section class="page" id="n-idea" data-title="The idea">
+  <div class="first">
+    <p class="eyebrow">Unsteady flow and aeroacoustics</p>
+    <h1>Jet and Rotor Noise</h1>
+    <dl class="facts">
+      <div><dt>Level</dt><dd>Undergraduate. Four pages near the end are for graduate students.</dd></div>
+      <div><dt>Before you start</dt><dd>Decibels, dipoles and quadrupoles, and the power laws of the section on sound from flow.</dd></div>
+      <div><dt>Afterwards you can</dt><dd>find the tones of a rotor and their level, say how a rotor or a jet becomes quieter, and explain why a jet is loudest at an angle to its axis.</dd></div>
+    </dl>
+  </div>
+  <div class="r"><div>
+    <h2>The idea</h2>
+    <p>Aircraft push air to fly. A rotor pushes with blades, a jet engine with a fast stream. Both make sound, but in different ways. The blades carry forces that move in a circle, so a listener hears a <b>periodic</b> pressure, a tone. The jet has no moving part. Its turbulence contains eddies of all sizes, and the sound is <b>broad</b>, a roar.</p>
+  </div><aside>Left: two blades, computed with the method of the next page. Right: a sketch.</aside></div>
+  {{fig:idea}}
+  <div class="r"><div>
+    <p>The two have one rule in common. For the same thrust, move <b>more air more slowly</b>. A larger rotor with a lower tip speed and an engine with a larger fan and a slower jet are quieter, and they need less power.</p>
+  </div></div>
+</section>
+
+<section class="slide title" id="s-title" data-title="Jet and Rotor Noise">
+  <p class="eyebrow">Unsteady flow and aeroacoustics</p>
+  <h2>Jet and Rotor Noise</h2>
+  <p class="big">A tone from the blades, a roar from the jet</p>
+  {{fig:idea}}
+</section>
+
+<!-- ===================================================== Gutin ===================================================== -->
+<section class="page" id="n-gutin" data-title="The tones of a rotor">
+  <h2>The tones of a rotor</h2>
+  <div class="r"><div>
+    <p>A rotor with \(B\) blades that turns with \(\Omega\) repeats itself after \(1/B\) of a turn. So its sound has only the <b>blade passing frequency</b> and its multiples:</p>
+    {{eq:bpf}}
+    <p>L. Gutin (1936) computed their strength. Even in steady hover, when the force on a blade does not change, the force <b>moves</b>, and at a fixed listener its sound arrives now earlier, now later. Put all forces on a circle at the radius \(R_e=0.8R\):</p>
+    {{eq:gutin}}
+  </div><aside>\(\theta\): angle from the direction of the thrust. \(T\): thrust, \(Q\): torque, \(J_n\): Bessel function, \(M_e=\Omega R_e/c_0\). We tested the formula against a computation with moving forces in time.</aside></div>
+  {{fig:gutin}}
+  <div class="r"><div>
+    <p class="problem"><b>Example 1.</b> The rotor of a drone: \(B=2\), \(T=4\) N, \(R=0.12\) m, \(\Omega=700\) s⁻¹ ({{v:e1.rpm}} rpm), \(Q={{v:e1.Q}}\) N m. Find the first tone at 10 m in the plane of the rotor.</p>
+    <p>\(f_1=2(700)/2\pi=\mathbf{ {{v:e1.f}}}\) Hz and \(M_t={{v:e1.M}}\). With \(\theta=90^\circ\) only the torque counts: \(Qc_0/(\Omega R_e^2)={{v:e1.F}}\) N, and \(J_2({{v:e1.z}})={{v:e1.J}}\). This gives \(p'_{\text{rms}}={{v:e1.p}}\) Pa, or \(\mathbf{ {{v:e1.L}}}\) dB. The second tone has only {{v:e1.m2}} dB.</p>
+    <p>The tone is loudest at about {{v:dir}}°, a little behind the disk, where thrust and torque add. On the axis it is silent.</p>
+  </div></div>
+</section>
+
+<section class="slide" id="s-gutin" data-title="The tones of a rotor">
+  <h2>A steady force on a circle is not silent</h2>
+  {{fig:gutin}}
+  {{eq:gutin}}
+</section>
+
+<section class="slide" id="s-example1" data-title="Example 1">
+  <h2>Example 1: the rotor of a drone</h2>
+  <p>\(B=2\), \(T=4\) N, \(R=0.12\) m, \(\Omega=700\) s⁻¹, \(Q={{v:e1.Q}}\) N m, \(\theta=90^\circ\), \(r=10\) m. Find \(f_1\) and the level.</p>
+  <div class="space tall"><span>Solution</span></div>
+  <p class="foot">Answers: {{v:e1.f}} Hz and {{v:e1.L}} dB. Use \(J_2({{v:e1.z}})={{v:e1.J}}\)</p>
+</section>
+
+<!-- ===================================================== quiet ===================================================== -->
+<section class="page" id="n-quiet" data-title="How a rotor becomes quieter">
+  <h2>How a rotor becomes quieter</h2>
+  <div class="r"><div>
+    <p>For small arguments the Bessel function is</p>
+    {{eq:small}}
+    <p>so at constant thrust the part of the thrust falls with the tip speed as \(M_t^{mB+1}\). The part of the torque falls as \(M_t^{mB-1}\), because the torque \(P/\Omega\) rises when the rotor slows down at constant power. In the plane of a rotor with two blades the first tone changes little. The higher tones, and the tones of rotors with more blades, fall steeply.</p>
+  </div><aside>With more blades the sources stand closer together on the circle, and cancel better.</aside></div>
+  {{fig:quiet}}
+  <div class="r"><div>
+    <p><b>Lower tip speed.</b> At constant thrust this needs a larger rotor or more blade area:</p>
+    {{eq:thrust}}
+    <p class="problem"><b>Example 2.</b> The rotor of example 1 is made 25% larger at the same thrust. What happens?</p>
+    <p>\(\Omega\) falls to \(700/1.25^2={{v:e2.om}}\) s⁻¹, the tip speed from 84 to {{v:e2.t}} m/s. The first tone falls by \(\mathbf{ {{v:e2.d}}}\) dB, from {{v:e1.L}} to {{v:e2.L}} dB, and from {{v:e1.f}} to {{v:e2.f}} Hz, where the ear is less sensitive. The power falls from {{v:e2.P0}} to {{v:e2.P}} W.</p>
+    <p><b>More blades.</b> With 3 instead of 2 blades and the same speed the first tone falls from {{v:e1.L}} to {{v:b3}} dB, with 4 to {{v:b4}} dB.</p>
+    <p><b>What remains.</b> A real drone is much louder than this. Gusts, the wake of the arms and the other rotors make the forces unsteady. The turbulence in the boundary layers makes broadband noise at the trailing edges. Gutin’s tones are what is left when all this is removed.</p>
+  </div><aside>\(FM\): figure of merit of the rotor in hover, here 0.6. Thickness noise, from the air pushed aside by the blades, is left out. It matters for high tip speeds.</aside></div>
+</section>
+
+<section class="slide" id="s-quiet" data-title="How a rotor becomes quieter">
+  <h2>Slower tips, more blades</h2>
+  {{fig:quiet}}
+  <p>Same thrust, 25% larger rotor: {{v:e2.d}} dB less, and the power falls from {{v:e2.P0}} to {{v:e2.P}} W.</p>
+  <p class="ask">What limits the size of the rotors of a delivery drone?</p>
+</section>
+
+<section class="page" id="n-explore" data-title="See it change">
+  <h2>See it change</h2>
+  {{fig:learn}}
+  <div class="r"><div>
+    <h3>Try this</h3>
+    <ol>
+      <li>Two blades. Raise the tip Mach number from 0.3 to 0.8. What happens to the shape of the pressure signal and to the higher tones?</li>
+      <li>Set the direction to 90°. Keep the first tone below 30 dB. Which tip speeds are allowed with 2, 3 and 6 blades?</li>
+      <li>Find the loudest direction. Does it depend on the tip Mach number?</li>
+    </ol>
+  </div><aside>Steady forces only, thrust 4 N, radius 0.12 m, 10 m away.</aside></div>
+  <div class="lines"><span>What I found</span></div>
+</section>
+
+<section class="slide" id="s-live" data-title="Live: blades and tip speed">
+  <h2>Number of blades and tip speed</h2>
+  {{fig:learn}}
+</section>
+
+<!-- ===================================================== jet ===================================================== -->
+<section class="page" id="n-jet" data-title="The noise of a jet">
+  <h2>The noise of a jet</h2>
+  <div class="r"><div>
+    <p>Behind a nozzle the jet mixes with the air at rest. The mixing layer starts thin, with small eddies, and grows until it meets itself at the end of the potential core, some 4 to 8 diameters downstream. The eddies grow with it. So <b>high tones come from near the nozzle, and low tones from farther downstream</b>.</p>
+    <p>No wall takes part, so by Lighthill’s law the power grows with the eighth power of the jet speed:</p>
+    {{eq:jet}}
+    <p>The spectrum is broad. For a listener behind the engine its peak lies near \(St\approx0.2\). To the side the spectrum is wider, and its peak lies at a few times this frequency.</p>
+    <h3>Why jets have become quieter</h3>
+    <p>The thrust of a jet is about \(\rho V_j^2\cdot\pi D^2/4\) at takeoff. Hold it constant and raise the diameter:</p>
+    {{eq:same}}
+    <p>A turbofan moves most of its air around the core. The slow stream surrounds the fast one. This made engines much quieter since the 1960s, and saved fuel as well. Today the fan itself is often the louder source.</p>
+    <p class="problem"><b>Example 3.</b> A jet with \(D=0.6\) m and \(V_j=280\) m/s. At which frequency is it loudest behind the engine? What would 20% less speed bring at the same thrust?</p>
+    <p>\(f\approx0.2(280)/0.6=\mathbf{ {{v:e3.f}}}\) Hz behind the engine. The level falls by \(60\log_{10}(1/0.8)=\mathbf{ {{v:e3.dV}}}\) dB.</p>
+  </div><aside><p>\(St=fD/V_j\).</p><p>The law \(V_j^8\) is for cold subsonic jets. For hot jets measured powers differ, see the page on two sources.</p><p><b>Chevrons</b>, the teeth at the edge of some nozzles, mix the streams faster. Low tones become weaker, high tones a little stronger.</p></aside></div>
+</section>
+
+<section class="slide" id="s-jet" data-title="The noise of a jet">
+  <h2>A slow, wide jet is quieter for the same thrust</h2>
+  <div class="c2"><div>
+    {{eq:jet}}
+    {{eq:same}}
+    <p>Example 3: \(D=0.6\) m, \(V_j=280\) m/s. Find the peak at \(St=0.2\), and the change for 20% less speed at the same thrust.</p>
+    <p class="foot">Answers: {{v:e3.f}} Hz and −{{v:e3.dV}} dB</p>
+  </div><div>
+    <div class="space"><span>Solution</span></div>
+  </div></div>
+</section>
+
+<!-- ===================================================== two sources ===================================================== -->
+<section class="page" id="n-two" data-title="Graduate: two sources in a jet">
+  <p class="eyebrow">Graduate</p>
+  <h2>Two sources in a jet</h2>
+  {{fig:two}}
+  <div class="r"><div>
+    <p>C. K. W. Tam, K. Viswanathan, K. K. Ahuja and J. Panda (2008) collected evidence from spectra, from pairs of microphones, and from correlations between the flow and the sound. They conclude that a jet has two sources:</p>
+    <ul>
+      <li><b>Fine turbulence</b> radiates in all directions. It dominates to the side and toward the front.</li>
+      <li><b>Large structures</b> of the size of the jet radiate downstream. Two microphones there record nearly the same signal, so the sound comes from something large that acts as a whole.</li>
+    </ul>
+    <p>Two spectral shapes fit measured data at all speeds and temperatures, one for each source. Also the exponent of the speed depends on the direction. For cold jets they find about 8 up to an angle of 120° from the inlet, and about 9.9 at 150°. For a hot jet with 2.7 times the temperature of the air it is only 5.5 at 60°. Lighthill’s 8 is the average behavior of a cold jet, not a law for each direction.</p>
+    <h3>Why a slow structure can radiate</h3>
+    <p>A wave of constant strength that travels slower than sound sends nothing: its field decays. But a large structure grows, reaches its peak near the end of the potential core, and dies out. Such a <b>wave packet</b> contains a range of wavelengths. The longest ones move faster than sound and radiate, close to the axis. This is a model for the narrow beam downstream. How much of the sound it explains, and how much comes from the fine scales, is still debated.</p>
+  </div><aside><p>The curves on the right are sketches of the two shapes, not data.</p><p>In that paper angles are measured from the inlet. In the rest of this section \(\theta=0\) is downstream.</p></aside></div>
+</section>
+
+<section class="slide" id="s-two" data-title="Graduate: two sources in a jet">
+  <p class="eyebrow">Graduate</p>
+  <h2>Fine eddies and large structures</h2>
+  {{fig:two}}
+  <p class="foot">After Tam, Viswanathan, Ahuja and Panda, <i>Journal of Fluid Mechanics</i> 615, 2008</p>
+  <p class="ask">Why is the exponent of the speed different in different directions?</p>
+</section>
+
+<!-- ===================================================== supersonic ===================================================== -->
+<section class="page" id="n-supersonic" data-title="Graduate: supersonic jets">
+  <p class="eyebrow">Graduate</p>
+  <h2>Supersonic jets</h2>
+  <div class="r"><div>
+    <p><b>Mach waves.</b> If the structures move faster than the sound in the air outside, they push waves ahead of them as a supersonic body does:</p>
+    {{eq:mach}}
+    <p>For \(V_j=800\) m/s the structures have \(M_c={{v:mwM}}\), and the sound leaves at {{v:mw}}° from the axis. Mach waves are a main part of the noise of rockets and of fast military jets.</p>
+  </div><aside>\(U_c\): speed of the structures, \(M_c=U_c/c_0\), with \(c_0\) of the air outside.</aside></div>
+  {{fig:shocks}}
+  <div class="r"><div>
+    <p><b>Shock cells.</b> If the pressure at the exit is not that of the air, the jet contains a row of shock cells with the spacing \(L_s\). A structure that passes them makes sound at each cell. The cells act as a row of sources with a delay \(L_s/U_c\) from one to the next. In the direction \(\theta\) their waves arrive in step if</p>
+    {{eq:bbsn}}
+    <p>This is the peak of the <b>broadband shock-associated noise</b>. It is strongest to the side and the front, where a jet without shocks is quiet.</p>
+    <p><b>Screech.</b> Sound that runs back outside the jet reaches the nozzle and excites a new structure there. If the loop closes, a loud tone appears. It is the limit \(\theta\to180^\circ\):</p>
+    {{eq:screech}}
+    <p class="problem"><b>Example 4.</b> A cold jet, \(M_j=1.5\), \(T_0=293\) K, \(D_j=50\) mm.</p>
+    <p>\(V_j={{v:j.V}}\) m/s, \(U_c={{v:j.U}}\) m/s, \(M_c={{v:j.Mc}}\), \(L_s={{v:j.L}}\) mm. The peak at 90° is at \(\mathbf{ {{v:j.f}}}\) kHz, the screech at \(\mathbf{ {{v:j.s}}}\) kHz.</p>
+  </div><aside><p>\(M_j\), \(D_j\): Mach number and diameter of the jet if it had expanded fully. The formula for \(L_s\) is that of Prandtl and Pack for a weak pattern in a jet with a sharp edge. Real cells become shorter downstream.</p><p>Do not confuse the peak with a tone: only the screech is one.</p></aside></div>
+</section>
+
+<section class="slide" id="s-supersonic" data-title="Graduate: supersonic jets">
+  <p class="eyebrow">Graduate</p>
+  <h2>Mach waves, shock cells and screech</h2>
+  {{fig:shocks}}
+  {{eq:bbsn}}
+</section>
+
+<!-- ===================================================== interaction ===================================================== -->
+<section class="page" id="n-interaction" data-title="Graduate: blades and vanes">
+  <p class="eyebrow">Graduate</p>
+  <h2>Blades and vanes</h2>
+  <div class="r"><div>
+    <p>A fan stands in front of vanes. Every vane meets the wakes of all blades, and its lift changes as in the section on gusts. The force now changes on a wall that stands still. There is no need for the motion on a circle, and the sound is much stronger than Gutin’s.</p>
+    <p>J. M. Tyler and T. G. Sofrin (1962) showed that the pattern of the pressure around the duct can only have certain numbers of lobes. For \(B\) blades, \(V_s\) vanes and the tone \(n\):</p>
+    {{eq:tyler}}
+    <p>The pattern with \(m\) lobes turns with the speed \(\Omega_m\). If its Mach number at the wall is well below one, it decays in the duct within a short distance: it is <b>cut off</b>. If it is above one, it travels out of the engine.</p>
+    <p class="problem"><b>Example 5.</b> A fan has 18 blades and a tip Mach number of 0.8. Compare 20 and 40 vanes for the first tone.</p>
+    <p>With 20 vanes, \(m=18-20=-2\): a pattern with 2 lobes that turns 9 times as fast as the fan, against its direction. At the wall it moves at \(M=7.2\) and gets out.</p>
+    <p>With 40 vanes, \(m=18-40=-22\): it turns at \(18/22={{v:t.a}}\) of the speed of the fan, at \(M=0.65\). It decays. The other patterns, \(m=18\) and \(58\), decay as well.</p>
+    <div class="key"><b>To remember.</b> With more than about twice as many vanes as blades the first tone is cut off for a subsonic fan.</div>
+    <p>In the open, for a propeller behind a wing or a rotor above an arm, there is no duct that could hold the patterns back. There the ways out are distance, sweep, and wakes that meet the blade not everywhere at the same time.</p>
+  </div><aside><p>The exact limit follows from the modes of the duct: a pattern with \(m\) lobes travels if its Mach number at the wall is above a value a little larger than one.</p><p>For small drones the same idea works in reverse: rotors with different numbers of blades or slightly different speeds spread their tones.</p></aside></div>
+  <div class="lines"><span>An open rotor with 8 blades in front and 6 behind: which tones do I expect?</span></div>
+</section>
+
+<section class="slide" id="s-interaction" data-title="Graduate: blades and vanes">
+  <p class="eyebrow">Graduate</p>
+  <h2>The number of vanes decides which tone gets out</h2>
+  {{eq:tyler}}
+  <div class="c2"><div>
+    <p>Example 5: 18 blades, \(M_t=0.8\). First tone with 20 vanes and with 40 vanes?</p>
+    <p class="foot">20 vanes: \(m=-2\), 9 times as fast. 40 vanes: \(m=-22\), {{v:t.a}} times as fast.</p>
+  </div><div>
+    <div class="space"><span>Solution</span></div>
+  </div></div>
+</section>
+
+<!-- ===================================================== simulation ===================================================== -->
+<section class="page" id="n-simulation" data-title="Graduate: computing jet and rotor noise">
+  <p class="eyebrow">Graduate</p>
+  <h2>Computing jet and rotor noise</h2>
+  <div class="r"><div>
+    <p>For a <b>rotor</b> the tones need only the loads on the blades. They can come from blade element theory, from a vortex method or from a simulation, and go into the formula of Ffowcs Williams and Hawkings. Broadband noise needs the turbulence: a model for the wall pressure at the trailing edge, or an LES of a blade section.</p>
+    <p>For a <b>jet</b> the large turbulent motion has to be simulated. P. J. Morris, Y. Du and K. Kara (2010) computed jets from realistic nozzle geometries with detached eddy simulation. They stored the flow on a permeable surface around the jet, computed the far field with the formula of Ffowcs Williams and Hawkings, and compared it with experiments.</p>
+    <h3>What decides the quality</h3>
+    <table class="words"><tr><th>Point</th><th>Why it matters</th></tr>
+      <tr><td>Boundary layer at the nozzle exit</td><td>If it is laminar in the simulation and turbulent in the experiment, vortex rings form and pair, and add several decibels.</td></tr>
+      <tr><td>Mesh in the first diameters</td><td>The layer is thin there and makes the high tones. The mesh sets the highest frequency.</td></tr>
+      <tr><td>Place of the surface</td><td>Close enough that the mesh still carries the waves, wide enough to hold the turbulence.</td></tr>
+      <tr><td>Closing the surface downstream</td><td>Eddies that cross the end make false low tones. Average several end planes.</td></tr>
+      <tr><td>Length of the record</td><td>At \(St=0.1\) one period is \(10\,D/V_j\). A spectrum needs tens of independent pieces, each several periods long.</td></tr></table>
+    <p>A check that costs little: the sound from two different surfaces, and the level in the direction where the experiment is most certain, at 90°.</p>
+  </div><aside><p>Of the paper by Morris, Du and Kara only the abstract was available when this page was written.</p><p>The table is a summary of common experience. Test each point for your own case.</p></aside></div>
+  <div class="lines"><span>How long must my simulation run for \(St=0.05\)?</span></div>
+</section>
+
+<section class="slide" id="s-simulation" data-title="Graduate: computing jet noise">
+  <p class="eyebrow">Graduate</p>
+  <h2>From the turbulent jet to the microphone</h2>
+  <table class="words"><tr><td>Nozzle exit</td><td>turbulent boundary layer as in the experiment</td></tr>
+    <tr><td>Mesh</td><td>the first diameters set the highest frequency</td></tr>
+    <tr><td>Surface</td><td>around the turbulence, on a mesh that carries waves</td></tr>
+    <tr><td>Record</td><td>tens of pieces, each several periods of the lowest tone</td></tr></table>
+  <p class="ask">Which of these errors would raise the low tones, and which would lower the high ones?</p>
+</section>
+
+<section class="slide" id="s-summary" data-title="Summary">
+  <h2>Summary</h2>
+  <div class="c2 w"><div>
+    {{eq:bpf}}
+    {{eq:same}}
+    {{eq:mach}}
+  </div><div>
+    <ul><li>Rotor: tones at multiples of \(B\Omega\).</li><li>Slower tips and more blades: much quieter.</li><li>Jet: \(V_j^8\), or \(V_j^6\) at constant thrust.</li><li>Shock cells and screech only with the wrong exit pressure.</li></ul>
+  </div></div>
+</section>
+
+<section class="slide" id="s-board" data-title="Empty slide">
+  <div class="space all"><span>Work space</span></div>
+</section>
+
+<!-- ===================================================== practice ===================================================== -->
+<section class="page" id="n-practice1" data-title="Practice: rotors">
+  <h2>Practice</h2>
+  <p class="intro">Work on the page, then enter your answer. Each problem has hints and a full solution.</p>
+  {{prob:1}}
+  {{prob:2}}
+</section>
+<section class="page" id="n-practice2" data-title="Practice: jets">
+  {{prob:3}}
+  {{prob:4}}
+</section>
+<section class="page" id="n-practice3" data-title="Practice: screech and fans">
+  {{prob:5}}
+  {{prob:6}}
+</section>
+
+<!-- ===================================================== reference ===================================================== -->
+<section class="page" id="n-reference" data-title="Key equations and further reading">
+  <h2>Key equations</h2>
+  <div class="keyeq">
+    <div><h3>Rotor</h3>{{tex:bpf}}{{tex:tip}}{{tex:tyler}}</div>
+    <div><h3>Jet</h3>{{tex:jet}}{{tex:mach}}{{tex:screech}}</div>
+  </div>
+  <h3>Symbols</h3>
+  <table class="sym"><tr><td>\(B\), \(\Omega\)</td><td>number of blades, rate of rotation</td><td>\(V_j\), \(D\)</td><td>speed and diameter of the jet</td></tr>
+    <tr><td>\(M_t\), \(M_e\)</td><td>Mach number at the tip and at \(0.8R\)</td><td>\(St\)</td><td>Strouhal number \(fD/V_j\)</td></tr>
+    <tr><td>\(T\), \(Q\)</td><td>thrust, torque</td><td>\(U_c\), \(M_c\)</td><td>speed of the structures, \(U_c/c_0\)</td></tr>
+    <tr><td>\(V_s\)</td><td>number of vanes</td><td>\(L_s\)</td><td>length of a shock cell</td></tr></table>
+  <h3>Go further</h3>
+  <ul class="refs">
+    <li><b>Playground:</b> <a href="../playgrounds/rotor-noise.html">design a quiet rotor</a>.</li>
+    <li><b>Colab notebook:</b> <a href="{{notebook}}">rotor tones in Python</a>, with Gutin’s formula against moving forces in time, and the directions of jet noise.</li>
+    <li>L. Gutin, “On the sound field of a rotating propeller,” NACA TM 1195, 1948 (translation of a paper of 1936).</li>
+    <li>J. M. Tyler and T. G. Sofrin, “Axial flow compressor noise studies,” <i>SAE Transactions</i> 70, 1962.</li>
+    <li>C. K. W. Tam, “Supersonic jet noise,” <i>Annual Review of Fluid Mechanics</i> 27, 1995.</li>
+    <li>C. K. W. Tam, K. Viswanathan, K. K. Ahuja and J. Panda, “The sources of jet noise: experimental evidence,” <i>Journal of Fluid Mechanics</i> 615, 2008.</li>
+    <li>P. J. Morris, Y. Du and K. Kara, “Jet noise simulations for realistic jet nozzle geometries,” <i>Procedia Engineering</i> 6, 2010.</li>
+  </ul>
+</section>

@@ -1,0 +1,18 @@
+{
+  "wave": "\\frac{\\partial^2p'}{\\partial t^2}-c_0^2\\nabla^2p'=0,\\qquad p'=\\frac1r\\,g\\Bigl(t-\\frac r{c_0}\\Bigr)",
+  "level": "L_p=20\\log_{10}\\frac{p'_{\\text{rms}}}{p_{\\text{ref}}},\\qquad p_{\\text{ref}}=20\\ \\mu\\text{Pa}",
+  "add": "L=10\\log_{10}\\sum_i10^{L_i/10}",
+  "dist": "L_p(r_2)=L_p(r_1)-20\\log_{10}\\frac{r_2}{r_1}",
+  "lambda": "\\lambda=\\frac{c_0}f,\\qquad\\frac{\\lambda}{L}\\sim\\frac{c_0}{V}=\\frac1M",
+  "mono": "p'=\\frac{\\ddot m(t-r/c_0)}{4\\pi r}",
+  "dip": "p'=\\frac{\\cos\\theta}{4\\pi c_0r}\\,\\dot F(t-r/c_0)",
+  "power": "P_{\\text{mono}}\\sim\\frac{\\rho_0V^4L^2}{c_0},\\qquad P_{\\text{dip}}\\sim\\frac{\\rho_0V^6L^2}{c_0^3},\\qquad P_{\\text{quad}}\\sim\\frac{\\rho_0V^8L^2}{c_0^5}",
+  "change": "\\Delta L=10\\,n\\log_{10}\\frac{V_2}{V_1}",
+  "tone": "f=\\frac{St\\,V}d,\\qquad p'_{\\text{rms}}=\\frac{2\\pi f\\,F'_{\\text{rms}}}{4\\pi c_0r}\\cos\\theta",
+  "force": "F'_{\\text{rms}}=\\tfrac12\\rho V^2d\\,c'_{l,\\text{rms}}\\sqrt{\\ell\\,\\ell_c}",
+  "light": "\\begin{aligned}\\frac{\\partial^2\\rho'}{\\partial t^2}-c_0^2\\nabla^2\\rho'&=\\frac{\\partial^2T_{ij}}{\\partial x_i\\partial x_j}\\\\ T_{ij}&=\\rho u_iu_j+(p'-c_0^2\\rho')\\delta_{ij}-\\tau_{ij}\\end{aligned}",
+  "lsol": "\\rho'(\\mathbf x,t)\\approx\\frac{x_ix_j}{4\\pi c_0^4r^3}\\,\\frac{\\partial^2}{\\partial t^2}\\int T_{ij}\\Bigl(\\mathbf y,t-\\frac r{c_0}\\Bigr)dV",
+  "eight": "\\begin{aligned}\\rho'&\\sim\\frac1{c_0^4r}\\Bigl(\\frac VL\\Bigr)^2\\rho_0V^2L^3=\\rho_0\\frac Lr\\,M^4\\\\ I&\\sim\\frac{c_0^3\\rho'^2}{\\rho_0}\\sim\\frac{\\rho_0V^8L^2}{c_0^5r^2}\\end{aligned}",
+  "curle": "p'(\\mathbf x,t)\\approx\\frac{x_i}{4\\pi c_0r^2}\\,\\frac{\\partial}{\\partial t}F_i\\Bigl(t-\\frac r{c_0}\\Bigr)+\\text{quadrupoles}",
+  "edge": "I\\sim\\frac{\\rho_0V^5}{c_0^2}\\,\\frac{\\delta\\,\\ell}{r^2}\\,\\sin^2\\frac\\theta2"
+}

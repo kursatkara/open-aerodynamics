@@ -1,0 +1,312 @@
+<!-- One source for the notes and the slides. The comment at the top of ../thin-airfoil-theory/section.html lists what can be used. -->
+
+<!-- ===================================================== the idea ===================================================== -->
+<section class="page" id="n-idea" data-title="The idea">
+  <div class="first">
+    <p class="eyebrow">Unsteady flow and aeroacoustics</p>
+    <h1>Sound from Flow</h1>
+    <dl class="facts">
+      <div><dt>Level</dt><dd>Undergraduate. Three pages near the end are for graduate students.</dd></div>
+      <div><dt>Before you start</dt><dd>Conservation laws, speed of sound, vortex shedding behind a cylinder.</dd></div>
+      <div><dt>Afterwards you can</dt><dd>work with decibels, name the three kinds of sources of sound in a flow, and say how much quieter a slower flow is.</dd></div>
+    </dl>
+  </div>
+  <div class="r"><div>
+    <h2>The idea</h2>
+    <p>Sound is a small change of the pressure that travels with the speed \(c_0\). A steady flow is silent, however fast it is. A flow makes sound only when something changes with time: mass that is pushed out, a force on a body, or the turbulence itself. Most of these pressure changes stay near the flow. Only a tiny part leaves as sound.</p>
+    {{eq:wave}}
+  </div><aside><p>\(p'\) is the pressure minus its mean value. The second formula is a wave from a small source: it arrives after the time \(r/c_0\) and falls with \(1/r\).</p></aside></div>
+  {{fig:idea}}
+  <div class="r"><div>
+    <p>The ear hears pressures from 20 μPa to 20 Pa, a factor of a million. So we use a logarithm, the <b>sound pressure level</b> in decibels:</p>
+    {{eq:level}}
+    <p>An rms pressure of 1 Pa is {{v:l.94}} dB. It is loud, and still only a hundred-thousandth of the atmospheric pressure. In a plane wave the air then moves with {{v:l.u}} mm/s.</p>
+  </div></div>
+</section>
+
+<section class="slide title" id="s-title" data-title="Sound from Flow">
+  <p class="eyebrow">Unsteady flow and aeroacoustics</p>
+  <h2>Sound from Flow</h2>
+  <p class="big">What makes a flow noisy?</p>
+  {{fig:idea}}
+</section>
+
+<!-- ===================================================== levels ===================================================== -->
+<section class="page" id="n-levels" data-title="Working with decibels">
+  <h2>Working with decibels</h2>
+  <div class="r"><div>
+    <p><b>Adding.</b> Two independent sources add their powers, not their levels:</p>
+    {{eq:add}}
+    <p>Twice the power is 3 dB more, ten times the power is 10 dB more. A source that is 10 dB weaker than another adds almost nothing.</p>
+    <p><b>Distance.</b> The energy of a wave spreads over a sphere, so the pressure falls with \(1/r\). Each doubling of the distance takes away 6 dB:</p>
+    {{eq:dist}}
+    <p><b>Frequency.</b> The ear is most sensitive between about 1 and 5 kHz. The <b>A-weighting</b> takes this into account: it changes the level by {{v:a100}} dB at 100 Hz, by 0 at 1000 Hz and by +{{v:a4}} dB at 4000 Hz. Such levels are written dBA.</p>
+  </div><aside><p>If two sources send the same tone in phase, the pressures add, and the level grows by 6 dB. In opposite phase they cancel.</p><p>Over long distances the air also absorbs sound, mostly at high frequencies. Wind and temperature bend its path.</p></aside></div>
+  <h3>Example 1: two propellers</h3>
+  <div class="r"><div>
+    <p class="problem">Each of two propellers gives 70 dB at 5 m. Find the level of both at 5 m and at 40 m. What does a third source of 60 dB add to one of 70 dB?</p>
+    <p>Both: \(70+10\log_{10}2=\mathbf{ {{v:e1.two}}}\) dB. At 40 m, eight times as far: \({{v:e1.two}}-20\log_{10}8=\mathbf{ {{v:e1.far}}}\) dB. The levels 70 and 60 dB together give {{v:e1.mix}} dB.</p>
+    <div class="key"><b>To remember.</b> To make two equal sources clearly quieter, both must be treated. If only one is silenced, the level falls by just 3 dB.</div>
+  </div></div>
+  <div class="lines"><span>Four sources of 80, 77, 74 and 60 dB: which would I treat first, and what would it bring?</span></div>
+</section>
+
+<section class="slide" id="s-levels" data-title="Working with decibels">
+  <h2>Twice the power: +3 dB. Twice the distance: −6 dB.</h2>
+  <div class="c2"><div>
+    {{eq:add}}
+    {{eq:dist}}
+    <p>Example 1: two propellers with 70 dB each at 5 m. Find the level at 5 m and at 40 m.</p>
+    <p class="foot">Answers: {{v:e1.two}} dB and {{v:e1.far}} dB</p>
+  </div><div>
+    <div class="space"><span>Solution</span></div>
+  </div></div>
+</section>
+
+<!-- ===================================================== kinds ===================================================== -->
+<section class="page" id="n-kinds" data-title="Three kinds of sources">
+  <h2>Three kinds of sources</h2>
+  <div class="r"><div>
+    <p>A source that is small compared with the wavelength can be of three kinds.</p>
+  </div><aside>The curves show the sound pressure in each direction, in the plane of the sources.</aside></div>
+  {{fig:kinds}}
+  <div class="r"><div>
+    <p><b>Monopole: mass that comes and goes.</b> A loudspeaker in a box, the end of an exhaust pipe, the air pushed aside by a thick blade. With the mass flow \(\dot m\):</p>
+    {{eq:mono}}
+    <p><b>Dipole: a force that changes.</b> A force pushes air to one side and pulls it from the other. These are two monopoles of opposite sign close together. They cancel in part, and across the force completely. A force \(F\) on the air gives, at the angle \(\theta\) from its direction,</p>
+    {{eq:dip}}
+    <p><b>Quadrupole: a stress that changes.</b> Turbulence far from any wall has no net force. It only moves momentum from one place to another. These are two opposite dipoles, and they cancel once more.</p>
+    <p>Two opposite sources that are 0.05 wavelengths apart send {{v:d.db}} dB compared with one alone. Four send {{v:q.db}} dB.</p>
+  </div><aside>A steady force makes no sound if it stands still. If it moves on a circle, as on a propeller, it does.</aside></div>
+</section>
+
+<section class="slide" id="s-kinds" data-title="Three kinds of sources">
+  <h2>Mass, force and stress: each cancels more than the last</h2>
+  {{fig:kinds}}
+  <p class="ask">Which kind is a hand clap? A flag in the wind? A free jet?</p>
+</section>
+
+<!-- ===================================================== scaling ===================================================== -->
+<section class="page" id="n-speed" data-title="Why speed matters so much">
+  <h2>Why speed matters so much</h2>
+  <div class="r"><div>
+    <p>Take a flow with the speed \(V\) and the size \(L\). Its unsteady motion has the frequency \(V/L\). So the wavelength of its sound is</p>
+    {{eq:lambda}}
+    <p>In slow flow the source is much smaller than the wavelength. It is <b>compact</b>, and the cancellation is strong. Now estimate the powers. Mass flow changes as \(\rho_0VL^2\cdot V/L\), a force as \(\rho_0V^2L^2\), a stress as \(\rho_0V^2\). Put into the formulas of the last page:</p>
+    {{eq:power}}
+    <p>From each kind to the next there is one more factor \(M^2\). At \(M=0.1\) a dipole is 100 times weaker than a monopole, and a quadrupole 10,000 times. So <b>in slow flow the walls make the sound</b>, not the free turbulence.</p>
+  </div><aside><p>The power is \(4\pi r^2\overline{p'^2}/(\rho_0c_0)\), averaged over all directions.</p><p>These are orders of magnitude. The constant in front has to come from an experiment or a simulation.</p></aside></div>
+  {{fig:speed}}
+  <div class="r"><div>
+    {{eq:change}}
+    <p class="problem"><b>Example 2.</b> A fan is made larger, so that its blades run 15% slower. The sources are forces on the blades. How much quieter is it?</p>
+    <p>With \(n=6\): \(60\log_{10}0.85=\mathbf{ {{v:e2.6}}}\) dB. For a jet with \(n=8\) it would be {{v:e2.8}} dB. Half the speed brings {{v:half6}} dB and {{v:half8}} dB.</p>
+  </div></div>
+</section>
+
+<section class="slide" id="s-speed" data-title="Why speed matters so much">
+  <h2>Half the speed: 12, 18 or 24 dB less</h2>
+  {{fig:speed}}
+  {{eq:power}}
+</section>
+
+<!-- ===================================================== tone ===================================================== -->
+<section class="page" id="n-tone" data-title="A wire in the wind">
+  <h2>A wire in the wind</h2>
+  <div class="r"><div>
+    <p>A wire hums in the wind. It need not move. The vortices that leave on both sides in turn change its lift with the frequency \(f=St\,V/d\), where \(St\approx0.2\) over a wide range of Reynolds numbers. The changing force is a dipole across the stream.</p>
+  </div><aside>\(St\): Strouhal number. \(\theta\) is measured from the direction of the lift.</aside></div>
+  {{fig:tone}}
+  <div class="r"><div>
+    {{eq:tone}}
+    <p>The vortices along a long wire do not leave in step. Only pieces of the length \(\ell_c\), a few diameters, act together. Independent pieces add their powers, so the effective force grows with \(\sqrt{\ell\,\ell_c}\):</p>
+    {{eq:force}}
+    <p class="problem"><b>Example 3.</b> A rod, \(d=20\) mm, \(\ell=0.5\) m, in a stream of 30 m/s. Take \(c'_{l,\text{rms}}=0.5\) and \(\ell_c=3d\). Find the tone at 5 m.</p>
+    <p>\(f=0.2(30)/0.02=\mathbf{ {{v:e3.f}}}\) Hz, \(F'_{\text{rms}}={{v:e3.F}}\) N, \(p'_{\text{rms}}={{v:e3.p}}\) Pa, so \(L_p=\mathbf{ {{v:e3.L}}}\) dB. The wavelength is {{v:e3.lam}} m, much larger than the rod: it is compact.</p>
+    <p>At 60 m/s the tone is an octave higher and {{v:e3.up}} dB louder.</p>
+  </div><aside><p>\(c'_{l,\text{rms}}\) and \(\ell_c\) depend on the Reynolds number, here about \({{v:e3.Re}}\times10^4\). C. Norberg (2003) reviewed the measurements. The lift fluctuation grows about tenfold between \(Re=1600\) and 20,000.</p><p>A spiral fin around a chimney or a car antenna breaks the vortices into short pieces.</p></aside></div>
+</section>
+
+<section class="slide" id="s-tone" data-title="A wire in the wind">
+  <h2>Vortices push the rod up and down: a dipole</h2>
+  {{fig:tone}}
+  {{eq:tone}}
+</section>
+
+<section class="slide" id="s-example3" data-title="Example 3">
+  <h2>Example 3: the tone of a rod</h2>
+  <p>\(d=20\) mm, \(\ell=0.5\) m, \(V=30\) m/s, \(c'_{l,\text{rms}}=0.5\), \(\ell_c=3d\), \(r=5\) m. Find \(f\) and \(L_p\).</p>
+  <div class="space tall"><span>Solution</span></div>
+  <p class="foot">Answers: {{v:e3.f}} Hz and {{v:e3.L}} dB</p>
+</section>
+
+<section class="page" id="n-explore" data-title="See it change">
+  <h2>See it change</h2>
+  {{fig:learn}}
+  <div class="r"><div>
+    <h3>Try this</h3>
+    <ol>
+      <li>Phase 180°, the smallest distance. What is left of the power? Double the distance. By how much does it grow?</li>
+      <li>Phase 0°, the smallest distance. Why is the power four times that of one source and not twice?</li>
+      <li>From which distance on do the two sources radiate as if they did not know each other?</li>
+      <li>Find a distance and a phase for which one side is loud and the other quiet.</li>
+    </ol>
+  </div><aside>Two equal point sources of one frequency.</aside></div>
+  <div class="lines"><span>What I found</span></div>
+</section>
+
+<section class="slide" id="s-live" data-title="Live: two sources">
+  <h2>Two sources: distance and phase</h2>
+  {{fig:learn}}
+</section>
+
+<!-- ===================================================== Lighthill ===================================================== -->
+<section class="page" id="n-lighthill" data-title="Graduate: Lighthill’s analogy">
+  <p class="eyebrow">Graduate</p>
+  <h2>Lighthill’s analogy</h2>
+  <div class="r"><div>
+    <p>How can one speak of sources in a flow that obeys the Navier–Stokes equations? M. J. Lighthill (1952) took the time derivative of the continuity equation, subtracted the divergence of the momentum equation, and subtracted \(c_0^2\nabla^2\rho'\) on both sides:</p>
+    {{eq:light}}
+    <p>No term was dropped. The left side is the wave equation of air at rest. The right side has the form of quadrupoles. The flow is replaced by an air at rest in which the stresses \(T_{ij}\) act. This is why it is called an analogy.</p>
+    <p>For a listener far away, and a flow without walls that is compact:</p>
+    {{eq:lsol}}
+    <p>Two derivatives in space have become two derivatives in time, each with a factor \(1/c_0\). With \(\partial/\partial t\sim V/L\) and \(T\sim\rho_0V^2\):</p>
+    {{eq:eight}}
+    <p>This is the law of the <b>eighth power</b>. It holds well for cold subsonic jets.</p>
+    <h3>What the analogy does not say</h3>
+    <ul>
+      <li>\(T_{ij}\) contains the unknown \(\rho'\) itself, and with it the bending of sound by the flow. One has to know the flow before one can compute the sound.</li>
+      <li>The split into source and wave is not unique. Other analogies move terms from one side to the other.</li>
+      <li>The integral is a small difference of large contributions. Small errors in \(T_{ij}\), or a source region that is cut off, can give false sound.</li>
+    </ul>
+  </div><aside><p>\(\rho'\): change of the density. \(\tau_{ij}\): viscous stress. In a cold flow at low Mach number \(T_{ij}\approx\rho_0u_iu_j\).</p><p>With mean density and temperature differences, as in hot jets, the second term of \(T_{ij}\) matters, and other powers appear.</p></aside></div>
+</section>
+
+<section class="slide" id="s-lighthill" data-title="Graduate: Lighthill’s analogy">
+  <p class="eyebrow">Graduate</p>
+  <h2>Exact equations, read as a wave equation</h2>
+  {{eq:light}}
+  {{eq:lsol}}
+  <p class="ask">Where do the two factors \(1/c_0\) and the power \(V^8\) come from?</p>
+</section>
+
+<!-- ===================================================== walls ===================================================== -->
+<section class="page" id="n-walls" data-title="Graduate: walls and simulations">
+  <p class="eyebrow">Graduate</p>
+  <h2>Walls, and sound from a simulation</h2>
+  <div class="r"><div>
+    <p>N. Curle (1955) added walls at rest. The surface pressure and friction then act as dipoles. For a compact body only the total force on the air counts:</p>
+    {{eq:curle}}
+    <p>J. E. Ffowcs Williams and D. L. Hawkings (1969) let the surface move. This gives the sound of rotors: thickness, loading and quadrupoles. The surface need not be the wall. It can be any closed surface in the flow, if mass and momentum through it are counted as well. This <b>permeable surface</b> is a standard tool today.</p>
+  </div><aside>The sum of the quadrupoles outside the surface is usually left out. This is right only if the surface encloses the sources.</aside></div>
+  {{fig:surface}}
+  <div class="r"><div>
+    <h3>Why not simulate all the way to the listener?</h3>
+    <ol>
+      <li><b>Scales.</b> At \(M=0.1\) the wavelength is ten times the size of the eddies, and the listener is many wavelengths away.</li>
+      <li><b>Amplitudes.</b> The pressure in the flow is of order \(\rho V^2\). The sound is smaller by thousands. Numerical errors must be smaller still.</li>
+      <li><b>Losses.</b> A scheme that adds dissipation damps the waves. Low-order schemes need 20 cells or more per wavelength, high-order ones fewer.</li>
+      <li><b>Boundaries.</b> Waves and vortices must leave without reflection.</li>
+    </ol>
+    <p>So the simulation covers the flow and a little of the near field, and an integral does the rest. In an incompressible simulation Curle’s formula with the computed force is enough for a compact body.</p>
+    <p><b>Test.</b> Compute the sound with two or three surfaces. If the result depends on the surface, it is not yet sound. Where the wake crosses the surface at the rear, average over several end caps.</p>
+  </div><aside>The numbers of cells are rules of thumb. Send a plane wave through your own mesh and measure its loss.</aside></div>
+</section>
+
+<section class="slide" id="s-walls" data-title="Graduate: walls and simulations">
+  <p class="eyebrow">Graduate</p>
+  <h2>From the simulated flow to the listener</h2>
+  {{fig:surface}}
+  {{eq:curle}}
+</section>
+
+<!-- ===================================================== edge ===================================================== -->
+<section class="page" id="n-edge" data-title="Graduate: the trailing edge">
+  <p class="eyebrow">Graduate</p>
+  <h2>The trailing edge</h2>
+  <div class="r"><div>
+    <p>A wind turbine or an airfoil in a clean stream has no strong periodic force. Still it hisses. The turbulence in its boundary layer passes the trailing edge. On a large flat wall the turbulence is a weak quadrupole, because the wall mirrors it. At the edge this balance ends within a distance much smaller than a wavelength, and the pressure is <b>scattered</b> into sound.</p>
+    <p>J. E. Ffowcs Williams and L. H. Hall (1970) solved this for a half plane that is large compared with the wavelength:</p>
+    {{eq:edge}}
+    <p>\(\delta\) is the thickness of the boundary layer, \(\ell\) the length of the edge in the span. The power is \(V^5\), below the \(V^6\) of a compact body. Compared with free turbulence the edge is louder by the factor \(1/M^3\), a thousand times at \(M=0.1\).</p>
+    <table class="words"><tr><th>Source</th><th>Law</th><th>Condition</th></tr>
+      <tr><td>Changing mass</td><td>\(V^4\)</td><td>compact</td></tr>
+      <tr><td>Trailing edge</td><td>\(V^5\)</td><td>chord larger than the wavelength</td></tr>
+      <tr><td>Force on a small body</td><td>\(V^6\)</td><td>compact</td></tr>
+      <tr><td>Free turbulence</td><td>\(V^8\)</td><td>compact eddies, cold, subsonic</td></tr></table>
+    <h3>What can be done</h3>
+    <ul>
+      <li>A turbine blade that runs 20% faster makes {{v:ed}} dB more edge noise. The tip speed is the first choice.</li>
+      <li>A serrated or porous edge spreads the scattering over a distance. Parts along the span then cancel. The fringes on the feathers of owls are thought to act in this way.</li>
+      <li>A blunt edge sheds vortices and adds a tone. It should be thinner than the boundary layer.</li>
+    </ul>
+  </div><aside><p>\(\theta\) is measured from the direction downstream, in the plane across the edge. The sound is strongest toward the front.</p><p>In a measurement one finds a power between these laws when several sources act, or when the chord is close to the wavelength.</p></aside></div>
+  <div class="lines"><span>Which sources does a small quadcopter have, and which law would each follow?</span></div>
+</section>
+
+<section class="slide" id="s-edge" data-title="Graduate: the trailing edge">
+  <p class="eyebrow">Graduate</p>
+  <h2>An edge turns turbulence into sound</h2>
+  <div class="c2"><div>
+    {{eq:edge}}
+    <ul><li>Louder than free turbulence by \(1/M^3\)</li><li>Strongest toward the front</li><li>20% faster: +{{v:ed}} dB</li></ul>
+  </div><div>
+    <div class="space"><span>Sketch: turbulence, edge, sound</span></div>
+  </div></div>
+</section>
+
+<section class="slide" id="s-summary" data-title="Summary">
+  <h2>Summary</h2>
+  <div class="c2 w"><div>
+    {{eq:level}}
+    {{eq:tone}}
+    {{eq:change}}
+  </div><div>
+    <ul><li>Only change in time makes sound.</li><li>Mass, force, stress: \(V^4\), \(V^6\), \(V^8\).</li><li>In slow flow the walls make the sound.</li><li>Slower is quieter, and by a lot.</li></ul>
+  </div></div>
+</section>
+
+<section class="slide" id="s-board" data-title="Empty slide">
+  <div class="space all"><span>Work space</span></div>
+</section>
+
+<!-- ===================================================== practice ===================================================== -->
+<section class="page" id="n-practice1" data-title="Practice: levels and tones">
+  <h2>Practice</h2>
+  <p class="intro">Work on the page, then enter your answer. Each problem has hints and a full solution.</p>
+  {{prob:1}}
+  {{prob:2}}
+</section>
+<section class="page" id="n-practice2" data-title="Practice: speed and cancellation">
+  {{prob:3}}
+  {{prob:4}}
+</section>
+<section class="page" id="n-practice3" data-title="Practice: jets and meshes">
+  {{prob:5}}
+  {{prob:6}}
+</section>
+
+<!-- ===================================================== reference ===================================================== -->
+<section class="page" id="n-reference" data-title="Key equations and further reading">
+  <h2>Key equations</h2>
+  <div class="keyeq">
+    <div><h3>Levels</h3>{{tex:level}}{{tex:add}}{{tex:change}}</div>
+    <div><h3>Sources</h3>{{tex:mono}}{{tex:dip}}{{tex:force}}</div>
+  </div>
+  <h3>Symbols</h3>
+  <table class="sym"><tr><td>\(p'\), \(\rho'\)</td><td>change of pressure, of density</td><td>\(L_p\)</td><td>sound pressure level</td></tr>
+    <tr><td>\(c_0\), \(\rho_0\)</td><td>speed of sound, density of the air at rest</td><td>\(\lambda\), \(f\)</td><td>wavelength, frequency</td></tr>
+    <tr><td>\(r\), \(\theta\)</td><td>distance and direction of the listener</td><td>\(St\)</td><td>Strouhal number \(fd/V\)</td></tr>
+    <tr><td>\(F\), \(\dot m\)</td><td>force on the air, mass flow</td><td>\(\ell\), \(\ell_c\)</td><td>length in the span, length in phase</td></tr>
+    <tr><td>\(T_{ij}\)</td><td>Lighthill’s stress</td><td>\(\delta\)</td><td>boundary-layer thickness</td></tr></table>
+  <h3>Go further</h3>
+  <ul class="refs">
+    <li><b>Playground:</b> <a href="../playgrounds/sound-sources.html">one, two and four sources</a>.</li>
+    <li><b>Colab notebook:</b> <a href="{{notebook}}">sources in Python</a>, with the field of a dipole, a spectrum in dBA and the sound of a rod.</li>
+    <li>M. J. Lighthill, “On sound generated aerodynamically. I. General theory,” <i>Proceedings of the Royal Society A</i> 211, 1952.</li>
+    <li>N. Curle, “The influence of solid boundaries upon aerodynamic sound,” <i>Proceedings of the Royal Society A</i> 231, 1955.</li>
+    <li>J. E. Ffowcs Williams and D. L. Hawkings, “Sound generation by turbulence and surfaces in arbitrary motion,” <i>Philosophical Transactions of the Royal Society A</i> 264, 1969.</li>
+    <li>J. E. Ffowcs Williams and L. H. Hall, “Aerodynamic sound generation by turbulent flow in the vicinity of a scattering half plane,” <i>Journal of Fluid Mechanics</i> 40, 1970.</li>
+    <li>C. Norberg, “Fluctuating lift on a circular cylinder: review and new measurements,” <i>Journal of Fluids and Structures</i> 17, 2003.</li>
+  </ul>
+</section>
