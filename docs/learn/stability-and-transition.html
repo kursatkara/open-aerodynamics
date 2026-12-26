@@ -22,10 +22,10 @@
 <link rel="manifest" href="../manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="Open Aerodynamics">
 <script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);var k=JSON.parse(localStorage.getItem("oa-look")||"{}");if(k.look)document.documentElement.setAttribute("data-look",k.look);if(k.lines)document.documentElement.setAttribute("data-lines",k.lines);}catch(e){}</script>
-<link rel="stylesheet" href="../assets/style.css?v=b89eaaac">
+<link rel="stylesheet" href="../assets/style.css?v=e0b6a3ad">
 <link rel="stylesheet" href="../assets/math.css?v=92e9394e">
 </head>
-<body class="reader" data-part="5" data-here="Topics" data-search="assets/search.js?v=fb1500e7">
+<body class="reader" data-part="5" data-here="Topics" data-search="assets/search.js?v=4e6a9193" data-words="assets/search-text.js?v=a8a4f96c">
 <a class="skip" href="#main">Skip to the content</a>
 <header class="bar">
   <a class="brand" href="../index.html" aria-label="Open Aerodynamics, home"><img src="../assets/icon.svg" alt="" width="30" height="30"><span>Open Aerodynamics</span></a>
@@ -46,18 +46,19 @@
     <li><a href="stability-and-transition-notes.pdf">Notes as a PDF, without marks</a></li>
     <li><a href="stability-and-transition-slides.pdf">Slides as a PDF, without marks</a></li>
     <li><a href="laminar-boundary-layers.html">Before: Laminar Boundary Layers</a></li><li><a href="turbulent-boundary-layers.html">Next: Turbulent Boundary Layers</a></li>
-    <li><a href="https://github.com/kursatkara/open-aerodynamics/issues/new?title=Stability%20and%20Transition%3A%20">Ask or comment</a></li>
+    <li><a href="https://github.com/kursatkara/open-aerodynamics/issues/new?title=Stability%20and%20Transition%3A%20">Ask or report an error</a></li>
   </ol>
   <p class="note">Marks stay on this device, in this browser. Text and figures: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Code: <a href="https://github.com/kursatkara/open-aerodynamics/blob/master/LICENSE">MIT</a>.</p>
 </aside>
 <main id="main">
 <nav class="crumb" aria-label="You are here"><ol><li><a href="../index.html">Home</a></li><li class="t1"><a href="../index.html#theme-t1">Fundamentals</a></li><li><a href="../index.html#part-5">Viscous flow</a></li><li><span aria-current="page">Stability and Transition</span></li></ol><span class="count">Section 2 of 4</span></nav>
+<p class="state"><span>About 1½ hours with practice</span><a href="../about.html#status" title="Results in its text were calculated a second time with separate code. Kursat Kara has not yet reviewed it.">Checked by calculation</a><span class="tally" data-progress="stability-and-transition" data-of="6" hidden></span></p>
 <div id="notes"><div id="roll">
 <div class="sheet"><section class="page" id="n-idea" aria-label="The idea">
   <div class="first">
   <p class="eyebrow" data-b="c7824ce">Viscous flow</p>
   <h1 data-b="24d79a4">Stability and Transition</h1>
-  <dl class="facts" data-b="9964ecb"><div><dt>Level</dt><dd>Undergraduate. Four pages are for graduate students.</dd></div><div><dt>Before you start</dt><dd>Laminar layers on a plate and with a pressure gradient.</dd></div><div><dt>Afterwards you can</dt><dd>explain how a laminar layer becomes turbulent, estimate where, and say what keeps a wing laminar.</dd></div></dl>
+  <dl class="facts" data-b="9964ecb"><div><dt>Level</dt><dd>Undergraduate. Four pages are for graduate students.</dd></div><div><dt>Before you start</dt><dd><a class="need" href="laminar-boundary-layers.html">Laminar layers</a> on a plate and with a pressure gradient.</dd></div><div><dt>Afterwards you can</dt><dd>explain how a laminar layer becomes turbulent, estimate where, and say what keeps a wing laminar.</dd></div></dl>
   </div>
   <div class="r"><div>
     <h2 data-b="b36a2b7">The idea</h2>
@@ -274,6 +275,7 @@
   <ul class="refs"><li data-b="cc0891e"><b>Playground:</b> <a href="../playgrounds/boundary-layer.html">the boundary layer</a>, with transition on a plate and an airfoil.</li><li data-b="1c36e60"><b>Colab notebook:</b> <a href="https://colab.research.google.com/github/kursatkara/open-aerodynamics/blob/master/notebooks/stability-and-transition.ipynb">the Orr–Sommerfeld equation with Chebyshev polynomials</a>, the neutral curve and <span class="m"><mjx-container class="MathJax" jax="SVG"><svg aria-label="N" style="vertical-align: 0;" xmlns="http://www.w3.org/2000/svg" width="2.009ex" height="1.545ex" role="img" focusable="false" viewBox="0 -683 888 683" xmlns:xlink="http://www.w3.org/1999/xlink"><defs><path id="MJX-205-TEX-I-1D441" d="M234 637Q231 637 226 637Q201 637 196 638T191 649Q191 676 202 682Q204 683 299 683Q376 683 387 683T401 677Q612 181 616 168L670 381Q723 592 723 606Q723 633 659 637Q635 637 635 648Q635 650 637 660Q641 676 643 679T653 683Q656 683 684 682T767 680Q817 680 843 681T873 682Q888 682 888 672Q888 650 880 642Q878 637 858 637Q787 633 769 597L620 7Q618 0 599 0Q585 0 582 2Q579 5 453 305L326 604L261 344Q196 88 196 79Q201 46 268 46H278Q284 41 284 38T282 19Q278 6 272 0H259Q228 2 151 2Q123 2 100 2T63 2T46 1Q31 1 31 10Q31 14 34 26T39 40Q41 46 62 46Q130 49 150 85Q154 91 221 362L289 634Q287 635 234 637Z"></path></defs><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mi"><use data-c="1D441" xlink:href="#MJX-205-TEX-I-1D441"></use></g></g></g></svg></mjx-container>,</span> with exercises.</li><li data-b="d179225">L. M. Mack, “Boundary-layer linear stability theory,” AGARD Report 709, 1984.</li><li data-b="0218c63">W. S. Saric, H. L. Reed and E. B. White, “Stability and transition of three-dimensional boundary layers,” <i>Annual Review of Fluid Mechanics</i> 35, 2003.</li><li data-b="fe5fb5d">P. J. Schmid and D. S. Henningson, <i>Stability and Transition in Shear Flows</i>, Springer, 2001.</li><li data-b="7621706">F. M. White, <i>Viscous Fluid Flow</i>, McGraw-Hill.</li></ul>
 <p class="pfoot"><span>Stability and Transition · Open Aerodynamics</span><span>13</span></p></section></div>
 </div></div>
+<p class="finish"><button type="button" class="btn" id="bDone" aria-pressed="false">Mark this section as finished</button><span class="note">Kept in this browser only.</span></p>
 <nav class="beside" aria-label="Sections before and after"><a class="was" href="laminar-boundary-layers.html"><small>Previous</small>Laminar Boundary Layers</a><a class="next" href="turbulent-boundary-layers.html"><small>Next</small>Turbulent Boundary Layers</a></nav>
 <div id="slides" hidden>
 <div class="sheet"><section class="slide title" id="s-title" aria-label="Stability and transition">
@@ -417,6 +419,6 @@
 <script type="application/json" id="data">{"slug":"stability-and-transition","title":"Stability and Transition","near":{"n-idea":"s-title","s-title":"n-idea","n-waves":"s-waves","s-waves":"n-waves","n-explore":"s-live","s-live":"n-explore","n-en":"s-en","s-en":"n-en","n-gradient":"s-gradient","s-gradient":"n-gradient","n-nlf":"s-gradient","n-orr":"s-orr","s-orr":"n-orr","n-crossflow":"s-orr","n-paths":"s-crossflow","s-crossflow":"n-paths","s-summary":"n-paths","s-blank":"n-paths","n-practice1":"s-blank","n-practice2":"s-blank","n-practice3":"s-blank","n-reference":"s-blank"},"pdf":{"notes":"stability-and-transition-notes.pdf?v=17e35d3e","slides":"stability-and-transition-slides.pdf?v=b1f36182"},"map":"../assets/stability-and-transition.map.json?v=af2a6e19","lib":"../assets/pdf-lib.min.js?v=72c052d9"}</script>
 
 <dialog class="find" id="find" aria-label="Search"><form method="dialog"><input type="search" id="q" aria-label="Search topics, pages and playgrounds" placeholder="Search topics, pages and playgrounds" autocomplete="off" spellcheck="false"><button class="btn">Close</button></form><p class="note" id="found" role="status"></p><ol id="hits"></ol></dialog>
-<script src="../assets/stability-and-transition.js?v=eb65e040"></script>
+<script src="../assets/stability-and-transition.js?v=50d97d59"></script>
 </body>
 </html>

@@ -22,10 +22,10 @@
 <link rel="manifest" href="../manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="Open Aerodynamics">
 <script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);var k=JSON.parse(localStorage.getItem("oa-look")||"{}");if(k.look)document.documentElement.setAttribute("data-look",k.look);if(k.lines)document.documentElement.setAttribute("data-lines",k.lines);}catch(e){}</script>
-<link rel="stylesheet" href="../assets/style.css?v=b89eaaac">
+<link rel="stylesheet" href="../assets/style.css?v=e0b6a3ad">
 <link rel="stylesheet" href="../assets/math.css?v=92e9394e">
 </head>
-<body class="reader" data-part="1" data-here="Topics" data-search="assets/search.js?v=fb1500e7">
+<body class="reader" data-part="1" data-here="Topics" data-search="assets/search.js?v=4e6a9193" data-words="assets/search-text.js?v=a8a4f96c">
 <a class="skip" href="#main">Skip to the content</a>
 <header class="bar">
   <a class="brand" href="../index.html" aria-label="Open Aerodynamics, home"><img src="../assets/icon.svg" alt="" width="30" height="30"><span>Open Aerodynamics</span></a>
@@ -46,12 +46,13 @@
     <li><a href="similarity-and-atmosphere-notes.pdf">Notes as a PDF, without marks</a></li>
     <li><a href="similarity-and-atmosphere-slides.pdf">Slides as a PDF, without marks</a></li>
     <li><a href="conservation-laws.html">Next: Conservation Laws</a></li>
-    <li><a href="https://github.com/kursatkara/open-aerodynamics/issues/new?title=Similarity%20and%20the%20Atmosphere%3A%20">Ask or comment</a></li>
+    <li><a href="https://github.com/kursatkara/open-aerodynamics/issues/new?title=Similarity%20and%20the%20Atmosphere%3A%20">Ask or report an error</a></li>
   </ol>
   <p class="note">Marks stay on this device, in this browser. Text and figures: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Code: <a href="https://github.com/kursatkara/open-aerodynamics/blob/master/LICENSE">MIT</a>.</p>
 </aside>
 <main id="main">
 <nav class="crumb" aria-label="You are here"><ol><li><a href="../index.html">Home</a></li><li class="t1"><a href="../index.html#theme-t1">Fundamentals</a></li><li><a href="../index.html#part-1">Foundations</a></li><li><span aria-current="page">Similarity and the Atmosphere</span></li></ol><span class="count">Section 1 of 4</span></nav>
+<p class="state"><span>About 1½ hours with practice</span><a href="../about.html#status" title="Results in its text were calculated a second time with separate code. Kursat Kara has not yet reviewed it.">Checked by calculation</a><span class="tally" data-progress="similarity-and-atmosphere" data-of="6" hidden></span></p>
 <div id="notes"><div id="roll">
 <div class="sheet"><section class="page" id="n-idea" aria-label="The idea">
   <div class="first">
@@ -268,6 +269,7 @@
   <ul class="refs"><li data-b="853a3c2"><b>Playground:</b> <a href="../playgrounds/low-speed-wind-tunnel.html">a low-speed wind tunnel</a>, where the pressure coefficient stays the same when the speed changes.</li><li data-b="69e8d61"><b>Colab notebook:</b> <a href="https://colab.research.google.com/github/kursatkara/open-aerodynamics/blob/master/notebooks/similarity-and-atmosphere.ipynb">the standard atmosphere and dimensional analysis in Python</a>, with exercises.</li><li data-b="5edee73"><i>U.S. Standard Atmosphere, 1976</i>, NOAA, NASA and U.S. Air Force, NOAA-S/T 76-1562, 1976.</li><li data-b="5baf55a">E. Buckingham, “On physically similar systems; illustrations of the use of dimensional equations,” <i>Physical Review</i> 4, 1914.</li><li data-b="9d7baf6">J. D. Anderson, <i>Fundamentals of Aerodynamics</i>, McGraw-Hill. Dimensional analysis and flow similarity.</li><li data-b="de9d99d">J. B. Barlow, W. H. Rae and A. Pope, <i>Low-Speed Wind Tunnel Testing</i>, 3rd ed., Wiley, 1999.</li></ul>
 <p class="pfoot"><span>Similarity and the Atmosphere · Open Aerodynamics</span><span>13</span></p></section></div>
 </div></div>
+<p class="finish"><button type="button" class="btn" id="bDone" aria-pressed="false">Mark this section as finished</button><span class="note">Kept in this browser only.</span></p>
 <nav class="beside" aria-label="Sections before and after"><span></span><a class="next" href="conservation-laws.html"><small>Next</small>Conservation Laws</a></nav>
 <div id="slides" hidden>
 <div class="sheet"><section class="slide title" id="s-title" aria-label="Similarity and the atmosphere">
@@ -432,6 +434,6 @@
 <script type="application/json" id="data">{"slug":"similarity-and-atmosphere","title":"Similarity and the Atmosphere","near":{"n-idea":"s-title","s-title":"n-idea","n-dimension":"s-dimension","s-dimension":"n-dimension","n-numbers":"s-numbers","s-numbers":"n-numbers","s-example1":"n-numbers","n-atmosphere":"s-example1","n-profile":"s-atmosphere","s-atmosphere":"n-profile","s-profile":"n-profile","n-explore":"s-live","s-live":"n-explore","n-altitudes":"s-altitudes","s-altitudes":"n-altitudes","n-equations":"s-altitudes","n-tunnel":"s-tunnel","s-tunnel":"n-tunnel","s-nondim":"n-tunnel","s-recap":"n-tunnel","s-board":"n-tunnel","n-practice1":"s-board","n-practice2":"s-board","n-practice3":"s-board","n-reference":"s-board"},"pdf":{"notes":"similarity-and-atmosphere-notes.pdf?v=adb40c6c","slides":"similarity-and-atmosphere-slides.pdf?v=c8e50963"},"map":"../assets/similarity-and-atmosphere.map.json?v=f81adf7e","lib":"../assets/pdf-lib.min.js?v=72c052d9"}</script>
 
 <dialog class="find" id="find" aria-label="Search"><form method="dialog"><input type="search" id="q" aria-label="Search topics, pages and playgrounds" placeholder="Search topics, pages and playgrounds" autocomplete="off" spellcheck="false"><button class="btn">Close</button></form><p class="note" id="found" role="status"></p><ol id="hits"></ol></dialog>
-<script src="../assets/similarity-and-atmosphere.js?v=d6254302"></script>
+<script src="../assets/similarity-and-atmosphere.js?v=3a8a1530"></script>
 </body>
 </html>

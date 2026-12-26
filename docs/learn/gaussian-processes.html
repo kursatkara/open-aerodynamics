@@ -22,10 +22,10 @@
 <link rel="manifest" href="../manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="Open Aerodynamics">
 <script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);var k=JSON.parse(localStorage.getItem("oa-look")||"{}");if(k.look)document.documentElement.setAttribute("data-look",k.look);if(k.lines)document.documentElement.setAttribute("data-lines",k.lines);}catch(e){}</script>
-<link rel="stylesheet" href="../assets/style.css?v=b89eaaac">
+<link rel="stylesheet" href="../assets/style.css?v=e0b6a3ad">
 <link rel="stylesheet" href="../assets/math.css?v=92e9394e">
 </head>
-<body class="reader" data-part="15" data-here="Topics" data-search="assets/search.js?v=fb1500e7">
+<body class="reader" data-part="15" data-here="Topics" data-search="assets/search.js?v=4e6a9193" data-words="assets/search-text.js?v=a8a4f96c">
 <a class="skip" href="#main">Skip to the content</a>
 <header class="bar">
   <a class="brand" href="../index.html" aria-label="Open Aerodynamics, home"><img src="../assets/icon.svg" alt="" width="30" height="30"><span>Open Aerodynamics</span></a>
@@ -46,12 +46,13 @@
     <li><a href="gaussian-processes-notes.pdf">Notes as a PDF, without marks</a></li>
     <li><a href="gaussian-processes-slides.pdf">Slides as a PDF, without marks</a></li>
     <li><a href="flow-from-sensors.html">Before: Flow Fields from a Few Sensors</a></li><li><a href="bayesian-estimation.html">Next: Bayesian Estimation</a></li>
-    <li><a href="https://github.com/kursatkara/open-aerodynamics/issues/new?title=Gaussian%20Processes%20and%20Multifidelity%20Models%3A%20">Ask or comment</a></li>
+    <li><a href="https://github.com/kursatkara/open-aerodynamics/issues/new?title=Gaussian%20Processes%20and%20Multifidelity%20Models%3A%20">Ask or report an error</a></li>
   </ol>
   <p class="note">Marks stay on this device, in this browser. Text and figures: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Code: <a href="https://github.com/kursatkara/open-aerodynamics/blob/master/LICENSE">MIT</a>.</p>
 </aside>
 <main id="main">
 <nav class="crumb" aria-label="You are here"><ol><li><a href="../index.html">Home</a></li><li class="t4"><a href="../index.html#theme-t4">Data, AI and quantum methods</a></li><li><a href="../index.html#part-15">Data-driven aerodynamics</a></li><li><span aria-current="page">Gaussian Processes and Multifidelity Models</span></li></ol><span class="count">Section 6 of 9</span></nav>
+<p class="state"><span>About 1½ hours with practice</span><a href="../about.html#status" title="Results in its text were calculated a second time with separate code. Kursat Kara has not yet reviewed it.">Checked by calculation</a><span class="tally" data-progress="gaussian-processes" data-of="6" hidden></span></p>
 <div id="notes"><div id="roll">
 <div class="sheet"><section class="page" id="n-idea" aria-label="The idea">
   <div class="first">
@@ -59,7 +60,7 @@
     <h1 data-b="fab8b6f">Gaussian Processes and Multifidelity Models</h1>
     <dl class="facts" data-b="249fa51">
       <div><dt>Level</dt><dd>Graduate. The first five pages are also for advanced undergraduates.</dd></div>
-      <div><dt>Before you start</dt><dd>Least squares, the normal distribution, and matrices.</dd></div>
+      <div><dt>Before you start</dt><dd><a class="need" href="least-squares.html">Least squares</a>, the normal distribution, and matrices.</dd></div>
       <div><dt>Afterwards you can</dt><dd>build a model with error bars from a few expensive runs, decide where to run next, and add cheap data to expensive data.</dd></div>
     </dl>
   </div>
@@ -219,6 +220,7 @@
   </ul>
 <p class="pfoot"><span>Gaussian Processes and Multifidelity Models · Open Aerodynamics</span><span>12</span></p></section></div>
 </div></div>
+<p class="finish"><button type="button" class="btn" id="bDone" aria-pressed="false">Mark this section as finished</button><span class="note">Kept in this browser only.</span></p>
 <nav class="beside" aria-label="Sections before and after"><a class="was" href="flow-from-sensors.html"><small>Previous</small>Flow Fields from a Few Sensors</a><a class="next" href="bayesian-estimation.html"><small>Next</small>Bayesian Estimation</a></nav>
 <div id="slides" hidden>
 <div class="sheet"><section class="slide title" id="s-title" aria-label="Gaussian processes and multifidelity models">
@@ -335,6 +337,6 @@
 <script type="application/json" id="data">{"slug":"gaussian-processes","title":"Gaussian Processes and Multifidelity Models","near":{"n-idea":"s-title","s-title":"n-idea","n-process":"s-process","s-process":"n-process","n-formulas":"s-formulas","s-formulas":"n-formulas","s-example1":"n-formulas","n-scale":"s-scale","s-scale":"n-scale","n-next":"s-next","s-next":"n-next","s-gain":"n-next","n-explore":"s-live","s-live":"n-explore","n-two":"s-two","s-two":"n-two","n-check":"s-stall","s-stall":"n-check","s-summary":"n-check","s-board":"n-check","n-practice1":"s-board","n-practice2":"s-board","n-practice3":"s-board","n-reference":"s-board"},"pdf":{"notes":"gaussian-processes-notes.pdf?v=90b5002b","slides":"gaussian-processes-slides.pdf?v=350d9b40"},"map":"../assets/gaussian-processes.map.json?v=cc75d5ae","lib":"../assets/pdf-lib.min.js?v=72c052d9"}</script>
 
 <dialog class="find" id="find" aria-label="Search"><form method="dialog"><input type="search" id="q" aria-label="Search topics, pages and playgrounds" placeholder="Search topics, pages and playgrounds" autocomplete="off" spellcheck="false"><button class="btn">Close</button></form><p class="note" id="found" role="status"></p><ol id="hits"></ol></dialog>
-<script src="../assets/gaussian-processes.js?v=82043e8b"></script>
+<script src="../assets/gaussian-processes.js?v=7386d5e0"></script>
 </body>
 </html>

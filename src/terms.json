@@ -1,0 +1,461 @@
+[
+ {
+  "term": "Angle of attack",
+  "also": [
+   "aoa",
+   "alpha",
+   "incidence",
+   "angle of incidence"
+  ],
+  "says": "The angle between the freestream and the chord line.",
+  "at": "airfoil-shapes-and-forces#n-idea"
+ },
+ {
+  "term": "Chord",
+  "also": [
+   "chord line",
+   "chord length"
+  ],
+  "says": "The straight line from the leading edge to the trailing edge, and its length.",
+  "at": "airfoil-shapes-and-forces#n-idea"
+ },
+ {
+  "term": "Camber",
+  "also": [
+   "camber line",
+   "cambered",
+   "curved airfoil"
+  ],
+  "says": "How far the line halfway between the upper and the lower surface departs from the chord.",
+  "at": "airfoil-shapes-and-forces#n-shape"
+ },
+ {
+  "term": "Lift coefficient",
+  "also": [
+   "cl",
+   "coefficient of lift",
+   "lift equation",
+   "lift formula"
+  ],
+  "says": "The lift divided by the dynamic pressure and an area. For an airfoil, the lift per unit span divided by the dynamic pressure and the chord.",
+  "at": "airfoil-shapes-and-forces#n-coefficients"
+ },
+ {
+  "term": "Drag coefficient",
+  "also": [
+   "cd",
+   "coefficient of drag",
+   "drag equation",
+   "drag formula"
+  ],
+  "says": "The drag divided by the dynamic pressure and an area. For an airfoil, the drag per unit span divided by the dynamic pressure and the chord.",
+  "at": "airfoil-shapes-and-forces#n-coefficients"
+ },
+ {
+  "term": "Moment coefficient",
+  "also": [
+   "cm",
+   "pitching moment"
+  ],
+  "says": "The moment divided by the dynamic pressure, an area and a length. It depends on the point about which the moment is taken.",
+  "at": "airfoil-shapes-and-forces#n-moment"
+ },
+ {
+  "term": "Pressure coefficient",
+  "also": [
+   "cp"
+  ],
+  "says": "The difference between the local pressure and that of the freestream, divided by the dynamic pressure.",
+  "at": "elementary-flows#n-cp"
+ },
+ {
+  "term": "Center of pressure",
+  "also": [
+   "centre of pressure",
+   "xcp"
+  ],
+  "says": "The point on the chord line where the resultant force gives no moment. It moves with the angle of attack.",
+  "at": "airfoil-shapes-and-forces#n-moment"
+ },
+ {
+  "term": "Aerodynamic center",
+  "also": [
+   "aerodynamic centre"
+  ],
+  "says": "The point about which the moment does not change with the angle of attack. In thin airfoil theory it is the quarter chord.",
+  "at": "airfoil-shapes-and-forces#n-moment"
+ },
+ {
+  "term": "Why does a wing lift?",
+  "also": [
+   "why does a wing lift",
+   "how does a wing lift",
+   "why wings lift",
+   "how do wings work",
+   "how do planes fly",
+   "how do airplanes fly",
+   "why do planes fly",
+   "why do airplanes fly",
+   "what is lift",
+   "where does lift come from"
+  ],
+  "says": "The circulation around the wing makes the air above it faster and its pressure lower than below.",
+  "at": "circulation-and-kutta-condition#n-circulation"
+ },
+ {
+  "term": "Stall",
+  "also": [
+   "stalling",
+   "stall speed",
+   "why does a wing stall"
+  ],
+  "says": "The end of the rise of lift with the angle of attack, because the flow separates from the upper side.",
+  "at": "real-airfoils#n-stall"
+ },
+ {
+  "term": "Glide ratio",
+  "also": [
+   "lift to drag",
+   "lift-to-drag",
+   "l/d",
+   "lift drag ratio",
+   "ld ratio",
+   "gliding",
+   "glider",
+   "sailplane"
+  ],
+  "says": "The distance flown for each unit of height lost. In still air it equals the ratio of lift to drag.",
+  "at": "lifting-line-theory#n-level"
+ },
+ {
+  "term": "Drag polar",
+  "also": [
+   "polar"
+  ],
+  "says": "The curve of drag against lift. For an airplane it is often modeled as a constant plus a part that grows with the square of the lift.",
+  "at": "lifting-line-theory#n-level"
+ },
+ {
+  "term": "Induced drag",
+  "also": [
+   "cdi",
+   "drag due to lift",
+   "vortex drag"
+  ],
+  "says": "The drag that a wing of finite span has because of its lift, also without friction.",
+  "at": "downwash-and-trailing-vortices#n-downwash"
+ },
+ {
+  "term": "Downwash",
+  "also": [],
+  "says": "The downward velocity that the trailing vortices cause at the wing and behind it.",
+  "at": "downwash-and-trailing-vortices#n-downwash"
+ },
+ {
+  "term": "Wing tip vortices",
+  "also": [
+   "wingtip vortex",
+   "tip vortices",
+   "trailing vortices",
+   "wake turbulence",
+   "wake of an airplane"
+  ],
+  "says": "The vortices that leave a lifting wing and roll up behind its tips.",
+  "at": "downwash-and-trailing-vortices#n-wake"
+ },
+ {
+  "term": "Aspect ratio",
+  "also": [
+   "ar",
+   "slender wing"
+  ],
+  "says": "The square of the span divided by the wing area.",
+  "at": "lifting-line-theory#n-aspect"
+ },
+ {
+  "term": "Ground effect",
+  "also": [],
+  "says": "The change of lift and drag near the ground, which weakens the downwash.",
+  "at": "downwash-and-trailing-vortices#n-ground"
+ },
+ {
+  "term": "Winglets",
+  "also": [
+   "winglet"
+  ],
+  "says": "Surfaces at the tips that make the wake nonplanar and can lower the induced drag.",
+  "at": "lifting-line-theory#n-slender"
+ },
+ {
+  "term": "Flaps and slats",
+  "also": [
+   "flaps",
+   "slats",
+   "high lift",
+   "landing"
+  ],
+  "says": "Parts of the wing that move to raise the lift at low speed.",
+  "at": "delta-wings-and-high-lift#n-flaps"
+ },
+ {
+  "term": "Swept wing",
+  "also": [
+   "swept wings",
+   "wing sweep",
+   "sweep",
+   "sweepback"
+  ],
+  "says": "A wing whose tips lie behind its root (or, rarely, ahead of it). Sweep delays the drag rise at high speed.",
+  "at": "vortex-lattice-and-swept-wings#n-sweep"
+ },
+ {
+  "term": "Reynolds number",
+  "also": [
+   "re"
+  ],
+  "says": "Density times speed times length, divided by the viscosity. It compares the inertia of the air with friction.",
+  "at": "similarity-and-atmosphere#n-numbers"
+ },
+ {
+  "term": "Mach number",
+  "also": [
+   "ma",
+   "speed relative to sound"
+  ],
+  "says": "The speed of the flow divided by the local speed of sound.",
+  "at": "similarity-and-atmosphere#n-numbers"
+ },
+ {
+  "term": "Dynamic pressure",
+  "also": [
+   "q infinity",
+   "dynamic head"
+  ],
+  "says": "Half the density times the square of the speed.",
+  "at": "conservation-laws#n-bernoulli"
+ },
+ {
+  "term": "Bernoulli’s equation",
+  "also": [
+   "bernoulli",
+   "bernoulli principle",
+   "bernoullis principle",
+   "bernoulli equation"
+  ],
+  "says": "In steady, incompressible flow without friction, the static and the dynamic pressure add up to a constant along a streamline.",
+  "at": "conservation-laws#n-bernoulli"
+ },
+ {
+  "term": "Standard atmosphere",
+  "also": [
+   "isa",
+   "air density",
+   "density of air",
+   "altitude"
+  ],
+  "says": "An agreed temperature at each altitude, from which pressure and density follow.",
+  "at": "similarity-and-atmosphere#n-atmosphere"
+ },
+ {
+  "term": "Airspeed",
+  "also": [
+   "true airspeed",
+   "indicated airspeed",
+   "equivalent airspeed",
+   "tas",
+   "ias",
+   "eas",
+   "density altitude",
+   "pressure altitude"
+  ],
+  "says": "The speed of the airplane relative to the air. The equivalent airspeed is the one with the same dynamic pressure at sea level.",
+  "at": "similarity-and-atmosphere#n-altitudes"
+ },
+ {
+  "term": "Pitot-static tube",
+  "also": [
+   "pitot",
+   "pitot tube",
+   "airspeed indicator"
+  ],
+  "says": "An instrument that measures total and static pressure. Their difference gives the speed.",
+  "at": "wind-tunnels-and-measurement#n-pitot"
+ },
+ {
+  "term": "Continuity equation",
+  "also": [
+   "continuity",
+   "mass conservation",
+   "conservation of mass"
+  ],
+  "says": "What flows into a fixed volume in steady flow has to flow out of it.",
+  "at": "conservation-laws#n-mass"
+ },
+ {
+  "term": "Navier–Stokes equations",
+  "also": [
+   "navier stokes",
+   "navier-stokes"
+  ],
+  "says": "The momentum equations of a viscous fluid.",
+  "at": "conservation-laws#n-ns"
+ },
+ {
+  "term": "Streamline",
+  "also": [
+   "streamlines",
+   "stream function"
+  ],
+  "says": "A line that is parallel to the velocity at each of its points.",
+  "at": "vorticity-and-circulation#n-potential"
+ },
+ {
+  "term": "Circulation",
+  "also": [
+   "gamma"
+  ],
+  "says": "The sum of the velocity along a closed curve. Clockwise is positive on this site.",
+  "at": "vorticity-and-circulation#n-circulation"
+ },
+ {
+  "term": "Vorticity",
+  "also": [
+   "curl",
+   "rotation"
+  ],
+  "says": "Twice the angular velocity of a small element of the fluid.",
+  "at": "vorticity-and-circulation#n-element"
+ },
+ {
+  "term": "Kutta condition",
+  "also": [
+   "trailing edge condition"
+  ],
+  "says": "The rule that the flow leaves a sharp trailing edge smoothly. It fixes the circulation.",
+  "at": "circulation-and-kutta-condition#n-kutta"
+ },
+ {
+  "term": "Magnus effect",
+  "also": [
+   "spinning ball",
+   "curve ball",
+   "spinning cylinder"
+  ],
+  "says": "The side force on a rotating body in a stream.",
+  "at": "lifting-cylinder#n-rotor"
+ },
+ {
+  "term": "Boundary layer",
+  "also": [
+   "bl"
+  ],
+  "says": "The thin layer at a wall in which friction slows the air.",
+  "at": "laminar-boundary-layers#n-idea"
+ },
+ {
+  "term": "Flow separation",
+  "also": [
+   "separation",
+   "separated flow"
+  ],
+  "says": "The point at which the boundary layer leaves the wall, usually where the pressure rises.",
+  "at": "real-airfoils#n-separation"
+ },
+ {
+  "term": "Transition",
+  "also": [
+   "laminar to turbulent"
+  ],
+  "says": "The change of a laminar layer into a turbulent one.",
+  "at": "stability-and-transition#n-idea"
+ },
+ {
+  "term": "Skin friction",
+  "also": [
+   "friction drag",
+   "viscous drag"
+  ],
+  "says": "The shear stress of the air on a wall, and the drag that it causes.",
+  "at": "turbulent-boundary-layers#n-plate"
+ },
+ {
+  "term": "Shock wave",
+  "also": [
+   "shock waves",
+   "shockwave",
+   "normal shock"
+  ],
+  "says": "A very thin region in which a supersonic flow slows down and its pressure jumps up.",
+  "at": "normal-shock-waves#n-idea"
+ },
+ {
+  "term": "Expansion fan",
+  "also": [
+   "prandtl meyer",
+   "prandtl-meyer"
+  ],
+  "says": "The waves through which a supersonic flow turns away from itself and speeds up.",
+  "at": "oblique-shocks-expansion-waves#n-expansion"
+ },
+ {
+  "term": "Critical Mach number",
+  "also": [
+   "mcr"
+  ],
+  "says": "The flight Mach number at which some point of the wing first reaches the speed of sound.",
+  "at": "transonic-flow#n-critical"
+ },
+ {
+  "term": "Sonic boom",
+  "also": [],
+  "says": "The sound of the shock waves of a supersonic airplane at the ground.",
+  "at": "sonic-boom"
+ },
+ {
+  "term": "Large-eddy simulation",
+  "also": [
+   "les"
+  ],
+  "says": "A simulation that computes the large eddies and models the small ones.",
+  "at": "rans-les-dns#n-les"
+ },
+ {
+  "term": "RANS",
+  "also": [
+   "reynolds averaged",
+   "turbulence model",
+   "turbulence models"
+  ],
+  "says": "Equations for the mean flow, in which all turbulence is modeled.",
+  "at": "rans-les-dns#n-rans"
+ },
+ {
+  "term": "Direct numerical simulation",
+  "also": [
+   "dns"
+  ],
+  "says": "A simulation that resolves all eddies.",
+  "at": "rans-les-dns#n-dns"
+ },
+ {
+  "term": "Law of the wall",
+  "also": [
+   "log law",
+   "y plus",
+   "y+",
+   "yplus",
+   "wall units"
+  ],
+  "says": "The mean velocity near a wall as a function of the distance in wall units.",
+  "at": "turbulent-boundary-layers#n-wall"
+ },
+ {
+  "term": "Hover",
+  "also": [
+   "induced velocity",
+   "helicopter thrust"
+  ],
+  "says": "Flight at rest. The thrust of the rotor equals the weight.",
+  "at": "rotor-momentum-theory#n-hover"
+ }
+]

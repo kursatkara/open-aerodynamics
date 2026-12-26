@@ -22,10 +22,10 @@
 <link rel="manifest" href="../manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="Open Aerodynamics">
 <script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);var k=JSON.parse(localStorage.getItem("oa-look")||"{}");if(k.look)document.documentElement.setAttribute("data-look",k.look);if(k.lines)document.documentElement.setAttribute("data-lines",k.lines);}catch(e){}</script>
-<link rel="stylesheet" href="../assets/style.css?v=b89eaaac">
+<link rel="stylesheet" href="../assets/style.css?v=e0b6a3ad">
 <link rel="stylesheet" href="../assets/math.css?v=92e9394e">
 </head>
-<body class="reader" data-part="16" data-here="Topics" data-search="assets/search.js?v=fb1500e7">
+<body class="reader" data-part="16" data-here="Topics" data-search="assets/search.js?v=4e6a9193" data-words="assets/search-text.js?v=a8a4f96c">
 <a class="skip" href="#main">Skip to the content</a>
 <header class="bar">
   <a class="brand" href="../index.html" aria-label="Open Aerodynamics, home"><img src="../assets/icon.svg" alt="" width="30" height="30"><span>Open Aerodynamics</span></a>
@@ -46,12 +46,13 @@
     <li><a href="neural-operators-notes.pdf">Notes as a PDF, without marks</a></li>
     <li><a href="neural-operators-slides.pdf">Slides as a PDF, without marks</a></li>
     <li><a href="physics-informed-networks.html">Before: Physics-Informed Networks</a></li><li><a href="learned-closures.html">Next: Learned Turbulence Closures</a></li>
-    <li><a href="https://github.com/kursatkara/open-aerodynamics/issues/new?title=Neural%20Operators%20and%20Transformers%3A%20">Ask or comment</a></li>
+    <li><a href="https://github.com/kursatkara/open-aerodynamics/issues/new?title=Neural%20Operators%20and%20Transformers%3A%20">Ask or report an error</a></li>
   </ol>
   <p class="note">Marks stay on this device, in this browser. Text and figures: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Code: <a href="https://github.com/kursatkara/open-aerodynamics/blob/master/LICENSE">MIT</a>.</p>
 </aside>
 <main id="main">
 <nav class="crumb" aria-label="You are here"><ol><li><a href="../index.html">Home</a></li><li class="t4"><a href="../index.html#theme-t4">Data, AI and quantum methods</a></li><li><a href="../index.html#part-16">AI for simulation and design</a></li><li><span aria-current="page">Neural Operators and Transformers</span></li></ol><span class="count">Section 4 of 8</span></nav>
+<p class="state"><span>About 1½ hours with practice</span><a href="../about.html#status" title="Its numbers were checked by calculation. It describes recent research, in part from abstracts, or uses small simulations made for this site. Kursat Kara has not yet reviewed it.">Research preview</a><span class="tally" data-progress="neural-operators" data-of="6" hidden></span></p>
 <div id="notes"><div id="roll">
 <div class="sheet"><section class="page" id="n-idea" aria-label="The idea">
   <div class="first">
@@ -59,7 +60,7 @@
     <h1 data-b="377ba0d">Neural Operators and Transformers</h1>
     <dl class="facts" data-b="b830f74">
       <div><dt>Level</dt><dd>Graduate.</dd></div>
-      <div><dt>Before you start</dt><dd>Neural networks, surrogate models, Fourier series.</dd></div>
+      <div><dt>Before you start</dt><dd><a class="need" href="neural-networks.html">Neural networks</a>, <a class="need" href="surrogate-models.html">surrogate models</a>, Fourier series.</dd></div>
       <div><dt>Afterwards you can</dt><dd>explain a Fourier layer and attention, test an operator outside of its training data, build a symmetry into it, and compare its cost with a solver.</dd></div>
     </dl>
   </div>
@@ -232,6 +233,7 @@
   </ul>
 <p class="pfoot"><span>Neural Operators and Transformers · Open Aerodynamics</span><span>12</span></p></section></div>
 </div></div>
+<p class="finish"><button type="button" class="btn" id="bDone" aria-pressed="false">Mark this section as finished</button><span class="note">Kept in this browser only.</span></p>
 <nav class="beside" aria-label="Sections before and after"><a class="was" href="physics-informed-networks.html"><small>Previous</small>Physics-Informed Networks</a><a class="next" href="learned-closures.html"><small>Next</small>Learned Turbulence Closures</a></nav>
 <div id="slides" hidden>
 <div class="sheet"><section class="slide title" id="s-title" aria-label="Neural operators and transformers">
@@ -342,6 +344,6 @@
 <script type="application/json" id="data">{"slug":"neural-operators","title":"Neural Operators and Transformers","near":{"n-idea":"s-title","s-title":"n-idea","n-layer":"s-layer","s-layer":"n-layer","s-example1":"n-layer","n-test":"s-range","s-range":"n-test","n-symmetry":"s-symmetry","s-symmetry":"n-symmetry","n-cost":"s-cost","s-cost":"n-cost","n-explore":"s-live","s-live":"n-explore","n-shapes":"s-shapes","s-shapes":"n-shapes","n-attention":"s-attention","s-attention":"n-attention","s-summary":"n-attention","s-board":"n-attention","n-practice1":"s-board","n-practice2":"s-board","n-practice3":"s-board","n-reference":"s-board"},"pdf":{"notes":"neural-operators-notes.pdf?v=23c042b6","slides":"neural-operators-slides.pdf?v=42ffc48c"},"map":"../assets/neural-operators.map.json?v=f1ee9d62","lib":"../assets/pdf-lib.min.js?v=72c052d9"}</script>
 
 <dialog class="find" id="find" aria-label="Search"><form method="dialog"><input type="search" id="q" aria-label="Search topics, pages and playgrounds" placeholder="Search topics, pages and playgrounds" autocomplete="off" spellcheck="false"><button class="btn">Close</button></form><p class="note" id="found" role="status"></p><ol id="hits"></ol></dialog>
-<script src="../assets/neural-operators.js?v=5bd01da3"></script>
+<script src="../assets/neural-operators.js?v=5165b86c"></script>
 </body>
 </html>

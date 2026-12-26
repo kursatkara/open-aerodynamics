@@ -22,10 +22,10 @@
 <link rel="manifest" href="../manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="Open Aerodynamics">
 <script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);var k=JSON.parse(localStorage.getItem("oa-look")||"{}");if(k.look)document.documentElement.setAttribute("data-look",k.look);if(k.lines)document.documentElement.setAttribute("data-lines",k.lines);}catch(e){}</script>
-<link rel="stylesheet" href="../assets/style.css?v=b89eaaac">
+<link rel="stylesheet" href="../assets/style.css?v=e0b6a3ad">
 <link rel="stylesheet" href="../assets/math.css?v=92e9394e">
 </head>
-<body class="reader" data-part="11" data-here="Topics" data-search="assets/search.js?v=fb1500e7">
+<body class="reader" data-part="11" data-here="Topics" data-search="assets/search.js?v=4e6a9193" data-words="assets/search-text.js?v=a8a4f96c">
 <a class="skip" href="#main">Skip to the content</a>
 <header class="bar">
   <a class="brand" href="../index.html" aria-label="Open Aerodynamics, home"><img src="../assets/icon.svg" alt="" width="30" height="30"><span>Open Aerodynamics</span></a>
@@ -46,18 +46,19 @@
     <li><a href="subgrid-models-notes.pdf">Notes as a PDF, without marks</a></li>
     <li><a href="subgrid-models-slides.pdf">Slides as a PDF, without marks</a></li>
     <li><a href="rans-les-dns.html">Before: RANS, LES and DNS</a></li><li><a href="walls-in-les.html">Next: Walls in Large-Eddy Simulation</a></li>
-    <li><a href="https://github.com/kursatkara/open-aerodynamics/issues/new?title=Filtering%20and%20Subgrid%20Models%3A%20">Ask or comment</a></li>
+    <li><a href="https://github.com/kursatkara/open-aerodynamics/issues/new?title=Filtering%20and%20Subgrid%20Models%3A%20">Ask or report an error</a></li>
   </ol>
   <p class="note">Marks stay on this device, in this browser. Text and figures: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Code: <a href="https://github.com/kursatkara/open-aerodynamics/blob/master/LICENSE">MIT</a>.</p>
 </aside>
 <main id="main">
 <nav class="crumb" aria-label="You are here"><ol><li><a href="../index.html">Home</a></li><li class="t3"><a href="../index.html#theme-t3">Simulation and real environments</a></li><li><a href="../index.html#part-11">Turbulence and large-eddy simulation</a></li><li><span aria-current="page">Filtering and Subgrid Models</span></li></ol><span class="count">Section 3 of 6</span></nav>
+<p class="state"><span>About 2 hours with practice</span><a href="../about.html#status" title="Results in its text were calculated a second time with separate code. Kursat Kara has not yet reviewed it.">Checked by calculation</a><span class="tally" data-progress="subgrid-models" data-of="6" hidden></span></p>
 <div id="notes"><div id="roll">
 <div class="sheet"><section class="page" id="n-idea" aria-label="The idea">
   <div class="first">
   <p class="eyebrow" data-b="11ae5b2">Turbulence and large-eddy simulation</p>
   <h1 data-b="026324c">Filtering and Subgrid Models</h1>
-  <dl class="facts" data-b="859356e"><div><dt>Level</dt><dd>Graduate.</dd></div><div><dt>Before you start</dt><dd>Turbulence statistics and spectra. RANS, LES and DNS. Index notation.</dd></div><div><dt>Afterwards you can</dt><dd>derive the filtered equations, explain the constant of a subgrid model, test a model against direct simulation, and choose one for a flow with walls.</dd></div></dl>
+  <dl class="facts" data-b="859356e"><div><dt>Level</dt><dd>Graduate.</dd></div><div><dt>Before you start</dt><dd><a class="need" href="turbulence-statistics.html">Turbulence statistics and spectra</a>. <a class="need" href="rans-les-dns.html">RANS, LES and DNS</a>. Index notation.</dd></div><div><dt>Afterwards you can</dt><dd>derive the filtered equations, explain the constant of a subgrid model, test a model against direct simulation, and choose one for a flow with walls.</dd></div></dl>
   </div>
   <div class="r"><div>
     <h2 data-b="b36a2b7">The idea</h2>
@@ -252,6 +253,7 @@
   <ul class="refs"><li data-b="a483742"><b>Playground:</b> <a href="../playgrounds/what-the-grid-sees.html">what the grid sees</a>.</li><li data-b="07d77e2"><b>Colab notebook:</b> <a href="https://colab.research.google.com/github/kursatkara/open-aerodynamics/blob/master/notebooks/subgrid-models.ipynb">a small spectral code: direct simulation, filtering, tests of three models, and an LES</a>, with exercises.</li><li data-b="49050da">S. B. Pope, <i>Turbulent Flows</i>, Cambridge University Press, 2000. Chapter 13.</li><li data-b="9aa8dcd">C. Meneveau and J. Katz, “Scale-invariance and turbulence models for large-eddy simulation,” <i>Annual Review of Fluid Mechanics</i> 32, 2000.</li><li data-b="25d9982">M. Germano, U. Piomelli, P. Moin and W. H. Cabot, “A dynamic subgrid-scale eddy viscosity model,” <i>Physics of Fluids A</i> 3, 1760–1765, 1991.</li><li data-b="009a74a">S. B. Pope, “Ten questions concerning the large-eddy simulation of turbulent flows,” <i>New Journal of Physics</i> 6, 35, 2004.</li><li data-b="a363912">A. W. Vreman, “An eddy-viscosity subgrid-scale model for turbulent shear flow,” <i>Physics of Fluids</i> 16, 3670, 2004.</li><li data-b="c75b030">F. Nicoud, H. Baya Toda, O. Cabrit, S. Bose and J. Lee, “Using singular values to build a subgrid-scale model for large eddy simulations,” <i>Physics of Fluids</i> 23, 085106, 2011.</li></ul>
 <p class="pfoot"><span>Filtering and Subgrid Models · Open Aerodynamics</span><span>13</span></p></section></div>
 </div></div>
+<p class="finish"><button type="button" class="btn" id="bDone" aria-pressed="false">Mark this section as finished</button><span class="note">Kept in this browser only.</span></p>
 <nav class="beside" aria-label="Sections before and after"><a class="was" href="rans-les-dns.html"><small>Previous</small>RANS, LES and DNS</a><a class="next" href="walls-in-les.html"><small>Next</small>Walls in Large-Eddy Simulation</a></nav>
 <div id="slides" hidden>
 <div class="sheet"><section class="slide title" id="s-title" aria-label="Filtering and subgrid models">
@@ -384,6 +386,6 @@
 <script type="application/json" id="data">{"slug":"subgrid-models","title":"Filtering and Subgrid Models","near":{"n-idea":"s-title","s-title":"n-idea","n-filter":"s-filter","s-filter":"n-filter","n-equations":"s-equations","s-equations":"n-equations","n-smagorinsky":"s-smagorinsky","s-smagorinsky":"n-smagorinsky","n-prior":"s-prior","s-prior":"n-prior","n-post":"s-post","s-post":"n-post","n-dynamic":"s-dynamic","s-dynamic":"n-dynamic","n-walls":"s-walls","s-walls":"n-walls","n-more":"s-summary","s-summary":"n-more","s-blank":"n-more","n-practice1":"s-blank","n-practice2":"s-blank","n-practice3":"s-blank","n-reference":"s-blank"},"pdf":{"notes":"subgrid-models-notes.pdf?v=00f7b2f0","slides":"subgrid-models-slides.pdf?v=3b9c5096"},"map":"../assets/subgrid-models.map.json?v=83e8c8f8","lib":"../assets/pdf-lib.min.js?v=72c052d9"}</script>
 
 <dialog class="find" id="find" aria-label="Search"><form method="dialog"><input type="search" id="q" aria-label="Search topics, pages and playgrounds" placeholder="Search topics, pages and playgrounds" autocomplete="off" spellcheck="false"><button class="btn">Close</button></form><p class="note" id="found" role="status"></p><ol id="hits"></ol></dialog>
-<script src="../assets/subgrid-models.js?v=63ee02b7"></script>
+<script src="../assets/subgrid-models.js?v=f5f04e6f"></script>
 </body>
 </html>

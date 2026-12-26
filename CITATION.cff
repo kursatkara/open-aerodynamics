@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: If you use Open Aerodynamics, please cite it as below.
+type: software
+title: "Open Aerodynamics: Interactive lessons from fundamentals to research"
+authors:
+  - family-names: Kara
+    given-names: Kursat
+    affiliation: Oklahoma State University
+version: 1.0.0
+date-released: "2026-12-26"
+url: https://kursatkara.github.io/open-aerodynamics/
+repository-code: https://github.com/kursatkara/open-aerodynamics
+license:
+  - CC-BY-4.0
+  - MIT

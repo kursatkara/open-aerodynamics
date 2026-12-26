@@ -13,6 +13,7 @@ const { site, sections, OUT, build } = require('./build.js');
       await page.goto(pathToFileURL(path.join(OUT, 'learn', S.slug + '.html')) + '#' + kind); await page.evaluate(() => window.Reader.ready);
       const r = await page.evaluate(({ kind, base }) => {
         document.getElementById('notes').hidden = kind !== 'notes'; document.getElementById('slides').hidden = kind !== 'slides'; document.querySelectorAll('.sheet,#roll,#notes,.lines').forEach(s => s.removeAttribute('style'));
+        document.querySelectorAll('main a.need').forEach(a => { const p = a.parentNode; a.replaceWith(...a.childNodes); p.normalize(); });      // the links to earlier sections are for the website only
         document.querySelectorAll('main a[href]').forEach(a => { a.href = new URL(a.getAttribute('href'), base).href; });
         const l = [...document.querySelectorAll('#' + kind + ' .sheet > *')]; return { n: l.length, map: Object.fromEntries(l.map(p => { const t = p.getBoundingClientRect().top; return [p.id, Object.fromEntries([...p.querySelectorAll('[data-b]')].map(b => [b.dataset.b, +(b.getBoundingClientRect().top - t).toFixed(1)]))]; })) };
       }, { kind, base: site.base + 'learn/' + S.slug + '.html' }); Object.assign(map, r.map);

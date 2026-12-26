@@ -22,10 +22,10 @@
 <link rel="manifest" href="../manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="Open Aerodynamics">
 <script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);var k=JSON.parse(localStorage.getItem("oa-look")||"{}");if(k.look)document.documentElement.setAttribute("data-look",k.look);if(k.lines)document.documentElement.setAttribute("data-lines",k.lines);}catch(e){}</script>
-<link rel="stylesheet" href="../assets/style.css?v=b89eaaac">
+<link rel="stylesheet" href="../assets/style.css?v=e0b6a3ad">
 <link rel="stylesheet" href="../assets/math.css?v=92e9394e">
 </head>
-<body class="reader" data-part="13" data-here="Topics" data-search="assets/search.js?v=fb1500e7">
+<body class="reader" data-part="13" data-here="Topics" data-search="assets/search.js?v=4e6a9193" data-words="assets/search-text.js?v=a8a4f96c">
 <a class="skip" href="#main">Skip to the content</a>
 <header class="bar">
   <a class="brand" href="../index.html" aria-label="Open Aerodynamics, home"><img src="../assets/icon.svg" alt="" width="30" height="30"><span>Open Aerodynamics</span></a>
@@ -46,12 +46,13 @@
     <li><a href="flow-over-a-flight-deck-notes.pdf">Notes as a PDF, without marks</a></li>
     <li><a href="flow-over-a-flight-deck-slides.pdf">Slides as a PDF, without marks</a></li>
     <li><a href="wind-over-the-deck.html">Next: Wind over the Deck</a></li>
-    <li><a href="https://github.com/kursatkara/open-aerodynamics/issues/new?title=Flow%20over%20a%20Flight%20Deck%3A%20">Ask or comment</a></li>
+    <li><a href="https://github.com/kursatkara/open-aerodynamics/issues/new?title=Flow%20over%20a%20Flight%20Deck%3A%20">Ask or report an error</a></li>
   </ol>
   <p class="note">Marks stay on this device, in this browser. Text and figures: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Code: <a href="https://github.com/kursatkara/open-aerodynamics/blob/master/LICENSE">MIT</a>.</p>
 </aside>
 <main id="main">
 <nav class="crumb" aria-label="You are here"><ol><li><a href="../index.html">Home</a></li><li class="t3"><a href="../index.html#theme-t3">Simulation and real environments</a></li><li><a href="../index.html#part-13">Ship airwakes</a></li><li><span aria-current="page">Flow over a Flight Deck</span></li></ol><span class="count">Section 1 of 3</span></nav>
+<p class="state"><span>About 1½ hours with practice</span><a href="../about.html#status" title="Its numbers were checked by calculation. It describes recent research, in part from abstracts, or uses small simulations made for this site. Kursat Kara has not yet reviewed it.">Research preview</a><span class="tally" data-progress="flow-over-a-flight-deck" data-of="6" hidden></span></p>
 <div id="notes"><div id="roll">
 <div class="sheet"><section class="page" id="n-idea" aria-label="The idea">
   <div class="first">
@@ -59,7 +60,7 @@
     <h1 data-b="b91e25f">Flow over a Flight Deck</h1>
     <dl class="facts" data-b="5dbb0e0">
       <div><dt>Level</dt><dd>Undergraduate. Two pages near the end are for graduate students.</dd></div>
-      <div><dt>Before you start</dt><dd>Boundary layers and separation, Bernoulli’s equation, mean and standard deviation of a velocity.</dd></div>
+      <div><dt>Before you start</dt><dd><a class="need" href="separation-and-drag-reduction.html">Boundary layers and separation</a>, <a class="need" href="conservation-laws.html#n-bernoulli">Bernoulli’s equation</a>, mean and standard deviation of a velocity.</dd></div>
       <div><dt>Afterwards you can</dt><dd>explain the flow behind a step and behind a hangar, say what a pilot meets above the deck, and turn frequencies from a model into those of a ship.</dd></div>
     </dl>
   </div>
@@ -273,6 +274,7 @@
   </ul>
 <p class="pfoot"><span>Flow over a Flight Deck · Open Aerodynamics</span><span>15</span></p></section></div>
 </div></div>
+<p class="finish"><button type="button" class="btn" id="bDone" aria-pressed="false">Mark this section as finished</button><span class="note">Kept in this browser only.</span></p>
 <nav class="beside" aria-label="Sections before and after"><a class="was" href="wind-in-cities.html"><small>Previous</small>Wind in Cities</a><a class="next" href="wind-over-the-deck.html"><small>Next</small>Wind over the Deck</a></nav>
 <div id="slides" hidden>
 <div class="sheet"><section class="slide title" id="s-title" aria-label="Flow over a flight deck">
@@ -389,6 +391,6 @@
 <script type="application/json" id="data">{"slug":"flow-over-a-flight-deck","title":"Flow over a Flight Deck","near":{"n-idea":"s-title","s-title":"n-idea","n-step":"s-step","s-step":"n-step","n-explore":"s-live","s-live":"n-explore","n-length":"s-length","s-length":"n-length","n-deck":"s-top","s-top":"n-deck","n-press":"s-press","s-press":"n-press","n-pilot":"s-pilot","s-pilot":"n-pilot","n-freq":"s-pilot","n-scale":"s-freq","s-freq":"n-scale","n-lean":"s-lean","s-lean":"n-lean","n-compute":"s-compute","s-compute":"n-compute","s-summary":"n-compute","s-board":"n-compute","n-practice1":"s-board","n-practice2":"s-board","n-practice3":"s-board","n-reference":"s-board"},"pdf":{"notes":"flow-over-a-flight-deck-notes.pdf?v=57965b22","slides":"flow-over-a-flight-deck-slides.pdf?v=c7d9850f"},"map":"../assets/flow-over-a-flight-deck.map.json?v=d6af5b63","lib":"../assets/pdf-lib.min.js?v=72c052d9"}</script>
 
 <dialog class="find" id="find" aria-label="Search"><form method="dialog"><input type="search" id="q" aria-label="Search topics, pages and playgrounds" placeholder="Search topics, pages and playgrounds" autocomplete="off" spellcheck="false"><button class="btn">Close</button></form><p class="note" id="found" role="status"></p><ol id="hits"></ol></dialog>
-<script src="../assets/flow-over-a-flight-deck.js?v=197858e1"></script>
+<script src="../assets/flow-over-a-flight-deck.js?v=0aa56aee"></script>
 </body>
 </html>

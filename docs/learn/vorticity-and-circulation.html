@@ -22,10 +22,10 @@
 <link rel="manifest" href="../manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="Open Aerodynamics">
 <script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);var k=JSON.parse(localStorage.getItem("oa-look")||"{}");if(k.look)document.documentElement.setAttribute("data-look",k.look);if(k.lines)document.documentElement.setAttribute("data-lines",k.lines);}catch(e){}</script>
-<link rel="stylesheet" href="../assets/style.css?v=b89eaaac">
+<link rel="stylesheet" href="../assets/style.css?v=e0b6a3ad">
 <link rel="stylesheet" href="../assets/math.css?v=92e9394e">
 </head>
-<body class="reader" data-part="1" data-here="Topics" data-search="assets/search.js?v=fb1500e7">
+<body class="reader" data-part="1" data-here="Topics" data-search="assets/search.js?v=4e6a9193" data-words="assets/search-text.js?v=a8a4f96c">
 <a class="skip" href="#main">Skip to the content</a>
 <header class="bar">
   <a class="brand" href="../index.html" aria-label="Open Aerodynamics, home"><img src="../assets/icon.svg" alt="" width="30" height="30"><span>Open Aerodynamics</span></a>
@@ -46,18 +46,19 @@
     <li><a href="vorticity-and-circulation-notes.pdf">Notes as a PDF, without marks</a></li>
     <li><a href="vorticity-and-circulation-slides.pdf">Slides as a PDF, without marks</a></li>
     <li><a href="conservation-laws.html">Before: Conservation Laws</a></li><li><a href="wind-tunnels-and-measurement.html">Next: Wind Tunnels and Measurement</a></li>
-    <li><a href="https://github.com/kursatkara/open-aerodynamics/issues/new?title=Vorticity%20and%20Circulation%3A%20">Ask or comment</a></li>
+    <li><a href="https://github.com/kursatkara/open-aerodynamics/issues/new?title=Vorticity%20and%20Circulation%3A%20">Ask or report an error</a></li>
   </ol>
   <p class="note">Marks stay on this device, in this browser. Text and figures: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Code: <a href="https://github.com/kursatkara/open-aerodynamics/blob/master/LICENSE">MIT</a>.</p>
 </aside>
 <main id="main">
 <nav class="crumb" aria-label="You are here"><ol><li><a href="../index.html">Home</a></li><li class="t1"><a href="../index.html#theme-t1">Fundamentals</a></li><li><a href="../index.html#part-1">Foundations</a></li><li><span aria-current="page">Vorticity and Circulation</span></li></ol><span class="count">Section 3 of 4</span></nav>
+<p class="state"><span>About 1½ hours with practice</span><a href="../about.html#status" title="Results in its text were calculated a second time with separate code. Kursat Kara has not yet reviewed it.">Checked by calculation</a><span class="tally" data-progress="vorticity-and-circulation" data-of="6" hidden></span></p>
 <div id="notes"><div id="roll">
 <div class="sheet"><section class="page" id="n-idea" aria-label="The idea">
   <div class="first">
   <p class="eyebrow" data-b="b7c6140">Foundations</p>
   <h1 data-b="ce2a987">Vorticity and Circulation</h1>
-  <dl class="facts" data-b="0e5d243"><div><dt>Level</dt><dd>Undergraduate. Three pages near the end are for graduate students.</dd></div><div><dt>Before you start</dt><dd>Conservation of mass, and partial derivatives.</dd></div><div><dt>Afterwards you can</dt><dd>say whether a flow turns, compute the circulation around a curve, and find the velocity and the pressure of a vortex.</dd></div></dl>
+  <dl class="facts" data-b="0e5d243"><div><dt>Level</dt><dd>Undergraduate. Three pages near the end are for graduate students.</dd></div><div><dt>Before you start</dt><dd><a class="need" href="conservation-laws.html#n-mass">Conservation of mass</a>, and partial derivatives.</dd></div><div><dt>Afterwards you can</dt><dd>say whether a flow turns, compute the circulation around a curve, and find the velocity and the pressure of a vortex.</dd></div></dl>
   </div>
   <div class="r"><div>
     <h2 data-b="b36a2b7">The idea</h2>
@@ -285,6 +286,7 @@
   <ul class="refs"><li data-b="267532f"><b>Playground:</b> <a href="../playgrounds/potential-flow-builder.html">build a flow</a> from vortices, sources and a stream.</li><li data-b="170a8f2"><b>Colab notebook:</b> <a href="https://colab.research.google.com/github/kursatkara/open-aerodynamics/blob/master/notebooks/vorticity-and-circulation.ipynb">vorticity from velocity data, moving vortices, and the Q criterion</a>, with exercises.</li><li data-b="79ce39a">P. G. Saffman, <i>Vortex Dynamics</i>, Cambridge University Press, 1992.</li><li data-b="f7b405c">J. C. R. Hunt, A. A. Wray and P. Moin, “Eddies, streams, and convergence zones in turbulent flows,” Center for Turbulence Research Report CTR-S88, 1988, pp. 193–208.</li><li data-b="8a00dde">J. Jeong and F. Hussain, “On the identification of a vortex,” <i>J. Fluid Mech.</i> 285, 1995, pp. 69–94.</li><li data-b="54ed4dd">J. M. Burgers, “A mathematical model illustrating the theory of turbulence,” <i>Adv. Appl. Mech.</i> 1, 1948, pp. 171–199.</li></ul>
 <p class="pfoot"><span>Vorticity and Circulation · Open Aerodynamics</span><span>16</span></p></section></div>
 </div></div>
+<p class="finish"><button type="button" class="btn" id="bDone" aria-pressed="false">Mark this section as finished</button><span class="note">Kept in this browser only.</span></p>
 <nav class="beside" aria-label="Sections before and after"><a class="was" href="conservation-laws.html"><small>Previous</small>Conservation Laws</a><a class="next" href="wind-tunnels-and-measurement.html"><small>Next</small>Wind Tunnels and Measurement</a></nav>
 <div id="slides" hidden>
 <div class="sheet"><section class="slide title" id="s-title" aria-label="Vorticity and circulation">
@@ -459,6 +461,6 @@
 <script type="application/json" id="data">{"slug":"vorticity-and-circulation","title":"Vorticity and Circulation","near":{"n-idea":"s-title","s-title":"n-idea","n-element":"s-element","s-element":"n-element","n-linear":"s-linear","s-linear":"n-linear","n-circulation":"s-circulation","s-circulation":"n-circulation","n-vortex":"s-vortex","s-vortex":"n-vortex","n-core":"s-core","s-core":"n-core","n-potential":"s-potential","s-potential":"n-potential","n-theorems":"s-potential","n-pair":"s-pair","s-pair":"n-pair","s-example4":"n-pair","n-transport":"s-transport","s-transport":"n-transport","n-burgers":"s-transport","n-identify":"s-identify","s-identify":"n-identify","s-summary":"n-identify","s-blank":"n-identify","n-practice1":"s-blank","n-practice2":"s-blank","n-practice3":"s-blank","n-reference":"s-blank"},"pdf":{"notes":"vorticity-and-circulation-notes.pdf?v=4f7c00a6","slides":"vorticity-and-circulation-slides.pdf?v=0a11b745"},"map":"../assets/vorticity-and-circulation.map.json?v=39bd92cc","lib":"../assets/pdf-lib.min.js?v=72c052d9"}</script>
 
 <dialog class="find" id="find" aria-label="Search"><form method="dialog"><input type="search" id="q" aria-label="Search topics, pages and playgrounds" placeholder="Search topics, pages and playgrounds" autocomplete="off" spellcheck="false"><button class="btn">Close</button></form><p class="note" id="found" role="status"></p><ol id="hits"></ol></dialog>
-<script src="../assets/vorticity-and-circulation.js?v=3baf7d63"></script>
+<script src="../assets/vorticity-and-circulation.js?v=e784f177"></script>
 </body>
 </html>

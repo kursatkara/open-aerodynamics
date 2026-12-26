@@ -22,10 +22,10 @@
 <link rel="manifest" href="../manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="Open Aerodynamics">
 <script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);var k=JSON.parse(localStorage.getItem("oa-look")||"{}");if(k.look)document.documentElement.setAttribute("data-look",k.look);if(k.lines)document.documentElement.setAttribute("data-lines",k.lines);}catch(e){}</script>
-<link rel="stylesheet" href="../assets/style.css?v=b89eaaac">
+<link rel="stylesheet" href="../assets/style.css?v=e0b6a3ad">
 <link rel="stylesheet" href="../assets/math.css?v=92e9394e">
 </head>
-<body class="reader" data-part="15" data-here="Topics" data-search="assets/search.js?v=fb1500e7">
+<body class="reader" data-part="15" data-here="Topics" data-search="assets/search.js?v=4e6a9193" data-words="assets/search-text.js?v=a8a4f96c">
 <a class="skip" href="#main">Skip to the content</a>
 <header class="bar">
   <a class="brand" href="../index.html" aria-label="Open Aerodynamics, home"><img src="../assets/icon.svg" alt="" width="30" height="30"><span>Open Aerodynamics</span></a>
@@ -46,12 +46,13 @@
     <li><a href="least-squares-notes.pdf">Notes as a PDF, without marks</a></li>
     <li><a href="least-squares-slides.pdf">Slides as a PDF, without marks</a></li>
     <li><a href="svd-and-pca.html">Next: Patterns in Data: SVD and PCA</a></li>
-    <li><a href="https://github.com/kursatkara/open-aerodynamics/issues/new?title=Fitting%20Data%20with%20Least%20Squares%3A%20">Ask or comment</a></li>
+    <li><a href="https://github.com/kursatkara/open-aerodynamics/issues/new?title=Fitting%20Data%20with%20Least%20Squares%3A%20">Ask or report an error</a></li>
   </ol>
   <p class="note">Marks stay on this device, in this browser. Text and figures: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Code: <a href="https://github.com/kursatkara/open-aerodynamics/blob/master/LICENSE">MIT</a>.</p>
 </aside>
 <main id="main">
 <nav class="crumb" aria-label="You are here"><ol><li><a href="../index.html">Home</a></li><li class="t4"><a href="../index.html#theme-t4">Data, AI and quantum methods</a></li><li><a href="../index.html#part-15">Data-driven aerodynamics</a></li><li><span aria-current="page">Fitting Data with Least Squares</span></li></ol><span class="count">Section 1 of 9</span></nav>
+<p class="state"><span>About 1½ hours with practice</span><a href="../about.html#status" title="Results in its text were calculated a second time with separate code. Kursat Kara has not yet reviewed it.">Checked by calculation</a><span class="tally" data-progress="least-squares" data-of="6" hidden></span></p>
 <div id="notes"><div id="roll">
 <div class="sheet"><section class="page" id="n-idea" aria-label="The idea">
   <div class="first">
@@ -59,7 +60,7 @@
     <h1 data-b="f12b8af">Fitting Data with Least Squares</h1>
     <dl class="facts" data-b="2c3629d">
       <div><dt>Level</dt><dd>Undergraduate. Two pages near the end are for graduate students.</dd></div>
-      <div><dt>Before you start</dt><dd>Matrix multiplication, derivatives, and the lift and drag coefficients of an airfoil.</dd></div>
+      <div><dt>Before you start</dt><dd>Matrix multiplication, derivatives, and <a class="need" href="airfoil-shapes-and-forces.html#n-coefficients">the lift and drag coefficients of an airfoil</a>.</dd></div>
       <div><dt>Afterwards you can</dt><dd>fit a model to measurements, say how uncertain its coefficients are, and choose a model that is neither too simple nor too flexible.</dd></div>
     </dl>
   </div>
@@ -262,6 +263,7 @@
   </ul>
 <p class="pfoot"><span>Fitting Data with Least Squares · Open Aerodynamics</span><span>13</span></p></section></div>
 </div></div>
+<p class="finish"><button type="button" class="btn" id="bDone" aria-pressed="false">Mark this section as finished</button><span class="note">Kept in this browser only.</span></p>
 <nav class="beside" aria-label="Sections before and after"><a class="was" href="drones-in-urban-wind.html"><small>Previous</small>Drones in Urban Wind</a><a class="next" href="svd-and-pca.html"><small>Next</small>Patterns in Data: SVD and PCA</a></nav>
 <div id="slides" hidden>
 <div class="sheet"><section class="slide title" id="s-title" aria-label="Fitting data with least squares">
@@ -415,6 +417,6 @@
 <script type="application/json" id="data">{"slug":"least-squares","title":"Fitting Data with Least Squares","near":{"n-idea":"s-title","s-title":"n-idea","n-problem":"s-problem","s-problem":"n-problem","s-normal":"n-problem","n-geometry":"s-geometry","s-geometry":"n-geometry","s-example1":"n-geometry","n-uncertainty":"s-uncertainty","s-uncertainty":"n-uncertainty","s-band":"n-uncertainty","n-polar":"s-polar","s-polar":"n-polar","n-explore":"s-live","s-live":"n-explore","n-qr":"s-qr","s-qr":"n-qr","n-ridge":"s-ridge","s-ridge":"n-ridge","n-weights":"s-summary","s-summary":"n-weights","s-board":"n-weights","n-practice1":"s-board","n-practice2":"s-board","n-practice3":"s-board","n-reference":"s-board"},"pdf":{"notes":"least-squares-notes.pdf?v=95851b6a","slides":"least-squares-slides.pdf?v=8c957394"},"map":"../assets/least-squares.map.json?v=7652f53c","lib":"../assets/pdf-lib.min.js?v=72c052d9"}</script>
 
 <dialog class="find" id="find" aria-label="Search"><form method="dialog"><input type="search" id="q" aria-label="Search topics, pages and playgrounds" placeholder="Search topics, pages and playgrounds" autocomplete="off" spellcheck="false"><button class="btn">Close</button></form><p class="note" id="found" role="status"></p><ol id="hits"></ol></dialog>
-<script src="../assets/least-squares.js?v=88cf8f34"></script>
+<script src="../assets/least-squares.js?v=8397061f"></script>
 </body>
 </html>

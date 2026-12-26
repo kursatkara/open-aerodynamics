@@ -22,10 +22,10 @@
 <link rel="manifest" href="../manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="Open Aerodynamics">
 <script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);var k=JSON.parse(localStorage.getItem("oa-look")||"{}");if(k.look)document.documentElement.setAttribute("data-look",k.look);if(k.lines)document.documentElement.setAttribute("data-lines",k.lines);}catch(e){}</script>
-<link rel="stylesheet" href="../assets/style.css?v=b89eaaac">
+<link rel="stylesheet" href="../assets/style.css?v=e0b6a3ad">
 <link rel="stylesheet" href="../assets/math.css?v=92e9394e">
 </head>
-<body class="reader" data-part="10" data-here="Topics" data-search="assets/search.js?v=fb1500e7">
+<body class="reader" data-part="10" data-here="Topics" data-search="assets/search.js?v=4e6a9193" data-words="assets/search-text.js?v=a8a4f96c">
 <a class="skip" href="#main">Skip to the content</a>
 <header class="bar">
   <a class="brand" href="../index.html" aria-label="Open Aerodynamics, home"><img src="../assets/icon.svg" alt="" width="30" height="30"><span>Open Aerodynamics</span></a>
@@ -46,12 +46,13 @@
     <li><a href="damping-from-flight-data-notes.pdf">Notes as a PDF, without marks</a></li>
     <li><a href="damping-from-flight-data-slides.pdf">Slides as a PDF, without marks</a></li>
     <li><a href="dynamic-stability.html">Before: Dynamic Stability of Capsules</a></li>
-    <li><a href="https://github.com/kursatkara/open-aerodynamics/issues/new?title=Pitch%20Damping%20from%20Flight%20Data%3A%20">Ask or comment</a></li>
+    <li><a href="https://github.com/kursatkara/open-aerodynamics/issues/new?title=Pitch%20Damping%20from%20Flight%20Data%3A%20">Ask or report an error</a></li>
   </ol>
   <p class="note">Marks stay on this device, in this browser. Text and figures: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Code: <a href="https://github.com/kursatkara/open-aerodynamics/blob/master/LICENSE">MIT</a>.</p>
 </aside>
 <main id="main">
 <nav class="crumb" aria-label="You are here"><ol><li><a href="../index.html">Home</a></li><li class="t2"><a href="../index.html#theme-t2">Advanced flow physics</a></li><li><a href="../index.html#part-10">Entry vehicles</a></li><li><span aria-current="page">Pitch Damping from Flight Data</span></li></ol><span class="count">Section 4 of 4</span></nav>
+<p class="state"><span>About 2 hours with practice</span><a href="../about.html#status" title="Its numbers were checked by calculation. It describes recent research, in part from abstracts, or uses small simulations made for this site. Kursat Kara has not yet reviewed it.">Research preview</a><span class="tally" data-progress="damping-from-flight-data" data-of="8" hidden></span></p>
 <div id="notes"><div id="roll">
 <div class="sheet"><section class="page" id="n-idea" aria-label="The idea">
   <div class="first">
@@ -59,7 +60,7 @@
     <h1 data-b="2b07e71">Pitch Damping from Flight Data</h1>
     <dl class="facts" data-b="adb5f92">
       <div><dt>Level</dt><dd>Graduate.</dd></div>
-      <div><dt>Before you start</dt><dd>The section on dynamic stability, and the section on least squares.</dd></div>
+      <div><dt>Before you start</dt><dd><a class="need" href="dynamic-stability.html">The section on dynamic stability</a>, and <a class="need" href="least-squares.html">the section on least squares</a>.</dd></div>
       <div><dt>Afterwards you can</dt><dd>estimate damping coefficients from a few measured angles, give their uncertainty, plan a test that determines them, and combine a test with a simulation that may be biased.</dd></div>
     </dl>
   </div>
@@ -253,6 +254,7 @@
   </ul>
 <p class="pfoot"><span>Pitch Damping from Flight Data · Open Aerodynamics</span><span>14</span></p></section></div>
 </div></div>
+<p class="finish"><button type="button" class="btn" id="bDone" aria-pressed="false">Mark this section as finished</button><span class="note">Kept in this browser only.</span></p>
 <nav class="beside" aria-label="Sections before and after"><a class="was" href="dynamic-stability.html"><small>Previous</small>Dynamic Stability of Capsules</a><a class="next" href="turbulence-statistics.html"><small>Next</small>Turbulence Statistics and Spectra</a></nav>
 <div id="slides" hidden>
 <div class="sheet"><section class="slide title" id="s-title" aria-label="Pitch damping from flight data">
@@ -411,6 +413,6 @@
 <script type="application/json" id="data">{"slug":"damping-from-flight-data","title":"Pitch Damping from Flight Data","near":{"n-idea":"s-title","s-title":"n-idea","n-tests":"s-tests","s-tests":"n-tests","s-scale":"n-tests","n-fit":"s-fit","s-fit":"n-fit","s-gn":"n-fit","n-sure":"s-sure","s-sure":"n-sure","s-example2":"n-sure","n-pair":"s-mean","s-mean":"n-pair","s-pair":"n-pair","n-bayes":"s-bayes","s-bayes":"n-bayes","s-post":"n-bayes","n-num":"s-num","s-num":"n-num","n-fuse":"s-fuse","s-fuse":"n-fuse","s-example4":"n-fuse","n-research":"s-research","s-research":"n-research","s-summary":"n-research","s-board":"n-research","n-practice1":"s-board","n-practice2":"s-board","n-practice3":"s-board","n-practice4":"s-board","n-reference":"s-board"},"pdf":{"notes":"damping-from-flight-data-notes.pdf?v=1968fe81","slides":"damping-from-flight-data-slides.pdf?v=5ce59c61"},"map":"../assets/damping-from-flight-data.map.json?v=8a8a340d","lib":"../assets/pdf-lib.min.js?v=72c052d9"}</script>
 
 <dialog class="find" id="find" aria-label="Search"><form method="dialog"><input type="search" id="q" aria-label="Search topics, pages and playgrounds" placeholder="Search topics, pages and playgrounds" autocomplete="off" spellcheck="false"><button class="btn">Close</button></form><p class="note" id="found" role="status"></p><ol id="hits"></ol></dialog>
-<script src="../assets/damping-from-flight-data.js?v=d54255ac"></script>
+<script src="../assets/damping-from-flight-data.js?v=46ac616c"></script>
 </body>
 </html>

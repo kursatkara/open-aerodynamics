@@ -22,10 +22,10 @@
 <link rel="manifest" href="../manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="Open Aerodynamics">
 <script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);var k=JSON.parse(localStorage.getItem("oa-look")||"{}");if(k.look)document.documentElement.setAttribute("data-look",k.look);if(k.lines)document.documentElement.setAttribute("data-lines",k.lines);}catch(e){}</script>
-<link rel="stylesheet" href="../assets/style.css?v=b89eaaac">
+<link rel="stylesheet" href="../assets/style.css?v=e0b6a3ad">
 <link rel="stylesheet" href="../assets/math.css?v=92e9394e">
 </head>
-<body class="reader" data-part="15" data-here="Topics" data-search="assets/search.js?v=fb1500e7">
+<body class="reader" data-part="15" data-here="Topics" data-search="assets/search.js?v=4e6a9193" data-words="assets/search-text.js?v=a8a4f96c">
 <a class="skip" href="#main">Skip to the content</a>
 <header class="bar">
   <a class="brand" href="../index.html" aria-label="Open Aerodynamics, home"><img src="../assets/icon.svg" alt="" width="30" height="30"><span>Open Aerodynamics</span></a>
@@ -46,12 +46,13 @@
     <li><a href="autoencoders-notes.pdf">Notes as a PDF, without marks</a></li>
     <li><a href="autoencoders-slides.pdf">Slides as a PDF, without marks</a></li>
     <li><a href="governing-equations.html">Before: Discovering Governing Equations</a></li>
-    <li><a href="https://github.com/kursatkara/open-aerodynamics/issues/new?title=Autoencoders%3A%20">Ask or comment</a></li>
+    <li><a href="https://github.com/kursatkara/open-aerodynamics/issues/new?title=Autoencoders%3A%20">Ask or report an error</a></li>
   </ol>
   <p class="note">Marks stay on this device, in this browser. Text and figures: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Code: <a href="https://github.com/kursatkara/open-aerodynamics/blob/master/LICENSE">MIT</a>.</p>
 </aside>
 <main id="main">
 <nav class="crumb" aria-label="You are here"><ol><li><a href="../index.html">Home</a></li><li class="t4"><a href="../index.html#theme-t4">Data, AI and quantum methods</a></li><li><a href="../index.html#part-15">Data-driven aerodynamics</a></li><li><span aria-current="page">Autoencoders</span></li></ol><span class="count">Section 9 of 9</span></nav>
+<p class="state"><span>About 1½ hours with practice</span><a href="../about.html#status" title="Results in its text were calculated a second time with separate code. Kursat Kara has not yet reviewed it.">Checked by calculation</a><span class="tally" data-progress="autoencoders" data-of="6" hidden></span></p>
 <div id="notes"><div id="roll">
 <div class="sheet"><section class="page" id="n-idea" aria-label="The idea">
   <div class="first">
@@ -59,7 +60,7 @@
     <h1 data-b="78a2914">Autoencoders</h1>
     <dl class="facts" data-b="e8626e2">
       <div><dt>Level</dt><dd>Graduate. The first five pages are also for advanced undergraduates.</dd></div>
-      <div><dt>Before you start</dt><dd>Proper orthogonal decomposition (POD) and least squares.</dd></div>
+      <div><dt>Before you start</dt><dd><a class="need" href="proper-orthogonal-decomposition.html">Proper orthogonal decomposition (POD)</a> and <a class="need" href="least-squares.html">least squares</a>.</dd></div>
       <div><dt>Afterwards you can</dt><dd>describe a flow by a few numbers with a nonlinear map, train and test such a map, and say when POD is the better choice.</dd></div>
     </dl>
   </div>
@@ -237,6 +238,7 @@
   </ul>
 <p class="pfoot"><span>Autoencoders · Open Aerodynamics</span><span>12</span></p></section></div>
 </div></div>
+<p class="finish"><button type="button" class="btn" id="bDone" aria-pressed="false">Mark this section as finished</button><span class="note">Kept in this browser only.</span></p>
 <nav class="beside" aria-label="Sections before and after"><a class="was" href="governing-equations.html"><small>Previous</small>Discovering Governing Equations</a><a class="next" href="neural-networks.html"><small>Next</small>Neural Networks</a></nav>
 <div id="slides" hidden>
 <div class="sheet"><section class="slide title" id="s-title" aria-label="Autoencoders">
@@ -367,6 +369,6 @@
 <script type="application/json" id="data">{"slug":"autoencoders","title":"Autoencoders","near":{"n-idea":"s-title","s-title":"n-idea","s-idea":"n-idea","n-linear":"s-linear","s-linear":"n-linear","s-example1":"n-linear","n-network":"s-network","s-network":"n-network","s-polar":"n-network","n-train":"s-train","s-train":"n-train","s-example2":"n-train","n-wake":"s-wake","s-wake":"n-wake","n-explore":"s-live","s-live":"n-explore","n-ring":"s-ring","s-ring":"n-ring","n-codes":"s-codes","s-codes":"n-codes","s-summary":"n-codes","s-board":"n-codes","n-practice1":"s-board","n-practice2":"s-board","n-practice3":"s-board","n-reference":"s-board"},"pdf":{"notes":"autoencoders-notes.pdf?v=d0f86580","slides":"autoencoders-slides.pdf?v=758cc92e"},"map":"../assets/autoencoders.map.json?v=dcfaf7f1","lib":"../assets/pdf-lib.min.js?v=72c052d9"}</script>
 
 <dialog class="find" id="find" aria-label="Search"><form method="dialog"><input type="search" id="q" aria-label="Search topics, pages and playgrounds" placeholder="Search topics, pages and playgrounds" autocomplete="off" spellcheck="false"><button class="btn">Close</button></form><p class="note" id="found" role="status"></p><ol id="hits"></ol></dialog>
-<script src="../assets/autoencoders.js?v=28ae3d73"></script>
+<script src="../assets/autoencoders.js?v=422298f4"></script>
 </body>
 </html>

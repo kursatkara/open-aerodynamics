@@ -10,15 +10,17 @@
     <li><a href="{{slug}}-notes.pdf">Notes as a PDF, without marks</a></li>
     <li><a href="{{slug}}-slides.pdf">Slides as a PDF, without marks</a></li>
     {{beside}}
-    <li><a href="{{ask}}">Ask or comment</a></li>
+    <li><a href="{{ask}}">Ask or report an error</a></li>
   </ol>
   <p class="note">Marks stay on this device, in this browser. {{license}}</p>
 </aside>
 <main id="main">
 {{crumb}}
+{{state}}
 <div id="notes"><div id="roll">
 {{notes}}
 </div></div>
+<p class="finish"><button type="button" class="btn" id="bDone" aria-pressed="false">Mark this section as finished</button><span class="note">Kept in this browser only.</span></p>
 {{steps}}
 <div id="slides" hidden>
 {{slides}}

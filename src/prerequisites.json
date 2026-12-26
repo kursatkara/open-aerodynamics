@@ -1,0 +1,236 @@
+{
+ "vorticity-and-circulation": {
+  "Conservation of mass": "conservation-laws#n-mass"
+ },
+ "wind-tunnels-and-measurement": {
+  "Similarity": "similarity-and-atmosphere",
+  "conservation of mass": "conservation-laws#n-mass",
+  "Bernoulli’s equation": "conservation-laws#n-bernoulli"
+ },
+ "elementary-flows": {
+  "Vorticity": "vorticity-and-circulation",
+  "the stream function and the velocity potential": "vorticity-and-circulation#n-potential"
+ },
+ "lifting-cylinder": {
+  "Elementary flows": "elementary-flows",
+  "the pressure coefficient": "elementary-flows#n-cp"
+ },
+ "complex-potential": {
+  "Elementary flows": "elementary-flows",
+  "the lifting cylinder": "lifting-cylinder"
+ },
+ "airfoil-shapes-and-forces": {
+  "Bernoulli’s equation": "conservation-laws#n-bernoulli"
+ },
+ "circulation-and-kutta-condition": {
+  "Potential flow": "elementary-flows",
+  "Bernoulli’s equation": "conservation-laws#n-bernoulli"
+ },
+ "thin-airfoil-theory": {
+  "Bernoulli’s equation": "conservation-laws#n-bernoulli",
+  "circulation": "circulation-and-kutta-condition#n-circulation",
+  "the Kutta condition": "circulation-and-kutta-condition#n-kutta"
+ },
+ "panel-methods": {
+  "The vortex sheet": "thin-airfoil-theory#n-sheet",
+  "the Kutta condition": "circulation-and-kutta-condition#n-kutta"
+ },
+ "real-airfoils": {
+  "Lift and pressure from inviscid theory": "thin-airfoil-theory",
+  "The boundary layer on a flat plate": "laminar-boundary-layers#n-blasius"
+ },
+ "viscous-inviscid-coupling": {
+  "Panel methods": "panel-methods",
+  "the momentum integral": "laminar-boundary-layers#n-integral"
+ },
+ "downwash-and-trailing-vortices": {
+  "Circulation": "vorticity-and-circulation#n-circulation",
+  "the Kutta–Joukowski theorem": "circulation-and-kutta-condition#n-circulation"
+ },
+ "lifting-line-theory": {
+  "Downwash and trailing vortices": "downwash-and-trailing-vortices",
+  "the lift slope of thin airfoils": "thin-airfoil-theory#n-lift"
+ },
+ "vortex-lattice-and-swept-wings": {
+  "Horseshoe vortices": "downwash-and-trailing-vortices#n-horseshoe",
+  "lifting-line theory": "lifting-line-theory"
+ },
+ "delta-wings-and-high-lift": {
+  "Swept wings": "vortex-lattice-and-swept-wings#n-sweep",
+  "leading-edge suction": "thin-airfoil-theory#n-suction",
+  "stall": "real-airfoils#n-stall"
+ },
+ "laminar-boundary-layers": {
+  "The momentum equation": "conservation-laws#n-ns",
+  "the Reynolds number": "similarity-and-atmosphere#n-numbers"
+ },
+ "stability-and-transition": {
+  "Laminar layers": "laminar-boundary-layers"
+ },
+ "turbulent-boundary-layers": {
+  "Laminar boundary layers": "laminar-boundary-layers",
+  "transition": "stability-and-transition"
+ },
+ "separation-and-drag-reduction": {
+  "Laminar": "laminar-boundary-layers",
+  "turbulent boundary layers": "turbulent-boundary-layers"
+ },
+ "isentropic-flow": {
+  "Bernoulli’s equation": "conservation-laws#n-bernoulli",
+  "conservation of mass and momentum": "conservation-laws#n-mass"
+ },
+ "unsteady-airfoils": {
+  "Thin airfoil theory": "thin-airfoil-theory",
+  "the starting vortex": "circulation-and-kutta-condition#n-start",
+  "added mass": "lifting-cylinder#n-added"
+ },
+ "gusts": {
+  "Lift slope": "thin-airfoil-theory#n-lift",
+  "the section on airfoils in unsteady motion": "unsteady-airfoils"
+ },
+ "dynamic-stall": {
+  "Stall in steady flow": "real-airfoils#n-stall",
+  "the section on airfoils in unsteady motion": "unsteady-airfoils"
+ },
+ "sound-from-flow": {
+  "Conservation laws": "conservation-laws",
+  "speed of sound": "isentropic-flow#n-sound"
+ },
+ "jet-and-rotor-noise": {
+  "the section on sound from flow": "sound-from-flow"
+ },
+ "hypersonic-flow": {
+  "Normal": "normal-shock-waves",
+  "oblique shock waves": "oblique-shocks-expansion-waves",
+  "the expansion fan": "oblique-shocks-expansion-waves#n-expansion",
+  "lift and drag coefficients": "airfoil-shapes-and-forces#n-coefficients"
+ },
+ "ballistic-entry": {
+  "the drag coefficient": "airfoil-shapes-and-forces#n-coefficients",
+  "the Mach number": "similarity-and-atmosphere#n-numbers",
+  "a shock wave": "normal-shock-waves",
+  "a boundary layer": "laminar-boundary-layers"
+ },
+ "capsule-shapes-and-stability": {
+  "Pressure coefficient": "elementary-flows#n-cp",
+  "the section on ballistic entry": "ballistic-entry"
+ },
+ "dynamic-stability": {
+  "Static stability of capsules": "capsule-shapes-and-stability"
+ },
+ "damping-from-flight-data": {
+  "The section on dynamic stability": "dynamic-stability",
+  "the section on least squares": "least-squares"
+ },
+ "turbulence-statistics": {
+  "Turbulent boundary layers": "turbulent-boundary-layers"
+ },
+ "rans-les-dns": {
+  "Turbulence statistics and spectra": "turbulence-statistics"
+ },
+ "subgrid-models": {
+  "Turbulence statistics and spectra": "turbulence-statistics",
+  "RANS, LES and DNS": "rans-les-dns"
+ },
+ "flow-over-a-flight-deck": {
+  "Boundary layers and separation": "separation-and-drag-reduction",
+  "Bernoulli’s equation": "conservation-laws#n-bernoulli"
+ },
+ "wind-over-the-deck": {
+  "The section on the flow over a flight deck": "flow-over-a-flight-deck"
+ },
+ "helicopter-in-the-airwake": {
+  "The two sections on ship airwakes": "wind-over-the-deck",
+  "induced velocity of a rotor": "rotor-momentum-theory#n-hover"
+ },
+ "rotor-momentum-theory": {
+  "Conservation of mass, momentum and energy for a control volume": "conservation-laws",
+  "Bernoulli’s equation": "conservation-laws#n-bernoulli"
+ },
+ "blade-element-theory": {
+  "Lift and drag coefficients of an airfoil": "airfoil-shapes-and-forces#n-coefficients",
+  "the section on how a rotor makes thrust": "rotor-momentum-theory"
+ },
+ "rotors-close-together": {
+  "The section on how a rotor makes thrust": "rotor-momentum-theory"
+ },
+ "drones-in-urban-wind": {
+  "Lift and drag coefficients": "airfoil-shapes-and-forces#n-coefficients",
+  "the lift slope of a wing": "lifting-line-theory#n-aspect",
+  "The sections on rotors": "rotor-momentum-theory"
+ },
+ "least-squares": {
+  "the lift and drag coefficients of an airfoil": "airfoil-shapes-and-forces#n-coefficients"
+ },
+ "svd-and-pca": {
+  "least squares": "least-squares"
+ },
+ "proper-orthogonal-decomposition": {
+  "The SVD and principal components": "svd-and-pca"
+ },
+ "dynamic-mode-decomposition": {
+  "Least squares": "least-squares",
+  "the SVD": "svd-and-pca"
+ },
+ "flow-from-sensors": {
+  "Least squares": "least-squares",
+  "the SVD": "svd-and-pca",
+  "proper orthogonal decomposition": "proper-orthogonal-decomposition"
+ },
+ "gaussian-processes": {
+  "Least squares": "least-squares"
+ },
+ "bayesian-estimation": {
+  "Least squares": "least-squares"
+ },
+ "governing-equations": {
+  "Least squares": "least-squares"
+ },
+ "neural-networks": {
+  "Least squares": "least-squares"
+ },
+ "autoencoders": {
+  "Proper orthogonal decomposition (POD)": "proper-orthogonal-decomposition",
+  "least squares": "least-squares"
+ },
+ "surrogate-models": {
+  "Neural networks": "neural-networks",
+  "lift and drag of real airfoils": "real-airfoils"
+ },
+ "physics-informed-networks": {
+  "Neural networks": "neural-networks"
+ },
+ "neural-operators": {
+  "Neural networks": "neural-networks",
+  "surrogate models": "surrogate-models"
+ },
+ "learned-closures": {
+  "Neural networks": "neural-networks",
+  "turbulent boundary layers": "turbulent-boundary-layers",
+  "RANS and the eddy viscosity": "rans-les-dns#n-rans"
+ },
+ "differentiable-solvers": {
+  "Neural networks (the chain rule backward)": "neural-networks",
+  "panel methods": "panel-methods",
+  "thin airfoil theory": "thin-airfoil-theory"
+ },
+ "data-assimilation": {
+  "Flow fields from a few sensors": "flow-from-sensors",
+  "Bayesian estimation": "bayesian-estimation"
+ },
+ "ai-agents": {
+  "Laminar boundary layers": "laminar-boundary-layers"
+ },
+ "quantum-pde-solvers": {
+  "Qubits and measurement": "qubits-and-measurement"
+ },
+ "quantum-lattice-boltzmann": {
+  "Qubits and measurement": "qubits-and-measurement",
+  "Quantum solvers for flow equations": "quantum-pde-solvers"
+ },
+ "quantum-advantage": {
+  "Qubits and measurement": "qubits-and-measurement",
+  "quantum solvers": "quantum-pde-solvers",
+  "lattice Boltzmann methods": "quantum-lattice-boltzmann"
+ }
+}
