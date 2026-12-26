@@ -1,0 +1,12 @@
+{
+  "tm": "\\frac{\\gamma-1}2\\left(1-v_r^2-v_\\theta^2\\right)\\left(2v_r+v_\\theta\\cot\\theta+v_\\theta^{\\prime}\\right)-v_\\theta^2\\left(v_r+v_\\theta^{\\prime}\\right)=0",
+  "irr": "v_\\theta=\\frac{dv_r}{d\\theta}",
+  "start": "v_r=V_2\\cos(\\beta-\\delta),\\qquad v_\\theta=-V_2\\sin(\\beta-\\delta)",
+  "cd": "C_D=C_{p,c}",
+  "dirs": "\\left(\\frac{dy}{dx}\\right)_{C^\\pm}=\\tan(\\theta\\pm\\mu),\\qquad\\sin\\mu=\\frac1M",
+  "inv": "\\theta+\\nu=K^-\\ \\text{along}\\ C^-,\\qquad\\theta-\\nu=K^+\\ \\text{along}\\ C^+",
+  "unit": "\\begin{aligned}\\theta_3&=\\tfrac12\\,(K_1^-+K_2^+)\\\\ \\nu_3&=\\tfrac12\\,(K_1^--K_2^+)\\end{aligned}",
+  "top": "\\theta_{\\max}=\\tfrac12\\,\\nu(M_e)",
+  "axi": "\\begin{aligned}d(\\theta+\\nu)&=+\\frac{\\sin\\mu\\,\\sin\\theta}{r}\\,ds\\quad\\text{on}\\ C^-\\\\[4pt] d(\\theta-\\nu)&=-\\frac{\\sin\\mu\\,\\sin\\theta}{r}\\,ds\\quad\\text{on}\\ C^+\\end{aligned}",
+  "line": "\\frac{dr}{d\\theta}=\\frac{r\\,v_r}{v_\\theta}"
+}

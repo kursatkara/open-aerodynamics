@@ -396,6 +396,30 @@
           "scripts": [
             "gas.js"
           ]
+        },
+        {
+          "slug": "conical-flow-characteristics",
+          "title": "Conical Flow and the Method of Characteristics",
+          "level": "Graduate",
+          "summary": "How the flow over a cone is found from one equation, and how a supersonic flow and a nozzle are built point by point.",
+          "description": "Conical flow and the method of characteristics: notes and slides to write on, live figures, practice problems with worked solutions, a playground and a Colab notebook. Taylor-Maccoll equation, conical shocks, waveriders, Busemann inlet, characteristics, nozzle design, axisymmetric flow.",
+          "playground": "cones-and-wedges",
+          "notebook": "notebooks/conical-flow-characteristics.ipynb",
+          "scripts": [
+            "gas.js"
+          ]
+        },
+        {
+          "slug": "sonic-boom",
+          "title": "Sonic Boom and Low-Boom Shaping",
+          "level": "Graduate",
+          "summary": "How the shocks of an airplane become a boom on the ground, how weak it can be, and how shaping makes it quieter.",
+          "description": "Sonic boom: notes and slides to write on, live figures, practice problems with worked solutions, a playground and a Colab notebook. Equivalent area, the Whitham F-function, N-waves, propagation through the atmosphere, minimum sonic boom, low-boom shaping, X-59.",
+          "playground": "mach-waves-sonic-boom",
+          "notebook": "notebooks/sonic-boom.ipynb",
+          "scripts": [
+            "gas.js"
+          ]
         }
       ]
     },
@@ -846,6 +870,18 @@
       "description": "Interactive compressibility corrections for subsonic airfoils: the Prandtl-Glauert, Kármán-Tsien and Laitone rules applied to a panel-method pressure distribution, the critical pressure coefficient, and the critical Mach number for several NACA airfoils.",
       "image_alt": "Airfoil with streamlines, its corrected and incompressible pressure coefficients along the chord with the critical value, and the lowest pressure coefficient against Mach number for three rules",
       "section": "transonic-flow",
+      "scripts": [
+        "gas.js",
+        "gas-names.js"
+      ]
+    },
+    {
+      "slug": "cones-and-wedges",
+      "title": "Cones and Wedges",
+      "summary": "Put a cone and a wedge of the same angle in one supersonic stream. Compare their shocks and surface pressures, and find the angle at which each shock detaches.",
+      "description": "Interactive supersonic flow over a cone and a wedge of the same half-angle: the conical shock from the Taylor-Maccoll equation beside the oblique shock from the theta-beta-M relation, with pressure, Mach number and flow direction between the shock and the surface.",
+      "image_alt": "Cone and wedge of the same half-angle on one axis with their shocks and streamlines, the pressure against the ray angle, the shock-angle curves of both bodies and a table of values",
+      "section": "conical-flow-characteristics",
       "scripts": [
         "gas.js",
         "gas-names.js"
