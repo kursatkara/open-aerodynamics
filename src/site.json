@@ -573,6 +573,22 @@
             "hyper.js",
             "mack.js"
           ]
+        },
+        {
+          "slug": "mack-modes",
+          "title": "Mack Modes",
+          "level": "Graduate",
+          "summary": "Above about Mach 4 sound that is trapped in the boundary layer becomes the strongest instability. Where it comes from, how it is computed, and what it says about transition.",
+          "description": "Mack modes for graduate students: notes and slides to write on, live figures from a validated stability solver, practice problems, a playground and a Colab notebook. The generalized inflection point, trapped sound, the first and the second mode, linear stability theory, N factors on a cone at Mach 6.",
+          "playground": "mack-mode",
+          "figure": "field",
+          "notebook": "notebooks/mack-modes.ipynb",
+          "scripts": [
+            "gas.js",
+            "mack.js",
+            "growth.js",
+            "waves.js"
+          ]
         }
       ]
     },
@@ -732,7 +748,23 @@
     {
       "n": 13,
       "group": "Simulation and real environments",
-      "title": "Ship airwakes"
+      "title": "Ship airwakes",
+      "summary": "The flow behind the hangar of a ship, where helicopters land: how it forms, what the wind does to it, and how a rotor answers.",
+      "sections": [
+        {
+          "slug": "flow-over-a-flight-deck",
+          "title": "Flow over a Flight Deck",
+          "level": "Undergraduate, with two graduate pages",
+          "summary": "Why the air separates behind a hangar, how far downstream it comes back to the deck, and what a pilot meets above the landing spot.",
+          "description": "Ship airwakes: notes and slides to write on, live figures, practice problems with worked solutions, a playground and a Colab notebook. Backward-facing step, reattachment length, flow behind a hangar, downwash, turbulence above a flight deck, Strouhal scaling, bistable wakes.",
+          "playground": "step-flow",
+          "figure": "deck",
+          "notebook": "notebooks/flow-over-a-flight-deck.ipynb",
+          "scripts": [
+            "ship.js"
+          ]
+        }
+      ]
     },
     {
       "n": 14,
@@ -1388,6 +1420,20 @@
       ]
     },
     {
+      "slug": "mack-mode",
+      "title": "Mack Mode",
+      "summary": "Follow a wave of one frequency along a sharp cone, see when sound is trapped in the boundary layer, and find where transition is likely.",
+      "description": "Interactive second-mode instability on a sharp cone: growth of a wave of one frequency against the Reynolds number, the N factor and its envelope, for a chosen Mach number, wall temperature and frequency.",
+      "image_alt": "Boundary layer on a sharp cone with a train of waves, the growth rate along the cone and the N factor with its envelope",
+      "section": "mack-modes",
+      "scripts": [
+        "core.js",
+        "quasi1d.js",
+        "growth.js",
+        "waves.js"
+      ]
+    },
+    {
       "slug": "oscillating-airfoil",
       "title": "Oscillating Airfoil",
       "summary": "Let an airfoil pitch and plunge. See the wake it writes, the loop of its lift, and why the lift comes late.",
@@ -1741,6 +1787,17 @@
       "section": "walls-in-les",
       "scripts": [
         "walls.js"
+      ]
+    },
+    {
+      "slug": "step-flow",
+      "title": "Flow over a Step",
+      "summary": "Raise the Reynolds number and watch the separation bubble behind a step grow. Look for the second bubble on the upper wall.",
+      "description": "Interactive laminar flow over a backward-facing step: moving tracers, streamlines, velocity profile and reattachment length for Reynolds numbers from 25 to 500, from our own solution of the Navier-Stokes equations.",
+      "image_alt": "Flow over a step in a channel with a separation bubble, a velocity profile, and the length of the bubble over the Reynolds number",
+      "section": "flow-over-a-flight-deck",
+      "scripts": [
+        "ship.js"
       ]
     },
     {
