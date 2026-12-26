@@ -1,0 +1,266 @@
+<!-- One source for the notes and the slides. The comment at the top of ../thin-airfoil-theory/section.html lists what can be used. -->
+
+<!-- ===================================================== the idea ===================================================== -->
+<section class="page" id="n-idea" data-title="The idea">
+  <div class="first">
+    <p class="eyebrow">Data-driven aerodynamics</p>
+    <h1>Gaussian Processes and Multifidelity Models</h1>
+    <dl class="facts">
+      <div><dt>Level</dt><dd>Graduate. The first five pages are also for advanced undergraduates.</dd></div>
+      <div><dt>Before you start</dt><dd>Least squares, the normal distribution, and matrices.</dd></div>
+      <div><dt>Afterwards you can</dt><dd>build a model with error bars from a few expensive runs, decide where to run next, and add cheap data to expensive data.</dd></div>
+    </dl>
+  </div>
+  <div class="r"><div>
+    <h2>The idea</h2>
+    <p>A large eddy simulation or a day in a wind tunnel gives a few points. What happens between them? A polynomial gives a curve but no warning where it is a guess. A <b>Gaussian process</b> gives both, an estimate and its uncertainty. It assumes only that nearby points have similar values, and learns from the data what “nearby” means.</p>
+  </div><aside>NACA 4412, \(Re=6\) million, free transition, computed by us with a panel method coupled to boundary layers. The 19 runs of the figure stand for expensive ones.</aside></div>
+  {{fig:four}}
+  <div class="r"><div>
+    <p>At the runs the band is narrow. Between them, and outside, it opens. The {{v:f.n}} runs that were not used test it: all of them lie inside the band, although the estimate misses the peak by almost 20.</p>
+  </div></div>
+</section>
+
+<section class="slide title" id="s-title" data-title="Gaussian processes and multifidelity models">
+  <p class="eyebrow">Data-driven aerodynamics</p>
+  <h2>Gaussian Processes and Multifidelity Models</h2>
+  <p class="big">A curve through a few points that knows where it is guessing</p>
+  {{fig:four}}
+</section>
+
+<!-- ===================================================== process ===================================================== -->
+<section class="page" id="n-process" data-title="Random functions">
+  <h2>Random functions</h2>
+  <div class="r"><div>
+    <p>Before we see data, we do not know the function. We describe what we expect by a covariance: how strongly are the values at \(x\) and \(x'\) tied to each other? The most common choice is</p>
+    {{eq:kernel}}
+    <p>\(s\) is the typical size of the variation, and \(l\) the <b>length scale</b>, the distance over which values stay similar. Any set of values then has a joint normal distribution, and we can draw random functions from it:</p>
+  </div><aside>At the distance \(l\) the correlation is \(e^{-1/2}=0.61\), at \(2l\) it is \(0.14\), at \(3l\) only \(0.01\).</aside></div>
+  {{fig:prior}}
+  <div class="r"><div>
+    <p>Above: functions before any data, in units of \(s\). Below: the ones that pass through three measured points. Far from the points they do what they like. Close to them they agree. The mean of all such functions is our estimate, and their spread is its uncertainty.</p>
+    <p>No functions have to be drawn for this. For normal distributions the answer has a closed form, which is on the next page.</p>
+  </div><aside>Other covariances give rougher functions. The Matérn family is a common choice for flow data, which are rarely as smooth as the exponential assumes.</aside></div>
+</section>
+
+<section class="slide" id="s-process" data-title="Random functions">
+  <h2>Before the data and after</h2>
+  {{fig:prior}}
+</section>
+
+<!-- ===================================================== formulas ===================================================== -->
+<section class="page" id="n-formulas" data-title="Estimate and uncertainty">
+  <h2>Estimate and uncertainty</h2>
+  <div class="r"><div>
+    <p>The data are \(n\) values \(\boldsymbol y\) at \(x_1,\dots,x_n\) with independent errors of the standard deviation \(\sigma\). We need one matrix and one vector:</p>
+    {{eq:system}}
+    <p>The condition of a joint normal distribution on the data gives the mean and the variance at any \(x\):</p>
+    {{eq:mean}}
+    {{eq:var}}
+    <p>The estimate is a <b>weighted sum of the data</b>, with weights that depend on the distances. The variance does not contain \(\boldsymbol y\) at all. It depends only on where we measured, so it can be computed before the measurement.</p>
+  </div><aside>\(m_0\) is the expected value before the data, here the mean of the runs. \(\delta_{ij}\) is 1 for \(i=j\) and otherwise 0.</aside></div>
+  <div class="key">
+    <h3>To remember</h3>
+    <p>Close to data, \(v\approx\sigma^2\) or less. Far from data, \(m\to m_0\) and \(v\to s^2\): the process forgets the data and says so.</p>
+  </div>
+  <h3>Example 1: a single run</h3>
+  <div class="r"><div>
+    <p class="problem">\(m_0=0\), \(s=10\), \(l=2\), no noise. One run gives \(y=6\) at \(x=0\). What do we know at \(x=2\)?</p>
+    <div class="eq">\[ \begin{aligned}k&amp;=100\,e^{-1/2}=60.7,\qquad m=\frac{60.7}{100}\,6=\mathbf{ {{v:e1.m}}}\\ \sqrt v&amp;=\sqrt{100-60.7^2/100}=\mathbf{ {{v:e1.v}}}\end{aligned} \]</div>
+    <p>One length scale away from the run, the estimate has gone back to 61% of the measured value, and the uncertainty has almost returned to \(s\).</p>
+  </div><aside>A run informs its surroundings within about one length scale. To cover an interval \(L\) takes roughly \(L/l\) runs, and in \(d\) dimensions \((L/l)^d\).</aside></div>
+</section>
+
+<section class="slide" id="s-formulas" data-title="Estimate and uncertainty">
+  <h2>A weighted sum of the data, and its variance</h2>
+  <div class="c2 w"><div>
+    {{eq:kernel}}
+    {{eq:system}}
+    {{eq:mean}}
+    {{eq:var}}
+  </div><div>
+    <p class="ask">The measured values \(\boldsymbol y\) are not in \(v(x)\). What does this allow us to do before the experiment?</p>
+  </div></div>
+</section>
+
+<section class="slide" id="s-example1" data-title="Example 1">
+  <h2>Example 1: a single run</h2>
+  <p>\(m_0=0\), \(s=10\), \(l=2\), no noise. One run gives \(y=6\) at \(x=0\). Find \(m\) and \(\sqrt v\) at \(x=2\).</p>
+  <div class="space tall"><span>Solution</span></div>
+  <p class="foot">Answers: {{v:e1.m}} and {{v:e1.v}}</p>
+</section>
+
+<!-- ===================================================== length scale ===================================================== -->
+<section class="page" id="n-scale" data-title="The length scale comes from the data">
+  <h2>The length scale comes from the data</h2>
+  <div class="r"><div>
+    <p>A length scale that is too short forgets the data at once. One that is too long is too sure of itself. How likely are the data for given \(l\) and \(s\)? With \(\boldsymbol d=\boldsymbol y-m_0\):</p>
+    {{eq:lik}}
+    <p>The first term rewards a good fit. The second one punishes flexibility: a process that could produce almost any data gives little probability to each of them. We take the \(l\) and \(s\) with the largest likelihood.</p>
+  </div><aside>For each \(l\) the best \(s\) was taken. In the fits \(\sigma=1\), a little more than the scatter of the runs.</aside></div>
+  {{fig:scale}}
+  <div class="r"><div>
+    <p>The maximum is at \(l={{v:f.l}}^\circ\), \(s={{v:f.s}}\). But look how flat it is: \(l=1.5^\circ\) lowers the logarithm by only {{v:s.1}}. Four runs cannot fix the length scale. The band treats \(l\) as known, and is therefore <b>too narrow when data are few</b>. A better way is to average over all plausible \(l\), as the section on Bayesian estimation shows.</p>
+  </div><aside>A difference of 2 in the logarithm corresponds to about two standard deviations of one parameter.</aside></div>
+</section>
+
+<section class="slide" id="s-scale" data-title="The length scale comes from the data">
+  <h2>Which length scale makes the data most likely?</h2>
+  {{fig:scale}}
+</section>
+
+<!-- ===================================================== next run ===================================================== -->
+<section class="page" id="n-next" data-title="Where to run next">
+  <h2>Where to run next</h2>
+  <div class="r"><div>
+    <p>If we want to know the whole curve, the next run goes where the variance is largest. If we want the <b>best angle</b>, that would waste runs. Let \(y^*\) be the best value so far. A new run at \(x\) improves it by \(y-y^*\) if this is positive, and otherwise by nothing. The mean of this gain is the <b>expected improvement</b>:</p>
+    {{eq:gain}}
+    <p>\(\Phi\) and \(\varphi\) are the distribution function and the density of the standard normal distribution. The first term is large where the estimate is high, the second where the uncertainty is large. The sum balances both.</p>
+  </div><aside>Jones, Schonlau and Welch (1998) made this rule known in engineering design. The method is called <b>Bayesian optimization</b>.</aside></div>
+  {{fig:hunt}}
+  <div class="r"><div>
+    <p>After four runs the best value is {{v:h.t0}}. The rule asks for \({{v:h.x0}}^\circ\) and gets {{v:h.y0}}. Then it asks for \({{v:h.x1}}^\circ\) and gets {{v:h.y1}}, which is the maximum of all 19 runs. After that the expected gain is below 0.1 everywhere, and the search can stop. Six runs did the work of 19. The left half of the curve is still badly known, but that was not the question.</p>
+  </div><aside>Only whole degrees were allowed as new runs. Gray circles: runs that the search did not see.</aside></div>
+</section>
+
+<section class="slide" id="s-next" data-title="Where to run next">
+  <h2>Run where the expected improvement is largest</h2>
+  {{fig:hunt}}
+</section>
+
+<section class="slide" id="s-gain" data-title="Expected improvement">
+  <h2>High estimate or high uncertainty?</h2>
+  {{eq:gain}}
+  <div class="c2"><p>Best so far: \(y^*=152\)<br>A: \(m=150\), \(\sqrt v=5\)<br>B: \(m=153\), \(\sqrt v=1\)</p><div class="space"><span>Which one is next?</span></div></div>
+</section>
+
+<section class="page" id="n-explore" data-title="See it change">
+  <h2>See it change</h2>
+  {{fig:live}}
+  <div class="r"><div>
+    <h3>Try this</h3>
+    <ol>
+      <li>With 4 runs, change \(l\) from 0.5 to 20. For which \(l\) do the unused runs lie in the band? Compare with the likelihood.</li>
+      <li>Change \(s\) at \(l=4.5^\circ\). What changes, and what does not?</li>
+      <li>Set \(l=2^\circ\) and add runs. When does the error drop, and how is the distance of the runs then related to \(l\)?</li>
+      <li>Set the levels to 2. With how few runs is the error below 5?</li>
+    </ol>
+  </div><aside>Level 2 adds the cheap curve at \(Re=3\) million, which the graduate pages explain. The size of the difference is then \(s/5\).</aside></div>
+  <div class="lines"><span>What I found</span></div>
+</section>
+
+<section class="slide" id="s-live" data-title="Live: runs, length scale and size">
+  <h2>Runs, length scale and size</h2>
+  {{fig:live}}
+</section>
+
+<!-- ===================================================== two levels ===================================================== -->
+<section class="page" id="n-two" data-title="Graduate: cheap and expensive data">
+  <p class="eyebrow">Graduate</p>
+  <h2>Cheap and expensive data</h2>
+  <div class="r"><div>
+    <p>Often there is a second source: a coarse grid, a RANS computation next to an LES, an old test at a lower Reynolds number. It is wrong, but it is wrong in a <b>simple</b> way. Kennedy and O'Hagan (2000) use this:</p>
+    {{eq:two}}
+    <p>The factor \(\rho\) corrects the scale. The difference \(d(x)\) is a Gaussian process of its own. The gain is not that \(d\) is small. It is that \(d\) is <b>smoother</b> or smaller than the curve itself, so that fewer expensive runs describe it. If the cheap curve is known everywhere, \(\rho\) follows from generalized least squares, with \(c_i=y_{\text{cheap}}(x_i)\) and \(\mathbf K\) the matrix of \(d\):</p>
+    {{eq:rho}}
+  </div><aside>The uncertainty of \(\rho\) adds a term to the variance. If the cheap source has gaps too, both levels are Gaussian processes, solved together or one after the other.</aside></div>
+  {{fig:two}}
+  <div class="r"><div>
+    <table><tr><th>Model with 5 expensive runs</th><th>Error at the {{v:t.n}} others</th><th>Inside the band</th></tr>
+      <tr><td>expensive runs alone</td><td>{{v:t.one}}</td><td>{{v:t.oneh}} of {{v:t.n}}</td></tr>
+      <tr><td>cheap curve alone</td><td>{{v:t.low}}</td><td>–</td></tr>
+      <tr><td>both, \(\rho={{v:t.rho}}\)</td><td>{{v:t.two}}</td><td>{{v:t.twoh}} of {{v:t.n}}</td></tr></table>
+    <p>Neither source is good alone. Together they are three times better. The cheap curve has the same sharp peak at 4°, since transition moves with the angle in a similar way at both Reynolds numbers. The expensive runs correct its level.</p>
+  </div><aside>With the four runs of the first page the error falls from {{v:f.e}} to {{v:t4.two}}, but only {{v:t4.h}} of 15 runs lie in the band: too few runs to know how uncertain \(d\) is.</aside></div>
+</section>
+
+<section class="slide" id="s-two" data-title="Graduate: cheap and expensive data">
+  <p class="eyebrow">Graduate</p>
+  <h2>A wrong curve helps if it is wrong in a simple way</h2>
+  {{fig:two}}
+  {{eq:two}}
+</section>
+
+<!-- ===================================================== check ===================================================== -->
+<section class="page" id="n-check" data-title="Graduate: check the model, and know its limits">
+  <p class="eyebrow">Graduate</p>
+  <h2>Check the model, and know its limits</h2>
+  <div class="r"><div>
+    <p>Each run can be predicted from all others, without inverting a new matrix:</p>
+    {{eq:loo}}
+    <p>If the model is right, the errors divided by \(\sqrt{v_{-i}}\) scatter like standard normal numbers. Values of 3 or more are a warning.</p>
+    <h3>A function with a jump</h3>
+  </div><aside>NACA 0012 in a wind tunnel at \(Re=6\) million: C. L. Ladson, NASA TM 4074, 1988. Red: points that were not used.</aside></div>
+  {{fig:stall}}
+  <div class="r"><div>
+    <p>Up to 17° the lift curve is smooth, with the length scale {{v:st.l}}°. The model then predicts a lift coefficient of {{v:st.m}} at 18°, with a tiny band. The airfoil has stalled, and the tunnel gives 1.19. With the two stalled points included, one length scale must serve for all. It becomes {{v:st.l2}}°, and the band is useless.</p>
+    <p><b>A Gaussian process knows only what its covariance says.</b> The band is right if the function looks like a draw from the process. Stall, shocks that appear, and transition break this. Use separate models for the regimes, or a covariance that changes with \(x\).</p>
+    <h3>Other limits</h3>
+    <ul>
+      <li><b>Many data.</b> The Cholesky factor of \(\mathbf K\) costs \(n^3/3\) operations: fine for thousands of points.</li>
+      <li><b>Many dimensions.</b> A few runs cannot cover ten shape parameters, unless the output depends on few directions.</li>
+      <li><b>A cheap source that misleads.</b> If its errors are as rough as the curve, it only adds noise. Leave-one-out errors show it.</li>
+    </ul>
+  </div></div>
+</section>
+
+<section class="slide" id="s-stall" data-title="Graduate: a function with a jump">
+  <p class="eyebrow">Graduate</p>
+  <h2>Stall: very sure, and wrong</h2>
+  {{fig:stall}}
+  <p class="ask">What would you do, with these data and without new ones?</p>
+</section>
+
+<section class="slide" id="s-summary" data-title="Summary">
+  <h2>Summary</h2>
+  <div class="c2 w"><div>
+    {{eq:mean}}
+    {{eq:var}}
+    {{eq:two}}
+  </div><div>
+    <ul><li>An estimate and its uncertainty from few runs.</li><li>Length scale and size: maximum of the likelihood.</li><li>Next run: largest variance, or largest expected improvement.</li><li>A cheap source helps if its error is simple.</li><li>Jumps such as stall break the assumption.</li></ul>
+  </div></div>
+</section>
+
+<section class="slide" id="s-board" data-title="Empty slide">
+  <div class="space all"><span>Work space</span></div>
+</section>
+
+<!-- ===================================================== practice ===================================================== -->
+<section class="page" id="n-practice1" data-title="Practice: covariance and estimate">
+  <h2>Practice</h2>
+  <p class="intro">Work on the page, then enter your answer. Each problem has hints and a full solution.</p>
+  {{prob:1}}
+  {{prob:2}}
+</section>
+<section class="page" id="n-practice2" data-title="Practice: noise and the next run">
+  {{prob:3}}
+  {{prob:4}}
+</section>
+<section class="page" id="n-practice3" data-title="Practice: graduate">
+  {{prob:5}}
+  {{prob:6}}
+</section>
+
+<!-- ===================================================== reference ===================================================== -->
+<section class="page" id="n-reference" data-title="Key equations and further reading">
+  <h2>Key equations</h2>
+  <div class="keyeq">
+    <div><h3>One level</h3>{{tex:kernel}}{{tex:mean}}{{tex:var}}</div>
+    <div><h3>More</h3>{{tex:gain}}{{tex:two}}{{tex:rho}}</div>
+  </div>
+  <h3>Symbols</h3>
+  <table class="sym"><tr><td>\(l\), \(s\), \(\sigma\)</td><td>length scale, size, noise</td><td>\(\mathbf K\), \(\boldsymbol k(x)\)</td><td>covariance of the data, with the point \(x\)</td></tr>
+    <tr><td>\(m\), \(v\), \(m_0\)</td><td>mean, variance, mean before the data</td><td>\(y^*\), \(G\)</td><td>best value so far, expected improvement</td></tr>
+    <tr><td>\(\rho\), \(d\)</td><td>factor and difference of two levels</td><td>\(\Phi\), \(\varphi\)</td><td>normal distribution function and density</td></tr></table>
+  <h3>Go further</h3>
+  <ul class="refs">
+    <li><b>Playground:</b> <a href="../playgrounds/next-run.html">choose the next run, and compare three strategies</a>.</li>
+    <li><b>Colab notebook:</b> <a href="{{notebook}}">Gaussian processes in Python</a>, with the likelihood in PyTorch, a search for the best angle, and two levels of data.</li>
+    <li>C. E. Rasmussen and C. K. I. Williams, <i>Gaussian Processes for Machine Learning</i>, MIT Press, 2006.</li>
+    <li>D. R. Jones, M. Schonlau and W. J. Welch, “Efficient global optimization of expensive black-box functions,” <i>Journal of Global Optimization</i> 13, 1998.</li>
+    <li>M. C. Kennedy and A. O'Hagan, “Predicting the output from a complex computer code when fast approximations are available,” <i>Biometrika</i> 87, 2000.</li>
+    <li>A. I. J. Forrester, A. Sóbester and A. J. Keane, “Multi-fidelity optimization via surrogate modelling,” <i>Proceedings of the Royal Society A</i> 463, 2007.</li>
+    <li>B. Peherstorfer, K. Willcox and M. Gunzburger, “Survey of multifidelity methods in uncertainty propagation, inference, and optimization,” <i>SIAM Review</i> 60, 2018.</li>
+  </ul>
+</section>

@@ -1,0 +1,9 @@
+{
+  "one": "a=\\frac{dC_L}{d\\alpha}=\\frac{2\\pi A\\!R}{1+\\sqrt{1+A\\!R^2}}",
+  "system": "\\sum_{j=1}^{N}a_{ij}\\,\\Gamma_j=V_\\infty\\,\\alpha_i,\\qquad i=1\\dots N",
+  "lift": "L=\\rho_\\infty V_\\infty\\sum_{j=1}^{N}\\Gamma_j\\,\\Delta y_j,\\qquad D_i=\\frac{\\rho_\\infty}2\\sum_{k}\\Gamma_k\\,w_{\\infty,k}\\,\\Delta y_k",
+  "kuchemann": "a=\\frac{2\\pi A\\!R}{2+\\sqrt{4+A\\!R^2\\left(1+\\tan^2\\Lambda_{1/2}\\right)}}",
+  "sweep": "V_n=V_\\infty\\cos\\Lambda,\\qquad M_n=M_\\infty\\cos\\Lambda",
+  "cos": "c_l=2\\pi\\cos\\Lambda\\;\\alpha",
+  "pg": "A\\!R'=\\beta A\\!R,\\qquad\\tan\\Lambda'=\\frac{\\tan\\Lambda}{\\beta},\\qquad C_L=\\frac{C_L'}{\\beta}"
+}
