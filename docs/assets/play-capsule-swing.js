@@ -320,7 +320,7 @@ const AF=(()=>{
 
 /* Entry vehicles: the path through an exponential atmosphere, the pressure on blunt bodies from modified Newtonian theory, and the
    pitching motion of a capsule. SI units, angles in radians. The flight-path angle is negative below the horizon.
-   tools/numbers/<section>.js of the four sections on entry vehicles compares these functions with independent calculations. */
+   tools/numbers/<section>.js of the sections on entry vehicles compares these functions with independent calculations. */
 const ENTRY = (() => {
   const { sin, cos, tan, asin, atan2, exp, sqrt, log, abs, PI, max, min, hypot, E } = Math, rad = PI / 180;
   /* ---------- planets: density rho0 exp(-h/H), gravity g at the surface, radius R, constant k of the heating law, top of the atmosphere ---------- */
@@ -397,9 +397,30 @@ const ENTRY = (() => {
   const perD = (b, rho = b.rho) => { const k = rho * b.S * b.d / (2 * b.m), kI = rho * b.S * b.d ** 3 / (2 * b.I); return { k, kI, w: sqrt(-kI * b.Cma), g: C => 0.5 * (k * (b.CA - b.CLa) + kI * C / 2), gT: C => kI * C / 4, gH: C => 0.5 * (-k * b.CLa + kI * C / 2) }; };
   // damping at which the amplitude neither grows nor shrinks: free to heave, and in free flight with drag
   const critical = b => ({ heave: 2 * b.I * b.CLa / (b.m * b.d * b.d), flight: -2 * b.I * (b.CA - b.CLa) / (b.m * b.d * b.d) });
+  /* ---------- a shot in a ballistic range ----------
+     p = [angle at the first station, its rate divided by w0, C_m-alpha, C0, C2], angles in degrees, C(a) = C0 + C2 (a/10 deg)^2. The other
+     values of the body b are known. Stations at 0 ... s diameters, evenly spaced. Returns the angles at the stations in degrees. */
+  function shoot(b, p, s, N) {
+    const k = b.rho * b.S * b.d / (2 * b.m), kI = b.rho * b.S * b.d ** 3 / (2 * b.I), feed = k * (b.CA - b.CLa), w0 = sqrt(kI * -b.Cma), D = s / (N - 1), m = max(1, Math.ceil(D * w0 / 0.12)), h = D / m, [a0, r0, A, C0, C2] = p, f = (a, w) => (feed + kI * (C0 + C2 * a * a / 100) / 2) * w + kI * A * a, out = [a0];
+    let a = a0, w = r0 * w0; for (let i = 1; i < N; i++) { for (let j = 0; j < m; j++) { const k1 = f(a, w), w2 = w + h / 2 * k1, k2 = f(a + h / 2 * w, w2), w3 = w + h / 2 * k2, k3 = f(a + h / 2 * w2, w3), w4 = w + h * k3, k4 = f(a + h * w3, w4); a += h / 6 * (w + 2 * w2 + 2 * w3 + w4); w += h / 6 * (k1 + 2 * k2 + 2 * k3 + k4); } out.push(a); } return out;
+  }
+  // inverse of a small symmetric matrix, by Gauss and Jordan
+  function inverse(M) { const n = M.length, A = M.map((r, i) => [...r, ...r.map((_, j) => +(i === j))]); for (let i = 0; i < n; i++) { let q = i; for (let r = i; r < n; r++) if (abs(A[r][i]) > abs(A[q][i])) q = r; [A[i], A[q]] = [A[q], A[i]]; const v = A[i][i]; A[i] = A[i].map(x => x / v); for (let r = 0; r < n; r++) if (r !== i) { const t = A[r][i]; if (t) A[r] = A[r].map((x, j) => x - t * A[i][j]); } } return A.map(r => r.slice(n)); }
+  // derivatives of the angles at the stations by the parameters
+  const EPS = [1e-4, 1e-4, 1e-6, 1e-4, 1e-4], jacobian = (b, p, s, N, use) => { const J = use.map(i => { const q = p.slice(), r = p.slice(); q[i] += EPS[i]; r[i] -= EPS[i]; const u = shoot(b, q, s, N), v = shoot(b, r, s, N); return u.map((x, j) => (x - v[j]) / (2 * EPS[i])); }); return J; };
+  const normalM = J => J.map(a => J.map(b => a.reduce((t, x, i) => t + x * b[i], 0)));
+  /* nonlinear least squares by the method of Gauss and Newton with step control; use = the parameters that are fitted.
+     Returns p, the covariance for the noise sd, the residuals and the sum of their squares divided by sd^2 */
+  function fitShot(b, y, s, sd, start, use = [0, 1, 2, 3, 4]) {
+    const N = y.length, cost = p => shoot(b, p, s, N).reduce((t, x, i) => t + (y[i] - x) ** 2, 0); let p = start.slice(), c = cost(p), lam = 1e-3;
+    for (let n = 0; n < 60; n++) { const J = jacobian(b, p, s, N, use), e = shoot(b, p, s, N).map((x, i) => y[i] - x), H = normalM(J), g = J.map(a => a.reduce((t, x, i) => t + x * e[i], 0)); let done = false; for (let k = 0; k < 12; k++) { const M = inverse(H.map((r, i) => r.map((x, j) => (i === j ? x * (1 + lam) : x)))), q = p.slice(); use.forEach((u, i) => { q[u] += M[i].reduce((t, x, j) => t + x * g[j], 0); }); const d = cost(q); if (d <= c) { done = c - d < 1e-10 * c; p = q; c = d; lam = max(1e-9, lam / 8); break; } lam *= 6; if (k === 11) done = true; } if (done) break; }
+    const J = jacobian(b, p, s, N, use), cov = inverse(normalM(J)).map(r => r.map(x => x * sd * sd)); return { p, cov, use, chi2: c / sd / sd, J, res: shoot(b, p, s, N).map((x, i) => y[i] - x) };
+  }
+  // what a shot tells about [C_m-alpha, C0, C2] when its own first angle and rate are unknown: the Schur complement of the normal matrix
+  function information(b, p, s, N, sd) { const H = normalM(jacobian(b, p, s, N, [0, 1, 2, 3, 4])), A = inverse([[H[0][0], H[0][1]], [H[1][0], H[1][1]]]); return [2, 3, 4].map(i => [2, 3, 4].map(j => { let t = H[i][j]; for (const u of [0, 1]) for (const v of [0, 1]) t -= H[i][u] * A[u][v] * H[v][j]; return t / sd / sd; })); }
   const rnd = seed => () => { seed = (seed + 0x6D2B79F5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };      // the same numbers on every computer
   const normal = u => sqrt(-2 * log(1 - u())) * cos(2 * PI * u());
-  return { rad, PLANET, density, altitude, allen, path, heat, peaks, coneCA, outline, cap, newton, about, wind, slope, swing, ride, perD, critical, rnd, normal };
+  return { rad, PLANET, density, altitude, allen, path, heat, peaks, coneCA, outline, cap, newton, about, wind, slope, swing, ride, perD, critical, shoot, fitShot, information, inverse, rnd, normal };
 })();
 
 (function () {

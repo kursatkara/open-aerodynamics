@@ -542,6 +542,18 @@
           "scripts": [
             "entry.js"
           ]
+        },
+        {
+          "slug": "damping-from-flight-data",
+          "title": "Pitch Damping from Flight Data",
+          "level": "Graduate",
+          "summary": "Estimating damping coefficients from a few measured angles: least squares for a motion, uncertainty, posterior samples, and tests combined with simulations.",
+          "description": "Estimating dynamic stability derivatives of entry capsules: notes and slides to write on, live figures, practice problems with worked solutions, a playground and a Colab notebook. Ballistic ranges, nonlinear least squares, covariance, identifiability, Markov chain Monte Carlo, numerical damping, and data fusion with a bias.",
+          "playground": "ballistic-range",
+          "notebook": "notebooks/damping-from-flight-data.ipynb",
+          "scripts": [
+            "entry.js"
+          ]
         }
       ]
     },
@@ -973,6 +985,39 @@
       ]
     },
     {
+      "slug": "dynamic-stall",
+      "title": "Dynamic Stall",
+      "summary": "Pitch an airfoil through its stall angle. Watch the separation come late, the vortex form and leave, and the moment feed or damp the motion.",
+      "description": "Interactive dynamic stall: a pitching airfoil with its point of separation and leading-edge vortex, loops of normal force and moment, and the aerodynamic damping, from the model of Leishman and Beddoes for low speed.",
+      "image_alt": "Airfoil at a high angle of attack with a separated zone and a vortex above it, loops of the normal force and the moment coefficient over the angle of attack compared with the steady curves, and a table of values",
+      "section": "dynamic-stall",
+      "scripts": [
+        "unsteady.js"
+      ]
+    },
+    {
+      "slug": "sound-sources",
+      "title": "Sound Sources",
+      "summary": "One, two or four sources of sound. Change their distance and see the waves, the pattern in each direction, and how opposite sources cancel.",
+      "description": "Interactive sound sources: monopole, two sources in phase, dipole and quadrupole. Pressure field, directivity, radiated power and the level at a listener for any distance between the sources.",
+      "image_alt": "Map of the sound pressure around sources of opposite sign with waves in red and blue, the directivity as a polar curve, the power over the distance of the sources and a table of values",
+      "section": "sound-from-flow",
+      "scripts": [
+        "sound.js"
+      ]
+    },
+    {
+      "slug": "rotor-noise",
+      "title": "Rotor Noise",
+      "summary": "Design a rotor for a given thrust. Change its size, tip speed and number of blades and hear on paper how loud it is, in which direction and with which tones.",
+      "description": "Interactive rotor noise: sound pressure over one turn, tones, directivity and A-weighted level of a rotor with steady thrust and torque, from forces that move on a circle, compared with Gutin’s formula.",
+      "image_alt": "Rotor with its blades and the pattern of its first tone, the sound pressure over one turn, the levels of the tones and a table with tip speed, power and level",
+      "section": "jet-and-rotor-noise",
+      "scripts": [
+        "sound.js"
+      ]
+    },
+    {
       "slug": "atmospheric-entry",
       "title": "Atmospheric Entry",
       "summary": "Send a capsule into the atmosphere of the Earth or Mars. Change its angle, mass and lift, and watch the deceleration and the heating.",
@@ -1006,36 +1051,14 @@
       ]
     },
     {
-      "slug": "dynamic-stall",
-      "title": "Dynamic Stall",
-      "summary": "Pitch an airfoil through its stall angle. Watch the separation come late, the vortex form and leave, and the moment feed or damp the motion.",
-      "description": "Interactive dynamic stall: a pitching airfoil with its point of separation and leading-edge vortex, loops of normal force and moment, and the aerodynamic damping, from the model of Leishman and Beddoes for low speed.",
-      "image_alt": "Airfoil at a high angle of attack with a separated zone and a vortex above it, loops of the normal force and the moment coefficient over the angle of attack compared with the steady curves, and a table of values",
-      "section": "dynamic-stall",
+      "slug": "ballistic-range",
+      "title": "Ballistic Range",
+      "summary": "Plan a shot, measure the angle of a model at a few stations, and see how well its damping is known afterward.",
+      "description": "Interactive estimation of pitch damping: synthetic shots in a ballistic range, a fitted motion, confidence regions of two damping coefficients, and the choice of stations, length and amplitude.",
+      "image_alt": "Measured angles of a model along a ballistic range with the fitted motion, and the confidence region of two damping coefficients",
+      "section": "damping-from-flight-data",
       "scripts": [
-        "unsteady.js"
-      ]
-    },
-    {
-      "slug": "sound-sources",
-      "title": "Sound Sources",
-      "summary": "One, two or four sources of sound. Change their distance and see the waves, the pattern in each direction, and how opposite sources cancel.",
-      "description": "Interactive sound sources: monopole, two sources in phase, dipole and quadrupole. Pressure field, directivity, radiated power and the level at a listener for any distance between the sources.",
-      "image_alt": "Map of the sound pressure around sources of opposite sign with waves in red and blue, the directivity as a polar curve, the power over the distance of the sources and a table of values",
-      "section": "sound-from-flow",
-      "scripts": [
-        "sound.js"
-      ]
-    },
-    {
-      "slug": "rotor-noise",
-      "title": "Rotor Noise",
-      "summary": "Design a rotor for a given thrust. Change its size, tip speed and number of blades and hear on paper how loud it is, in which direction and with which tones.",
-      "description": "Interactive rotor noise: sound pressure over one turn, tones, directivity and A-weighted level of a rotor with steady thrust and torque, from forces that move on a circle, compared with Gutin’s formula.",
-      "image_alt": "Rotor with its blades and the pattern of its first tone, the sound pressure over one turn, the levels of the tones and a table with tip speed, power and level",
-      "section": "jet-and-rotor-noise",
-      "scripts": [
-        "sound.js"
+        "entry.js"
       ]
     },
     {
@@ -1204,6 +1227,11 @@
       "Colab notebook: dynamic stability",
       "https://colab.research.google.com/github/kursatkara/open-aerodynamics/blob/master/notebooks/dynamic-stability.ipynb",
       "Pitching motion of a capsule in three experiments, limit cycles, an entry path and a moment with a delay, in Python."
+    ],
+    [
+      "Colab notebook: pitch damping from flight data",
+      "https://colab.research.google.com/github/kursatkara/open-aerodynamics/blob/master/notebooks/damping-from-flight-data.ipynb",
+      "Synthetic range shots, a fitted motion, four hundred repeated shots, Markov chains, numerical damping and data fusion, in Python."
     ],
     [
       "Colab notebook: least squares",
