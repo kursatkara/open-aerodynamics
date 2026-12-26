@@ -21,7 +21,7 @@ module.exports = ({ CT, near, num, shown, answers }) => {
   // zero wall shear: the least β that still has a solution, on both sides
   [['b0', 0], ['b1', 1], ['b2', 2]].forEach(([k, s]) => { const b = num(k), w = CT.similar(b + 0.012, s); near(w ? w.w : 9, 0.13, 0.13, 'small shear ' + k); near(CT.similar(b - 0.02, s) ? 1 : 0, 0, 0, 'no solution ' + k); }); near(num('b0'), -0.1988, 6e-4, 'Falkner and Skan');
   near(num('m0'), -0.0904, 6e-4, 'm'); near(num('m1'), num('b1') / (2 - num('b1')), 0.006, 'm');
-  shown('e5.pump', 2 / 0.7); shown('e5.r', 30 / (2 / 0.7)); shown('p1.x', 500 * (1 - 2.2 ** (-1 / 6))); shown('p1.th', 0.3 * sqrt(nu * 0.5 / 30) * 1000); shown('p2.d', 3.75); shown('p2.re', 10000); shown('p2.cf', 2);
+  shown('e5.pump', 2 / 0.7); near(30 / (2 / 0.7), 10, 0.6, 'about ten times less'); shown('p1.x', 500 * (1 - 2.2 ** (-1 / 6))); shown('p1.th', 0.3 * sqrt(nu * 0.5 / 30) * 1000); shown('p2.d', 3.75); shown('p2.re', 10000); shown('p2.cf', 2);
   const [G, w] = down(0.005, 30, 0.25, 0.015); shown('p3.G', G); shown('p3.w', w); shown('p3.x', 1000 * 0.005 * 30 / w); shown('p4.f', 500 / 3); shown('p4.U', 50 / sqrt(2));
   { const s = num('p5.s'), a = CT.similar(-0.5, s + 0.02); near(a ? a.w : 9, 0.1, 0.1, 'p5'); near(CT.similar(-0.5, s - 0.02) ? 1 : 0, 0, 0, 'p5'); near(num('p5.v'), 1000 * s * sqrt(0.4 * nu * 40), 0.15, 'p5'); }
   shown('p6.c', 6); shown('p6.s', 24);

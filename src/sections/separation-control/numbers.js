@@ -9,7 +9,7 @@ module.exports = ({ FIG, CT }) => {
   { const h = 0.02, V = 50, a = 16 * PI / 180, G = 2 * h * V * a, s = 0.05, w = 2 * G / PI * (1 / s - s / (s * s + 16 * h * h)); put('e3.G', G, 2); put('e3.w', w, 1); put('e3.x', V / w * h * 100, 0); put('e3.n', V / w, 0); }
   { const V = 34.6, L = 0.77 * V / 138.5; put('e4.L', L, 3); put('e4.c', L / 0.42, 2); }
   put('b0', last(0), 3); put('b1', last(1), 2); put('b2', last(2), 2); put('m0', last(0) / (2 - last(0)), 3); put('m1', last(1) / (2 - last(1)), 2);
-  put('e5.pump', 2e-4 / 0.7 * 1e4, 1); put('e5.r', 0.003 / (2e-4 / 0.7), 0);
+  put('e5.pump', 2e-4 / 0.7 * 1e4, 1);
   const need = b => { let lo = 0, hi = 3; for (let i = 0; i < 40; i++) { const m = (lo + hi) / 2; if (last(m) > b) lo = m; else hi = m; } return (lo + hi) / 2; };
   put('p1.x', 500 * xs, 1); put('p1.th', 1000 * sqrt(0.09 * NU * 0.5 / 30), 2);
   put('p2.d', 1000 * NU / 0.004, 2); put('p2.re', 40 / 0.004, 0); put('p2.cf', 2 * 0.004 / 40 * 1e4, 1);
