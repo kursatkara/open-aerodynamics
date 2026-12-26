@@ -1,0 +1,23 @@
+{
+  "cl": "c_l=\\frac{L'}{\\frac12\\rho_\\infty V_\\infty^2c},\\qquad c_m=\\frac{M'}{\\frac12\\rho_\\infty V_\\infty^2c^2}",
+  "kj": "L'=\\rho_\\infty V_\\infty\\Gamma,\\qquad\\Gamma=\\int_0^c\\gamma(x)\\,dx",
+  "jump": "\\gamma=u_{\\text{upper}}-u_{\\text{lower}}",
+  "load": "p_{\\text{lower}}-p_{\\text{upper}}=\\rho_\\infty V_\\infty\\gamma,\\quad\\Delta C_p=\\frac{2\\gamma}{V_\\infty}",
+  "fundamental": "\\frac1{2\\pi}\\int_0^c\\frac{\\gamma(\\xi)\\,d\\xi}{x-\\xi}=V_\\infty\\left(\\alpha-\\frac{dz}{dx}\\right)",
+  "kutta": "\\gamma(c)=0",
+  "theta": "x=\\frac c2(1-\\cos\\theta),\\qquad0\\le\\theta\\le\\pi",
+  "glauert": "\\int_0^\\pi\\frac{\\cos n\\theta\\,d\\theta}{\\cos\\theta-\\cos\\theta_0}=\\frac{\\pi\\sin n\\theta_0}{\\sin\\theta_0}",
+  "symgamma": "\\gamma(\\theta)=2\\alpha V_\\infty\\frac{1+\\cos\\theta}{\\sin\\theta}",
+  "symlift": "c_l=2\\pi\\alpha,\\qquad\\frac{dc_l}{d\\alpha}=2\\pi\\ \\text{per radian}",
+  "symmoment": "c_{m,\\text{LE}}=-\\frac{c_l}4,\\qquad c_{m,c/4}=0",
+  "series": "\\gamma(\\theta)=2V_\\infty\\left(A_0\\frac{1+\\cos\\theta}{\\sin\\theta}+\\sum_{n=1}^\\infty A_n\\sin n\\theta\\right)",
+  "A0": "A_0=\\alpha-\\frac1\\pi\\int_0^\\pi\\frac{dz}{dx}\\,d\\theta",
+  "An": "A_n=\\frac2\\pi\\int_0^\\pi\\frac{dz}{dx}\\cos n\\theta\\,d\\theta",
+  "lift": "c_l=\\pi(2A_0+A_1)=2\\pi(\\alpha-\\alpha_{L=0})",
+  "alpha0": "\\alpha_{L=0}=-\\frac1\\pi\\int_0^\\pi\\frac{dz}{dx}(\\cos\\theta-1)\\,d\\theta",
+  "moment": "c_{m,c/4}=\\frac\\pi4(A_2-A_1)",
+  "xcp": "\\frac{x_{cp}}c=\\frac14-\\frac{c_{m,c/4}}{c_l}",
+  "tau": "\\Delta c_l=2\\pi\\,\\tau\\,\\delta,\\quad\\tau=1-\\frac{\\theta_h-\\sin\\theta_h}\\pi",
+  "flapcm": "\\Delta c_{m,c/4}=-\\frac\\delta2\\sin\\theta_h\\,(1-\\cos\\theta_h)",
+  "suction": "c_s=\\frac{S'}{\\frac12\\rho_\\infty V_\\infty^2c}=2\\pi A_0^2"
+}

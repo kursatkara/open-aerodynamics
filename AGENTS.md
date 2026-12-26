@@ -1,0 +1,43 @@
+# Open Aerodynamics: how the site is made
+
+For people and AI agents who edit this repository.
+
+## Layout
+- `src/` is the source, `docs/` is built. Never edit `docs/` by hand. Commit both together. GitHub Pages serves `docs/` on `master`.
+- `src/site.json`: name, menu, the 17 parts of the topic map with their sections, playgrounds, tools. A part without sections appears
+  only as a planned topic.
+- `src/sections/<slug>/`: `section.html` (notes and slides in one file), `equations.json`, `figures.js`, `numbers.js`, `practice.json`.
+- `src/playgrounds/<slug>/figure.js`: the format is explained at the top of `src/shared/figures.js`.
+- `src/shared/`: `ink.js` (pen and storage), `export.js` (PDFs with marks), `reader.js` (the page around them), `fig.js` (figures),
+  `airfoil.js` (thin airfoil theory and the panel method), `style.css`.
+- `tools/`: `build.js`, `print.js` (PDFs), `icons.js` (icons and link previews), `make-notebook.py`, `serve.js` and the checks.
+
+## Workflow
+1. Edit `src/`, then `npm run build` and `npm run check`. Both must pass. `npm run icons` after a change to the icon or to the first slide.
+2. For a notebook, edit `tools/make-notebook.py` and run it. It executes every cell and stops at an error.
+3. Work on a branch and open a pull request. Merging to `master` publishes.
+
+## Pages and marks: what must stay as it is
+- A page of the notes is 816 x 1056 units, a slide 1600 x 900. They are scaled, never reflowed (on phones the notes reflow, and the pen
+  is off).
+- Readers' marks are kept in their browser under `<section slug>/<page id>`, in the units of the page. **Never change the `id` of a page or
+  the slug of a section after it is published**, or what readers wrote on it disappears. New pages get new ids.
+- Each mark is tied to the block (`data-b`) it was begun on, and moves with it. The name of a block is a hash of its source text, so
+  a mark on a paragraph that was rewritten stays at its old height. Avoid moving content between published pages.
+- Names in storage begin with `oa-` or `open-aerodynamics`: other sites share the address github.io.
+- The PDFs are made at build time. `docs/assets/<slug>.map.json` says where each block is in them, and `export.js` lays marks over them.
+- Leave at least 22 units free at the bottom of a page, because Safari breaks some lines elsewhere (`check-pages.js` tests this).
+
+## Adding a section
+1. Add it to its part in `src/site.json` and create the five files after the pattern of `thin-airfoil-theory`. Comments at the top of
+   `section.html` and `fig.js` list what can be used. Then add its notebook and playground.
+2. Every number in the text comes from `numbers.js` as `{{v:name}}`. Add an independent calculation to `tools/check-numbers.js`.
+3. Slides hold less text than the notes and leave room to write. Pages for graduate students have the eyebrow "Graduate".
+
+## Content
+- Our own structure, numbering, examples and problems. Textbooks are cited as references, never copied.
+- Research pages draw only on published results.
+- Simple, exact words: name the flow, the method and the quantity. State the assumptions and where a theory fails. No advertising.
+- Red is higher pressure, blue is lower pressure or a clockwise vortex, orange is the main result. Colors are tokens in `style.css`,
+  repeated in both dark blocks.
+- Accessibility: every figure has a description, every input a label, headings go down one level at a time.

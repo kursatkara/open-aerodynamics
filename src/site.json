@@ -1,0 +1,154 @@
+{
+  "name": "Open Aerodynamics",
+  "tagline": "Interactive lessons from fundamentals to research",
+  "verbs": "Read. Write. Experiment. Practice.",
+  "author": "Kursat Kara",
+  "affiliation": "Oklahoma State University",
+  "base": "https://kursatkara.github.io/open-aerodynamics/",
+  "repo": "https://github.com/kursatkara/open-aerodynamics",
+  "branch": "master",
+  "menu": [
+    [
+      "Learn",
+      "index.html#learn"
+    ],
+    [
+      "Playgrounds",
+      "index.html#playgrounds"
+    ],
+    [
+      "Tools",
+      "index.html#tools"
+    ],
+    [
+      "Reference",
+      "index.html#reference"
+    ]
+  ],
+  "parts": [
+    {
+      "n": 1,
+      "group": "Fundamentals",
+      "title": "Foundations"
+    },
+    {
+      "n": 2,
+      "group": "Fundamentals",
+      "title": "Potential flow"
+    },
+    {
+      "n": 3,
+      "group": "Fundamentals",
+      "title": "Airfoils",
+      "summary": "Lift and moment of a wing section: what the shape of the airfoil does, and what the boundary layer changes.",
+      "sections": [
+        {
+          "slug": "thin-airfoil-theory",
+          "title": "Thin Airfoil Theory",
+          "level": "Undergraduate, with two graduate pages",
+          "summary": "Lift, moment and flaps of a thin airfoil in closed form, from a vortex sheet on the chord line, compared with a panel method and a wind-tunnel test.",
+          "description": "Thin airfoil theory: notes and slides to write on, live figures, practice problems with worked solutions, a playground and a Colab notebook. The vortex sheet, symmetric and cambered airfoils, flaps, leading-edge suction, and a comparison with measured data.",
+          "playground": "thin-airfoil-theory",
+          "notebook": "notebooks/thin-airfoil-theory.ipynb"
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "group": "Fundamentals",
+      "title": "Wings"
+    },
+    {
+      "n": 5,
+      "group": "Fundamentals",
+      "title": "Viscous flow"
+    },
+    {
+      "n": 6,
+      "group": "Fundamentals",
+      "title": "Compressible flow"
+    },
+    {
+      "n": 7,
+      "group": "Advanced flow physics",
+      "title": "Unsteady flow and aeroacoustics"
+    },
+    {
+      "n": 8,
+      "group": "Advanced flow physics",
+      "title": "Flow control"
+    },
+    {
+      "n": 9,
+      "group": "Advanced flow physics",
+      "title": "Hypersonic flow and transition"
+    },
+    {
+      "n": 10,
+      "group": "Advanced flow physics",
+      "title": "Entry vehicles"
+    },
+    {
+      "n": 11,
+      "group": "Simulation and real environments",
+      "title": "Turbulence and large-eddy simulation"
+    },
+    {
+      "n": 12,
+      "group": "Simulation and real environments",
+      "title": "Atmospheric and urban wind"
+    },
+    {
+      "n": 13,
+      "group": "Simulation and real environments",
+      "title": "Ship airwakes"
+    },
+    {
+      "n": 14,
+      "group": "Simulation and real environments",
+      "title": "Air mobility and drones"
+    },
+    {
+      "n": 15,
+      "group": "Data, AI and quantum methods",
+      "title": "Data-driven aerodynamics"
+    },
+    {
+      "n": 16,
+      "group": "Data, AI and quantum methods",
+      "title": "AI for simulation and design"
+    },
+    {
+      "n": 17,
+      "group": "Data, AI and quantum methods",
+      "title": "Quantum computing for fluid dynamics"
+    }
+  ],
+  "playgrounds": [
+    {
+      "slug": "thin-airfoil-theory",
+      "title": "Thin Airfoil Theory",
+      "summary": "Bend a camber line and turn a flap. Read lift and moment from the coefficients A₀, A₁ and A₂, and check them against a panel method.",
+      "description": "Interactive thin airfoil theory: drag the camber line of a NACA 4-digit airfoil and a plain flap, and compare lift, moment and center of pressure with a vortex panel method.",
+      "image_alt": "Airfoil with its camber line and vortex sheet, the load along the chord from thin airfoil theory and from a panel method, two lift curves and a table with the coefficients",
+      "section": "thin-airfoil-theory"
+    }
+  ],
+  "tools": [
+    [
+      "Colab notebook: thin airfoil theory",
+      "https://colab.research.google.com/github/kursatkara/open-aerodynamics/blob/master/notebooks/thin-airfoil-theory.ipynb",
+      "Coefficients for any camber line, a discrete-vortex check, and exercises, in Python."
+    ],
+    [
+      "Slide Writer",
+      "https://kursatkara.github.io/slide-writer/",
+      "Blank slides for derivations, with aerodynamics figures and PDF export."
+    ],
+    [
+      "Compressible-flow calculators",
+      "https://kursatkara.github.io/MAE3293_Fundamentals_of_Aerodynamics/#calculators",
+      "Isentropic flow, normal, oblique and conical shocks, Prandtl–Meyer expansion and supersonic airfoils, on the MAE 3293 course site."
+    ]
+  ]
+}
