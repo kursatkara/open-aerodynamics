@@ -1,0 +1,312 @@
+<!-- One source for the notes and the slides. The comment at the top of ../thin-airfoil-theory/section.html lists what can be used. -->
+
+<!-- ===================================================== the idea ===================================================== -->
+<section class="page" id="n-idea" data-title="The idea">
+  <div class="first">
+    <p class="eyebrow">Data-driven aerodynamics</p>
+    <h1>Dynamic Mode Decomposition</h1>
+    <dl class="facts">
+      <div><dt>Level</dt><dd>Graduate. The first five pages are also for advanced undergraduates.</dd></div>
+      <div><dt>Before you start</dt><dd>Least squares, the SVD, eigenvalues, and complex numbers.</dd></div>
+      <div><dt>Afterwards you can</dt><dd>find frequencies, growth rates and their modes in a series of snapshots, forecast with them, and say when the result is wrong.</dd></div>
+    </dl>
+  </div>
+  <div class="r"><div>
+    <h2>The idea</h2>
+    <p>Proper orthogonal decomposition finds patterns but knows nothing about time. <b>Dynamic mode decomposition</b> (DMD) asks the opposite question: which rule takes each snapshot to the next one? It looks for the best <b>linear</b> rule, a matrix. The eigenvalues of this matrix are the frequencies and growth rates in the data, and its eigenvectors are the patterns that belong to them.</p>
+    <p>Once the rule is known, it can be applied again and again. This gives a forecast:</p>
+  </div><aside>The flow behind a cylinder at \(Re=100\), \(St={{v:St}}\). DMD saw \(12\,D/U\), two periods. The gray curve is the flow.</aside></div>
+  {{fig:forecast0}}
+  <div class="r"><div>
+    <p>The blue dots are all that DMD has seen of this point. The orange curve continues with an error of {{v:err6}}% at \(tU/D=24\), taken over the whole field.</p>
+    <p>This works because the vortex street is periodic. We will also see what goes wrong: snapshots that are too far apart, too few measured values, and noise.</p>
+  </div></div>
+</section>
+
+<section class="slide title" id="s-title" data-title="Dynamic mode decomposition">
+  <p class="eyebrow">Data-driven aerodynamics</p>
+  <h2>Dynamic Mode Decomposition</h2>
+  <p class="big">Which rule takes each snapshot to the next?</p>
+  {{fig:forecast0}}
+</section>
+
+<!-- ===================================================== the map ===================================================== -->
+<section class="page" id="n-map" data-title="The best linear rule">
+  <h2>The best linear rule</h2>
+  <div class="r"><div>
+    <p>We take \(m+1\) snapshots at a constant time step \(\Delta t\) and look for one matrix that fits all steps:</p>
+    {{eq:map}}
+    <p>Collect the snapshots in two matrices, the second one shifted by a step:</p>
+    {{eq:two}}
+    <p>This is least squares with a matrix of unknowns, and the solution uses the pseudoinverse:</p>
+    {{eq:lsq}}
+    <p>Let \(\mathbf A\boldsymbol\phi_j=\lambda_j\boldsymbol\phi_j\). A pattern \(\boldsymbol\phi_j\) is multiplied by \(\lambda_j\) in every step, so after \(k\) steps by \(\lambda_j^k=e^{\omega_jt}\). The flow is a sum of such patterns:</p>
+    {{eq:sum}}
+    <p>The size of \(\lambda_j\) gives the growth rate, its angle the frequency:</p>
+    {{eq:rates}}
+  </div><aside>For real data, complex eigenvalues come in pairs \(\lambda\) and \(\lambda^*\) with modes \(\boldsymbol\phi\) and \(\boldsymbol\phi^*\). Together they give a real oscillation. The amplitudes \(b_j\) are fitted to the snapshots.</aside></div>
+  <h3>Example 1: two numbers, three snapshots</h3>
+  <div class="r"><div>
+    <p class="problem">\(\boldsymbol x_0=(1,0)\), \(\boldsymbol x_1=(1,1)\), \(\boldsymbol x_2=(0,2)\), \(\Delta t=0.1\) s. Find the growth rate and the frequency.</p>
+    <div class="eq">\[ \mathbf A=\mathbf X_2\mathbf X_1^{-1}=\begin{bmatrix}1&amp;0\\1&amp;2\end{bmatrix}\begin{bmatrix}1&amp;1\\0&amp;1\end{bmatrix}^{-1}=\begin{bmatrix}1&amp;-1\\1&amp;1\end{bmatrix} \]</div>
+    <p>The eigenvalues are \(\lambda=1\pm i\), with \(\lvert\lambda\rvert=\sqrt2\) and the angle \(45^\circ\). The growth rate is \(\ln\sqrt2/0.1=\mathbf{{{v:e1.g}}}\) s⁻¹ and the frequency \((45/360)/0.1=\mathbf{{{v:e1.f}}}\) Hz.</p>
+  </div><aside>Check: the next snapshot would be \(\mathbf A\boldsymbol x_2=(-2,2)\). Its length is \(\sqrt2\) times that of \(\boldsymbol x_2\).</aside></div>
+</section>
+
+<section class="slide" id="s-map" data-title="The best linear rule">
+  <h2>One matrix for every step</h2>
+  <div class="c2 w"><div>
+    {{eq:map}}
+    {{eq:lsq}}
+    {{eq:sum}}
+    {{eq:rates}}
+  </div><div>
+    <p class="tag">\(\mathbf A\boldsymbol\phi_j=\lambda_j\boldsymbol\phi_j\)</p>
+    <ul><li>\(\lvert\lambda_j\rvert&gt;1\): grows</li><li>\(\lvert\lambda_j\rvert=1\): keeps its size</li><li>\(\lvert\lambda_j\rvert&lt;1\): decays</li><li>angle of \(\lambda_j\): frequency</li></ul>
+    <p class="ask">What does a real negative \(\lambda\) mean?</p>
+  </div></div>
+</section>
+
+<section class="slide" id="s-example1" data-title="Example 1">
+  <h2>Example 1: two numbers, three snapshots</h2>
+  <p>\(\boldsymbol x_0=(1,0)\), \(\boldsymbol x_1=(1,1)\), \(\boldsymbol x_2=(0,2)\), \(\Delta t=0.1\) s. Find \(\mathbf A\), the growth rate and the frequency.</p>
+  <div class="space tall"><span>Solution</span></div>
+  <p class="foot">Answers: {{v:e1.g}} s⁻¹ and {{v:e1.f}} Hz</p>
+</section>
+
+<!-- ===================================================== algorithm ===================================================== -->
+<section class="page" id="n-algorithm" data-title="The algorithm">
+  <h2>The algorithm</h2>
+  <div class="r"><div>
+    <p>For a flow field \(\mathbf A\) would be an \(N\times N\) matrix with \(N\) in the millions. But the snapshots span only a small space. So we work in the first \(r\) left singular vectors of \(\mathbf X_1\approx\mathbf U_r\boldsymbol\Sigma_r\mathbf V_r^{\mathsf T}\), where \(\mathbf A\) becomes an \(r\times r\) matrix:</p>
+    {{eq:small}}
+    <ol>
+      <li>Compute the SVD of \(\mathbf X_1\) and choose the rank \(r\).</li>
+      <li>Form \(\tilde{\mathbf A}\) and find its eigenvalues \(\lambda_j\) and eigenvectors \(\boldsymbol w_j\).</li>
+      <li>Turn \(\boldsymbol w_j\) into fields \(\boldsymbol\phi_j\), and \(\lambda_j\) into growth rates and frequencies with {{ref:rates}}.</li>
+      <li>Fit the amplitudes \(b_j\) to all snapshots by least squares.</li>
+    </ol>
+  </div><aside>\(\mathbf U_r\) holds the POD modes of the snapshots. A DMD mode is a combination of them with a single frequency. DMD modes are in general not perpendicular.</aside></div>
+  <div class="pair">{{fig:circle}}<div>
+    <h3>The eigenvalues of the wake</h3>
+    <p>25 snapshots, \(\Delta t=0.5\,D/U\), rank 6. All eigenvalues lie on the unit circle, since the vortex street neither grows nor decays.</p>
+    <table><tr><th>Pair</th><th>Strouhal number</th><th>Growth rate, \(U/D\)</th></tr>
+      <tr><td>1</td><td>{{v:f1}}</td><td>{{v:g1}}</td></tr>
+      <tr><td>2</td><td>{{v:f2}}</td><td>{{v:g2}}</td></tr>
+      <tr><td>3</td><td>{{v:f3}}</td><td>{{v:g3}}</td></tr></table>
+    <p>The flow has \(St={{v:St}}\). Pairs 2 and 3 are its harmonics.</p>
+  </div></div>
+  <h3>Should the mean be subtracted?</h3>
+  <p>With the mean in the data, DMD returns it as a mode with \(\lambda=1\), which is good. Subtracting the mean of the \(m+1\) snapshots themselves can do harm: the last snapshot is then minus the sum of the others. If nothing is truncated and the first \(m\) snapshots are independent, all eigenvalues lie on the unit circle at multiples of \(360^\circ/(m+1)\), <b>whatever the data</b>. DMD has become a discrete Fourier transform, and real growth or decay is lost (Chen et al., 2012). A truncated rank avoids this. Here the mean of the flow is known from the simulation and not from the 25 snapshots.</p>
+</section>
+
+<section class="slide" id="s-algorithm" data-title="The algorithm">
+  <h2>Work in the space of the first \(\boldsymbol r\) singular vectors</h2>
+  <div class="c2"><div>
+    <ol><li>SVD of \(\mathbf X_1\), choose \(r\)</li><li>\(\tilde{\mathbf A}=\mathbf U_r^{\mathsf T}\mathbf X_2\mathbf V_r\boldsymbol\Sigma_r^{-1}\)</li><li>\(\tilde{\mathbf A}\boldsymbol w_j=\lambda_j\boldsymbol w_j\)</li><li>\(\boldsymbol\phi_j=\mathbf U_r\boldsymbol w_j\)</li><li>Fit the amplitudes \(b_j\)</li></ol>
+    <table><tr><td>Pair</td><td>\(St\)</td><td>Growth, \(U/D\)</td></tr>
+      <tr><td>1</td><td>{{v:f1}}</td><td>{{v:g1}}</td></tr>
+      <tr><td>2</td><td>{{v:f2}}</td><td>{{v:g2}}</td></tr>
+      <tr><td>3</td><td>{{v:f3}}</td><td>{{v:g3}}</td></tr></table>
+  </div><div>{{fig:circle}}</div></div>
+</section>
+
+<section class="page" id="n-modes" data-title="Modes with one frequency">
+  <h2>Modes with one frequency</h2>
+  <p>A dynamic mode is complex. Its real and imaginary parts are two patterns a quarter wavelength apart. As \(e^{i2\pi ft}\) turns, the flow goes from one to the other, and the pattern travels.</p>
+  {{fig:modes}}
+  <div class="r"><div>
+    <p>For this flow the pictures look like the POD modes. The reason is that each POD pair happens to have one frequency. In other flows the two methods differ:</p>
+    <table class="words"><tr><th></th><th>POD</th><th>DMD</th></tr>
+      <tr><td>Asks for</td><td>the most energy</td><td>the rule from step to step</td></tr>
+      <tr><td>Modes are</td><td>perpendicular</td><td>in general not perpendicular</td></tr>
+      <tr><td>A mode has</td><td>any mixture of frequencies</td><td>one frequency and growth rate</td></tr>
+      <tr><td>Order</td><td>by energy</td><td>no natural order</td></tr>
+      <tr><td>Data</td><td>any snapshots</td><td>pairs a fixed time apart</td></tr>
+      <tr><td>Best for</td><td>statistics, reduced models</td><td>periodic flows, linear growth and decay</td></tr></table>
+  </div><aside>DMD needs pairs, not a long record: \(\boldsymbol x(t_k)\) and \(\boldsymbol x(t_k+\Delta t)\) for any times \(t_k\). Two laser pulses of a particle image velocimetry system can provide such pairs.</aside></div>
+</section>
+
+<section class="slide" id="s-modes" data-title="Modes with one frequency">
+  <h2>One mode, one frequency</h2>
+  {{fig:modes}}
+</section>
+
+<section class="slide" id="s-compare" data-title="POD and DMD">
+  <h2>POD or DMD?</h2>
+  <table class="words"><tr><td></td><td><b>POD</b></td><td><b>DMD</b></td></tr>
+    <tr><td>Asks for</td><td>the most energy</td><td>the rule from step to step</td></tr>
+    <tr><td>Modes are</td><td>perpendicular</td><td>in general not perpendicular</td></tr>
+    <tr><td>A mode has</td><td>any mixture of frequencies</td><td>one frequency and growth rate</td></tr>
+    <tr><td>Data</td><td>any snapshots</td><td>pairs a fixed time apart</td></tr></table>
+  <p class="ask">Buffet on a wing: a record of 20 periods, and 500 random snapshots. Which method for which data?</p>
+</section>
+
+<!-- ===================================================== sampling ===================================================== -->
+<section class="page" id="n-sampling" data-title="What the data must contain">
+  <h2>What the data must contain</h2>
+  <h3>More than two snapshots in a period</h3>
+  <div class="r"><div>
+    <p>Only the angle of \(\lambda\) is known, and an angle of \(350^\circ\) looks like \(-10^\circ\). A frequency is found correctly only if</p>
+    {{eq:nyquist}}
+    <p>where \(f_{\max}\) is the highest frequency in the data. Otherwise it appears as a lower one, its <b>alias</b> \(\lvert f-n/\Delta t\rvert\) with the integer \(n\) that makes it smallest.</p>
+  </div><aside>For the wake \(\Delta t\) must be below \({{v:ny}}\,D/U\) for the shedding frequency, and three times smaller for its third harmonic.</aside></div>
+  {{fig:alias}}
+  <div class="r"><div>
+    <p class="problem"><b>Example 2.</b> The wake with \(St={{v:St}}\) is sampled every \(5\,D/U\). Which Strouhal number does DMD report?</p>
+    <p>\(1/\Delta t=0.2\), so \(\lvert{{v:St}}-0.2\rvert=\mathbf{{{v:al}}}\). The curve passes through all samples. Nothing in the data shows the mistake. A second record with another \(\Delta t\) does.</p>
+  </div></div>
+  <h3>At least as many values as the motion has directions</h3>
+  <div class="r"><div>
+    <p>One pressure sensor gives one number per snapshot. Then \(\mathbf A\) is a single real number, and a real number cannot oscillate. The remedy is to stack values from successive times into one vector, \((x_k,x_{k-1},\dots)\). These are <b>delay coordinates</b>. For a pure oscillation two are enough, because</p>
+    {{eq:delay}}
+  </div><aside>From the sum of \(\cos(k+1)\theta\) and \(\cos(k-1)\theta\). A standing wave has the same problem: its snapshots are multiples of one pattern.</aside></div>
+</section>
+
+<section class="slide" id="s-sampling" data-title="What the data must contain">
+  <h2>Too few snapshots: a wrong frequency that fits perfectly</h2>
+  {{fig:alias}}
+  <div class="c2"><div>{{eq:nyquist}}</div><p class="ask">Which frequencies would DMD report with \(\Delta t=6\,D/U\)?</p></div>
+</section>
+
+<section class="slide" id="s-delay" data-title="One sensor">
+  <h2>One sensor: use delay coordinates</h2>
+  <div class="c2"><div>
+    <p>One number for each snapshot: \(x_{k+1}=\lambda x_k\) with a real \(\lambda\). It cannot oscillate.</p>
+    <p>Stack values from successive times:</p>
+    <div class="eq">\[ \begin{bmatrix}x_{k+1}\\x_k\end{bmatrix}=\begin{bmatrix}2\cos\theta&amp;-1\\1&amp;0\end{bmatrix}\begin{bmatrix}x_k\\x_{k-1}\end{bmatrix} \]</div>
+    <p>with \(\theta=2\pi f\Delta t\).</p>
+  </div><div class="space"><span>Show that the eigenvalues are \(e^{\pm i\theta}\)</span></div></div>
+</section>
+
+<section class="page" id="n-explore" data-title="See it change">
+  <h2>See it change</h2>
+  {{fig:learn}}
+  <div class="r"><div>
+    <h3>Try this</h3>
+    <ol>
+      <li>Compare \(r=2\) and \(r=6\). What do the added eigenvalues improve?</li>
+      <li>Set \(r=1\) and \(r=3\). Where does the odd eigenvalue go, and why can it not oscillate?</li>
+      <li>Raise \(\Delta t\) slowly to 6. At which value does the frequency start to fall? What happens near \(\Delta t=6\)?</li>
+      <li>Set \(\Delta t=0.1\), \(m=8\) and noise 50%. Is the forecast still useful? Repeat with \(m=40\).</li>
+    </ol>
+  </div><aside>The blue dashed line marks the end of the data. All to the right of it is a forecast.</aside></div>
+  <div class="lines"><span>What I found</span></div>
+</section>
+
+<section class="slide" id="s-live" data-title="Live: rank, time step and noise">
+  <h2>Rank, time step and noise</h2>
+  {{fig:learn}}
+</section>
+
+<!-- ===================================================== noise ===================================================== -->
+<section class="page" id="n-noise" data-title="Graduate: noise makes everything decay">
+  <p class="eyebrow">Graduate</p>
+  <h2>Noise makes everything decay</h2>
+  <div class="r"><div>
+    <p>Least squares puts all errors into the left side, \(\mathbf X_2\). But the snapshots in \(\mathbf X_1\) have the same noise. In one direction, with variance \(s^2\) of the signal and \(\sigma^2\) of independent noise, the squares in \(\mathbf X_1\mathbf X_1^{\mathsf T}\) add up to \(m(s^2+\sigma^2)\), while the noise averages out of \(\mathbf X_2\mathbf X_1^{\mathsf T}\):</p>
+    {{eq:bias}}
+    <p>The frequency is right, but \(\lvert\lambda\rvert\) is too small, however many snapshots are used. A noise of 10% in variance lowers \(\lvert\lambda\rvert\) by {{v:b.10}}%. With \(\Delta t=0.5\) that is a growth rate of \(\ln(1/1.1)/0.5={{v:b.g}}\) for an oscillation that is steady. Short time steps make it worse.</p>
+  </div><aside>This is the bias from errors in \(x\) that the section on least squares mentions.</aside></div>
+  {{fig:noise}}
+  <div class="r"><div>
+    <p>Three remedies treat both sides alike:</p>
+    <ul>
+      <li><b>Total least squares.</b> Stack \(\mathbf X_1\) on \(\mathbf X_2\), project both onto the first \(r\) right singular vectors of the stack, then apply DMD (Hemati et al., 2017).</li>
+      <li><b>Forward and backward.</b> Fit \(\mathbf A_f\) forward and \(\mathbf A_b\) backward in time. Both shrink by the same factor, and it cancels in \((\mathbf A_f\mathbf A_b^{-1})^{1/2}\) (Dawson et al., 2016).</li>
+      <li><b>Fit the exponentials directly</b> to all snapshots, with unknown \(\omega_j\): optimized DMD (Askham and Kutz, 2018). It also takes uneven time steps.</li>
+    </ul>
+    <p>For whole fields the effect is weaker, because the projection averages the noise of thousands of points: {{v:nf.g}} with 100% noise and \(\Delta t=0.2\,D/U\). With eight probes and 50% noise the growth rate is {{v:n8.d}} on average, and {{v:n8.t}} with total least squares.</p>
+  </div><aside>Right figure: 60 tests with 41 snapshots, \(\Delta t=0.5\,D/U\), noise of 50% of the rms fluctuation.</aside></div>
+</section>
+
+<section class="slide" id="s-noise" data-title="Graduate: noise">
+  <p class="eyebrow">Graduate</p>
+  <h2>Noise in \(\boldsymbol{\mathbf X_1}\) gives a false decay</h2>
+  {{fig:noise}}
+  {{eq:bias}}
+</section>
+
+<!-- ===================================================== Koopman ===================================================== -->
+<section class="page" id="n-koopman" data-title="Graduate: a linear rule for a nonlinear flow?">
+  <p class="eyebrow">Graduate</p>
+  <h2>A linear rule for a nonlinear flow?</h2>
+  <div class="r"><div>
+    <p>The Navier–Stokes equations are not linear. Why should a matrix describe them? Two answers are easy: near a steady state small disturbances obey linear equations, and a periodic flow is a sum of harmonics, whatever produced it. The third is deeper. Koopman showed in 1931 that a nonlinear system becomes linear if one follows <b>functions</b> of the state rather than the state. The price is that the space of functions has infinite dimensions.</p>
+    <p>In a few cases a finite number of functions is enough. Take</p>
+    <div class="eq">\[ \dot x_1=\mu x_1,\qquad\dot x_2=\nu\,(x_2-x_1^2) \]</div>
+    <p>The second equation is nonlinear. But with \(x_1^2\) as a third variable, whose derivative is \(2x_1\dot x_1=2\mu x_1^2\), the system closes and is linear:</p>
+    {{eq:koopman}}
+    <p>DMD of \((x_1,x_2)\) alone would fail. DMD of \((x_1,x_2,x_1^2)\) is exact. This is the idea of <b>extended DMD</b>: add functions of the measurements to the vector. It works if the added functions, together with the old ones, are closed under the motion. For a flow nobody knows such functions in advance. Delay coordinates and neural networks are two ways to look for them.</p>
+  </div><aside>The new variable carries its own eigenvalue \(2\mu\). Products of eigenfunctions are eigenfunctions, with the sums of the eigenvalues. This is why a periodic flow shows all harmonics.</aside></div>
+  <h3>When not to use DMD</h3>
+  <ul>
+    <li><b>Transients that saturate.</b> A wake that starts from rest grows first exponentially, then it reaches a limit. No sum of a few exponentials describes both. The section on governing equations treats this case.</li>
+    <li><b>Turbulence with a broad spectrum.</b> Each block of data gives other eigenvalues, most of them damped. Use averages over many blocks, such as spectral POD.</li>
+    <li><b>Moving fronts.</b> They need many modes, as in the section on the SVD.</li>
+  </ul>
+  <div class="lines"><span>Find the eigenvalues of the matrix in the last equation, and the eigenfunction for \(\nu\)</span></div>
+</section>
+
+<section class="slide" id="s-koopman" data-title="Graduate: linear rules for nonlinear systems">
+  <p class="eyebrow">Graduate</p>
+  <h2>One more variable makes this system linear</h2>
+  <div class="eq">\[ \dot x_1=\mu x_1,\qquad\dot x_2=\nu\,(x_2-x_1^2) \]</div>
+  {{eq:koopman}}
+  <p class="ask">Try the same with \(\dot x=x-x^3\). Which functions are needed?</p>
+</section>
+
+<section class="slide" id="s-summary" data-title="Summary">
+  <h2>Summary</h2>
+  <div class="c2 w"><div>
+    {{eq:lsq}}
+    {{eq:sum}}
+    {{eq:rates}}
+  </div><div>
+    <ul><li>DMD fits one linear rule to all steps.</li><li>Each mode has one frequency and one growth rate.</li><li>More than two snapshots in a period, or the frequency is an alias.</li><li>One sensor: use delay coordinates.</li><li>Noise gives a false decay: use total least squares.</li></ul>
+  </div></div>
+</section>
+
+<section class="slide" id="s-board" data-title="Empty slide">
+  <div class="space all"><span>Work space</span></div>
+</section>
+
+<!-- ===================================================== practice ===================================================== -->
+<section class="page" id="n-practice1" data-title="Practice: eigenvalues">
+  <h2>Practice</h2>
+  <p class="intro">Work on the page, then enter your answer. Each problem has hints and a full solution.</p>
+  {{prob:1}}
+  {{prob:2}}
+</section>
+<section class="page" id="n-practice2" data-title="Practice: sampling">
+  {{prob:3}}
+  {{prob:4}}
+</section>
+<section class="page" id="n-practice3" data-title="Practice: graduate">
+  {{prob:5}}
+  {{prob:6}}
+</section>
+
+<!-- ===================================================== reference ===================================================== -->
+<section class="page" id="n-reference" data-title="Key equations and further reading">
+  <h2>Key equations</h2>
+  <div class="keyeq">
+    <div><h3>The rule</h3>{{tex:map}}{{tex:lsq}}{{tex:sum}}</div>
+    <div><h3>What to read from it</h3>{{tex:rates}}{{tex:nyquist}}{{tex:bias}}</div>
+  </div>
+  <h3>Symbols</h3>
+  <table class="sym"><tr><td>\(\mathbf X_1\), \(\mathbf X_2\)</td><td>snapshots \(0\dots m-1\) and \(1\dots m\)</td><td>\(\mathbf A\), \(\tilde{\mathbf A}\)</td><td>the rule, the rule in \(r\) singular vectors</td></tr>
+    <tr><td>\(\lambda_j\), \(\boldsymbol\phi_j\), \(b_j\)</td><td>eigenvalue, mode, amplitude</td><td>\(\omega_j\), \(g_j\), \(f_j\)</td><td>exponent, growth rate, frequency</td></tr>
+    <tr><td>\(\Delta t\)</td><td>time between two snapshots</td><td>\(s^2\), \(\sigma^2\)</td><td>variance of the signal and of the noise</td></tr></table>
+  <h3>Go further</h3>
+  <ul class="refs">
+    <li><b>Playground:</b> <a href="../playgrounds/dynamic-modes.html">let DMD learn a vortex street and forecast it</a>.</li>
+    <li><b>Colab notebook:</b> <a href="{{notebook}}">DMD in Python</a>, with the wake, one sensor, noise, and a PyTorch fit of the exponentials.</li>
+    <li>P. J. Schmid, “Dynamic mode decomposition of numerical and experimental data,” <i>Journal of Fluid Mechanics</i> 656, 2010.</li>
+    <li>K. K. Chen, J. H. Tu and C. W. Rowley, “Variants of dynamic mode decomposition: boundary condition, Koopman, and Fourier analyses,” <i>Journal of Nonlinear Science</i> 22, 2012.</li>
+    <li>J. H. Tu, C. W. Rowley, D. M. Luchtenburg, S. L. Brunton and J. N. Kutz, “On dynamic mode decomposition: theory and applications,” <i>Journal of Computational Dynamics</i> 1, 2014.</li>
+    <li>S. T. M. Dawson, M. S. Hemati, M. O. Williams and C. W. Rowley, “Characterizing and correcting for the effect of sensor noise in the dynamic mode decomposition,” <i>Experiments in Fluids</i> 57, 2016.</li>
+    <li>M. S. Hemati, C. W. Rowley, E. A. Deem and L. N. Cattafesta, “De-biasing the dynamic mode decomposition for applied Koopman spectral analysis of noisy datasets,” <i>Theoretical and Computational Fluid Dynamics</i> 31, 2017.</li>
+    <li>T. Askham and J. N. Kutz, “Variable projection methods for an optimized dynamic mode decomposition,” <i>SIAM Journal on Applied Dynamical Systems</i> 17, 2018.</li>
+  </ul>
+</section>

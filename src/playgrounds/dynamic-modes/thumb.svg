@@ -1,0 +1,25 @@
+<svg viewBox="0 0 400 210" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+<line x1="28" y1="105" x2="212" y2="105" style="stroke:var(--line)" stroke-width="1.2"/>
+<line x1="120" y1="14" x2="120" y2="196" style="stroke:var(--line)" stroke-width="1.2"/>
+<circle cx="120" cy="105" r="78" style="fill:none;stroke:var(--mach)" stroke-width="2"/>
+<circle cx="187.4" cy="65.8" r="7" style="fill:var(--accent);stroke:none" stroke-width="1.8"/>
+<circle cx="187.4" cy="144.2" r="7" style="fill:var(--accent);stroke:none" stroke-width="1.8"/>
+<circle cx="158.6" cy="37.2" r="7" style="fill:var(--accent);stroke:none" stroke-width="1.8"/>
+<circle cx="158.6" cy="172.8" r="7" style="fill:var(--accent);stroke:none" stroke-width="1.8"/>
+<circle cx="119.4" cy="27" r="7" style="fill:var(--accent);stroke:none" stroke-width="1.8"/>
+<circle cx="119.4" cy="183" r="7" style="fill:var(--accent);stroke:none" stroke-width="1.8"/>
+<polyline points="236,74.1 236.9,67.3 237.8,62.2 238.7,59 239.6,57.3 240.5,56.9 241.4,57 242.3,57.3 243.2,57.5 244.1,57.6 245,57.7 245.9,58.2 246.8,59.3 247.7,61.3 248.6,64.3 249.5,68.3 250.4,73.3 251.3,79.1 252.2,85.8 253.1,93.4 254,101.8 254.9,110.7 255.8,119.9 256.7,128.8 257.6,136.8 258.5,143.4 259.4,148.2 260.3,151.3 261.2,152.8 262.1,153.1 263,153 263.9,152.6 264.8,152.5 265.7,152.4 266.6,152.3 267.5,151.8 268.4,150.5 269.3,148.4 270.2,145.3 271.1,141.1 272,136.1 272.9,130.1 273.8,123.3 274.7,115.6 275.6,107.2 276.5,98.2 277.4,89 278.3,80.2 279.2,72.3 280.1,65.9 281,61.3 281.9,58.5 282.8,57.1 283.7,56.9 284.6,57.1 285.5,57.4 286.4,57.5 287.3,57.6 288.2,57.8 289.1,58.4 290,59.7 290.9,61.9 291.8,65.2 292.7,69.4 293.6,74.6 294.5,80.7 295.4,87.6 296.3,95.4 297.2,103.9 298.1,113 299,122.1 299.9,130.9 300.8,138.6 301.7,144.7 302.6,149.1 303.5,151.8 304.4,152.9 305.3,153.1 306.2,152.9 307.1,152.6 308,152.4" fill="none" style="stroke:var(--mach)" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="308,152.4 308.9,152.4 309.8,152.2 310.7,151.5 311.6,150.1 312.5,147.7 313.4,144.3 314.3,140 315.2,134.7 316.1,128.5 317,121.5 317.9,113.6 318.8,105 319.7,95.9 320.6,86.8 321.5,78.1 322.4,70.6 323.3,64.6 324.2,60.5 325.1,58 326,57 326.9,56.9 327.8,57.2 328.7,57.4 329.6,57.6 330.5,57.6 331.4,57.8 332.3,58.6 333.2,60.1 334.1,62.6 335,66.1 335.9,70.6 336.8,76 337.7,82.3 338.6,89.4 339.5,97.4 340.4,106 341.3,115.2 342.2,124.3 343.1,132.8 344,140.2 344.9,146 345.8,149.9 346.7,152.2 347.6,153 348.5,153.1 349.4,152.8 350.3,152.5 351.2,152.4 352.1,152.4 353,152.1 353.9,151.3 354.8,149.6 355.7,147 356.6,143.4 357.5,138.8 358.4,133.3 359.3,126.9 360.2,119.7 361.1,111.6 362,102.9 362.9,93.7 363.8,84.6 364.7,76.2 365.6,69 366.5,63.4 367.4,59.7 368.3,57.7 369.2,56.9 370.1,56.9 371,57.2 371.9,57.5 372.8,57.6 373.7,57.6 374.6,58 375.5,58.9 376.4,60.6 377.3,63.4 378.2,67.1 379.1,71.8 380,77.4" fill="none" style="stroke:var(--accent)" stroke-width="3.2" stroke-linejoin="round"/>
+<circle cx="236" cy="74.1" r="4" style="fill:var(--exp);stroke:none" stroke-width="1.8"/>
+<circle cx="243.2" cy="57.5" r="4" style="fill:var(--exp);stroke:none" stroke-width="1.8"/>
+<circle cx="250.4" cy="73.3" r="4" style="fill:var(--exp);stroke:none" stroke-width="1.8"/>
+<circle cx="257.6" cy="136.8" r="4" style="fill:var(--exp);stroke:none" stroke-width="1.8"/>
+<circle cx="264.8" cy="152.5" r="4" style="fill:var(--exp);stroke:none" stroke-width="1.8"/>
+<circle cx="272" cy="136.1" r="4" style="fill:var(--exp);stroke:none" stroke-width="1.8"/>
+<circle cx="279.2" cy="72.3" r="4" style="fill:var(--exp);stroke:none" stroke-width="1.8"/>
+<circle cx="286.4" cy="57.5" r="4" style="fill:var(--exp);stroke:none" stroke-width="1.8"/>
+<circle cx="293.6" cy="74.6" r="4" style="fill:var(--exp);stroke:none" stroke-width="1.8"/>
+<circle cx="300.8" cy="138.6" r="4" style="fill:var(--exp);stroke:none" stroke-width="1.8"/>
+<circle cx="308" cy="152.4" r="4" style="fill:var(--exp);stroke:none" stroke-width="1.8"/>
+<line x1="308" y1="40" x2="308" y2="170" style="stroke:var(--exp)" stroke-width="1.6" stroke-dasharray="6 5"/>
+</svg>

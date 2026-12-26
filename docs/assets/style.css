@@ -157,7 +157,7 @@ dialog .x{position:absolute;right:10px;top:10px}
 .slide .space{border:1px solid var(--line);min-height:420px;align-self:stretch;padding:12px 18px}.slide .space.tall{flex:1;min-height:0}.slide .space.all{flex:1;border:0;padding:0}
 .slide .space>span{font-size:24px}.slide .foot{font-size:27px;color:var(--muted)}
 .slide .ask{border-left:7px solid var(--accent);padding:8px 0 8px 22px}.slide .tag{font-weight:600;color:var(--accent)}
-.slide table{font-size:33px}.slide td{padding:11px 16px 11px 0}.slide td:last-child{text-align:right;padding-right:0}
+.slide table{font-size:33px}.slide td{padding:11px 16px 11px 0}.slide td:last-child{text-align:right;padding-right:0}.slide table.words td:last-child{font-family:inherit;text-align:left}
 .slide .rail{height:92px;padding:8px 24px;gap:44px}.slide .ctl{font-size:25px}.slide .ctl input[type=range]{height:40px}.slide .online{font-size:22px}
 .sno{position:absolute;right:30px;bottom:18px;font-size:20px;color:var(--muted)}
 

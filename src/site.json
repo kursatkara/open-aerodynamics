@@ -323,6 +323,32 @@
             "numerics.js",
             "pressures.js"
           ]
+        },
+        {
+          "slug": "proper-orthogonal-decomposition",
+          "title": "Proper Orthogonal Decomposition",
+          "level": "Graduate, with four pages for advanced undergraduates",
+          "summary": "The few velocity fields that carry most of the kinetic energy of an unsteady flow, how to compute them and what they do not tell.",
+          "description": "Proper orthogonal decomposition of unsteady flows: notes and slides to write on, live figures with a cylinder wake, practice problems with worked solutions, a playground and a Colab notebook. Energy inner product, method of snapshots, pairs of modes, Galerkin projection and spectral POD.",
+          "playground": "wake-modes",
+          "notebook": "notebooks/proper-orthogonal-decomposition.ipynb",
+          "scripts": [
+            "numerics.js",
+            "wake.js"
+          ]
+        },
+        {
+          "slug": "dynamic-mode-decomposition",
+          "title": "Dynamic Mode Decomposition",
+          "level": "Graduate, with five pages for advanced undergraduates",
+          "summary": "Frequencies, growth rates and their patterns from a series of snapshots, a forecast, and what sampling and noise do to them.",
+          "description": "Dynamic mode decomposition of unsteady flows: notes and slides to write on, live figures with a cylinder wake, practice problems with worked solutions, a playground and a Colab notebook. The best linear rule, eigenvalues, aliasing, delay coordinates, noise and total least squares, and Koopman theory.",
+          "playground": "dynamic-modes",
+          "notebook": "notebooks/dynamic-mode-decomposition.ipynb",
+          "scripts": [
+            "numerics.js",
+            "wake.js"
+          ]
         }
       ]
     },
@@ -504,6 +530,30 @@
         "numerics.js",
         "pressures.js"
       ]
+    },
+    {
+      "slug": "wake-modes",
+      "title": "Wake Modes",
+      "summary": "Take snapshots of a vortex street, find the modes with the most energy, and rebuild the flow from a few of them.",
+      "description": "Interactive proper orthogonal decomposition of the flow behind a cylinder at a Reynolds number of 100: choose the snapshots, the noise and the number of modes, and compare the rebuilt flow with the original.",
+      "image_alt": "Vortex street behind a cylinder, the same flow rebuilt from two modes, the first mode, the energies of the modes and the path of two coefficients",
+      "section": "proper-orthogonal-decomposition",
+      "scripts": [
+        "numerics.js",
+        "wake.js"
+      ]
+    },
+    {
+      "slug": "dynamic-modes",
+      "title": "Dynamic Modes",
+      "summary": "Let dynamic mode decomposition learn a vortex street from a few snapshots, read its eigenvalues, and test its forecast.",
+      "description": "Interactive dynamic mode decomposition of the flow behind a cylinder: choose the rank, the time step, the noise and the sensors, and compare the forecast with the real flow.",
+      "image_alt": "Vortex street behind a cylinder, the forecast of dynamic mode decomposition, a dynamic mode, the eigenvalues at the unit circle and the velocity at one point over time",
+      "section": "dynamic-mode-decomposition",
+      "scripts": [
+        "numerics.js",
+        "wake.js"
+      ]
     }
   ],
   "tools": [
@@ -556,6 +606,16 @@
       "Colab notebook: SVD and PCA",
       "https://colab.research.google.com/github/kursatkara/open-aerodynamics/blob/master/notebooks/svd-and-pca.ipynb",
       "Patterns in airfoil pressures, principal components, noise thresholds and moving fronts, in Python."
+    ],
+    [
+      "Colab notebook: proper orthogonal decomposition",
+      "https://colab.research.google.com/github/kursatkara/open-aerodynamics/blob/master/notebooks/proper-orthogonal-decomposition.ipynb",
+      "Modes of a cylinder wake, a Galerkin model of Burgers' equation and spectral POD, in Python."
+    ],
+    [
+      "Colab notebook: dynamic mode decomposition",
+      "https://colab.research.google.com/github/kursatkara/open-aerodynamics/blob/master/notebooks/dynamic-mode-decomposition.ipynb",
+      "Eigenvalues and forecast of a cylinder wake, one sensor, noise, and fitted exponentials with PyTorch."
     ]
   ]
 }
