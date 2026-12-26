@@ -1,0 +1,269 @@
+<!-- One source for the notes and the slides. The comment at the top of ../thin-airfoil-theory/section.html lists what can be used. -->
+
+<section class="page" id="n-idea" data-title="The idea">
+  <div class="first">
+    <p class="eyebrow">Hypersonic flow and transition</p>
+    <h1>Delaying Transition</h1>
+    <dl class="facts">
+      <div><dt>Level</dt><dd>Graduate.</dd></div>
+      <div><dt>Before you start</dt><dd><a href="mack-modes.html">Mack Modes</a> and <a href="receptivity-and-nose-bluntness.html">Receptivity and Nose Bluntness</a>.</dd></div>
+      <div><dt>Afterwards you can</dt><dd>say what a cold wall, a cooled strip and a porous wall do to second-mode waves, where to put them, and how breakdown is simulated.</dd></div>
+    </dl>
+  </div>
+  <div class="r"><div>
+    <h2>The idea</h2>
+    <p>A second-mode wave is sound that is trapped near the wall. Its frequency is tuned to the thickness of the layer. This gives two ways to weaken it:</p>
+    <ul>
+      <li><b>Detune it.</b> Change the thickness of the layer where the wave wants to grow. Heating, cooling and the shape of the body do this.</li>
+      <li><b>Absorb it.</b> Give the wall fine pores. Sound enters them and is lost by friction.</li>
+    </ul>
+  </div><aside>A third way is not to let the wave in: a smooth surface and a suitable nose. See the section before.</aside></div>
+  {{fig:four}}
+  <div class="r"><div>
+    <p>The figure compares four walls of a sharp cone at Mach 6. A cold smooth wall brings \(N=10\) forward from {{v:f.a}} to {{v:f.c}} million. With pores in 20% of its area the cold wall reaches it only at {{v:f.d}} million. The same pores do <b>not</b> help on the insulated wall. The reasons follow.</p>
+  </div><aside>Cold: 20% of the recovery temperature, as on a vehicle early in its flight.</aside></div>
+</section>
+
+<section class="slide title" id="s-title" data-title="Delaying transition">
+  <p class="eyebrow">Hypersonic flow and transition</p>
+  <h2>Delaying Transition</h2>
+  <p class="big">Detune the wave, or absorb it</p>
+  {{fig:four}}
+</section>
+
+<section class="page" id="n-cooling" data-title="Cooling the whole wall">
+  <h2>Cooling the whole wall</h2>
+  <div class="r"><div>
+    <p>A cold wall calms the waves of low speed and the first mode. For the second mode it is the other way round:</p>
+    <table><tr><th>wall/recovery temperature</th><th>\(\delta/\ell\)</th><th>\(N=10\) at \(Re_x\), millions</th></tr>
+      <tr><td>1.0</td><td>{{v:d.1}}</td><td>{{v:f.a}}</td></tr>
+      <tr><td>0.6</td><td>{{v:d.6}}</td><td>{{v:f.6}}</td></tr>
+      <tr><td>0.2</td><td>{{v:d.2}}</td><td>{{v:f.c}}</td></tr></table>
+    <p>The growth over one thickness \(\delta\) changes little. But the cold layer is thinner, so there are more thicknesses on the same length.</p>
+    <p><b>Where a wave has its turn.</b> A wave of the frequency \(F\) grows most where \(\omega\delta/u_e\) has the value \(s^*\) of the peak:</p>
+    {{eq:tune}}
+    <p>For a thinner layer this place lies further back. Cooling therefore moves every single wave downstream. It does not remove them: waves of higher frequency take their place. This is different if only a part of the wall is cooled.</p>
+    <p class="key"><b>To remember.</b> Cooling makes the layer thin. All waves are shifted to higher frequency, and all of them grow faster per length.</p>
+  </div><aside><p>Sharp cone, Mach 6 and 60 K at the edge, waves along the stream, values at the edge. \(F=\omega\nu_e/u_e^2\).</p><p>Real walls in flight are cold, because the time is short or the skin radiates. Transition data from insulated models must be used with care.</p></aside></div>
+  <div class="lines"><span>Notes</span></div>
+</section>
+
+<section class="slide" id="s-cooling" data-title="Cooling the whole wall">
+  <h2>Cooling the whole wall</h2>
+  <div class="c2"><div>
+    <table style="font-size:26px"><tr><th style="font-size:26px">wall/recovery</th><th style="font-size:26px">\(\delta/\ell\)</th><th style="font-size:26px">\(N=10\) at</th></tr><tr><td>1.0</td><td>{{v:d.1}}</td><td>{{v:f.a}} million</td></tr><tr><td>0.6</td><td>{{v:d.6}}</td><td>{{v:f.6}} million</td></tr><tr><td>0.2</td><td>{{v:d.2}}</td><td>{{v:f.c}} million</td></tr></table>
+    <p class="ask">Why does a thinner layer mean earlier transition?</p>
+  </div><div><div class="space"><span>Notes</span></div></div></div>
+</section>
+
+<section class="page" id="n-strip" data-title="Cooling only a strip">
+  <h2>Cooling only a strip</h2>
+  {{fig:strip}}
+  <div class="r"><div>
+    <p>One wave, \(F=10^{-4}\), on an insulated cone. It grows most at {{v:w.p}} million and reaches \(N={{v:w.N}}\). Now a strip is cooled to 60%.</p>
+    <p><b>Ahead of the strongest growth</b> the layer is still a little too thin for this wave. Cooling makes it thinner still. The wave is out of tune in the strip and loses a part of its growth. With the strip at 3.5 million \(N\) falls to {{v:s.a}}.</p>
+    <p><b>Behind it</b> the layer is already too thick, and the wave would fade. Cooling brings it back into tune. With the strip at 6 million \(N\) rises to {{v:s.b}}, and the wave becomes {{v:s.y}} times larger.</p>
+    <h3>Try this</h3>
+    <ol>
+      <li>Move the strip from 1 to 9 million. Where does its effect change sign?</li>
+      <li>Make the strip longer ahead of the strongest growth. Does it help more?</li>
+      <li>Set the wall to 1 and the open share to 0.3. Where should pores be placed?</li>
+    </ol>
+  </div><aside><p>A simple model: at each place the layer has the thickness that belongs to the wall there. In reality it needs some distance to follow, and the steps in temperature scatter the wave.</p></aside></div>
+</section>
+
+<section class="slide" id="s-strip" data-title="Live: a strip on the wall">
+  <h2>Cooling only a strip</h2>
+  {{fig:strip}}
+</section>
+
+<section class="page" id="n-place" data-title="The right place">
+  <h2>The right place</h2>
+  {{fig:place}}
+  <div class="r"><div>
+    <p><b>The published result.</b> F. Oz, T. E. Goebel, J. S. Jewell and K. Kara (2023) computed local cooling on a blunt cone of 5° at Mach 6 with direct simulation and stability theory. In their summary they report:</p>
+    <ul>
+      <li>cooling the full wall destabilizes the second mode,</li>
+      <li>a cooled strip <b>upstream</b> of the point where modes F and S have the same speed stabilizes it, a longer one more,</li>
+      <li>a strip <b>downstream</b> of this point destabilizes it.</li>
+    </ul>
+    <p>The simple model above shows the same pattern. Its cause is the tuning of the wave to the layer.</p>
+    <p><b>One wave is not all waves.</b> The strip at 3.5 million detunes \(F=10^{-4}\), but it lies behind the strongest growth of higher frequencies and makes those waves larger. Over all frequencies \(N=10\) moves back from {{v:f.a}} to {{v:e.a}} million, while \(N=5\) moves forward from {{v:e.p}} to {{v:e.b}} million. A useful strip has to work for the whole band that can reach a large \(N\). So it is placed for the waves that would cause transition, and its effect on the others is computed as well.</p>
+  </div><aside><p>We could read only the summary of the 2023 paper.</p><p>Modes F and S: see <a href="receptivity-and-nose-bluntness.html#n-stream">What the stream brings</a>. Mode S grows most near the place where the speeds agree.</p></aside></div>
+  <div class="lines"><span>Notes</span></div>
+</section>
+
+<section class="slide" id="s-place" data-title="The right place">
+  <h2>The right place</h2>
+  {{fig:place}}
+  <p class="ask">Why does the same cooling help in one place and harm in another?</p>
+</section>
+
+<section class="page" id="n-pores" data-title="A wall that absorbs sound">
+  <h2>A wall that absorbs sound</h2>
+  {{fig:pore}}
+  <div class="r"><div>
+    <p>The pores are far smaller than the wave. The wave feels them only as a wall that gives way a little:</p>
+    {{eq:bc}}
+    <p>Each pore is a narrow tube with a closed end. Its <b>admittance</b> \(A_p\) follows from the theory of sound in tubes with friction and heat exchange:</p>
+    {{eq:adm}}
+    {{eq:zy}}
+    {{eq:k}}
+    <p>The wave loses energy into the wall if</p>
+    {{eq:energy}}
+    <p><b>Two conditions.</b> The pores must be wide enough to let sound in and narrow enough for friction to stop it. And the air in them must be dense: a cold wall reflects much less than an insulated one, {{v:r.b}} against {{v:r.a}} of the amplitude for \(\varphi=0.2\) and \(u_er/\nu_e=1000\).</p>
+  </div><aside><p>\(\varphi\) is the open share of the wall, \(r\) and \(h\) are radius and depth of the pores, \(I_0\) and \(I_1\) modified Bessel functions. Values with index \(w\) hold at the wall. Time factor \(e^{-i\omega t}\).</p><p>A. Fedorov and co-workers proposed such walls against the second mode, 2001.</p><p>The figure: sound that meets the wall head-on, depth \(u_eh/\nu_e=10\,000\), frequency of the strongest wave at \(R=2000\).</p></aside></div>
+</section>
+
+<section class="slide" id="s-pores" data-title="A wall that absorbs sound">
+  <h2>A wall that absorbs sound</h2>
+  {{fig:pore}}
+  <p class="ask">Why does a cold wall absorb more?</p>
+</section>
+
+<section class="slide" id="s-admittance" data-title="The boundary condition">
+  <h2>What the wave feels</h2>
+  <div class="c2"><div>{{eq:bc}}{{eq:adm}}{{eq:energy}}</div><div><div class="space"><span>Derive the last line</span></div></div></div>
+</section>
+
+<section class="page" id="n-porous" data-title="Waves over a porous wall">
+  <h2>Waves over a porous wall</h2>
+  {{fig:walls}}
+  <div class="r"><div>
+    <p>The stability equations are solved with the new condition at the wall. At \(R=2000\) with 20% open area the largest growth falls from {{v:g.a}} to {{v:g.b}} on the insulated wall and from {{v:g.c}} to {{v:g.d}} on the cold one.</p>
+    <p><b>Why the insulated wall gains nothing in \(N\).</b> The peak is lower, but it is broader and lies at lower frequency, and the waves of the first mode grow more. A wave of fixed frequency passes through the whole curve on its way. What counts is the area, and that stays about the same.</p>
+    <p><b>So the place matters again.</b> Pores only where the second mode grows take away the peak and leave the first mode alone. A porous strip at 4.5 million lowers \(N\) of the wave from {{v:w.N}} to {{v:q.a}}. At 2 million it raises it to {{v:q.b}}.</p>
+    <p><b>In experiments</b> A. Rasheed and co-workers (2002) tested a cone of 5.06° at about Mach 5 with one half smooth and one half porous. The wall was cold compared with the hot stream. The porous side delayed transition strongly, on many shots up to the end of the model.</p>
+  </div><aside><p>Pores of a fixed size: \(u_er/\nu_e=1000\), \(u_eh/\nu_e=10\,000\). At 20 million per meter this is {{v:r.r}} µm and {{v:r.h}} mm.</p><p>The temperature of the wall is taken as steady under the wave. A matrix solver with the same condition gives the same growth.</p></aside></div>
+</section>
+
+<section class="slide" id="s-porous" data-title="Live: waves over a porous wall">
+  <h2>Waves over a porous wall</h2>
+  {{fig:walls}}
+</section>
+
+<section class="page" id="n-together" data-title="Cooling and pores together">
+  <h2>Cooling and pores together</h2>
+  <div class="r"><div>
+    <p>F. Oz and K. Kara (2024) combined both on a blunt wedge of 5° at Mach 6: a cooled strip ahead, and a <b>metasurface</b>, a regular field of tiny blind holes, behind it. They followed one wave of 246 kHz with direct simulation:</p>
+    <table><tr><th>wall</th><th>amplitude at the end, smaller by</th><th>\(\Delta N\)</th></tr>
+      <tr><td>cooled strip ahead</td><td>about 10</td><td>{{v:o.c}}</td></tr>
+      <tr><td>metasurface behind</td><td>about 14</td><td>{{v:o.m}}</td></tr>
+      <tr><td>both</td><td>about 270</td><td>{{v:o.b}}</td></tr></table>
+    <p>Together the walls do more than the product of the two alone.</p>
+    <p><b>The pattern fits the theory of this section.</b> The strip lies where cooling detunes the wave. The pores lie where the wave is strong and has the character of trapped sound.</p>
+    <h3>Example 1: read the numbers</h3>
+    <p class="problem">Which change of \(N\) is a reduction of the amplitude by 270?</p>
+    {{eq:ratio}}
+    <p>\(\Delta N=\ln270=\mathbf{{{v:o.b}}}\). If transition comes at \(N=10\) on the plain wall, the wave would now have to reach the plain-wall value 15.6 to cause it.</p>
+    <p>This holds for the wave that was computed. Whether another wave takes over needs the same calculation for all frequencies.</p>
+  </div><aside><p>The cooled strip had 60% of the recovery temperature. The text of the paper also gives 240 for both together.</p><p>The paper is open: see the references.</p></aside></div>
+  <div class="lines"><span>Notes</span></div>
+</section>
+
+<section class="slide" id="s-together" data-title="Cooling and pores together">
+  <h2>Cooling and pores together</h2>
+  <div class="c2"><div>
+    <table style="font-size:26px"><tr><th style="font-size:26px">wall</th><th style="font-size:26px">amplitude smaller by</th><th style="font-size:26px">\(\Delta N\)</th></tr><tr><td>cooled strip</td><td>10</td><td>{{v:o.c}}</td></tr><tr><td>metasurface</td><td>14</td><td>{{v:o.m}}</td></tr><tr><td>both</td><td>270</td><td>{{v:o.b}}</td></tr></table>
+  </div><div><div class="space"><span>Sketch the wall and the wave</span></div></div></div>
+  <p class="foot">Wedge of 5° at Mach 6, one wave of 246 kHz. F. Oz and K. Kara, 2024.</p>
+</section>
+
+<section class="page" id="n-breakdown" data-title="From waves to turbulence">
+  <h2>From waves to turbulence</h2>
+  <div class="r"><div>
+    <p>Linear theory ends when the wave has reached some percent of the mean values. What follows is computed with <b>direct numerical simulation</b>: the equations of Navier and Stokes without a turbulence model.</p>
+    <ol>
+      <li><b>Saturation.</b> The second-mode wave stops growing and changes the mean flow.</li>
+      <li><b>Secondary growth.</b> The large wave makes weak oblique waves grow quickly. If they have the same frequency, this is <b>fundamental breakdown</b>, with half the frequency subharmonic breakdown.</li>
+      <li><b>Streaks.</b> Vortices along the stream form and carry hot gas to the wall. Streaks of high heat flux appear, fade and appear again before the layer is turbulent.</li>
+      <li><b>Turbulence.</b> Small scales fill the layer.</li>
+    </ol>
+    <p>J. Sivasubramanian and H. F. Fasel (2015) simulated fundamental breakdown on a sharp cone at Mach 6, deep into the turbulent region. C. Hader and H. F. Fasel (2019) did so for a flared cone in the conditions of the quiet tunnel at Purdue University. There the fundamental path was much stronger than the subharmonic one, and streaks of high friction and heat flux appeared on the wall.</p>
+    <h3>Example 2: how large is the grid?</h3>
+    <p class="problem">A wave of 3 mm length runs over 0.4 m. Use 20 points per wavelength along the body, 60 across a width of 6 mm and 300 normal to the wall.</p>
+    <p>\((0.4/0.003)\times20\times60\times300={{v:p6.a}}\) million points for the waves alone. The turbulent part needs a finer grid and holds most of the points: Problem 6.</p>
+  </div><aside><p>We could read only the summaries of these two papers.</p><p>Not every wave leads there. On blunt bodies streaks and other paths may come first.</p></aside></div>
+  <div class="lines"><span>Notes</span></div>
+</section>
+
+<section class="slide" id="s-breakdown" data-title="From waves to turbulence">
+  <h2>From waves to turbulence</h2>
+  <div class="c2"><div>
+    <ol><li>the wave saturates</li><li>oblique waves grow on it</li><li>streaks: hot spots on the wall</li><li>turbulence</li></ol>
+    <p class="ask">Which step does linear theory describe?</p>
+  </div><div><div class="space"><span>Sketch the heat flux along the wall</span></div></div></div>
+</section>
+
+<section class="page" id="n-open" data-title="What is open">
+  <h2>What is open</h2>
+  <div class="r"><div>
+    <ul>
+      <li><b>All paths at once.</b> A wall that calms the second mode can feed the first mode, crossflow or streaks. A design has to hold for all of them.</li>
+      <li><b>Other conditions.</b> A strip is tuned to one layer. In flight speed, height and wall temperature change within minutes.</li>
+      <li><b>A real surface.</b> Holes of 50 µm must survive heat, dust and oxidation, and must not act as roughness. The edge of a cooled strip is a step in temperature, and often in height.</li>
+      <li><b>The balance of cost.</b> Cooling needs mass or power. The gain is less friction and less heat, and it has to be larger.</li>
+      <li><b>Prediction in flight.</b> The noise of the atmosphere, the roughness and the wall temperature are known only roughly. Behind transition the models of turbulence have errors of their own, which P. Raje and co-workers reviewed in 2024.</li>
+    </ul>
+    <h3>Example 3: is it worth it?</h3>
+    <p class="problem">On a panel the turbulent heat flux is 4 times the laminar one. Better walls move transition from 40% to 80% of its length. What happens to the heat load?</p>
+    {{eq:heat}}
+    <p>With \(k=4\) the load falls from {{v:p5.a}} to {{v:p5.b}} laminar units, by {{v:p5.r}}%.</p>
+  </div><aside><p>\(\xi\) is the share of the length that is laminar, \(k\) the ratio of turbulent to laminar heat flux. Both fluxes are taken as constant here.</p></aside></div>
+  <div class="lines"><span>Your question</span></div>
+</section>
+
+<section class="slide" id="s-example3" data-title="Example 3">
+  <h2>Example 3: is it worth it?</h2>
+  <p>Turbulent heat flux: 4 times laminar. Transition moves from 40% to 80%. By how much does the heat load fall?</p>
+  <div class="space tall"><span>Solution</span></div>
+  <p class="foot">Answer: {{v:p5.r}}%</p>
+</section>
+
+<section class="slide" id="s-summary" data-title="Summary">
+  <h2>Summary</h2>
+  <div class="c2"><div>{{eq:tune}}{{eq:energy}}</div><div>
+    <ul><li>A cold wall: thinner layer, faster growth per length.</li><li>A cooled strip helps ahead of the strongest growth and harms behind it.</li><li>Pores absorb trapped sound, best on a cold wall and where the second mode grows.</li><li>Always check all other waves.</li></ul></div></div>
+</section>
+
+<section class="slide" id="s-work" data-title="Work space">
+  <div class="space full"><span>Work space</span></div>
+</section>
+
+<section class="page" id="n-practice1" data-title="Practice: place and amplitude">
+  <h2>Practice</h2>
+  <p class="intro">Work on the page, then enter your answer. Each problem has hints and a full solution.</p>
+  {{prob:1}}
+  {{prob:2}}
+</section>
+<section class="page" id="n-practice2" data-title="Practice: pores">
+  {{prob:3}}
+  {{prob:4}}
+</section>
+<section class="page" id="n-practice3" data-title="Practice: heat load and grid">
+  {{prob:5}}
+  {{prob:6}}
+</section>
+
+<section class="page" id="n-reference" data-title="Key equations and further reading">
+  <h2>Key equations</h2>
+  <div class="keyeq">
+    <div><h3>Tuning</h3>{{tex:tune}}<h3>Porous wall</h3>{{tex:bc}}</div>
+    <div><h3>Pores</h3>{{tex:adm}}{{tex:energy}}<h3>Gain</h3>{{tex:ratio}}</div>
+  </div>
+  <h3>Symbols</h3>
+  <table class="sym"><tr><td>\(F\), \(R\)</td><td>\(\omega\nu_e/u_e^2\), \(\sqrt{Re_x}\) of the plate</td><td>\(A_p\)</td><td>admittance of the wall</td></tr>
+    <tr><td>\(s^*\)</td><td>\(\omega\delta/u_e\) of the strongest growth</td><td>\(\varphi\), \(r\), \(h\)</td><td>open share, pore radius and depth</td></tr>
+    <tr><td>\(\Delta N\)</td><td>change of \(N\) against the plain wall</td><td>\(Z\), \(Y\)</td><td>impedance and admittance per length of a pore</td></tr></table>
+  <h3>Go further</h3>
+  <ul class="refs">
+    <li><b>Playground:</b> <a href="../playgrounds/quiet-wall.html">Quiet wall</a>: design strips for all frequencies at once.</li>
+    <li><b>Colab notebook:</b> <a href="{{notebook}}">pores and strips</a>, in Python.</li>
+    <li>F. Oz, T. E. Goebel, J. S. Jewell and K. Kara, “Local wall cooling effects on hypersonic boundary-layer stability,” <i>Journal of Spacecraft and Rockets</i> 60, 2023. <a href="https://doi.org/10.2514/1.A35404">doi</a></li>
+    <li>F. Oz and K. Kara, “Controlling hypersonic boundary layer transition with localized cooling and metasurface treatments,” <i>Scientific Reports</i> 14, 2024 (open). <a href="https://doi.org/10.1038/s41598-024-66867-4">doi</a></li>
+    <li>A. V. Fedorov, N. D. Malmuth, A. Rasheed and H. G. Hornung, “Stabilization of hypersonic boundary layers by porous coatings,” <i>AIAA Journal</i> 39, 2001. <a href="https://doi.org/10.2514/2.1382">doi</a></li>
+    <li>A. Rasheed et al., “Experiments on passive hypervelocity boundary-layer control using an ultrasonically absorptive surface,” <i>AIAA Journal</i> 40, 2002. <a href="https://doi.org/10.2514/2.1671">doi</a></li>
+    <li>J. Sivasubramanian and H. F. Fasel, <i>Journal of Fluid Mechanics</i> 768, 2015. <a href="https://doi.org/10.1017/jfm.2014.678">doi</a>. C. Hader and H. F. Fasel, 2019. <a href="https://doi.org/10.1017/jfm.2019.202">doi</a></li>
+    <li>P. Raje et al., “Recent developments and research needs in turbulence modeling of hypersonic flows,” 2024. <a href="https://arxiv.org/abs/2412.13985">arXiv:2412.13985</a></li>
+  </ul>
+</section>

@@ -1,0 +1,10 @@
+{
+  "tune": "\\begin{aligned}F\\,R\\,\\frac{\\delta}{\\ell}&=\\frac{\\omega\\delta}{u_e}\\approx s^*\\\\[4pt]Re_x&=3\\left(\\frac{s^*}{F\\,\\delta/\\ell}\\right)^2\\end{aligned}",
+  "bc": "\\hat v(0)=A_p\\,\\hat p(0),\\qquad\\hat u(0)=\\hat T(0)=0",
+  "adm": "\\begin{aligned}A_p&=-\\frac{\\varphi}{Z_0}\\tanh(\\Lambda h)\\\\[4pt]Z_0&=\\sqrt{Z/Y},\\quad\\Lambda=\\sqrt{ZY}\\end{aligned}",
+  "zy": "\\begin{aligned}Z&=-\\frac{i\\omega\\rho_w}{1-f(k_v)},\\qquad f(k)=\\frac{2\\,I_1(k)}{k\\,I_0(k)}\\\\[4pt]Y&=-\\frac{i\\omega}{\\gamma p}\\left[1+(\\gamma-1)f(k_t)\\right]\\end{aligned}",
+  "k": "k_v=r\\sqrt{\\frac{-i\\omega\\rho_w}{\\mu_w}},\\qquad k_t=k_v\\sqrt{Pr}",
+  "energy": "\\overline{p'v'}=\\tfrac12\\,\\mathrm{Re}(A_p)\\,|\\hat p|^2<0",
+  "ratio": "\\frac{A}{A_{\\text{plain}}}=e^{-\\Delta N}",
+  "heat": "\\frac{\\bar q}{q_{lam}}=\\xi+k\\,(1-\\xi)"
+}
