@@ -589,6 +589,22 @@
             "growth.js",
             "waves.js"
           ]
+        },
+        {
+          "slug": "receptivity-and-nose-bluntness",
+          "title": "Receptivity and Nose Bluntness",
+          "level": "Graduate",
+          "summary": "How sound of the stream becomes a wave in the boundary layer, why noise brings transition forward, and how a blunt nose delays it up to a point.",
+          "description": "Receptivity and nose bluntness for graduate students: notes and slides to write on, live figures, practice problems, a playground and a Colab notebook. Fast and slow sound, receptivity coefficients, the entropy layer behind a blunt nose, the swallowing distance, transition delay and reversal.",
+          "playground": "blunt-cone",
+          "figure": "nose",
+          "notebook": "notebooks/receptivity-and-nose-bluntness.ipynb",
+          "scripts": [
+            "modes.js",
+            "growth.js",
+            "waves.js",
+            "nose.js"
+          ]
         }
       ]
     },
@@ -1419,6 +1435,21 @@
         "quasi1d.js",
         "growth.js",
         "waves.js"
+      ]
+    },
+    {
+      "slug": "blunt-cone",
+      "title": "Blunt Cone",
+      "summary": "Round the nose of a cone at Mach 6, change the noise of the stream, and see where transition is likely.",
+      "description": "Interactive blunt cone at high Mach number: bow shock, entropy layer, Mach number at the edge of the boundary layer, N factors and the place of transition for a chosen nose radius, unit Reynolds number and noise level.",
+      "image_alt": "Cone with a blunt nose, its bow shock and entropy layer, and curves of the edge Mach number and the N factor along it",
+      "section": "receptivity-and-nose-bluntness",
+      "scripts": [
+        "core.js",
+        "quasi1d.js",
+        "growth.js",
+        "waves.js",
+        "nose.js"
       ]
     },
     {

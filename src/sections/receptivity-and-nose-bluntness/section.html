@@ -1,0 +1,269 @@
+<!-- One source for the notes and the slides. The comment at the top of ../thin-airfoil-theory/section.html lists what can be used. -->
+
+<section class="page" id="n-idea" data-title="The idea">
+  <div class="first">
+    <p class="eyebrow">Hypersonic flow and transition</p>
+    <h1>Receptivity and Nose Bluntness</h1>
+    <dl class="facts">
+      <div><dt>Level</dt><dd>Graduate.</dd></div>
+      <div><dt>Before you start</dt><dd><a href="mack-modes.html">Mack Modes</a>: growth, \(N\) factors and the second mode.</dd></div>
+      <div><dt>Afterwards you can</dt><dd>say how disturbances of the stream enter a boundary layer, and why a slightly blunt nose delays transition.</dd></div>
+    </dl>
+  </div>
+  <div class="r"><div>
+    <h2>The idea</h2>
+    <p>Stability theory tells how much a wave grows. Transition comes when the wave is <b>large</b>, so its first amplitude matters as well. The stream brings sound, eddies and spots of different temperature. How they become waves in the boundary layer is called <b>receptivity</b>. The nose decides much of it, because this is where the layer begins.</p>
+    <p>The nose does more. A blunt nose makes a strong bow shock, and the gas that crosses it stays slow and hot in a thin layer along the body. In this gas the second mode hardly grows.</p>
+  </div><aside>M. V. Morkovin introduced the word receptivity in 1969.</aside></div>
+  {{fig:nose}}
+  <div class="r"><div>
+    <p>Three stream tubes of a cone at Mach 6. The darkest gas has crossed the nearly normal part of the shock.</p>
+  </div></div>
+</section>
+
+<section class="slide title" id="s-title" data-title="Receptivity and nose bluntness">
+  <p class="eyebrow">Hypersonic flow and transition</p>
+  <h2>Receptivity and Nose Bluntness</h2>
+  <p class="big">How waves begin, and what the nose does to them</p>
+  {{fig:nose}}
+</section>
+
+<section class="page" id="n-stream" data-title="What the stream brings">
+  <h2>What the stream brings</h2>
+  <div class="r"><div>
+    <p>Small disturbances of a uniform stream are of three kinds: <b>sound</b>, <b>vorticity</b> and <b>entropy</b>. Vorticity and entropy drift with the stream. Sound also moves through the gas, and waves along the stream have the phase speeds, \(+\) for fast and \(-\) for slow sound,</p>
+    {{eq:speeds}}
+    <p>At Mach 6 these are {{v:m.f}}, {{v:m.s}} and 1. A wave of the second mode travels at about 0.92.</p>
+  </div><aside><p>In a conventional hypersonic tunnel most of the noise is sound from the turbulent boundary layers on the nozzle wall. A quiet tunnel keeps these layers laminar.</p></aside></div>
+  {{fig:modes}}
+  <div class="r"><div>
+    <p><b>Two modes of the layer.</b> Near the leading edge <b>mode F</b> has the speed of fast sound and <b>mode S</b> that of slow sound. The names come from this. The stream excites a mode most easily where the speeds agree:</p>
+    <ul>
+      <li><b>Slow sound</b> feeds mode S directly. This is the wave that later grows as the second mode.</li>
+      <li><b>Fast sound</b> feeds mode F, which decays. As the layer grows, mode F slows down and comes close to mode S. There it hands over a part of its energy.</li>
+    </ul>
+    <p>The curve of mode F ends in the figure where it meets the speed of the stream. Further back it approaches that of mode S, and near this place mode S grows most.</p>
+  </div><aside><p>Computed with the solver of the last section: insulated plate, \(F=10^{-4}\).</p><p>The theory is due to A. Fedorov and A. Khokhlov.</p></aside></div>
+</section>
+
+<section class="slide" id="s-stream" data-title="Fast and slow sound">
+  <h2>Fast sound, slow sound</h2>
+  {{fig:modes}}
+  <p class="ask">Which kind of sound feeds the second mode directly?</p>
+</section>
+
+<section class="page" id="n-coefficient" data-title="The receptivity coefficient">
+  <h2>The receptivity coefficient</h2>
+  <div class="r"><div>
+    <p>One number describes how well a wave gets in:</p>
+    {{eq:C}}
+    <p>It is found from a simulation of the full flow with a sound wave in the stream, including its way through the bow shock. The neutral point is where the wave begins to grow.</p>
+    <table><tr><th>cone of 5° at Mach 6, slow sound</th><th>\(Re_r\)</th><th>\(F\times10^4\)</th><th>\(C\)</th></tr>
+      <tr><td>nearly sharp</td><td>650</td><td>0.80</td><td>4.23</td></tr>
+      <tr><td>blunt</td><td>32,500</td><td>0.75</td><td>0.00185</td></tr>
+      <tr><td>blunter</td><td>65,000</td><td>0.60</td><td>0.00475</td></tr></table>
+    <p><b>Slow against fast.</b> For a sharp cone the same authors found that slow sound produces a wave about 67 times larger than fast sound of the same amplitude.</p>
+    <p><b>Sharp against blunt.</b> Behind a blunt nose the wave is about a thousand times smaller. It decays by two to three powers of ten in the thick entropy layer before the second mode begins to grow.</p>
+    <p class="key"><b>To remember.</b> The leading edge region is the door. A sharp nose keeps it open for slow sound. A blunt nose nearly closes it for plane sound waves.</p>
+  </div><aside><p>Values: K. Kara, P. Balakumar and O. A. Kandil, 2011, Table 5. \(Re_r=u_\infty r/\nu_\infty\) is the nose Reynolds number.</p><p>Insulated walls, waves that travel along the axis.</p></aside></div>
+  <div class="lines"><span>Notes</span></div>
+</section>
+
+<section class="slide" id="s-coefficient" data-title="The receptivity coefficient">
+  <h2>How well does a wave get in?</h2>
+  <div class="c2"><div>
+    {{eq:C}}
+    <table style="font-size:26px"><tr><th style="font-size:26px">\(Re_r\)</th><th style="font-size:26px">\(C\), slow sound</th></tr><tr><td>650</td><td>4.23</td></tr><tr><td>32,500</td><td>0.00185</td></tr><tr><td>65,000</td><td>0.00475</td></tr></table>
+  </div><div>
+    <ul><li>slow sound: about 67 times stronger than fast sound on a sharp cone</li><li>blunt nose: a thousand times weaker</li></ul>
+  </div></div>
+  <p class="foot">Cone of 5° at Mach 6. K. Kara, P. Balakumar and O. A. Kandil, 2011.</p>
+</section>
+
+<section class="page" id="n-level" data-title="From noise to transition">
+  <h2>From noise to transition</h2>
+  {{fig:level}}
+  <div class="r"><div>
+    <p>With the amplitude \(\varepsilon\) of the sound at the frequency of the wave, and the level \(A_{tr}\) at which the layer breaks down:</p>
+    {{eq:A}}
+    {{eq:Ntr}}
+    <p>\(N_{tr}\) is therefore not a constant of nature. It holds the noise of the stream, the receptivity and the way of breakdown.</p>
+    <h3>Example 1: two tunnels</h3>
+    <p class="problem">A sharp cone has \(C=4\), and transition comes at \(A_{tr}=0.1\). Compare a quiet stream, \(\varepsilon=10^{-6}\), with a noisy one, \(\varepsilon=10^{-4}\).</p>
+    <p>\(N_{tr}=\ln[0.1/(4\times10^{-6})]=\mathbf{{{v:e1.q}}}\) and \(\mathbf{{{v:e1.n}}}\). The difference is \(\ln100={{v:e1.d}}\). In the figure transition moves from {{v:e1.x}} to {{v:e1.y}} million, to {{v:e1.r}}% of the distance.</p>
+    <p>In the experiments of T. J. Horvath and co-workers at Mach 6 the difference was smaller. In a quiet tunnel transition on a flared cone came at 1.6 times the Reynolds number of the same tunnel run with noise, and at 1.3 times that of a conventional tunnel.</p>
+  </div><aside><p>Amplitudes are ratios to the pressure at the edge. The values of the example are of a typical order, not measured.</p><p>Real noise has less energy at high frequency. Then waves of lower frequency win, further back.</p></aside></div>
+</section>
+
+<section class="slide" id="s-level" data-title="Live: from noise to transition">
+  <h2>From noise to transition</h2>
+  {{fig:level}}
+</section>
+
+<section class="slide" id="s-example1" data-title="Example 1">
+  <h2>Example 1: two tunnels</h2>
+  <p>\(C=4\), \(A_{tr}=0.1\), \(\varepsilon=10^{-6}\) or \(10^{-4}\). Find \(N_{tr}\).</p>
+  <div class="space tall"><span>Solution</span></div>
+  <p class="foot">Answer: {{v:e1.q}} and {{v:e1.n}}</p>
+</section>
+
+<section class="page" id="n-entropy" data-title="The entropy layer">
+  <h2>The entropy layer</h2>
+  <div class="r"><div>
+    <p>Near the axis the bow shock of a blunt nose is normal. Further out it bends back until it is the shock of the sharp cone. A shock of the angle \(\beta\) leaves the total pressure</p>
+    {{eq:loss}}
+    <p>At Mach 6 a normal shock leaves only {{v:b.l}} of it, one part in {{v:b.L}}. The conical shock at {{v:b.b}}° takes almost nothing. Along the cone both kinds of gas have the same pressure \(p_c\), so their Mach numbers differ:</p>
+    {{eq:Me}}
+    <table><tr><th>gas at the edge of the layer</th><th>\(M_e\)</th><th>unit Reynolds number, edge/stream</th></tr>
+      <tr><td>from the conical shock</td><td>{{v:b.S}}</td><td>{{v:b.Q}}</td></tr>
+      <tr><td>from the normal shock</td><td>{{v:b.M}}</td><td>{{v:b.R}}</td></tr></table>
+    <p>The gas from the middle of the shock is slow, hot and thin. Its unit Reynolds number is {{v:b.k}} times lower, and at \(M_e={{v:b.M}}\) there is no second mode. The region of this gas is the <b>entropy layer</b>. Its velocity changes across the stream lines, so it holds vorticity.</p>
+    <p>As long as the boundary layer lies inside the entropy layer, its waves hardly grow. This is why a blunt nose delays transition.</p>
+  </div><aside><p>Cone of 5°, \(M_\infty=6\), \(\gamma=1.4\). The pressure on the cone is {{v:b.p}} \(p_\infty\).</p><p>The same loss of total pressure limits the heating behind a blunt nose, see <a href="aerodynamic-heating.html">Aerodynamic Heating</a>.</p></aside></div>
+  <div class="lines"><span>Notes</span></div>
+</section>
+
+<section class="slide" id="s-entropy" data-title="The entropy layer">
+  <h2>The entropy layer</h2>
+  <div class="c2"><div>
+    {{eq:Me}}
+    <table style="font-size:26px"><tr><th style="font-size:26px">gas from</th><th style="font-size:26px">\(M_e\)</th><th style="font-size:26px">unit Reynolds number</th></tr><tr><td>conical shock</td><td>{{v:b.S}}</td><td>{{v:b.Q}}</td></tr><tr><td>normal shock</td><td>{{v:b.M}}</td><td>{{v:b.R}}</td></tr></table>
+  </div><div><div class="space"><span>Sketch the shock and the two kinds of gas</span></div></div></div>
+</section>
+
+<section class="page" id="n-swallow" data-title="How far the nose is felt">
+  <h2>How far the nose is felt</h2>
+  {{fig:edge}}
+  <div class="r"><div>
+    <p>The boundary layer grows and takes in more gas. At some distance \(x_s\) it has <b>swallowed</b> the entropy layer. A mass balance gives this distance. The layer at \(x\) carries the gas of a stream tube with the radius \(y\). With \(\ell=\sqrt{\nu_ex/(3u_e)}\) and the local radius of the cone \(r_c\approx x\sin\theta_c\):</p>
+    {{eq:mass}}
+    <p>Swallowing is complete when \(y\) reaches the part of the shock that is no longer strong, a fixed multiple of \(r\). Solve for \(x\):</p>
+    {{eq:swallow}}
+    <p>J. C. Rotta gave a correlation of this form. If we ask for \(M_e=4.8\), the tube has \(y={{v:w.y}}\,r\), and \(K={{v:w.K}}\) for this cone.</p>
+  </div><aside><p>\(m={{v:w.m}}\) is the mass in a laminar layer in units of \(\rho_eu_e\ell\).</p><p>The figure uses the shape of the bow shock after F. S. Billig (1967).</p></aside></div>
+</section>
+
+<section class="page" id="n-example2" data-title="Example 2: a nose of 1.27 mm">
+  <h2>A small nose, a long way</h2>
+  <div class="r"><div>
+    <h3>Example 2: a nose of 1.27 mm</h3>
+    <p class="problem">Cone of 5° at Mach 6 with \(u_\infty/\nu_\infty=25.6\times10^6\) per meter. How far is the nose felt?</p>
+    <p>\(Re_r={{v:e2.n}}\times10^3\) and \(x_s/r={{v:w.K}}\,Re_r^{1/3}={{v:e2.r}}\), so \(x_s=\mathbf{{{v:e2.x}}}\) mm. The nose shapes the layer over {{v:e2.r}} times its radius.</p>
+    <p>In the published simulation of this cone the entropy layer was swallowed at about 200 mm, and at about 510 mm for twice the radius. The formula gives {{v:e2.y}} mm there.</p>
+    <h3>Try this</h3>
+    <p>In the figure on the page before, choose nose Reynolds numbers of 20, 40 and 80 thousand and note where \(M_e=4.8\) is reached. Do the places grow with \(2^{4/3}={{v:e2.2}}\)?</p>
+    <p>Then watch the lower curve. Growth begins before the entropy layer is swallowed completely, but with a small slope.</p>
+  </div><aside><p>K. Kara, P. Balakumar and O. A. Kandil, 2011: radii of 0.05 and 0.10 inches, swallowed at about 8 and 20 inches.</p></aside></div>
+  <div class="lines"><span>Notes</span></div>
+</section>
+
+<section class="slide" id="s-swallow" data-title="Live: the edge of the layer">
+  <h2>How far is the nose felt?</h2>
+  {{fig:edge}}
+</section>
+
+<section class="slide" id="s-scaling" data-title="Swallowing distance">
+  <h2>The swallowing distance</h2>
+  <div class="c2"><div>
+    {{eq:mass}}
+    {{eq:swallow}}
+  </div><div><div class="space"><span>Derive the exponents</span></div></div></div>
+  <p class="foot">Double the nose radius: {{v:e2.2}} times the distance.</p>
+</section>
+
+<section class="page" id="n-delay" data-title="How much a blunt nose delays transition">
+  <h2>How much a blunt nose delays transition</h2>
+  {{fig:delay}}
+  <div class="r"><div>
+    <p><b>A simple model.</b> Take the Mach number, temperature and velocity at the edge from the mass balance, and at each place the growth rate of a layer with this edge. Add up. The lines show the result. The points are a calculation with the full flow and parabolized stability equations.</p>
+    <table><tr><th></th><th colspan="3">\(N=4.5\)</th><th colspan="3" style="text-align:left">\(N=10\)</th></tr><tr><th>\(Re_r\)</th><th>model</th><th>solved</th><th>published</th><th>model</th><th>solved</th><th>published</th></tr>
+      <tr><td>32,500</td><td>{{v:t.c4}}</td><td>{{v:d.c4}}</td><td>2.23</td><td>{{v:t.c10}}</td><td>{{v:d.c10}}</td><td>1.37</td></tr>
+      <tr><td>65,000</td><td>{{v:t.d4}}</td><td>{{v:d.d4}}</td><td>4.11</td><td>{{v:t.d10}}</td><td>{{v:d.d10}}</td><td>1.97</td></tr>
+      <tr><td>130,000</td><td>{{v:t.e4}}</td><td>{{v:d.e4}}</td><td>8.25</td><td>{{v:t.e10}}</td><td>{{v:d.e10}}</td><td>3.48</td></tr></table>
+    <p>“Solved” means: the same edge, but the stability equations solved at the Mach number and temperature of each place. Both agree with the published values to about 10%. So the delay is mostly explained by one thing: <b>the edge of the layer sees gas of low Mach number and low unit Reynolds number until it is swallowed.</b></p>
+    <p>The delay is larger for \(N=4.5\), because then transition would come early, inside the region that the nose controls.</p>
+  </div><aside><p>Transition Reynolds number divided by that of the sharp cone. Published: K. Kara, P. Balakumar and O. A. Kandil, 2011, Table 4. The measured values of Horvath et al. are quoted there.</p><p>For the sharp cone \(N=10\) is published at 11.78 million. Solved at each place it comes out at {{v:d.x}}. The model gives {{v:t.x}}, because its table of growth rates is coarse and holds for 60 K and \(Pr=0.72\). So the model is good for ratios only.</p></aside></div>
+</section>
+
+<section class="slide" id="s-delay" data-title="A blunt nose delays transition">
+  <h2>A blunt nose delays transition</h2>
+  {{fig:delay}}
+</section>
+
+<section class="page" id="n-reversal" data-title="When more bluntness no longer helps">
+  <h2>When more bluntness no longer helps</h2>
+  <div class="r"><div>
+    <p>The curves rise without limit. Experiments do not. Beyond a <b>critical nose Reynolds number</b> transition stops moving back and then jumps forward, sometimes close to the nose. This is called <b>transition reversal</b>.</p>
+    <table><tr><th>experiments on cones</th><th>critical \(Re_r\)</th></tr>
+      <tr><td>Softley, Mach 9 to 10</td><td>\(1.2\times10^5\)</td></tr>
+      <tr><td>Aleksandrova et al., Mach 6</td><td>\(1.3\times10^5\)</td></tr>
+      <tr><td>Marineau et al., Mach 9 to 10</td><td>\(3.9\times10^5\)</td></tr>
+      <tr><td>Stetson, Mach 9 to 10</td><td>\(9.0\times10^5\)</td></tr></table>
+    <h3>Example 3: is it sound?</h3>
+    <p class="problem">Plane slow sound with \(\varepsilon=10^{-6}\) meets a nearly sharp cone, \(C=4.23\), and a blunt one, \(C=1.85\times10^{-3}\). Which \(N\) does each need to reach \(A_{tr}=0.1\)?</p>
+    <p>\(N=\mathbf{{{v:e3.a}}}\) for the sharp cone and \(\mathbf{{{v:e3.b}}}\) for the blunt one. Its first amplitude is {{v:e3.k}} times smaller, which costs \(\ln{{v:e3.k}}={{v:e3.d}}\) in \(N\). This is far above the values found in experiments. The authors conclude that plane sound waves do not explain transition on blunt cones.</p>
+    <h3>What may take over</h3>
+    <ul>
+      <li><b>Roughness of the nose.</b> K. F. Stetson observed that transition in the reversal regime is very sensitive to it. P. Paredes and co-workers computed the first, second and entropy layer modes and found that they do not explain reversal.</li>
+      <li><b>Growth without modes.</b> Streaks and waves in the entropy layer can grow for a while although every single mode decays.</li>
+      <li><b>Other disturbances:</b> oblique sound, particles, spots of temperature.</li>
+    </ul>
+    <p>Which of these acts in a given case is an open question of research.</p>
+  </div><aside><p>Critical values as listed by P. Paredes and co-workers, 2019. The spread by a factor of 7 is not understood.</p></aside></div>
+</section>
+
+<section class="slide" id="s-reversal" data-title="Transition reversal">
+  <h2>When more bluntness no longer helps</h2>
+  <div class="c2"><div>
+    <p><b>Reversal</b> at \(Re_r\) from \(1.2\times10^5\) to \(9\times10^5\)</p>
+    <ul><li>second mode: too weak</li><li>plane sound: hardly gets in</li><li>roughness of the nose: transition reacts strongly</li><li>growth without modes: possible, not proven</li></ul>
+  </div><div><div class="space"><span>Which experiment would decide it?</span></div></div></div>
+</section>
+
+<section class="slide" id="s-summary" data-title="Summary">
+  <h2>Summary</h2>
+  <div class="c2"><div>{{eq:Ntr}}{{eq:swallow}}</div><div>
+    <ul><li>Slow sound feeds the second mode directly.</li><li>\(N\) at transition holds the noise of the stream.</li><li>A blunt nose lowers \(M_e\) and the unit Reynolds number at the edge.</li><li>Beyond a critical bluntness the trend turns.</li></ul></div></div>
+</section>
+
+<section class="slide" id="s-work" data-title="Work space">
+  <div class="space full"><span>Work space</span></div>
+</section>
+
+<section class="page" id="n-practice1" data-title="Practice: sound and noise">
+  <h2>Practice</h2>
+  <p class="intro">Work on the page, then enter your answer. Each problem has hints and a full solution. Use \(\gamma=1.4\).</p>
+  {{prob:1}}
+  {{prob:2}}
+</section>
+<section class="page" id="n-practice2" data-title="Practice: the entropy layer">
+  {{prob:3}}
+  {{prob:4}}
+</section>
+<section class="page" id="n-practice3" data-title="Practice: amplitude and reversal">
+  {{prob:5}}
+  {{prob:6}}
+</section>
+
+<section class="page" id="n-reference" data-title="Key equations and further reading">
+  <h2>Key equations</h2>
+  <div class="keyeq">
+    <div><h3>Amplitude</h3>{{tex:A}}{{tex:Ntr}}<h3>Disturbances of the stream</h3>{{tex:speeds}}</div>
+    <div><h3>Blunt nose</h3>{{tex:Me}}{{tex:swallow}}</div>
+  </div>
+  <h3>Symbols</h3>
+  <table class="sym"><tr><td>\(\varepsilon\), \(C\)</td><td>amplitude in the stream, receptivity coefficient</td><td>\(r\), \(Re_r\)</td><td>nose radius, \(u_\infty r/\nu_\infty\)</td></tr>
+    <tr><td>\(A_0\), \(A_{tr}\)</td><td>first amplitude, amplitude at transition</td><td>\(x_s\)</td><td>swallowing distance</td></tr>
+    <tr><td>\(M_e\), \(p_c\)</td><td>Mach number at the edge, pressure on the cone</td><td>\(N\)</td><td>logarithm of the amplitude ratio</td></tr></table>
+  <h3>Go further</h3>
+  <ul class="refs">
+    <li><b>Playground:</b> <a href="../playgrounds/blunt-cone.html">Blunt cone</a>: nose radius, noise and the place of transition.</li>
+    <li><b>Colab notebook:</b> <a href="{{notebook}}">the edge of a blunt cone</a> and its \(N\) factors, in Python.</li>
+    <li>K. Kara, P. Balakumar and O. A. Kandil, “Effects of nose bluntness on hypersonic boundary-layer receptivity and stability over cones,” <i>AIAA Journal</i> 49, 2011. <a href="https://doi.org/10.2514/1.J050032">doi</a>, <a href="https://ntrs.nasa.gov/citations/20110023840">full text</a></li>
+    <li>K. Kara, P. Balakumar and O. A. Kandil, “Receptivity of hypersonic boundary layers due to acoustic disturbances over blunt cone,” AIAA 2007-945. <a href="https://ntrs.nasa.gov/citations/20070005815">full text</a></li>
+    <li>A. V. Fedorov and A. P. Khokhlov, “Prehistory of instability in a hypersonic boundary layer,” <i>Theoretical and Computational Fluid Dynamics</i> 14, 2001. <a href="https://doi.org/10.1007/s001620100038">doi</a></li>
+    <li>X. Zhong and X. Wang, “Direct numerical simulation on the receptivity, instability, and transition of hypersonic boundary layers,” <i>Annual Review of Fluid Mechanics</i> 44, 2012. <a href="https://doi.org/10.1146/annurev-fluid-120710-101208">doi</a></li>
+    <li>S. P. Schneider, “Effects of high-speed tunnel noise on laminar-turbulent transition,” <i>Journal of Spacecraft and Rockets</i> 38, 2001. <a href="https://doi.org/10.2514/2.3705">doi</a></li>
+    <li>P. Paredes et al., “Nose-tip bluntness effects on transition at hypersonic speeds,” <i>Journal of Spacecraft and Rockets</i> 56, 2019. <a href="https://doi.org/10.2514/1.A34277">doi</a></li>
+  </ul>
+</section>
