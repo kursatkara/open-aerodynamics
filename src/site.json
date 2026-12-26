@@ -94,6 +94,19 @@
             "boundary.js",
             "polars.js"
           ]
+        },
+        {
+          "slug": "viscous-inviscid-coupling",
+          "title": "Viscous–Inviscid Coupling",
+          "level": "Graduate",
+          "summary": "Solve the outer flow and the boundary layers together: why the direct method fails at separation, and what replaces it.",
+          "description": "Viscous–inviscid interaction for airfoils: notes and slides to write on, live figures, practice problems with worked solutions, a playground and a Colab notebook. Displacement and transpiration, integral boundary layer equations, the Goldstein singularity, direct, inverse, quasi-simultaneous and Newton methods, transition by the e^N method, comparison with measurements.",
+          "playground": "viscous-airfoil",
+          "notebook": "notebooks/viscous-inviscid-coupling.ipynb",
+          "scripts": [
+            "viscous.js",
+            "polars.js"
+          ]
         }
       ]
     },
@@ -218,9 +231,9 @@
       "scripts": [
         "boundary.js",
         "layers.js"
-        ]
-      },
-      {
+      ]
+    },
+    {
       "slug": "mach-waves-sonic-boom",
       "title": "Mach Waves and the Sonic Boom",
       "summary": "Fly an airplane past an observer below and above the speed of sound. See the Mach cone form, and find out when and why the boom is heard.",
@@ -242,6 +255,17 @@
       "scripts": [
         "boundary.js",
         "layers.js"
+      ]
+    },
+    {
+      "slug": "viscous-airfoil",
+      "title": "Viscous Airfoil",
+      "summary": "Give an airfoil its boundary layers. Compare lift, drag and transition for three airfoils, three Reynolds numbers, clean and tripped.",
+      "description": "Interactive airfoil with boundary layers coupled to the outer flow: pressure distribution, lift curve, drag polar, transition and shape factor of the NACA 0012, 2412 and 4412 at Reynolds numbers of 1, 3 and 6 million, with free and fixed transition.",
+      "image_alt": "Airfoil with laminar and turbulent layers, its pressure distribution, drag polar and lift curve",
+      "section": "viscous-inviscid-coupling",
+      "scripts": [
+        "polars.js"
       ]
     }
   ],
@@ -270,6 +294,11 @@
       "Colab notebook: boundary layers and drag",
       "https://colab.research.google.com/github/kursatkara/open-aerodynamics/blob/master/notebooks/real-airfoils.ipynb",
       "Follow the layers along an airfoil and compare the drag with a wind-tunnel test."
+    ],
+    [
+      "Colab notebook: viscous–inviscid coupling",
+      "https://colab.research.google.com/github/kursatkara/open-aerodynamics/blob/master/notebooks/viscous-inviscid-coupling.ipynb",
+      "A coupled airfoil solver in PyTorch, with Newton’s method and the gradient of the drag."
     ],
     [
       "Slide Writer",
