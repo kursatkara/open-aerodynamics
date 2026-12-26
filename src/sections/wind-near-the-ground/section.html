@@ -71,10 +71,10 @@
     <p>Near the ground the rms value of the wind is about \(\sigma_u\approx2.5\,u_*\), and it changes little with the height. Divide by the logarithmic law with \(\kappa=0.40\):</p>
     {{eq:intensity}}
     <p>This is the formula of the European standard EN 1991-1-4 for flat ground. The rougher the ground and the lower the height, the more turbulent is the wind. Across the wind \(\sigma_v\) is about 0.8 of \(\sigma_u\), and up and down \(\sigma_w\) about half.</p>
-  </div><aside>\(1/\ln(z/z_0)\) is also the exponent \(\alpha\) of the power law. So one number describes both: a wind with \(\alpha=0.2\) has about 20% turbulence.</aside></div>
+  </div><aside>\(1/\ln(z/z_0)\) is also the exponent \(\alpha\) of the power law. So in neutral air over even ground one number describes both: a wind with \(\alpha=0.2\) has about 20% turbulence. At night \(\alpha\) is large and the turbulence small.</aside></div>
   {{fig:les}}
   <div class="r"><div>
-    <p>The points come from our own LES of a layer 500 m deep, over a field (\(z_0=0.05\) m) and over a city (\(z_0=1\) m). The mean follows the logarithm. The turbulence is within 15% of the formula up to 27 m, but a quarter lower at 50 m, and it goes on falling. The formula belongs to a much deeper layer. In ours the stress goes to zero at 500 m.</p>
+    <p>The points come from our own LES of a layer 500 m deep, over a field (\(z_0=0.05\) m) and over a city (\(z_0=1\) m). The mean follows the logarithm. The turbulence is about 14% below the formula at 27 m, the lowest height that we use, and a quarter below it at 50 m. Then it falls further. The formula belongs to a much deeper layer. In ours the stress goes to zero at 500 m.</p>
     <h3>Example 2: at the hub and at the door</h3>
     <p class="problem">Farmland, \(z_0=0.05\) m, \(U=8.0\) m/s at 10 m. Find the intensity and \(\sigma_u\) at 10 m and at 2 m.</p>
     <p>At 10 m \(I_u=1/\ln200=\mathbf{{{v:e2.a}}}\)% and \(\sigma_u=\mathbf{{{v:e2.s}}}\) m/s. At 2 m \(U={{v:e2.u}}\) m/s and \(I_u=\mathbf{{{v:e2.b}}}\)%: \(\sigma_u={{v:e2.t}}\) m/s, the same.</p>
@@ -86,7 +86,7 @@
   <div class="r"><div>
     <p>A weather report gives two numbers: a mean over ten minutes and a <b>gust</b>, the largest mean over three seconds. A gust has no meaning without its averaging time. The largest value of a record lies \(g\) rms values above the mean:</p>
     {{eq:gust}}
-    <p>\(g\) is the <b>peak factor</b>. For three seconds out of ten minutes it lies between 2.5 and 3, for one second between 3 and 3.5. We use 3.</p>
+    <p>\(g\) is the <b>peak factor</b>. For three seconds out of ten minutes it is mostly between 2 and 3, for one second between 2.5 and 3.5. We use 3, on the safe side.</p>
   </div><aside>For a Gaussian record A. G. Davenport (1964) found \(g\approx\sqrt{2\ln\nu T}+\dfrac{0.58}{\sqrt{2\ln\nu T}}\), with \(\nu\) crossings of the mean per second. \(T=600\) s and \(\nu=0.2\) 1/s give {{v:g.d}}.</aside></div>
   {{fig:gust}}
   <div class="r"><div>
