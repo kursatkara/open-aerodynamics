@@ -1,0 +1,354 @@
+<!-- One source for the notes and the slides. The comment at the top of ../thin-airfoil-theory/section.html lists what can be used. -->
+
+<!-- ===================================================== the idea ===================================================== -->
+<section class="page" id="n-idea" data-title="The idea">
+  <div class="first">
+    <p class="eyebrow">Unsteady flow and aeroacoustics</p>
+    <h1>Airfoils in Unsteady Motion</h1>
+    <dl class="facts">
+      <div><dt>Level</dt><dd>Undergraduate. Three pages near the end are for graduate students.</dd></div>
+      <div><dt>Before you start</dt><dd>Thin airfoil theory, the starting vortex, added mass, and complex numbers for oscillations.</dd></div>
+      <div><dt>Afterwards you can</dt><dd>say when a motion is slow enough for steady aerodynamics, and find the lift of an airfoil that pitches or moves up and down.</dd></div>
+    </dl>
+  </div>
+  <div class="r"><div>
+    <h2>The idea</h2>
+    <p>Rotor blades, wings in gusts, flapping wings and fluttering tails all change their angle of attack in time. Does the lift simply follow, \(c_l=2\pi\alpha(t)\)? Three effects say no:</p>
+    <ul>
+      <li><b>The motion changes the angle</b> at which the air meets the airfoil.</li>
+      <li><b>Air has to be accelerated.</b> It resists like an additional mass.</li>
+      <li><b>The wake remembers.</b> Each change of lift leaves a vortex behind, and these vortices act on the airfoil until they are far away.</li>
+    </ul>
+  </div><aside>Linear theory for pitching about the quarter chord with an amplitude of 5°. The arrows show the direction in time.</aside></div>
+  {{fig:idea}}
+  <div class="r"><div>
+    <p>Lift and angle of attack are then no longer tied to each other: the lift curve becomes a loop. This section gives each effect its formula. The flow stays attached. What happens beyond stall is the subject of the section on dynamic stall.</p>
+  </div></div>
+</section>
+
+<section class="slide title" id="s-title" data-title="Airfoils in unsteady motion">
+  <p class="eyebrow">Unsteady flow and aeroacoustics</p>
+  <h2>Airfoils in Unsteady Motion</h2>
+  <p class="big">Does the lift follow the angle of attack?</p>
+  {{fig:idea}}
+</section>
+
+<!-- ===================================================== reduced frequency ===================================================== -->
+<section class="page" id="n-frequency" data-title="Reduced frequency">
+  <h2>How unsteady is a flow?</h2>
+  <div class="r"><div>
+    <p>A motion is slow if the air passes the airfoil many times during one period. So we compare the angular frequency \(\omega\) with the time that the air needs for half a chord. The result is the <b>reduced frequency</b>:</p>
+    {{eq:k}}
+    <p>The matching measure of time is the distance traveled, in half chords:</p>
+    {{eq:s}}
+    <p>In one period the wake drifts by one wavelength \(\lambda\). It holds the whole history of the lift:</p>
+    {{eq:wave}}
+  </div><aside>Some authors define \(k\) with the whole chord, which doubles it. Always check before you compare data.</aside></div>
+  {{fig:wakes}}
+  <div class="r"><div>
+    <table class="words"><tr><th>\(k\)</th><th>Flow</th><th>Examples</th></tr>
+      <tr><td>below 0.01</td><td>steady</td><td>maneuvers of an airplane</td></tr>
+      <tr><td>0.01 to 0.05</td><td>nearly steady</td><td>slow gusts, yawed wind turbines</td></tr>
+      <tr><td>above 0.05</td><td>unsteady</td><td>helicopter blades, flutter, birds</td></tr>
+      <tr><td>above 0.2</td><td>very unsteady</td><td>insects, blades that meet a wake</td></tr></table>
+    <p class="problem"><b>Example 1.</b> A helicopter blade with \(c=0.5\) m turns at 27 rad/s. Its pitch changes once per turn. Find \(k\) at the radius 6 m, in hover.</p>
+    <p>\(V=27(6)={{v:e1.V}}\) m/s and \(\omega=27\) rad/s, so \(k=27(0.25)/{{v:e1.V}}=\mathbf{{{v:e1.k}}}\). The wake of one period is {{v:e1.w}} chords long.</p>
+  </div><aside>The limits are conventions, not laws. At \(k=0.05\) the lift due to circulation is 8% smaller than in steady flow and 8° late.</aside></div>
+</section>
+
+<section class="slide" id="s-frequency" data-title="Reduced frequency">
+  <h2>Reduced frequency: how far the air moves in one period</h2>
+  {{fig:wakes}}
+  <div class="c2"><div>{{eq:k}}</div><div>{{eq:wave}}</div></div>
+</section>
+
+<section class="slide" id="s-example1" data-title="Example 1">
+  <h2>Example 1: a helicopter blade</h2>
+  <p>\(c=0.5\) m, \(\Omega=27\) rad/s, radius 6 m, hover. The pitch changes once per turn. Find \(k\).</p>
+  <div class="space tall"><span>Solution</span></div>
+  <p class="foot">Answer: \(k={{v:e1.k}}\)</p>
+</section>
+
+<!-- ===================================================== quasi-steady ===================================================== -->
+<section class="page" id="n-quasi" data-title="The motion changes the angle">
+  <h2>The motion changes the angle</h2>
+  <div class="r"><div>
+    <p>Let \(h\) be the height of the airfoil, \(\alpha\) its angle, and \(x_a\) the place of the axis about which it turns. The air then meets the point \(x\) of the chord at the angle</p>
+    {{eq:upwash}}
+  </div><aside>\(h\) is positive up, \(\alpha\) positive nose up. An airfoil that sinks, \(\dot h<0\), meets the air from below.</aside></div>
+  {{fig:upwash}}
+  <div class="r"><div>
+    <p>The last term changes along the chord, so a turning airfoil acts as if it had camber. Thin airfoil theory takes care of this. With \(x=\tfrac c2(1-\cos\theta)\) the upwash \(\varepsilon=A_0-A_1\cos\theta\) has the coefficients</p>
+    {{eq:a01}}
+    {{eq:quasi}}
+    <div class="key"><b>To remember.</b> The lift depends on the angle at which the air meets the <b>three-quarter chord point</b>, \(\alpha_{3/4}\).</div>
+  </div><aside>This lift is called <b>quasi-steady</b>. It contains the speed of the motion, but neither its acceleration nor its history.</aside></div>
+  <h3>Example 2: a wing that sinks and pitches</h3>
+  <div class="r"><div>
+    <p class="problem">\(V_\infty=20\) m/s, \(c=0.3\) m, axis at \(c/4\). At one moment \(\alpha=4^\circ\), \(\dot h=-1\) m/s and \(\dot\alpha=20^\circ\)/s. Find \(c_{l,\text{qs}}\).</p>
+    <p>Sinking adds \(1/20\) rad \(={{v:e2.h}}^\circ\). From the axis to \(3c/4\) it is 0.15 m, so turning adds \(20(0.15)/20={{v:e2.r}}^\circ\). The sum is \(\alpha_{3/4}={{v:e2.a}}^\circ\) and \(c_{l,\text{qs}}=2\pi\,\alpha_{3/4}=\mathbf{{{v:e2.cl}}}\). Without the motion it would be {{v:e2.s}}.</p>
+  </div></div>
+</section>
+
+<section class="slide" id="s-quasi" data-title="The motion changes the angle">
+  <h2>The angle at three quarters of the chord counts</h2>
+  {{fig:upwash}}
+  {{eq:quasi}}
+</section>
+
+<section class="slide" id="s-example2" data-title="Example 2">
+  <h2>Example 2: a wing that sinks and pitches</h2>
+  <p>\(V_\infty=20\) m/s, \(c=0.3\) m, axis at \(c/4\), \(\alpha=4^\circ\), \(\dot h=-1\) m/s, \(\dot\alpha=20^\circ\)/s. Find \(\alpha_{3/4}\) and \(c_{l,\text{qs}}\).</p>
+  <div class="space tall"><span>Solution</span></div>
+  <p class="foot">Answers: \({{v:e2.a}}^\circ\) and {{v:e2.cl}}</p>
+</section>
+
+<!-- ===================================================== added mass ===================================================== -->
+<section class="page" id="n-mass" data-title="Air has to be accelerated">
+  <h2>Air has to be accelerated</h2>
+  <div class="r"><div>
+    <p>A flat plate that moves normal to its surface sets the air around it in motion. In potential flow this air has the momentum of the mass \(\pi\rho b^2\) per unit span: a cylinder of air with the chord as its diameter. If the normal speed changes, so does the momentum, and the plate feels a force:</p>
+    {{eq:mass}}
+    <p>Here \(ab\) is the distance of the axis behind midchord, so \(a=-\tfrac12\) for an axis at the quarter chord. The two last terms are the acceleration of midchord. The first one appears because a turning airfoil changes the direction of its normal speed in the stream. As a coefficient:</p>
+    {{eq:cla}}
+    <p>This part needs no circulation and has no delay. It is there at the first moment.</p>
+  </div><aside>Without a stream, a circular cylinder of radius \(b\) has the same added mass as the plate. This follows from the Joukowski mapping. The section on the lifting cylinder derives it for the cylinder.</aside></div>
+  <h3>Example 3: may we leave it out?</h3>
+  <div class="r"><div>
+    <p class="problem">An airfoil moves up and down, \(h=h_0\cos\omega t\). At which \(k\) does the added mass reach a tenth of the lift due to circulation?</p>
+    <p>\(\ddot h\) has the amplitude \(\omega^2h_0\), so \(\hat c_{l,a}=\pi k^2h_0/b\). The angle \(\alpha_{3/4}\) has the amplitude \(\omega h_0/V_\infty=kh_0/b\), and with the factor \(\lvert C\rvert\) of the next pages \(\hat c_{l,c}=2\pi\lvert C\rvert kh_0/b\). The ratio is</p>
+    <div class="eq">\[ \frac{\hat c_{l,a}}{\hat c_{l,c}}=\frac{k}{2\lvert C(k)\rvert}=0.1\quad\Rightarrow\quad k=\mathbf{{{v:e3.k}}},\qquad\lvert C\rvert={{v:e3.c}} \]</div>
+    <p>Below this value the added mass is a small correction. For flapping insects it is a main part of the force.</p>
+  </div></div>
+  <div class="lines"><span>Which part of the lift would remain in air at rest?</span></div>
+</section>
+
+<section class="slide" id="s-mass" data-title="Air has to be accelerated">
+  <h2>The air resists acceleration</h2>
+  <div class="c2 w"><div>
+    {{eq:mass}}
+    {{eq:cla}}
+    <p class="tag">\(\pi\rho b^2\): the air in a cylinder with the chord as its diameter</p>
+  </div><div>
+    <ul><li>No circulation needed</li><li>No delay</li><li>Grows with \(k^2\) for plunging</li></ul>
+    <p class="ask">A plate starts to move in water at rest. What force does it feel at the first moment?</p>
+  </div></div>
+</section>
+
+<!-- ===================================================== the wake ===================================================== -->
+<section class="page" id="n-wake" data-title="The wake remembers">
+  <h2>The wake remembers</h2>
+  <div class="r"><div>
+    <p>The total circulation in the air stays zero. When that of the airfoil changes by \(d\Gamma\), a vortex \(-d\Gamma\) goes into the wake. It pushes the air at the airfoil the other way, and this holds the change of lift back. For a sudden step of \(\alpha_{3/4}\) the lift due to circulation grows like <b>Wagner’s function</b>:</p>
+    {{eq:phi}}
+    <p>The equations are linear. Any motion is a sum of small steps, each with its own response. This is <b>Duhamel’s integral</b>:</p>
+    {{eq:duhamel}}
+  </div><aside>The section on circulation and the Kutta condition describes the starting vortex and shows \(\Phi\). The formula is the approximation of R. T. Jones.</aside></div>
+  {{fig:ramp}}
+  <div class="r"><div>
+    <p>In the figure \(\alpha\) rises within two chords. When it stops, the lift is {{v:r.4}}% of its final value, and after 10 chords {{v:r.20}}%. The jump at the start is the part of \(\alpha_{3/4}\) that comes from turning, and the added mass.</p>
+    <p>A computer does not need the integral. With two extra variables \(z_1\) and \(z_2\), one for each exponential, the memory becomes two differential equations of first order:</p>
+    {{eq:states}}
+    <p>Here \(A_1=0.165\), \(b_1=0.0455\), \(A_2=0.335\), \(b_2=0.300\). This form is used in simulations of flutter and of rotors.</p>
+  </div><aside>In {{ref:states}} \(\alpha_{3/4}\) starts from zero. A jump of \(\alpha_{3/4}\) adds \(A_i\) times the jump to \(z_i\).</aside></div>
+</section>
+
+<section class="slide" id="s-wake" data-title="The wake remembers">
+  <h2>Every change of lift is held back by its own vortex</h2>
+  {{fig:ramp}}
+  {{eq:duhamel}}
+</section>
+
+<!-- ===================================================== Theodorsen ===================================================== -->
+<section class="page" id="n-theodorsen" data-title="Oscillations: Theodorsen’s function">
+  <h2>Oscillations: Theodorsen’s function</h2>
+  <div class="r"><div>
+    <p>For an oscillation that has gone on for a long time, the wake is a wave. T. Theodorsen (1935) solved this case exactly. We write every quantity as the real part of a complex amplitude times \(e^{i\omega t}\). Then the whole effect of the wake is one complex factor:</p>
+    {{eq:theo}}
+    {{eq:ck}}
+    <p>\(H_n^{(2)}=J_n-iY_n\) are Hankel functions. The size of \(C\) says how much of the quasi-steady lift remains, its angle how late it comes.</p>
+  </div><aside>In Python: <code>hankel2</code> in <code>scipy.special</code>. \(C(0)=1\), and \(C\to\tfrac12\) for very fast motion.</aside></div>
+  {{fig:theo}}
+  <table><tr><th>\(k\)</th><th>0.01</th><th>0.05</th><th>0.1</th><th>0.2</th><th>0.5</th><th>1</th></tr>
+    <tr><td>\(\lvert C\rvert\)</td><td>{{v:c0.01}}</td><td>{{v:c0.05}}</td><td>{{v:c0.1}}</td><td>{{v:c0.2}}</td><td>{{v:c0.5}}</td><td>{{v:c1}}</td></tr>
+    <tr><td>Lag</td><td>{{v:l0.01}}°</td><td>{{v:l0.05}}°</td><td>{{v:l0.1}}°</td><td>{{v:l0.2}}°</td><td>{{v:l0.5}}°</td><td>{{v:l1}}°</td></tr></table>
+  <h3>Example 4: pitching at \(\boldsymbol{k=0.2}\)</h3>
+  <p class="problem">\(\alpha=5^\circ\cos\omega t\) about the quarter chord. Find the amplitude and the phase of the lift.</p>
+  <p>\(\alpha_{3/4}=\alpha+b\dot\alpha/V_\infty\) has the complex amplitude \(5^\circ(1+0.2i)\). With \(C={{v:e4.F}}{{v:e4.G}}i\) the part with circulation is \({{v:e4.cr}}{{v:e4.ci}}i\), and by {{ref:cla}} the added mass is \(\pi\hat\alpha\,(ik-\tfrac12k^2)={{v:e4.ar}}+{{v:e4.ai}}i\). The sum \({{v:e4.re}}+{{v:e4.im}}i\) has the amplitude <b>{{v:e4.cl}}</b> and is <b>{{v:e4.p}}°</b> ahead of \(\alpha\). In steady flow it would be {{v:e4.s}}.</p>
+</section>
+
+<section class="slide" id="s-theodorsen" data-title="Theodorsen’s function">
+  <h2>For oscillations the wake is one complex factor</h2>
+  {{fig:theo}}
+  <div class="c2"><div>{{eq:theo}}</div><div>{{eq:ck}}</div></div>
+</section>
+
+<section class="slide" id="s-example4" data-title="Example 4">
+  <h2>Example 4: pitching at \(\boldsymbol{k=0.2}\)</h2>
+  <p>\(\alpha=5^\circ\cos\omega t\) about the quarter chord, \(C(0.2)={{v:e4.F}}{{v:e4.G}}i\). Find the amplitude and phase of \(c_l\).</p>
+  <div class="space tall"><span>Solution</span></div>
+  <p class="foot">Answers: {{v:e4.cl}}, ahead of \(\alpha\) by {{v:e4.p}}°</p>
+</section>
+
+<section class="page" id="n-explore" data-title="See it change">
+  <h2>See it change</h2>
+  {{fig:learn}}
+  <div class="r"><div>
+    <h3>Try this</h3>
+    <ol>
+      <li>Pitch only. Raise \(k\) from 0.01. In which direction does the loop run at first, and when does the direction change?</li>
+      <li>Plunge only, \(k=0.1\). Compare the lift with the quasi-steady one. Which part is missing?</li>
+      <li>Find a combination of pitch and plunge at \(k=0.2\) that gives almost no lift. What does \(\alpha_{3/4}\) do then?</li>
+      <li>At \(k=1.2\), which part of the lift is the largest?</li>
+    </ol>
+  </div><aside>Gray: \(2\pi\alpha\). The axis is at the quarter chord. The amplitudes are those of linear theory, without stall.</aside></div>
+  <div class="lines"><span>What I found</span></div>
+</section>
+
+<section class="slide" id="s-live" data-title="Live: pitch and plunge">
+  <h2>Pitch, plunge and frequency</h2>
+  {{fig:learn}}
+</section>
+
+<!-- ===================================================== derivation ===================================================== -->
+<section class="page" id="n-derive" data-title="Graduate: where C(k) comes from">
+  <p class="eyebrow">Graduate</p>
+  <h2>Where \(\boldsymbol{C(k)}\) comes from</h2>
+  <div class="r"><div>
+    <p>Lengths are in half chords, so the airfoil lies between \(-1\) and 1 and the wake behind 1. The wake drifts with \(V_\infty\) and carries what was shed. For an oscillation it is a wave:</p>
+    {{eq:shed}}
+    <p>An element \(\gamma_w\,d\xi\) of the wake acts on the airfoil in two ways. The method of the complex potential gives both, for positive clockwise circulation (von Kármán and Sears, 1938).</p>
+    <p><b>1. The Kutta condition.</b> The element adds \(\gamma_wb\,d\xi\bigl(\sqrt{\tfrac{\xi+1}{\xi-1}}-1\bigr)\) to the circulation of the airfoil. The sum of airfoil and wake is zero:</p>
+    <div class="eq">\[ \underbrace{2\pi bV_\infty\alpha_{3/4}}_{\Gamma_{\text{qs}}}+b\int_1^\infty\gamma_w\Bigl(\sqrt{\tfrac{\xi+1}{\xi-1}}-1\Bigr)d\xi+b\int_1^\infty\gamma_w\,d\xi=0 \]</div>
+    <p>Since \(\sqrt{(\xi+1)/(\xi-1)}=(\xi+1)/\sqrt{\xi^2-1}\), this fixes the strength \(\hat\gamma\) of the wave.</p>
+    <p><b>2. The lift.</b> The same element changes the lift by \(\rho V_\infty\gamma_wb\,d\xi/\sqrt{\xi^2-1}\). So the lift due to circulation is</p>
+    <div class="eq">\[ L'_c=\rho V_\infty\Bigl[\Gamma_{\text{qs}}+b\int_1^\infty\frac{\gamma_w\,d\xi}{\sqrt{\xi^2-1}}\Bigr] \]</div>
+    <p>Divide by \(\rho V_\infty\Gamma_{\text{qs}}\) and put in the strength from the first condition. With \(\xi+1-1=\xi\) in the numerator:</p>
+    {{eq:ratio}}
+  </div><aside><p>The integrals do not converge for real \(k\) unless one adds a small damping, \(k\to k-i\epsilon\), and lets \(\epsilon\to0\). This stands for an oscillation that began long ago and grew slowly.</p><p>They are Hankel functions: \(\int_1^\infty\frac{e^{-ik\xi}}{\sqrt{\xi^2-1}}d\xi=-\tfrac{i\pi}2H_0^{(2)}\) and \(\int_1^\infty\frac{\xi e^{-ik\xi}}{\sqrt{\xi^2-1}}d\xi=-\tfrac\pi2H_1^{(2)}\).</p></aside></div>
+  <h3>Step and oscillation are the same information</h3>
+  <p>Put \(\alpha_{3/4}=e^{iks}\) into Duhamel’s integral with a start long ago: \(C(k)=ik\int_0^\infty\Phi(s)e^{-iks}ds\). The two exponentials of \(\Phi\) give \(C\approx1-\dfrac{0.165\,ik}{ik+0.0455}-\dfrac{0.335\,ik}{ik+0.300}\).</p>
+  <div class="lines"><span>Show that this approximation gives the right limits for \(k\to0\) and \(k\to\infty\)</span></div>
+</section>
+
+<section class="slide" id="s-derive" data-title="Graduate: where C(k) comes from">
+  <p class="eyebrow">Graduate</p>
+  <h2>Two conditions, two integrals over the wake</h2>
+  <div class="c2 w"><div>
+    {{eq:shed}}
+    {{eq:ratio}}
+  </div><div>
+    <ul><li>Kutta condition: strength of the wave</li><li>Lift: what this wave does to the airfoil</li></ul>
+    <p class="ask">Why does \(C\) not go to zero for very fast motion?</p>
+  </div></div>
+</section>
+
+<!-- ===================================================== thrust ===================================================== -->
+<section class="page" id="n-thrust" data-title="Graduate: thrust from flapping">
+  <p class="eyebrow">Graduate</p>
+  <h2>Thrust from flapping</h2>
+  <div class="r"><div>
+    <p>An airfoil that moves up and down in a stream makes thrust. R. Knoller (1909) and A. Betz (1912) explained why: the lift is normal to the <b>relative</b> wind. On the way down this wind comes from below, and the lift leans forward. On the way up the lift points down, the wind comes from above, and the force leans forward again.</p>
+  </div><aside>For a flat plate at \(\alpha=0\) the pressure acts normal to the plate and cannot push forward. The thrust is the suction at the leading edge.</aside></div>
+  {{fig:thrust}}
+  <div class="r"><div>
+    <p>In steady flow the leading-edge suction of a thin airfoil is \(c_s=2\pi A_0^2\). For plunging the wake changes \(A_0=\alpha_{3/4}\) by the factor \(C(k)\). The mean over a period, with \(\hat\alpha_{3/4}=kh_0/b\), is</p>
+    {{eq:suction}}
+    <p>The power that moves the airfoil is the mean of \(-L'\dot h\). Only the part of the lift in phase with \(\dot h\) counts, and this is \(F\). The added mass takes no power on average.</p>
+    {{eq:power}}
+    <p>This is the result of I. E. Garrick (1936). Slow flapping with a large amplitude is efficient. For fast flapping half of the power goes into the vortices of the wake.</p>
+    <p class="problem"><b>Example 5.</b> \(k=0.3\), \(h_0/b=0.5\). Find \(\overline{c_t}\) and \(\eta\).</p>
+    <p>\(F={{v:t.F}}\) and \(\lvert C\rvert^2={{v:t.C2}}\), so \(\overline{c_t}=\pi(0.15)^2({{v:t.C2}})=\mathbf{{{v:t.ct}}}\) and \(\eta=\mathbf{{{v:t.eta}}}\). The largest angle of the wind is {{v:t.a}}°. A profile drag of 0.01 would still have to be subtracted.</p>
+  </div><aside>Thrust shows in the wake as a jet. The two rows of vortices then have the opposite order of a Kármán street: clockwise ones below, for a stream from left to right.</aside></div>
+</section>
+
+<section class="slide" id="s-thrust" data-title="Graduate: thrust from flapping">
+  <p class="eyebrow">Graduate</p>
+  <h2>The lift leans forward, on the way down and on the way up</h2>
+  {{fig:thrust}}
+  {{eq:suction}}
+  {{eq:power}}
+</section>
+
+<!-- ===================================================== limits ===================================================== -->
+<section class="page" id="n-limits" data-title="Graduate: when the theory holds">
+  <p class="eyebrow">Graduate</p>
+  <h2>When the theory holds</h2>
+  <div class="r"><div>
+    <p>The theory assumes an inviscid, incompressible flow, a thin airfoil, small angles, a flat wake that drifts with \(V_\infty\), and the Kutta condition at every moment.</p>
+    <ul>
+      <li><b>Angles.</b> The theory needs attached flow. An oscillation beyond the angle of static stall leads to dynamic stall, with a vortex over the airfoil and a different loop.</li>
+      <li><b>Wake.</b> The real wake rolls up, as in the second figure of this section. This changes the lift little as long as the vortices stay weak and move away from the airfoil.</li>
+      <li><b>Kutta condition.</b> For high \(k\) and large amplitude at the trailing edge the flow no longer leaves it smoothly. The limit depends on the Reynolds number.</li>
+      <li><b>Finite wings.</b> The tip vortices reduce the lift, but the wake is shorter in effect: the lift of a wing with a small aspect ratio starts nearer to its final value and reaches it sooner.</li>
+      <li><b>Compressibility.</b> Pressure waves need time. The condition \(kM\ll1\) says that sound crosses the chord fast against the period. Otherwise the added mass becomes a pressure pulse that dies out, and the lift needs another theory.</li>
+    </ul>
+    <h3>In a simulation</h3>
+    <p>Theodorsen’s solution is the first test for any solver with moving bodies. Choose \(k=0.1\) to 0.5 and an amplitude of 1° to 2°. Compare amplitude and phase of the lift after the first periods have died out. The domain needs room for the wake: at \(k=0.1\) one wavelength is 31 chords long. If the mesh loses the vortices after five chords, both \(\lvert C\rvert\) and the lag come out wrong.</p>
+  </div><aside><p>A vortex method needs no mesh in the wake. The notebook of this section contains one in 40 lines and compares it with \(\Phi(s)\) and \(C(k)\).</p></aside></div>
+  <div class="lines"><span>My solver: which period, time step and domain would I choose for \(k=0.2\)?</span></div>
+</section>
+
+<section class="slide" id="s-limits" data-title="Graduate: when the theory holds">
+  <p class="eyebrow">Graduate</p>
+  <h2>When does it hold?</h2>
+  <div class="c2"><div>
+    <ul><li>Attached flow, small angles</li><li>Smooth flow at the trailing edge</li><li>\(kM\ll1\)</li><li>Large aspect ratio</li></ul>
+  </div><div class="space"><span>A test case for my solver: \(k\), amplitude, domain, time step</span></div></div>
+</section>
+
+<section class="slide" id="s-summary" data-title="Summary">
+  <h2>Summary</h2>
+  <div class="c2 w"><div>
+    {{eq:k}}
+    {{eq:theo}}
+    {{eq:cla}}
+  </div><div>
+    <ul><li>The angle at three quarters of the chord counts.</li><li>Accelerated air adds a force without delay.</li><li>The wake takes away up to half of the lift and delays it by up to {{v:lm.l}}°.</li><li>Below \(k\approx0.01\) steady aerodynamics is enough.</li></ul>
+  </div></div>
+</section>
+
+<section class="slide" id="s-board" data-title="Empty slide">
+  <div class="space all"><span>Work space</span></div>
+</section>
+
+<!-- ===================================================== practice ===================================================== -->
+<section class="page" id="n-practice1" data-title="Practice: frequency and angle">
+  <h2>Practice</h2>
+  <p class="intro">Work on the page, then enter your answer. Each problem has hints and a full solution.</p>
+  {{prob:1}}
+  {{prob:2}}
+</section>
+<section class="page" id="n-practice2" data-title="Practice: added mass and lag">
+  {{prob:3}}
+  {{prob:4}}
+</section>
+<section class="page" id="n-practice3" data-title="Practice: steps and thrust">
+  {{prob:5}}
+  {{prob:6}}
+</section>
+
+<!-- ===================================================== reference ===================================================== -->
+<section class="page" id="n-reference" data-title="Key equations and further reading">
+  <h2>Key equations</h2>
+  <div class="keyeq">
+    <div><h3>Motion</h3>{{tex:k}}{{tex:upwash}}{{tex:quasi}}</div>
+    <div><h3>Lift</h3>{{tex:theo}}{{tex:cla}}{{tex:phi}}</div>
+  </div>
+  <h3>Symbols</h3>
+  <table class="sym"><tr><td>\(b\), \(c\)</td><td>half chord, chord</td><td>\(h\), \(\alpha\)</td><td>height (up), angle of attack (nose up)</td></tr>
+    <tr><td>\(k\), \(s\)</td><td>reduced frequency, distance in half chords</td><td>\(x_a\), \(a\)</td><td>axis from the leading edge; from midchord, in half chords</td></tr>
+    <tr><td>\(\alpha_{3/4}\)</td><td>angle of the air at \(3c/4\)</td><td>\(\Phi\), \(C=F+iG\)</td><td>functions of Wagner and Theodorsen</td></tr>
+    <tr><td>\(c_{l,c}\), \(c_{l,a}\)</td><td>lift due to circulation, due to added mass</td><td>\(\gamma_w\), \(\xi\)</td><td>strength of the wake, place in half chords</td></tr></table>
+  <h3>Go further</h3>
+  <ul class="refs">
+    <li><b>Playground:</b> <a href="../playgrounds/oscillating-airfoil.html">an airfoil that pitches and plunges</a>.</li>
+    <li><b>Colab notebook:</b> <a href="{{notebook}}">unsteady lift in Python</a>, with Theodorsen’s function, Duhamel’s integral and a vortex method.</li>
+    <li>T. Theodorsen, “General theory of aerodynamic instability and the mechanism of flutter,” NACA Report 496, 1935.</li>
+    <li>I. E. Garrick, “Propulsion of a flapping and oscillating airfoil,” NACA Report 567, 1936.</li>
+    <li>Th. von Kármán and W. R. Sears, “Airfoil theory for non-uniform motion,” <i>Journal of the Aeronautical Sciences</i> 5, 1938.</li>
+    <li>R. T. Jones, “The unsteady lift of a wing of finite aspect ratio,” NACA Report 681, 1940.</li>
+    <li>J. Katz and A. Plotkin, <i>Low-Speed Aerodynamics</i>, 2nd ed., Cambridge University Press, 2001, Chapter 13.</li>
+    <li>J. G. Leishman, <i>Principles of Helicopter Aerodynamics</i>, 2nd ed., Cambridge University Press, 2006, Chapter 8.</li>
+  </ul>
+</section>
