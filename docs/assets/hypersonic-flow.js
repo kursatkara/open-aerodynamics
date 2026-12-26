@@ -279,7 +279,17 @@ const HYP = (() => {
   const glow = (q, eps = 0.85, T0 = 0) => { let a = 50, b = 8000; for (let i = 0; i < 60; i++) { const c = (a + b) / 2; if (q(c) > eps * SB * (c ** 4 - T0 ** 4)) a = c; else b = c; } return a; };
   // stagnation point of a sphere: Sutton and Graves with the enthalpies of a perfect gas; SI
   const nose = (s, u, R, Tw = 300) => 1.7415e-4 * sqrt(s.rho / R) * u ** 3 * max(0, 1 - (CP * (Tw - s.T)) / (u * u / 2));
-  return { G, RA, CP, SB, air, altitude, mu, sound, Kbeta, Kcp, Kexp, plate, mix, hot, T_of, Tref, panel, glow, nose, SP: NAME };
+  // the state at the edge of the layer on a wedge of the angle t in flight at the Mach number M and the altitude h
+  function edge(M, h, t = 0) { const a = air(h), w = t > 1e-6 ? GAS.oblique(M, t, G, false) : { p21: 1, T21: 1, M2: M }; if (w.type === 'detached') return null; const T = a.T * w.T21; return { T, p: a.p * w.p21, M: w.M2, u: w.M2 * sound(T), a, V: M * a.a }; }
+  /* pressure on a plate whose boundary layer pushes the stream away: tangent wedge on the displacement thickness, d = D sqrt(int P dx)/P
+     with the coefficient D of a layer at constant pressure. x and d in nu/u (x is a Reynolds number); returns [x, P] */
+  function push(M, D, x0, x1, n = 240) {
+    const out = [], wedgeP = K => 1 + G * (G + 1) / 4 * K * K + G * K * sqrt(((G + 1) / 4) ** 2 * K * K + 1);
+    // start in the strong limit P = a/sqrt(x), then march in log x: d' from P, P' from d = D sqrt(I)/P
+    const a0 = sqrt(G * (G + 1) / 2 * 9 / 8) * M * D, KofP = P => { let a = 0, b = 1e4; for (let i = 0; i < 60; i++) { const c = (a + b) / 2; if (wedgeP(c) < P) a = c; else b = c; } return a; }; let x = x0 / 50, P = max(1.0001, wedgeP(M * 0.75 * D * sqrt(2 / a0) * x ** -0.25)), I = 2 * a0 * sqrt(x); const N = n * 8, r = (x1 / x) ** (1 / N);
+    for (let i = 0; i <= N; i++) { if (x >= x0) out.push([x, P]); const f = (x, P, I) => { const d = D * sqrt(I) / P, s = KofP(P) / M; return [P * (P / (2 * I) - s / d), P]; }, h = x * (r - 1), k = f(x, P, I), m = f(x + h / 2, max(1, P + h / 2 * k[0]), I + h / 2 * k[1]); P = max(1, P + h * m[0]); I += h * m[1]; x += h; } return out;
+  }
+  return { edge, push, G, RA, CP, SB, air, altitude, mu, sound, Kbeta, Kcp, Kexp, plate, mix, hot, T_of, Tref, panel, glow, nose, SP: NAME };
 })();
 
 /* Drawing figures as SVG text. Needs no page, so the build draws every figure once (no script needed to read the page or to
@@ -351,7 +361,7 @@ const FIG = (() => {
       s += rows(396, 52, 290, [['Shock angle, exact', f(w.b / rad, 1) + '°', 'comp'], ['similarity law', f(B / rad, 1) + '°', 'accent'], ['Shock layer β − θ', f((w.b - th) / rad, 1) + '°'], ['Density ratio', f(w.r21, 2)], ['Pressure ratio', f(w.p21, w.p21 > 100 ? 0 : 1)]], 26) + text([396, 196], 'pressure coefficient on the wall', { cls: 'axlab' }); const top = max(...l.map(q => q[1])); l.forEach(([n, v, c], i) => { const y = 208 + i * 28; s += area([[510, y], [510 + 120 * v / top, y], [510 + 120 * v / top, y + 18], [510, y + 18]], c) + text([396, y + 14], n, { cls: 'axlab' }) + text([516 + 120 * v / top, y + 14], f(v, 3), { cls: 'tick' }); }); return s; } });
 
   /* ---------- the similarity law ---------- */
-  add('simil', { w: 704, h: 316, label: 'Pressure coefficient divided by the square of the wedge angle against K = M theta. Exact values for wedges of 5, 10 and 20 degrees at Mach numbers from 3 to 30 fall close to one curve on the compression side, and on another one on the expansion side.', draw() {
+  add('simil', { w: 704, h: 308, label: 'Pressure coefficient divided by the square of the wedge angle against K = M theta. Exact values for wedges of 5, 10 and 20 degrees at Mach numbers from 3 to 30 fall close to one curve on the compression side, and on another one on the expansion side.', draw() {
     const G = frame({ x0: 58, y0: 14, w: 420, h: 262, xmin: 0, xmax: 5, ymin: -2, ymax: 6, xt: range(0, 5, 1), yt: range(-2, 6, 2), xlab: 'K = M θ, θ in radians', ylab: 'Cₚ/θ²', dx: 34 }), ks = range(0.2, 5, 0.05), Ms = [3, 4, 5, 6, 8, 10, 12, 15, 20, 30]; let s = G.svg + G.curve(ks.map(K => [K, HYP.Kcp(K)]), 'accent', 2.6) + G.curve(ks.map(K => [K, -HYP.Kexp(K)]), 'exp', 2.6) + G.curve([[0, 2], [5, 2]], 'mach', 1.6, '6 5') + G.curve(ks.map(K => [K, 2 / K]), 'mach', 1.6, '2 4');
     [[5, false], [10, true]].forEach(([t, open]) => Ms.forEach(M => { const th = t * rad, K = M * th, w = wedge(M, th), e = GAS.pm(M, th, g), put = v => { if (K <= 5 && v < 6 && v > -2) s += dot([G.X(K), G.Y(v)], open ? 'ink' : 'comp', 4, open); }; if (w) put(w.cp / th ** 2); put(2 / (g * M * M) * ((e.p21 || 0) - 1) / th ** 2); }));
     [20].forEach(t => Ms.forEach(M => { const th = t * rad, K = M * th, w = wedge(M, th); if (w && K <= 5 && w.cp / th ** 2 < 6) { const p = [G.X(K), G.Y(w.cp / th ** 2)]; s += line([p[0] - 4, p[1] - 4], [p[0] + 4, p[1] + 4], 'ink', 1.8) + line([p[0] - 4, p[1] + 4], [p[0] + 4, p[1] - 4], 'ink', 1.8); } }));

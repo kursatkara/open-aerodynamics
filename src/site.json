@@ -14,6 +14,10 @@
       "index.html#learn"
     ],
     [
+      "Paths",
+      "index.html#paths"
+    ],
+    [
       "Playgrounds",
       "index.html#playgrounds"
     ],
@@ -711,6 +715,21 @@
             "sindy.js",
             "onset.js"
           ]
+        },
+        {
+          "slug": "autoencoders",
+          "title": "Autoencoders",
+          "level": "Graduate, with five pages for advanced undergraduates",
+          "summary": "A flow in a few numbers with a nonlinear map: linear autoencoders and POD, training and testing, and a wake from two numbers.",
+          "description": "Autoencoders for aerodynamics: notes and slides to write on, live figures, practice problems with worked solutions, a playground and a Colab notebook in PyTorch. The linear case and POD, a drag polar in one number, training and test error, two codes for the wake of a cylinder, the topology of the data, and the limits of a trained network.",
+          "playground": "two-numbers",
+          "notebook": "notebooks/autoencoders.ipynb",
+          "scripts": [
+            "numerics.js",
+            "net.js",
+            "code.js",
+            "ladson.js"
+          ]
         }
       ]
     },
@@ -723,6 +742,127 @@
       "n": 17,
       "group": "Data, AI and quantum methods",
       "title": "Quantum computing for fluid dynamics"
+    }
+  ],
+  "paths": [
+    {
+      "slug": "mae-3293",
+      "title": "MAE 3293: Fundamentals of Aerodynamics",
+      "short": "MAE 3293",
+      "summary": "An order for a first course in aerodynamics: from the forces on a body, through airfoils and wings, to supersonic and viscous flow.",
+      "description": "A path through Open Aerodynamics for a first course in aerodynamics, MAE 3293 at Oklahoma State University: fundamentals, potential flow, airfoils, wings, compressible flow and boundary layers, in the order of the course.",
+      "steps": [
+        {
+          "title": "Fundamentals",
+          "about": "Dimensionless numbers, the conservation laws, rotation and circulation, and how forces and speeds are measured.",
+          "sections": [
+            "similarity-and-atmosphere",
+            "conservation-laws",
+            "vorticity-and-circulation",
+            "wind-tunnels-and-measurement"
+          ],
+          "course": []
+        },
+        {
+          "title": "Potential flow",
+          "about": "Simple flows that can be added, and the lift of a cylinder with circulation.",
+          "sections": [
+            "elementary-flows",
+            "lifting-cylinder"
+          ],
+          "course": [
+            [
+              "Chapter 3: Potential Flow and the Lifting Cylinder",
+              "https://kursatkara.github.io/MAE3293_Fundamentals_of_Aerodynamics/lessons/potential-flow-lifting-cylinder.html"
+            ]
+          ]
+        },
+        {
+          "title": "Airfoils",
+          "about": "Shapes and pressures, the Kutta condition, thin airfoil theory, and what a real airfoil does.",
+          "sections": [
+            "airfoil-shapes-and-forces",
+            "circulation-and-kutta-condition",
+            "thin-airfoil-theory",
+            "panel-methods",
+            "real-airfoils"
+          ],
+          "course": [
+            [
+              "Chapter 4: Incompressible Flow over Airfoils",
+              "https://kursatkara.github.io/MAE3293_Fundamentals_of_Aerodynamics/lessons/incompressible-flow-over-airfoils.html"
+            ]
+          ]
+        },
+        {
+          "title": "Wings",
+          "about": "Why a finite wing has drag from its lift, and how to compute both.",
+          "sections": [
+            "downwash-and-trailing-vortices",
+            "lifting-line-theory"
+          ],
+          "course": [
+            [
+              "Chapter 5: Incompressible Flow over Finite Wings",
+              "https://kursatkara.github.io/MAE3293_Fundamentals_of_Aerodynamics/lessons/finite-wings.html"
+            ]
+          ]
+        },
+        {
+          "title": "Compressible flow",
+          "about": "Sound, shocks and expansions, nozzles, and airfoils at high speed.",
+          "sections": [
+            "isentropic-flow",
+            "normal-shock-waves",
+            "oblique-shocks-expansion-waves",
+            "nozzles-and-wind-tunnels",
+            "transonic-flow",
+            "supersonic-airfoils"
+          ],
+          "course": [
+            [
+              "Chapter 7: Compressible Flow: Preliminary Aspects",
+              "https://kursatkara.github.io/MAE3293_Fundamentals_of_Aerodynamics/lessons/compressible-flow-preliminaries.html"
+            ],
+            [
+              "Chapter 8: Normal Shock Waves",
+              "https://kursatkara.github.io/MAE3293_Fundamentals_of_Aerodynamics/lessons/normal-shock-waves.html"
+            ],
+            [
+              "Chapter 9: Oblique Shock and Expansion Waves",
+              "https://kursatkara.github.io/MAE3293_Fundamentals_of_Aerodynamics/lessons/oblique-shock-expansion-waves.html"
+            ],
+            [
+              "Chapter 10: Nozzles, Diffusers, and Wind Tunnels",
+              "https://kursatkara.github.io/MAE3293_Fundamentals_of_Aerodynamics/lessons/nozzles-diffusers-wind-tunnels.html"
+            ]
+          ]
+        },
+        {
+          "title": "Viscous flow",
+          "about": "The boundary layer, transition, separation, and the friction drag of an airplane.",
+          "sections": [
+            "laminar-boundary-layers",
+            "stability-and-transition",
+            "turbulent-boundary-layers",
+            "separation-and-drag-reduction"
+          ],
+          "course": [
+            [
+              "Chapters 17–19: Boundary Layers",
+              "https://kursatkara.github.io/MAE3293_Fundamentals_of_Aerodynamics/lessons/boundary-layers.html"
+            ]
+          ]
+        }
+      ],
+      "further": [
+        "complex-potential",
+        "viscous-inviscid-coupling",
+        "vortex-lattice-and-swept-wings",
+        "delta-wings-and-high-lift",
+        "conical-flow-characteristics",
+        "sonic-boom"
+      ]
     }
   ],
   "playgrounds": [
@@ -987,6 +1127,83 @@
       ]
     },
     {
+      "slug": "dynamic-stall",
+      "title": "Dynamic Stall",
+      "summary": "Pitch an airfoil through its stall angle. Watch the separation come late, the vortex form and leave, and the moment feed or damp the motion.",
+      "description": "Interactive dynamic stall: a pitching airfoil with its point of separation and leading-edge vortex, loops of normal force and moment, and the aerodynamic damping, from the model of Leishman and Beddoes for low speed.",
+      "image_alt": "Airfoil at a high angle of attack with a separated zone and a vortex above it, loops of the normal force and the moment coefficient over the angle of attack compared with the steady curves, and a table of values",
+      "section": "dynamic-stall",
+      "scripts": [
+        "unsteady.js"
+      ]
+    },
+    {
+      "slug": "sound-sources",
+      "title": "Sound Sources",
+      "summary": "One, two or four sources of sound. Change their distance and see the waves, the pattern in each direction, and how opposite sources cancel.",
+      "description": "Interactive sound sources: monopole, two sources in phase, dipole and quadrupole. Pressure field, directivity, radiated power and the level at a listener for any distance between the sources.",
+      "image_alt": "Map of the sound pressure around sources of opposite sign with waves in red and blue, the directivity as a polar curve, the power over the distance of the sources and a table of values",
+      "section": "sound-from-flow",
+      "scripts": [
+        "sound.js"
+      ]
+    },
+    {
+      "slug": "rotor-noise",
+      "title": "Rotor Noise",
+      "summary": "Design a rotor for a given thrust. Change its size, tip speed and number of blades and hear on paper how loud it is, in which direction and with which tones.",
+      "description": "Interactive rotor noise: sound pressure over one turn, tones, directivity and A-weighted level of a rotor with steady thrust and torque, from forces that move on a circle, compared with Gutin’s formula.",
+      "image_alt": "Rotor with its blades and the pattern of its first tone, the sound pressure over one turn, the levels of the tones and a table with tip speed, power and level",
+      "section": "jet-and-rotor-noise",
+      "scripts": [
+        "sound.js"
+      ]
+    },
+    {
+      "slug": "atmospheric-entry",
+      "title": "Atmospheric Entry",
+      "summary": "Send a capsule into the atmosphere of the Earth or Mars. Change its angle, mass and lift, and watch the deceleration and the heating.",
+      "description": "Interactive atmospheric entry: choose planet, entry speed, angle, ballistic coefficient, nose radius and lift, and compare the integrated path with the closed solution of Allen and Eggers.",
+      "image_alt": "Altitude against speed of an entering capsule, its deceleration and heating against altitude, and a table with peak values",
+      "section": "ballistic-entry",
+      "scripts": [
+        "entry.js"
+      ]
+    },
+    {
+      "slug": "capsule-shapes",
+      "title": "Capsule Shapes",
+      "summary": "Change the heat shield, the back and the center of gravity of a capsule, and see at which angles it can fly.",
+      "description": "Interactive static stability of entry capsules: pressure on a sphere-cone by modified Newtonian theory, the resultant force, the moment over a full turn, trim angle and lift-to-drag ratio.",
+      "image_alt": "A capsule at an angle of attack with pressure arrows and its resultant force, and its moment coefficient over a full turn",
+      "section": "capsule-shapes-and-stability",
+      "scripts": [
+        "entry.js"
+      ]
+    },
+    {
+      "slug": "capsule-swing",
+      "title": "Swinging Capsule",
+      "summary": "Let a capsule swing on an axle, free across the stream, or in free flight, and find where its swing stops growing.",
+      "description": "Interactive dynamic stability of entry capsules: pitch oscillation in three experiments, thresholds of the damping coefficient, damping that depends on the angle, and limit cycles in the phase plane.",
+      "image_alt": "A swinging capsule along its path, its angle of attack against the distance flown, and its motion in the phase plane",
+      "section": "dynamic-stability",
+      "scripts": [
+        "entry.js"
+      ]
+    },
+    {
+      "slug": "ballistic-range",
+      "title": "Ballistic Range",
+      "summary": "Plan a shot, measure the angle of a model at a few stations, and see how well its damping is known afterward.",
+      "description": "Interactive estimation of pitch damping: synthetic shots in a ballistic range, a fitted motion, confidence regions of two damping coefficients, and the choice of stations, length and amplitude.",
+      "image_alt": "Measured angles of a model along a ballistic range with the fitted motion, and the confidence region of two damping coefficients",
+      "section": "damping-from-flight-data",
+      "scripts": [
+        "entry.js"
+      ]
+    },
+    {
       "slug": "curve-fitting",
       "title": "Curve Fitting",
       "summary": "Fit a polynomial to measured lift or drag, move a point, add a penalty, and see which degree predicts best.",
@@ -1085,80 +1302,15 @@
       ]
     },
     {
-      "slug": "dynamic-stall",
-      "title": "Dynamic Stall",
-      "summary": "Pitch an airfoil through its stall angle. Watch the separation come late, the vortex form and leave, and the moment feed or damp the motion.",
-      "description": "Interactive dynamic stall: a pitching airfoil with its point of separation and leading-edge vortex, loops of normal force and moment, and the aerodynamic damping, from the model of Leishman and Beddoes for low speed.",
-      "image_alt": "Airfoil at a high angle of attack with a separated zone and a vortex above it, loops of the normal force and the moment coefficient over the angle of attack compared with the steady curves, and a table of values",
-      "section": "dynamic-stall",
+      "slug": "two-numbers",
+      "title": "A Wake from Two Numbers",
+      "summary": "Drag a point in the plane of two codes, and see which flow the decoder makes. Compare it with POD.",
+      "description": "Interactive autoencoder of a cylinder wake at Reynolds number 100: two codes describe how vortex shedding begins. Move the codes, compare with one to twelve POD modes, and find out where the network has to guess.",
+      "image_alt": "A cylinder wake decoded from two numbers, the spiral of the codes in their plane, and the error over time compared with POD",
+      "section": "autoencoders",
       "scripts": [
-        "unsteady.js"
-      ]
-    },
-    {
-      "slug": "sound-sources",
-      "title": "Sound Sources",
-      "summary": "One, two or four sources of sound. Change their distance and see the waves, the pattern in each direction, and how opposite sources cancel.",
-      "description": "Interactive sound sources: monopole, two sources in phase, dipole and quadrupole. Pressure field, directivity, radiated power and the level at a listener for any distance between the sources.",
-      "image_alt": "Map of the sound pressure around sources of opposite sign with waves in red and blue, the directivity as a polar curve, the power over the distance of the sources and a table of values",
-      "section": "sound-from-flow",
-      "scripts": [
-        "sound.js"
-      ]
-    },
-    {
-      "slug": "rotor-noise",
-      "title": "Rotor Noise",
-      "summary": "Design a rotor for a given thrust. Change its size, tip speed and number of blades and hear on paper how loud it is, in which direction and with which tones.",
-      "description": "Interactive rotor noise: sound pressure over one turn, tones, directivity and A-weighted level of a rotor with steady thrust and torque, from forces that move on a circle, compared with Gutin’s formula.",
-      "image_alt": "Rotor with its blades and the pattern of its first tone, the sound pressure over one turn, the levels of the tones and a table with tip speed, power and level",
-      "section": "jet-and-rotor-noise",
-      "scripts": [
-        "sound.js"
-      ]
-    },
-    {
-      "slug": "atmospheric-entry",
-      "title": "Atmospheric Entry",
-      "summary": "Send a capsule into the atmosphere of the Earth or Mars. Change its angle, mass and lift, and watch the deceleration and the heating.",
-      "description": "Interactive atmospheric entry: choose planet, entry speed, angle, ballistic coefficient, nose radius and lift, and compare the integrated path with the closed solution of Allen and Eggers.",
-      "image_alt": "Altitude against speed of an entering capsule, its deceleration and heating against altitude, and a table with peak values",
-      "section": "ballistic-entry",
-      "scripts": [
-        "entry.js"
-      ]
-    },
-    {
-      "slug": "capsule-shapes",
-      "title": "Capsule Shapes",
-      "summary": "Change the heat shield, the back and the center of gravity of a capsule, and see at which angles it can fly.",
-      "description": "Interactive static stability of entry capsules: pressure on a sphere-cone by modified Newtonian theory, the resultant force, the moment over a full turn, trim angle and lift-to-drag ratio.",
-      "image_alt": "A capsule at an angle of attack with pressure arrows and its resultant force, and its moment coefficient over a full turn",
-      "section": "capsule-shapes-and-stability",
-      "scripts": [
-        "entry.js"
-      ]
-    },
-    {
-      "slug": "capsule-swing",
-      "title": "Swinging Capsule",
-      "summary": "Let a capsule swing on an axle, free across the stream, or in free flight, and find where its swing stops growing.",
-      "description": "Interactive dynamic stability of entry capsules: pitch oscillation in three experiments, thresholds of the damping coefficient, damping that depends on the angle, and limit cycles in the phase plane.",
-      "image_alt": "A swinging capsule along its path, its angle of attack against the distance flown, and its motion in the phase plane",
-      "section": "dynamic-stability",
-      "scripts": [
-        "entry.js"
-      ]
-    },
-    {
-      "slug": "ballistic-range",
-      "title": "Ballistic Range",
-      "summary": "Plan a shot, measure the angle of a model at a few stations, and see how well its damping is known afterward.",
-      "description": "Interactive estimation of pitch damping: synthetic shots in a ballistic range, a fitted motion, confidence regions of two damping coefficients, and the choice of stations, length and amplitude.",
-      "image_alt": "Measured angles of a model along a ballistic range with the fitted motion, and the confidence region of two damping coefficients",
-      "section": "damping-from-flight-data",
-      "scripts": [
-        "entry.js"
+        "numerics.js",
+        "code.js"
       ]
     }
   ],
@@ -1204,6 +1356,26 @@
       "A coupled airfoil solver in PyTorch, with Newton’s method and the gradient of the drag."
     ],
     [
+      "Colab notebook: ballistic entry",
+      "https://colab.research.google.com/github/kursatkara/open-aerodynamics/blob/master/notebooks/ballistic-entry.ipynb",
+      "Entry paths, a check against six capsules, heating and an entry corridor, in Python."
+    ],
+    [
+      "Colab notebook: capsule shapes and static stability",
+      "https://colab.research.google.com/github/kursatkara/open-aerodynamics/blob/master/notebooks/capsule-shapes-and-stability.ipynb",
+      "Newtonian forces on any outline, a comparison with Viking, trim angles and backward stability, in Python."
+    ],
+    [
+      "Colab notebook: dynamic stability",
+      "https://colab.research.google.com/github/kursatkara/open-aerodynamics/blob/master/notebooks/dynamic-stability.ipynb",
+      "Pitching motion of a capsule in three experiments, limit cycles, an entry path and a moment with a delay, in Python."
+    ],
+    [
+      "Colab notebook: pitch damping from flight data",
+      "https://colab.research.google.com/github/kursatkara/open-aerodynamics/blob/master/notebooks/damping-from-flight-data.ipynb",
+      "Synthetic range shots, a fitted motion, four hundred repeated shots, Markov chains, numerical damping and data fusion, in Python."
+    ],
+    [
       "Colab notebook: least squares",
       "https://colab.research.google.com/github/kursatkara/open-aerodynamics/blob/master/notebooks/least-squares.ipynb",
       "Fits of measured lift and drag, their uncertainty, cross-validation and ridge regression, in Python."
@@ -1244,24 +1416,9 @@
       "Sparse regression in twenty lines, noisy derivatives, the weak form, and the onset of vortex shedding."
     ],
     [
-      "Colab notebook: ballistic entry",
-      "https://colab.research.google.com/github/kursatkara/open-aerodynamics/blob/master/notebooks/ballistic-entry.ipynb",
-      "Entry paths, a check against six capsules, heating and an entry corridor, in Python."
-    ],
-    [
-      "Colab notebook: capsule shapes and static stability",
-      "https://colab.research.google.com/github/kursatkara/open-aerodynamics/blob/master/notebooks/capsule-shapes-and-stability.ipynb",
-      "Newtonian forces on any outline, a comparison with Viking, trim angles and backward stability, in Python."
-    ],
-    [
-      "Colab notebook: dynamic stability",
-      "https://colab.research.google.com/github/kursatkara/open-aerodynamics/blob/master/notebooks/dynamic-stability.ipynb",
-      "Pitching motion of a capsule in three experiments, limit cycles, an entry path and a moment with a delay, in Python."
-    ],
-    [
-      "Colab notebook: pitch damping from flight data",
-      "https://colab.research.google.com/github/kursatkara/open-aerodynamics/blob/master/notebooks/damping-from-flight-data.ipynb",
-      "Synthetic range shots, a fitted motion, four hundred repeated shots, Markov chains, numerical damping and data fusion, in Python."
+      "Colab notebook: autoencoders",
+      "https://colab.research.google.com/github/kursatkara/open-aerodynamics/blob/master/notebooks/autoencoders.ipynb",
+      "The linear case, a wake with two codes in PyTorch, test errors against POD, and training on the beginning only."
     ]
   ]
 }
