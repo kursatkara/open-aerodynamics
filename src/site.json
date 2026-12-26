@@ -127,6 +127,19 @@
             "numerics.js",
             "ladson.js"
           ]
+        },
+        {
+          "slug": "svd-and-pca",
+          "title": "Patterns in Data: SVD and PCA",
+          "level": "Undergraduate, with two graduate pages",
+          "summary": "How to split a table of data into patterns ordered by size, keep the few that matter, and tell them from noise.",
+          "description": "The singular value decomposition and principal component analysis for aerodynamic data: notes and slides to write on, live figures, practice problems with worked solutions, a playground and a Colab notebook. Low-rank approximation, airfoil pressures, principal axes, the pseudoinverse, noise thresholds and moving fronts.",
+          "playground": "pressure-modes",
+          "notebook": "notebooks/svd-and-pca.ipynb",
+          "scripts": [
+            "numerics.js",
+            "pressures.js"
+          ]
         }
       ]
     },
@@ -161,6 +174,18 @@
         "numerics.js",
         "ladson.js"
       ]
+    },
+    {
+      "slug": "pressure-modes",
+      "title": "Pressure Modes",
+      "summary": "Rebuild the pressure on an airfoil from a few singular vectors, add noise, and find how many patterns the data contain.",
+      "description": "Interactive singular value decomposition of airfoil pressures: choose the number of modes, the noise, the camber and the thickness, subtract the mean, and compare the rebuilt pressure with the data.",
+      "image_alt": "Pressure on an airfoil rebuilt from singular vectors, the singular values on a logarithmic scale, the first modes along the chord, and a table of results",
+      "section": "svd-and-pca",
+      "scripts": [
+        "numerics.js",
+        "pressures.js"
+      ]
     }
   ],
   "tools": [
@@ -173,6 +198,11 @@
       "Colab notebook: least squares",
       "https://colab.research.google.com/github/kursatkara/open-aerodynamics/blob/master/notebooks/least-squares.ipynb",
       "Fits of measured lift and drag, their uncertainty, cross-validation and ridge regression, in Python."
+    ],
+    [
+      "Colab notebook: SVD and PCA",
+      "https://colab.research.google.com/github/kursatkara/open-aerodynamics/blob/master/notebooks/svd-and-pca.ipynb",
+      "Patterns in airfoil pressures, principal components, noise thresholds and moving fronts, in Python."
     ],
     [
       "Slide Writer",
