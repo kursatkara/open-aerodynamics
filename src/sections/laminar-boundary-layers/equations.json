@@ -1,0 +1,12 @@
+{
+  "tau": "\\tau_w=\\mu\\left(\\frac{\\partial u}{\\partial y}\\right)_{y=0}",
+  "bl": "\\begin{aligned}\\frac{\\partial u}{\\partial x}+\\frac{\\partial v}{\\partial y}&=0\\\\ u\\frac{\\partial u}{\\partial x}+v\\frac{\\partial u}{\\partial y}&=u_e\\frac{du_e}{dx}+\\nu\\frac{\\partial^2u}{\\partial y^2}\\end{aligned}",
+  "thick": "\\begin{gathered}\\delta^*=\\int_0^\\infty\\left(1-\\frac u{u_e}\\right)dy,\\qquad\\theta=\\int_0^\\infty\\frac u{u_e}\\left(1-\\frac u{u_e}\\right)dy\\\\ H=\\delta^*/\\theta\\end{gathered}",
+  "blasius": "\\begin{gathered}\\frac u{V_\\infty}=f'(\\eta),\\qquad\\eta=y\\sqrt{\\frac{V_\\infty}{\\nu x}}\\\\ f'''+\\tfrac12ff''=0,\\quad f(0)=f'(0)=0,\\;f'(\\infty)=1\\end{gathered}",
+  "plate": "\\begin{gathered}\\delta=\\frac{4.91\\,x}{\\sqrt{Re_x}},\\quad\\delta^*=\\frac{1.721\\,x}{\\sqrt{Re_x}},\\quad\\theta=\\frac{0.664\\,x}{\\sqrt{Re_x}}\\\\ c_f=\\frac{0.664}{\\sqrt{Re_x}},\\qquad C_f=\\frac{1.328}{\\sqrt{Re_L}}\\end{gathered}",
+  "karman": "\\frac{d\\theta}{dx}+(2+H)\\frac\\theta{u_e}\\frac{du_e}{dx}=\\frac{c_f}2",
+  "thwaites": "\\theta^2=\\frac{0.45\\,\\nu}{u_e^6}\\int_0^xu_e^5\\,dx,\\qquad\\lambda=\\frac{\\theta^2}\\nu\\frac{du_e}{dx}",
+  "fs": "f'''+\\frac{m+1}2ff''+m\\left(1-f'^2\\right)=0",
+  "crocco": "\\frac T{T_e}=1+\\frac{\\gamma-1}2M_e^2\\left(1-\\frac{u^2}{u_e^2}\\right)",
+  "cthick": "\\frac{\\delta\\sqrt{Re_x}}x\\approx4.91+\\frac{\\gamma-1}2M_e^2\\int_0^\\infty\\left(1-f'^2\\right)d\\eta"
+}
