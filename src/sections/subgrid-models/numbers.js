@@ -1,0 +1,16 @@
+/* Every number quoted in the notes, the slides and the solutions, computed here and written as {{v:name}} in section.html and
+   practice.json. tools/numbers/subgrid-models.js compares them with independent calculations. */
+module.exports = ({ FIG, HIT }) => {
+  const { f } = FIG, { sqrt, PI, sin, exp, min, max } = Math, v = {}, put = (k, x, d) => { v[k] = f(x, d); }, C = 1.5, G = HIT.prior.filter(q => q.name === 'gauss'), X = HIT.prior.filter(q => q.name === 'box'), S = HIT.prior.filter(q => q.name === 'sharp'), lo = (l, k) => min(...l.map(q => q[k])), hi = (l, k) => max(...l.map(q => q[k]));
+  put('d.R', HIT.Rl, 0); put('d.D', X.find(q => q.m === 12).De, 0); { const s = x => (sin(x) / x) ** 2; put('e1.a', s(PI / 2), 3); put('e1.b', s(PI / 8), 3); }
+  { const k = 2.25 * (0.04 / PI) ** (2 / 3); put('e2.k', k, 3); put('e2.p', 50 * k, 1); const s = 1.5 * 0.02 ** (1 / 3) * (PI / 2) ** (2 / 3), n = 0.34 ** 2 * s; put('e3.s', s, 3); put('e3.n', n, 4); put('e3.r', Math.round(n / 1.5e-5 / 100) * 100, 0); put('e3.e', n * s * s, 3); }
+  const cs = (2 / 3 / C) ** 0.75 / PI; put('l.c', cs, 3); put('a.lo', lo(G, 'Cs'), 2); put('a.hi', hi(G, 'Cs'), 2); put('a.s0', lo(G, 'cor'), 2); put('a.s1', hi(G, 'cor'), 2); put('a.b0', 100 * lo(G, 'back'), 0); put('a.b1', 100 * hi(G, 'back'), 0); put('a.c0', 100 * lo(S, 'back'), 0); put('a.c1', 100 * hi(S, 'back'), 0); put('a.g0', lo(G, 'clark'), 2); put('a.g1', hi(G, 'clark'), 2);
+  { const at = k => { const i = G.findIndex(q => q.De > 20), a = G[i - 1], b = G[i]; return a[k] + (b[k] - a[k]) * (20 - a.De) / (b.De - a.De); }; put('e4.s', at('cor'), 2); put('e4.g', at('clark'), 2); }
+  { const E = HIT.E3[0], k = E.reduce((a, b) => a + b, 0), e = E.reduce((a, b, i) => a + 2 * HIT.nu * i * i * b, 0), K = 15, t = l => l.slice(1, K + 1).reduce((a, b) => a + b, 0), r = t(HIT.les.ref32[2]); put('p.T', 1.2 * e / k, 1); put('p.k', K, 0); ['none', 'low', 'smag'].forEach((n, i) => put('p.e' + i, 100 * t(HIT.les[n + '32'][1]) / r, 0)); }
+  { const N = X.filter(q => q.m <= 16), W = X.find(q => q.m === 32); put('y.D', N[N.length - 1].De, 0); put('y.lo', lo(N, 'Cd'), 2); put('y.hi', hi(N, 'Cd'), 2); put('y.elo', lo(N, 'Cs'), 2); put('y.ehi', hi(N, 'Cs'), 2); put('y.D2', W.De, 0); put('y.w', W.Cd, 2); put('y.we', W.Cs, 2); } put('e5.a', sqrt(5), 2);
+  { const m = [[1, 0, 0], [0, (2 / 3) ** 0.25, 1 / sqrt(2)], [2, (2 / 3) ** 1.5 / (2 ** 2.5 + (2 / 3) ** 1.25), 1 / sqrt(2)]]; m.forEach((r, i) => ['s', 'w', 'v'].forEach((c, j) => put(`w.${c}${i + 1}`, r[j], r[j] % 1 ? 2 : 0))); const n = 0.07 * 4e-6 * 400 / sqrt(2); put('e6.n', n * 1e5, 1); put('e6.r', n / 1.5e-5, 1); }
+  put('k.e', PI * (2 / 3 / C) ** 1.5, 2); put('k.k', (2 / 3 / C) ** 1.5 / PI, 3); put('e7.a', 96, 0); put('e7.b', 486, 0);
+  put('p1.w', sqrt(10), 2); put('p1.e', 100 * exp(-10 / 12), 0); put('p2.c', (2 / 4.8) ** 0.75 / PI, 3); put('p2.f', (13 / 17) ** 2, 2); { const k = 2.25 * (1.6e-4 / PI) ** (2 / 3); put('p3.k', 1e3 * k, 2); put('p3.r', 100 * (1 - k / 0.02), 0); }
+  put('p4.p', 0.12, 2); put('p4.c', sqrt(0.12 / 60 ** 3) / 0.005, 2); put('p5.a', 4 ** (1 / 3), 2); put('p5.c', sqrt(0.008), 3); put('p6.s', (0.17 * 0.004) ** 2 * 1e7, 2); put('p6.v', 0.07 * 1.6e-5 * 50 / sqrt(2) * 1e5, 2);
+  return v;
+};

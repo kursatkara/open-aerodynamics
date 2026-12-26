@@ -1,0 +1,333 @@
+<!-- One source for the notes and the slides. The comment at the top of ../thin-airfoil-theory/section.html lists what can be used. -->
+
+<section class="page" id="n-idea" data-title="The idea">
+  <div class="first">
+  <p class="eyebrow">Turbulence and large-eddy simulation</p>
+  <h1>Turbulence Statistics and Spectra</h1>
+  <dl class="facts"><div><dt>Level</dt><dd>Undergraduate. Five pages are for graduate students.</dd></div><div><dt>Before you start</dt><dd>Turbulent boundary layers: Reynolds stress. Mean and variance.</dd></div><div><dt>Afterwards you can</dt><dd>describe a turbulent record by a few numbers, say how long to measure, and estimate the largest and the smallest eddies.</dd></div></dl>
+  </div>
+  <div class="r"><div>
+    <h2>The idea</h2>
+    <p>Repeat an experiment in a turbulent flow. Every record of the velocity is different. A tiny change at the start grows until nothing of the two records agrees. The <b>averages</b>, however, are the same each time. So we give up the question “what is \(u\) at this moment?” and ask three others:</p>
+    <ul>
+      <li>What is the mean, and how strong are the fluctuations?</li>
+      <li>How long does an eddy last, and how large is it?</li>
+      <li>How is the energy divided among large and small eddies?</li>
+    </ul>
+  </div><aside>The equations of motion are deterministic. The flow only looks random, because it amplifies differences that no one can measure.</aside></div>
+  {{fig:signal}}
+  <div class="r"><div>
+    <p>On the left is a record of the wind speed. Fast and slow changes are mixed. On the right is how often each speed occurs. In many flows this is close to the normal distribution, the gray curve, for the velocity itself. It is not so for velocity gradients.</p>
+  </div><aside>Computed: a sum of waves with random phases and the energy spectrum of page 6. Mean 10 m/s, standard deviation 1.5 m/s.</aside></div>
+</section>
+
+<section class="slide title" id="s-title" data-title="Turbulence statistics and spectra">
+  <p class="eyebrow">Turbulence and large-eddy simulation</p>
+  <h2>Turbulence Statistics and Spectra</h2>
+  <p class="big">What stays the same when nothing repeats</p>
+  {{fig:signal}}
+</section>
+
+<section class="page" id="n-mean" data-title="Mean, variance, intensity">
+  <h2>Mean, variance, intensity</h2>
+  <div class="r"><div>
+    <p>Split the velocity into its mean and the rest, as O. Reynolds did in 1895:</p>
+    {{eq:split}}
+    <p>\(\sigma_u\) is the <b>standard deviation</b>, often called the rms value \(u'\). Two numbers are used everywhere, the <b>turbulence intensity</b> and the <b>turbulent kinetic energy</b> per unit mass:</p>
+    {{eq:intensity}}
+    <p>\(\sigma_u^2\) is an energy: twice the kinetic energy of the fluctuation \(u'\), per unit mass. Therefore variances of independent parts add, and standard deviations do not.</p>
+  </div><aside><p>The bar means an average over many repetitions. If the conditions are steady, an average over a long time gives the same.</p><p>Always say which speed is in the denominator of \(I_u\). In a wake or in a street the local mean may be near zero.</p></aside></div>
+  <table class="words">
+    <tr><th>flow</th><th>\(I_u\)</th></tr>
+    <tr><td>good low-speed wind tunnel, empty</td><td>below 0.1%</td></tr>
+    <tr><td>wind 10 m above open grassland</td><td>15 to 20%</td></tr>
+    <tr><td>wind over a town at the height of the roofs</td><td>30% and more</td></tr>
+  </table>
+  <div class="r"><div>
+    <h3>Example 1: six readings</h3>
+    <p class="problem">An anemometer gives 8.1, 9.6, 11.2, 10.4, 7.9 and 9.2 m/s, one value per minute. Find the mean, the standard deviation and the turbulence intensity.</p>
+    <p>\(\overline u=\mathbf{{{v:e1.m}}}\) m/s. The squares of the differences add to {{v:e1.s}} m²/s². Division by \(6-1\) and the root give \(\sigma_u=\mathbf{{{v:e1.d}}}\) m/s, so \(I_u=\mathbf{{{v:e1.i}}}\)%.</p>
+  </div><aside>We divide by \(N-1\), because the mean itself was found from the same six values. The step matters only for few values. With six the result is still uncertain by about 30%.</aside></div>
+  <div class="lines"><span>Two fans blow on one sensor. Alone they give \(\sigma_u=0.6\) and 0.8 m/s. What do they give together, if they are independent?</span></div>
+</section>
+
+<section class="slide" id="s-mean" data-title="Mean, variance, intensity">
+  <h2>Three numbers for a record</h2>
+  <div class="c2 w">
+    <div>
+      {{tex:split}}
+      {{tex:intensity}}
+      <p class="ask">Two independent sources give \(\sigma_u=0.6\) and 0.8 m/s. Together?</p>
+    </div>
+    <div class="space"><span>Energies add</span></div>
+  </div>
+</section>
+
+<section class="page" id="n-corr" data-title="Eddies have a size">
+  <h2>Eddies have a size</h2>
+  <div class="r"><div>
+    <p>Two values of \(u'\) taken shortly after each other are alike. Two values a long time apart have nothing to do with each other. The <b>autocorrelation</b> measures this, and its area is the <b>integral time scale</b>:</p>
+    {{eq:corr}}
+    <p>\(\mathcal T\) is the time for which the flow remembers, roughly the time in which one large eddy passes the sensor.</p>
+  </div></div>
+  <div class="pair">
+    {{fig:corr}}
+    <div>
+      <p><b>From time to length.</b> If the fluctuations are weak, the eddies are carried past the sensor before they change. G. I. Taylor used this in 1938. A record in time is then a cut through the flow, \(x=-\overline u\,t\), and the <b>integral length scale</b> is</p>
+      {{eq:taylor}}
+      <p>The box in the figure has the same area as the curve. Its width is \(\mathcal T\).</p>
+    </div>
+  </div>
+  <div class="r"><div>
+    <h3>Example 2: gusts at an airfield</h3>
+    <p class="problem">A wind sensor 10 m above an airfield measures \(\overline u=9.0\) m/s. The correlation falls as \(\rho=e^{-\tau/\mathcal T}\) and reaches 0.50 after 6.2 s. Find \(\mathcal T\) and \(L_{11}\).</p>
+    <p>\(\mathcal T=\dfrac{6.2}{\ln2}=\mathbf{{{v:e2.t}}}\) s and \(L_{11}=9.0\,({{v:e2.t}})=\mathbf{{{v:e2.l}}}\) m. The gusts are much longer than the height at which they are measured.</p>
+  </div><aside>Taylor’s assumption is good for \(I_u\) up to about 20%. It fails in recirculating flow, where the mean does not carry the eddies in one direction.</aside></div>
+</section>
+
+<section class="slide" id="s-corr" data-title="Integral scales">
+  <h2>How long does the flow remember?</h2>
+  <div class="c2">
+    <div>{{fig:corr}}</div>
+    <div>
+      {{tex:corr}}
+      {{tex:taylor}}
+      <p class="ask">Which eddies set \(\mathcal T\), the large or the small ones?</p>
+    </div>
+  </div>
+</section>
+
+<section class="page" id="n-window" data-title="How long to measure">
+  <h2>How long to measure</h2>
+  <div class="r"><div>
+    <p>A mean over a finite time \(T\) is itself a random number. If the record contained \(N\) independent values, its standard deviation would be \(\sigma_u/\sqrt N\). A record of length \(T\) holds only about \(N=T/(2\mathcal T)\) of them, no matter how fast we sample:</p>
+    {{eq:error}}
+    <p>This holds for \(T\gg\mathcal T\). It answers the two questions of every test and every simulation: how long, and how sure.</p>
+  </div><aside><p>The number 2 comes from the two sides of the correlation: a value is similar to those before it and to those after it.</p><p>In 95 of 100 cases the true mean lies within two standard deviations of the measured one.</p></aside></div>
+  {{fig:window}}
+  <div class="r"><div>
+    <h3>Try this</h3>
+    <ol>
+      <li>Set \(T=20\,\mathcal T\). How large are the errors of the eight records?</li>
+      <li>How much longer must you measure to halve the error?</li>
+    </ol>
+    <h3>Example 3: a mean to one percent</h3>
+    <p class="problem">In a wake \(\overline u=20\) m/s, \(I_u=0.12\) and \(\mathcal T=0.015\) s. How long must we average so that the standard deviation of the mean is 1% of the mean?</p>
+    <p>\(T=2\mathcal T\left(\dfrac{I_u}{0.01}\right)^2=2(0.015)(144)=\mathbf{{{v:e3.t}}}\) s, or {{v:e3.n}} integral scales.</p>
+  </div><aside>4 s is short in a wind tunnel. In a simulation it can be the largest part of the cost.</aside></div>
+</section>
+
+<section class="slide" id="s-window" data-title="Live: how long to average">
+  <h2>Eight records of the same flow</h2>
+  {{fig:window}}
+</section>
+
+<section class="page" id="n-cascade" data-title="The energy cascade">
+  <h2>The energy cascade</h2>
+  <div class="r"><div>
+    <p>L. F. Richardson described it in 1922: large eddies break up into smaller ones, these into still smaller ones, and at the end viscosity turns the energy into heat. The large eddies lose a good part of their energy in one turnover, so the rate of transfer is</p>
+    {{eq:eps}}
+    <p><b>Viscosity does not appear.</b> It only decides at which size the cascade ends. Near that size only \(\varepsilon\) and \(\nu\) matter. A. N. Kolmogorov (1941) formed the only possible length, time and velocity from them:</p>
+    {{eq:kolmogorov}}
+  </div><aside>\(L\) is a length of the large eddies. \(C_\varepsilon\) depends a little on the flow and on the exact choice of \(L\). The estimate is good for the order of magnitude.</aside></div>
+  {{fig:cascade}}
+  <div class="r"><div>
+    <p>Put the first result into the second. The range of sizes grows with the Reynolds number of the large eddies:</p>
+    {{eq:ratio}}
+    <h3>Example 4: the smallest eddies behind a building</h3>
+    <p class="problem">Behind a building \(u'=2.0\) m/s and \(L=15\) m, with \(\nu=1.5\times10^{-5}\) m²/s. Take \(C_\varepsilon=1\). Find \(\varepsilon\), \(\eta\), and the number of cells of size \(2\eta\) in a cube with the side \(L\).</p>
+    <p>\(\varepsilon=\dfrac{2.0^3}{15}=\mathbf{{{v:e4.e}}}\) m²/s³ and \(\eta=\left(\dfrac{\nu^3}{\varepsilon}\right)^{1/4}=\mathbf{{{v:e4.h}}}\) mm. The cube needs \(\left(\dfrac{L}{2\eta}\right)^3=\mathbf{{{v:e4.n}}}\times10^{ {{v:e4.p}} }\) cells.</p>
+  </div><aside>\(Re_L={{v:e4.r}}\) million. Only the largest computers can hold that many cells, for one run at a great cost. This is why turbulence has to be modeled.</aside></div>
+</section>
+
+<section class="slide" id="s-cascade" data-title="The energy cascade">
+  <h2>From large eddies to heat</h2>
+  {{fig:cascade}}
+  <p class="foot">\(\varepsilon\approx u'^3/L\) and \(\eta=(\nu^3/\varepsilon)^{1/4}\), so \(L/\eta\sim Re_L^{3/4}\)</p>
+</section>
+
+<section class="page" id="n-spectrum" data-title="The energy spectrum">
+  <h2>The energy spectrum</h2>
+  <div class="r"><div>
+    <p>An eddy of size \(\ell\) has the <b>wavenumber</b> \(\kappa=2\pi/\ell\). The spectrum \(E(\kappa)\) says how much energy lies in each band of wavenumbers:</p>
+    {{eq:energy}}
+    <p>Between the large eddies and the viscous ones lies the <b>inertial range</b>. There only \(\varepsilon\) and \(\kappa\) matter. \(E\) has the unit m³/s², and only one combination has it:</p>
+    {{eq:fivethirds}}
+  </div><aside>The factor \(\kappa^2\) moves the dissipation to the small eddies. Energy and dissipation are far apart when \(Re_L\) is large.</aside></div>
+  {{fig:spectrum}}
+  <div class="lines"><span>Ten times smaller eddies in the inertial range: how much smaller is \(E\)? And \(\kappa E\)?</span></div>
+</section>
+
+<section class="page" id="n-sensor" data-title="What a sensor sees">
+  <h2>What a sensor sees</h2>
+  <div class="r"><div>
+    <p>A sensor sees frequencies, not wavenumbers. With Taylor’s assumption its spectrum is</p>
+    {{eq:one}}
+    <p>It also falls as \(f^{-5/3}\). Figures often show \(f\,S_u/\sigma_u^2\) on a logarithmic axis for \(f\). Equal areas are then equal energies, and the peak shows the size of the most energetic eddies.</p>
+    <h3>Example 5: reading a spectrum</h3>
+    <p class="problem">At \(f=5\) Hz a sensor in a wind of 12 m/s shows \(S_u=0.020\) m²/s. The frequency is in the inertial range, where \(E_{11}=0.49\,\varepsilon^{2/3}\kappa_1^{-5/3}\). Find \(\varepsilon\).</p>
+    <p>\(\kappa_1=\dfrac{2\pi(5)}{12}={{v:e5.k}}\) m⁻¹ and \(E_{11}=\dfrac{12(0.020)}{2\pi}={{v:e5.e}}\) m³/s². So \(\varepsilon=\left(\dfrac{E_{11}}{0.49}\right)^{3/2}\kappa_1^{5/2}=\mathbf{{{v:e5.d}}}\) m²/s³.</p>
+  </div><aside>0.49 follows from \(C=1.5\) for a cut through isotropic turbulence. The graduate page shows how.</aside></div>
+  <div class="lines"><span>The same sensor in a wind of 6 m/s: at which frequency does an eddy with \(\kappa_1=2.62\) m⁻¹ appear?</span></div>
+</section>
+
+<section class="slide" id="s-spectrum" data-title="Live: the energy spectrum">
+  <h2>Where the energy is, and where it is lost</h2>
+  {{fig:spectrum}}
+</section>
+
+<section class="page" id="n-iso" data-title="Graduate: one sensor, three dimensions">
+  <p class="eyebrow">Graduate</p>
+  <h2>One sensor, three dimensions</h2>
+  <div class="r"><div>
+    <p>Small eddies have nearly forgotten the direction of the mean flow. In <b>isotropic</b> turbulence one function describes everything. The spectrum along a line follows from \(E(\kappa)\):</p>
+    {{eq:iso}}
+    <p>With \(E=C\varepsilon^{2/3}\kappa^{-5/3}\) the integral gives \(E_{11}=\tfrac{18}{55}\,C\,\varepsilon^{2/3}\kappa_1^{-5/3}\), so the constant is \(C_1=0.49\) for \(C=1.5\). The spectra of the two other components along the same line are larger by <b>4/3</b> in the inertial range. This ratio is the simplest test for isotropy.</p>
+    <p>At small \(\kappa_1\) the line spectrum becomes flat, although \(E(\kappa)\) goes to zero. A sensor sees large waves that cross its line at an angle as long waves. This is called aliasing in space. The level at \(\kappa_1=0\) gives the integral scale, \(E_{11}(0)=\dfrac2\pi\,\overline{u'^2}\,L_{11}\).</p>
+  </div><aside><p>Convention: \(\int_0^\infty E_{11}\,d\kappa_1=\overline{u'^2}\). Some books use half of this, so check before you compare.</p><p>With \(L=k^{3/2}/\varepsilon\) the model spectrum gives \(L_{11}={{v:i.L}}\,L\) at high Reynolds numbers.</p></aside></div>
+  {{fig:dns}}
+  <div class="r"><div>
+    <p>The points are our own direct simulation of decaying turbulence with \(192^3\) points at \(Re_\lambda={{v:d.R}}\). At this Reynolds number there is no inertial range. The compensated spectrum has a bump above \(C=1.5\) and then falls. The model spectrum has no such bump.</p>
+  </div><aside>\(Re_\lambda=\sqrt{20/3}\;k/\sqrt{\nu\varepsilon}\) is used to compare flows, because one sensor can measure it. The page after the next one explains it.</aside></div>
+</section>
+
+<section class="page" id="n-structure" data-title="Graduate: an exact law">
+  <p class="eyebrow">Graduate</p>
+  <h2>An exact law</h2>
+  <div class="r"><div>
+    <p>Take the velocity difference over a distance \(r\) along the line, \(\delta u=u(x+r)-u(x)\). For steady, isotropic turbulence T. von Kármán and L. Howarth’s equation can be integrated once. The result needs no model:</p>
+    {{eq:howarth}}
+    <p>In the inertial range the viscous term is small, and \(\overline{(\delta u)^3}=-\tfrac45\varepsilon r\), the <b>four-fifths law</b> (Kolmogorov, 1941). It is one of very few exact results about turbulence. The minus sign is the cascade: on average the energy goes from large to small scales.</p>
+  </div><aside>Below about \(30\eta\) the viscous term is not small.</aside></div>
+  <div class="r"><div>
+    <h3>Example 6: energy flux from a hot wire</h3>
+    <p class="problem">In a wind tunnel with \(\nu=1.5\times10^{-5}\) m²/s a hot wire gives \(\overline{(\delta u)^3}=-0.0160\) m³/s³ at \(r=10\) mm, in the inertial range. Find \(\varepsilon\) and \(\eta\).</p>
+    <p>\(\varepsilon=\dfrac54\cdot\dfrac{0.0160}{0.010}=\mathbf{{{v:e6.e}}}\) m²/s³ and \(\eta=\mathbf{{{v:e6.h}}}\) mm, so \(r={{v:e6.r}}\,\eta\).</p>
+  </div><aside>The flow in a tunnel or in a decaying simulation is not steady. Then the four-fifths law is reached only at very high Reynolds numbers, much higher than for the \(-5/3\) law.</aside></div>
+  <div class="lines"><span>Multiply \(\overline{(\delta u)^3}=-\frac45\varepsilon r\) out for \(r=L\), \(\varepsilon=u'^3/L\). Is the result large or small compared with \(u'^3\)?</span></div>
+</section>
+
+<section class="page" id="n-gradients" data-title="Graduate: rare, strong gradients">
+  <p class="eyebrow">Graduate</p>
+  <h2>Rare, strong gradients</h2>
+  <div class="r"><div>
+    <p><b>Dissipation from one component.</b> Isotropy reduces the nine squared gradients in \(\varepsilon\) to one, and defines the <b>Taylor microscale</b> \(\lambda\):</p>
+    {{eq:surrogate}}
+  </div><aside><p>\(\lambda\) lies between \(L\) and \(\eta\). It is not the size of any eddy, but \(Re_\lambda\) can be measured with one sensor and is used to compare flows.</p><p>In our simulation \(15\nu\overline{(\partial u'/\partial x)^2}/\varepsilon={{v:d.s}}\).</p></aside></div>
+  <div class="r"><div>
+    <p>At very small \(r\), \(\delta u\approx r\,\partial u/\partial x\). The third moment is then the skewness of the gradient,</p>
+    <div class="eq">\[ S_3=\frac{\overline{(\partial u'/\partial x)^3}}{\overline{(\partial u'/\partial x)^2}^{\,3/2}}\approx-0.5 \]</div>
+    <p>A field of random waves has \(S_3=0\). It has the right spectrum and no cascade. This matters for synthetic turbulence at the inlet of a simulation: it has to develop the missing phases first.</p>
+  </div><aside><p>Our simulation gives \(S_3={{v:d.k}}\) and a flatness of the gradient of {{v:d.f}}. A normal distribution has 0 and 3.</p><p>A flatness of 3 would mean that gradients beyond four standard deviations almost never occur.</p></aside></div>
+  {{fig:pdf}}
+  <div class="r"><div>
+    <p><b>Intermittency.</b> If only \(\overline\varepsilon\) and \(r\) mattered, all moments would follow \(\overline{(\delta u)^p}\sim(\overline\varepsilon r)^{p/3}\). Experiments find smaller exponents for \(p>3\), about 1.8 instead of 2 for \(p=6\). The dissipation is not spread evenly: it sits in thin sheets and tubes, and more so at higher Reynolds numbers. The consequence for the spectrum is small, a slope of about \(-1.70\) instead of \(-1.67\). For extreme events, such as peak loads, it is large.</p>
+  </div></div>
+  <div class="lines"><span>Which results of a simulation depend on the tails of a distribution, and which only on its variance?</span></div>
+</section>
+
+<section class="page" id="n-estimate" data-title="Graduate: spectra and errors from data">
+  <p class="eyebrow">Graduate</p>
+  <h2>Spectra and errors from data</h2>
+  <div class="r"><div>
+    <p>From \(N\) samples at the interval \(\Delta t\) the discrete Fourier transform gives the <b>periodogram</b></p>
+    {{eq:estimate}}
+    <p>Its sum times \(\Delta f=1/(N\Delta t)\) is the variance of the samples (Parseval), a check to make every time. But each value of the periodogram has a standard deviation of 100%, for any \(N\). A longer record only adds frequencies. To reduce the scatter:</p>
+    <ul>
+      <li><b>Segments</b> (P. D. Welch, 1967): split the record into \(M\) pieces, average their spectra. The scatter falls as \(1/\sqrt M\). The lowest frequency rises to \(M/T\).</li>
+      <li><b>Windows:</b> a piece does not begin and end with the same value. The jump leaks energy to all frequencies. A Hann window lowers the ends, and half-overlapping pieces recover the lost data.</li>
+      <li><b>Bands:</b> average over neighboring frequencies, wider bands at higher \(f\).</li>
+    </ul>
+    <p><b>Aliasing.</b> Frequencies above \(1/(2\Delta t)\) are folded back below it. They cannot be removed afterwards. Filter before sampling, or save the simulation more often.</p>
+  </div><aside><p>The factor 2 puts the energy of negative frequencies on the positive side. Leave it out at \(f=0\) and at \(f=1/(2\Delta t)\).</p><p>A window changes the variance. Divide by the mean of its square, 3/8 for Hann.</p></aside></div>
+  {{fig:welch}}
+</section>
+
+<section class="page" id="n-variance" data-title="Graduate: the error of a variance">
+  <p class="eyebrow">Graduate</p>
+  <h2>The error of a variance</h2>
+  <div class="r"><div>
+    <p> For a normally distributed signal the same argument as for the mean gives</p>
+    {{eq:variance}}
+    <p>For \(\rho=e^{-\tau/\mathcal T}\), \(\mathcal T_2=\mathcal T/2\), and the relative error of \(\sigma_u^2\) is \(\sqrt{2\mathcal T/T}\). That of \(\sigma_u\) is half as large.</p>
+    <p><b>When \(\mathcal T\) is not known.</b> Cut the record into \(M\) batches that are much longer than \(\mathcal T\), and compute the statistic in each one. If \(s\) is the standard deviation of the \(M\) values, the error of their mean is \(s/\sqrt M\). This works for every statistic, also for a stress or a peak. Double the length of the batches as a test: the error must not change.</p>
+    <h3>Example 7: which statistics are ready?</h3>
+    <p class="problem">A simulation has \(I_u=0.15\) at a point and was averaged over 200 integral time scales. Find the relative standard deviations of \(\overline u\), \(\overline{u'^2}\) and \(\sigma_u\).</p>
+    <p>\(0.15\sqrt{2/200}=\mathbf{{{v:e7.a}}}\)%, \(\sqrt{2/200}=\mathbf{{{v:e7.b}}}\)% and \(\mathbf{{{v:e7.c}}}\)%. The mean is ready, the variance is not.</p>
+  </div><aside>Reynolds shear stresses need longer still, because \(\overline{u'v'}\) is a small difference of large contributions. Averages over directions in which nothing changes, such as the span, give more independent values per second.</aside></div>
+  <div class="lines"><span>Why must a batch be much longer than \(\mathcal T\)? What does the method report if it is shorter?</span></div>
+</section>
+
+<section class="slide" id="s-exact" data-title="An exact law">
+  <p class="eyebrow">Graduate</p>
+  <h2>An exact law of turbulence</h2>
+  <div class="c2 w">
+    <div>
+      {{eq:howarth}}
+      <p class="tag">Inertial range: \(\boldsymbol{\overline{(\delta u)^3}=-\frac45\varepsilon r}\)</p>
+      <p class="ask">A field of random waves has the right spectrum. What is its third moment?</p>
+    </div>
+    <div class="space"><span>What does the minus sign say?</span></div>
+  </div>
+</section>
+
+<section class="slide" id="s-estimate" data-title="Spectra from data">
+  <p class="eyebrow">Graduate</p>
+  <h2>One record, three estimates of its spectrum</h2>
+  {{fig:welch}}
+</section>
+
+<section class="slide" id="s-summary" data-title="Summary">
+  <h2>What we know now</h2>
+  <div class="c2">
+    <div>
+      <ul>
+        <li>Records differ, averages repeat.</li>
+        <li>\(\mathcal T\) and \(L_{11}=\overline u\mathcal T\) describe the large eddies.</li>
+        <li>Error of a mean: \(\sigma_u\sqrt{2\mathcal T/T}\)</li>
+      </ul>
+    </div>
+    <div>
+      <ul>
+        <li>\(\varepsilon\approx u'^3/L\), without viscosity</li>
+        <li>\(E=1.5\,\varepsilon^{2/3}\kappa^{-5/3}\) between \(L\) and \(\eta\)</li>
+      </ul>
+      <p class="ask">Your grid has cells of 1 m. Which eddies of the wind can it hold?</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="s-blank" data-title="Work space">
+  <div class="space tall"><span>Work space</span></div>
+</section>
+
+<section class="page" id="n-practice1" data-title="Practice: records">
+  <h2>Practice</h2>
+  <p class="intro">Work on the page, then enter your answer. Each problem has hints and a full solution.</p>
+  {{prob:1}}
+  {{prob:2}}
+</section>
+
+<section class="page" id="n-practice2" data-title="Practice: eddies">
+  {{prob:3}}
+  {{prob:4}}
+</section>
+
+<section class="page" id="n-practice3" data-title="Practice: graduate problems">
+  {{prob:5}}
+  {{prob:6}}
+</section>
+
+<section class="page" id="n-reference" data-title="Key equations and further reading">
+  <h2>Key equations</h2>
+  <div class="keyeq"><div><h3>Integral scale</h3>{{tex:corr}}<h3>Error of a mean</h3>{{tex:error}}</div><div><h3>Smallest eddies</h3>{{tex:kolmogorov}}<h3>Inertial range</h3>{{tex:fivethirds}}</div></div>
+  <h3>Symbols</h3>
+  <table class="sym">
+    <tr><td>\(\sigma_u\), \(I_u\)</td><td>standard deviation, turbulence intensity</td><td>\(k\)</td><td>turbulent kinetic energy per unit mass</td></tr>
+    <tr><td>\(\mathcal T\), \(L_{11}\)</td><td>integral time and length scale</td><td>\(\varepsilon\)</td><td>dissipation rate per unit mass</td></tr>
+    <tr><td>\(\eta\), \(\lambda\)</td><td>Kolmogorov length, Taylor microscale</td><td>\(\kappa\), \(E\)</td><td>wavenumber, energy spectrum</td></tr>
+    <tr><td>\(S_u(f)\)</td><td>spectrum in frequency</td><td>\(E_{11}(\kappa_1)\)</td><td>spectrum of \(u\) along a line</td></tr>
+  </table>
+  <h3>Go further</h3>
+  <ul class="refs"><li><b>Playground:</b> <a href="../playgrounds/how-long-to-average.html">how long to average</a>.</li><li><b>Colab notebook:</b> <a href="{{notebook}}">correlation, averaging error, Welch’s method and the model spectrum</a>, with exercises.</li><li>S. B. Pope, <i>Turbulent Flows</i>, Cambridge University Press, 2000. Chapters 3, 5 and 6.</li><li>H. Tennekes and J. L. Lumley, <i>A First Course in Turbulence</i>, MIT Press, 1972.</li><li>U. Frisch, <i>Turbulence: The Legacy of A. N. Kolmogorov</i>, Cambridge University Press, 1995.</li><li>P. D. Welch, “The use of fast Fourier transform for the estimation of power spectra,” <i>IEEE Transactions on Audio and Electroacoustics</i> 15, 1967.</li></ul>
+</section>

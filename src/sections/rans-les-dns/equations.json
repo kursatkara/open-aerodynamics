@@ -1,0 +1,16 @@
+{
+  "rans": "\\frac{\\partial\\overline u_i}{\\partial t}+\\overline u_j\\frac{\\partial\\overline u_i}{\\partial x_j}=-\\frac1\\rho\\frac{\\partial\\overline p}{\\partial x_i}+\\frac{\\partial}{\\partial x_j}\\left(\\nu\\frac{\\partial\\overline u_i}{\\partial x_j}-\\overline{u'_iu'_j}\\right)",
+  "boussinesq": "\\begin{gathered}-\\overline{u'_iu'_j}+\\tfrac23k\\,\\delta_{ij}=2\\nu_t\\overline S_{ij}\\\\\\overline S_{ij}=\\frac12\\left(\\frac{\\partial\\overline u_i}{\\partial x_j}+\\frac{\\partial\\overline u_j}{\\partial x_i}\\right)\\end{gathered}",
+  "nut": "\\nu_t=C_\\mu\\frac{k^2}\\varepsilon,\\qquad C_\\mu=0.09",
+  "resolved": "\\frac{k_{\\text{resolved}}}{k}=\\frac1k\\int_0^{\\pi/h}E(\\kappa)\\,d\\kappa",
+  "dns": "N\\sim\\left(\\frac L\\eta\\right)^3\\sim Re_L^{9/4},\\qquad\\text{work}\\sim N\\,\\frac L\\eta\\sim Re_L^3",
+  "layer": "\\delta=0.16\\,x\\,Re_x^{-1/7},\\qquad c_f=0.027\\,Re_x^{-1/7}",
+  "wm": "N_{\\text{WM}}=n\\int\\frac{dA}{\\delta^2}=54.7\\,n\\,\\frac bL\\,Re_L^{2/7}\\left[\\left(\\frac L{x_0}\\right)^{5/7}-1\\right]",
+  "wr": "N_{\\text{wall}}=\\frac{n_y}{\\Delta x^+\\Delta z^+}\\int\\left(\\frac{u_\\tau}\\nu\\right)^2dA=0.01575\\,\\frac{n_y}{\\Delta x^+\\Delta z^+}\\,\\frac bL\\,Re_L^{13/7}",
+  "order": "p=\\frac{\\ln\\dfrac{f_3-f_2}{f_2-f_1}}{\\ln r},\\qquad f_0\\approx f_1+\\frac{f_1-f_2}{r^p-1}",
+  "gci": "\\text{GCI}=\\frac{F_s}{r^p-1}\\left|\\frac{f_1-f_2}{f_1}\\right|,\\qquad F_s=1.25",
+  "stress": "\\begin{gathered}\\frac{D\\,\\overline{u'_iu'_j}}{Dt}=P_{ij}+\\Pi_{ij}-\\varepsilon_{ij}+\\frac{\\partial}{\\partial x_l}(\\dots)\\\\P_{ij}=-\\overline{u'_iu'_l}\\frac{\\partial\\overline u_j}{\\partial x_l}-\\overline{u'_ju'_l}\\frac{\\partial\\overline u_i}{\\partial x_l}\\end{gathered}",
+  "ke": "\\begin{aligned}\\frac{Dk}{Dt}&=P-\\varepsilon+\\frac{\\partial}{\\partial x_j}\\left[\\left(\\nu+\\frac{\\nu_t}{\\sigma_k}\\right)\\frac{\\partial k}{\\partial x_j}\\right]\\\\\\frac{D\\varepsilon}{Dt}&=\\frac\\varepsilon k\\left(C_{\\varepsilon1}P-C_{\\varepsilon2}\\varepsilon\\right)+\\frac{\\partial}{\\partial x_j}\\left[\\left(\\nu+\\frac{\\nu_t}{\\sigma_\\varepsilon}\\right)\\frac{\\partial\\varepsilon}{\\partial x_j}\\right]\\end{aligned}",
+  "kappa": "\\kappa^2=\\sigma_\\varepsilon\\sqrt{C_\\mu}\\,(C_{\\varepsilon2}-C_{\\varepsilon1})",
+  "decay": "k=k_0\\left[1+(C_{\\varepsilon2}-1)\\frac{\\varepsilon_0t}{k_0}\\right]^{-n},\\qquad n=\\frac1{C_{\\varepsilon2}-1}"
+}
