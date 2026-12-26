@@ -47,7 +47,7 @@ const HYP = (() => {
   // wall temperature at which the heat brought by the air equals the heat radiated
   const glow = (q, eps = 0.85, T0 = 0) => { let a = 50, b = 8000; for (let i = 0; i < 60; i++) { const c = (a + b) / 2; if (q(c) > eps * SB * (c ** 4 - T0 ** 4)) a = c; else b = c; } return a; };
   // stagnation point of a sphere: Sutton and Graves with the enthalpies of a perfect gas; SI
-  const nose = (s, u, R, Tw = 300) => 1.7415e-4 * sqrt(s.rho / R) * u ** 3 * max(0, 1 - (CP * (Tw - s.T)) / (u * u / 2));
+  const nose = (s, u, R, Tw = 300) => 1.7415e-4 * sqrt(s.rho / R) * u ** 3 * max(0, 1 - CP * Tw / (CP * s.T + u * u / 2));
   // the state at the edge of the layer on a wedge of the angle t in flight at the Mach number M and the altitude h
   function edge(M, h, t = 0) { const a = air(h), w = t > 1e-6 ? GAS.oblique(M, t, G, false) : { p21: 1, T21: 1, M2: M }; if (w.type === 'detached') return null; const T = a.T * w.T21; return { T, p: a.p * w.p21, M: w.M2, u: w.M2 * sound(T), a, V: M * a.a }; }
   /* pressure on a plate whose boundary layer pushes the stream away: tangent wedge on the displacement thickness, d = D sqrt(int P dx)/P

@@ -558,6 +558,21 @@
             "gas.js",
             "hyper.js"
           ]
+        },
+        {
+          "slug": "aerodynamic-heating",
+          "title": "Aerodynamic Heating",
+          "level": "Undergraduate, with two graduate pages",
+          "summary": "Why the air next to the skin is hot, how much heat reaches the wall, and how the nose and the boundary layer decide the temperature of a vehicle.",
+          "description": "Aerodynamic heating at high speed: notes and slides to write on, live figures, practice problems with worked solutions, a playground and a Colab notebook. Recovery temperature, compressible boundary layers, the reference temperature method, radiating skins, blunt and sharp noses, laminar and turbulent heating, viscous interaction.",
+          "playground": "hot-skin",
+          "figure": "places",
+          "notebook": "notebooks/aerodynamic-heating.ipynb",
+          "scripts": [
+            "gas.js",
+            "hyper.js",
+            "mack.js"
+          ]
         }
       ]
     },
@@ -1216,6 +1231,20 @@
       "scripts": [
         "gas.js",
         "gas-names.js"
+      ]
+    },
+    {
+      "slug": "hot-skin",
+      "title": "Hot Skin",
+      "summary": "Fly a pointed vehicle at Mach 4 to 15 and see how hot its nose and its skin become, with a laminar and a turbulent boundary layer.",
+      "description": "Interactive aerodynamic heating: radiation equilibrium temperature of the nose and the skin of a hypersonic vehicle for a chosen Mach number, altitude, nose radius, surface angle and point of transition.",
+      "image_alt": "Hypersonic vehicle colored by the temperature of its skin, with the temperature along the lower side for a laminar and a turbulent boundary layer",
+      "section": "aerodynamic-heating",
+      "scripts": [
+        "core.js",
+        "quasi1d.js",
+        "gas.js",
+        "hyper.js"
       ]
     },
     {

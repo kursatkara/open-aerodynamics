@@ -1,0 +1,309 @@
+<!-- One source for the notes and the slides. The comment at the top of ../thin-airfoil-theory/section.html lists what can be used. -->
+
+<section class="page" id="n-idea" data-title="The idea">
+  <div class="first">
+    <p class="eyebrow">Hypersonic flow and transition</p>
+    <h1>Aerodynamic Heating</h1>
+    <dl class="facts">
+      <div><dt>Level</dt><dd>Undergraduate. Two pages near the end are for graduate students.</dd></div>
+      <div><dt>Before you start</dt><dd>The laminar and turbulent boundary layer, shock waves, and <a href="hypersonic-flow.html">Hypersonic Flow</a>.</dd></div>
+      <div><dt>Afterwards you can</dt><dd>estimate how much heat reaches a wall at high speed, how hot a skin becomes, and why noses are blunt.</dd></div>
+    </dl>
+  </div>
+  <div class="r"><div>
+    <h2>The idea</h2>
+    <p>Air that comes to rest gives up its kinetic energy as heat. At the nose a shock wave and the pressure do this, along the sides friction does. At Mach 7 this air is hotter than 2000 K. Whether the vehicle survives is not decided by this temperature alone, but by the <b>rate</b> at which heat reaches the wall and leaves it again.</p>
+  </div><aside>Heat flux is power per area. The sun brings about 1 kW/m² to the ground. The figure begins there.</aside></div>
+  {{fig:places}}
+  <div class="r"><div>
+    <p>Three things decide the heat flux:</p>
+    <ul>
+      <li><b>The radius of the nose.</b> A small one is heated most.</li>
+      <li><b>The distance from the nose.</b> The boundary layer grows and insulates the wall better.</li>
+      <li><b>Laminar or turbulent.</b> At the point of transition the heat flux here grows {{v:i.r}} times. For a hypersonic vehicle this one point is often the largest uncertainty of the thermal design.</li>
+    </ul>
+  </div><aside>The next three sections of this part are about this point.</aside></div>
+</section>
+
+<section class="slide title" id="s-title" data-title="Aerodynamic heating">
+  <p class="eyebrow">Hypersonic flow and transition</p>
+  <h2>Aerodynamic Heating</h2>
+  <p class="big">How hot does the skin become?</p>
+  {{fig:places}}
+</section>
+
+<section class="page" id="n-recovery" data-title="The recovery temperature">
+  <h2>The recovery temperature</h2>
+  <div class="r"><div>
+    <p>Think of a wall that lets no heat pass. The air next to it is at rest, and friction has turned its motion into heat. It does not reach the total temperature, because some of the heat is conducted outward to colder air. The temperature it reaches is the <b>recovery temperature</b>, also called adiabatic wall temperature:</p>
+    {{eq:Taw}}
+    <p>\(r\) is the recovery factor. With \(Pr=0.72\) it is {{v:t.rl}} in a laminar and {{v:t.rt}} in a turbulent layer. If the Prandtl number were 1, conduction and friction would balance exactly, and \(r\) would be 1.</p>
+    <table><tr><th>\(M_e\)</th><th>\(T_{aw}\) laminar</th><th>\(T_{aw}\) turbulent</th><th>total temperature</th></tr>
+      <tr><td>2</td><td>{{v:t2.l}} K</td><td>{{v:t2.t}} K</td><td>{{v:t2.0}} K</td></tr>
+      <tr><td>4</td><td>{{v:t4.l}} K</td><td>{{v:t4.t}} K</td><td>{{v:t4.0}} K</td></tr>
+      <tr><td>6</td><td>{{v:t6.l}} K</td><td>{{v:t6.t}} K</td><td>{{v:t6.0}} K</td></tr>
+      <tr><td>8</td><td>{{v:t8.l}} K</td><td>{{v:t8.t}} K</td><td>{{v:t8.0}} K</td></tr></table>
+    <p class="cap">For \(T_e=220\) K, \(\gamma=1.4\) and constant \(c_p\). In the last row the vibration of the molecules already lowers the real values.</p>
+    <p>The heat flux to a wall of the temperature \(T_w\) is written with this temperature and a dimensionless number, the <b>Stanton number</b>:</p>
+    {{eq:St}}
+    <div class="key"><b>To remember.</b> Heat flows to the wall when \(T_w\) is below \(T_{aw}\), even if the wall is hotter than the air of the stream. What drives the heat flux is \(T_{aw}-T_w\), not \(T_e-T_w\).</div>
+  </div><aside><p>The index \(e\) marks the edge of the boundary layer. On a slender body it is behind the shock, so \(M_e\) is below \(M_\infty\).</p><p>\(Pr=\mu c_p/k\) compares friction with conduction. For air it is 0.70 to 0.72.</p></aside></div>
+  <div class="lines"><span>At Mach 3 and 220 K, a wall has 500 K. In which direction does the heat flow?</span></div>
+</section>
+
+<section class="slide" id="s-recovery" data-title="The recovery temperature">
+  <h2>What drives the heat</h2>
+  <div class="c2"><div>
+    <div class="eq">\[ T_{aw}=T_e\left(1+0.2\,r\,M_e^2\right) \]</div>
+    <p>\(r=\sqrt{Pr}\) laminar, \(Pr^{1/3}\) turbulent</p>
+    {{eq:St}}
+  </div><div>
+    <table><tr><th style="font-size:26px">\(M_e\)</th><th style="font-size:26px">\(T_{aw}\) laminar</th><th style="font-size:26px">turbulent</th></tr>
+      <tr><td>2</td><td>{{v:t2.l}} K</td><td>{{v:t2.t}} K</td></tr>
+      <tr><td>4</td><td>{{v:t4.l}} K</td><td>{{v:t4.t}} K</td></tr>
+      <tr><td>6</td><td>{{v:t6.l}} K</td><td>{{v:t6.t}} K</td></tr></table>
+    <p class="ask">A wall of 500 K at Mach 3 in air of 220 K: is it heated or cooled?</p>
+  </div></div>
+</section>
+
+<section class="page" id="n-profiles" data-title="Inside the layer">
+  <h2>Inside the layer</h2>
+  {{fig:profiles}}
+  <div class="r"><div>
+    <h3>Try this</h3>
+    <ol>
+      <li>Keep the wall insulated (1.00) and raise the Mach number. Where is the hottest air?</li>
+      <li>Cool the wall to 0.2. Where is it now, and what happens to the thickness?</li>
+      <li>At which wall temperature does the hottest air leave the wall?</li>
+    </ol>
+  </div><aside>Solved from the boundary layer equations of a flat plate, with Sutherland’s law for the viscosity, \(Pr=0.72\) and \(T_e=220\) K.</aside></div>
+  <div class="pair"><div>
+    <p><b>Hot air needs space.</b> The pressure is constant across the layer, so the density falls as the temperature rises. The displacement of the stream grows about with \(M^2\).</p>
+    <p>Between the wall and the edge the temperature follows closely</p>
+    {{eq:crocco}}
+    <p>with \(U=u/u_e\). This relation is due to L. Crocco and A. Busemann. It is exact for \(Pr=1\) and does not contain the distance from the wall.</p>
+  </div>{{fig:thick}}</div>
+</section>
+
+<section class="slide" id="s-profiles" data-title="Live: inside the layer">
+  <h2>Hot air needs space</h2>
+  {{fig:profiles}}
+</section>
+
+<section class="page" id="n-reference" data-title="The reference temperature">
+  <h2>The reference temperature</h2>
+  <div class="r"><div>
+    <p>Density and viscosity change by a factor of several across the layer. Still, the known formulas of the layer with constant density give the friction and the heat flux well, if density and viscosity are taken at one suitable temperature between the wall and the hottest air. E. R. G. Eckert proposed</p>
+    {{eq:Tstar}}
+    <p>With \(\rho^*=p/(RT^*)\), \(\mu^*=\mu(T^*)\) and \(Re_x^*=\rho^*u_ex/\mu^*\) the heat flux is</p>
+    {{eq:qstar}}
+    {{eq:ststar}}
+    <p>The factor \(Pr^{-2/3}\) comes from the <b>Reynolds analogy</b>. The same motion carries momentum and heat to the wall, so friction and heat flux go together: \(St=\tfrac12c_f\,Pr^{-2/3}\).</p>
+    <p><b>How good is it?</b> The table compares \(c_f\sqrt{Re_x}\) of a laminar layer, based on values at the edge, with the solution of the full boundary layer equations:</p>
+    <table><tr><th>\(M_e\)</th><th>wall</th><th>full equations</th><th>reference temperature</th><th>difference</th></tr>
+      <tr><td>3</td><td>insulated</td><td>{{v:r3a.x}}</td><td>{{v:r3a.r}}</td><td>{{v:r3a.d}}%</td></tr>
+      <tr><td>6</td><td>insulated</td><td>{{v:r6a.x}}</td><td>{{v:r6a.r}}</td><td>{{v:r6a.d}}%</td></tr>
+      <tr><td>6</td><td>\(0.3\,T_{aw}\)</td><td>{{v:r6c.x}}</td><td>{{v:r6c.r}}</td><td>{{v:r6c.d}}%</td></tr>
+      <tr><td>10</td><td>\(0.3\,T_{aw}\)</td><td>{{v:r10c.x}}</td><td>{{v:r10c.r}}</td><td>{{v:r10c.d}}%</td></tr></table>
+    <p>For a turbulent layer the method is less certain. The constants come from tests, and errors of 10 to 20% are common.</p>
+  </div><aside><p>With enthalpies in place of temperatures the same formulas serve when \(c_p\) changes.</p><p><b>Turbulent alternatives.</b> The methods named van Driest II and Spalding–Chi are more elaborate forms of the same idea: they map the friction of the hot layer onto that of a layer with constant density.</p></aside></div>
+  <div class="lines"><span>Notes</span></div>
+</section>
+
+<section class="slide" id="s-reference" data-title="The reference temperature">
+  <h2>One temperature for the whole layer</h2>
+  {{eq:Tstar}}
+  {{eq:qstar}}
+  {{eq:ststar}}
+  <p class="foot">Laminar: within a few percent of the full equations, up to Mach 10</p>
+</section>
+
+<section class="page" id="n-example" data-title="Example: a skin at Mach 6">
+  <h2>Example 1: a skin at Mach 6</h2>
+  <div class="r"><div>
+    <p class="problem">A flat panel flies along its own plane at Mach 6 at an altitude of 25 km. Its skin has 800 K. Find the heat flux 2 m behind the leading edge for a laminar and for a turbulent layer.</p>
+    <p><b>The air.</b> In the standard atmosphere \(T_e={{v:e1.T}}\) K, \(p={{v:e1.p}}\) Pa, and \(u_e=6(\!{{v:e1.a}})={{v:e1.u}}\) m/s.</p>
+    <table><tr><th></th><th>laminar</th><th>turbulent</th></tr>
+      <tr><td>\(T_{aw}\)</td><td>{{v:e1.Twl}} K</td><td>{{v:e1.Twt}} K</td></tr>
+      <tr><td>\(T^*\)</td><td>{{v:e1.Tsl}} K</td><td>{{v:e1.Tst}} K</td></tr>
+      <tr><td>\(\rho^*=p/(RT^*)\)</td><td>{{v:e1.rl}} kg/m³</td><td>{{v:e1.rt}} kg/m³</td></tr>
+      <tr><td>\(\mu^*\)</td><td>{{v:e1.ml}} × 10⁻⁵ Pa s</td><td>{{v:e1.mt}} × 10⁻⁵ Pa s</td></tr>
+      <tr><td>\(Re_x^*\)</td><td>{{v:e1.Rl}} × 10⁶</td><td>{{v:e1.Rt}} × 10⁶</td></tr>
+      <tr><td>\(St^*\)</td><td>{{v:e1.Sl}} × 10⁻³</td><td>{{v:e1.St}} × 10⁻³</td></tr>
+      <tr><td><b>\(\dot q_w\)</b></td><td><b>{{v:e1.ql}} kW/m²</b></td><td><b>{{v:e1.qt}} kW/m²</b></td></tr></table>
+    <p>The turbulent layer brings {{v:e1.k}} times as much heat to the same wall. At such a speed a small change of the point of transition changes the heat load of the whole vehicle.</p>
+  </div><aside><p>\(\mu^*\) follows from Sutherland’s law in SI units:</p><p>\(\dfrac{1.458\times10^{-6}\,T^{3/2}}{T+110.4}\)</p><p>\(c_p=1005\) J/(kg K).</p></aside></div>
+  <div class="pair"><div>
+    <h3>Laminar and turbulent</h3>
+    <p>The laminar heat flux falls with \(x^{-1/2}\), the turbulent one with \(x^{-1/5}\). So the ratio grows with the Reynolds number, here from {{v:q.a}} at \(10^6\) to {{v:q.b}} at \(10^7\).</p>
+    <h3>From a plate to a cone</h3>
+    <p>Around a cone the layer has to spread over a growing circumference. It stays thinner and heats more. A transformation by W. Mangler shows that a laminar cone at \(x\) equals a plate at \(x/3\) with the same edge state, so the factor is \(\sqrt3\). For a turbulent layer it is about 1.15 to 1.18.</p>
+  </div>{{fig:ratio}}</div>
+</section>
+
+<section class="slide" id="s-example" data-title="Example 1">
+  <h2>Example 1: a skin at Mach 6</h2>
+  <p>\(M_e=6\) at 25 km: \(T_e={{v:e1.T}}\) K, \(p={{v:e1.p}}\) Pa. \(T_w=800\) K, \(x=2\) m. Find \(\dot q_w\), laminar and turbulent.</p>
+  <div class="space tall"><span>Solution</span></div>
+  <p class="foot">Answers: {{v:e1.ql}} and {{v:e1.qt}} kW/m²</p>
+</section>
+
+<section class="page" id="n-skin" data-title="A skin that glows">
+  <h2>A skin that glows</h2>
+  <div class="r"><div>
+    <p>In long flight the structure warms up until it gives away as much heat as it receives. A skin without cooling can do this only by radiation:</p>
+    {{eq:glow}}
+    <p>\(\varepsilon\) is the emissivity and \(\sigma=5.67\times10^{-8}\) W/(m² K⁴). The temperature that solves this equation is the <b>radiation equilibrium temperature</b>. It is well below \(T_{aw}\).</p>
+  </div><aside>Conduction along the skin, the heat of the sun and radiation from the ground are left out. They matter for thin edges and for cold skins.</aside></div>
+  {{fig:panel}}
+  <div class="r"><div>
+    <h3>Try this</h3>
+    <ol>
+      <li>Climb from 28 to 40 km at Mach 7. How much cooler does the skin become, and why?</li>
+      <li>Find the Mach number at which a turbulent skin of nickel alloy is possible at 28 km, 1 m from the nose.</li>
+    </ol>
+    <h3>Example 2: the skin of example 1</h3>
+    <p class="problem">Find the temperature of the skin of example 1 at \(x=2\) m, if it only loses heat by radiation with \(\varepsilon=0.85\).</p>
+    <p>At 800 K it radiates \(0.85\,\sigma\,(800)^4={{v:e2.r}}\) kW/m². The laminar layer brings less, the turbulent one more. Solving for the balance gives \(\mathbf{{{v:e2.l}}}\) K for the laminar and \(\mathbf{{{v:e2.t}}}\) K for the turbulent layer.</p>
+  </div><aside><p>The limits in the figure are rough values for long use. They depend on alloy and load.</p><p>As \(T_w^4\) stands on the right side, 10% more heat raises \(T_w\) by only about 2%.</p></aside></div>
+</section>
+
+<section class="slide" id="s-skin" data-title="Live: a skin that glows">
+  <h2>A skin that glows</h2>
+  {{fig:panel}}
+</section>
+
+<section class="page" id="n-nose" data-title="Why noses are blunt">
+  <h2>Why noses are blunt</h2>
+  <div class="r"><div>
+    <p>At the nose the air comes to rest behind a normal shock. The thickness of the layer there depends on how fast the air speeds up around the nose, which is \(\sim V/R\). A larger radius means a thicker layer and less heat:</p>
+    {{eq:nose}}
+    <p>With \(k=1.74\times10^{-4}\) in SI units this is the formula of K. Sutton and R. A. Graves for air. The heat flux grows with the <b>cube</b> of the speed and falls with the root of the radius. In equilibrium with radiation a nose of ten times the radius would be cooler by a quarter, as \(T_w\sim R^{-1/8}\) for \(h_w\ll h_0\). But a hot nose already takes less heat, and at Mach 7 the gain is only {{v:n.g}}%.</p>
+  </div><aside><p>\(h_w/h_0\) compares the enthalpy of the wall with that of the stream at rest. For a cold wall the bracket is 1.</p><p>H. J. Allen and A. J. Eggers showed the use of blunt shapes for entry from space in the 1950s, see <a href="ballistic-entry.html">Ballistic Entry</a>.</p></aside></div>
+  {{fig:nose}}
+  <div class="r"><div>
+    <table><tr><th>at 28 km, \(M_\infty=7\)</th><th>\(R=1\) mm</th><th>1 cm</th><th>10 cm</th></tr>
+      <tr><td>heat flux to a wall of 300 K</td><td>{{v:n.q1}} MW/m²</td><td>{{v:n.q2}} MW/m²</td><td>{{v:n.q3}} MW/m²</td></tr>
+      <tr><td>temperature with radiation</td><td>{{v:n.T1}} K</td><td>{{v:n.T2}} K</td><td>{{v:n.T3}} K</td></tr></table>
+    <p>The price is wave drag. A capsule is blunt all over and wants drag. A glider cannot afford it. The figure shows the drag of a straight leading edge for a chord of 5 m, from Newton’s formula. At a few millimeters it equals the friction of the whole wing.</p>
+    <p>A blunt nose also changes the flow far downstream. Its curved shock leaves a layer of hot, slow air around the body, which acts on transition.</p>
+  </div><aside>A cylinder is heated about \(1/\sqrt2\) times as much as a sphere of the same radius, because the air can leave in one direction only. Sweep lowers this further, about with \(\cos\Lambda\).</aside></div>
+</section>
+
+<section class="slide" id="s-nose" data-title="Live: why noses are blunt">
+  <h2>Heat falls with the radius, drag grows with it</h2>
+  {{fig:nose}}
+  {{eq:nose}}
+</section>
+
+<section class="page" id="n-push" data-title="Graduate: the layer pushes back">
+  <p class="eyebrow">Graduate</p>
+  <h2>The layer pushes back</h2>
+  <div class="r"><div>
+    <p>At low speed the boundary layer follows the pressure of the outer flow. At high Mach number it is so thick that it changes this pressure. The stream sees a body with the slope \(d\delta^*/dx\), and a shock forms even on a flat plate along the stream. This is <b>viscous interaction</b>.</p>
+    <p>With \(\delta^*/x\sim M_\infty^2\sqrt{C/Re_x}\) the similarity parameter \(K=M_\infty\,d\delta^*/dx\) is proportional to</p>
+    {{eq:chi}}
+    {{eq:chilaw}}
+  </div><aside><p>\(C\) is the Chapman–Rubesin factor of the viscosity law.</p><p>\(\bar\chi\) falls with \(x^{-1/2}\): the effect is strongest near the leading edge. The figure writes it without the bar.</p></aside></div>
+  {{fig:push}}
+  <div class="r"><div>
+    <p>The orange curve joins two simple parts: the pressure of a wedge with the local slope of the displaced stream, and a layer with the profiles of constant pressure. For weak interaction it gives \(a={{v:w.a}}\) for an insulated wall and \(a={{v:w.c}}\) for a wall at 10% of the recovery temperature, both at Mach 12. A cold wall keeps the layer dense and thin, and the interaction small.</p>
+    <p>For strong interaction \(p\sim x^{-1/2}\), and the layer grows as \(x^{3/4}\). The pressure gradient then changes the profiles, which this simple march leaves out. It overestimates the pressure there by about a quarter compared with similar solutions of the full layer equations.</p>
+  </div><aside>Theory of the 1950s, by L. Lees, R. F. Probstein and others. See Hayes and Probstein.</aside></div>
+</section>
+
+<section class="slide" id="s-push" data-title="Graduate: the layer pushes back">
+  <p class="eyebrow">Graduate</p>
+  <h2>The layer pushes back</h2>
+  {{fig:push}}
+  {{eq:chi}}
+</section>
+
+<section class="page" id="n-peaks" data-title="Graduate: where the heat peaks">
+  <p class="eyebrow">Graduate</p>
+  <h2>Where the heat peaks</h2>
+  <div class="r"><div>
+    <p><b>Shocks that meet a boundary layer.</b> Put \(\rho^*\sim p\) into the formulas of the reference temperature. At equal length, speed and temperatures they give</p>
+    <div class="eq">\[ \dot q_w\sim p^{1/2}\ \text{(laminar)},\qquad\dot q_w\sim p^{4/5}\ \text{(turbulent)} \]</div>
+    <p>A shock that raises the pressure 10 times on a turbulent layer thus raises the heat flux about {{v:p.t}} times. Tests with compression ramps and impinging shocks are described well by power laws of this kind, with fitted exponents close to these.</p>
+    <p><b>Shocks that meet a shock.</b> When the shock of the nose crosses the bow shock of a cowl lip, a fin or a strut, a narrow supersonic jet can form and strike the surface. B. E. Edney sorted these patterns into six types in 1968. In type IV the jet hits the wall nearly at right angles, and the heat flux can be more than ten times that of the undisturbed stagnation point.</p>
+    <p>On 3 October 1967 the X-15 reached Mach 6.7 with a dummy ramjet on a pylon below the fuselage. Shock waves burned through the pylon, and the ramjet was lost.</p>
+    <p><b>Atoms that recombine at the wall.</b> Behind a strong shock part of the energy is stored in broken molecules. If the wall is <b>catalytic</b>, they recombine there and their energy adds to the conduction:</p>
+    <div class="eq">\[ \dot q_w=k\left.\frac{\partial T}{\partial y}\right|_w+\sum_s\rho D_s\,h_s\left.\frac{\partial Y_s}{\partial y}\right|_w \]</div>
+    <p>Glass-like coatings are only weakly catalytic, which lowers the heat flux.</p>
+    <p><b>Gaps, steps and rough surfaces</b> have peaks too, and may trip the layer.</p>
+    <h3>What simulations have to resolve</h3>
+    <ul>
+      <li>The heat flux is a gradient at the wall. It needs a finer grid than the pressure, with the first cell at \(y^+<1\).</li>
+      <li>Errors of a captured shock are carried into the layer. A grid aligned with the shock helps.</li>
+      <li>Models of turbulence differ most where a shock separates the layer. The review of P. Raje and coauthors shows a case, a ramp of 33° at Mach 8, with a good wall pressure and a heat flux that is far too high near reattachment.</li>
+    </ul>
+  </div><aside><p>\(Y_s\), \(D_s\) and \(h_s\) are mass fraction, diffusion coefficient and enthalpy of the species \(s\), with the energy of formation included.</p><p>Shocks that cross and reflect are treated in <a href="oblique-shocks-expansion-waves.html">Oblique Shocks and Expansion Waves</a>.</p></aside></div>
+</section>
+
+<section class="slide" id="s-peaks" data-title="Graduate: where the heat peaks">
+  <p class="eyebrow">Graduate</p>
+  <h2>Where the heat peaks</h2>
+  <div class="c2"><div>
+    <div class="eq">\[ \dot q_w\sim p^{1/2},\qquad\dot q_w\sim p^{4/5} \]</div>
+    <ul><li>a shock on a boundary layer</li><li>a jet between two shocks (type IV)</li><li>a catalytic wall</li><li>gaps and steps</li></ul>
+  </div><div class="space"><span>Sketch two shocks that meet in front of a cowl lip</span></div></div>
+</section>
+
+<section class="slide" id="s-summary" data-title="Summary">
+  <h2>Summary</h2>
+  <div class="c2"><div>
+    {{eq:St}}
+    <div class="eq">\[ T_{aw}=T_e\left(1+0.2\,r\,M_e^2\right) \]</div>
+    <div class="eq">\[ \dot q_0\sim\sqrt{\rho_\infty/R}\;V_\infty^3 \]</div>
+  </div><div>
+    <ul><li>The recovery temperature drives the heat flux.</li><li>One reference temperature is enough for estimates.</li><li>A turbulent layer heats several times as much as a laminar one.</li><li>A blunt nose is cooler. The price is drag.</li></ul>
+  </div></div>
+</section>
+
+<section class="slide" id="s-board" data-title="Empty slide">
+  <div class="space all"><span>Work space</span></div>
+</section>
+
+<section class="page" id="n-practice1" data-title="Practice: recovery and radiation">
+  <h2>Practice</h2>
+  <p class="intro">Work on the page, then enter your answer. Each problem has hints and a full solution. Use \(\gamma=1.4\) and \(Pr=0.72\).</p>
+  {{prob:1}}
+  {{prob:2}}
+</section>
+<section class="page" id="n-practice2" data-title="Practice: noses and cones">
+  {{prob:3}}
+  {{prob:4}}
+</section>
+<section class="page" id="n-practice3" data-title="Practice: flight and the reference temperature">
+  {{prob:5}}
+  {{prob:6}}
+</section>
+<section class="page" id="n-practice4" data-title="Practice: transition and interaction">
+  {{prob:7}}
+  {{prob:8}}
+</section>
+
+<section class="page" id="n-reference2" data-title="Key equations and further reading">
+  <h2>Key equations</h2>
+  <div class="keyeq">
+    <div><h3>Heat flux</h3>{{tex:St}}{{tex:analogy}}<h3>Reference temperature</h3>{{tex:Tstar}}</div>
+    <div><h3>Nose</h3>{{tex:nose}}<h3>Viscous interaction</h3>{{tex:chi}}</div>
+  </div>
+  <h3>Symbols</h3>
+  <table class="sym"><tr><td>\(T_{aw}\), \(r\)</td><td>recovery temperature and factor</td><td>\(\dot q_w\)</td><td>heat flux to the wall</td></tr>
+    <tr><td>\(T_e\), \(u_e\), \(M_e\)</td><td>values at the edge of the layer</td><td>\(\varepsilon\), \(\sigma\)</td><td>emissivity, constant of radiation</td></tr>
+    <tr><td>\(T^*\), \(\rho^*\), \(\mu^*\)</td><td>reference values</td><td>\(h_0\), \(h_w\)</td><td>enthalpy at rest and at the wall</td></tr>
+    <tr><td>\(St\), \(Pr\)</td><td>Stanton and Prandtl number</td><td>\(\bar\chi\), \(C\)</td><td>interaction parameter, viscosity factor</td></tr></table>
+  <h3>Go further</h3>
+  <ul class="refs">
+    <li><b>Playground:</b> <a href="../playgrounds/hot-skin.html">hot skin</a>, the temperatures of a whole vehicle.</li>
+    <li><b>Colab notebook:</b> <a href="{{notebook}}">the layer at high Mach number</a>, solved in Python, with the reference temperature and a skin that radiates.</li>
+    <li>E. R. G. Eckert, “Engineering relations for heat transfer and friction in high-velocity laminar and turbulent boundary-layer flow,” <i>Transactions of the ASME</i> 78, 1956. <a href="https://doi.org/10.1115/1.4014011">doi</a></li>
+    <li>J. A. Fay and F. R. Riddell, “Theory of stagnation point heat transfer in dissociated air,” <i>Journal of the Aeronautical Sciences</i> 25, 1958. <a href="https://doi.org/10.2514/8.7517">doi</a></li>
+    <li>K. Sutton and R. A. Graves, <i>A General Stagnation-Point Convective-Heating Equation for Arbitrary Gas Mixtures</i>, NASA TR R-376, 1971.</li>
+    <li>W. D. Hayes and R. F. Probstein, <i>Hypersonic Flow Theory</i>, Academic Press.</li>
+    <li>B. E. Edney, “Effects of shock impingement on the heat transfer around blunt bodies,” <i>AIAA Journal</i> 6, 1968. <a href="https://doi.org/10.2514/3.4435">doi</a></li>
+    <li>P. Raje, E. Parish, J.-P. Hickey, P. Cinnella and K. Duraisamy, “Recent developments and research needs in turbulence modeling of hypersonic flows,” 2024. <a href="https://arxiv.org/abs/2412.13985">arXiv:2412.13985</a></li>
+  </ul>
+</section>

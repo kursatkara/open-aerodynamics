@@ -1,0 +1,15 @@
+{
+  "Taw": "T_{aw}=T_e\\left(1+r\\,\\frac{\\gamma-1}2M_e^2\\right),\\qquad r=\\begin{cases}\\sqrt{Pr}&\\text{laminar}\\\\ Pr^{1/3}&\\text{turbulent}\\end{cases}",
+  "crocco": "T\\approx T_w+(T_{aw}-T_w)\\,U-(T_{aw}-T_e)\\,U^2",
+  "St": "\\dot q_w=St\\,\\rho_eu_ec_p\\,(T_{aw}-T_w)",
+  "analogy": "St=\\frac{c_f}2\\,Pr^{-2/3}",
+  "Tstar": "T^*=\\tfrac12(T_e+T_w)+0.22\\,(T_{aw}-T_e)",
+  "qstar": "\\dot q_w=St^*\\rho^*u_ec_p\\,(T_{aw}-T_w)",
+  "mangler": "\\dot q_{\\text{cone}}(x)=\\dot q_{\\text{plate}}(x/3)=\\sqrt3\\,\\dot q_{\\text{plate}}(x)",
+  "glow": "St^*\\rho^*u_ec_p\\,(T_{aw}-T_w)=\\varepsilon\\sigma T_w^4",
+  "nose": "\\dot q_0=k\\sqrt{\\frac{\\rho_\\infty}R}\\;V_\\infty^3\\left(1-\\frac{h_w}{h_0}\\right)",
+  "chi": "\\bar\\chi=M_\\infty^3\\sqrt{\\frac C{Re_x}},\\qquad C=\\frac{\\rho_w\\mu_w}{\\rho_\\infty\\mu_\\infty}",
+  "chilaw": "\\frac p{p_\\infty}\\approx1+a\\,\\bar\\chi\\quad(\\bar\\chi<1),\\qquad\\frac p{p_\\infty}\\propto\\bar\\chi\\quad(\\bar\\chi\\gg1)",
+  "peak": "\\frac{\\dot q_{\\max}}{\\dot q_0}\\approx\\left(\\frac{p_{\\max}}{p_0}\\right)^{n},\\qquad n\\approx0.5\\ \\text{laminar},\\quad n\\approx0.8\\ \\text{turbulent}",
+  "ststar": "St^*=\\begin{cases}0.332\\,(Re_x^*)^{-1/2}\\,Pr^{-2/3}&\\text{laminar}\\\\0.0296\\,(Re_x^*)^{-1/5}\\,Pr^{-2/3}&\\text{turbulent}\\end{cases}"
+}
