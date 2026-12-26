@@ -1,0 +1,12 @@
+{
+  "av": "\\frac{dA}A=(M^2-1)\\,\\frac{dV}V",
+  "am": "\\frac{A}{A^*}=\\frac1M\\left[\\frac2{\\gamma+1}\\left(1+\\frac{\\gamma-1}2M^2\\right)\\right]^{\\frac{\\gamma+1}{2(\\gamma-1)}}",
+  "crit": "\\frac{p^*}{p_0}=\\left(\\frac2{\\gamma+1}\\right)^{\\gamma/(\\gamma-1)}=0.528\\ \\text{ for air}",
+  "mdot": "\\dot m=\\frac{p_0A^*}{\\sqrt{T_0}}\\sqrt{\\frac\\gamma R\\left(\\frac2{\\gamma+1}\\right)^{(\\gamma+1)/(\\gamma-1)}}",
+  "direct": "M_e\\sqrt{1+\\frac{\\gamma-1}2M_e^2}=\\left(\\frac2{\\gamma+1}\\right)^{\\frac{\\gamma+1}{2(\\gamma-1)}}\\frac{p_0A_t}{p_eA_e}",
+  "thrust": "F=\\dot m\\,V_e+(p_e-p_B)\\,A_e",
+  "second": "\\frac{A_{t,2}}{A_{t,1}}\\ge\\frac{p_{0,1}}{p_{0,2}}",
+  "gen": "\\frac{1-M^2}{M}\\,\\frac{dM}{dx}=\\frac{T_0}T\\left[-\\frac1A\\frac{dA}{dx}+\\frac{\\gamma M^2}2\\,\\frac{4f}D+\\frac{1+\\gamma M^2}2\\,\\frac1{T_0}\\frac{dT_0}{dx}\\right]",
+  "fanno": "\\frac{4fL^*}D=\\frac{1-M^2}{\\gamma M^2}+\\frac{\\gamma+1}{2\\gamma}\\ln\\frac{(\\gamma+1)M^2}{2+(\\gamma-1)M^2}",
+  "rayleigh": "\\frac{T_0}{T_0^*}=\\frac{2(\\gamma+1)M^2\\left(1+\\frac{\\gamma-1}2M^2\\right)}{(1+\\gamma M^2)^2}"
+}

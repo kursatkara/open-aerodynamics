@@ -35,8 +35,8 @@
       ]
     },
     make(f, v) {
-      const W = solve(v), R = v.ref && solve(v.ref), A = f.axes({ x: 110, y: 80, w: 800, h: 430, xr: [-6, 12], yr: [-80, 200], xt: [-6, -3, 0, 3, 6, 9, 12], yt: [-50, 0, 50, 100, 150, 200], dx: 0, dy: 0, xl: '', yl: '', grid: true }), cl = y => max(-80, min(200, y)); f.text(120, 40, 'Lift / drag of the NACA 4412', { at: 0, size: 28 }).text(910, 40, 'orange: estimate · gray: band · circles: runs not used', { at: 1, size: 22 });
-      const L = T.map(a => { const q = W.h.at(a); return [a, q.m, 2 * sqrt(q.v)]; }); for (let i = 0; i + 1 < L.length; i++) { const p = L[i], q = L[i + 1]; f.line([A(p[0], cl(p[1] + p[2])), A(q[0], cl(q[1] + q[2])), A(q[0], cl(q[1] - q[2])), A(p[0], cl(p[1] - p[2])), A(p[0], cl(p[1] + p[2]))], { fill: ORANGE, w: 0 }); }
+      const W = solve(v), R = v.ref && solve(v.ref), A = f.axes({ x: 110, y: 80, w: 800, h: 430, xr: [-6, 12], yr: [-80, 200], xt: [-6, -3, 0, 3, 6, 9, 12], yt: [-50, 0, 50, 100, 150, 200], dx: 0, dy: 0, xl: '', yl: '', grid: true }), cl = y => max(-80, min(200, y)); f.text(120, 40, 'Lift / drag of the NACA 4412', { at: 0, size: 28 }).text(910, 40, 'orange: estimate and band · circles: runs not used', { at: 1, size: 22 });
+      const L = T.map(a => { const q = W.h.at(a); return [a, q.m, 2 * sqrt(q.v)]; }); for (let i = 0; i + 1 < L.length; i++) { const p = L[i], q = L[i + 1]; f.line([A(p[0], cl(p[1] + p[2])), A(q[0], cl(q[1] + q[2])), A(q[0], cl(q[1] - q[2])), A(p[0], cl(p[1] - p[2])), A(p[0], cl(p[1] + p[2]))], { c: ORANGE, fill: true, w: 0 }); }
       if (v.two) { f.line(T.map(a => A(a, cl(G.low(a)))), { c: BLUE, w: 3, dash: 'dash' }).text(A(5.4, 0)[0], A(0, 30)[1], 'cheap curve, Re = 3 million', { at: 0, size: 22, c: BLUE }); }
       if (R) f.line(T.map(a => A(a, cl(R.h.at(a).m))), OLD); f.line(L.map(q => A(q[0], cl(q[1]))), { c: ORANGE, w: 5 });
       G.dear.forEach(q => { if (!W.X.includes(q[0])) f.arc(A(...q), 7, 0, 6.2832, { c: GRAY, w: 3 }); }); W.X.forEach((a, i) => { f.dot(A(a, G.y(a)), { c: K, w: 9 }); if (i > 3) f.text(A(a, 0)[0], A(0, G.y(a))[1] - 26, String(i + 1), { size: 22 }); });
