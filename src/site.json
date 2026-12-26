@@ -207,7 +207,7 @@
         {
           "slug": "downwash-and-trailing-vortices",
           "title": "Downwash and Trailing Vortices",
-          "level": "Undergraduate, with three graduate pages",
+          "level": "Undergraduate, with two graduate pages",
           "summary": "Why a wing with tips has drag without friction, and how its wake acts on other airplanes and on the ground.",
           "description": "Trailing vortices and downwash of a finite wing: notes and slides to write on, live figures, practice problems with worked solutions and a Colab notebook. Induced drag, the law of Biot and Savart, horseshoe vortices, wakes, ground effect, the Trefftz plane and formation flight.",
           "playground": "finite-wing",
