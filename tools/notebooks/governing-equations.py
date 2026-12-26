@@ -196,9 +196,12 @@ for n, color in [(2, BLUE), (3, GRAY), (4, ORANGE)]:
     c = np.linalg.lstsq(np.vander(A2 / 0.1, n, increasing=True), growth, rcond=None)[0] / 0.1**np.arange(n)
     g = lambda a2: np.polyval(c[::-1], a2)
     path = solve_ivp(lambda t, a: a * g(a**2), (tp[0], 150), [A[0]], t_eval=np.linspace(tp[0], 150, 400), rtol=1e-9)
-    print(f"{n} terms: c0 = {c[0]:.3f}, largest error {np.abs(g(A2) - growth).max():.3f}, final amplitude {path.y[0, -1]:.3f} (computed flow {A[-1]:.3f})")
+    print(f"{n} terms: c0 = {c[0]:.3f}, largest error {np.abs(g(A2) - growth).max():.3f}, amplitude at t = 150: {path.y[0, -1]:.3f} (computed flow {A[-1]:.3f}), smallest growth rate up to A = 0.6: {g(np.linspace(0, 0.36, 2000)).min():.4f}")
     ax[0].plot(s, g(s), color=color, label=f"{n} terms"); ax[1].plot(path.t, path.y[0], color=color)
 ax[0].set(xlabel="squared amplitude", ylabel="growth rate"); ax[0].legend(); ax[1].set(xlabel="time, D/U", ylabel="lift amplitude"); plt.tight_layout(); plt.show()
+""")
+md(r"""
+The law with three terms fits better than the one with two, but its growth rate never reaches zero. Its amplitude at $t=150$ looks right, and later it grows without limit. A law must be integrated for much longer than the data before we trust it.
 """)
 md(r"""
 ## 5. Graduate: which terms are certain? An ensemble

@@ -126,10 +126,10 @@
   <div class="r"><div>
     <table><tr><th>Terms</th><th>\(c_0\)</th><th>Largest error of \(g\)</th><th>\(A=0.17\) reached at</th><th>Final \(A\)</th></tr>
       <tr><td>2</td><td>{{v:w2.c}}</td><td>{{v:w2.e}}</td><td>{{v:w2.h}}</td><td>{{v:w2.A}}</td></tr>
-      <tr><td>3</td><td>{{v:w3.c}}</td><td>{{v:w3.e}}</td><td>{{v:w3.h}}</td><td>{{v:w3.A}}</td></tr>
+      <tr><td>3</td><td>{{v:w3.c}}</td><td>{{v:w3.e}}</td><td>{{v:w3.h}}</td><td>none</td></tr>
       <tr><td>4</td><td>{{v:w4.c}}</td><td>{{v:w4.e}}</td><td>{{v:w4.h}}</td><td>{{v:w4.A}}</td></tr>
       <tr><td>computed flow</td><td>{{v:w.g0}}</td><td>–</td><td>{{v:w.h}}</td><td>{{v:w.A}}</td></tr></table>
-    <p>The Landau equation gets the beginning and the end about right, and the way between them wrong: the growth slows down much earlier. It is exact only close to the Reynolds number where shedding begins, about 47. The extra terms describe the way at \(Re=100\), but they have no simple meaning. They replace a variable that we left out: the mean flow, which changes while the vortices grow.</p>
+    <p>The Landau equation gets the beginning and the end about right, and the way between them wrong: the growth slows down much earlier. It is exact only close to the Reynolds number where shedding begins, about 47. The extra terms describe the way at \(Re=100\), but they have no simple meaning. With three terms the amplitude does not even saturate. The extra terms replace a variable that we left out: the mean flow, which changes while the vortices grow.</p>
   </div><aside>With the mean flow as another variable, a law with quadratic terms describes both (Noack et al. 2003). <b>A long law can mean that a variable is missing.</b></aside></div>
 </section>
 
@@ -202,7 +202,7 @@
     <p>A flow that has settled tells us little about its law. <b>Transients are the best data.</b> Start from several states, or disturb the flow.</p>
     <h3>Before you believe a law</h3>
     <ul>
-      <li>Is it stable? Start it at new points and integrate for a long time.</li>
+      <li>Is it stable? Start it at new points and integrate for a long time. The wake law with three terms fits better than the one with two, but its growth rate never falls below {{v:w3.m}}: its amplitude grows without limit.</li>
       <li>Does it change when you leave out part of the data, or change \(\lambda\) a little?</li>
       <li>Are the units, symmetries and conservation laws right? They can be built into the fit as constraints (Loiseau and Brunton 2018).</li>
       <li>Are the variables right? For a flow field, the amplitudes of POD modes are a first choice.</li>
