@@ -201,7 +201,62 @@
     {
       "n": 4,
       "group": "Fundamentals",
-      "title": "Wings"
+      "title": "Wings",
+      "summary": "Wings with tips: trailing vortices, induced drag, and what span, sweep and flaps do.",
+      "sections": [
+        {
+          "slug": "downwash-and-trailing-vortices",
+          "title": "Downwash and Trailing Vortices",
+          "level": "Undergraduate, with two graduate pages",
+          "summary": "Why a wing with tips has drag without friction, and how its wake acts on other airplanes and on the ground.",
+          "description": "Trailing vortices and downwash of a finite wing: notes and slides to write on, live figures, practice problems with worked solutions and a Colab notebook. Induced drag, the law of Biot and Savart, horseshoe vortices, wakes, ground effect, the Trefftz plane and formation flight.",
+          "playground": "finite-wing",
+          "figure": "behind",
+          "notebook": "notebooks/downwash-and-trailing-vortices.ipynb",
+          "scripts": [
+            "wing.js"
+          ]
+        },
+        {
+          "slug": "lifting-line-theory",
+          "title": "Lifting-Line Theory and Induced Drag",
+          "level": "Undergraduate, with two graduate pages",
+          "summary": "The lift distribution of a straight wing, why the ellipse is best, and what aspect ratio, taper and twist change.",
+          "description": "Prandtl’s lifting-line theory: notes and slides to write on, live figures, practice problems with worked solutions and a Colab notebook. Elliptic and general loads, induced drag, taper and twist, lift slope, drag in level flight, the best load with a bending limit, and very slender wings.",
+          "playground": "finite-wing",
+          "figure": "load",
+          "notebook": "notebooks/lifting-line-theory.ipynb",
+          "scripts": [
+            "wing.js"
+          ]
+        },
+        {
+          "slug": "vortex-lattice-and-swept-wings",
+          "title": "Vortex Lattice and Swept Wings",
+          "level": "Undergraduate, with two graduate pages",
+          "summary": "A wing as a net of horseshoe vortices, and what sweep does to lift, Mach number, stall and stability.",
+          "description": "The vortex lattice method: notes and slides to write on, live figures, practice problems with worked solutions and a Colab notebook. Quarter-point rule, lift slope of short and swept wings, normal Mach number, tip stall and pitch-up, the Prandtl–Glauert rule for wings, induced drag and cost.",
+          "playground": "finite-wing",
+          "figure": "lattice",
+          "notebook": "notebooks/vortex-lattice-and-swept-wings.ipynb",
+          "scripts": [
+            "wing.js"
+          ]
+        },
+        {
+          "slug": "delta-wings-and-high-lift",
+          "title": "Delta Wings and High Lift",
+          "level": "Undergraduate, with three graduate pages",
+          "summary": "How the vortices of a slender wing, and the flaps and slats of an airliner, give enough lift to land.",
+          "description": "Delta wings and high-lift systems: notes and slides to write on, live figures, practice problems with worked solutions and a Colab notebook. Vortex lift and the suction analogy, vortex breakdown, stall speed, flaps, slats and slots, slender-wing theory, and simulations of maximum lift.",
+          "playground": "finite-wing",
+          "figure": "delta",
+          "notebook": "notebooks/delta-wings-and-high-lift.ipynb",
+          "scripts": [
+            "wing.js"
+          ]
+        }
+      ]
     },
     {
       "n": 5,
@@ -258,6 +313,18 @@
           "description": "Nozzle flow: notes and slides to write on, live figures, practice problems with worked solutions, playgrounds and a Colab notebook. Area and Mach number, choking, back pressure, thrust, supersonic wind tunnels, friction and heat addition.",
           "playground": "converging-diverging-nozzle",
           "notebook": "notebooks/nozzles-and-wind-tunnels.ipynb",
+          "scripts": [
+            "gas.js"
+          ]
+        },
+        {
+          "slug": "supersonic-airfoils",
+          "title": "Supersonic Airfoils",
+          "level": "Undergraduate, with two graduate pages",
+          "summary": "Why a supersonic airfoil is thin and sharp, why it has drag without friction, and where its lift acts.",
+          "description": "Supersonic airfoils: notes and slides to write on, live figures, practice problems with worked solutions, a playground and a Colab notebook. Linear theory, shock-expansion theory, wave drag of lift and thickness, swept wings, the area rule.",
+          "playground": "supersonic-airfoils",
+          "notebook": "notebooks/supersonic-airfoils.ipynb",
           "scripts": [
             "gas.js"
           ]
@@ -388,6 +455,36 @@
             "numerics.js",
             "wake.js"
           ]
+        },
+        {
+          "slug": "flow-from-sensors",
+          "title": "Flow Fields from a Few Sensors",
+          "level": "Graduate, with five pages for advanced undergraduates",
+          "summary": "Rebuild a whole flow field from a handful of readings, choose good places for the sensors, and know the error.",
+          "description": "Flow fields from sparse sensors: notes and slides to write on, live figures with a cylinder wake and an airfoil, practice problems with worked solutions, a playground and a Colab notebook. Gappy POD, amplification of noise, sensor placement by QR with pivoting, pressure taps, prior variances and the Kalman filter.",
+          "playground": "few-sensors",
+          "notebook": "notebooks/flow-from-sensors.ipynb",
+          "scripts": [
+            "numerics.js",
+            "wake.js",
+            "sensors.js",
+            "pressures.js"
+          ]
+        },
+        {
+          "slug": "gaussian-processes",
+          "title": "Gaussian Processes and Multifidelity Models",
+          "level": "Graduate, with five pages for advanced undergraduates",
+          "summary": "A curve with error bars from a few expensive runs, a rule for the next run, and help from cheap data.",
+          "description": "Gaussian process regression and multifidelity models for aerodynamics: notes and slides to write on, live figures with the lift-to-drag ratio of an airfoil, practice problems with worked solutions, a playground and a Colab notebook. Covariance, likelihood, expected improvement, two levels of data, leave-one-out checks and the limits at stall.",
+          "playground": "next-run",
+          "notebook": "notebooks/gaussian-processes.ipynb",
+          "scripts": [
+            "numerics.js",
+            "gauss.js",
+            "glide.js",
+            "ladson.js"
+          ]
         }
       ]
     },
@@ -474,6 +571,17 @@
         "boundary.js",
         "layers.js"
       ]
+    },
+    {
+      "slug": "finite-wing",
+      "title": "Finite Wing",
+      "scripts": [
+        "wing.js"
+      ],
+      "summary": "Change the aspect ratio, taper and twist, and watch the lift along the span, the downwash and the induced drag.",
+      "description": "Interactive finite wing by Prandtl’s lifting-line theory: circulation, section lift and induced angle along the span, the flow in the wake, and induced drag for tapered, twisted and elliptic wings.",
+      "image_alt": "Finite wing planform with its lift distribution along the span, the flow in the wake behind it, and a table with induced drag and span efficiency",
+      "section": "lifting-line-theory"
     },
     {
       "slug": "mach-waves-sonic-boom",
@@ -595,6 +703,18 @@
       ]
     },
     {
+      "slug": "supersonic-airfoils",
+      "title": "Supersonic Airfoils",
+      "summary": "Turn a flat plate or a diamond airfoil in a supersonic stream. Follow the shocks and fans to the lift and the wave drag, and see where linear theory holds.",
+      "description": "Interactive flat plate and diamond airfoil in supersonic flow: shock-expansion theory for the surface pressures, lift, wave drag and center of pressure, compared with linear theory over angle of attack, thickness and Mach number.",
+      "image_alt": "Diamond airfoil at an angle of attack with shocks, expansion fans, streamlines and the resulting force, the pressure coefficient along the chord, the lift curve and a table of coefficients",
+      "section": "supersonic-airfoils",
+      "scripts": [
+        "gas.js",
+        "gas-names.js"
+      ]
+    },
+    {
       "slug": "curve-fitting",
       "title": "Curve Fitting",
       "summary": "Fit a polynomial to measured lift or drag, move a point, add a penalty, and see which degree predicts best.",
@@ -640,6 +760,32 @@
       "scripts": [
         "numerics.js",
         "wake.js"
+      ]
+    },
+    {
+      "slug": "few-sensors",
+      "title": "Few Sensors",
+      "summary": "Drag sensors in the wake of a cylinder and watch how well the whole flow is rebuilt from their readings.",
+      "description": "Interactive reconstruction of the flow behind a cylinder from up to eight sensors: move them, add noise, change the number of modes, and compare least squares, a weighted estimate and a Kalman filter.",
+      "image_alt": "Vortex street behind a cylinder with four sensors, the flow rebuilt from them, the difference, and the error over time and against the number of modes",
+      "section": "flow-from-sensors",
+      "scripts": [
+        "numerics.js",
+        "wake.js",
+        "sensors.js"
+      ]
+    },
+    {
+      "slug": "next-run",
+      "title": "The Next Run",
+      "summary": "Spend a few expensive runs well: choose the next angle of attack by hand or by a rule, and watch the uncertainty.",
+      "description": "Interactive Gaussian process for the lift-to-drag ratio of an airfoil: add runs one by one, compare the largest uncertainty with the expected improvement, drag your own runs, and add a cheap curve.",
+      "image_alt": "Lift-to-drag ratio of an airfoil with four runs, the estimate of a Gaussian process with its uncertainty band, and the expected gain that chooses the next run",
+      "section": "gaussian-processes",
+      "scripts": [
+        "numerics.js",
+        "gauss.js",
+        "glide.js"
       ]
     },
     {
@@ -725,6 +871,16 @@
       "Colab notebook: dynamic mode decomposition",
       "https://colab.research.google.com/github/kursatkara/open-aerodynamics/blob/master/notebooks/dynamic-mode-decomposition.ipynb",
       "Eigenvalues and forecast of a cylinder wake, one sensor, noise, and fitted exponentials with PyTorch."
+    ],
+    [
+      "Colab notebook: flow fields from a few sensors",
+      "https://colab.research.google.com/github/kursatkara/open-aerodynamics/blob/master/notebooks/flow-from-sensors.ipynb",
+      "Sensor placement, pressure taps, holes in a field, a Kalman filter, and a small neural network with PyTorch."
+    ],
+    [
+      "Colab notebook: Gaussian processes",
+      "https://colab.research.google.com/github/kursatkara/open-aerodynamics/blob/master/notebooks/gaussian-processes.ipynb",
+      "Estimate and uncertainty, the likelihood with PyTorch, a search for the best angle, and two levels of data."
     ],
     [
       "Colab notebook: ballistic entry",

@@ -1,0 +1,289 @@
+<!-- One source for the notes and the slides. The comment at the top of ../thin-airfoil-theory/section.html lists what can be used. -->
+
+<section class="page" id="n-idea" data-title="The idea">
+  <div class="first">
+  <p class="eyebrow">Wings</p>
+  <h1>Downwash and Trailing Vortices</h1>
+  <dl class="facts"><div><dt>Level</dt><dd>Undergraduate. Two pages are for graduate students.</dd></div><div><dt>Before you start</dt><dd>Circulation, and the Kutta–Joukowski theorem.</dd></div><div><dt>Afterwards you can</dt><dd>explain why a wing has drag in a flow without friction, compute the velocity of a vortex line, and estimate wakes, ground effect and formation flight.</dd></div></dl>
+  </div>
+  <div class="r"><div>
+    <h2>The idea</h2>
+    <p>An airfoil is a wing without ends. A real wing has tips. The pressure below it is higher than above, and at the tips nothing separates the two. The air flows around the tips from below, and two vortices trail behind the wing.</p>
+    <p>Between the two vortices the air moves down. This is the <b>downwash</b>. The whole wing flies in it. It meets the air at a smaller angle than its airfoil would, so it has less lift. And its lift is tilted backward, so it has a drag, even without friction.</p>
+  </div><aside>Outside of the tips the air moves up. Birds in a V formation use this <b>upwash</b>.</aside></div>
+  {{fig:behind}}
+  <div class="r"><div>
+    <p>Without lift there are no trailing vortices, and no such drag. It is the price of lift, and it is called <b>induced drag</b>. For an airliner in cruise it is about 40% of the total drag, and in a slow climb it is the largest part.</p>
+  </div><aside>The picture shows the plane behind the wing. The circles are the vortices, turning in opposite directions.</aside></div>
+</section>
+
+<section class="slide title" id="s-title" data-title="Downwash and trailing vortices">
+  <p class="eyebrow">Wings</p>
+  <h2>Downwash and Trailing Vortices</h2>
+  <p class="big">Why does a wing have drag without friction?</p>
+  {{fig:behind}}
+</section>
+
+<section class="page" id="n-downwash" data-title="Downwash and induced drag">
+  <h2>Downwash and induced drag</h2>
+  <div class="r"><div>
+    <p>The <b>span</b> \(b\) is the distance from tip to tip, and \(S\) is the <b>planform area</b>. Their combination is the <b>aspect ratio</b>:</p>
+    {{eq:AR}}
+    <p>For a rectangular wing with the chord \(c\) it is \(b/c\). The coefficients of the whole wing are \(C_L=L/(q_\infty S)\) and \(C_D=D/(q_\infty S)\). A section has \(c_l=L'/(q_\infty c)\).</p>
+    <p>Let \(w\) be the downward velocity at a section. The section meets the sum of \(V_\infty\) and \(w\), a wind that is inclined by the <b>induced angle of attack</b> \(\alpha_i\). What remains is the <b>effective angle</b> \(\alpha_{\text{eff}}\):</p>
+    {{eq:angles}}
+    <p>The section behaves as its airfoil would at \(\alpha_{\text{eff}}\). Its lift is normal to the local wind, so it is tilted back by \(\alpha_i\). The part along the stream is the induced drag:</p>
+    {{eq:tilt}}
+  </div><aside><p>Here \(w\) is positive <b>downward</b>.</p><p>The total drag of a wing in subsonic flow is the drag of its sections, from friction and separation, plus the induced drag.</p><p>The paradox of d’Alembert is not violated: the vortices behind the wing get longer every second, and work is needed to set this new air in motion.</p></aside></div>
+  <div class="r"><div>
+    <h3>Example 1: one section of a wing</h3>
+    <p class="problem">A wing flies at 70 m/s at sea level. One section has a chord of 1.6 m and a geometric angle of \(5^\circ\). The downwash there is 1.1 m/s. The airfoil has a lift slope of \(2\pi\) and \(\alpha_{L=0}=-1.5^\circ\). Find \(\alpha_i\), \(c_l\), and the lift and induced drag per unit span.</p>
+    <p>\(\alpha_i=1.1/70\) rad \(={{v:e1.ai}}^\circ\), so \(c_l=2\pi\,(5+1.5-{{v:e1.ai}})\dfrac{\pi}{180}=\mathbf{{{v:e1.cl}}}\). The airfoil alone has {{v:e1.c0}}.</p>
+    <p>\(L'=\tfrac12(1.225)(70)^2(1.6)({{v:e1.cl}})=\mathbf{{{v:e1.L}}}\) N/m and \(D_i'={{v:e1.L}}(1.1/70)=\mathbf{{{v:e1.D}}}\) N/m.</p>
+  </div><aside>A downwash of 1.6% of the flight speed takes away {{v:e1.p}}% of the lift. It has to be compared with the angle from zero lift, \(6.5^\circ\).</aside></div>
+</section>
+
+<section class="slide" id="s-downwash" data-title="Downwash tilts the lift">
+  <h2>Downwash tilts the lift</h2>
+  <div class="c2 w">
+    <div>
+      {{eq:angles}}
+      {{eq:tilt}}
+      <p class="ask">What is \(\alpha_i\) for an airfoil in a wind tunnel, from wall to wall?</p>
+    </div>
+    <div class="space"><span>Draw the section, the local wind and the lift</span></div>
+  </div>
+</section>
+
+<section class="page" id="n-explore" data-title="See it change">
+  <h2>See it change</h2>
+  {{fig:tilt}}
+  <div class="r"><div>
+    <h3>Try this</h3>
+    <ol>
+      <li>Keep the lift coefficient and double the aspect ratio. What happens to \(\alpha_i\) and to \(C_{D,i}\)?</li>
+      <li>Keep the aspect ratio and double the lift coefficient. Compare again.</li>
+      <li>Find a wing with \(C_L=0.5\) and an induced drag below 1% of the lift.</li>
+      <li>Which geometric angle does a wing with \(A\!R=5\) need for \(C_L=1\)? And its airfoil?</li>
+    </ol>
+  </div><aside><p>All angles in the picture are three times as large as they are.</p><p>The figure uses \(\alpha_i=C_L/(\pi A\!R)\), which holds for the best distribution of lift. The next section derives it.</p></aside></div>
+  <div class="lines"><span>What I found</span></div>
+</section>
+
+<section class="slide" id="s-live" data-title="Live: the tilted lift">
+  <h2>A slender wing has little downwash</h2>
+  {{fig:tilt}}
+</section>
+
+<section class="page" id="n-filament" data-title="The velocity of a vortex line">
+  <h2>The velocity of a vortex line</h2>
+  <div class="r"><div>
+    <p>In three dimensions a vortex is a line, the <b>vortex filament</b>, with the circulation \(\Gamma\). A piece \(d\mathbf l\) of it gives a point at the position \(\mathbf r\) from the piece the velocity</p>
+    {{eq:bs}}
+    <p>This is the <b>law of Biot and Savart</b>. For a straight piece all contributions point in the same direction, normal to the plane of the line and the point. With the distance \(h\) from the line and \(l=-h/\tan\theta\) the integral is</p>
+    {{eq:straight}}
+    <p>where \(A\) and \(B\) are the angles between the direction of the line and the connections from its two ends to the point.</p>
+    <ul>
+      <li><b>Infinite line</b>, \(A=0\), \(B=\pi\): \(V=\dfrac{\Gamma}{2\pi h}\), the plane vortex.</li>
+      <li><b>Semi-infinite line</b>, with the point level with its end, \(A=\pi/2\), \(B=\pi\): \(V=\dfrac{\Gamma}{4\pi h}\), half of it.</li>
+    </ul>
+  </div><aside><p>The same law gives the magnetic field of an electric current. It follows from mass conservation and the definition of vorticity.</p><p>The direction follows the right-hand rule: thumb along the line, fingers in the direction of the motion.</p></aside></div>
+  {{fig:filament}}
+  <div class="key"><b>To remember.</b> Two theorems of Helmholtz hold for vortex lines in a flow without friction. The circulation \(\Gamma\) is the same along the whole line. And a vortex line cannot end in the air: it is closed, or it goes to a wall or to infinity.</div>
+</section>
+
+<section class="slide" id="s-filament" data-title="A vortex line">
+  <h2>The velocity of a vortex line</h2>
+  <div class="c2 w">
+    <div>
+      {{eq:straight}}
+      <ul>
+        <li>infinite: \(\Gamma/(2\pi h)\)</li>
+        <li>semi-infinite: \(\Gamma/(4\pi h)\)</li>
+      </ul>
+      <p class="ask">Can a vortex end at the wing tip?</p>
+    </div>
+    <div class="space"><span>Integrate the law of Biot and Savart</span></div>
+  </div>
+</section>
+
+<section class="page" id="n-horseshoe" data-title="The horseshoe vortex">
+  <h2>The horseshoe vortex</h2>
+  <div class="r"><div>
+    <p>A wing with lift has circulation. Replace it by a <b>bound vortex</b> along the span. It cannot end at the tips, so it continues downstream as two <b>trailing vortices</b>. Far behind, where the airplane started, the starting vortex closes the line. Seen from the wing, a horseshoe remains.</p>
+    <h3>Example 2: the downwash of one horseshoe</h3>
+    <p class="problem">A horseshoe vortex has a span of 10 m and \(\Gamma=20\) m²/s. Find the downwash in the middle of the span, at the wing and far behind it.</p>
+    <p>At the wing each trailing vortex is semi-infinite and 5 m away: \(w=2\,\dfrac{20}{4\pi(5)}=\mathbf{{{v:e2.w}}}\) m/s. Far behind, both are infinite in both directions: \(w=\mathbf{{{v:e2.f}}}\) m/s, twice as much.</p>
+  </div><aside><p>The bound vortex gives no downwash on itself, because \(d\mathbf l\) and \(\mathbf r\) are parallel.</p><p><b>Twice the downwash far behind the wing</b> is a general result, for any distribution of lift.</p></aside></div>
+  {{fig:shoes}}
+  <div class="r"><div>
+    <p>One horseshoe is too simple: next to its trailing vortices the downwash is infinite. Many horseshoes of different span, with their bound parts on the same line, are better. \(\Gamma\) is then largest in the middle, and a trailing vortex leaves at every step. With infinitely many of them \(\Gamma(y)\) is a smooth curve, and a <b>sheet</b> of vortices leaves the whole trailing edge. Its strength per length is \(-d\Gamma/dy\).</p>
+  </div><aside>The dots show the downwash halfway between the vortices. For the elliptic load it tends to the same value everywhere.</aside></div>
+</section>
+
+<section class="slide" id="s-horseshoe" data-title="Live: from one horseshoe to a sheet">
+  <h2>From one horseshoe to a sheet</h2>
+  {{fig:shoes}}
+</section>
+
+<section class="page" id="n-wake" data-title="The wake behind an airplane">
+  <h2>The wake behind an airplane</h2>
+  <div class="r"><div>
+    <p>A few spans behind the wing the sheet rolls up into two vortices. Each contains the circulation \(\Gamma_0\) of the middle of the wing. Their distance \(b_0\) follows from the lift, by the theorem of Kutta and Joukowski:</p>
+    {{eq:wake}}
+    <p>The last value holds for an elliptic load. The two vortices carry each other downward with \(\Gamma_0/(2\pi b_0)\).</p>
+    <h3>Example 3: a large airplane on approach</h3>
+    <p class="problem">An airplane with a weight of 2200 kN and a span of 64.8 m flies at 72 m/s at sea level. Find the strength of its vortices, their sinking speed, and the downwash halfway between them.</p>
+    <p>\(b_0=\dfrac\pi4(64.8)={{v:e3.b}}\) m, and \(\Gamma_0=\dfrac{2\,200\,000}{1.225(72)({{v:e3.b}})}=\mathbf{{{v:e3.G}}}\) m²/s.</p>
+    <p>They sink with \(\dfrac{{{v:e3.G}}}{2\pi({{v:e3.b}})}=\mathbf{{{v:e3.s}}}\) m/s. In the middle the downwash is \(2\,\dfrac{{{v:e3.G}}}{2\pi({{v:e3.b}}/2)}={{v:e3.w}}\) m/s.</p>
+  </div><aside><p>The sheet cannot stay flat: at its edges the velocity is infinite.</p><p>\(\Gamma_0=L/(\rho V_\infty b_0)\): a <b>heavy and slow</b> airplane has the strongest wake.</p><p>In two minutes these vortices sink about {{v:e3.d}} m. Atmospheric turbulence and the ground change this, and in calm air they can live for minutes.</p></aside></div>
+  <div class="r"><div>
+    <p><b>Why airplanes keep a distance.</b> A small airplane with a span of 11 m that flies into the center of such a vortex meets upwash on one wing and downwash on the other. It rolls, and its ailerons may be too weak to stop it. The rules for the distance between airplanes on approach depend on the weight of both, or on their measured wakes.</p>
+  </div><aside>The strength decays in two steps: slowly at first, then fast, when waves on the two vortices grow until they connect (S. C. Crow, 1970).</aside></div>
+</section>
+
+<section class="slide" id="s-wake" data-title="The wake">
+  <h2>The wake of a heavy airplane</h2>
+  <div class="c2 w">
+    <div>
+      {{eq:wake}}
+      <p class="tag">Heavy and slow means a strong wake</p>
+      <p class="ask">How fast do the two vortices sink?</p>
+    </div>
+    <div class="space"><span>2200 kN, 64.8 m, 72 m/s</span></div>
+  </div>
+</section>
+
+<section class="page" id="n-ground" data-title="Near the ground">
+  <h2>Near the ground</h2>
+  <div class="r"><div>
+    <p>The ground stops the vertical motion of the air. As in plane flow, an <b>image</b> represents it: a second wing at the distance \(2h\) below the first one, with its vortices turning the other way. Its velocity at the real wing is upward. The downwash becomes smaller, and with it the induced drag:</p>
+    {{eq:ground}}
+    <p>\(\sigma\) is the drag that a second wing of the same span would add, over the drag of the wing alone. L. Prandtl calculated it for elliptic loads and gave the approximation</p>
+    {{eq:prandtl}}
+  </div><aside><p>\(h\) is the height of the wing above the ground. \(G\) is the vertical distance of the two wings, here \(G=2h\).</p><p>The formula is good for \(0.05<G/b<0.5\).</p><p>For a <b>biplane</b> the same factor counts with the opposite sign: two wings with the distance \(G\), each with half of the lift, have the induced drag \(\tfrac12(1+\sigma)\) of one wing.</p></aside></div>
+  {{fig:ground}}
+  <div class="r"><div>
+    <h3>Example 4: just before landing</h3>
+    <p class="problem">An airplane weighs 60 kN and has a span of 15 m. It flies at 55 m/s, with its wing 1.5 m above the runway. Compare the induced drag with that far from the ground, where \(D_i=L^2/(\pi q_\infty b^2)\).</p>
+    <p>Far away: \(D_i=\dfrac{(60\,000)^2}{\pi\,(0.6125)(55)^2(15)^2}=\mathbf{{{v:e4.D}}}\) N. With \(G/b=0.2\) the formula gives \(\sigma={{v:e4.s}}\), and \(D_i=\mathbf{{{v:e4.g}}}\) N.</p>
+  </div><aside><p>Pilots feel this: the airplane “floats” along the runway.</p><p>The angle of attack for the same lift is smaller as well.</p></aside></div>
+</section>
+
+<section class="slide" id="s-ground" data-title="Near the ground">
+  <h2>The ground halves the induced drag</h2>
+  {{fig:ground}}
+</section>
+
+<section class="page" id="n-farwake" data-title="Graduate: drag from the wake">
+  <p class="eyebrow">Graduate</p>
+  <h2>Drag from the wake</h2>
+  <div class="r"><div>
+    <p>The work against the induced drag becomes kinetic energy of the air. In one second the wake grows by the length \(V_\infty\). In a plane far behind the wing, the <b>Trefftz plane</b>, this gives</p>
+    {{eq:trefftz}}
+    <p>The flow in this plane has a potential, which jumps by \(\Gamma\) across the sheet. Green’s theorem turns the area into an integral along the sheet:</p>
+    {{eq:line}}
+    <p>\(w_\infty\) is the downwash far behind, twice that at the wing. So this is \(\int\rho\Gamma w\,dy\), the sum of the tilted lift of all sections.</p>
+    <p><b>An elliptic load</b> has the constant \(w_\infty=\Gamma_0/b\) along the sheet. The velocity in the plane is known exactly. With \(\zeta=y+iz\):</p>
+    <div class="eq">\[ v-iw_{\text{up}}=\frac{i\Gamma_0}{b}\left(1-\frac{\zeta}{\sqrt{\zeta^2-(b/2)^2}}\right) \]</div>
+    <p>It gives \(D_i=\tfrac\pi8\rho\Gamma_0^2\).</p>
+  </div><aside><p>\(v\) and \(w\) are the velocities in the plane, across the stream. The formula assumes that they are small against \(V_\infty\).</p><p>Check the constant value: on the sheet the root is imaginary, and \(w_{\text{up}}=-\Gamma_0/b\).</p><p>This is the flow around a flat plate that moves downward: the sheet moves like a rigid body.</p></aside></div>
+  <div class="r"><div>
+    <p><b>Use in simulations.</b> The sum of the pressures over a wing gives the drag as a small difference of large forces, with a large error. The integral over a plane behind the airplane separates the induced drag from the profile drag, which appears as a loss of total pressure. Two warnings:</p>
+    <ul>
+      <li>Numerical diffusion weakens the vortices before they reach the plane, and turns induced drag into a false profile drag. The plane has to be near, or the grid fine.</li>
+      <li>The plane must be large. The velocity outside falls only with \(1/r^2\), and with \(1/r\) if one half of the wing is considered alone.</li>
+    </ul>
+  </div><aside>The same separation is used in wind tunnels with a probe that measures all three components behind the model.</aside></div>
+</section>
+
+<section class="slide" id="s-farwake" data-title="Drag from the wake">
+  <p class="eyebrow">Graduate</p>
+  <h2>The wake knows the drag</h2>
+  <div class="c2 w">
+    <div>
+      {{eq:trefftz}}
+      {{eq:line}}
+      <p class="ask">Why does a flat plate that falls appear here?</p>
+    </div>
+    <div class="space"><span>Use Green’s theorem</span></div>
+  </div>
+</section>
+
+<section class="page" id="n-formation" data-title="Graduate: formation flight">
+  <p class="eyebrow">Graduate</p>
+  <h2>Formation flight</h2>
+  <div class="r"><div>
+    <p>Two wings with the same lift and span fly side by side. Each one is in the upwash of the other. The sum of their induced drags is</p>
+    {{eq:formation}}
+    <p>\(\sigma\) is the same integral as for the ground, now for a lateral distance \(Y\). It is negative as soon as the wings overlap only a little. <b>Munk’s theorem</b> says that the sum does not change if one wing is moved along the flight direction. Far apart, one behind the other, the leader feels nothing, and the follower gets the whole advantage:</p>
+    <div class="eq">\[ \frac{D_{i,\text{follower}}}{D_i}=1+2\sigma \]</div>
+  </div><aside><p>M. M. Munk proved the theorem in 1919 (NACA Report 121, 1921).</p><p>The lift of each wing must stay the same, so its shape or angle has to be adjusted, and the rolling moment of the upwash trimmed.</p></aside></div>
+  {{fig:formation}}
+  <div class="r"><div>
+    <h3>Example 5: a pair of airplanes</h3>
+    <p class="problem">Two equal airplanes fly tip to tip, \(Y=b\). The induced drag is 40% of their total drag. What does the follower save, and what does the pair save on average?</p>
+    <p>From the figure \(\sigma={{v:e5.s}}\). The induced drag of the follower falls by {{v:e5.f}}%, and its total drag by \(0.40({{v:e5.f}})=\mathbf{{{v:e5.t}}}\)%. The average over the pair is half of it, <b>{{v:e5.a}}%</b>.</p>
+    <p><b>In flight.</b> NASA measured an F/A-18 behind another one: a drag reduction of more than 20%, and up to 18% less fuel. In 2021 two airliners crossed the Atlantic, one 3 km behind the other. The report gives a saving of more than 5% for long flights.</p>
+  </div><aside><p>In reality the sheet is rolled up, and the best place is slightly inside of the vortex. There the gain changes within a few percent of the span, so the position must be controlled automatically.</p><p>At 3 km the vortices have moved: they sink, drift with the wind, and meander.</p></aside></div>
+</section>
+
+<section class="slide" id="s-formation" data-title="Formation flight">
+  <p class="eyebrow">Graduate</p>
+  <h2>The upwash of the neighbor</h2>
+  {{fig:formation}}
+</section>
+
+<section class="slide" id="s-summary" data-title="Summary">
+  <h2>What we know now</h2>
+  <div class="c2">
+    <div>
+      <ul>
+        <li>Lift on a finite span needs trailing vortices.</li>
+        <li>Downwash: less lift, and induced drag</li>
+        <li>A straight vortex line: \(\dfrac{\Gamma}{4\pi h}(\cos A-\cos B)\)</li>
+      </ul>
+    </div>
+    <div>
+      <ul>
+        <li>The wake sinks, and is strong behind heavy, slow airplanes.</li>
+        <li>The ground and a neighbor reduce the induced drag.</li>
+      </ul>
+      <p class="ask">Which distribution of \(\Gamma(y)\) does a given wing have?</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="s-blank" data-title="Work space">
+  <div class="space tall"><span>Work space</span></div>
+</section>
+
+<section class="page" id="n-practice1" data-title="Practice: downwash">
+  <h2>Practice</h2>
+  <p class="intro">Work on the page, then enter your answer. Each problem has hints and a full solution.</p>
+  {{prob:1}}
+  {{prob:2}}
+</section>
+
+<section class="page" id="n-practice2" data-title="Practice: wake and ground">
+  {{prob:3}}
+  {{prob:4}}
+</section>
+
+<section class="page" id="n-practice3" data-title="Practice: graduate problems">
+  {{prob:5}}
+  {{prob:6}}
+</section>
+
+<section class="page" id="n-reference" data-title="Key equations and further reading">
+  <h2>Key equations</h2>
+  <div class="keyeq"><div><h3>Downwash</h3>{{tex:angles}}{{tex:tilt}}<h3>Vortex line</h3>{{tex:straight}}</div><div><h3>Wake</h3>{{tex:wake}}{{tex:line}}<h3>Interaction</h3>{{tex:formation}}</div></div>
+  <h3>Symbols</h3>
+  <table class="sym">
+    <tr><td>\(b\), \(S\), \(A\!R\)</td><td>span, planform area, aspect ratio</td><td>\(w\), \(w_\infty\)</td><td>downwash at the wing, far behind it</td></tr>
+    <tr><td>\(\alpha_i\), \(\alpha_{\text{eff}}\)</td><td>induced and effective angle</td><td>\(D_i\), \(C_{D,i}\)</td><td>induced drag</td></tr>
+    <tr><td>\(b_0\), \(\Gamma_0\)</td><td>distance and strength of the rolled-up vortices</td><td>\(\sigma\)</td><td>interference factor</td></tr>
+  </table>
+  <h3>Go further</h3>
+  <ul class="refs"><li><b>Playground:</b> <a href="../playgrounds/finite-wing.html">the finite wing</a>, with the flow in its wake.</li><li><b>Colab notebook:</b> <a href="{{notebook}}">Biot–Savart, the wake plane, and a wake that rolls up</a>, with exercises.</li><li>H. Glauert, <i>The Elements of Aerofoil and Airscrew Theory</i>, 2nd ed., Cambridge University Press, 1947.</li><li>M. J. Vachon et al., “F/A-18 performance benefits measured during the Autonomous Formation Flight project,” <a href="https://ntrs.nasa.gov/citations/20030075684">NASA/TM-2003-210734</a>.</li><li>Airbus, <a href="https://www.airbus.com/en/newsroom/press-releases/2021-11-airbus-and-its-partners-demonstrate-how-sharing-the-skies-can-save">press release on the flight of two A350</a>, November 2021.</li><li>J. D. Anderson, <i>Fundamentals of Aerodynamics</i>, McGraw-Hill, chapter on finite wings.</li></ul>
+</section>
