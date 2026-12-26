@@ -179,11 +179,11 @@
   {{fig:two}}
   <div class="r"><div>
     <p>The mean \(\langle\;\rangle\) is needed. At a single point the ratio changes sign, and a viscosity that stays negative is unstable. One averages over homogeneous directions, over a few cells, or along the path of a fluid particle (C. Meneveau and coworkers, 1996).</p>
-    <p>In our simulation, for box filters up to \(\Delta={{v:y.D}}\,\eta\), it finds \(C_s={{v:y.lo}}\) to {{v:y.hi}} without any tuning. The exact transfer needs {{v:y.elo}} to {{v:y.ehi}}. This is the right size, but too high by a quarter to a third.</p>
+    <p>In our simulation, for box filters up to \(\Delta={{v:y.D}}\,\eta\), it finds \(C_s={{v:y.lo}}\) to {{v:y.hi}} without any tuning. The exact transfer needs {{v:y.elo}} to {{v:y.ehi}}. This is the right size, but 10 to 20% too high.</p>
     <p><b>What is assumed:</b> the constant is the same at \(\Delta\) and \(\alpha\Delta\). Next to a wall, or when \(\alpha\Delta\) is as large as the eddies, this fails. At \(\Delta={{v:y.D2}}\,\eta\) the procedure gives {{v:y.w}} instead of {{v:y.we}}. Scale-dependent models measure the change with a third filter (F. Porté-Agel and coworkers, 2000).</p>
     <h3>Example 5: which \(\alpha\)?</h3>
-    <p class="problem">Both filters are Gaussian, the test filter with twice the width. Which width does the double filter have?</p>
-    <p>The squares add: \(\sqrt{1^2+2^2}\,\Delta=\mathbf{{{v:e5.a}}}\,\Delta\), so \(\alpha^2=5\) and not 4.</p>
+    <p class="problem">The test filter has twice the width of the grid filter, and both are Gaussian or both are boxes. Which width does the double filter have?</p>
+    <p>The second moments add: \(\sqrt{1^2+2^2}\,\Delta=\mathbf{{{v:e5.a}}}\,\Delta\), so \(\alpha^2=5\). With sharp cutoffs the wider filter contains the other, and \(\alpha^2=4\).</p>
   </div><aside><p>The procedure is not a model. It finds the constant of any model.</p><p>The constant goes to zero in laminar flow and at a wall by itself. This is its main advantage.</p></aside></div>
 </section>
 
@@ -202,7 +202,7 @@
 <section class="page" id="n-walls" data-title="Shear, rotation and walls">
   <h2>Shear, rotation and walls</h2>
   <div class="r"><div>
-    <p>At a smooth wall \(u'\sim y\), \(w'\sim y\) and, by continuity, \(v'\sim y^2\). So \(\tau_{12}\sim y^3\) and \(\nu_s\) must fall as \(y^3\). In the Smagorinsky model \(|\overline S|\) is largest at the wall, and \(\nu_s\) does not vanish there. The first remedy was a damping function, \(\Delta\left(1-e^{-y^+/25}\right)\). It needs the distance to the wall and \(u_\tau\), which are awkward on complex shapes.</p>
+    <p>At a smooth wall \(u'\sim y\), \(w'\sim y\) and, by continuity, \(v'\sim y^2\). So \(\tau_{12}\sim y^3\) and \(\nu_s\) must fall as \(y^3\). In the Smagorinsky model \(|\overline S|\) is largest at the wall, and \(\nu_s\) does not vanish there. The first remedy was a damping function, \(\Delta\left(1-e^{-y^+/25}\right)\). With it \(\nu_s\sim y^2\), still not \(y^3\). It needs the distance to the wall and \(u_\tau\), which are awkward on complex shapes.</p>
     <p>Two models use other invariants of the velocity gradient \(g_{ij}=\partial\overline u_i/\partial x_j\), with \(g^2_{ij}=g_{ik}g_{kj}\). <b>WALE</b> (F. Nicoud and F. Ducros, 1999):</p>
     {{eq:wale}}
     <p><b>Vreman</b> (A. W. Vreman, 2004), with \(c\approx2.5\,C_s^2\):</p>

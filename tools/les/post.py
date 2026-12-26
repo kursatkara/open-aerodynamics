@@ -29,7 +29,7 @@ def test(name,m,keep=False):
     r=dict(name=name,m=m,De=D/eta,kr=kr/en,Pi=float(P.mean()/eps),back=float((P<0).mean()),backE=float(-P[P<0].sum()/P[P>0].sum()),Cs=float(np.sqrt(max(C2,0))),cor=float(c),corP=cP,clark=float(cc),visc=float(2*nu*np.mean(sum(wt[q]*Sb[q]**2 for q in Sb))/eps))
     # dynamic model with a test filter of twice the width, averaged over the box
     if name!='sharp':
-        F2=(np.exp(-K2*(2*D)**2/24) if name=='gauss' else sinc(K[0]*D)*sinc(K[1]*D)*sinc(K[2]*D)).astype('f4'); fl2=lambda a:bw(fw(a)*F2); uh=[fl2(a) for a in ub]; Sh={q:fl2(Sb[q]) for q in Sb}; Shm=np.sqrt(2*sum(wt[q]*Sh[q]**2 for q in Sb)); al=5 if name=='gauss' else 4
+        F2=(np.exp(-K2*(2*D)**2/24) if name=='gauss' else sinc(K[0]*D)*sinc(K[1]*D)*sinc(K[2]*D)).astype('f4'); fl2=lambda a:bw(fw(a)*F2); uh=[fl2(a) for a in ub]; Sh={q:fl2(Sb[q]) for q in Sb}; Shm=np.sqrt(2*sum(wt[q]*Sh[q]**2 for q in Sb)); al=5     # the second moments of both filters add: 1 + 4
         LL={q:fl2(ub[q[0]]*ub[q[1]])-uh[q[0]]*uh[q[1]] for q in Sb}; lt=(LL[0,0]+LL[1,1]+LL[2,2])/3; LL={q:(v-lt if q[0]==q[1] else v) for q,v in LL.items()}; M={q:2*D*D*(fl2(Sm*Sb[q])-al*Shm*Sh[q]) for q in Sb}; r['Cd']=float(np.sqrt(max(0,sum(wt[q]*(LL[q]*M[q]).mean() for q in Sb)/sum(wt[q]*(M[q]**2).mean() for q in Sb))))
     if keep: r['slice']=[ub[0][:, :,0],t[0,1][:,:,0],mod[0,1][:,:,0]*C2,P[:,:,0]]
     return r

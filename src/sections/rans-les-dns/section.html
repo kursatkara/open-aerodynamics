@@ -42,7 +42,7 @@
     <h3>Example 1: how strong is the mixing?</h3>
     <p class="problem">Behind the building of the first section \(u'=2.0\) m/s in all directions and \(\varepsilon=0.53\) m²/s³. Find \(k\) and \(\nu_t\), and compare \(\nu_t\) with \(\nu=1.5\times10^{-5}\) m²/s.</p>
     <p>\(k=\tfrac32(2.0)^2=6.0\) m²/s² and \(\nu_t=\dfrac{0.09(6.0)^2}{0.53}=\mathbf{{{v:e1.n}}}\) m²/s. This is {{v:e1.r}} times \(\nu\).</p>
-  </div><aside>RANS sees air that is thicker than honey. This is why its solutions are smooth and steady, and why a coarse grid is enough.</aside></div>
+  </div><aside>RANS sees air that is about as thick as honey. This is why its solutions are smooth and steady, and why a coarse grid is enough.</aside></div>
   <table class="words">
     <tr><th>RANS works well for</th><th>RANS is unreliable for</th></tr>
     <tr><td>attached boundary layers, wings in cruise</td><td>stall and flow behind blunt bodies</td></tr>
@@ -118,7 +118,7 @@
     {{eq:wm}}
     <p><b>Resolved:</b> add \(n_y\) layers of cells with \(\Delta x^+\Delta z^+\) at the wall:</p>
     {{eq:wr}}
-  </div><aside><p>D. R. Chapman made this estimate in 1979, H. Choi and P. Moin repeated it in 2012 with better formulas for the layer. X. I. A. Yang and K. P. Griffin (2021) added the time steps.</p><p>The integral uses \(u_\tau^2=U^2c_f/2\) and \(\int_0^LRe_x^{-1/7}dx=\tfrac76L\,Re_L^{-1/7}\).</p></aside></div>
+  </div><aside><p>D. R. Chapman made this estimate in 1979, H. Choi and P. Moin repeated it in 2012 with better formulas for the layer. X. I. A. Yang and K. P. Griffin (2021) added the time steps. Both write \(N_{\text{WM}}\sim Re_L\). They fix \(Re_{x_0}\), so \(L/x_0\sim Re_L\), and \(\tfrac27+\tfrac57=1\). With a fixed \(x_0/L\), as here, the power is \(\tfrac27\).</p><p>The integral uses \(u_\tau^2=U^2c_f/2\) and \(\int_0^LRe_x^{-1/7}dx=\tfrac76L\,Re_L^{-1/7}\).</p></aside></div>
   {{fig:cost}}
   <div class="r"><div>
     <h3>Example 4: one meter of wing</h3>
