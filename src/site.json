@@ -620,53 +620,7 @@
     {
       "n": 11,
       "group": "Simulation and real environments",
-      "title": "Turbulence and large-eddy simulation",
-      "summary": "How turbulence is described, computed and judged: statistics, models, large-eddy simulation, and what it costs.",
-      "sections": [
-        {
-          "slug": "turbulence-statistics",
-          "title": "Turbulence Statistics and Spectra",
-          "level": "Undergraduate, with five graduate pages",
-          "summary": "What stays the same when nothing repeats: averages, eddy sizes, spectra, and how long to measure.",
-          "description": "Turbulence statistics and spectra: notes and slides to write on, live figures, practice problems with worked solutions and a Colab notebook. Turbulence intensity, correlation and integral scales, averaging time, the energy cascade, Kolmogorov scales, the energy spectrum, the four-fifths law, and spectra from data.",
-          "playground": "how-long-to-average",
-          "figure": "signal",
-          "notebook": "notebooks/turbulence-statistics.ipynb",
-          "scripts": [
-            "turb.js",
-            "hit.js"
-          ]
-        },
-        {
-          "slug": "rans-les-dns",
-          "title": "RANS, LES and DNS",
-          "level": "Undergraduate, with three graduate pages",
-          "summary": "What each method computes, what it guesses, what it costs, and how to question a CFD result.",
-          "description": "RANS, LES and DNS: notes and slides to write on, live figures, practice problems with worked solutions and a Colab notebook. Eddy viscosity, resolved energy, cost of direct simulation, wall-resolved and wall-modeled LES, grid convergence, limits of the eddy viscosity, and hybrid methods.",
-          "playground": "what-the-grid-sees",
-          "figure": "three",
-          "notebook": "notebooks/rans-les-dns.ipynb",
-          "scripts": [
-            "turb.js",
-            "channel.js"
-          ]
-        },
-        {
-          "slug": "subgrid-models",
-          "title": "Filtering and Subgrid Models",
-          "level": "Graduate",
-          "summary": "What a filter removes, what a model must take out, and two ways to test it against direct simulation.",
-          "description": "Filtering and subgrid models for large-eddy simulation: notes and slides to write on, live figures, practice problems with worked solutions and a Colab notebook. Subgrid stress, energy transfer, Smagorinsky model and Lilly’s constant, a priori and a posteriori tests, dynamic procedure, WALE and Vreman models.",
-          "playground": "what-the-grid-sees",
-          "figure": "field",
-          "notebook": "notebooks/subgrid-models.ipynb",
-          "scripts": [
-            "numerics.js",
-            "turb.js",
-            "hit.js"
-          ]
-        }
-      ]
+      "title": "Turbulence and large-eddy simulation"
     },
     {
       "n": 12,
@@ -681,7 +635,36 @@
     {
       "n": 14,
       "group": "Simulation and real environments",
-      "title": "Air mobility and drones"
+      "title": "Air mobility and drones",
+      "summary": "Aircraft that hover: how rotors make thrust, what happens when they are close together, and how drones fly in the wind of a city.",
+      "sections": [
+        {
+          "slug": "rotor-momentum-theory",
+          "title": "How a Rotor Makes Thrust",
+          "level": "Undergraduate, with two graduate pages",
+          "summary": "Why a large rotor needs less power, how long a battery lasts, what is dangerous about a slow descent, and why flying forward is cheaper than hovering.",
+          "description": "Momentum theory of rotors: notes and slides to write on, live figures, practice problems with worked solutions, a playground and a Colab notebook. Actuator disk, disk loading, figure of merit, battery mass, climb, vortex ring state, forward flight, inflow lag.",
+          "playground": "rotor-power",
+          "figure": "tube",
+          "notebook": "notebooks/rotor-momentum-theory.ipynb",
+          "scripts": [
+            "rotor.js"
+          ]
+        },
+        {
+          "slug": "blade-element-theory",
+          "title": "Blade Elements and Tip Loss",
+          "level": "Undergraduate, with two graduate pages",
+          "summary": "How the shape of a blade makes thrust: pitch, twist, tip loss and blade loading, what a gust does to a hovering rotor, and what changes in forward flight.",
+          "description": "Blade element theory of rotors: notes and slides to write on, live figures, practice problems with worked solutions, a playground and a Colab notebook. Inflow angle, blade element momentum theory, ideal twist, Prandtl’s tip loss, blade loading, gust response, advancing and retreating blade.",
+          "playground": "blade-design",
+          "figure": "triangle",
+          "notebook": "notebooks/blade-element-theory.ipynb",
+          "scripts": [
+            "rotor.js"
+          ]
+        }
+      ]
     },
     {
       "n": 15,
@@ -1432,25 +1415,25 @@
       ]
     },
     {
-      "slug": "how-long-to-average",
-      "title": "How Long to Average?",
-      "summary": "Measure a turbulent wind 240 times. How far apart are the means, and how long must a record be?",
-      "description": "Interactive averaging error: change the averaging time, the integral time scale and the turbulence intensity, and compare the scatter of 240 records with the theory.",
-      "image_alt": "A turbulent record, its running mean inside a narrowing band, and a histogram of the results of many records",
-      "section": "turbulence-statistics",
+      "slug": "rotor-power",
+      "title": "Rotor Power",
+      "summary": "Give a drone or an air taxi its mass and rotors, fly it from hover to cruise, and see where the power goes and how long the battery lasts.",
+      "description": "Interactive momentum theory of rotors: slipstream, induced velocity, induced, profile and parasite power, longest flight and longest range for a chosen mass, rotor size, drag area and battery.",
+      "image_alt": "Rotor with its slipstream tilted by the forward speed, the power over the speed with its three parts, and a table of values",
+      "section": "rotor-momentum-theory",
       "scripts": [
-        "turb.js"
+        "rotor.js"
       ]
     },
     {
-      "slug": "what-the-grid-sees",
-      "title": "What the Grid Sees",
-      "summary": "One turbulent flow, three methods. Choose the grid and see how much of the energy it holds.",
-      "description": "Interactive comparison of DNS, LES and RANS: choose the cells and the Reynolds number, and see the resolved eddies, the energy spectrum and the number of cells.",
-      "image_alt": "A field of eddies seen through a grid, and the energy spectrum with the resolved part shaded",
-      "section": "rans-les-dns",
+      "slug": "blade-design",
+      "title": "Blade Design",
+      "summary": "Shape a rotor blade with pitch, twist, chord and taper. See its thrust, angle of attack and inflow from hub to tip, and look for the best figure of merit.",
+      "description": "Interactive blade element momentum theory: thrust, inflow and angle of attack along a rotor blade with tip loss and stall, thrust and power coefficients and figure of merit for a chosen pitch, twist, chord, taper and number of blades.",
+      "image_alt": "Rotor from above, the thrust and the angle of attack along the blade, the figure of merit over the blade loading and a table of values",
+      "section": "blade-element-theory",
       "scripts": [
-        "turb.js"
+        "rotor.js"
       ]
     }
   ],

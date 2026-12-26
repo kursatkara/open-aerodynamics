@@ -1,0 +1,67 @@
+(function () {
+  const { K, BLUE, RED, GREEN, ORANGE, GRAY, BODY, range, fx, num, terms, rows, OLD, tx, n } = Play.kit, { sqrt, max, min, abs, PI, cos, sin, atan2, hypot, round } = Math, RHO = 1.225, G0 = 9.81;
+  /* ---------- a drone with v.n rotors in steady flight with the speed V and the climb speed C: momentum theory after Glauert ---------- */
+  const KAP = 1.2, SIG = 0.1, CD = 0.025, CL = 0.71, kept = new Map();      // CL = mean lift coefficient of the blades in hover: it sets the tip speed
+  function point(v, V, C) {
+    const A = v.n * PI * v.R * v.R, W = v.m * G0, D = 0.5 * RHO * V * V * v.f, T = hypot(W, D), al = atan2(D, W), vh = sqrt(T / 2 / RHO / A), vt = sqrt(6 * W / (RHO * A * SIG * CL)), X = V * cos(al) - C * sin(al), N = V * sin(al) + C * cos(al);
+    const gl = () => { let a = 0, b = 3 * vh; for (let i = 0; i < 50; i++) { const q = (a + b) / 2; if (q - vh * vh / hypot(X, N + q) > 0) b = q; else a = q; } return (a + b) / 2; }, q = min(1, V / vh), vi = C >= 0 ? gl() : (1 - q) * vh * ROTOR.climb(C / vh) + (q ? q * gl() : 0);
+    const ind = KAP * T * vi, prof = RHO * A * vt ** 3 * SIG * CD / 8 * (1 + 4.65 * (X / vt) ** 2), par = D * V, up = W * C, P = ind + prof + par + up; return { V, T, al, vh, vt, vi, N, X, ind, prof, par, up, P, DL: T / A, ring: C / vh < -0.6 && C / vh > -1.5 && V < 0.9 * vh };
+  }
+  function solve(v) {
+    const key = [v.V, v.C, v.m, v.R, v.n, v.f, v.b].join(); if (kept.has(key)) return kept.get(key); const l = range(126, i => point(v, i / 5, v.C)), h = point(v, 0, 0), now = point(v, v.V, v.C), end = l.reduce((a, b) => (b.P < a.P ? b : a)), far = l.slice(3).reduce((a, b) => (b.P / b.V < a.P / a.V ? b : a)), E = v.b / 100 * v.m * 200 * 3600 * 0.7;
+    const S = { l, h, now, end, far, E, t: now.P > 0 ? E / now.P : Infinity }; if (kept.size > 90) kept.clear(); kept.set(key, S); return S;
+  }
+  const CAM = { V: 0, C: 0, m: 1.5, R: 0.12, n: 4, f: 0.015, b: 30 };
+  Play.add({
+    id: 'rotor-power', name: 'Rotor power', theory: { solve, point },
+    params: [num('V', 'Forward speed, m/s', 0, 0, 25, 0.5), num('C', 'Climb speed, m/s', 0, -8, 8, 0.5), num('m', 'Mass, kg', 1.5, 0.5, 8, 0.1), num('R', 'Radius of a rotor, m', 0.12, 0.08, 0.35, 0.01), num('n', 'Number of rotors', 4, 1, 8, 1), num('f', 'Drag area, m²', 0.015, 0.002, 0.05, 0.001), num('b', 'Battery, % of the mass', 30, 10, 60, 1)],
+    play: {
+      about: 'Fly a drone from hover to cruise, see where its power goes and how long the battery lasts.', still: true, glide: ['V', 'C', 'm', 'R'],
+      runs: [{ name: 'Speed up', path: () => [{ set: { V: 0 }, s: 0 }, { set: { V: 25 }, s: 9 }] }, { name: 'Sink into the wake', path: () => [{ set: { V: 0, C: 0 }, s: 0 }, { set: { C: -8 }, s: 7 }, { set: { C: 0 }, s: 1 }] }],
+      steps: [
+        { name: 'Larger rotors', ask: 'We double the radius of the rotors of this drone and keep its mass. What happens to the power in hover?', pick: ['It doubles', 'It stays the same', 'It falls to about half'], right: 2, from: CAM, set: { ...CAM, R: 0.24 }, vs: true, then: 'It falls from 130 W to 65 W, exactly half. The disk area is four times as large, so the induced velocity halves. The tip speed halves too, and with it the profile power.' },
+        { name: 'More weight', ask: 'The drone picks up a load that doubles its mass. By which factor does the power in hover grow?', pick: ['1.4', '2', '2.8'], right: 2, from: CAM, set: { ...CAM, m: 3 }, vs: true, then: 'By 2.8, which is 2 to the power 3/2. The thrust doubles, and the induced velocity grows with the square root of 2.' },
+        { name: 'Hover or fly', ask: 'You want the drone to stay in the air as long as possible. What should it do?', pick: ['Hover', 'Fly slowly forward', 'Fly as fast as it can'], right: 1, from: CAM, set: { ...CAM, V: 11 }, vs: true, then: 'Fly at about 11 m/s. The power is 27% lower than in hover, because the rotors meet more air and need less induced velocity. Beyond this speed the drag of the body takes over.' },
+        { name: 'Down through the wake', ask: 'The drone sinks vertically at 5 m/s. What is the risk?', pick: ['None, it saves power', 'The rotor sinks into its own wake', 'The rotor turns backward'], right: 1, from: CAM, set: { ...CAM, C: -5 }, then: 'The tip vortices stay around the rotor and form a ring. Thrust fluctuates. The induced velocity is now much larger than in hover, so little power is saved. Flying forward ends it.' },
+        { name: 'Drag', ask: 'We halve the drag area. Which of the two best speeds moves more?', pick: ['The one for the longest flight', 'The one for the longest range', 'Neither moves'], right: 1, from: { ...CAM, V: 17 }, set: { ...CAM, V: 21, f: 0.0075 }, vs: true, then: 'The one for the longest range, from 17 to 21 m/s. The one for the longest flight goes from 11 to 13 m/s. At high speed the drag of the body matters most.' }
+      ],
+      lesson: [
+        { say: 'Hover. The rotors draw air from above and push it down. The jet below is twice as fast as the air at the disk.', set: CAM },
+        { say: 'Most of the power is induced power, the price for moving air down. The rest is drag of the blades.', set: CAM },
+        { say: 'At 6 m/s the wake is blown back. The rotors now meet more air and move it down more slowly.', set: { ...CAM, V: 6 } },
+        { say: 'At 11 m/s the power is lowest. This speed gives the longest time in the air.', set: { ...CAM, V: 11 } },
+        { say: 'At 17 m/s the power per distance is lowest: the tangent from the origin touches the curve. This speed gives the longest range.', set: { ...CAM, V: 17 } },
+        { say: 'At 24 m/s the drag of the body takes most of the power, and the drone leans forward.', set: { ...CAM, V: 24 } }
+      ]
+    },
+    make(f, v) {
+      const S = solve(v), Q = v.ref && solve(v.ref), q = S.now, cx = 350, cy = 250, L = 150, al = q.al, co = cos(al), si = sin(al), P = (a, b) => [cx + a * co - b * si, cy - a * si - b * co];      // a along the disk (to the rear), b along the thrust
+      f.text(60, 40, 'One rotor from the side, flight to the left', { at: 0, size: 28 });
+      // slipstream: velocities relative to the drone, air comes from the left with V and from above with C
+      const u0 = q.X, vh = q.vh, path = a => { let x = a, z = 0; const o = [[a, 0]], down = q.N + q.vi, h = 0.03; for (let i = 0; i < 90; i++) { const s = i * h, g = 1 + s / sqrt(1 + s * s), w = q.N + q.vi * g, sp = hypot(u0, w) || 1e-6; const c = a / sqrt(abs(g) || 1); x = c + (u0 / (abs(w) < 0.15 * vh ? 0.15 * vh : w)) * -z; z -= h * w / max(sp, 0.3 * vh); o.push([x, z]); if (z < -2.2 || x > 3.4 || z > 1.3) break; } return o; };
+      const up = a => { const o = []; for (let i = 60; i >= 0; i--) { const s = i * 0.025, g = 1 - s / sqrt(1 + s * s), w = q.N + q.vi * g, r = a * sqrt((q.N + q.vi) / max(w, 0.12 * vh)); o.push([max(-3, min(3, r)) - s * u0 / max(w, 0.12 * vh), s]); } return o.filter(p => p[0] > -1.9 && p[0] < 2.4 && p[1] < 1.2); };
+      const map = l => l.map(([a, b]) => P(a * L, b * L)).filter(p => p[1] < 560 && p[0] < 850);
+      if (!q.ring) { const e1 = map(path(-1)), e2 = map(path(1)); f.line([...e1, ...e2.slice().reverse()], { area: true, fill: true, c: 'soft', w: 0 }); [-1, 1].forEach(a => f.line(map(path(a)), { c: BLUE, w: 4 })); [-0.5, 0, 0.5].forEach(a => f.line(map(path(a)), { c: BLUE, w: 2, dash: 'dash' })); if (q.N + q.vi > 0) [-1, -0.5, 0, 0.5, 1].forEach(a => f.line(map(up(a)), { c: BLUE, w: abs(a) === 1 ? 3 : 2, dash: 'dash' })); }
+      else [-1, 1].forEach(s => { const c = P(s * 1.25 * L, 6); [36, 62].forEach(r => f.arc(c, r, 0.4, 5.9, { c: RED, w: 3.5 })); });
+      f.line([P(-L, 0), P(L, 0)], { w: 10, c: K }).line([P(0, 0), P(0, -34)], { w: 6, c: 'body' }).line([P(-46, -34), P(46, -34), P(36, -62), P(-36, -62), P(-46, -34)], { ...BODY, w: 3 }).arrow(P(0, 6), P(0, 130), { c: ORANGE, w: 7 }).text(P(0, 142)[0] + 22, P(0, 142)[1], 'T', { at: 0, c: ORANGE, halo: true });
+      f.text(60, 600, `v_i = ${fx(q.vi, 1)} m/s, tilt ${fx(al * 180 / PI, 0)}°`, { at: 0, size: 26, c: BLUE });
+      // where the power goes: a bar
+      const parts = [['induced', q.ind, BLUE], ['blade drag', q.prof, GRAY], ['body drag', q.par, RED], ['climb', max(0, q.up), GREEN]], sum = parts.reduce((s, p) => s + p[1], 0); let x = 60; parts.forEach(([t, p, c]) => { const w = 680 * p / sum; if (w > 3) f.line([[x, 640], [x + w, 640], [x + w, 690], [x, 690], [x, 640]], { area: true, fill: true, c, w: 0 }); x += w; });
+      parts.forEach(([t, p, c], i) => f.text(60 + 176 * i, 722, t, { at: 0, size: 24, c }).text(60 + 176 * i, 754, `${fx(p, 0)} W`, { at: 0, size: 24, c }));
+      if (q.up < 0) f.text(60, 800, `The descent gives back ${fx(-q.up, 0)} W.`, { at: 0, size: 24, c: GREEN });
+      // power curve
+      const lim = f.reach(1, max(1.35 * S.h.P, 1.15 * max(0, q.P), Q ? 1.35 * Q.h.P : 0)), t = Play.kit.nice(lim / 5), B = f.axes({ x: 910, y: 80, w: 600, h: 320, xr: [0, 25], yr: [0, lim], xt: [0, 5, 10, 15, 20, 25], yt: range(12, i => i * t).filter(a => a <= lim), dx: 0, dy: 0, xl: '', yl: '' }), C = (l, g, o) => { let p = []; l.forEach(a => { const y = g(a); if (y >= 0 && y <= lim) p.push(B(a.V, y)); else { f.line(p, o); p = []; } }); f.line(p, o); };
+      f.text(910, 30, 'Power, W, over the speed, m/s', { at: 0, size: 28 }); if (v.C === 0) { const k = S.far.P / S.far.V, e = min(25, lim / k); f.line([B(0, 0), B(e, e * k)], { c: GREEN, w: 2.5, dash: 'dash' }); } if (Q) C(Q.l, a => a.P, OLD);
+      C(S.l, a => a.ind, { c: BLUE, w: 3 }); C(S.l, a => a.prof, { c: GRAY, w: 3 }); C(S.l, a => a.par, { c: RED, w: 3 }); C(S.l, a => a.P, { c: ORANGE, w: 5.5 }); if (v.C === 0) f.dot(B(S.far.V, S.far.P), { c: GREEN, w: 10 }); if (q.P >= 0 && q.P <= lim) f.dot(B(v.V, q.P), { c: ORANGE, w: 14 });
+      const min_ = s => (s < 3e4 ? fx(s / 60, 0) + ' min' : '—'), facts = S => [['Disk loading, N/m²', fx(S.now.DL, 0)], ['Power now', fx(S.now.P, 0) + ' W', ORANGE], ['Power in hover', fx(S.h.P, 0) + ' W'], ['Flight time now', min_(S.t), ORANGE], ['Longest flight', `${fx(S.end.V, 0)} m/s, ${min_(S.E / S.end.P)}`], ['Longest range', `${fx(S.far.V, 0)} m/s, ${fx(S.E / S.far.P * S.far.V / 1000, 0)} km`, GREEN]]; rows(f, 960, 520, facts(S), v, Q && facts(Q));
+      f.tip = (px, py) => {
+        if (px < 880 && py < 610) return { title: 'Induced velocity', tex: tx`v_h=\sqrt{\frac{T}{2\rho A}}=${n(q.vh, 2)}\,\text{m/s}\\ v_i=${n(q.vi, 2)}\,\text{m/s}`, say: q.ring ? 'Momentum theory does not hold here. The value comes from a fit to measurements.' : 'In forward flight v follows from Glauert’s formula.' };
+        if (px < 880) return { title: 'Parts of the power', tex: tx`P=\kappa Tv_i+P_0(1+4.65\mu^2)+Dv`, say: `With a climb, the weight times the climb speed is added: ${fx(q.up, 0)} W.` };
+        if (py < 440) { const V = max(0, min(25, (px - 910) / 24)), a = point(v, V, v.C); return { title: `At ${fx(V, 1)} m/s`, tex: tx`P=${n(a.ind, 0)}+${n(a.prof, 0)}+${n(a.par, 0)}${a.up ? (a.up > 0 ? '+' : '') + n(a.up, 0) : ''}=${n(a.P, 0)}\,\text{W}`, say: 'Induced, blade drag, body drag' + (a.up ? ', climb.' : '.') }; }
+        return { title: 'Energy of the battery', tex: tx`E=${n(v.b / 100 * v.m, 2)}\,\text{kg}\cdot200\,\text{Wh/kg}\cdot0.7=${n(S.E / 3600, 0)}\,\text{Wh}`, say: '70% of the energy reaches the shafts, and the battery is emptied completely.' };
+      };
+      terms(f, 'momentum theory with Glauert’s formula, κ = 1.2, solidity 0.1, blade drag 0.025. Rotors do not disturb each other. Slow descent: fit to measurements.');
+      return q.ring ? 'The drone sinks into its own wake: vortex ring state. The numbers are only a rough guide here.' : `The drone needs ${fx(q.P, 0)} W, ${fx(100 * q.P / S.h.P, 0)}% of the power in hover.`;
+    }
+  });
+})();
