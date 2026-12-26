@@ -1,0 +1,12 @@
+{
+  "gip": "\\frac{d}{dy}\\left(\\bar\\rho\\,\\frac{dU}{dy}\\right)=0",
+  "Mr": "M_r(y)=\\frac{U(y)-c_r}{a(y)}",
+  "rayleigh": "\\frac{d}{dy}\\left(\\frac{T}{(U-c)^2}\\,\\frac{d\\hat p}{dy}\\right)-\\alpha^2\\,\\frac{T}{(U-c)^2}\\left(1-M_r^2\\right)\\hat p=0",
+  "quarter": "\\alpha_r\\int_0^{y_a}\\sqrt{M_r^2-1}\\;dy\\approx\\frac\\pi2",
+  "freq": "f=\\frac{\\omega}{2\\pi}=\\frac{c_r}{\\lambda}\\approx\\frac{0.9\\,u_e}{2\\text{ to }2.7\\;\\delta}",
+  "wave": "q'(x,y,t)=\\hat q(y)\\,e^{i(\\alpha x+\\beta z-\\omega t)}+\\text{c.c.}",
+  "system": "\\frac{d\\mathbf z}{dy}=\\mathbf A(y;\\alpha,\\beta,\\omega,R)\\,\\mathbf z,\\qquad\\mathbf z=\\left(\\hat u,\\hat v,\\hat T,\\hat w,\\;\\hat u_y,\\hat p,\\hat T_y,\\hat w_y\\right)",
+  "riccati": "\\mathbf S'=\\mathbf A_{12}+\\mathbf A_{11}\\mathbf S-\\mathbf S\\mathbf A_{22}-\\mathbf S\\mathbf A_{21}\\mathbf S,\\qquad\\det\\mathbf S(0)=0",
+  "N": "N(x)=\\int_{x_0}^{x}-\\alpha_i\\,dx,\\qquad R=\\sqrt{Re_x},\\quad F=\\frac{\\omega\\nu_e}{u_e^2}=\\frac{\\omega\\ell/u_e}{R}",
+  "cone": "N=6\\int_{R_0}^{R}-\\alpha_i\\ell\\;dR,\\qquad Re_x=3R^2"
+}
