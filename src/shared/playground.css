@@ -28,6 +28,7 @@
 .playtip .shut{position:absolute;right:6px;top:6px;border:0;background:transparent;color:var(--muted);font:600 18px/1 var(--f-body);padding:4px 7px;cursor:pointer}
 .playtip .shut:hover{color:var(--accent)}
 .playctl{display:flex;flex-direction:column;gap:14px}
+.playctl .ctl label{display:block}
 .playctl .ctl input[type=text]{width:100%;font-family:var(--f-num);font-size:15px;padding:5px 6px;border:1px solid var(--line);border-radius:0;background:var(--soft);color:var(--ink)}
 .playbad{color:var(--bad)}
 @media (max-width:860px){.playctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}}
