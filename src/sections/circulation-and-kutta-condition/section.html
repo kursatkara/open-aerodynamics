@@ -1,0 +1,351 @@
+<!-- One source for the notes and the slides. The comment at the top of ../thin-airfoil-theory/section.html lists what can be used. -->
+
+<!-- ===================================================== the idea ===================================================== -->
+<section class="page" id="n-idea" data-title="The idea">
+  <div class="first">
+    <p class="eyebrow">Airfoils</p>
+    <h1>Circulation and the Kutta Condition</h1>
+    <dl class="facts">
+      <div><dt>Level</dt><dd>Undergraduate. Two pages near the end are for graduate students.</dd></div>
+      <div><dt>Before you start</dt><dd>Potential flow, Bernoulli’s equation, and the line integral of a vector.</dd></div>
+      <div><dt>Afterwards you can</dt><dd>find the lift of an airfoil from its circulation, say why the trailing edge fixes the circulation, and explain where it comes from when an airfoil starts to move.</dd></div>
+    </dl>
+  </div>
+  <div class="r"><div>
+    <h2>The idea</h2>
+    <p>An airfoil at a given angle in a given stream has one lift. The theory of inviscid flow, however, offers infinitely many flows around it. In all of them the surface is a streamline. They differ in one number, the <b>circulation</b> \(\Gamma\), and the lift is proportional to it.</p>
+    <p>The figure shows three of these flows. In a real flow only the middle one appears. The rule that picks it is called the <b>Kutta condition</b>: the air leaves the sharp trailing edge smoothly.</p>
+  </div><aside>\(\Gamma\) is positive clockwise in these notes. With the freestream from left to right a positive \(\Gamma\) then lifts the airfoil.</aside></div>
+  {{fig:three}}
+  <div class="r"><div>
+    <p>This section answers three questions:</p>
+    <ul>
+      <li>How does \(\Gamma\) give the lift? Through the Kutta–Joukowski theorem.</li>
+      <li>What fixes \(\Gamma\)? The trailing edge, and behind it viscosity.</li>
+      <li>Where does \(\Gamma\) come from, if the air had none at the start? An airfoil that starts leaves a vortex behind.</li>
+    </ul>
+  </div></div>
+</section>
+
+<section class="slide title" id="s-title" data-title="Circulation and the Kutta condition">
+  <p class="eyebrow">Airfoils</p>
+  <h2>Circulation and the Kutta Condition</h2>
+  <p class="big">Inviscid theory offers infinitely many flows around an airfoil. Which one is real?</p>
+  {{fig:three}}
+</section>
+
+<!-- ===================================================== circulation ===================================================== -->
+<section class="page" id="n-circulation" data-title="Circulation and lift">
+  <h2>Circulation and lift</h2>
+  <div class="pair">{{fig:loop}}<div>
+    <p>Take a closed curve \(C\) in the flow, go around it once counterclockwise, and add up the velocity along the path:</p>
+    {{eq:def}}
+    <p>The minus sign makes a clockwise flow positive. By Stokes’ theorem the same number is the vorticity \(\omega\) in the area \(S\) inside:</p>
+    {{eq:stokes}}
+  </div></div>
+  <div class="r"><div>
+    <p>Outside of the boundary layers and the wake the flow has no vorticity. So every curve around the airfoil in this region gives the same \(\Gamma\), however large it is. Shrink the curve onto the airfoil, and \(\Gamma\) becomes the difference between the speeds above and below:</p>
+    {{eq:sheetc}}
+    <p><b>The Kutta–Joukowski theorem.</b> For a body of any shape in a steady, inviscid, incompressible flow, the force per unit span is at right angles to the freestream, and</p>
+    {{eq:kj}}
+    {{eq:clg}}
+    <p>The theorem contains no shape. The shape enters only through \(\Gamma\).</p>
+    <div class="key"><b>To remember.</b> Circulation does not mean that air particles run around the airfoil. It means that the air above is faster than the air below, by \(\Gamma/c\) on average.</div>
+  </div><aside>Kutta (1902) and Joukowski (1906) found the theorem independently. A proof takes a large circle around the body: far away the body looks like a vortex, and half of the lift is pressure on the circle, half is momentum through it.</aside></div>
+  <h3>Example 1: a circulation in numbers</h3>
+  <div class="r"><div>
+    <p class="problem">An airfoil with \(c=1.5\) m has \(c_l=0.8\) at \(V_\infty=60\) m/s and \(\rho_\infty=1.225\) kg/m³. Find \(\Gamma\), \(L'\), and the mean difference between the speeds on the two sides.</p>
+    <p>\(\Gamma=\tfrac12c_lV_\infty c=\mathbf{{{v:e1.G}}}\) m²/s, and \(L'=1.225(60)({{v:e1.G}})=\mathbf{{{v:e1.L}}}\) N/m. The mean difference is \(\Gamma/c=\mathbf{{{v:e1.du}}}\) m/s, or {{v:e1.du%}}% of \(V_\infty\).</p>
+  </div></div>
+</section>
+
+<section class="slide" id="s-circulation" data-title="Circulation">
+  <h2>Circulation measures how much faster the air is above</h2>
+  <div class="c2"><div>{{fig:loop}}</div><div>
+    {{eq:def}}
+    {{eq:sheetc}}
+    <p>Every curve around the airfoil gives the same \(\Gamma\), as long as no vorticity lies between them.</p>
+    <p class="ask">What is \(\Gamma\) for a curve that does not enclose the airfoil?</p>
+  </div></div>
+</section>
+
+<section class="slide" id="s-kj" data-title="The Kutta–Joukowski theorem">
+  <h2>The Kutta–Joukowski theorem</h2>
+  <div class="c2 w"><div>
+    {{eq:kj}}
+    {{eq:clg}}
+    <p>For any shape, in steady, inviscid, incompressible flow. The shape enters only through \(\Gamma\).</p>
+    <p class="tag">Example 1</p>
+    <p>\(c=1.5\) m, \(c_l=0.8\), \(V_\infty=60\) m/s: \(\Gamma={{v:e1.G}}\) m²/s, \(L'={{v:e1.L}}\) N/m</p>
+  </div><div class="space"><span>Derive \(c_l=2\Gamma/(V_\infty c)\)</span></div></div>
+</section>
+
+<!-- ===================================================== cylinder ===================================================== -->
+<section class="page" id="n-cylinder" data-title="The lifting cylinder">
+  <h2>The lifting cylinder</h2>
+  <div class="r"><div>
+    <p>The circle is the one body for which every flow can be written down at once. A uniform stream, a doublet and a vortex in the center give, on the surface of a cylinder of radius \(R\),</p>
+    {{eq:vt}}
+    <p>with \(\theta\) counterclockwise from the rear. Any value of \(\Gamma\) is allowed: the vortex adds a flow in circles, and the surface stays a streamline. The circulation shows in the <b>stagnation points</b>, where \(V_\theta=0\):</p>
+    {{eq:stag}}
+    <p>With growing \(\Gamma\) they move from the front and the rear toward the bottom. The pressure follows from Bernoulli’s equation:</p>
+    {{eq:cylcp}}
+    <p>and its integral is \(L'=\rho_\infty V_\infty\Gamma\), with no drag.</p>
+  </div><aside>With \(\Gamma=4\pi V_\infty R\) the two stagnation points meet at the bottom, and \(c_l\), based on the diameter, is \(4\pi\). With more they leave the surface.</aside></div>
+  <h3>Example 2: a cylinder with circulation</h3>
+  <div class="r"><div>
+    <p class="problem">A cylinder with \(R=0.3\) m in a stream of 15 m/s has \(\Gamma=9\) m²/s. Find the stagnation points, the lift, and the pressure coefficients at the top and the bottom.</p>
+    <table><tr><th>Quantity</th><th>Relation</th><th>Result</th></tr>
+      <tr><td>\(\sin\theta_s\)</td><td>\(-\dfrac{9}{4\pi(15)(0.3)}\)</td><td>\(-{{v:e2.s}}\): \(\theta_s=-{{v:e2.th}}^\circ\) and \(180^\circ+{{v:e2.th}}^\circ\)</td></tr>
+      <tr><td>\(L'\)</td><td>\(1.225(15)(9)\)</td><td>{{v:e2.L}} N/m</td></tr>
+      <tr><td>\(c_l\)</td><td>\(\Gamma/(V_\infty R)\)</td><td>{{v:e2.cl}}</td></tr>
+      <tr><td>\(C_p\), top</td><td>{{ref:cylcp}}, \(\theta=90^\circ\)</td><td>{{v:e2.cp}}</td></tr>
+      <tr><td>\(C_p\), bottom</td><td>{{ref:cylcp}}, \(\theta=-90^\circ\)</td><td>{{v:e2.cpb}}</td></tr></table>
+  </div><aside>A smooth cylinder has nothing that fixes \(\Gamma\). One has to spin it, here at about {{v:e2.rpm}} revolutions per minute if the surface moved with the vortex. In a real flow the wake reduces the effect. An airfoil needs no motor: its sharp edge does the work.</aside></div>
+  <div class="lines"><span>Show that the lift is \(\rho_\infty V_\infty\Gamma\): integrate \(-C_p\sin\theta\) over the surface</span></div>
+</section>
+
+<section class="slide" id="s-cylinder" data-title="The lifting cylinder">
+  <h2>On a cylinder every \(\boldsymbol\Gamma\) is possible</h2>
+  <div class="c2"><div>
+    {{eq:vt}}
+    {{eq:stag}}
+    <p>More circulation moves both stagnation points down.</p>
+    <p class="ask">A smooth cylinder has no trailing edge. What decides its circulation?</p>
+  </div><div class="space"><span>Sketch the streamlines for \(\Gamma=0\) and for \(\Gamma=2\pi V_\infty R\)</span></div></div>
+</section>
+
+<section class="slide" id="s-example2" data-title="Example 2">
+  <h2>Example 2: a cylinder with circulation</h2>
+  <p>\(R=0.3\) m, \(V_\infty=15\) m/s, \(\Gamma=9\) m²/s, \(\rho_\infty=1.225\) kg/m³. Find \(\theta_s\), \(L'\), \(c_l\), and \(C_p\) at the top and the bottom.</p>
+  <div class="space tall"><span>Solution</span></div>
+  <p class="foot">Answers: \(\theta_s=-{{v:e2.th}}^\circ\) and \(180^\circ+{{v:e2.th}}^\circ\), \(L'={{v:e2.L}}\) N/m, \(c_l={{v:e2.cl}}\), \(C_p={{v:e2.cp}}\) and \({{v:e2.cpb}}\)</p>
+</section>
+
+<!-- ===================================================== Kutta ===================================================== -->
+<section class="page" id="n-kutta" data-title="The Kutta condition">
+  <h2>The Kutta condition</h2>
+  <div class="r"><div>
+    <p>At a sharp convex corner a potential flow that goes around it has an infinite speed, and so an infinitely low pressure at the corner itself. Behind the corner the pressure would have to rise at once from there. No boundary layer can follow such a rise. The air separates at the edge, and within a short time the flow changes until it no longer has to go around.</p>
+    <p>The <b>Kutta condition</b> puts this result into inviscid theory: <i>the circulation around an airfoil with a sharp trailing edge has the value with which the flow leaves the edge smoothly.</i> For a steady flow this means</p>
+    {{eq:kutta}}
+  </div><aside>M. W. Kutta used this condition in 1902 for the lift of a circular-arc airfoil, after the gliders of Lilienthal.</aside></div>
+  <div class="pair">{{fig:edge}}<div>
+    <p>At an edge with an angle the flow along the upper side and the flow along the lower side point in different directions. One point cannot have two velocities, so both are zero.</p>
+    <p>At a cusp the directions are the same. Bernoulli’s equation with equal pressure on both sides then demands equal speeds, but not zero.</p>
+  </div></div>
+  <div class="r"><div>
+    <p>In both cases the strength of the vortex sheet on the surface, \(\gamma=u_{\text{upper}}-u_{\text{lower}}\), vanishes at the trailing edge: \(\gamma(\text{TE})=0\). In this form thin airfoil theory and panel methods use it.</p>
+    <div class="key"><b>To remember.</b> The Kutta condition is not a law of inviscid flow. It is the trace that viscosity leaves in a theory without viscosity. It fixes the lift, which hardly depends on the viscosity, although without viscosity there would be none.</div>
+    <h3>When it fails</h3>
+    <ul>
+      <li>When the flow separates well ahead of the trailing edge, as in a stall, the circulation is much smaller.</li>
+      <li>When the edge is rounded or blunt, the rear stagnation point can move, and jets blown over it control the lift.</li>
+      <li>When \(\alpha\) or the flow changes rapidly, within the time the air needs to pass a small part of the chord, there can be a load at the edge.</li>
+    </ul>
+  </div></div>
+</section>
+
+<section class="slide" id="s-kutta" data-title="The Kutta condition">
+  <h2>The flow leaves a sharp trailing edge smoothly</h2>
+  <div class="c2"><div>{{fig:edge}}</div><div>
+    {{eq:kutta}}
+    <p>In both cases \(p_{\text{upper}}=p_{\text{lower}}\) at the edge, and the vortex sheet ends with \(\gamma(\text{TE})=0\).</p>
+    <p class="ask">What would the pressure be at the edge if the air turned around it?</p>
+  </div></div>
+</section>
+
+<section class="page" id="n-explore" data-title="See it change">
+  <h2>See it change</h2>
+  <p>The orange lines are the streamlines that end and begin at the airfoil. Set the circulation yourself, and look at the trailing edge and at the pressure there.</p>
+  {{fig:kutta}}
+  <div class="r"><div>
+    <h3>Try this</h3>
+    <ol>
+      <li>Set the circulation to 0. Where does the rear streamline leave? What does \(C_p\) do at \(x/c=1\)?</li>
+      <li>Raise it in steps. At which value do both curves of \(C_p\) meet at the trailing edge?</li>
+      <li>Go on to 150%. On which side is the peak at the edge now?</li>
+      <li>With camber, find the angle at which the Kutta condition gives no circulation.</li>
+    </ol>
+  </div><aside>The edge of this airfoil is a cusp, so its speed with the right circulation is near \(V_\infty\) and not zero.</aside></div>
+  <div class="lines"><span>What I found</span></div>
+</section>
+
+<section class="slide" id="s-live" data-title="Live: find the circulation">
+  <h2>Find the circulation with which the air leaves the edge smoothly</h2>
+  {{fig:kutta}}
+</section>
+
+<!-- ===================================================== Joukowski ===================================================== -->
+<section class="page" id="n-joukowski" data-title="An exact solution">
+  <h2>An exact solution: the Joukowski airfoil</h2>
+  <div class="r"><div>
+    <p>A conformal transformation turns the flow around a circle, in the plane of the complex number \(\zeta\), into the flow around an airfoil in the plane of \(z\):</p>
+    {{eq:map}}
+  </div></div>
+  {{fig:map}}
+  <div class="r"><div>
+    <p>The circle passes through \(\zeta=b\), and its center lies at \((-\varepsilon,h)\). Its radius and the angle of its rear point are</p>
+    {{eq:circle}}
+    <p>\(\Gamma\) stays the same, and the speeds change by the stretching of the map:</p>
+    {{eq:speed}}
+    <p>At \(\zeta=b\) the derivative is zero, so \(V_\zeta\) must be zero there too, or the speed at the edge is infinite. The Kutta condition reads: <i>the rear stagnation point of the circle lies at \(b\)</i>, at the angle \(-(\alpha+\beta)\) from the freestream. With {{ref:stag}},</p>
+    {{eq:gammak}}
+    {{eq:clj}}
+  </div><aside>For \(\varepsilon=h=0\) the circle becomes a flat plate with \(a=b\), \(c=4b\) and \(c_l=2\pi\sin\alpha\). For small \(\varepsilon\) the thickness ratio is \(1.30\,\varepsilon/b\), and the lift slope grows by about \(0.77\,t/c\).</aside></div>
+  <h3>Example 3: lift from the circle</h3>
+  <div class="r"><div>
+    <p class="problem">A symmetric Joukowski airfoil has \(\varepsilon=0.1b\). Find \(c_l\) at \(\alpha=5^\circ\).</p>
+    <p>The nose is the image of \(\zeta=-1.2b\): \(z=-1.2b-b/1.2\), the edge is at \(2b\), and \(c={{v:e3.c}}\,b\). With \(a={{v:e3.a}}\,b\), \(\Gamma=4\pi(1.1)\sin5^\circ\,bV_\infty={{v:e3.G}}\,bV_\infty\) and \(c_l=2\Gamma/(V_\infty c)=\mathbf{{{v:e3.cl}}}\). The flat plate has {{v:e3.flat}}.</p>
+  </div></div>
+</section>
+
+<section class="slide" id="s-joukowski" data-title="The Joukowski airfoil">
+  <h2>From a circle to an airfoil</h2>
+  {{fig:map}}
+  <div class="c2"><div>
+    {{eq:map}}
+    <p>The rear stagnation point has to lie at \(b\).</p>
+  </div><div>
+    {{eq:gammak}}
+  </div></div>
+</section>
+
+<section class="slide" id="s-example3" data-title="Example 3">
+  <h2>Example 3: the lift of a symmetric Joukowski airfoil</h2>
+  <p>\(\varepsilon=0.1b\), \(h=0\), \(\alpha=5^\circ\). Find the chord, the circulation and \(c_l\). Compare with the flat plate.</p>
+  <div class="space tall"><span>Solution</span></div>
+  <p class="foot">Answers: \(c={{v:e3.c}}\,b\), \(\Gamma={{v:e3.G}}\,bV_\infty\), \(c_l={{v:e3.cl}}\), flat plate {{v:e3.flat}}</p>
+</section>
+
+<!-- ===================================================== starting vortex ===================================================== -->
+<section class="page" id="n-start" data-title="The starting vortex">
+  <h2>The starting vortex</h2>
+  <div class="r"><div>
+    <p>Before the airfoil moves, the air is at rest and has no circulation. <b>Kelvin’s theorem</b> says that the circulation around a curve that moves with the air does not change, as long as no viscous force acts along the curve:</p>
+    {{eq:kelvin}}
+    <p>So the circulation around a large curve that enclosed the airfoil at the start stays zero. The airfoil has \(\Gamma\), and something else inside must have \(-\Gamma\).</p>
+  </div><aside>The curve has to stay outside of the boundary layers and must not cut the wake, except where the wake carries no vorticity.</aside></div>
+  {{fig:start}}
+  <div class="r"><div>
+    <p>In the first moment the flow does go around the trailing edge. The boundary layer of the lower side separates there and rolls up into a counterclockwise vortex, which is left behind. The airfoil keeps the opposite circulation, until the flow leaves the edge smoothly:</p>
+    {{eq:start}}
+    <p>Every later change of the lift sheds another vortex. When the airfoil stops, its own circulation is left in the air as a <b>stopping vortex</b>.</p>
+    <p>While the starting vortex is still close, it pushes the air at the airfoil down, and lowers the effective angle of attack. At a distance \(d\):</p>
+    {{eq:wash}}
+    <h3>Example 4: a small model starts</h3>
+    <p class="problem">\(c=0.3\) m, \(V_\infty=10\) m/s, \(c_l=0.55\). How strong is the starting vortex, and how much does it lower \(\alpha\) after 5 chords?</p>
+    <p>\(\Gamma=\tfrac12(0.55)(10)(0.3)=\mathbf{{{v:e4.G}}}\) m²/s, \(w={{v:e4.w}}\) m/s, and \(\Delta\alpha=\dfrac{0.55}{4\pi(5)}\) rad \(=\mathbf{{{v:e4.da}}}^\circ\).</p>
+  </div></div>
+</section>
+
+<section class="slide" id="s-start" data-title="The starting vortex">
+  <h2>The airfoil leaves its opposite behind</h2>
+  {{fig:start}}
+  <div class="c2"><div>{{eq:kelvin}}</div><div>{{eq:start}}</div></div>
+</section>
+
+<!-- ===================================================== graduate ===================================================== -->
+<section class="page" id="n-wagner" data-title="How fast the lift builds up">
+  <p class="eyebrow">Graduate</p>
+  <h2>How fast the lift builds up</h2>
+  <div class="r"><div>
+    <p>H. Wagner (1925) solved the sudden start of a flat plate at a small angle. The wake is a flat vortex sheet, the Kutta condition holds at every moment, and Kelvin’s theorem ties the shed vorticity to \(\Gamma\). R. T. Jones gave a simple approximation of the result, with \(s=2V_\infty t/c\), the distance in half chords:</p>
+    {{eq:wagner}}
+  </div><aside>\(\Phi(0)=\tfrac12\) exactly. At the very first moment there is in addition an impulse from the added mass \(\tfrac\pi4\rho_\infty c^2\) of the plate.</aside></div>
+  {{fig:build}}
+  <div class="r"><div>
+    <p>Half of the lift is there at once. After one chord it is {{v:w.1%}}%, and 90% takes {{v:w.90}} chords, or {{v:w.t}} s for \(c=1.5\) m at 50 m/s. The slow approach comes from the starting vortex: its influence falls only like \(1/d\).</p>
+    <p><b>Any motion.</b> The theory is linear, so a change of the angle \(\alpha(s)\) is a sum of small steps (Duhamel’s integral):</p>
+    <div class="eq">\[ c_{l,\text{circ}}(s)=2\pi\left[\alpha(0)\Phi(s)+\int_0^s\frac{d\alpha}{d\sigma}\,\Phi(s-\sigma)\,d\sigma\right] \]</div>
+    <p>For a harmonic motion this becomes Theodorsen’s function. A gust met edge first has its own function, Küssner’s. These results are the reference for gust loads. They fail when the leading edge also sheds a vortex.</p>
+  </div><aside>\(\alpha\) is the angle at the three-quarter chord point, which contains the effect of a pitch rate.</aside></div>
+</section>
+
+<section class="slide" id="s-build" data-title="Live: the lift after a sudden start">
+  <p class="eyebrow">Graduate</p>
+  <h2>Half of the lift is there at once. The rest takes many chords</h2>
+  {{fig:build}}
+</section>
+
+<section class="page" id="n-viscosity" data-title="Why viscosity picks the circulation">
+  <p class="eyebrow">Graduate</p>
+  <h2>Why viscosity picks the circulation</h2>
+  <div class="r"><div>
+    <p>The bound circulation is not an abstraction. It is the vorticity in the two boundary layers. By {{ref:stokes}} the curve around the airfoil encloses the clockwise vorticity of the upper layer and the counterclockwise vorticity of the lower one, and \(\Gamma\) is the difference.</p>
+    <p>Both layers carry their vorticity downstream and off the trailing edge. The flux through a section of a thin layer of thickness \(\delta\) depends only on the speed \(u_e\) at its edge:</p>
+    {{eq:flux}}
+    <p>on the upper side, and \(+\tfrac12u_e^2\) on the lower side. The total vorticity in the flow cannot change, so the circulation of the airfoil changes at the rate</p>
+    {{eq:shed}}
+    <p>This is the Kutta condition at work:</p>
+    <ul>
+      <li>If the speed at the edge is higher on the lower side, as after a start, counterclockwise vorticity leaves, and \(\Gamma\) grows.</li>
+      <li>If it is higher on the upper side, \(\Gamma\) falls.</li>
+      <li>In steady flow both speeds are equal. The wake still contains vorticity of both signs, but no net amount.</li>
+    </ul>
+    <div class="key"><b>The same with pressure.</b> For steady flow equal speeds mean equal pressures. In unsteady flow equal pressure at the edge remains the condition, and Bernoulli’s equation with \(\partial\phi/\partial t\) gives exactly {{ref:shed}}: the speeds then differ.</div>
+    <p><b>What this means for a simulation.</b> A Navier–Stokes solver needs no Kutta condition. It has to resolve the two boundary layers at the trailing edge well enough that their vorticity fluxes are right. An Euler solver, without viscosity, usually also finds the right circulation at a sharp edge, because its numerical dissipation separates the flow there. At a smooth body, such as an ellipse, its lift depends on the grid.</p>
+  </div><aside>The displacement thickness of the upper layer at the trailing edge is larger than that of the lower one, when there is lift. The outer flow then behaves as if the airfoil had less camber and a lower angle. This lowers \(\Gamma\) by some percent, and the section on viscous–inviscid coupling computes it.</aside></div>
+</section>
+
+<section class="slide" id="s-viscosity" data-title="Vorticity leaves the trailing edge">
+  <p class="eyebrow">Graduate</p>
+  <h2>The bound circulation is the vorticity of two boundary layers</h2>
+  <div class="c2 w"><div>
+    {{eq:flux}}
+    {{eq:shed}}
+    <p>Steady: as much clockwise as counterclockwise vorticity leaves the edge.</p>
+    <p class="ask">Just after a start, on which side is the air faster at the edge?</p>
+  </div><div class="space"><span>Sketch the two layers at the trailing edge and the sign of their vorticity</span></div></div>
+</section>
+
+<!-- ===================================================== practice ===================================================== -->
+<section class="page" id="n-practice1" data-title="Practice: circulation">
+  <h2>Practice</h2>
+  <p class="intro">Work on the page, then enter your answer. Each problem has hints and a full solution.</p>
+  {{prob:1}}
+  {{prob:2}}
+</section>
+<section class="page" id="n-practice2" data-title="Practice: airfoil and cylinder">
+  {{prob:3}}
+  {{prob:4}}
+</section>
+<section class="page" id="n-practice3" data-title="Practice: camber and starting vortex">
+  {{prob:5}}
+  {{prob:6}}
+</section>
+<section class="page" id="n-practice4" data-title="Practice: graduate">
+  {{prob:7}}
+  {{prob:8}}
+</section>
+
+<section class="slide" id="s-recap" data-title="What we know now">
+  <h2>What we know now</h2>
+  <div class="c2"><div>
+    <ul><li>\(L'=\rho_\infty V_\infty\Gamma\) for every shape</li><li>Inviscid theory allows any \(\Gamma\)</li><li>The Kutta condition picks one: \(\gamma(\text{TE})=0\)</li></ul>
+  </div><div>
+    <ul><li>A starting vortex carries \(-\Gamma\) away</li><li>For the Joukowski airfoil \(\Gamma\) is known exactly</li></ul>
+    <p class="ask">What about an airfoil that is not the image of a circle? Next: thin airfoil theory.</p>
+  </div></div>
+</section>
+
+<section class="page" id="n-reference" data-title="Key equations and further reading">
+  <h2>Key equations</h2>
+  <div class="keyeq">
+    <div><h3>Circulation and lift</h3>{{tex:def}}{{tex:stokes}}{{tex:kj}}{{tex:clg}}<h3>Cylinder</h3>{{tex:vt}}{{tex:stag}}</div>
+    <div><h3>Joukowski airfoil</h3>{{tex:map}}{{tex:circle}}{{tex:gammak}}<h3>Starting vortex</h3>{{tex:kelvin}}{{tex:wash}}{{tex:shed}}</div>
+  </div>
+  <h3>Symbols</h3>
+  <table class="sym"><tr><td>\(\Gamma\), \(\omega\), \(\gamma\)</td><td>circulation, clockwise positive; vorticity, counterclockwise positive; strength of a vortex sheet</td><td>\(R\), \(\theta_s\)</td><td>radius, angle of a stagnation point</td></tr>
+    <tr><td>\(a\), \(b\), \(\varepsilon\), \(h\), \(\beta\)</td><td>radius of the circle, its rear point, its center, angle of the rear point</td><td>\(s\), \(\Phi\)</td><td>distance traveled in half chords, Wagner’s function</td></tr></table>
+  <h3>Go further</h3>
+  <ul class="refs">
+    <li><b>Playground:</b> <a href="../playgrounds/joukowski-airfoil.html">turn a lifting cylinder into an airfoil</a> and find its circulation.</li>
+    <li><b>Colab notebook:</b> <a href="{{notebook}}">the Joukowski airfoil and a starting vortex in Python</a>, with exercises.</li>
+    <li>L. M. Milne-Thomson, <i>Theoretical Aerodynamics</i>, 4th ed., Dover, 1973.</li>
+    <li>G. K. Batchelor, <i>An Introduction to Fluid Dynamics</i>, Cambridge University Press, 1967. Starting vortex and Kelvin’s theorem.</li>
+    <li>H. Wagner, “Über die Entstehung des dynamischen Auftriebes von Tragflügeln,” <i>ZAMM</i> 5, 1925.</li>
+    <li>R. T. Jones, <i>The Unsteady Lift of a Wing of Finite Aspect Ratio</i>, NACA Report 681, 1940.</li>
+    <li>D. G. Crighton, “The Kutta condition in unsteady flow,” <i>Annual Review of Fluid Mechanics</i> 17, 1985.</li>
+  </ul>
+</section>

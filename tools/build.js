@@ -109,7 +109,7 @@ function offline() {
   const list = d => fs.readdirSync(path.join(OUT, d), { withFileTypes: true }).flatMap(e => (e.isDirectory() ? list(path.join(d, e.name)) : [path.join(d, e.name)])).filter(f => !/^\.nojekyll$|^sw\.js$|preview\.png$/.test(f)).sort(), all = list('.');
   const text = all.filter(f => /\.(html|css)$/.test(f)).map(f => fs.readFileSync(path.join(OUT, f), 'utf8')).join('\n'), version = hash(all.map(f => f + hash(fs.readFileSync(path.join(OUT, f)), 16)).join(), 10);
   // the address as the pages write it, with ?v= where there is one
-  const files = all.map(f => { const m = new RegExp(path.basename(f).replace(/[.\\]/g, '\\$&') + '\\?v=[0-9a-f]+').exec(text); return f + (m ? m[0].slice(path.basename(f).length) : ''); }); write('sw.js', fill(rd('src/offline/sw.js'), { version, files: JSON.stringify(files) }));
+  const files = all.map(f => { const m = new RegExp(path.basename(f).replace(/[.\\]/g, '\\$&') + '\\?v=[0-9a-f]+').exec(text); return f + (m ? m[0].slice(path.basename(f).length) : ''); }); write('sw.js', fill(rd('src/offline/sw.js'), { version, files: JSON.stringify(files.filter(f => !/\.pdf/.test(f))), pdfs: JSON.stringify(files.filter(f => /\.pdf/.test(f))) }));
 }
 
 // "a=b=c" -> "a=b={}", "c", and "a=b" -> "a={}", "b": cut after a relation sign, only outside of brackets
