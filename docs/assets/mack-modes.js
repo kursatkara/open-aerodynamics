@@ -416,9 +416,9 @@ const WAVES = (() => {
     const j = floor(k), u = k - j, at = r => r[j] + u * (r[j + 1] - r[j]); return ((1 - t) * at(q[i]) + t * at(q[i + 1])) / 1e4;
   }
   /* N factor of one frequency along the body: [[Re_x, N], ...]. wall(Re_x) gives the wall temperature at each place, a number or a function;
-     the layer follows the local wall temperature at once. The wave starts where it first grows; N does not fall below 0 before that */
+     the layer follows the local wall temperature at once. The wave starts where it first grows; where it has shrunk below its first amplitude the count starts again from there */
   function run({ M, w, F, cone = true, Rmax = 3000, n = 260, gain }) {
-    const R0 = 300, out = [], k = cone ? 6 : 2, c = cone ? 3 : 1, wAt = typeof w === 'function' ? w : () => w; let N = 0, was = null, on = false; for (let i = 0; i <= n; i++) { const R = R0 + (Rmax - R0) * i / n, x = c * R * R, q = wAt(x), d = set(M, q).d; let a = g(M, q, R, F * R * d) / d; if (gain) a = gain(a, x, F * R * d, d); if (a > 0) on = true; const v = k * a; if (on && was != null) N = max(-3, N + (v + was) / 2 * (Rmax - R0) / n); if (!on) N = 0; was = v; out.push([x, N]); } return out;
+    const R0 = 300, out = [], k = cone ? 6 : 2, c = cone ? 3 : 1, wAt = typeof w === 'function' ? w : () => w; let N = 0, was = null, on = false; for (let i = 0; i <= n; i++) { const R = R0 + (Rmax - R0) * i / n, x = c * R * R, q = wAt(x), d = set(M, q).d; let a = g(M, q, R, F * R * d) / d; if (gain) a = gain(a, x, F * R * d, d); if (a > 0) on = true; const v = k * a; if (on && was != null) N = max(0, N + (v + was) / 2 * (Rmax - R0) / n); if (!on) N = 0; was = v; out.push([x, N]); } return out;
   }
   // the envelope over a list of frequencies and the place where it first reaches Ncr
   function envelope(o, Fs) { const l = Fs.map(F => run({ ...o, F })), e = l[0].map((q, i) => { let b = [-9, 0]; l.forEach((r, j) => { if (r[i][1] > b[0]) b = [r[i][1], Fs[j]]; }); return [q[0], b[0], b[1]]; }); return { curves: l, env: e }; }
@@ -490,9 +490,11 @@ const FIG = (() => {
 
   /* ---------- pressure and temperature of a second-mode wave ---------- */
   add('field', { w: 704, h: 300, label: 'A second-mode wave in a layer at Mach 6 over two wavelengths. Left, the pressure: it is largest at the wall, changes sign near the relative sonic line and is weak above. Right, the temperature: largest in a narrow band near the edge of the layer.', draw() {
-    const m = mode(), d = m.L.delta, NX = 40, NY = 26, top = 1.3; let s = ''; [['p', 44, 'pressure'], ['T', 384, 'temperature']].forEach(([k, x0, n]) => {
-      const G = frame({ x0, y0: 30, w: 296, h: 214, xmin: 0, xmax: 2, ymin: 0, ymax: top, xt: [0, 1, 2], yt: [0, 0.5, 1], fy: v => f(v, 1), xlab: 'x/λ', ylab: k === 'p' ? 'y/δ' : '', dx: 32 }), big = max(...m.S.map(q => hypot(...q[k]))), at = y => { const i = max(1, m.S.findIndex(q => q.y >= y)), a = m.S[i - 1], b = m.S[i], t = (y - a.y) / (b.y - a.y || 1); return [0, 1].map(j => a[k][j] + t * (b[k][j] - a[k][j])); }; const w = 296 / NX, h = 214 / NY;
-      for (let j = 0; j < NY; j++) { const z = at((j + 0.5) / NY * top * d); for (let i = 0; i < NX; i++) { const a = 2 * PI * 2 * (i + 0.5) / NX, v = (z[0] * cos(a) - z[1] * sin(a)) / big, o = abs(v) ** 0.7; if (o > 0.05) s += `<rect x="${(x0 + i * w).toFixed(1)}" y="${(30 + 214 - (j + 1) * h).toFixed(1)}" width="${(w + 0.3).toFixed(1)}" height="${(h + 0.3).toFixed(1)}" fill="var(--${v > 0 ? 'comp' : 'exp'})" opacity="${(0.9 * o).toFixed(2)}"/>`; } }
+    const m = mode(), d = m.L.delta, NX = 74, NY = 54, top = 1.3; let s = ''; [['p', 44, 'pressure'], ['T', 384, 'temperature']].forEach(([k, x0, n]) => {
+      const G = frame({ x0, y0: 30, w: 296, h: 214, xmin: 0, xmax: 2, ymin: 0, ymax: top, xt: [0, 1, 2], yt: [0, 0.5, 1], fy: v => f(v, 1), xlab: 'x/λ', ylab: k === 'p' ? 'y/δ' : '', dx: 32 }), big = max(...m.S.map(q => hypot(...q[k]))), at = y => { const i = max(1, m.S.findIndex(q => q.y >= y)), a = m.S[i - 1], b = m.S[i], t = (y - a.y) / (b.y - a.y || 1); return [0, 1].map(j => a[k][j] + t * (b[k][j] - a[k][j])); }; const w = 296 / NX, edge = j => Math.round(244 - 214 * j / NY), shade = {};
+      // cells of equal shade are joined to runs, and the runs of one shade to one path: whole pixels, so that no seams show
+      for (let j = 0; j < NY; j++) { const z = at((j + 0.5) / NY * top * d), level = i => { if (i >= NX) return 0; const a = 4 * PI * (i + 0.5) / NX, v = (z[0] * cos(a) - z[1] * sin(a)) / big; return Math.sign(v) * Math.round(10 * abs(v) ** 0.7); }; for (let i = 0, from = 0; i < NX; i++) { const q = level(i); if (level(i + 1) === q && i < NX - 1) continue; if (q) shade[q] = (shade[q] || '') + `M${x0 + from * w} ${edge(j)}H${x0 + (i + 1) * w}V${edge(j + 1)}H${x0 + from * w}z`; from = i + 1; } }
+      for (const q in shade) s += `<path d="${shade[q]}" fill="var(--${q > 0 ? 'comp' : 'exp'})" opacity="${(0.09 * abs(q)).toFixed(2)}" shape-rendering="crispEdges"/>`;
       s += G.svg + G.curve([[0, m.ya / d], [2, m.ya / d]], 'ink', 1.6, '6 4') + G.curve([[0, m.yc / d], [2, m.yc / d]], 'accent', 1.8, '2 4') + text([x0, 18], n, { cls: 'state' }); });
     return s + key(110, 18, 'ink', 'relative sonic line', '6 4') + key(480, 18, 'accent', 'air as fast as the wave', '2 4'); } });
 
