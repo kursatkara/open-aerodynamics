@@ -1,0 +1,347 @@
+<!-- One source for the notes and the slides. The comment at the top of ../thin-airfoil-theory/section.html lists what can be used. -->
+
+<!-- ===================================================== the idea ===================================================== -->
+<section class="page" id="n-idea" data-title="The idea">
+  <div class="first">
+    <p class="eyebrow">Entry vehicles</p>
+    <h1>Pitch Damping from Flight Data</h1>
+    <dl class="facts">
+      <div><dt>Level</dt><dd>Graduate.</dd></div>
+      <div><dt>Before you start</dt><dd>The section on dynamic stability, and the section on least squares.</dd></div>
+      <div><dt>Afterwards you can</dt><dd>estimate damping coefficients from a few measured angles, give their uncertainty, plan a test that determines them, and combine a test with a simulation that may be biased.</dd></div>
+    </dl>
+  </div>
+  <div class="r"><div>
+    <h2>The idea</h2>
+    <p>No instrument measures pitch damping. What a test gives is the angle of a flying model at a few places. The coefficients have to be found from the motion: we look for the values with which the equation of motion passes through the points.</p>
+  </div><aside>The data in this section are <b>synthetic</b>: the motion of a range model with coefficients that we chose, plus random errors. So we can compare each estimate with the truth.</aside></div>
+  {{fig:shot}}
+  <div class="r"><div>
+    <p>Change the shot number, which only changes the random errors. The static stability is found to {{v:s.m%}}%. The damping at small angles comes out as \({{v:s.C0}}\pm{{v:s.d0}}\) from the shot shown first, for a true value of 0.30. This section explains the difference, and what can be done about it.</p>
+  </div></div>
+</section>
+
+<section class="slide title" id="s-title" data-title="Pitch damping from flight data">
+  <p class="eyebrow">Entry vehicles</p>
+  <h2>Pitch Damping from Flight Data</h2>
+  <p class="big">Thirty angles, one coefficient. How sure can we be?</p>
+  {{fig:shot}}
+</section>
+
+<!-- ===================================================== tests ===================================================== -->
+<section class="page" id="n-tests" data-title="Where the data come from">
+  <h2>Where the data come from</h2>
+  <div class="r"><div>
+    <ul>
+      <li><b>Free oscillation.</b> The model turns on an axle in a wind tunnel, and its swing is recorded. The records are long, but the support disturbs the wake, and the motion across the stream is missing.</li>
+      <li><b>Forced oscillation.</b> A drive moves the model, and the part of the moment that is out of phase with the angle gives \(C\). This also works for unstable models. The moments are small compared with the loads on the support.</li>
+      <li><b>Ballistic range.</b> A gun fires the model through still air past stations with cameras. Nothing holds the model, and all effects of flight are present. But there are few points, on a short flight.</li>
+      <li><b>Free-flight CFD.</b> The flow equations and the motion of the body are solved together. The data are complete, but contain the errors of the model, the mesh and the coupling.</li>
+    </ul>
+    <p>One published example: twelve shots of a model of the Genesis capsule, 69 mm wide, passed 26 to 48 stations on flights of up to 200 m.</p>
+    <h3>What a small model has to match</h3>
+    <p>Mach number, shape and center of gravity set the coefficients, and the Reynolds number may change the wake. The motion adds more conditions. From the section on dynamic stability, one full swing changes the amplitude by</p>
+    {{eq:delta}}
+    <p>Here \(K=1-C_{L\alpha}/C_D+md^2C/(2IC_D)\). So a model shows the same growth per swing if \(I/(md^2)\) and \(\rho Sd/(2m)\) are the same.</p>
+    <h3>Example 1: range and flight</h3>
+    <p class="problem">Compare one swing of the range model (\(\rho=1.20\) kg/m³, \(m=0.584\) kg, \(d=70\) mm, \(I=1.55\times10^{-4}\) kg m², \(C_D=1.58\), \(C_{m\alpha}=-0.09\)) with one of a capsule at 30 km (\(\rho=0.020\) kg/m³, \(m=50\) kg, \(d=0.9\) m, \(I=2.4\) kg m², \(C_D=1.5\), \(C_{m\alpha}=-0.10\)), both with \(K=2\).</p>
+    <p>\(\rho Sd/(2m)\) is \({{v:e1.kr}}\times10^{-4}\) and \({{v:e1.kf}}\times10^{-4}\), and \(I/(md^2)\) is {{v:e1.ir}} and {{v:e1.jf}}. One swing grows by <b>{{v:e1.r}}%</b> in the range and by <b>{{v:e1.f}}%</b> in flight. The model shows the effect in fewer swings, which helps in a short range.</p>
+  </div><aside>Genesis: AIAA 2000-1009. The survey of C. D. Kazemba and others, AIAA 2012-4509, compares the methods.</aside></div>
+</section>
+
+<section class="slide" id="s-tests" data-title="Where the data come from">
+  <h2>Four sources of data</h2>
+  <div class="c2"><div>
+    <ul><li>Free oscillation: long records, disturbed wake</li><li>Forced oscillation: also for unstable models</li><li>Ballistic range: true flight, few points</li><li>Free-flight CFD: complete data, model errors</li></ul>
+  </div><div class="space"><span>Which effects are missing on an axle?</span></div></div>
+</section>
+
+<section class="slide" id="s-scale" data-title="Scaling">
+  <h2>What a small model has to match</h2>
+  {{eq:delta}}
+  <div class="c2"><div>
+    <ul><li>Mach number, shape, center of gravity</li><li>\(I/(md^2)\)</li><li>\(\rho Sd/(2m)\)</li></ul>
+  </div><div class="space"><span>Example 1: range model and capsule at 30 km</span></div></div>
+</section>
+
+<!-- ===================================================== fit ===================================================== -->
+<section class="page" id="n-fit" data-title="Fitting a motion">
+  <h2>Fitting a motion</h2>
+  <div class="r"><div>
+    <p>The model of the flight is the equation per diameter flown, with a damping coefficient that may change with the angle:</p>
+    {{eq:model}}
+    {{eq:curve}}
+    <p>\(C_D\) and \(C_{L\alpha}\) follow from the loss of speed and from the sideways motion, and are taken as known here. Five values remain:</p>
+    <p>\(\mathbf p=(\alpha_1,\;\alpha_1',\;C_{m\alpha},\;C_0,\;C_2)\).</p>
+    <p>The first two describe how the model leaves the gun. We do not want them, but they have to be estimated too. The best \(\mathbf p\) makes the sum of the squared errors smallest:</p>
+    {{eq:lsq}}
+    <p>\(\alpha(s;\mathbf p)\) is not linear in \(\mathbf p\), so the normal equations are solved step by step. With the residuals \(\mathbf r\) at the present \(\mathbf p\), the <b>Gauss–Newton</b> step is</p>
+    {{eq:step}}
+    <p>Each column of \(\mathbf J\) needs one or two more solutions of the equation of motion. A step that makes \(\chi^2\) larger is shortened (Levenberg and Marquardt).</p>
+    <h3>Three practical points</h3>
+    <ul>
+      <li><b>Start.</b> \(\chi^2\) has many minima, since a wrong frequency can pass through half of the points. Begin with several values of \(C_{m\alpha}\) and keep the best result.</li>
+      <li><b>Sampling.</b> Two stations per swing are not enough. If they fall on the zero crossings, they say nothing about the amplitude. Uneven distances help.</li>
+      <li><b>Test of the model.</b> With \(N\) points and 5 parameters \(\chi^2\) should be about \(N-5\), with a scatter of \(\sqrt{2(N-5)}\). The first shot gives {{v:s.chi}} for an expected value of 25.</li>
+    </ul>
+    <div class="key"><b>To remember.</b> A coefficient of a differential equation is estimated by solving the equation many times. A good \(\chi^2\) means that the model fits these data. It does not mean that it is right at other angles.</div>
+  </div><aside>\(\sigma\) is the standard deviation of one measured angle. In three dimensions a model also yaws and rolls. The method is the same, with six degrees of freedom in place of one.</aside></div>
+</section>
+
+<section class="slide" id="s-fit" data-title="Fitting a motion">
+  <h2>Five unknowns, thirty angles</h2>
+  {{eq:model}}
+  <div class="c2"><div>
+    {{eq:curve}}
+    <p>\(\mathbf p=(\alpha_1,\alpha_1',C_{m\alpha},C_0,C_2)\)</p>
+    <div class="ask">Which of the five do we not care about?</div>
+  </div><div class="space"><span>Write \(\chi^2(\mathbf p)\) and one step of the solution</span></div></div>
+</section>
+
+<section class="slide" id="s-gn" data-title="Gauss–Newton">
+  <h2>Gauss–Newton: linear least squares, again and again</h2>
+  {{eq:lsq}}
+  {{eq:step}}
+  <ul><li>One or two flights per column of \(\mathbf J\)</li><li>Begin with several values of \(C_{m\alpha}\)</li><li>Compare \(\chi^2\) with \(N-5\)</li></ul>
+</section>
+
+<!-- ===================================================== uncertainty ===================================================== -->
+<section class="page" id="n-sure" data-title="How sure">
+  <h2>How sure are we?</h2>
+  <div class="pair"><div>
+    <p>Near the best fit the motion is almost linear in \(\mathbf p\), and least squares gives the covariance:</p>
+    {{eq:cov}}
+    <p>For a constant \(C\) and a slow growth the matrix can be inverted by hand:</p>
+    {{eq:sure}}
+  </div>{{fig:sure}}</div>
+  <div class="r"><div>
+    <p>\(A\) is the amplitude, \(L\) the length of the flight in diameters. The amplitude at both ends of the flight is known to about \(\sigma\), and the growth is their difference divided by the length. So the length counts more than the number of stations: doubling \(N\) improves \(C\) by a factor of 1.4, doubling \(L\) at the same \(N\) by 2.</p>
+    <h3>Example 2: thirty stations</h3>
+    <p class="problem">The range model swings with \(A=8^\circ\) over 150 m, or 2143 diameters. Thirty stations measure the angle to \(\sigma=0.5^\circ\). \(\kappa={{v:e2.k}}\times10^{-3}\). How well is a constant \(C\) known?</p>
+    <p>\(\sigma_C=\dfrac4{ {{v:e2.k}}\times10^{-3}}\sqrt{\dfrac{24}{30}}\,\dfrac{0.5}{8(2143)}=\mathbf{{{v:e2.s}}}\). With an amplitude of 4° it is {{v:e2.half}}.</p>
+    <p>This is small compared with the threshold of {{v:crit}}. One shot tells whether the swing grows or decays. But we assumed that \(C\) is constant. If it depends on the angle, the same shot gives \(\pm{{v:s.d0}}\) for \(C_0\) and \(\pm{{v:s.d2}}\) for \(C_2\).</p>
+    <div class="key"><b>To remember.</b> Frequency is easy, growth is hard. Both are found with the same absolute error per diameter, but the frequency is many times larger than the growth rate. This is why \(C_{m\alpha}\) is known to a fraction of a percent and \(C\) only to a tenth of its size or worse.</div>
+  </div><aside>Derivation: write \(\alpha=e^{gs}(a\cos ws+b\sin ws)\). Averaged over many swings, the variance of the slope of the amplitude is \(12(2\sigma^2/N)/L^2\). Then \(g=\kappa C/4+\dots\)</aside></div>
+</section>
+
+<section class="slide" id="s-sure" data-title="How sure">
+  <h2>Long flights and large amplitudes</h2>
+  <div class="c2"><div>
+    {{eq:cov}}
+    {{eq:sure}}
+    <div class="ask">Twice the stations or twice the length?</div>
+  </div><div>{{fig:sure}}</div></div>
+</section>
+
+<section class="slide" id="s-example2" data-title="Example 2">
+  <h2>Example 2: thirty stations</h2>
+  <p>\(A=8^\circ\), \(L=2143\) diameters, \(N=30\), \(\sigma=0.5^\circ\), \(\kappa={{v:e2.k}}\times10^{-3}\).</p>
+  <div class="space"><span>Solution</span></div>
+  <p class="small">Answer: \(\sigma_C={{v:e2.s}}\)</p>
+</section>
+
+<!-- ===================================================== identifiability ===================================================== -->
+<section class="page" id="n-pair" data-title="Two coefficients, one shot">
+  <h2>Two coefficients, one shot</h2>
+  <div class="r"><div>
+    <p>Why is the uncertainty so much larger with \(C_2\)? During one swing the motion feels only the mean of \(C(\alpha)\), weighted with \(\alpha'^2\):</p>
+    {{eq:mean}}
+    <p>A shot whose amplitude stays near \(A\) determines \(\overline C(A)\), one number. Any \(C_0\) and \(C_2\) on this line fit equally well. Only the change of the amplitude along the flight separates them, and the estimates are strongly correlated: \(r={{v:s.r}}\) in the first shot.</p>
+  </div><aside>This is a question of <b>identifiability</b>: can the data determine the parameters at all, however small the errors are?</aside></div>
+  {{fig:pair}}
+  <div class="r"><div>
+    <p>The two lines have the slope \(-4(10^\circ/A)^2\), steep for a small amplitude and flat for a large one. Where they cross, both coefficients are known. The small shot alone gives \(C_2\) to \(\pm{{v:t.a2}}\), the large one \(C_0\) to \(\pm{{v:t.b0}}\). Together they give \(\pm{{v:t.c0}}\) and \(\pm{{v:t.c2}}\).</p>
+    <div class="key"><b>To remember.</b> Do not repeat the same shot. Plan the shots so that their amplitudes differ, and fit all of them at once with common coefficients and separate starting values.</div>
+  </div><aside>For a fit of several shots each one gets its own \(\alpha_1\) and \(\alpha_1'\). The information about the common coefficients adds up.</aside></div>
+</section>
+
+<section class="slide" id="s-mean" data-title="Identifiability">
+  <h2>One amplitude gives one number</h2>
+  <div class="c2"><div>
+    {{eq:mean}}
+    <p>All \(C_0\), \(C_2\) with the same \(\overline C(A)\) fit equally well.</p>
+  </div><div class="space"><span>Draw the lines for \(A=5^\circ\) and \(A=20^\circ\) in the plane of \(C_0\) and \(C_2\)</span></div></div>
+</section>
+
+<section class="slide" id="s-pair" data-title="Two shots">
+  <h2>Two amplitudes give two coefficients</h2>
+  {{fig:pair}}
+</section>
+
+<!-- ===================================================== Bayes ===================================================== -->
+<section class="page" id="n-bayes" data-title="Samples instead of a formula">
+  <h2>Samples instead of a formula</h2>
+  <div class="r"><div>
+    <p>The ellipse assumes that the motion is linear in \(\mathbf p\) and that nothing else is known. Bayes’ rule needs neither:</p>
+    {{eq:bayes}}
+    <p>\(p(\mathbf p)\) is the <b>prior</b>, what we know before the test. The <b>Metropolis</b> algorithm draws samples: propose a random step, accept it always if \(p\) grows, and otherwise with the probability \(p_{new}/p_{old}\). The samples visit each region in proportion to its probability (Markov chain Monte Carlo, MCMC).</p>
+  </div><aside>Here: 5000 steps, proposals from the covariance of the least squares fit, scaled by \(2.38/\sqrt5\), a flat prior with wide limits, {{v:b.rate}}% accepted. The first tenth is dropped. Another chain can move the middle of the limit cycle by up to one degree.</aside></div>
+  {{fig:post}}
+  <div class="r"><div>
+    <p>The samples (blue) agree with the ellipse (orange). The gain appears in what follows from them, such as the amplitude of the limit cycle:</p>
+    {{eq:limit}}
+    <p>The middle of its samples is {{v:b.mid}}°, for a true value of {{v:b.true}}°. The lower limit is firm, at {{v:b.lo}}°. An upper limit does not exist: {{v:b.none}}% of the samples have \(C_2\ge0\) and no limit cycle at all. A statement such as “\({{v:b.lin}}^\circ\pm5^\circ\)” would hide this.</p>
+    <div class="key"><b>To remember.</b> Use the samples for the quantity that the design needs, not only for the coefficients.</div>
+  </div></div>
+</section>
+
+<section class="slide" id="s-bayes" data-title="Bayes and Metropolis">
+  <h2>From one best value to many plausible ones</h2>
+  {{eq:bayes}}
+  <div class="c2"><div>
+    <ul><li>Propose a random step</li><li>Better: accept. Worse: accept with \(p_{new}/p_{old}\)</li><li>Drop the beginning, check several chains</li></ul>
+  </div><div class="space"><span>Which prior would you choose for \(C_0\)?</span></div></div>
+</section>
+
+<section class="slide" id="s-post" data-title="Posterior">
+  <h2>What follows for the limit cycle</h2>
+  {{fig:post}}
+</section>
+
+<!-- ===================================================== simulation ===================================================== -->
+<section class="page" id="n-num" data-title="Damping that is not there">
+  <h2>Damping that is not there</h2>
+  <div class="r"><div>
+    <p>Free-flight simulations solve the flow and the motion of the body in turns. If the flow solver gets the attitude one time step late, the whole moment is late by \(\Delta t\). From the section on dynamic stability we know what a delay does. It adds the damping coefficient</p>
+    {{eq:num}}
+    <p>For a stable capsule this is positive: the coupling <b>drives</b> the swing. It is a first-order error in \(\Delta t\), and it has the size of the quantity that we look for.</p>
+    <h3>Example 3: one tenth of a diameter</h3>
+    <p class="problem">The range model with \(C_{m\alpha}=-0.09\) flies a tenth of its diameter in one time step. Which damping does a delay of one step add? Which step keeps it below 0.01 at 858 m/s?</p>
+    <p>\(C_{num}=2(0.1)(0.09)=\mathbf{+{{v:n.C}}}\). For 0.01 the model may fly \(0.01/(2\times0.09)={{v:n.D}}\) diameters per step, and \(\Delta t={{v:n.D}}(0.07)/858\) s \(=\mathbf{{{v:n.us}}}\) µs.</p>
+    <h3>How to avoid it</h3>
+    <ul>
+      <li>Iterate flow and motion within each step until both agree, or predict the attitude at the new time.</li>
+      <li>Repeat the run with half the step. An error of first order shows at once.</li>
+      <li>Test the coupling alone: replace the flow by a moment \(C_{m\alpha}\alpha\) without damping. The swing must keep its size.</li>
+      <li>The dissipation of the scheme in the wake is a second source. It changes with the mesh, not only with the step.</li>
+    </ul>
+    <div class="key"><b>To remember.</b> Before a simulation is used for pitch damping, show that its own numerical damping is small compared with the coefficient.</div>
+  </div><aside>The formula holds for a delay that is short compared with one swing. It uses the same normalization, \(\dot\alpha d/(2V)\).</aside></div>
+  <div class="lines"><span>A solver keeps the moment of the old step constant during the step. How large is the mean delay?</span></div>
+</section>
+
+<section class="slide" id="s-num" data-title="Numerical damping">
+  <h2>A late moment is a damping error</h2>
+  <div class="c2"><div>
+    {{eq:num}}
+    <p>\(V\Delta t/d=0.1\) and \(C_{m\alpha}=-0.09\): \(C_{num}=+{{v:n.C}}\).</p>
+    <div class="ask">How do you find this error without a wind tunnel?</div>
+  </div><div class="space"><span>Plan a test of the coupling</span></div></div>
+</section>
+
+<section class="page" id="n-fuse" data-title="Test and simulation together">
+  <h2>Test and simulation together</h2>
+  <div class="r"><div>
+    <p>A range gives few points without a model error. A simulation gives many points with an unknown <b>bias</b>. If we average both by their random errors, the simulation wins, bias included. The remedy is to write the bias into the model:</p>
+    {{eq:bias}}
+    <p>\(\sigma_b\) says how wrong we think the simulation may be. The best estimate is then a weighted mean in which the simulation never counts more than \(1/\sigma_b^2\):</p>
+    {{eq:fuse}}
+  </div><aside>\(\hat C_r\) is the estimate from the range, with the standard deviation \(\sigma_r\). “Mean error” in the figure is the root mean square.</aside></div>
+  {{fig:fuse}}
+  <div class="r"><div>
+    <p><b>Example 4.</b> The range gives \(0.30\pm0.08\), the simulation \(0.38\pm0.01\), and we allow for \(\sigma_b=0.06\). The weights are {{v:f.wr}} and {{v:f.ws}}, and \(\hat C=\mathbf{{{v:f.C}}\pm{{v:f.s}}}\). Without the bias it would be \({{v:f.naive}}\pm{{v:f.sn}}\), which claims far too much.</p>
+    <p>\(\sigma_b\) cannot be found from one pair of values. It needs cases in which both exist: other Mach numbers, other shapes, or older programs. Gaussian processes extend the idea to a bias that changes with Mach number and angle.</p>
+  </div></div>
+</section>
+
+<section class="slide" id="s-fuse" data-title="Bias">
+  <h2>Many points do not make a bias small</h2>
+  {{fig:fuse}}
+</section>
+
+<section class="slide" id="s-example4" data-title="Example 4">
+  <h2>Example 4: combine two estimates</h2>
+  {{eq:fuse}}
+  <p>Range: \(0.30\pm0.08\). Simulation: \(0.38\pm0.01\). Allowed bias: \(\sigma_b=0.06\).</p>
+  <div class="space"><span>Solution</span></div>
+  <p class="small">Answer: \({{v:f.C}}\pm{{v:f.s}}\)</p>
+</section>
+
+<!-- ===================================================== research ===================================================== -->
+<section class="page" id="n-research" data-title="In research">
+  <h2>In research</h2>
+  <div class="r"><div>
+    <p>The published steps below follow the order of this section. The references are on the last page.</p>
+    <ul>
+      <li><b>Six degrees of freedom.</b> Real shots pitch, yaw and roll. A. Kassem and others (2025) estimate stability derivatives in a model with six degrees of freedom. Nonlinear least squares gives the start of a Markov chain. The method was tested on synthetic flights of the Genesis capsule, as we did here.</li>
+      <li><b>Sparse stations.</b> S. A. S. Romeo and others (2025) reconstruct the motion between the stations with multifidelity Gaussian processes. Free-flight CFD supplies the prior.</li>
+      <li><b>Fusion of test and simulation.</b> F. Oz and others (2024) combine range data and free-flight CFD in three steps: reconstruct, fuse, and estimate by MCMC. S. A. S. Romeo and others (2026) extend this to coefficients that depend on the angle.</li>
+      <li><b>A moment with a delay.</b> C. D. Kazemba and others (2013) replace the damping coefficient by a delayed moment of the back, and fit its four parameters to simulated range data.</li>
+      <li><b>Reduced models of the motion.</b> A. Kassem and others (2026) apply dynamic mode decomposition to simulated flights, for damped and for growing oscillations.</li>
+    </ul>
+    <h3>Open questions</h3>
+    <ul>
+      <li>Is a function \(C(\alpha,M)\) enough? With a delay the moment depends on the history of the motion. Two flights through the same angle at the same rate can then have different moments.</li>
+      <li>How does \(\sigma_b\) change from a case with a test to one without, such as the atmosphere of Mars?</li>
+      <li>Which next shot reduces the uncertainty of the angle at the parachute most, for a given cost?</li>
+      <li>How much of the scatter between repeated shots is measurement, and how much is the wake itself, which never repeats exactly?</li>
+    </ul>
+  </div></div>
+  <div class="lines"><span>How would you test, with one shot, whether the moment depends on the history?</span></div>
+</section>
+
+<section class="slide" id="s-research" data-title="Open questions">
+  <h2>Open questions</h2>
+  <div class="c2"><div>
+    <ul><li>Is \(C(\alpha,M)\) enough, or does the history count?</li><li>How large is the bias where no test exists?</li><li>Which shot should come next?</li></ul>
+  </div><div class="space"><span>Discuss one of them</span></div></div>
+</section>
+
+<section class="slide" id="s-summary" data-title="Summary">
+  <h2>Summary</h2>
+  <div class="c2"><div>
+    {{eq:cov}}
+    {{eq:sure}}
+    {{eq:mean}}
+    {{eq:num}}
+  </div><div>
+    <ul><li>Fit the motion, not the coefficient.</li><li>Length and amplitude count more than the number of points.</li><li>Shots with different amplitudes separate \(C_0\) and \(C_2\).</li><li>Samples carry the uncertainty to the limit cycle.</li><li>Late coupling drives a simulated swing.</li><li>Write the bias of a simulation into the model.</li></ul>
+  </div></div>
+</section>
+
+<section class="slide" id="s-board" data-title="Empty slide">
+  <div class="space all"><span>Work space</span></div>
+</section>
+
+<!-- ===================================================== practice ===================================================== -->
+<section class="page" id="n-practice1" data-title="Practice: planning a test">
+  <h2>Practice</h2>
+  <p class="intro">Work on the page, then enter your answer. Each problem has hints and a full solution. \(C\) refers to the rate \(\dot\alpha d/(2V)\).</p>
+  {{prob:1}}
+  {{prob:2}}
+</section>
+<section class="page" id="n-practice2" data-title="Practice: damping and angle">
+  {{prob:3}}
+  {{prob:4}}
+</section>
+<section class="page" id="n-practice3" data-title="Practice: simulation and bias">
+  {{prob:5}}
+  {{prob:6}}
+</section>
+<section class="page" id="n-practice4" data-title="Practice: covariance and misfit">
+  {{prob:7}}
+  {{prob:8}}
+</section>
+
+<!-- ===================================================== reference ===================================================== -->
+<section class="page" id="n-reference" data-title="Key equations and further reading">
+  <h2>Key equations</h2>
+  <div class="keyeq">
+    <div><h3>Estimate</h3>{{tex:cov}}{{tex:sure}}</div>
+    <div><h3>Interpretation</h3>{{tex:mean}}{{tex:limit}}{{tex:num}}</div>
+  </div>
+  <h3>Symbols</h3>
+  <table class="sym"><tr><td>\(C_0\), \(C_2\)</td><td>damping coefficient at small angles, its change from there to 10°</td><td>\(\mathbf p\), \(\mathbf J\)</td><td>parameters, derivatives of the angles by them</td></tr>
+    <tr><td>\(N\), \(\sigma\)</td><td>number of stations, error of one angle</td><td>\(L\), \(A\)</td><td>length of the flight in diameters, amplitude</td></tr>
+    <tr><td>\(k\), \(\kappa\)</td><td>\(\rho Sd/(2m)\), \(\rho Sd^3/(2I)\)</td><td>\(b\), \(\sigma_b\)</td><td>bias of a simulation, its assumed size</td></tr></table>
+  <h3>Go further</h3>
+  <ul class="refs">
+    <li><b>Playground:</b> <a href="../playgrounds/ballistic-range.html">plan a shot and see what it tells</a>. <b>Colab notebook:</b> <a href="{{notebook}}">fit, sample and fuse in Python</a>.</li>
+    <li>A. Kassem, S. A. S. Romeo, B. Tiwari, O. San and K. Kara, <i>Bayesian Framework for Estimating Dynamic Stability Derivatives in 6-DoF Blunt-Body Entry Vehicles</i>, Aerospace Science and Technology, 2025, 110646. Conference version: AIAA 2025-0677.</li>
+    <li>S. A. S. Romeo and others, <i>Multifidelity Data Fusion for Analyzing Dynamic Stability of Atmospheric Entry Vehicles</i>, Aerospace Science and Technology 168, 2026, 111049.</li>
+    <li>S. A. S. Romeo and others, <i>Trajectory Reconstruction of Blunt Body Capsules from Ballistic Range Testing Data Using Multi-Fidelity Gaussian Processes</i>, AIAA SciTech Forum, 2025.</li>
+    <li>F. Oz and others, <i>Using Data Fusion to Analyze Dynamic Stability of Atmospheric Entry Vehicles</i>, AIAA 2024-4445.</li>
+    <li>A. Kassem and others, <i>Data-Driven Reduced-Order Modeling Framework for Blunt-Body Aerodynamic Characterization</i>, Aerospace Science and Technology 171, 2026, 111615.</li>
+    <li>C. D. Kazemba and others, NTRS 20140011217, 2013 (moment with a delay), and AIAA 2012-4509 (survey). Genesis in the range: AIAA 2000-1009.</li>
+  </ul>
+</section>
