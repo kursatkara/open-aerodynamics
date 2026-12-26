@@ -1,0 +1,21 @@
+/* Every number quoted in the notes, the slides and the solutions, computed here and written as {{v:name}} in section.html and
+   practice.json. tools/numbers/supersonic-airfoils.js compares them with independent calculations. */
+module.exports = ({ GAS, FIG }) => {
+  const { f, sa: { diamond, C12, drag, dHaack, dWing, beta } } = FIG, { sqrt, PI, cos, tan, atan, asin } = Math, rad = PI / 180, v = {}, put = (k, x, d) => { v[k] = f(x, d); };
+  { const M = 1.6, a = 3 * rad, q = 0.7 * 26.44 * M * M, B = beta(M), c = 4 * a / B; put('e1.B', B, 3); put('e1.a', a, 4); put('e1.cl', c, 3); put('e1.cd', c * a, 5); put('e1.q', q, 1); put('e1.L', q * c, 2); put('e1.D', q * c * a * 1000, 0); put('e1.s', 2 * PI, 2); put('e1.i', 1 / a, 1); }      // example 1: a plate
+  { const M = 1.8, B = beta(M), t = 0.04, w = 16 / 3 * t * t / B, c0 = 0.005 + w, a = sqrt(c0 * B / 4), L = 1 / sqrt(c0 * B); put('e2.B', B, 3); put('e2.w', w, 4); put('e2.c0', c0, 4); put('e2.a', a / rad, 2); put('e2.cl', 4 * a / B, 3); put('e2.L', L, 1); const c8 = 0.005 + 4 * w; put('e2.w8', 4 * w, 4); put('e2.L8', 1 / sqrt(c8 * B), 1); }      // example 2: best glide
+  { const M = 2.4, a = 3 * rad, e = 4 * rad, r = diamond(M, a, e), l = FIG.sa.linear(M, a, e); r.F.forEach((q, i) => { const j = i + 1; put('e3.M' + j, q.M, 3); put('e3.p' + j, q.p, 3); put('e3.c' + j, r.cp[i], 4); put('e3.l' + j, l.cp[i], 4); }); put('e3.cn', r.cn, 4); put('e3.ca', r.ca, 5); put('e3.cl', r.cl, 4); put('e3.cd', r.cd, 4); put('e3.lcl', l.cl, 4); put('e3.lcd', l.cd, 4); put('e3.x', r.xcp, 3); put('e3.LD', r.cl / r.cd, 1); put('e3.b', r.w[2].beta / rad, 1); }      // example 3: shock-expansion
+  { const M = 1.8; put('e4.mu', asin(1 / M) / rad, 1); put('e4.L', 90 - asin(1 / M) / rad, 1); put('e4.n', M * cos(60 * rad), 2); put('e4.n2', 2.4 * cos(60 * rad), 2); const B = beta(M), k = 1 / (2 * B * 2.5); put('e4.BA', B * 2.5, 2); put('e4.k', 100 * k, 0); put('e4.s2', 4 / B, 2); put('e4.s', 4 / B * (1 - k), 2); }      // example 4: wing
+  { const l = 40, V = 120, w = 20, d = drag(dHaack), D = d * V * V / l ** 4; put('e5.r', sqrt(V * 16 / (3 * PI * PI * l)), 2); put('e5.D', D, 3); put('e5.Db', drag(x => V * dHaack(x) + w * dWing(x)) / l ** 4, 3); put('e5.Dw', d * 140 ** 2 / l ** 4, 3); put('e5.x', drag(x => V * dHaack(x) + w * dWing(x)) / d / 140 ** 2, 1); }      // example 5: area rule
+  { const [a, b] = C12(2); put('g.c1', a, 4); put('g.c2', b, 4); const M3 = 3, p = diamond(M3, 12 * rad, 0), B = beta(M3); put('g.lo', p.cp[2], 3); put('g.up', p.cp[0], 3); put('g.li', 2 * 12 * rad / B, 3); put('g.cl', p.cl, 3); put('g.lc', 4 * 12 * rad / B, 3); const [a3, b3] = C12(3), t = 12 * rad; put('g.lo2', a3 * t + b3 * t * t, 3); put('g.up2', -a3 * t + b3 * t * t, 3); }
+  /* practice */
+  { const a = 4 * rad, B = beta(2); put('p1.B', B, 3); put('p1.cl', 4 * a / B, 4); put('p1.cd', 4 * a * a / B, 5); put('p1.LD', 1 / a, 1); }
+  { const B = beta(1.7); put('p2.B', B, 3); put('p2.d', 4 * 0.0036 / B, 5); put('p2.b', 16 / 3 * 0.0036 / B, 5); }
+  { const q = 0.7 * 19.4 * 2.25, c = 3.5 / q, B = beta(1.5), a = c * B / 4; put('p3.q', q, 2); put('p3.cl', c, 4); put('p3.B', B, 3); put('p3.a', a, 4); put('p3.deg', a / rad, 2); put('p3.cd', c * a, 5); put('p3.D', 3500 * a, 0); }
+  { const r = diamond(2.5, 6 * rad, 0); put('p4.b', r.w[2].beta / rad, 2); put('p4.pl', r.F[2].p, 3); put('p4.n1', GAS.nu(2.5, 1.4) / rad, 2); put('p4.n2', GAS.nu(2.5, 1.4) / rad + 6, 2); put('p4.M', r.F[0].M, 3); put('p4.pu', r.F[0].p, 3); put('p4.cl', r.cl, 4); put('p4.cd', r.cd, 4); put('p4.lin', 24 * rad / beta(2.5), 4); }
+  { put('p5.M', 1 / cos(65 * rad), 3); put('p5.n', 1.6 * cos(65 * rad), 3); put('p5.mu', asin(1 / 1.6) / rad, 1); }
+  { const B = beta(1.5), s = 4 / B * (1 - 1 / (4 * B)); put('p6.B', B, 3); put('p6.s2', 4 / B, 3); put('p6.s', s, 3); put('p6.a', 0.15 / s / rad, 2); }
+  { const [a, b] = C12(2), t = 0.08; put('p7.x', 0.5 - b / a * t / 2, 3); put('p7.d', b / a * t / 2, 4); put('p7.e', diamond(2, 1 * rad, atan(t)).xcp, 3); }
+  { const l = 60, V = 250, D = 128 * V * V / PI / l ** 4, q = 0.7 * 7.505 * 1.7 ** 2; put('p8.D', D, 4); put('p8.q', q, 2); put('p8.F', D * q, 2); put('p8.r', sqrt(V * 16 / (3 * PI * PI * l)), 2); }
+  return v;
+};

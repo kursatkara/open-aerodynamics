@@ -261,6 +261,18 @@
           "scripts": [
             "gas.js"
           ]
+        },
+        {
+          "slug": "supersonic-airfoils",
+          "title": "Supersonic Airfoils",
+          "level": "Undergraduate, with two graduate pages",
+          "summary": "Why a supersonic airfoil is thin and sharp, why it has drag without friction, and where its lift acts.",
+          "description": "Supersonic airfoils: notes and slides to write on, live figures, practice problems with worked solutions, a playground and a Colab notebook. Linear theory, shock-expansion theory, wave drag of lift and thickness, swept wings, the area rule.",
+          "playground": "supersonic-airfoils",
+          "notebook": "notebooks/supersonic-airfoils.ipynb",
+          "scripts": [
+            "gas.js"
+          ]
         }
       ]
     },
@@ -577,6 +589,18 @@
       "description": "Interactive one-dimensional flow with friction (Fanno) and with heat addition (Rayleigh): Mach number, pressure, temperature and total pressure along a duct, the T-s diagram, and choking.",
       "image_alt": "Duct of constant area colored by Mach number with friction at the wall, the properties along it, a table of values, and the Fanno line in a temperature-entropy diagram",
       "section": "nozzles-and-wind-tunnels",
+      "scripts": [
+        "gas.js",
+        "gas-names.js"
+      ]
+    },
+    {
+      "slug": "supersonic-airfoils",
+      "title": "Supersonic Airfoils",
+      "summary": "Turn a flat plate or a diamond airfoil in a supersonic stream. Follow the shocks and fans to the lift and the wave drag, and see where linear theory holds.",
+      "description": "Interactive flat plate and diamond airfoil in supersonic flow: shock-expansion theory for the surface pressures, lift, wave drag and center of pressure, compared with linear theory over angle of attack, thickness and Mach number.",
+      "image_alt": "Diamond airfoil at an angle of attack with shocks, expansion fans, streamlines and the resulting force, the pressure coefficient along the chord, the lift curve and a table of coefficients",
+      "section": "supersonic-airfoils",
       "scripts": [
         "gas.js",
         "gas-names.js"

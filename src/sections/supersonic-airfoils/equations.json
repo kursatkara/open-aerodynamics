@@ -1,0 +1,12 @@
+{
+  "ack": "C_p=\\frac{2\\theta}{\\sqrt{M_\\infty^2-1}}",
+  "cl": "c_l=\\frac{4\\alpha}{\\sqrt{M_\\infty^2-1}}",
+  "cd": "c_d=\\frac{4}{\\sqrt{M_\\infty^2-1}}\\left[\\alpha^2+\\overline{\\left(\\frac{dy_c}{dx}\\right)^2}+\\overline{\\left(\\frac{dy_t}{dx}\\right)^2}\\,\\right]",
+  "ld": "\\left(\\frac{c_l}{c_d}\\right)_{\\max}=\\frac1{\\sqrt{c_{d,0}\\sqrt{M_\\infty^2-1}}}",
+  "forces": "\\begin{aligned}c_n&=\\tfrac12\\,(C_{p,3}+C_{p,4}-C_{p,1}-C_{p,2})\\\\ c_a&=\\tfrac12\\tan\\varepsilon\\,(C_{p,1}-C_{p,2}+C_{p,3}-C_{p,4})\\end{aligned}",
+  "cm": "c_{m,c/2}=-\\frac4{\\sqrt{M_\\infty^2-1}}\\int_0^1\\frac{y_c}c\\,d\\!\\left(\\frac xc\\right)",
+  "slope": "\\frac{dC_L}{d\\alpha}=\\frac4B\\left(1-\\frac1{2B\\,A\\!R}\\right),\\qquad B=\\sqrt{M_\\infty^2-1}",
+  "xcp": "\\frac{x_{cp}}c=\\frac12-\\frac{C_2}{C_1}\\,\\frac{A}{c^2}",
+  "karman": "\\frac D{q_\\infty}=-\\frac1{2\\pi}\\int_0^l\\!\\!\\int_0^l S''(x)\\,S''(\\xi)\\,\\ln|x-\\xi|\\,dx\\,d\\xi",
+  "haack": "\\frac D{q_\\infty}=\\frac{128\\,V^2}{\\pi\\,l^4}"
+}
