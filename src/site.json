@@ -55,6 +55,16 @@
           "playground": "pitot-tube-venturi",
           "figure": "volume",
           "notebook": "notebooks/conservation-laws.ipynb"
+        },
+        {
+          "slug": "vorticity-and-circulation",
+          "title": "Vorticity and Circulation",
+          "level": "Undergraduate, with three graduate pages",
+          "summary": "When air turns and when it only goes around: rotation and strain, circulation, the line vortex, and the wake behind an airliner.",
+          "description": "Vorticity, circulation and vortices: notes and slides to write on, live figures, practice problems with worked solutions and a Colab notebook. Stokes’ theorem, vortex cores and their pressure, stream function and potential, the theorems of Kelvin and Helmholtz, the Burgers vortex and the Q criterion.",
+          "playground": "potential-flow-builder",
+          "figure": "pair",
+          "notebook": "notebooks/vorticity-and-circulation.ipynb"
         }
       ]
     },
@@ -179,6 +189,14 @@
       "description": "Interactive thin airfoil theory: drag the camber line of a NACA 4-digit airfoil and a plain flap, and compare lift, moment and center of pressure with a vortex panel method.",
       "image_alt": "Airfoil with its camber line and vortex sheet, the load along the chord from thin airfoil theory and from a panel method, two lift curves and a table with the coefficients",
       "section": "thin-airfoil-theory"
+    },
+    {
+      "slug": "potential-flow-builder",
+      "title": "Potential Flow Builder",
+      "summary": "Place sources, sinks, vortices and doublets in a stream and drag them. Watch the streamlines, the stagnation points and the body they make.",
+      "description": "Interactive potential flow by superposition: drag sources, sinks, vortices and doublets in a uniform stream and see streamlines, stagnation points, dividing streamlines, half-bodies, Rankine ovals, cylinders, and walls by images.",
+      "image_alt": "Streamlines of a source in a uniform stream, with its stagnation point and the half-body it makes, the pressure coefficient along the body and a table of strengths",
+      "section": "vorticity-and-circulation"
     }
   ],
   "tools": [
