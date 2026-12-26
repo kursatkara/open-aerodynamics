@@ -26,6 +26,8 @@ For people and AI agents who edit this repository.
   this table),
   `walls.js` (wall models, a pipe on a square grid), `schemes.js` (difference schemes for waves, cost of a run), `trust.js` (error bars of a
   record, grid studies with noise).
+- Flow models of the part on wind, also in `src/shared/`: `wind.js` (wind profiles, gusts, statistics), `windles.js` (results of our LES of the
+  open wind).
 - `scripts` in an entry of `site.json` names the models that a section or playground needs beyond `airfoil.js` (and `core.js`). A new model
   also needs its global name in `LIBS` in `build.js`. `cover` is the section shown at the top of the home page.
 - Models of parts 16 and 17: `mlp.js` (small neural networks), `pinn.js` (networks trained on an equation), `surrogates.js` (runs of the viscous
