@@ -1,0 +1,21 @@
+/* Methods: friction velocities by Newton's method and by fixed-point iteration, the wall layer by marching with small equal steps and the
+   secant method, derivatives by differences, the pipe flow against its order of accuracy, sums over the stored profiles of the channel. */
+module.exports = ({ WALLS, CHAN, near, num, shown, answers }) => {
+  const { log, exp, sqrt, abs } = Math, nu = 1.5e-5, fr = (U, y) => { let u = U / 20; for (let i = 0; i < 60; i++) { const g = u * (log(y * u / nu) / 0.41 + 5.2) - U, d = log(y * u / nu) / 0.41 + 5.2 + 1 / 0.41; u -= g / d; } return u; };
+  const u = fr(20, 0.01), t = 1.2 * u * u; shown('e1.s', 1.8e-5 * 20 / 0.01); shown('e1.u', u); shown('e1.t', t); shown('e1.r', t / 0.036); near(u * (log(0.01 * u / nu) / 0.41 + 5.2), 20, 1e-9, 'logarithmic law');
+  shown('e2.a', u / 8.2); shown('e2.b', 1 + u / 8.2); { const d = 1e-4, s = ((fr(20 * (1 + d), 0.01) / fr(20 * (1 - d), 0.01)) ** 2 - 1) / 2 / d; shown('e2.t', 5 * s); }
+  // the equilibrium equation: slope of the profile from its own mixing length, and both limits of the formula for the law of the wall
+  near(WALLS.profile(1), 1, 0.06, 'viscous sublayer'); near(WALLS.profile(1000), log(1000) / 0.41 + 5.2, 0.02, 'logarithmic layer');
+  const march = (tw, g) => { const y = 0.005, n = 200000, h = y / n, us = Math.max(sqrt(abs(tw)), (nu * g) ** (1 / 3)); let U = 0; for (let i = 0; i < n; i++) { const m = (i + 0.5) * h, d = 1 - exp(-m * us / nu / 17); U += (tw + m * g) * h / (nu + 0.41 * us * m * d * d); } return U; }, sec = g => { let a = 0.8, b = 1.2, fa = march(a, g) - 20, fb = march(b, g) - 20; for (let i = 0; i < 7; i++) { const c = b - fb * (b - a) / (fb - fa); a = b; fa = fb; b = c; fb = march(c, g) - 20; if (abs(fb) < 1e-7) break; } return 1.2 * b; };
+  const A = sec(0), B = sec(100 / 1.2); shown('e5.a', A); shown('e5.b', B); shown('e5.p', 100 * (A - B) / A);
+  // channel: mean distance from the logarithmic law
+  const err = k => { let s = 0, n = 0; CHAN[k].y.forEach((y, i) => { const e = y / 5208.33; if (e > 0.15 && e < 0.5) { s += CHAN[k].U[i] - (log(y) / 0.384 + 4.27); n++; } }); return s / n; }, M = ['none', 'smag10', 'smag17', 'wale', 'vreman'], one = M.map(m => err(m + 1)), three = M.map(m => err(m + 3)), so = l => [...l].sort((a, b) => a - b); shown('m.a', so(one)[0]); shown('m.b', so(one)[4]); shown('m.c', so(three)[0]); shown('m.d', so(three)[4]); M.forEach((m, i) => near(abs(three[i]) < abs(one[i]) ? 1 : 0, 1, 0, 'smaller error with the third cell: ' + m)); near(one[0], Math.min(...one), 0, 'lowest without a model'); near(one[2], Math.max(...one), 0, 'highest with the constant 0.17');
+  shown('g.u', so(['g24', 'g40', 'g72'].map(k => abs(err(k))))[2]); const at = k => { const y = 520.833, C = CHAN[k], i = C.y.filter(q => q <= y).length; return (C.uu[i - 1] * (C.y[i] - y) + C.uu[i] * (y - C.y[i - 1])) / (C.y[i] - C.y[i - 1]); }; shown('g.f', at('g24')); shown('g.h', at('g72'));
+  shown('e3.y', 1.9e-3 / nu); shown('e3.z', 0.3e-3 / 0.95 * 1e3); const g = 0.4 * 6 / log(5 / 0.01), sm = fr(6, 5); shown('e4.u', g); shown('e4.s', sm); near(num('e4.r'), (g / sm) ** 2, 0.06, 'ratio of stresses');
+  // pipe: order of both methods, and the exact profile on a fine grid
+  near(log(WALLS.pipe(16, 'steps') / WALLS.pipe(64, 'steps')) / log(4), 1, 0.15, 'order of the steps'); shown('i.s16', 100 * WALLS.pipe(16, 'steps')); shown('i.c16', 100 * abs(WALLS.pipe(16, 'cut'))); near(WALLS.pipe(64, 'cut'), 0, 2e-4, 'exact volume flow');
+  const h = 5 * nu / 0.8; shown('e6.h', 1e3 * h); shown('e6.a', 0.5 * 50 * nu / 0.8 / h ** 3 / 1e6); shown('e6.b', 0.5 * 0.008 / 0.0005 ** 3 / 1e6);
+  const a = fr(12, 0.02), r = 0.41 * 12 / log(200), v2 = 100 / 24, t2 = (() => { const d = 1e-5, q = U => { let w = U / 24; const y = exp(0.41 * (24 - 5.2)); for (let i = 0; i < 60; i++) w = U / (log(y * w) / 0.41 + 5.2); return w; }; return v2 * ((q(24 * (1 + d)) / q(24)) ** 2 - 1) / d; })();
+  shown('p1.u', a); shown('p1.t', 1.2 * a * a); shown('p2.v', v2); shown('p2.t', t2); shown('p3.u', r); shown('p3.r', (r / a) ** 2); shown('p4.n', 0.4 * 0.1 * 0.02 / 0.0008 ** 3 / 1e6); shown('p4.y', 160); shown('p5.a', -1.8); shown('p5.b', 2.2); shown('p6.a', 288); shown('p6.b', 96);
+  answers([[a, 1.2 * a * a], [v2, t2], [r, (r / a) ** 2], [1.5625, 160], [-1.8, 2.2], [288, 96]], 1e-3);
+};

@@ -1,0 +1,9 @@
+{
+  "equilibrium": "\\frac{U_m}{u_\\tau}=\\frac1\\kappa\\ln\\frac{y_mu_\\tau}\\nu+B,\\qquad\\tau_w=\\rho u_\\tau^2",
+  "layer": "\\begin{gathered}\\frac{\\partial}{\\partial y}\\left[(\\nu+\\nu_w)\\frac{\\partial U}{\\partial y}\\right]=\\frac{DU}{Dt}+\\frac1\\rho\\frac{\\partial p}{\\partial x}\\end{gathered}",
+  "mixing": "\\nu_w=\\kappa\\,y\\,u_\\tau\\left(1-e^{-y^+/A^+}\\right)^2,\\qquad A^+\\approx17",
+  "sensitivity": "\\frac{d\\tau_w}{\\tau_w}=\\frac2{1+\\dfrac{u_\\tau}{\\kappa U_m}}\\;\\frac{dU_m}{U_m}",
+  "rough": "\\begin{gathered}\\frac{U}{u_\\tau}=\\frac1\\kappa\\ln\\frac{y}{k_s}+8.5=\\frac1\\kappa\\ln\\frac y{z_0}\\\\z_0=k_s\\,e^{-8.5\\kappa}\\approx\\frac{k_s}{30}\\end{gathered}",
+  "ghost": "\\phi_G=2\\,\\phi_B-\\phi_I",
+  "cost": "N_{\\text{fitted}}\\approx\\frac{A}{\\Delta_\\parallel^2}\\,n,\\qquad N_{\\text{cubes}}\\approx\\frac{A\\,\\delta}{h^3}"
+}

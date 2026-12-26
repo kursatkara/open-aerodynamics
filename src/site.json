@@ -680,6 +680,47 @@
             "turb.js",
             "hit.js"
           ]
+        },
+        {
+          "slug": "walls-in-les",
+          "title": "Walls in Large-Eddy Simulation",
+          "level": "Graduate",
+          "summary": "Wall models and the cell that feeds them, rough walls, and bodies that cut through a Cartesian grid.",
+          "description": "Walls in large-eddy simulation: notes and slides to write on, live figures, practice problems with worked solutions and a Colab notebook. Wall-stress models, log-layer mismatch, grid requirements, rough walls, limits of wall models, immersed boundary methods and their cost.",
+          "playground": "inside-the-wall-model",
+          "figure": "eddies",
+          "notebook": "notebooks/walls-in-les.ipynb",
+          "scripts": [
+            "walls.js",
+            "channel.js"
+          ]
+        },
+        {
+          "slug": "numerics-and-cost-of-les",
+          "title": "Numerics and Cost of LES",
+          "level": "Graduate",
+          "summary": "What a scheme does to small eddies, when high order pays, what limits a GPU, and the bill for a run.",
+          "description": "Numerics and cost of large-eddy simulation: notes and slides to write on, live figures, practice problems with worked solutions and a Colab notebook. Modified wavenumber, aliasing, energy conservation, numerical dissipation, high-order schemes, time step limits, GPU performance and cost of a run.",
+          "playground": "what-the-grid-sees",
+          "figure": "packet",
+          "notebook": "notebooks/numerics-and-cost-of-les.ipynb",
+          "scripts": [
+            "schemes.js"
+          ]
+        },
+        {
+          "slug": "trusting-a-simulation",
+          "title": "Trusting a Simulation",
+          "level": "Graduate",
+          "summary": "When to start an average, how to give it an error bar, what a grid study can show, and a fair comparison with an experiment.",
+          "description": "Trusting a simulation: notes and slides to write on, live figures, practice problems with worked solutions and a Colab notebook. Start-up of a large-eddy simulation, batch means and error bars, comparing two runs, grid studies with noise, resolved turbulence, and validation with uncertainty.",
+          "playground": "how-long-to-average",
+          "figure": "startup",
+          "notebook": "notebooks/trusting-a-simulation.ipynb",
+          "scripts": [
+            "trust.js",
+            "channel.js"
+          ]
         }
       ]
     },
@@ -1676,6 +1717,17 @@
       "scripts": [
         "numerics.js",
         "pinn.js"
+      ]
+    },
+    {
+      "slug": "inside-the-wall-model",
+      "title": "Inside the Wall Model",
+      "summary": "One velocity goes in, the wall stress comes out. Change the height, the roughness and the error of the LES.",
+      "description": "Interactive wall-stress model for large-eddy simulation: choose the velocity, the height that feeds the model, the roughness of the wall and the error of the LES velocity, and see the profile below the first cells and the wall stress.",
+      "image_alt": "The velocity profile between the wall and the cell that feeds the wall model, and the wall stress",
+      "section": "walls-in-les",
+      "scripts": [
+        "walls.js"
       ]
     },
     {
