@@ -1,0 +1,6 @@
+{
+  "chain": "P(\\text{all right})=p^{\\,n},\\qquad\\text{with repair:}\\quad\\left(p+(1-p)\\,c\\,p\\right)^n",
+  "bayes": "P(\\text{right}\\,|\\,\\text{passed})=\\frac{b\\,g}{b\\,g+(1-b)\\,s}",
+  "bayesk": "P(\\text{right}\\,|\\,k\\text{ passed})=\\frac{b\\,g^k}{b\\,g^k+(1-b)\\,s^k}",
+  "hand": "Re=\\frac{UL}\\nu,\\qquad D'=2\\cdot\\frac{1.328}{\\sqrt{Re}}\\cdot\\tfrac12\\rho U^2L"
+}

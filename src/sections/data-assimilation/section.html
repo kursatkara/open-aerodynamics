@@ -1,0 +1,239 @@
+<!-- One source for the notes and the slides. The comment at the top of ../thin-airfoil-theory/section.html lists what can be used. -->
+
+<!-- ===================================================== the idea ===================================================== -->
+<section class="page" id="n-idea" data-title="The idea">
+  <div class="first">
+    <p class="eyebrow">AI for simulation and design</p>
+    <h1>Digital Twins and Data Assimilation</h1>
+    <dl class="facts">
+      <div><dt>Level</dt><dd>Graduate. The first three pages are also for advanced undergraduates.</dd></div>
+      <div><dt>Before you start</dt><dd>Mean, variance and covariance. Flow fields from a few sensors, Bayesian estimation.</dd></div>
+      <div><dt>Afterwards you can</dt><dd>correct a simulation with readings, estimate a parameter that changes, and test whether a twin deserves trust.</dd></div>
+    </dl>
+  </div>
+  <div class="r"><div>
+    <h2>The idea</h2>
+    <p>A simulation of an aircraft describes the aircraft on the day of its design. The real one collects ice, dents and wear. A <b>digital twin</b> is a model that follows <b>one</b> real machine: it takes in its readings, corrects itself, predicts, and helps to decide.</p>
+  </div><aside>An example of one machine: the aircraft with this tail number, not the type.</aside></div>
+  {{fig:loop}}
+  <div class="r"><div>
+    <p>The National Academies (2024) name what makes a twin. It copies the structure, the context and the behavior of a system. It is updated with data from it. It can predict. And it informs decisions. The flow of information goes <b>both ways</b>. A model without readings is a simulation. Readings without a model are monitoring.</p>
+    <p>The model behind it may be simple. It has to be <b>fit for its purpose</b>: a formula that runs every second can serve a pilot better than an LES that comes a week later.</p>
+    <p>The upper arrow is the mathematical core: how do we change a running model when a reading arrives? This is <b>data assimilation</b>. Weather forecasts have used it for decades.</p>
+  </div><aside>The section on flow fields from a few sensors shows the first step, the Kalman filter for a linear model. Here the models are nonlinear, chaotic, or have parameters that change.</aside></div>
+</section>
+
+<section class="slide title" id="s-title" data-title="Digital twins and data assimilation">
+  <p class="eyebrow">AI for simulation and design</p>
+  <h2>Digital Twins and Data Assimilation</h2>
+  <p class="big">How does a model stay close to the real machine?</p>
+  {{fig:loop}}
+</section>
+
+<!-- ===================================================== forecast ===================================================== -->
+<section class="page" id="n-forecast" data-title="Why a good model is not enough">
+  <h2>Why a good model is not enough</h2>
+  <div class="r"><div>
+    <p>Take a perfect model and a nearly perfect start. In a chaotic flow the small error \(\varepsilon_0\) still grows, until the forecast is no better than a guess at the time \(T\):</p>
+    {{eq:horizon}}
+    <h3>Example 1: ten times better sensors</h3>
+    <p class="problem">In the Lorenz system with \(\Lambda=0.9\) we know the start to 0.01, and an error of 10 is useless. How long is the forecast good? And with sensors that are ten times better?</p>
+    <div class="eq">\[ T=\frac{\ln1000}{0.9}=7.7,\qquad T=\frac{\ln10\,000}{0.9}=10.2 \]</div>
+    <p>Ten times better sensors give only 2.6 more units of time, always the same amount. It is better to measure <b>again</b>.</p>
+  </div><aside>\(\Lambda\): Lyapunov exponent.<br><br>The Lorenz system has three variables \(x\), \(y\), \(z\). The section on differentiable solvers gives its equations.</aside></div>
+  {{fig:chaos}}
+  <div class="r"><div>
+    <p>Here the forecast without readings (gray) starts with an error of about 2 and is lost after a few units. The orange one gets a noisy value of \(x\) every 0.2 units. Its error stays near {{v:c.e}}, in place of {{v:c.free}}. And the figure shows \(z\), which <b>nobody measured</b>. How does the reading of \(x\) reach it?</p>
+  </div><aside>Noise of the readings: 1. Errors: root mean square over the three variables, after \(t=5\).</aside></div>
+</section>
+
+<section class="slide" id="s-forecast" data-title="Why a good model is not enough">
+  <h2>A perfect model, and still lost</h2>
+  {{fig:chaos}}
+</section>
+
+<section class="slide" id="s-example1" data-title="Example 1">
+  <h2>Example 1: ten times better sensors</h2>
+  {{eq:horizon}}
+  <p>\(\Lambda=0.9\), \(\varepsilon_0=0.01\), \(\varepsilon_{\max}=10\). How long is the forecast good? What do better sensors bring?</p>
+  <div class="space"><span>Notes</span></div>
+</section>
+
+<!-- ===================================================== ensemble ===================================================== -->
+<section class="page" id="n-ensemble" data-title="The ensemble Kalman filter">
+  <h2>The ensemble Kalman filter</h2>
+  <div class="r"><div>
+    <p>We run not one model but \(m\) copies, called members, each with a slightly different start or parameter. Their mean is the forecast, and their <b>spread</b> is what we do not know. When a reading \(y\) with the noise \(\sigma\) arrives, every member moves:</p>
+    {{eq:gain}}
+    <p>\(h(\boldsymbol x)\) is what the sensor would show for the state \(\boldsymbol x\). The gain \(\boldsymbol K\) says how much of the difference goes into each variable. Variances and covariances come from the members themselves. This is the whole method (Evensen 1994).</p>
+    <p>Look at the fraction. A large spread means that we trust the reading. A large noise means that we trust the model. And a variable that is not measured is corrected as well, if it varied <b>together</b> with the measured one in the ensemble.</p>
+    <h3>Example 2: three members</h3>
+    <p class="problem">Three members predict the velocities \((u,v)\) at two points: \((8,3)\), \((10,4)\), \((12,5)\) m/s. A sensor with \(\sigma=2\) m/s reads \(u=14\) m/s. What are the new means of \(u\) and of \(v\)?</p>
+    <div class="eq">\[ \text{var}(u)=\frac{4+0+4}{2}=4,\qquad\text{cov}(v,u)=\frac{2+0+2}2=2 \]</div>
+    <div class="eq">\[ K_u=\frac4{4+4}=\frac12,\qquad K_v=\frac2{4+4}=\frac14 \]</div>
+    <div class="eq">\[ \bar u=10+\tfrac12\cdot4=12\text{ m/s},\qquad\bar v=4+\tfrac14\cdot4=5\text{ m/s} \]</div>
+    <p>We have learned something about \(v\) without a sensor there. This is right only if the members describe correctly how \(u\) and \(v\) belong together.</p>
+  </div><aside>\(\boldsymbol x_j\): state of member \(j\).<br><br>\(e_j\): each member sees the reading with its own random error of size \(\sigma\). Without it the spread would become too small (Burgers et al. 1998).<br><br>No derivative of the model is needed. This is why the method works with any solver, and why its price is \(m\) simulations.<br><br>For a linear model and many members it becomes the Kalman filter.</aside></div>
+</section>
+
+<section class="slide" id="s-ensemble" data-title="The ensemble Kalman filter">
+  <h2>Each member moves toward the reading</h2>
+  {{eq:gain}}
+  <ul><li>Large spread: trust the reading</li><li>Large noise: trust the model</li><li>Not measured, but correlated: corrected too</li></ul>
+</section>
+
+<section class="slide" id="s-example2" data-title="Example 2">
+  <h2>Example 2: three members</h2>
+  <p>Members \((u,v)\): \((8,3)\), \((10,4)\), \((12,5)\) m/s. The sensor reads \(u=14\) m/s with \(\sigma=2\) m/s. Find the new means.</p>
+  <div class="space"><span>Notes</span></div>
+</section>
+
+<section class="page" id="n-explore" data-title="See it change">
+  <h2>See it change</h2>
+  {{fig:live}}
+  <div class="r"><div>
+    <h3>Try this</h3>
+    <ol>
+      <li>Reduce the members from 20 to 5. Look at the band: does the ensemble notice that it is wrong?</li>
+      <li>Keep 5 members and raise the inflation to 1.2. What improves?</li>
+      <li>Read only every 0.6 units. Where does the orange curve leave the black one?</li>
+      <li>Which settings give an error below 1?</li>
+    </ol>
+  </div><aside>The band has a width of two standard deviations on each side.<br><br>Inflation is explained on the page after the next one.</aside></div>
+  <div class="lines"><span>What I found</span></div>
+</section>
+
+<section class="slide" id="s-live" data-title="Live: an ensemble">
+  <h2>An ensemble follows a chaotic system</h2>
+  {{fig:live}}
+</section>
+
+<!-- ===================================================== twin ===================================================== -->
+<section class="page" id="n-twin" data-title="A twin of a wing with ice">
+  <h2>A twin of a wing with ice</h2>
+  <div class="r"><div>
+    <p>Now a small digital twin. An aircraft measures its angle of attack \(\alpha\) and its lift coefficient once per second. Between 200 s and 400 s ice lowers the lift slope \(a\) from 5.0 to 3.5 per radian. The twin does not know this. It also does not know that its sensor has a constant error \(b\). Both become unknowns of the ensemble:</p>
+    {{eq:twin}}
+    <p>The terms with \(q\) and \(q_b\) are small random changes in each second. They say what we <b>allow</b> to change. We build three twins and give them the same readings: in one the wing may change, in one only the sensor, in one nothing.</p>
+  </div><aside>An invented and strong case, to show the method. Real ice also lowers the largest lift and raises the drag.<br><br>\(e\): noise, 0.02. \(w_k\), \(w_k'\): random numbers of size 1. \(q=0.03\) or 0, \(q_b=0.003\) or 0. 200 members.<br><br>\(\alpha\) swings by less than a degree around 4°.</aside></div>
+  {{fig:ice}}
+  <div class="r"><div>
+    <p>The first twin follows the ice. At the end it says \(a={{v:i.a}}\pm{{v:i.s}}\) (two standard deviations). The one without any change was certain after 200 s, new readings hardly count, and at 400 s it still says {{v:i.stiff}}. The one with the changing sensor is the most dangerous. It explains the missing lift by a drift of the sensor to \({{v:i.db}}\) and reports a healthy wing with \(a={{v:i.da}}\). <b>A twin finds only what it is allowed to find.</b></p>
+    <h3>The way back: a decision</h3>
+    <p>The stall speed grows as \(1/\sqrt a\), if the largest angle of attack stays the same. From 5.0 to 3.5 it rises by {{v:i.v}}%. A twin that uses the lower end of its band, \(a-2\) standard deviations, gives the pilot a safe minimum speed. Its uncertainty is a part of the answer, not a detail.</p>
+  </div><aside>\(a\) and \(b\) can be separated only if \(\alpha\) changes. In steady flight many pairs fit the readings. Then a gentle motion of the aircraft helps more than a better sensor.</aside></div>
+</section>
+
+<section class="slide" id="s-twin" data-title="A twin of a wing with ice">
+  <h2>Ice on the wing: does the twin notice?</h2>
+  {{eq:twin}}
+  {{fig:ice}}
+</section>
+
+<!-- ===================================================== trust ===================================================== -->
+<section class="page" id="n-trust" data-title="When the twin is wrong and sure">
+  <h2>When the twin is wrong and sure</h2>
+  {{fig:limits}}
+  <div class="r"><div>
+    <p>With 5 members the error in our chaotic system is {{v:e.5}}, but the ensemble believes in {{v:s.5}}. Few members underestimate the spread, the readings count too little, and the ensemble leaves the truth without noticing. This is called <b>filter divergence</b>. Three remedies:</p>
+    <ul>
+      <li><b>More members.</b> Here 20 are enough, for 3 variables. An LES has millions of variables, and 20 to 100 members are all that one can pay.</li>
+      <li><b>Inflation.</b> Spread the members by a few percent before each reading:</li>
+    </ul>
+    {{eq:infl}}
+    <ul>
+      <li><b>Localization.</b> Let a sensor correct only its neighborhood. In a small ensemble, distant points are correlated by chance.</li>
+    </ul>
+    <h3>A test without knowing the truth</h3>
+    <p>In real life nobody knows the error. But we know every difference between a reading and its prediction, and the ensemble says how large it should be:</p>
+    {{eq:check}}
+    <p>With 20 members we find {{v:k.20}}, with 5 members {{v:k.5}}. A model with a wrong constant, \(r=34\) in place of 28, gives {{v:w.k}}: a sign, but a weak one, because single runs scatter. And the wing? During the ice the twin without change has {{v:i.k0}}: an alarm. But the twin that blames the sensor has {{v:i.kd}}, as good as the right one. <b>A bad number proves that a twin is wrong. A good one does not prove that it is right.</b></p>
+  </div><aside>Medians of 100 random starts, inflation 1.05.<br><br>From 10 to 90% of the starts the number is {{v:k.lo}} to {{v:k.hi}} for the right model and {{v:w.lo}} to {{v:w.hi}} for the wrong one.<br><br>Correlation by chance: about \(1/\sqrt{m-1}\), or 0.23 for 20 members.<br><br>\(M\): number of readings, \(\bar h_k\): the mean prediction.</aside></div>
+</section>
+
+<section class="slide" id="s-trust" data-title="When the twin is wrong and sure">
+  <h2>Wrong, and sure of it</h2>
+  {{fig:limits}}
+  {{eq:check}}
+</section>
+
+<section class="page" id="n-evidence" data-title="What has been shown so far?">
+  <h2>What has been shown so far?</h2>
+  <div class="r"><div>
+    <p><b>Data assimilation in LES.</b> Villanueva et al. (2025) let 35 coarse simulations of an intake flow with 9 million cells learn from a fine one with 132 million. Hundreds of sensors corrected the inlet and the flow, each only in its neighborhood. The error of the flow fell by at least 60% when the readings came every 10 time steps. Every 250 steps they hardly helped. The “sensors” were points of the fine simulation, not of an experiment. The authors note that every 50 steps corresponds to the number of readings per oscillation in experiments. In seconds even that is 200 kHz, far above high-speed cameras with 1 to 10 kHz.</p>
+    <p><b>Learning from the corrections.</b> Valero and Meldi (2025) trained decision trees on the corrections of an ensemble filter in a turbulent channel. The trees then replaced the filter, at a fifth of the time. At the friction Reynolds number 395 they still worked, at 950 they became worse.</p>
+    <p><b>Twins of aircraft.</b> Kapteyn, Pretorius and Willcox (2021) describe the loop of this section, from readings to decisions, as one chain of probabilities, and show it for the structure of a small unmanned aircraft.</p>
+    <p><b>What is missing.</b> The National Academies (2024) see verification, validation and uncertainty as tasks that never end for a twin, because the machine, the model and the question keep changing. They miss standards for how to report them.</p>
+    <h3>Questions for anyone who offers a digital twin</h3>
+    <ol>
+      <li>Which readings change the model, and how often?</li>
+      <li>Which decision does it support, and what happens if it is wrong?</li>
+      <li>What does it do when the machine changes in a way that is not in the model?</li>
+      <li>What is its consistency number, on real data?</li>
+      <li>Would a simple alarm on the raw readings do the same?</li>
+    </ol>
+  </div><aside>We read the first two papers and the report through automatic summaries of their text, and only the abstract of the third paper.<br><br>State of the literature: December 2026.</aside></div>
+  <div class="key">
+    <h3>To remember</h3>
+    <p>A twin is as good as its honesty about what it does not know. Without spread there is no learning.</p>
+  </div>
+</section>
+
+<section class="slide" id="s-evidence" data-title="Questions for a digital twin">
+  <h2>Five questions for a digital twin</h2>
+  <ul><li>Which readings change the model?</li><li>Which decision does it support?</li><li>What if the machine changes in a new way?</li><li>Is it as uncertain as it says?</li><li>Would a simple alarm do the same?</li></ul>
+</section>
+
+<section class="slide" id="s-summary" data-title="Summary">
+  <h2>Summary</h2>
+  <div class="c2 w"><div>
+    <div class="eq">\[ \boldsymbol K=\frac{\text{cov}(\boldsymbol x,h)}{\text{var}(h)+\sigma^2} \]</div>
+    {{eq:check}}
+  </div><div>
+    <ul><li>In chaos, measure again and again.</li><li>Covariances carry a reading to places without sensors.</li><li>Parameters can be estimated, if they may change.</li><li>Small ensembles are too sure.</li><li>Test the twin with its own surprises.</li></ul>
+  </div></div>
+</section>
+
+<section class="slide" id="s-board" data-title="Empty slide">
+  <div class="space all"><span>Work space</span></div>
+</section>
+
+<!-- ===================================================== practice ===================================================== -->
+<section class="page" id="n-practice1" data-title="Practice: forecast and update">
+  <h2>Practice</h2>
+  <p class="intro">Work on the page, then enter your answer. Each problem has hints and a full solution.</p>
+  {{prob:1}}
+  {{prob:2}}
+</section>
+<section class="page" id="n-practice2" data-title="Practice: members and surprises">
+  {{prob:3}}
+  {{prob:4}}
+</section>
+<section class="page" id="n-practice3" data-title="Practice: chance and decisions">
+  {{prob:5}}
+  {{prob:6}}
+</section>
+
+<!-- ===================================================== reference ===================================================== -->
+<section class="page" id="n-reference" data-title="Key equations and further reading">
+  <h2>Key equations</h2>
+  <div class="keyeq">
+    <div><h3>Update</h3>{{tex:gain}}</div>
+    <div><h3>Limits</h3><div>\(T=\dfrac1\Lambda\ln\dfrac{\varepsilon_{\max}}{\varepsilon_0}\)</div></div>
+  </div>
+  <h3>Symbols</h3>
+  <table class="sym"><tr><td>\(\boldsymbol x_j\), \(m\)</td><td>member, number of members</td><td>\(\boldsymbol K\)</td><td>gain</td></tr>
+    <tr><td>\(y\), \(\sigma\)</td><td>reading, its noise</td><td>\(\rho\)</td><td>inflation</td></tr>
+    <tr><td>\(a\), \(b\)</td><td>lift slope, error of the sensor</td><td>\(q\)</td><td>allowed change per second</td></tr></table>
+  <h3>Go further</h3>
+  <ul class="refs">
+    <li><b>Playground:</b> <a href="../playgrounds/ice-on-the-wing.html">ice on the wing</a>: decide what may change in the twin.</li>
+    <li><b>Colab notebook:</b> <a href="{{notebook}}">Data assimilation in Python</a>, with the ensemble filter, the wing with ice, and a chaotic system with 40 variables.</li>
+    <li>National Academies of Sciences, Engineering, and Medicine, <i>Foundational Research Gaps and Future Directions for Digital Twins</i>, 2024.</li>
+    <li>G. Evensen, “Sequential data assimilation with a nonlinear quasi-geostrophic model using Monte Carlo methods to forecast error statistics,” <i>Journal of Geophysical Research: Oceans</i> 99, 1994.</li>
+    <li>G. Burgers, P. J. van Leeuwen and G. Evensen, “Analysis scheme in the ensemble Kalman filter,” <i>Monthly Weather Review</i> 126, 1998.</li>
+    <li>L. Villanueva, K. Truffin, J. Borée and M. Meldi, “Enhancement of large-eddy simulations for the prediction of an intake flow rig using sequential data assimilation,” <i>Journal of Fluid Mechanics</i> 1023, 2025.</li>
+    <li>M. M. Valero and M. Meldi, “Enhanced state estimation for turbulent flows combining ensemble data assimilation and machine learning,” arXiv:2501.18262, 2025.</li>
+    <li>M. G. Kapteyn, J. V. R. Pretorius and K. E. Willcox, “A probabilistic graphical model foundation for enabling predictive digital twins at scale,” <i>Nature Computational Science</i> 1, 2021.</li>
+  </ul>
+</section>
