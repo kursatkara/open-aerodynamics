@@ -1,0 +1,282 @@
+<!-- One source for the notes and the slides. The comment at the top of ../thin-airfoil-theory/section.html lists what can be used. -->
+
+<!-- ===================================================== the idea ===================================================== -->
+<section class="page" id="n-idea" data-title="The idea">
+  <div class="first">
+    <p class="eyebrow">Air mobility and drones</p>
+    <h1>Rotors Close Together</h1>
+    <dl class="facts">
+      <div><dt>Level</dt><dd>Undergraduate. Two pages near the end are for graduate students.</dd></div>
+      <div><dt>Before you start</dt><dd>The section on how a rotor makes thrust: induced velocity, slipstream, Glauert’s formula.</dd></div>
+      <div><dt>Afterwards you can</dt><dd>estimate what the wake of a rotor costs a second rotor, a wing or the ground crew below, and compare layouts of a drone or an air taxi.</dd></div>
+    </dl>
+  </div>
+  <div class="r"><div>
+    <h2>The idea</h2>
+    <p>A helicopter has one rotor far from everything. Drones and air taxis have four, eight or more, close to each other, to a wing and to the ground. Then the wake of one part is the inflow of the next. A rotor that works in air which already moves down needs more power for the same thrust. One that works in rising air needs less.</p>
+  </div><aside>We use the <b>interference factor</b> \(\kappa_\text{int}\): the induced power of all rotors together over the sum for the same rotors alone.</aside></div>
+  {{fig:layouts}}
+  <div class="r"><div>
+    <p>Two questions order this section. Where does the wake go? In hover it goes straight down, in fast flight almost straight back. And how much of the second disk does it cover?</p>
+    <p>Momentum theory answers the limiting cases. For everything between we compute the wakes as stacks of vortex rings, with the same assumptions: uniform loading, no friction, steady flow.</p>
+  </div></div>
+</section>
+
+<section class="slide title" id="s-title" data-title="Rotors close together">
+  <p class="eyebrow">Air mobility and drones</p>
+  <h2>Rotors Close Together</h2>
+  <p class="big">The wake of one is the inflow of the next.</p>
+  {{fig:layouts}}
+</section>
+
+<!-- ===================================================== coaxial ===================================================== -->
+<section class="page" id="n-coaxial" data-title="One above the other">
+  <h2>One above the other</h2>
+  <div class="r"><div>
+    <p>Take two rotors on one axis, each with the thrust \(T\). If they are very close, they act as one disk with twice the thrust. From \(2T=2\rho Av^2\):</p>
+    {{eq:root}}
+    <p>The pair needs 41% more induced power than two rotors far apart. If the lower rotor is placed further down, it helps a little: the jet of the upper one has narrowed to half of the area, and the outer half of the lower disk draws in fresh air. The momentum and the energy of the combined flow, minus what the upper rotor has already given, are</p>
+    {{eq:low}}
+    <p>With \(T=2\rho Av_h^2\) these two equations give \(w=\tfrac12(1+\sqrt{17})\,v_h\) and</p>
+    {{eq:far}}
+  </div><aside><p>\(v_l\) is the velocity that the lower rotor adds, and \(w\) the velocity of the final jet. The average velocity through the lower disk is \(v_h+v_l\).</p><p>If the rotors have equal <b>torque</b> instead of equal thrust, the lower one gives less thrust. The factor is then a little smaller.</p><p>The vortex rings give {{v:z0}} for disks that nearly touch and {{v:z3}} at a distance of \(3R\).</p></aside></div>
+  {{fig:coax}}
+  <div class="r"><div>
+    <p class="problem"><b>Example 1.</b> A drone of 8 kg has eight rotors with \(R=0.2\) m. Compare the ideal power in hover for eight separate rotors and for four coaxial pairs.</p>
+    <p>Each rotor carries {{v:e1.T}} N, \(v_h={{v:e1.v}}\) m/s, and separate rotors need {{v:e1.P}} W. As pairs they need \(1.28\times{{v:e1.P}}=\mathbf{{{v:e1.c}}}\) W.</p>
+  </div></div>
+</section>
+
+<section class="slide" id="s-coaxial" data-title="One above the other">
+  <h2>Coaxial rotors need 28 to 41% more</h2>
+  {{fig:coax}}
+  {{eq:far}}
+</section>
+
+<section class="slide" id="s-derive" data-title="Derive the coaxial factor">
+  <h2>The lower rotor in the jet of the upper one</h2>
+  {{eq:low}}
+  <div class="space"><span>With \(T=2\rho Av_h^2\), find \(w\), \(v_l\) and \(\kappa_\text{int}\)</span></div>
+</section>
+
+<!-- ===================================================== overlap ===================================================== -->
+<section class="page" id="n-overlap" data-title="Disks that overlap, disks that touch">
+  <h2>Disks that overlap, disks that touch</h2>
+  <div class="r"><div>
+    <p>If only the part \(m\) of the two disks overlaps, only this part works with the double loading. The rest works as before. For two axes at the distance \(d\):</p>
+    {{eq:over}}
+    <p>With \(d=R\) the overlap is \(m={{v:m1}}\) and the pair needs a factor of {{v:o1}}. The formula is a simple average, but the vortex rings give nearly the same curve in the figure on the page before.</p>
+    <p>M. Brazinskas, S. D. Prior and J. P. Scanlan (2016) measured small propellers with all distances from coaxial to apart. The coaxial pair lost about 22 to 26% of its efficiency. The overlap formula followed the measurements fairly well, and the best arrangement had the disks just touching.</p>
+    <h3>Beside each other in hover</h3>
+    <p>Without overlap the average forces hardly notice the neighbor. Our rings give a change of about {{v:s22}}% at \(d=2.2R\). In experiments and simulations the loss of thrust stays below about 3%. This does not mean that nothing happens. In an experiment by W. Zhou, Z. Ning and H. Hu (2021) with two small rotors and a gap of only 5% of the diameter between the tips, the average thrust changed by less than 2%, but its fluctuations became more than twice as strong, and the noise rose by about 3 dB.</p>
+    <div class="key"><b>To remember.</b> Averages tell about the <b>battery</b>. Fluctuations tell about <b>noise</b>, <b>vibration</b> and <b>control</b>. Rotors side by side pass the first test and can fail the second.</div>
+  </div><aside><p>For \(d\ge2R\) there is no overlap and \(\kappa_\text{int}=1\).</p><p>The tip vortices of both rotors meet between them. Each blade passes this region once per turn.</p></aside></div>
+  <div class="lines"><span>Sketch a drone with six rotors. Where would I allow an overlap, and why?</span></div>
+</section>
+
+<section class="slide" id="s-overlap" data-title="Overlap">
+  <h2>Pay for the part that overlaps</h2>
+  {{eq:over}}
+  <p class="ask">Disks just touching: average thrust almost unchanged. What does change?</p>
+  <div class="space"><span>Work space</span></div>
+</section>
+
+<!-- ===================================================== forward flight ===================================================== -->
+<section class="page" id="n-cruise" data-title="One behind the other">
+  <h2>One behind the other</h2>
+  <div class="r"><div>
+    <p>In forward flight the wakes lie almost flat behind the rotors. A second rotor there works in the downwash \(w_a\) of the first. Glauert’s formula with this extra velocity is</p>
+    {{eq:both}}
+    <p>In fast flight the wake moves down with \(2v_a\), as behind a wing. If the rear rotor is fully inside, it meets \(v_a\) of its own and \(2v_a\) of the front rotor:</p>
+    {{eq:fast}}
+    <p>The rear rotor needs three times the induced power of the front one.</p>
+  </div><aside>The index \(a\) stands for one rotor. \(w_a\) is the downward velocity that all others cause at its disk, averaged over the disk.</aside></div>
+  {{fig:behind}}
+  <div class="r"><div>
+    <p class="problem"><b>Example 2.</b> Two rotors fly at \(V_\infty=3v_h\), the second one \(2.5R\) behind the first. Compare the power, for the same height, for a rear rotor that is \(0.5R\) higher, and for rotors beside each other.</p>
+    <p>At the same height the air passes the front disk with \({{v:c.a}}v_h\) and the rear one with \({{v:c.b}}v_h\), \({{v:c.r}}\) times as much. The pair needs \(\mathbf{{{v:c.k}}\%}\) more induced power than two single rotors, with the rear one raised only {{v:c.h}}%, and beside each other {{v:c.s}}% less.</p>
+    <p>So the best place for a neighbor in cruise is beside, and the worst is behind and a little lower, where the wake goes. At this speed a rotor half a radius lower loses about twice as much as one at the same height. A square drone that flies along its diagonal has one rotor in the wake of the one at the front. If it flies along its side, it has two pairs behind each other.</p>
+  </div><aside>Beside each other two rotors act like one wing with a larger span.</aside></div>
+</section>
+
+<section class="slide" id="s-cruise" data-title="One behind the other">
+  <h2>In forward flight the rear rotor pays</h2>
+  {{fig:behind}}
+  {{eq:both}}
+</section>
+
+<section class="page" id="n-explore" data-title="See it change">
+  <h2>See it change</h2>
+  {{fig:learn}}
+  <div class="r"><div>
+    <h3>Try this</h3>
+    <ol>
+      <li>In hover, move rotor 2 straight below rotor 1. How does the factor change with the distance?</li>
+      <li>Fly with \(V_\infty=4v_h\) and place rotor 2 at \(x=2.5R\). Which height is the worst?</li>
+      <li>Keep \(x=2.5R\) and move it to the side. From which \(y\) on does it gain?</li>
+    </ol>
+  </div><aside>Blue: wake of rotor 1. Green: wake of rotor 2. The wakes do not bend each other here.</aside></div>
+</section>
+
+<section class="slide" id="s-live" data-title="Live: place the second rotor">
+  <h2>Where should the second rotor be?</h2>
+  {{fig:learn}}
+</section>
+
+<!-- ===================================================== ground ===================================================== -->
+<section class="page" id="n-ground" data-title="Close to the ground">
+  <h2>Close to the ground</h2>
+  <div class="r"><div>
+    <p>The ground stops the jet and turns it outward. No air passes through the ground, and a mirror image of the rotor below it gives the same flow. The image blows <b>up</b>. At the rotor it reduces the induced velocity. I. C. Cheeseman and W. E. Bennett (1955) replaced the rotor by a source of the strength \(Av_i\). The image at the distance \(2h\) then gives</p>
+    {{eq:image}}
+    <p>At the same power \(T(v_i-\delta v)=T_\infty v_i\), so</p>
+    {{eq:ge}}
+  </div><aside>For very small heights, \(h\ll R\), the source is a poor model of a disk. The formula is used for \(h/R\) above about 0.5.</aside></div>
+  {{fig:ground}}
+  <div class="r"><div>
+    <p>At \(h=0.5R\) a rotor gives {{v:g5}}% more thrust for the same power, at \(h=R\) {{v:g1}}%, at \(2R\) only {{v:g2}}%. S. Lee and co-authors (2026) measured a small rotor and found 33% at \(0.5R\), too, and no effect above \(2R\).</p>
+    <p><b>Two rotors</b> behave differently. Their jets meet on the ground between them and rise as a <b>fountain</b>. The fountain can enter the disks again and lower the thrust. In the same experiment two rotors at \(h=R\) lost up to 13% against one rotor at this height, with a gap of about \(1.1R\) between the tips.</p>
+    <p class="problem"><b>Example 3.</b> An air taxi with 2200 kg and six rotors with \(R=1.45\) m lands. How fast is its jet?</p>
+    <p>\(v_h={{v:w.v}}\) m/s, and the jet reaches \(2v_h={{v:w.w}}\) m/s or {{v:w.k}} km/h. The vertiport guide of the FAA (Engineering Brief 105A, 2024) asks for a caution area where the wind from the rotors exceeds 34.5 mph, which is {{v:w.m}} m/s. The jet has {{v:w.r}} times this speed, so people and light objects must stay well away.</p>
+  </div></div>
+</section>
+
+<section class="slide" id="s-ground" data-title="Close to the ground">
+  <h2>The mirror image blows up</h2>
+  {{fig:ground}}
+  {{eq:ge}}
+</section>
+
+<!-- ===================================================== wing ===================================================== -->
+<section class="page" id="n-wing" data-title="Rotor and wing">
+  <h2>Rotor and wing</h2>
+  <div class="r"><div>
+    <h3>The wing under a rotor</h3>
+    <p>In hover the jet blows on everything below the disk. A wing there is a bluff plate across the stream. With its area \(S_w\) inside the jet and the local velocity \(u\), its drag, called <b>download</b>, is \(\tfrac12\rho u^2S_wC_D\). Because \(T/A=\tfrac12\rho(2v_i)^2\), this can be written as</p>
+    {{eq:down}}
+    <p class="problem"><b>Example 4.</b> A wing with \(C_D=1.6\) covers 15% of the disk area where \(u=1.4v_i\). What does it cost?</p>
+    <p>\(D_w/T=1.6(0.15)(0.7)^2={{v:d.d}}\%\). The rotor must give {{v:d.T}}% more thrust, and with \(P\propto T^{3/2}\) the ideal power rises by {{v:d.P}}%.</p>
+    <p>L. A. Young and co-authors (2002) found a download of 10.5% of the thrust from the pressures on the wing of a tiltrotor model. It was smallest with the flaps turned down by about 70°, because the wing then is a narrower obstacle.</p>
+    <p>Three remedies are in use: rotors on booms ahead of and behind the wing, wings that tilt with their rotors, and flaps that turn down in hover.</p>
+    <h3>The propeller ahead of a wing</h3>
+    <p>In cruise the slipstream of a propeller raises the dynamic pressure on the part of the wing behind it. The lift there grows, and a smaller wing can carry the aircraft at low speed. The slipstream also <b>rotates</b>. Behind the blade that moves up, the angle of attack is higher, on the other side lower. A propeller at the wing tip can turn against the tip vortex and recover some of its energy.</p>
+  </div><aside><p>\(C_D\) of a flat plate across the stream is between 1.2 and 2, depending on its length.</p><p>The disk area \(A\) belongs to the same rotor whose jet hits the wing.</p></aside></div>
+  <div class="lines"><span>Which layout of an air taxi would I choose for long flights, and which one for long hover?</span></div>
+</section>
+
+<section class="slide" id="s-wing" data-title="Rotor and wing">
+  <h2>A wing in the jet costs thrust</h2>
+  {{eq:down}}
+  <p>Example 4: \(C_D=1.6\), \(S_w/A=0.15\), \(u=1.4v_i\). Find the download and the extra power.</p>
+  <div class="space"><span>Solution</span></div>
+  <p class="foot">Answers: {{v:d.d}}% of the thrust, {{v:d.P}}% more ideal power</p>
+</section>
+
+<!-- ===================================================== graduate ===================================================== -->
+<section class="page" id="n-munk" data-title="Graduate: interference in fast flight">
+  <p class="eyebrow">Graduate</p>
+  <h2>Interference in fast flight</h2>
+  <div class="r"><div>
+    <p>For \(V_\infty\gg v_h\) the problem becomes that of two wings. The induced power is the kinetic energy that the wakes receive per second, and it can be found in a plane far behind, where the flow is two-dimensional. A disk with uniform loading has the chord \(2\sqrt{R^2-t^2}\) at the lateral position \(t\). So its load along the span is elliptical, and its wake is a flat sheet that moves down with the constant velocity \(2v_i\) without changing its shape at first.</p>
+    <p>With \(\zeta=(t+\mathrm iz)/R\) the flow around such a sheet has the downward velocity \(2v_i\,\mathrm{Re}[1-\zeta/\sqrt{\zeta^2-1}]\). We average it over the load of the second rotor:</p>
+    {{eq:munk}}
+  </div><aside>All lengths in the integral are in units of \(R\). \(y\) and \(z\) are the offsets of the second <b>wake</b> from the first one.</aside></div>
+  {{fig:trefftz}}
+  <div class="r"><div>
+    <p>The distance in flight direction does not appear. This is Munk’s <b>stagger theorem</b> (1923): it changes who pays, front or rear, but not the sum. For wakes at the same height \(\sigma_{12}=1\) and the pair needs twice the power of two single rotors. An offset of \(0.5R\) lowers \(\sigma_{12}\) to {{v:sg5}} and \(R\) to {{v:sg1}}. Beside each other with touching disks, \(\sigma_{12}={{v:sgs}}\). For large \(y\) the integrand tends to \(-1/(2\zeta^2)\):</p>
+    {{eq:side}}
+    <p>The vortex rings of this section give {{v:c8}}, {{v:c8h}} and {{v:c8s}} at \(V_\infty=8v_h\) for the three cases of Example 2. The limits are 2, \(1+{{v:sg5}}\), and a gain that depends on the gap.</p>
+  </div><aside>The wake sinks on its way to the rear rotor. So the offset that counts is a little larger than the difference in height.</aside></div>
+</section>
+
+<section class="slide" id="s-munk" data-title="Graduate: interference in fast flight">
+  <p class="eyebrow">Graduate</p>
+  <h2>Look at the wakes far behind</h2>
+  {{fig:trefftz}}
+  <p class="ask">The distance in flight direction does not appear. Who pays, front or rear?</p>
+</section>
+
+<section class="page" id="n-unsteady" data-title="Graduate: what the averages hide">
+  <p class="eyebrow">Graduate</p>
+  <h2>What the averages hide</h2>
+  <div class="r"><div>
+    <p>All results so far are steady averages with uniform disks. A review by K. Combey and co-authors (2026) of experiments and simulations gives an idea of how real pairs behave:</p>
+    <table class="words"><tr><th>Arrangement</th><th>Average</th><th>In time</th></tr>
+      <tr><td>Propellers side by side</td><td>loss of thrust below about 3%</td><td>unsteady blade loads, tones up to 10 dB louder</td></tr>
+      <tr><td>One behind the other, no change of speed or pitch</td><td>the rear one can lose up to 80% of its thrust</td><td>strong, once per blade passage</td></tr>
+      <tr><td>One behind the other with a lateral offset of \(2R\)</td><td>within about 4% of a propeller alone</td><td>the edge of the slipstream still matters</td></tr></table>
+    <p>Note the difference between the two ways to compare. We fixed the <b>thrust</b> and asked for the power, because an aircraft has to stay in the air. Experiments often fix the <b>speed and pitch</b> and measure how much thrust is lost.</p>
+    <h3>What a model needs</h3>
+    <ul>
+      <li><b>For the battery:</b> disks with averaged inflow, as here, or blade elements with a skewed vortex wake.</li>
+      <li><b>For control:</b> the inflow of each rotor as a function of time, with the lag of the section on momentum theory. A drone that yaws or brakes sends its own wake through its rotors.</li>
+      <li><b>For noise and blade loads:</b> the tip vortices themselves. A blade that passes a vortex at a distance of one core radius sees a change of the angle of attack within a few degrees of rotation. Methods with vortex particles or resolved blades can give this, averaged disks cannot.</li>
+    </ul>
+    <p>The phase between two rotors matters too. If they turn at the same speed, a controller can choose it, and with it the direction in which their tones cancel. If the speeds differ a little, as on every drone that holds its attitude by changing the speeds, the sound beats.</p>
+    <p>The sound of rotors is the subject of the section <a href="jet-and-rotor-noise.html">Jet and rotor noise</a>.</p>
+  </div><aside>The rings also leave out that the wakes attract, merge and break down. After three to five radii the slipstream of a real rotor is turbulent and mixes with the air around it.</aside></div>
+  <div class="lines"><span>Which measurement would show whether my drone suffers from interference?</span></div>
+</section>
+
+<section class="slide" id="s-unsteady" data-title="Graduate: what the averages hide">
+  <p class="eyebrow">Graduate</p>
+  <h2>Averages for the battery, time signals for noise and control</h2>
+  <table class="words"><tr><td>Side by side</td><td>average nearly unchanged, tones louder</td></tr><tr><td>One behind the other</td><td>large loss, strong blade loads</td></tr><tr><td>Offset by \(2R\)</td><td>nearly as alone</td></tr></table>
+  <p class="ask">Same thrust or same speed and pitch: which comparison does an experiment make?</p>
+</section>
+
+<section class="slide" id="s-summary" data-title="Summary">
+  <h2>Summary</h2>
+  <div class="c2 w"><div>
+    {{eq:ge}}
+    {{eq:down}}
+  </div><div>
+    <ul><li>Coaxial: 28 to 41% more induced power.</li><li>Side by side in hover: same average, more fluctuation.</li><li>One behind the other in cruise: up to twice the power. Raise the rear rotor.</li><li>Close to the ground: more thrust, but fountains between rotors.</li><li>A wing in the jet costs about a tenth of the thrust.</li></ul>
+  </div></div>
+</section>
+
+<section class="slide" id="s-board" data-title="Empty slide">
+  <div class="space all"><span>Work space</span></div>
+</section>
+
+<!-- ===================================================== practice ===================================================== -->
+<section class="page" id="n-practice1" data-title="Practice: coaxial rotors and overlap">
+  <h2>Practice</h2>
+  <p class="intro">Work on the page, then enter your answer. Each problem has hints and a full solution.</p>
+  {{prob:1}}
+  {{prob:2}}
+</section>
+<section class="page" id="n-practice2" data-title="Practice: ground and cruise">
+  {{prob:3}}
+  {{prob:4}}
+</section>
+<section class="page" id="n-practice3" data-title="Practice: download and distance">
+  {{prob:5}}
+  {{prob:6}}
+</section>
+
+<!-- ===================================================== reference ===================================================== -->
+<section class="page" id="n-reference" data-title="Key equations and further reading">
+  <h2>Key equations</h2>
+  <div class="keyeq">
+    <div><h3>Rotor and rotor</h3>{{tex:far}}{{tex:both}}{{tex:fast}}</div>
+    <div><h3>Ground and wing</h3>{{tex:ge}}{{tex:down}}{{tex:side}}</div>
+  </div>
+  <h3>Symbols</h3>
+  <table class="sym"><tr><td>\(\kappa_\text{int}\)</td><td>interference factor of the induced power</td><td>\(m\)</td><td>overlapping part of the disk area</td></tr>
+    <tr><td>\(v_a\), \(w_a\)</td><td>own induced velocity, velocity from the other rotors</td><td>\(d\)</td><td>distance of the axes</td></tr>
+    <tr><td>\(h\)</td><td>height above the ground</td><td>\(D_w\), \(S_w\)</td><td>download, area of the wing in the jet</td></tr>
+    <tr><td>\(\sigma_{12}\)</td><td>interference factor in fast flight</td><td>\(v_h\)</td><td>induced velocity in hover</td></tr></table>
+  <h3>Go further</h3>
+  <ul class="refs">
+    <li><b>Playground:</b> <a href="../playgrounds/two-rotors.html">place a second rotor</a>.</li>
+    <li><b>Colab notebook:</b> <a href="{{notebook}}">interference of rotors in Python</a>.</li>
+    <li>M. Brazinskas, S. D. Prior and J. P. Scanlan, “An empirical study of overlapping rotor interference for a small unmanned aircraft propulsion system,” <i>Aerospace</i> 3, 32, 2016.</li>
+    <li>I. C. Cheeseman and W. E. Bennett, “The effect of the ground on a helicopter rotor in forward flight,” ARC R&amp;M 3021, 1955.</li>
+    <li>S. Lee, S. Chae, Y. Shin and J. Kim, “Aerodynamic effects of rotor–rotor interaction on a twin-rotor system in ground effect,” <i>Journal of Fluid Mechanics</i> 1031, A42, 2026.</li>
+    <li>W. Zhou, Z. Ning and H. Hu, “An experimental study to quantify the rotor-to-rotor interaction characteristics of a small unmanned-aerial-vehicle,” 14th International Symposium on Particle Image Velocimetry, 2021.</li>
+    <li>K. Combey et al., “Aerodynamic and aeroacoustic interactions in multirotor aircraft for urban air mobility: A review,” <i>Physics of Fluids</i> 38, 011303, 2026.</li>
+    <li>L. A. Young, D. Lillie, M. McCluer, G. K. Yamauchi and M. R. Derby, “Insights into airframe aerodynamics and rotor-on-wing interactions from a 0.25-scale tiltrotor wind tunnel model,” AHS specialists’ conference, San Francisco, 2002.</li>
+    <li>Federal Aviation Administration, Engineering Brief 105A, “Vertiport design,” 2024.</li>
+  </ul>
+</section>

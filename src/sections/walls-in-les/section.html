@@ -166,11 +166,11 @@
     {{fig:order}}
   </div>
   <div class="r"><div>
-    <p>Right: laminar flow through a round pipe on a square grid, our calculation. If the cells outside are simply set to zero (<b>steps</b>), the volume flow is wrong by {{v:i.s16}}% with 16 cells across the pipe (11% to 28%, depending on where the grid lies), and the error falls only with the first power of \(h\). With the true distance to the wall it is {{v:i.c16}}%.</p>
+    <p>Right: laminar flow through a round pipe on a square grid, our calculation. If the cells outside are simply set to zero (<b>steps</b>), the volume flow is wrong by {{v:i.s16}}% with 16 cells across the pipe (11% to 28% for other positions of the grid), and the error falls only with the first power of \(h\). With the true distance to the wall it is {{v:i.c16}}%.</p>
     <p><b>What to watch for</b></p>
     <ul>
       <li><b>Mass.</b> Interpolated velocities near the surface do not conserve volume exactly. Check the flow through the body.</li>
-      <li><b>Forces.</b> The surface is not a grid line. Sum the pressure over interpolated points, or balance the momentum over a box around the body. Compare both.</li>
+      <li><b>Forces.</b> The surface is not a grid line. Interpolate the pressure, or balance the momentum over a box. Compare both.</li>
       <li><b>Turbulence.</b> The cells near the wall are cubes. They cannot be flat.</li>
       <li><b>Wall model.</b> Take \(U_m\) at an image point at the same distance everywhere. The distance of the first cell center jumps from cell to cell, and with it the stress.</li>
     </ul>
