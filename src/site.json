@@ -375,6 +375,18 @@
           "scripts": [
             "entry.js"
           ]
+        },
+        {
+          "slug": "capsule-shapes-and-stability",
+          "title": "Capsule Shapes and Static Stability",
+          "level": "Undergraduate, with two graduate pages",
+          "summary": "Drag, lift and moment of a capsule from its shape, the trim angle from its center of gravity, and whether it can fly backward.",
+          "description": "Aerodynamics of entry capsules: notes and slides to write on, live figures, practice problems with worked solutions, a playground and a Colab notebook. Modified Newtonian theory, sphere-cones, negative lift slope, center of pressure, trim, backward stability, hot gas and the sonic line.",
+          "playground": "capsule-shapes",
+          "notebook": "notebooks/capsule-shapes-and-stability.ipynb",
+          "scripts": [
+            "entry.js"
+          ]
         }
       ]
     },
@@ -727,17 +739,6 @@
       ]
     },
     {
-      "slug": "atmospheric-entry",
-      "title": "Atmospheric Entry",
-      "summary": "Send a capsule into the atmosphere of the Earth or Mars. Change its angle, mass and lift, and watch the deceleration and the heating.",
-      "description": "Interactive atmospheric entry: choose planet, entry speed, angle, ballistic coefficient, nose radius and lift, and compare the integrated path with the closed solution of Allen and Eggers.",
-      "image_alt": "Altitude against speed of an entering capsule, its deceleration and heating against altitude, and a table with peak values",
-      "section": "ballistic-entry",
-      "scripts": [
-        "entry.js"
-      ]
-    },
-    {
       "slug": "curve-fitting",
       "title": "Curve Fitting",
       "summary": "Fit a polynomial to measured lift or drag, move a point, add a penalty, and see which degree predicts best.",
@@ -810,6 +811,28 @@
         "gauss.js",
         "glide.js"
       ]
+    },
+    {
+      "slug": "atmospheric-entry",
+      "title": "Atmospheric Entry",
+      "summary": "Send a capsule into the atmosphere of the Earth or Mars. Change its angle, mass and lift, and watch the deceleration and the heating.",
+      "description": "Interactive atmospheric entry: choose planet, entry speed, angle, ballistic coefficient, nose radius and lift, and compare the integrated path with the closed solution of Allen and Eggers.",
+      "image_alt": "Altitude against speed of an entering capsule, its deceleration and heating against altitude, and a table with peak values",
+      "section": "ballistic-entry",
+      "scripts": [
+        "entry.js"
+      ]
+    },
+    {
+      "slug": "capsule-shapes",
+      "title": "Capsule Shapes",
+      "summary": "Change the heat shield, the back and the center of gravity of a capsule, and see at which angles it can fly.",
+      "description": "Interactive static stability of entry capsules: pressure on a sphere-cone by modified Newtonian theory, the resultant force, the moment over a full turn, trim angle and lift-to-drag ratio.",
+      "image_alt": "A capsule at an angle of attack with pressure arrows and its resultant force, and its moment coefficient over a full turn",
+      "section": "capsule-shapes-and-stability",
+      "scripts": [
+        "entry.js"
+      ]
     }
   ],
   "tools": [
@@ -854,11 +877,6 @@
       "A coupled airfoil solver in PyTorch, with Newton’s method and the gradient of the drag."
     ],
     [
-      "Colab notebook: ballistic entry",
-      "https://colab.research.google.com/github/kursatkara/open-aerodynamics/blob/master/notebooks/ballistic-entry.ipynb",
-      "Entry paths, a check against six capsules, heating and an entry corridor, in Python."
-    ],
-    [
       "Colab notebook: least squares",
       "https://colab.research.google.com/github/kursatkara/open-aerodynamics/blob/master/notebooks/least-squares.ipynb",
       "Fits of measured lift and drag, their uncertainty, cross-validation and ridge regression, in Python."
@@ -887,6 +905,16 @@
       "Colab notebook: Gaussian processes",
       "https://colab.research.google.com/github/kursatkara/open-aerodynamics/blob/master/notebooks/gaussian-processes.ipynb",
       "Estimate and uncertainty, the likelihood with PyTorch, a search for the best angle, and two levels of data."
+    ],
+    [
+      "Colab notebook: ballistic entry",
+      "https://colab.research.google.com/github/kursatkara/open-aerodynamics/blob/master/notebooks/ballistic-entry.ipynb",
+      "Entry paths, a check against six capsules, heating and an entry corridor, in Python."
+    ],
+    [
+      "Colab notebook: capsule shapes and static stability",
+      "https://colab.research.google.com/github/kursatkara/open-aerodynamics/blob/master/notebooks/capsule-shapes-and-stability.ipynb",
+      "Newtonian forces on any outline, a comparison with Viking, trim angles and backward stability, in Python."
     ]
   ]
 }
