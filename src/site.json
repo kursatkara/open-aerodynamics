@@ -323,6 +323,21 @@
             "numerics.js",
             "wake.js"
           ]
+        },
+        {
+          "slug": "flow-from-sensors",
+          "title": "Flow Fields from a Few Sensors",
+          "level": "Graduate, with five pages for advanced undergraduates",
+          "summary": "Rebuild a whole flow field from a handful of readings, choose good places for the sensors, and know the error.",
+          "description": "Flow fields from sparse sensors: notes and slides to write on, live figures with a cylinder wake and an airfoil, practice problems with worked solutions, a playground and a Colab notebook. Gappy POD, amplification of noise, sensor placement by QR with pivoting, pressure taps, prior variances and the Kalman filter.",
+          "playground": "few-sensors",
+          "notebook": "notebooks/flow-from-sensors.ipynb",
+          "scripts": [
+            "numerics.js",
+            "wake.js",
+            "sensors.js",
+            "pressures.js"
+          ]
         }
       ]
     },
@@ -505,6 +520,19 @@
         "numerics.js",
         "wake.js"
       ]
+    },
+    {
+      "slug": "few-sensors",
+      "title": "Few Sensors",
+      "summary": "Drag sensors in the wake of a cylinder and watch how well the whole flow is rebuilt from their readings.",
+      "description": "Interactive reconstruction of the flow behind a cylinder from up to eight sensors: move them, add noise, change the number of modes, and compare least squares, a weighted estimate and a Kalman filter.",
+      "image_alt": "Vortex street behind a cylinder with four sensors, the flow rebuilt from them, the difference, and the error over time and against the number of modes",
+      "section": "flow-from-sensors",
+      "scripts": [
+        "numerics.js",
+        "wake.js",
+        "sensors.js"
+      ]
     }
   ],
   "tools": [
@@ -557,6 +585,11 @@
       "Colab notebook: dynamic mode decomposition",
       "https://colab.research.google.com/github/kursatkara/open-aerodynamics/blob/master/notebooks/dynamic-mode-decomposition.ipynb",
       "Eigenvalues and forecast of a cylinder wake, one sensor, noise, and fitted exponentials with PyTorch."
+    ],
+    [
+      "Colab notebook: flow fields from a few sensors",
+      "https://colab.research.google.com/github/kursatkara/open-aerodynamics/blob/master/notebooks/flow-from-sensors.ipynb",
+      "Sensor placement, pressure taps, holes in a field, a Kalman filter, and a small neural network with PyTorch."
     ]
   ]
 }

@@ -1,0 +1,294 @@
+<!-- One source for the notes and the slides. The comment at the top of ../thin-airfoil-theory/section.html lists what can be used. -->
+
+<!-- ===================================================== the idea ===================================================== -->
+<section class="page" id="n-idea" data-title="The idea">
+  <div class="first">
+    <p class="eyebrow">Data-driven aerodynamics</p>
+    <h1>Flow Fields from a Few Sensors</h1>
+    <dl class="facts">
+      <div><dt>Level</dt><dd>Graduate. The first five pages are also for advanced undergraduates.</dd></div>
+      <div><dt>Before you start</dt><dd>Least squares, the SVD, and proper orthogonal decomposition.</dd></div>
+      <div><dt>Afterwards you can</dt><dd>rebuild a flow field from a few measured values, choose good places for sensors, and predict the error.</dd></div>
+    </dl>
+  </div>
+  <div class="r"><div>
+    <h2>The idea</h2>
+    <p>A flow field has millions of values. An aircraft or a wind tunnel model has a few dozen sensors. In general the rest of the field cannot be found from so few values. But flows of one kind are not arbitrary: a few <b>modes</b> describe all of them. Then only the coefficients of these modes are unknown, and a few sensors are enough to find them.</p>
+  </div><aside>The wake of a cylinder at \(Re=100\). Each dot measures the crosswise velocity \(v'\) with a random error of 2% of \(U\).</aside></div>
+  {{fig:rebuilt}}
+  <div class="r"><div>
+    <p>Here eight numbers give {{v:i.n}} values of the velocity, with an error of {{v:i.e}}%. Two steps are needed. <b>Before</b> the measurement, snapshots of the whole field give the modes, from a simulation or from particle images. <b>During</b> the measurement, the sensors give the coefficients.</p>
+  </div></div>
+</section>
+
+<section class="slide title" id="s-title" data-title="Flow fields from a few sensors">
+  <p class="eyebrow">Data-driven aerodynamics</p>
+  <h2>Flow Fields from a Few Sensors</h2>
+  <p class="big">Eight measured numbers, {{v:i.n}} values of the velocity</p>
+  {{fig:rebuilt}}
+</section>
+
+<!-- ===================================================== the method ===================================================== -->
+<section class="page" id="n-method" data-title="From sensors to coefficients">
+  <h2>From sensors to coefficients</h2>
+  <div class="r"><div>
+    <p>We write the field \(\boldsymbol x\), a vector of \(n\) values, as a sum of \(r\) modes:</p>
+    {{eq:model}}
+    <p>The \(p\) sensors measure some of the \(n\) values. The matrix \(\mathbf C\) picks them: each row holds a single 1. With the errors \(\boldsymbol e\) of the sensors,</p>
+    {{eq:sensors}}
+    <p>\(\mathbf M\) is small, \(p\times r\). It holds the values of the modes at the places of the sensors. The coefficients follow by least squares, and with them the whole field:</p>
+    {{eq:estimate}}
+  </div><aside>The rows of \(\boldsymbol\Phi_r\) belong to points, its columns to modes. The same method fills holes in measured fields and is then called <b>gappy POD</b>.</aside></div>
+  <div class="key">
+    <h3>To remember</h3>
+    <p>At least as many sensors as modes are needed, \(p\ge r\). The error of the field has three parts: the modes left out, the confusion of these modes with the ones kept, and the noise.</p>
+  </div>
+  <h3>Example 1: two modes, two sensors</h3>
+  <div class="r"><div>
+    <p class="problem">Two modes have the values \((0.5,0.5)\) at point A, \((0.5,-0.5)\) at B and \((0.5,0.4)\) at C. The sensors at A and B read 0.3 and 0.1. Find the coefficients.</p>
+    <div class="eq">\[ \begin{bmatrix}0.5&amp;0.5\\0.5&amp;-0.5\end{bmatrix}\begin{bmatrix}a_1\\a_2\end{bmatrix}=\begin{bmatrix}0.3\\0.1\end{bmatrix}\quad\Rightarrow\quad a_1=\mathbf{0.4},\quad a_2=\mathbf{0.2} \]</div>
+    <p>With sensors at A and C the second reading would be \(0.28\). An error of \(0.01\) in it changes \(a_2\) by \(0.1\), half of its value: the two rows of \(\mathbf M\) are almost the same.</p>
+  </div><aside>\(\det\mathbf M=-0.5\) for A and B, but \(-0.05\) for A and C.</aside></div>
+</section>
+
+<section class="slide" id="s-method" data-title="From sensors to coefficients">
+  <h2>Few unknowns, so few sensors</h2>
+  <div class="c2 w"><div>
+    {{eq:model}}
+    {{eq:sensors}}
+    {{eq:estimate}}
+  </div><div>
+    <ul><li>\(\boldsymbol\Phi_r\): modes, known before</li><li>\(\mathbf M\): modes at the sensors, \(p\times r\)</li><li>\(p\ge r\) sensors</li></ul>
+    <p class="ask">What if the flow contains a pattern that is not in \(\boldsymbol\Phi_r\)?</p>
+  </div></div>
+</section>
+
+<section class="slide" id="s-example1" data-title="Example 1">
+  <h2>Example 1: two modes, two sensors</h2>
+  <p>Modes at A: \((0.5,0.5)\), at B: \((0.5,-0.5)\), at C: \((0.5,0.4)\). The sensors at A and B read 0.3 and 0.1. Find \(a_1\) and \(a_2\). Would A and C be as good?</p>
+  <div class="space tall"><span>Solution</span></div>
+  <p class="foot">Answers: 0.4 and 0.2</p>
+</section>
+
+<!-- ===================================================== amplification ===================================================== -->
+<section class="page" id="n-noise" data-title="Where the noise goes">
+  <h2>Where the noise goes</h2>
+  <div class="r"><div>
+    <p>Let every sensor have an independent error with the standard deviation \(\sigma\). The error of the coefficients is \(\mathbf M^+\boldsymbol e\), and its root mean square follows from the singular values \(s_j\) of \(\mathbf M\):</p>
+    {{eq:noise}}
+    <p>The factor \(\lVert\mathbf M^+\rVert_F\) is the <b>amplification</b> of the noise. A small singular value means that some combination of modes is almost invisible to the sensors. In example 1 the amplification is {{v:e1.ab}} for A and B, and {{v:e1.ac}} for A and C.</p>
+    <h3>Two sensors in a traveling wave</h3>
+    <p>A wave of the length \(L\) needs two modes, \(\cos(2\pi x/L)\) and \(\sin(2\pi x/L)\). For two sensors a distance \(d\) apart</p>
+    {{eq:wave}}
+  </div><aside>\(\det\mathbf M=\sin(2\pi d/L)\) by the sine of a difference, and the squares of the four entries add up to 2.</aside></div>
+  {{fig:apart}}
+  <div class="r"><div>
+    <p>The best distance is a <b>quarter wavelength</b>. Half a wavelength is useless: the second sensor always reads the first one with the other sign, and nobody can tell which way the wave runs. In the wake \(L\approx{{v:L}}\,D\), and the best two places turn out to be \({{v:d2}}\,D\) apart.</p>
+  </div></div>
+</section>
+
+<section class="slide" id="s-noise" data-title="Where the noise goes">
+  <h2>Two sensors in a wave: a quarter wavelength apart</h2>
+  {{fig:apart}}
+  <div class="c2"><div>{{eq:noise}}</div><div>{{eq:wave}}</div></div>
+</section>
+
+<!-- ===================================================== placement ===================================================== -->
+<section class="page" id="n-places" data-title="Good places">
+  <h2>Good places</h2>
+  <div class="r"><div>
+    <p>To test all choices of 4 places among 2600 would take \(2\times10^{12}\) trials. A simple rule finds a good choice at once. Each point of the flow has a row in \(\boldsymbol\Phi_r\), a vector with \(r\) entries.</p>
+    <ol>
+      <li>Take the point with the <b>longest</b> row. There the modes are strong.</li>
+      <li>Remove the direction of this row from all other rows. What is left is what this sensor does not tell.</li>
+      <li>Repeat with the longest of the remaining rows, until there are \(r\) points.</li>
+    </ol>
+    <p>This is the <b>QR factorization with column pivoting</b> of \(\boldsymbol\Phi_r^{\mathsf T}\), a standard routine. Each step makes \(\lvert\det\mathbf M\rvert\) as large as it can.</p>
+  </div><aside>In Python: <code>qr(Phi.T, pivoting=True)</code> of <code>scipy.linalg</code>. The first \(r\) pivots are the places.</aside></div>
+  {{fig:places}}
+  <div class="r"><div>
+    <p>Of 300 random choices {{v:r.better}} are better than this one. The median error is {{v:r.med}} times the fluctuation itself, so most random choices are worse than no sensors at all.</p>
+    <p>For more sensors than modes, use as many modes as sensors to find the places, and fewer to rebuild the field.</p>
+  </div><aside>Four modes, noise \(\sigma=0.05\,U\). The error is that of the whole field, relative to the rms fluctuation.</aside></div>
+</section>
+
+<section class="slide" id="s-places" data-title="Good places">
+  <h2>Take the longest row, remove its direction, repeat</h2>
+  {{fig:places}}
+  <p class="ask">Why is the first place not where the mean velocity is highest?</p>
+</section>
+
+<!-- ===================================================== airfoil ===================================================== -->
+<section class="page" id="n-taps" data-title="Three pressure taps">
+  <h2>Three pressure taps</h2>
+  <div class="r"><div>
+    <p>The section on the SVD shows that in inviscid, incompressible flow the pressure on an airfoil has exactly three patterns, for all angles of attack. So three taps give the pressure on the whole surface, and with it the lift and the angle of attack. Which three?</p>
+  </div><aside>NACA 2412, panel method, 17 angles from −4° to 12°. Black dots: the taps. Gray: the exact pressure at 6°. Orange: rebuilt.</aside></div>
+  {{fig:taps}}
+  <div class="r"><div>
+    <p>The factorization puts all three near the leading edge: at the nose, at \(x/c={{v:t.x2}}\) on the lower side and at \(x/c={{v:t.x3}}\) on the upper side. There the pressure changes most with the angle of attack. The error of the rebuilt pressure is {{v:t.g}} times that of a tap.</p>
+    <p>Three neighbors on the upper side also give the exact answer if there is no noise. With noise the error is multiplied by {{v:t.b}}. The errors in the figure are only 0.02.</p>
+    <p>This is the principle of a <b>flush air data system</b>: a few holes in the nose of an aircraft give speed, angle of attack and sideslip, without a probe in the flow.</p>
+  </div><aside>With a boundary layer and separation there are more than three patterns, and more taps are needed. The method stays the same.</aside></div>
+  <div class="lines"><span>Which taps would you add to detect separation?</span></div>
+</section>
+
+<section class="slide" id="s-taps" data-title="Three pressure taps">
+  <h2>Three taps give the whole pressure curve</h2>
+  {{fig:taps}}
+  <p class="ask">Same noise, same number of taps. Why is the right one so bad?</p>
+</section>
+
+<section class="page" id="n-explore" data-title="See it change">
+  <h2>See it change</h2>
+  {{fig:live}}
+  <div class="r"><div>
+    <h3>Try this</h3>
+    <ol>
+      <li>Set placement to 1, 2, 3 and so on. How often does chance find good places?</li>
+      <li>Keep 4 sensors and raise the modes from 1 to 12. Where is the lowest error, and what grows after it?</li>
+      <li>Set 8 sensors, 8 modes and no noise. Then raise the noise to 10%. Would 4 modes be better now?</li>
+      <li>Take a random placement that is bad with 4 sensors. How many sensors does it take until it is good?</li>
+    </ol>
+  </div><aside>The three parts of the error add up as squares. With fewer sensors than modes the smallest solution is taken.</aside></div>
+  <div class="lines"><span>What I found</span></div>
+</section>
+
+<section class="slide" id="s-live" data-title="Live: sensors, modes and noise">
+  <h2>Sensors, modes, noise and places</h2>
+  {{fig:live}}
+</section>
+
+<!-- ===================================================== prior ===================================================== -->
+<section class="page" id="n-prior" data-title="Graduate: use what is known about the modes">
+  <p class="eyebrow">Graduate</p>
+  <h2>Use what is known about the modes</h2>
+  <div class="r"><div>
+    <p>Least squares treats all coefficients alike. A value of 5 for the tenth mode is as good as for the first. But the snapshots tell more: coefficient \(a_j\) has the mean 0 and the variance \(\lambda_j\), and the \(\lambda_j\) fall quickly. With \(\boldsymbol\Lambda=\operatorname{diag}(\lambda_1,\dots,\lambda_r)\) the best linear estimate is</p>
+    {{eq:prior}}
+    <p>It minimizes \(\lVert\boldsymbol y-\mathbf M\boldsymbol a\rVert^2/\sigma^2+\sum_ja_j^2/\lambda_j\): a ridge regression with a penalty for each mode. Where the sensors say little, the estimate stays near zero.</p>
+  </div><aside>For Gaussian coefficients and noise this is also the mean of the posterior. The section on Bayesian estimation derives it.</aside></div>
+  {{fig:prior}}
+  <div class="r"><div>
+    <p>Eight sensors in two rows, \(\sigma=0.05\,U\). With least squares the best number of modes is six, with an error of {{v:g.6}}%. Eight modes give {{v:g.8}}%. With the variances the error falls to {{v:g.p}}% and never rises again. The number of modes no longer has to be chosen, and it may exceed the number of sensors.</p>
+    <p>For one sensor and one mode with the value \(\phi\) at the sensor, the formula shows what happens:</p>
+    <div class="eq">\[ \hat a=\frac{\lambda\phi}{\lambda\phi^2+\sigma^2}\,y\;\to\;\begin{cases}y/\phi&amp;\text{small noise}\\0&amp;\text{large noise}\end{cases} \]</div>
+  </div></div>
+</section>
+
+<section class="slide" id="s-prior" data-title="Graduate: weigh the modes">
+  <p class="eyebrow">Graduate</p>
+  <h2>With the variances, more modes do no harm</h2>
+  {{fig:prior}}
+  {{eq:prior}}
+</section>
+
+<!-- ===================================================== filter ===================================================== -->
+<section class="page" id="n-filter" data-title="Graduate: one sensor and time">
+  <p class="eyebrow">Graduate</p>
+  <h2>One sensor and time</h2>
+  <div class="r"><div>
+    <p>One sensor cannot tell two modes apart at one instant. But the coefficients follow a rule, \(\boldsymbol a_k=\mathbf A\boldsymbol a_{k-1}\), which dynamic mode decomposition can find. Then old readings help. The <b>Kalman filter</b> keeps an estimate \(\boldsymbol a\) and its covariance \(\mathbf P\), and repeats two steps. First it predicts:</p>
+    {{eq:predict}}
+    <p>\(\mathbf Q\) says how much the rule can be wrong in one step. Then it corrects with the new reading, by the formula of the last page with \(\mathbf P^-\) in place of \(\boldsymbol\Lambda\):</p>
+    {{eq:gain}}
+    {{eq:update}}
+  </div><aside>\(\boldsymbol y_k-\mathbf M\boldsymbol a_k^-\) is the part of the reading that was not expected, the <b>innovation</b>. If the model is right it is white noise. This is the first thing to check.</aside></div>
+  {{fig:filter}}
+  <div class="r"><div>
+    <p>One sensor at \(x=3D\), \(y=0.5D\) with \(\sigma=0.1\,U\), read every \(0.25\,D/U\), and all 12 modes. From one reading at a time the error is {{v:k.i}}%. The filter needs about one period, and then has {{v:k.l}}%. It also knows this: \(\mathbf P\) gives {{v:k.t}}%.</p>
+  </div><aside>\(\mathbf Q=0.01^2\boldsymbol\Lambda\). With \(\mathbf Q=0\) the filter would stop listening after a while.</aside></div>
+</section>
+
+<section class="slide" id="s-filter" data-title="Graduate: Kalman filter">
+  <p class="eyebrow">Graduate</p>
+  <h2>One sensor, but many readings</h2>
+  {{fig:filter}}
+</section>
+
+<section class="slide" id="s-filter2" data-title="Graduate: predict and correct">
+  <p class="eyebrow">Graduate</p>
+  <h2>Predict, then correct</h2>
+  <div class="c2 w"><div>
+    {{eq:predict}}
+    {{eq:gain}}
+    <div class="eq">\[ \boldsymbol a_k=\boldsymbol a_k^-+\mathbf K_k(\boldsymbol y_k-\mathbf M\boldsymbol a_k^-) \]</div>
+    <div class="eq">\[ \mathbf P_k=(\mathbf I-\mathbf K_k\mathbf M)\,\mathbf P_k^- \]</div>
+  </div><div class="space"><span>One mode, \(\mathbf A=1\), \(\mathbf M=1\): find \(P_k\) from \(P_{k-1}\)</span></div></div>
+</section>
+
+<!-- ===================================================== limits ===================================================== -->
+<section class="page" id="n-limits" data-title="When not to trust the picture">
+  <h2>When not to trust the picture</h2>
+  <div class="r"><div>
+    <p>A rebuilt field always looks like a flow, because it is made of modes of a flow. This is the danger. Before you use it, ask four questions.</p>
+    <ol>
+      <li><b>Is this flow in the data?</b> The modes of the wake at \(Re=100\) cannot show the wake at \(Re=1000\), or a gust. Rebuild fields that were kept out of the training data, from other conditions, and quote that error.</li>
+      <li><b>Do the readings fit?</b> With \(p&gt;r\) the residual \(\boldsymbol y-\mathbf M\hat{\boldsymbol a}\) should be as large as the noise. If it is larger, the flow has patterns that the modes lack. With \(p=r\) there is no residual and no warning.</li>
+      <li><b>Can the sensors see it?</b> On the center line of the wake \(v'\) of all even harmonics is zero. No number of sensors there finds them. A symmetric set of places often has such blind spots.</li>
+      <li><b>What if a sensor fails?</b> Leave out each sensor in turn and compute the amplification again. A good set of places has no sensor that everything depends on.</li>
+    </ol>
+  </div><aside>Turbulent flows need many modes. Sensors at the wall then give the large structures only, and the honest result is an estimate with its uncertainty.</aside></div>
+  <h3>Beyond linear estimates</h3>
+  <p>Two directions of research start here. <b>Sparse representation</b> looks for the few training snapshots, rather than modes, whose combination fits the readings, and it tolerates sensors that fail (Callaham et al., 2019). <b>Neural networks</b> learn the map from readings to fields directly. They can use nonlinear relations between modes, for instance between a frequency and its harmonics. They need more data, and all four questions apply to them as well.</p>
+  <div class="lines"><span>A flow I would like to rebuild, and where its training data would come from</span></div>
+</section>
+
+<section class="slide" id="s-limits" data-title="When not to trust the picture">
+  <h2>A rebuilt field always looks like a flow</h2>
+  <div class="c2 w"><ol><li>Is this flow in the training data?</li><li>Is the residual as small as the noise?</li><li>Can the sensors see every mode?</li><li>What if one sensor fails?</li></ol><div class="space"><span>All sensors on the center line: which modes are invisible?</span></div></div>
+</section>
+
+<section class="slide" id="s-summary" data-title="Summary">
+  <h2>Summary</h2>
+  <div class="c2 w"><div>
+    {{eq:sensors}}
+    {{eq:estimate}}
+    {{eq:noise}}
+  </div><div>
+    <ul><li>Modes from data, coefficients from sensors.</li><li>The places decide how much the noise grows.</li><li>QR with pivoting finds good places.</li><li>Variances of the modes replace the choice of \(r\).</li><li>A rule in time makes one sensor enough.</li></ul>
+  </div></div>
+</section>
+
+<section class="slide" id="s-board" data-title="Empty slide">
+  <div class="space all"><span>Work space</span></div>
+</section>
+
+<!-- ===================================================== practice ===================================================== -->
+<section class="page" id="n-practice1" data-title="Practice: coefficients and noise">
+  <h2>Practice</h2>
+  <p class="intro">Work on the page, then enter your answer. Each problem has hints and a full solution.</p>
+  {{prob:1}}
+  {{prob:2}}
+</section>
+<section class="page" id="n-practice2" data-title="Practice: places">
+  {{prob:3}}
+  {{prob:4}}
+</section>
+<section class="page" id="n-practice3" data-title="Practice: graduate">
+  {{prob:5}}
+  {{prob:6}}
+</section>
+
+<!-- ===================================================== reference ===================================================== -->
+<section class="page" id="n-reference" data-title="Key equations and further reading">
+  <h2>Key equations</h2>
+  <div class="keyeq">
+    <div><h3>Estimate</h3>{{tex:sensors}}{{tex:estimate}}{{tex:prior}}</div>
+    <div><h3>Error</h3>{{tex:noise}}{{tex:wave}}</div>
+  </div>
+  <h3>Symbols</h3>
+  <table class="sym"><tr><td>\(\boldsymbol x\), \(\boldsymbol y\)</td><td>field, readings of the sensors</td><td>\(\boldsymbol\Phi_r\), \(\boldsymbol a\)</td><td>modes, coefficients</td></tr>
+    <tr><td>\(\mathbf C\), \(\mathbf M\)</td><td>choice of points, modes at these points</td><td>\(s_j\)</td><td>singular values of \(\mathbf M\)</td></tr>
+    <tr><td>\(\sigma\), \(\boldsymbol\Lambda\)</td><td>noise of a sensor, variances of the coefficients</td><td>\(\mathbf A\), \(\mathbf Q\), \(\mathbf P\)</td><td>rule in time, its error, covariance</td></tr></table>
+  <h3>Go further</h3>
+  <ul class="refs">
+    <li><b>Playground:</b> <a href="../playgrounds/few-sensors.html">move sensors in a wake and watch the rebuilt flow</a>.</li>
+    <li><b>Colab notebook:</b> <a href="{{notebook}}">sensors in Python</a>, with QR placement, pressure taps, holes in a field, and a Kalman filter.</li>
+    <li>R. Everson and L. Sirovich, “Karhunen–Loève procedure for gappy data,” <i>Journal of the Optical Society of America A</i> 12, 1995.</li>
+    <li>K. Willcox, “Unsteady flow sensing and estimation via the gappy proper orthogonal decomposition,” <i>Computers &amp; Fluids</i> 35, 2006.</li>
+    <li>K. Manohar, B. W. Brunton, J. N. Kutz and S. L. Brunton, “Data-driven sparse sensor placement for reconstruction,” <i>IEEE Control Systems Magazine</i> 38, 2018.</li>
+    <li>J. L. Callaham, K. Maeda and S. L. Brunton, “Robust flow reconstruction from limited measurements via sparse representation,” <i>Physical Review Fluids</i> 4, 2019.</li>
+    <li>R. E. Kalman, “A new approach to linear filtering and prediction problems,” <i>Journal of Basic Engineering</i> 82, 1960.</li>
+  </ul>
+</section>
