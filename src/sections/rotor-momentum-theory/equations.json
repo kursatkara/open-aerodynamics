@@ -1,0 +1,20 @@
+{
+  "mass": "\\dot m=\\rho A\\,v_i,\\qquad A=\\pi R^2",
+  "thrust": "T=\\dot m\\,w=\\rho A\\,v_i\\,w",
+  "energy": "T\\,v_i=\\tfrac12\\dot m\\,w^2\\quad\\Rightarrow\\quad w=2v_i",
+  "vh": "v_h=\\sqrt{\\frac{T}{2\\rho A}}",
+  "ideal": "P_\\text{ideal}=T\\,v_h=\\frac{T^{3/2}}{\\sqrt{2\\rho A}}",
+  "coef": "C_T=\\frac{T}{\\rho A(\\Omega R)^2},\\qquad C_P=\\frac{P}{\\rho A(\\Omega R)^3}",
+  "fm": "\\mathrm{FM}=\\frac{P_\\text{ideal}}{P}=\\frac{C_T^{3/2}}{\\sqrt2\\,C_P}",
+  "profile": "P_0=\\rho A(\\Omega R)^3\\,\\frac{\\sigma\\,\\overline{c_d}}8,\\qquad\\sigma=\\frac{Bc}{\\pi R}",
+  "hoverp": "P=\\kappa\\,T v_h+P_0",
+  "time": "t=\\frac{\\eta\\,e\\,m_b}{P}\\;\\propto\\;\\frac{m_b}{(m_0+m_b)^{3/2}}",
+  "climb": "\\frac{v_i}{v_h}=-\\frac{V_c}{2v_h}+\\sqrt{\\Bigl(\\frac{V_c}{2v_h}\\Bigr)^2+1}",
+  "wind": "\\frac{v_i}{v_h}=-\\frac{V_c}{2v_h}-\\sqrt{\\Bigl(\\frac{V_c}{2v_h}\\Bigr)^2-1}",
+  "glauert": "v_i=\\frac{v_h^2}{\\sqrt{(V_\\infty\\cos\\alpha)^2+(V_\\infty\\sin\\alpha+v_i)^2}}",
+  "fast": "v_i\\approx\\frac{v_h^2}{V_\\infty}\\qquad(V_\\infty\\gg v_h)",
+  "level": "P=\\underbrace{\\kappa\\,T v_i}_{\\text{induced}}+\\underbrace{P_0\\,(1+4.65\\,\\mu^2)}_{\\text{profile}}+\\underbrace{\\tfrac12\\rho V_\\infty^3 f}_{\\text{parasite}}",
+  "kappa": "\\kappa=\\frac{\\int_0^1 v_i^3\\,x\\,dx}{\\sqrt2\\,\\bigl(\\int_0^1v_i^2\\,x\\,dx\\bigr)^{3/2}}",
+  "lag": "m_a\\,\\frac{dv_i}{dt}+2\\rho A\\,v_i^2=T,\\qquad m_a=\\tfrac83\\,\\rho R^3",
+  "tau": "\\tau=\\frac{m_a}{4\\rho A\\,v_h}=\\frac{2}{3\\pi}\\,\\frac R{v_h}\\approx0.21\\,\\frac R{v_h}"
+}
