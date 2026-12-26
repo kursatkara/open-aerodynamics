@@ -162,18 +162,18 @@ const FIG = (() => {
     J.stag.forEach((t, i) => { const d = i ? 1 : -1, p = [1.012 * a * cos(t), 1.012 * a * sin(t)]; show([[a * cos(t), a * sin(t)], ...PF.trace(C.vel, p, d * 0.05 * a, q => abs(q[0]) > R, 200).filter(q => hypot(...q) > a * 1.0005)], 'accent', 2.2); });
     return s;
   }
-  const outline = (J, put) => range(0, 180, 1).map(i => put(J.place(J.a * cos(PI * i / 90), J.a * sin(PI * i / 90)))), nose = [];
+  const outline = (J, put) => range(0, 180, 1).map(i => put(J.place(J.a * cos(PI * i / 90), J.a * sin(PI * i / 90))));
 
   /* ---------- three flows, one airfoil ---------- */
   add('three', { w: 704, h: 226, label: 'The same airfoil at the same angle of attack in three possible flows. Without circulation the rear dividing streamline leaves from the upper surface. With one certain circulation it leaves from the trailing edge. With more, it leaves from the lower surface.', draw() {
-    let s = ''; [[0, 'Γ = 0', 'the air turns around the edge'], [1, 'Γ = Γ_K', 'it leaves the edge smoothly'], [1.9, 'Γ = 1.9 Γ_K', 'it turns around the edge again']].forEach(([k, t, u], i) => { const J = AF.joukowski(0.1, 0.05, 12 / RD, k, PF.cylinder), o = [68 + 238 * i, 96], put = ([x, y]) => [o[0] + 128 * x, o[1] - 128 * y], b = [4 + 238 * i, 10, 224 + 238 * i, 172];
-      s += flow(J, put, b, 13, 1.2) + area(outline(J, put), 'soft', 'body', 2); const r = put(J.place(J.a * cos(J.stag[1]), J.a * sin(J.stag[1]))); s += dot(r, 'accent', 4.5) + text([114 + 238 * i, 196], t.replace('_K', ' Kutta').replace('Γ = Γ Kutta', 'Γ of the Kutta condition').replace('1.9 Γ Kutta', '1.9 times as much'), { at: 'middle', c: k === 1 ? 'accent' : '' }) + text([114 + 238 * i, 216], u, { cls: 'tick', at: 'middle' }); });
+    let s = ''; [[0, 'Γ = 0', 'the air turns around the edge'], [1, 'Γ of the Kutta condition', 'it leaves the edge smoothly'], [2, 'twice as much', 'it turns around the edge again']].forEach(([k, t, u], i) => { const J = AF.joukowski(0.1, 0.05, 15 / RD, k, PF.cylinder), o = [68 + 238 * i, 96], put = ([x, y]) => [o[0] + 128 * x, o[1] - 128 * y], b = [4 + 238 * i, 10, 224 + 238 * i, 172];
+      s += flow(J, put, b, 13, 1.2) + area(outline(J, put), 'soft', 'body', 2); const r = put(J.place(J.a * cos(J.stag[1]), J.a * sin(J.stag[1]))); s += dot(r, 'accent', 4.5) + text([114 + 238 * i, 196], t, { at: 'middle', c: k === 1 ? 'accent' : '' }) + text([114 + 238 * i, 216], u, { cls: 'tick', at: 'middle' }); });
     return s; } });
 
   /* ---------- the closed curve ---------- */
   add('loop', { w: 340, h: 214, label: 'A closed curve C around an airfoil. At a point of the curve the velocity V and the element ds are drawn. The positive sense of the circulation is clockwise.', draw() {
     const F = AF.naca(0.03, 0.4, 0.13), a = 6 / RD, P = ([x, z]) => [92 + 150 * (x * cos(a) + z * sin(a)), 104 - 150 * (z * cos(a) - x * sin(a))], C = t => [168 + (134 + 12 * cos(3 * t)) * cos(t), 110 - (84 + 8 * sin(2 * t)) * sin(t)]; let s = area(F.outline(70).map(P), 'soft', 'body', 2.2) + poly(range(0, 72, 1).map(i => C(PI * i / 36)), 'accent', 2, '7 5');
-    const t = 1.95, p = C(t), q = C(t - 0.02), L = hypot(q[0] - p[0], q[1] - p[1]), u = [(q[0] - p[0]) / L, (q[1] - p[1]) / L]; s += arrow(p, [p[0] + 58 * u[0], p[1] + 58 * u[1]], 'accent', 3) + arrow(p, [p[0] + 74, p[1] + 14], 'exp', 2.4) + dot(p, 'ink', 4) + text([p[0] + 60 * u[0], p[1] + 60 * u[1] - 6], 'ds', { c: 'accent', at: 'middle' }) + text([p[0] + 80, p[1] + 24], 'V', { c: 'exp' });
+    const t = 1.95, p = C(t), q = C(t + 0.02), L = hypot(q[0] - p[0], q[1] - p[1]), u = [(q[0] - p[0]) / L, (q[1] - p[1]) / L]; s += arrow(p, [p[0] + 58 * u[0], p[1] + 58 * u[1]], 'accent', 3) + arrow(p, [p[0] + 74, p[1] + 14], 'exp', 2.4) + dot(p, 'ink', 4) + text([p[0] + 60 * u[0], p[1] + 60 * u[1] - 6], 'ds', { c: 'accent', at: 'middle' }) + text([p[0] + 80, p[1] + 24], 'V', { c: 'exp' });
     return s + text([300, 60], 'C', { c: 'accent' }) + text([170, 210], 'Γ is positive when the flow runs clockwise', mid); } });
 
   /* ---------- the two kinds of trailing edge ---------- */

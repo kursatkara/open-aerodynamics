@@ -72,6 +72,15 @@
           "description": "Thin airfoil theory: notes and slides to write on, live figures, practice problems with worked solutions, a playground and a Colab notebook. The vortex sheet, symmetric and cambered airfoils, flaps, leading-edge suction, and a comparison with measured data.",
           "playground": "thin-airfoil-theory",
           "notebook": "notebooks/thin-airfoil-theory.ipynb"
+        },
+        {
+          "slug": "panel-methods",
+          "title": "Panel Methods",
+          "level": "Undergraduate, with two graduate pages",
+          "summary": "The flow around any airfoil from one system of linear equations, how good the answer is, and what it leaves out.",
+          "description": "Vortex panel methods: notes and slides to write on, live figures, practice problems with worked solutions, a playground and a Colab notebook. Influence of a panel, the linear system with the Kutta condition, convergence, comparison with measured pressures, and the integral equation behind it.",
+          "playground": "panel-method",
+          "notebook": "notebooks/panel-methods.ipynb"
         }
       ]
     },
@@ -170,6 +179,18 @@
       "description": "Interactive thin airfoil theory: drag the camber line of a NACA 4-digit airfoil and a plain flap, and compare lift, moment and center of pressure with a vortex panel method.",
       "image_alt": "Airfoil with its camber line and vortex sheet, the load along the chord from thin airfoil theory and from a panel method, two lift curves and a table with the coefficients",
       "section": "thin-airfoil-theory"
+    },
+    {
+      "slug": "panel-method",
+      "title": "Panel Method",
+      "summary": "Drag an airfoil into shape and watch its pressure distribution, lift, pitching moment and critical Mach number follow.",
+      "description": "Interactive vortex panel method: shape an airfoil by dragging points on its surface and read the pressure coefficient, lift, pitching moment, critical Mach number, and estimates of transition and separation.",
+      "image_alt": "Airfoil with streamlines and points to drag, its pressure coefficient along the chord from a vortex panel method, and a table with lift, moment and critical Mach number",
+      "section": "panel-methods",
+      "scripts": [
+        "boundary.js",
+        "layers.js"
+      ]
     }
   ],
   "tools": [
