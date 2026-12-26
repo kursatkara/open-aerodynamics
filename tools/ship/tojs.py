@@ -30,7 +30,7 @@ def load(name):
 def series(name):
     t = open(f'{D}/{name}.txt').read(); g = lambda k: float(re.search(k + r' (-?[\d.]+)', t)[1]); d = [int(q) for q in re.search(r'ts (\d+) (\d+) (\d+) every', t).groups()]; N = int(g('N'))
     a = np.memmap(f'{D}/{name}.ts', '<i2', mode='r'); n = len(a) // (d[0] * d[1] * d[2] * 3); a = a[:n * d[0] * d[1] * d[2] * 3].reshape(n, d[2], d[1], d[0], 3)
-    i = np.arange(d[0]); return a, g('tsx0') - 1 / N + (2 * i + (i % 2 == 0)) / N, g('y0') + 2 * np.arange(d[1]) / N, g('tsz0') - 1 / N + 2 * np.arange(d[2]) / N
+    i = np.arange(d[0]); return a, g('tsx0') - 0.5 / N + (2 * i + (i % 2 == 0)) / N, g('y0') + 2 * np.arange(d[1]) / N, g('tsz0') - 0.5 / N + 2 * np.arange(d[2]) / N      # centers of the cells
 
 
 DT = 0.2                                                                 # time step of the series in H/U
@@ -39,9 +39,9 @@ between = lambda a, lo, hi: np.where((a >= lo - 1e-6) & (a <= hi + 1e-6))[0]
 
 def moving(name):
     """Spectra of u and w above the landing spot (1.5 < x < 3.5, |y| < 0.75, 0.75 < z < 1.25) and the difference of u between the two sides of the deck."""
-    a, x, y, z = series(name); K, J, I = between(z, .7, 1.3), between(y, -.76, .76), between(x, 1.5, 3.6); b = a[:, K][:, :, J][:, :, :, I] / 8000.; o = {}
+    a, x, y, z = series(name); K, J, I = between(z, .74, 1.34), between(y, -.76, .76), between(x, 1.54, 3.64); b = a[:, K][:, :, J][:, :, :, I] / 8000.; o = {}
     for c, n in ((0, 'fu'), (2, 'fw')): f, S = welch(b[..., c], 1 / DT, nperseg=160, axis=0); o[n] = [round(float(q), 5) for q in (f * S.mean((1, 2, 3)))[1:73]]
-    o['df'] = round(float(f[1]), 5); k = between(z, .25, .8); i = between(x, .8, 2.2); side = lambda lo, hi: a[:, k][:, :, between(y, lo, hi)][:, :, :, i, 0].mean((1, 2, 3)) / 8000.
+    o['df'] = round(float(f[1]), 5); k = between(z, .29, .84); i = between(x, .84, 2.24); side = lambda lo, hi: a[:, k][:, :, between(y, lo, hi)][:, :, :, i, 0].mean((1, 2, 3)) / 8000.
     s = side(.25, 1.0) - side(-1.0, -.25); o['sway'] = [round(float(q), 3) for q in s[:len(s) // 5 * 5].reshape(-1, 5).mean(1)]; return o
 
 

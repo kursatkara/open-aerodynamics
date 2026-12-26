@@ -53,7 +53,7 @@ average = (w * rr).sum() / rr.sum()
 print(f"k = {k:.0f} N per m/s")
 print(f"blade elements: {blades:8.1f} N")
 print(f"k times average: {k * average:7.1f} N")
-print(f"behind the hangar, w = -1.31 m/s: {100 * k * -1.31 / W:.1f} % of the weight")
+print(f"behind the hangar, w = -1.35 m/s: {100 * k * -1.35 / W:.1f} % of the weight")
 """)
 md(r"""
 ## 2. Power behind the hangar
@@ -73,12 +73,12 @@ def power(V, w=0.0):
     return W * (1.15 * induced(V, w) - w) + P0
 
 U = 15.0
-for name, V, w_ in [("no wind", 0, 0), ("beside the ship", 1.09 * U, -0.023 * U), ("above the deck", 1.00 * U, -0.087 * U)]:
+for name, V, w_ in [("no wind", 0, 0), ("beside the ship", 1.09 * U, -0.023 * U), ("above the deck", 0.99 * U, -0.090 * U)]:
     print(f"{name:16s} v_i = {induced(V, w_):5.2f} m/s   P = {power(V, w_) / 1e6:.2f} MW")
 
 V = np.linspace(0, 25, 60)
 plt.plot(V, [power(v) / 1e6 for v in V], color=GRAY, label="no vertical wind")
-plt.plot(V, [power(v, -0.087 * v) / 1e6 for v in V], color=ORANGE, label=r"$w_r=-0.087\,U$")
+plt.plot(V, [power(v, -0.090 * v) / 1e6 for v in V], color=ORANGE, label=r"$w_r=-0.090\,U$")
 plt.xlabel("wind, m/s"); plt.ylabel("power, MW"); plt.legend(); plt.show()
 """)
 md(r"""
