@@ -127,8 +127,8 @@ def chebyshev(n):
 
 
 class Problem:
-    def __init__(self, layer, n=120, top=None, middle=None):
-        self.L, self.n = layer, n + 1
+    def __init__(self, layer, n=120, top=None, middle=None, bulk=0.0):
+        self.L, self.n, self.bulk = layer, n + 1, bulk            # bulk viscosity / mu; 0 is the hypothesis of Stokes
         top = top or 9 * layer.delta
         middle = middle or 1.0 * layer.delta                      # half of the points lie below this height
         a = middle * top / (top - 2 * middle)
@@ -170,13 +170,13 @@ class Problem:
         put("u", "p", ia * one)
         put("u", "T", -D @ d(mT * dU) / R)
         for q, op in div.items():
-            put("u", q, -ia / 3 * d(mu) @ op / R)
+            put("u", q, -ia * (1 / 3 + self.bulk) * d(mu) @ op / R)
         # momentum along y
         put("v", "v", d(adv / T) - (d(mu) @ (D2 - k2 * one) + 2 * d(dmu) @ D) / R, d(1j / T))
         put("v", "p", D)
         put("v", "T", -ia * d(mT * dU) / R)
         for q, op in div.items():
-            put("v", q, -(d(mu) / 3 @ D @ op - 2 / 3 * d(dmu) @ op) / R)
+            put("v", q, -((1 / 3 + self.bulk) * d(mu) @ D @ op + (self.bulk - 2 / 3) * d(dmu) @ op) / R)
         # energy
         put("T", "T", d(adv / T) - ec * d(mT * dU**2) / R - (D @ d(mu) @ D + D @ d(mT * dT) - k2 * d(mu)) / (R * Pr), d(1j / T))
         put("T", "v", d(dT / T) - 2 * ec * ia * d(mu * dU) / R)
@@ -187,7 +187,7 @@ class Problem:
             put("w", "p", ib * one)
             put("w", "v", -ib * d(dmu) / R)
             for q, op in div.items():
-                put("w", q, -ib / 3 * d(mu) @ op / R)
+                put("w", q, -ib * (1 / 3 + self.bulk) * d(mu) @ op / R)
         # no disturbance at the wall (last point) and far away (first point)
         for q in parts:
             if q != "p":
@@ -276,9 +276,11 @@ for M, T0, cold, R, a, b, ref in cases:
 P45 = Problem(malik(4.5, 611.11), n=130)
 a = P45.spatial(1500, 0.23, 0.2534 - 0.0025j)
 print(f"\nM = 4.5, R = 1500, omega = 0.23: Malik 0.2534 -0.0025i, this solver {a.real:.6f} {a.imag:+.6f}i")
+b = Problem(malik(4.5, 611.11), n=130, bulk=0.8).spatial(1500, 0.23, 0.2534 - 0.0025j)
+print(f"the same with a bulk viscosity of 0.8 mu:                       {b.real:.6f} {b.imag:+.6f}i")
 """)
 md(r"""
-The first four agree. In the last case the wavelength agrees, but the growth is 11% higher here. The solver of the web page uses another method and gives the same value as this one, so the difference is not an error of the discretization. We have not found its cause.
+The first four agree. In the last case the wavelength agrees, but the growth is 11% higher here. The solver of the web page uses another method and gives the same value as this one, so the difference is not an error of the discretization. With a bulk viscosity of $0.8\,\mu$ the published value comes out in all its digits. So Malik's calculation probably contained one, while here the hypothesis of Stokes is used, no bulk viscosity. We conclude this from the numbers alone.
 """)
 
 md(r"""
