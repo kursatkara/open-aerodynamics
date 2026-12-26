@@ -15,11 +15,28 @@
   const button = (text, fn, cls = '') => { const b = make('button', ('mini ' + cls).trim(), text); b.type = 'button'; b.onclick = fn; return b; };
 
   /* ---------- the figure ---------- */
-  const ruler = document.createElement('canvas').getContext('2d'), widthOf = (t, size) => { ruler.font = `100px "Source Sans 3", system-ui, sans-serif`; return ruler.measureText(t).width * size / 100; };
+  const ruler = document.createElement('canvas').getContext('2d'), small = matchMedia('(max-width: 699px)'); let big = 1, tight = null;
+  const widthOf = (t, size) => { ruler.font = `100px "Source Sans 3", system-ui, sans-serif`; return ruler.measureText(t).width * size * big / 100; };
+  // On a phone the whole figure fits the screen. Its labels are then drawn larger where there is room: each run of text (a label with its
+  // subscripts) takes its place from the figure laid out with larger text, unless it would meet another label or leave the figure.
+  const LARGE = 1.45, plainWidth = m => widthOf(m.text, m.size), textBox = (m, k) => { const y = m.y + 0.62 * m.size, h = 0.4 * k * m.size; return [m.x, y - h, m.x + k * plainWidth(m), y + h]; };
+  const meet = (a, b) => min(a[2], b[2]) - max(a[0], b[0]) > -3 && min(a[3], b[3]) - max(a[1], b[1]) > 1;
+  function enlarge(marks, v, held) {
+    if (!tight) return marks;
+    let other; big = LARGE; try { other = Play.build(game.id, v, widthOf, held).marks.filter(m => m.text != null); } catch (e) { other = []; } big = 1;
+    const own = marks.filter(m => m.text != null); if (other.length !== own.length || own.some((m, i) => m.text !== other[i].text)) return marks;
+    const runs = []; own.forEach((m, i) => { const p = own[i - 1], next = p && abs(m.y - p.y) < p.size && abs(m.x - p.x - plainWidth(p)) < 0.3 * p.size; if (next) runs[runs.length - 1].push(i); else runs.push([i]); });
+    const boxes = own.map(m => textBox(m, 1)), view = svg.viewBox.baseVal;
+    runs.forEach((run, n) => {
+      const l = run.map(i => textBox(other[i], LARGE)), out = l.some(b => b[0] < view.x + 4 || b[2] > view.x + view.width - 4 || b[1] < view.y || b[3] > view.y + view.height);
+      if (tight.has(n) || out || l.some(b => boxes.some((c, j) => !run.includes(j) && meet(b, c)))) { tight.add(n); return; }      // small once, small until the figure is opened again: no flicker
+      run.forEach((i, j) => { boxes[i] = l[j]; own[i].k = LARGE; own[i].x = other[i].x; own[i].y = other[i].y; });
+    }); return marks;
+  }
   const color = c => (/^[a-z-]+$/.test(c) ? `var(--${c})` : c), r1 = x => +x.toFixed(1), points = l => l.map(q => r1(q[0]) + ',' + r1(q[1])).join(' ');
   function mark(m) {
     const c = color(m.c);
-    if (m.text != null) return `<text x="${r1(m.x)}" y="${r1(m.y + 0.97 * m.size)}" style="fill:${c};font-size:${r1(m.size)}px${m.halo ? ';paint-order:stroke;stroke:var(--bg);stroke-width:7px;stroke-linejoin:round' : ''}">${esc(m.text)}</text>`;
+    if (m.text != null) return `<text x="${r1(m.x)}" y="${r1(m.y + (0.62 + 0.35 * (m.k || 1)) * m.size)}" style="fill:${c};font-size:${r1(m.size * (m.k || 1))}px${m.halo ? ';paint-order:stroke;stroke:var(--bg);stroke-width:7px;stroke-linejoin:round' : ''}">${esc(m.text)}</text>`;
     const dash = m.dash === 'dash' ? ` stroke-dasharray="${r1(1.6 * m.w + 8)} ${r1(2.4 * m.w + 8)}"` : m.dash ? ` stroke-dasharray="0.01 ${r1(1.6 * m.w + 7)}"` : '';
     if (m.arrow) {
       const [a, b] = m.arrow, l = hypot(b[0] - a[0], b[1] - a[1]), h = min(0.5 * l, 8 + 2.8 * m.w), u = [(b[0] - a[0]) / l, (b[1] - a[1]) / l], e = [b[0] - 0.9 * h * u[0], b[1] - 0.9 * h * u[1]], s = 0.38 * h;
@@ -34,9 +51,9 @@
 
   function show(v, asIs) {             // draws the figure for the values v; false when they cannot be used
     if (game.play.carry && !asIs) v = game.play.carry(v, now.v);
-    let marks, note; $('pg_bad').hidden = true;
+    const held = now.held; let marks, note; $('pg_bad').hidden = true;
     try {
-      const b = Play.build(game.id, v, widthOf, now.held); marks = b.marks; note = b.note;
+      const b = Play.build(game.id, v, widthOf, held); marks = enlarge(b.marks, v, held); note = b.note;
       Object.assign(now, { v: b.v, held: b.held, flow: b.flow || null, tip: b.tip || null, handles: b.handles || [], bad: false });
     } catch (e) {
       if (!e.theory) { $('pg_bad').innerHTML = rich(e.message + ' The figure is unchanged.'); $('pg_bad').hidden = false; return false; }
@@ -49,6 +66,9 @@
   function set(name, x) {             // one value, or an object of several
      stop(); if (!next) requestAnimationFrame(() => { const v = next; next = null; if (v) show(v); }); next = { ...(next || now.v), ...(typeof name === 'object' ? name : { [name]: x }) }; }
   function jump(v) { next = null; show(v, true); }      // to values that are right as they are
+
+  const fit = () => { const on = scroller.classList.contains('large'); tight = small.matches && !on ? new Set() : null; $('pg_large').setAttribute('aria-pressed', on); $('pg_large').textContent = on ? 'Fit the screen' : 'Larger figure'; };
+  $('pg_large').onclick = () => { noTip(); scroller.classList.toggle('large'); fit(); show(now.v, true); }; small.addEventListener('change', () => { fit(); show(now.v, true); });
 
   /* ---------- controls ---------- */
   const syncs = [];
@@ -170,6 +190,6 @@
   }
 
   /* ---------- first paint, and again once the font that sets the widths is there ---------- */
-  explore(); show(now.v); window.PlayPage = { game, now, show, pick, question, tutorial, explain, noTip };      // for the checks in tools/
+  fit(); explore(); show(now.v); window.PlayPage = { game, now, show, pick, question, tutorial, explain, noTip };      // for the checks in tools/
   if (document.fonts && document.fonts.load) document.fonts.load('100px "Source Sans 3"', 'ABab01θρ').then(() => { if (!run) show(now.v, true); });
 })();

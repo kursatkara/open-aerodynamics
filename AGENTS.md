@@ -53,6 +53,19 @@ For people and AI agents who edit this repository.
   the pages of the notes, so marks and PDFs do not depend on them. The words of the search are collected in `build.js`.
 - `check-home.js` tests all of this. `node tools/icons.js site` makes only the icons and the link preview of the home page.
 
+## Finding, continuing, trusting
+- `src/terms.json`: everyday words and abbreviations for the search, each with one sentence and the page that explains it. A new section adds its terms.
+  `docs/assets/search-text.js` holds the text of all pages and is loaded after the titles.
+- `src/prerequisites.json`: for each section, phrases of its line "Before you start" and the pages they lead to. The build puts the links in after
+  the blocks have their names, so marks stay where they are, and `print.js` leaves them out of the PDFs. The build stops when a phrase is missing.
+- The order of a path: a section may not come before one that it builds on (the build tests the sections of the path against the links above).
+- `status` of a section in `site.json`: nothing (checked by calculation), `preview` (research preview) or `reviewed`. Only Kursat Kara decides that a section is reviewed.
+- `contact` in `site.json` is an address for corrections without a GitHub account. While it is empty, the links lead to GitHub.
+- `version` in `site.json` and `CITATION.cff` name the same release. Change both.
+- `progress.js` keeps solved problems and finished sections under `oa-progress`. The study time is an estimate (`hours` in `build.js`).
+- On a phone the figure of a playground fits the screen, and `enlarge` in `playground.js` draws its labels larger where there is room.
+- `tools/check-finding.js` tests all of this.
+
 ## Workflow
 1. Edit `src/`, then `npm run build` and `npm run check`. Both must pass. `npm run icons` after a change to the icon or to the first slide.
    `node tools/check-use.js [slug ...]`, the last part of the check, uses the pages as a reader does: it answers all problems, moves all

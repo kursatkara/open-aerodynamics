@@ -24,7 +24,7 @@
 <script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);var k=JSON.parse(localStorage.getItem("oa-look")||"{}");if(k.look)document.documentElement.setAttribute("data-look",k.look);if(k.lines)document.documentElement.setAttribute("data-lines",k.lines);}catch(e){}</script>
 {{styles}}
 </head>
-<body{{bodyclass}}{{part}} data-here="{{here}}" data-search="{{search}}">
+<body{{bodyclass}}{{part}} data-here="{{here}}" data-search="{{search}}" data-words="{{words}}">
 <a class="skip" href="#main">Skip to the content</a>
 <header class="bar">
   <a class="brand" href="{{root}}index.html" aria-label="{{name}}, home"><img src="{{root}}assets/icon.svg" alt="" width="30" height="30"><span>{{name}}</span></a>

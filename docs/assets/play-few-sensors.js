@@ -645,6 +645,21 @@ const texToMathML = (function () {
   };
 })();
 
+/* What a reader has done, kept in this browser only: { <slug>: { p: [numbers of the solved problems], done: true } } under "oa-progress".
+   A page shows it in every element with data-progress="<slug>" and data-of="<number of problems>", and sums it up in data-total="<slug> <slug> ...". */
+const Progress = (() => {
+  const KEY = 'oa-progress', plain = o => (o && typeof o === 'object' && !Array.isArray(o) ? o : {}), all = () => { try { return plain(JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) { return {}; } };
+  const of = slug => { const r = plain(all()[slug]); return { p: Array.isArray(r.p) ? [...new Set(r.p.filter(n => Number.isInteger(n) && n > 0))] : [], done: r.done === true }; };
+  const keep = (slug, r) => { const o = all(); if (r.p.length || r.done) o[slug] = r; else delete o[slug]; try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) { /* no room or not allowed: the page works without it */ } paint(); };
+  const solve = (slug, n) => { const r = of(slug); if (!r.p.includes(n)) { r.p.push(n); keep(slug, r); } }, finish = (slug, on) => keep(slug, { ...of(slug), done: on });
+  function paint() {
+    document.querySelectorAll('[data-progress]').forEach(e => { const r = of(e.dataset.progress), l = [r.done ? '✓ finished' : '', r.p.length ? `${r.p.length} of ${e.dataset.of} problems solved` : ''].filter(Boolean); e.textContent = l.join(', '); e.hidden = !l.length; });
+    document.querySelectorAll('[data-total]').forEach(e => { const l = e.dataset.total.split(' '), n = l.filter(s => of(s).done).length; e.textContent = n ? `You have finished ${n} of ${l.length} sections.` : ''; e.hidden = !n; });
+  }
+  addEventListener('storage', e => { if (e.key === KEY || e.key === null) paint(); }); addEventListener('pageshow', paint); paint();
+  return { of, solve, finish, paint };
+})();
+
 /* Finding the way, on every page: the list of all topics under the bar, the search, and on the home page the place in the menu. */
 (() => {
   const $ = id => document.getElementById(id), body = document.body, root = document.querySelector('meta[name=root]').content, bMenu = $('bMenu'), map = $('sitemap'), find = $('find'), q = $('q'), hits = $('hits');
@@ -656,14 +671,26 @@ const texToMathML = (function () {
   document.addEventListener('pointerdown', e => { if (!map.hidden && !map.contains(e.target) && !bMenu.contains(e.target)) menu(false); });
   map.addEventListener('focusout', e => { if (e.relatedTarget && !map.contains(e.relatedTarget) && e.relatedTarget !== bMenu) menu(false); });
 
-  /* ---------- search: the words are loaded when it is opened for the first time ---------- */
-  let list = null; const flat = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[–—]/g, '-').replace(/[’‘]/g, "'").toLowerCase(), KIND = { Topic: 5, Section: 4, Playground: 3, Path: 2, Tool: 2, Notebook: 0, Page: 1 };
-  function load() { if (list) return; list = []; const s = document.createElement('script'); s.src = root + body.dataset.search; s.onload = () => { list = window.OASEARCH.map(r => ({ r, title: flat(r[0]), all: flat(r.join(' ')) })); look(); }; s.onerror = () => { list = null; $('found').textContent = 'The search could not be loaded.'; }; document.head.append(s); }
+  /* ---------- search: the titles and terms are loaded when it is opened for the first time, then the text of all pages ----------
+     An entry is [title, address, kind, where, theme, more words or the definition, other names]. A word of the question has to be
+     in the title, the entry or the text of the page, at the beginning of a word. Words such as "why" and "the" do not count. */
+  let list = null, texts = null; const KIND = { Definition: 6, Topic: 5, Section: 4, Playground: 3, Path: 2, Tool: 2, Notebook: 0, Page: 1 }, SMALL = new Set('a an and are as at be by calculate can compute do does explain for find from get how i in is it its me mean means my of on or s that the this to was what when where which why with you your'.split(' '));
+  const flat = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[’‘']/g, '').toLowerCase(), clean = s => ' ' + flat(s).replace(/[^a-z0-9α-ω+]+/g, ' ').trim() + ' ';
+  const stem = x => (x.length > 3 && /[^s]s$/.test(x) ? x.slice(0, -1) : x), script = (src, done) => { const s = document.createElement('script'); s.src = root + src; s.onload = done; s.onerror = () => { if (!list || !list.length) { list = null; $('found').textContent = 'The search could not be loaded.'; } }; document.head.append(s); };
+  function load() {
+    if (list) return; list = [];
+    script(body.dataset.search, () => { list = window.OASEARCH.map(r => ({ r, title: clean(r[0]), names: (r[6] || []).map(clean), all: clean(r.slice(0, 6).concat(r[6] || []).join(' ')), text: r[2] === 'Page' ? r[1] : '' }));
+      const at = new Map(list.filter(o => o.r[2] === 'Section').map(o => [o.r[1], o])); list = list.filter(o => { const s = o.text && at.get(o.r[1].split('#')[0]); if (!s || s.title !== o.title) return true; s.text = o.text; return false; });      // the first page of a section is the section
+      look(); script(body.dataset.words, () => { texts = {}; for (const k in window.OATEXT) texts[k] = clean(window.OATEXT[k]); look(); }); });
+  }
+  // a piece of the text around the first of the words
+  function piece(u, w, title) { const all = window.OATEXT[u], t = all.startsWith(title + ' ') ? all.slice(title.length + 1) : all, at = w.map(x => { const m = new RegExp('(^|[^a-z0-9])' + x.replace(/[+]/g, '\\+'), 'i').exec(t); return m ? m.index : -1; }).filter(i => i >= 0), i = Math.min(...at); if (!at.length) return ''; const a = i < 50 ? 0 : t.indexOf(' ', i - 50) + 1; return (a ? '… ' : '') + t.slice(a, a + 130).replace(/\s+\S*$/, '') + ' …'; }
   function look() {
-    const w = flat(q.value).split(/\s+/).filter(Boolean); hits.replaceChildren(); if (!w.length || !list || !list.length) { $('found').textContent = ''; return; }
-    const start = (s, x) => (' ' + s.replace(/[^a-z0-9]+/g, ' ')).includes(' ' + x.replace(/[^a-z0-9]+/g, ' ')), score = o => (o.title === w.join(' ') ? 40 : 0) + (o.title.startsWith(w.join(' ')) ? 12 : 0) + w.reduce((n, x) => n + (start(o.title, x) ? 10 : o.title.includes(x) ? 5 : start(o.all, x) ? 1 : 0), 0) + KIND[o.r[2]];
-    const l = list.filter(o => w.every(x => o.all.includes(x))).map(o => [score(o), o.r]).sort((a, b) => b[0] - a[0]); $('found').textContent = l.length > 30 ? `The first 30 of ${l.length} results` : l.length === 1 ? '1 result' : l.length ? `${l.length} results` : 'Nothing found. Try another word.';
-    for (const [, [t, u, kind, where, cls]] of l.slice(0, 30)) { const li = document.createElement('li'), a = document.createElement('a'), b = document.createElement('b'), s = document.createElement('span'); a.href = /^https?:/.test(u) ? u : root + u; a.className = cls; b.textContent = t; s.textContent = where ? `${kind} · ${where}` : kind; a.append(b, s); a.onclick = () => find.close(); li.append(a); hits.append(li); }
+    const ask = clean(q.value), every = ask.trim().split(' ').filter(Boolean), some = every.filter(x => !SMALL.has(x)), w = (some.length ? some : every).map(stem); hits.replaceChildren(); if (!w.length || !list || !list.length) { $('found').textContent = ''; return; }
+    const phrase = ' ' + w.join(' '), start = x => (x.length > 1 ? ' ' + x : ` ${x} `), inText = (o, x) => !!texts && !!texts[o.text] && texts[o.text].includes(start(x));
+    const score = o => (o.title === ask ? 40 : 0) + (o.names.includes(ask) ? 40 : 0) + (o.title.startsWith(phrase) ? 12 : 0) + (w.length > 1 && inText(o, w.join(' ')) ? 4 : 0) + w.reduce((n, x) => n + (o.title.includes(start(x)) ? 10 : o.names.some(m => m.startsWith(' ' + x)) ? 5 : o.all.includes(start(x)) ? 1 : 0), 0) + KIND[o.r[2]];
+    const l = list.filter(o => w.every(x => o.all.includes(start(x)) || inText(o, x))).map(o => [score(o), o.r, o.text]).sort((a, b) => b[0] - a[0]); $('found').textContent = l.length > 30 ? `The first 30 of ${l.length} results` : l.length === 1 ? '1 result' : l.length ? `${l.length} results` : 'Nothing found. Try another word.';
+    for (const [, [t, u, kind, where, cls, says], text] of l.slice(0, 30)) { const li = document.createElement('li'), a = document.createElement('a'), b = document.createElement('b'), s = document.createElement('span'), more = kind === 'Definition' ? says : texts && window.OATEXT[text] ? piece(text, w, t) : ''; a.href = /^https?:/.test(u) ? u : root + u; a.className = cls; b.textContent = t; s.textContent = where ? `${kind} · ${where}` : kind; a.append(b, s); if (more) { const p = document.createElement('small'); p.textContent = more; a.append(p); } a.onclick = () => find.close(); li.append(a); hits.append(li); }
   }
   const search = () => { menu(false); load(); find.showModal(); q.focus(); q.select(); }; $('bSearch').onclick = search; q.oninput = look;
   find.addEventListener('click', e => { if (e.target === find) find.close(); });
@@ -699,11 +726,28 @@ const texToMathML = (function () {
   const button = (text, fn, cls = '') => { const b = make('button', ('mini ' + cls).trim(), text); b.type = 'button'; b.onclick = fn; return b; };
 
   /* ---------- the figure ---------- */
-  const ruler = document.createElement('canvas').getContext('2d'), widthOf = (t, size) => { ruler.font = `100px "Source Sans 3", system-ui, sans-serif`; return ruler.measureText(t).width * size / 100; };
+  const ruler = document.createElement('canvas').getContext('2d'), small = matchMedia('(max-width: 699px)'); let big = 1, tight = null;
+  const widthOf = (t, size) => { ruler.font = `100px "Source Sans 3", system-ui, sans-serif`; return ruler.measureText(t).width * size * big / 100; };
+  // On a phone the whole figure fits the screen. Its labels are then drawn larger where there is room: each run of text (a label with its
+  // subscripts) takes its place from the figure laid out with larger text, unless it would meet another label or leave the figure.
+  const LARGE = 1.45, plainWidth = m => widthOf(m.text, m.size), textBox = (m, k) => { const y = m.y + 0.62 * m.size, h = 0.4 * k * m.size; return [m.x, y - h, m.x + k * plainWidth(m), y + h]; };
+  const meet = (a, b) => min(a[2], b[2]) - max(a[0], b[0]) > -3 && min(a[3], b[3]) - max(a[1], b[1]) > 1;
+  function enlarge(marks, v, held) {
+    if (!tight) return marks;
+    let other; big = LARGE; try { other = Play.build(game.id, v, widthOf, held).marks.filter(m => m.text != null); } catch (e) { other = []; } big = 1;
+    const own = marks.filter(m => m.text != null); if (other.length !== own.length || own.some((m, i) => m.text !== other[i].text)) return marks;
+    const runs = []; own.forEach((m, i) => { const p = own[i - 1], next = p && abs(m.y - p.y) < p.size && abs(m.x - p.x - plainWidth(p)) < 0.3 * p.size; if (next) runs[runs.length - 1].push(i); else runs.push([i]); });
+    const boxes = own.map(m => textBox(m, 1)), view = svg.viewBox.baseVal;
+    runs.forEach((run, n) => {
+      const l = run.map(i => textBox(other[i], LARGE)), out = l.some(b => b[0] < view.x + 4 || b[2] > view.x + view.width - 4 || b[1] < view.y || b[3] > view.y + view.height);
+      if (tight.has(n) || out || l.some(b => boxes.some((c, j) => !run.includes(j) && meet(b, c)))) { tight.add(n); return; }      // small once, small until the figure is opened again: no flicker
+      run.forEach((i, j) => { boxes[i] = l[j]; own[i].k = LARGE; own[i].x = other[i].x; own[i].y = other[i].y; });
+    }); return marks;
+  }
   const color = c => (/^[a-z-]+$/.test(c) ? `var(--${c})` : c), r1 = x => +x.toFixed(1), points = l => l.map(q => r1(q[0]) + ',' + r1(q[1])).join(' ');
   function mark(m) {
     const c = color(m.c);
-    if (m.text != null) return `<text x="${r1(m.x)}" y="${r1(m.y + 0.97 * m.size)}" style="fill:${c};font-size:${r1(m.size)}px${m.halo ? ';paint-order:stroke;stroke:var(--bg);stroke-width:7px;stroke-linejoin:round' : ''}">${esc(m.text)}</text>`;
+    if (m.text != null) return `<text x="${r1(m.x)}" y="${r1(m.y + (0.62 + 0.35 * (m.k || 1)) * m.size)}" style="fill:${c};font-size:${r1(m.size * (m.k || 1))}px${m.halo ? ';paint-order:stroke;stroke:var(--bg);stroke-width:7px;stroke-linejoin:round' : ''}">${esc(m.text)}</text>`;
     const dash = m.dash === 'dash' ? ` stroke-dasharray="${r1(1.6 * m.w + 8)} ${r1(2.4 * m.w + 8)}"` : m.dash ? ` stroke-dasharray="0.01 ${r1(1.6 * m.w + 7)}"` : '';
     if (m.arrow) {
       const [a, b] = m.arrow, l = hypot(b[0] - a[0], b[1] - a[1]), h = min(0.5 * l, 8 + 2.8 * m.w), u = [(b[0] - a[0]) / l, (b[1] - a[1]) / l], e = [b[0] - 0.9 * h * u[0], b[1] - 0.9 * h * u[1]], s = 0.38 * h;
@@ -718,9 +762,9 @@ const texToMathML = (function () {
 
   function show(v, asIs) {             // draws the figure for the values v; false when they cannot be used
     if (game.play.carry && !asIs) v = game.play.carry(v, now.v);
-    let marks, note; $('pg_bad').hidden = true;
+    const held = now.held; let marks, note; $('pg_bad').hidden = true;
     try {
-      const b = Play.build(game.id, v, widthOf, now.held); marks = b.marks; note = b.note;
+      const b = Play.build(game.id, v, widthOf, held); marks = enlarge(b.marks, v, held); note = b.note;
       Object.assign(now, { v: b.v, held: b.held, flow: b.flow || null, tip: b.tip || null, handles: b.handles || [], bad: false });
     } catch (e) {
       if (!e.theory) { $('pg_bad').innerHTML = rich(e.message + ' The figure is unchanged.'); $('pg_bad').hidden = false; return false; }
@@ -733,6 +777,9 @@ const texToMathML = (function () {
   function set(name, x) {             // one value, or an object of several
      stop(); if (!next) requestAnimationFrame(() => { const v = next; next = null; if (v) show(v); }); next = { ...(next || now.v), ...(typeof name === 'object' ? name : { [name]: x }) }; }
   function jump(v) { next = null; show(v, true); }      // to values that are right as they are
+
+  const fit = () => { const on = scroller.classList.contains('large'); tight = small.matches && !on ? new Set() : null; $('pg_large').setAttribute('aria-pressed', on); $('pg_large').textContent = on ? 'Fit the screen' : 'Larger figure'; };
+  $('pg_large').onclick = () => { noTip(); scroller.classList.toggle('large'); fit(); show(now.v, true); }; small.addEventListener('change', () => { fit(); show(now.v, true); });
 
   /* ---------- controls ---------- */
   const syncs = [];
@@ -854,6 +901,6 @@ const texToMathML = (function () {
   }
 
   /* ---------- first paint, and again once the font that sets the widths is there ---------- */
-  explore(); show(now.v); window.PlayPage = { game, now, show, pick, question, tutorial, explain, noTip };      // for the checks in tools/
+  fit(); explore(); show(now.v); window.PlayPage = { game, now, show, pick, question, tutorial, explain, noTip };      // for the checks in tools/
   if (document.fonts && document.fonts.load) document.fonts.load('100px "Source Sans 3"', 'ABab01θρ').then(() => { if (!run) show(now.v, true); });
 })();

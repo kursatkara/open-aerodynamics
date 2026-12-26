@@ -22,10 +22,10 @@
 <link rel="manifest" href="../manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="Open Aerodynamics">
 <script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);var k=JSON.parse(localStorage.getItem("oa-look")||"{}");if(k.look)document.documentElement.setAttribute("data-look",k.look);if(k.lines)document.documentElement.setAttribute("data-lines",k.lines);}catch(e){}</script>
-<link rel="stylesheet" href="../assets/style.css?v=b89eaaac">
+<link rel="stylesheet" href="../assets/style.css?v=e0b6a3ad">
 <link rel="stylesheet" href="../assets/math.css?v=92e9394e">
 </head>
-<body class="reader" data-part="11" data-here="Topics" data-search="assets/search.js?v=fb1500e7">
+<body class="reader" data-part="11" data-here="Topics" data-search="assets/search.js?v=4e6a9193" data-words="assets/search-text.js?v=a8a4f96c">
 <a class="skip" href="#main">Skip to the content</a>
 <header class="bar">
   <a class="brand" href="../index.html" aria-label="Open Aerodynamics, home"><img src="../assets/icon.svg" alt="" width="30" height="30"><span>Open Aerodynamics</span></a>
@@ -46,12 +46,13 @@
     <li><a href="trusting-a-simulation-notes.pdf">Notes as a PDF, without marks</a></li>
     <li><a href="trusting-a-simulation-slides.pdf">Slides as a PDF, without marks</a></li>
     <li><a href="numerics-and-cost-of-les.html">Before: Numerics and Cost of LES</a></li>
-    <li><a href="https://github.com/kursatkara/open-aerodynamics/issues/new?title=Trusting%20a%20Simulation%3A%20">Ask or comment</a></li>
+    <li><a href="https://github.com/kursatkara/open-aerodynamics/issues/new?title=Trusting%20a%20Simulation%3A%20">Ask or report an error</a></li>
   </ol>
   <p class="note">Marks stay on this device, in this browser. Text and figures: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Code: <a href="https://github.com/kursatkara/open-aerodynamics/blob/master/LICENSE">MIT</a>.</p>
 </aside>
 <main id="main">
 <nav class="crumb" aria-label="You are here"><ol><li><a href="../index.html">Home</a></li><li class="t3"><a href="../index.html#theme-t3">Simulation and real environments</a></li><li><a href="../index.html#part-11">Turbulence and large-eddy simulation</a></li><li><span aria-current="page">Trusting a Simulation</span></li></ol><span class="count">Section 6 of 6</span></nav>
+<p class="state"><span>About 1½ hours with practice</span><a href="../about.html#status" title="Results in its text were calculated a second time with separate code. Kursat Kara has not yet reviewed it.">Checked by calculation</a><span class="tally" data-progress="trusting-a-simulation" data-of="6" hidden></span></p>
 <div id="notes"><div id="roll">
 <div class="sheet"><section class="page" id="n-idea" aria-label="The idea">
   <div class="first">
@@ -233,6 +234,7 @@
   <ul class="refs"><li data-b="a875a79"><b>Playground:</b> <a href="../playgrounds/how-long-to-average.html">how long to average</a>.</li><li data-b="9d79512"><b>Colab notebook:</b> <a href="https://colab.research.google.com/github/kursatkara/open-aerodynamics/blob/master/notebooks/trusting-a-simulation.ipynb">start-up, batch means, noisy grid studies and validation</a>, with exercises.</li><li data-b="1c70189">ASME V&amp;V 20, <i>Standard for Verification and Validation in Computational Fluid Dynamics and Heat Transfer</i>, 2009.</li><li data-b="72a0556">W. L. Oberkampf and C. J. Roy, <i>Verification and Validation in Scientific Computing</i>, Cambridge University Press, 2010.</li><li data-b="95bcc59">K. P. White, “An effective truncation heuristic for bias reduction in simulation output,” <i>Simulation</i> 69, 1997.</li><li data-b="a98ac7f">L. Davidson, “How to estimate the resolution of an LES of recirculating flow,” in <i>Quality and Reliability of Large-Eddy Simulations II</i>, Springer, 2010.</li><li data-b="3f9927e">P. Mohan, N. Fitzsimmons and R. D. Moser, “Scaling of Lyapunov exponents in homogeneous isotropic turbulence,” <i>Physical Review Fluids</i> 2, 2017.</li><li data-b="009a74a">S. B. Pope, “Ten questions concerning the large-eddy simulation of turbulent flows,” <i>New Journal of Physics</i> 6, 35, 2004.</li></ul>
 <p class="pfoot"><span>Trusting a Simulation · Open Aerodynamics</span><span>12</span></p></section></div>
 </div></div>
+<p class="finish"><button type="button" class="btn" id="bDone" aria-pressed="false">Mark this section as finished</button><span class="note">Kept in this browser only.</span></p>
 <nav class="beside" aria-label="Sections before and after"><a class="was" href="numerics-and-cost-of-les.html"><small>Previous</small>Numerics and Cost of LES</a><a class="next" href="wind-near-the-ground.html"><small>Next</small>Wind near the Ground</a></nav>
 <div id="slides" hidden>
 <div class="sheet"><section class="slide title" id="s-title" aria-label="Trusting a simulation">
@@ -336,6 +338,6 @@
 <script type="application/json" id="data">{"slug":"trusting-a-simulation","title":"Trusting a Simulation","near":{"n-idea":"s-title","s-title":"n-idea","s-startup":"n-idea","n-start":"s-startup","n-error":"s-batch","s-batch":"n-error","n-compare":"s-batch","n-grid":"s-noisy","s-noisy":"n-grid","s-two":"n-grid","n-resolved":"s-two","n-validation":"s-valid","s-valid":"n-validation","n-fair":"s-summary","s-summary":"n-fair","s-blank":"n-fair","n-practice1":"s-blank","n-practice2":"s-blank","n-practice3":"s-blank","n-reference":"s-blank"},"pdf":{"notes":"trusting-a-simulation-notes.pdf?v=b9873ac2","slides":"trusting-a-simulation-slides.pdf?v=1e3dd022"},"map":"../assets/trusting-a-simulation.map.json?v=d0f03611","lib":"../assets/pdf-lib.min.js?v=72c052d9"}</script>
 
 <dialog class="find" id="find" aria-label="Search"><form method="dialog"><input type="search" id="q" aria-label="Search topics, pages and playgrounds" placeholder="Search topics, pages and playgrounds" autocomplete="off" spellcheck="false"><button class="btn">Close</button></form><p class="note" id="found" role="status"></p><ol id="hits"></ol></dialog>
-<script src="../assets/trusting-a-simulation.js?v=98ba6c5e"></script>
+<script src="../assets/trusting-a-simulation.js?v=752cffbb"></script>
 </body>
 </html>

@@ -22,10 +22,10 @@
 <link rel="manifest" href="../manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="Open Aerodynamics">
 <script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);var k=JSON.parse(localStorage.getItem("oa-look")||"{}");if(k.look)document.documentElement.setAttribute("data-look",k.look);if(k.lines)document.documentElement.setAttribute("data-lines",k.lines);}catch(e){}</script>
-<link rel="stylesheet" href="../assets/style.css?v=b89eaaac">
+<link rel="stylesheet" href="../assets/style.css?v=e0b6a3ad">
 <link rel="stylesheet" href="../assets/math.css?v=92e9394e">
 </head>
-<body class="reader" data-part="2" data-here="Topics" data-search="assets/search.js?v=fb1500e7">
+<body class="reader" data-part="2" data-here="Topics" data-search="assets/search.js?v=4e6a9193" data-words="assets/search-text.js?v=a8a4f96c">
 <a class="skip" href="#main">Skip to the content</a>
 <header class="bar">
   <a class="brand" href="../index.html" aria-label="Open Aerodynamics, home"><img src="../assets/icon.svg" alt="" width="30" height="30"><span>Open Aerodynamics</span></a>
@@ -46,18 +46,19 @@
     <li><a href="complex-potential-notes.pdf">Notes as a PDF, without marks</a></li>
     <li><a href="complex-potential-slides.pdf">Slides as a PDF, without marks</a></li>
     <li><a href="lifting-cylinder.html">Before: The Lifting Cylinder</a></li>
-    <li><a href="https://github.com/kursatkara/open-aerodynamics/issues/new?title=Complex%20Potential%20and%20Conformal%20Mapping%3A%20">Ask or comment</a></li>
+    <li><a href="https://github.com/kursatkara/open-aerodynamics/issues/new?title=Complex%20Potential%20and%20Conformal%20Mapping%3A%20">Ask or report an error</a></li>
   </ol>
   <p class="note">Marks stay on this device, in this browser. Text and figures: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Code: <a href="https://github.com/kursatkara/open-aerodynamics/blob/master/LICENSE">MIT</a>.</p>
 </aside>
 <main id="main">
 <nav class="crumb" aria-label="You are here"><ol><li><a href="../index.html">Home</a></li><li class="t1"><a href="../index.html#theme-t1">Fundamentals</a></li><li><a href="../index.html#part-2">Potential flow</a></li><li><span aria-current="page">Complex Potential and Conformal Mapping</span></li></ol><span class="count">Section 3 of 3</span></nav>
+<p class="state"><span>About 2 hours with practice</span><a href="../about.html#status" title="Results in its text were calculated a second time with separate code. Kursat Kara has not yet reviewed it.">Checked by calculation</a><span class="tally" data-progress="complex-potential" data-of="6" hidden></span></p>
 <div id="notes"><div id="roll">
 <div class="sheet"><section class="page" id="n-idea" aria-label="The idea">
   <div class="first">
   <p class="eyebrow" data-b="af7c50c">Potential flow</p>
   <h1 data-b="d730f5e">Complex Potential and Conformal Mapping</h1>
-  <dl class="facts" data-b="a30dcc8"><div><dt>Level</dt><dd>Graduate.</dd></div><div><dt>Before you start</dt><dd>Elementary flows, the lifting cylinder, and functions of a complex variable.</dd></div><div><dt>Afterwards you can</dt><dd>write a plane flow as one complex function, compute forces and moments from it, and turn the flow around a circle into the flow around another shape.</dd></div></dl>
+  <dl class="facts" data-b="a30dcc8"><div><dt>Level</dt><dd>Graduate.</dd></div><div><dt>Before you start</dt><dd><a class="need" href="elementary-flows.html">Elementary flows</a>, <a class="need" href="lifting-cylinder.html">the lifting cylinder</a>, and functions of a complex variable.</dd></div><div><dt>Afterwards you can</dt><dd>write a plane flow as one complex function, compute forces and moments from it, and turn the flow around a circle into the flow around another shape.</dd></div></dl>
   </div>
   <div class="r"><div>
     <h2 data-b="b36a2b7">The idea</h2>
@@ -264,6 +265,7 @@
   <ul class="refs"><li data-b="5e3b383"><b>Colab notebook:</b> <a href="https://colab.research.google.com/github/kursatkara/open-aerodynamics/blob/master/notebooks/complex-potential.ipynb">mapped streamlines, forces by contour integrals, and an exact test for a panel method</a>, with exercises.</li><li data-b="dead884">L. M. Milne-Thomson, <i>Theoretical Aerodynamics</i>, 4th ed., Macmillan, 1966 (Dover, 1973).</li><li data-b="e44b1e3">H. Glauert, <i>The Elements of Aerofoil and Airscrew Theory</i>, 2nd ed., Cambridge University Press, 1947.</li><li data-b="c7d8153">J. Katz and A. Plotkin, <i>Low-Speed Aerodynamics</i>, 2nd ed., Cambridge University Press, 2001.</li><li data-b="8f5021c">T. A. Driscoll and L. N. Trefethen, <i>Schwarz–Christoffel Mapping</i>, Cambridge University Press, 2002.</li></ul>
 <p class="pfoot"><span>Complex Potential and Conformal Mapping · Open Aerodynamics</span><span>14</span></p></section></div>
 </div></div>
+<p class="finish"><button type="button" class="btn" id="bDone" aria-pressed="false">Mark this section as finished</button><span class="note">Kept in this browser only.</span></p>
 <nav class="beside" aria-label="Sections before and after"><a class="was" href="lifting-cylinder.html"><small>Previous</small>The Lifting Cylinder</a><a class="next" href="airfoil-shapes-and-forces.html"><small>Next</small>Airfoil Shapes and Forces</a></nav>
 <div id="slides" hidden>
 <div class="sheet"><section class="slide title" id="s-title" aria-label="Complex potential and conformal mapping">
@@ -415,6 +417,6 @@
 <script type="application/json" id="data">{"slug":"complex-potential","title":"Complex Potential and Conformal Mapping","near":{"n-idea":"s-title","s-title":"n-idea","n-potential":"s-potential","s-potential":"n-potential","n-corner":"s-corner","s-corner":"n-corner","n-circle":"s-circle","s-circle":"n-circle","n-blasius":"s-blasius","s-blasius":"n-blasius","n-mapping":"s-mapping","s-mapping":"n-mapping","n-explore":"s-live","s-live":"n-explore","n-plate":"s-plate","s-plate":"n-plate","n-channel":"s-channel","s-channel":"n-channel","s-summary":"n-channel","s-blank":"n-channel","n-limits":"s-blank","n-practice1":"s-blank","n-practice2":"s-blank","n-practice3":"s-blank","n-reference":"s-blank"},"pdf":{"notes":"complex-potential-notes.pdf?v=99c971c8","slides":"complex-potential-slides.pdf?v=a7278754"},"map":"../assets/complex-potential.map.json?v=a589e0d6","lib":"../assets/pdf-lib.min.js?v=72c052d9"}</script>
 
 <dialog class="find" id="find" aria-label="Search"><form method="dialog"><input type="search" id="q" aria-label="Search topics, pages and playgrounds" placeholder="Search topics, pages and playgrounds" autocomplete="off" spellcheck="false"><button class="btn">Close</button></form><p class="note" id="found" role="status"></p><ol id="hits"></ol></dialog>
-<script src="../assets/complex-potential.js?v=710b1fe8"></script>
+<script src="../assets/complex-potential.js?v=fc01e1fa"></script>
 </body>
 </html>

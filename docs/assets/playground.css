@@ -31,7 +31,16 @@
 .playctl .ctl label{display:block}
 .playctl .ctl input[type=text]{width:100%;font-family:var(--f-num);font-size:15px;padding:5px 6px;border:1px solid var(--line);border-radius:0;background:var(--soft);color:var(--ink)}
 .playbad{color:var(--bad)}
+#pg_large{display:none}
 @media (max-width:860px){.playctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}}
+@media (max-width:920px){.stage{min-width:0}}
+/* a phone: the whole figure fits the screen and stays in view while the controls move below it. One button makes it large, to scroll */
+@media (max-width:699px){
+  .playlab .labmain{display:contents}.playlab .rail{gap:12px}#pg_large{display:inline-block}
+  .fig.large .stage{min-width:1000px}
+  .playctl .ctl{display:grid;grid-template-columns:minmax(0,1fr);gap:2px}.playctl .ctl .row input[type=range]{height:32px}
+}
+@media (max-width:699px) and (min-height:560px){.playlab .fig{position:sticky;top:calc(var(--bar) + env(safe-area-inset-top));z-index:3;align-self:start;background:var(--bg);border-bottom:1px solid var(--line)}}
 @media (min-width:861px){
   .playlab{grid-template-columns:250px minmax(0,1fr)}
   .playlab .labmain{order:2}

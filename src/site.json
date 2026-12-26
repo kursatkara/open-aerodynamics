@@ -566,7 +566,8 @@
           "notebook": "notebooks/feedback-and-learning.ipynb",
           "scripts": [
             "control.js"
-          ]
+          ],
+          "status": "preview"
         }
       ],
       "short": "Flow|control",
@@ -637,7 +638,8 @@
             "growth.js",
             "waves.js",
             "nose.js"
-          ]
+          ],
+          "status": "preview"
         },
         {
           "slug": "delaying-high-speed-transition",
@@ -654,7 +656,8 @@
             "waves.js",
             "porous.js",
             "quiet.js"
-          ]
+          ],
+          "status": "preview"
         }
       ],
       "short": "Hypersonic|flow",
@@ -712,7 +715,8 @@
           "notebook": "notebooks/damping-from-flight-data.ipynb",
           "scripts": [
             "entry.js"
-          ]
+          ],
+          "status": "preview"
         }
       ],
       "short": "Entry|vehicles",
@@ -843,7 +847,8 @@
           "scripts": [
             "bluff.js",
             "blockles.js"
-          ]
+          ],
+          "status": "preview"
         },
         {
           "slug": "turbulent-inflow",
@@ -856,7 +861,8 @@
           "notebook": "notebooks/turbulent-inflow.ipynb",
           "scripts": [
             "inles.js"
-          ]
+          ],
+          "status": "preview"
         },
         {
           "slug": "wind-in-cities",
@@ -870,7 +876,8 @@
             "streets.js",
             "urban.js",
             "town.js"
-          ]
+          ],
+          "status": "preview"
         }
       ],
       "short": "Wind and|cities",
@@ -893,7 +900,8 @@
           "notebook": "notebooks/flow-over-a-flight-deck.ipynb",
           "scripts": [
             "ship.js"
-          ]
+          ],
+          "status": "preview"
         },
         {
           "slug": "wind-over-the-deck",
@@ -906,7 +914,8 @@
           "notebook": "notebooks/wind-over-the-deck.ipynb",
           "scripts": [
             "ship.js"
-          ]
+          ],
+          "status": "preview"
         },
         {
           "slug": "helicopter-in-the-airwake",
@@ -919,7 +928,8 @@
           "notebook": "notebooks/helicopter-in-the-airwake.ipynb",
           "scripts": [
             "ship.js"
-          ]
+          ],
+          "status": "preview"
         }
       ],
       "short": "Ship|airwakes",
@@ -981,7 +991,8 @@
           "notebook": "notebooks/drones-in-urban-wind.ipynb",
           "scripts": [
             "drone.js"
-          ]
+          ],
+          "status": "preview"
         }
       ],
       "short": "Air mobility|and drones",
@@ -1183,7 +1194,8 @@
             "numerics.js",
             "operator-data.js",
             "operator.js"
-          ]
+          ],
+          "status": "preview"
         },
         {
           "slug": "learned-closures",
@@ -1198,7 +1210,8 @@
             "mlp.js",
             "closure.js",
             "channel.js"
-          ]
+          ],
+          "status": "preview"
         },
         {
           "slug": "differentiable-solvers",
@@ -1234,7 +1247,8 @@
           "notebook": "notebooks/ai-agents.ipynb",
           "scripts": [
             "agent.js"
-          ]
+          ],
+          "status": "preview"
         }
       ],
       "short": "AI for|simulation",
@@ -1268,7 +1282,8 @@
           "notebook": "notebooks/quantum-pde-solvers.ipynb",
           "scripts": [
             "qubits.js"
-          ]
+          ],
+          "status": "preview"
         },
         {
           "slug": "quantum-lattice-boltzmann",
@@ -1280,7 +1295,8 @@
           "notebook": "notebooks/quantum-lattice-boltzmann.ipynb",
           "scripts": [
             "qubits.js"
-          ]
+          ],
+          "status": "preview"
         },
         {
           "slug": "quantum-advantage",
@@ -1293,7 +1309,8 @@
           "scripts": [
             "numerics.js",
             "qubits.js"
-          ]
+          ],
+          "status": "preview"
         }
       ],
       "short": "Quantum|computing",
@@ -1335,13 +1352,12 @@
         },
         {
           "title": "Airfoils",
-          "about": "Shapes and pressures, the Kutta condition, thin airfoil theory, and what a real airfoil does.",
+          "about": "Shapes and pressures, the Kutta condition, thin airfoil theory, and panel methods.",
           "sections": [
             "airfoil-shapes-and-forces",
             "circulation-and-kutta-condition",
             "thin-airfoil-theory",
-            "panel-methods",
-            "real-airfoils"
+            "panel-methods"
           ],
           "course": [
             [
@@ -1396,12 +1412,13 @@
         },
         {
           "title": "Viscous flow",
-          "about": "The boundary layer, transition, separation, and the friction drag of an airplane.",
+          "about": "The boundary layer, transition, separation, friction drag, and with them the drag and the stall of a real airfoil.",
           "sections": [
             "laminar-boundary-layers",
             "stability-and-transition",
             "turbulent-boundary-layers",
-            "separation-and-drag-reduction"
+            "separation-and-drag-reduction",
+            "real-airfoils"
           ],
           "course": [
             [
@@ -2352,5 +2369,10 @@
       "https://colab.research.google.com/github/kursatkara/open-aerodynamics/blob/master/notebooks/autoencoders.ipynb",
       "The linear case, a wake with two codes in PyTorch, test errors against POD, and training on the beginning only."
     ]
+  ],
+  "contact": "",
+  "version": [
+    "1.0.0",
+    "2026-12-26"
   ]
 }

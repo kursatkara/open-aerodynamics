@@ -22,10 +22,10 @@
 <link rel="manifest" href="../manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="Open Aerodynamics">
 <script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);var k=JSON.parse(localStorage.getItem("oa-look")||"{}");if(k.look)document.documentElement.setAttribute("data-look",k.look);if(k.lines)document.documentElement.setAttribute("data-lines",k.lines);}catch(e){}</script>
-<link rel="stylesheet" href="../assets/style.css?v=b89eaaac">
+<link rel="stylesheet" href="../assets/style.css?v=e0b6a3ad">
 <link rel="stylesheet" href="../assets/math.css?v=92e9394e">
 </head>
-<body class="reader" data-part="7" data-here="Topics" data-search="assets/search.js?v=fb1500e7">
+<body class="reader" data-part="7" data-here="Topics" data-search="assets/search.js?v=4e6a9193" data-words="assets/search-text.js?v=a8a4f96c">
 <a class="skip" href="#main">Skip to the content</a>
 <header class="bar">
   <a class="brand" href="../index.html" aria-label="Open Aerodynamics, home"><img src="../assets/icon.svg" alt="" width="30" height="30"><span>Open Aerodynamics</span></a>
@@ -46,12 +46,13 @@
     <li><a href="gusts-notes.pdf">Notes as a PDF, without marks</a></li>
     <li><a href="gusts-slides.pdf">Slides as a PDF, without marks</a></li>
     <li><a href="unsteady-airfoils.html">Before: Airfoils in Unsteady Motion</a></li><li><a href="dynamic-stall.html">Next: Dynamic Stall</a></li>
-    <li><a href="https://github.com/kursatkara/open-aerodynamics/issues/new?title=Gusts%3A%20">Ask or comment</a></li>
+    <li><a href="https://github.com/kursatkara/open-aerodynamics/issues/new?title=Gusts%3A%20">Ask or report an error</a></li>
   </ol>
   <p class="note">Marks stay on this device, in this browser. Text and figures: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Code: <a href="https://github.com/kursatkara/open-aerodynamics/blob/master/LICENSE">MIT</a>.</p>
 </aside>
 <main id="main">
 <nav class="crumb" aria-label="You are here"><ol><li><a href="../index.html">Home</a></li><li class="t2"><a href="../index.html#theme-t2">Advanced flow physics</a></li><li><a href="../index.html#part-7">Unsteady flow and aeroacoustics</a></li><li><span aria-current="page">Gusts</span></li></ol><span class="count">Section 2 of 5</span></nav>
+<p class="state"><span>About 1½ hours with practice</span><a href="../about.html#status" title="Results in its text were calculated a second time with separate code. Kursat Kara has not yet reviewed it.">Checked by calculation</a><span class="tally" data-progress="gusts" data-of="6" hidden></span></p>
 <div id="notes"><div id="roll">
 <div class="sheet"><section class="page" id="n-idea" aria-label="The idea">
   <div class="first">
@@ -59,7 +60,7 @@
     <h1 data-b="da82b40">Gusts</h1>
     <dl class="facts" data-b="c278570">
       <div><dt>Level</dt><dd>Undergraduate. Three pages near the end are for graduate students.</dd></div>
-      <div><dt>Before you start</dt><dd>Lift slope, wing loading and load factor, and the section on airfoils in unsteady motion.</dd></div>
+      <div><dt>Before you start</dt><dd><a class="need" href="thin-airfoil-theory.html#n-lift">Lift slope</a>, wing loading and load factor, and <a class="need" href="unsteady-airfoils.html">the section on airfoils in unsteady motion</a>.</dd></div>
       <div><dt>Afterwards you can</dt><dd>find the load of a gust on a wing, say how much the airplane escapes by moving with it, and tell when linear theory is no longer enough.</dd></div>
     </dl>
   </div>
@@ -239,6 +240,7 @@
   </ul>
 <p class="pfoot"><span>Gusts · Open Aerodynamics</span><span>13</span></p></section></div>
 </div></div>
+<p class="finish"><button type="button" class="btn" id="bDone" aria-pressed="false">Mark this section as finished</button><span class="note">Kept in this browser only.</span></p>
 <nav class="beside" aria-label="Sections before and after"><a class="was" href="unsteady-airfoils.html"><small>Previous</small>Airfoils in Unsteady Motion</a><a class="next" href="dynamic-stall.html"><small>Next</small>Dynamic Stall</a></nav>
 <div id="slides" hidden>
 <div class="sheet"><section class="slide title" id="s-title" aria-label="Gusts">
@@ -370,6 +372,6 @@
 <script type="application/json" id="data">{"slug":"gusts","title":"Gusts","near":{"n-idea":"s-title","s-title":"n-idea","n-load":"s-load","s-load":"n-load","n-kussner":"s-kussner","s-kussner":"n-kussner","n-heave":"s-heave","s-heave":"n-heave","s-example2":"n-heave","n-sears":"s-sears","s-sears":"n-sears","s-example3":"n-sears","n-explore":"s-live","s-live":"n-explore","n-strong":"s-strong","s-strong":"n-strong","n-vortex":"s-vortex","s-vortex":"n-vortex","n-turbulence":"s-turbulence","s-turbulence":"n-turbulence","s-summary":"n-turbulence","s-board":"n-turbulence","n-practice1":"s-board","n-practice2":"s-board","n-practice3":"s-board","n-reference":"s-board"},"pdf":{"notes":"gusts-notes.pdf?v=1f1e79a2","slides":"gusts-slides.pdf?v=6555c872"},"map":"../assets/gusts.map.json?v=d70ec686","lib":"../assets/pdf-lib.min.js?v=72c052d9"}</script>
 
 <dialog class="find" id="find" aria-label="Search"><form method="dialog"><input type="search" id="q" aria-label="Search topics, pages and playgrounds" placeholder="Search topics, pages and playgrounds" autocomplete="off" spellcheck="false"><button class="btn">Close</button></form><p class="note" id="found" role="status"></p><ol id="hits"></ol></dialog>
-<script src="../assets/gusts.js?v=d15dd6da"></script>
+<script src="../assets/gusts.js?v=92ebe2b9"></script>
 </body>
 </html>

@@ -22,10 +22,10 @@
 <link rel="manifest" href="../manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="Open Aerodynamics">
 <script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);var k=JSON.parse(localStorage.getItem("oa-look")||"{}");if(k.look)document.documentElement.setAttribute("data-look",k.look);if(k.lines)document.documentElement.setAttribute("data-lines",k.lines);}catch(e){}</script>
-<link rel="stylesheet" href="../assets/style.css?v=b89eaaac">
+<link rel="stylesheet" href="../assets/style.css?v=e0b6a3ad">
 <link rel="stylesheet" href="../assets/math.css?v=92e9394e">
 </head>
-<body class="reader" data-part="4" data-here="Topics" data-search="assets/search.js?v=fb1500e7">
+<body class="reader" data-part="4" data-here="Topics" data-search="assets/search.js?v=4e6a9193" data-words="assets/search-text.js?v=a8a4f96c">
 <a class="skip" href="#main">Skip to the content</a>
 <header class="bar">
   <a class="brand" href="../index.html" aria-label="Open Aerodynamics, home"><img src="../assets/icon.svg" alt="" width="30" height="30"><span>Open Aerodynamics</span></a>
@@ -46,18 +46,19 @@
     <li><a href="delta-wings-and-high-lift-notes.pdf">Notes as a PDF, without marks</a></li>
     <li><a href="delta-wings-and-high-lift-slides.pdf">Slides as a PDF, without marks</a></li>
     <li><a href="vortex-lattice-and-swept-wings.html">Before: Vortex Lattice and Swept Wings</a></li>
-    <li><a href="https://github.com/kursatkara/open-aerodynamics/issues/new?title=Delta%20Wings%20and%20High%20Lift%3A%20">Ask or comment</a></li>
+    <li><a href="https://github.com/kursatkara/open-aerodynamics/issues/new?title=Delta%20Wings%20and%20High%20Lift%3A%20">Ask or report an error</a></li>
   </ol>
   <p class="note">Marks stay on this device, in this browser. Text and figures: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Code: <a href="https://github.com/kursatkara/open-aerodynamics/blob/master/LICENSE">MIT</a>.</p>
 </aside>
 <main id="main">
 <nav class="crumb" aria-label="You are here"><ol><li><a href="../index.html">Home</a></li><li class="t1"><a href="../index.html#theme-t1">Fundamentals</a></li><li><a href="../index.html#part-4">Wings</a></li><li><span aria-current="page">Delta Wings and High Lift</span></li></ol><span class="count">Section 4 of 4</span></nav>
+<p class="state"><span>About 1½ hours with practice</span><a href="../about.html#status" title="Results in its text were calculated a second time with separate code. Kursat Kara has not yet reviewed it.">Checked by calculation</a><span class="tally" data-progress="delta-wings-and-high-lift" data-of="6" hidden></span></p>
 <div id="notes"><div id="roll">
 <div class="sheet"><section class="page" id="n-idea" aria-label="The idea">
   <div class="first">
   <p class="eyebrow" data-b="82e5d1d">Wings</p>
   <h1 data-b="60bbd68">Delta Wings and High Lift</h1>
-  <dl class="facts" data-b="126eb57"><div><dt>Level</dt><dd>Undergraduate. Three pages are for graduate students.</dd></div><div><dt>Before you start</dt><dd>Swept wings, leading-edge suction, and stall.</dd></div><div><dt>Afterwards you can</dt><dd>estimate the lift of a slender delta wing with its vortices, and explain how flaps and slats lower the landing speed.</dd></div></dl>
+  <dl class="facts" data-b="126eb57"><div><dt>Level</dt><dd>Undergraduate. Three pages are for graduate students.</dd></div><div><dt>Before you start</dt><dd><a class="need" href="vortex-lattice-and-swept-wings.html#n-sweep">Swept wings</a>, <a class="need" href="thin-airfoil-theory.html#n-suction">leading-edge suction</a>, and <a class="need" href="real-airfoils.html#n-stall">stall</a>.</dd></div><div><dt>Afterwards you can</dt><dd>estimate the lift of a slender delta wing with its vortices, and explain how flaps and slats lower the landing speed.</dd></div></dl>
   </div>
   <div class="r"><div>
     <h2 data-b="b36a2b7">The idea</h2>
@@ -241,6 +242,7 @@
   <ul class="refs"><li data-b="48fbd79"><b>Playground:</b> <a href="../playgrounds/finite-wing.html">the finite wing</a>, for the attached flow of long wings.</li><li data-b="628eeed"><b>Colab notebook:</b> <a href="https://colab.research.google.com/github/kursatkara/open-aerodynamics/blob/master/notebooks/delta-wings-and-high-lift.ipynb">vortex lift from a lattice, a potential vortex above a plate, and two airfoils in a row</a>, with exercises.</li><li data-b="07c6d6f">E. C. Polhamus, “A concept of the vortex lift of sharp-edge delta wings based on a leading-edge-suction analogy,” <a href="https://ntrs.nasa.gov/citations/19670003842">NASA TN D-3767</a>, 1966.</li><li data-b="48cb0dd">A. M. O. Smith, “High-lift aerodynamics,” <i>J. Aircraft</i> 12(6), 1975, pp. 501–530.</li><li data-b="4775fce">D. Hummel, “On the vortex formation over a slender wing at large angles of incidence,” AGARD CP-247, 1978.</li><li data-b="9c9fd32">J. D. Anderson, <i>Fundamentals of Aerodynamics</i>, McGraw-Hill, chapter on finite wings.</li></ul>
 <p class="pfoot"><span>Delta Wings and High Lift · Open Aerodynamics</span><span>14</span></p></section></div>
 </div></div>
+<p class="finish"><button type="button" class="btn" id="bDone" aria-pressed="false">Mark this section as finished</button><span class="note">Kept in this browser only.</span></p>
 <nav class="beside" aria-label="Sections before and after"><a class="was" href="vortex-lattice-and-swept-wings.html"><small>Previous</small>Vortex Lattice and Swept Wings</a><a class="next" href="laminar-boundary-layers.html"><small>Next</small>Laminar Boundary Layers</a></nav>
 <div id="slides" hidden>
 <div class="sheet"><section class="slide title" id="s-title" aria-label="Delta wings and high lift">
@@ -390,6 +392,6 @@
 <script type="application/json" id="data">{"slug":"delta-wings-and-high-lift","title":"Delta Wings and High Lift","near":{"n-idea":"s-title","s-title":"n-idea","n-vortexlift":"s-vortexlift","s-vortexlift":"n-vortexlift","n-explore":"s-live","s-live":"n-explore","n-breakdown":"s-live","n-landing":"s-landing","s-landing":"n-landing","n-flaps":"s-flaps","s-flaps":"n-flaps","n-slots":"s-flaps","n-slender":"s-flaps","n-suction":"s-suction","s-suction":"n-suction","s-slender":"n-suction","n-simulation":"s-simulation","s-simulation":"n-simulation","s-summary":"n-simulation","s-blank":"n-simulation","n-practice1":"s-blank","n-practice2":"s-blank","n-practice3":"s-blank","n-reference":"s-blank"},"pdf":{"notes":"delta-wings-and-high-lift-notes.pdf?v=53f5d93b","slides":"delta-wings-and-high-lift-slides.pdf?v=651bd7b3"},"map":"../assets/delta-wings-and-high-lift.map.json?v=df7b55d2","lib":"../assets/pdf-lib.min.js?v=72c052d9"}</script>
 
 <dialog class="find" id="find" aria-label="Search"><form method="dialog"><input type="search" id="q" aria-label="Search topics, pages and playgrounds" placeholder="Search topics, pages and playgrounds" autocomplete="off" spellcheck="false"><button class="btn">Close</button></form><p class="note" id="found" role="status"></p><ol id="hits"></ol></dialog>
-<script src="../assets/delta-wings-and-high-lift.js?v=0a30ad7b"></script>
+<script src="../assets/delta-wings-and-high-lift.js?v=da77c420"></script>
 </body>
 </html>

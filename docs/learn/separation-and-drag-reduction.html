@@ -22,10 +22,10 @@
 <link rel="manifest" href="../manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="Open Aerodynamics">
 <script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);var k=JSON.parse(localStorage.getItem("oa-look")||"{}");if(k.look)document.documentElement.setAttribute("data-look",k.look);if(k.lines)document.documentElement.setAttribute("data-lines",k.lines);}catch(e){}</script>
-<link rel="stylesheet" href="../assets/style.css?v=b89eaaac">
+<link rel="stylesheet" href="../assets/style.css?v=e0b6a3ad">
 <link rel="stylesheet" href="../assets/math.css?v=92e9394e">
 </head>
-<body class="reader" data-part="5" data-here="Topics" data-search="assets/search.js?v=fb1500e7">
+<body class="reader" data-part="5" data-here="Topics" data-search="assets/search.js?v=4e6a9193" data-words="assets/search-text.js?v=a8a4f96c">
 <a class="skip" href="#main">Skip to the content</a>
 <header class="bar">
   <a class="brand" href="../index.html" aria-label="Open Aerodynamics, home"><img src="../assets/icon.svg" alt="" width="30" height="30"><span>Open Aerodynamics</span></a>
@@ -46,18 +46,19 @@
     <li><a href="separation-and-drag-reduction-notes.pdf">Notes as a PDF, without marks</a></li>
     <li><a href="separation-and-drag-reduction-slides.pdf">Slides as a PDF, without marks</a></li>
     <li><a href="turbulent-boundary-layers.html">Before: Turbulent Boundary Layers</a></li>
-    <li><a href="https://github.com/kursatkara/open-aerodynamics/issues/new?title=Separation%20and%20Drag%20Reduction%3A%20">Ask or comment</a></li>
+    <li><a href="https://github.com/kursatkara/open-aerodynamics/issues/new?title=Separation%20and%20Drag%20Reduction%3A%20">Ask or report an error</a></li>
   </ol>
   <p class="note">Marks stay on this device, in this browser. Text and figures: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Code: <a href="https://github.com/kursatkara/open-aerodynamics/blob/master/LICENSE">MIT</a>.</p>
 </aside>
 <main id="main">
 <nav class="crumb" aria-label="You are here"><ol><li><a href="../index.html">Home</a></li><li class="t1"><a href="../index.html#theme-t1">Fundamentals</a></li><li><a href="../index.html#part-5">Viscous flow</a></li><li><span aria-current="page">Separation and Drag Reduction</span></li></ol><span class="count">Section 4 of 4</span></nav>
+<p class="state"><span>About 1½ hours with practice</span><a href="../about.html#status" title="Results in its text were calculated a second time with separate code. Kursat Kara has not yet reviewed it.">Checked by calculation</a><span class="tally" data-progress="separation-and-drag-reduction" data-of="6" hidden></span></p>
 <div id="notes"><div id="roll">
 <div class="sheet"><section class="page" id="n-idea" aria-label="The idea">
   <div class="first">
   <p class="eyebrow" data-b="c7824ce">Viscous flow</p>
   <h1 data-b="deff6f3">Separation and Drag Reduction</h1>
-  <dl class="facts" data-b="c190668"><div><dt>Level</dt><dd>Undergraduate. Three pages are for graduate students.</dd></div><div><dt>Before you start</dt><dd>Laminar and turbulent boundary layers.</dd></div><div><dt>Afterwards you can</dt><dd>predict where a flow leaves the surface, explain the drag of blunt bodies, and compare ways to reduce drag.</dd></div></dl>
+  <dl class="facts" data-b="c190668"><div><dt>Level</dt><dd>Undergraduate. Three pages are for graduate students.</dd></div><div><dt>Before you start</dt><dd><a class="need" href="laminar-boundary-layers.html">Laminar</a> and <a class="need" href="turbulent-boundary-layers.html">turbulent boundary layers</a>.</dd></div><div><dt>Afterwards you can</dt><dd>predict where a flow leaves the surface, explain the drag of blunt bodies, and compare ways to reduce drag.</dd></div></dl>
   </div>
   <div class="r"><div>
     <h2 data-b="b36a2b7">The idea</h2>
@@ -263,6 +264,7 @@
   <ul class="refs"><li data-b="bd5f777"><b>Playground:</b> <a href="../playgrounds/boundary-layer.html">the boundary layer</a> on a plate, a cylinder and an airfoil, with a trip.</li><li data-b="96b9be5"><b>Colab notebook:</b> <a href="https://colab.research.google.com/github/kursatkara/open-aerodynamics/blob/master/notebooks/separation-and-drag-reduction.ipynb">integral methods up to separation, the swept layer, and friction lines</a>, with exercises.</li><li data-b="7cc4827">D. W. Bechert et al., “Experiments on drag-reducing surfaces and their optimization with an adjustable geometry,” <i>Journal of Fluid Mechanics</i> 338, 1997.</li><li data-b="11f245e">K. Fukagata, K. Iwamoto and N. Kasagi, “Contribution of Reynolds stress distribution to the skin friction in wall-bounded flows,” <i>Physics of Fluids</i> 14, 2002.</li><li data-b="e3db790">J. Délery, <i>Three-dimensional Separated Flow Topology</i>, Wiley, 2013.</li><li data-b="2385432">H. Schlichting and K. Gersten, <i>Boundary-Layer Theory</i>, Springer.</li></ul>
 <p class="pfoot"><span>Separation and Drag Reduction · Open Aerodynamics</span><span>13</span></p></section></div>
 </div></div>
+<p class="finish"><button type="button" class="btn" id="bDone" aria-pressed="false">Mark this section as finished</button><span class="note">Kept in this browser only.</span></p>
 <nav class="beside" aria-label="Sections before and after"><a class="was" href="turbulent-boundary-layers.html"><small>Previous</small>Turbulent Boundary Layers</a><a class="next" href="isentropic-flow.html"><small>Next</small>Sound, Energy and Isentropic Flow</a></nav>
 <div id="slides" hidden>
 <div class="sheet"><section class="slide title" id="s-title" aria-label="Separation and drag reduction">
@@ -405,6 +407,6 @@
 <script type="application/json" id="data">{"slug":"separation-and-drag-reduction","title":"Separation and Drag Reduction","near":{"n-idea":"s-title","s-title":"n-idea","n-pressure":"s-pressure","s-pressure":"n-pressure","n-explore":"s-live","s-live":"n-explore","n-blunt":"s-blunt","s-blunt":"n-blunt","n-delay":"s-blunt","n-friction":"s-friction","s-friction":"n-friction","n-three":"s-friction","n-lines":"s-friction","n-control":"s-three","s-three":"n-control","s-lines":"n-control","s-summary":"n-control","s-blank":"n-control","n-practice1":"s-blank","n-practice2":"s-blank","n-practice3":"s-blank","n-reference":"s-blank"},"pdf":{"notes":"separation-and-drag-reduction-notes.pdf?v=c9f76790","slides":"separation-and-drag-reduction-slides.pdf?v=3628b8a3"},"map":"../assets/separation-and-drag-reduction.map.json?v=e36044f2","lib":"../assets/pdf-lib.min.js?v=72c052d9"}</script>
 
 <dialog class="find" id="find" aria-label="Search"><form method="dialog"><input type="search" id="q" aria-label="Search topics, pages and playgrounds" placeholder="Search topics, pages and playgrounds" autocomplete="off" spellcheck="false"><button class="btn">Close</button></form><p class="note" id="found" role="status"></p><ol id="hits"></ol></dialog>
-<script src="../assets/separation-and-drag-reduction.js?v=99dbed9d"></script>
+<script src="../assets/separation-and-drag-reduction.js?v=2ca0bd4f"></script>
 </body>
 </html>

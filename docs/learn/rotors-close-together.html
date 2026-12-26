@@ -22,10 +22,10 @@
 <link rel="manifest" href="../manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="Open Aerodynamics">
 <script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);var k=JSON.parse(localStorage.getItem("oa-look")||"{}");if(k.look)document.documentElement.setAttribute("data-look",k.look);if(k.lines)document.documentElement.setAttribute("data-lines",k.lines);}catch(e){}</script>
-<link rel="stylesheet" href="../assets/style.css?v=b89eaaac">
+<link rel="stylesheet" href="../assets/style.css?v=e0b6a3ad">
 <link rel="stylesheet" href="../assets/math.css?v=92e9394e">
 </head>
-<body class="reader" data-part="14" data-here="Topics" data-search="assets/search.js?v=fb1500e7">
+<body class="reader" data-part="14" data-here="Topics" data-search="assets/search.js?v=4e6a9193" data-words="assets/search-text.js?v=a8a4f96c">
 <a class="skip" href="#main">Skip to the content</a>
 <header class="bar">
   <a class="brand" href="../index.html" aria-label="Open Aerodynamics, home"><img src="../assets/icon.svg" alt="" width="30" height="30"><span>Open Aerodynamics</span></a>
@@ -46,12 +46,13 @@
     <li><a href="rotors-close-together-notes.pdf">Notes as a PDF, without marks</a></li>
     <li><a href="rotors-close-together-slides.pdf">Slides as a PDF, without marks</a></li>
     <li><a href="blade-element-theory.html">Before: Blade Elements and Tip Loss</a></li><li><a href="drones-in-urban-wind.html">Next: Drones in Urban Wind</a></li>
-    <li><a href="https://github.com/kursatkara/open-aerodynamics/issues/new?title=Rotors%20Close%20Together%3A%20">Ask or comment</a></li>
+    <li><a href="https://github.com/kursatkara/open-aerodynamics/issues/new?title=Rotors%20Close%20Together%3A%20">Ask or report an error</a></li>
   </ol>
   <p class="note">Marks stay on this device, in this browser. Text and figures: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Code: <a href="https://github.com/kursatkara/open-aerodynamics/blob/master/LICENSE">MIT</a>.</p>
 </aside>
 <main id="main">
 <nav class="crumb" aria-label="You are here"><ol><li><a href="../index.html">Home</a></li><li class="t3"><a href="../index.html#theme-t3">Simulation and real environments</a></li><li><a href="../index.html#part-14">Air mobility and drones</a></li><li><span aria-current="page">Rotors Close Together</span></li></ol><span class="count">Section 3 of 4</span></nav>
+<p class="state"><span>About 1½ hours with practice</span><a href="../about.html#status" title="Results in its text were calculated a second time with separate code. Kursat Kara has not yet reviewed it.">Checked by calculation</a><span class="tally" data-progress="rotors-close-together" data-of="6" hidden></span></p>
 <div id="notes"><div id="roll">
 <div class="sheet"><section class="page" id="n-idea" aria-label="The idea">
   <div class="first">
@@ -59,7 +60,7 @@
     <h1 data-b="a85e181">Rotors Close Together</h1>
     <dl class="facts" data-b="3e6c139">
       <div><dt>Level</dt><dd>Undergraduate. Two pages near the end are for graduate students.</dd></div>
-      <div><dt>Before you start</dt><dd>The section on how a rotor makes thrust: induced velocity, slipstream, Glauert’s formula.</dd></div>
+      <div><dt>Before you start</dt><dd><a class="need" href="rotor-momentum-theory.html">The section on how a rotor makes thrust</a>: induced velocity, slipstream, Glauert’s formula.</dd></div>
       <div><dt>Afterwards you can</dt><dd>estimate what the wake of a rotor costs a second rotor, a wing or the ground crew below, and compare layouts of a drone or an air taxi.</dd></div>
     </dl>
   </div>
@@ -236,6 +237,7 @@
   </ul>
 <p class="pfoot"><span>Rotors Close Together · Open Aerodynamics</span><span>13</span></p></section></div>
 </div></div>
+<p class="finish"><button type="button" class="btn" id="bDone" aria-pressed="false">Mark this section as finished</button><span class="note">Kept in this browser only.</span></p>
 <nav class="beside" aria-label="Sections before and after"><a class="was" href="blade-element-theory.html"><small>Previous</small>Blade Elements and Tip Loss</a><a class="next" href="drones-in-urban-wind.html"><small>Next</small>Drones in Urban Wind</a></nav>
 <div id="slides" hidden>
 <div class="sheet"><section class="slide title" id="s-title" aria-label="Rotors close together">
@@ -350,6 +352,6 @@
 <script type="application/json" id="data">{"slug":"rotors-close-together","title":"Rotors Close Together","near":{"n-idea":"s-title","s-title":"n-idea","n-coaxial":"s-coaxial","s-coaxial":"n-coaxial","s-derive":"n-coaxial","n-overlap":"s-overlap","s-overlap":"n-overlap","n-cruise":"s-cruise","s-cruise":"n-cruise","n-explore":"s-live","s-live":"n-explore","n-ground":"s-ground","s-ground":"n-ground","n-wing":"s-wing","s-wing":"n-wing","n-munk":"s-munk","s-munk":"n-munk","n-unsteady":"s-unsteady","s-unsteady":"n-unsteady","s-summary":"n-unsteady","s-board":"n-unsteady","n-practice1":"s-board","n-practice2":"s-board","n-practice3":"s-board","n-reference":"s-board"},"pdf":{"notes":"rotors-close-together-notes.pdf?v=1ec9d2c8","slides":"rotors-close-together-slides.pdf?v=d9a70904"},"map":"../assets/rotors-close-together.map.json?v=bdd45db5","lib":"../assets/pdf-lib.min.js?v=72c052d9"}</script>
 
 <dialog class="find" id="find" aria-label="Search"><form method="dialog"><input type="search" id="q" aria-label="Search topics, pages and playgrounds" placeholder="Search topics, pages and playgrounds" autocomplete="off" spellcheck="false"><button class="btn">Close</button></form><p class="note" id="found" role="status"></p><ol id="hits"></ol></dialog>
-<script src="../assets/rotors-close-together.js?v=fd3388e8"></script>
+<script src="../assets/rotors-close-together.js?v=9a203ae0"></script>
 </body>
 </html>

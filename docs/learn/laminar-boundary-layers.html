@@ -22,10 +22,10 @@
 <link rel="manifest" href="../manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="Open Aerodynamics">
 <script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);var k=JSON.parse(localStorage.getItem("oa-look")||"{}");if(k.look)document.documentElement.setAttribute("data-look",k.look);if(k.lines)document.documentElement.setAttribute("data-lines",k.lines);}catch(e){}</script>
-<link rel="stylesheet" href="../assets/style.css?v=b89eaaac">
+<link rel="stylesheet" href="../assets/style.css?v=e0b6a3ad">
 <link rel="stylesheet" href="../assets/math.css?v=92e9394e">
 </head>
-<body class="reader" data-part="5" data-here="Topics" data-search="assets/search.js?v=fb1500e7">
+<body class="reader" data-part="5" data-here="Topics" data-search="assets/search.js?v=4e6a9193" data-words="assets/search-text.js?v=a8a4f96c">
 <a class="skip" href="#main">Skip to the content</a>
 <header class="bar">
   <a class="brand" href="../index.html" aria-label="Open Aerodynamics, home"><img src="../assets/icon.svg" alt="" width="30" height="30"><span>Open Aerodynamics</span></a>
@@ -46,18 +46,19 @@
     <li><a href="laminar-boundary-layers-notes.pdf">Notes as a PDF, without marks</a></li>
     <li><a href="laminar-boundary-layers-slides.pdf">Slides as a PDF, without marks</a></li>
     <li><a href="stability-and-transition.html">Next: Stability and Transition</a></li>
-    <li><a href="https://github.com/kursatkara/open-aerodynamics/issues/new?title=Laminar%20Boundary%20Layers%3A%20">Ask or comment</a></li>
+    <li><a href="https://github.com/kursatkara/open-aerodynamics/issues/new?title=Laminar%20Boundary%20Layers%3A%20">Ask or report an error</a></li>
   </ol>
   <p class="note">Marks stay on this device, in this browser. Text and figures: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Code: <a href="https://github.com/kursatkara/open-aerodynamics/blob/master/LICENSE">MIT</a>.</p>
 </aside>
 <main id="main">
 <nav class="crumb" aria-label="You are here"><ol><li><a href="../index.html">Home</a></li><li class="t1"><a href="../index.html#theme-t1">Fundamentals</a></li><li><a href="../index.html#part-5">Viscous flow</a></li><li><span aria-current="page">Laminar Boundary Layers</span></li></ol><span class="count">Section 1 of 4</span></nav>
+<p class="state"><span>About 1½ hours with practice</span><a href="../about.html#status" title="Results in its text were calculated a second time with separate code. Kursat Kara has not yet reviewed it.">Checked by calculation</a><span class="tally" data-progress="laminar-boundary-layers" data-of="6" hidden></span></p>
 <div id="notes"><div id="roll">
 <div class="sheet"><section class="page" id="n-idea" aria-label="The idea">
   <div class="first">
   <p class="eyebrow" data-b="c7824ce">Viscous flow</p>
   <h1 data-b="eee244b">Laminar Boundary Layers</h1>
-  <dl class="facts" data-b="71730e8"><div><dt>Level</dt><dd>Undergraduate. Three pages are for graduate students.</dd></div><div><dt>Before you start</dt><dd>The momentum equation, and the Reynolds number.</dd></div><div><dt>Afterwards you can</dt><dd>compute thickness, friction and drag of a laminar layer, and predict where it separates.</dd></div></dl>
+  <dl class="facts" data-b="71730e8"><div><dt>Level</dt><dd>Undergraduate. Three pages are for graduate students.</dd></div><div><dt>Before you start</dt><dd><a class="need" href="conservation-laws.html#n-ns">The momentum equation</a>, and <a class="need" href="similarity-and-atmosphere.html#n-numbers">the Reynolds number</a>.</dd></div><div><dt>Afterwards you can</dt><dd>compute thickness, friction and drag of a laminar layer, and predict where it separates.</dd></div></dl>
   </div>
   <div class="r"><div>
     <h2 data-b="b36a2b7">The idea</h2>
@@ -246,6 +247,7 @@
   <ul class="refs"><li data-b="e16f1fc"><b>Playground:</b> <a href="../playgrounds/boundary-layer.html">the boundary layer</a> on a plate, a cylinder and an airfoil.</li><li data-b="270720f"><b>Colab notebook:</b> <a href="https://colab.research.google.com/github/kursatkara/open-aerodynamics/blob/master/notebooks/laminar-boundary-layers.ipynb">shooting, a marching solver for any outer flow, and Thwaites’ method</a>, with exercises.</li><li data-b="dd92575">F. Oz and K. Kara, “A CFD tutorial in Julia: introduction to laminar boundary-layer theory,” <a href="https://doi.org/10.3390/fluids6060207">Fluids 6(6), 207</a>, 2021, and “Introduction to compressible laminar boundary-layer flows,” <a href="https://doi.org/10.3390/fluids6110400">Fluids 6(11), 400</a>, 2021.</li><li data-b="7621706">F. M. White, <i>Viscous Fluid Flow</i>, McGraw-Hill.</li><li data-b="2385432">H. Schlichting and K. Gersten, <i>Boundary-Layer Theory</i>, Springer.</li><li data-b="6de25f8">J. D. Anderson, <i>Fundamentals of Aerodynamics</i>, McGraw-Hill, chapters on viscous flow.</li></ul>
 <p class="pfoot"><span>Laminar Boundary Layers · Open Aerodynamics</span><span>13</span></p></section></div>
 </div></div>
+<p class="finish"><button type="button" class="btn" id="bDone" aria-pressed="false">Mark this section as finished</button><span class="note">Kept in this browser only.</span></p>
 <nav class="beside" aria-label="Sections before and after"><a class="was" href="delta-wings-and-high-lift.html"><small>Previous</small>Delta Wings and High Lift</a><a class="next" href="stability-and-transition.html"><small>Next</small>Stability and Transition</a></nav>
 <div id="slides" hidden>
 <div class="sheet"><section class="slide title" id="s-title" aria-label="Laminar boundary layers">
@@ -395,6 +397,6 @@
 <script type="application/json" id="data">{"slug":"laminar-boundary-layers","title":"Laminar Boundary Layers","near":{"n-idea":"s-title","s-title":"n-idea","n-equations":"s-equations","s-equations":"n-equations","n-thickness":"s-thickness","s-thickness":"n-thickness","n-blasius":"s-blasius","s-blasius":"n-blasius","n-explore":"s-live","s-live":"n-explore","n-integral":"s-integral","s-integral":"n-integral","n-similar":"s-integral","n-compressible":"s-integral","n-limits":"s-similar","s-similar":"n-limits","s-compressible":"n-limits","s-summary":"n-limits","s-blank":"n-limits","n-practice1":"s-blank","n-practice2":"s-blank","n-practice3":"s-blank","n-reference":"s-blank"},"pdf":{"notes":"laminar-boundary-layers-notes.pdf?v=a43be8a7","slides":"laminar-boundary-layers-slides.pdf?v=724b2ebf"},"map":"../assets/laminar-boundary-layers.map.json?v=b00d0b7b","lib":"../assets/pdf-lib.min.js?v=72c052d9"}</script>
 
 <dialog class="find" id="find" aria-label="Search"><form method="dialog"><input type="search" id="q" aria-label="Search topics, pages and playgrounds" placeholder="Search topics, pages and playgrounds" autocomplete="off" spellcheck="false"><button class="btn">Close</button></form><p class="note" id="found" role="status"></p><ol id="hits"></ol></dialog>
-<script src="../assets/laminar-boundary-layers.js?v=1d85f1bc"></script>
+<script src="../assets/laminar-boundary-layers.js?v=7eb95fb3"></script>
 </body>
 </html>

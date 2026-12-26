@@ -22,10 +22,10 @@
 <link rel="manifest" href="../manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="Open Aerodynamics">
 <script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);var k=JSON.parse(localStorage.getItem("oa-look")||"{}");if(k.look)document.documentElement.setAttribute("data-look",k.look);if(k.lines)document.documentElement.setAttribute("data-lines",k.lines);}catch(e){}</script>
-<link rel="stylesheet" href="../assets/style.css?v=b89eaaac">
+<link rel="stylesheet" href="../assets/style.css?v=e0b6a3ad">
 <link rel="stylesheet" href="../assets/math.css?v=92e9394e">
 </head>
-<body class="reader" data-part="12" data-here="Topics" data-search="assets/search.js?v=fb1500e7">
+<body class="reader" data-part="12" data-here="Topics" data-search="assets/search.js?v=4e6a9193" data-words="assets/search-text.js?v=a8a4f96c">
 <a class="skip" href="#main">Skip to the content</a>
 <header class="bar">
   <a class="brand" href="../index.html" aria-label="Open Aerodynamics, home"><img src="../assets/icon.svg" alt="" width="30" height="30"><span>Open Aerodynamics</span></a>
@@ -46,12 +46,13 @@
     <li><a href="wind-near-the-ground-notes.pdf">Notes as a PDF, without marks</a></li>
     <li><a href="wind-near-the-ground-slides.pdf">Slides as a PDF, without marks</a></li>
     <li><a href="buildings-in-the-wind.html">Next: Buildings in the Wind</a></li>
-    <li><a href="https://github.com/kursatkara/open-aerodynamics/issues/new?title=Wind%20near%20the%20Ground%3A%20">Ask or comment</a></li>
+    <li><a href="https://github.com/kursatkara/open-aerodynamics/issues/new?title=Wind%20near%20the%20Ground%3A%20">Ask or report an error</a></li>
   </ol>
   <p class="note">Marks stay on this device, in this browser. Text and figures: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Code: <a href="https://github.com/kursatkara/open-aerodynamics/blob/master/LICENSE">MIT</a>.</p>
 </aside>
 <main id="main">
 <nav class="crumb" aria-label="You are here"><ol><li><a href="../index.html">Home</a></li><li class="t3"><a href="../index.html#theme-t3">Simulation and real environments</a></li><li><a href="../index.html#part-12">Atmospheric and urban wind</a></li><li><span aria-current="page">Wind near the Ground</span></li></ol><span class="count">Section 1 of 4</span></nav>
+<p class="state"><span>About 1½ hours with practice</span><a href="../about.html#status" title="Results in its text were calculated a second time with separate code. Kursat Kara has not yet reviewed it.">Checked by calculation</a><span class="tally" data-progress="wind-near-the-ground" data-of="6" hidden></span></p>
 <div id="notes"><div id="roll">
 <div class="sheet"><section class="page" id="n-idea" aria-label="The idea">
   <div class="first">
@@ -238,6 +239,7 @@
   <ul class="refs"><li data-b="35f042b"><b>Playground:</b> <a href="../playgrounds/wind-from-the-ground-up.html">wind from the ground up</a>.</li><li data-b="6e2f548"><b>Colab notebook:</b> <a href="https://colab.research.google.com/github/kursatkara/open-aerodynamics/blob/master/notebooks/wind-near-the-ground.ipynb">profiles, gusts, day and night, a year of wind</a>, with exercises.</li><li data-b="17bdd1e">R. B. Stull, <i>An Introduction to Boundary Layer Meteorology</i>, Springer, 1988.</li><li data-b="0944865">J. C. Kaimal, J. C. Wyngaard, Y. Izumi and O. R. Coté, “Spectral characteristics of surface-layer turbulence,” <i>Quarterly Journal of the Royal Meteorological Society</i> 98, 1972.</li><li data-b="2686886">D. H. Wood, “Internal boundary layer growth following a step change in surface roughness,” <i>Boundary-Layer Meteorology</i> 22, 1982.</li><li data-b="e0e7c6e">EN 1991-1-4, <i>Eurocode 1: Actions on structures, wind actions</i>, 2005.</li><li data-b="ea62283">J. D. Holmes and S. Bekele, <i>Wind Loading of Structures</i>, CRC Press, 2020.</li></ul>
 <p class="pfoot"><span>Wind near the Ground · Open Aerodynamics</span><span>13</span></p></section></div>
 </div></div>
+<p class="finish"><button type="button" class="btn" id="bDone" aria-pressed="false">Mark this section as finished</button><span class="note">Kept in this browser only.</span></p>
 <nav class="beside" aria-label="Sections before and after"><a class="was" href="trusting-a-simulation.html"><small>Previous</small>Trusting a Simulation</a><a class="next" href="buildings-in-the-wind.html"><small>Next</small>Buildings in the Wind</a></nav>
 <div id="slides" hidden>
 <div class="sheet"><section class="slide title" id="s-title" aria-label="Wind near the ground">
@@ -341,6 +343,6 @@
 <script type="application/json" id="data">{"slug":"wind-near-the-ground","title":"Wind near the Ground","near":{"n-idea":"s-title","s-title":"n-idea","n-laws":"s-laws","s-laws":"n-laws","n-turbulence":"s-laws","n-gust":"s-gust","s-gust":"n-gust","n-day":"s-day","s-day":"n-day","n-change":"s-day","n-often":"s-often","s-often":"n-often","n-spectrum":"s-often","n-where":"s-spectrum","s-spectrum":"n-where","s-summary":"n-where","s-blank":"n-where","n-practice1":"s-blank","n-practice2":"s-blank","n-practice3":"s-blank","n-reference":"s-blank"},"pdf":{"notes":"wind-near-the-ground-notes.pdf?v=1fccc727","slides":"wind-near-the-ground-slides.pdf?v=aa087e44"},"map":"../assets/wind-near-the-ground.map.json?v=33111ebd","lib":"../assets/pdf-lib.min.js?v=72c052d9"}</script>
 
 <dialog class="find" id="find" aria-label="Search"><form method="dialog"><input type="search" id="q" aria-label="Search topics, pages and playgrounds" placeholder="Search topics, pages and playgrounds" autocomplete="off" spellcheck="false"><button class="btn">Close</button></form><p class="note" id="found" role="status"></p><ol id="hits"></ol></dialog>
-<script src="../assets/wind-near-the-ground.js?v=e7f5e0bf"></script>
+<script src="../assets/wind-near-the-ground.js?v=332620cc"></script>
 </body>
 </html>

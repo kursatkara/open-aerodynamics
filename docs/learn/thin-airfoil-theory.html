@@ -22,10 +22,10 @@
 <link rel="manifest" href="../manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="Open Aerodynamics">
 <script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);var k=JSON.parse(localStorage.getItem("oa-look")||"{}");if(k.look)document.documentElement.setAttribute("data-look",k.look);if(k.lines)document.documentElement.setAttribute("data-lines",k.lines);}catch(e){}</script>
-<link rel="stylesheet" href="../assets/style.css?v=b89eaaac">
+<link rel="stylesheet" href="../assets/style.css?v=e0b6a3ad">
 <link rel="stylesheet" href="../assets/math.css?v=92e9394e">
 </head>
-<body class="reader" data-part="3" data-here="Topics" data-search="assets/search.js?v=fb1500e7">
+<body class="reader" data-part="3" data-here="Topics" data-search="assets/search.js?v=4e6a9193" data-words="assets/search-text.js?v=a8a4f96c">
 <a class="skip" href="#main">Skip to the content</a>
 <header class="bar">
   <a class="brand" href="../index.html" aria-label="Open Aerodynamics, home"><img src="../assets/icon.svg" alt="" width="30" height="30"><span>Open Aerodynamics</span></a>
@@ -46,12 +46,13 @@
     <li><a href="thin-airfoil-theory-notes.pdf">Notes as a PDF, without marks</a></li>
     <li><a href="thin-airfoil-theory-slides.pdf">Slides as a PDF, without marks</a></li>
     <li><a href="circulation-and-kutta-condition.html">Before: Circulation and the Kutta Condition</a></li><li><a href="panel-methods.html">Next: Panel Methods</a></li>
-    <li><a href="https://github.com/kursatkara/open-aerodynamics/issues/new?title=Thin%20Airfoil%20Theory%3A%20">Ask or comment</a></li>
+    <li><a href="https://github.com/kursatkara/open-aerodynamics/issues/new?title=Thin%20Airfoil%20Theory%3A%20">Ask or report an error</a></li>
   </ol>
   <p class="note">Marks stay on this device, in this browser. Text and figures: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Code: <a href="https://github.com/kursatkara/open-aerodynamics/blob/master/LICENSE">MIT</a>.</p>
 </aside>
 <main id="main">
 <nav class="crumb" aria-label="You are here"><ol><li><a href="../index.html">Home</a></li><li class="t1"><a href="../index.html#theme-t1">Fundamentals</a></li><li><a href="../index.html#part-3">Airfoils</a></li><li><span aria-current="page">Thin Airfoil Theory</span></li></ol><span class="count">Section 3 of 6</span></nav>
+<p class="state"><span>About 2½ hours with practice</span><a href="../about.html#status" title="Results in its text were calculated a second time with separate code. Kursat Kara has not yet reviewed it.">Checked by calculation</a><span class="tally" data-progress="thin-airfoil-theory" data-of="8" hidden></span></p>
 <div id="notes"><div id="roll">
 <div class="sheet"><section class="page" id="n-idea" aria-label="The idea">
   <div class="first">
@@ -59,7 +60,7 @@
     <h1 data-b="ef71956">Thin Airfoil Theory</h1>
     <dl class="facts" data-b="c701ce8">
       <div><dt>Level</dt><dd>Undergraduate. Two pages near the end are for graduate students.</dd></div>
-      <div><dt>Before you start</dt><dd>Bernoulli’s equation, circulation, the Kutta–Joukowski theorem and the Kutta condition.</dd></div>
+      <div><dt>Before you start</dt><dd><a class="need" href="conservation-laws.html#n-bernoulli">Bernoulli’s equation</a>, <a class="need" href="circulation-and-kutta-condition.html#n-circulation">circulation</a>, the Kutta–Joukowski theorem and <a class="need" href="circulation-and-kutta-condition.html#n-kutta">the Kutta condition</a>.</dd></div>
       <div><dt>Afterwards you can</dt><dd>find the lift, the moment and the zero-lift angle of any thin airfoil, size a flap, and say when the answer can be trusted.</dd></div>
     </dl>
   </div>
@@ -322,6 +323,7 @@
   </ul>
 <p class="pfoot"><span>Thin Airfoil Theory · Open Aerodynamics</span><span>16</span></p></section></div>
 </div></div>
+<p class="finish"><button type="button" class="btn" id="bDone" aria-pressed="false">Mark this section as finished</button><span class="note">Kept in this browser only.</span></p>
 <nav class="beside" aria-label="Sections before and after"><a class="was" href="circulation-and-kutta-condition.html"><small>Previous</small>Circulation and the Kutta Condition</a><a class="next" href="panel-methods.html"><small>Next</small>Panel Methods</a></nav>
 <div id="slides" hidden>
 <div class="sheet"><section class="slide title" id="s-title" aria-label="Thin airfoil theory">
@@ -511,6 +513,6 @@
 <script type="application/json" id="data">{"slug":"thin-airfoil-theory","title":"Thin Airfoil Theory","near":{"n-idea":"s-title","s-title":"n-idea","s-question":"n-idea","n-sheet":"s-sheet","s-sheet":"n-sheet","s-fundamental":"n-sheet","n-symmetric":"s-theta","s-theta":"n-symmetric","n-lift":"s-symmetric","s-symmetric":"n-lift","s-example1":"n-lift","n-camber":"s-camber","s-camber":"n-camber","s-lift":"n-camber","n-moment":"s-moment","s-moment":"n-moment","n-explore":"s-live","s-live":"n-explore","n-flap":"s-flap","s-flap":"n-flap","s-flap-live":"n-flap","n-data":"s-data","s-data":"n-data","n-suction":"s-data","n-limits":"s-suction","s-suction":"n-limits","s-summary":"n-limits","s-board":"n-limits","n-practice1":"s-board","n-practice2":"s-board","n-practice3":"s-board","n-practice4":"s-board","n-reference":"s-board"},"pdf":{"notes":"thin-airfoil-theory-notes.pdf?v=bd1772e5","slides":"thin-airfoil-theory-slides.pdf?v=d3e23329"},"map":"../assets/thin-airfoil-theory.map.json?v=45079512","lib":"../assets/pdf-lib.min.js?v=72c052d9"}</script>
 
 <dialog class="find" id="find" aria-label="Search"><form method="dialog"><input type="search" id="q" aria-label="Search topics, pages and playgrounds" placeholder="Search topics, pages and playgrounds" autocomplete="off" spellcheck="false"><button class="btn">Close</button></form><p class="note" id="found" role="status"></p><ol id="hits"></ol></dialog>
-<script src="../assets/thin-airfoil-theory.js?v=a763de54"></script>
+<script src="../assets/thin-airfoil-theory.js?v=d16b2be5"></script>
 </body>
 </html>

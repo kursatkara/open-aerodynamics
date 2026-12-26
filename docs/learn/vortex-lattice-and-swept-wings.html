@@ -22,10 +22,10 @@
 <link rel="manifest" href="../manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="Open Aerodynamics">
 <script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);var k=JSON.parse(localStorage.getItem("oa-look")||"{}");if(k.look)document.documentElement.setAttribute("data-look",k.look);if(k.lines)document.documentElement.setAttribute("data-lines",k.lines);}catch(e){}</script>
-<link rel="stylesheet" href="../assets/style.css?v=b89eaaac">
+<link rel="stylesheet" href="../assets/style.css?v=e0b6a3ad">
 <link rel="stylesheet" href="../assets/math.css?v=92e9394e">
 </head>
-<body class="reader" data-part="4" data-here="Topics" data-search="assets/search.js?v=fb1500e7">
+<body class="reader" data-part="4" data-here="Topics" data-search="assets/search.js?v=4e6a9193" data-words="assets/search-text.js?v=a8a4f96c">
 <a class="skip" href="#main">Skip to the content</a>
 <header class="bar">
   <a class="brand" href="../index.html" aria-label="Open Aerodynamics, home"><img src="../assets/icon.svg" alt="" width="30" height="30"><span>Open Aerodynamics</span></a>
@@ -46,18 +46,19 @@
     <li><a href="vortex-lattice-and-swept-wings-notes.pdf">Notes as a PDF, without marks</a></li>
     <li><a href="vortex-lattice-and-swept-wings-slides.pdf">Slides as a PDF, without marks</a></li>
     <li><a href="lifting-line-theory.html">Before: Lifting-Line Theory and Induced Drag</a></li><li><a href="delta-wings-and-high-lift.html">Next: Delta Wings and High Lift</a></li>
-    <li><a href="https://github.com/kursatkara/open-aerodynamics/issues/new?title=Vortex%20Lattice%20and%20Swept%20Wings%3A%20">Ask or comment</a></li>
+    <li><a href="https://github.com/kursatkara/open-aerodynamics/issues/new?title=Vortex%20Lattice%20and%20Swept%20Wings%3A%20">Ask or report an error</a></li>
   </ol>
   <p class="note">Marks stay on this device, in this browser. Text and figures: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Code: <a href="https://github.com/kursatkara/open-aerodynamics/blob/master/LICENSE">MIT</a>.</p>
 </aside>
 <main id="main">
 <nav class="crumb" aria-label="You are here"><ol><li><a href="../index.html">Home</a></li><li class="t1"><a href="../index.html#theme-t1">Fundamentals</a></li><li><a href="../index.html#part-4">Wings</a></li><li><span aria-current="page">Vortex Lattice and Swept Wings</span></li></ol><span class="count">Section 3 of 4</span></nav>
+<p class="state"><span>About 1½ hours with practice</span><a href="../about.html#status" title="Results in its text were calculated a second time with separate code. Kursat Kara has not yet reviewed it.">Checked by calculation</a><span class="tally" data-progress="vortex-lattice-and-swept-wings" data-of="6" hidden></span></p>
 <div id="notes"><div id="roll">
 <div class="sheet"><section class="page" id="n-idea" aria-label="The idea">
   <div class="first">
   <p class="eyebrow" data-b="82e5d1d">Wings</p>
   <h1 data-b="9faed76">Vortex Lattice and Swept Wings</h1>
-  <dl class="facts" data-b="495a074"><div><dt>Level</dt><dd>Undergraduate. Two pages are for graduate students.</dd></div><div><dt>Before you start</dt><dd>Horseshoe vortices, and lifting-line theory.</dd></div><div><dt>Afterwards you can</dt><dd>set up the vortex lattice method, compute loads of swept and short wings, and explain what sweep does to lift, stall and stability.</dd></div></dl>
+  <dl class="facts" data-b="495a074"><div><dt>Level</dt><dd>Undergraduate. Two pages are for graduate students.</dd></div><div><dt>Before you start</dt><dd><a class="need" href="downwash-and-trailing-vortices.html#n-horseshoe">Horseshoe vortices</a>, and <a class="need" href="lifting-line-theory.html">lifting-line theory</a>.</dd></div><div><dt>Afterwards you can</dt><dd>set up the vortex lattice method, compute loads of swept and short wings, and explain what sweep does to lift, stall and stability.</dd></div></dl>
   </div>
   <div class="r"><div>
     <h2 data-b="b36a2b7">The idea</h2>
@@ -240,6 +241,7 @@
   <ul class="refs"><li data-b="376a02d"><b>Playground:</b> <a href="../playgrounds/finite-wing.html">the finite wing</a>, for straight wings.</li><li data-b="30b48b1"><b>Colab notebook:</b> <a href="https://colab.research.google.com/github/kursatkara/open-aerodynamics/blob/master/notebooks/vortex-lattice-and-swept-wings.ipynb">a vortex lattice code in 40 lines, tested and applied</a>, with exercises.</li><li data-b="c7d8153">J. Katz and A. Plotkin, <i>Low-Speed Aerodynamics</i>, 2nd ed., Cambridge University Press, 2001.</li><li data-b="a132c72">M. Drela, <i>Flight Vehicle Aerodynamics</i>, MIT Press, 2014.</li><li data-b="01eae45">J. J. Bertin and R. M. Cummings, <i>Aerodynamics for Engineers</i>, 6th ed., Pearson, 2014.</li><li data-b="9c9fd32">J. D. Anderson, <i>Fundamentals of Aerodynamics</i>, McGraw-Hill, chapter on finite wings.</li></ul>
 <p class="pfoot"><span>Vortex Lattice and Swept Wings · Open Aerodynamics</span><span>13</span></p></section></div>
 </div></div>
+<p class="finish"><button type="button" class="btn" id="bDone" aria-pressed="false">Mark this section as finished</button><span class="note">Kept in this browser only.</span></p>
 <nav class="beside" aria-label="Sections before and after"><a class="was" href="lifting-line-theory.html"><small>Previous</small>Lifting-Line Theory and Induced Drag</a><a class="next" href="delta-wings-and-high-lift.html"><small>Next</small>Delta Wings and High Lift</a></nav>
 <div id="slides" hidden>
 <div class="sheet"><section class="slide title" id="s-title" aria-label="Vortex lattice and swept wings">
@@ -377,6 +379,6 @@
 <script type="application/json" id="data">{"slug":"vortex-lattice-and-swept-wings","title":"Vortex Lattice and Swept Wings","near":{"n-idea":"s-title","s-title":"n-idea","n-quarter":"s-quarter","s-quarter":"n-quarter","n-system":"s-system","s-system":"n-system","n-compare":"s-system","n-explore":"s-live","s-live":"n-explore","n-sweep":"s-sweep","s-sweep":"n-sweep","n-tip":"s-sweep","n-compress":"s-compress","s-compress":"n-compress","n-forces":"s-forces","s-forces":"n-forces","s-summary":"n-forces","s-blank":"n-forces","n-practice1":"s-blank","n-practice2":"s-blank","n-practice3":"s-blank","n-reference":"s-blank"},"pdf":{"notes":"vortex-lattice-and-swept-wings-notes.pdf?v=6e09f18f","slides":"vortex-lattice-and-swept-wings-slides.pdf?v=90f6ecd0"},"map":"../assets/vortex-lattice-and-swept-wings.map.json?v=4ef6f41d","lib":"../assets/pdf-lib.min.js?v=72c052d9"}</script>
 
 <dialog class="find" id="find" aria-label="Search"><form method="dialog"><input type="search" id="q" aria-label="Search topics, pages and playgrounds" placeholder="Search topics, pages and playgrounds" autocomplete="off" spellcheck="false"><button class="btn">Close</button></form><p class="note" id="found" role="status"></p><ol id="hits"></ol></dialog>
-<script src="../assets/vortex-lattice-and-swept-wings.js?v=75fdb752"></script>
+<script src="../assets/vortex-lattice-and-swept-wings.js?v=ce1291f8"></script>
 </body>
 </html>

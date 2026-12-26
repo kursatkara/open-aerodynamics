@@ -22,10 +22,10 @@
 <link rel="manifest" href="../manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="Open Aerodynamics">
 <script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);var k=JSON.parse(localStorage.getItem("oa-look")||"{}");if(k.look)document.documentElement.setAttribute("data-look",k.look);if(k.lines)document.documentElement.setAttribute("data-lines",k.lines);}catch(e){}</script>
-<link rel="stylesheet" href="../assets/style.css?v=b89eaaac">
+<link rel="stylesheet" href="../assets/style.css?v=e0b6a3ad">
 <link rel="stylesheet" href="../assets/math.css?v=92e9394e">
 </head>
-<body class="reader" data-part="12" data-here="Topics" data-search="assets/search.js?v=fb1500e7">
+<body class="reader" data-part="12" data-here="Topics" data-search="assets/search.js?v=4e6a9193" data-words="assets/search-text.js?v=a8a4f96c">
 <a class="skip" href="#main">Skip to the content</a>
 <header class="bar">
   <a class="brand" href="../index.html" aria-label="Open Aerodynamics, home"><img src="../assets/icon.svg" alt="" width="30" height="30"><span>Open Aerodynamics</span></a>
@@ -46,12 +46,13 @@
     <li><a href="buildings-in-the-wind-notes.pdf">Notes as a PDF, without marks</a></li>
     <li><a href="buildings-in-the-wind-slides.pdf">Slides as a PDF, without marks</a></li>
     <li><a href="wind-near-the-ground.html">Before: Wind near the Ground</a></li><li><a href="turbulent-inflow.html">Next: Turbulent Inflow</a></li>
-    <li><a href="https://github.com/kursatkara/open-aerodynamics/issues/new?title=Buildings%20in%20the%20Wind%3A%20">Ask or comment</a></li>
+    <li><a href="https://github.com/kursatkara/open-aerodynamics/issues/new?title=Buildings%20in%20the%20Wind%3A%20">Ask or report an error</a></li>
   </ol>
   <p class="note">Marks stay on this device, in this browser. Text and figures: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Code: <a href="https://github.com/kursatkara/open-aerodynamics/blob/master/LICENSE">MIT</a>.</p>
 </aside>
 <main id="main">
 <nav class="crumb" aria-label="You are here"><ol><li><a href="../index.html">Home</a></li><li class="t3"><a href="../index.html#theme-t3">Simulation and real environments</a></li><li><a href="../index.html#part-12">Atmospheric and urban wind</a></li><li><span aria-current="page">Buildings in the Wind</span></li></ol><span class="count">Section 2 of 4</span></nav>
+<p class="state"><span>About 1½ hours with practice</span><a href="../about.html#status" title="Its numbers were checked by calculation. It describes recent research, in part from abstracts, or uses small simulations made for this site. Kursat Kara has not yet reviewed it.">Research preview</a><span class="tally" data-progress="buildings-in-the-wind" data-of="6" hidden></span></p>
 <div id="notes"><div id="roll">
 <div class="sheet"><section class="page" id="n-idea" aria-label="The idea">
   <div class="first">
@@ -222,6 +223,7 @@
   <ul class="refs"><li data-b="6360d83"><b>Playground:</b> <a href="../playgrounds/the-tower-that-sways.html">the tower that sways</a>.</li><li data-b="be4ff53"><b>Colab notebook:</b> <a href="https://colab.research.google.com/github/kursatkara/open-aerodynamics/blob/master/notebooks/buildings-in-the-wind.ipynb">loads, sway, comfort, and the pressure around our cube</a>, with exercises.</li><li data-b="cdcdbe6">H. C. Lim, T. G. Thomas and I. P. Castro, “Flow around a cube in a turbulent boundary layer: LES and experiment,” <i>Journal of Wind Engineering and Industrial Aerodynamics</i> 97, 2009.</li><li data-b="9f37695">Y. Tominaga and coworkers, “AIJ guidelines for practical applications of CFD to pedestrian wind environment around buildings,” <i>Journal of Wind Engineering and Industrial Aerodynamics</i> 96, 2008.</li><li data-b="682b70c">H. Mittal, A. Sharma and A. Gairola, “A review on the study of urban wind at the pedestrian level around buildings,” <i>Journal of Building Engineering</i> 18, 2018.</li><li data-b="e0e7c6e">EN 1991-1-4, <i>Eurocode 1: Actions on structures, wind actions</i>, 2005.</li><li data-b="ea62283">J. D. Holmes and S. Bekele, <i>Wind Loading of Structures</i>, CRC Press, 2020.</li></ul>
 <p class="pfoot"><span>Buildings in the Wind · Open Aerodynamics</span><span>12</span></p></section></div>
 </div></div>
+<p class="finish"><button type="button" class="btn" id="bDone" aria-pressed="false">Mark this section as finished</button><span class="note">Kept in this browser only.</span></p>
 <nav class="beside" aria-label="Sections before and after"><a class="was" href="wind-near-the-ground.html"><small>Previous</small>Wind near the Ground</a><a class="next" href="turbulent-inflow.html"><small>Next</small>Turbulent Inflow</a></nav>
 <div id="slides" hidden>
 <div class="sheet"><section class="slide title" id="s-title" aria-label="Buildings in the wind">
@@ -330,6 +332,6 @@
 <script type="application/json" id="data">{"slug":"buildings-in-the-wind","title":"Buildings in the Wind","near":{"n-idea":"s-title","s-title":"n-idea","n-cube":"s-title","n-pressure":"s-pressure","s-pressure":"n-pressure","n-force":"s-force","s-force":"n-force","n-shedding":"s-sway","s-sway":"n-shedding","s-strouhal":"n-shedding","n-foot":"s-foot","s-foot":"n-foot","n-wake":"s-foot","n-simulate":"s-wake","s-wake":"n-simulate","s-summary":"n-simulate","s-blank":"n-simulate","n-practice1":"s-blank","n-practice2":"s-blank","n-practice3":"s-blank","n-reference":"s-blank"},"pdf":{"notes":"buildings-in-the-wind-notes.pdf?v=a5db4f1e","slides":"buildings-in-the-wind-slides.pdf?v=84b0aff9"},"map":"../assets/buildings-in-the-wind.map.json?v=c71d15b3","lib":"../assets/pdf-lib.min.js?v=72c052d9"}</script>
 
 <dialog class="find" id="find" aria-label="Search"><form method="dialog"><input type="search" id="q" aria-label="Search topics, pages and playgrounds" placeholder="Search topics, pages and playgrounds" autocomplete="off" spellcheck="false"><button class="btn">Close</button></form><p class="note" id="found" role="status"></p><ol id="hits"></ol></dialog>
-<script src="../assets/buildings-in-the-wind.js?v=059f56c1"></script>
+<script src="../assets/buildings-in-the-wind.js?v=b5243d90"></script>
 </body>
 </html>
