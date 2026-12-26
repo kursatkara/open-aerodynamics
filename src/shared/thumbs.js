@@ -6,6 +6,7 @@
      row      x0 x1 y v: particles along a straight line       orbit        a point that runs around a closed line (orbit- backwards)
      draw     a line is drawn; numbers: start, duration        pop          shapes appear one after the other; start, duration
      ride     a shape goes along a line, given second          grow         bars rise from the height given
+     fly      x0 x1 y k: a shape flies straight along y and turns by k degrees per unit of height of the line given second
      swing    x y angle: turns to and fro about a point        turn         x y seconds: goes round
      slide    dx dy: to and fro                                wave         shapes light up one after the other
      spinx    x: a rotor seen from the side                    pulse        a point grows and shrinks
@@ -20,7 +21,7 @@ const THUMBS = (() => {
     'converging-diverging-nozzle': 'ways 8,9 24:60:110:140', 'supersonic-wind-tunnel': 'ways 16,17 24:70:120:120:120:30', 'shock-diamonds': 'ways 0,14 120:110:120:110:120', 'fanno-rayleigh-flow': 'flow 26 60; draw 29,30 0 3',
     'supersonic-airfoils': 'draw 0-11 0 1.6', 'compressibility-corrections': 'draw 2-4 0 3; pulse 5', 'cones-and-wedges': 'flow 2-7 60',
     'oscillating-airfoil': 'wake', 'gust-encounter': 'gust', 'dynamic-stall': 'stall', 'sound-sources': 'sound', 'rotor-noise': 'spinx 4 200; wave 7,8 9,10 11,12',
-    'atmospheric-entry': 'ride g0 2 0.08 0.86', 'capsule-shapes': 'swing g0 8 -9 7', 'capsule-swing': 'ride g0 2 0.05 0.97 tilt', 'ballistic-range': 'pop 3-10 0 2.4; draw 2 2.2 1.8',
+    'atmospheric-entry': 'ride g0 2 0.08 0.86', 'capsule-shapes': 'swing g0 8 -9 7', 'capsule-swing': 'fly g0 2 30 360 105 0.55', 'ballistic-range': 'pop 3-10 0 2.4; draw 2 2.2 1.8',
     'curve-fitting': 'pop 3,5,7,9,11,13,15,17,19,21 0 2; draw 1 2 1.6', 'pressure-modes': 'draw 5,6 0 2.4; grow 7-9 180', 'wake-modes': 'modes', 'dynamic-modes': 'wave 3,4 5,6 7,8; pop 11-21 0 1.8; draw 10 1.8 1.8',
     'few-sensors': 'wave 12-15; pop 28-29 1 0.3; pop 16-25 1.4 1.2', 'next-run': 'pop 2-5 0 1.2; slide 6-7 34 0', 'pitch-damping': 'pop 15-54 0 2.4; draw 14 2 2', 'find-the-law': 'ink 0 5', 'two-numbers': 'ride 1 0 0 1',
     'suction-boundary-layer': 'row 24 380 60 60; row 24 380 120 46; slide 14-39 0 4', 'jet-flap': 'tube 0-7 45; flow 8 90', 'wake-control': 'draw 2 0 3; draw 3 1.2 1.8', 'how-long-to-average': 'draw 2-6 0 4',
@@ -60,7 +61,9 @@ const THUMBS = (() => {
     orbit: (svg, l, back) => each(l.map((e, i) => { const n = e.getTotalLength(), c = seed(svg, 'var(--ink)'); return t => { let s = (t / (2.6 + 1.2 * (e.getBBox().width > 60 ? 1 : 0)) + i * 0.4) % 1; if (back < 0) s = 1 - s; const p = e.getPointAtLength(n * s); put(c, p.x, p.y); }; })),
     draw: (svg, l, a = 0, d = 3) => each(l.map(e => { e.setAttribute('pathLength', 1); return t => { const s = ease(cut(t, a, d)); if (s === 1) e.style.strokeDasharray = e.style.strokeDashoffset = ''; else { e.style.strokeDasharray = '1 1.1'; e.style.strokeDashoffset = 1 - s; } e.style.visibility = s ? '' : 'hidden'; }; })),
     pop: (svg, l, a = 0, d = 2) => t => l.forEach((e, i) => { e.style.opacity = cut(t, a + d * i / l.length, 0.25); }),
-    ride(svg, l, on, a = 0, b = 1, tilt) { const e = l[0], n = on.getTotalLength(), rot = /rotate\([^)]*\)/.exec(e.getAttribute('transform') || ''), g = e.tagName === 'g', x0 = +e.getAttribute('cx'), P = s => on.getPointAtLength(n * s); void x0; return t => { const p = P(g || tilt ? a + (b - a) * (t % T) / T : a + (b - a) * (0.5 - 0.5 * cos(2 * PI * t / T))); if (g) { e.setAttribute('transform', `translate(${p.x.toFixed(1)} ${p.y.toFixed(1)}) ${tilt ? `rotate(${((105 - p.y) * 0.7).toFixed(1)})` : rot ? rot[0] : ''}`); } else put(e, p.x, p.y); }; },
+    ride(svg, l, on, a = 0, b = 1) { const e = l[0], n = on.getTotalLength(), rot = /rotate\([^)]*\)/.exec(e.getAttribute('transform') || ''), g = e.tagName === 'g', x0 = +e.getAttribute('cx'), P = s => on.getPointAtLength(n * s); void x0; return t => { const p = P(g ? a + (b - a) * (t % T) / T : a + (b - a) * (0.5 - 0.5 * cos(2 * PI * t / T))); if (g) { e.setAttribute('transform', `translate(${p.x.toFixed(1)} ${p.y.toFixed(1)}) ${rot ? rot[0] : ''}`); } else put(e, p.x, p.y); }; },
+    // straight along y at a constant speed, turned by the height of the curve "on" (nose up where the curve is above y)
+    fly(svg, l, on, x0, x1, y, k) { const c = points(on), e = l[0]; return t => { const x = x0 + (x1 - x0) * (t % T) / T; e.setAttribute('transform', `translate(${x.toFixed(1)} ${y}) rotate(${(k * (yAt(c, x) - y)).toFixed(1)})`); }; },
     grow: (svg, l, y) => t => l.forEach((e, i) => { const s = max(0.001, ease(cut(t, 0.05 * i, 1.6))); e.setAttribute('transform', `translate(0 ${(y * (1 - s)).toFixed(2)}) scale(1 ${s.toFixed(3)})`); }),
     swing: (svg, l, x, y, a) => each(l.map(e => move(e, (t, was) => `${was} rotate(${(a * beat(t, 4)).toFixed(2)} ${x} ${y})`))),
     turn: (svg, l, x, y, p) => each(l.map(e => move(e, (t, was) => `${was} rotate(${(360 * t / p % 360).toFixed(1)} ${x} ${y})`))),
@@ -96,7 +99,7 @@ const THUMBS = (() => {
     svg.shapes = [...svg.querySelectorAll('polyline,polygon,path,circle,rect,line,ellipse,text')].filter(e => !e.closest('defs'));
     return each((PLAN[slug] || '').split(';').map(s => s.trim()).filter(Boolean).map(s => {
       const [name, who, ...a] = s.split(/\s+/), num = v => (isNaN(v) ? v : +v), back = name.endsWith('-'), f = FX[name.replace('-', '')];
-      if (name === 'row') return f(svg, null, num(who), ...a.map(num)); if (name === 'wave' && a.length) return f(svg, [who, ...a].map(q => pick(svg, q))); if (name === 'ride') return f(svg, pick(svg, who), pick(svg, a[0])[0], ...a.slice(1).map(num)); if (!who) return f(svg);
+      if (name === 'row') return f(svg, null, num(who), ...a.map(num)); if (name === 'wave' && a.length) return f(svg, [who, ...a].map(q => pick(svg, q))); if (name === 'ride' || name === 'fly') return f(svg, pick(svg, who), pick(svg, a[0])[0], ...a.slice(1).map(num)); if (!who) return f(svg);
       return back ? f(svg, pick(svg, who), -1) : f(svg, pick(svg, who), ...a.map(num));
     }));
   }
