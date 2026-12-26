@@ -2,7 +2,7 @@
 """Writes notebooks/<section>.ipynb from the cells in tools/notebooks/<section>.py and runs it from top to bottom, so that a cell
 that fails stops here.
 
-    pip install nbformat nbclient ipykernel numpy scipy sympy matplotlib torch
+    pip install nbformat nbclient ipykernel numpy scipy sympy matplotlib
     python3 tools/make-notebook.py [section ...]      without a name: all of them
 """
 import importlib.metadata as im
@@ -31,7 +31,8 @@ def make(source):
     for i, c in enumerate(nb.cells):
         c["id"] = f"cell-{i:02d}"
         for p in ("numpy", "scipy", "sympy", "matplotlib", "torch"):
-            c.source = c.source.replace(f"@{p}@", im.version(p).split("+")[0])
+            if f"@{p}@" in c.source:
+                c.source = c.source.replace(f"@{p}@", im.version(p).split("+")[0])
     NotebookClient(nb, timeout=300).execute()
     for c in nb.cells:                       # the times of this run would change the file each time
         c.metadata.pop("execution", None)

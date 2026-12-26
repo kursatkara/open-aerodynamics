@@ -1,0 +1,732 @@
+/* Playgrounds: the figure engine. A playground is a figure of 1600 x 900 units (y down) made anew from its values each time one
+   changes; shared/playground.js puts it on the page as SVG. The engine and the first six playgrounds come from Slide Writer
+   (github.com/kursatkara/slide-writer, js/aero.js and js/play.js), by the same author; the gas dynamics here is that of
+   core.js and quasi1d.js with gamma = 1.4, so tools/check-tables.js covers it.
+
+   A figure is a list of marks:
+     { pts, c, w, dash, fill, area }   a line through points; area = only its inside, in a flat color; c = a token of style.css or a CSS color
+     { arrow: [from, to], c, w }       { x, y, text, size, c }
+
+   Play.add({ id, params, play, make }) registers a playground. params: num(name, label, value, lo, hi, step, [slider lo, hi, step]),
+   { name, label, v, of: [...] } for a choice, { name, label, v: true } for a switch, hidden: true for what has no control.
+   make(f, v) draws on the Fig f with the values v and returns a sentence about the result. It throws an Error with
+   theory = true where the theory has no answer. play:
+     about    one sentence on what can be done
+     steps    questions: { name, ask, pick, right, from, set, then, vs }; pick = the guesses, right = the number of the right one,
+              from = the values it begins with, set = the values that show the answer, vs = true to keep the first values as case A
+     lesson   the steps of the tutorial: { say, set, from, vs }
+     runs     what the buttons play: { name, path(v) } gives [{ set, s }], values to go to and in how many seconds
+     glide    the only values that a question or the tutorial changes little by little; the others are then set at once
+     carry    (v, was) => v, for what depends on the values before, such as whether a tunnel has started
+     still    true when there are no moving tracers
+   and make() may set
+     f.flow = { at(x, y), inlet: [x, top, bottom], out }   the velocity in units per second, for the moving tracers; null outside the
+              flow. With box: [x0, y0, x1, y1] instead of inlet and out they start anywhere in it and live a few seconds
+     f.handles = [{ name, x, y, to(x, y) }]      points to drag: to() gives the new value of the parameter,
+              or an object with the new values of several
+     f.tip = (x, y) => ({ title, tex, say, at })  the equation behind a point of the figure, with its numbers; null for nothing.
+              shared/texmath.js sets tex, and knows the commands listed there
+     v.ref = the values of a second case, drawn in gray behind the one of v, with v.tag = 'A' or 'B' for the one of v */
+const Play = (function () {
+  const { sin, cos, tan, asin, atan, atan2, sqrt, abs, PI, log, hypot, min, max } = Math;
+  const G = 1.4, rad = d => d * PI / 180, deg = r => r * 180 / PI;
+  // Colors of the figures: names of the tokens in style.css
+  const K = 'ink', BLUE = 'exp', RED = 'comp', GREEN = 'stream', ORANGE = 'accent', GRAY = 'mach';
+  const no = m => { throw new Error(m); }, beyond = m => { throw Object.assign(new Error(m), { theory: true }); };
+  const range = (n, f) => Array.from({ length: n }, (_, i) => f(i));
+  const fx = (v, d) => (abs(v) < 0.5 * 10 ** -d ? 0 : v).toFixed(d).replace('-', '−');
+  function solve(f, a, b) {            // the root between a and b, by bisection
+    let fa = f(a); for (let i = 0; i < 80; i++) { const m = (a + b) / 2, v = f(m); if ((v > 0) === (fa > 0)) { a = m; fa = v; } else b = m; }
+    return (a + b) / 2;
+  }
+
+  /* ---------- gas dynamics: core.js and quasi1d.js for gamma = 1.4, angles in radians ---------- */
+  const T0 = M => T0T(M, G), p0 = M => p0p(M, G);                                                  // total to static
+  const areaRatio = M => AoAs(M, G), machOf = (A, sup) => Mfromarea(A, G, sup);                    // A/A*
+  const pShock = Mn => nsFromMn(Mn, G).p21, mShock = Mn => nsFromMn(Mn, G).Mn2, p0Shock = Mn => nsFromMn(Mn, G).p0r;
+  const turnOf = (M, b) => thetaOf(M, b, G), mu = M => asin(1 / M), betaOf = M => betaMax(M, G), nuOf = M => nu(M, G);
+  function shock(M, th) {              // the weak oblique shock: { b, M, p, p0 }, p = p2/p1; null when it is detached or the flow is subsonic
+    if (M <= 1) return null; if (th < 1e-9) return { b: mu(M), M, p: 1, p0: 1 };
+    const w = oblique(M, th, G, false); return w.type === 'shock' ? { b: w.beta, M: w.M2, p: w.p21, p0: w.p0r } : null;
+  }
+  function fan(M, th) {                // Prandtl-Meyer expansion through th
+    const w = pm(M, th, G); return w.type === 'exp' && w.nu2 < numax(G) - 0.02 ? { M: w.M2, p: w.p21, p0: 1 } : null;
+  }
+  const wave = (M, th) => (th >= 0 ? shock(M, th) : fan(M, -th));     // th > 0 turns the flow into itself
+  const needFan = (M, th) => fan(M, th) || beyond('The flow cannot expand through such a large angle.');
+
+  /* Shock-expansion theory for a diamond (half angle e; e = 0 is a flat plate) at angle of attack a. */
+  function diamond(M, a, e) {
+    const one = (th, name) => { const w = wave(M, th) || (th > 0 ? beyond(`The shock on the ${name} side is detached. Raise the Mach number or lower the angles.`) : beyond('The expansion is too strong.')); return w; };
+    const f1 = one(e - a, 'upper'), f3 = one(e + a, 'lower');
+    if (min(f1.M, f3.M) <= 1.0001) beyond('The flow behind the shock is subsonic, so shock-expansion theory does not apply.');
+    const e2 = needFan(f1.M, 2 * e), e4 = needFan(f3.M, 2 * e);
+    const f2 = { M: e2.M, p: f1.p * e2.p }, f4 = { M: e4.M, p: f3.p * e4.p };
+    // Behind the trailing edge both sides have one direction, d (up is positive), and one pressure.
+    const up = -a - e, lo = -a + e;    // directions of the rear faces
+    const pu = d => { const w = wave(f2.M, d - up); return w ? f2.p * w.p : Infinity; }, pl = d => { const w = wave(f4.M, lo - d); return w ? f4.p * w.p : Infinity; };
+    const d = solve(x => { const u = pu(x), l = pl(x); return u === Infinity ? 1 : l === Infinity ? -1 : u - l; }, -0.8, 0.8);
+    if (!(abs(pu(d) - pl(d)) < 1e-6 * (pu(d) + pl(d)))) beyond('The shock at the trailing edge is detached. Raise the Mach number or lower the angles.');
+    const t = tan(e), q = G / 2 * M * M;
+    const cn = ((f3.p - f1.p) + (f4.p - f2.p)) / 2 / q, ca = (f1.p + f3.p - f2.p - f4.p) * t / 2 / q;
+    return { f: [f1, f2, f3, f4], d, up, lo, cp: [f1, f2, f3, f4].map(v => (v.p - 1) / q), cl: cn * cos(a) - ca * sin(a), cd: cn * sin(a) + ca * cos(a) };
+  }
+
+  /* ---------- airfoils ---------- */
+  // NACA 5-digit camber lines at a design lift coefficient of 0.3 (Jacobs and Pinkerton): [m, k1, k2/k1], by the second and third digits
+  const FIVE = { 10: [0.058, 361.4], 20: [0.126, 51.64], 30: [0.2025, 15.957], 40: [0.29, 6.643], 50: [0.391, 3.23], 21: [0.13, 51.99, 0.000764], 31: [0.217, 15.793, 0.00677], 41: [0.318, 6.52, 0.0303], 51: [0.441, 3.191, 0.1355] };
+  function camber(code) {              // [height, slope] of the camber line, as functions of x
+    if (code.length === 4) {
+      const m = +code[0] / 100, p = +code[1] / 10;
+      if (!m) return [() => 0, () => 0];
+      if (!p) no('A cambered airfoil needs a camber position: the second digit cannot be 0.');
+      return [x => (x < p ? m / (p * p) * (2 * p * x - x * x) : m / ((1 - p) ** 2) * (1 - 2 * p + 2 * p * x - x * x)), x => (x < p ? 2 * m / (p * p) * (p - x) : 2 * m / ((1 - p) ** 2) * (p - x))];
+    }
+    const c = FIVE[+code.slice(1, 3)]; if (!c || !+code[0]) no('This five-digit number is not in the series. The first digit is 1 to 9, and the next two are 10, 20, 30, 40 or 50, or 21, 31, 41 or 51 for a reflexed camber line. Example: 23012.');
+    const [m, k1, q] = c, k = k1 / 6 * +code[0] / 2, z = q ? q * (1 - m) ** 3 : 0;
+    if (q) return [x => k * ((x < m ? 1 : q) * (x - m) ** 3 - z * x - m ** 3 * x + m ** 3), x => k * ((x < m ? 3 : 3 * q) * (x - m) ** 2 - z - m ** 3)];
+    return [x => (x < m ? k * (x ** 3 - 3 * m * x * x + m * m * (3 - m) * x) : k * m ** 3 * (1 - x)), x => (x < m ? k * (3 * x * x - 6 * m * x + m * m * (3 - m)) : -k * m ** 3)];
+  }
+  function naca(code) {
+    if (!/^\d{4,5}$/.test(code)) no('Type a NACA number with four or five digits, such as 2412 or 23012.');
+    const t = +code.slice(-2) / 100; if (t < 0.01 || t > 0.4) no('Choose a thickness, the last two digits, from 01 to 40.');
+    const [yc, dy] = camber(code), yt = x => 5 * t * (0.2969 * sqrt(x) - 0.126 * x - 0.3516 * x * x + 0.2843 * x ** 3 - 0.1036 * x ** 4);
+    const side = (x, s) => { const a = atan(dy(x)); return [x - s * yt(x) * sin(a), yc(x) + s * yt(x) * cos(a)]; };
+    // from the trailing edge along the lower side to the nose and back along the upper side
+    const outline = n => { const X = range(n / 2 + 1, i => (1 + cos(2 * PI * i / n)) / 2); return [...X.map(x => side(x, -1)), ...X.slice(0, -1).reverse().map(x => side(x, 1))]; };
+    return about({ label: 'NACA ' + code, yc, side, outline, t, tx: 0.3 });
+  }
+  function about(n) {                  // the largest camber and where it is
+    n.m = 0; n.p = 0; for (let i = 1; i < 400; i++) { const y = n.yc(i / 400); if (abs(y) > abs(n.m)) { n.m = y; n.p = i / 400; } }
+    if (abs(n.m) < 2e-4) n.m = 0;
+    return n;
+  }
+
+  const foil = naca;
+  /* The panel strengths are linear in the free stream, so an airfoil is solved once, for a stream along x and one along y.
+     Any angle of attack is then a sum of the two, which is quick enough to follow a slider. */
+  const cache = {}, bases = {};
+  const few = (o, n) => { const k = Object.keys(o); if (k.length > n) delete o[k[0]]; };
+  function basis(airfoil) {
+    const N = airfoil.panels || 140, P = airfoil.outline(N), X = P.map(q => q[0]), Y = P.map(q => q[1]), mid = [];
+    for (let j = 0; j < N; j++) { const dx = X[j + 1] - X[j], dy = Y[j + 1] - Y[j], th = atan2(dy, dx); mid.push({ x: (X[j] + X[j + 1]) / 2, y: (Y[j] + Y[j + 1]) / 2, s: hypot(dx, dy), th, c: cos(th), n: sin(th), c2: cos(2 * th), n2: sin(2 * th) }); }
+    // influence of panel j on a point (x, y), on the direction th: [n1, n2, t1, t2] for the strengths at its two ends
+    const act = (x, y, th, j) => {
+      const { s: S, th: tj } = mid[j], dx = x - X[j], dy = y - Y[j];
+      const A = -dx * cos(tj) - dy * sin(tj), B = dx * dx + dy * dy, C = sin(th - tj), D = cos(th - tj), E = dx * sin(tj) - dy * cos(tj);
+      const F = log(1 + S * (S + 2 * A) / B), g = atan2(E * S, B + A * S), P1 = dx * sin(th - 2 * tj) + dy * cos(th - 2 * tj), Q = dx * cos(th - 2 * tj) - dy * sin(th - 2 * tj);
+      const n2 = D + 0.5 * Q * F / S - (A * C + D * E) * g / S, t2 = C + 0.5 * P1 * F / S + (A * D - C * E) * g / S;
+      return [0.5 * D * F + C * g - n2, n2, 0.5 * C * F - D * g - t2, t2];
+    };
+    const M = range(N + 1, () => new Float64Array(N + 3)), T = range(N, () => new Float64Array(N + 1));
+    for (let i = 0; i < N; i++) {
+      for (let j = 0; j < N; j++) { const v = i === j ? [-1, 1, PI / 2, PI / 2] : act(mid[i].x, mid[i].y, mid[i].th, j); M[i][j] += v[0]; M[i][j + 1] += v[1]; T[i][j] += v[2]; T[i][j + 1] += v[3]; }
+      M[i][N + 1] = mid[i].n; M[i][N + 2] = -mid[i].c;
+    }
+    M[N][0] = M[N][N] = 1;             // Kutta condition
+    for (let c = 0; c <= N; c++) {     // Gauss elimination with pivoting
+      let b = c; for (let r = c + 1; r <= N; r++) if (abs(M[r][c]) > abs(M[b][c])) b = r;
+      [M[c], M[b]] = [M[b], M[c]];
+      for (let r = c + 1; r <= N; r++) { const f = M[r][c] / M[c][c]; if (f) for (let k = c; k <= N + 2; k++) M[r][k] -= f * M[c][k]; }
+    }
+    const G = [1, 2].map(m => {        // the strengths for each stream
+      const g = new Float64Array(N + 1);
+      for (let r = N; r >= 0; r--) { let s = M[r][N + m]; for (let k = r + 1; k <= N; k++) s -= M[r][k] * g[k]; g[r] = s / M[r][r]; }
+      return g;
+    });
+    const V = G.map((g, m) => mid.map((q, i) => { let v = m ? q.n : q.c; for (let j = 0; j <= N; j++) v += T[i][j] * g[j]; return v; }));   // along each panel
+    return { N, P, X, Y, mid, G, V };
+  }
+  function panels(code, alpha, given) {   // alpha in radians
+    const key = code + '|' + alpha; if (!given && cache[key]) return cache[key];
+    let b = !given && bases[code]; if (given) b = given.base; if (!b) { b = basis(given || foil(code)); if (given) given.base = b; else { bases[code] = b; few(bases, 12); } }
+    const { N, X, Y, mid, G, V } = b, ca = cos(alpha), sa = sin(alpha), g = G[0].map((q, j) => q * ca + G[1][j] * sa);
+    const pts = mid.map((m, i) => { const v = V[0][i] * ca + V[1][i] * sa; return { x: m.x, y: m.y, th: m.th, s: m.s, cp: 1 - v * v, up: i >= N / 2 }; });
+    let cx = 0, cy = 0; pts.forEach(q => { cx += q.cp * q.s * sin(q.th); cy -= q.cp * q.s * cos(q.th); });
+    let gam = 0; mid.forEach((m, j) => { gam += (g[j] + g[j + 1]) / 2 * m.s; });
+    const at = (x, y) => {             // the velocity at a point: act() for th = 0 and th = 90 degrees, tangential parts only
+      let u = ca, v = sa;
+      for (let j = 0; j < N; j++) {
+        const { s: S, c, n, c2, n2 } = mid[j], dx = x - X[j], dy = y - Y[j], A = -dx * c - dy * n, B = dx * dx + dy * dy, E = dx * n - dy * c;
+        const F = log(1 + S * (S + 2 * A) / B) / 2, h = atan2(E * S, B + A * S), p = dx * c2 + dy * n2, q = dy * c2 - dx * n2;
+        const u2 = -n + (q * F + (A * c + n * E) * h) / S, v2 = c + (p * F + (A * n - c * E) * h) / S;
+        u += (-n * F - c * h - u2) * g[j] + u2 * g[j + 1]; v += (c * F - n * h - v2) * g[j] + v2 * g[j + 1];
+      }
+      return [u, v];
+    };
+    const out = { pts, at, outline: b.P, cl: cy * ca - cx * sa, clGamma: 4 * PI * gam }; if (given) return out;
+    cache[key] = out; few(cache, 20); return out;
+  }
+
+  /* ---------- drawing ---------- */
+  let measure = (t, size) => t.length * size * 0.55;
+  class Fig {
+    constructor(held) { this.m = []; this.held = held; this.next = held ? held.slice() : []; }
+    // The end of an axis. While values are changed the axis must not follow every step, or the curve would seem to
+    // stand still: it then changes only when the curve no longer fits or has become small. held[i] is how far axis i reached before.
+    reach(i, x) { if (!this.held) return x; const h = this.held[i]; return (this.next[i] = h != null && h >= x - 1e-9 && x > h / 3 ? h : level(x)); }
+    line(pts, o) { if (pts.length > 1) this.m.push({ pts: pts.map(q => [q[0], q[1]]), c: K, w: 4.5, ...o }); return this; }
+    arrow(a, b, o) { if (hypot(b[0] - a[0], b[1] - a[1]) > 3) this.m.push({ arrow: [a, b], c: K, w: 4.5, ...o }); return this; }
+    double(a, b, o) { const c = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]; return this.arrow(c, a, o).arrow(c, b, o); }
+    dot(p, o) { return this.line(range(13, i => [p[0] + 3.5 * cos(i * PI / 6), p[1] + 3.5 * sin(i * PI / 6)]), { w: 8, ...o }); }
+    // text centered on y; at = 0 left, 0.5 centered, 1 right; halo: true keeps it readable over lines. "C_p" and "p_{0,1}" have subscripts.
+    text(x, y, t, o = {}) {
+      const size = o.size || 30, c = o.c || K, parts = t.split(/(_\{[^}]*\}|_.)/).filter(Boolean).map(s => (s[0] === '_' && s.length > 1 ? { s: s[1] === '{' ? s.slice(2, -1) : s[1], z: size * 0.7, d: size * 0.32 } : { s, z: size, d: 0 }));
+      const w = parts.map(p => measure(p.s, p.z)); let at = x - (o.at == null ? 0.5 : o.at) * w.reduce((a, b) => a + b, 0);
+      parts.forEach((p, i) => { this.m.push({ x: at, y: y - size * 0.62 + p.d + (size - p.z) * 0.6, text: p.s, size: p.z, c, halo: o.halo }); at += w[i]; });
+      return this;
+    }
+    arc(c, r, a, b, o) { const n = max(8, Math.ceil(abs(b - a) * 18)); return this.line(range(n + 1, i => { const t = a + (b - a) * i / n; return [c[0] + r * cos(t), c[1] - r * sin(t)]; }), { w: 2.5, ...o }); }   // angles counterclockwise
+    wall(a, b, o) {                    // a wall from a to b with hatching on its right-hand side, seen along a-b
+      const l = hypot(b[0] - a[0], b[1] - a[1]), u = [(b[0] - a[0]) / l, (b[1] - a[1]) / l], n = Math.floor(l / 26), s = o && o.flip ? -1 : 1;
+      this.line([a, b], { w: 7 }); const h = [];
+      for (let i = 0; i < n; i++) { const p = [a[0] + u[0] * (i + 0.6) * 26, a[1] + u[1] * (i + 0.6) * 26]; h.push([p, [p[0] - u[0] * 14 - s * u[1] * 16, p[1] - u[1] * 14 + s * u[0] * 16]]); }
+      h.forEach(q => this.line(q, { w: 2.5, c: GRAY })); return this;
+    }
+    key(x, y, rows) { rows.forEach(([t, o], i) => this.line([[x, y + i * 40], [x + 56, y + i * 40]], o).text(x + 70, y + i * 40, t, { at: 0, size: 26, c: o.c })); return this; }
+    box(p, o) { return this.line([...p, p[0]], { w: 3, dash: 'dash', c: ORANGE, ...o }); }   // a control volume
+    // axes with ticks; returns the function from values to slide units
+    axes({ x, y, w, h, xr, yr, xt = [], yt = [], xl, yl, dx = 1, dy = 1, zero, grid, base }) {
+      const P = (a, b) => [x + (a - xr[0]) / (xr[1] - xr[0]) * w, y + h - (b - yr[0]) / (yr[1] - yr[0]) * h], floor = base == null ? yr[0] : base, y0 = P(0, floor)[1];
+      if (grid) { xt.forEach(v => this.line([P(v, yr[0]), P(v, yr[1])], { w: 1.2, c: 'line' })); yt.forEach(v => this.line([P(xr[0], v), P(xr[1], v)], { w: 1.2, c: 'line' })); }
+      this.arrow([x, y0], [x + w + 34, y0], { w: 3 }).arrow([x, y + h], [x, y - 34], { w: 3 });
+      if (zero) this.line([P(xr[0], 0), P(xr[1], 0)], { w: 2, c: GRAY, dash: 'dash' });
+      xt.forEach(v => { const q = P(v, floor); this.line([q, [q[0], q[1] + 9]], { w: 3 }); if (!(base != null && v === xr[0])) this.text(q[0], q[1] + 28, fx(v, dx), { size: 24 }); });
+      yt.forEach(v => { const q = P(xr[0], v); this.line([q, [q[0] - 9, q[1]]], { w: 3 }); this.text(q[0] - 16, q[1], fx(v, dy), { size: 24, at: 1 }); });
+      if (xl) this.text(x + w + 44, y0, xl, { at: 0 }); if (yl) this.text(x, y - 56, yl);
+      return P;
+    }
+  }
+  const level = x => { const k = 10 ** Math.floor(Math.log10(x)); return +(k * [1, 1.5, 2, 3, 4, 6, 8, 10].find(m => m * k >= x - 1e-9)).toPrecision(3); };
+  const nice = x => { const k = 10 ** Math.floor(Math.log10(x)), m = x / k; return (m <= 1 ? 1 : m <= 2 ? 2 : m <= 5 ? 5 : 10) * k; };
+  const ticks = (a, b, st) => range(Math.floor((b - a) / st + 1e-6) + 1, i => +(a + i * st).toFixed(6));
+  const cut = (p, step) => p.filter((q, i) => i % step === 0 || i === p.length - 1);
+  const poly = (p, c, a, s) => p.map(([x, y]) => [c[0] + s * (x * cos(a) + y * sin(a)), c[1] - s * (y * cos(a) - x * sin(a))]);   // airfoil units, turned nose up by a
+  const BODY = { fill: true, w: 5 };
+  // Streamlines by a second-order Runge-Kutta march; vel gives [u, v], inside says when to stop.
+  function stream(vel, p, end, h, inside) {
+    const out = [p]; let q = p;
+    for (let i = 0; i < 1500; i++) {
+      const a = vel(...q), l = hypot(...a) || 1e-9, m = [q[0] + h / 2 * a[0] / l, q[1] + h / 2 * a[1] / l], b = vel(...m), k = hypot(...b) || 1e-9;
+      q = [q[0] + h * b[0] / k, q[1] + h * b[1] / k]; if (inside && inside(...q)) break; out.push(q); if (end(q)) break;
+    }
+    return out;
+  }
+
+  const num = (name, label, v, lo, hi, step, slide) => ({ name, label, v, lo, hi, step, slide });   // slide = [from, to, step] of its slider, where that differs
+  const CODE = { name: 'code', label: 'NACA airfoil, 4 or 5 digits', v: '2412', text: true };
+  const stalls = v => (abs(v.a) > 12 ? ' At such an angle most real airfoils have stalled, which inviscid theory cannot show.' : '');
+  const list = [];
+
+  // held: how far the axes reached before, see reach(). Gives the marks, a note, the values used and how far the axes reach now.
+  function build(id, values, widthOf, held) {
+    if (widthOf) measure = widthOf;
+    const t = list.find(x => x.id === id), read = from => {
+      const v = {}; t.params.forEach(p => {
+        let x = from && from[p.name] != null ? from[p.name] : p.v;
+        if (p.lo != null) { x = Number(x); if (!isFinite(x) || x < p.lo || x > p.hi) no(`${p.label} must be from ${p.lo} to ${p.hi}.`.replace(/-/g, '−')); }
+        v[p.name] = typeof x === 'string' ? x.trim() : x;
+      }); return v;
+    }, v = read(values);
+    if (t.play && values && values.ref) { v.ref = read(values.ref); v.tag = values.tag === 'A' ? 'A' : 'B'; }      // a second case, to compare with
+    const f = new Fig(held), note = t.make(f, v); return { marks: f.m, note, v, held: f.next, flow: f.flow, tip: f.tip, handles: f.handles };
+  }
+  // In place of a figure whose values the theory does not cover: a frame as large as the usual figure, with the values and the reason.
+  function refuse(id, values, message, widthOf) {
+    const t = list.find(x => x.id === id), b = [Infinity, Infinity, -Infinity, -Infinity], f = new Fig(), see = (x, y) => { b[0] = min(b[0], x); b[1] = min(b[1], y); b[2] = max(b[2], x); b[3] = max(b[3], y); };
+    build(id, {}, widthOf).marks.forEach(m => (m.pts || m.arrow || [[m.x, m.y], [m.x + measure(m.text, m.size), m.y + m.size]]).forEach(q => see(...q)));
+    const x = (b[0] + b[2]) / 2, y = (b[1] + b[3]) / 2, wide = (b[2] - b[0]) * 0.86, lines = [''];
+    message.split(' ').forEach(w => { const l = lines[lines.length - 1], n = l ? l + ' ' + w : w; if (l && measure(n, 30) > wide) lines.push(w); else lines[lines.length - 1] = n; });
+    const set = t.params.filter(p => p.lo != null).map(p => p.label.replace(', degrees', '') + ' = ' + String(values[p.name] != null ? values[p.name] : p.v).replace('-', '−') + (/degrees/.test(p.label) ? '°' : '')).join(', ');
+    f.box([[b[0], b[1]], [b[2], b[1]], [b[2], b[3]], [b[0], b[3]]], { c: GRAY });
+    const top = y - (lines.length * 40 + 50) / 2 + 20; f.text(x, top, set, { size: 30 }); lines.forEach((l, i) => f.text(x, top + 56 + i * 40, l, { c: RED }));
+    return f.m;
+  }
+  /* ---------- parts that the playgrounds share ---------- */
+  const ease = t => (1 - cos(PI * max(0, min(1, t)))) / 2, slope = (t, l) => (t > 0 && t < 1 ? PI * sin(PI * t) / 2 / l : 0);
+  const terms = (f, t) => f.text(30, 880, 'Model: ' + t, { at: 0, size: 20, c: GRAY });      // what is left out stays on the figure
+  // The table of values, a line every 40 units: [name, value, color]. With a second case there are two columns, A and B.
+  const rows = (f, x, y, list, v, other) => {
+    const two = !!other, size = two ? 22 : 26, far = x + 460, near = x + 330, mine = !two || v.tag === 'B' ? far : near;
+    if (two) f.text(near, y - 36, 'A', { at: 1, size: 26, c: v.tag === 'A' ? BLUE : GRAY }).text(far, y - 36, 'B', { at: 1, size: 26, c: v.tag === 'B' ? BLUE : GRAY });
+    list.forEach(([name, value, c], i) => { f.text(x, y + i * 40, name, { at: 0, size, c: c || K }); f.text(mine, y + i * 40, value, { at: 1, size, c: c || K }); if (two) f.text(mine === far ? near : far, y + i * 40, other[i][1], { at: 1, size, c: GRAY }); });
+  };
+  const OLD = { c: GRAY, dash: 'dash', w: 3 };             // the lines of the second case
+  const tx = String.raw, n = (x, d) => (abs(x) < 0.5 * 10 ** -d ? 0 : x).toFixed(d), sci = x => { const e = Math.floor(Math.log10(abs(x))); return `${n(x / 10 ** e, 2)}\\times10^{${e}}`; };      // numbers for the equations
+  const wrap = (f, x, y, words, o) => words.forEach((t, i) => f.text(x, y + i * 34, t, { at: 0, size: 26, ...o }));
+  // the color of the flow by its Mach number: blue below 1, orange above
+  const mix = (k, from, to) => `color-mix(in srgb, var(--${to}) ${(100 * max(0, min(1, k || 0))).toFixed(1)}%, var(--${from}))`;
+  const tint = M => (M <= 1 ? mix(M, 'flow-slow', 'flow-sub') : mix((M - 1) / 3, 'flow-super', 'flow-fast'));
+
+  const kit = { G, nice, K, BLUE, RED, GREEN, ORANGE, GRAY, BODY, rad, deg, range, fx, solve, stream, cut, stalls, num, CODE, T0, p0, ease, slope, terms, rows, OLD, tx, n, sci, wrap, mix, tint, beyond };
+  const calc = { foil, shock, fan, nu: nuOf, mu, diamond, panels, machOf, areaRatio, pShock, mShock, p0Shock, turn: turnOf, betaMax: betaOf };
+  return { kit, calc, list, build, refuse, add: t => list.push(t) };
+})();
+
+/* ---------- airfoils in incompressible flow: NACA 4-digit geometry, thin airfoil theory, a vortex panel method, the Joukowski airfoil ---------- */
+/* Lengths are in chords, speeds in units of V∞ and angles in radians. A circulation is positive clockwise, a moment positive nose-up.
+   The panel method is written apart from the one in figures.js, and tools/check-tables.js compares the two. Needs no other script. */
+const AF=(()=>{
+  const PI=Math.PI,{sin,cos,tan,atan,atan2,acos,asin,sqrt,hypot,log,abs,min,max}=Math;
+  /* NACA 4-digit series: largest camber m at x = p, thickness t (all as fractions of the chord), with a closed trailing edge */
+  function naca(m,p,t){
+    const zc=x=>!m?0:x<p?m/(p*p)*(2*p*x-x*x):m/((1-p)**2)*(1-2*p+2*p*x-x*x), slope=x=>!m?0:2*m/(x<p?p*p:(1-p)**2)*(p-x);
+    const half=x=>5*t*(0.2969*sqrt(x)-0.126*x-0.3516*x*x+0.2843*x**3-0.1036*x**4);
+    const side=(x,s)=>{const a=atan(slope(x)),y=half(x);return [x-s*y*sin(a),zc(x)+s*y*cos(a)];};
+    /* n panels (even), closer together at both edges: from the trailing edge along the lower side to the nose and back along the upper side */
+    const outline=n=>{const o=[];for(let i=0;i<=n;i++)o.push(side((1+cos(2*PI*i/n))/2,i<=n/2?-1:1));return o;};
+    return {m,p,t,zc,slope,half,side,outline,nose:1.1019*t*t};}
+  /* thin airfoil theory for the same camber lines. With x = (1 - cos θ)/2 the slope is a + b cos θ on each of the two arcs, so the
+     integrals for A0, A1, A2, ... are exact. */
+  function thin(alpha,m,p,terms=60){
+    const tp=m?acos(1-2*p):PI,arc=(k,t0,t1)=>[k*(p-0.5),k/2,t0,t1],arcs=m?[arc(2*m/(p*p),0,tp),arc(2*m/((1-p)**2),tp,PI)]:[];
+    const S=(k,t)=>k?sin(k*t)/k:t,I=n=>arcs.reduce((s,[a,b,u,v])=>s+a*(S(n,v)-S(n,u))+b/2*(S(n-1,v)-S(n-1,u)+S(n+1,v)-S(n+1,u)),0);   // ∫ (dz/dx) cos nθ dθ
+    const A=[alpha-I(0)/PI];for(let n=1;n<=terms;n++)A.push(2/PI*I(n));
+    const cl=PI*(2*A[0]+A[1]),cm=PI/4*(A[2]-A[1]);
+    const first=t=>2*A[0]*(1+cos(t))/sin(t),rest=t=>{let s=0;for(let n=1;n<=terms;n++)s+=A[n]*sin(n*t);return 2*s;};       // the two parts of γ/V∞
+    return {A,tp,cl,cm,cmle:cm-cl/4,a0:(I(0)-I(1))/PI,first,rest,gamma:t=>first(t)+rest(t),xcp:0.25-cm/cl};}
+  /* vortex panel method: straight panels whose strength γ varies linearly between their ends, no flow through the N midpoints, and
+     the Kutta condition that the strengths at the two ends of the outline add up to zero. pts = outline as above. */
+  function panels(pts){
+    const N=pts.length-1,P=[];for(let j=0;j<N;j++){const [x,y]=pts[j],dx=pts[j+1][0]-x,dy=pts[j+1][1]-y,s=hypot(dx,dy);P.push({x0:x,y0:y,s,c:dx/s,n:dy/s,x:x+dx/2,y:y+dy/2});}
+    /* velocity at (x, y) for unit strength at the first and at the second end of panel q: [u1, v1, u2, v2] */
+    const unit=(q,x,y,self)=>{const dx=x-q.x0,dy=y-q.y0,a=dx*q.c+dy*q.n,b=self?0:dy*q.c-dx*q.n,r1=a*a+b*b,B=self?PI:atan2(b*q.s,r1-a*q.s),L=self?0:0.5*log(r1/((a-q.s)**2+b*b));
+      const u2=(a*B-b*L)/q.s,v2=-(a*L-q.s+b*B)/q.s,u1=B-u2,v1=-L-v2,k=1/(2*PI),t=(u,v)=>[k*(u*q.c-v*q.n),k*(u*q.n+v*q.c)];return [...t(u1,v1),...t(u2,v2)];};
+    const M=[];for(let i=0;i<N;i++){const r=new Float64Array(N+3),e=P[i];P.forEach((q,j)=>{const w=unit(q,e.x,e.y,i===j);r[j]+=-w[0]*e.n+w[1]*e.c;r[j+1]+=-w[2]*e.n+w[3]*e.c;});r[N+1]=e.n;r[N+2]=-e.c;M.push(r);}
+    const K=new Float64Array(N+3);K[0]=K[N]=1;M.push(K);const raw=M.slice(0,2).map(r=>Array.from(r));
+    for(let c=0;c<=N;c++){let b=c;for(let r=c+1;r<=N;r++)if(abs(M[r][c])>abs(M[b][c]))b=r;[M[c],M[b]]=[M[b],M[c]];for(let r=c+1;r<=N;r++){const f=M[r][c]/M[c][c];if(f)for(let k=c;k<=N+2;k++)M[r][k]-=f*M[c][k];}}
+    const G=[1,2].map(m=>{const g=new Float64Array(N+1);for(let r=N;r>=0;r--){let s=M[r][N+m];for(let k=r+1;k<=N;k++)s-=M[r][k]*g[k];g[r]=s/M[r][r];}return g;});
+    /* the strengths are linear in the free stream, so any angle of attack is a sum of the two solutions */
+    const at=alpha=>{const ca=cos(alpha),sa=sin(alpha),g=G[0].map((v,i)=>v*ca+G[1][i]*sa);
+      const vel=(x,y,k=-1)=>{let u=ca,v=sa;for(let j=0;j<N;j++){const w=unit(P[j],x,y,j===k);u+=w[0]*g[j]+w[2]*g[j+1];v+=w[1]*g[j]+w[3]*g[j+1];}return [u,v];};
+      const mid=P.map((q,i)=>{const [u,v]=vel(q.x,q.y,i),w=u*q.c+v*q.n;return {x:q.x,y:q.y,s:q.s,c:q.c,n:q.n,cp:1-w*w,up:i>=N/2,leak:-u*q.n+v*q.c};});
+      let cn=0,ca2=0,cm=0;mid.forEach(q=>{const fx=q.cp*q.s*q.n,fy=-q.cp*q.s*q.c;ca2+=fx;cn+=fy;cm-=(q.x-0.25)*fy-q.y*fx;});
+      let circ=0;P.forEach((q,j)=>{circ+=(g[j]+g[j+1])/2*q.s;});
+      return {g,vel,mid,circ,cl:2*circ,clp:cn*ca-ca2*sa,cd:ca2*ca+cn*sa,cm};};
+    return {N,P,at};}
+  /* Joukowski airfoil z = ζ + 1/ζ of a circle through ζ = 1 with its center at (-e, h), with the fraction k of the Kutta circulation.
+     circle: the lifting cylinder in coordinates X at its center with the stream along the real axis; place(X): the point of the airfoil,
+     turned so that the stream is level, in chords from the quarter chord. */
+  function joukowski(e,h,alpha,k,cylinder){
+    const a=hypot(1+e,h),beta=asin(h/a),map=(x,y)=>{const q=x*x+y*y;return [x+x/q,y-y/q];},circ=4*PI*a*sin(alpha+beta)*k,C=cylinder(1,a,circ);
+    let lo=9,hi=-9;for(let i=0;i<=1440;i++){const t=2*PI*i/1440,x=map(-e+a*cos(t),h+a*sin(t))[0];lo=min(lo,x);hi=max(hi,x);}const c=hi-lo;
+    const zeta=(x,y)=>[-e+x*cos(alpha)-y*sin(alpha),h+x*sin(alpha)+y*cos(alpha)],foil=(x,y)=>{const [u,v]=map(...zeta(x,y));return [(u-lo)/c,v/c];};
+    const place=(x,y)=>{const [u,v]=foil(x,y),d=u-0.25;return [d*cos(alpha)+v*sin(alpha),v*cos(alpha)-d*sin(alpha)];};
+    const te=-(alpha+beta),edge=abs(k-1)<1e-9||abs(sin(alpha+beta))<1e-12?cos(alpha+beta)/a:Infinity;      // angle of the trailing edge on the circle, and the speed there
+    const speed=t=>{const [x,y]=zeta(a*cos(t),a*sin(t)),q=x*x+y*y,w=hypot(1-(x*x-y*y)/(q*q),2*x*y/(q*q));return w<1e-6?edge:abs(C.vt(t))/w;};
+    return {a,beta,c,circ:circ/c,cl:2*circ/c,C,foil,place,te,edge,speed,stag:[PI+asin(min(1,C.g)),-asin(min(1,C.g))]};}
+  return {naca,thin,panels,joukowski};
+})();
+
+(function () {
+  const { K, BLUE, RED, GREEN, ORANGE, GRAY, range, fx, cut, num, OLD, nice, terms, rows, tx, n } = Play.kit;
+  const { sin, cos, abs, min, max, hypot, atan2, PI, log, round } = Math, TAU = 2 * PI;
+  /* ---------- superposition of elementary flows ---------- */
+  /* Uniform flow along x plus up to six sources (or sinks), vortices and doublets. The complex velocity is w = u - iv. Signs follow
+     Anderson: a positive vortex turns clockwise, and a doublet in a stream along x makes a circular cylinder of radius
+     sqrt(kappa / (2 pi V)). A wall is made by image elements below it. */
+  const NONE = 'None', SOURCE = 'Source or sink', VORTEX = 'Vortex', DOUBLET = 'Doublet', SIX = [1, 2, 3, 4, 5, 6], WALL = -2.5, OWN = 'Your own', XM = 5, YM = 3.6, STEP = 0.5;
+  const START = {                      // V, wall, then [kind, x, y, strength] for each element
+    'Source in a stream': [1, false, [SOURCE, -1.5, 0, 4]], 'Rankine oval': [1, false, [SOURCE, -1.5, 0, 4], [SOURCE, 1.5, 0, -4]], 'Cylinder': [1, false, [DOUBLET, 0, 0, 6.283]],
+    'Lifting cylinder': [1, false, [DOUBLET, 0, 0, 6.283], [VORTEX, 0, 0, 6]], 'Vortex pair': [0, false, [VORTEX, -1.5, 0, 6], [VORTEX, 1.5, 0, -6]], 'Source near a wall': [0, true, [SOURCE, 0, -1, 6]], 'Vortex near a wall': [1, true, [VORTEX, 0, -1, 4]], 'Stream only': [1, false]
+  };
+  const setup = name => { const [V, wall, ...l] = START[name], o = { start: name, V, wall, pick: 'Element 1' }; SIX.forEach(i => { const [k, x, y, s] = l[i - 1] || [NONE, -3 + i, 2, 0]; Object.assign(o, { ['k' + i]: k, ['x' + i]: x, ['y' + i]: y, ['s' + i]: s }); }); return { ...o, kind: o.k1, s: o.s1 }; };
+  const edit = (o, more) => { const v = { ...o, ...more, start: OWN }, i = v.pick.slice(-1); return { ...v, kind: v['k' + i], s: v['s' + i] }; };
+  const list = v => SIX.filter(i => v['k' + i] !== NONE).map(i => ({ i, k: v['k' + i], x: v['x' + i], y: v['wall'] ? max(WALL + 0.3, v['y' + i]) : v['y' + i], s: v['s' + i] }));
+  const mul = (a, b) => [a[0] * b[0] - a[1] * b[1], a[0] * b[1] + a[1] * b[0]], div = (a, b) => { const d = b[0] * b[0] + b[1] * b[1]; return [(a[0] * b[0] + a[1] * b[1]) / d, (a[1] * b[0] - a[0] * b[1]) / d]; }, add = (a, b) => [a[0] + b[0], a[1] + b[1]], sub = (a, b) => [a[0] - b[0], a[1] - b[1]];
+  const made = {};
+  function field(v) {
+    const E = list(v), key = JSON.stringify([v.V, v.wall, E]); if (made[key]) return made[key]; const old = Object.keys(made); if (old.length > 8) delete made[old[0]];
+    const V = v.V, all = E.flatMap(e => (v.wall ? [e, { ...e, y: 2 * WALL - e.y, s: e.k === VORTEX ? -e.s : e.s, image: true }] : [e]));
+    // one element at a point: [u, v]
+    const one = (e, x, y) => { const X = x - e.x, Y = y - e.y, q = X * X + Y * Y || 1e-12, a = e.s / TAU; return e.k === SOURCE ? [a * X / q, a * Y / q] : e.k === VORTEX ? [a * Y / q, -a * X / q] : [-a * (X * X - Y * Y) / (q * q), -2 * a * X * Y / (q * q)]; };
+    const vel = (x, y) => { let u = V, w = 0; for (const e of all) { const q = one(e, x, y); u += q[0]; w += q[1]; } return [u, w]; };
+    const F = { V, E, all, one, vel, sum: k => E.filter(e => e.k === k).reduce((s, e) => s + e.s, 0) };
+    F.near = (x, y) => all.reduce((d, e) => min(d, hypot(x - e.x, y - e.y)), 1e9); F.floor = v.wall ? WALL : -1e9;
+    stagnation(F); branches(F); return (made[key] = F);
+  }
+  // Stagnation points: w times all denominators is a polynomial; its roots by Durand and Kerner's method, then Newton's on w itself
+  function stagnation(F) {
+    const spots = []; F.all.forEach(e => { if (!e.s) return; const o = e.k === DOUBLET ? 2 : 1, q = spots.find(z => hypot(z.z[0] - e.x, z.z[1] - e.y) < 1e-9), c = e.k === SOURCE ? [e.s / TAU, 0] : e.k === VORTEX ? [0, e.s / TAU] : [-e.s / TAU, 0]; const p = q || { z: [e.x, e.y], c: [[0, 0], [0, 0]], m: 0 }; p.c[o - 1] = add(p.c[o - 1], c); p.m = max(p.m, o); if (!q) spots.push(p); });
+    F.stag = []; const times = (p, z) => { const r = range(p.length + 1, () => [0, 0]); p.forEach((c, i) => { r[i + 1] = add(r[i + 1], c); r[i] = sub(r[i], mul(c, z)); }); return r; };     // coefficients from the lowest
+    const without = (j, k) => spots.reduce((p, s, i) => { for (let a = 0; a < s.m - (i === j ? k : 0); a++) p = times(p, s.z); return p; }, [[1, 0]]);
+    let P = without(-1, 0).map(c => mul(c, [F.V, 0])); spots.forEach((s, j) => s.c.forEach((c, k) => { if (k < s.m && hypot(...c) > 0) without(j, k + 1).forEach((q, i) => { P[i] = add(P[i], mul(q, c)); }); }));
+    const big = max(...P.map(c => hypot(...c))); while (P.length > 1 && hypot(...P[P.length - 1]) < 1e-9 * (1 + big)) P.pop(); const N = P.length - 1; if (N < 1 || !spots.length) return;
+    const lead = P[N]; P = P.map(c => div(c, lead)); const R = 1 + max(...P.slice(0, N).map((c, i) => hypot(...c) ** (1 / (N - i)))); let z = range(N, i => [R * 0.7 * cos(TAU * i / N + 0.4), R * 0.7 * sin(TAU * i / N + 0.4)]);
+    for (let it = 0; it < 400; it++) { let move = 0; z.forEach((q, i) => { let f = [1, 0], d = [1, 0]; for (let k = N - 1; k >= 0; k--) f = add(mul(f, q), P[k]); z.forEach((r, j) => { if (j !== i) d = mul(d, sub(q, r)); }); if (hypot(...d) < 1e-300) d = [1e-9, 1e-9]; const s = div(f, d); z[i] = sub(q, s); move = max(move, hypot(...s)); }); if (move < 1e-13 * R) break; }
+    const w = q => { const [a, b] = F.vel(...q); return [a, -b]; };
+    z.forEach(q => { for (let i = 0; i < 8; i++) { const h = 1e-5, d = div(sub(w([q[0] + h, q[1]]), w([q[0] - h, q[1]])), [2 * h, 0]); if (hypot(...d) < 1e-4) break; const s = div(w(q), d); if (hypot(...s) > 0.05) break; q = sub(q, s); } if (hypot(...w(q)) > 2e-3 || F.near(...q) < 0.02 || abs(q[0]) > 9 || abs(q[1]) > 7 || q[1] < F.floor - 1e-6) return; if (abs(q[1]) < 1e-7) q = [q[0], 0]; if (!F.stag.some(p => hypot(p[0] - q[0], p[1] - q[1]) < 0.012)) F.stag.push(q); });
+    F.stag.sort((a, b) => a[0] - b[0]);
+  }
+  // The streamlines that start or end at the stagnation points
+  function branches(F) {
+    F.lines = []; const G = 0.028, floor = F.floor;
+    F.stag.forEach((s, at) => {
+      const turn = a => { const d = [cos(a), sin(a)], q = F.vel(s[0] + G * d[0], s[1] + G * d[1]); return [d[0] * q[1] - d[1] * q[0], d[0] * q[0] + d[1] * q[1]]; }, M = 180; let p = turn(0.013);
+      for (let i = 1; i <= M; i++) {
+        const b = 0.013 + TAU * i / M, q = turn(b); if ((p[0] > 0) !== (q[0] > 0)) {
+          let lo = b - TAU / M, hi = b; const sg = p[0] > 0; for (let k = 0; k < 30; k++) { const m = (lo + hi) / 2; if ((turn(m)[0] > 0) === sg) lo = m; else hi = m; }
+          const out = turn(lo)[1] > 0, k = out ? 1 : -1, dir = z => { const u = F.vel(...z), l = hypot(...u) || 1e-12; return [k * u[0] / l, k * u[1] / l]; }; let z = [s[0] + G * cos(lo), s[1] + G * sin(lo)]; if (z[1] < floor - 1e-3) { p = q; continue; }
+          const pts = [s, z], h = 0.025; let end = null, way = 0;
+          for (let i = 0; i < 1800; i++) {
+            const a = dir(z), b = dir([z[0] + h / 2 * a[0], z[1] + h / 2 * a[1]]), c = dir([z[0] + h / 2 * b[0], z[1] + h / 2 * b[1]]), d = dir([z[0] + h * c[0], z[1] + h * c[1]]);
+            z = [z[0] + h / 6 * (a[0] + 2 * b[0] + 2 * c[0] + d[0]), z[1] + h / 6 * (a[1] + 2 * b[1] + 2 * c[1] + d[1])]; way += h; if (abs(z[1] - floor) < 0.01) z[1] = floor; pts.push(z);
+            const t = F.stag.findIndex((q, j) => hypot(q[0] - z[0], q[1] - z[1]) < 0.045 && (j !== at || way > 0.4)); if (t >= 0) { pts.push(F.stag[t]); end = t; break; } if (F.near(...z) < 0.06) { end = 'element'; break; } if (abs(z[0]) > XM + 1.5 || abs(z[1]) > YM + 1.5) { end = 'far'; break; }
+          }
+          F.lines.push({ from: at, out, end, pts });
+        } p = q;
+      }
+    });
+    // a closed body: two lines from one stagnation point to one other, or one line back to its own; half a body: two lines to far away
+    F.body = null; const level = l => l.pts.reduce((s, q) => s + q[1], 0) / l.pts.length;
+    for (let i = 0; i < F.stag.length && !F.body; i++) for (const out of [true, false]) {
+      const l = F.lines.filter(q => q.from === i && q.out === out), loop = l.find(q => q.end === i); if (loop) { F.body = { closed: true, loop: true, sides: [loop], pts: loop.pts }; break; }
+      const pairs = l.flatMap((a, j) => l.slice(j + 1).filter(b => b.end === a.end && (typeof a.end === 'number' || (a.end === 'far' && F.V > 0 && a.pts[a.pts.length - 1][0] * (out ? 1 : -1) > 0 && b.pts[b.pts.length - 1][0] * (out ? 1 : -1) > 0))).map(b => [a, b]));
+      if (pairs.length) { const [a, b] = pairs[0].sort((a, b) => level(b) - level(a)); F.body = { closed: typeof a.end === 'number', sides: [a, b], pts: [...a.pts, ...b.pts.slice().reverse()] }; break; }
+    }
+    const B = F.body; if (B) { const ys = B.pts.map(q => q[1]), xs = B.pts.map(q => q[0]); B.high = max(...ys) - min(...ys); B.long = max(...xs) - min(...xs); if (F.V) B.sides.forEach(l => { l.cp = l.pts.map((q, i) => [q[0], i && !(i === l.pts.length - 1 && l.end !== 'far') ? 1 - (F.vel(...q)[0] ** 2 + F.vel(...q)[1] ** 2) / F.V ** 2 : 1]); }); B.least = F.V ? min(...B.sides.flatMap(l => l.cp.map(q => q[1]))) : null; }
+  }
+  /* Streamlines as lines of constant stream function, at equal steps, so that the flow between two neighbors is the same everywhere.
+     The angle of a source jumps by its strength across a cut; strengths that are multiples of the step keep the lines whole. */
+  function contours(F, S, put, x0, x1, y0, y1) {
+    const h = 0.12, nx = round((x1 - x0) / h), ny = round((y1 - y0) / h), hx = (x1 - x0) / nx, hy = (y1 - y0) / ny, src = F.all.filter(e => e.k === SOURCE && e.s), rest = F.all.filter(e => e.k !== SOURCE && e.s), W = nx + 1, base = new Float64Array(W * (ny + 1)), ang = src.map(() => new Float64Array(W * (ny + 1))), skip = new Uint8Array(W * (ny + 1));
+    for (let j = 0; j <= ny; j++) for (let i = 0; i <= nx; i++) { const x = x0 + i * hx, y = y0 + j * hy, k = j * W + i; let p = F.V * y; for (const e of rest) { const X = x - e.x, Y = y - e.y, q = X * X + Y * Y || 1e-9; p += e.k === VORTEX ? e.s / TAU * log(q) / 2 : -e.s / TAU * Y / q; } base[k] = p; src.forEach((e, m) => { ang[m][k] = atan2(y - e.y, x - e.x); }); const u = F.vel(x, y); skip[k] = hypot(...u) > S * 100 / 7 || F.near(x, y) < 0.13 ? 1 : 0; }
+    const ends = new Map(), segs = []; const link = (p, q) => { const a = p[0].toFixed(3) + ',' + p[1].toFixed(3), b = q[0].toFixed(3) + ',' + q[1].toFixed(3); if (a === b) return; const s = { a, b, p, q, used: false }; segs.push(s); [a, b].forEach(k => { const l = ends.get(k); if (l) l.push(s); else ends.set(k, [s]); }); };
+    const unwrap = (t, r) => { const d = t - r; return d > PI ? t - TAU : d < -PI ? t + TAU : t; };
+    for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) {
+      const ks = [j * W + i, j * W + i + 1, (j + 1) * W + i + 1, (j + 1) * W + i]; if (ks.some(k => skip[k])) continue; const x = x0 + i * hx, y = y0 + j * hy, P = [[x, y], [x + hx, y], [x + hx, y + hy], [x, y + hy]];
+      const f = ks.map(k => src.reduce((s, e, m) => s + e.s / TAU * unwrap(ang[m][k], ang[m][ks[0]]), base[k]));
+      for (const [a, b, c] of [[0, 1, 2], [0, 2, 3]]) { const lo = min(f[a], f[b], f[c]), hi = max(f[a], f[b], f[c]); for (let m = Math.ceil(lo / S - 0.5); (m + 0.5) * S < hi; m++) { const L = (m + 0.5) * S, r = []; for (const [p, q] of [[a, b], [b, c], [a, c]]) if ((f[p] < L) !== (f[q] < L)) { const [s, t] = p < q ? [p, q] : [q, p], z = (L - f[s]) / (f[t] - f[s]); r.push([P[s][0] + z * (P[t][0] - P[s][0]), P[s][1] + z * (P[t][1] - P[s][1])]); } if (r.length === 2) link(r[0], r[1]); } }
+    }
+    const out = []; const grow = (s, k, l) => { for (;;) { const n = ends.get(k).find(q => !q.used); if (!n) return; n.used = true; const on = n.a === k; l.push(on ? n.q : n.p); k = on ? n.b : n.a; } };
+    segs.forEach(s => { if (s.used) return; s.used = true; const a = [s.q], b = [s.p]; grow(s, s.b, a); grow(s, s.a, b); out.push([...b.reverse(), ...a]); }); return out;
+  }
+  const first = setup('Source in a stream'), words = { [SOURCE]: ['Source', 'Λ', 'm²/s'], [VORTEX]: ['Vortex', 'Γ', 'm²/s'], [DOUBLET]: ['Doublet', 'κ', 'm³/s'] }, called = e => (e.k === SOURCE && e.s < 0 ? 'Sink' : words[e.k][0]);
+  const hide = (name, v, lo, hi) => ({ ...num(name, name, v, lo, hi, 0.001), hidden: true });
+  const ofSix = f => SIX.flatMap(f);
+  Play.add({
+    theory: { field, setup, edit },       // for tools/check-playgrounds.js
+    id: 'potential-flow-builder', name: 'Potential flow builder',
+    params: [{ name: 'start', label: 'Start from', v: first.start, of: [...Object.keys(START), OWN] }, num('V', 'Free stream V∞, m/s', 1, 0, 2, 0.05), { name: 'pick', label: 'Element to change', v: 'Element 1', of: SIX.map(i => 'Element ' + i) }, { name: 'kind', label: 'Its kind', v: first.kind, of: [NONE, SOURCE, VORTEX, DOUBLET] }, num('s', 'Its strength, m²/s (doublet m³/s)', first.s, -15, 15, 0.5), { name: 'wall', label: 'Wall below, by images', v: false }, { name: 'divide', label: 'Dividing streamlines', v: true },
+      ...ofSix(i => [{ name: 'k' + i, label: 'k', v: first['k' + i], hidden: true }, hide('x' + i, first['x' + i], -4.8, 4.8), hide('y' + i, first['y' + i], -3.4, 3.4), hide('s' + i, first['s' + i], -15, 15)])],
+    play: {
+      about: 'Drag the round handles to move the elements. To add one, choose a free element and give it a kind and a strength.',
+      glide: ['V', ...ofSix(i => ['x' + i, 'y' + i, 's' + i])],
+      carry(v, was) {
+        const i = v.pick.slice(-1); if (!was) return v; if (v.start !== was.start && START[v.start]) return { ...v, ...setup(v.start) };
+        if (v.pick !== was.pick) { const o = { ...v, kind: v['k' + i], s: v['s' + i] }; return SIX.some(j => ['x', 'y'].some(c => v[c + j] !== was[c + j])) ? { ...o, start: OWN } : o; }
+        if (v.kind !== was.kind) return { ...v, start: OWN, ['k' + i]: v.kind, ...(v.kind !== NONE && !v['s' + i] ? { ['s' + i]: 4, s: 4 } : {}) };
+        if (v.s !== was.s) return { ...v, start: OWN, ['s' + i]: v.s };
+        const o = { ...v, kind: v['k' + i], s: v['s' + i] }; if (v.V !== was.V || v.wall !== was.wall || SIX.some(j => ['k', 'x', 'y', 's'].some(c => v[c + j] !== was[c + j]))) o.start = OWN; return o;
+      },
+      runs: [
+        { name: 'Bring the free stream up', path: v => [{ set: { V: 0 }, s: 1 }, { set: { V: v.V || 1 }, s: 5 }] },
+        { name: 'Raise the strength', path: v => [{ set: { s: 0 }, s: 1 }, { set: { s: v.s || 6 }, s: 5 }] }
+      ],
+      steps: [
+        { name: 'A stronger source', ask: 'A source in a stream makes a half-body, open downstream. We double the strength of the source. What happens to the width of the body far downstream?', pick: ['It doubles', 'It grows by 41%', 'It stays'], right: 0, from: { ...setup('Source in a stream'), s1: 2, s: 2, start: OWN }, set: setup('Source in a stream'), vs: true, then: 'It doubles. All the fluid from the source must pass inside the body, where the speed far downstream is V∞ again: width = Λ/V∞. The nose moves too, to Λ/(2πV∞) ahead of the source.' },
+        { name: 'Close the body', ask: 'We add a sink of the same strength downstream of the source. What does the body do?', pick: ['It closes', 'It grows wider', 'It disappears'], right: 0, from: setup('Source in a stream'), set: setup('Rankine oval'), vs: true, then: 'It closes, into a Rankine oval. The sink takes in exactly what the source gives, so the net source strength is zero, the condition for any closed body.' },
+        { name: 'Speed on a cylinder', ask: 'A doublet in a stream makes a circular cylinder. How fast is the flow at its top?', pick: ['V∞', '1.5 V∞', '2 V∞'], right: 2, from: setup('Rankine oval'), set: setup('Cylinder'), then: 'Twice the free stream, whatever the size of the cylinder. The pressure coefficient there is 1 − 2² = −3, the lowest point of the curve at the upper right.' },
+        { name: 'Double the stream', ask: 'The strength of the doublet stays, and the free stream doubles. What happens to the radius of the cylinder?', pick: ['It stays', 'It falls to 71%', 'It falls to 50%'], right: 1, from: { ...setup('Cylinder'), V: 1, start: OWN }, set: { ...setup('Cylinder'), V: 2, start: OWN }, vs: true, then: 'It falls to 1/√2, 71%: R² = κ/(2πV∞). To keep the same cylinder in a faster stream, the doublet has to be made stronger in proportion.' },
+        { name: 'Add circulation', ask: 'We put a clockwise vortex at the center of the cylinder. Where do the two stagnation points go?', pick: ['Up', 'Down', 'They stay'], right: 1, from: { ...setup('Lifting cylinder'), s2: 0, start: OWN }, set: setup('Lifting cylinder'), vs: true, then: 'Down, on both sides, and the cylinder stays round. The vortex speeds up the flow over the top and slows it below, so the pressure is lower above: lift, ρV∞Γ per meter of span.' }
+      ],
+      lesson: [
+        { say: 'A uniform stream. The lines are streamlines at equal steps of the stream function, so the same flow passes between any two neighbors: where they come closer, it is faster.', set: setup('Stream only') },
+        { say: 'Add a source. Its flow is radial and falls as 1/r. Velocities add as vectors, and at one point the source just cancels the stream: a stagnation point, in orange.', set: setup('Source in a stream') },
+        { say: 'The streamline through the stagnation point divides the fluid of the stream from that of the source. No flow crosses it, so we can take it as the surface of a solid body.', set: { ...setup('Source in a stream'), V: 1.5, start: OWN } },
+        { say: 'With a sink of equal strength behind it the body closes. Drag the source and the sink together and the oval gets rounder. In the limit, with Λ times the distance kept, they become a doublet.', set: { ...setup('Rankine oval'), x1: -0.8, x2: 0.8, s1: 5, s2: -5, s: 5, start: OWN } },
+        { say: 'The doublet in the stream: a circular cylinder. The pressure is the same in front and behind, so the drag is zero. That is d’Alembert’s paradox; friction and separation are missing here.', set: setup('Cylinder') },
+        { say: 'A wall: every element gets an image below it, and the two together have no flow through the wall. The images are not drawn. Raise the vortex by its handle and watch its effect on the wall fade.', set: setup('Vortex near a wall') }
+      ]
+    },
+    make(f, v) {
+      const F = field(v), was = v.ref ? field(v.ref) : null, put = ([x, y]) => [550 + 100 * x, 420 - 100 * y], back = (x, y) => [(x - 550) / 100, (420 - y) / 100], base = v.wall ? WALL : -YM, on = v.pick.slice(-1), box = [50, 60, 1050, v.wall ? 670 : 780], B = v.divide ? F.body : null;
+      const clip = l => { const out = [[]]; l.forEach(q => { if (abs(q[0]) <= XM && q[1] <= YM && q[1] >= base - 1e-6) out[out.length - 1].push(put(q)); else if (out[out.length - 1].length) out.push([]); }); return out.filter(q => q.length > 1); };
+      if (B) { const q = B.pts.map(([x, y]) => put([max(-XM, min(XM, x)), max(base, min(YM, y))])); f.line(cut(q, 3), { fill: true, w: 0.01, c: GRAY }); }
+      contours(F, STEP, put, -XM, XM, base, YM).forEach(l => { if (l.length < 4) return; const p = l.map(put); f.line(cut(p, 2), { w: 2, c: GREEN }); if (l.length > 24) { const m = round(l.length * 0.35), u = F.vel(...l[m]), s = hypot(...u); if (s > 1e-6 && abs(l[m][0]) < XM - 0.3) f.arrow(p[m], [p[m][0] + 20 * u[0] / s, p[m][1] - 20 * u[1] / s], { w: 2.4, c: GREEN }); } });
+      if (was && v.divide) was.lines.forEach(l => clip(cut(l.pts, 3)).forEach(q => f.line(q, OLD)));
+      if (v.divide) F.lines.forEach(l => clip(cut(l.pts, 2)).forEach(q => f.line(q, { c: ORANGE, w: 4.5 })));
+      if (v.divide) F.stag.forEach(q => { if (abs(q[0]) < XM && q[1] < YM && q[1] >= base - 1e-6) f.dot(put(q), { c: ORANGE, w: 13 }); });
+      if (v.wall) f.wall(put([-XM, WALL]), put([XM, WALL]));
+      const shown = {}; F.E.forEach(e => { const p = put([e.x, e.y]), k = `${e.x.toFixed(1)}|${e.y.toFixed(1)}`, i = (shown[k] = (shown[k] || 0) + 1); f.text(p[0] + 20, p[1] - 24 * i - 2, `${called(e)} ${fx(e.s, abs(e.s * 2 % 1) > 1e-6 ? 2 : 1)}`, { at: 0, size: 24, c: String(e.i) === on ? ORANGE : K, halo: true }); });
+      if (F.V) f.arrow([50, 28], [50 + 70 * min(1.6, F.V), 28], { c: GREEN }).text(60 + 70 * min(1.6, F.V), 28, ` V_∞ = ${fx(F.V, 2)} m/s`, { at: 0, size: 26, c: GREEN }); else f.text(50, 28, 'No free stream', { at: 0, size: 26, c: GREEN });
+      if (!F.E.length) f.text(550, 740, 'Choose a kind for element 1 to add a source, a vortex or a doublet.', { size: 24 });
+      // the pressure along the dividing streamline, or the speed along the wall
+      const cpWall = G => range(81, i => { const x = -XM + i / 8, q = G.vel(x, WALL); return [x, G.V ? 1 - q[0] ** 2 / G.V ** 2 : abs(q[0])]; }), X = 1190, wallToo = v.wall; let Q = null, plot = null;
+      const sidesOf = (G, wall) => (wall ? [{ cp: cpWall(G) }] : G.body && G.V ? G.body.sides : []), mine = sidesOf(F, wallToo), theirs = was && !!v.ref.wall === !!v.wall && !!was.V === !!F.V ? sidesOf(was, wallToo) : [], speedToo = wallToo && !F.V, clipX = l => l.filter(q => abs(q[0]) <= XM);
+      if (mine.length) {
+        const sg = speedToo ? 1 : -1, vals = [...mine, ...theirs].flatMap(l => clipX(l.cp).map(q => sg * q[1])), hi = f.reach(0, max(0.5, ...vals) * 1.08), lo = speedToo ? 0 : -1, st = nice((hi - lo) / 4.5);
+        Q = f.axes({ x: X, y: 100, w: 320, h: 235, xr: [-XM, XM], yr: [lo, hi], xt: [-4, -2, 0, 2, 4], yt: [], dx: 0, xl: 'x', yl: '', zero: !speedToo }); for (let y = Math.ceil(lo / st) * st; y <= hi + 1e-9; y += st) { const q = Q(-XM, y); f.line([q, [q[0] - 9, q[1]]], { w: 3 }).text(q[0] - 16, q[1], fx(sg * y, st < 1 ? 1 : 0), { size: 24, at: 1 }); }
+        f.text(X, 34, wallToo ? (speedToo ? 'Speed along the wall, m/s' : 'C_p along the wall') : 'C_p along the body, up is negative', { at: 0, size: 26 }); const line = (l, o) => { const p = clipX(l.cp).map(q => Q(q[0], sg * q[1])); f.line(cut(p, wallToo ? 1 : 3), o); };
+        theirs.forEach(l => line(l, OLD)); mine.forEach((l, i) => line(l, { c: wallToo || (F.body && F.body.loop) ? K : i ? RED : BLUE, ...(i ? { dash: 'dash' } : {}) })); if (!wallToo && mine.length > 1) f.text(X + 330, 72, 'Upper side', { at: 1, size: 24, c: BLUE }).text(X + 200, 72, 'Lower side, dashed', { at: 1, size: 24, c: RED });
+        plot = { mine, sg };
+      } else f.text(X - 60, 200, F.V ? 'No dividing streamline encloses a body.' : 'C_p needs a free stream.', { at: 0, size: 26, c: GRAY });
+      // the table
+      const lift = G => (G === F ? v.wall : v.ref.wall) || !G.V ? null : 1.225 * G.V * G.sum(VORTEX);
+      const facts = G => { const b = G.body, g = G.stag.filter(q => abs(q[0]) <= XM && abs(q[1]) <= YM).length, L = lift(G), wide = b && (b.closed ? b.high : abs(G.sum(SOURCE)) / G.V); return [['Free stream V_∞, m/s', fx(G.V, 2)], ['Sum of sources Λ, m²/s', fx(G.sum(SOURCE), 2)], ['Circulation Γ, m²/s', fx(G.sum(VORTEX), 2)], ['Stagnation points in view', String(g), ORANGE], ['Body', b ? (b.closed ? 'closed' : 'open') : 'none'], ['Body height, m', b ? fx(wide, 2) : '–'], ['Lowest C_p on the body', b && b.least != null ? fx(b.least, 2) : '–', BLUE], ['Lift in air, N/m', L == null ? '–' : fx(L, 2)]]; };
+      rows(f, 1130, 452, facts(F), v, was && facts(was)); f.text(1130, 782, 'Length unit: 1 m, one tenth of the width of the view', { at: 0, size: 20, c: GRAY });
+      const near5 = x => round(x * 20) / 20;
+      f.handles = F.E.slice().sort((a, b) => (String(a.i) === on) - (String(b.i) === on)).map(e => { const p = put([e.x, e.y]); return { name: 'x' + e.i, x: p[0], y: p[1], to: (x, y) => { const q = back(x, y); return { ['x' + e.i]: max(-4.8, min(4.8, near5(q[0]))), ['y' + e.i]: max(v.wall ? WALL + 0.3 : -3.4, min(3.4, near5(q[1]))), pick: 'Element ' + e.i }; } }; });
+      // what a tap explains
+      const N = x => n(x, 2), sign = x => (x < 0 ? '-' : '+') + N(abs(x));
+      const PSI = { [SOURCE]: e => tx`\psi=\frac{\Lambda}{2\pi}\,\theta,\qquad V_r=\frac{\Lambda}{2\pi r}=\frac{${N(e.s)}}{2\pi r}`, [VORTEX]: e => tx`\psi=\frac{\Gamma}{2\pi}\ln r,\qquad V_\theta=-\frac{\Gamma}{2\pi r}=-\frac{${N(e.s)}}{2\pi r}`, [DOUBLET]: e => tx`\psi=-\frac{\kappa}{2\pi}\,\frac{\sin\theta}{r}${F.V && e.s > 0 ? tx`,\qquad R=\sqrt{\frac{\kappa}{2\pi V_\infty}}=${N(Math.sqrt(e.s / TAU / F.V))}` : ''}` };
+      const SAY = { [SOURCE]: 'Radial flow. The strength is the volume flow per meter of depth; negative for a sink.', [VORTEX]: 'Circular flow, clockwise for a positive strength. It is irrotational everywhere but at its center.', [DOUBLET]: 'A source and a sink brought together with strength times distance kept. Alone in a stream along x it makes a cylinder of radius R.' };
+      const point = (x, y) => { const q = F.vel(x, y), parts = F.all.map(e => F.one(e, x, y)), few = parts.length <= 4, s = hypot(...q); return { title: `At x = ${fx(x, 2)}, y = ${fx(y, 2)}`, tex: tx`u=${few ? N(F.V) + parts.map(p => sign(p[0])).join('') + '=' : ''}${N(q[0])},\qquad v=${few && parts.length ? parts.map(p => sign(p[1])).join('').replace(/^\+/, '') + '=' : ''}${N(q[1])}\\ V=${N(s)}\ \text{m/s}${F.V ? tx`,\qquad C_p=1-\frac{V^2}{V_\infty^2}=${N(1 - s * s / F.V ** 2)}` : ''}`, say: `The velocities of the ${F.V ? 'free stream and of all' : ''} elements${v.wall ? ', images included,' : ''} add as vectors. Laplace’s equation is linear, so the sum is a solution too.`.replace('  ', ' ') }; };
+      const stagTip = q => ({ title: 'Stagnation point', tex: tx`u=v=0\ \text{at}\ x=${N(q[0])},\ y=${N(q[1])}${F.V ? tx`\ \Rightarrow\ C_p=1` : ''}`, say: 'The elements cancel the free stream here. The orange streamlines through this point divide the flow.', at: put(q) });
+      const bodyTip = () => (F.body ? { title: F.body.closed ? 'A closed body' : 'A half-body', tex: F.body.closed ? tx`\sum\Lambda_i=${N(F.sum(SOURCE))}\ \text{inside it},\qquad \text{height}=${N(F.body.high)}\ \text{m}` : tx`\text{width far downstream}=\frac{\Lambda}{V_\infty}=\frac{${N(abs(F.sum(SOURCE)))}}{${N(F.V)}}=${N(abs(F.sum(SOURCE)) / F.V)}\ \text{m}`, say: 'No flow crosses a streamline, so this one can be replaced by a solid surface. What happens inside does not matter to the flow outside.' } : { title: 'No body', tex: tx`\sum\Lambda_i=${N(F.sum(SOURCE))}`, say: 'No dividing streamline encloses a region in this flow.' });
+      const table = [() => ({ title: 'Free stream', tex: tx`\psi=V_\infty\,y=${N(F.V)}\,y`, say: 'Uniform flow along x.' }), () => ({ title: 'Net source strength', tex: tx`\sum\Lambda_i=${N(F.sum(SOURCE))}\ \text{m}^2/\text{s}`, say: 'Zero for a closed body: what the sources give, the sinks must take in.' }), () => ({ title: 'Circulation', tex: tx`\Gamma=-\oint\mathbf V\cdot\mathrm d\mathbf s=${N(F.sum(VORTEX))}\ \text{m}^2/\text{s}`, say: 'Around any curve that encloses all elements, counterclockwise. Only the vortices contribute.' }),
+        () => (F.stag.length ? stagTip(F.stag[0]) : { title: 'No stagnation point', tex: tx`\mathbf V\ne0`, say: 'The velocity is nowhere zero in view.' }), bodyTip, bodyTip, () => (F.body && F.body.least != null ? { title: 'Lowest pressure on the body', tex: tx`C_p=1-\frac{V_{\max}^2}{V_\infty^2}=1-\frac{${N(Math.sqrt(1 - F.body.least) * F.V)}^2}{${N(F.V)}^2}=${N(F.body.least)}`, say: 'Bernoulli’s equation holds between any two points, because the flow is irrotational.' } : bodyTip()),
+        () => (lift(F) == null ? { title: 'Lift', tex: tx`L'=\rho V_\infty\Gamma`, say: v.wall ? 'The theorem of Kutta and Joukowski is for a body alone in a stream. Near a wall the images act on it too.' : 'Without a free stream there is no lift.' } : { title: 'Lift per meter of span', tex: tx`L'=\rho V_\infty\Gamma=1.225\times ${N(F.V)}\times ${N(F.sum(VORTEX))}=${N(lift(F))}\ \text{N/m}`, say: 'The theorem of Kutta and Joukowski, for all elements together. The drag of a closed body is zero.' })];
+      f.tip = (x, y) => {
+        if (x > 1115 && y > 430 && y < 755) return table[max(0, min(7, round((y - 452) / 40)))]();
+        if (x > 1130 && y < 400) { if (!plot) return bodyTip(); const at = (x - X) / 32 - XM; let b = null; plot.mine.forEach(l => clipX(l.cp).forEach(q => { const p = Q(q[0], plot.sg * q[1]), d = hypot(p[0] - x, (p[1] - y) / 2); if (!b || d < b.d) b = { d, q, p }; })); if (!b) return null; return speedToo ? { title: `On the wall, x = ${fx(b.q[0], 2)}`, tex: tx`V=|u|=${N(b.q[1])}\ \text{m/s}`, say: 'Element and image give the same velocity along the wall, and opposite velocities through it.', at: b.p } : { title: `${wallToo ? 'On the wall' : 'On the body'}, x = ${fx(b.q[0], 2)}`, tex: tx`C_p=1-\left(\frac{V}{V_\infty}\right)^2=1-${N(Math.sqrt(max(0, 1 - b.q[1])))}^2=${N(b.q[1])}`, say: 'Bernoulli’s equation with the speed along this streamline.', at: b.p }; }
+        if (x < box[0] || x > box[2] || y < box[1] || y > box[3]) return null; const q = back(x, y); if (v.divide) for (const s of F.stag) if (hypot(s[0] - q[0], s[1] - q[1]) < 0.16) return stagTip(s);
+        const e = F.E.find(e => hypot(e.x - q[0], e.y - q[1]) < 0.22 || (q[0] > e.x + 0.15 && q[0] < e.x + 1.3 && q[1] > e.y + 0.1 && q[1] < e.y + 0.4)); if (e) return { title: `${called(e)}, ${words[e.k][1]} = ${fx(e.s, 2)} ${words[e.k][2]}`, tex: PSI[e.k](e), say: SAY[e.k] };
+        return F.near(...q) < 0.05 ? null : point(...q);
+      };
+      f.flow = { box, at: (x, y) => { if (x < box[0] || x > box[2] || y < box[1] || y > box[3]) return null; const q = back(x, y); if (F.near(...q) < 0.1) return null; const u = F.vel(...q), s = min(1, 8 / (hypot(...u) || 1)); return [130 * u[0] * s, -130 * u[1] * s]; } };
+      terms(f, 'steady, plane, inviscid, incompressible and irrotational flow. Lines at steps of 0.5 m²/s in ψ. No boundary layer, wake or separation.');
+      const b = F.body; return b ? `${b.closed ? 'The dividing streamline closes: a body' : 'The dividing streamline stays open: a half-body'} ${fx(b.closed ? b.high : abs(F.sum(SOURCE)) / F.V, 2)} m ${b.closed ? 'high' : 'wide far downstream'}${b.least != null ? `, with a lowest Cp of ${fx(b.least, 2)}` : ''}.` : F.stag.length ? `${F.stag.length === 1 ? 'One stagnation point' : F.stag.length + ' stagnation points'}, and no streamline that encloses a body.` : 'No stagnation point: drag an element, or add one.';
+    }
+  });
+})();
+
+/* ---------- TeX to MathML, for equations whose numbers change on the page ----------
+   The build sets the fixed equations of a page with MathJax. Those of the playgrounds carry the current numbers, so they are set
+   here, in the browser, as MathML. Only the commands below are known; any other throws, and tools/check-playgrounds.js reads
+   the equations of every playground at many points. A line break \\ starts a new row. */
+const texToMathML = (function () {
+  const SYMBOL = { alpha: 'α', beta: 'β', gamma: 'γ', delta: 'δ', varepsilon: 'ε', zeta: 'ζ', theta: 'θ', lambda: 'λ', mu: 'μ', nu: 'ν', pi: 'π', rho: 'ρ', sigma: 'σ', tau: 'τ', phi: 'φ', psi: 'ψ', kappa: 'κ', omega: 'ω', Gamma: 'Γ', Lambda: 'Λ', Delta: 'Δ', Sigma: 'Σ', infty: '∞' };
+  const OPERATOR = { times: '×', cdot: '⋅', Rightarrow: '⇒', rightarrow: '→', ge: '≥', le: '≤', ne: '≠', approx: '≈', propto: '∝', circ: '∘', dots: '…', '%': '%', '{': '{', '}': '}' };
+  const SPACE = { ',': 0.167, ':': 0.222, ';': 0.278, '!': -0.167, ' ': 0.25, quad: 1, qquad: 2 };
+  const BIG = { sum: '∑', int: '∫', oint: '∮' }, WORD = ['sin', 'cos', 'tan', 'cot', 'ln', 'max', 'min'];
+  const ACCENT = { dot: '˙', hat: '^', tilde: '~', overline: '¯' };
+  const STYLE = { mathrm: 'normal', mathbf: 'bold', boldsymbol: 'bold' };
+  const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const mo = (s, more = '') => `<mo${more}>${esc(s)}</mo>`, row = l => (l.length === 1 ? l[0] : `<mrow>${l.join('')}</mrow>`);
+  const PRIMES = ['', '′', '″', '‴'];
+  return function (tex) {
+    const t = tex.match(/\\text\{[^}]*\}|\\[a-zA-Z]+|\\[\s\S]|\d+(?:\.\d+)?|\s+|[\s\S]/g).filter(x => x.trim() || x[0] === '\\'); let i = 0;
+    const fail = m => { throw new Error(`${m} in the equation ${tex}`); };
+    const raw = () => { if (t[i++] !== '{') fail('A { is missing'); let s = '', d = 1; for (; i < t.length; i++) { if (t[i] === '{') d++; if (t[i] === '}' && !--d) { i++; return s; } s += t[i]; } return fail('A } is missing'); };
+    const delim = () => { const x = t[i++]; return x === '.' ? '' : x === '\\{' ? '{' : x === '\\}' ? '}' : x; };
+    const arg = () => { if (t[i] !== '{') return atom(); i++; const l = list(x => x === '}'); if (t[i++] !== '}') fail('A } is missing'); return row(l); };
+    function atom() {
+      const x = t[i++]; if (x == null) fail('Something is missing');
+      if (x === '{') { i--; return arg(); }
+      if (/^\d/.test(x)) return `<mn>${x}</mn>`;
+      if (/^[a-zA-ZͰ-Ͽ]$/.test(x)) return `<mi>${x}</mi>`;
+      if (x[0] !== '\\') return x === '-' ? mo('−') : '()[]|'.includes(x) ? mo(x, ' stretchy="false"') : /^[=+/<>,.:;'−–*]$/.test(x) ? mo(x) : fail(`${x} is not known`);
+      const c = x.slice(1);
+      if (SYMBOL[c]) return `<mi${/[A-Z]/.test(c) ? ' mathvariant="normal"' : ''}>${SYMBOL[c]}</mi>`;
+      if (OPERATOR[c]) return mo(OPERATOR[c]); if (c in SPACE) return `<mspace width="${SPACE[c]}em"></mspace>`;
+      if (BIG[c]) return mo(BIG[c], ' largeop="true"'); if (WORD.includes(c)) return `<mi>${c}</mi>`;
+      if (c === 'dd') return '<mi mathvariant="normal">d</mi>';
+      if (c === 'frac') { const a = arg(); return `<mfrac>${a}${arg()}</mfrac>`; }
+      if (c === 'tfrac') { const a = arg(); return `<mstyle displaystyle="false" scriptlevel="0"><mfrac>${a}${arg()}</mfrac></mstyle>`; }
+      if (c === 'sqrt') return `<msqrt>${arg()}</msqrt>`;
+      if (c.startsWith('text{')) return `<mtext>${esc(c.slice(5, -1)).replace(/^ | $/g, '\u00a0')}</mtext>`;
+      if (ACCENT[c]) return `<mover accent="true">${arg()}<mo${c === 'overline' ? ' stretchy="true"' : ''}>${ACCENT[c]}</mo></mover>`;
+      if (STYLE[c]) { const s = t[i] === '{' ? raw() : t[i++]; return s.length === 1 && c === 'mathrm' ? `<mi mathvariant="normal">${s}</mi>` : `<mi style="font-weight:${STYLE[c]};font-style:normal">${esc(SYMBOL[s.slice(1)] || s)}</mi>`; }
+      if (c === 'left') { const a = delim(), l = list(q => q === '\\right'); if (t[i++] !== '\\right') fail('A \\right is missing'); const b = delim(), side = (d, f) => (d ? mo(d, ` stretchy="true" form="${f}"`) : ''); return `<mrow>${side(a, 'prefix')}${l.join('')}${side(b, 'postfix')}</mrow>`; }
+      if (c === 'bigg') return mo(delim(), ' stretchy="true" minsize="2.4em"');
+      return fail(`${x} is not known`);
+    }
+    function list(end) {
+      const out = [];
+      while (i < t.length && !end(t[i])) {
+        const at = t[i], under = at === '\\sum' || at === '\\max' || at === '\\min'; let base = atom(), sub = null, sup = null, prime = 0;
+        while (t[i] === '_' || t[i] === '^' || t[i] === "'") { if (t[i] === "'") { prime++; i++; } else if (t[i++] === '_') sub = arg(); else sup = arg(); }
+        if (prime) sup = row([mo(PRIMES[prime]), ...(sup ? [sup] : [])]);
+        const k = under ? ['munder', 'mover', 'munderover'] : ['msub', 'msup', 'msubsup'];
+        if (sub || sup) base = `<${k[sub ? (sup ? 2 : 0) : 1]}>${base}${sub || ''}${sup || ''}</${k[sub ? (sup ? 2 : 0) : 1]}>`; out.push(base);
+      }
+      return out;
+    }
+    const lines = []; while (i < t.length) { lines.push(row(list(x => x === '\\\\'))); i++; }
+    return `<math display="block">${lines.length > 1 ? `<mtable displaystyle="true" columnalign="left" rowspacing="0.6em">${lines.map(l => `<mtr><mtd style="text-align:left">${l}</mtd></mtr>`).join('')}</mtable>` : lines[0]}</math>`;
+  };
+})();
+
+/* The theme button and the offline copy, on every page. */
+(() => {
+  const root = document.documentElement, dark = () => (root.dataset.theme || (matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light')) === 'dark', b = document.getElementById('bTheme');
+  if (b) b.onclick = () => { root.dataset.theme = dark() ? 'light' : 'dark'; try { localStorage.setItem('theme', root.dataset.theme); } catch (e) { /* none */ } };
+  if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) navigator.serviceWorker.register(document.querySelector('meta[name=root]').content + 'sw.js').catch(() => {});
+})();
+
+/* =====================================================================
+   The page of a playground: controls, figure, moving tracers, the equation
+   behind a point, two cases, tutorial and questions. The figure itself is
+   made by the playground's figure.js; its format is in figures.js.
+   ===================================================================== */
+(function () {
+  const $ = id => document.getElementById(id), W = 1600, H = 900, { abs, min, max, hypot } = Math;
+  const game = Play.list[0], { runs = [], steps = [], lesson = [], glide } = game.play, SVG = 'http://www.w3.org/2000/svg';
+  const svg = $('pg_svg'), stage = $('pg_stage'), scroller = $('pg_fig'), tip = $('pg_tip'), esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const make = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.innerHTML = rich(text); return e; };
+  // Symbols in running text: p₀, Cp, pB, Ae/At and the like get real subscripts
+  const DIGIT = { '₀': '0', '₁': '1', '₂': '2', '₃': '3', '₄': '4', '₅': '5', 'ₓ': 'x', 'ₛ': 's', 'ₙ': 'n' };
+  const rich = t => esc(t).replace(/[₀-₉ₓₛₙ]+(?:,[₀-₉ₓₛₙ]+)*/g, s => `<sub>${[...s].map(c => DIGIT[c] || c).join('')}</sub>`).replace(/\bV∞/g, 'V<sub>∞</sub>')
+    .replace(/\b[Cc][pldf]\b|\bC(?:L|Di?)\b|\bp[Be]\b|\bAe\b|\bAt(?=<sub>)|(?<=\/)At\b|\bc[tr]\b/g, m => `${m[0]}<sub>${m.slice(1)}</sub>`).replace(/<\/sub><sub>/g, '');
+  const button = (text, fn, cls = '') => { const b = make('button', ('mini ' + cls).trim(), text); b.type = 'button'; b.onclick = fn; return b; };
+
+  /* ---------- the figure ---------- */
+  const ruler = document.createElement('canvas').getContext('2d'), widthOf = (t, size) => { ruler.font = `100px "Source Sans 3", system-ui, sans-serif`; return ruler.measureText(t).width * size / 100; };
+  const color = c => (/^[a-z-]+$/.test(c) ? `var(--${c})` : c), r1 = x => +x.toFixed(1), points = l => l.map(q => r1(q[0]) + ',' + r1(q[1])).join(' ');
+  function mark(m) {
+    const c = color(m.c);
+    if (m.text != null) return `<text x="${r1(m.x)}" y="${r1(m.y + 0.97 * m.size)}" style="fill:${c};font-size:${r1(m.size)}px${m.halo ? ';paint-order:stroke;stroke:var(--bg);stroke-width:7px;stroke-linejoin:round' : ''}">${esc(m.text)}</text>`;
+    const dash = m.dash === 'dash' ? ` stroke-dasharray="${r1(1.6 * m.w + 8)} ${r1(2.4 * m.w + 8)}"` : m.dash ? ` stroke-dasharray="0.01 ${r1(1.6 * m.w + 7)}"` : '';
+    if (m.arrow) {
+      const [a, b] = m.arrow, l = hypot(b[0] - a[0], b[1] - a[1]), h = min(0.5 * l, 8 + 2.8 * m.w), u = [(b[0] - a[0]) / l, (b[1] - a[1]) / l], e = [b[0] - 0.9 * h * u[0], b[1] - 0.9 * h * u[1]], s = 0.38 * h;
+      return `<polyline points="${points([a, e])}" fill="none" style="stroke:${c}" stroke-width="${m.w}" stroke-linecap="butt"${dash}/><polygon points="${points([b, [b[0] - h * u[0] - s * u[1], b[1] - h * u[1] + s * u[0]], [b[0] - h * u[0] + s * u[1], b[1] - h * u[1] - s * u[0]]])}" style="fill:${c}"/>`;
+    }
+    if (m.area) return `<polygon points="${points(m.pts)}" style="fill:${c}"/>`;
+    return `<polyline points="${points(m.pts)}" style="fill:${m.fill ? 'color-mix(in srgb,' + c + ' 14%,var(--bg))' : 'none'};stroke:${c}" stroke-width="${m.w}" stroke-linejoin="round" stroke-linecap="round"${dash}/>`;
+  }
+  const first = Object.fromEntries(game.params.map(p => [p.name, p.v]));
+  const now = { v: { ...first }, held: [], flow: null, tip: null, handles: [], bad: false };     // what is on the page
+  let run = null, next = null, mode = 'explore', dragged = null;
+
+  function show(v, asIs) {             // draws the figure for the values v; false when they cannot be used
+    if (game.play.carry && !asIs) v = game.play.carry(v, now.v);
+    let marks, note; $('pg_bad').hidden = true;
+    try {
+      const b = Play.build(game.id, v, widthOf, now.held); marks = b.marks; note = b.note;
+      Object.assign(now, { v: b.v, held: b.held, flow: b.flow || null, tip: b.tip || null, handles: b.handles || [], bad: false });
+    } catch (e) {
+      if (!e.theory) { $('pg_bad').innerHTML = rich(e.message + ' The figure is unchanged.'); $('pg_bad').hidden = false; return false; }
+      marks = Play.refuse(game.id, v, e.message, widthOf); note = e.message; Object.assign(now, { v, flow: null, tip: null, bad: true });      // the handles stay, to go back
+    }
+    svg.innerHTML = marks.map(mark).join('') + now.handles.map(h => `<circle class="grip${dragged === h.name ? ' on' : ''}" data-name="${h.name}" cx="${r1(h.x)}" cy="${r1(h.y)}" r="11"/>`).join('');
+    $('pg_note').innerHTML = rich(note); $('pg_note').classList.toggle('playbad', now.bad); sync(); if (tipAt) explain(tipAt); stir(); return true;
+  }
+  const plain = v => { const o = { ...v }; delete o.ref; delete o.tag; return o; };
+  function set(name, x) {             // one value, or an object of several
+     stop(); if (!next) requestAnimationFrame(() => { const v = next; next = null; if (v) show(v); }); next = { ...(next || now.v), ...(typeof name === 'object' ? name : { [name]: x }) }; }
+  function jump(v) { next = null; show(v, true); }      // to values that are right as they are
+
+  /* ---------- controls ---------- */
+  const syncs = [];
+  function sync() { syncs.forEach(f => f()); const ref = now.v.ref; $('pg_compare').setAttribute('aria-pressed', !!ref); $('pg_compare').textContent = ref ? 'Stop comparing' : 'Compare two cases'; $('pg_swap').hidden = !ref; if (ref) $('pg_swap').textContent = `Change case ${now.v.tag === 'A' ? 'B' : 'A'}`; }
+  game.params.filter(p => !p.hidden).forEach(p => {
+    const id = 'pg_' + p.name, box = make('div', 'ctl'), label = make('label'); label.append(make('span', '', p.label)); label.htmlFor = id;
+    if (p.lo != null) {
+      const [a, b, st] = p.slide || [p.lo, p.hi, p.step], row = make('div', 'row'), r = make('input'), t = make('input');
+      Object.assign(r, { type: 'range', min: a, max: b, step: st }); r.setAttribute('aria-label', p.label + ', slider'); Object.assign(t, { type: 'number', id, min: p.lo, max: p.hi, step: 'any' });
+      r.oninput = () => set(p.name, +r.value); t.oninput = () => { const x = parseFloat(t.value); if (isFinite(x) && x >= p.lo && x <= p.hi) set(p.name, x); }; t.onblur = () => sync();
+      row.append(r, t); box.append(label, row); syncs.push(() => { r.value = now.v[p.name]; if (document.activeElement !== t) t.value = +(+now.v[p.name]).toFixed(3); });
+    } else if (p.of) {
+      const s = make('select'); s.id = id; p.of.forEach(o => { const e = document.createElement('option'); e.textContent = e.value = o; s.append(e); }); s.onchange = () => set(p.name, s.value);
+      box.append(label, s); syncs.push(() => { s.value = now.v[p.name]; });
+    } else if (p.text) {
+      const t = make('input'); Object.assign(t, { type: 'text', id, inputMode: 'numeric', maxLength: 5, autocomplete: 'off' }); t.oninput = () => { if (/^\d{4,5}$/.test(t.value.trim())) set(p.name, t.value.trim()); }; t.onchange = () => set(p.name, t.value.trim());
+      box.append(label, t); syncs.push(() => { if (document.activeElement !== t) t.value = now.v[p.name]; });
+    } else {
+      const c = make('input'); c.type = 'checkbox'; c.id = id; box.className = 'check'; c.onchange = () => set(p.name, c.checked); box.append(c, label); syncs.push(() => { c.checked = !!now.v[p.name]; });
+    }
+    $('pg_controls').append(box);
+  });
+  $('pg_reset').onclick = () => { stop(); now.held = []; jump({ ...first }); };
+
+  /* ---------- runs: through [{ set, s }], to the values set in s seconds ---------- */
+  function play(path, label) {
+    stop(); next = null; const me = run = { label }; let i = 0, from = now.v, t0 = performance.now(); runButtons();
+    const step = t => {
+      if (run !== me) return; const { set: to, s } = path[i], k = s ? min(1, max(0, t - t0) / 1000 / s) : 1, v = { ...from };
+      for (const n in to) v[n] = k === 1 ? to[n] : typeof to[n] === 'number' ? from[n] + (to[n] - from[n]) * k : from[n];
+      show(v, path[i].asIs); if (k === 1) { from = now.v; t0 = t; if (++i === path.length) { stop(); return; } } requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }
+  function stop() { if (run) { run = null; runButtons(); } }
+  function runButtons() { [...$('pg_runs').children].forEach(b => { const on = !!run && run.label === b.dataset.name; b.textContent = on ? 'Stop' : b.dataset.name; b.setAttribute('aria-pressed', on); }); }
+  runs.forEach(r => { const b = button(r.name, () => { if (run && run.label === r.name) stop(); else play(r.path(now.v), r.name); }); b.dataset.name = r.name; $('pg_runs').append(b); });
+
+  /* ---------- two cases: the one shown is changed by the controls, the other stays behind it in gray ---------- */
+  $('pg_compare').onclick = () => { stop(); const v = now.v; jump(v.ref ? plain(v) : { ...v, ref: v, tag: 'B' }); if (mode === 'explore') explore(v.ref ? '' : 'Case A is kept in gray. The controls now change case B.'); };
+  $('pg_swap').onclick = () => { stop(); const v = now.v; jump({ ...v.ref, ref: plain(v), tag: v.tag === 'A' ? 'B' : 'A' }); };
+  // To the values of a question or a step of the tutorial. from = where it begins; vs = keep that beside the result, as case A.
+  function toCase(q, begun) {
+    let v = plain(now.v); if (q.from && !begun) v = { ...v, ...q.from };
+    jump(q.vs ? { ...v, ref: v, tag: 'B' } : v); const n = Object.fromEntries(Object.entries(q.set).filter(([k, x]) => typeof x === 'number' && x !== v[k] && (!glide || glide.includes(k))));
+    play([...(Object.keys(n).length ? [{ set: n, s: 1.2 }] : []), { set: q.set, s: 0, asIs: !!glide }], '');
+  }
+
+  /* ---------- explore, tutorial, questions ---------- */
+  const say = (text, acts) => { const l = [make('p', '', text)]; if (acts) { const a = make('div', 'acts'); a.append(...acts); l.push(a); } $('pg_say').replaceChildren(...l); };
+  function explore(text) { say(text || `${game.play.about} Select any part of the figure for the equation behind it.`); }
+  function tutorial(i, focus) {
+    const q = lesson[i], back = button('Back', () => tutorial(i - 1, true)), go = i < lesson.length - 1 ? button('Next', () => tutorial(i + 1, true), 'go') : button('Finish', () => pick('explore'), 'go'); back.disabled = !i;
+    say(q.say, [back, make('span', 'note num', `${i + 1} of ${lesson.length}`), go]); toCase(q); if (focus) go.focus({ preventScroll: true });
+  }
+  function question(i) {
+    const q = steps[i]; stop(); jump({ ...plain(now.v), ...q.from });
+    const others = steps.map((s, j) => { const b = button(String(j + 1), () => question(j)); b.setAttribute('aria-label', `Question ${j + 1}: ${s.name}`); if (j === i) b.setAttribute('aria-current', 'true'); return b; });
+    const answer = k => {
+      picks.forEach((b, j) => { b.disabled = true; if (j === q.right) b.classList.add('yes'); else if (j === k) b.classList.add('no'); }); see.remove();
+      $('pg_say').append(make('p', '', (k == null ? '' : k === q.right ? 'Right. ' : 'Not this one. ') + q.then)); toCase(q, true);
+      if (i < steps.length - 1) { const n = button('Next question', () => question(i + 1), 'go'); picks[picks.length - 1].after(n); n.focus({ preventScroll: true }); }
+    };
+    const picks = q.pick.map((p, k) => button(p, () => answer(k))), see = button('Show the answer', () => answer());
+    const nav = make('span', 'nav'); nav.append(make('span', 'note', 'Question'), ...others); say(q.ask, [...picks, see, nav]);
+  }
+  function pick(m) {
+    stop(); mode = m; document.querySelectorAll('#pg_modes button').forEach(b => b.setAttribute('aria-pressed', b.dataset.mode === m)); noTip();
+    if (m === 'explore') { if (now.v.ref) jump(plain(now.v)); explore(); } else if (m === 'tutorial') tutorial(0); else question(0);
+  }
+  document.querySelectorAll('#pg_modes button').forEach(b => { b.onclick = () => pick(b.dataset.mode); });
+
+  /* ---------- the equation behind a point ---------- */
+  let tipAt = null, cross = null;      // the point explained, and the crosshair of the keyboard
+  const place = e => { const b = svg.getBoundingClientRect(); return [(e.clientX - b.left) / b.width * W, (e.clientY - b.top) / b.height * H]; };
+  function noTip() { tipAt = null; tip.hidden = true; pointer(); }
+  function pointer(p) {                // a ring at the point explained, and the crosshair
+    svg.querySelectorAll('.spot').forEach(e => e.remove()); const g = document.createElementNS(SVG, 'g'); g.setAttribute('class', 'spot');
+    g.innerHTML = (p ? `<circle cx="${r1(p[0])}" cy="${r1(p[1])}" r="9" style="fill:none;stroke:var(--accent)" stroke-width="4"/>` : '') + (cross ? `<path d="M${cross[0] - 24} ${cross[1]}h48M${cross[0]} ${cross[1] - 24}v48" style="stroke:var(--accent)" stroke-width="3"/>` : ''); svg.append(g);
+  }
+  function explain(p) {
+    const q = now.tip && now.tip(...p); if (!q) { noTip(); return; } tipAt = p;
+    const eq = make('div', 'eq'); eq.innerHTML = texToMathML(q.tex); const shut = make('button', 'shut', '×'); shut.type = 'button'; shut.setAttribute('aria-label', 'Close the explanation'); shut.onclick = e => { e.stopPropagation(); noTip(); };
+    tip.replaceChildren(make('b', '', q.title), eq, make('p', '', q.say || ''), shut); tip.hidden = false; pointer(q.at || p);
+    const k = stage.clientWidth / W, [x, y] = (q.at || p).map(z => z * k), left = scroller.scrollLeft, right = left + scroller.clientWidth; tip.style.left = tip.style.top = 0; tip.style.maxWidth = min(560, scroller.clientWidth - 12) + 'px';
+    const w = tip.offsetWidth, h = tip.offsetHeight, end = stage.clientHeight, up = y - h - 16, down = y + 16;
+    let a = max(left + 4, min(right - w - 4, x - w / 2)), b = up >= 4 ? up : down; if (up < 4 && down + h > end - 4) { b = max(4, end - h - 4); a = x > (left + right) / 2 ? max(left + 4, x - w - 18) : min(right - w - 4, x + 18); }
+    tip.style.left = a + 'px'; tip.style.top = b + 'px';
+  }
+  stage.addEventListener('click', e => { if (tip.contains(e.target) || e.target.classList.contains('grip')) return; cross = null; explain(place(e)); });
+  stage.addEventListener('keydown', e => {
+    if (e.target !== stage) { if (e.key === 'Escape') { noTip(); stage.focus(); } return; }
+    const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key], s = e.shiftKey ? 80 : 20;
+    if (d) { cross = cross ? [max(0, min(W, cross[0] + d[0] * s)), max(0, min(H, cross[1] + d[1] * s))] : [W / 3, H / 4]; pointer(); e.preventDefault(); } else if (e.key === 'Enter' && cross) explain(cross); else if (e.key === 'Escape') { cross = null; noTip(); }
+  });
+  stage.addEventListener('blur', () => { if (cross) { cross = null; pointer(tipAt); } });
+
+  /* ---------- points to drag ---------- */
+  svg.addEventListener('pointerdown', e => { const n = e.target.dataset && e.target.dataset.name; if (!n) return; dragged = n; stop(); noTip(); svg.setPointerCapture(e.pointerId); e.preventDefault(); });
+  svg.addEventListener('pointermove', e => { const h = dragged && now.handles.find(q => q.name === dragged); if (!h) return; const q = h.to(...place(e)); set(...(typeof q === 'object' ? [q] : [h.name, q])); });
+  ['pointerup', 'pointercancel'].forEach(k => svg.addEventListener(k, () => { if (dragged) { dragged = null; svg.querySelectorAll('.grip.on').forEach(c => c.classList.remove('on')); } }));
+  // A finger on a handle moves it, not the page
+  svg.addEventListener('touchstart', e => { if (e.target.classList.contains('grip')) e.preventDefault(); }, { passive: false });
+
+  /* ---------- tracers that move with the flow ---------- */
+  const cv = $('pg_flow'), trace = $('pg_trace'); let specks = null, seen = true; trace.checked = !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  $('pg_tracebox').hidden = !!game.play.still; trace.onchange = () => stir(); if (window.IntersectionObserver) new IntersectionObserver(l => { seen = l[l.length - 1].isIntersecting; stir(); }).observe(cv);
+  function stir() { if (!specks && now.flow && trace.checked && seen) { specks = { list: [], t: 0 }; requestAnimationFrame(drift); } }
+  function drift(t) {
+    const c = cv.getContext('2d'), f = now.flow; if (!f || !trace.checked || !seen) { cv.width = cv.width; specks = null; return; }
+    requestAnimationFrame(drift); if (document.hidden) return;
+    const w = Math.round(cv.clientWidth * min(2, window.devicePixelRatio || 1)), h = Math.round(w * H / W); if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
+    const dt = min(0.05, (t - specks.t) / 1000 || 0), [x0, y0, y1] = f.inlet || [], any = Math.random, born = f.box ? () => ({ x: f.box[0] + (f.box[2] - f.box[0]) * any(), y: f.box[1] + (f.box[3] - f.box[1]) * any(), on: 0, left: 1 + 4 * any() }) : () => ({ x: x0, y: y0 + (y1 - y0) * any(), on: any() * 0.2 }); specks.t = t;
+    const go = (p, h) => { const a = f.at(p.x, p.y); if (!a) return false; const b = f.at(p.x + a[0] * h / 2, p.y + a[1] * h / 2) || a; p.u = b; p.x += b[0] * h; p.y += b[1] * h; return f.box ? (p.left -= h) > 0 : p.x < f.out; };
+    if (!specks.list.length) for (let i = 0; i < 170; i++) { const p = born(), k = any() * 320; for (let j = 0; j < k; j++) if (!go(p, 0.05)) Object.assign(p, born()); specks.list.push(p); }
+    c.setTransform(w / W, 0, 0, w / W, 0, 0); c.clearRect(0, 0, W, H); c.strokeStyle = getComputedStyle(cv).getPropertyValue('--stream'); c.lineWidth = 3.4; c.lineCap = 'round'; c.globalAlpha = 0.65; c.beginPath();
+    for (const p of specks.list) { if (p.on > 0) { p.on -= dt; continue; } if (!go(p, dt)) { Object.assign(p, born()); continue; } c.moveTo(p.x - p.u[0] * 0.045, p.y - p.u[1] * 0.045); c.lineTo(p.x, p.y); }
+    c.stroke();
+  }
+
+  /* ---------- first paint, and again once the font that sets the widths is there ---------- */
+  explore(); show(now.v); window.PlayPage = { game, now, show, pick, question, tutorial, explain, noTip };      // for the checks in tools/
+  if (document.fonts && document.fonts.load) document.fonts.load('100px "Source Sans 3"', 'ABab01θρ').then(() => { if (!run) show(now.v, true); });
+})();

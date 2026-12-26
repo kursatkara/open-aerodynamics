@@ -1,0 +1,16 @@
+{
+  "model": "\\hat y(x)=c_0f_0(x)+c_1f_1(x)+\\dots+c_nf_n(x)",
+  "system": "\\mathbf A\\boldsymbol c\\approx\\boldsymbol y,\\qquad A_{ij}=f_j(x_i)",
+  "problem": "\\min_{\\boldsymbol c}\\;J(\\boldsymbol c)=\\lVert\\boldsymbol y-\\mathbf A\\boldsymbol c\\rVert^2=\\sum_{i=1}^m r_i^2",
+  "normal": "\\mathbf A^{\\mathsf T}\\mathbf A\\,\\hat{\\boldsymbol c}=\\mathbf A^{\\mathsf T}\\boldsymbol y",
+  "orth": "\\mathbf A^{\\mathsf T}\\boldsymbol r=\\boldsymbol 0,\\qquad\\boldsymbol r=\\boldsymbol y-\\mathbf A\\hat{\\boldsymbol c}",
+  "line": "c_1=\\frac{\\sum(x_i-\\bar x)(y_i-\\bar y)}{\\sum(x_i-\\bar x)^2},\\qquad c_0=\\bar y-c_1\\bar x",
+  "s2": "s^2=\\frac{\\lVert\\boldsymbol r\\rVert^2}{m-p}",
+  "cov": "\\operatorname{cov}(\\hat{\\boldsymbol c})=s^2\\left(\\mathbf A^{\\mathsf T}\\mathbf A\\right)^{-1}",
+  "band": "s_{\\hat y}(x)=s\\sqrt{\\boldsymbol a^{\\mathsf T}\\left(\\mathbf A^{\\mathsf T}\\mathbf A\\right)^{-1}\\boldsymbol a},\\qquad\\boldsymbol a=\\left[f_0(x),\\dots,f_n(x)\\right]^{\\mathsf T}",
+  "loo": "e_{\\text{LOO}}=\\sqrt{\\frac1m\\sum_{i=1}^m\\left(\\frac{r_i}{1-h_i}\\right)^2}",
+  "qr": "\\mathbf A=\\mathbf Q\\mathbf R\\quad\\Rightarrow\\quad\\mathbf R\\,\\hat{\\boldsymbol c}=\\mathbf Q^{\\mathsf T}\\boldsymbol y",
+  "kappa": "\\kappa(\\mathbf A)=\\frac{\\sigma_{\\max}}{\\sigma_{\\min}},\\qquad\\kappa\\left(\\mathbf A^{\\mathsf T}\\mathbf A\\right)=\\kappa(\\mathbf A)^2",
+  "ridge": "\\min_{\\boldsymbol c}\\;\\lVert\\boldsymbol y-\\mathbf A\\boldsymbol c\\rVert^2+\\lambda\\lVert\\boldsymbol c\\rVert^2\\quad\\Rightarrow\\quad\\left(\\mathbf A^{\\mathsf T}\\mathbf A+\\lambda\\mathbf I\\right)\\hat{\\boldsymbol c}=\\mathbf A^{\\mathsf T}\\boldsymbol y",
+  "weights": "\\min_{\\boldsymbol c}\\;\\sum_{i=1}^m\\frac{\\left(y_i-\\boldsymbol a_i^{\\mathsf T}\\boldsymbol c\\right)^2}{\\sigma_i^2}"
+}

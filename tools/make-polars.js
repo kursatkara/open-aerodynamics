@@ -7,7 +7,8 @@ const path = require('path'), fs = require('fs'), { Worker, isMainThread, parent
 const VI = require('../src/shared/viscous.js'), AF = require('../src/shared/airfoil.js'), D = Math.PI / 180;
 const FOILS = { '0012': [0, 0.4, 0.12, 0, 18], '2412': [0.02, 0.4, 0.12, -6, 18], '4412': [0.04, 0.4, 0.12, -8, 18] }, RE = [1e6, 3e6, 6e6], TRIPS = { free: [1, 1], trip: [0.05, 0.05] }, NODES = [160, 140, 180, 120, 200];
 const X = Array.from({ length: 26 }, (_, i) => +((1 - Math.cos(Math.PI * i / 25)) / 2).toFixed(4));      // where the distributions are kept
-const at = (l, k) => X.map(x => { const j = l.findIndex(q => q.x >= x && q.s > 0.004); if (j < 0) return l[l.length - 1][k]; if (!j) return l[0][k]; const a = l[j - 1], b = l[j]; if (b.x - a.x < 1e-9) return b[k]; const f = Math.max(0, (x - a.x) / (b.x - a.x)); return a[k] + f * (b[k] - a[k]); });
+// a side begins at the stagnation point, which can lie on the other side of the nose: look only behind the foremost point
+const at = (l, k) => X.map(x => { const nose = l.reduce((m, q, i) => (q.x < l[m].x ? i : m), 0), j = l.findIndex((q, i) => i >= nose && q.x >= x && q.s > 0.004); if (j < 0) return l[l.length - 1][k]; if (!j) return l[0][k]; const a = l[j - 1], b = l[j]; if (b.x - a.x < 1e-9) return b[k]; const f = Math.max(0, (x - a.x) / (b.x - a.x)); return a[k] + f * (b[k] - a[k]); });
 const tidy = (l, d) => l.map(x => +x.toFixed(d));
 const keep = r => ({ cl: +r.cl.toFixed(4), cm: +r.cm.toFixed(4), cd: +r.cd.toFixed(5), cf: +r.cdf.toFixed(5), xt: tidy(r.xt, 3), up: [tidy(at(r.upper, 'u'), 3), tidy(at(r.upper, 't').map(t => t * 1e4), 2), tidy(at(r.upper, 'H'), 2)], lo: [tidy(at(r.lower, 'u'), 3), tidy(at(r.lower, 't').map(t => t * 1e4), 2), tidy(at(r.lower, 'H'), 2)] });
 
