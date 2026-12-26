@@ -1,0 +1,349 @@
+<!-- One source for the notes and the slides. The comment at the top of ../thin-airfoil-theory/section.html lists what can be used. -->
+
+<!-- ===================================================== the idea ===================================================== -->
+<section class="page" id="n-idea" data-title="The idea">
+  <div class="first">
+    <p class="eyebrow">Data-driven aerodynamics</p>
+    <h1>Fitting Data with Least Squares</h1>
+    <dl class="facts">
+      <div><dt>Level</dt><dd>Undergraduate. Two pages near the end are for graduate students.</dd></div>
+      <div><dt>Before you start</dt><dd>Matrix multiplication, derivatives, and the lift and drag coefficients of an airfoil.</dd></div>
+      <div><dt>Afterwards you can</dt><dd>fit a model to measurements, say how uncertain its coefficients are, and choose a model that is neither too simple nor too flexible.</dd></div>
+    </dl>
+  </div>
+  <div class="r"><div>
+    <h2>The idea</h2>
+    <p>A wind-tunnel test gives a table of numbers. We want a law: a lift slope, a drag polar, a formula that a flight simulator can use. A model with a few coefficients is written down, and the coefficients are chosen so that the model comes as close to the data as it can.</p>
+    <p>“Close” needs a definition. The difference between a measured value and the model is a <b>residual</b>. <b>Least squares</b> chooses the coefficients with which the sum of the squared residuals is smallest.</p>
+  </div><aside>Data in this figure: NACA 0012 at a Reynolds number of 6 million, \(\alpha\) from \(-4^\circ\) to \(12^\circ\) (Ladson, 1988). One <b>drag count</b> is \(c_d=0.0001\).</aside></div>
+  {{fig:residuals}}
+  <div class="r"><div>
+    <p>Why squares? There are three reasons:</p>
+    <ul>
+      <li>Positive and negative residuals must not cancel.</li>
+      <li>The minimum follows from a <b>linear</b> system of equations, which is solved in one step.</li>
+      <li>If the errors of the measurements are independent and follow a normal distribution, the result is the most probable one. The section on Bayesian estimation shows this.</li>
+    </ul>
+  </div><aside>Squares also have a drawback: a single bad point with a large residual pulls the curve strongly.</aside></div>
+</section>
+
+<section class="slide title" id="s-title" data-title="Fitting data with least squares">
+  <p class="eyebrow">Data-driven aerodynamics</p>
+  <h2>Fitting Data with Least Squares</h2>
+  <p class="big">From a table of measurements to a law with known uncertainty</p>
+  {{fig:residuals}}
+</section>
+
+<!-- ===================================================== the problem ===================================================== -->
+<section class="page" id="n-problem" data-title="A model as a matrix">
+  <h2>A model as a matrix</h2>
+  <div class="r"><div>
+    <p>We have \(m\) measurements \(y_i\) at the values \(x_i\). The model is a sum of known functions \(f_j\) with unknown coefficients \(c_j\):</p>
+    {{eq:model}}
+    <p>For a lift curve, \(f_0=1\) and \(f_1=\alpha\). For a drag polar we add \(f_2=c_l^2\). The model may be curved in \(x\). What matters is that it is <b>linear in the coefficients</b>. Written for all measurements at once:</p>
+    {{eq:system}}
+    <p>\(\mathbf A\) has one row for each measurement and one column for each function. With \(p=n+1\) coefficients and \(m&gt;p\) measurements, there are more equations than unknowns, and in general no \(\boldsymbol c\) satisfies all of them. We take the best one:</p>
+    {{eq:problem}}
+  </div><aside>For a parabola and three points,<br>\(\mathbf A=\begin{bmatrix}1&amp;x_1&amp;x_1^2\\1&amp;x_2&amp;x_2^2\\1&amp;x_3&amp;x_3^2\end{bmatrix}\).<br>This one is square. The parabola then passes through all three points, and nothing is left to judge the fit.</aside></div>
+  <h3>The normal equations</h3>
+  <div class="r"><div>
+    <p>At the minimum the derivative of \(J\) with respect to every \(c_j\) is zero. With \(r_i=y_i-\sum_jA_{ij}c_j\),</p>
+    <div class="eq">\[ \frac{\partial J}{\partial c_j}=-2\sum_{i=1}^mA_{ij}r_i=0\quad\text{for every }j \]</div>
+    <p>These are \(p\) linear equations. In matrix form they say that \(\mathbf A^{\mathsf T}\boldsymbol r=\boldsymbol 0\), and with \(\boldsymbol r=\boldsymbol y-\mathbf A\hat{\boldsymbol c}\) they become the <b>normal equations</b>:</p>
+    {{eq:normal}}
+    <p>The hat marks the solution. It is unique when no column of \(\mathbf A\) is a combination of the others.</p>
+  </div><aside>\(J\) is a bowl: its second derivative \(2\mathbf A^{\mathsf T}\mathbf A\) has no negative eigenvalue. The point with zero slope is therefore the minimum.</aside></div>
+</section>
+
+<section class="slide" id="s-problem" data-title="A model as a matrix">
+  <h2>More equations than unknowns</h2>
+  <div class="c2 w"><div>
+    {{eq:model}}
+    {{eq:system}}
+    <p>One row for each measurement, one column for each function.</p>
+    {{eq:problem}}
+  </div><div>
+    <p class="tag">Lift curve</p>
+    <p>\(f_0=1,\quad f_1=\alpha\)</p>
+    <p class="tag">Drag polar</p>
+    <p>\(f_0=1,\quad f_1=c_l,\quad f_2=c_l^2\)</p>
+    <p class="ask">Is \(\hat y=c_0+c_1x+c_2\sin x\) a linear model? And \(\hat y=c_0+\sin(c_1x)\)?</p>
+  </div></div>
+</section>
+
+<section class="slide" id="s-normal" data-title="The normal equations">
+  <h2>Set the derivative of \(\boldsymbol J\) to zero</h2>
+  <div class="c2 w"><div class="space"><span>Derive the normal equations from \(J=\sum r_i^2\)</span></div><div>
+    {{eq:normal}}
+    <p>A small square system: \(p\) equations for \(p\) coefficients, however many measurements there are.</p>
+  </div></div>
+</section>
+
+<!-- ===================================================== geometry ===================================================== -->
+<section class="page" id="n-geometry" data-title="The picture behind it">
+  <h2>The picture behind it: a projection</h2>
+  <div class="pair">{{fig:projection}}<div>
+    <p>Think of the \(m\) measurements as one vector \(\boldsymbol y\) in a space of \(m\) dimensions. All vectors that the model can produce, \(\mathbf A\boldsymbol c\), form a plane in this space. The data lie outside of the plane.</p>
+    <p>The closest point of the plane is the foot of the perpendicular. So the residual stands at right angles to every column of \(\mathbf A\):</p>
+    {{eq:orth}}
+  </div></div>
+  <div class="r"><div>
+    <p>This is the normal equations again, without a derivative. When the first column is all ones, it also says that the residuals add up to zero.</p>
+    <h3>A straight line</h3>
+    <p>For \(\hat y=c_0+c_1x\) the two normal equations can be solved by hand. With the means \(\bar x\) and \(\bar y\):</p>
+    {{eq:line}}
+    <p>The line passes through the point of the means.</p>
+  </div><aside>“Normal” means perpendicular here. It has nothing to do with the normal distribution.</aside></div>
+  <h3>Example 1: a lift slope from four measurements</h3>
+  <div class="r"><div>
+    <p class="problem">An airfoil has \(c_l=0.21,\ 0.44,\ 0.64,\ 0.87\) at \(\alpha=0^\circ,\ 2^\circ,\ 4^\circ,\ 6^\circ\). Find the lift slope and the zero-lift angle.</p>
+    <table><tr><th>Quantity</th><th>From</th><th>Result</th></tr>
+      <tr><td>\(\bar\alpha\), \(\bar c_l\)</td><td>means</td><td>3°, 0.54</td></tr>
+      <tr><td>\(\sum(\alpha_i-\bar\alpha)(c_{l,i}-\bar c_l)\)</td><td>\(0.99+0.10+0.10+0.99\)</td><td>2.18</td></tr>
+      <tr><td>\(\sum(\alpha_i-\bar\alpha)^2\)</td><td>\(9+1+1+9\)</td><td>20</td></tr>
+      <tr><td>\(c_1=dc_l/d\alpha\)</td><td>\(2.18/20\)</td><td>{{v:e1.a}} per degree</td></tr>
+      <tr><td>\(c_0\)</td><td>\(0.54-{{v:e1.a}}(3)\)</td><td>{{v:e1.b}}</td></tr>
+      <tr><td>\(\alpha_{L=0}\)</td><td>\(-c_0/c_1\)</td><td>{{v:e1.a0}}°</td></tr></table>
+  </div><aside>The residuals are \(-0.003\), \(0.009\), \(-0.009\) and \(0.003\). They add up to zero, and so do their products with \(\alpha_i\). The slope is {{v:e1.rad}} per radian, {{v:e1.2pi%}}% below \(2\pi\).</aside></div>
+</section>
+
+<section class="slide" id="s-geometry" data-title="A projection">
+  <h2>The residual is perpendicular to everything the model can say</h2>
+  <div class="c2"><div>{{fig:projection}}</div><div>
+    {{eq:orth}}
+    <p>For a straight line:</p>
+    <div class="eq">\[ c_1=\frac{\sum(x_i-\bar x)(y_i-\bar y)}{\sum(x_i-\bar x)^2} \]</div>
+    <div class="eq">\[ c_0=\bar y-c_1\bar x \]</div>
+  </div></div>
+</section>
+
+<section class="slide" id="s-example1" data-title="Example 1">
+  <h2>Example 1: a lift slope from four measurements</h2>
+  <p>\(\alpha=0^\circ,\ 2^\circ,\ 4^\circ,\ 6^\circ\) and \(c_l=0.21,\ 0.44,\ 0.64,\ 0.87\). Find \(dc_l/d\alpha\) and \(\alpha_{L=0}\).</p>
+  <div class="space tall"><span>Solution</span></div>
+  <p class="foot">Answers: {{v:e1.a}} per degree, \({{v:e1.a0}}^\circ\)</p>
+</section>
+
+<!-- ===================================================== uncertainty ===================================================== -->
+<section class="page" id="n-uncertainty" data-title="How sure are we?">
+  <h2>How sure are we?</h2>
+  <div class="r"><div>
+    <p>Another test would give slightly different values, and another slope. Suppose that the model is right and that the errors of the measurements are independent, with the same standard deviation \(\sigma\). The residuals tell how large \(\sigma\) is:</p>
+    {{eq:s2}}
+    <p>We divide by \(m-p\), not by \(m\): the \(p\) coefficients were fitted to the same points. The coefficients are linear in the data, so their covariance follows directly:</p>
+    {{eq:cov}}
+    <p>The square roots of its diagonal are the <b>standard errors</b> of the coefficients. For a straight line, the one of the slope is \(s/\sqrt{\sum(x_i-\bar x)^2}\). A wide range of \(x\) and more points make it smaller.</p>
+    <p>The fitted curve itself has the standard error</p>
+    {{eq:band}}
+  </div><aside>From \(\hat{\boldsymbol c}=(\mathbf A^{\mathsf T}\mathbf A)^{-1}\mathbf A^{\mathsf T}\boldsymbol y\) and \(\operatorname{cov}(\boldsymbol y)=\sigma^2\mathbf I\), the factor \(\mathbf A^{\mathsf T}\mathbf A\) cancels once.</aside></div>
+  {{fig:band}}
+  <h3>Example 2: the uncertainty of the lift slope</h3>
+  <div class="r"><div>
+    <p class="problem">Find the standard error and the 95% confidence interval of the slope in example 1.</p>
+    <p>\(\lVert\boldsymbol r\rVert^2={{v:e3.ss}}\times10^{-4}\), and \(m-p=2\), so \(s={{v:e3.s}}\). The standard error is \({{v:e3.s}}/\sqrt{20}=\mathbf{{{v:e3.se}}}\). For 2 degrees of freedom the factor of Student’s distribution is {{v:e3.t}}, and the interval is \({{v:e1.a}}\pm{{v:e3.ci}}\): from {{v:e3.lo}} to {{v:e3.hi}} per degree. Thin airfoil theory, 0.1097, lies inside.</p>
+  </div><aside>With many points the factor is close to 2.</aside></div>
+</section>
+
+<section class="slide" id="s-uncertainty" data-title="Uncertainty">
+  <h2>The residuals tell how uncertain the coefficients are</h2>
+  <div class="c2"><div>
+    {{eq:s2}}
+    {{eq:cov}}
+    <p>For a straight line: \(s_{c_1}=s\big/\sqrt{\sum(x_i-\bar x)^2}\)</p>
+    <p class="ask">Four measurements are allowed. At which angles would you place them to find the slope?</p>
+  </div><div class="space"><span>Example 2: the 95% interval of the lift slope</span></div></div>
+</section>
+
+<section class="slide" id="s-band" data-title="The confidence band">
+  <h2>Outside of the data the uncertainty grows fast</h2>
+  {{fig:band}}
+  <p>The band assumes that the model is right. It knows nothing about stall.</p>
+</section>
+
+<!-- ===================================================== polar ===================================================== -->
+<section class="page" id="n-polar" data-title="Which model?">
+  <h2>Which model? A drag polar</h2>
+  <div class="r"><div>
+    <p>The {{v:n}} points of the NACA 0012 up to \(\alpha=12^\circ\) can be fitted with a line, a parabola, or a polynomial of any degree. Each added term makes the residuals smaller, down to zero when there are as many coefficients as points. So small residuals do not prove that a model is good.</p>
+    <p>A fair test uses points that the fit has not seen. <b>Leave-one-out cross-validation</b> removes one point, fits the others, predicts the removed one, and repeats this for every point.</p>
+    <table><tr><th>Degree</th><th>Error at the points used, counts</th><th>Leave-one-out error, counts</th></tr>
+      <tr><td>1</td><td>{{v:r1}}</td><td>{{v:l1}}</td></tr>
+      <tr><td><b>2</b></td><td><b>{{v:r2}}</b></td><td><b>{{v:l2}}</b></td></tr>
+      <tr><td>3</td><td>{{v:r3}}</td><td>{{v:l3}}</td></tr>
+      <tr><td>5</td><td>{{v:r5}}</td><td>{{v:l5}}</td></tr>
+      <tr><td>7</td><td>{{v:r7}}</td><td>{{v:l7}}</td></tr></table>
+    <p>The error at the points used always falls. The leave-one-out error has its minimum at the parabola. With degree 7 the curve follows the scatter of the measurements. This is called <b>overfitting</b>.</p>
+  </div><aside>No refitting is needed. With the leverage \(h_i=\boldsymbol a_i^{\mathsf T}(\mathbf A^{\mathsf T}\mathbf A)^{-1}\boldsymbol a_i\), where \(\boldsymbol a_i\) is row \(i\) of \(\mathbf A\), one fit gives {{ref:loo}}. Problem 5 uses it.</aside></div>
+  {{eq:loo}}
+  <h3>Example 3: the parabola</h3>
+  <div class="r"><div>
+    <p class="problem">Interpret the coefficients of the parabola, in counts, and their standard errors.</p>
+    <table><tr><th>Coefficient</th><th>Meaning</th><th>Value</th></tr>
+      <tr><td>\(c_0\)</td><td>drag at zero lift</td><td>\({{v:e2.c0}}\pm{{v:e2.s0}}\)</td></tr>
+      <tr><td>\(c_1\)</td><td>slope at zero lift</td><td>\({{v:e2.c1}}\pm{{v:e2.s1}}\)</td></tr>
+      <tr><td>\(c_2\)</td><td>growth with \(c_l^2\)</td><td>\({{v:e2.c2}}\pm{{v:e2.s2}}\)</td></tr></table>
+    <p>\(c_1\) is much smaller than its standard error, so the data do not show that it differs from zero. A symmetric airfoil must have \(c_1=0\). Physics and data agree, and the term can be dropped.</p>
+  </div><aside>At \(c_l=1.53\), beyond the points used, the parabola gives {{v:e2.15}} counts. The test gives {{v:e2.m15}}.</aside></div>
+</section>
+
+<section class="slide" id="s-polar" data-title="Overfitting">
+  <h2>Small residuals do not prove a good model</h2>
+  <div class="c2"><div>
+    <table><tr><td>Degree</td><td>At the points</td><td>Leave one out</td></tr>
+      <tr><td>1</td><td>{{v:r1}}</td><td>{{v:l1}}</td></tr>
+      <tr><td><b>2</b></td><td><b>{{v:r2}}</b></td><td><b>{{v:l2}}</b></td></tr>
+      <tr><td>3</td><td>{{v:r3}}</td><td>{{v:l3}}</td></tr>
+      <tr><td>5</td><td>{{v:r5}}</td><td>{{v:l5}}</td></tr>
+      <tr><td>7</td><td>{{v:r7}}</td><td>{{v:l7}}</td></tr></table>
+    <p class="foot">Errors in drag counts, {{v:n}} points</p>
+  </div><div>
+    <p><b>Leave one out:</b> remove a point, fit the others, predict the removed one. Repeat for every point.</p>
+    {{eq:loo}}
+    <p class="ask">The error at the points can only fall with the degree. Why?</p>
+  </div></div>
+</section>
+
+<section class="page" id="n-explore" data-title="See it change">
+  <h2>See it change</h2>
+  <p>Raise the degree and watch the curve between and beyond the points. Both errors on the right have a logarithmic scale.</p>
+  {{fig:degree}}
+  <div class="r"><div>
+    <h3>Try this</h3>
+    <ol>
+      <li>Go from degree 0 to 7. At which degree is the leave-one-out error smallest?</li>
+      <li>With degree 7, look at the right end of the curve. What drag does it predict at \(c_l=1.5\)?</li>
+      <li>Set degree 2 and use the data up to \(17.5^\circ\). Does the parabola still fit? Where are its residuals largest?</li>
+      <li>With all these data, which degree is best now? What does the flow do that the parabola does not know?</li>
+    </ol>
+  </div><aside>Near stall the boundary layer thickens and the drag rises much faster than \(c_l^2\). More terms can follow the points, but they do not explain them.</aside></div>
+  <div class="lines"><span>What I found</span></div>
+</section>
+
+<section class="slide" id="s-live" data-title="Live: the degree of the polynomial">
+  <h2>Which degree would you trust?</h2>
+  {{fig:degree}}
+</section>
+
+<!-- ===================================================== numbers ===================================================== -->
+<section class="page" id="n-qr" data-title="On the computer">
+  <h2>On the computer: do not form \(\boldsymbol{\mathbf A^{\mathsf T}\mathbf A}\)</h2>
+  <div class="r"><div>
+    <p>The normal equations are right, but they lose accuracy. How much a solution suffers from rounding is measured by the <b>condition number</b>, the ratio of the largest to the smallest singular value (next section). Forming \(\mathbf A^{\mathsf T}\mathbf A\) squares it:</p>
+    {{eq:kappa}}
+    <p>With numbers of 16 digits, about \(\log_{10}\kappa\) of them are lost. For the drag polar, the matrix for degree 7 in powers of \(c_l\) has \(\kappa={{v:k7}}\), and its square is \({{v:k7s}}\times10^7\). Higher degrees soon leave nothing.</p>
+    <p>A <b>QR factorization</b> avoids the square. \(\mathbf Q\) has perpendicular columns of length one, and \(\mathbf R\) is upper triangular:</p>
+    {{eq:qr}}
+    <p>Python’s <code>numpy.linalg.lstsq</code> uses a related method, the SVD.</p>
+  </div><aside>Insert \(\mathbf A=\mathbf Q\mathbf R\) into {{ref:normal}}. With \(\mathbf Q^{\mathsf T}\mathbf Q=\mathbf I\) the factor \(\mathbf R^{\mathsf T}\) cancels on both sides.</aside></div>
+  <h3>Scale and shift first</h3>
+  <div class="r"><div>
+    <p>Much of the trouble comes from the choice of the variable. If \(\alpha\) runs from \(10^\circ\) to \(12^\circ\), the columns \(1\) and \(\alpha\) point almost in the same direction. With \((\alpha-11^\circ)\) in place of \(\alpha\) they are perpendicular (problem 4). A good habit: map every variable to the range from \(-1\) to \(1\) before fitting.</p>
+    <div class="key"><b>A checklist for every fit.</b>
+      <ol><li>Plot the residuals. A pattern in them means that the model misses something.</li><li>Compare the coefficients with their standard errors, and with physics.</li><li>Test the model on data that it has not seen.</li><li>State the range of the data. Do not use the model outside of it.</li></ol></div>
+  </div></div>
+  <div class="lines"><span>Notes</span></div>
+</section>
+
+<section class="slide" id="s-qr" data-title="On the computer">
+  <h2>Forming \(\boldsymbol{\mathbf A^{\mathsf T}\mathbf A}\) squares the condition number</h2>
+  <div class="c2"><div>
+    {{eq:kappa}}
+    {{eq:qr}}
+    <p>About \(\log_{10}\kappa\) digits are lost.</p>
+  </div><div>
+    <p class="tag">Good habits</p>
+    <ul><li>Map each variable to \(-1\dots1\)</li><li>Use QR or the SVD, not the normal equations</li><li>Plot the residuals</li><li>Compare each coefficient with its standard error</li><li>Test on data that the fit has not seen</li></ul>
+  </div></div>
+</section>
+
+<!-- ===================================================== graduate ===================================================== -->
+<section class="page" id="n-ridge" data-title="Graduate: regularization">
+  <p class="eyebrow">Graduate</p>
+  <h2>Regularization: a price for large coefficients</h2>
+  <div class="r"><div>
+    <p>An overfitted polynomial has large coefficients of both signs that nearly cancel at the points and not between them. <b>Ridge regression</b>, or Tikhonov regularization, adds a price for their size:</p>
+    {{eq:ridge}}
+    <p>In the directions of the singular vectors of \(\mathbf A\), the ordinary solution is multiplied by \(\sigma_j^2/(\sigma_j^2+\lambda)\). Directions that the data determine well, with \(\sigma_j^2\gg\lambda\), hardly change. The others are damped. The result is biased toward zero, but its variance is smaller.</p>
+  </div><aside>The figure uses \(z\), which is \(c_l\) mapped to \(-1\dots1\), and does not penalize the constant term.</aside></div>
+  {{fig:ridge}}
+  <div class="r"><div>
+    <p>Without a penalty the leave-one-out error of degree 7 is {{v:l7}} counts, and the coefficients have the size \(\lVert\boldsymbol c\rVert={{v:rg.size0}}\). At \(\log_{10}\lambda={{v:rg.l}}\) the error falls to {{v:rg.loo}} counts and the size to {{v:rg.size}}. That is a little better than the parabola with {{v:l2}}.</p>
+    <p>So there are two ways to limit a model: few terms, or many terms with a price. The second way is used for neural networks, where it is called weight decay. A penalty \(\lambda\sum|c_j|\) in place of the squares sets some coefficients exactly to zero and selects terms (LASSO). The section on the discovery of governing equations builds on this idea.</p>
+  </div><aside>The error at the chosen \(\lambda\) is slightly too optimistic, because the same points were used for the choice. For an honest number, keep some data away from every choice.</aside></div>
+</section>
+
+<section class="slide" id="s-ridge" data-title="Graduate: ridge regression">
+  <p class="eyebrow">Graduate</p>
+  <h2>A small price on the coefficients calms degree 7</h2>
+  {{fig:ridge}}
+</section>
+
+<section class="page" id="n-weights" data-title="Graduate: unequal and correlated errors">
+  <p class="eyebrow">Graduate</p>
+  <h2>Unequal errors, correlated errors, outliers</h2>
+  <div class="r"><div>
+    <p><b>Unequal errors.</b> If measurement \(i\) has the standard deviation \(\sigma_i\), each residual is divided by it:</p>
+    {{eq:weights}}
+    <p>This is an ordinary problem again after dividing row \(i\) of \(\mathbf A\) and \(y_i\) by \(\sigma_i\). For normally distributed errors it is the maximum of the likelihood, since \(-\ln L=\tfrac12\sum r_i^2/\sigma_i^2+\text{const}\).</p>
+    <p><b>Correlated errors.</b> Samples of a turbulent signal that are close in time are not independent. With the covariance matrix \(\mathbf S\) of the errors one minimizes \(\boldsymbol r^{\mathsf T}\mathbf S^{-1}\boldsymbol r\). Ignoring the correlation hardly changes the coefficients, but the standard errors come out too small. A record of length \(T\) with the integral time scale \(\tau_i\) has only about \(T/(2\tau_i)\) independent samples.</p>
+    <p><b>Errors in \(\boldsymbol x\).</b> Least squares puts all the error into \(y\). If the angle of attack is uncertain too, the slope comes out too small by the factor \(1/(1+\sigma_x^2/s_x^2)\), with the variance \(s_x^2\) of the true values of \(x\). Total least squares treats both sides alike. We meet the same bias again in dynamic mode decomposition.</p>
+    <p><b>Outliers.</b> A residual of ten standard deviations counts a hundred times as much as one of a single standard deviation. Huber’s loss is quadratic for small residuals and linear for large ones. It is minimized by repeated weighted least squares.</p>
+    <h3>What the standard errors do not contain</h3>
+    <p>The matrix {{ref:cov}} knows only random scatter. A wall correction, a wrong reference pressure or a model error shifts all points together. These systematic errors do not fall with the number of points, and in aerodynamic tests they are often the larger part. Repeat runs do not show them. A second facility or a second method does.</p>
+  </div><aside>In the figure of the drag polar the residuals are not random: the two points at \(c_l=0.65\) and \(0.87\) lie below the curve and their neighbors lie above. With {{v:n}} points this is only a hint, but with more it would be a reason to change the model.</aside></div>
+  <div class="lines"><span>Show that dividing the rows by \(\sigma_i\) gives \(\mathbf A^{\mathsf T}\mathbf W\mathbf A\,\hat{\boldsymbol c}=\mathbf A^{\mathsf T}\mathbf W\boldsymbol y\) with \(\mathbf W=\operatorname{diag}(1/\sigma_i^2)\)</span></div>
+</section>
+
+<section class="slide" id="s-summary" data-title="Summary">
+  <h2>Summary</h2>
+  <div class="c2"><div>
+    {{eq:normal}}
+    {{eq:cov}}
+    {{eq:loo}}
+  </div><div>
+    <ul><li>Least squares is a projection: the residual is perpendicular to the columns of \(\mathbf A\).</li><li>The residuals give the uncertainty of the coefficients, if the model is right.</li><li>Judge a model on data that it has not seen.</li><li>Scale the variables, and use QR or the SVD.</li><li>A fit is valid only within the range of its data.</li></ul>
+  </div></div>
+</section>
+
+<section class="slide" id="s-board" data-title="Empty slide">
+  <div class="space all"><span>Work space</span></div>
+</section>
+
+<!-- ===================================================== practice ===================================================== -->
+<section class="page" id="n-practice1" data-title="Practice: weights and one coefficient">
+  <h2>Practice</h2>
+  <p class="intro">Work on the page, then enter your answer. Each problem has hints and a full solution.</p>
+  {{prob:1}}
+  {{prob:2}}
+</section>
+<section class="page" id="n-practice2" data-title="Practice: a line and its condition number">
+  {{prob:3}}
+  {{prob:4}}
+</section>
+<section class="page" id="n-practice3" data-title="Practice: graduate">
+  {{prob:5}}
+  {{prob:6}}
+</section>
+
+<!-- ===================================================== reference ===================================================== -->
+<section class="page" id="n-reference" data-title="Key equations and further reading">
+  <h2>Key equations</h2>
+  <div class="keyeq">
+    <div><h3>The fit</h3>{{tex:system}}{{tex:problem}}{{tex:normal}}{{tex:qr}}</div>
+    <div><h3>How good it is</h3>{{tex:s2}}{{tex:cov}}{{tex:loo}}{{tex:kappa}}</div>
+  </div>
+  <h3>Symbols</h3>
+  <table class="sym"><tr><td>\(m\), \(p\)</td><td>number of measurements, number of coefficients</td><td>\(\mathbf A\), \(\boldsymbol c\), \(\boldsymbol y\)</td><td>matrix of the model, coefficients, data</td></tr>
+    <tr><td>\(\boldsymbol r\), \(s\)</td><td>residuals, estimated standard deviation of the errors</td><td>\(h_i\)</td><td>leverage of point \(i\)</td></tr>
+    <tr><td>\(\kappa\), \(\sigma_{\max}\), \(\sigma_{\min}\)</td><td>condition number, largest and smallest singular value</td><td>\(\lambda\)</td><td>strength of the penalty</td></tr></table>
+  <h3>Go further</h3>
+  <ul class="refs">
+    <li><b>Playground:</b> <a href="../playgrounds/curve-fitting.html">fit lift and drag, move a point, and watch the errors</a>.</li>
+    <li><b>Colab notebook:</b> <a href="{{notebook}}">least squares in Python</a>, from the normal equations to cross-validation and ridge regression.</li>
+    <li>G. Strang, <i>Introduction to Linear Algebra</i>, Wellesley-Cambridge Press. Projections and least squares.</li>
+    <li>S. L. Brunton and J. N. Kutz, <i>Data-Driven Science and Engineering</i>, 2nd ed., Cambridge University Press, 2022. Regression and model selection.</li>
+    <li>T. Hastie, R. Tibshirani and J. Friedman, <i>The Elements of Statistical Learning</i>, 2nd ed., Springer, 2009. Ridge, LASSO and cross-validation.</li>
+    <li>A. E. Hoerl and R. W. Kennard, “Ridge regression: biased estimation for nonorthogonal problems,” <i>Technometrics</i> 12, 1970.</li>
+    <li>C. L. Ladson, <i>Effects of Independent Variation of Mach and Reynolds Numbers on the Low-Speed Aerodynamic Characteristics of the NACA 0012 Airfoil Section</i>, NASA TM 4074, 1988. <a href="https://tmbwg.github.io/turbmodels/naca0012_val.html">Data files</a>.</li>
+  </ul>
+</section>

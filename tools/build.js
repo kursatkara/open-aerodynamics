@@ -38,11 +38,11 @@ function shell(o) {
 
 /* ---------- a section ---------- */
 // its shared scripts, its own list of figures and its numbers. S.scripts names shared scripts beyond airfoil.js and fig.js
-const LIBS = { 'airfoil.js': 'AF', 'boundary.js': 'BL', 'potential.js': 'PF', 'viscous.js': 'VI', 'polars.js': 'POLARS' }, loaded = {};
+const LIBS = { 'airfoil.js': 'AF', 'boundary.js': 'BL', 'potential.js': 'PF', 'viscous.js': 'VI', 'polars.js': 'POLARS', 'numerics.js': 'NU', 'wake.js': 'WAKE', 'ladson.js': 'LADSON' }, loaded = {};
 function load(S) {
   if (loaded[S.slug]) return loaded[S.slug]; const dir = `src/sections/${S.slug}/`, box = { module: {}, Math }; vm.runInNewContext(rd('src/shared/fig.js'), box);
   const L = { FIG: box.module.exports }; for (const f of ['airfoil.js', ...(S.scripts || [])]) L[LIBS[f]] = require('../src/shared/' + f);
-  vm.runInNewContext(rd(dir + 'figures.js'), { ...L, Math, console, isFinite, Object, Array, Number, Float64Array }); return (loaded[S.slug] = { ...L, v: require('../' + dir + 'numbers.js')(L) });
+  vm.runInNewContext(rd(dir + 'figures.js'), { ...L, Math, console, isFinite, Object, Array, Number, Float64Array, Map }); return (loaded[S.slug] = { ...L, v: require('../' + dir + 'numbers.js')(L) });
 }
 function section(S, set) {
   const dir = `src/sections/${S.slug}/`, { FIG, v } = load(S), eqs = JSON.parse(rd(dir + 'equations.json')), probs = JSON.parse(rd(dir + 'practice.json')), out = `learn/${S.slug}.html`, live = site.base + out;

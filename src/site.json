@@ -112,7 +112,23 @@
     {
       "n": 15,
       "group": "Data, AI and quantum methods",
-      "title": "Data-driven aerodynamics"
+      "title": "Data-driven aerodynamics",
+      "summary": "Laws, patterns and predictions from measured and computed flows, and how far they can be trusted.",
+      "sections": [
+        {
+          "slug": "least-squares",
+          "title": "Fitting Data with Least Squares",
+          "level": "Undergraduate, with two graduate pages",
+          "summary": "From a table of measurements to a lift slope or a drag polar, with the uncertainty of every coefficient and a fair test of the model.",
+          "description": "Least squares for aerodynamic data: notes and slides to write on, live figures, practice problems with worked solutions, a playground and a Colab notebook. Normal equations, projection, confidence intervals, overfitting and cross-validation, QR factorization and ridge regression, with NACA 0012 wind-tunnel data.",
+          "playground": "curve-fitting",
+          "notebook": "notebooks/least-squares.ipynb",
+          "scripts": [
+            "numerics.js",
+            "ladson.js"
+          ]
+        }
+      ]
     },
     {
       "n": 16,
@@ -133,6 +149,18 @@
       "description": "Interactive thin airfoil theory: drag the camber line of a NACA 4-digit airfoil and a plain flap, and compare lift, moment and center of pressure with a vortex panel method.",
       "image_alt": "Airfoil with its camber line and vortex sheet, the load along the chord from thin airfoil theory and from a panel method, two lift curves and a table with the coefficients",
       "section": "thin-airfoil-theory"
+    },
+    {
+      "slug": "curve-fitting",
+      "title": "Curve Fitting",
+      "summary": "Fit a polynomial to measured lift or drag, move a point, add a penalty, and see which degree predicts best.",
+      "description": "Interactive least squares with wind-tunnel data of the NACA 0012: choose the degree of the polynomial, the range of the data and a ridge penalty, and compare the error at the points with the leave-one-out error.",
+      "image_alt": "Measured drag polar with a fitted parabola, its residuals and confidence band, the two errors against the degree of the polynomial, and a table of results",
+      "section": "least-squares",
+      "scripts": [
+        "numerics.js",
+        "ladson.js"
+      ]
     }
   ],
   "tools": [
@@ -140,6 +168,11 @@
       "Colab notebook: thin airfoil theory",
       "https://colab.research.google.com/github/kursatkara/open-aerodynamics/blob/master/notebooks/thin-airfoil-theory.ipynb",
       "Coefficients for any camber line, a discrete-vortex check, and exercises, in Python."
+    ],
+    [
+      "Colab notebook: least squares",
+      "https://colab.research.google.com/github/kursatkara/open-aerodynamics/blob/master/notebooks/least-squares.ipynb",
+      "Fits of measured lift and drag, their uncertainty, cross-validation and ridge regression, in Python."
     ],
     [
       "Slide Writer",
