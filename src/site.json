@@ -443,6 +443,36 @@
             "numerics.js",
             "wake.js"
           ]
+        },
+        {
+          "slug": "flow-from-sensors",
+          "title": "Flow Fields from a Few Sensors",
+          "level": "Graduate, with five pages for advanced undergraduates",
+          "summary": "Rebuild a whole flow field from a handful of readings, choose good places for the sensors, and know the error.",
+          "description": "Flow fields from sparse sensors: notes and slides to write on, live figures with a cylinder wake and an airfoil, practice problems with worked solutions, a playground and a Colab notebook. Gappy POD, amplification of noise, sensor placement by QR with pivoting, pressure taps, prior variances and the Kalman filter.",
+          "playground": "few-sensors",
+          "notebook": "notebooks/flow-from-sensors.ipynb",
+          "scripts": [
+            "numerics.js",
+            "wake.js",
+            "sensors.js",
+            "pressures.js"
+          ]
+        },
+        {
+          "slug": "gaussian-processes",
+          "title": "Gaussian Processes and Multifidelity Models",
+          "level": "Graduate, with five pages for advanced undergraduates",
+          "summary": "A curve with error bars from a few expensive runs, a rule for the next run, and help from cheap data.",
+          "description": "Gaussian process regression and multifidelity models for aerodynamics: notes and slides to write on, live figures with the lift-to-drag ratio of an airfoil, practice problems with worked solutions, a playground and a Colab notebook. Covariance, likelihood, expected improvement, two levels of data, leave-one-out checks and the limits at stall.",
+          "playground": "next-run",
+          "notebook": "notebooks/gaussian-processes.ipynb",
+          "scripts": [
+            "numerics.js",
+            "gauss.js",
+            "glide.js",
+            "ladson.js"
+          ]
         }
       ]
     },
@@ -673,6 +703,17 @@
       ]
     },
     {
+      "slug": "atmospheric-entry",
+      "title": "Atmospheric Entry",
+      "summary": "Send a capsule into the atmosphere of the Earth or Mars. Change its angle, mass and lift, and watch the deceleration and the heating.",
+      "description": "Interactive atmospheric entry: choose planet, entry speed, angle, ballistic coefficient, nose radius and lift, and compare the integrated path with the closed solution of Allen and Eggers.",
+      "image_alt": "Altitude against speed of an entering capsule, its deceleration and heating against altitude, and a table with peak values",
+      "section": "ballistic-entry",
+      "scripts": [
+        "entry.js"
+      ]
+    },
+    {
       "slug": "curve-fitting",
       "title": "Curve Fitting",
       "summary": "Fit a polynomial to measured lift or drag, move a point, add a penalty, and see which degree predicts best.",
@@ -721,14 +762,29 @@
       ]
     },
     {
-      "slug": "atmospheric-entry",
-      "title": "Atmospheric Entry",
-      "summary": "Send a capsule into the atmosphere of the Earth or Mars. Change its angle, mass and lift, and watch the deceleration and the heating.",
-      "description": "Interactive atmospheric entry: choose planet, entry speed, angle, ballistic coefficient, nose radius and lift, and compare the integrated path with the closed solution of Allen and Eggers.",
-      "image_alt": "Altitude against speed of an entering capsule, its deceleration and heating against altitude, and a table with peak values",
-      "section": "ballistic-entry",
+      "slug": "few-sensors",
+      "title": "Few Sensors",
+      "summary": "Drag sensors in the wake of a cylinder and watch how well the whole flow is rebuilt from their readings.",
+      "description": "Interactive reconstruction of the flow behind a cylinder from up to eight sensors: move them, add noise, change the number of modes, and compare least squares, a weighted estimate and a Kalman filter.",
+      "image_alt": "Vortex street behind a cylinder with four sensors, the flow rebuilt from them, the difference, and the error over time and against the number of modes",
+      "section": "flow-from-sensors",
       "scripts": [
-        "entry.js"
+        "numerics.js",
+        "wake.js",
+        "sensors.js"
+      ]
+    },
+    {
+      "slug": "next-run",
+      "title": "The Next Run",
+      "summary": "Spend a few expensive runs well: choose the next angle of attack by hand or by a rule, and watch the uncertainty.",
+      "description": "Interactive Gaussian process for the lift-to-drag ratio of an airfoil: add runs one by one, compare the largest uncertainty with the expected improvement, drag your own runs, and add a cheap curve.",
+      "image_alt": "Lift-to-drag ratio of an airfoil with four runs, the estimate of a Gaussian process with its uncertainty band, and the expected gain that chooses the next run",
+      "section": "gaussian-processes",
+      "scripts": [
+        "numerics.js",
+        "gauss.js",
+        "glide.js"
       ]
     }
   ],
@@ -774,6 +830,11 @@
       "A coupled airfoil solver in PyTorch, with Newton’s method and the gradient of the drag."
     ],
     [
+      "Colab notebook: ballistic entry",
+      "https://colab.research.google.com/github/kursatkara/open-aerodynamics/blob/master/notebooks/ballistic-entry.ipynb",
+      "Entry paths, a check against six capsules, heating and an entry corridor, in Python."
+    ],
+    [
       "Colab notebook: least squares",
       "https://colab.research.google.com/github/kursatkara/open-aerodynamics/blob/master/notebooks/least-squares.ipynb",
       "Fits of measured lift and drag, their uncertainty, cross-validation and ridge regression, in Python."
@@ -794,9 +855,14 @@
       "Eigenvalues and forecast of a cylinder wake, one sensor, noise, and fitted exponentials with PyTorch."
     ],
     [
-      "Colab notebook: ballistic entry",
-      "https://colab.research.google.com/github/kursatkara/open-aerodynamics/blob/master/notebooks/ballistic-entry.ipynb",
-      "Entry paths, a check against six capsules, heating and an entry corridor, in Python."
+      "Colab notebook: flow fields from a few sensors",
+      "https://colab.research.google.com/github/kursatkara/open-aerodynamics/blob/master/notebooks/flow-from-sensors.ipynb",
+      "Sensor placement, pressure taps, holes in a field, a Kalman filter, and a small neural network with PyTorch."
+    ],
+    [
+      "Colab notebook: Gaussian processes",
+      "https://colab.research.google.com/github/kursatkara/open-aerodynamics/blob/master/notebooks/gaussian-processes.ipynb",
+      "Estimate and uncertainty, the likelihood with PyTorch, a search for the best angle, and two levels of data."
     ]
   ]
 }
