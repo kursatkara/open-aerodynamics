@@ -1,0 +1,329 @@
+<!-- One source for the notes and the slides. The comment at the top of ../thin-airfoil-theory/section.html lists what can be used. -->
+
+<!-- ===================================================== the idea ===================================================== -->
+<section class="page" id="n-idea" data-title="The idea">
+  <div class="first">
+    <p class="eyebrow">Compressible flow</p>
+    <h1>Nozzles and Supersonic Wind Tunnels</h1>
+    <dl class="facts">
+      <div><dt>Level</dt><dd>Undergraduate. Two pages near the end are for graduate students.</dd></div>
+      <div><dt>Before you start</dt><dd>Total pressure and total temperature, and the <a href="normal-shock-waves.html">normal shock relations</a>.</dd></div>
+      <div><dt>Afterwards you can</dt><dd>size a throat for a mass flow, find the flow in a nozzle for any back pressure, compute its thrust, and design the two throats of a supersonic tunnel.</dd></div>
+    </dl>
+  </div>
+  <div class="r"><div>
+    <h2>The idea</h2>
+    <p>To speed up slow air, make the duct narrower. To speed up supersonic air, make it <i>wider</i>. The reason is density. When the speed rises by 1%, the density falls by \(M^2\)%. Above Mach 1 it falls faster than the speed rises, and the same mass needs more area.</p>
+  </div><aside>From \(\rho V\,dV=-dp\) and \(dp=a^2d\rho\): \(\dfrac{d\rho}\rho=-M^2\dfrac{dV}V\).</aside></div>
+  {{fig:shape}}
+  <div class="r"><div>
+    <p>With \(\rho VA\) constant, \(\dfrac{d\rho}\rho+\dfrac{dV}V+\dfrac{dA}A=0\), and so</p>
+    {{eq:av}}
+    <p>At \(M=1\) the area cannot change: \(dA=0\). In a duct without friction and heat, a flow can pass Mach 1 only in a <b>throat</b>, where the area is smallest. A nozzle for supersonic flow therefore first converges and then diverges.</p>
+    <div class="key"><b>To remember.</b> Below Mach 1 a converging duct accelerates the flow. Above Mach 1 a diverging duct does.</div>
+  </div><aside>We treat the flow as <b>quasi-one-dimensional</b>: steady, inviscid, and uniform over each cross-section. This is good if the area changes slowly.</aside></div>
+</section>
+
+<section class="slide title" id="s-title" data-title="Nozzles and supersonic wind tunnels">
+  <p class="eyebrow">Compressible flow</p>
+  <h2>Nozzles and Supersonic Wind Tunnels</h2>
+  <p class="big">How do you make air faster than sound?</p>
+  {{fig:shape}}
+</section>
+
+<section class="slide" id="s-av" data-title="Area and speed">
+  <h2>Above Mach 1 a wider duct makes the flow faster</h2>
+  <div class="c2"><div>
+    {{eq:av}}
+    <p>If \(V\) rises by 1%, \(\rho\) falls by \(M^2\)%.</p>
+    <p class="ask">What does the equation say at \(M=1\)?</p>
+  </div><div class="space"><span>Derive it from mass and momentum</span></div></div>
+</section>
+
+<!-- ===================================================== area and mass flow ===================================================== -->
+<section class="page" id="n-area" data-title="Area, Mach number and mass flow">
+  <h2>Area and Mach number</h2>
+  <div class="pair">{{fig:area}}<div>
+    <p>Let \(A^*\) be the area at which the flow would have \(M=1\). The same mass passes through \(A\) and \(A^*\), so \(A/A^*=\rho^*a^*/(\rho V)\), and with the isentropic relations</p>
+    {{eq:am}}
+    <p>Every area ratio above 1 belongs to two Mach numbers, one subsonic and one supersonic. The pressure decides which one appears.</p>
+  </div></div>
+  <h2>Mass flow</h2>
+  <div class="r"><div>
+    <p>If the throat has \(M=1\), then \(A^*=A_t\), and the mass flow is</p>
+    {{eq:mdot}}
+    <p>For air the root is {{v:C}} in SI units: \(\dot m={{v:C}}\,p_0A_t/\sqrt{T_0}\). It contains no downstream pressure. Lowering the pressure behind the nozzle does not increase the mass flow any more. The nozzle is <b>choked</b>. This begins when the pressure in the throat has fallen to</p>
+    {{eq:crit}}
+  </div><aside>News of a lower pressure travels upstream at the speed \(a-V\). At \(M=1\) this is zero, so the throat never hears of it.</aside></div>
+  <h3>Example 1: air leaves a tank</h3>
+  <div class="r"><div>
+    <p class="problem">Air at 600 kPa and 290 K flows from a tank through a converging nozzle with an exit of 12 mm diameter into the atmosphere (101.3 kPa). Find the mass flow and the state in the exit.</p>
+    <p>\(p_B/p_0={{v:e1.r}}\) is below 0.528, so the exit is choked with \(M=1\). The area is \({{v:e1.A}}\) mm² and \(\dot m={{v:C}}(600\,000)({{v:e1.A}}\times10^{-6})/\sqrt{290}=\mathbf{{{v:e1.m}}}\) kg/s. In the exit \(p=\mathbf{{{v:e1.pt}}}\) kPa, \(T=\mathbf{{{v:e1.T}}}\) K and \(V=a=\mathbf{{{v:e1.V}}}\) m/s.</p>
+  </div><aside>The exit pressure is three times that outside. The air expands further in the free jet. The nozzle stays choked until the tank has fallen to \(101.3/0.528={{v:e1.p}}\) kPa.</aside></div>
+</section>
+
+<section class="slide" id="s-area" data-title="Area and Mach number">
+  <h2>One area ratio, two Mach numbers</h2>
+  {{eq:am}}
+  <div class="c2"><div>{{fig:area}}</div><div>
+    <p class="ask">Which of the two appears in a given nozzle?</p>
+  </div></div>
+</section>
+
+<section class="slide" id="s-mdot" data-title="Choking">
+  <h2>A choked throat sets the mass flow</h2>
+  {{eq:mdot}}
+  <div class="c2"><div>
+    <p>Air: \(\dot m={{v:C}}\,p_0A_t/\sqrt{T_0}\) (SI units)</p>
+    {{eq:crit}}
+  </div><div><p class="ask">You lower the pressure behind a choked nozzle to a vacuum. What happens to \(\dot m\)?</p></div></div>
+</section>
+
+<section class="slide" id="s-example1" data-title="Example 1">
+  <h2>Example 1: air leaves a tank</h2>
+  <p>\(p_0=600\) kPa, \(T_0=290\) K, converging nozzle with an exit of 12 mm diameter, outside 101.3 kPa. Find \(\dot m\) and \(p\), \(T\), \(V\) in the exit.</p>
+  <div class="space tall"><span>Solution</span></div>
+  <p class="foot">Answers: {{v:e1.m}} kg/s, {{v:e1.pt}} kPa, {{v:e1.T}} K, {{v:e1.V}} m/s</p>
+</section>
+
+<!-- ===================================================== back pressure ===================================================== -->
+<section class="page" id="n-back" data-title="The back pressure decides">
+  <h2>The back pressure decides</h2>
+  {{fig:nozzle}}
+  <div class="r"><div>
+    <p>Lower the back pressure \(p_B\) step by step:</p>
+    <ol>
+      <li><b>Subsonic.</b> The flow accelerates to the throat and slows down again. The mass flow grows.</li>
+      <li><b>Choked.</b> \(M=1\) in the throat, still subsonic behind it. The mass flow has reached its limit.</li>
+      <li><b>Shock inside.</b> Behind the throat the flow is supersonic, until a normal shock makes it subsonic. The shock moves downstream as \(p_B\) falls.</li>
+      <li><b>Shock at the exit.</b> From here on nothing inside changes.</li>
+      <li><b>Overexpanded.</b> \(p_e\lt p_B\). Oblique shocks at the lips raise the pressure.</li>
+      <li><b>Design.</b> \(p_e=p_B\). The jet leaves straight.</li>
+      <li><b>Underexpanded.</b> \(p_e\gt p_B\). Expansion fans at the lips.</li>
+    </ol>
+    <h3>Try this</h3>
+    <p>Find the lowest pressure at which the exit is still subsonic. Then raise \(A_e/A_t\). Does the range with a shock inside grow or shrink?</p>
+  </div><aside>In 5 and 7 the waves cross the jet and reflect from its edge, again and again: <a href="../playgrounds/shock-diamonds.html">shock diamonds</a>.<br><br>In a real nozzle a shock inside separates the boundary layer from the wall, and the pressure rises more gradually than here.</aside></div>
+</section>
+
+<section class="slide" id="s-nozzle" data-title="Live: back pressure">
+  <h2>Lower the back pressure and watch the shock</h2>
+  {{fig:nozzle}}
+</section>
+
+<section class="page" id="n-shock" data-title="Three pressures and a shock">
+  <h2>Three pressures and a shock</h2>
+  <h3>Example 2: which flow at which pressure?</h3>
+  <div class="r"><div>
+    <p class="problem">A nozzle for air has \(A_e/A_t=2.5\). Find the back pressures, in parts of \(p_0\), at which it chokes, at which a shock stands in the exit, and at which the jet leaves straight.</p>
+    <p>\(A/A^*=2.5\) gives \(M={{v:e2.Ms}}\) and \(M={{v:e2.Mp}}\).</p>
+    <table><tr><th>Limit</th><th>From</th><th>\(p_B/p_0\)</th></tr>
+      <tr><td>Choking</td><td>isentropic, \(M_e={{v:e2.Ms}}\)</td><td>{{v:e2.p1}}</td></tr>
+      <tr><td>Shock in the exit</td><td>\({{v:e2.p6}}\times{{v:e2.j}}\), normal shock at Mach {{v:e2.Mp}}</td><td>{{v:e2.p5}}</td></tr>
+      <tr><td>Design</td><td>isentropic, \(M_e={{v:e2.Mp}}\)</td><td>{{v:e2.p6}}</td></tr></table>
+    <p>Between {{v:e2.p1}} and {{v:e2.p5}} there is a shock inside. This is most of the range.</p>
+  </div><aside>A drop of only 4% of the total pressure is enough to choke the nozzle. The diverging part recovers the rest.</aside></div>
+  <h3>A shock inside: the direct way</h3>
+  <div class="r"><div>
+    <p>With a shock inside the exit is subsonic, so \(p_e=p_B\). The mass flow is that of the choked throat, and \(T_0\) does not change across the shock. Write the mass flow in the exit with \(p_e\), \(M_e\) and \(T_0\), and set it equal to {{ref:mdot}}:</p>
+    {{eq:direct}}
+    <p>This is a quadratic equation for \(M_e^2\). No trial is needed.</p>
+  </div></div>
+  <h3>Example 3: where does the shock stand?</h3>
+  <div class="r"><div>
+    <p class="problem">The nozzle of example 2 works at \(p_B/p_0=0.6\). Find the exit Mach number, the loss of total pressure, and the place of the shock.</p>
+    <p>The right side of {{ref:direct}} is \(0.5787/(0.6\times2.5)={{v:e3.k}}\), so \(M_e=\mathbf{{{v:e3.Me}}}\). Behind the shock \(p_{0,2}=p_e(1+0.2M_e^2)^{3.5}=\mathbf{{{v:e3.p0}}}\,p_0\). A normal shock with this ratio has \(M_1=\mathbf{{{v:e3.Ms}}}\), and {{ref:am}} gives its place, \(A/A_t=\mathbf{{{v:e3.As}}}\).</p>
+  </div><aside>These are the first values of the live figure.</aside></div>
+  <div class="lines"><span>Why is the exit pressure equal to \(p_B\) if the exit is subsonic, but not if it is supersonic?</span></div>
+</section>
+
+<section class="slide" id="s-example2" data-title="Examples 2 and 3">
+  <h2>Examples 2 and 3: a nozzle with \(\boldsymbol{A_e/A_t=2.5}\)</h2>
+  <p>At which \(p_B/p_0\) does it choke, have a shock in the exit, and work at design? Where is the shock at \(p_B/p_0=0.6\)?</p>
+  <div class="space tall"><span>Solution</span></div>
+  <p class="foot">Answers: {{v:e2.p1}}, {{v:e2.p5}}, {{v:e2.p6}}. Shock at \(A/A_t={{v:e3.As}}\), \(M_1={{v:e3.Ms}}\), \(M_e={{v:e3.Me}}\)</p>
+</section>
+
+<!-- ===================================================== thrust ===================================================== -->
+<section class="page" id="n-thrust" data-title="Thrust">
+  <h2>Thrust</h2>
+  <div class="r"><div>
+    <p>A rocket carries its own gas. The momentum equation for a control volume around it gives the thrust</p>
+    {{eq:thrust}}
+    <p>The second term is the pressure in the exit plane that is not balanced from outside. For a choked nozzle \(\dot m\) is fixed, and the exit area is the only free choice.</p>
+  </div><aside>Add a short piece \(dA\) to the exit. Its wall feels \(p_e\) from inside and \(p_B\) from outside, so it adds \((p_e-p_B)\,dA\). This is positive as long as \(p_e\gt p_B\).</aside></div>
+  <div class="pair">{{fig:thrust}}<div>
+    <p><b>The best exit</b> for a given back pressure is the one with \(p_e=p_B\). A first stage flies from the ground to thin air, so one fixed nozzle is right at only one altitude.</p>
+    <p><b>Too large</b> is worse than too small at the ground: the flow separates from the wall when \(p_e\) is much lower than \(p_B\), and pushes the nozzle to one side.</p>
+    <p><b>In a vacuum</b> every larger nozzle adds thrust, but less and less. Mass and length set the limit.</p>
+  </div></div>
+  <h3>Example 4: a nitrogen thruster</h3>
+  <div class="r"><div>
+    <p class="problem">A small satellite uses cold nitrogen (\(R=296.8\) J/(kg·K), \(\gamma=1.4\)) at 1.5 MPa and 290 K. The throat has a diameter of 4 mm, and \(A_e/A_t=10\). Find the thrust in a vacuum.</p>
+    <table><tr><th>Quantity</th><th>From</th><th>Result</th></tr>
+      <tr><td>\(\dot m\)</td><td>{{ref:mdot}}, \(A_t={{v:e4.A}}\) mm²</td><td>{{v:e4.m}} g/s</td></tr>
+      <tr><td>\(M_e\)</td><td>{{ref:am}}</td><td>{{v:e4.M}}</td></tr>
+      <tr><td>\(V_e\), \(p_e\)</td><td>constant \(T_0\) and \(p_0\)</td><td>{{v:e4.V}} m/s, {{v:e4.pe}} kPa</td></tr>
+      <tr><td>\(F={{v:e4.F1}}+{{v:e4.F2}}\)</td><td>{{ref:thrust}}</td><td>{{v:e4.F}} N</td></tr></table>
+    <p>The throat alone would give {{v:e4.c}} N. The diverging part adds {{v:e4.g}}%.</p>
+  </div><aside>The specific impulse is \(F/(\dot mg)={{v:e4.I}}\) s. Hot gas does better, because \(V_e\) grows with \(\sqrt{RT_0}\).</aside></div>
+</section>
+
+<section class="slide" id="s-thrust" data-title="Thrust">
+  <h2>The best exit has the pressure of the surroundings</h2>
+  <div class="c2"><div>{{fig:thrust}}</div><div>
+    {{eq:thrust}}
+    <p class="ask">Why does a larger nozzle help in a vacuum, and hurt at the ground?</p>
+  </div></div>
+</section>
+
+<section class="slide" id="s-example4" data-title="Example 4">
+  <h2>Example 4: a nitrogen thruster</h2>
+  <p>\(p_0=1.5\) MPa, \(T_0=290\) K, \(R=296.8\) J/(kg·K), throat 4 mm in diameter, \(A_e/A_t=10\), in a vacuum. Find \(\dot m\), \(M_e\), \(V_e\) and \(F\).</p>
+  <div class="space tall"><span>Solution</span></div>
+  <p class="foot">Answers: {{v:e4.m}} g/s, {{v:e4.M}}, {{v:e4.V}} m/s, {{v:e4.F}} N</p>
+</section>
+
+<!-- ===================================================== wind tunnel ===================================================== -->
+<section class="page" id="n-tunnel" data-title="The supersonic wind tunnel">
+  <h2>The supersonic wind tunnel</h2>
+  <div class="r"><div>
+    <p>A tunnel is a nozzle with a test section at its end. If the air left the test section directly at its low static pressure, the tunnel would need a very large pressure ratio. A <b>diffuser</b> with a second throat slows the air first and recovers most of the pressure.</p>
+  </div></div>
+  {{fig:tunnel}}
+  <div class="r"><div>
+    <p><b>Starting.</b> When the tunnel starts, a normal shock passes through the test section. The total pressure behind it is lower, and the same mass flow needs a larger sonic area, because \(p_0A^*\) is constant for constant \(T_0\). The second throat has to let this flow through:</p>
+    {{eq:second}}
+    <p>with the pressure ratio of a normal shock at the Mach number of the test section. If the second throat is smaller, it chokes, the shock stays in front, and the tunnel does not start.</p>
+    <p><b>Running.</b> Once the shock has passed the second throat, the pressure ratio can be lowered until the shock stands just behind this throat. There the Mach number is lowest, and so is the loss.</p>
+    <h3>Example 5: a tunnel for Mach 2.2</h3>
+    <p class="problem">The test section measures 0.30 m × 0.30 m. The air has \(p_0=200\) kPa and \(T_0=300\) K. Find both throats, and the pressure ratios to start and to run.</p>
+    <p>\(A/A^*={{v:e5.a}}\), so \(A_{t,1}=900/{{v:e5.a}}=\mathbf{{{v:e5.At}}}\) cm². The normal shock leaves \(p_{0,2}/p_{0,1}={{v:e5.p0}}\), so \(A_{t,2}\ge{{v:e5.At}}/{{v:e5.p0}}=\mathbf{{{v:e5.A2}}}\) cm². To start, \(p_0/p_B=1/{{v:e5.p0}}=\mathbf{{{v:e5.start}}}\). When it runs, the second throat has \({{v:e5.r}}\) times the area of the first, so \(M={{v:e5.M2}}\) there, and a shock at this place needs only \(\mathbf{{{v:e5.run}}}\). Without a diffuser, at design pressure, it would be {{v:e5.pd}}.</p>
+  </div><aside>These ratios are lower limits. They assume that the subsonic part of the diffuser loses nothing. Real tunnels need more, because of boundary layers and the model.<br><br>The test section has only {{v:e5.T}} K. The air has to be dry, or water condenses.<br><br>The mass flow is {{v:e5.m}} kg/s. This is why many supersonic tunnels run for seconds from a tank.</aside></div>
+</section>
+
+<section class="slide" id="s-tunnel" data-title="The supersonic wind tunnel">
+  <h2>The shock has to pass the second throat</h2>
+  {{fig:tunnel}}
+  <div class="c2"><div>{{eq:second}}</div><div><p class="ask">Why does the tunnel need less pressure once it runs?</p></div></div>
+</section>
+
+<section class="slide" id="s-example5" data-title="Example 5">
+  <h2>Example 5: a tunnel for Mach 2.2</h2>
+  <p>Test section 0.30 m × 0.30 m, \(p_0=200\) kPa, \(T_0=300\) K. Find both throats and \(p_0/p_B\) to start and to run.</p>
+  <div class="space tall"><span>Solution</span></div>
+  <p class="foot">Answers: {{v:e5.At}} and {{v:e5.A2}} cm², {{v:e5.start}} and {{v:e5.run}}</p>
+</section>
+
+<!-- ===================================================== graduate ===================================================== -->
+<section class="page" id="n-ducts" data-title="Graduate: friction and heat">
+  <p class="eyebrow">Graduate</p>
+  <h2>Friction and heat also drive the flow to Mach 1</h2>
+  {{fig:ducts}}
+  <div class="r"><div>
+    <p>In a duct of constant area, wall friction (<b>Fanno flow</b>) or added heat (<b>Rayleigh flow</b>) changes the Mach number too. Both raise the entropy, and on both lines the entropy is highest at \(M=1\). So subsonic flow speeds up and supersonic flow slows down.</p>
+    <p><b>Friction.</b> The length in which a duct of diameter \(D\) brings the flow to Mach 1 is \(L^*\), with</p>
+    {{eq:fanno}}
+    <p>\(f\) is the friction factor \(\tau_w/(\tfrac12\rho V^2)\). For \(4f=0.02\) a flow at Mach 3 has only \({{v:g.f3}}/0.02={{v:g.L}}\) diameters. Even at \(M\to\infty\) the limit is {{v:g.finf}}. Long supersonic ducts do not work.</p>
+    <p><b>Heat.</b> The total temperature limits the flow:</p>
+    {{eq:rayleigh}}
+    <p>At Mach 0.2, \(T_0\) can rise by a factor of {{v:g.r2}}. If more heat is added, the flow is <b>thermally choked</b>: the inlet state changes, and less mass enters. A combustor for supersonic flow avoids this by growing wider.</p>
+    <p><b>A surprise.</b> Between \(M=1/\sqrt\gamma={{v:g.Mt}}\) and 1, heating <i>lowers</i> the static temperature. The flow accelerates so strongly that the kinetic energy takes more than the heat provides.</p>
+  </div><aside>\(s^*\) and \(T^*\) are the values at \(M=1\) for the same flow.<br><br>A normal shock joins two states of the same duct. It has the same mass flow, momentum and \(T_0\) on both sides, so both states lie on one Fanno line and on one Rayleigh line.</aside></div>
+</section>
+
+<section class="slide" id="s-ducts" data-title="Graduate: friction and heat">
+  <p class="eyebrow">Graduate</p>
+  <h2>Friction and heat drive the flow to Mach 1</h2>
+  {{fig:ducts}}
+  <div class="c2"><div><p>Subsonic flow speeds up, supersonic flow slows down.</p></div><div><p class="ask">Where does heating lower the temperature?</p></div></div>
+</section>
+
+<section class="page" id="n-sonic" data-title="Graduate: passing Mach 1">
+  <p class="eyebrow">Graduate</p>
+  <h2>Passing Mach 1</h2>
+  <p>Area change, friction and heat together change the Mach number as</p>
+  {{eq:gen}}
+  <div class="r"><div>
+    <p>Here \(T_0/T=1+\tfrac{\gamma-1}2M^2\). At \(M=1\) the left side is zero. So the bracket has to be zero at the same place, or the slope is infinite and the flow is choked. With area change alone this place is the throat.</p>
+  </div><aside>\(4f/D\), \(A\) and \(T_0\) may depend on \(x\).</aside></div>
+  <div class="pair">{{fig:saddle}}<div>
+    <p><b>The throat is a saddle point.</b> Each curve in the figure is the flow for one mass flow. Only two curves pass smoothly through Mach 1. Both sides of the equation vanish there, so the slope follows from the second derivative of the area:</p>
+    <div class="eq">\[ \left(\frac{dM}{dx}\right)^2=\frac{\gamma+1}4\,\frac{1}{A_t}\frac{d^2A}{dx^2} \]</div>
+    <p>The plus sign is the nozzle, the minus sign a supersonic diffuser.</p>
+  </div></div>
+  <div class="r"><div>
+    <p><b>With friction the sonic point moves downstream.</b> At \(M=1\) the bracket gives \(\dfrac1A\dfrac{dA}{dx}=\dfrac\gamma2\dfrac{4f}D\gt0\). For a throat with \(A/A_t=1+(x/3D)^2\) and \(4f=0.02\) this is \(x={{v:g.x}}D\), a small but real shift. Heat added near the throat does the same.</p>
+    <p><b>Why computations of nozzles need care.</b> A code that marches in \(x\) from the inlet cannot reach the supersonic branch: the smallest error in the mass flow leads to one of the neighboring curves. It has to start at the sonic point, with the slope above, and go both ways. Time-marching does not have this problem, because the unsteady flow finds the mass flow by itself.</p>
+    <p><b>The same equation elsewhere.</b> Parker (1958) described the solar wind in this way. Gravity takes the place of the converging part, and the gas passes the speed of sound at a critical distance from the Sun.</p>
+  </div><aside>Where the diffuser curve crosses Mach 1 a small disturbance makes a shock. Smooth supersonic diffusion through a throat is therefore not found in practice.</aside></div>
+  <div class="lines"><span>Derive the slope at the throat: differentiate the equation once at \(M=1\)</span></div>
+</section>
+
+<section class="slide" id="s-sonic" data-title="Graduate: passing Mach 1">
+  <p class="eyebrow">Graduate</p>
+  <h2>The throat is a saddle point</h2>
+  <div class="c2"><div>{{fig:saddle}}</div><div>
+    {{eq:av}}
+    <p>Both sides vanish at the throat, so</p>
+    <div class="eq">\[ \left(\frac{dM}{dx}\right)^2=\frac{\gamma+1}4\,\frac{1}{A_t}\frac{d^2A}{dx^2} \]</div>
+    <p class="ask">Where is the sonic point if there is friction?</p>
+  </div></div>
+</section>
+
+<section class="slide" id="s-summary" data-title="Summary">
+  <h2>Summary</h2>
+  <div class="c2"><div>
+    {{eq:av}}
+    <div class="eq">\[ \frac A{A^*}=\frac1M\left(\frac{1+0.2M^2}{1.2}\right)^3\text{ for air} \]</div>
+    {{eq:second}}
+  </div><div>
+    <ul><li>Mach 1 only in a throat.</li><li>A choked throat sets the mass flow: \(\dot m\propto p_0A_t/\sqrt{T_0}\).</li><li>The back pressure places the shock.</li><li>Best thrust for \(p_e=p_B\).</li><li>A tunnel needs a second throat that lets the starting shock pass.</li></ul>
+  </div></div>
+</section>
+
+<section class="slide" id="s-board" data-title="Empty slide">
+  <div class="space all"><span>Work space</span></div>
+</section>
+
+<!-- ===================================================== practice ===================================================== -->
+<section class="page" id="n-practice1" data-title="Practice: area and mass flow">
+  <h2>Practice</h2>
+  <p class="intro">Work on the page, then enter your answer. Each problem has hints and a full solution.</p>
+  {{prob:1}}
+  {{prob:2}}
+</section>
+<section class="page" id="n-practice2" data-title="Practice: back pressure">
+  {{prob:3}}
+  {{prob:4}}
+</section>
+<section class="page" id="n-practice3" data-title="Practice: thrust and tunnel">
+  {{prob:5}}
+  {{prob:6}}
+</section>
+<section class="page" id="n-practice4" data-title="Practice: graduate">
+  {{prob:7}}
+  {{prob:8}}
+</section>
+
+<!-- ===================================================== reference ===================================================== -->
+<section class="page" id="n-reference" data-title="Key equations and further reading">
+  <h2>Key equations</h2>
+  <div class="keyeq">
+    <div><h3>Nozzle</h3>{{tex:av}}{{tex:am}}{{tex:crit}}</div>
+    <div><h3>Thrust and tunnel</h3>{{tex:thrust}}{{tex:second}}</div>
+  </div>
+  <h3>Mass flow</h3>
+  {{tex:mdot}}{{tex:direct}}
+  <h3>Symbols</h3>
+  <table class="sym"><tr><td>\(A_t\), \(A_e\), \(A^*\)</td><td>area of the throat, of the exit, and where \(M=1\)</td><td>\(p_e\), \(p_B\)</td><td>pressure in the exit plane, back pressure</td></tr>
+    <tr><td>\(\dot m\), \(F\)</td><td>mass flow, thrust</td><td>\(f\), \(D\)</td><td>friction factor, diameter</td></tr></table>
+  <h3>Go further</h3>
+  <ul class="refs">
+    <li><b>Playgrounds:</b> <a href="../playgrounds/converging-diverging-nozzle.html">nozzle</a>, <a href="../playgrounds/supersonic-wind-tunnel.html">supersonic wind tunnel</a>, <a href="../playgrounds/shock-diamonds.html">shock diamonds</a>, <a href="../playgrounds/fanno-rayleigh-flow.html">Fanno and Rayleigh flow</a>. <b>Colab notebook:</b> <a href="{{notebook}}">nozzles, a starting tunnel and flow through Mach 1 in Python</a>.</li>
+    <li>J. D. Anderson, <i>Modern Compressible Flow: With Historical Perspective</i>, McGraw-Hill.</li>
+    <li>A. H. Shapiro, <i>The Dynamics and Thermodynamics of Compressible Fluid Flow</i>, Ronald Press, 1953.</li>
+    <li>G. P. Sutton and O. Biblarz, <i>Rocket Propulsion Elements</i>, Wiley.</li>
+    <li>E. N. Parker, “Dynamics of the interplanetary gas and magnetic fields,” <i>The Astrophysical Journal</i> 128, 1958.</li>
+  </ul>
+</section>

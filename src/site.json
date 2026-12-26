@@ -249,6 +249,18 @@
           "scripts": [
             "gas.js"
           ]
+        },
+        {
+          "slug": "nozzles-and-wind-tunnels",
+          "title": "Nozzles and Supersonic Wind Tunnels",
+          "level": "Undergraduate, with two graduate pages",
+          "summary": "How a throat sets the mass flow, how a nozzle makes supersonic flow, what the back pressure does, and why a supersonic tunnel is hard to start.",
+          "description": "Nozzle flow: notes and slides to write on, live figures, practice problems with worked solutions, playgrounds and a Colab notebook. Area and Mach number, choking, back pressure, thrust, supersonic wind tunnels, friction and heat addition.",
+          "playground": "converging-diverging-nozzle",
+          "notebook": "notebooks/nozzles-and-wind-tunnels.ipynb",
+          "scripts": [
+            "gas.js"
+          ]
         }
       ]
     },
@@ -297,7 +309,22 @@
     {
       "n": 10,
       "group": "Advanced flow physics",
-      "title": "Entry vehicles"
+      "title": "Entry vehicles",
+      "summary": "Capsules that brake in an atmosphere: how hard, how hot, why they are blunt, and why they begin to swing.",
+      "sections": [
+        {
+          "slug": "ballistic-entry",
+          "title": "Ballistic Entry",
+          "level": "Undergraduate, with two graduate pages",
+          "summary": "Speed, deceleration and heating of a capsule in closed form, why capsules are blunt, and a comparison with six that have flown.",
+          "description": "Atmospheric entry: notes and slides to write on, live figures, practice problems with worked solutions, a playground and a Colab notebook. The ballistic coefficient, the Allen–Eggers solution, peak deceleration, stagnation-point heating, heat load, shallow entry, lift and the entry corridor.",
+          "playground": "atmospheric-entry",
+          "notebook": "notebooks/ballistic-entry.ipynb",
+          "scripts": [
+            "entry.js"
+          ]
+        }
+      ]
     },
     {
       "n": 11,
@@ -535,6 +562,54 @@
       ]
     },
     {
+      "slug": "converging-diverging-nozzle",
+      "title": "Converging-Diverging Nozzle",
+      "summary": "Lower the back pressure and follow the flow from subsonic through choking and a normal shock to overexpanded and underexpanded jets.",
+      "description": "Interactive converging-diverging nozzle: lower the back pressure and see choking, a normal shock in the diverging section, overexpanded and underexpanded jets, mass flow and thrust.",
+      "image_alt": "Converging-diverging nozzle with a normal shock in the diverging section, the pressure along it, the mass flow against back pressure, and a table with exit Mach number and thrust",
+      "section": "nozzles-and-wind-tunnels",
+      "scripts": [
+        "gas.js",
+        "gas-names.js"
+      ]
+    },
+    {
+      "slug": "supersonic-wind-tunnel",
+      "title": "Supersonic Wind Tunnel",
+      "summary": "Start a tunnel with two throats: raise the pressure, watch the shock pass the test section, then lower the pressure until it comes back.",
+      "description": "Interactive supersonic wind tunnel with a second throat: starting, the swallowed shock, the pressure ratio to start and to keep running, and the waves on a diamond model in the test section.",
+      "image_alt": "Supersonic wind tunnel with two throats and a diamond model in the test section, the pressure along the tunnel, and the test-section Mach number against pressure ratio as a loop",
+      "section": "nozzles-and-wind-tunnels",
+      "scripts": [
+        "gas.js",
+        "gas-names.js"
+      ]
+    },
+    {
+      "slug": "shock-diamonds",
+      "title": "Shock Diamonds",
+      "summary": "Let a supersonic jet out of a nozzle at too high or too low a pressure. See fans and shocks cross the jet again and again, up to the Mach disk.",
+      "description": "Interactive over- and underexpanded jets: a plane supersonic jet computed with the Euler equations, its shock diamonds, the pressure on the axis, the length of the cells, and when a Mach disk forms.",
+      "image_alt": "Supersonic jet leaving a nozzle, colored by pressure with repeated cells of low and high pressure, the pressure on the axis below, and a map of the exit pressure ratio against the exit Mach number",
+      "section": "nozzles-and-wind-tunnels",
+      "scripts": [
+        "gas.js",
+        "gas-names.js"
+      ]
+    },
+    {
+      "slug": "fanno-rayleigh-flow",
+      "title": "Fanno and Rayleigh Flow",
+      "summary": "Send air through a duct with friction at the wall or with heat added. Watch the flow move toward Mach 1 on the T-s diagram until it chokes.",
+      "description": "Interactive one-dimensional flow with friction (Fanno) and with heat addition (Rayleigh): Mach number, pressure, temperature and total pressure along a duct, the T-s diagram, and choking.",
+      "image_alt": "Duct of constant area colored by Mach number with friction at the wall, the properties along it, a table of values, and the Fanno line in a temperature-entropy diagram",
+      "section": "nozzles-and-wind-tunnels",
+      "scripts": [
+        "gas.js",
+        "gas-names.js"
+      ]
+    },
+    {
       "slug": "curve-fitting",
       "title": "Curve Fitting",
       "summary": "Fit a polynomial to measured lift or drag, move a point, add a penalty, and see which degree predicts best.",
@@ -580,6 +655,17 @@
       "scripts": [
         "numerics.js",
         "wake.js"
+      ]
+    },
+    {
+      "slug": "atmospheric-entry",
+      "title": "Atmospheric Entry",
+      "summary": "Send a capsule into the atmosphere of the Earth or Mars. Change its angle, mass and lift, and watch the deceleration and the heating.",
+      "description": "Interactive atmospheric entry: choose planet, entry speed, angle, ballistic coefficient, nose radius and lift, and compare the integrated path with the closed solution of Allen and Eggers.",
+      "image_alt": "Altitude against speed of an entering capsule, its deceleration and heating against altitude, and a table with peak values",
+      "section": "ballistic-entry",
+      "scripts": [
+        "entry.js"
       ]
     },
     {
@@ -665,6 +751,11 @@
       "Colab notebook: dynamic mode decomposition",
       "https://colab.research.google.com/github/kursatkara/open-aerodynamics/blob/master/notebooks/dynamic-mode-decomposition.ipynb",
       "Eigenvalues and forecast of a cylinder wake, one sensor, noise, and fitted exponentials with PyTorch."
+    ],
+    [
+      "Colab notebook: ballistic entry",
+      "https://colab.research.google.com/github/kursatkara/open-aerodynamics/blob/master/notebooks/ballistic-entry.ipynb",
+      "Entry paths, a check against six capsules, heating and an entry corridor, in Python."
     ]
   ]
 }
