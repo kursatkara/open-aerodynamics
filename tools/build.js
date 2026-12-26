@@ -38,7 +38,11 @@ function shell(o) {
 
 /* ---------- a section ---------- */
 // its shared scripts, its own list of figures and its numbers. S.scripts names shared scripts beyond airfoil.js and fig.js
+<<<<<<< HEAD
 const LIBS = { 'airfoil.js': 'AF', 'boundary.js': 'BL', 'stability.js': 'TS', 'potential.js': 'PF', 'viscous.js': 'VI', 'polars.js': 'POLARS', 'gas.js': 'GAS', 'wing.js': 'WG', 'atmosphere.js': 'ATM', 'numerics.js': 'NU', 'wake.js': 'WAKE', 'ladson.js': 'LADSON', 'pressures.js': 'PRES', 'entry.js': 'ENTRY', 'sensors.js': 'SENS', 'gauss.js': 'GP', 'glide.js': 'GLIDE', 'unsteady.js': 'UN', 'sound.js': 'SN', 'control.js': 'CT', 'bayes.js': 'BAYES', 'sindy.js': 'SINDY', 'onset.js': 'ONSET', 'net.js': 'NET', 'code.js': 'CODE', 'hyper.js': 'HYP', 'mack.js': 'MACK', 'growth.js': 'GROWTH', 'waves.js': 'WAVES', 'rotor.js': 'ROTOR', 'turb.js': 'TURB', 'hit.js': 'HIT', 'channel.js': 'CHAN', 'drone.js': 'DRONE' }, loaded = {};
+=======
+const LIBS = { 'airfoil.js': 'AF', 'boundary.js': 'BL', 'stability.js': 'TS', 'potential.js': 'PF', 'viscous.js': 'VI', 'polars.js': 'POLARS', 'gas.js': 'GAS', 'wing.js': 'WG', 'atmosphere.js': 'ATM', 'numerics.js': 'NU', 'wake.js': 'WAKE', 'ladson.js': 'LADSON', 'pressures.js': 'PRES', 'entry.js': 'ENTRY', 'sensors.js': 'SENS', 'gauss.js': 'GP', 'glide.js': 'GLIDE', 'unsteady.js': 'UN', 'sound.js': 'SN', 'control.js': 'CT', 'bayes.js': 'BAYES', 'sindy.js': 'SINDY', 'onset.js': 'ONSET', 'net.js': 'NET', 'code.js': 'CODE', 'hyper.js': 'HYP', 'mack.js': 'MACK', 'rotor.js': 'ROTOR', 'turb.js': 'TURB', 'hit.js': 'HIT', 'channel.js': 'CHAN', 'drone.js': 'DRONE', 'mlp.js': 'MLP', 'surrogates.js': 'SURR', 'pinn.js': 'PINN', 'walls.js': 'WALLS', 'schemes.js': 'SCHEMES', 'trust.js': 'TRUST' }, loaded = {};
+>>>>>>> origin/master
 function load(S) {
   if (loaded[S.slug]) return loaded[S.slug]; const dir = `src/sections/${S.slug}/`, box = { module: {}, Math }; vm.runInNewContext(rd('src/shared/fig.js'), box);
   const L = { FIG: box.module.exports }; for (const f of ['airfoil.js', ...(S.scripts || [])]) L[LIBS[f]] = require('../src/shared/' + f);

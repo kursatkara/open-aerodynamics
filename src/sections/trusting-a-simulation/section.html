@@ -1,0 +1,256 @@
+<!-- Trusting a simulation. The pattern is that of thin-airfoil-theory. -->
+
+<section class="page" id="n-idea" data-title="The idea">
+  <div class="first">
+  <p class="eyebrow">Turbulence and large-eddy simulation</p>
+  <h1>Trusting a Simulation</h1>
+  <dl class="facts"><div><dt>Level</dt><dd>Graduate.</dd></div><div><dt>Before you start</dt><dd><a href="turbulence-statistics.html">Turbulence statistics</a>: integral time scale. <a href="rans-les-dns.html">RANS, LES and DNS</a>: three grids, GCI.</dd></div><div><dt>Afterwards you can</dt><dd>choose the start and the length of an average, give every mean an error bar, read a grid study with noise in it, and compare with an experiment in a fair way.</dd></div></dl>
+  </div>
+  <div class="r"><div>
+    <h2>The idea</h2>
+    <p>An LES gives a number that fluctuates, from a grid that is too coarse for some eddies, with a model and with boundary conditions that are not known exactly. The difference to the truth has four parts:</p>
+    {{eq:parts}}
+    <p>An experiment shows only the sum. Each part has its own test, and the order matters: first time, then grid, then inputs. What remains is the model.</p>
+  </div><aside>\(S\) is the result, \(\delta\) an error with a sign, \(u\) its uncertainty: an estimate of its size.</aside></div>
+  {{fig:startup}}
+  <div class="r"><div>
+    <h3>Try this</h3>
+    <ol>
+      <li>The figure averages from the first moment. Which part of the record makes the error bar so wide?</li>
+      <li>Move the start to 30, 60, 100. When does the mean stop drifting, and what does the error bar do?</li>
+      <li>Keep the start at 60 and shorten the record to 120. What do you lose?</li>
+    </ol>
+  </div><aside>A drag coefficient with a true mean of 1 and an rms value of 0.1, made by a random process. So we know the truth. Time is in integral time scales \(T_{\text{int}}\).</aside></div>
+</section>
+
+<section class="slide title" id="s-title" data-title="Trusting a simulation">
+  <p class="eyebrow">Turbulence and large-eddy simulation</p>
+  <h2>Trusting a Simulation</h2>
+  <p class="big">A mean without an error bar is half a result.</p>
+  {{fig:valid}}
+</section>
+
+<section class="slide" id="s-startup" data-title="Live: the start of an average">
+  <h2>When may the average begin?</h2>
+  {{fig:startup}}
+</section>
+
+<section class="page" id="n-start" data-title="The start of the average">
+  <h2>The start of the average</h2>
+  <div class="r"><div>
+    <p>A simulation begins with a flow that does not exist: a uniform stream, a RANS solution, a coarser grid. It needs time to forget. If the record contains the start-up \(a\,e^{-t/b}\), an average from \(t_0\) to \(t_0+T\) is wrong by</p>
+    {{eq:bias}}
+    <p>This error falls like \(1/T\) and the random error only like \(1/\sqrt T\). But it always has the same sign, and more runs with the same start do not remove it.</p>
+    <p><b>How long is the start-up?</b> Count three times, and take the longest:</p>
+    <ul>
+      <li>the <b>flow-through time</b>, from the inlet to the last point of interest, two or three times,</li>
+      <li>the <b>turnover time</b> of the slowest eddy: a separated wake, the air in a street, a layer with the time \(\delta/u_\tau\),</li>
+      <li>the slowest <b>storage</b>: heat in the ground, the mass flow in a periodic channel.</li>
+    </ul>
+    <p><b>A rule that looks at the data.</b> K. P. White (1997) cuts the part whose removal makes the error of the rest smallest:</p>
+    {{eq:mser}}
+    <p>The rule works on any record and needs no eye. Use it on <b>several</b> quantities. The drag forgets its start sooner than the wake far behind.</p>
+    <h3>Example 1: what is left of the start</h3>
+    <p class="problem">\(a=0.5\) and \(b=20\), as in the figure. The average runs over \(T=300\). How large is the bias for \(t_0=0\), 30 and 60? The random error is {{v:e1.s}}.</p>
+    <p>\(\dfrac{0.5(20)}{300}=\mathbf{{{v:e1.a}}}\), \(\mathbf{{{v:e1.b}}}\) and \(\mathbf{{{v:e1.c}}}\). At \(t_0=60\), three times \(b\), the bias is smaller than the random error.</p>
+  </div><aside><p>For the record in the figure White’s rule gives \(t_0={{v:w.t}}\). This is too early: the bias left is as large as the random error. The rule treats the values as independent. Take it as the least, not as the answer.</p><p>Do not choose the start by looking which one gives the expected result.</p><p>In a periodic domain there is no flow-through time that empties it. Large streaks can live for very long.</p></aside></div>
+  <div class="lines"><span>Your flow: the three times, in seconds</span></div>
+</section>
+
+<section class="page" id="n-error" data-title="An error bar from one record">
+  <h2>An error bar from one record</h2>
+  <div class="r"><div>
+    <p>For a record of the length \(T\) the standard error of the mean is</p>
+    {{eq:sigma}}
+    <p>But \(T_{\text{int}}\) is hard to measure. The <b>method of batch means</b> avoids it. Cut the record into \(n\) pieces, take the mean \(m_i\) of each, and treat the means as independent:</p>
+    {{eq:batch}}
+    <p>The pieces must be longer than the memory of the flow. If they are too short, their means are correlated, and the error bar is too small.</p>
+  </div><aside>With 10 pieces the error bar itself is uncertain by \(1/\sqrt{2(n-1)}={{v:b.u}}\)%. For 95% confidence multiply by 2.3, not 2: Student’s \(t\) with nine degrees of freedom.</aside></div>
+  {{fig:batch}}
+  <div class="r"><div>
+    <p>The record starts at \(t_0=60\). Every single value as its own piece gives an error bar of {{v:b.s}}% of the mean. The true one is {{v:b.t}}%, {{v:b.r}} times as large. From about 10 \(T_{\text{int}}\) on, the curve is flat. With very long pieces there are only a few, and the estimate scatters.</p>
+    <h3>Example 2: eight pieces</h3>
+    <p class="problem">Eight pieces of a record give \(c_d=1.31\), 1.27, 1.35, 1.30, 1.28, 1.33, 1.29, 1.35. Give the mean with its 95% interval. The factor of Student’s \(t\) for seven degrees of freedom is 2.36.</p>
+    <p>Mean \(\mathbf{{{v:e2.m}}}\). The standard deviation of the pieces is {{v:e2.s}}, so \(\sigma_m={{v:e2.s}}/\sqrt8={{v:e2.e}}\). The result: \({{v:e2.m}}\pm{{v:e2.c}}\).</p>
+  </div><aside><p>Plot \(\sigma_m\) against the length of the pieces, as here. A plateau is the sign that the answer can be used. No plateau: the record is too short.</p><p>Variances and stresses need longer records than means, spectra at low frequency the longest.</p></aside></div>
+</section>
+
+<section class="slide" id="s-batch" data-title="How long must the pieces be?">
+  <h2>An error bar from one record</h2>
+  {{fig:batch}}
+  <p class="ask">Your code prints the standard deviation divided by the root of the number of steps. What does this number say?</p>
+</section>
+
+<section class="page" id="n-compare" data-title="Comparing two runs">
+  <h2>Comparing two runs</h2>
+  <div class="r"><div>
+    <p><b>No two runs are the same.</b> Turbulence is chaotic. A difference in the last digit grows like \(e^{\lambda t}\), until the two flows have nothing in common but their statistics. A different number of GPUs, another order of a sum, or a restart is enough.</p>
+    <h3>Example 3: the last digit</h3>
+    <p class="problem">Two runs differ by \(10^{-16}\) of the velocity (double precision). With \(\lambda=0.1/\tau_\eta\), when is the difference as large as the flow? And for \(10^{-7}\) (single precision)?</p>
+    <p>\(\ln(10^{16})/0.1=\mathbf{{{v:e3.d}}}\) and \(\ln(10^7)/0.1=\mathbf{{{v:e3.s}}}\) Kolmogorov times \(\tau_\eta\). Both are short compared with any average.</p>
+    <p>So never compare two runs at one instant. Compare means with their error bars. The errors of two runs are independent and add as squares:</p>
+    {{eq:diff}}
+    <h3>Example 4: one percent of drag</h3>
+    <p class="problem">Two shapes shall be compared. The drag fluctuates by 10% (rms), \(T_{\text{int}}=2D/U\). How long must each record be, so that a difference of 1% is four times its standard error?</p>
+    <p>\(\sigma_\Delta=0.25\)%, so each mean needs \(\sigma_m=0.25/\sqrt2={{v:e4.s}}\)%. Then</p>
+    <p>\(T=2T_{\text{int}}\left(\dfrac{10}{0.177}\right)^2=\mathbf{{{v:e4.t}}}\,\dfrac DU\).</p>
+    <p>With \(D=1\) m and \(U=50\) m/s this is a record of {{v:e4.r}} s for each shape. Small differences between separated flows cost the square of their inverse: half the difference, four times the record.</p>
+  </div><aside><p>\(\lambda\) is the largest Lyapunov exponent. P. Mohan, N. Fitzsimmons and R. D. Moser (2017) found \(\lambda\tau_\eta=0.09\) at \(Re_\lambda=38\) and 0.16 at 212 in isotropic turbulence.</p><p>The same inflow in both runs does not help for long: behind the body the two flows forget it.</p><p>To test that a new version of a code is right, compare the first few steps bit by bit or to round-off, and long runs by their statistics.</p></aside></div>
+  <div class="space"><span>Which difference do you want to see, and what does it cost?</span></div>
+</section>
+
+<section class="page" id="n-grid" data-title="A grid study with noise">
+  <h2>A grid study with noise</h2>
+  <div class="r"><div>
+    <p>With three grids, \(r=h_2/h_1=h_3/h_2\), the observed order is</p>
+    {{eq:order}}
+    <p>For a mean from an LES each \(f_i\) has a random error \(\sigma\). The formula divides by the smallest difference, and there the noise is largest. The figure repeats the same study 1000 times, with grid errors of 1%, 4% and 16%.</p>
+  </div><aside>The true order is 2. The bars show how often each value was found.</aside></div>
+  {{fig:noisy}}
+  <div class="r"><div>
+    <p>With a noise of only 0.5% the middle 80% of the studies find orders from {{v:n.a}} to {{v:n.b}}. With 2% about one study in {{v:n.c}} finds no order at all, because the results do not change in one direction.</p>
+    <p><b>Better:</b> assume the order that the method has, test it on a simple flow, and use two grids. For \(p=2\), \(r=2\):</p>
+    {{eq:richardson}}
+    <h3>Example 5: two grids</h3>
+    <p class="problem">\(f_1=1.312\pm0.004\) on the fine grid, \(f_2=1.340\pm0.004\) on the coarse one (standard errors). Extrapolate, and give the standard error.</p>
+    <p>\(f_0=1.312-\dfrac{0.028}3=\mathbf{{{v:e5.f}}}\), \(\sigma_0=\dfrac{\sqrt{17}}3(0.004)=\mathbf{{{v:e5.s}}}\). The correction of {{v:e5.c}} is only {{v:e5.r}} standard errors. Quote it as an uncertainty, and do not apply it.</p>
+  </div><aside><p>The error of the average must be well below the difference between the grids. Otherwise the grid study measures the average.</p><p>So the runs on the coarse grids, which are cheap, should be long.</p></aside></div>
+</section>
+
+<section class="slide" id="s-noisy" data-title="Live: a grid study with noise">
+  <h2>1000 grid studies of the same flow</h2>
+  {{fig:noisy}}
+</section>
+
+<section class="slide" id="s-two" data-title="Errors that add as squares">
+  <h2>Errors that add as squares</h2>
+  <div class="c2 w">
+    <div>
+      {{tex:diff}}
+      {{tex:richardson}}
+      <p class="ask">Two runs differ by 1.8 standard errors. What do you write in the paper?</p>
+    </div>
+    <div class="space"><span>\(0.842\pm0.006\) against \(0.824\pm0.008\)</span></div>
+  </div>
+</section>
+
+<section class="page" id="n-resolved" data-title="When the grid is the filter">
+  <h2>When the grid is the filter</h2>
+  <div class="r"><div>
+    <p>In most LES the cell size is also the width of the filter. A finer grid changes the error of the scheme <b>and</b> the model. There is no fixed solution to converge to, except the DNS at the end. What can converge are the large eddies and the means that depend on them.</p>
+    <p>An example is our channel with a wall model, on 12, 20 and 36 cells to the center (<a href="walls-in-les.html">Walls in Large-Eddy Simulation</a>). The mean velocity in the logarithmic layer differs from the reference by \({{v:c.a}}\), \({{v:c.b}}\) and \({{v:c.c}}\) in wall units. This is less than 1%, but it does not fall steadily: no order can be found. The variance at \(y=0.1h\) falls from {{v:c.f}} to {{v:c.h}} and still depends on the grid.</p>
+    <p><b>Is the turbulence resolved?</b> Several signs, each with a gap:</p>
+    <table class="words">
+      <tr><th>sign</th><th>good</th><th>what it misses</th></tr>
+      <tr><td>cells per integral length \(L\)</td><td>8 or more, better 16</td><td>\(L\) must be known at that place</td></tr>
+      <tr><td>resolved share of the energy</td><td>above 80%</td><td>a coarse LES has too much resolved energy and looks good</td></tr>
+      <tr><td>\(\nu_s/\nu\)</td><td>small means near DNS</td><td>says little at high Reynolds number</td></tr>
+      <tr><td>spectrum with a \(-5/3\) range</td><td>a decade or more</td><td>shows one point and one direction</td></tr>
+      <tr><td>correlation between neighbor cells</td><td>falls slowly over several cells</td><td>needs stored planes or lines</td></tr>
+    </table>
+    <p>L. Davidson (2010) compared such signs and concluded that two-point correlations are the best, and that energy spectra are not suitable.</p>
+  </div><aside><p>To separate scheme and model, keep the filter width fixed in the model and refine only the cells (<b>explicit</b> filter). It costs a factor of 16 for each step and is a tool for research.</p><p>Change one thing at a time: grid, model constant, height of the wall model, domain. A result that survives all of them is robust. This is less than converged, and more than most papers show.</p></aside></div>
+  <div class="lines"><span>Which of your results depend on the large eddies only?</span></div>
+</section>
+
+<section class="page" id="n-validation" data-title="Validation">
+  <h2>Validation</h2>
+  <div class="r"><div>
+    <p>Now compare with a measurement \(D\). The <b>comparison error</b> is \(E=S-D\). The uncertainties of the numbers, of the inputs and of the measurement together limit what the comparison can see (ASME V&amp;V 20):</p>
+    {{eq:uval}}
+    <p>With a coverage factor \(k=2\), the error of the model lies between \(E-2u_{\text{val}}\) and \(E+2u_{\text{val}}\).</p>
+    <ul>
+      <li>\(|E|\gg2u_{\text{val}}\): the model is wrong by about \(E\). Now it makes sense to look for a reason.</li>
+      <li>\(|E|\leq2u_{\text{val}}\): agreement <b>within</b> \(2u_{\text{val}}\). A large \(u_{\text{val}}\) makes this easy, and the test weak.</li>
+    </ul>
+  </div><aside>\(u_{\text{num}}\): average and grid. \(u_{\text{input}}\): inflow, geometry, properties. Run the simulation with changed inputs, and see what the result does.</aside></div>
+  {{fig:valid}}
+  <div class="r"><div>
+    <h3>Example 6: a block in a wind tunnel</h3>
+    <p class="problem">\(S=1.28\), \(D=1.35\). Standard uncertainties: \(u_{\text{num}}=0.015\), \(u_{\text{input}}=0.025\) from the turbulence of the inflow, \(u_D=0.020\). What can be said about the model?</p>
+    <p>\(E={{v:e6.e}}\) and \(u_{\text{val}}=\mathbf{{{v:e6.u}}}\). The interval of the model error is \({{v:e6.a}}\) to \({{v:e6.b}}\). It just touches zero. The largest part of \(u_{\text{val}}\) is the inflow. Measure it better before you change the model.</p>
+  </div><aside><p>Without error bars on both sides, “good agreement” is a statement about the thickness of the lines.</p></aside></div>
+</section>
+
+<section class="slide" id="s-valid" data-title="Live: simulation against experiment">
+  <h2>Do they agree?</h2>
+  {{fig:valid}}
+</section>
+
+<section class="page" id="n-fair" data-title="A fair comparison">
+  <h2>A fair comparison</h2>
+  <div class="r"><div>
+    <p>Many comparisons fail for reasons that have nothing to do with turbulence models.</p>
+    <ul>
+      <li><b>Same flow.</b> Tunnel walls, supports, the gap at the floor, the inflow with its turbulence and its length scale. Simulate the tunnel, or correct for it, and say which.</li>
+      <li><b>Same quantity.</b> A pressure tap with a tube is a filter in time. A particle image averages over a window. Apply the same filter to the simulation.</li>
+      <li><b>Same average.</b> A peak load depends on the length of the record. Compare records of the same length in units of \(D/U\).</li>
+      <li><b>Same normalization.</b> Which velocity, at which height, which area?</li>
+    </ul>
+    <p><b>Fix the rules before the run.</b> Write down the quantity, the place, the length of the average and the difference that counts as a failure. After the run every result finds an explanation. If a constant was adjusted to this experiment, the comparison is a <b>calibration</b>. Validate with another one.</p>
+    <p>The hardest test is a <b>blind test</b>: the measurement is opened after the simulations were handed in. Results of different groups with the same model often differ more than the models do.</p>
+    <p><b>Step by step.</b> No experiment tests everything. Start with parts: an empty tunnel, a channel, one cube, then two buildings, then the city. An error in the empty tunnel will be in all the others.</p>
+  </div><aside><p>Wind engineering has public measurements for this purpose, among them the cube and building models of the Architectural Institute of Japan and the CEDVAL data of the University of Hamburg.</p><p>A model that passes for the mean velocity has not passed for the peak pressure.</p></aside></div>
+  <table class="words">
+    <tr><th>write in every report</th><th>so that the reader can</th></tr>
+    <tr><td>code, version, scheme, model and constants, time step</td><td>repeat the run</td></tr>
+    <tr><td>cells per important length, height of the wall model, domain, blockage</td><td>judge the grid</td></tr>
+    <tr><td>start-up time, length of the average, error bars</td><td>judge the numbers</td></tr>
+    <tr><td>inflow: profiles, spectrum, length scales at the body, measured without the body</td><td>judge the comparison</td></tr>
+    <tr><td>runs that failed, and why</td><td>save the same work</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="s-summary" data-title="Summary">
+  <h2>What we know now</h2>
+  <div class="c2">
+    <div>
+      <ul>
+        <li>Time first, then grid, then inputs. The rest is the model.</li>
+        <li>Batch means give an error bar. Look for the plateau.</li>
+        <li>Noise ruins the observed order.</li>
+      </ul>
+    </div>
+    <div>
+      <ul>
+        <li>Agreement means: within \(2u_{\text{val}}\).</li>
+        <li>Fix the rules before the run.</li>
+      </ul>
+      <p class="ask">A paper shows a mean profile on top of the measured points. What else do you need, before you believe the model?</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="s-blank" data-title="Work space">
+  <div class="space tall"><span>Work space</span></div>
+</section>
+
+<section class="page" id="n-practice1" data-title="Practice: averages">
+  <h2>Practice</h2>
+  <p class="intro">Work on the page, then enter your answer. Each problem has hints and a full solution.</p>
+  {{prob:1}}
+  {{prob:2}}
+</section>
+
+<section class="page" id="n-practice2" data-title="Practice: comparing and refining">
+  {{prob:3}}
+  {{prob:4}}
+</section>
+
+<section class="page" id="n-practice3" data-title="Practice: validation">
+  {{prob:5}}
+  {{prob:6}}
+</section>
+
+<section class="page" id="n-reference" data-title="Key equations and further reading">
+  <h2>Key equations</h2>
+  <div class="keyeq"><div><h3>Error of a mean</h3>{{tex:sigma}}<h3>Batch means</h3>{{tex:batch}}</div><div><h3>Two grids, second order</h3>{{tex:richardson}}<h3>Validation uncertainty</h3>{{tex:uval}}</div></div>
+  <h3>Symbols</h3>
+  <table class="sym">
+    <tr><td>\(S\), \(D\), \(E\)</td><td>simulation, measurement, their difference</td><td>\(T_{\text{int}}\)</td><td>integral time scale</td></tr>
+    <tr><td>\(\sigma_m\), \(u\)</td><td>standard error of a mean, standard uncertainty</td><td>\(t_0\), \(T\)</td><td>start and length of the average</td></tr>
+    <tr><td>\(f_i\), \(p\), \(r\)</td><td>result on grid \(i\), order, ratio of cell sizes</td><td>\(\lambda\)</td><td>growth rate of small differences</td></tr>
+  </table>
+  <h3>Go further</h3>
+  <ul class="refs"><li><b>Playground:</b> <a href="../playgrounds/how-long-to-average.html">how long to average</a>.</li><li><b>Colab notebook:</b> <a href="{{notebook}}">start-up, batch means, noisy grid studies and validation</a>, with exercises.</li><li>ASME V&amp;V 20, <i>Standard for Verification and Validation in Computational Fluid Dynamics and Heat Transfer</i>, 2009.</li><li>W. L. Oberkampf and C. J. Roy, <i>Verification and Validation in Scientific Computing</i>, Cambridge University Press, 2010.</li><li>K. P. White, “An effective truncation heuristic for bias reduction in simulation output,” <i>Simulation</i> 69, 1997.</li><li>L. Davidson, “How to estimate the resolution of an LES of recirculating flow,” in <i>Quality and Reliability of Large-Eddy Simulations II</i>, Springer, 2010.</li><li>P. Mohan, N. Fitzsimmons and R. D. Moser, “Scaling of Lyapunov exponents in homogeneous isotropic turbulence,” <i>Physical Review Fluids</i> 2, 2017.</li><li>S. B. Pope, “Ten questions concerning the large-eddy simulation of turbulent flows,” <i>New Journal of Physics</i> 6, 35, 2004.</li></ul>
+</section>

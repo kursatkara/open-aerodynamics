@@ -1,0 +1,9 @@
+{
+  "sur": "\\hat y=\\hat f(\\alpha,m,t)\\approx y=f(\\alpha,m,t)",
+  "even": "Q\\gt\\frac{N\\,C_f+C_t}{C_f-C_q}\\approx N",
+  "rms": "\\varepsilon=\\sqrt{\\frac1{N_t}\\sum_{k=1}^{N_t}\\left(\\hat f(\\boldsymbol x_k)-f(\\boldsymbol x_k)\\right)^2}",
+  "opt": "\\max_{\\boldsymbol x}\\hat f(\\boldsymbol x)\\quad\\text{finds a point where}\\quad f(\\boldsymbol x)+e(\\boldsymbol x)\\quad\\text{is large}",
+  "curse": "E\\left[\\max_{k}\\,e_k\\right]\\gt0\\qquad\\text{although}\\qquad E\\left[e_k\\right]=0",
+  "spread": "s^2(\\boldsymbol x)=\\frac1{M-1}\\sum_{i=1}^{M}\\left(\\hat f_i(\\boldsymbol x)-\\overline{\\hat f}(\\boldsymbol x)\\right)^2",
+  "ratio": "\\frac{\\delta(c_l/c_d)}{c_l/c_d}\\approx\\frac{\\delta c_l}{c_l}-\\frac{\\delta c_d}{c_d}"
+}
