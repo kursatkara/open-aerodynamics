@@ -2,5 +2,5 @@
   <path d="M20 105 H380" style="fill:none;stroke:var(--mach);stroke-width:1.6;stroke-dasharray:8 6"/>
   <path d="M20 96 C120 92 250 74 380 32 M20 114 C120 118 250 136 380 178" style="fill:none;stroke:var(--mach);stroke-width:2;stroke-dasharray:5 6"/>
   <path d="M20 105 C32 92 44 92 56 105 S82 120 96 105 S124 84 140 105 S170 132 188 105 S220 68 238 105 S272 148 292 105 S330 44 350 105 S368 150 380 165" style="fill:none;stroke:var(--accent);stroke-width:4;stroke-linecap:round"/>
-  <g transform="translate(262 108) rotate(-24)"><path d="M10 -40 Q22 -14 23 0 Q22 14 10 40 L-26 16 L-26 -16 Z" style="fill:var(--soft);stroke:var(--body);stroke-width:3;stroke-linejoin:round"/></g>
+  <g transform="translate(262 105) rotate(17)"><path d="M10 -40 Q22 -14 23 0 Q22 14 10 40 L-26 16 L-26 -16 Z" style="fill:var(--soft);stroke:var(--body);stroke-width:3;stroke-linejoin:round"/></g>
 </svg>
