@@ -1,0 +1,290 @@
+<!-- One source for the notes and the slides. The comment at the top of ../thin-airfoil-theory/section.html lists what can be used. -->
+
+<!-- ===================================================== the idea ===================================================== -->
+<section class="page" id="n-idea" data-title="The idea">
+  <div class="first">
+    <p class="eyebrow">Unsteady flow and aeroacoustics</p>
+    <h1>Dynamic Stall</h1>
+    <dl class="facts">
+      <div><dt>Level</dt><dd>Graduate.</dd></div>
+      <div><dt>Before you start</dt><dd>Stall in steady flow, reduced frequency, and the section on airfoils in unsteady motion.</dd></div>
+      <div><dt>Afterwards you can</dt><dd>describe what happens when an airfoil pitches through its stall angle, model it with one or a few equations, and tell when the air feeds a vibration.</dd></div>
+    </dl>
+  </div>
+  <div class="r"><div>
+    <h2>The idea</h2>
+    <p>Turn an airfoil slowly past its stall angle, and it loses lift. Turn it fast, and the lift goes on growing far beyond the steady maximum. A vortex forms near the leading edge and holds the lift for a moment. When it leaves, the lift falls at once, and a strong moment pushes the nose down. This is <b>dynamic stall</b>.</p>
+    {{eq:motion}}
+  </div><aside>NACA 0012, \(\bar\alpha=15^\circ\), \(\alpha_1=10^\circ\), \(k=0.1\). Computed with the model of this section, not measured.</aside></div>
+  {{fig:loops}}
+  <div class="r"><div>
+    <p>In the figure the normal force reaches {{v:cn}} at {{v:cna}}°. The steady maximum is {{v:cs}}. On the way back it is far below the steady curve, because the flow needs time to attach again. The moment falls to {{v:cm}}.</p>
+    <p>Dynamic stall limits the speed of helicopters, loads the blades of wind turbines, and occurs on small aircraft in gusts.</p>
+  </div></div>
+</section>
+
+<section class="slide title" id="s-title" data-title="Dynamic Stall">
+  <p class="eyebrow">Graduate</p>
+  <h2>Dynamic Stall</h2>
+  <p class="big">Lift beyond the steady maximum, then a sudden loss</p>
+  {{fig:loops}}
+</section>
+
+<!-- ===================================================== where it occurs ===================================================== -->
+<section class="page" id="n-rotor" data-title="Where it occurs: a helicopter blade">
+  <h2>Where it occurs: a helicopter blade</h2>
+  <div class="r"><div>
+    <p>In forward flight a blade meets faster air on the side where it advances, and slower air where it retreats. Both sides must give the same rolling moment. So the angle of the blade is lowered on the advancing side and raised on the retreating side, once in every revolution. At high speed the retreating blade goes through its stall angle while it pitches.</p>
+    <p class="problem"><b>Example 1.</b> Tip speed 220 m/s, radius 7.5 m, chord 0.5 m, flight speed 70 m/s. Find the air speeds and the reduced frequency at 80% of the radius.</p>
+    <p>Advancing: \(0.8(220)+70={{v:e1.a}}\) m/s. Retreating: \(0.8(220)-70={{v:e1.r}}\) m/s. The ratio of the dynamic pressures is {{v:e1.q}}.</p>
+    <p>The blade turns with \(\Omega=220/7.5={{v:e1.w}}\) s⁻¹ and pitches with the same frequency, so on the retreating side</p>
+    <div class="eq">\[ k=\frac{\Omega c}{2V}=\frac{ {{v:e1.w}}(0.5)}{2({{v:e1.r}})}=\mathbf{{{v:e1.k}}} \]</div>
+  </div><aside><p>Only the speed normal to the blade counts here. The flow along the span and the change of the speed during the cycle are left out.</p></aside></div>
+  <h3>What decides</h3>
+  <div class="r"><div>
+    <p>L. W. Carr, K. W. McAlister and W. J. McCroskey (1977) tested airfoils that pitched about \(\alpha=15^\circ\) in a wind tunnel. They put the influences in this order: the shape of the airfoil, the frequency, the amplitude, and last the Reynolds number.</p>
+    <table class="words"><tr><th>Regime</th><th>Largest angle</th><th>What happens</th></tr>
+      <tr><td>No stall</td><td>below static stall</td><td>linear theory holds</td></tr>
+      <tr><td>Light stall</td><td>a few degrees above</td><td>some separation, no large vortex. The size of the separated zone is of the order of the thickness.</td></tr>
+      <tr><td>Deep stall</td><td>well above</td><td>a large vortex. The zone is as thick as the chord is long.</td></tr></table>
+    <p><b>Mach number.</b> At high angles the air around the nose is very fast. For \(M_\infty=0.3\) the speed of sound is reached at \(c_p={{v:cpstar}}\). A panel method without compressibility gives a minimum of about {{v:cpmin}} for the NACA 0012 at 15°. So even at this low Mach number there can be a small supersonic region, and a shock can start the separation.</p>
+  </div></div>
+</section>
+
+<section class="slide" id="s-rotor" data-title="Where it occurs">
+  <h2>The retreating blade of a helicopter</h2>
+  <div class="c2 w"><div>
+    <ul><li>Advancing side: fast air, small angle.</li><li>Retreating side: slow air, large angle.</li><li>Equal rolling moment on both sides.</li></ul>
+    <p>Example 1: \(\Omega R=220\) m/s, \(R=7.5\) m, \(c=0.5\) m, \(V_\infty=70\) m/s. Find \(k\) at \(0.8R\).</p>
+    <p class="foot">Answers: {{v:e1.a}} and {{v:e1.r}} m/s, \(k={{v:e1.k}}\)</p>
+  </div><div>
+    <div class="space"><span>Sketch of the rotor from above</span></div>
+  </div></div>
+</section>
+
+<!-- ===================================================== events ===================================================== -->
+<section class="page" id="n-events" data-title="What happens in one cycle">
+  <h2>What happens in one cycle</h2>
+  <div class="r"><div>
+    <p>The figure shows what Carr, McAlister and McCroskey found for a NACA 0012 at \(\alpha=15^\circ+10^\circ\sin\omega t\), \(k=0.15\) and a Reynolds number of \(2.5\times10^6\).</p>
+  </div><aside>Only the angles and phases of the events are taken from the report. We drew the curve from the formula of the motion.</aside></div>
+  {{fig:events}}
+  <ol>
+    <li><b>Past static stall.</b> Nothing happens at 15°. Thin reversed flow in the boundary layer moves from the trailing edge to the front and arrives at 19° to 20°. The lift still grows.</li>
+    <li><b>The vortex.</b> At 23.4° the boundary layer near the nose breaks up and rolls into a vortex. The moment begins to fall. This is <b>moment stall</b>.</li>
+    <li><b>It travels.</b> The vortex moves over the airfoil with 35% to 40% of \(V_\infty\). Its suction holds the lift, but acts farther and farther back.</li>
+    <li><b>It leaves.</b> Lift falls suddenly: <b>lift stall</b>. The flow is separated from the nose on.</li>
+    <li><b>It attaches again.</b> From about 17° on the way down, from the front to the rear, with 25% to 35% of \(V_\infty\). Only at about 9° is the flow attached everywhere.</li>
+  </ol>
+  <div class="r"><div>
+    <h3>Why so late?</h3>
+    <p>Three effects delay the separation. The wake holds back the lift, so the suction peak is lower than in steady flow at the same angle. While the nose rises, the pressure rise that the boundary layer has to overcome is weaker. And the boundary layer itself needs time to respond. The vortex then adds a last delay.</p>
+  </div></div>
+</section>
+
+<section class="slide" id="s-events" data-title="What happens in one cycle">
+  <h2>Six events, one cycle: NACA 0012 at \(\boldsymbol{k=0.15}\)</h2>
+  {{fig:events}}
+  <p class="foot">Events from Carr, McAlister and McCroskey, NASA TN D-8382, 1977</p>
+</section>
+
+<!-- ===================================================== Kirchhoff ===================================================== -->
+<section class="page" id="n-kirchhoff" data-title="One number for the state of the flow">
+  <h2>One number for the state of the flow</h2>
+  <div class="r"><div>
+    <p>A model needs a variable that says how much of the flow is separated. The usual choice is the <b>point of separation</b> \(X\), as a part of the chord. G. Kirchhoff’s theory of a plate with a zone of dead air behind it gives the lift for a given \(X\):</p>
+    {{eq:kirch}}
+    <p>For \(X=1\) this is the lift of attached flow. For \(X=0\) one quarter of it is left.</p>
+  </div><aside>The curve \(X_0(\alpha)\) of steady flow is fitted to a NACA 0012 at \(M=0.3\), with constants published by J. G. Leishman and T. S. Beddoes.</aside></div>
+  {{fig:kirch}}
+  <div class="r"><div>
+    <p>In practice one goes the other way: from a measured steady lift curve to \(X_0(\alpha)\):</p>
+    {{eq:invert}}
+    <p>So \(X\) is a number that reproduces the lift. It is close to the true point of separation only for simple cases.</p>
+    <p class="problem"><b>Example 2.</b> At \(\alpha=20^\circ\) the steady point of separation is \(X_0={{v:e2.X0}}\). While the airfoil pitches up fast, the flow is still separated only behind \(X=0.8\). Compare the lift.</p>
+    <p>Attached flow would give \(2\pi\sin20^\circ={{v:e2.p}}\). Steady: {{v:e2.s}}. With \(X=0.8\): \({{v:e2.K}}({{v:e2.p}})=\mathbf{{{v:e2.d}}}\). The lift of dynamic stall is, to a large part, the lift of attached flow that has not yet separated.</p>
+  </div></div>
+</section>
+
+<section class="slide" id="s-kirchhoff" data-title="One number for the state of the flow">
+  <h2>The point of separation decides the lift</h2>
+  {{fig:kirch}}
+  {{eq:kirch}}
+</section>
+
+<!-- ===================================================== Goman-Khrabrov ===================================================== -->
+<section class="page" id="n-model" data-title="A model with one equation">
+  <h2>A model with one equation</h2>
+  <div class="r"><div>
+    <p>M. Goman and A. Khrabrov (1994) let \(X\) follow its steady value with two delays:</p>
+    {{eq:gk}}
+    <p>\(\tau_2\) moves stall to a higher angle while the airfoil pitches up, and reattachment to a lower one while it pitches down. \(\tau_1\) is the time the flow needs to settle. Together with Kirchhoff’s formula this is the whole model.</p>
+  </div><aside>Here \(\tau_1=0.5\,c/V_\infty\) and \(\tau_2=4\,c/V_\infty\), a choice for this figure.</aside></div>
+  {{fig:gk}}
+  <div class="r"><div>
+    <p>The largest lift grows from {{v:g.a}} at \(k=0.02\) to {{v:g.c}} at \(k=0.1\), and comes at {{v:g.ala}}° and {{v:g.alc}}°. Not in the model: the vortex, and with it the moment.</p>
+    <h3>How long is the delay?</h3>
+    <p>S. Ayancik and K. Mulleners (2022) collected the delay of deep stall from three airfoils, for ramps and for oscillations. All fall on one curve:</p>
+    {{eq:delay}}
+    <p>The delay \(\Delta t_{ds}\) runs from the moment when the static stall angle is passed to the moment when the vortex leaves. The first term is the time to gather vorticity and becomes shorter for a faster motion. The second is the time to form the vortex, and does not depend on the motion.</p>
+    <p class="problem"><b>Example 3.</b> A drone with \(c=0.3\) m at 12 m/s pitches up at 100°/s. How far beyond static stall does it get?</p>
+    <p>\(r={{v:e3.r}}\), so the delay is {{v:e3.T}} \(c/V_\infty\), or {{v:e3.t}} s. In this time it turns by \(\mathbf{{{v:e3.d}}^\circ}\).</p>
+  </div><aside>\(\dot\alpha\) is taken at the static stall angle, in radians per second.</aside></div>
+</section>
+
+<section class="slide" id="s-model" data-title="A model with one equation">
+  <h2>Separation that comes late and leaves late</h2>
+  {{fig:gk}}
+  {{eq:gk}}
+</section>
+
+<section class="slide" id="s-example3" data-title="Example 3">
+  <h2>Example 3: how far beyond static stall?</h2>
+  {{eq:delay}}
+  <p>\(c=0.3\) m, \(V_\infty=12\) m/s, \(\dot\alpha=100^\circ\)/s. Find \(\Delta t_{ds}\) and the angle passed in this time.</p>
+  <div class="space tall"><span>Solution</span></div>
+  <p class="foot">Answers: {{v:e3.t}} s and {{v:e3.d}}°</p>
+</section>
+
+<!-- ===================================================== Leishman-Beddoes ===================================================== -->
+<section class="page" id="n-vortexmodel" data-title="A model with the vortex">
+  <h2>A model with the vortex</h2>
+  <div class="r"><div>
+    <p>The model of J. G. Leishman and T. S. Beddoes (1989) is built from the physics step by step. Many codes for rotors and wind turbines use a form of it.</p>
+    <ol>
+      <li><b>Attached flow:</b> \(c_n^p\) from Wagner’s function and the added mass.</li>
+      <li><b>Delay of the pressure</b> with \(T_p\), and <b>delay of the boundary layer</b> with \(T_f\). They give \(X\).</li>
+      <li><b>The vortex:</b> when the delayed \(c_n'\) reaches a critical value, a vortex starts. The lift lost by separation, \(\Delta c_n\), is stored in it as \(c_v\) until it passes the trailing edge. It fades with \(T_v\).</li>
+    </ol>
+    {{eq:lags}}
+  </div><aside>\(s\) is the distance in half chords. For the NACA 0012 at \(M=0.3\): \(T_p=1.7\), \(T_f=3\), \(T_v=6\), critical \(c_n'=1.45\), travel time of the vortex 7.</aside></div>
+  {{fig:lb}}
+  <div class="r"><div>
+    <p>Without the vortex the largest normal force is {{v:lb.no}}, with it {{v:cn}}. The vortex carries up to {{v:lb.cv}}. Its larger effect is on the moment, since its force moves from the front to the rear. In this model the vortex starts near \(\omega t=0\), earlier than the one seen in the experiment.</p>
+    <p><b>Limits.</b> The constants are fitted for each airfoil and Mach number. We use a short form for low speed, and the constants of \(M=0.3\). In deep stall no two cycles are the same, because the separated flow is turbulent. Measured loops are averages over many cycles, and single cycles differ from them clearly.</p>
+  </div></div>
+</section>
+
+<section class="slide" id="s-vortexmodel" data-title="A model with the vortex">
+  <h2>Attached flow, two delays and a vortex</h2>
+  {{fig:lb}}
+  {{eq:lags}}
+</section>
+
+<!-- ===================================================== flutter ===================================================== -->
+<section class="page" id="n-flutter" data-title="When the air feeds the vibration">
+  <h2>When the air feeds the vibration</h2>
+  <div class="r"><div>
+    <p>The moment does work on an airfoil that pitches. Over one cycle, per unit span:</p>
+    {{eq:work}}
+    <p>If the loop of \(c_m\) over \(\alpha\) is run through counterclockwise, the airfoil gives energy to the air, and the motion is damped. If it is run through clockwise, the air feeds the motion. We write this as a damping number:</p>
+    {{eq:damp}}
+  </div><aside>For a motion \(\alpha_1\sin\omega t\) only the part of \(c_m\) in phase with \(\dot\alpha\) does work. In linear theory about the quarter chord, \(\zeta_a=\pi k/2\).</aside></div>
+  {{fig:flutter}}
+  <div class="r"><div>
+    <p>At a mean angle of 8° the damping is {{v:d.a}}, near the value \(\pi k/2={{v:d.at}}\) of attached flow. At 16° it is {{v:d.b}}. The moment falls while the nose is up and recovers late, so it helps the nose down when it goes down. Small vibrations then grow. This is <b>stall flutter</b>. Unlike classical flutter it needs only one kind of motion, pitch.</p>
+    <p>In deep stall the damping is positive again on average. The danger is largest for light stall, with mean angles near static stall.</p>
+  </div><aside>Model values. They show where the damping changes sign, but not with the accuracy needed for a design.</aside></div>
+  <div class="lines"><span>Which mean angle and frequency would I avoid for a wing of a drone that can twist?</span></div>
+</section>
+
+<section class="slide" id="s-flutter" data-title="When the air feeds the vibration">
+  <h2>Stall flutter: the moment loop turns clockwise</h2>
+  {{fig:flutter}}
+  {{eq:damp}}
+</section>
+
+<section class="page" id="n-explore" data-title="See it change">
+  <h2>See it change</h2>
+  {{fig:learn}}
+  <div class="r"><div>
+    <h3>Try this</h3>
+    <ol>
+      <li>Mean angle 5°, amplitude 5°. Compare the damping with \(\pi k/2\). Then raise the mean angle until it changes sign.</li>
+      <li>Mean angle 15°, amplitude 10°. How do the largest normal force and the smallest moment change with \(k\)?</li>
+      <li>Find a motion that passes static stall, but has no vortex.</li>
+    </ol>
+  </div><aside>The dashed lines are steady values. The model is the one with the vortex.</aside></div>
+  <div class="lines"><span>What I found</span></div>
+</section>
+
+<section class="slide" id="s-live" data-title="Live: change the motion">
+  <h2>Mean angle, amplitude and frequency</h2>
+  {{fig:learn}}
+</section>
+
+<!-- ===================================================== simulation ===================================================== -->
+<section class="page" id="n-simulation" data-title="Dynamic stall in a simulation">
+  <h2>Dynamic stall in a simulation</h2>
+  <div class="r"><div>
+    <p>All that is hard in computing separated flow comes together here: transition near the nose, a thin layer that breaks up, a large vortex, and reattachment.</p>
+    <table class="words"><tr><th>Method</th><th>What to expect</th></tr>
+      <tr><td>Models with a few equations</td><td>Fast enough for loads on a rotor. Good inside the range of their data.</td></tr>
+      <tr><td>Unsteady RANS</td><td>The attached part and the onset can be good. After the vortex has left, results depend strongly on the turbulence model, and in two dimensions the vortices are too strong.</td></tr>
+      <tr><td>Wall-resolved LES</td><td>Resolves the onset, at Reynolds numbers of about \(10^5\) to \(10^6\) at high cost.</td></tr>
+      <tr><td>Wall-modeled LES, hybrid methods</td><td>Good for the large vortex. The onset at the nose depends on the wall model or on where the model switches.</td></tr></table>
+    <h3>What to check</h3>
+    <ol>
+      <li><b>Time step.</b> The onset takes a small part of the period. Halve the step and compare the moment, not only the lift.</li>
+      <li><b>Span.</b> In LES the separated flow needs room to become three-dimensional. Compare two spans.</li>
+      <li><b>Cycles.</b> Leave out the first cycle. Then report the phase average and its scatter over the cycles.</li>
+      <li><b>Laminar bubble.</b> If the experiment had natural transition, a fully turbulent simulation has a different start of the vortex.</li>
+      <li><b>Order of the comparison.</b> First the steady polar, then attached oscillation against linear theory, then the stall.</li>
+    </ol>
+  </div><aside>This table is a summary of common experience, not of one study. Test it for your own case.</aside></div>
+  <div class="lines"><span>Which of these points would I check first for my own case?</span></div>
+</section>
+
+<section class="slide" id="s-summary" data-title="Summary">
+  <h2>Summary</h2>
+  <div class="c2 w"><div>
+    {{eq:kirch}}
+    {{eq:gk}}
+    {{eq:damp}}
+  </div><div>
+    <ul><li>Fast pitching delays separation.</li><li>A vortex forms, travels and leaves.</li><li>The moment stalls before the lift.</li><li>Reattachment is late and slow.</li><li>In light stall the air can feed a vibration.</li></ul>
+  </div></div>
+</section>
+
+<section class="slide" id="s-board" data-title="Empty slide">
+  <div class="space all"><span>Work space</span></div>
+</section>
+
+<!-- ===================================================== practice ===================================================== -->
+<section class="page" id="n-practice1" data-title="Practice: blades and separation">
+  <h2>Practice</h2>
+  <p class="intro">Work on the page, then enter your answer. Each problem has hints and a full solution.</p>
+  {{prob:1}}
+  {{prob:2}}
+</section>
+<section class="page" id="n-practice2" data-title="Practice: vortex and delay">
+  {{prob:3}}
+  {{prob:4}}
+</section>
+<section class="page" id="n-practice3" data-title="Practice: work and relaxation">
+  {{prob:5}}
+  {{prob:6}}
+</section>
+
+<!-- ===================================================== reference ===================================================== -->
+<section class="page" id="n-reference" data-title="Key equations and further reading">
+  <h2>Key equations</h2>
+  <div class="keyeq">
+    <div><h3>Lift and separation</h3>{{tex:kirch}}{{tex:gk}}{{tex:ds}}</div>
+    <div><h3>Energy</h3>{{tex:work}}{{tex:damp}}{{tex:attached}}</div>
+  </div>
+  <h3>Symbols</h3>
+  <table class="sym"><tr><td>\(\bar\alpha\), \(\alpha_1\)</td><td>mean angle, amplitude</td><td>\(X\), \(X_0\)</td><td>point of separation, its steady value</td></tr>
+    <tr><td>\(\alpha_{ss}\), \(\alpha_{ds}\)</td><td>static and dynamic stall angle</td><td>\(\tau_1\), \(\tau_2\)</td><td>time to settle, stall delay</td></tr>
+    <tr><td>\(c_v\)</td><td>normal force of the vortex</td><td>\(T_p\), \(T_f\), \(T_v\)</td><td>delays in half chords</td></tr>
+    <tr><td>\(\zeta_a\)</td><td>damping by the air</td><td>\(\Delta E\)</td><td>energy per cycle and span</td></tr></table>
+  <h3>Go further</h3>
+  <ul class="refs">
+    <li><b>Playground:</b> <a href="../playgrounds/dynamic-stall.html">pitch an airfoil through its stall</a>.</li>
+    <li><b>Colab notebook:</b> <a href="{{notebook}}">both models in Python</a>, with a fit of the point of separation and a map of the damping.</li>
+    <li>L. W. Carr, K. W. McAlister and W. J. McCroskey, “Analysis of the development of dynamic stall based on oscillating airfoil experiments,” NASA TN D-8382, 1977.</li>
+    <li>J. G. Leishman and T. S. Beddoes, “A semi-empirical model for dynamic stall,” <i>Journal of the American Helicopter Society</i> 34, 1989.</li>
+    <li>M. Goman and A. Khrabrov, “State-space representation of aerodynamic characteristics of an aircraft at high angles of attack,” <i>Journal of Aircraft</i> 31, 1994.</li>
+    <li>S. Ayancik and K. Mulleners, “All you need is time to generalise the Goman–Khrabrov dynamic stall model,” <i>Journal of Fluid Mechanics</i> 942, 2022, doi:10.1017/jfm.2022.381.</li>
+  </ul>
+</section>

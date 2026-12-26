@@ -372,6 +372,18 @@
           "scripts": [
             "unsteady.js"
           ]
+        },
+        {
+          "slug": "dynamic-stall",
+          "title": "Dynamic Stall",
+          "level": "Graduate",
+          "summary": "Why an airfoil that pitches fast holds more lift than in steady flow, how a vortex forms and leaves, and when the air feeds a vibration.",
+          "description": "Dynamic stall: notes and slides to write on, live figures, practice problems with worked solutions, a playground and a Colab notebook. Events of one cycle, Kirchhoff’s formula, the models of Goman and Khrabrov and of Leishman and Beddoes, stall delay and stall flutter.",
+          "playground": "dynamic-stall",
+          "notebook": "notebooks/dynamic-stall.ipynb",
+          "scripts": [
+            "unsteady.js"
+          ]
         }
       ]
     },
@@ -879,6 +891,17 @@
       "description": "Interactive gust encounter: an airplane that is free to rise flies through a sharp or smooth gust. Load factor, climb speed and path from the functions of Küssner and Wagner, compared with Pratt’s formula.",
       "image_alt": "Airplane on its path through a column of rising air, the load factor over the distance compared with the sharp-edged gust formula, the angle of attack and a table of values",
       "section": "gusts",
+      "scripts": [
+        "unsteady.js"
+      ]
+    },
+    {
+      "slug": "dynamic-stall",
+      "title": "Dynamic Stall",
+      "summary": "Pitch an airfoil through its stall angle. Watch the separation come late, the vortex form and leave, and the moment feed or damp the motion.",
+      "description": "Interactive dynamic stall: a pitching airfoil with its point of separation and leading-edge vortex, loops of normal force and moment, and the aerodynamic damping, from the model of Leishman and Beddoes for low speed.",
+      "image_alt": "Airfoil at a high angle of attack with a separated zone and a vortex above it, loops of the normal force and the moment coefficient over the angle of attack compared with the steady curves, and a table of values",
+      "section": "dynamic-stall",
       "scripts": [
         "unsteady.js"
       ]
