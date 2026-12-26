@@ -104,14 +104,34 @@ function offline() {
   const files = all.map(f => { const m = new RegExp(path.basename(f).replace(/[.\\]/g, '\\$&') + '\\?v=[0-9a-f]+').exec(text); return f + (m ? m[0].slice(path.basename(f).length) : ''); }); write('sw.js', fill(rd('src/offline/sw.js'), { version, files: JSON.stringify(files) }));
 }
 
+// "a=b=c" -> "a=b={}", "c", and "a=b" -> "a={}", "b": cut after a relation sign, only outside of brackets
+function relations(tex) {
+  const out = ['']; let depth = 0;
+  for (const [t] of tex.matchAll(/\\[a-zA-Z]+ ?|\\.|[\s\S]/g)) {
+    out[out.length - 1] += t; if ('([{'.includes(t)) depth++; else if (')]}'.includes(t)) depth--;
+    if (!depth && /^(=|\\approx ?|\\to ?)$/.test(t)) out.push('');
+  }
+  if (out.length > 2) out.splice(0, 2, out[0] + out[1]);
+  return out.map((t, i) => (i < out.length - 1 ? t + '{}' : t));
+}
+
 async function main() {
   fs.mkdirSync(path.join(OUT, 'assets'), { recursive: true }); write('.nojekyll', ''); asset('icon.svg', rd('src/shared/icon.svg'));
   assets.style = asset('style.css', fonts() + '\n' + rd('src/shared/style.css')); asset('theme.js', rd('src/shared/theme.js')); asset('pdf-lib.min.js', rd('src/vendor/pdf-lib.min.js'));
   write('manifest.webmanifest', JSON.stringify({ name: site.name, short_name: site.name, description: site.tagline, start_url: './index.html', scope: './', display: 'standalone', background_color: '#fcfcfb', theme_color: '#fcfcfb', icons: [{ src: 'assets/icon-180.png', sizes: '180x180', type: 'image/png' }, { src: 'assets/icon-512.png', sizes: '512x512', type: 'image/png' }] }, null, 1));
-  const MJ = await require('mathjax').init({ loader: { load: ['input/tex', 'output/svg'] }, tex: { packages: { '[+]': ['ams'] } }, svg: { fontCache: 'local' } }), A = MJ.startup.adaptor;
+  const MJ = await require('mathjax').init({ loader: { load: ['input/tex', 'output/svg', '[tex]/boldsymbol'] }, tex: { packages: { '[+]': ['ams', 'boldsymbol'] } }, svg: { fontCache: 'local' } }), A = MJ.startup.adaptor;
   const set = (html, where) => {
-    const bad = [], one = tex => { const src = tex.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').trim(), s = A.outerHTML(MJ.tex2svg(src, { display: true })); if (/data-mjx-error|merror/.test(s)) bad.push(src); return s.replace('<svg ', `<svg aria-label="${esc(src.replace(/\s+/g, ' ')).replace(/>/g, '&gt;')}" `); };
-    html = html.replace(/\\\[([\s\S]*?)\\\]/g, (m, t) => one(t)); if (bad.length) throw new Error(`${where}: TeX errors in\n${bad.join('\n')}`);
+    const bad = [], one = (tex, display) => { const src = tex.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').replace(/−/g, '-').trim(), s = A.outerHTML(MJ.tex2svg(src, { display })); if (/data-mjx-error|merror/.test(s)) bad.push(src); return s.replace('<svg ', `<svg aria-label="${esc(src.replace(/\s+/g, ' ')).replace(/>/g, '&gt;')}" `); };
+    // an expression in a line of text: one longer than 30 ex may break after a relation sign, and punctuation stays with it
+    const inline = (before, tex, after) => {
+      let parts = [one(tex, false)];
+      if (parseFloat(/width="([\d.]+)ex"/.exec(parts[0])[1]) > 30) parts = relations(tex).map(t => one(t, false));
+      if (before) parts[0] = `<span class="m">${before}${parts[0]}</span>`;
+      if (after) parts.push(`<span class="m">${parts.pop()}${after}</span>`);
+      return parts.join('<wbr>');
+    };
+    html = html.replace(/([(“]*)\\\(([\s\S]*?)\\\)([.,;:!?)”’%]*)/g, (m, before, tex, after) => inline(before, tex, after));
+    html = html.replace(/\\\[([\s\S]*?)\\\]/g, (m, t) => one(t, true)); if (bad.length) throw new Error(`${where}: TeX errors in\n${bad.join('\n')}`);
     const ids = new Map(); return html.replace(/MJX-(\d+)-/g, (m, n) => { if (!ids.has(n)) ids.set(n, ids.size + 1); return `MJX-${ids.get(n)}-`; });      // numbered by page, so that one page does not change with another
   };
   MJ.tex2svg('x'); set.css = asset('math.css', A.textContent(MJ.svgStylesheet()));
