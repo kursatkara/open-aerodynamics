@@ -104,7 +104,7 @@
   </div><aside>A grid of \(41^3\) points. Mean of three networks for lift and three for drag.</aside></div>
   {{fig:winner}}
   <div class="r"><div>
-    <p>With 20 training runs the network promises {{v:w.20in}}, and the solver gives {{v:s.20in}}. With 40 runs the promise is kept: {{v:w.40in}} and {{v:s.40in}}. Then we allow a wider box, up to 14° and \(m=9\%\). The network trained on 80 runs promises {{v:w.80out}} at {{v:a.80out}}°. The solver gives <b>{{v:s.80out}}</b>. It is close to its own limit there, and finds a solution on only one of three grids.</p>
+    <p>With 20 training runs the network promises {{v:w.20in}}, and the solver gives {{v:s.20in}}. With 40 runs the promise is kept: {{v:w.40in}} and {{v:s.40in}}. Then we allow a wider box, up to 14° and \(m=9\%\). The network trained on 80 runs promises {{v:w.80out}} at {{v:a.80out}}°. The solver gives <b>{{v:s.80out}}</b>. It is close to its own limit there, and finds a solution on only one of three grids, so even this value is uncertain.</p>
     <p>This is no accident. The surrogate is the true function plus an error \(e\):</p>
     {{eq:opt}}
     <p>The optimizer cannot tell a good design from a favorable error, so it walks into the region where the errors are largest.</p>

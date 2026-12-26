@@ -74,8 +74,8 @@
   {{fig:miss}}
   <div class="r"><div>
     <p>What happened? Every constant satisfies \(u'=\varepsilon u''\). The network takes \(\hat u=1\) nearly everywhere and must still reach 0 at the left end. It does so by a steep jump <b>between the first two points</b>, where nobody looks. The true solution has its layer at the right end. The loss cannot tell the difference.</p>
-    <p>With at least 45 intervals the points are close enough to see such a jump, and the error falls to {{v:m.45}} and less. As a rule for this problem, the distance between the points should not exceed about \(2\varepsilon\), and this <b>everywhere</b>. We also tried 20 additional points only in the true layer. From five of six random starts, the network still hid its jump at the other end.</p>
-    <p>Even close points are <b>no guarantee</b>. In the notebook, with another optimizer, two of five trainings with 60 intervals end with a wrong solution.</p>
+    <p>With 45 or more intervals, our five runs find the true layer, with a median error of {{v:m.45}} or less. So the points should not be farther apart than about \(2\varepsilon\), and this <b>everywhere</b>. We also tried 20 additional points only in the true layer. From five of six random starts, the network still hid its jump at the other end.</p>
+    <p>But close points are <b>no guarantee</b>. From other random starts, or after a longer training, networks with 45 and with 60 intervals can still end with a wrong solution. In the notebook this happens in two of five trainings with 60 intervals.</p>
   </div><aside>Medians of five random starts.<br><br>Central differences on a mesh that is too coarse fail too. But their wiggles are easy to see.</aside></div>
   <div class="key">
     <h3>To remember</h3>
@@ -265,6 +265,6 @@
     <li>A. S. Krishnapriyan, A. Gholami, S. Zhe, R. M. Kirby and M. W. Mahoney, “Characterizing possible failure modes in physics-informed neural networks,” <i>NeurIPS</i>, 2021.</li>
     <li>S. Wang, X. Yu and P. Perdikaris, “When and why PINNs fail to train: A neural tangent kernel perspective,” <i>Journal of Computational Physics</i> 449, 2022.</li>
     <li>T. G. Grossmann, U. J. Komorowska, J. Latz and C.-B. Schönlieb, “Can physics-informed neural networks beat the finite element method?” <i>IMA Journal of Applied Mathematics</i> 89, 2024.</li>
-    <li>C. Romeo, F. Oz, A. Kassem, K. Kara and O. San, “An augmented physics informed neural network approach for blunt-body dynamics,” <i>Physics of Fluids</i> 36, 017140, 2024.</li>
+    <li>S. A. S. Romeo, F. Oz, A. Kassem, K. Kara and O. San, “An augmented physics informed neural network approach for blunt-body dynamics,” <i>Physics of Fluids</i> 36, 017140, 2024.</li>
   </ul>
 </section>

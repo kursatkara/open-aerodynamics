@@ -558,6 +558,21 @@
             "gas.js",
             "hyper.js"
           ]
+        },
+        {
+          "slug": "aerodynamic-heating",
+          "title": "Aerodynamic Heating",
+          "level": "Undergraduate, with two graduate pages",
+          "summary": "Why the air next to the skin is hot, how much heat reaches the wall, and how the nose and the boundary layer decide the temperature of a vehicle.",
+          "description": "Aerodynamic heating at high speed: notes and slides to write on, live figures, practice problems with worked solutions, a playground and a Colab notebook. Recovery temperature, compressible boundary layers, the reference temperature method, radiating skins, blunt and sharp noses, laminar and turbulent heating, viscous interaction.",
+          "playground": "hot-skin",
+          "figure": "places",
+          "notebook": "notebooks/aerodynamic-heating.ipynb",
+          "scripts": [
+            "gas.js",
+            "hyper.js",
+            "mack.js"
+          ]
         }
       ]
     },
@@ -620,7 +635,53 @@
     {
       "n": 11,
       "group": "Simulation and real environments",
-      "title": "Turbulence and large-eddy simulation"
+      "title": "Turbulence and large-eddy simulation",
+      "summary": "How turbulence is described, computed and judged: statistics, models, large-eddy simulation, and what it costs.",
+      "sections": [
+        {
+          "slug": "turbulence-statistics",
+          "title": "Turbulence Statistics and Spectra",
+          "level": "Undergraduate, with five graduate pages",
+          "summary": "What stays the same when nothing repeats: averages, eddy sizes, spectra, and how long to measure.",
+          "description": "Turbulence statistics and spectra: notes and slides to write on, live figures, practice problems with worked solutions and a Colab notebook. Turbulence intensity, correlation and integral scales, averaging time, the energy cascade, Kolmogorov scales, the energy spectrum, the four-fifths law, and spectra from data.",
+          "playground": "how-long-to-average",
+          "figure": "signal",
+          "notebook": "notebooks/turbulence-statistics.ipynb",
+          "scripts": [
+            "turb.js",
+            "hit.js"
+          ]
+        },
+        {
+          "slug": "rans-les-dns",
+          "title": "RANS, LES and DNS",
+          "level": "Undergraduate, with three graduate pages",
+          "summary": "What each method computes, what it guesses, what it costs, and how to question a CFD result.",
+          "description": "RANS, LES and DNS: notes and slides to write on, live figures, practice problems with worked solutions and a Colab notebook. Eddy viscosity, resolved energy, cost of direct simulation, wall-resolved and wall-modeled LES, grid convergence, limits of the eddy viscosity, and hybrid methods.",
+          "playground": "what-the-grid-sees",
+          "figure": "three",
+          "notebook": "notebooks/rans-les-dns.ipynb",
+          "scripts": [
+            "turb.js",
+            "channel.js"
+          ]
+        },
+        {
+          "slug": "subgrid-models",
+          "title": "Filtering and Subgrid Models",
+          "level": "Graduate",
+          "summary": "What a filter removes, what a model must take out, and two ways to test it against direct simulation.",
+          "description": "Filtering and subgrid models for large-eddy simulation: notes and slides to write on, live figures, practice problems with worked solutions and a Colab notebook. Subgrid stress, energy transfer, Smagorinsky model and Lilly’s constant, a priori and a posteriori tests, dynamic procedure, WALE and Vreman models.",
+          "playground": "what-the-grid-sees",
+          "figure": "field",
+          "notebook": "notebooks/subgrid-models.ipynb",
+          "scripts": [
+            "numerics.js",
+            "turb.js",
+            "hit.js"
+          ]
+        }
+      ]
     },
     {
       "n": 12,
@@ -635,7 +696,62 @@
     {
       "n": 14,
       "group": "Simulation and real environments",
-      "title": "Air mobility and drones"
+      "title": "Air mobility and drones",
+      "summary": "Aircraft that hover: how rotors make thrust, what happens when they are close together, and how drones fly in the wind of a city.",
+      "sections": [
+        {
+          "slug": "rotor-momentum-theory",
+          "title": "How a Rotor Makes Thrust",
+          "level": "Undergraduate, with two graduate pages",
+          "summary": "Why a large rotor needs less power, how long a battery lasts, what is dangerous about a slow descent, and why flying forward is cheaper than hovering.",
+          "description": "Momentum theory of rotors: notes and slides to write on, live figures, practice problems with worked solutions, a playground and a Colab notebook. Actuator disk, disk loading, figure of merit, battery mass, climb, vortex ring state, forward flight, inflow lag.",
+          "playground": "rotor-power",
+          "figure": "tube",
+          "notebook": "notebooks/rotor-momentum-theory.ipynb",
+          "scripts": [
+            "rotor.js"
+          ]
+        },
+        {
+          "slug": "blade-element-theory",
+          "title": "Blade Elements and Tip Loss",
+          "level": "Undergraduate, with two graduate pages",
+          "summary": "How the shape of a blade makes thrust: pitch, twist, tip loss and blade loading, what a gust does to a hovering rotor, and what changes in forward flight.",
+          "description": "Blade element theory of rotors: notes and slides to write on, live figures, practice problems with worked solutions, a playground and a Colab notebook. Inflow angle, blade element momentum theory, ideal twist, Prandtl’s tip loss, blade loading, gust response, advancing and retreating blade.",
+          "playground": "blade-design",
+          "figure": "triangle",
+          "notebook": "notebooks/blade-element-theory.ipynb",
+          "scripts": [
+            "rotor.js"
+          ]
+        },
+        {
+          "slug": "rotors-close-together",
+          "title": "Rotors Close Together",
+          "level": "Undergraduate, with two graduate pages",
+          "summary": "What the wake of a rotor costs its neighbors: coaxial rotors, rotors side by side and one behind the other, the ground, and a wing in the jet.",
+          "description": "Rotor interactions: notes and slides to write on, live figures, practice problems with worked solutions, a playground and a Colab notebook. Coaxial and overlapping rotors, tandem rotors in forward flight, ground effect, outwash, download on a wing, Munk’s stagger theorem.",
+          "playground": "two-rotors",
+          "figure": "layouts",
+          "notebook": "notebooks/rotors-close-together.ipynb",
+          "scripts": [
+            "rotor.js"
+          ]
+        },
+        {
+          "slug": "drones-in-urban-wind",
+          "title": "Drones in Urban Wind",
+          "level": "Undergraduate, with three graduate pages",
+          "summary": "What a gust does to a light aircraft, which eddies shake it, how a drone holds its place, which routes use the wind, and where a landing site is open on most days.",
+          "description": "Flight of drones and air taxis in urban wind: notes and slides to write on, live figures, practice problems with worked solutions, a playground and a Colab notebook. Wind triangle, gust load factor, response to turbulence, hover in gusts, wind-aware routes, vertiport siting, loads on the structure.",
+          "playground": "hover-in-gusts",
+          "figure": "city",
+          "notebook": "notebooks/drones-in-urban-wind.ipynb",
+          "scripts": [
+            "drone.js"
+          ]
+        }
+      ]
     },
     {
       "n": 15,
@@ -831,6 +947,21 @@
             "numerics.js",
             "operator-data.js",
             "operator.js"
+          ]
+        },
+        {
+          "slug": "learned-closures",
+          "title": "Learned Turbulence Closures",
+          "level": "Graduate",
+          "summary": "What a network should learn about turbulence, from which inputs, and how a good fit can still give a wrong flow.",
+          "description": "Machine-learned turbulence closures: notes and slides to write on, live figures, practice problems with worked solutions, a playground and a Colab notebook in PyTorch. Channel flow, errors in the stress and in the eddy viscosity, dimensionless inputs, field inversion, invariance, and tests of learned models.",
+          "playground": "train-the-closure",
+          "notebook": "notebooks/learned-closures.ipynb",
+          "scripts": [
+            "numerics.js",
+            "mlp.js",
+            "closure.js",
+            "channel.js"
           ]
         }
       ]
@@ -1202,6 +1333,20 @@
       ]
     },
     {
+      "slug": "hot-skin",
+      "title": "Hot Skin",
+      "summary": "Fly a pointed vehicle at Mach 4 to 15 and see how hot its nose and its skin become, with a laminar and a turbulent boundary layer.",
+      "description": "Interactive aerodynamic heating: radiation equilibrium temperature of the nose and the skin of a hypersonic vehicle for a chosen Mach number, altitude, nose radius, surface angle and point of transition.",
+      "image_alt": "Hypersonic vehicle colored by the temperature of its skin, with the temperature along the lower side for a laminar and a turbulent boundary layer",
+      "section": "aerodynamic-heating",
+      "scripts": [
+        "core.js",
+        "quasi1d.js",
+        "gas.js",
+        "hyper.js"
+      ]
+    },
+    {
       "slug": "oscillating-airfoil",
       "title": "Oscillating Airfoil",
       "summary": "Let an airfoil pitch and plunge. See the wake it writes, the loop of its lift, and why the lift comes late.",
@@ -1444,6 +1589,72 @@
       ]
     },
     {
+      "slug": "rotor-power",
+      "title": "Rotor Power",
+      "summary": "Give a drone or an air taxi its mass and rotors, fly it from hover to cruise, and see where the power goes and how long the battery lasts.",
+      "description": "Interactive momentum theory of rotors: slipstream, induced velocity, induced, profile and parasite power, longest flight and longest range for a chosen mass, rotor size, drag area and battery.",
+      "image_alt": "Rotor with its slipstream tilted by the forward speed, the power over the speed with its three parts, and a table of values",
+      "section": "rotor-momentum-theory",
+      "scripts": [
+        "rotor.js"
+      ]
+    },
+    {
+      "slug": "blade-design",
+      "title": "Blade Design",
+      "summary": "Shape a rotor blade with pitch, twist, chord and taper. See its thrust, angle of attack and inflow from hub to tip, and look for the best figure of merit.",
+      "description": "Interactive blade element momentum theory: thrust, inflow and angle of attack along a rotor blade with tip loss and stall, thrust and power coefficients and figure of merit for a chosen pitch, twist, chord, taper and number of blades.",
+      "image_alt": "Rotor from above, the thrust and the angle of attack along the blade, the figure of merit over the blade loading and a table of values",
+      "section": "blade-element-theory",
+      "scripts": [
+        "rotor.js"
+      ]
+    },
+    {
+      "slug": "how-long-to-average",
+      "title": "How Long to Average?",
+      "summary": "Measure a turbulent wind 240 times. How far apart are the means, and how long must a record be?",
+      "description": "Interactive averaging error: change the averaging time, the integral time scale and the turbulence intensity, and compare the scatter of 240 records with the theory.",
+      "image_alt": "A turbulent record, its running mean inside a narrowing band, and a histogram of the results of many records",
+      "section": "turbulence-statistics",
+      "scripts": [
+        "turb.js"
+      ]
+    },
+    {
+      "slug": "what-the-grid-sees",
+      "title": "What the Grid Sees",
+      "summary": "One turbulent flow, three methods. Choose the grid and see how much of the energy it holds.",
+      "description": "Interactive comparison of DNS, LES and RANS: choose the cells and the Reynolds number, and see the resolved eddies, the energy spectrum and the number of cells.",
+      "image_alt": "A field of eddies seen through a grid, and the energy spectrum with the resolved part shaded",
+      "section": "rans-les-dns",
+      "scripts": [
+        "turb.js"
+      ]
+    },
+    {
+      "slug": "two-rotors",
+      "title": "Two Rotors",
+      "summary": "Place a second rotor above, beside or behind the first, in hover or in cruise, and see how much power the pair needs.",
+      "description": "Interactive interference of two rotors: wakes from above and from the side, velocities through both disks and induced power over the flight speed for a chosen position of the second rotor, computed with vortex rings.",
+      "image_alt": "Two rotors with their wakes from the side and from above, the power factor over the flight speed and a table of values",
+      "section": "rotors-close-together",
+      "scripts": [
+        "rotor.js"
+      ]
+    },
+    {
+      "slug": "hover-in-gusts",
+      "title": "Hover in Gusts",
+      "summary": "Let a drone hold its place in gusty wind. Change the wind, the eddies, the drone and its controller, and see how far it is pushed away.",
+      "description": "Interactive position control of a multirotor in artificial turbulence: wind, tilt and path from above for a chosen mean wind, turbulence intensity, eddy length, mass, drag area, controller bandwidth and largest tilt.",
+      "image_alt": "Wind and tilt of a drone over one minute, its path seen from above inside a circle, and a table with the deviations",
+      "section": "drones-in-urban-wind",
+      "scripts": [
+        "drone.js"
+      ]
+    },
+    {
       "slug": "two-neurons",
       "title": "Two Neurons and a Stall",
       "summary": "Place two bends so that their sum follows a measured lift curve. Then let the training finish, and see whether it can.",
@@ -1491,6 +1702,19 @@
         "numerics.js",
         "operator-data.js",
         "operator.js"
+      ]
+    },
+    {
+      "slug": "train-the-closure",
+      "title": "Train the Closure",
+      "summary": "Choose the inputs and the data of a small network, let it learn the eddy viscosity of a channel, and test it at other Reynolds numbers.",
+      "description": "Interactive learned turbulence closure: choose inputs, training Reynolds numbers and random start, then compare the velocity and the eddy viscosity in a channel with the reference at any Reynolds number.",
+      "image_alt": "Velocity in a turbulent channel from a reference and from a network, the eddy viscosity, and the error against the Reynolds number",
+      "section": "learned-closures",
+      "scripts": [
+        "numerics.js",
+        "mlp.js",
+        "closure.js"
       ]
     }
   ],

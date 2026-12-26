@@ -1,0 +1,8 @@
+<svg viewBox="0 0 400 210" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+<path d="M25 160H375M25 160V30" fill="none" stroke="var(--mach)" stroke-width="2"/>
+<path d="M30 156C60 150 70 45 118 42C160 40 180 78 215 105V160H30Z" fill="var(--accent)" opacity="0.2"/>
+<path d="M30 156C60 150 70 45 118 42C160 40 180 78 215 105C260 140 300 156 370 158" fill="none" stroke="var(--accent)" stroke-width="3.5"/>
+<path d="M150 158C230 156 270 60 305 60C335 60 345 130 370 156" fill="none" stroke="var(--comp)" stroke-width="2.5"/>
+<path d="M215 35V160" stroke="var(--ink)" stroke-width="2.5"/>
+<path d="M30 185H215M30 178V192M76 178V192M122 178V192M169 178V192M215 178V192" fill="none" stroke="var(--ink)" stroke-width="2"/>
+</svg>

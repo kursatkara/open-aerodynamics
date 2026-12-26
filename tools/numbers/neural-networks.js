@@ -17,5 +17,5 @@ module.exports = ({ NU, MLP, LADSON, near, num, shown, answers, FIG }) => {
   // the tent: 2^l pieces
   [1, 2, 4, 10].forEach(l => { const M = 2 ** l; let n = 0, s = 0; for (let i = 0; i < M; i++) { const d = nn.deep((i + 0.75) / M, l) - nn.deep((i + 0.25) / M, l); if (Math.sign(d) !== s) { n++; s = Math.sign(d); } } near(n, M, 0, 'pieces'); });
   near(2 / (2 * 14 / 3), 0.2142857, 1e-6, 'step limit');
-  answers([[370, 194], [15, 0.5, 4 / 3], [3 / 14, 1 - 0.1 * 28 / 3], [2 * tanh(0.5) ** 2, 2 * tanh(0.5) * (1 - tanh(0.5) ** 2) * 0.5], [Math.ceil(PI / sqrt(8e-3)), Math.ceil(PI / sqrt(8e-5))], [1024, 1023]], 1e-5);
+  answers([[370, 194], [15, 0.5, 4 / 3], [3 / 14, 1 - 0.1 * 28 / 3], [2 * tanh(0.5) ** 2, 2 * tanh(0.5) * (1 - tanh(0.5) ** 2) * 0.5], [Math.ceil(PI / sqrt(8e-3)), Math.ceil(PI / sqrt(8e-5))], [1024, 1024]], 1e-5);
 };

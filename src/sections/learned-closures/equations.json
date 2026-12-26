@@ -1,10 +1,10 @@
 {
   "mom": "\\frac{dU^+}{dy^+}\\underbrace{\\;-\\;\\overline{u'v'}^+}_{\\text{closure}}=1-\\frac{y^+}{Re_\\tau}",
   "two": "\\text{(a)}\\;-\\overline{u'v'}^+=\\hat s(\\dots)\\qquad\\text{(b)}\\;-\\overline{u'v'}^+=\\hat\\nu_t^+(\\dots)\\,\\frac{dU^+}{dy^+}",
-  "expl": "\\Delta U^+(y^+)=-\\int_0^{y^+}\\Delta s\\;dy^+\\quad\\Rightarrow\\quad|\\Delta U^+|\\lesssim\\delta\\,\\frac{Re_\\tau}2\\text{ at the center}",
+  "expl": "\\Delta U^+=-\\int_0^{y^+}\\!\\Delta s\\;dy^+\\;\\Rightarrow\\;|\\Delta U^+_{\\text{center}}|\\lesssim\\delta\\,\\frac{Re_\\tau}2",
   "impl": "\\frac{dU^+}{dy^+}=\\frac{1-y^+/Re_\\tau}{1+\\nu_t^+}\\quad\\Rightarrow\\quad\\frac{\\Delta(dU^+/dy^+)}{dU^+/dy^+}=-\\frac{\\nu_t^+}{1+\\nu_t^+}\\,\\frac{\\Delta\\nu_t^+}{\\nu_t^+}",
   "scaled": "\\hat\\nu_t^+=\\kappa\\,y^+\\left(1-\\frac yh\\right)N\\left(\\ln y^+,\\,\\frac yh\\right)",
-  "beta": "J(\\beta)=\\sum_{k=1}^{m}\\left(U^+(y_k;\\beta)-U_k\\right)^2+\\lambda\\,\\|\\beta-1\\|^2,\\qquad\\nu_t^+=\\beta(y)\\,\\nu_{t,\\text{model}}^+",
-  "tensor": "\\mathbf b=\\sum_{n}g_n(\\lambda_1,\\lambda_2,\\dots)\\,\\mathbf T^{(n)},\\qquad\\mathbf T^{(1)}=\\mathbf S,\\quad\\mathbf T^{(2)}=\\mathbf S\\boldsymbol\\Omega-\\boldsymbol\\Omega\\mathbf S,\\;\\dots",
+  "beta": "J=\\sum_{k=1}^{m}\\left(U^+(y_k;\\beta)-U_k\\right)^2+\\lambda\\,\\|\\beta-1\\|^2,\\quad\\nu_t^+=\\beta(y)\\,\\nu_{t,\\text{model}}^+",
+  "tensor": "\\mathbf b=\\sum_{n}g_n(\\lambda_1,\\dots)\\,\\mathbf T^{(n)},\\quad\\mathbf T^{(1)}=\\mathbf S,\\;\\mathbf T^{(2)}=\\mathbf S\\boldsymbol\\Omega-\\boldsymbol\\Omega\\mathbf S,\\dots",
   "frame": "\\mathbf b(\\mathbf Q\\mathbf S\\mathbf Q^{\\mathsf T},\\mathbf Q\\boldsymbol\\Omega\\mathbf Q^{\\mathsf T})=\\mathbf Q\\,\\mathbf b(\\mathbf S,\\boldsymbol\\Omega)\\,\\mathbf Q^{\\mathsf T}"
 }

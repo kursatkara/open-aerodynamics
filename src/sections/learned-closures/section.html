@@ -47,7 +47,7 @@
     <h3>Example 1: 0.4%</h3>
     <p class="problem">The learned stress is 0.4% too small. How large is the error in \(U^+\) at the center for \(Re_\tau=180\) and 5200?</p>
     <div class="eq">\[ 0.004\cdot\tfrac{180}2={{v:d.180}},\qquad0.004\cdot\tfrac{5200}2={{v:d.5200}} \]</div>
-    <p>The center has \(U^+={{v:u.180}}\) and \({{v:u.5200}}\), so this is {{v:q.180}}% and {{v:q.5200}}%. No measurement and no simulation gives a stress much better than 0.4%.</p>
+    <p>The center has \(U^+={{v:u.180}}\) and \({{v:u.5200}}\), so this is {{v:q.180}}% and {{v:q.5200}}%. Even good simulations have errors of about this size in the stress.</p>
   </div><aside>Wu et al. (2019) inserted the stress of published direct simulations. An error of 0.31% at \(Re_\tau=5200\) led to 21.6% in the velocity.</aside></div>
 </section>
 
@@ -193,7 +193,7 @@
 <section class="slide" id="s-summary" data-title="Summary">
   <h2>Summary</h2>
   <div class="c2 w"><div>
-    {{eq:expl}}
+    <div class="eq">\[ |\Delta U^+_{\text{center}}|\lesssim\delta\,\frac{Re_\tau}2 \]</div>
     {{eq:scaled}}
   </div><div>
     <ul><li>Learn a viscosity or a correction, not the stress alone.</li><li>The inputs carry the physics.</li><li>An inversion shows where a model fails.</li><li>A symmetry saves data, not information.</li><li>Test in the solver, in new flows.</li></ul>

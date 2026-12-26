@@ -1,0 +1,18 @@
+/* Methods: the share on the grid from another form of the spectrum integral, the cells of a wing by adding up strips, the k-epsilon
+   model of decaying turbulence by integration in time, and the log-layer balance by finite differences. */
+module.exports = ({ TURB, CHAN, near, num, shown, mid, answers }) => {
+  const { sqrt, exp, log, PI, log10 } = Math, s = TURB.spectrum(1e8), up = q => 1 - mid(z => s.E(exp(z)) * exp(z), log(q), log(s.top), 8000);
+  const find = a => { let lo = 1, hi = 1000; for (let i = 0; i < 40; i++) { const m = sqrt(lo * hi); if (up(PI * m) < a) lo = m; else hi = m; } return lo; }, a8 = find(0.8), a9 = find(0.9); shown('s.n', a8); shown('s.m', a9); shown('s.q', (Math.round(a9) / Math.round(a8)) ** 3);
+  const n1 = 0.09 * 36 / 0.53; shown('e1.n', n1); num('e1.r'); near(parseFloat(num('e1.r')) * 1e5 * 1.5e-5, n1, 0.06, 'ratio'); const L = sqrt(216) / 0.53, h = L / 12; shown('e2.L', L); shown('e2.h', h); shown('e2.n', 1.6 / h ** 3); shown('e2.m', 1.6 / (L / Math.round(a9)) ** 3); shown('e3.n', exp(2.25 * log(5)));
+  // strips along the chord
+  const plate = Re => { const l = mid(z => { const x = exp(z), R = x * Re, d = 0.16 * x / R ** (1 / 7); return x * 0.25 / d / d; }, log(0.05), 0, 4000) * 2500, w = mid(x => 0.25 * Re * Re * 0.027 * (x * Re) ** (-1 / 7) / 2, 0, 1, 20000) * 0.03; return [l / 1e6, w / 1e6]; }, P = plate(1e7); shown('e4.w', P[0]); near(num('e4.r') / P[1], 1, 3e-3, 'wall layer');
+  const p = log10(3.5) / log10(2); shown('e5.p', p); shown('e5.f', 0.0209 - 0.0002 / (2 ** p - 1)); shown('e5.g', 1.25 * 0.0002 / 0.0209 / (2 ** p - 1) * 100); near((0.0218 - num('e5.f')) / (0.0211 - num('e5.f')), 3.5, 0.05, 'extrapolation');
+  { const C = CHAN.dns, y = num('a.y'), i = C.y.reduce((b, z, j) => (Math.abs(z - y) < Math.abs(C.y[b] - y) ? j : b), 0), k = (C.uu[i] + C.vv[i] + C.ww[i]) / 2; shown('a.u', C.uu[i] / (2 * k / 3)); shown('a.v', C.vv[i] / (2 * k / 3)); shown('a.w', C.ww[i] / (2 * k / 3)); near(num('a.u') + num('a.v') + num('a.w'), 3, 0.011, 'sum of the ratios');
+    near(Math.max(...C.uu.map(sqrt)), 2.66, 0.08, 'peak of u in a channel at 180'); near(C.U[C.U.length - 1], 18.3, 0.5, 'center of the channel'); }    // Kim, Moin and Moser 1987; Moser, Kim and Mansour 1999
+  // decay in time by small steps
+  const dec = (T, C) => { let k = 1, e = 1; const n = 200000, dt = T / n; for (let i = 0; i < n; i++) { const k1 = k - dt / 2 * e, e1 = e - dt / 2 * C * e * e / k; k -= dt * e1; e -= dt * C * e1 * e1 / k1; } return [k, e]; }, D = dec(5, 1.92); shown('p5.k', D[0]); shown('p5.e', D[1]); { let k = 1, e = 1, t = 0, a = 0; while (t < 2e6) { const d = 1e-3 * k / e, k1 = k - d / 2 * e, e1 = e - d / 2 * 1.92 * e * e / k; k -= d * e1; e -= d * 1.92 * e1 * e1 / k1; t += d; if (!a && t > 1e6) a = [k, t]; } shown('c.n', -log(k / a[0]) / log(t / a[1])); }
+  // log layer: diffusion of epsilon against its sink with kappa from the page, u_tau = 1
+  { const K = 0.4327, e = y => 1 / K / y, y = 2, d = 1e-3, F = z => K * z / 1.3 * (e(z + d) - e(z - d)) / 2 / d, lhs = (F(y + d) - F(y - d)) / 2 / d, rhs = e(y) ** 2 * 0.3 * 0.48; near(lhs / rhs, 1, 2e-3, 'balance of epsilon'); shown('e6.k', K); }
+  shown('e7.d', 5.2); shown('e7.p', 26); shown('e7.x', 20 / 0.65); shown('p1.n', 0.0324 / 0.2); shown('p1.t', 25 * 0.0324 / 0.2); const L2 = 0.12 * sqrt(0.12) / 0.02; shown('p2.L', L2); shown('p2.h', 100 * L2 / 12); shown('p2.N', 0.06 / (L2 / 12) ** 3); shown('p3.a', 64); shown('p3.b', 2 ** 4.5); shown('p4.p', 2); shown('p4.f', 0.41); shown('p4.g', 125 * 0.006 / 0.412 / 3); const Q = plate(3e6); shown('p6.w', Q[0]); shown('p6.r', Q[1]);
+  answers([[0.0324 / 0.2, 25 * 0.0324 / 0.2], [100 * L2 / 12, 0.06 / (L2 / 12) ** 3], [64, 2 ** 4.5], [2, 0.41], D, Q], 4e-3);
+};
