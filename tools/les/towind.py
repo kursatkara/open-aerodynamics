@@ -1,5 +1,5 @@
 # profiles and spectra of the open boundary layers -> ../../src/shared/windles.js
-import numpy as np, json
+import numpy as np, json, os
 from rd import mean
 r=lambda a,d=4:[float(f'%.{d}g'%x) for x in np.asarray(a).ravel()]
 o={}
@@ -30,6 +30,6 @@ HEAD='''/* Our large-eddy simulations of wind over open ground, written by tools
    abl3, abl4: roughness length z0 = 0.002 H and 0.0001 H: height z, mean U, variances uu (along), vv (across), ww (up), stress uw = -<uw>;
    S[j] = spectrum at one height z with the mean speed U: n = f z / U, s = f S(f) / ut^2 */
 '''
-open('../../src/shared/windles.js','w').write(HEAD+'const WLES = '+json.dumps(o,separators=(',',':'))+''';
+open(os.path.dirname(os.path.abspath(__file__))+'/../../src/shared/windles.js','w').write(HEAD+'const WLES = '+json.dumps(o,separators=(',',':'))+''';
 if (typeof module !== 'undefined') module.exports = WLES;
 ''')
