@@ -508,6 +508,18 @@
           "scripts": [
             "control.js"
           ]
+        },
+        {
+          "slug": "jets-and-actuators",
+          "title": "Jets and Actuators",
+          "level": "Undergraduate, with three graduate pages",
+          "summary": "Blowing along a wall, the jet flap and its extra lift, jets that follow a curved wall, and fluidic oscillators that sweep a jet without moving parts.",
+          "description": "Active flow control with jets: notes and slides to write on, live figures, practice problems with worked solutions, a playground and a Colab notebook. Momentum coefficient, tangential blowing, jet flap and circulation control, Coanda effect, sweeping jet actuators, scaling and simulation of actuators.",
+          "playground": "jet-flap",
+          "notebook": "notebooks/jets-and-actuators.ipynb",
+          "scripts": [
+            "control.js"
+          ]
         }
       ]
     },
@@ -1143,6 +1155,17 @@
       "description": "Interactive laminar boundary layer with a pressure rise and suction through the wall: velocity profiles, wall shear stress, displacement thickness and separation, from the boundary-layer equations.",
       "image_alt": "Velocity profiles along a wall with suction, the wall shear stress with the place of separation and a table with the amount of suction",
       "section": "separation-control",
+      "scripts": [
+        "control.js"
+      ]
+    },
+    {
+      "slug": "jet-flap",
+      "title": "Jet Flap",
+      "summary": "Blow a thin jet from the trailing edge of an airfoil and turn the whole flow. Compare the lift with the push of the jet itself.",
+      "description": "Interactive jet flap in linear theory: streamlines, path of the jet, pressure loading, lift and its two parts over the momentum coefficient, jet angle and angle of attack, compared with the formula of Spence.",
+      "image_alt": "Streamlines around a plate with a jet from its trailing edge, the loading along the chord, and the lift over the momentum coefficient",
+      "section": "jets-and-actuators",
       "scripts": [
         "control.js"
       ]
