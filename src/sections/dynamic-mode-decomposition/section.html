@@ -97,7 +97,7 @@
     <p>The flow has \(St={{v:St}}\). Pairs 2 and 3 are its harmonics.</p>
   </div></div>
   <h3>Should the mean be subtracted?</h3>
-  <p>With the mean in the data, DMD returns it as a mode with \(\lambda=1\), which is good. When the mean is subtracted and the record holds exactly one or more whole periods, DMD can turn into a discrete Fourier transform, with growth rates that are always zero. Here the mean of the flow is known from the simulation and not from the 25 snapshots, so this does not happen.</p>
+  <p>With the mean in the data, DMD returns it as a mode with \(\lambda=1\), which is good. Subtracting the mean of the \(m+1\) snapshots themselves can do harm: the last snapshot is then minus the sum of the others. If nothing is truncated and the first \(m\) snapshots are independent, all eigenvalues lie on the unit circle at multiples of \(360^\circ/(m+1)\), <b>whatever the data</b>. DMD has become a discrete Fourier transform, and real growth or decay is lost (Chen et al., 2012). A truncated rank avoids this. Here the mean of the flow is known from the simulation and not from the 25 snapshots.</p>
 </section>
 
 <section class="slide" id="s-algorithm" data-title="The algorithm">
@@ -303,6 +303,7 @@
     <li><b>Playground:</b> <a href="../playgrounds/dynamic-modes.html">let DMD learn a vortex street and forecast it</a>.</li>
     <li><b>Colab notebook:</b> <a href="{{notebook}}">DMD in Python</a>, with the wake, one sensor, noise, and a PyTorch fit of the exponentials.</li>
     <li>P. J. Schmid, “Dynamic mode decomposition of numerical and experimental data,” <i>Journal of Fluid Mechanics</i> 656, 2010.</li>
+    <li>K. K. Chen, J. H. Tu and C. W. Rowley, “Variants of dynamic mode decomposition: boundary condition, Koopman, and Fourier analyses,” <i>Journal of Nonlinear Science</i> 22, 2012.</li>
     <li>J. H. Tu, C. W. Rowley, D. M. Luchtenburg, S. L. Brunton and J. N. Kutz, “On dynamic mode decomposition: theory and applications,” <i>Journal of Computational Dynamics</i> 1, 2014.</li>
     <li>S. T. M. Dawson, M. S. Hemati, M. O. Williams and C. W. Rowley, “Characterizing and correcting for the effect of sensor noise in the dynamic mode decomposition,” <i>Experiments in Fluids</i> 57, 2016.</li>
     <li>M. S. Hemati, C. W. Rowley, E. A. Deem and L. N. Cattafesta, “De-biasing the dynamic mode decomposition for applied Koopman spectral analysis of noisy datasets,” <i>Theoretical and Computational Fluid Dynamics</i> 31, 2017.</li>

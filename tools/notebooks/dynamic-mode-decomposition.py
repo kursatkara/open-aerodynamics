@@ -229,7 +229,7 @@ The fitted exponentials scatter least, because they use the whole series and not
 
 **1.** Take snapshots of the wake with $\Delta t=0.5$ and rank 5. What happens to the third pair, and why?
 
-**2.** Add the mean flow to the snapshots. Which eigenvalue appears? Then subtract the mean of 24 snapshots that cover exactly two periods, use all of them, and compare the growth rates with zero.
+**2.** Add the mean flow to the snapshots. Which eigenvalue appears? Then take 7 snapshots of a **decaying** signal in ten or more dimensions, subtract their mean, and use the full rank 6. Where are the eigenvalues, and what happened to the decay?
 
 **3.** Use pairs of snapshots at random times, $\boldsymbol x(t_k)$ and $\boldsymbol x(t_k+0.5)$. Does DMD still find the frequencies?
 
