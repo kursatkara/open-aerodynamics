@@ -41,6 +41,7 @@ for key, M, T0, cold, R, al, be, ref in [("v1", 0.5, 277.7778, None, 2000, 0.10,
     out[key] = pair(Problem(Layer(M, T0 / (1 + 0.2 * M**2), cold, 0.7), n=140).mode(R, al, ref, be))
 out["v5"] = pair(Problem(Layer(4.5, 611.1111 / 5.05, None, 0.7), n=140).spatial(1500, 0.23, 0.2534 - 0.0025j))
 
+out["b5"] = pair(Problem(Layer(4.5, 611.1111 / 5.05, None, 0.7), n=140, bulk=0.8).spatial(1500, 0.23, 0.2534 - 0.0025j))
 out["s"] = []
 for options in [{}, {"Pr": 0.70}, {"Te": 80.0}]:
     p = Problem(Layer(6, **options), n=120)
@@ -51,6 +52,8 @@ cold = Problem(Layer(6, cold=0.2), n=130)
 a = follow(M6, 2000, 2.4)
 out["show"] = [pair(a), round(M6.L.delta, 4)]
 out["cold"] = [round(-a.imag * M6.L.delta, 5), round(-follow(cold, 2000, 1.8, 1.8).imag * cold.L.delta, 5)]
+p = Problem(Layer(6), n=130, bulk=0.8)
+out["bulk"] = round(1000 * max(-follow(p, 2000, s).imag for s in np.arange(2.2, 2.61, 0.05)), 4)
 out["table"] = []
 for M, w, R, s, start in [(6, 1, 2000, 2.4, 2.2), (6, 1, 2000, 2.9, 2.2), (6, 1, 1000, 2.5, 2.2), (6, 0.6, 2000, 2.1, 2.0), (6, 0.2, 2000, 1.8, 1.8), (5, 1, 2000, 2.6, 2.5), (4, 1, 3000, 2.9, 2.9), (8, 1, 1600, 2.2, 2.1), (8, 0.4, 2500, 1.8, 1.8)]:
     p = Problem(Layer(M, cold=None if w == 1 else w), n=130)

@@ -13,6 +13,9 @@ module.exports = ({ GAS, MACK, GROWTH, FIG }) => {
   sh('v1', MACK.time(of(0.5, 500 / 1.8), { R: 2000, al: 0.1 }, [0.0291, 0.0022]), 4); sh('v2', MACK.time(of(2.5, 600 / 1.8), { R: 3000, al: 0.06, be: 0.1 }, [0.0367, 0.0006]), 4); sh('v3', MACK.time(of(10, 4200 / 1.8), { R: 1000, al: 0.12 }, [0.1159, 0.0002]), 4); sh('v4', MACK.time(of(10, 4200 / 1.8, 0.1), { R: 2000, al: 0.105 }, [0.0975, 0.002]), 4);
   { const a = MACK.space(of(4.5, 1100 / 1.8), { R: 1500, om: 0.23 }, [0.254, -0.003]); sh('v5', a, 4); put('v5.d', 100 * (-a[1] / 0.0024921 - 1), 0); }
   { const top = o => { const L = MACK.layer({ M: 6, Te: 60, Pr: 0.72, ...o }); let b = 0, g = [2.4 / L.delta / 0.927, -0.0037]; for (let s = 2.2; s <= 2.6; s += 0.05) { const a = MACK.space(L, { R: 2000, om: s / L.delta }, [s / L.delta / 0.927, g[1]]); if (a && -a[1] > b) b = -a[1]; } return 1000 * b; }; put('s.a', top({}), 2); put('s.b', top({ Pr: 0.7 }), 2); put('s.c', top({ Te: 80 }), 2); }
+  /* with a bulk viscosity of 0.8 mu, from the matrix solver (tools/numbers/mack-modes.py), because mack.js has none */
+  put('v5.b', 0.0024921, 4); put('s.d', 3.5104, 2);
+  { let lo = 2, hi = 3; for (let i = 0; i < 12; i++) { const M = (lo + hi) / 2; if (inside(M, 1).wall > -1) lo = M; else hi = M; } put('g.o', lo, 1); }
   /* the cone: from values at the edge to those of the free stream */
   { const q = GAS.coneShock(6, 5 * PI / 180, 1.4), Me = q.Mc, T1 = 72 * (1 + 0.2 * Me * Me) / 8.2, mu = T => T ** 1.5 / (T + 110.4), t = 72 / T1, p = q.pc1, r = p * Me / 6 / sqrt(t) * mu(T1) / mu(72), e = reachCone(); put('k.M', Me, 2); put('k.r', r, 3); put('k.x', e.x, 1); put('k.X', e.x / r, 1); put('k.F', e.F, 2); put('k.G', e.F * r * Me / 6 * sqrt(t), 2); }
   /* practice */
