@@ -1,0 +1,17 @@
+{
+  "filter": "\\overline u(\\mathbf x,t)=\\int G(\\mathbf r)\\,u(\\mathbf x-\\mathbf r,t)\\,d^3r,\\qquad\\int G\\,d^3r=1",
+  "transfer": "\\begin{gathered}\\hat G_{\\text{box}}=\\frac{\\sin(\\kappa\\Delta/2)}{\\kappa\\Delta/2},\\qquad\\hat G_{\\text{Gauss}}=e^{-\\kappa^2\\Delta^2/24}\\\\\\hat G_{\\text{sharp}}=1\\;\\text{for}\\;\\kappa<\\pi/\\Delta,\\quad0\\;\\text{for}\\;\\kappa>\\pi/\\Delta\\end{gathered}",
+  "les": "\\begin{gathered}\\frac{\\partial\\overline u_i}{\\partial x_i}=0\\\\\\frac{\\partial\\overline u_i}{\\partial t}+\\frac{\\partial\\,\\overline u_i\\overline u_j}{\\partial x_j}=-\\frac1\\rho\\frac{\\partial\\overline p}{\\partial x_i}+\\nu\\frac{\\partial^2\\overline u_i}{\\partial x_j\\partial x_j}-\\frac{\\partial\\tau_{ij}}{\\partial x_j}\\end{gathered}",
+  "tau": "\\tau_{ij}=\\overline{u_iu_j}-\\overline u_i\\,\\overline u_j",
+  "energy": "\\frac{D}{Dt}\\left(\\tfrac12\\overline u_i\\overline u_i\\right)=\\frac{\\partial}{\\partial x_j}(\\dots)-2\\nu\\overline S_{ij}\\overline S_{ij}-\\Pi,\\qquad\\Pi=-\\tau_{ij}\\overline S_{ij}",
+  "residual": "k_r=\\tfrac12\\langle\\tau_{ii}\\rangle\\approx\\int_{\\pi/\\Delta}^\\infty C\\varepsilon^{2/3}\\kappa^{-5/3}\\,d\\kappa=\\frac32C\\left(\\frac{\\varepsilon\\Delta}\\pi\\right)^{2/3}",
+  "smag": "\\begin{gathered}\\tau_{ij}-\\tfrac13\\tau_{kk}\\delta_{ij}=-2\\nu_s\\overline S_{ij}\\\\\\nu_s=(C_s\\Delta)^2|\\overline S|,\\qquad|\\overline S|=\\sqrt{2\\overline S_{ij}\\overline S_{ij}}\\end{gathered}",
+  "strain": "\\langle|\\overline S|^2\\rangle=2\\int_0^{\\pi/\\Delta}\\kappa^2E\\,d\\kappa=\\frac32C\\,\\varepsilon^{2/3}\\left(\\frac\\pi\\Delta\\right)^{4/3}",
+  "lilly": "\\begin{gathered}\\varepsilon=\\langle\\Pi\\rangle\\approx(C_s\\Delta)^2\\langle|\\overline S|^2\\rangle^{3/2}\\\\C_s=\\frac1\\pi\\left(\\frac2{3C}\\right)^{3/4}\\end{gathered}",
+  "clark": "\\tau_{ij}\\approx\\frac{\\Delta^2}{12}\\frac{\\partial\\overline u_i}{\\partial x_k}\\frac{\\partial\\overline u_j}{\\partial x_k}",
+  "germano": "L_{ij}=\\widehat{\\overline u_i\\,\\overline u_j}-\\widehat{\\overline u}_i\\,\\widehat{\\overline u}_j=T_{ij}-\\widehat{\\tau}_{ij}",
+  "dynamic": "\\begin{gathered}C_s^2=\\frac{\\langle L_{ij}M_{ij}\\rangle}{\\langle M_{ij}M_{ij}\\rangle}\\\\ M_{ij}=2\\Delta^2\\left(\\widehat{|\\overline S|\\,\\overline S_{ij}}-\\alpha^2|\\widehat{\\overline S}|\\,\\widehat{\\overline S}_{ij}\\right)\\end{gathered}",
+  "wale": "\\begin{gathered}\\nu_s=(C_w\\Delta)^2\\frac{(S^d_{ij}S^d_{ij})^{3/2}}{(\\overline S_{ij}\\overline S_{ij})^{5/2}+(S^d_{ij}S^d_{ij})^{5/4}}\\\\ S^d_{ij}=\\tfrac12\\left(g^2_{ij}+g^2_{ji}\\right)-\\tfrac13g^2_{kk}\\delta_{ij}\\end{gathered}",
+  "vreman": "\\begin{gathered}\\nu_s=c\\,\\sqrt{\\frac{B}{g_{ij}g_{ij}}},\\qquad\\beta_{ij}=\\Delta^2g_{ik}g_{jk}\\\\ B=\\beta_{11}\\beta_{22}-\\beta_{12}^2+\\beta_{11}\\beta_{33}-\\beta_{13}^2+\\beta_{22}\\beta_{33}-\\beta_{23}^2\\end{gathered}",
+  "ksgs": "\\frac{Dk_s}{Dt}=\\Pi-C_e\\frac{k_s^{3/2}}\\Delta+\\frac{\\partial}{\\partial x_j}\\left[(\\nu+\\nu_s)\\frac{\\partial k_s}{\\partial x_j}\\right],\\qquad\\nu_s=C_k\\sqrt{k_s}\\,\\Delta"
+}
