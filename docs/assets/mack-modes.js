@@ -319,7 +319,7 @@ const MACK = (() => {
   /* a wall with blind round holes: v = A p and T = B p at the wall. por = { phi: open share of the area, r: radius, h: depth }, lengths in l.
      After Fedorov, Malmuth, Rasheed and Hornung (2001): sound in a narrow tube with friction and heat at its wall (Zwikker and Kosten) */
   function pores(L, { R, om, por }) {
-    const Tw = L.Tw, rho = 1 / Tw, mu = L.mu(Tw), i = [0, 1], kv = root(cm([0, rho * R / mu * por.r * por.r], om)), kt = k_(sqrt(L.Pr), kv);   // sqrt(i om rho R/mu) r
+    const Tw = L.Tw, rho = 1 / Tw, mu = L.mu(Tw), i = [0, 1], kv = root(cm([0, -rho * R / mu * por.r * por.r], om)), kt = k_(sqrt(L.Pr), kv);   // sqrt(-i om rho R/mu) r
     const F = z => { const q = ratio(z); return k_(2, cd(q, z)); };          // 2 I1(z)/(z I0(z))
     const fv = F(kv), ft = F(kt), Z = cd([rho, 0], cs([1, 0], fv)), Y = k_(L.M * L.M, ca([1, 0], k_(G - 1, ft)));      // series: -i om Z, shunt: -i om Y (p in rho_e u_e²)
     const Lam = root(cm(cm(cm([-1, 0], cm(om, om)), Z), Y)), Z0 = root(cd(Z, Y)), th = tanh(k_(por.h, Lam)), s = cd(cm(cm([0, -1], om), Z), Lam), Zc = s[0] < 0 ? k_(-1, s) : s; void Z0; void i;
