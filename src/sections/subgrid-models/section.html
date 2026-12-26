@@ -159,7 +159,7 @@
       <li>Which part of the spectrum is nearly right in all cases?</li>
     </ol>
     <p><b>Without a model</b> the energy arrives at the smallest waves of the grid and cannot leave. It piles up. In a code with numerical dissipation the error is hidden: the scheme removes it, at a rate that nobody has chosen.</p>
-    <p><b>With \(C_s=0.17\)</b> the energy at the end is {{v:p.e2}}% of the filtered value on \(32^3\) points, with \(C_s=0.10\) {{v:p.e1}}%, and without a model {{v:p.e0}}%. \(C_s=0.17\) takes out too much here, because the viscosity already does a part of the work. On \(64^3\) points the run without a model has the best total energy. Its smallest waves still hold several times too much.</p>
+    <p><b>With \(C_s=0.17\)</b> the energy at the end is {{v:p.e2}}% of the filtered value on \(32^3\) points, with \(C_s=0.10\) {{v:p.e1}}%, and without a model {{v:p.e0}}%. This last value also depends on the numerical scheme. \(C_s=0.17\) takes out too much here, because the viscosity already does a part of the work. On \(64^3\) points the run without a model has the best total energy. Its smallest waves still hold several times too much.</p>
   </div><aside><p>Note what we compare: the energy of the first {{v:p.k}} wavenumbers, which all grids hold.</p><p>A mean profile is less sensitive than a spectrum, and a spectrum less than a skewness. Compare the statistic that you need.</p></aside></div>
 </section>
 
@@ -179,8 +179,8 @@
   {{fig:two}}
   <div class="r"><div>
     <p>The mean \(\langle\;\rangle\) is needed: at a single point the ratio changes sign, and a negative viscosity is unstable. One averages over homogeneous directions, over a few cells, or along the path of a fluid particle (C. Meneveau and coworkers, 1996).</p>
-    <p>In our simulation, for box filters up to \(\Delta={{v:y.D}}\,\eta\), it finds \(C_s={{v:y.lo}}\) to {{v:y.hi}}. The exact transfer needs {{v:y.elo}} to {{v:y.ehi}}. This is the right size, but 10 to 20% too high.</p>
-    <p><b>What is assumed:</b> the constant is the same at \(\Delta\) and \(\alpha\Delta\). Next to a wall, or when \(\alpha\Delta\) is as large as the eddies, this fails. At \(\Delta={{v:y.D2}}\,\eta\) the procedure gives {{v:y.w}} instead of {{v:y.we}}. Scale-dependent models measure the change with a third filter (F. Porté-Agel and coworkers, 2000).</p>
+    <p>In our simulation, for box filters up to \(\Delta={{v:y.D}}\,\eta\), it finds \(C_s={{v:y.lo}}\) to {{v:y.hi}}. The exact transfer needs {{v:y.elo}} to {{v:y.ehi}}. This is the right size, but too high by up to a fifth.</p>
+    <p><b>What is assumed:</b> the constant is the same at \(\Delta\) and \(\alpha\Delta\). Next to a wall, or for \(\alpha\Delta\) as large as the eddies, this fails. At \(\Delta={{v:y.D2}}\,\eta\) it gives {{v:y.w}} instead of {{v:y.we}}, and from another start a negative ratio. Scale-dependent models use a third filter (F. Porté-Agel and coworkers, 2000).</p>
     <h3>Example 5: which \(\alpha\)?</h3>
     <p class="problem">Two Gaussian or two box filters, the second twice as wide. Which width do both together have?</p>
     <p>The second moments add: \(\sqrt{1^2+2^2}\,\Delta=\mathbf{{{v:e5.a}}}\,\Delta\), so \(\alpha^2=5\). With sharp cutoffs the wider filter contains the other, and \(\alpha^2=4\).</p>
