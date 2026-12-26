@@ -163,7 +163,7 @@ A result should be confirmed by something that does not share its algebra. Repla
 
 $$\sum_{j=1}^N\frac{\Gamma_j}{2\pi(x_i-x_j)}=V_\infty\left(\alpha-\left.\frac{dz}{dx}\right|_{x_i}\right),\qquad i=1,\dots,N$$
 
-Divide the chord into $N$ equal panels. Put the vortex at **1/4** and the control point at **3/4** of each panel. Problem 8 shows for a single panel that this choice gives the exact lift of the flat plate. No Kutta condition appears in the equations: the last control point lies behind the last vortex, and that is enough to select the right solution.
+Divide the chord into $N$ equal panels. Put the vortex at **1/4** and the control point at **3/4** of each panel. Problem 8 shows for a single panel that this choice gives the exact lift of the flat plate. No Kutta condition appears in the equations: the last control point lies behind the last vortex, and this selects the solution with $\gamma\to0$ at the trailing edge. The place of the points inside the panels matters too; exercise 2 shows why.
 """)
 code(r'''
 def discrete_vortices(slope, alpha, N):
@@ -274,7 +274,7 @@ md(r"""
 
 **1. Your own camber line.** Write the slope of $z/c=k\,\frac xc\left(1-\frac xc\right)\left(b-\frac xc\right)$ and find with `thin_airfoil` the $b$ at which $c_{m,c/4}=0$. Problem 6 of the notes gives the exact value. *Hint:* `scipy.optimize.brentq`.
 
-**2. Another place for the points.** Move the control points in `discrete_vortices` from 3/4 to the middle of each panel. What happens to the lift for $N=1,\ 10,\ 100$? Explain it with the Kutta condition.
+**2. Another place for the points.** Move the control points in `discrete_vortices` from 3/4 to the middle of each panel. What happens to the lift of the flat plate for $N=1,\ 10,\ 100$? The strength $\gamma$ still goes to zero at the trailing edge, so the Kutta condition is not the reason. What does the sum over the vortices approximate when a control point is not halfway between two of them? *Hint:* near a control point at the distance $s$ behind a vortex, take equal vortices at the spacing $h$ and use $\sum_{k=-\infty}^{\infty}\frac{1}{s+kh}=\frac{\pi}{h}\cot\frac{\pi s}{h}$.
 
 **3. Where the lift comes from.** For the flat plate, compute the share of the lift ahead of $x/c=0.25$ from the 40 vortices, and compare it with problem 3.
 
