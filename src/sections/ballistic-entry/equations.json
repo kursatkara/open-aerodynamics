@@ -1,0 +1,17 @@
+{
+  "beta": "\\beta=\\frac m{C_DS}",
+  "rho": "\\rho=\\rho_0\\,e^{-h/H}",
+  "motionV": "\\frac{dV}{dt}=-\\frac{\\rho V^2}{2\\beta}-g\\sin\\gamma",
+  "motiong": "V\\frac{d\\gamma}{dt}=\\frac Lm-\\left(g-\\frac{V^2}r\\right)\\cos\\gamma",
+  "dVdrho": "\\frac{dV}V=-\\frac H{2\\beta\\sin|\\gamma_E|}\\,d\\rho",
+  "V": "V=V_E\\,e^{-\\rho/(2\\rho_*)},\\qquad\\rho_*=\\frac{\\beta\\sin|\\gamma_E|}H",
+  "a": "a=\\frac{\\rho V^2}{2\\beta}=\\frac{V_E^2\\sin|\\gamma_E|}{2H}\\,\\frac\\rho{\\rho_*}\\,e^{-\\rho/\\rho_*}",
+  "amax": "a_{\\max}=\\frac{V_E^2\\sin|\\gamma_E|}{2eH}",
+  "hstar": "h_*=H\\ln\\frac{\\rho_0H}{\\beta\\sin|\\gamma_E|}",
+  "sg": "\\dot q=k\\sqrt{\\frac\\rho{R_n}}\\;V^3",
+  "qmax": "\\dot q_{\\max}=k\\,V_E^3\\,e^{-1/2}\\sqrt{\\frac{\\rho_*}{3R_n}}",
+  "load": "Q=\\int\\dot q\\,dt=k\\,V_E^2\\sqrt{\\frac{\\pi\\beta H}{R_n\\sin|\\gamma_E|}}",
+  "share": "\\frac{\\text{heat into the body}}{\\text{energy lost}}\\approx\\frac12\\,\\frac{C_F\\,S_w}{C_D\\,S}",
+  "bend": "\\frac{\\cos\\gamma}{\\cos\\gamma_E}=\\exp\\left[(h_E-h)\\left(\\frac1r-\\frac g{V_E^2}\\right)\\right]",
+  "glide": "\\frac Lm=g-\\frac{V^2}r\\quad\\longrightarrow\\quad a_D=\\frac{g}{L/D}\\left(1-\\frac{V^2}{V_c^2}\\right),\\qquad V_c=\\sqrt{gr}"
+}

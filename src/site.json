@@ -132,15 +132,6 @@
       "summary": "Lift and moment of a wing section: what the shape of the airfoil does, and what the boundary layer changes.",
       "sections": [
         {
-          "slug": "thin-airfoil-theory",
-          "title": "Thin Airfoil Theory",
-          "level": "Undergraduate, with two graduate pages",
-          "summary": "Lift, moment and flaps of a thin airfoil in closed form, from a vortex sheet on the chord line, compared with a panel method and a wind-tunnel test.",
-          "description": "Thin airfoil theory: notes and slides to write on, live figures, practice problems with worked solutions, a playground and a Colab notebook. The vortex sheet, symmetric and cambered airfoils, flaps, leading-edge suction, and a comparison with measured data.",
-          "playground": "thin-airfoil-theory",
-          "notebook": "notebooks/thin-airfoil-theory.ipynb"
-        },
-        {
           "slug": "airfoil-shapes-and-forces",
           "title": "Airfoil Shapes and Forces",
           "level": "Undergraduate, with two graduate pages",
@@ -162,6 +153,15 @@
           ]
         },
         {
+          "slug": "thin-airfoil-theory",
+          "title": "Thin Airfoil Theory",
+          "level": "Undergraduate, with two graduate pages",
+          "summary": "Lift, moment and flaps of a thin airfoil in closed form, from a vortex sheet on the chord line, compared with a panel method and a wind-tunnel test.",
+          "description": "Thin airfoil theory: notes and slides to write on, live figures, practice problems with worked solutions, a playground and a Colab notebook. The vortex sheet, symmetric and cambered airfoils, flaps, leading-edge suction, and a comparison with measured data.",
+          "playground": "thin-airfoil-theory",
+          "notebook": "notebooks/thin-airfoil-theory.ipynb"
+        },
+        {
           "slug": "panel-methods",
           "title": "Panel Methods",
           "level": "Undergraduate, with two graduate pages",
@@ -169,6 +169,32 @@
           "description": "Vortex panel methods: notes and slides to write on, live figures, practice problems with worked solutions, a playground and a Colab notebook. Influence of a panel, the linear system with the Kutta condition, convergence, comparison with measured pressures, and the integral equation behind it.",
           "playground": "panel-method",
           "notebook": "notebooks/panel-methods.ipynb"
+        },
+        {
+          "slug": "real-airfoils",
+          "title": "Real Airfoils",
+          "level": "Undergraduate, with two graduate pages",
+          "summary": "Boundary layers, transition, drag and the three types of stall, compared with wind-tunnel data.",
+          "description": "Drag and stall of airfoils: notes and slides to write on, live figures, practice problems with worked solutions, a playground and a Colab notebook. Boundary layers on an airfoil, friction and pressure drag, the formula of Squire and Young, transition, separation, stall types, laminar separation bubbles, and what a simulation has to resolve.",
+          "playground": "boundary-layer",
+          "notebook": "notebooks/real-airfoils.ipynb",
+          "scripts": [
+            "boundary.js",
+            "polars.js"
+          ]
+        },
+        {
+          "slug": "viscous-inviscid-coupling",
+          "title": "Viscous–Inviscid Coupling",
+          "level": "Graduate",
+          "summary": "Solve the outer flow and the boundary layers together: why the direct method fails at separation, and what replaces it.",
+          "description": "Viscous–inviscid interaction for airfoils: notes and slides to write on, live figures, practice problems with worked solutions, a playground and a Colab notebook. Displacement and transpiration, integral boundary layer equations, the Goldstein singularity, direct, inverse, quasi-simultaneous and Newton methods, transition by the e^N method, comparison with measurements.",
+          "playground": "viscous-airfoil",
+          "notebook": "notebooks/viscous-inviscid-coupling.ipynb",
+          "scripts": [
+            "viscous.js",
+            "polars.js"
+          ]
         }
       ]
     },
@@ -299,7 +325,22 @@
     {
       "n": 10,
       "group": "Advanced flow physics",
-      "title": "Entry vehicles"
+      "title": "Entry vehicles",
+      "summary": "Capsules that brake in an atmosphere: how hard, how hot, why they are blunt, and why they begin to swing.",
+      "sections": [
+        {
+          "slug": "ballistic-entry",
+          "title": "Ballistic Entry",
+          "level": "Undergraduate, with two graduate pages",
+          "summary": "Speed, deceleration and heating of a capsule in closed form, why capsules are blunt, and a comparison with six that have flown.",
+          "description": "Atmospheric entry: notes and slides to write on, live figures, practice problems with worked solutions, a playground and a Colab notebook. The ballistic coefficient, the Allen–Eggers solution, peak deceleration, stagnation-point heating, heat load, shallow entry, lift and the entry corridor.",
+          "playground": "atmospheric-entry",
+          "notebook": "notebooks/ballistic-entry.ipynb",
+          "scripts": [
+            "entry.js"
+          ]
+        }
+      ]
     },
     {
       "n": 11,
@@ -351,6 +392,32 @@
           "scripts": [
             "numerics.js",
             "pressures.js"
+          ]
+        },
+        {
+          "slug": "proper-orthogonal-decomposition",
+          "title": "Proper Orthogonal Decomposition",
+          "level": "Graduate, with four pages for advanced undergraduates",
+          "summary": "The few velocity fields that carry most of the kinetic energy of an unsteady flow, how to compute them and what they do not tell.",
+          "description": "Proper orthogonal decomposition of unsteady flows: notes and slides to write on, live figures with a cylinder wake, practice problems with worked solutions, a playground and a Colab notebook. Energy inner product, method of snapshots, pairs of modes, Galerkin projection and spectral POD.",
+          "playground": "wake-modes",
+          "notebook": "notebooks/proper-orthogonal-decomposition.ipynb",
+          "scripts": [
+            "numerics.js",
+            "wake.js"
+          ]
+        },
+        {
+          "slug": "dynamic-mode-decomposition",
+          "title": "Dynamic Mode Decomposition",
+          "level": "Graduate, with five pages for advanced undergraduates",
+          "summary": "Frequencies, growth rates and their patterns from a series of snapshots, a forecast, and what sampling and noise do to them.",
+          "description": "Dynamic mode decomposition of unsteady flows: notes and slides to write on, live figures with a cylinder wake, practice problems with worked solutions, a playground and a Colab notebook. The best linear rule, eigenvalues, aliasing, delay coordinates, noise and total least squares, and Koopman theory.",
+          "playground": "dynamic-modes",
+          "notebook": "notebooks/dynamic-mode-decomposition.ipynb",
+          "scripts": [
+            "numerics.js",
+            "wake.js"
           ]
         }
       ]
@@ -463,6 +530,29 @@
       ]
     },
     {
+      "slug": "boundary-layer",
+      "title": "Boundary Layer",
+      "summary": "Follow the layer along a plate, an airfoil or a cylinder, from laminar flow through transition to separation. Trip it, or change the Reynolds number.",
+      "description": "Interactive boundary layer on a flat plate, an airfoil and a circular cylinder: laminar and turbulent flow, transition, a trip, separation, skin friction, shape factor and drag for Reynolds numbers from ten thousand to thirty million.",
+      "image_alt": "Airfoil with its laminar and turbulent boundary layers, a velocity profile, and the skin friction along the surface",
+      "section": "real-airfoils",
+      "scripts": [
+        "boundary.js",
+        "layers.js"
+      ]
+    },
+    {
+      "slug": "viscous-airfoil",
+      "title": "Viscous Airfoil",
+      "summary": "Give an airfoil its boundary layers. Compare lift, drag and transition for three airfoils, three Reynolds numbers, clean and tripped.",
+      "description": "Interactive airfoil with boundary layers coupled to the outer flow: pressure distribution, lift curve, drag polar, transition and shape factor of the NACA 0012, 2412 and 4412 at Reynolds numbers of 1, 3 and 6 million, with free and fixed transition.",
+      "image_alt": "Airfoil with laminar and turbulent layers, its pressure distribution, drag polar and lift curve",
+      "section": "viscous-inviscid-coupling",
+      "scripts": [
+        "polars.js"
+      ]
+    },
+    {
       "slug": "shock-tube",
       "title": "Shock Tube",
       "summary": "Burst a diaphragm between high and low pressure. A shock runs one way and an expansion the other, side by side with the x–t diagram.",
@@ -521,6 +611,41 @@
         "numerics.js",
         "pressures.js"
       ]
+    },
+    {
+      "slug": "wake-modes",
+      "title": "Wake Modes",
+      "summary": "Take snapshots of a vortex street, find the modes with the most energy, and rebuild the flow from a few of them.",
+      "description": "Interactive proper orthogonal decomposition of the flow behind a cylinder at a Reynolds number of 100: choose the snapshots, the noise and the number of modes, and compare the rebuilt flow with the original.",
+      "image_alt": "Vortex street behind a cylinder, the same flow rebuilt from two modes, the first mode, the energies of the modes and the path of two coefficients",
+      "section": "proper-orthogonal-decomposition",
+      "scripts": [
+        "numerics.js",
+        "wake.js"
+      ]
+    },
+    {
+      "slug": "dynamic-modes",
+      "title": "Dynamic Modes",
+      "summary": "Let dynamic mode decomposition learn a vortex street from a few snapshots, read its eigenvalues, and test its forecast.",
+      "description": "Interactive dynamic mode decomposition of the flow behind a cylinder: choose the rank, the time step, the noise and the sensors, and compare the forecast with the real flow.",
+      "image_alt": "Vortex street behind a cylinder, the forecast of dynamic mode decomposition, a dynamic mode, the eigenvalues at the unit circle and the velocity at one point over time",
+      "section": "dynamic-mode-decomposition",
+      "scripts": [
+        "numerics.js",
+        "wake.js"
+      ]
+    },
+    {
+      "slug": "atmospheric-entry",
+      "title": "Atmospheric Entry",
+      "summary": "Send a capsule into the atmosphere of the Earth or Mars. Change its angle, mass and lift, and watch the deceleration and the heating.",
+      "description": "Interactive atmospheric entry: choose planet, entry speed, angle, ballistic coefficient, nose radius and lift, and compare the integrated path with the closed solution of Allen and Eggers.",
+      "image_alt": "Altitude against speed of an entering capsule, its deceleration and heating against altitude, and a table with peak values",
+      "section": "ballistic-entry",
+      "scripts": [
+        "entry.js"
+      ]
     }
   ],
   "tools": [
@@ -555,6 +680,16 @@
       "A vortex panel method in PyTorch, its tests, and gradients through the solver."
     ],
     [
+      "Colab notebook: boundary layers and drag",
+      "https://colab.research.google.com/github/kursatkara/open-aerodynamics/blob/master/notebooks/real-airfoils.ipynb",
+      "Follow the layers along an airfoil and compare the drag with a wind-tunnel test."
+    ],
+    [
+      "Colab notebook: viscous–inviscid coupling",
+      "https://colab.research.google.com/github/kursatkara/open-aerodynamics/blob/master/notebooks/viscous-inviscid-coupling.ipynb",
+      "A coupled airfoil solver in PyTorch, with Newton’s method and the gradient of the drag."
+    ],
+    [
       "Colab notebook: least squares",
       "https://colab.research.google.com/github/kursatkara/open-aerodynamics/blob/master/notebooks/least-squares.ipynb",
       "Fits of measured lift and drag, their uncertainty, cross-validation and ridge regression, in Python."
@@ -563,6 +698,21 @@
       "Colab notebook: SVD and PCA",
       "https://colab.research.google.com/github/kursatkara/open-aerodynamics/blob/master/notebooks/svd-and-pca.ipynb",
       "Patterns in airfoil pressures, principal components, noise thresholds and moving fronts, in Python."
+    ],
+    [
+      "Colab notebook: proper orthogonal decomposition",
+      "https://colab.research.google.com/github/kursatkara/open-aerodynamics/blob/master/notebooks/proper-orthogonal-decomposition.ipynb",
+      "Modes of a cylinder wake, a Galerkin model of Burgers' equation and spectral POD, in Python."
+    ],
+    [
+      "Colab notebook: dynamic mode decomposition",
+      "https://colab.research.google.com/github/kursatkara/open-aerodynamics/blob/master/notebooks/dynamic-mode-decomposition.ipynb",
+      "Eigenvalues and forecast of a cylinder wake, one sensor, noise, and fitted exponentials with PyTorch."
+    ],
+    [
+      "Colab notebook: ballistic entry",
+      "https://colab.research.google.com/github/kursatkara/open-aerodynamics/blob/master/notebooks/ballistic-entry.ipynb",
+      "Entry paths, a check against six capsules, heating and an entry corridor, in Python."
     ]
   ]
 }
