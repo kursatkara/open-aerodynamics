@@ -1086,6 +1086,42 @@
             "closure.js",
             "channel.js"
           ]
+        },
+        {
+          "slug": "differentiable-solvers",
+          "title": "Differentiable Solvers",
+          "level": "Graduate",
+          "summary": "The derivative of a whole simulation with respect to thousands of inputs for the price of about one more run, and where this derivative is useless.",
+          "description": "Differentiable flow solvers and adjoint methods: notes and slides to write on, live figures, practice problems with worked solutions, a playground and a Colab notebook in PyTorch. Finite differences, the complex step, the adjoint by hand, design of a camber line from a loading, backward through time, checkpointing, chaos, and training in the loop.",
+          "playground": "design-by-gradient",
+          "notebook": "notebooks/differentiable-solvers.ipynb",
+          "scripts": [
+            "adjoint.js"
+          ]
+        },
+        {
+          "slug": "data-assimilation",
+          "title": "Digital Twins and Data Assimilation",
+          "level": "Graduate. The first three pages are also for advanced undergraduates",
+          "summary": "A model that keeps learning from the sensors of the real machine: how readings correct a simulation, and how to notice that the twin is wrong.",
+          "description": "Digital twins and data assimilation for aerodynamics: notes and slides to write on, live figures, practice problems with worked solutions, a playground and a Colab notebook. Limits of forecasts in chaotic flow, the ensemble Kalman filter by hand, an aircraft that collects ice, ensemble size, inflation, and tests of consistency.",
+          "playground": "ice-on-the-wing",
+          "notebook": "notebooks/data-assimilation.ipynb",
+          "scripts": [
+            "assim.js"
+          ]
+        },
+        {
+          "slug": "ai-agents",
+          "title": "AI Agents That Run CFD",
+          "level": "Advanced undergraduate and graduate",
+          "summary": "Language models that set up and run simulations: how they work, how often they are right, and which checks find a wrong result that looks right.",
+          "description": "AI agents for computational fluid dynamics: notes and slides to write on, live figures, practice problems with worked solutions, a playground and a Colab notebook. Chains of steps, published success rates, six hidden mistakes in a boundary layer simulation, which checks find them, and how much a passed check is worth.",
+          "playground": "check-the-agent",
+          "notebook": "notebooks/ai-agents.ipynb",
+          "scripts": [
+            "agent.js"
+          ]
         }
       ]
     },
@@ -1916,6 +1952,39 @@
         "numerics.js",
         "mlp.js",
         "closure.js"
+      ]
+    },
+    {
+      "slug": "design-by-gradient",
+      "title": "Design by Gradient",
+      "summary": "Choose the loading that an airfoil should have, and let gradients bend its camber line until it has it. Count the flow solutions on the way.",
+      "description": "Interactive inverse design of a camber line: choose a wanted loading and the number of shape functions, step down the gradient, and compare the number of flow solutions with an adjoint and with finite differences.",
+      "image_alt": "A camber line and its loading during a descent, with the cost against the number of flow solutions",
+      "section": "differentiable-solvers",
+      "scripts": [
+        "adjoint.js"
+      ]
+    },
+    {
+      "slug": "ice-on-the-wing",
+      "title": "Ice on the Wing",
+      "summary": "A digital twin follows an aircraft that collects ice. Decide what may change in it, and see whether it notices the ice, or blames the sensor.",
+      "description": "Interactive digital twin: an ensemble Kalman filter estimates the falling lift slope of an aircraft with ice and the error of its sensor from noisy readings. Change the noise, the motion of the aircraft and the freedom of the model.",
+      "image_alt": "The estimated lift slope of a wing with ice over the time with its uncertainty, the estimated sensor error, and the difference between readings and predictions",
+      "section": "data-assimilation",
+      "scripts": [
+        "assim.js"
+      ]
+    },
+    {
+      "slug": "check-the-agent",
+      "title": "Check the Agent",
+      "summary": "Seven agents compute the drag of a flat plate. All finish without an error message. Choose your checks and find out who is wrong, and why.",
+      "description": "Interactive review of simulations made by agents: seven boundary layer simulations with hidden mistakes, and checks to find them, such as a finer grid, a larger box, the Reynolds number and a formula.",
+      "image_alt": "A velocity profile from the simulation of an agent, its drag, and the results of the checks",
+      "section": "ai-agents",
+      "scripts": [
+        "agent.js"
       ]
     }
   ],
