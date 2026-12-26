@@ -17,9 +17,9 @@ For people and AI agents who edit this repository.
   `control.js` (boundary layer with suction, jet flap, wake oscillator),
   `boundary.js` (boundary layers), `stability.js` (waves in laminar layers), `viscous.js` (panel method coupled with integral boundary layers), `polars.js` (its results, written by
   `tools/make-polars.js` in about three minutes), `layers.js` (parts of two playgrounds),
+  `rotor.js` (momentum theory, blade elements and vortex ring wakes of rotors), `drone.js` (gusts, hover, routes, Weibull statistics),
   `turb.js` (model spectrum, records, spectra from data), `hit.js` and `channel.js` (results of our simulations of turbulence, written by the
-  codes in `tools/les/`, see the README there), `rotor.js` (momentum theory, blade elements and vortex ring wakes of rotors),
-  `drone.js` (gusts, hover, routes, Weibull statistics).
+  codes in `tools/les/`, see the README there).
 - `scripts` in an entry of `site.json` names the models that a section or playground needs beyond `airfoil.js` (and `core.js`). A new model
   also needs its global name in `LIBS` in `build.js`. `cover` is the section shown at the top of the home page.
 - `tools/`: `build.js`, `print.js` (PDFs), `icons.js` (icons and link previews), `make-notebook.py`, `serve.js` and the checks.
