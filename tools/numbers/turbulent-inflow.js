@@ -12,4 +12,5 @@ module.exports = ({ INLES, near, num, shown, answers }) => {
   shown('p1.a', 1.5); shown('p1.b', -0.4); shown('p1.c', 0.80623); shown('p2.t', 400); shown('p2.g', 200 * 100 * 12 * 10 * 1200 / 1e9); const c = exp(-PI / 2 / 80); shown('p4.c', c); { let n = 0, k = 1; while (k > 1 / Math.E) { k *= c; n++; } near(num('p4.t'), n * 0.1, 0.1, 'memory'); } shown('p5.h', 1.251 / 1.08); shown('p5.x', 7.506 / 1.08);
   const q = num('p6.f'); near(lag(q, 0.2), 0.5, 2e-3, 'half the amplitude'); shown('p6.l', 10 / (sqrt(3) / (0.4 * PI)));
   answers([[1.5, -0.4, sqrt(0.65)], [400, 2.88], [go(60, 0.2, 0.8, half)[0], left], [c, 16 / PI], [1.251 / 1.08, 7.506 / 1.08], [sqrt(3) / (0.4 * PI), 4 * PI / sqrt(3)]], 3e-3);
+  { const k = (v, L, x) => { let e = v; const h = 0.001; for (let q = 0; q < x; q += h) e -= h * 2 / 3 * e ** 1.5 / L; return e; }; let x = 0.5; while (k(1, 1, x) > k(0.5, 2, x)) x += 0.01; near(x, 2.5, 0.03, 'where the larger eddies win'); }   // e = variance over I^2, x in L/(C I)
 };
