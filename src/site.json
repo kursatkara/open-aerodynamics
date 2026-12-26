@@ -53,6 +53,18 @@
           "notebook": "notebooks/airfoil-shapes-and-forces.ipynb"
         },
         {
+          "slug": "circulation-and-kutta-condition",
+          "title": "Circulation and the Kutta Condition",
+          "level": "Undergraduate, with two graduate pages",
+          "summary": "Why one circulation is right, how it gives the lift, and what an airfoil leaves behind when it starts.",
+          "description": "Circulation, the Kutta–Joukowski theorem, the Kutta condition and the starting vortex: notes and slides to write on, live figures, practice problems with worked solutions, a playground and a Colab notebook.",
+          "playground": "joukowski-airfoil",
+          "notebook": "notebooks/circulation-and-kutta-condition.ipynb",
+          "scripts": [
+            "potential.js"
+          ]
+        },
+        {
           "slug": "thin-airfoil-theory",
           "title": "Thin Airfoil Theory",
           "level": "Undergraduate, with two graduate pages",
@@ -142,6 +154,14 @@
       "description": "Interactive forces on an airfoil: change camber, thickness and angle of attack, read normal and axial force as areas of the pressure coefficient, and drag the point about which the moment is taken.",
       "image_alt": "Airfoil with arrows for the pressure on its surface, the pressure coefficient plotted over x and over z with the areas that give normal and axial force, a table of coefficients, and the moment against the lift",
       "section": "airfoil-shapes-and-forces"
+    },
+    {
+      "slug": "joukowski-airfoil",
+      "title": "Joukowski Airfoil",
+      "summary": "Turn a lifting cylinder into an airfoil. Move the circle to change thickness and camber, and use the Kutta condition to find the circulation.",
+      "description": "Interactive Joukowski transformation: a lifting cylinder mapped to an airfoil with matching streamlines, the Kutta condition at the trailing edge, the exact pressure coefficient, lift and moment, and the lift curve against thin airfoil theory.",
+      "image_alt": "Circle with streamlines beside the Joukowski airfoil it maps to, the pressure coefficient along the chord, the lift coefficient against angle of attack and a table of values",
+      "section": "circulation-and-kutta-condition"
     },
     {
       "slug": "thin-airfoil-theory",
