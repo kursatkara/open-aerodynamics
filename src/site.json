@@ -494,7 +494,22 @@
     {
       "n": 8,
       "group": "Advanced flow physics",
-      "title": "Flow control"
+      "title": "Flow control",
+      "summary": "Keeping the flow attached with suction, vanes and jets, more lift from a jet at the trailing edge, and control that reacts to the flow.",
+      "sections": [
+        {
+          "slug": "separation-control",
+          "title": "Delaying Separation",
+          "level": "Undergraduate, with three graduate pages",
+          "summary": "Why a boundary layer separates and how suction, vortex generators and periodic blowing keep it attached, where control has to act, and what it costs.",
+          "description": "Control of flow separation: notes and slides to write on, live figures, practice problems with worked solutions, a playground and a Colab notebook. Suction, the best place for it, laminar flow control, vortex generators, periodic excitation, similar layers with suction, the power of the pump and simulation of separated flow.",
+          "playground": "suction-boundary-layer",
+          "notebook": "notebooks/separation-control.ipynb",
+          "scripts": [
+            "control.js"
+          ]
+        }
+      ]
     },
     {
       "n": 9,
@@ -1119,6 +1134,17 @@
       "section": "jet-and-rotor-noise",
       "scripts": [
         "sound.js"
+      ]
+    },
+    {
+      "slug": "suction-boundary-layer",
+      "title": "Boundary Layer with Suction",
+      "summary": "Let the pressure rise along a wall and keep the laminar layer attached with suction. Choose its strength and its place, and find the least amount that is enough.",
+      "description": "Interactive laminar boundary layer with a pressure rise and suction through the wall: velocity profiles, wall shear stress, displacement thickness and separation, from the boundary-layer equations.",
+      "image_alt": "Velocity profiles along a wall with suction, the wall shear stress with the place of separation and a table with the amount of suction",
+      "section": "separation-control",
+      "scripts": [
+        "control.js"
       ]
     }
   ],

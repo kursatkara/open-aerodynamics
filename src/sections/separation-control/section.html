@@ -1,0 +1,309 @@
+<!-- One source for the notes and the slides. The comment at the top of ../thin-airfoil-theory/section.html lists what can be used. -->
+
+<!-- ===================================================== the idea ===================================================== -->
+<section class="page" id="n-idea" data-title="The idea">
+  <div class="first">
+    <p class="eyebrow">Flow control</p>
+    <h1>Delaying Separation</h1>
+    <dl class="facts">
+      <div><dt>Level</dt><dd>Undergraduate. Three pages near the end are for graduate students.</dd></div>
+      <div><dt>Before you start</dt><dd><a href="separation-and-drag-reduction.html">Separation and drag reduction</a>, which explains how a layer separates and gives an overview of the remedies.</dd></div>
+      <div><dt>Afterwards you can</dt><dd>say where control has to act, estimate the suction, the vanes or the jets that a flow needs, and compare the gain with the cost.</dd></div>
+    </dl>
+  </div>
+  <div class="r"><div>
+    <h2>The idea</h2>
+    <p>Where the pressure rises, all fluid slows down. The fluid near the wall is slow already, and stops first. The rest of the flow has enough momentum to go on. So <b>only the thin slow part of the flow has to be treated</b>, and a small effort can move the whole flow.</p>
+  </div><aside>Both cases are solutions of the laminar boundary-layer equations with the same outer flow.</aside></div>
+  {{fig:idea}}
+  <div class="r"><div>
+    <p>There are three ways: take the slow fluid away (<b>suction</b>), mix it with fast fluid from outside (<b>vortex generators</b>, periodic blowing), or give it momentum (<b>jets</b>, the subject of the next section).</p>
+  </div></div>
+</section>
+
+<section class="slide title" id="s-title" data-title="Delaying Separation">
+  <p class="eyebrow">Flow control</p>
+  <h2>Delaying Separation</h2>
+  <p class="big">A small effort at the right place moves the whole flow</p>
+  {{fig:idea}}
+</section>
+
+<!-- ===================================================== suction ===================================================== -->
+<section class="page" id="n-suction" data-title="What suction does">
+  <h2>What suction does</h2>
+  <div class="r"><div>
+    <p>At the wall the velocity along it is zero, and the momentum equation contains only three terms. With the speed \(v_w\) normal to the wall, negative for suction:</p>
+    {{eq:wall}}
+    <p>If the pressure rises, the profile at a solid wall is curved like an S, and this leads to separation. Suction adds a <b>negative</b> term. It works like a falling pressure and keeps the profile full. The momentum integral shows the second effect: suction removes slow fluid, and the layer stays thin.</p>
+    {{eq:karman}}
+    <p class="problem"><b>Example 1.</b> Air flows with \(V=20\) m/s along a wall. Outside the layer the speed falls as \(U=V(1-x/L)\) with \(L=1\) m. Where does the laminar layer separate, and what does weak suction change?</p>
+    <p>Thwaites’ method puts separation at \(\theta^2U'/\nu=-0.09\). With</p>
+    {{eq:thwaites}}
+    <p>this gives \((1-x/L)^{-6}=1+6\cdot\frac{0.09}{0.45}\), so \(x=\mathbf{ {{v:e1.mm}}}\) mm, where \(\theta={{v:e1.th}}\) mm. Now take suction with \(\lvert v_w\rvert=\sqrt{\nu V/L}={{v:e1.vw}}\) mm/s. This is only {{v:e1.part}}% of \(V\). A solution of the full layer equations then gives \(\mathbf{ {{v:e1.one}}}\) mm, twice as far. Twice this suction gives {{v:e1.two}} mm.</p>
+  </div><aside><p>\(\nu=1.5\times10^{-5}\) m²/s.</p><p>\(U\): speed at the edge of the layer, \(\theta\): momentum thickness, \(\delta^*\): displacement thickness.</p><p>The useful scale of suction is \(V/\sqrt{Re}\), the normal speed inside a laminar layer. For a turbulent layer much more is needed.</p></aside></div>
+</section>
+
+<section class="slide" id="s-suction" data-title="What suction does">
+  <h2>Suction works like a falling pressure</h2>
+  {{eq:wall}}
+  <ul><li>The profile stays full, and the layer stays thin.</li><li>The useful scale is \(\lvert v_w\rvert\sim V/\sqrt{Re}\).</li></ul>
+  <p class="ask">What does blowing through the wall do to the profile?</p>
+</section>
+
+<section class="slide" id="s-example1" data-title="Example 1">
+  <h2>Example 1: a flow that slows down</h2>
+  <p>\(U=V(1-x/L)\), \(V=20\) m/s, \(L=1\) m, \(\nu=1.5\times10^{-5}\) m²/s. Where does the laminar layer separate? Use Thwaites’ method.</p>
+  <div class="space tall"><span>Solution</span></div>
+  <p class="foot">Answer: {{v:e1.mm}} mm. With suction of {{v:e1.vw}} mm/s: {{v:e1.one}} mm</p>
+</section>
+
+<!-- ===================================================== where ===================================================== -->
+<section class="page" id="n-where" data-title="Where to act">
+  <h2>Where to act</h2>
+  <div class="r"><div>
+    <p>We hold the amount of suction constant and change its place. The outer speed is constant up to \(x=0.3L\) and then falls by \(0.5V\) over each length \(L\). Without suction the layer separates at \(x={{v:w.no}}L\).</p>
+  </div><aside>Total amount: \(\int\lvert v_w\rvert dx=0.2\,VL/\sqrt{Re}\).</aside></div>
+  {{fig:where}}
+  <div class="r"><div>
+    <ul>
+      <li>Spread over the whole wall, most of it is used where the layer needs no help: separation at \({{v:w.all}}L\).</li>
+      <li>From the beginning of the pressure rise to a little behind the old separation it does the most: \({{v:w.best}}L\).</li>
+      <li>Behind separation it changes nothing in this calculation: \({{v:w.late}}L\). The boundary-layer equations are solved from the front to the rear, and carry no information upstream.</li>
+    </ul>
+    <p>The last point needs care. In a real flow a strong suction inside a separated region lowers the pressure there and can pull the flow back to the wall. But this needs far more suction.</p>
+    <div class="key"><b>To remember.</b> Control works best a short distance ahead of the place where the flow would separate. If this place moves with the angle of attack, the device has to cover the whole range, or it must be placed for the critical case.</div>
+  </div></div>
+</section>
+
+<section class="slide" id="s-where" data-title="Where to act">
+  <h2>Just ahead of separation</h2>
+  {{fig:where}}
+  <p class="ask">Why does suction behind the separation point not appear in this model? Would it work in a wind tunnel?</p>
+</section>
+
+<section class="page" id="n-explore" data-title="See it change">
+  <h2>See it change</h2>
+  {{fig:learn}}
+  <div class="r"><div>
+    <h3>Try this</h3>
+    <ol>
+      <li>Fall of the outer speed 0.5, suction from 0.3. Which strength just keeps the layer attached to the end?</li>
+      <li>Let the suction begin at 0.35 and at 0.4. What happens, and why so suddenly?</li>
+      <li>Double the fall of the speed. By how much must the suction grow?</li>
+    </ol>
+  </div><aside>Suction from the chosen place to the end of the wall. Strength in units of \(V/\sqrt{Re}\).</aside></div>
+  <div class="lines"><span>What I found</span></div>
+</section>
+
+<section class="slide" id="s-live" data-title="Live: suction and pressure rise">
+  <h2>Suction against a pressure rise</h2>
+  {{fig:learn}}
+</section>
+
+<!-- ===================================================== laminar flow control ===================================================== -->
+<section class="page" id="n-laminar" data-title="Suction to stay laminar">
+  <h2>Suction to stay laminar</h2>
+  <div class="r"><div>
+    <p>Constant suction on a flat plate leads to a layer that no longer grows:</p>
+    {{eq:asym}}
+    <p>This profile is far more stable than that of the plate without suction.</p>
+  </div><aside>Values for small disturbances. Large disturbances can cause transition far below them.</aside></div>
+  {{fig:asym}}
+  <div class="r"><div>
+    <p class="problem"><b>Example 2.</b> A wing at \(V=50\) m/s has suction with 5 mm/s through many small holes. Find the thickness, the friction and the flow for each square meter.</p>
+    <p>\(\delta^*=\nu/\lvert v_w\rvert=\mathbf{ {{v:e2.d}}}\) mm and \(Re_{\delta^*}=V/\lvert v_w\rvert={{v:e2.re}}\), well below the limit of about 54 400. \(c_f=\mathbf{ {{v:e2.cf}}\times10^{-4}}\), where a turbulent layer has about \(30\times10^{-4}\). The pump takes {{v:e2.Q}} liters per second from each square meter. In theory {{v:e2.min}} mm/s would be enough far from the leading edge. Near it the layer is not yet the asymptotic one, and needs more.</p>
+    <h3>Why most wings do not have it</h3>
+    <p>Flight tests proved the principle. The X-21 of the 1960s reached laminar flow over more than 95% of the area that was intended for it. A JetStar flew with suction at the leading edge in the 1980s under conditions of airline service. The tests also showed the difficulties: insects on the nose, steps and waviness in the skin, ice crystals in clouds, and turbulence that spreads from the fuselage along the leading edge of a swept wing.</p>
+  </div><aside>After A. L. Braslow’s history of the flight tests, NASA, 1999. With \(U=V\) constant.</aside></div>
+</section>
+
+<section class="slide" id="s-laminar" data-title="Suction to stay laminar">
+  <h2>A layer that does not grow</h2>
+  {{fig:asym}}
+  {{eq:asym}}
+</section>
+
+<!-- ===================================================== vanes ===================================================== -->
+<section class="page" id="n-vanes" data-title="Vortex generators">
+  <h2>Vortex generators</h2>
+  <div class="r"><div>
+    <p>A vane is a small wing that stands on the surface at an angle to the flow. Its tip vortex lies close to the wall and turns fast fluid down to it and slow fluid away. The vane needs no power supply. It only adds some drag.</p>
+  </div><aside>The arrows show the direction of the flow in the plane. The vortex cores are smoothed.</aside></div>
+  {{fig:vanes}}
+  <div class="r"><div>
+    <p>A vane with the height \(h\) and its mirror image form a wing with the span \(2h\). For a low aspect ratio its circulation is about \(2hV\alpha\), whatever its length. Two such vortices at the height \(h\) and the distance \(s\), with their images, give the downward speed \(w\) in the middle:</p>
+    {{eq:vane}}
+    <p class="problem"><b>Example 3.</b> Vanes with \(h=20\) mm at \(\alpha=16^\circ\) stand in a flow with \(V=50\) m/s at their height. The two vortices of a pair are 50 mm apart. How far downstream does fast fluid reach the wall?</p>
+    <p>\(\Gamma={{v:e3.G}}\) m²/s and \(w=\mathbf{ {{v:e3.w}}}\) m/s. The fluid sinks by \(h\) while it moves about \(hV/w=\mathbf{ {{v:e3.x}}}\) cm, or {{v:e3.n}} heights. So a vane belongs some ten heights or more ahead of separation.</p>
+    <p><b>How high?</b> Vanes as high as the layer are the classical choice. J. C. Lin’s review (2002) shows that vanes with only 10% to 50% of the thickness of the layer can be enough, with less drag. They act over a shorter distance, so they suit flows whose place of separation is fixed, as on a flap or a ramp.</p>
+  </div><aside><p>From the theory of slender wings: lift \(\frac\pi4\rho V^2(2h)^2\alpha\) and \(\Gamma=\frac{4L}{\pi\rho V(2h)}\).</p><p>The estimate ignores the slower flow near the wall and the decay of the vortices.</p><p>Of Lin’s review only the abstract was available when this page was written.</p></aside></div>
+</section>
+
+<section class="slide" id="s-vanes" data-title="Vortex generators">
+  <h2>Vanes bring fast fluid to the wall</h2>
+  {{fig:vanes}}
+  <p>Example 3: \(h=20\) mm, \(\alpha=16^\circ\), \(V=50\) m/s, \(s=50\) mm. Downward speed {{v:e3.w}} m/s: the fluid needs about {{v:e3.n}} heights.</p>
+</section>
+
+<!-- ===================================================== periodic ===================================================== -->
+<section class="page" id="n-periodic" data-title="Blow and suck in turn">
+  <h2>Blow and suck in turn</h2>
+  <div class="r"><div>
+    <p>A mixing layer grows by itself through vortices that pair and merge. Small periodic pushes near separation make these vortices earlier and larger. They carry fast fluid to the wall. Two numbers describe the forcing, the reduced frequency and the momentum coefficient:</p>
+    {{eq:fplus}}
+    <p>In the experiments collected by D. Greenblatt and I. J. Wygnanski (2000) a frequency with \(F^+\) near 1 works well: about one to a few vortices over the separated region at any time. The actuator can be a piston or membrane behind a slot. It takes in and blows out the same mass, and needs no air supply.</p>
+    <h3>An experiment that everybody can compare with</h3>
+    <p>NASA tested a hump on a wall in a wind tunnel, at a Reynolds number of 936 000 and a Mach number of 0.1. The flow separates near 65% of the chord, where a slot is.</p>
+  </div><aside><p>\(L_{sep}\): length of the region to be controlled. \(b\): width of the slot. \(U_j\): speed of the jet, for a periodic jet its rms value.</p><p>Definitions differ between papers by factors of 2. Check before you compare.</p></aside></div>
+  {{fig:hump}}
+  <div class="r"><div>
+    <p>Steady suction with \(c_\mu=0.24\%\) shortens the separated region to about 0.94 chords. The periodic case has \(c_\mu=0.11\%\), 138.5 Hz and \(F^+=0.77\).</p>
+    <p class="problem"><b>Example 4.</b> Which length is behind this value of \(F^+\)? \(V_\infty=34.6\) m/s, \(c=0.42\) m.</p>
+    <p>\(L=F^+V_\infty/f=\mathbf{ {{v:e4.L}}}\) m \(={{v:e4.c}}\,c\). This is close to the length of the separated region without control, from 0.65 to about 1.1 chords.</p>
+  </div><aside>Data: D. Greenblatt and others, AIAA 2004-2220, and C. L. Rumsey, 2008.</aside></div>
+</section>
+
+<section class="slide" id="s-periodic" data-title="Blow and suck in turn">
+  <h2>Periodic forcing: help the vortices to grow</h2>
+  {{fig:hump}}
+  {{eq:fplus}}
+</section>
+
+<!-- ===================================================== graduate: similar ===================================================== -->
+<section class="page" id="n-similar" data-title="Graduate: similar layers with suction">
+  <p class="eyebrow">Graduate</p>
+  <h2>Similar layers with suction</h2>
+  <div class="r"><div>
+    <p>For an outer flow \(U\propto x^m\) the profiles at all \(x\) have the same shape. This remains true with suction if it follows \(x^{(m-1)/2}\):</p>
+    {{eq:fs}}
+    {{eq:fsw}}
+  </div><aside>\(f'=u/U\), \(\eta=y\sqrt{\frac{m+1}2\frac U{\nu x}}\). \(s>0\) is suction. For \(\beta<0\) many solutions reach 1 at infinity. We take the one that does so exponentially.</aside></div>
+  {{fig:similar}}
+  <div class="r"><div>
+    <p>Separation along the whole wall means \(f''(0)=0\). Without suction this happens at \(\beta={{v:b0}}\), or \(m={{v:m0}}\): a speed that falls with only the 0.09th power of the distance. With \(s=1\) the layer stands \(\beta={{v:b1}}\), or \(m={{v:m1}}\), and with \(s=2\) \(\beta={{v:b2}}\).</p>
+    <p><b>Read the wall equation again.</b> For this layer it says \(f'''(0)=-\beta-s\,f''(0)\). At the point of separation \(f''(0)=0\), and suction drops out: the curvature at the wall is then that of the solid wall. Suction does not act at the separation point itself. It acts ahead of it, by keeping \(f''(0)\) away from zero.</p>
+    <h3>What the other limit tells</h3>
+    <p>For strong suction, \(s\to\infty\), the inertia terms are small and \(f'\approx1-e^{-s\eta}\). The layer is that of the flat plate with suction, and the pressure rise is a small correction.</p>
+  </div></div>
+  <div class="lines"><span>Which \(s\) holds a flow with \(m=-0.2\)?</span></div>
+</section>
+
+<section class="slide" id="s-similar" data-title="Graduate: similar layers with suction">
+  <p class="eyebrow">Graduate</p>
+  <h2>How much pressure rise can suction hold?</h2>
+  {{fig:similar}}
+  {{eq:fs}}
+</section>
+
+<!-- ===================================================== graduate: cost ===================================================== -->
+<section class="page" id="n-cost" data-title="Graduate: what control costs">
+  <p class="eyebrow">Graduate</p>
+  <h2>What control costs</h2>
+  <div class="r"><div>
+    <p>A drag reduction counts only after the power of the control is paid. Suction takes the volume flow \(Q\) per span through the wall, where the pressure coefficient is \(c_p\). The pump must bring this air to the pressure and the speed of the free stream. The power, written as a drag coefficient, is</p>
+    {{eq:pump}}
+    <p><b>Do not count twice.</b> The air enters with no speed along the wall, so the wall shear contains the momentum of this air. If the pump gives the air back with the speed \(V_\infty\), this momentum returns as thrust. For the asymptotic layer the drag is \(2C_Q\) and the thrust \(2C_Q\). They cancel, and only the power of the pump is left.</p>
+    <p class="problem"><b>Example 5.</b> A plate with \(C_Q=2\times10^{-4}\), \(c_p=0\) and \(\eta=0.7\). Compare it with a turbulent layer, \(c_f=0.003\).</p>
+    <p>\(c_{d,\text{pump}}={{v:e5.pump}}\times10^{-4}\), about {{v:e5.r}} times less than the friction of the turbulent layer. This large ratio is the reason for the interest in laminar flow control.</p>
+    <h3>What the simple sum leaves out</h3>
+    <ul>
+      <li>Losses in the holes and the ducts. They add to \(1-c_p\) and are often larger than it.</li>
+      <li>The upper side of a wing has \(c_p<0\), so the pump must work harder there.</li>
+      <li>The mass of the system, its power supply, cleaning, and the fuel reserve for the case that it fails.</li>
+      <li>Systems for takeoff and landing work only minutes per flight. There a high power is acceptable, if it saves the mass of a large flap or tail.</li>
+    </ul>
+    <p>For periodic forcing the honest figure is the electrical power of the actuator, not the momentum of the jet.</p>
+  </div><aside><p>\(\eta\): efficiency of the pump and its drive, relative to that of the propulsion.</p><p>\(C_Q\) is for one side of the plate, like \(c_f\).</p></aside></div>
+</section>
+
+<section class="slide" id="s-cost" data-title="Graduate: what control costs">
+  <p class="eyebrow">Graduate</p>
+  <h2>Pay for the pump first</h2>
+  {{eq:pump}}
+  <div class="c2"><div>
+    <p>Example 5: \(C_Q=2\times10^{-4}\), \(c_p=0\), \(\eta=0.7\). Compare the cost with turbulent friction, \(c_f=0.003\).</p>
+    <p class="foot">Answer: {{v:e5.pump}} × 10⁻⁴, {{v:e5.r}} times less</p>
+  </div><div>
+    <div class="space"><span>Solution</span></div>
+  </div></div>
+</section>
+
+<!-- ===================================================== graduate: simulation ===================================================== -->
+<section class="page" id="n-simulation" data-title="Graduate: computing controlled separation">
+  <p class="eyebrow">Graduate</p>
+  <h2>Computing controlled separation</h2>
+  <div class="r"><div>
+    <p>The hump experiment was the test case of a NASA workshop in 2004, and is still used. Most RANS models find the place of separation, because the shape of the hump almost fixes it. But they predict <b>too little turbulent stress in the separated layer</b>. The layer then mixes too slowly, and the flow returns to the wall too late. This holds with and without control.</p>
+    <p>This matters for control: a model that makes the separated region too long can also be wrong about the gain. Compare the <b>change</b> with the experiment, not only one case.</p>
+    <table class="words"><tr><th>Question</th><th>What to do</th></tr>
+      <tr><td>Where to set the jet?</td><td>Include the slot and part of its chamber in the mesh. A prescribed velocity at the wall is cheaper, but the profile in the slot then has to be guessed.</td></tr>
+      <tr><td>RANS or LES?</td><td>RANS for trends in attached or mildly separated flow. Resolve the large eddies when mixing decides the result.</td></tr>
+      <tr><td>Two or three dimensions?</td><td>Vanes and sweeping jets make vortices along the stream. A two-dimensional calculation cannot contain them.</td></tr>
+      <tr><td>Periodic forcing?</td><td>Remove the starting phase, then average over whole periods, and separate mean, periodic and random parts.</td></tr>
+      <tr><td>Which result?</td><td>\(c_p\) and \(c_f\) along the wall, the points of separation and return, the profiles of the turbulent stress, and the power.</td></tr></table>
+    <p>K. Kara, D. Kim and P. J. Morris (2018) used a hump of this kind to study separation control with a sweeping jet. This actuator is the subject of the <b>next section</b>.</p>
+  </div><aside><p>Rumsey (2008) compares many calculations of the hump.</p><p>Of the paper by Kara, Kim and Morris only the abstract was available when this page was written.</p><p>The table is a summary of common experience, not the result of one study.</p></aside></div>
+  <div class="lines"><span>My flow: does mixing or the outer flow decide the result?</span></div>
+</section>
+
+<section class="slide" id="s-simulation" data-title="Graduate: computing controlled separation">
+  <p class="eyebrow">Graduate</p>
+  <h2>RANS returns to the wall too late</h2>
+  <ul><li>Too little turbulent stress in the separated layer: the region is too long.</li><li>Compare the change by control with the experiment, not one case.</li><li>Vanes and sweeping jets need three dimensions.</li></ul>
+  <p class="ask">A RANS model shows a gain of 20% from suction. What do you check before you believe it?</p>
+</section>
+
+<section class="slide" id="s-summary" data-title="Summary">
+  <h2>Summary</h2>
+  <div class="c2 w"><div>
+    {{eq:wall}}
+    {{eq:fplus}}
+  </div><div>
+    <ul><li>Only the slow fluid near the wall needs help.</li><li>Act a short distance ahead of separation.</li><li>Suction: about \(V/\sqrt{Re}\) for a laminar layer.</li><li>Vanes: ten heights or more ahead.</li><li>Periodic forcing: \(F^+\) near 1.</li></ul>
+  </div></div>
+</section>
+
+<section class="slide" id="s-board" data-title="Empty slide">
+  <div class="space all"><span>Work space</span></div>
+</section>
+
+<!-- ===================================================== practice ===================================================== -->
+<section class="page" id="n-practice1" data-title="Practice: suction">
+  <h2>Practice</h2>
+  <p class="intro">Work on the page, then enter your answer. Each problem has hints and a full solution. \(\nu=1.5\times10^{-5}\) m²/s.</p>
+  {{prob:1}}
+  {{prob:2}}
+</section>
+<section class="page" id="n-practice2" data-title="Practice: vanes and forcing">
+  {{prob:3}}
+  {{prob:4}}
+</section>
+<section class="page" id="n-practice3" data-title="Practice: graduate problems">
+  {{prob:5}}
+  {{prob:6}}
+</section>
+
+<!-- ===================================================== reference ===================================================== -->
+<section class="page" id="n-reference" data-title="Key equations and further reading">
+  <h2>Key equations</h2>
+  <div class="keyeq">
+    <div><h3>Suction</h3>{{tex:wall}}{{tex:asym}}</div>
+    <div><h3>Vanes, forcing and cost</h3>{{tex:vane}}{{tex:fplus}}{{tex:pump}}</div>
+  </div>
+  <h3>Symbols</h3>
+  <table class="sym"><tr><td>\(v_w\)</td><td>speed through the wall, negative for suction</td><td>\(F^+\)</td><td>reduced frequency of the forcing</td></tr>
+    <tr><td>\(U\)</td><td>speed at the edge of the layer</td><td>\(c_\mu\)</td><td>momentum coefficient of the jet</td></tr>
+    <tr><td>\(h\), \(s\)</td><td>height of a vane, distance of two vortices</td><td>\(C_Q\)</td><td>coefficient of the volume flow</td></tr>
+    <tr><td>\(\beta\), \(m\)</td><td>pressure parameter, exponent of \(U\)</td><td>\(\eta\)</td><td>efficiency, or the coordinate of a similar layer</td></tr></table>
+  <h3>Go further</h3>
+  <ul class="refs">
+    <li><b>Playground:</b> <a href="../playgrounds/suction-boundary-layer.html">a boundary layer with suction</a>.</li>
+    <li><b>Colab notebook:</b> <a href="{{notebook}}">suction and separation in Python</a>, with a solver of the layer equations and the best place for a given amount.</li>
+    <li>A. L. Braslow, <i>A History of Suction-Type Laminar-Flow Control with Emphasis on Flight Research</i>, NASA, 1999.</li>
+    <li>L. M. Hocking, “Non-linear instability of the asymptotic suction velocity profile,” <i>Quarterly Journal of Mechanics and Applied Mathematics</i> 28, 1975.</li>
+    <li>J. C. Lin, “Review of research on low-profile vortex generators to control boundary-layer separation,” <i>Progress in Aerospace Sciences</i> 38, 2002.</li>
+    <li>D. Greenblatt and I. J. Wygnanski, “The control of flow separation by periodic excitation,” <i>Progress in Aerospace Sciences</i> 36, 2000.</li>
+    <li>C. L. Rumsey, “Successes and challenges for flow control simulations,” AIAA 2008-4311.</li>
+    <li>K. Kara, D. Kim and P. J. Morris, “Flow-separation control using sweeping jet actuator,” <i>AIAA Journal</i> 56(11), 2018.</li>
+  </ul>
+</section>
