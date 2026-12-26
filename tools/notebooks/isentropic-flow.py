@@ -176,7 +176,7 @@ Above about 800 K, $c_p$ grows, because nitrogen and oxygen begin to vibrate. Wi
 $$\frac{h(T)}{R}=\frac72T+\sum_ix_i\frac{\Theta_i}{e^{\Theta_i/T}-1},\qquad h(T)+\tfrac12V^2=h(T_0),\qquad\ln\frac{p_0}{p}=\int_T^{T_0}\frac{c_p}{R}\frac{dT}{T}$$
 """)
 code(r'''
-SPECIES = [(0.79, 3371.0), (0.21, 2256.0)]               # mole fraction and Theta of N2 and O2
+SPECIES = [(0.79, 3390.0), (0.21, 2270.0)]               # mole fraction and Theta of N2 and O2
 
 
 def h_R(T):

@@ -344,8 +344,8 @@ const FIG = (() => {
     return s + text([20, 150], 'large Δs', { c: 'comp', halo: true }) + text([92, 60], 'small Δs', { c: 'comp', halo: true }) + text([236, 24], 'shock', { c: 'comp', at: 'end' }) + text([170, 206], 'the entropy differs from one streamline to the next', mid); } });
 
   /* ---------- total temperature when the vibration of the molecules takes up energy ---------- */
-  // enthalpy per R of air as 21% O2 and 79% N2, vibrating as harmonic oscillators: characteristic temperatures 2256 K and 3371 K
-  const vib = (T, t) => t / (exp(t / T) - 1), hR = T => 3.5 * T + 0.79 * vib(T, 3371) + 0.21 * vib(T, 2256), cvib = (T, t) => (t / T) ** 2 * exp(t / T) / (exp(t / T) - 1) ** 2, cpR = T => 3.5 + 0.79 * cvib(T, 3371) + 0.21 * cvib(T, 2256), gam = T => cpR(T) / (cpR(T) - 1);
+  // enthalpy per R of air as 21% O2 and 79% N2, vibrating as harmonic oscillators: characteristic temperatures 2270 K and 3390 K
+  const vib = (T, t) => t / (exp(t / T) - 1), hR = T => 3.5 * T + 0.79 * vib(T, 3390) + 0.21 * vib(T, 2270), cvib = (T, t) => (t / T) ** 2 * exp(t / T) / (exp(t / T) - 1) ** 2, cpR = T => 3.5 + 0.79 * cvib(T, 3390) + 0.21 * cvib(T, 2270), gam = T => cpR(T) / (cpR(T) - 1);
   const hot = (M, T) => { const want = hR(T) + gam(T) * M * M * T / 2; let a = T, b = T * T0(M) * 1.1; for (let i = 0; i < 60; i++) { const c = (a + b) / 2; if (hR(c) < want) a = c; else b = c; } return a; };
   add('real', { w: 704, h: 250, label: 'Total temperature of air at 220 kelvin against the Mach number: with constant specific heats, and with the vibration of the molecules, which gives lower values above about Mach 4. Beside it, the ratio of specific heats, which falls from 1.4 to 1.3 at 1500 kelvin.', draw() {
     const P = frame({ x0: 60, y0: 14, w: 330, h: 186, xmin: 0, xmax: 7, ymin: 0, ymax: 2500, xt: range(0, 7, 1), yt: range(0, 2500, 500), xlab: 'Mach number', ylab: 'T₀, kelvin', dx: 46 }), m = range(0, 7, 0.1); let s = P.svg + P.curve(m.map(M => [M, 220 * T0(M)]), 'mach', 2.2, '6 5') + P.curve(m.map(M => [M, hot(M, 220)]), 'accent', 2.8) + key(72, 38, 'mach', 'γ = 1.4', '6 5') + key(72, 58, 'accent', 'with vibration');
@@ -776,8 +776,9 @@ const Ink = (() => {
   const open = () => base || (base = new Promise((ok, no) => { const r = indexedDB.open(DB, 1); r.onupgradeneeded = () => r.result.createObjectStore('ink'); r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); }));
   const wait = r => new Promise((ok, no) => { r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); });
   const chan = typeof BroadcastChannel === 'undefined' ? null : new BroadcastChannel('open-aerodynamics');
+  const gone = new Map();              // pages that the reader removed: their marks are still to be written, and come back with the page
   const extras = {};                   // other things to keep with the section, such as the values of its figures: { key: value }
-  const valueOf = k => (k.startsWith('+') ? extras[k] : { t: Date.now(), marks: (pages.get(k) || { marks: [] }).marks });
+  const valueOf = k => (k.startsWith('+') ? extras[k] : { t: Date.now(), marks: (pages.get(k) || gone.get(k) || { marks: [] }).marks });
   function keep(k) { dirty.add(k); clearTimeout(timer); timer = setTimeout(flush, 300); }
   async function flush() {
     const l = [...dirty]; if (!l.length) return; dirty.clear(); clearTimeout(timer);
@@ -898,7 +899,8 @@ const Ink = (() => {
   /* ---------- changes ---------- */
   function set(list, now) { list.forEach(([k, l]) => { const P = pages.get(k); if (!P) return; P.marks = l; draw(P); keep(k); }); frameSel(); if (now) onChange('page', list[0] && list[0][0]); else onChange(); }
   function change(list) { undo.push(list.map(([k]) => [k, pages.get(k).marks])); if (undo.length > 200) undo.shift(); redo = []; set(list); }
-  function step(from, to) { const l = from.pop(); if (!l) return; to.push(l.map(([k]) => [k, pages.get(k).marks])); set(l, true); }
+  const there = l => l.some(([k]) => pages.has(k));      // a removed page takes no part in undo and redo
+  function step(from, to) { let l; do l = from.pop(); while (l && !there(l)); if (!l) return; l = l.filter(([k]) => pages.has(k)); to.push(l.map(([k]) => [k, pages.get(k).marks])); set(l, true); }
 
   /* ---------- the stroke being drawn, on one canvas over the window ---------- */
   let cv = null, cx = null, frame = 0;
@@ -1081,13 +1083,13 @@ const Ink = (() => {
       prefix = name + '/'; onChange = tell; try { state.pencil = sessionStorage.getItem('oa-pencil') === '1'; readLook(); } catch (e) { /* none */ }
       for (const k of keys) extras[k] = await read(k); if (made) made(); await Promise.all([...pages.values()].map(P => this.load(P)));
     },
-    async load(P) { const v = await read(P.key); if (v) { const had = P.marks; P.marks = [...clean(v.marks), ...had]; } },
+    async load(P) { const v = gone.get(P.key) || await read(P.key); gone.delete(P.key); if (v) { const had = P.marks; P.marks = [...clean(v.marks), ...had]; } },
     // which pages follow each other without a gap (none: the pages are apart)
     link(l) { pages.forEach(P => { P.prev = P.next = null; }); state.flow = l.length > 0; l.forEach((P, i) => { P.prev = l[i - 1] || null; P.next = l[i + 1] || null; }); },
-    detach(k) { const P = pages.get(k); if (P) { pages.delete(k); if (state.sel) letGo(); } }, offset, tall, near: blockAt, topOf,
+    detach(k) { const P = pages.get(k); if (P) { pages.delete(k); gone.set(k, P); if (state.sel) letGo(); } }, offset, tall, near: blockAt, topOf,
     settle: () => { if (!active) pages.forEach(P => { if (P.marks.length) settle(P); }); pages.forEach(P => { if (!P.flows || P.el.getClientRects().length) draw(P); }); frameSel(); },
     pick(tool) { if (active) drop(); endText(); if (tool !== 'select') letGo(); state.tool = tool; onChange(); }, look(t, o) { Object.assign(state[t], o); saveLook(); onChange(); },
-    finger(on) { state.finger = on; onChange(); }, undo: () => step(undo, redo), redo: () => step(redo, undo), can: () => [undo.length, redo.length], busy: () => !!active,
+    finger(on) { state.finger = on; onChange(); }, undo: () => step(undo, redo), redo: () => step(redo, undo), can: () => [undo, redo].map(l => l.filter(there).length), busy: () => !!active,
     keep(k, v) { extras[k] = v; keep(k); }, flush, clean, redraw: soon
   };
 })();

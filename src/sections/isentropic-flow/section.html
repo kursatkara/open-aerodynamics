@@ -122,7 +122,7 @@
     <p class="problem">An airplane flies level at \(M=1.6\), 12 km above the ground, in air at 216.7 K. How far past an observer is it when the cone arrives, and how long does that take? Take the temperature as constant.</p>
     <p>\(\mu=\arcsin(1/1.6)={{v:e3.mu}}^\circ\), and \(\tan\mu=1/\sqrt{M^2-1}\). The distance is \(12\sqrt{1.6^2-1}=\mathbf{{{v:e3.x}}}\) km. With \(a={{v:e3.a}}\) m/s the airplane needs \(\mathbf{{{v:e3.t}}}\) s for it.</p>
     <div class="key"><b>To remember.</b> In supersonic flow a point influences only what lies inside its Mach cone downstream. This changes the mathematics as well: the equations of steady flow are elliptic for \(M\lt1\) and hyperbolic for \(M\gt1\).</div>
-  </div><aside>Below the airplane the air is warmer, sound is faster there, and the wave bends upward. The real distance is larger. The section on the sonic boom takes this up.</aside></div>
+  </div><aside>Below 11 km the air is warmer and sound is faster. The front is steeper there and reaches the ground sooner: in the standard atmosphere {{v:e3.xs}} km behind the airplane, after {{v:e3.ts}} s.</aside></div>
 </section>
 
 <section class="slide" id="s-cone" data-title="Live: the Mach cone">
@@ -267,7 +267,7 @@
     </ul>
     <p>The last point is a recipe. In isentropic flow \(p_0\) is the same at both places, so for a point with the pressure \(p\)</p>
     <div class="eq">\[ \frac{p_0}p=\frac{p_0}{p_\infty}\,\frac{p_\infty}p\quad\longrightarrow\quad M\text{ from }{{ref:machpitot}} \]</div>
-  </div><aside>Supersonic airfoils have most of their lift on the lower side for this reason. The upper side cannot go below vacuum.</aside></div>
+  </div><aside>At hypersonic speed most of the lift comes from the lower side for this reason: the suction on the upper side cannot go below vacuum.</aside></div>
   <div class="lines"><span>Work out: \(M\) at a point with \(C_p=-1\) in a stream at \(M_\infty=0.6\)</span></div>
 </section>
 
@@ -292,7 +292,7 @@
       <li>Behind the bow shock of a blunt body the air near the axis has lost far more total pressure than the air farther out. This <b>entropy layer</b> wets the body and meets the boundary layer.</li>
       <li>On an airfoil with a shock at midchord, the air above the wake has a lower \(p_0\) than the air below it. Its wake contains vorticity even in an inviscid solution.</li>
     </ul>
-  </div><aside>L. Crocco published the result in 1937. A. Vazsonyi extended it in 1945 to unsteady and viscous flow, with the terms \(\partial\mathbf V/\partial t\) and the viscous force.</aside></div>
+  </div><aside>L. Crocco published the result in 1937. In unsteady flow \(\partial\mathbf V/\partial t\) is added on the right-hand side, and with friction the viscous force per unit mass is subtracted.</aside></div>
   <div class="lines"><span>Derive the form \(\omega V=T\,ds/dn\) for \(h_0\) = constant</span></div>
 </section>
 
@@ -311,9 +311,9 @@
   <h2>When the specific heats change</h2>
   <div class="r"><div>
     <p>A gas with constant \(c_p\) stores energy only in the motion and rotation of its molecules. Above about 800 K the molecules of air also begin to vibrate. A harmonic oscillator with the characteristic temperature \(\Theta\) adds to the enthalpy</p>
-    <div class="eq">\[ h_{\text{vib}}=\frac{R\,\Theta}{e^{\Theta/T}-1},\qquad\Theta_{\mathrm{N_2}}\approx3371\ \text{K},\quad\Theta_{\mathrm{O_2}}\approx2256\ \text{K} \]</div>
+    <div class="eq">\[ h_{\text{vib}}=\frac{R\,\Theta}{e^{\Theta/T}-1},\qquad\Theta_{\mathrm{N_2}}\approx3390\ \text{K},\quad\Theta_{\mathrm{O_2}}\approx2270\ \text{K} \]</div>
     <p>and \(h=\tfrac72RT+h_{\text{vib}}\) for each gas. The energy equation \(h(T)+V^2/2=h(T_0)\) still holds, but \(T_0\) now has to be found by iteration.</p>
-  </div><aside>The gas is still <b>thermally perfect</b>, \(p=\rho RT\) and \(h=h(T)\), but no longer <b>calorically perfect</b>.</aside></div>
+  </div><aside>The gas is still <b>thermally perfect</b>, \(p=\rho RT\) and \(h=h(T)\), but no longer <b>calorically perfect</b>. \(\Theta\) follows from the measured vibration of the molecules, 2359 and 1580 cm⁻¹ (Huber and Herzberg, 1979).</aside></div>
   {{fig:real}}
   <div class="r"><div>
     <p>For air at 220 K the difference in \(T_0\) is {{v:h.1%}}% at \(M=3\). At \(M=5\) it is {{v:h.v5}} K instead of {{v:h.c5}} K, and at \(M=7\) {{v:h.v7}} K instead of {{v:h.c7}} K. Vibration takes up a part of the kinetic energy, so the gas gets less hot. At 1500 K \(\gamma\) has fallen to {{v:h.g}}.</p>
@@ -383,6 +383,8 @@
     <li>J. D. Anderson, <i>Modern Compressible Flow: With Historical Perspective</i>, McGraw-Hill.</li>
     <li>H. W. Liepmann and A. Roshko, <i>Elements of Gasdynamics</i>, Wiley, 1957.</li>
     <li>Ames Research Staff, <i>Equations, Tables, and Charts for Compressible Flow</i>, NACA Report 1135, 1953.</li>
+    <li>L. Crocco, “Eine neue Stromfunktion für die Erforschung der Bewegung der Gase mit Rotation,” <i>Zeitschrift für Angewandte Mathematik und Mechanik</i> 17, 1937.</li>
+    <li>K. P. Huber and G. Herzberg, <i>Constants of Diatomic Molecules</i>, Van Nostrand Reinhold, 1979. Vibration of N₂ and O₂.</li>
     <li>W. G. Vincenti and C. H. Kruger, <i>Introduction to Physical Gas Dynamics</i>, Wiley, 1965. Vibration and dissociation.</li>
   </ul>
 </section>

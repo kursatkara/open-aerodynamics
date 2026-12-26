@@ -64,8 +64,8 @@
     return s + text([20, 150], 'large Δs', { c: 'comp', halo: true }) + text([92, 60], 'small Δs', { c: 'comp', halo: true }) + text([236, 24], 'shock', { c: 'comp', at: 'end' }) + text([170, 206], 'the entropy differs from one streamline to the next', mid); } });
 
   /* ---------- total temperature when the vibration of the molecules takes up energy ---------- */
-  // enthalpy per R of air as 21% O2 and 79% N2, vibrating as harmonic oscillators: characteristic temperatures 2256 K and 3371 K
-  const vib = (T, t) => t / (exp(t / T) - 1), hR = T => 3.5 * T + 0.79 * vib(T, 3371) + 0.21 * vib(T, 2256), cvib = (T, t) => (t / T) ** 2 * exp(t / T) / (exp(t / T) - 1) ** 2, cpR = T => 3.5 + 0.79 * cvib(T, 3371) + 0.21 * cvib(T, 2256), gam = T => cpR(T) / (cpR(T) - 1);
+  // enthalpy per R of air as 21% O2 and 79% N2, vibrating as harmonic oscillators: characteristic temperatures 2270 K and 3390 K
+  const vib = (T, t) => t / (exp(t / T) - 1), hR = T => 3.5 * T + 0.79 * vib(T, 3390) + 0.21 * vib(T, 2270), cvib = (T, t) => (t / T) ** 2 * exp(t / T) / (exp(t / T) - 1) ** 2, cpR = T => 3.5 + 0.79 * cvib(T, 3390) + 0.21 * cvib(T, 2270), gam = T => cpR(T) / (cpR(T) - 1);
   const hot = (M, T) => { const want = hR(T) + gam(T) * M * M * T / 2; let a = T, b = T * T0(M) * 1.1; for (let i = 0; i < 60; i++) { const c = (a + b) / 2; if (hR(c) < want) a = c; else b = c; } return a; };
   add('real', { w: 704, h: 250, label: 'Total temperature of air at 220 kelvin against the Mach number: with constant specific heats, and with the vibration of the molecules, which gives lower values above about Mach 4. Beside it, the ratio of specific heats, which falls from 1.4 to 1.3 at 1500 kelvin.', draw() {
     const P = frame({ x0: 60, y0: 14, w: 330, h: 186, xmin: 0, xmax: 7, ymin: 0, ymax: 2500, xt: range(0, 7, 1), yt: range(0, 2500, 500), xlab: 'Mach number', ylab: 'T₀, kelvin', dx: 46 }), m = range(0, 7, 0.1); let s = P.svg + P.curve(m.map(M => [M, 220 * T0(M)]), 'mach', 2.2, '6 5') + P.curve(m.map(M => [M, hot(M, 220)]), 'accent', 2.8) + key(72, 38, 'mach', 'γ = 1.4', '6 5') + key(72, 58, 'accent', 'with vibration');

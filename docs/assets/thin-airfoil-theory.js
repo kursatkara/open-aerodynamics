@@ -624,8 +624,9 @@ const Ink = (() => {
   const open = () => base || (base = new Promise((ok, no) => { const r = indexedDB.open(DB, 1); r.onupgradeneeded = () => r.result.createObjectStore('ink'); r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); }));
   const wait = r => new Promise((ok, no) => { r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); });
   const chan = typeof BroadcastChannel === 'undefined' ? null : new BroadcastChannel('open-aerodynamics');
+  const gone = new Map();              // pages that the reader removed: their marks are still to be written, and come back with the page
   const extras = {};                   // other things to keep with the section, such as the values of its figures: { key: value }
-  const valueOf = k => (k.startsWith('+') ? extras[k] : { t: Date.now(), marks: (pages.get(k) || { marks: [] }).marks });
+  const valueOf = k => (k.startsWith('+') ? extras[k] : { t: Date.now(), marks: (pages.get(k) || gone.get(k) || { marks: [] }).marks });
   function keep(k) { dirty.add(k); clearTimeout(timer); timer = setTimeout(flush, 300); }
   async function flush() {
     const l = [...dirty]; if (!l.length) return; dirty.clear(); clearTimeout(timer);
@@ -746,7 +747,8 @@ const Ink = (() => {
   /* ---------- changes ---------- */
   function set(list, now) { list.forEach(([k, l]) => { const P = pages.get(k); if (!P) return; P.marks = l; draw(P); keep(k); }); frameSel(); if (now) onChange('page', list[0] && list[0][0]); else onChange(); }
   function change(list) { undo.push(list.map(([k]) => [k, pages.get(k).marks])); if (undo.length > 200) undo.shift(); redo = []; set(list); }
-  function step(from, to) { const l = from.pop(); if (!l) return; to.push(l.map(([k]) => [k, pages.get(k).marks])); set(l, true); }
+  const there = l => l.some(([k]) => pages.has(k));      // a removed page takes no part in undo and redo
+  function step(from, to) { let l; do l = from.pop(); while (l && !there(l)); if (!l) return; l = l.filter(([k]) => pages.has(k)); to.push(l.map(([k]) => [k, pages.get(k).marks])); set(l, true); }
 
   /* ---------- the stroke being drawn, on one canvas over the window ---------- */
   let cv = null, cx = null, frame = 0;
@@ -929,13 +931,13 @@ const Ink = (() => {
       prefix = name + '/'; onChange = tell; try { state.pencil = sessionStorage.getItem('oa-pencil') === '1'; readLook(); } catch (e) { /* none */ }
       for (const k of keys) extras[k] = await read(k); if (made) made(); await Promise.all([...pages.values()].map(P => this.load(P)));
     },
-    async load(P) { const v = await read(P.key); if (v) { const had = P.marks; P.marks = [...clean(v.marks), ...had]; } },
+    async load(P) { const v = gone.get(P.key) || await read(P.key); gone.delete(P.key); if (v) { const had = P.marks; P.marks = [...clean(v.marks), ...had]; } },
     // which pages follow each other without a gap (none: the pages are apart)
     link(l) { pages.forEach(P => { P.prev = P.next = null; }); state.flow = l.length > 0; l.forEach((P, i) => { P.prev = l[i - 1] || null; P.next = l[i + 1] || null; }); },
-    detach(k) { const P = pages.get(k); if (P) { pages.delete(k); if (state.sel) letGo(); } }, offset, tall, near: blockAt, topOf,
+    detach(k) { const P = pages.get(k); if (P) { pages.delete(k); gone.set(k, P); if (state.sel) letGo(); } }, offset, tall, near: blockAt, topOf,
     settle: () => { if (!active) pages.forEach(P => { if (P.marks.length) settle(P); }); pages.forEach(P => { if (!P.flows || P.el.getClientRects().length) draw(P); }); frameSel(); },
     pick(tool) { if (active) drop(); endText(); if (tool !== 'select') letGo(); state.tool = tool; onChange(); }, look(t, o) { Object.assign(state[t], o); saveLook(); onChange(); },
-    finger(on) { state.finger = on; onChange(); }, undo: () => step(undo, redo), redo: () => step(redo, undo), can: () => [undo.length, redo.length], busy: () => !!active,
+    finger(on) { state.finger = on; onChange(); }, undo: () => step(undo, redo), redo: () => step(redo, undo), can: () => [undo, redo].map(l => l.filter(there).length), busy: () => !!active,
     keep(k, v) { extras[k] = v; keep(k); }, flush, clean, redraw: soon
   };
 })();
