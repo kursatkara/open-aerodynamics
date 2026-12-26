@@ -1,0 +1,15 @@
+/* Every number quoted in this section, written as {{v:name}}. tools/numbers/bayesian-estimation.js checks them by another route. */
+module.exports = ({ FIG, BAYES, GP, GLIDE }) => {
+  const { f, bay } = FIG, { sqrt, exp, log, PI } = Math, v = {}, put = (k, x, d) => { v[k] = f(x, d); };
+  bay.three().forEach(q => { put('b' + q.n + '.l', 100 * q.l.m, 2); put('b' + q.n + '.ls', 100 * q.l.sd, 2); put('b' + q.n + '.m', 100 * q.p.m, 2); put('b' + q.n + '.s', 100 * q.p.sd, 2); });
+  const W = bay.walk(), st = [0, 1, 2].map(j => BAYES.stats(bay.col(j))), k = W.k; [[2, 1], [4, 1], [2, 1]].forEach(([d], j) => { const u = j === 2 ? 100 : 1; put(`c${j}.m`, u * st[j].m, d - (j === 1 ? 1 : 0)); put(`c${j}.s`, u * st[j].sd, j === 1 ? 4 : 2); put(`c${j}.lo`, u * st[j].lo, j === 1 ? 3 : 2); put(`c${j}.hi`, u * st[j].hi, j === 1 ? 3 : 2); put(`c${j}.p`, u * k.p[j], j === 1 ? 3 : 2); put(`c${j}.e`, u * k.se[j], j === 1 ? 4 : 2); });
+  put('c.rate', 100 * W.rate, 0); put('c.tau', st[2].tau, 0); put('c.ess', Math.round(st[2].ess / 100) * 100, 0); put('c.chi', k.chi, 0); put('c.r', k.C[0][2] / k.se[0] / k.se[2], 2); put('c.alone', 100 * bay.three()[2].l.sd, 2);
+  { const w = bay.col(2), r = w.filter(z => z > 0.03).length / w.length; put('c.over', 100 * r, 0); }
+  { const [z, a, b] = [0, 1, 2].map(bay.linear); put('l1.c', a.x[0], 3); put('l1.a', a.x[1], 4); put('l1.sc', sqrt(a.C[0][0]), 3); put('l1.sa', sqrt(a.C[1][1]), 4); put('l2.c', b.x[0], 3); put('l2.a', b.x[1], 4); put('l2.sc', sqrt(b.C[0][0]), 3); put('l2.sa', sqrt(b.C[1][1]), 4); put('l1.r', a.C[0][1] / sqrt(a.C[0][0] * a.C[1][1]), 2); }
+  { const [a, b] = bay.pair(), p = GLIDE.test(a, bay.X5), q = GLIDE.test(b, bay.X5); put('a.one', p.rms, 1); put('a.oneh', p.hit, 0); put('a.all', q.rms, 1); put('a.allh', q.hit, 0); put('a.n', p.n, 0); const X4 = [-4, 1, 7, 11], h = bay.averaged(X4); put('a4.one', GLIDE.test(GLIDE.one(X4), X4).rms, 1); put('a4.all', GLIDE.test(h, X4).rms, 1); let lo = 0; const s = bay.averaged(bay.X5, 80).scale; let c = 0; const at = p => { c = 0; for (const [l, w] of s) { c += w; if (c > p) return l; } }; put('a.lo', at(0.05), 0); put('a.hi', at(0.95), 0); }
+  { const w = bay.wrong(), b = w.b, n = bay.NW; put('w.z', 100 * w.a.p[2], 2); put('w.s', 100 * w.a.se[2], 2); put('w.chi', w.a.chi, 0); put('w.chi2', b.chi, 0); put('w.z0', 100 * b.p[2], 2); put('w.s0', 100 * b.se[2], 2); put('w.z2', 1e3 * b.p[3], 1); put('w.A', 2 * sqrt(-b.p[2] / b.p[3]), 1); put('w.bic', w.a.chi - b.chi - log(n), 0); put('w.ln', log(n), 1); put('w.lim', n + 2 * sqrt(2 * n), 0); }
+  put('e1.m', 0.106, 3); put('e1.s', 1 / sqrt(5e4), 4);
+  put('p1.m', 72, 0); put('p1.s', 1 / sqrt(1 / 100 + 1 / 25), 2); put('p3.a', 0.019 / 0.068, 3); { const q = 0.019 / 0.068; put('p3.b', q * 0.95 / (q * 0.95 + (1 - q) * 0.05), 3); } put('p4.a', exp(-1.5), 3); put('p4.e', 0.21 * sqrt(1e-3), 4);
+  { const k = 1500 * 0.0314 * 0.04 / (2 * 50 * 0.01), w = 4 * PI; put('p5.k', k, 3); put('p5.c', -2 * 0.03 * w / k, 3); put('p5.s', 2 * 0.002 * w / k, 3); } put('p6.d', 8 - log(50), 2); put('p6.r', exp((8 - log(50)) / 2), 1);
+  return v;
+};

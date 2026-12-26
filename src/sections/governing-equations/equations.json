@@ -1,0 +1,10 @@
+{
+  "dyn": "\\dot{\\boldsymbol x}=\\boldsymbol f(\\boldsymbol x)",
+  "lib": "\\begin{aligned}\\dot x&=\\sum_{j=1}^p c_j\\,\\theta_j(x,y)\\\\ \\theta_j&\\in\\{1,\\;x,\\;y,\\;x^2,\\;xy,\\;y^2,\\;x^3,\\;x^2y,\\;xy^2,\\;y^3\\}\\end{aligned}",
+  "lsq": "\\dot{\\boldsymbol x}\\approx\\boldsymbol\\Theta\\,\\boldsymbol c,\\qquad\\boldsymbol\\Theta_{ij}=\\theta_j\\left(x(t_i),y(t_i)\\right)",
+  "sparse": "\\min_{\\boldsymbol c}\\;\\left\\|\\dot{\\boldsymbol x}-\\boldsymbol\\Theta\\boldsymbol c\\right\\|^2\\quad\\text{with}\\quad c_j=0\\;\\text{ or }\\;|c_j|\\ge\\lambda",
+  "noise": "\\frac{x_{i+1}-x_{i-1}}{2h}=\\dot x_i+\\underbrace{\\frac{h^2}6\\dddot x_i}_{\\text{truncation}}+\\underbrace{\\frac{e_{i+1}-e_{i-1}}{2h}}_{\\text{size }\\sigma/(\\sqrt2h)}",
+  "landau": "\\frac1A\\frac{dA}{dt}=g(A^2)=c_0+c_1A^2+c_2A^4+c_3A^6+\\dots",
+  "weak": "-\\int\\dot\\varphi_k\\,x\\,dt=\\sum_{j=1}^pc_j\\int\\varphi_k\\,\\theta_j(x,y)\\,dt",
+  "bump": "\\varphi_k(t)=\\left(1-s^2\\right)^3,\\qquad s=\\frac{t-t_k}{w},\\quad|s|\\le1"
+}
