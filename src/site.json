@@ -282,7 +282,22 @@
     {
       "n": 10,
       "group": "Advanced flow physics",
-      "title": "Entry vehicles"
+      "title": "Entry vehicles",
+      "summary": "Capsules that brake in an atmosphere: how hard, how hot, why they are blunt, and why they begin to swing.",
+      "sections": [
+        {
+          "slug": "ballistic-entry",
+          "title": "Ballistic Entry",
+          "level": "Undergraduate, with two graduate pages",
+          "summary": "Speed, deceleration and heating of a capsule in closed form, why capsules are blunt, and a comparison with six that have flown.",
+          "description": "Atmospheric entry: notes and slides to write on, live figures, practice problems with worked solutions, a playground and a Colab notebook. The ballistic coefficient, the Allen–Eggers solution, peak deceleration, stagnation-point heating, heat load, shallow entry, lift and the entry corridor.",
+          "playground": "atmospheric-entry",
+          "notebook": "notebooks/ballistic-entry.ipynb",
+          "scripts": [
+            "entry.js"
+          ]
+        }
+      ]
     },
     {
       "n": 11,
@@ -614,6 +629,17 @@
         "numerics.js",
         "wake.js"
       ]
+    },
+    {
+      "slug": "atmospheric-entry",
+      "title": "Atmospheric Entry",
+      "summary": "Send a capsule into the atmosphere of the Earth or Mars. Change its angle, mass and lift, and watch the deceleration and the heating.",
+      "description": "Interactive atmospheric entry: choose planet, entry speed, angle, ballistic coefficient, nose radius and lift, and compare the integrated path with the closed solution of Allen and Eggers.",
+      "image_alt": "Altitude against speed of an entering capsule, its deceleration and heating against altitude, and a table with peak values",
+      "section": "ballistic-entry",
+      "scripts": [
+        "entry.js"
+      ]
     }
   ],
   "tools": [
@@ -676,6 +702,11 @@
       "Colab notebook: dynamic mode decomposition",
       "https://colab.research.google.com/github/kursatkara/open-aerodynamics/blob/master/notebooks/dynamic-mode-decomposition.ipynb",
       "Eigenvalues and forecast of a cylinder wake, one sensor, noise, and fitted exponentials with PyTorch."
+    ],
+    [
+      "Colab notebook: ballistic entry",
+      "https://colab.research.google.com/github/kursatkara/open-aerodynamics/blob/master/notebooks/ballistic-entry.ipynb",
+      "Entry paths, a check against six capsules, heating and an entry corridor, in Python."
     ]
   ]
 }
