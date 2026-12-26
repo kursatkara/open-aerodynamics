@@ -22,7 +22,7 @@
   </div><aside>The arrows show the mean vertical wind at the height of the rotor, from our simulations. The helicopter is drawn with a rotor diameter of \(2.7H\).</aside></div>
   {{fig:stern}}
   <div class="r"><div>
-    <p>Our example is a helicopter of the size of many naval helicopters: mass 9.5 t, rotor radius 8.2 m, tip speed 220 m/s, solidity 0.082. The hangar is 6.1 m high. The airwakes are those of our simple ship from the last two sections. They are examples of the physics, not data for a real ship. On a finer mesh the vertical wind averaged over the rotor changed by less than ten percent.</p>
+    <p>Our example is a helicopter of the size of many naval helicopters: mass 9.5 t, rotor radius 8.2 m, tip speed 220 m/s, solidity 0.082. The hangar is 6.1 m high. The airwakes are those of our simple ship from the last two sections. They are examples of the physics, not data for a real ship. A finer mesh suggests that the vertical wind over the rotor is right to 15 to 20% from ahead. For wind from the side, and above all at 15°, the values are less certain.</p>
   </div></div>
 </section>
 
@@ -46,7 +46,7 @@
   </div><aside>This holds for a change that is faster than the reaction of the induced velocity, which takes a few turns of the rotor. If the wind changes slowly, the induced velocity makes up for a part of it.</aside></div>
   {{fig:thrust}}
   <div class="r"><div>
-    <p>On the way from port to the center the loss grows step by step, if the wind comes from ahead. With wind from 30° or 45° starboard the rotor gains thrust, because it enters the upwash. The largest <b>change</b> comes at 15°: beside the deck the rotor loses {{v:t.p15}}% of the weight, and in the middle nothing. The pilot has to take this back within two hangar heights.</p>
+    <p>On the way from port to the center the loss grows step by step, if the wind comes from ahead. With wind from 30° or 45° starboard the rotor gains thrust, because it enters the upwash. The largest <b>change</b> comes at 15°: beside the deck the sinking air takes {{v:t.p15}}% of the weight, and in the middle its average is zero. The pilot has to take this back within two hangar heights.</p>
     <p>C. H. Kääriä and coworkers (2009) flew a model of the helicopter SH-60B through computed airwakes of the frigate shape SFS2 at 40 knots. With wind from ahead the mean thrust fell by about 11% between free air and the centerline above the deck.</p>
   </div></div>
 </section>
@@ -68,6 +68,7 @@
   <div class="r"><div>
     <p class="problem"><b>Example 2.</b> Find the power beside the ship and above the deck in the wind of Example 1. There \(V={{v:p.Vo}}\,U\) and \({{v:p.Vi}}\,U\).</p>
     <p>\(v_h={{v:p.vh}}\) m/s. The equation for \(v_i\) gives {{v:p.vo}} m/s beside the ship and {{v:p.vi}} m/s above the deck. The power is \(\mathbf{ {{v:p.Po}} }\) and \(\mathbf{ {{v:p.Pi}} }\) MW, or {{v:p.r}}% more above the deck. Most of the difference is the work \(-T\,w_r\) against the sinking air.</p>
+    <p>At 15° nothing sinks on average, but the wind over the disk is only \({{v:p.V15}}\,U\). The rotor then needs {{v:p.P15}} MW, more than from ahead.</p>
     <p>Without any wind the power would be {{v:p.P0}} MW. Wind helps a rotor, and the deck takes a part of this help away. A landing with little wind and a heavy helicopter can therefore be limited by the engines, one with much wind by the gusts.</p>
     <p>Close to the deck the <b>ground effect</b> gives something back. N. Taymourtash and coworkers (2021) measured the loads on a model rotor above a model ship. Without wind the thrust at the landing point was up to 15% larger than far from the ground. With wind from ahead the gain was smaller.</p>
   </div></div>
@@ -89,8 +90,8 @@
   {{fig:average}}
   <div class="r"><div>
     <p>In our simulation with wind from ahead the average over the disk fluctuates by only {{v:a.t0}}% of \(U\), against {{v:a.p0}}% at a point. At 30° it is {{v:a.t30}}%, although the fluctuations at a point are of similar size: the eddies from the side of the ship are larger, and they cover more of the rotor. A turbulent wind from ahead does the same. Its large gusts raise the value to {{v:a.tt}}%, although the fluctuations at a point hardly change.</p>
-    <p>What does not cancel is the <b>difference</b> between the two halves. Eddies that leave the thrust alone still change the lift on the left and on the right. The helicopter rolls and pitches, and the pilot has to answer.</p>
-  </div></div>
+    <p>What does not cancel is the <b>difference</b> between the two halves. Eddies that leave the thrust alone still change the lift on the left and on the right. The helicopter tilts, and the pilot has to answer.</p>
+  </div><aside>With hinged blades the answer comes about 90° later in the turn: a difference between left and right mostly pitches the helicopter, one between front and rear rolls it.</aside></div>
   {{fig:signal}}
   <div class="key"><b>To remember.</b> Eddies larger than the rotor change its thrust. Eddies of about its size tilt it. Much smaller ones only shake the blades.</div>
 </section>
@@ -110,15 +111,15 @@
 <section class="page" id="n-limits" data-title="How much wind is too much?">
   <h2>How much wind is too much?</h2>
   <div class="r"><div>
-    <p>A pilot reacts to motions of the helicopter with periods between about half a second and five seconds, or <b>0.2 to 2 Hz</b>. Slower changes are easy to follow, faster ones over before the helicopter has moved. The gusts of the hangar, with \(St\approx0.2\), lie inside this band: in a wind of 15 m/s they have {{v:l.f}} Hz.</p>
+    <p>A pilot reacts to motions of the helicopter with periods between about half a second and five seconds, or <b>0.2 to 2 Hz</b>. Slower changes are easy to follow, faster ones hardly move it. The gusts of the hangar, with \(St\approx0.2\), lie inside this band: in a wind of 15 m/s they have {{v:l.f}} Hz.</p>
     <p>For offshore platforms there is a simple criterion. The guidance of the British Civil Aviation Authority limits the standard deviation of the vertical wind above a helideck to 1.75 m/s. It was found from the workload ratings of pilots in a simulator and lowered from 2.4 m/s after a comparison with some 13 000 real landings. The fluctuations grow in proportion to the wind, so a limit for \(\sigma_w\) is a limit for the wind over the deck, a different one for each direction:</p>
     {{eq:limit}}
   </div><aside><p>The band is used in many studies of helicopters and ships, for example by Kääriä and coworkers.</p><p>The criterion was made for fixed platforms and civil helicopters. We use it here only to show the method.</p><p>In the figure the dots are our four angles and their mirror images. The lines between them are only a guide.</p></aside></div>
   {{fig:envelope}}
   <div class="r"><div>
     <p class="problem"><b>Example 3.</b> At the center of the deck \(\sigma_w={{v:l.s0}}\,U\) with wind from ahead. Which wind reaches the limit?</p>
-    <p>\(U_\text{max}=1.75/{{v:l.s0}}={{v:l.U}}\) m/s, or \(\mathbf{ {{v:l.kn}} }\) knots. At the worst place above the deck the wind from 30° reaches it at only {{v:l.w30}} knots, because the edge of the wake lies there.</p>
-    <p>For real ships such diagrams are called <b>ship–helicopter operating limits</b>. They are found step by step: the airwake from a tunnel or a computation, flight tests on land, a first guess of the limits, and flight tests at sea with small steps in wind speed and angle. Power, control positions, attitude and the judgment of the pilots all count.</p>
+    <p>\(U_\text{max}=1.75/{{v:l.s0}}={{v:l.U}}\) m/s, or \(\mathbf{ {{v:l.kn}} }\) knots. At the worst place above the deck the wind from 30° reaches it at only {{v:l.w30}} knots, because the edge of the wake lies there. Do not trust the high limit at 15°: this case is the least certain, and the wake passes just behind the spot.</p>
+    <p>For real ships such diagrams are called <b>ship–helicopter operating limits</b>. They come from tests on land, a first guess with a tunnel or a computation, and flight tests at sea in small steps of wind speed and angle.</p>
   </div></div>
 </section>
 
@@ -154,7 +155,7 @@
     <p class="problem"><b>Example 4.</b> The deck moves with \(\sigma_h=0.6\) m and \(T_p=9\) s. How often is it slower than 0.5 m/s?</p>
     <p>\(\sigma_{\dot h}=2\pi(0.6)/9={{v:d.s}}\) m/s. For a normal distribution \(|\dot h|<0.5\) m/s holds during \(\operatorname{erf}\bigl(0.5/(\sqrt2\,\sigma_{\dot h})\bigr)=\mathbf{ {{v:d.p}}\% }\) of the time. But much of it consists of short moments when the deck turns around. In the figure, periods of at least six seconds make up {{v:d.q}}% of the two minutes.</p>
     <p>Large waves come in groups, and between the groups there are <b>quiescent periods</b>. Pilots wait beside or above the deck for one of them. A few quiet waves are not a promise, so the motion is watched for some minutes first. For landings on moving helidecks a study for the British Civil Aviation Authority concluded that the heave rate should be the main quantity to limit, more than roll and pitch.</p>
-    <p>The motion also changes the airwake. In computations by K. Zong and coworkers (2025) the thrust of a rotor above a ship fluctuated by up to 20% in sea state 6, twice as much as in sea state 5.</p>
+    <p>The motion also changes the airwake. In computations by K. Zong and coworkers (2025) the thrust of a rotor above a ship fluctuated by up to 20% in sea state 6, up to twice as much as in sea state 5.</p>
   </div></div>
 </section>
 
@@ -169,7 +170,7 @@
   <p class="eyebrow">Graduate</p>
   <h2>Gust, helicopter and pilot</h2>
   <div class="r"><div>
-    <p>Why is the band from 0.2 to 2 Hz the hard one? A model with one degree of freedom explains a part of it. The helicopter moves only up and down. The thrust depends on the velocity <i>relative</i> to the air, so the factor \(k\) also damps the motion. The pilot acts like a spring and a damper on the height:</p>
+    <p>Why is the band from 0.2 to 2 Hz the hard one? A model with one degree of freedom shows a part of the reason. The numbers themselves come from experience. The helicopter moves only up and down. The thrust depends on the velocity <i>relative</i> to the air, so the factor \(k\) also damps the motion. The pilot acts like a spring and a damper on the height:</p>
     {{eq:heave}}
     <p>For our helicopter \(\tau={{v:h.tau}}\) s. Without a pilot it takes on the velocity of a gust that lasts much longer than \(\tau\). For a gust \(w=\hat w\,e^{i\omega t}\) the height follows from:</p>
     {{eq:resp}}
@@ -177,11 +178,11 @@
   {{fig:heave}}
   <div class="r"><div>
     <ul>
-      <li><b>Slow gusts</b> below 0.1 Hz move the helicopter by meters if nobody acts. The pilot has time to cancel them: the command is \(w/\tau\), and the height stays within a small error.</li>
-      <li><b>Fast gusts</b> above 1 Hz accelerate the helicopter by up to \(w/\tau\) as well, but the direction changes before it has moved. At 1 Hz the height changes by {{v:h.h1}} m for a gust of 1 m/s. The pilot feels it and need not act.</li>
-      <li><b>In between</b> the pilot has to act often and with the right timing. A tighter control of the height (\(\omega_c=2\) rad/s) lets the helicopter move less and costs more work: at 0.5 Hz the command is {{v:h.c}} times that with \(\omega_c=0.7\) rad/s.</li>
+      <li><b>Slow gusts</b> below 0.1 Hz move the helicopter by meters if nobody acts. The command \(w/\tau\) is large but slow. With \(\omega_c=0.7\) rad/s a gust of 1 m/s still changes the height by {{v:h.lo}} to {{v:h.hi}} m, with 2 rad/s by less than {{v:h.f}} m.</li>
+      <li><b>Fast gusts</b> above 1 Hz change direction before the helicopter has moved. At 1 Hz the height changes by {{v:h.h1}} m for a gust of 1 m/s.</li>
+      <li><b>In between</b> the command is not larger, but it has to change faster, and the timing counts. With 2 rad/s its rate at 0.3 Hz is {{v:h.r}} times that at 0.03 Hz. A tighter control of the height (\(\omega_c=2\) rad/s) costs more work: at 0.5 Hz the command is {{v:h.c}} times that with \(\omega_c=0.7\) rad/s.</li>
     </ul>
-    <p>Add the spectrum of \(w_r\) to this model, and it gives the standard deviations of height and command. At 30° and 15 m/s the vertical wind over the disk has \(\sigma={{v:h.s}}\) m/s. This is an acceleration of about {{v:h.a}} m/s², or {{v:h.g}}% of \(g\).</p>
+    <p>At 30° and 15 m/s the vertical wind over the disk has \(\sigma={{v:h.s}}\) m/s. This is an acceleration of about {{v:h.a}} m/s², or {{v:h.g}}% of \(g\).</p>
   </div></div>
 </section>
 

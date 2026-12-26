@@ -18,7 +18,7 @@
     "text": "<p>Over the sea \\(z_0=0.5\\) mm, and at 10 m the mean wind is 12 m/s. Find the mean wind and the turbulence intensity at 20 m.</p>",
     "parts": [{ "label": "\\(U\\)", "unit": "m/s", "ans": 12.84, "tol": 0.01 }, { "label": "\\(I_u\\)", "unit": "%", "ans": 9.437, "tol": 0.01 }],
     "hints": ["\\(U(20)/U(10)=\\ln(20/z_0)/\\ln(10/z_0)\\)"],
-    "solution": "<div class=\"eq\">\\[ U=12\\,\\frac{\\ln40\\,000}{\\ln20\\,000}=\\mathbf{ {{v:q3.U}} }\\text{ m/s},\\qquad I_u=\\frac1{\\ln40\\,000}=\\mathbf{ {{v:q3.I}}\\% } \\]</div><p>Over water the wind changes slowly with height. A city has a hundred to a thousand times larger \\(z_0\\) and more than twice the turbulence.</p>"
+    "solution": "<div class=\"eq\">\\[ U=12\\,\\frac{\\ln40\\,000}{\\ln20\\,000}=\\mathbf{ {{v:q3.U}} }\\text{ m/s},\\qquad I_u=\\frac1{\\ln40\\,000}=\\mathbf{ {{v:q3.I}}\\% } \\]</div><p>Over water the wind changes slowly with height. A city has \\(z_0\\) of 1 to 2 m, two to four thousand times as much, and more than twice the turbulence.</p>"
   },
   {
     "title": "A hit rate by hand",

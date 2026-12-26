@@ -44,7 +44,7 @@
   {{eq:wod}}
   <div class="r"><div>
     <p class="problem"><b>Example 1.</b> A ship sails with 15 knots. The true wind blows with 20 knots from 45° starboard. Find the wind over the deck.</p>
-    <p>\(W_d=\mathbf{ {{v:e.V}} }\) knots from \(\mathbf{ {{v:e.a}}^\circ }\) starboard. The motion of the ship turns the wind toward the bow and makes it stronger. If the ship sails with the wind from astern at the speed of the wind, the air over the deck stands still. This is no advantage for a helicopter: without wind its rotor needs the most power.</p>
+    <p>\(W_d=\mathbf{ {{v:e.V}} }\) knots from \(\mathbf{ {{v:e.a}}^\circ }\) starboard. The motion of the ship always turns the wind toward the bow. Wind from ahead of the beam also becomes stronger. Wind from astern becomes weaker, and at the speed of the wind the air over the deck stands still. This is no advantage for a helicopter: without wind its rotor needs the most power.</p>
   </div><aside>One knot is 0.514 m/s. A frigate reaches about 30 knots, so its own motion counts as much as a strong wind.</aside></div>
   {{fig:learn}}
   <div class="r"><div>
@@ -70,9 +70,9 @@
   </div><aside>Orange is the turbulent kinetic energy, with steps at 0.01, 0.02, 0.04, 0.06 and 0.09 \(U^2\). The dashed circle is the rotor of a helicopter above the middle of the deck.</aside></div>
   {{fig:maps}}
   <div class="r"><div>
-    <p>From ahead, the wake of the hangar lies in the middle of the deck. At 15° it leaves the deck at the port corner and is still weak at this height. From 30° on the air crosses the superstructure and separates along its whole port side. The wake is now that of a much wider body. It covers the <b>port side</b>, and its turbulence is several times as strong: up to {{v:k.30}} \(U^2\) in this plane at 30° and {{v:k.45}} \(U^2\) at 45°, against {{v:k.0}} \(U^2\) from ahead.</p>
-    <p>The boundary between clean and disturbed air is sharp. It starts at the corner of the hangar on the windward side and crosses the deck along the wind. At 30° a rotor of the usual size stands across it: one part in clean air, the other in the wake.</p>
-  </div></div>
+    <p>From ahead, the wake of the hangar lies in the middle of the deck. At 15° it leaves the deck at the port corner. Its turbulence is weak at this height, but above the landing spot the headwind is only \({{v:h.15}}\,U\), against \({{v:h.0}}\,U\) from ahead. From 30° on the air crosses the superstructure and separates along its whole port side. The wake is wider, covers the <b>port side</b>, and is several times as turbulent: up to {{v:k.30}} \(U^2\) in this plane at 30° and {{v:k.45}} \(U^2\) at 45°, against {{v:k.0}} \(U^2\) from ahead.</p>
+    <p>The boundary to the clean air is sharp. It starts at the corner of the hangar on the windward side and crosses the deck along the wind. At 30° a rotor of the usual size stands across it: one part in clean air, the other in the wake.</p>
+  </div><aside>The case of 15° is the least certain. Above the roof of the hangar its fluctuations stay below 1% of \(U\), so the shear layer is almost laminar there. The smooth wind and the coarse mesh are the likely reasons. On a real ship it becomes turbulent earlier.</aside></div>
 </section>
 
 <section class="slide" id="s-maps" data-title="The angle moves the wake">
@@ -83,15 +83,15 @@
 <section class="page" id="n-lift" data-title="Up on one side, down on the other">
   <h2>Up on one side, down on the other</h2>
   <div class="r"><div>
-    <p>The mean vertical wind changes even more. From ahead the air descends above the whole deck. From the side the hull stands across the wind like a low wall. The air must climb over it, and an <b>upwash</b> forms above the windward edge of the deck.</p>
+    <p>From ahead the air descends above the whole deck. From the side the hull stands across the wind like a low wall. The air must climb over it, and an <b>upwash</b> forms above the windward edge of the deck.</p>
   </div></div>
   {{fig:lift}}
   <div class="r"><div>
-    <p>The average over the rotor disk is \({{v:w.30}}\,U\) upward at 30° and \({{v:w.45}}\,U\) at 45°. This helps the rotor. At 15° it is almost zero, but this hides the most awkward case: the air rises with \({{v:r.s}}\,U\) at the starboard edge of the deck and sinks with \({{v:r.p}}\,U\) at the port edge. The difference tries to roll the helicopter.</p>
-  </div></div>
+    <p>The average over the rotor disk is \({{v:w.30}}\,U\) upward at 30° and \({{v:w.45}}\,U\) at 45°. At 15° it is almost zero, but this hides a large difference: the air rises with \({{v:r.s}}\,U\) at the starboard edge of the deck and sinks with \({{v:r.p}}\,U\) at the port edge. The difference tilts the helicopter.</p>
+  </div><aside>A rotor answers like a gyroscope. With hinged blades the tilt follows about 90° later in the turn, so a difference between left and right mostly <b>pitches</b> the helicopter.</aside></div>
   {{fig:spot}}
   <div class="r"><div>
-    <p>Above the <b>center</b> of the deck the fluctuations are {{v:c.0}}% of \(U\) from ahead, {{v:c.15}}% at 15°, {{v:c.30}}% at 30°, when the edge of the wake touches the center, and {{v:c.45}}% at 45°. At the <b>port edge</b> they jump from {{v:p.15}}% at 15° to {{v:p.30}}% at 30°. The side from which the helicopter arrives thus matters as much as the wind speed. With wind from starboard, an approach from port leads through the wake. Navies therefore publish limits for each angle and each procedure.</p>
+    <p>Above the <b>center</b> of the deck the fluctuations are {{v:c.0}}% of \(U\) from ahead, {{v:c.15}}% at 15° (but already {{v:c.x}}% half a hangar height further aft), {{v:c.30}}% at 30°, when the edge of the wake touches the center, and {{v:c.45}}% at 45°. At the <b>port edge</b> they jump from {{v:p.15}}% at 15° to {{v:p.30}}% at 30°. With wind from starboard, an approach from port leads through the wake. Navies therefore set limits for each angle.</p>
   </div><aside>By symmetry the results for wind from port are mirror images.</aside></div>
 </section>
 
@@ -161,7 +161,7 @@
   {{fig:mesh}}
   <div class="r"><div>
     <p>On the centerline the bubble is {{v:m.xa}} \(H\) long on the coarse and {{v:m.xb}} \(H\) on the fine mesh. All values in the figure differ by {{v:m.r}} \(U\) (rms). Beside the centerline the two agree. <b>On</b> it they do not: at the landing spot the headwind changes from {{v:m.ua}} to {{v:m.ub}} \(U\) and the downwash from {{v:m.wa}} to {{v:m.wb}} \(U\). The coarse mesh makes the core of the wake too slow.</p>
-    <p>Averages over an area are safer. The vertical wind over the whole rotor is \({{v:m.da}}\) and \({{v:m.db}}\,U\). So we trust the trends and the averages over the rotor to about ten percent, and single values on the centerline less.</p>
+    <p>Averages over an area are safer. The vertical wind over the whole rotor is \({{v:m.da}}\) and \({{v:m.db}}\,U\). Extrapolated to an infinitely fine mesh (Problem 5 shows how) it would be \({{v:m.dx}}\,U\). So we trust the averages over the rotor from ahead to 15 to 20%, and single values on the centerline less. For wind from the side we did not test the mesh.</p>
     <p>The averages themselves are uncertain, too. The last section gave the standard error \(\sigma\sqrt{2T_i/T}\). With \(\sigma_u=0.15\,U\), \(T_i=H/U\) and \(T=130\,H/U\) it is {{v:m.se}} \(U\). Differences of this size say nothing about the mesh.</p>
   </div><aside><p>Blue: \(u\) along the ship. Red: \(w\). Orange and green: the standard deviations of \(u\) and \(w\).</p><p>With two meshes one can see that the result still changes, not how large the remaining error is. This needs three.</p></aside></div>
   <div class="lines"><span>Which value would I trust, and to how many digits?</span></div>
@@ -181,7 +181,7 @@
     <ul>
       <li>With wind from ahead the mean velocities differed by about 3% at most.</li>
       <li>With wind from 45° starboard the trends were right, but the differences along and across the ship were clearly visible, as in other published work.</li>
-      <li>For a real frigate, with wind from ahead, the simulation had less turbulence than the measurement.</li>
+      <li>For a real frigate, with wind from ahead, the simulation had less turbulence than the measurement at two of three probes.</li>
     </ul>
     <p>The order is typical. Mean values are easier than fluctuations, wind from ahead is easier than wind from the side, and boxes are easier than ships.</p>
     <h3>One number for the agreement</h3>
@@ -262,7 +262,7 @@
     {{eq:iu}}
     {{eq:sum}}
   </div><div>
-    <ul><li>The motion of the ship turns the wind toward the bow and makes it stronger.</li><li>Wind from the side moves the wake to the lee side and makes it stronger.</li><li>The windward edge gets an upwash, the wake a downwash.</li><li>The sea adds about 10% turbulence with larger eddies.</li><li>Test the mesh, the averaging time and the agreement with measurements, in this order.</li></ul>
+    <ul><li>The motion of the ship turns the wind toward the bow. Wind from ahead of the beam becomes stronger.</li><li>Wind from the side moves the wake to the lee side and makes it stronger.</li><li>The windward edge gets an upwash, the wake a downwash.</li><li>The sea adds about 10% turbulence with larger eddies.</li><li>Test the mesh, the averaging time and the agreement with measurements, in this order.</li></ul>
   </div></div>
 </section>
 

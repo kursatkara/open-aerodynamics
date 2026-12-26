@@ -34,7 +34,7 @@
         { say: 'The vertical wind: blue areas sink. The whole deck lies in sinking air.', set: { ...ONE, show: 'Vertical wind' } },
         { say: 'Closer to the deck, at half the height of the hangar, the air has lost much more of its speed. Behind the door it even flows back.', set: { ...ONE, show: 'Lost wind speed', z: 'half the hangar' } },
         { say: 'With wind from 30° starboard the wake moves to port and grows stronger.', set: { ...ONE, a: 30 } },
-        { say: 'On the windward side the air rises. The two halves of the rotor feel different winds, and the helicopter tends to roll.', set: { ...ONE, a: 30, show: 'Vertical wind' } }
+        { say: 'On the windward side the air rises. The two halves of the rotor feel different winds, and this tilts the helicopter.', set: { ...ONE, a: 30, show: 'Vertical wind' } }
       ]
     },
     make(f, v) {
