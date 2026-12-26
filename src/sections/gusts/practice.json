@@ -1,0 +1,45 @@
+[
+  {
+    "title": "Behind a building",
+    "text": "<p>A drone flies at 12 m/s past the corner of a building, where the air rises at 4 m/s. Find the gust ratio and the change of the angle of attack.</p>",
+    "parts": [{ "label": "\\(G\\)", "unit": "", "ans": 0.3333, "tol": 0.01 }, { "label": "\\(\\Delta\\alpha\\)", "unit": "°", "ans": 18.43, "tol": 0.01 }],
+    "hints": ["\\(G=w_g/V_\\infty\\)", "For such a large ratio use the arctangent."],
+    "solution": "<div class=\"eq\">\\[ G=\\frac4{12}=\\mathbf{{{v:p1.G}}},\\qquad\\Delta\\alpha=\\arctan\\tfrac13=\\mathbf{{{v:p1.a}}^\\circ} \\]</div><p>Added to the angle of attack in cruise this is beyond the static stall of most airfoils. If the drone stays long enough in the rising air, the flow separates.</p>"
+  },
+  {
+    "title": "An airliner climbs through a gust",
+    "text": "<p>Wing loading 5000 N/m², \\(\\rho=0.60\\) kg/m³, \\(V_\\infty=200\\) m/s, \\(a=5.2\\) per radian, \\(\\bar c=4\\) m, \\(w_g=12\\) m/s. Find the alleviation factor \\(K_g\\) and the added load factor.</p>",
+    "parts": [{ "label": "\\(K_g\\)", "unit": "", "ans": 0.8287, "tol": 0.01 }, { "label": "\\(\\Delta n\\)", "unit": "", "ans": 0.6205, "tol": 0.01 }],
+    "hints": ["First \\(\\mu_g=2(W/S)/(\\rho\\bar c a g_0)\\) with \\(g_0=9.81\\) m/s².", "The sharp-edged formula gives \\(\\Delta n\\) before alleviation."],
+    "solution": "<div class=\"eq\">\\[ \\mu_g=\\frac{2(5000)}{0.60(4)(5.2)(9.81)}={{v:p2.m}},\\qquad K_g=\\frac{0.88({{v:p2.m}})}{5.3+{{v:p2.m}}}=\\mathbf{{{v:p2.K}}} \\]</div><div class=\"eq\">\\[ \\Delta n={{v:p2.K}}\\,\\frac{0.60(200)(5.2)(12)}{2(5000)}={{v:p2.K}}({{v:p2.s}})=\\mathbf{{{v:p2.n}}} \\]</div><p>The wings carry 1.62 times the weight for a moment.</p>"
+  },
+  {
+    "title": "How fast does the load come?",
+    "text": "<p>A wing with \\(c=2\\) m enters a gust with a sharp edge at 60 m/s and is held at its height. Which fraction of the steady gust lift acts after 2 chords, and how long does this take?</p>",
+    "parts": [{ "label": "Fraction", "unit": "", "ans": 0.6936, "tol": 0.01 }, { "label": "Time", "unit": "s", "ans": 0.06667, "tol": 0.01 }],
+    "hints": ["Two chords are \\(s=4\\) half chords.", "Use the approximation of \\(\\Psi(s)\\)."],
+    "solution": "<div class=\"eq\">\\[ \\Psi(4)=1-0.5e^{-0.52}-0.5e^{-4}=\\mathbf{{{v:p3.f}}},\\qquad t=\\frac{2(2)}{60}=\\mathbf{{{v:p3.t}}}\\text{ s} \\]</div><p>A control system that measures the load has less than a tenth of a second to act. This is why some airplanes measure the gust at the nose, ahead of the wing.</p>"
+  },
+  {
+    "title": "A blade in a wake",
+    "text": "<p>A fan blade with \\(c=0.2\\) m meets a periodic disturbance with a wavelength of 0.4 m and \\(w_0/V_\\infty=0.08\\). Use Liepmann’s formula to estimate the size of Sears’ function and the amplitude of the lift coefficient.</p>",
+    "parts": [{ "label": "\\(\\lvert S\\rvert\\)", "unit": "", "ans": 0.3033, "tol": 0.01 }, { "label": "\\(\\hat c_l\\)", "unit": "", "ans": 0.1525, "tol": 0.01 }],
+    "hints": ["\\(k=\\pi c/\\lambda\\)", "\\(\\lvert S\\rvert\\approx(1+2\\pi k)^{-1/2}\\)"],
+    "solution": "<p>\\(k=\\pi(0.2)/0.4={{v:p4.k}}\\), so \\(\\lvert S\\rvert\\approx(1+2\\pi\\cdot{{v:p4.k}})^{-1/2}=\\mathbf{{{v:p4.S}}}\\).</p><div class=\"eq\">\\[ \\hat c_l=2\\pi(0.08)({{v:p4.S}})=\\mathbf{{{v:p4.cl}}} \\]</div><p>The exact value is \\(\\lvert S\\rvert={{v:p4.x}}\\). This oscillating force also radiates sound, which is how a fan makes a tone.</p>"
+  },
+  {
+    "title": "Twice the wing loading",
+    "text": "<p>An airplane with \\(\\mu_g=15\\) is redesigned with half the wing area and the same chord and weight. By which factor does the added load factor \\(\\Delta n\\) change in the same gust at the same speed?</p>",
+    "parts": [{ "label": "Factor", "unit": "", "ans": 0.5751, "tol": 0.01 }],
+    "hints": ["\\(\\mu_g\\) is proportional to the wing loading.", "\\(\\Delta n\\propto K_g/(W/S)\\)"],
+    "solution": "<p>\\(\\mu_g\\) becomes 30. \\(K_g(15)={{v:p5.a}}\\) and \\(K_g(30)={{v:p5.b}}\\).</p><div class=\"eq\">\\[ \\frac{\\Delta n_2}{\\Delta n_1}=\\frac12\\cdot\\frac{ {{v:p5.b}}}{ {{v:p5.a}}}=\\mathbf{{{v:p5.r}}} \\]</div><p>Not quite one half: the heavier loaded airplane gives way less. A high wing loading makes a smooth ride and a high landing speed.</p>"
+  },
+  {
+    "title": "Lift in turbulence",
+    "graduate": true,
+    "text": "<p>Turbulence with \\(\\sigma_w/V_\\infty=0.15\\) and \\(L_w=20c\\) meets a wing section that is held fixed. The ratio of the rms lift to its quasi-steady value is 0.889. Find the rms lift coefficient. Then use Liepmann’s formula to say at which \\(k\\) the squared response has fallen to one half.</p>",
+    "parts": [{ "label": "rms \\(c_l\\)", "unit": "", "ans": 0.8376, "tol": 0.01 }, { "label": "\\(k\\)", "unit": "", "ans": 0.1592, "tol": 0.01 }],
+    "hints": ["The quasi-steady value is \\(2\\pi\\sigma_w/V_\\infty\\).", "\\(1+2\\pi k=2\\)"],
+    "solution": "<div class=\"eq\">\\[ c_{l,\\text{rms}}=2\\pi(0.15)({{v:p6.r}})=\\mathbf{{{v:p6.cl}}},\\qquad k=\\frac1{2\\pi}=\\mathbf{0.159} \\]</div><p>An rms value of 0.84 means that the airfoil would stall often. Linear theory then shows only that the problem is serious. It does not give the load.</p>"
+  }
+]

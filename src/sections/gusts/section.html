@@ -1,0 +1,304 @@
+<!-- One source for the notes and the slides. The comment at the top of ../thin-airfoil-theory/section.html lists what can be used. -->
+
+<!-- ===================================================== the idea ===================================================== -->
+<section class="page" id="n-idea" data-title="The idea">
+  <div class="first">
+    <p class="eyebrow">Unsteady flow and aeroacoustics</p>
+    <h1>Gusts</h1>
+    <dl class="facts">
+      <div><dt>Level</dt><dd>Undergraduate. Three pages near the end are for graduate students.</dd></div>
+      <div><dt>Before you start</dt><dd>Lift slope, wing loading and load factor, and the section on airfoils in unsteady motion.</dd></div>
+      <div><dt>Afterwards you can</dt><dd>find the load of a gust on a wing, say how much the airplane escapes by moving with it, and tell when linear theory is no longer enough.</dd></div>
+    </dl>
+  </div>
+  <div class="r"><div>
+    <h2>The idea</h2>
+    <p>The air is never quite at rest. Thermals, storms, mountains, buildings and other airplanes leave air that moves up and down. A wing that enters such a <b>gust</b> meets the air at another angle, and its lift changes. For an airliner this is a load that sizes parts of the structure. For a small drone it can be stronger than the weight.</p>
+    <p>The change is not sudden. The gust needs time to pass the chord, the wake delays the lift, and the airplane itself begins to rise.</p>
+  </div><aside>Linear theory, airfoil held at its height, gust 4 chords long.</aside></div>
+  {{fig:idea}}
+  <div class="r"><div>
+    <p>What decides the size of the effect is the <b>gust ratio</b>, the speed of the gust over the speed of flight:</p>
+    {{eq:ratio}}
+    <p>As long as \(G\) is small and the flow attached, all effects add up, and linear theory gives the load.</p>
+  </div></div>
+</section>
+
+<section class="slide title" id="s-title" data-title="Gusts">
+  <p class="eyebrow">Unsteady flow and aeroacoustics</p>
+  <h2>Gusts</h2>
+  <p class="big">How hard does a gust hit a wing, and how fast?</p>
+  {{fig:idea}}
+</section>
+
+<!-- ===================================================== load factor ===================================================== -->
+<section class="page" id="n-load" data-title="The load of a sharp gust">
+  <h2>The load of a sharp gust</h2>
+  <div class="r"><div>
+    <p>First the simplest estimate. The airplane is suddenly in air that rises with \(w_g\), and the lift follows at once. The angle of attack changes by \(w_g/V_\infty\), and with the lift slope \(a\) of the wing the lift grows by \(\tfrac12\rho V_\infty^2Sa\,w_g/V_\infty\). Divided by the weight this is the added load factor:</p>
+    {{eq:sharp}}
+    <div class="key"><b>To remember.</b> The load of a gust grows with the <b>first</b> power of the flight speed, and it is small for a <b>high wing loading</b> \(W/S\).</div>
+  </div><aside>The load factor is \(n=L/W\), so \(n=1+\Delta n\) after level flight. The lift slope of a wing is smaller than \(2\pi\).</aside></div>
+  <h3>Example 1: three aircraft</h3>
+  <table><tr><th></th><th>\(\rho\), kg/m³</th><th>\(V_\infty\), m/s</th><th>\(a\)</th><th>\(W/S\), N/m²</th><th>\(w_g\), m/s</th><th>\(\Delta\alpha\)</th><th>\(\Delta n\)</th></tr>
+    <tr><td>Airliner at 9 km</td><td>0.46</td><td>235</td><td>5.0</td><td>6000</td><td>10</td><td>{{v:a0}}°</td><td><b>{{v:n0}}</b></td></tr>
+    <tr><td>Light airplane</td><td>1.10</td><td>55</td><td>4.8</td><td>800</td><td>10</td><td>{{v:a1}}°</td><td><b>{{v:n1}}</b></td></tr>
+    <tr><td>Small drone</td><td>1.20</td><td>15</td><td>4.5</td><td>60</td><td>5</td><td>{{v:a2}}°</td><td><b>{{v:n2}}</b></td></tr></table>
+  <div class="r"><div>
+    <p>The airliner flies four times as fast as the light airplane, but its high wing loading makes the ride smoother. For the drone the formula gives more than three times its weight. The change of the angle is so large that the wing would stall before it gets there. This number is a warning, not a result.</p>
+  </div><aside>The values are typical ones, chosen for this example.</aside></div>
+  <div class="lines"><span>A glider has a wing loading of 350 N/m². What would I expect?</span></div>
+</section>
+
+<section class="slide" id="s-load" data-title="The load of a sharp gust">
+  <h2>The gust load: speed over wing loading</h2>
+  <div class="c2 w"><div>
+    {{eq:sharp}}
+    <table><tr><td></td><td>\(W/S\), N/m²</td><td>\(\Delta\alpha\)</td><td>\(\Delta n\)</td></tr>
+      <tr><td>Airliner</td><td>6000</td><td>{{v:a0}}°</td><td>{{v:n0}}</td></tr>
+      <tr><td>Light airplane</td><td>800</td><td>{{v:a1}}°</td><td>{{v:n1}}</td></tr>
+      <tr><td>Small drone</td><td>60</td><td>{{v:a2}}°</td><td>{{v:n2}}</td></tr></table>
+  </div><div>
+    <p class="ask">Which assumption fails for the drone?</p>
+    <div class="space"><span>Notes</span></div>
+  </div></div>
+</section>
+
+<!-- ===================================================== Küssner ===================================================== -->
+<section class="page" id="n-kussner" data-title="Entering a gust: Küssner’s function">
+  <h2>Entering a gust: Küssner’s function</h2>
+  <div class="r"><div>
+    <p>When an airfoil changes its angle, the whole chord feels it at once. When it flies into a gust, only the part inside the gust does. H. G. Küssner solved this case in 1936. For a gust with a sharp edge the lift is</p>
+    {{eq:kuss}}
+    <p>with \(s\) counted from the moment when the leading edge meets the gust. The lift starts from zero, not from one half as for Wagner’s function.</p>
+  </div><aside>The sum of exponentials is the approximation of W. R. Sears and B. O. Sparks (1941). The first moments are not exact: the true function starts like \(\sqrt{s}\).</aside></div>
+  {{fig:step}}
+  <div class="r"><div>
+    <p>After one chord, \(s=2\), the lift is at {{v:k.2}} of its steady value, against {{v:w.2}} for the sudden change of the angle. After 5 chords it is at {{v:k.10}}. It takes {{v:k.90}} chords to reach 90%.</p>
+    <p>Any other gust is a sum of small sharp ones:</p>
+    {{eq:conv}}
+    <p>A gust that is much shorter than ten chords therefore never produces its full load. One that is much longer acts almost like a slow change of the angle of attack.</p>
+  </div><aside>As for Wagner’s function, a computer replaces the integral with two differential equations, one for each exponential.</aside></div>
+</section>
+
+<section class="slide" id="s-kussner" data-title="Küssner’s function">
+  <h2>Into a gust: the lift starts from zero</h2>
+  {{fig:step}}
+  {{eq:kuss}}
+</section>
+
+<!-- ===================================================== heave ===================================================== -->
+<section class="page" id="n-heave" data-title="The airplane gives way">
+  <h2>The airplane gives way</h2>
+  <div class="r"><div>
+    <p>The added lift pushes the airplane up. As it rises with the speed \(\dot h\), the air meets it at an angle that is smaller by \(\dot h/V_\infty\). In the end it would rise with the gust and feel nothing. Newton’s law for a section with the mass \(m'\) per span:</p>
+    {{eq:heave}}
+    <p>The first part is Küssner’s, the second Wagner’s, with the added mass. One number decides how much the airplane escapes, the <b>mass ratio</b>, its mass against the mass of the air around the wing:</p>
+    {{eq:mu}}
+  </div><aside>\(\bar c\) is the mean chord and \(g_0=9.81\) m/s². For a section with \(a=2\pi\), \(\mu_g=m'/(4\pi\rho b^2)\).</aside></div>
+  {{fig:heave}}
+  <div class="r"><div>
+    <p>K. G. Pratt and W. G. Walker (1954) computed this for a smooth gust 25 chords long, and fitted the largest load:</p>
+    {{eq:kg}}
+    <p>\(K_g\) is the <b>gust alleviation factor</b>. Rules for the design of airplanes have used this formula for decades. Our computation gives {{v:c20}} for \(\mu_g=20\), the formula {{v:p20}}.</p>
+    <p class="problem"><b>Example 2.</b> The light airplane of example 1 has \(\bar c=1.5\) m. Find its load with alleviation.</p>
+    <p>\(\mu_g=2(800)/(1.10\cdot1.5\cdot4.8\cdot9.81)={{v:e2.m}}\), \(K_g={{v:e2.K}}\), and \(\Delta n={{v:e2.K}}({{v:n1}})=\mathbf{{{v:e2.n}}}\).</p>
+  </div><aside>The motion here is only up and down. A real airplane also pitches, and its wing bends. Both change the load.</aside></div>
+</section>
+
+<section class="slide" id="s-heave" data-title="The airplane gives way">
+  <h2>A light airplane moves with the gust, a heavy one feels it</h2>
+  {{fig:heave}}
+  {{eq:kg}}
+</section>
+
+<section class="slide" id="s-example2" data-title="Example 2">
+  <h2>Example 2: gust load on a light airplane</h2>
+  <p>\(W/S=800\) N/m², \(\rho=1.10\) kg/m³, \(V_\infty=55\) m/s, \(a=4.8\), \(\bar c=1.5\) m, \(w_g=10\) m/s. Find \(\mu_g\), \(K_g\) and \(\Delta n\).</p>
+  <div class="space tall"><span>Solution</span></div>
+  <p class="foot">Answers: {{v:e2.m}}, {{v:e2.K}} and {{v:e2.n}}</p>
+</section>
+
+<!-- ===================================================== Sears ===================================================== -->
+<section class="page" id="n-sears" data-title="Periodic gusts: Sears’ function">
+  <h2>Periodic gusts: Sears’ function</h2>
+  <div class="r"><div>
+    <p>A blade that cuts through the wakes of the blades ahead of it meets a gust in the form of a wave. The wave drifts with the stream:</p>
+    {{eq:sin}}
+    <p>Unlike in a plunging motion, the angle now differs along the chord. If the wave is short, one part of the chord goes up while another goes down. W. R. Sears (1941) found the lift:</p>
+    {{eq:sears}}
+  </div><aside>\(J_0\), \(J_1\): Bessel functions. The phase of \(S\) is measured from the gust at midchord.</aside></div>
+  {{fig:sears}}
+  <div class="r"><div>
+    <p>For a quick estimate H. W. Liepmann (1952) replaced it by</p>
+    {{eq:liep}}
+    <p class="problem"><b>Example 3.</b> A blade with \(c=0.3\) m passes wakes 1.5 m apart with \(w_0/V_\infty=0.1\). Find the amplitude of \(c_l\).</p>
+    <p>\(k=\pi(0.3)/1.5={{v:e3.k}}\) and \(\lvert S\rvert={{v:e3.S}}\), so \(\hat c_l=2\pi(0.1)({{v:e3.S}})=\mathbf{{{v:e3.cl}}}\). The quasi-steady value would be {{v:e3.q}}. The estimate gives \(\lvert S\rvert={{v:e3.l}}\).</p>
+  </div><aside>The unsteady lift is also a source of sound. The section on jet and rotor noise returns to it.</aside></div>
+</section>
+
+<section class="slide" id="s-sears" data-title="Sears’ function">
+  <h2>Short waves cancel along the chord</h2>
+  {{fig:sears}}
+  {{eq:sears}}
+</section>
+
+<section class="slide" id="s-example3" data-title="Example 3">
+  <h2>Example 3: a blade passes wakes</h2>
+  <p>\(c=0.3\) m, wakes 1.5 m apart, \(w_0/V_\infty=0.1\). Find \(k\), \(\lvert S\rvert\) with Liepmann’s formula, and \(\hat c_l\).</p>
+  <div class="space tall"><span>Solution</span></div>
+  <p class="foot">Exact: \(k={{v:e3.k}}\), \(\lvert S\rvert={{v:e3.S}}\), \(\hat c_l={{v:e3.cl}}\)</p>
+</section>
+
+<section class="page" id="n-explore" data-title="See it change">
+  <h2>See it change</h2>
+  {{fig:learn}}
+  <div class="r"><div>
+    <h3>Try this</h3>
+    <ol>
+      <li>Sharp edges, \(\mu=150\). Make the gust shorter. From which length on does the load fall below 80% of the steady gust load?</li>
+      <li>Set the length to 25 chords and smooth edges. Compare the largest load with \(K_g\) for \(\mu=5\), 20 and 100.</li>
+      <li>Why does the load become negative after the gust? For which \(\mu\) is this effect the strongest?</li>
+      <li>For \(\mu=5\), find the gust length that gives the largest load.</li>
+    </ol>
+  </div><aside>The load is \(c_l/(2\pi G)\). In linear theory it does not depend on \(G\).</aside></div>
+  <div class="lines"><span>What I found</span></div>
+</section>
+
+<section class="slide" id="s-live" data-title="Live: length, edges and mass">
+  <h2>Length of the gust and mass of the airplane</h2>
+  {{fig:learn}}
+</section>
+
+<!-- ===================================================== strong gusts ===================================================== -->
+<section class="page" id="n-strong" data-title="Graduate: gusts as strong as the flight speed">
+  <p class="eyebrow">Graduate</p>
+  <h2>Gusts as strong as the flight speed</h2>
+  <div class="r"><div>
+    <p>An airliner rarely meets \(G>0.2\). Small aircraft that fly slowly near buildings, mountains or ships meet gusts with \(G\) near one and above. K. Taira (2025) calls this range <b>extreme aerodynamics</b>. What is left of linear theory there? A. R. Jones, O. Cetiner and M. J. Smith (2022) reviewed experiments and computations for single gusts. In short:</p>
+    <table class="words"><tr><th>Case</th><th>What was found</th></tr>
+      <tr><td>Sharp-edged gust across the path</td><td>Lift follows Küssner’s theory until the flow separates, at \(G\approx0.5\) to 0.75</td></tr>
+      <tr><td>Smooth gust, \(\sin^2\) profile</td><td>Close agreement at \(G=1\), and up to about 1.5</td></tr>
+      <tr><td>Short sharp gust, about half a chord</td><td>Theory still works where it fails for a gust of one chord</td></tr>
+      <tr><td>Wing already separated before the gust</td><td>Linear theory does worse</td></tr>
+      <tr><td>\(G\ge1\)</td><td>The wing visibly deforms the gust</td></tr></table>
+    <p>So the gust ratio alone does not decide. A smooth gust turns the flow slowly, and separation comes late. In a sharp one a <b>leading-edge vortex</b> forms. It holds more lift for a while than attached flow could, as in dynamic stall, and then leaves.</p>
+    <h3>Why the theory works better than it should</h3>
+    <p>Two of its parts do not depend on small angles. The added mass is exact in potential flow. And the vorticity shed at the trailing edge depends on the change of circulation, which changes little as long as the leading-edge vortex stays close to the wing.</p>
+  </div><aside><p>The findings of the table are those that the review reports for wings at low Reynolds numbers.</p><p>In strong gusts the variables are many: ratio, size, shape, place, angle of attack and Reynolds number. This is why data-driven models are of interest here. Part 15 has the tools.</p></aside></div>
+  <div class="lines"><span>What would I have to measure to know the load on a drone behind a building?</span></div>
+</section>
+
+<section class="slide" id="s-strong" data-title="Graduate: strong gusts">
+  <p class="eyebrow">Graduate</p>
+  <h2>Gusts as strong as the flight speed</h2>
+  <table class="words"><tr><td>Sharp edge</td><td>linear theory holds until separation, \(G\approx0.5\) to 0.75</td></tr>
+    <tr><td>Smooth \(\sin^2\) gust</td><td>close agreement up to about \(G=1.5\)</td></tr>
+    <tr><td>\(G\ge1\)</td><td>the wing deforms the gust</td></tr>
+    <tr><td>Flow separated before</td><td>linear theory does worse</td></tr></table>
+  <p class="foot">Jones, Cetiner and Smith, <i>Annual Review of Fluid Mechanics</i> 54, 2022</p>
+  <p class="ask">Why does a smooth gust separate the flow later than a sharp one of the same strength?</p>
+</section>
+
+<!-- ===================================================== vortex ===================================================== -->
+<section class="page" id="n-vortex" data-title="Graduate: an airfoil meets a vortex">
+  <p class="eyebrow">Graduate</p>
+  <h2>An airfoil meets a vortex</h2>
+  <div class="r"><div>
+    <p>A vortex is a gust that goes down on one side and up on the other. Helicopter blades meet the tip vortices of the blades before them. Turbines, tails and drones in the wake of a building meet them as well. With the vortex method of the last section we can compute it.</p>
+  </div><aside>Flat plate at \(\alpha=0\). The vortex starts 8 chords ahead. Its circulation is clockwise.</aside></div>
+  {{fig:meet}}
+  <div class="r"><div>
+    <p>A clockwise vortex ahead of the airfoil pushes the air at the airfoil down, and the lift falls. When the vortex has passed, it pushes the air up. The change is fastest while the vortex passes the leading edge.</p>
+    <p>In linear theory the vortex moves on a straight line, and the lift is proportional to \(\Gamma\). In truth the airfoil moves the vortex. With \(\Gamma=0.8\,V_\infty c\) at a quarter chord above the plate the lift coefficient goes from {{v:v.min}} to {{v:v.max}}. The two curves of the weak vortex are close. Those of the strong one are not.</p>
+    <p><b>What is missing.</b> The plate has no thickness, and its flow cannot separate at the leading edge. At \(\Delta c_l\) above one it would. In a direct hit the vortex is cut in two. Such cases need a simulation with a resolved boundary layer.</p>
+    <p><b>In a simulation.</b> The vortex has to arrive. A mesh with fewer than about 10 cells across the vortex core lets it decay on the way, and the computed load becomes too small. Test this first without the airfoil.</p>
+  </div></div>
+</section>
+
+<section class="slide" id="s-vortex" data-title="Graduate: an airfoil meets a vortex">
+  <p class="eyebrow">Graduate</p>
+  <h2>Down first, then up: a vortex passes</h2>
+  {{fig:meet}}
+</section>
+
+<!-- ===================================================== turbulence ===================================================== -->
+<section class="page" id="n-turbulence" data-title="Graduate: lift in turbulence">
+  <p class="eyebrow">Graduate</p>
+  <h2>Lift in turbulence</h2>
+  <div class="r"><div>
+    <p>Turbulence is not one gust but a random mixture of waves. A wave of the reduced frequency \(k\) has the response \(S(k)\), and different waves are independent. So the spectra are connected by</p>
+    {{eq:spec}}
+    <p>H. W. Liepmann (1952) introduced this method for the buffeting of wings. \(\lvert S\rvert^2\) is called the <b>aerodynamic admittance</b>. For the wind we take the model of Dryden with the rms value \(\sigma_w\) and the length \(L_w\):</p>
+    {{eq:dryden}}
+  </div><aside>The spectra are one-sided: \(\int_0^\infty\Phi_w\,dk=\sigma_w^2\). Turbulence is assumed frozen, so that time becomes distance.</aside></div>
+  {{fig:turb}}
+  <div class="r"><div>
+    <p>Large eddies act like a slow change of the angle. Small ones cancel along the chord. The rms lift is \(2\pi\sigma_w/V_\infty\) times the factor on the right: {{v:r1}} for \(L_w=c\), {{v:r5}} for \(5c\), {{v:r20}} for \(20c\) and {{v:r100}} for \(100c\).</p>
+    <p class="problem"><b>Example 4.</b> Behind a building \(\sigma_w/V_\infty=0.12\) and \(L_w=5c\). Find the rms value of \(c_l\).</p>
+    <p>\(c_{l,\text{rms}}=2\pi(0.12)({{v:r5}})=\mathbf{{{v:e4}}}\). This is as large as the lift coefficient in cruise. Peaks of three times the rms value would stall the wing.</p>
+    <p><b>Limits.</b> The method takes the gust as constant along the span. Real eddies are about as long as they are wide. If \(L_w\) is smaller than the span, the total lift is smaller than this estimate, and a two-dimensional spectrum with a response for oblique waves is needed.</p>
+  </div></div>
+</section>
+
+<section class="slide" id="s-turbulence" data-title="Graduate: lift in turbulence">
+  <p class="eyebrow">Graduate</p>
+  <h2>Spectrum of the wind times \(\boldsymbol{\lvert S\rvert^2}\)</h2>
+  {{fig:turb}}
+  {{eq:spec}}
+</section>
+
+<section class="slide" id="s-summary" data-title="Summary">
+  <h2>Summary</h2>
+  <div class="c2 w"><div>
+    {{eq:ratio}}
+    {{eq:kg}}
+    {{eq:liep}}
+  </div><div>
+    <ul><li>High wing loading: smooth ride.</li><li>The lift needs about {{v:k.90}} chords to reach 90%.</li><li>An airplane escapes part of the load by rising.</li><li>Short waves cancel along the chord.</li><li>Sharp gusts with \(G\) above about 0.5 separate the flow.</li></ul>
+  </div></div>
+</section>
+
+<section class="slide" id="s-board" data-title="Empty slide">
+  <div class="space all"><span>Work space</span></div>
+</section>
+
+<!-- ===================================================== practice ===================================================== -->
+<section class="page" id="n-practice1" data-title="Practice: angles and loads">
+  <h2>Practice</h2>
+  <p class="intro">Work on the page, then enter your answer. Each problem has hints and a full solution.</p>
+  {{prob:1}}
+  {{prob:2}}
+</section>
+<section class="page" id="n-practice2" data-title="Practice: time and waves">
+  {{prob:3}}
+  {{prob:4}}
+</section>
+<section class="page" id="n-practice3" data-title="Practice: design and turbulence">
+  {{prob:5}}
+  {{prob:6}}
+</section>
+
+<!-- ===================================================== reference ===================================================== -->
+<section class="page" id="n-reference" data-title="Key equations and further reading">
+  <h2>Key equations</h2>
+  <div class="keyeq">
+    <div><h3>Loads</h3>{{tex:ratio}}{{tex:kg}}{{tex:mu}}</div>
+    <div><h3>Response</h3>{{tex:kuss}}{{tex:liep}}{{tex:spec}}</div>
+  </div>
+  <h3>Symbols</h3>
+  <table class="sym"><tr><td>\(w_g\), \(G\)</td><td>speed of the gust, gust ratio</td><td>\(\Delta n\), \(W/S\)</td><td>added load factor, wing loading</td></tr>
+    <tr><td>\(a\)</td><td>lift slope per radian</td><td>\(\mu_g\), \(K_g\)</td><td>mass ratio, alleviation factor</td></tr>
+    <tr><td>\(s\), \(k\)</td><td>distance in half chords, reduced frequency</td><td>\(\Psi\), \(S\)</td><td>functions of Küssner and Sears</td></tr>
+    <tr><td>\(b\), \(c\)</td><td>half chord, chord</td><td>\(\sigma_w\), \(L_w\)</td><td>rms value and length of the turbulence</td></tr></table>
+  <h3>Go further</h3>
+  <ul class="refs">
+    <li><b>Playground:</b> <a href="../playgrounds/gust-encounter.html">fly through a gust</a>.</li>
+    <li><b>Colab notebook:</b> <a href="{{notebook}}">gust loads in Python</a>, with Pratt’s formula from a computation, Sears’ function and random turbulence.</li>
+    <li>W. R. Sears, “Some aspects of non-stationary airfoil theory and its practical application,” <i>Journal of the Aeronautical Sciences</i> 8, 1941.</li>
+    <li>H. W. Liepmann, “On the application of statistical concepts to the buffeting problem,” <i>Journal of the Aeronautical Sciences</i> 19, 1952.</li>
+    <li>K. G. Pratt and W. G. Walker, “A revised gust-load formula and a re-evaluation of V-G data taken on civil transport airplanes from 1933 to 1950,” NACA Report 1206, 1954.</li>
+    <li>A. R. Jones, O. Cetiner and M. J. Smith, “Physics and modeling of large flow disturbances: discrete gust encounters for modern air vehicles,” <i>Annual Review of Fluid Mechanics</i> 54, 2022.</li>
+    <li>K. Taira, “Extreme aerodynamics: a data-driven perspective,” arXiv:2511.12889, 2025.</li>
+  </ul>
+</section>

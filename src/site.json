@@ -255,7 +255,34 @@
     {
       "n": 7,
       "group": "Advanced flow physics",
-      "title": "Unsteady flow and aeroacoustics"
+      "title": "Unsteady flow and aeroacoustics",
+      "summary": "Lift that lags behind the motion, gusts, stall with a vortex, and the sound that a flow makes.",
+      "sections": [
+        {
+          "slug": "unsteady-airfoils",
+          "title": "Airfoils in Unsteady Motion",
+          "level": "Undergraduate, with three graduate pages",
+          "summary": "What pitching and plunging do to the lift: the angle at three quarters of the chord, added mass, and a wake that remembers.",
+          "description": "Unsteady thin airfoil theory: notes and slides to write on, live figures, practice problems with worked solutions, a playground and a Colab notebook. Reduced frequency, quasi-steady lift, added mass, Duhamel’s integral, Theodorsen’s function and thrust from flapping.",
+          "playground": "oscillating-airfoil",
+          "notebook": "notebooks/unsteady-airfoils.ipynb",
+          "scripts": [
+            "unsteady.js"
+          ]
+        },
+        {
+          "slug": "gusts",
+          "title": "Gusts",
+          "level": "Undergraduate, with three graduate pages",
+          "summary": "How hard and how fast a gust hits a wing, why a light airplane escapes part of it, and what happens when the gust is as strong as the flight speed.",
+          "description": "Gust loads: notes and slides to write on, live figures, practice problems with worked solutions, a playground and a Colab notebook. Gust ratio, load factor, the functions of Küssner and Sears, gust alleviation, strong gusts, vortex encounters and lift in turbulence.",
+          "playground": "gust-encounter",
+          "notebook": "notebooks/gusts.ipynb",
+          "scripts": [
+            "unsteady.js"
+          ]
+        }
+      ]
     },
     {
       "n": 8,
@@ -553,6 +580,28 @@
       "scripts": [
         "numerics.js",
         "wake.js"
+      ]
+    },
+    {
+      "slug": "oscillating-airfoil",
+      "title": "Oscillating Airfoil",
+      "summary": "Let an airfoil pitch and plunge. See the wake it writes, the loop of its lift, and why the lift comes late.",
+      "description": "Interactive unsteady thin airfoil theory: an airfoil that pitches and plunges, its wake, the lift with circulation from Theodorsen’s function, the added mass, the lift loop and the thrust.",
+      "image_alt": "Airfoil that pitches and plunges with its wavy wake colored by the direction of rotation, the loop of the lift coefficient over the angle of attack, the parts of the lift as rotating arrows and a table of values",
+      "section": "unsteady-airfoils",
+      "scripts": [
+        "unsteady.js"
+      ]
+    },
+    {
+      "slug": "gust-encounter",
+      "title": "Gust Encounter",
+      "summary": "Fly an airplane through a gust. Change its wing loading and speed and the shape of the gust, and see how much of the load it escapes.",
+      "description": "Interactive gust encounter: an airplane that is free to rise flies through a sharp or smooth gust. Load factor, climb speed and path from the functions of Küssner and Wagner, compared with Pratt’s formula.",
+      "image_alt": "Airplane on its path through a column of rising air, the load factor over the distance compared with the sharp-edged gust formula, the angle of attack and a table of values",
+      "section": "gusts",
+      "scripts": [
+        "unsteady.js"
       ]
     }
   ],
