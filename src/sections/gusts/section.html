@@ -205,14 +205,14 @@
   <p class="eyebrow">Graduate</p>
   <h2>An airfoil meets a vortex</h2>
   <div class="r"><div>
-    <p>A vortex is a gust that goes down on one side and up on the other. Helicopter blades meet the tip vortices of the blades before them. Turbines, tails and drones in the wake of a building meet them as well. With the vortex method of the last section we can compute it.</p>
+    <p>A vortex is a gust that goes down on one side and up on the other. Helicopter blades meet the tip vortices of the blades before them. Turbine blades, tails and drones near buildings meet them as well. With the vortex method of the last section we can compute it.</p>
   </div><aside>Flat plate at \(\alpha=0\). The vortex starts 8 chords ahead. Its circulation is clockwise.</aside></div>
   {{fig:meet}}
   <div class="r"><div>
-    <p>A clockwise vortex ahead of the airfoil pushes the air at the airfoil down, and the lift falls. When the vortex has passed, it pushes the air up. The change is fastest while the vortex passes the leading edge.</p>
+    <p>A clockwise vortex ahead of the airfoil pushes the air at the airfoil down, and the lift falls. When the vortex has passed, it pushes the air up.</p>
     <p>In linear theory the vortex moves on a straight line, and the lift is proportional to \(\Gamma\). In truth the airfoil moves the vortex. With \(\Gamma=0.8\,V_\infty c\) at a quarter chord above the plate the lift coefficient goes from {{v:v.min}} to {{v:v.max}}. The two curves of the weak vortex are close. For the strong one linear theory holds only until the vortex reaches the airfoil. Then the airfoil pushes it up and shed vorticity gathers around it.</p>
-    <p><b>What is missing.</b> The plate has no thickness, and its flow cannot separate at the leading edge. In a real flow a fast and large change of the lift can separate it there. In a direct hit the vortex is cut in two. Such cases need a simulation with a resolved boundary layer.</p>
-    <p><b>In a simulation.</b> The vortex has to arrive. A mesh that is too coarse for the vortex core lets it decay on the way, and the computed load becomes too small. Test this first without the airfoil.</p>
+    <p><b>What is missing.</b> The plate has no thickness, and its flow cannot separate at the leading edge. In a real flow a fast and large change of the lift can separate it there. In a direct hit the vortex is cut in two. This needs a simulation of the viscous flow.</p>
+    <p><b>In a simulation.</b> A mesh that is too coarse for the vortex core lets the vortex decay on the way, and the load becomes too small. Test this first without the airfoil.</p>
   </div></div>
 </section>
 
