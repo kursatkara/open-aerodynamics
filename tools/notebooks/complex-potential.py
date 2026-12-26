@@ -123,7 +123,7 @@ for tc in (0.12, 0.06, 0.02, 0.005):
 ''')
 
 md(r"""
-The thinner the nose, the higher the speed on it. The force stays finite and does not vanish: the infinite pressure on an edge without area is the limit of a large pressure on a small nose.
+The thinner the nose, the higher the speed on it. The force stays finite and does not vanish: the infinitely low pressure on an edge without area is the limit of a very low pressure on a small nose.
 
 ## 4. A vortex between two walls
 
