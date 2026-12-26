@@ -9,6 +9,10 @@
   "cover": "thin-airfoil-theory",
   "menu": [
     [
+      "Start here",
+      "start/forces-on-an-airplane.html"
+    ],
+    [
       "Playgrounds",
       "index.html#playgrounds"
     ],
@@ -2374,5 +2378,52 @@
   "version": [
     "1.0.0",
     "2026-12-26"
+  ],
+  "start": [
+    {
+      "slug": "forces-on-an-airplane",
+      "title": "Forces on an Airplane",
+      "summary": "What holds an airplane up, and what holds it back.",
+      "more": [
+        "airfoil-shapes-and-forces#n-forces",
+        "lifting-line-theory#n-level"
+      ]
+    },
+    {
+      "slug": "pressure-and-speed",
+      "title": "Pressure and Speed",
+      "summary": "Why air speeds up, and what its pressure has to do with it.",
+      "more": [
+        "conservation-laws#n-bernoulli",
+        "similarity-and-atmosphere"
+      ]
+    },
+    {
+      "slug": "why-a-wing-lifts",
+      "title": "Why a Wing Lifts",
+      "summary": "The wing turns the air down, and the air pushes the wing up.",
+      "more": [
+        "circulation-and-kutta-condition",
+        "downwash-and-trailing-vortices"
+      ]
+    },
+    {
+      "slug": "coefficients-and-plots",
+      "title": "Coefficients and Plots",
+      "summary": "How lift and drag are written without units, and how to read the curves.",
+      "more": [
+        "airfoil-shapes-and-forces#n-coefficients",
+        "real-airfoils"
+      ]
+    },
+    {
+      "slug": "mathematics",
+      "title": "The Mathematics You Need",
+      "summary": "Slopes, areas, vectors and small angles, with the place where each is used.",
+      "more": [
+        "vorticity-and-circulation",
+        "complex-potential"
+      ]
+    }
   ]
 }

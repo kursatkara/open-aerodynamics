@@ -64,6 +64,12 @@ For people and AI agents who edit this repository.
 - `version` in `site.json` and `CITATION.cff` name the same release. Change both.
 - `progress.js` keeps solved problems and finished sections under `oa-progress`. The study time is an estimate (`hours` in `build.js`).
 - On a phone the figure of a playground fits the screen, and `enlarge` in `playground.js` draws its labels larger where there is room.
+- `src/start/`: the five pages "Start here" (`start` in `site.json`), for readers without any aerodynamics. `start.js` draws their figures and computes
+  their numbers, `tools/numbers/start.js` checks them, `questions.json` holds the questions. They have no pen, no slides and no PDF.
+- `concepts.json` in a section (four sections so far): `questions` for the page `n-questions`, asked before the explanation, with a reply to every
+  choice and one that is right, and `try`, the answers to "Try this". `{{questions}}` puts them on the page.
+- `level` of a problem in `practice.json`: `warm-up`, `standard`, `challenge` or `design`. A problem keeps its number after it is published, because the
+  readers' answers are stored under it. Add new problems at the end. A solution opens after one attempt, or with "Show the solution anyway".
 - `tools/check-finding.js` tests all of this.
 
 ## Workflow

@@ -18,4 +18,10 @@ for (const S of sections.filter(s => !process.argv[2] || s.slug === process.argv
   require(`./numbers/${S.slug}.js`)({ ...L, P, near, num, shown, mid, answers });
   if (process.argv[2]) { const rest = Object.keys(v).filter(k => !asked.has(k)); if (rest.length) console.log('without a check of their own:', rest.join(' ')); }
 }
+if (!process.argv[2] || process.argv[2] === 'start') {      // the pages "Start here"
+  const { FIG, AF } = load(sections.find(S => S.slug === 'airfoil-shapes-and-forces')), { v, times } = require('../src/start/start.js')({ AF, FIG, FORCE: FIG.forces.FORCE });
+  const near = (a, b, tol, s) => { n++; if (!(abs(a - b) <= tol)) bad.push(`start: ${s}: ${a}, expected ${b}`); }, shown = (k, x) => near(parseFloat(v[k].replace('−', '-')), x, 0.501 * 10 ** -(v[k].split('.')[1] || '').length, k);
+  const mid = (f, a, b, N = 4000) => { let s = 0; const h = (b - a) / N; for (let i = 0; i < N; i++) s += f(a + (i + 0.5) * h); return s * h; };
+  require('./numbers/start.js')({ AF, near, shown, mid, extra: k => v[k] }); near(times.above < times.below - 0.05, true, 0, 'the air above the wing arrives first');
+}
 if (bad.length) { console.error(bad.join('\n')); process.exit(1); } console.log(`check-numbers: ${n} comparisons passed`);

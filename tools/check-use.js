@@ -25,7 +25,7 @@ const practice = () => {
       const d = dlg.getBoundingClientRect(); if (!dlg.open) out.push(what + ' does not open'); if (dlg.scrollWidth > dlg.clientWidth + 1) out.push(`${what} is ${dlg.scrollWidth - dlg.clientWidth} px too wide`);
       const raw = /.{0,20}(\{\{|\\\(|\\\[|undefined|NaN).{0,20}/.exec(dlg.textContent); if (raw || d.left < -1 || d.right > innerWidth + 1) out.push(`${what}: ${raw ? raw[0] : 'leaves the screen'}`); dlg.close(); };
     a.querySelectorAll('.ans input').forEach(i => { i.value = i.dataset.a; }); a.querySelector('.go').click(); if (a.querySelector('.fb').textContent !== 'Correct.') out.push(`problem ${k} refuses its answer`);
-    for (let i = document.getElementById('hints' + k).content.children.length; i > 0; i--) { a.querySelector('.hint').click(); look(`problem ${k}, a hint`); } a.querySelector('.sol').click(); look(`problem ${k}, solution`);
+    for (let i = document.getElementById('hints' + k).content.children.length; i > 0; i--) { a.querySelector('.hint').click(); look(`problem ${k}, a hint`); } a.querySelector('.sol').click(); if (document.getElementById('bAnyway')) out.push(`problem ${k} hides its solution after an attempt`); look(`problem ${k}, solution`);
   }
   return out;
 };

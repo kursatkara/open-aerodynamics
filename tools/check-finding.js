@@ -4,7 +4,7 @@
 const { chromium } = require('playwright'), { OUT, site, sections } = require('./build.js'), { serve } = require('./serve.js');
 const bad = []; let done = 0; const ok = (c, t) => { done++; if (!c) bad.push(t); };
 const ASK = [['Angle of attack', 'learn/airfoil-shapes-and-forces.html#n-idea'], ['Cd', 'learn/airfoil-shapes-and-forces.html#n-coefficients'], ['glide ratio', 'learn/lifting-line-theory.html#n-level'],
-  ['why does a wing lift', 'learn/circulation-and-kutta-condition.html#n-circulation'], ['XFOIL', 'learn/viscous-inviscid-coupling.html'], ['stall', 'learn/real-airfoils.html#n-stall'], ['thin airfoil', 'learn/thin-airfoil-theory.html'],
+  ['why does a wing lift', 'start/why-a-wing-lifts.html'], ['XFOIL', 'learn/viscous-inviscid-coupling.html'], ['stall', 'learn/real-airfoils.html#n-stall'], ['thin airfoil', 'learn/thin-airfoil-theory.html'],
   ['how to calculate induced drag', 'learn/downwash-and-trailing-vortices.html#n-downwash'], ['Reynolds number', 'learn/similarity-and-atmosphere.html#n-numbers']];
 (async () => {
   const { url, close } = await serve(OUT), b = await chromium.launch(), open = async o => { const c = await b.newContext({ serviceWorkers: 'block', ...o }), p = await c.newPage(); p.on('pageerror', e => bad.push(e.message)); return p; };
@@ -29,6 +29,13 @@ const ASK = [['Angle of attack', 'learn/airfoil-shapes-and-forces.html#n-idea'],
         document.getElementById('pg_large').click(); const large = f.scrollWidth > f.clientWidth + 100; document.getElementById('pg_large').click(); return { page, fig, seen, over, large }; });
       ok(r.page <= 0 && r.fig <= 1, `${s}: wider than a phone`); ok(r.seen, `${s}: figure and first control are not in view together on a phone (${r.over})`); ok(r.large, `${s}: the figure cannot be made larger`); }
   };
-  await Promise.all([search(), before(), phone(), phone()]);
+  // the pages "Start here" and the questions: every choice has a reply, exactly one is right, and the pages fit a phone
+  const questions = async () => {
+    const p = await open({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true }), l = site.start.map(P => `start/${P.slug}`).concat(sections.filter(S => require('fs').existsSync(require('path').join(__dirname, '../src/sections', S.slug, 'concepts.json'))).map(S => `learn/${S.slug}`));
+    for (const u of l) { await p.goto(`${url}${u}.html`); const r = await p.evaluate(() => { const out = []; for (const q of document.querySelectorAll('.quiz')) { const b = [...q.querySelectorAll('button')], said = b.map(x => { x.click(); return q.querySelector('.rep').textContent; }); if (said.filter(t => /^Right\. /.test(t)).length !== 1 || said.some(t => t.length < 25 || /\{\{|\\\(|undefined/.test(t)) || new Set(said).size !== b.length) out.push(q.textContent.slice(0, 60)); } return { n: document.querySelectorAll('.quiz').length, out, wide: document.documentElement.scrollWidth - innerWidth }; });
+      ok(r.n >= 2 && !r.out.length, `${u}: a question without good replies: ${r.out}`); ok(r.wide <= 0, `${u}: wider than a phone`);
+      if (/^learn/.test(u)) { await p.click('#bTry'); ok(await p.locator('#dlgB li').count() > 2, `${u}: no answers to "Try this"`); await p.click('#dlgX'); await p.locator('.prob .sol').first().click(); ok(await p.locator('#bAnyway').count() === 1, `${u}: the solution opens before an attempt`); await p.click('#bAnyway'); ok(/solution/.test(await p.textContent('#dlgT')), `${u}: the solution does not open`); await p.click('#dlgX'); } }
+  };
+  await Promise.all([questions(), search(), before(), phone(), phone()]);
   await b.close(); await close(); if (bad.length) { console.error(bad.join('\n')); process.exit(1); } console.log(`check-finding: ${done} checks passed`);
 })().catch(e => { console.error(bad.join('\n')); console.error(e); process.exit(1); });

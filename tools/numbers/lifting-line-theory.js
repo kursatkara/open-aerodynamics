@@ -17,5 +17,6 @@ module.exports = ({ FIG, WG, near, shown, mid, answers }) => {
     const a3 = 1 / (1 / 6 + 1.05 / (6 * PI)); shown('p3.r', a3); shown('p3.a', a3 / D); shown('p3.C', a3 * 8 / D); const c4 = sqrt(PI * 0.78 * 7.4 * 0.027), E4 = c4 / (0.027 + c4 * c4 / (PI * 0.78 * 7.4)); shown('p4.C', c4); shown('p4.E', E4);
     // drag of the series as the integral of circulation times induced angle
     const A = [[1, 0.025], [3, 0.0015], [5, 0.0004]], S = (t, k) => A.reduce((s, [n, a]) => s + k(n) * a * sin(n * t), 0), CD = 16 * mid(t => S(t, () => 1) * S(t, n => n), 0, PI) , d5 = CD / (8 * PI * 0.025 ** 2) - 1; shown('p5.d', d5); shown('p5.D', CD);
-    answers([[w * D, 0.6 * w], [d2(60), d2(40)], [a3 / D, a3 * 8 / D], [c4, E4], [d5, CD], [J(1.1), 1 / 1.21]]); }
+    const D7 = (V, b) => { const q = 0.6125 * V * V, C = 6000 / q / 11; return [q * 11 * 0.015, q * 11 * C * C / (PI * b * b / 11 * 0.8)]; }; let b7 = 5; while (D7(45, b7)[1] > 60) b7 += 1e-4; const r7 = 6000 / (D7(45, b7)[0] + D7(45, b7)[1]); let V7 = 20; { let m = 1e9; for (let V = 20; V < 60; V += 1e-3) { const [x, y] = D7(V, b7); if (x + y < m) { m = x + y; V7 = V; } } }
+    answers([[w * D, 0.6 * w], [d2(60), d2(40)], [a3 / D, a3 * 8 / D], [c4, E4], [d5, CD], [J(1.1), 1 / 1.21], [b7, r7, V7]]); shown('p7.q', 1240.3125); shown('p7.b', b7); shown('p7.AR', b7 * b7 / 11); shown('p7.D0', 0.015 * 11 * 1240.3125); shown('p7.LD', r7); shown('p7.V', V7); { let m = 9; for (let k = 0.3; k < 0.45; k += 0.005) m = Math.min(m, WG.wing({ AR: 8, taper: k, N: 40 }).at(0.1).delta); shown('q.d', m); } }
 };

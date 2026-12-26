@@ -11,5 +11,6 @@ module.exports = ({ FIG, WG }) => {
   put('p1.r', 0.6 / (7 * PI), 5); put('p1.a', 0.6 / (7 * PI) * D, 2); put('p1.D', 0.36 / (7 * PI), 4); { const d = 2.25e8 / (PI * 0.92 * 2205 * 144); put('p2.q', 2205, 0); put('p2.a', d, 0); put('p2.b', 2.25 * d, 0); }
   { const a = 6 / (1 + 1.05 / PI); put('p3.r', a, 3); put('p3.a', a / D, 4); put('p3.C', 8 * a / D, 3); } { const C = sqrt(PI * 0.78 * 7.4 * 0.027); put('p4.C', C, 3); put('p4.E', C / 0.054, 1); }
   { const d = 3 * 0.06 ** 2 + 5 * 0.016 ** 2; put('p5.d', d, 4); put('p5.D', 8 * PI * 0.025 ** 2 * (1 + d), 5); } put('p6.a', jones(1.1), 3); put('p6.b', 1 / 1.21, 3);
+  { const q = 0.5 * 1.225 * 2025, b2 = 3.6e7 / (q * PI * 48), D0 = q * 0.165; put('p7.q', q, 0); put('p7.b', sqrt(b2), 1); put('p7.AR', b2 / 11, 1); put('p7.D0', D0, 0); put('p7.LD', 6000 / (D0 + 60), 1); put('p7.V', 45 * (60 / D0) ** 0.25, 1); put('q.d', WG.wing({ AR: 8, taper: 0.375 }).at(0.1).delta, 3); }
   return v;
 };

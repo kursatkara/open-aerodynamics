@@ -1,0 +1,82 @@
+{
+ "questions": [
+  {
+   "ask": "Far behind a body the air is slower than ahead of it, at the same pressure. What does this say about the force of the air on the body?",
+   "choices": [
+    {
+     "text": "There is none, because the pressure is the same.",
+     "reply": "Pressure is only one part of the balance. The air has lost momentum, and that momentum has gone to the body."
+    },
+    {
+     "text": "It points downstream.",
+     "reply": "The momentum that the air has lost is the drag of the body.",
+     "right": true
+    },
+    {
+     "text": "It points upstream.",
+     "reply": "The air lost momentum in the downstream direction. The body received it, so the force points downstream."
+    }
+   ]
+  },
+  {
+   "ask": "Water flows without friction from a wide pipe into a narrow throat. Where is the pressure higher?",
+   "choices": [
+    {
+     "text": "In the wide part.",
+     "reply": "The water speeds up on its way into the throat, so the pressure behind it is higher than ahead of it.",
+     "right": true
+    },
+    {
+     "text": "In the throat, where the water is squeezed.",
+     "reply": "The water is not squeezed: its density stays the same. It speeds up toward the throat, and only a higher pressure in the wide part can push it."
+    },
+    {
+     "text": "The same in both.",
+     "reply": "Then nothing would speed the water up. In the throat it has to be faster, because the same volume passes per second."
+    }
+   ]
+  },
+  {
+   "ask": "A propeller speeds up the air that passes through it. Where does the air gain its extra speed?",
+   "choices": [
+    {
+     "text": "All of it at the propeller.",
+     "reply": "The speed cannot jump there: the same mass passes on both sides of a thin disk. Only the pressure jumps."
+    },
+    {
+     "text": "All of it behind the propeller.",
+     "reply": "The low pressure ahead of the disk already draws the air in, so it arrives faster than the freestream."
+    },
+    {
+     "text": "Half ahead of the propeller, half behind it.",
+     "reply": "Momentum and Bernoulli’s equation agree only for this split. The section derives it.",
+     "right": true
+    }
+   ]
+  },
+  {
+   "ask": "May one use Bernoulli’s equation from a point ahead of a propeller to a point behind it?",
+   "choices": [
+    {
+     "text": "Yes, the flow is nearly without friction.",
+     "reply": "Friction is not the only limit. The propeller adds energy, so the total pressure is higher behind it."
+    },
+    {
+     "text": "No, but it holds on each side alone.",
+     "reply": "The propeller raises the total pressure. The constant is different ahead and behind.",
+     "right": true
+    },
+    {
+     "text": "Only when the propeller turns slowly.",
+     "reply": "A slow propeller also adds energy if it gives thrust. The equation holds ahead of it and behind it, with two constants."
+    }
+   ]
+  }
+ ],
+ "try": [
+  "At the same disk loading \\(v\\) falls, because more air passes per second and each kilogram needs less extra speed. The efficiency rises toward 1.",
+  "Far ahead the tube is infinitely wide, because the air there is at rest. Far behind its area is half of the disk area, so its diameter is 0.71 of the disk diameter.",
+  "The lowest pressure is just ahead of the disk, the highest just behind it. The jump is the disk loading \\(T/A\\).",
+  "The larger disk. In hover the power is proportional to \\(1/\\sqrt A\\), so twice the area needs 29% less."
+ ]
+}

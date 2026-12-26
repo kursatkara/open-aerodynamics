@@ -1,0 +1,82 @@
+{
+ "questions": [
+  {
+   "ask": "A wing gets twice the span and makes the same lift at the same speed. What happens to its induced drag?",
+   "choices": [
+    {
+     "text": "It stays the same.",
+     "reply": "The induced drag comes from the downwash, and the longer wing moves more air more gently."
+    },
+    {
+     "text": "It falls to a half.",
+     "reply": "The span enters twice: the lift per meter halves, and the tips move apart. Together they give a quarter."
+    },
+    {
+     "text": "It falls to a quarter.",
+     "reply": "At a given lift and speed the induced drag is proportional to \\(1/b^2\\).",
+     "right": true
+    }
+   ]
+  },
+  {
+   "ask": "When is the induced drag of an airplane in level flight largest?",
+   "choices": [
+    {
+     "text": "At low speed.",
+     "reply": "The same lift then needs more circulation, stronger vortices and more downwash.",
+     "right": true
+    },
+    {
+     "text": "At high speed.",
+     "reply": "That holds for friction. At high speed little circulation is needed to carry the weight, so the induced drag is small."
+    },
+    {
+     "text": "It does not depend on the speed.",
+     "reply": "The lift is the same, but the circulation and the downwash that go with it are not."
+    }
+   ]
+  },
+  {
+   "ask": "A flat rectangular wing lifts. Compare the effective angle of attack near the tip with that at midspan.",
+   "choices": [
+    {
+     "text": "It is larger near the tip.",
+     "reply": "The downwash of this wing is strongest near its tips, and downwash makes the effective angle smaller."
+    },
+    {
+     "text": "It is the same.",
+     "reply": "That holds for an elliptic load, where the downwash is the same everywhere. A rectangular wing has more of it near the tips."
+    },
+    {
+     "text": "It is smaller near the tip.",
+     "reply": "The downwash is strongest there. This is why a rectangular wing usually stalls first at the root.",
+     "right": true
+    }
+   ]
+  },
+  {
+   "ask": "Two wings have the same airfoil and the same angle above zero lift. One has an aspect ratio of 5, the other of 15. Which has the larger lift coefficient?",
+   "choices": [
+    {
+     "text": "The one with 5.",
+     "reply": "The shorter wing has more downwash for the same lift coefficient, so its sections work at a smaller angle."
+    },
+    {
+     "text": "The one with 15.",
+     "reply": "It has less downwash, so its sections work at a larger effective angle.",
+     "right": true
+    },
+    {
+     "text": "Both have the same, because the airfoil is the same.",
+     "reply": "The airfoil gives the lift for the effective angle. The downwash makes this angle different for the two wings."
+    }
+   ]
+  }
+ ],
+ "try": [
+  "Near 0.35 to 0.40, where \\(\\delta\\approx{{v:q.d}}\\).",
+  "For a taper of 1 at midspan, for 0.4 at about 60% of the half span, for 0.1 at about 90%, close to the tip. At the tip a stall is dangerous, because the ailerons are there.",
+  "It has moved inward, from about 80% to about 40% of the half span.",
+  "The aspect ratio. From 8 to 16 it halves \\(C_{D,i}\\) at the same \\(C_L\\). The taper changes it by some percent."
+ ]
+}
