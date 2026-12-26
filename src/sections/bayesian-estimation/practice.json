@@ -104,7 +104,7 @@
         "label": "Standard deviation",
         "unit": "",
         "ans": 0.02669,
-        "tol": 0.01
+        "tol": 0.02
       }
     ],
     "hints": [

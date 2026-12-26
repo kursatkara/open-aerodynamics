@@ -214,6 +214,7 @@ const Play = (function () {
   }
 
   const num = (name, label, v, lo, hi, step, slide) => ({ name, label, v, lo, hi, step, slide });   // slide = [from, to, step] of its slider, where that differs
+  const whole = p => ({ ...p, whole: true });      // for a number of things: a typed fraction goes to the nearest step
   const CODE = { name: 'code', label: 'NACA airfoil, 4 or 5 digits', v: '2412', text: true };
   const stalls = v => (abs(v.a) > 12 ? ' At such an angle most real airfoils have stalled, which inviscid theory cannot show.' : '');
   const list = [];
@@ -224,7 +225,7 @@ const Play = (function () {
     const t = list.find(x => x.id === id), read = from => {
       const v = {}; t.params.forEach(p => {
         let x = from && from[p.name] != null ? from[p.name] : p.v;
-        if (p.lo != null) { x = Number(x); if (!isFinite(x) || x < p.lo || x > p.hi) no(`${p.label} must be from ${p.lo} to ${p.hi}.`.replace(/-/g, '−')); }
+        if (p.lo != null) { x = Number(x); if (!isFinite(x) || x < p.lo || x > p.hi) no(`${p.label} must be from ${p.lo} to ${p.hi}.`.replace(/-/g, '−')); if (p.whole) x = Math.min(p.hi, p.lo + p.step * Math.round((x - p.lo) / p.step)); }
         v[p.name] = typeof x === 'string' ? x.trim() : x;
       }); return v;
     }, v = read(values);
@@ -258,7 +259,7 @@ const Play = (function () {
   const mix = (k, from, to) => `color-mix(in srgb, var(--${to}) ${(100 * max(0, min(1, k || 0))).toFixed(1)}%, var(--${from}))`;
   const tint = M => (M <= 1 ? mix(M, 'flow-slow', 'flow-sub') : mix((M - 1) / 3, 'flow-super', 'flow-fast'));
 
-  const kit = { G, nice, K, BLUE, RED, GREEN, ORANGE, GRAY, BODY, rad, deg, range, fx, solve, stream, cut, stalls, num, CODE, T0, p0, ease, slope, terms, rows, OLD, tx, n, sci, wrap, mix, tint, beyond };
+  const kit = { G, nice, K, BLUE, RED, GREEN, ORANGE, GRAY, BODY, rad, deg, range, fx, solve, stream, cut, stalls, num, whole, CODE, T0, p0, ease, slope, terms, rows, OLD, tx, n, sci, wrap, mix, tint, beyond };
   const calc = { foil, shock, fan, nu: nuOf, mu, diamond, panels, machOf, areaRatio, pShock, mShock, p0Shock, turn: turnOf, betaMax: betaOf };
   return { kit, calc, list, build, refuse, add: t => list.push(t) };
 })();
@@ -485,7 +486,7 @@ const SINDY = (() => {
 })();
 
 (function () {
-  const { K, BLUE, ORANGE, RED, GRAY, range, fx, num, terms, OLD, tx, n } = Play.kit, { sqrt, max, min, abs, round, sin } = Math, S = SINDY, H = 0.05;
+  const { K, BLUE, ORANGE, RED, GRAY, range, fx, num, whole, terms, OLD, tx, n } = Play.kit, { sqrt, max, min, abs, round, sin } = Math, S = SINDY, H = 0.05;
   /* ---------- find the law ---------- */
   /* A model swings with the angle x and the rate y, both measured with noise. The equations are found by sparse regression among ten terms. */
   const SYS = {
@@ -502,7 +503,7 @@ const SINDY = (() => {
   const BASE = { sys: 'Capsule', s: 2, t: 30, k: 2, cut: 0.05, weak: false, a: 1.6 };
   Play.add({
     id: 'find-the-law', name: 'Find the law', theory: { solve },
-    params: [{ name: 'sys', label: 'What swings', v: NAMES[0], of: NAMES }, num('s', 'Noise, percent', 2, 0, 15, 0.5), num('t', 'Length of the record', 30, 4, 30, 1), num('a', 'Start angle', 1.6, 0.3, 1.8, 0.05), num('k', 'Smoothing, half width', 2, 0, 15, 1), num('cut', 'Threshold', 0.05, 0, 1.2, 0.01), { name: 'weak', label: 'Weak form, no derivatives', v: false }],
+    params: [{ name: 'sys', label: 'What swings', v: NAMES[0], of: NAMES }, num('s', 'Noise, percent', 2, 0, 15, 0.5), num('t', 'Length of the record', 30, 4, 30, 1), num('a', 'Start angle', 1.6, 0.3, 1.8, 0.05), whole(num('k', 'Smoothing, half width', 2, 0, 15, 1)), num('cut', 'Threshold', 0.05, 0, 1.2, 0.01), { name: 'weak', label: 'Weak form, no derivatives', v: false }],
     play: {
       about: 'Measure a swinging model, and let sparse regression write down its equation of motion.', still: true, glide: [],
       carry: v => ({ ...v, t: round(v.t), k: round(v.k) }),

@@ -1,5 +1,5 @@
 (function () {
-  const { K, BLUE, ORANGE, RED, GRAY, range, fx, num, terms, rows, OLD, tx, n } = Play.kit, { max, min, round, sqrt, PI, sin, log10, log2, ceil, abs } = Math;
+  const { K, BLUE, ORANGE, RED, GRAY, range, fx, num, whole, terms, rows, OLD, tx, n } = Play.kit, { max, min, round, sqrt, PI, sin, log10, log2, ceil, abs } = Math;
   /* ---------- linearize Burgers' equation ---------- */
   /* u_t + u u_x = u_xx / Re in six sine waves, and the linear system in which products of the amplitudes up to a given order are unknowns (qubits.js). */
   const START = { 'one wave': [1, 0, 0, 0, 0, 0], 'two waves': [0.8, 0.6, 0, 0, 0, 0], 'two waves, one negative': [0.8, -0.6, 0, 0, 0, 0] }, memo = {}, keys = [], one = (v, order) => { const k = [v.start, v.Re, v.T, order].join('|'); if (!memo[k]) { if (keys.length > 200) delete memo[keys.shift()]; keys.push(k); const r = QC.carleman(START[v.start], { nu: 1 / v.Re, T: max(0.01, v.T), order }); r.err = sqrt(r.exact.reduce((s, a, i) => s + (a - r.lin[i]) ** 2, 0) / r.exact.reduce((s, a) => s + a * a, 0)); memo[k] = r; } return memo[k]; };
@@ -7,7 +7,7 @@
   const BASE = { start: 'one wave', Re: 2, T: 1, order: 2 };
   Play.add({
     id: 'linearize-burgers', name: 'Linearize Burgers’ equation', theory: { state },
-    params: [num('Re', 'Reynolds number', 2, 0.5, 20, 0.5), num('T', 'Time', 1, 0.1, 4, 0.1), num('order', 'Order of the linear system', 2, 1, 5, 1), { name: 'start', label: 'Start', v: 'one wave', of: Object.keys(START) }],
+    params: [num('Re', 'Reynolds number', 2, 0.5, 20, 0.5), num('T', 'Time', 1, 0.1, 4, 0.1), whole(num('order', 'Order of the linear system', 2, 1, 5, 1)), { name: 'start', label: 'Start', v: 'one wave', of: Object.keys(START) }],
     play: {
       about: 'A quantum computer needs a linear system. Products of the unknowns become new unknowns. When does this give the right flow?', still: true, glide: ['T', 'Re'], carry: v => ({ ...v, order: round(v.order) }),
       runs: [{ name: 'Let time run', path: () => [{ set: { T: 0.1 }, s: 0 }, { set: { T: 4 }, s: 8 }] }],

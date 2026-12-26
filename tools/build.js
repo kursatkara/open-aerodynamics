@@ -31,6 +31,8 @@ function fonts() {
 
 /* ---------- finding the way: themes, the menu, the line that says where a page is, and the words for the search ---------- */
 // a part belongs to a theme (its group), and a theme has the color --t1 ... --t4 (class t1 ... t4)
+// the page with the key equations of a section; its id is not the same in every section
+const keysOf = S => { const m = /<section class="page[^"]*" id="([\w-]+)" data-title="Key equations/.exec(rd(`src/sections/${S.slug}/section.html`)); if (!m) throw new Error(S.slug + ': no page with the key equations'); return m[1]; };
 const themes = site.themes.map((g, i) => ({ ...g, cls: 't' + (i + 1), parts: site.parts.filter(p => p.group === g.name) })), themeOf = p => themes.find(g => g.name === p.group), partOf = P => (P.part ? site.parts.find(p => p.n === P.part) : sections.find(s => s.slug === P.section).part);
 if (themes.reduce((n, g) => n + g.parts.length, 0) !== site.parts.length) throw new Error('a part has a group that is not in themes');
 const plays = site.playgrounds.map(P => ({ ...P, of: partOf(P) })).sort((a, b) => a.of.n - b.of.n);
@@ -81,12 +83,14 @@ function section(S, set) {
     dialogs.push(`<template id="hints${n}">${p.hints.map(h => `<p>${h}</p>`).join('')}</template><template id="sol${n}">${p.solution}</template>`);
     return `<article class="prob" data-n="${n}" data-b="${name('prob' + p.title)}"><h3><span>${n}</span> ${p.title}${p.graduate ? ' <small class="note">graduate</small>' : ''}</h3>${p.text}<div class="ans" data-b="${name('ans' + p.title)}">${p.parts.map((q, i) => `<label for="p${n}-${i}">${q.label} = <input id="p${n}-${i}" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" data-a="${q.ans}" data-tol="${q.tol}"> ${q.unit}</label>`).join('')}<button type="button" class="btn go">Check</button><button type="button" class="btn hint">Hint</button><button type="button" class="btn sol">Solution</button></div><p class="fb" role="status"></p><div class="lines" data-b="${name('lines' + p.title)}">${RULES}</div></article>`;
   }
+  // the numbers of equations, also in the hints and solutions
+  const refs = t => t.replace(/\{\{ref:([\w-]+)\}\}/g, (m, k) => `(${pick(number, k, 'equation number')})`);
   const pages = [];
   for (const [, cls, id, title, inner] of src.matchAll(/<section class="((?:page|slide)[^"]*)" id="([\w-]+)" data-title="([^"]*)">([\s\S]*?)<\/section>/g)) {
     const name = t => named(id, t);
     let h = inner.replace(/<(p|h[1-3]|li|table|dl)\b([^>]*)>/g, (m, tag, rest, i) => `<${tag}${rest} data-b="${name(tag + inner.slice(i, inner.indexOf(`</${tag}>`, i)))}">`)
       .replace(/<div class="(eq|key|lines|space[^"]*)">/g, (m, c, i, all) => `<div class="${c}" data-b="${name(c + all.slice(i, all.indexOf('</div>', i)).replace(/ data-b="[^"]*"/g, ''))}">`);
-    h = h.replace(/\{\{(eq|tex|fig|prob):([\w-]+)\}\}/g, (m, t, k) => (t === 'fig' ? figure(k, name('fig' + k)) : t === 'prob' ? problem(+k, name) : eq(k, t === 'eq', name('eq' + k)))).replace(/\{\{ref:([\w-]+)\}\}/g, (m, k) => `(${pick(number, k, 'equation number')})`).replace(/\{\{notebook\}\}/g, colab(S.notebook));
+    h = refs(h.replace(/\{\{(eq|tex|fig|prob):([\w-]+)\}\}/g, (m, t, k) => (t === 'fig' ? figure(k, name('fig' + k)) : t === 'prob' ? problem(+k, name) : eq(k, t === 'eq', name('eq' + k))))).replace(/\{\{notebook\}\}/g, colab(S.notebook));
     h = h.replace(/(<div class="lines"[^>]*>(?:<span>[^<]*<\/span>)?)(?=<\/div>)/g, '$1' + RULES);
     pages.push({ cls, id, title, slide: cls.startsWith('slide'), html: val(h) });
   }
@@ -102,8 +106,9 @@ function section(S, set) {
   // the sections before and after it in the same part
   const l = S.part.sections, i = l.findIndex(q => q.slug === S.slug), inPart = [[l[i - 1], 'Before'], [l[i + 1], 'Next']].filter(([q]) => q).map(([q, t]) => `<li><a href="${q.slug}.html">${t}: ${q.title}</a></li>`).join('');
   const g = themeOf(S.part), all = sections.map(q => ({ title: q.title, url: q.slug + '.html' })), k = sections.indexOf(S), crumb = trail([['Home', '../index.html'], [g.name, `../index.html#theme-${g.cls}`, g.cls], [S.part.title, `../index.html#part-${S.part.n}`], [S.title]], `<span class="count">Section ${i + 1} of ${l.length}</span>`);
-  const main = fill(rd('src/templates/section.html'), { ...S, crumb, steps: beside(all[k - 1], all[k + 1], 'Sections before and after'), beside: inPart, looks: Object.entries(JSON.parse(rd('src/looks.json'))).map(([k, v]) => `<button type="button" data-look="${k}" data-lines="${v.lines}" aria-pressed="false"><i style="background:${v.l.paper};--b:${v.l.bar};--a:${v.l.accent}"></i>${v.name}</button>`).join(''), notebook: colab(S.notebook), ask: esc(ask(S.title)), license: LICENSE, notes: wrap(notes), slides: wrap(slides), notes_toc: toc(notes), slides_toc: toc(slides), dialogs: val(dialogs.join('\n')), data: JSON.stringify(data).replace(/</g, '\\u003c') });
+  const main = fill(rd('src/templates/section.html'), { ...S, crumb, steps: beside(all[k - 1], all[k + 1], 'Sections before and after'), beside: inPart, looks: Object.entries(JSON.parse(rd('src/looks.json'))).map(([k, v]) => `<button type="button" data-look="${k}" data-lines="${v.lines}" aria-pressed="false"><i style="background:${v.l.paper};--b:${v.l.bar};--a:${v.l.accent}"></i>${v.name}</button>`).join(''), notebook: colab(S.notebook), ask: esc(ask(S.title)), license: LICENSE, notes: wrap(notes), slides: wrap(slides), notes_toc: toc(notes), slides_toc: toc(slides), dialogs: val(refs(dialogs.join('\n'))), data: JSON.stringify(data).replace(/</g, '\\u003c') });
   let html = shell({ out, title: `${S.title} · ${site.name}`, description: S.description, image: S.slug + '-preview.png', body: 'reader', here: 'Topics', part: S.part.n, styles: [assets.style, set.css], controls, main, scripts: [js] });
+  const left = /\{\{[^}]*\}\}/.exec(html); if (left) throw new Error(`${S.slug}: ${left[0]} was not filled in`);
   write(out, set(html, S.slug)); return { out, notes: notes.length, slides: slides.length };
 }
 
@@ -111,7 +116,7 @@ function section(S, set) {
 function playground(P) {
   const S = sections.find(s => s.slug === P.section), dir = `src/playgrounds/${P.slug}/`, out = `playgrounds/${P.slug}.html`;
   const js = script(`play-${P.slug}.js`, ['src/shared/figures.js', 'src/shared/airfoil.js', ...(P.scripts || []).map(f => 'src/shared/' + f), dir + 'figure.js', 'src/shared/texmath.js', ...NAV, 'src/shared/playground.js']);
-  const related = `<li><a href="../learn/${S.slug}.html">${S.title}</a><span>The section with the derivation, examples and practice problems.</span></li><li><a href="../learn/${S.slug}.html#n-reference">Key equations</a><span>The relations used here, on one page.</span></li>`;
+  const related = `<li><a href="../learn/${S.slug}.html">${S.title}</a><span>The section with the derivation, examples and practice problems.</span></li><li><a href="../learn/${S.slug}.html#${keysOf(S)}">Key equations</a><span>The relations used here, on one page.</span></li>`;
   const p = partOf(P), g = themeOf(p), i = plays.findIndex(q => q.slug === P.slug), to = q => q && { title: q.title, url: q.slug + '.html' }, crumb = trail([['Home', '../index.html'], ['Playgrounds', '../index.html#playgrounds'], [g.name, `../index.html#play-${g.cls}`, g.cls], [P.title]]);
   write(out, shell({ out, here: 'Playgrounds', part: p.n, title: `${P.title} Playground · ${site.name}`, description: P.description, image: S.slug + '-preview.png', styles: [assets.style, asset('playground.css', rd('src/shared/playground.css'))], main: fill(rd('src/templates/playground.html'), { title: P.title, crumb, steps: beside(to(plays[i - 1]), to(plays[i + 1]), 'Playgrounds before and after'), image_alt: esc(P.image_alt), related, footer: FOOT }), scripts: [js] }));
 }
@@ -131,7 +136,7 @@ function home() {
   const topics = themes.map(g => `<section class="theme ${g.cls}" id="theme-${g.cls}" aria-labelledby="h-${g.cls}"><header><h3 id="h-${g.cls}">${g.name}</h3><p>${g.about}</p></header><div class="parts">${g.parts.map(part).join('')}</div></section>`).join('\n');
   const tile = P => `<li><a class="tile" href="playgrounds/${P.slug}.html">${picture(P.slug, 'th-' + P.slug)}<span><b>${P.title}</b><small>${P.of.title}</small></span></a></li>`;
   const playgrounds = themes.map(g => { const l = plays.filter(P => themeOf(P.of) === g); return `<section class="theme ${g.cls}" id="play-${g.cls}" aria-labelledby="p-${g.cls}"><header><h3 id="p-${g.cls}">${g.name}</h3><p>${l.length} playgrounds</p></header><ul class="tiles">${l.map(tile).join('')}</ul></section>`; }).join('\n');
-  const keys = themes.map(g => `<div class="${g.cls}"><h3>${g.name}</h3>${g.parts.map(p => `<p><b>${p.title}</b> ${p.sections.map(S => `<a href="learn/${S.slug}.html#n-reference">${S.title}</a>`).join(', ')}</p>`).join('')}</div>`).join('');
+  const keys = themes.map(g => `<div class="${g.cls}"><h3>${g.name}</h3>${g.parts.map(p => `<p><b>${p.title}</b> ${p.sections.map(S => `<a href="learn/${S.slug}.html#${keysOf(S)}">${S.title}</a>`).join(', ')}</p>`).join('')}</div>`).join('');
   const list = themes.map(g => ({ name: g.map, parts: g.parts.map(p => ({ n: p.n, title: p.title, short: p.short, count: p.sections.length })) })), first = site.parts[0], nb = site.tools.filter(([t]) => /^Colab/.test(t)).length;
   write('index.html', shell({ out: 'index.html', title: `${site.name}: ${site.tagline.toLowerCase()}`, description: `${site.tagline}. Notes and slides to write on, live figures, playgrounds, practice problems and notebooks in aerodynamics, by ${site.author}, ${site.affiliation}.`, image: 'home-preview.png', styles: [assets.style, asset('home.css', rd('src/shared/home.css'))], main: fill(rd('src/templates/home.html'), { ...site, count: `${site.parts.length} topics, ${sections.length} sections with notes, slides and practice, ${plays.length} playgrounds`, map: FLOWMAP.svg(list, 5 * Math.PI / 180), box: `0 0 ${FLOWMAP.W} ${FLOWMAP.H}`, themes: JSON.stringify(list), first: `${first.n} · ${first.group}`, first_title: first.title, first_text: first.summary, first_pic: picture(first.picture, 'show-' + first.picture), first_url: `playgrounds/${first.picture}.html`, first_go: `See its ${first.sections.length} sections`, topics, jump_topics: jump('theme'), jump_plays: jump('play'), playgrounds, notebooks: nb, tools: site.tools.filter(([t]) => !/^Colab/.test(t)).map(item).join(''), paths: site.paths.map(P => item([P.title, `paths/${P.slug}.html`, P.summary])).join(''), keys, footer: FOOT }), scripts: [script('home.js', ['src/shared/flowmap.js', 'src/shared/thumbs.js', 'src/shared/home.js', ...NAV])] }));
 }
@@ -181,7 +186,7 @@ async function main() {
     const ids = new Map(); return html.replace(/MJX-(\d+)-/g, (m, n) => { if (!ids.has(n)) ids.set(n, ids.size + 1); return `MJX-${ids.get(n)}-`; });      // numbered by page, so that one page does not change with another
   };
   MJ.tex2svg('x'); set.css = asset('math.css', A.textContent(MJ.svgStylesheet()));
-  for (const S of sections) for (const [, id, t] of rd(`src/sections/${S.slug}/section.html`).replace(/<!--[\s\S]*?-->/g, '').matchAll(/<section class="page[^"]*" id="([\w-]+)" data-title="([^"]*)"/g)) if (t !== S.title && !/^n-(practice|reference)/.test(id)) words.push([t, `learn/${S.slug}.html#${id}`, 'Page', S.title, themeOf(S.part).cls, '']);
+  for (const S of sections) for (const [, id, t] of rd(`src/sections/${S.slug}/section.html`).replace(/<!--[\s\S]*?-->/g, '').matchAll(/<section class="page[^"]*" id="([\w-]+)" data-title="([^"]*)"/g)) if (t !== S.title && !/^n-practice/.test(id) && !/^Key equations/.test(t)) words.push([t, `learn/${S.slug}.html#${id}`, 'Page', S.title, themeOf(S.part).cls, '']);
   searchIndex(); for (const S of sections) { const r = section(S, set); console.log(r.out, r.notes, 'pages,', r.slides, 'slides'); } site.playgrounds.forEach(playground); site.paths.forEach(coursePath); home(); offline(); console.log('docs/ written');
 }
 module.exports = { site, sections, OUT, ROOT, load, build: main };

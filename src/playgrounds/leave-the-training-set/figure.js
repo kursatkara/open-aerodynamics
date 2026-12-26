@@ -1,5 +1,5 @@
 (function () {
-  const { K, BLUE, ORANGE, RED, GRAY, range, fx, num, terms, rows, OLD, tx, n } = Play.kit, { max, min, round, abs, sqrt, cos, sin, PI, log10 } = Math;
+  const { K, BLUE, ORANGE, RED, GRAY, range, fx, num, whole, terms, rows, OLD, tx, n } = Play.kit, { max, min, round, abs, sqrt, cos, sin, PI, log10 } = Math;
   /* ---------- leave the training set ---------- */
   /* A Fourier neural operator for Burgers' equation, trained on sums of four waves with the size 0.5 and no mean velocity (operator.js), against the
      pseudo-spectral solver of the same file. The operator can be applied up to five times, each time to its own output. */
@@ -9,7 +9,7 @@
   const BASE = { t: 1, s: 3, w: 4, z: 0.5, c: 0, sym: false }, same = v => v.w <= 4 && abs(v.z - 0.5) < 0.026 && (abs(v.c) < 0.001 || v.sym) && v.t === 1;
   Play.add({
     id: 'leave-the-training-set', name: 'Leave the training set', theory: { runs, spec, same },
-    params: [num('t', 'Applied how many times', 1, 0, 5, 1), num('s', 'Input function', 3, 1, 30, 1), num('w', 'Waves in the input', 4, 1, 8, 1), num('z', 'Size of the input', 0.5, 0.1, 1, 0.05), num('c', 'Mean velocity', 0, -0.5, 0.5, 0.05), { name: 'sym', label: 'Take the mean out first', v: false }],
+    params: [whole(num('t', 'Applied how many times', 1, 0, 5, 1)), whole(num('s', 'Input function', 3, 1, 30, 1)), whole(num('w', 'Waves in the input', 4, 1, 8, 1)), num('z', 'Size of the input', 0.5, 0.1, 1, 0.05), num('c', 'Mean velocity', 0, -0.5, 0.5, 0.05), { name: 'sym', label: 'Take the mean out first', v: false }],
     play: {
       about: 'A neural operator predicts how waves steepen. It was trained on four waves of the size 0.5. Change the input until it fails.', still: true, glide: ['z', 'c'], carry: v => ({ ...v, t: round(v.t), s: round(v.s), w: round(v.w) }),
       runs: [{ name: 'Change the size', path: () => [{ set: { z: 0.1 }, s: 0 }, { set: { z: 1 }, s: 6 }] }],

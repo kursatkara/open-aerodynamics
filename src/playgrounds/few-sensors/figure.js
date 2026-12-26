@@ -1,5 +1,5 @@
 (function () {
-  const { K, BLUE, RED, ORANGE, GRAY, range, fx, num, terms, rows, OLD, tx, n } = Play.kit, { sqrt, max, min, abs, round, log10 } = Math;
+  const { K, BLUE, RED, ORANGE, GRAY, range, fx, num, whole, terms, rows, OLD, tx, n } = Play.kit, { sqrt, max, min, abs, round, log10 } = Math;
   /* ---------- the wake from a few sensors ---------- */
   /* Each sensor gives v' at one point of the grid with a random error. The readings of a sensor at a time stay the same when something
      else changes. The Kalman filter has listened since t = 0, every 0.25 D/U. */
@@ -14,7 +14,7 @@
   const BASE = { p: 4, r: 4, s: 2, t: 9, place: 'Chosen by QR', how: METHODS[0] }, pc = e => (e > 9.99 ? '> 999%' : `${fx(100 * e, 0)}%`);
   Play.add({
     id: 'few-sensors', name: 'Few sensors', theory: { solve },
-    params: [num('p', 'Sensors p', 4, 1, MOST, 1), num('r', 'Modes r', 4, 1, 12, 1), num('s', 'Noise of a sensor, % of U', 2, 0, 20, 1), num('t', 'Time tU/D', 9, 0, END, DT), { name: 'place', label: 'Places', v: 'Chosen by QR', of: ['Chosen by QR', 'On the center line', 'In a column', 'By hand'] }, { name: 'how', label: 'Method', v: METHODS[0], of: METHODS }, ...START.flatMap(([x, y], i) => [{ ...num('x' + i, '', x, 0, 80, 1), hidden: true }, { ...num('y' + i, '', y, 0, 32, 1), hidden: true }])],
+    params: [whole(num('p', 'Sensors p', 4, 1, MOST, 1)), whole(num('r', 'Modes r', 4, 1, 12, 1)), num('s', 'Noise of a sensor, % of U', 2, 0, 20, 1), num('t', 'Time tU/D', 9, 0, END, DT), { name: 'place', label: 'Places', v: 'Chosen by QR', of: ['Chosen by QR', 'On the center line', 'In a column', 'By hand'] }, { name: 'how', label: 'Method', v: METHODS[0], of: METHODS }, ...START.flatMap(([x, y], i) => [{ ...num('x' + i, '', x, 0, 80, 1), hidden: true }, { ...num('y' + i, '', y, 0, 32, 1), hidden: true }])],
     play: {
       about: 'Drag the sensors in the wake of a cylinder and watch how well the whole flow is rebuilt from their few readings.', still: true, glide: ['t', 's'],
       carry: v => ({ ...v, p: round(v.p), r: round(v.r), t: round(v.t / DT) * DT }),

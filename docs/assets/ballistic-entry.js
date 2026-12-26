@@ -274,7 +274,7 @@ const FIG = (() => {
   add('flown', { w: 704, h: 312, label: 'Peak deceleration and peak convective heating of six capsules: published values against the straight-path solution and the integrated path, on logarithmic scales. The integrated deceleration is between 16 percent below and 26 percent above the published one; the straight path is higher still at shallow entry.', draw() {
     const lg = Math.log10; let s = ''; [[58, 'a', 'aAE', 'a', 4, 100, [5, 10, 20, 50, 100], 'peak deceleration, g'], [412, 'q', 'qAE', 'q', 15, 2000, [20, 50, 100, 200, 500, 1000, 2000], 'peak heating, W/cm²']].forEach(([x0, pub, ae, num, lo, hi, tk, name]) => {
       const G = frame({ x0, y0: 14, w: 270, h: 244, xmin: lg(lo), xmax: lg(hi), ymin: lg(lo), ymax: lg(hi), xt: tk.map(lg), yt: tk.map(lg), fx: v => f(10 ** v, 0), fy: v => f(10 ** v, 0), xlab: 'published: ' + name, ylab: 'computed', dx: 40 }); s += G.svg + line([G.X(lg(lo)), G.Y(lg(lo))], [G.X(lg(hi)), G.Y(lg(hi))], 'mach', 1.6);
-      FLOWN.forEach((c, i) => { const T = theory(c), X = G.X(lg(c[pub])), y1 = G.Y(lg(T[ae])), y2 = G.Y(lg(T[num])); s += line([X, y1], [X, y2], 'mach', 1.2) + dot([X, y1], 'exp', 4.5, true) + dot([X, y2], 'accent', 5) + text([X + 8, max(y1, y2) + (i === 4 ? 15 : 12)], c.name.replace('Mars ', ''), { cls: 'tick', halo: true, at: i === 5 && pub === 'q' ? 'end' : 'start' }); });
+      FLOWN.forEach((c, i) => { const T = theory(c), X = G.X(lg(c[pub])), y1 = G.Y(lg(T[ae])), y2 = G.Y(lg(T[num])); s += line([X, y1], [X, y2], 'mach', 1.2) + dot([X, y1], 'exp', 4.5, true) + dot([X, y2], 'accent', 5) + text([X + (i === 3 && pub === 'a' ? -8 : 8), max(y1, y2) + (i === 4 ? 15 : 12)], c.name.replace('Mars ', ''), { cls: 'tick', halo: true, at: i === (pub === 'q' ? 5 : 3) ? 'end' : 'start' }); });
       s += dot([x0 + 14, 32], 'accent', 5) + text([x0 + 26, 36], 'integrated path', { cls: 'axlab', halo: true }) + dot([x0 + 14, 52], 'exp', 4.5, true) + text([x0 + 26, 56], 'straight path', { cls: 'axlab', halo: true }); }); return s; } });
 
   /* ---------- lift and the corridor ---------- */
@@ -1173,7 +1173,7 @@ const Export = (() => {
   const figs = [...document.querySelectorAll('figure[data-fig]')].map(el => {
     const name = el.dataset.fig, def = FIG.list[name], F = { el, name, key: el.closest('.page,.slide').id + '/' + name, svg: el.querySelector('svg'), S: FIG.initial(name), first: FIG.initial(name) }, rail = el.querySelector('.rail'); if (!def.specs) return F;
     const syncs = def.specs.map(s => { const c = document.createElement('div'), i = document.createElement('input'), l = document.createElement('label'), o = document.createElement('output'); c.className = 'ctl'; i.type = 'range'; i.min = s.min; i.max = s.max; i.step = s.step; i.id = F.key.replace('/', '-') + '-' + s.k; l.htmlFor = i.id; l.textContent = s.label; l.append(o); c.append(l, i); rail.prepend(c); if (rail.children.length > 1) rail.insertBefore(c, rail.querySelector('.online'));
-      i.oninput = () => { F.S[s.k] = +i.value; F.soon(); keepFigs(); }; return () => { i.value = F.S[s.k]; o.textContent = FIG.f(F.S[s.k], s.dec) + (s.unit === '°' ? '°' : ' ' + s.unit); i.setAttribute('aria-valuetext', o.textContent); }; });
+      i.oninput = () => { F.S[s.k] = +i.value; F.soon(); keepFigs(); }; return () => { i.value = F.S[s.k]; o.textContent = s.show ? s.show(F.S[s.k]) : FIG.f(F.S[s.k], s.dec) + (s.unit === '°' ? '°' : ' ' + s.unit); i.setAttribute('aria-valuetext', o.textContent); }; });
     let wait = 0; F.draw = () => { wait = 0; F.svg.innerHTML = FIG.svg(name, F.S); syncs.forEach(f => f()); }; F.soon = () => { if (!wait) wait = requestAnimationFrame(F.draw); }; F.set = v => { for (const s of def.specs) if (v && isFinite(v[s.k])) F.S[s.k] = min(s.max, max(s.min, +v[s.k])); F.draw(); }; F.draw(); return F;
   }), changed = F => F.draw && Object.keys(F.first).some(k => F.first[k] !== F.S[k]);
   const fields = [...document.querySelectorAll('.ans input')];
@@ -1184,7 +1184,7 @@ const Export = (() => {
   const dlg = $('dlg'), show = (title, html) => { $('dlgT').textContent = title; $('dlgB').replaceChildren(html); dlg.showModal(); dlg.scrollTop = 0; }; $('dlgX').onclick = () => dlg.close(); dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
   document.querySelectorAll('.prob').forEach(p => {
     const n = p.dataset.n, name = `Problem ${n}`, l = [...p.querySelectorAll('.ans input')], fb = p.querySelector('.fb'), hints = [...$('hints' + n).content.children]; let k = 0, tries = 0;
-    const read = i => parseFloat(i.value.replace(/[−–]/g, '-').replace(',', '.'));
+    const read = i => { const t = i.value.replace(/[−–]/g, '-').replace(/,/g, '.'), q = /^\s*(-?[\d.]+)\s*\/\s*([\d.]+)\s*$/.exec(t); return q ? q[1] / q[2] : parseFloat(t); };
     const judge = () => {
       const ok = l.map(i => { const v = read(i), a = +i.dataset.a; return !i.value.trim() ? null : Math.abs(v - a) <= Math.abs(a) * i.dataset.tol; }); l.forEach((i, j) => { i.classList.toggle('ok', ok[j] === true); i.classList.toggle('no', ok[j] === false); }); if (ok.every(x => x === null)) { fb.textContent = 'Enter an answer first.'; return; } tries++;
       const bad = l.find((i, j) => ok[j] === false), sign = bad && Math.abs(read(bad) + +bad.dataset.a) <= Math.abs(+bad.dataset.a) * bad.dataset.tol;

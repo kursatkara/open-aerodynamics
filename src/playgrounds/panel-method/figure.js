@@ -1,5 +1,5 @@
 (function () {
-  const C = Play.calc, { G, BLUE, RED, GREEN, ORANGE, GRAY, BODY, rad, deg, range, fx, solve, stream, cut, num, terms, rows, OLD, tx, n } = Play.kit;
+  const C = Play.calc, { G, BLUE, RED, GREEN, ORANGE, GRAY, BODY, rad, deg, range, fx, solve, stream, cut, num, whole, terms, rows, OLD, tx, n } = Play.kit;
   const { around } = Play.layers;
   const { sin, cos, sqrt, abs, PI, min, max, hypot } = Math;
   /* ---------- an airfoil to shape ---------- */
@@ -21,7 +21,7 @@
   const critical = cp => (cp >= 0 ? null : solve(M => cp / sqrt(1 - M * M) - 2 / (G * M * M) * (((1 + 0.2 * M * M) / 1.2) ** 3.5 - 1), 0.999, 0.05));
   Play.add({
     id: 'panel-method', name: 'Panel method',
-    params: [{ name: 'start', label: 'Start from', v: 'NACA 2412', of: [...Object.keys(START), 'Your own'] }, num('a', 'α, degrees', 4, -8, 14, 0.5), num('N', 'Panels', 100, 10, 140, 2), { name: 'field', label: 'Streamlines', v: true },
+    params: [{ name: 'start', label: 'Start from', v: 'NACA 2412', of: [...Object.keys(START), 'Your own'] }, num('a', 'α, degrees', 4, -8, 14, 0.5), whole(num('N', 'Panels', 100, 10, 140, 2)), { name: 'field', label: 'Streamlines', v: true },
       ...SIX.map((k, i) => ({ ...num(k, k, START['NACA 2412'][i], i < 3 ? -0.05 : -0.22, i < 3 ? 0.22 : 0.08, 0.001), hidden: true }))],
     play: {
       about: 'Drag the round handles to shape an airfoil, and watch its Cp, lift, pitching moment and critical Mach number follow.',

@@ -1,5 +1,5 @@
 (function () {
-  const { K, BLUE, RED, ORANGE, GRAY, range, fx, num, terms, rows, OLD, tx, n } = Play.kit, { sqrt, max, min, abs, log10, round, PI, cos, sin, hypot } = Math;
+  const { K, BLUE, RED, ORANGE, GRAY, range, fx, num, whole, terms, rows, OLD, tx, n } = Play.kit, { sqrt, max, min, abs, log10, round, PI, cos, sin, hypot } = Math;
   /* ---------- POD of a cylinder wake ---------- */
   /* Snapshots of u and v at 81 x 33 points, rebuilt from the harmonics in wake.js, with random errors in % of the rms fluctuation. The
      coefficients of a mode are drawn from the flow without noise. Energies in U^2 D^2, the mean over time of the square of a coefficient. */
@@ -14,7 +14,7 @@
   const miss = (S, v) => { let e = 0, s = 0; for (let k = 0; k < 24; k++) { const x = flow({ ...v, t: k / 24 / Z.St }), y = built(S, v, x), p = v.mean ? size : 0; s += NU.dot(x, x) - p; for (let i = 0; i < x.length; i++) e += (x[i] - y[i]) ** 2; } return sqrt(e / s); };      // over one period, in parts of the fluctuation
   Play.add({
     id: 'wake-modes', name: 'Wake modes', theory: { solve, miss },
-    params: [num('t', 'Time tU/D', 10, 0, 24, 0.25), num('r', 'Number of modes r', 2, 0, 12, 1), num('j', 'Mode shown', 1, 1, 8, 1), num('m', 'Number of snapshots', 40, 3, 60, 1), num('dt', 'Time between snapshots, D/U', 0.5, 0.05, 8, 0.05), num('noise', 'Noise, % of the fluctuation', 0, 0, 200, 10), { name: 'show', label: 'Velocity', v: 'v', of: ['u', 'v'] }, { name: 'mean', label: 'Keep the mean in the snapshots', v: false }],
+    params: [num('t', 'Time tU/D', 10, 0, 24, 0.25), whole(num('r', 'Number of modes r', 2, 0, 12, 1)), whole(num('j', 'Mode shown', 1, 1, 8, 1)), whole(num('m', 'Number of snapshots', 40, 3, 60, 1)), num('dt', 'Time between snapshots, D/U', 0.5, 0.05, 8, 0.05), num('noise', 'Noise, % of the fluctuation', 0, 0, 200, 10), { name: 'show', label: 'Velocity', v: 'v', of: ['u', 'v'] }, { name: 'mean', label: 'Keep the mean in the snapshots', v: false }],
     play: {
       about: 'Take snapshots of a vortex street, find the modes with the most energy, and rebuild the flow from a few of them.', still: true, glide: ['t', 'noise'],
       carry: v => ({ ...v, r: round(v.r), j: round(v.j), m: round(v.m) }),

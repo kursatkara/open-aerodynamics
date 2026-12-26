@@ -31,7 +31,7 @@
     "title": "The limit of weak jets",
     "graduate": true,
     "text": "<p>For small \\(c_\\mu\\) the lift of the jet flap is \\(2\\sqrt{\\pi c_\\mu}\\,\\delta\\). Find the lift coefficient for \\(c_\\mu=0.04\\) and \\(\\delta=40^\\circ\\), and its ratio to the reaction \\(c_\\mu\\delta\\).</p>",
-    "parts": [{ "label": "\\(c_l\\)", "unit": "", "ans": 0.495, "tol": 0.01 }, { "label": "ratio", "unit": "", "ans": 17.72, "tol": 0.01 }],
+    "parts": [{ "label": "\\(c_l\\)", "unit": "", "ans": 0.495, "tol": 0.02 }, { "label": "ratio", "unit": "", "ans": 17.72, "tol": 0.01 }],
     "hints": ["\\(\\delta=0.698\\)", "The ratio is \\(2\\sqrt{\\pi/c_\\mu}\\)."],
     "solution": "<div class=\"eq\">\\[ c_l=2\\sqrt{0.04\\pi}\\,(0.698)=\\mathbf{ {{v:p5.cl}}},\\qquad 2\\sqrt{\\pi/0.04}=\\mathbf{ {{v:p5.g}}} \\]</div><p>Weak jets give the most lift for each newton. But the ratio cannot grow without limit: a real jet mixes with the outer flow, and a weak one is gone after a short distance.</p>"
   },

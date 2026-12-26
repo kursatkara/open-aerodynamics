@@ -1,5 +1,5 @@
 (function () {
-  const { K, BLUE, ORANGE, GRAY, range, fx, num, terms, rows, OLD, tx, n } = Play.kit, { sqrt, max, min, abs, round, exp, log, PI } = Math, B = BAYES;
+  const { K, BLUE, ORANGE, GRAY, range, fx, num, whole, terms, rows, OLD, tx, n } = Play.kit, { sqrt, max, min, abs, round, exp, log, PI } = Math, B = BAYES;
   /* ---------- how much damping? ---------- */
   /* A model is released at 10 degrees and its angle is measured 20 times a second. Amplitude, frequency and damping ratio are unknown. A random
      walk (Metropolis) draws them from the posterior. The first quarter of the walk, at most 500 steps, is left out. */
@@ -12,7 +12,7 @@
   const BASE = { n: 20, s: 0.5, z: 3, prior: PRIORS[0], m: 4000, own: false };
   Play.add({
     id: 'pitch-damping', name: 'How much damping?', theory: { solve },
-    params: [num('n', 'Measured angles', 20, 6, 80, 1), num('s', 'Noise, degrees', 0.5, 0.1, 2, 0.1), num('z', 'True damping ratio, percent', 3, -1, 8, 0.5), { name: 'prior', label: 'Damping expected before the test', v: PRIORS[0], of: PRIORS }, num('m', 'Steps of the random walk', 4000, 20, 6000, 20), { name: 'own', label: 'Try my own values', v: false }, { ...num('gf', '', 2.02, 1.96, 2.04, 0.001), hidden: true }, { ...num('gz', '', 6, -2, 10, 0.1), hidden: true }],
+    params: [whole(num('n', 'Measured angles', 20, 6, 80, 1)), num('s', 'Noise, degrees', 0.5, 0.1, 2, 0.1), num('z', 'True damping ratio, percent', 3, -1, 8, 0.5), { name: 'prior', label: 'Damping expected before the test', v: PRIORS[0], of: PRIORS }, num('m', 'Steps of the random walk', 4000, 20, 6000, 20), { name: 'own', label: 'Try my own values', v: false }, { ...num('gf', '', 2.02, 1.96, 2.04, 0.001), hidden: true }, { ...num('gz', '', 6, -2, 10, 0.1), hidden: true }],
     play: {
       about: 'Release a model, measure its angle, and find out how well the damping is known.', still: true, glide: [],
       carry: v => ({ ...v, n: round(v.n), m: round(v.m) }),

@@ -360,7 +360,7 @@ const FIG = (() => {
     return s; } });
 
   add('live', { w: 704, h: 400, label: 'The wake with its sensors, the field rebuilt from them, and the error, for a chosen number of sensors, number of modes, noise and placement.',
-    specs: [{ k: 'p', label: 'Sensors p', unit: '', min: 1, max: 12, step: 1, v: 4, dec: 0 }, { k: 'r', label: 'Modes r', unit: '', min: 1, max: 12, step: 1, v: 4, dec: 0 }, { k: 's', label: 'Noise, % of U', unit: '%', min: 0, max: 20, step: 1, v: 2, dec: 0 }, { k: 'q', label: 'Placement (0 chosen, 1 to 20 random)', unit: '', min: 0, max: 20, step: 1, v: 0, dec: 0 }, { k: 't', label: 'Time tU/D', unit: '', min: 0, max: 12, step: 0.25, v: 3, dec: 2 }],
+    specs: [{ k: 'p', label: 'Sensors p', unit: '', min: 1, max: 12, step: 1, v: 4, dec: 0 }, { k: 'r', label: 'Modes r', unit: '', min: 1, max: 12, step: 1, v: 4, dec: 0 }, { k: 's', label: 'Noise, % of U', unit: '%', min: 0, max: 20, step: 1, v: 2, dec: 0 }, { k: 'q', label: 'Placement', unit: '', min: 0, max: 20, step: 1, v: 0, dec: 0, show: v => (v ? 'random ' + v : 'chosen') }, { k: 't', label: 'Time tU/D', unit: '', min: 0, max: 12, step: 0.25, v: 3, dec: 2 }],
     draw(V) {
       const P = V.q ? chance(40 + V.q)(V.p) : best(V.p, V.r), R = rebuild(P, V.r, V.s / 100, V.t, 1), at = put(14, 30, 33), sv = NU.svd(S.rows(P, V.r)).s; let s = text([14, 20], 'The flow and the sensors', { cls: 'state' }) + field(14, 30, 33, v(R.x), 0.6); P.forEach(q => { s += dot(at(q), 'ink', 4.6) + ring(at(q), 4.6, 'paper', 1.2); }); s += text([362, 20], `Rebuilt with ${V.r} mode${V.r > 1 ? 's' : ''}`, { cls: 'state' }) + field(362, 30, 33, v(R.field), 0.6);
       const e = S.parts(P, V.r, V.s / 100, R.K), F = frame({ x0: 60, y0: 206, w: 280, h: 140, xmin: 0.4, xmax: 12.6, ymin: -2, ymax: 1, xt: [1, 4, 8, 12], yt: [-2, -1, 0, 1], fy: y => ['1%', '10%', '100%', '1000%'][y + 2], xlab: 'number of modes', ylab: 'error', dx: 44 }); s += F.svg; span(12).forEach(k => { const z = S.error(P, k + 1, V.s / 100); if (z < 10 && z > 0.01) s += dot([F.X(k + 1), F.Y(log10(z))], k + 1 === V.r ? 'accent' : 'mach', k + 1 === V.r ? 6 : 3.6); });
@@ -1262,7 +1262,7 @@ const Export = (() => {
   const figs = [...document.querySelectorAll('figure[data-fig]')].map(el => {
     const name = el.dataset.fig, def = FIG.list[name], F = { el, name, key: el.closest('.page,.slide').id + '/' + name, svg: el.querySelector('svg'), S: FIG.initial(name), first: FIG.initial(name) }, rail = el.querySelector('.rail'); if (!def.specs) return F;
     const syncs = def.specs.map(s => { const c = document.createElement('div'), i = document.createElement('input'), l = document.createElement('label'), o = document.createElement('output'); c.className = 'ctl'; i.type = 'range'; i.min = s.min; i.max = s.max; i.step = s.step; i.id = F.key.replace('/', '-') + '-' + s.k; l.htmlFor = i.id; l.textContent = s.label; l.append(o); c.append(l, i); rail.prepend(c); if (rail.children.length > 1) rail.insertBefore(c, rail.querySelector('.online'));
-      i.oninput = () => { F.S[s.k] = +i.value; F.soon(); keepFigs(); }; return () => { i.value = F.S[s.k]; o.textContent = FIG.f(F.S[s.k], s.dec) + (s.unit === '°' ? '°' : ' ' + s.unit); i.setAttribute('aria-valuetext', o.textContent); }; });
+      i.oninput = () => { F.S[s.k] = +i.value; F.soon(); keepFigs(); }; return () => { i.value = F.S[s.k]; o.textContent = s.show ? s.show(F.S[s.k]) : FIG.f(F.S[s.k], s.dec) + (s.unit === '°' ? '°' : ' ' + s.unit); i.setAttribute('aria-valuetext', o.textContent); }; });
     let wait = 0; F.draw = () => { wait = 0; F.svg.innerHTML = FIG.svg(name, F.S); syncs.forEach(f => f()); }; F.soon = () => { if (!wait) wait = requestAnimationFrame(F.draw); }; F.set = v => { for (const s of def.specs) if (v && isFinite(v[s.k])) F.S[s.k] = min(s.max, max(s.min, +v[s.k])); F.draw(); }; F.draw(); return F;
   }), changed = F => F.draw && Object.keys(F.first).some(k => F.first[k] !== F.S[k]);
   const fields = [...document.querySelectorAll('.ans input')];
@@ -1273,7 +1273,7 @@ const Export = (() => {
   const dlg = $('dlg'), show = (title, html) => { $('dlgT').textContent = title; $('dlgB').replaceChildren(html); dlg.showModal(); dlg.scrollTop = 0; }; $('dlgX').onclick = () => dlg.close(); dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
   document.querySelectorAll('.prob').forEach(p => {
     const n = p.dataset.n, name = `Problem ${n}`, l = [...p.querySelectorAll('.ans input')], fb = p.querySelector('.fb'), hints = [...$('hints' + n).content.children]; let k = 0, tries = 0;
-    const read = i => parseFloat(i.value.replace(/[−–]/g, '-').replace(',', '.'));
+    const read = i => { const t = i.value.replace(/[−–]/g, '-').replace(/,/g, '.'), q = /^\s*(-?[\d.]+)\s*\/\s*([\d.]+)\s*$/.exec(t); return q ? q[1] / q[2] : parseFloat(t); };
     const judge = () => {
       const ok = l.map(i => { const v = read(i), a = +i.dataset.a; return !i.value.trim() ? null : Math.abs(v - a) <= Math.abs(a) * i.dataset.tol; }); l.forEach((i, j) => { i.classList.toggle('ok', ok[j] === true); i.classList.toggle('no', ok[j] === false); }); if (ok.every(x => x === null)) { fb.textContent = 'Enter an answer first.'; return; } tries++;
       const bad = l.find((i, j) => ok[j] === false), sign = bad && Math.abs(read(bad) + +bad.dataset.a) <= Math.abs(+bad.dataset.a) * bad.dataset.tol;

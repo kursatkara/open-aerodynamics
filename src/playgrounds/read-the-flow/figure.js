@@ -1,5 +1,5 @@
 (function () {
-  const { K, BLUE, ORANGE, RED, GRAY, range, fx, num, terms, rows, OLD, tx, n } = Play.kit, { max, min, round, abs, sqrt, log10, floor } = Math;
+  const { K, BLUE, ORANGE, RED, GRAY, range, fx, num, whole, terms, rows, OLD, tx, n } = Play.kit, { max, min, round, abs, sqrt, log10, floor } = Math;
   /* ---------- read the flow ---------- */
   /* A velocity profile on 2^n points is held by n qubits. N runs give N grid points at random with the probabilities u^2 / |u|^2 (qubits.js). */
   const FLOW = { 'jet': 'jet', 'shear layer': 'shear', 'wave': 'wave', 'vortex': 'vortex' }, memo = {}, keys = [], state = v => { const M = 2 ** round(v.n), N = round(10 ** v.s), k = [v.kind, M, N, round(v.seed)].join('|'); if (!memo[k]) { if (keys.length > 80) delete memo[keys.shift()]; keys.push(k); const u = QC.profile(FLOW[v.kind], M), norm = QC.encode(u).norm; memo[k] = { M, N, u, norm, ...QC.read(u, N, round(v.seed)), rule: 0.5 * sqrt(M / N), need: M / 4 / 1e-4 }; } return memo[k]; };
@@ -7,7 +7,7 @@
   const BASE = { kind: 'jet', n: 5, s: 3, seed: 1 };
   Play.add({
     id: 'read-the-flow', name: 'Read the flow', theory: { state },
-    params: [{ name: 'kind', label: 'Flow', v: 'jet', of: Object.keys(FLOW) }, num('n', 'Qubits', 5, 3, 8, 1), num('s', 'Measurements, power of 10', 3, 1, 6, 0.25), num('seed', 'Random start', 1, 1, 9, 1)],
+    params: [{ name: 'kind', label: 'Flow', v: 'jet', of: Object.keys(FLOW) }, whole(num('n', 'Qubits', 5, 3, 8, 1)), num('s', 'Measurements, power of 10', 3, 1, 6, 0.25), whole(num('seed', 'Random start', 1, 1, 9, 1))],
     play: {
       about: 'A few qubits hold a velocity profile. Each measurement returns one grid point and ends the run. How well can you read the flow?', still: true, glide: ['s'], carry: v => ({ ...v, n: round(v.n), seed: round(v.seed) }),
       runs: [{ name: 'Measure on and on', path: () => [{ set: { s: 1 }, s: 0 }, { set: { s: 6 }, s: 10 }] }],

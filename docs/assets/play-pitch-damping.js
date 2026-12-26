@@ -214,6 +214,7 @@ const Play = (function () {
   }
 
   const num = (name, label, v, lo, hi, step, slide) => ({ name, label, v, lo, hi, step, slide });   // slide = [from, to, step] of its slider, where that differs
+  const whole = p => ({ ...p, whole: true });      // for a number of things: a typed fraction goes to the nearest step
   const CODE = { name: 'code', label: 'NACA airfoil, 4 or 5 digits', v: '2412', text: true };
   const stalls = v => (abs(v.a) > 12 ? ' At such an angle most real airfoils have stalled, which inviscid theory cannot show.' : '');
   const list = [];
@@ -224,7 +225,7 @@ const Play = (function () {
     const t = list.find(x => x.id === id), read = from => {
       const v = {}; t.params.forEach(p => {
         let x = from && from[p.name] != null ? from[p.name] : p.v;
-        if (p.lo != null) { x = Number(x); if (!isFinite(x) || x < p.lo || x > p.hi) no(`${p.label} must be from ${p.lo} to ${p.hi}.`.replace(/-/g, '−')); }
+        if (p.lo != null) { x = Number(x); if (!isFinite(x) || x < p.lo || x > p.hi) no(`${p.label} must be from ${p.lo} to ${p.hi}.`.replace(/-/g, '−')); if (p.whole) x = Math.min(p.hi, p.lo + p.step * Math.round((x - p.lo) / p.step)); }
         v[p.name] = typeof x === 'string' ? x.trim() : x;
       }); return v;
     }, v = read(values);
@@ -258,7 +259,7 @@ const Play = (function () {
   const mix = (k, from, to) => `color-mix(in srgb, var(--${to}) ${(100 * max(0, min(1, k || 0))).toFixed(1)}%, var(--${from}))`;
   const tint = M => (M <= 1 ? mix(M, 'flow-slow', 'flow-sub') : mix((M - 1) / 3, 'flow-super', 'flow-fast'));
 
-  const kit = { G, nice, K, BLUE, RED, GREEN, ORANGE, GRAY, BODY, rad, deg, range, fx, solve, stream, cut, stalls, num, CODE, T0, p0, ease, slope, terms, rows, OLD, tx, n, sci, wrap, mix, tint, beyond };
+  const kit = { G, nice, K, BLUE, RED, GREEN, ORANGE, GRAY, BODY, rad, deg, range, fx, solve, stream, cut, stalls, num, whole, CODE, T0, p0, ease, slope, terms, rows, OLD, tx, n, sci, wrap, mix, tint, beyond };
   const calc = { foil, shock, fan, nu: nuOf, mu, diamond, panels, machOf, areaRatio, pShock, mShock, p0Shock, turn: turnOf, betaMax: betaOf };
   return { kit, calc, list, build, refuse, add: t => list.push(t) };
 })();
@@ -490,7 +491,7 @@ const BAYES = (() => {
 })();
 
 (function () {
-  const { K, BLUE, ORANGE, GRAY, range, fx, num, terms, rows, OLD, tx, n } = Play.kit, { sqrt, max, min, abs, round, exp, log, PI } = Math, B = BAYES;
+  const { K, BLUE, ORANGE, GRAY, range, fx, num, whole, terms, rows, OLD, tx, n } = Play.kit, { sqrt, max, min, abs, round, exp, log, PI } = Math, B = BAYES;
   /* ---------- how much damping? ---------- */
   /* A model is released at 10 degrees and its angle is measured 20 times a second. Amplitude, frequency and damping ratio are unknown. A random
      walk (Metropolis) draws them from the posterior. The first quarter of the walk, at most 500 steps, is left out. */
@@ -503,7 +504,7 @@ const BAYES = (() => {
   const BASE = { n: 20, s: 0.5, z: 3, prior: PRIORS[0], m: 4000, own: false };
   Play.add({
     id: 'pitch-damping', name: 'How much damping?', theory: { solve },
-    params: [num('n', 'Measured angles', 20, 6, 80, 1), num('s', 'Noise, degrees', 0.5, 0.1, 2, 0.1), num('z', 'True damping ratio, percent', 3, -1, 8, 0.5), { name: 'prior', label: 'Damping expected before the test', v: PRIORS[0], of: PRIORS }, num('m', 'Steps of the random walk', 4000, 20, 6000, 20), { name: 'own', label: 'Try my own values', v: false }, { ...num('gf', '', 2.02, 1.96, 2.04, 0.001), hidden: true }, { ...num('gz', '', 6, -2, 10, 0.1), hidden: true }],
+    params: [whole(num('n', 'Measured angles', 20, 6, 80, 1)), num('s', 'Noise, degrees', 0.5, 0.1, 2, 0.1), num('z', 'True damping ratio, percent', 3, -1, 8, 0.5), { name: 'prior', label: 'Damping expected before the test', v: PRIORS[0], of: PRIORS }, num('m', 'Steps of the random walk', 4000, 20, 6000, 20), { name: 'own', label: 'Try my own values', v: false }, { ...num('gf', '', 2.02, 1.96, 2.04, 0.001), hidden: true }, { ...num('gz', '', 6, -2, 10, 0.1), hidden: true }],
     play: {
       about: 'Release a model, measure its angle, and find out how well the damping is known.', still: true, glide: [],
       carry: v => ({ ...v, n: round(v.n), m: round(v.m) }),

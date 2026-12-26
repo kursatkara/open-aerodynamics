@@ -214,6 +214,7 @@ const Play = (function () {
   }
 
   const num = (name, label, v, lo, hi, step, slide) => ({ name, label, v, lo, hi, step, slide });   // slide = [from, to, step] of its slider, where that differs
+  const whole = p => ({ ...p, whole: true });      // for a number of things: a typed fraction goes to the nearest step
   const CODE = { name: 'code', label: 'NACA airfoil, 4 or 5 digits', v: '2412', text: true };
   const stalls = v => (abs(v.a) > 12 ? ' At such an angle most real airfoils have stalled, which inviscid theory cannot show.' : '');
   const list = [];
@@ -224,7 +225,7 @@ const Play = (function () {
     const t = list.find(x => x.id === id), read = from => {
       const v = {}; t.params.forEach(p => {
         let x = from && from[p.name] != null ? from[p.name] : p.v;
-        if (p.lo != null) { x = Number(x); if (!isFinite(x) || x < p.lo || x > p.hi) no(`${p.label} must be from ${p.lo} to ${p.hi}.`.replace(/-/g, '−')); }
+        if (p.lo != null) { x = Number(x); if (!isFinite(x) || x < p.lo || x > p.hi) no(`${p.label} must be from ${p.lo} to ${p.hi}.`.replace(/-/g, '−')); if (p.whole) x = Math.min(p.hi, p.lo + p.step * Math.round((x - p.lo) / p.step)); }
         v[p.name] = typeof x === 'string' ? x.trim() : x;
       }); return v;
     }, v = read(values);
@@ -258,7 +259,7 @@ const Play = (function () {
   const mix = (k, from, to) => `color-mix(in srgb, var(--${to}) ${(100 * max(0, min(1, k || 0))).toFixed(1)}%, var(--${from}))`;
   const tint = M => (M <= 1 ? mix(M, 'flow-slow', 'flow-sub') : mix((M - 1) / 3, 'flow-super', 'flow-fast'));
 
-  const kit = { G, nice, K, BLUE, RED, GREEN, ORANGE, GRAY, BODY, rad, deg, range, fx, solve, stream, cut, stalls, num, CODE, T0, p0, ease, slope, terms, rows, OLD, tx, n, sci, wrap, mix, tint, beyond };
+  const kit = { G, nice, K, BLUE, RED, GREEN, ORANGE, GRAY, BODY, rad, deg, range, fx, solve, stream, cut, stalls, num, whole, CODE, T0, p0, ease, slope, terms, rows, OLD, tx, n, sci, wrap, mix, tint, beyond };
   const calc = { foil, shock, fan, nu: nuOf, mu, diamond, panels, machOf, areaRatio, pShock, mShock, p0Shock, turn: turnOf, betaMax: betaOf };
   return { kit, calc, list, build, refuse, add: t => list.push(t) };
 })();
@@ -360,7 +361,7 @@ const ADJ = (() => {
 })();
 
 (function () {
-  const { K, BLUE, ORANGE, RED, GRAY, range, fx, num, terms, rows, OLD, tx, n } = Play.kit, { max, min, round, abs, log10, PI } = Math;
+  const { K, BLUE, ORANGE, RED, GRAY, range, fx, num, whole, terms, rows, OLD, tx, n } = Play.kit, { max, min, round, abs, log10, PI } = Math;
   /* ---------- design by gradient ---------- */
   /* A camber line of sine waves is changed until its loading is the wanted one (adjoint.js). J is the mean squared distance of the two loadings, halved. */
   const lin = a => (l, x) => l * (x < a ? 1 : (1 - x) / (1 - a)), GOAL = { 'constant': (l, x) => l, 'constant to 0.5, then falling': lin(0.5), 'falling from the front': lin(0.02), 'more at the rear': (l, x) => l * min(1, x / 0.6) }, WAY = ['adjoint', 'differences'], memo = {}, keys = [];
@@ -368,7 +369,7 @@ const ADJ = (() => {
   const BASE = { goal: 'constant', l: 0.5, m: 12, s: 0, way: 'adjoint' };
   Play.add({
     id: 'design-by-gradient', name: 'Design by gradient', theory: { state, design },
-    params: [{ name: 'goal', label: 'Wanted loading', v: 'constant', of: Object.keys(GOAL) }, num('l', 'Largest loading', 0.5, 0.1, 1, 0.1), num('m', 'Shape functions', 12, 1, 20, 1), num('s', 'Steps', 2, 0, 10, 1), { name: 'way', label: 'Derivatives from', v: 'adjoint', of: WAY }],
+    params: [{ name: 'goal', label: 'Wanted loading', v: 'constant', of: Object.keys(GOAL) }, num('l', 'Largest loading', 0.5, 0.1, 1, 0.1), whole(num('m', 'Shape functions', 12, 1, 20, 1)), whole(num('s', 'Steps', 2, 0, 10, 1)), { name: 'way', label: 'Derivatives from', v: 'adjoint', of: WAY }],
     play: {
       about: 'Choose the load that an airfoil should carry along its chord. A descent bends the camber line until it does.', still: true, glide: ['l'], carry: v => ({ ...v, s: round(v.s), m: round(v.m) }),
       runs: [{ name: 'Descend', path: () => [{ set: { s: 0 }, s: 0 }, { set: { s: 10 }, s: 7 }] }],

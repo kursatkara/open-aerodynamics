@@ -214,6 +214,7 @@ const Play = (function () {
   }
 
   const num = (name, label, v, lo, hi, step, slide) => ({ name, label, v, lo, hi, step, slide });   // slide = [from, to, step] of its slider, where that differs
+  const whole = p => ({ ...p, whole: true });      // for a number of things: a typed fraction goes to the nearest step
   const CODE = { name: 'code', label: 'NACA airfoil, 4 or 5 digits', v: '2412', text: true };
   const stalls = v => (abs(v.a) > 12 ? ' At such an angle most real airfoils have stalled, which inviscid theory cannot show.' : '');
   const list = [];
@@ -224,7 +225,7 @@ const Play = (function () {
     const t = list.find(x => x.id === id), read = from => {
       const v = {}; t.params.forEach(p => {
         let x = from && from[p.name] != null ? from[p.name] : p.v;
-        if (p.lo != null) { x = Number(x); if (!isFinite(x) || x < p.lo || x > p.hi) no(`${p.label} must be from ${p.lo} to ${p.hi}.`.replace(/-/g, '−')); }
+        if (p.lo != null) { x = Number(x); if (!isFinite(x) || x < p.lo || x > p.hi) no(`${p.label} must be from ${p.lo} to ${p.hi}.`.replace(/-/g, '−')); if (p.whole) x = Math.min(p.hi, p.lo + p.step * Math.round((x - p.lo) / p.step)); }
         v[p.name] = typeof x === 'string' ? x.trim() : x;
       }); return v;
     }, v = read(values);
@@ -258,7 +259,7 @@ const Play = (function () {
   const mix = (k, from, to) => `color-mix(in srgb, var(--${to}) ${(100 * max(0, min(1, k || 0))).toFixed(1)}%, var(--${from}))`;
   const tint = M => (M <= 1 ? mix(M, 'flow-slow', 'flow-sub') : mix((M - 1) / 3, 'flow-super', 'flow-fast'));
 
-  const kit = { G, nice, K, BLUE, RED, GREEN, ORANGE, GRAY, BODY, rad, deg, range, fx, solve, stream, cut, stalls, num, CODE, T0, p0, ease, slope, terms, rows, OLD, tx, n, sci, wrap, mix, tint, beyond };
+  const kit = { G, nice, K, BLUE, RED, GREEN, ORANGE, GRAY, BODY, rad, deg, range, fx, solve, stream, cut, stalls, num, whole, CODE, T0, p0, ease, slope, terms, rows, OLD, tx, n, sci, wrap, mix, tint, beyond };
   const calc = { foil, shock, fan, nu: nuOf, mu, diamond, panels, machOf, areaRatio, pShock, mShock, p0Shock, turn: turnOf, betaMax: betaOf };
   return { kit, calc, list, build, refuse, add: t => list.push(t) };
 })();
@@ -496,7 +497,7 @@ const MLP = (() => {
 const LADSON = [[-4.01, -0.4466, 0.00843], [-2.12, -0.2425, 0.00789], [-0.01, -0.0120, 0.00811], [2.15, 0.2236, 0.00823], [4.11, 0.4397, 0.00879], [6.01, 0.6487, 0.00842], [8.08, 0.8701, 0.00995], [10.10, 1.0775, 0.01175], [11.23, 1.1849, 0.01248], [12.13, 1.2720, 0.01282], [13.26, 1.3699, 0.01408], [14.30, 1.4571, 0.01628], [15.27, 1.5280, 0.01790], [16.16, 1.5838, 0.02093], [17.24, 1.6347, 0.02519], [18.18, 1.1886, 0.25194], [19.25, 1.1888, 0.28015]];
 
 (function () {
-  const { K, BLUE, ORANGE, RED, GRAY, range, fx, num, terms, rows, OLD, tx, n } = Play.kit, { sqrt, max, min, round, tanh, abs, log10 } = Math;
+  const { K, BLUE, ORANGE, RED, GRAY, range, fx, num, whole, terms, rows, OLD, tx, n } = Play.kit, { sqrt, max, min, round, tanh, abs, log10 } = Math;
   /* ---------- two neurons and a stall ---------- */
   /* c_l = b + v1 tanh k1(a - c1) + v2 tanh k2(a - c2), set by hand, and then improved by steps of the Levenberg-Marquardt method on all seven numbers. */
   const A = LADSON.map(q => q[0]), C = LADSON.map(q => q[1]), sc = a => [(a - 7.5) / 12], X = A.map(sc), Y = C.map(c => [c]), clip = (x, a, b, s) => max(a, min(b, round(x / s) * s));
@@ -506,7 +507,7 @@ const LADSON = [[-4.01, -0.4466, 0.00843], [-2.12, -0.2425, 0.00789], [-0.01, -0
   const BASE = { c1: 2, k1: 0.05, v1: 2.3, c2: 10, k2: 0.3, v2: -0.3, b: 0.3, t: 0 }, GOOD = { ...BASE, c2: 17.5, k2: 1.5 };
   Play.add({
     id: 'two-neurons', name: 'Two neurons and a stall', theory: { net, trained, err },
-    params: [num('t', 'Training steps', 0, 0, 60, 1), num('c2', 'Neuron 2: place, degrees', 10, -4, 20, 0.1), num('k2', 'Neuron 2: sharpness k', 0.3, 0.02, 4, 0.01), num('v2', 'Neuron 2: height v', -0.3, -2, 2, 0.01), num('c1', 'Neuron 1: place, degrees', 2, -4, 20, 0.1), num('k1', 'Neuron 1: sharpness k', 0.05, 0.02, 4, 0.01), num('v1', 'Neuron 1: height v', 2.3, -4, 4, 0.01), num('b', 'Offset b', 0.3, -1, 2, 0.01)],
+    params: [whole(num('t', 'Training steps', 0, 0, 60, 1)), num('c2', 'Neuron 2: place, degrees', 10, -4, 20, 0.1), num('k2', 'Neuron 2: sharpness k', 0.3, 0.02, 4, 0.01), num('v2', 'Neuron 2: height v', -0.3, -2, 2, 0.01), num('c1', 'Neuron 1: place, degrees', 2, -4, 20, 0.1), num('k1', 'Neuron 1: sharpness k', 0.05, 0.02, 4, 0.01), num('v1', 'Neuron 1: height v', 2.3, -4, 4, 0.01), num('b', 'Offset b', 0.3, -1, 2, 0.01)],
     play: {
       about: 'Place two bends so that their sum follows a measured lift curve. Then let the training finish, and see whether it can.', still: true, glide: ['c1', 'k1', 'v1', 'c2', 'k2', 'v2', 'b', 't'],
       carry: v => ({ ...v, t: round(v.t) }),

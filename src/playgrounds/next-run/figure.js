@@ -1,5 +1,5 @@
 (function () {
-  const { K, BLUE, RED, ORANGE, GRAY, range, fx, num, terms, rows, OLD, tx, n } = Play.kit, { sqrt, max, min, abs, round } = Math, G = GLIDE;
+  const { K, BLUE, RED, ORANGE, GRAY, range, fx, num, whole, terms, rows, OLD, tx, n } = Play.kit, { sqrt, max, min, abs, round } = Math, G = GLIDE;
   /* ---------- where to run next ---------- */
   /* Four runs are given. The others follow one by one from a rule, or from the points that were dragged. After every run the model is fitted
      again, with l and s of the largest likelihood unless l is set. */
@@ -13,7 +13,7 @@
   const BASE = { n: 4, rule: RULES[1], two: false, l: 0 };
   Play.add({
     id: 'next-run', name: 'The next run', theory: { solve },
-    params: [num('n', 'Runs', 4, 4, MOST, 1), { name: 'rule', label: 'How the next run is chosen', v: RULES[1], of: RULES }, { name: 'two', label: 'Add the cheap curve', v: false }, num('l', 'Length scale, degrees (0: from the data)', 0, 0, 15, 0.5), ...HAND.map((a, i) => ({ ...num('a' + i, '', a, -6, 12, 1), hidden: true }))],
+    params: [whole(num('n', 'Runs', 4, 4, MOST, 1)), { name: 'rule', label: 'How the next run is chosen', v: RULES[1], of: RULES }, { name: 'two', label: 'Add the cheap curve', v: false }, num('l', 'Length scale, degrees (0: from the data)', 0, 0, 15, 0.5), ...HAND.map((a, i) => ({ ...num('a' + i, '', a, -6, 12, 1), hidden: true }))],
     play: {
       about: 'Spend a few expensive runs well: let a Gaussian process choose the next angle of attack, or drag your own runs.', still: true, glide: [],
       carry: v => ({ ...v, n: round(v.n) }),

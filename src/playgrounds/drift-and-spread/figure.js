@@ -1,5 +1,5 @@
 (function () {
-  const { K, BLUE, ORANGE, RED, GRAY, range, fx, num, terms, rows, OLD, tx, n } = Play.kit, { max, min, round, sqrt, exp, abs, floor, ceil } = Math;
+  const { K, BLUE, ORANGE, RED, GRAY, range, fx, num, whole, terms, rows, OLD, tx, n } = Play.kit, { max, min, round, sqrt, exp, abs, floor, ceil } = Math;
   /* ---------- drift and spread ---------- */
   /* A lattice Boltzmann method with two directions for a scalar, as a circuit with one ancilla that is measured after every step (qubits.js). */
   const N = 128, KINDS = { spot: s => i => exp(-(((i - 64) / s) ** 2) / 2), 'two spots': s => i => exp(-(((i - 44) / s) ** 2) / 2) + exp(-(((i - 84) / s) ** 2) / 2), front: s => i => (Math.tanh((i - 32) / s) - Math.tanh((i - 96) / s)) / 2 }, memo = {}, keys = [];
@@ -7,7 +7,7 @@
   const BASE = { kind: 'spot', u: 0.2, T: 0, s: 4, b: 0 }, pc = x => `${fx(100 * x, x < 0.0995 ? 1 : 0)}%`;
   Play.add({
     id: 'drift-and-spread', name: 'Drift and spread', theory: { state },
-    params: [num('T', 'Steps', 60, 0, 300, 1), num('u', 'Velocity', 0.2, -0.9, 0.9, 0.1), num('s', 'Width at the start', 4, 1, 12, 1), num('b', 'Background', 0, 0, 1, 0.1), { name: 'kind', label: 'Field', v: 'spot', of: Object.keys(KINDS) }],
+    params: [whole(num('T', 'Steps', 60, 0, 300, 1)), num('u', 'Velocity', 0.2, -0.9, 0.9, 0.1), num('s', 'Width at the start', 4, 1, 12, 1), num('b', 'Background', 0, 0, 1, 0.1), { name: 'kind', label: 'Field', v: 'spot', of: Object.keys(KINDS) }],
     play: {
       about: 'A circuit moves and smears a warm spot. After each step an extra qubit is measured. Only if it is always 0, the run counts.', still: true, glide: ['T'], carry: v => ({ ...v, T: round(v.T) }),
       runs: [{ name: 'Let time run', path: () => [{ set: { T: 0 }, s: 0 }, { set: { T: 300 }, s: 10 }] }],

@@ -214,6 +214,7 @@ const Play = (function () {
   }
 
   const num = (name, label, v, lo, hi, step, slide) => ({ name, label, v, lo, hi, step, slide });   // slide = [from, to, step] of its slider, where that differs
+  const whole = p => ({ ...p, whole: true });      // for a number of things: a typed fraction goes to the nearest step
   const CODE = { name: 'code', label: 'NACA airfoil, 4 or 5 digits', v: '2412', text: true };
   const stalls = v => (abs(v.a) > 12 ? ' At such an angle most real airfoils have stalled, which inviscid theory cannot show.' : '');
   const list = [];
@@ -224,7 +225,7 @@ const Play = (function () {
     const t = list.find(x => x.id === id), read = from => {
       const v = {}; t.params.forEach(p => {
         let x = from && from[p.name] != null ? from[p.name] : p.v;
-        if (p.lo != null) { x = Number(x); if (!isFinite(x) || x < p.lo || x > p.hi) no(`${p.label} must be from ${p.lo} to ${p.hi}.`.replace(/-/g, '−')); }
+        if (p.lo != null) { x = Number(x); if (!isFinite(x) || x < p.lo || x > p.hi) no(`${p.label} must be from ${p.lo} to ${p.hi}.`.replace(/-/g, '−')); if (p.whole) x = Math.min(p.hi, p.lo + p.step * Math.round((x - p.lo) / p.step)); }
         v[p.name] = typeof x === 'string' ? x.trim() : x;
       }); return v;
     }, v = read(values);
@@ -258,7 +259,7 @@ const Play = (function () {
   const mix = (k, from, to) => `color-mix(in srgb, var(--${to}) ${(100 * max(0, min(1, k || 0))).toFixed(1)}%, var(--${from}))`;
   const tint = M => (M <= 1 ? mix(M, 'flow-slow', 'flow-sub') : mix((M - 1) / 3, 'flow-super', 'flow-fast'));
 
-  const kit = { G, nice, K, BLUE, RED, GREEN, ORANGE, GRAY, BODY, rad, deg, range, fx, solve, stream, cut, stalls, num, CODE, T0, p0, ease, slope, terms, rows, OLD, tx, n, sci, wrap, mix, tint, beyond };
+  const kit = { G, nice, K, BLUE, RED, GREEN, ORANGE, GRAY, BODY, rad, deg, range, fx, solve, stream, cut, stalls, num, whole, CODE, T0, p0, ease, slope, terms, rows, OLD, tx, n, sci, wrap, mix, tint, beyond };
   const calc = { foil, shock, fan, nu: nuOf, mu, diamond, panels, machOf, areaRatio, pShock, mShock, p0Shock, turn: turnOf, betaMax: betaOf };
   return { kit, calc, list, build, refuse, add: t => list.push(t) };
 })();
@@ -378,7 +379,7 @@ const ROTOR = (() => {
 })();
 
 (function () {
-  const { K, BLUE, RED, GREEN, ORANGE, GRAY, BODY, range, fx, num, terms, rows, OLD, tx, n } = Play.kit, { sqrt, max, min, abs, PI, cos, sin, atan2, hypot, round } = Math, RHO = 1.225, G0 = 9.81;
+  const { K, BLUE, RED, GREEN, ORANGE, GRAY, BODY, range, fx, num, whole, terms, rows, OLD, tx, n } = Play.kit, { sqrt, max, min, abs, PI, cos, sin, atan2, hypot, round } = Math, RHO = 1.225, G0 = 9.81;
   /* ---------- a drone with v.n rotors in steady flight with the speed V and the climb speed C: momentum theory after Glauert ---------- */
   const KAP = 1.2, SIG = 0.1, CD = 0.025, CL = 0.71, kept = new Map();      // CL = mean lift coefficient of the blades in hover: it sets the tip speed
   function point(v, V, C) {
@@ -393,7 +394,7 @@ const ROTOR = (() => {
   const CAM = { V: 0, C: 0, m: 1.5, R: 0.12, n: 4, f: 0.015, b: 30 };
   Play.add({
     id: 'rotor-power', name: 'Rotor power', theory: { solve, point },
-    params: [num('V', 'Forward speed, m/s', 0, 0, 25, 0.5), num('C', 'Climb speed, m/s', 0, -8, 8, 0.5), num('m', 'Mass, kg', 1.5, 0.5, 8, 0.1), num('R', 'Radius of a rotor, m', 0.12, 0.08, 0.35, 0.01), num('n', 'Number of rotors', 4, 1, 8, 1), num('f', 'Drag area, m²', 0.015, 0.002, 0.05, 0.001), num('b', 'Battery, % of the mass', 30, 10, 60, 1)],
+    params: [num('V', 'Forward speed, m/s', 0, 0, 25, 0.5), num('C', 'Climb speed, m/s', 0, -8, 8, 0.5), num('m', 'Mass, kg', 1.5, 0.5, 8, 0.1), num('R', 'Radius of a rotor, m', 0.12, 0.08, 0.35, 0.01), whole(num('n', 'Number of rotors', 4, 1, 8, 1)), num('f', 'Drag area, m²', 0.015, 0.002, 0.05, 0.001), num('b', 'Battery, % of the mass', 30, 10, 60, 1)],
     play: {
       about: 'Fly a drone from hover to cruise, see where its power goes and how long the battery lasts.', still: true, glide: ['V', 'C', 'm', 'R'],
       runs: [{ name: 'Speed up', path: () => [{ set: { V: 0 }, s: 0 }, { set: { V: 25 }, s: 9 }] }, { name: 'Sink into the wake', path: () => [{ set: { V: 0, C: 0 }, s: 0 }, { set: { C: -8 }, s: 7 }, { set: { C: 0 }, s: 1 }] }],

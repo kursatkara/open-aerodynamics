@@ -16,7 +16,7 @@
   {
     "title": "Hold the place",
     "text": "<p>A quadrotor of 2.2 kg with the drag area \\(f=0.045\\) m² may tilt by up to 30°. Find the largest steady wind in which it can hold its place. Its position controller has \\(\\omega_c=2\\) rad/s. By how much is it pushed away at first if the wind rises from 5 to 10 m/s?</p>",
-    "parts": [{ "label": "\\(W_\\text{max}\\)", "unit": "m/s", "ans": 21.26, "tol": 0.01 }, { "label": "\\(\\delta x\\)", "unit": "m", "ans": 0.2349, "tol": 0.01 }],
+    "parts": [{ "label": "\\(W_\\text{max}\\)", "unit": "m/s", "ans": 21.26, "tol": 0.01 }, { "label": "\\(\\delta x\\)", "unit": "m", "ans": 0.2349, "tol": 0.03 }],
     "hints": ["\\(\\tfrac12\\rho fW^2=mg\\tan\\theta\\)", "\\(\\Delta D=\\tfrac12\\rho f(10^2-5^2)\\)"],
     "solution": "<div class=\"eq\">\\[ W_\\text{max}=\\sqrt{\\frac{2(2.2)(9.81)\\tan30^\\circ}{1.225(0.045)}}=\\mathbf{{{v:q3.w}}}\\text{ m/s},\\qquad\\delta x=\\frac{ {{v:q3.a}}}{2^2}=\\mathbf{{{v:q3.x}}}\\text{ m} \\]</div><p>In a wind close to the limit no thrust is left for gusts. A rule of thumb is to use at most half of the largest tilt for the mean wind.</p>"
   },

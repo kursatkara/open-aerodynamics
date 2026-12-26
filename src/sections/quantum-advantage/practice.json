@@ -16,7 +16,7 @@
   "hints":["\\(t_c\\) falls to 10 ps, and the ratio is \\(10^8\\).","Cubic: \\(t_q\\sqrt{t_q/t_c}\\)"],
   "solution":"<div class=\"eq\">\\[ 10^{-3}\\cdot10^8=10^5\\text{ s}=\\mathbf{27.8\\text{ h}},\\qquad10^{-3}\\cdot10^4=\\mathbf{10\\text{ s}} \\]</div>"},
  {"title":"Which Reynolds number?","graduate":true,"text":"<p>A gate is \\(10^6\\) times slower than an ordinary operation. The number of operations falls by the factor \\(Re^{9/8}\\) (the bound) or \\(Re^{0.31}\\) (the estimate). At which Reynolds number are both computers equally fast? For the estimate give the power of ten.</p>",
-  "parts":[{"label":"Bound, \\(Re\\)","unit":"","ans":215443,"tol":0.01},{"label":"Estimate, power of 10","unit":"","ans":19.355,"tol":0.005}],
+  "parts":[{"label":"Bound, \\(Re\\)","unit":"","ans":215443,"tol":0.03},{"label":"Estimate, power of 10","unit":"","ans":19.355,"tol":0.005}],
   "hints":["\\(Re^{9/8}=10^6\\)","\\(\\log_{10}Re=6/0.31\\)"],
   "solution":"<div class=\"eq\">\\[ Re=10^{16/3}=\\mathbf{2.2\\cdot10^5},\\qquad Re=10^{6/0.31}=\\mathbf{10^{19.4}} \\]</div><p>All other factors were set to 1. The published ones are much larger, so both numbers are friendly.</p>"},
  {"title":"Fewer runs, longer circuits","graduate":true,"text":"<p>A mean value is needed with the error 0.1%. One call takes 0.1 s and has \\(10^6\\) gates. How many hours does counting take, with \\(1/\\varepsilon^2\\) runs? Amplitude estimation needs about \\(1/\\varepsilon\\) calls in one circuit. How many billion gates have to work without an error?</p>",

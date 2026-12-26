@@ -1,5 +1,5 @@
 (function () {
-  const { K, BLUE, RED, GREEN, ORANGE, GRAY, BODY, range, fx, num, terms, rows, OLD, tx, n } = Play.kit, { sqrt, max, min, abs, PI, cos, sin, atan2, hypot, round } = Math, RHO = 1.225, G0 = 9.81;
+  const { K, BLUE, RED, GREEN, ORANGE, GRAY, BODY, range, fx, num, whole, terms, rows, OLD, tx, n } = Play.kit, { sqrt, max, min, abs, PI, cos, sin, atan2, hypot, round } = Math, RHO = 1.225, G0 = 9.81;
   /* ---------- a drone with v.n rotors in steady flight with the speed V and the climb speed C: momentum theory after Glauert ---------- */
   const KAP = 1.2, SIG = 0.1, CD = 0.025, CL = 0.71, kept = new Map();      // CL = mean lift coefficient of the blades in hover: it sets the tip speed
   function point(v, V, C) {
@@ -14,7 +14,7 @@
   const CAM = { V: 0, C: 0, m: 1.5, R: 0.12, n: 4, f: 0.015, b: 30 };
   Play.add({
     id: 'rotor-power', name: 'Rotor power', theory: { solve, point },
-    params: [num('V', 'Forward speed, m/s', 0, 0, 25, 0.5), num('C', 'Climb speed, m/s', 0, -8, 8, 0.5), num('m', 'Mass, kg', 1.5, 0.5, 8, 0.1), num('R', 'Radius of a rotor, m', 0.12, 0.08, 0.35, 0.01), num('n', 'Number of rotors', 4, 1, 8, 1), num('f', 'Drag area, m²', 0.015, 0.002, 0.05, 0.001), num('b', 'Battery, % of the mass', 30, 10, 60, 1)],
+    params: [num('V', 'Forward speed, m/s', 0, 0, 25, 0.5), num('C', 'Climb speed, m/s', 0, -8, 8, 0.5), num('m', 'Mass, kg', 1.5, 0.5, 8, 0.1), num('R', 'Radius of a rotor, m', 0.12, 0.08, 0.35, 0.01), whole(num('n', 'Number of rotors', 4, 1, 8, 1)), num('f', 'Drag area, m²', 0.015, 0.002, 0.05, 0.001), num('b', 'Battery, % of the mass', 30, 10, 60, 1)],
     play: {
       about: 'Fly a drone from hover to cruise, see where its power goes and how long the battery lasts.', still: true, glide: ['V', 'C', 'm', 'R'],
       runs: [{ name: 'Speed up', path: () => [{ set: { V: 0 }, s: 0 }, { set: { V: 25 }, s: 9 }] }, { name: 'Sink into the wake', path: () => [{ set: { V: 0, C: 0 }, s: 0 }, { set: { C: -8 }, s: 7 }, { set: { C: 0 }, s: 1 }] }],

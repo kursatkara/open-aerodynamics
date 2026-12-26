@@ -214,6 +214,7 @@ const Play = (function () {
   }
 
   const num = (name, label, v, lo, hi, step, slide) => ({ name, label, v, lo, hi, step, slide });   // slide = [from, to, step] of its slider, where that differs
+  const whole = p => ({ ...p, whole: true });      // for a number of things: a typed fraction goes to the nearest step
   const CODE = { name: 'code', label: 'NACA airfoil, 4 or 5 digits', v: '2412', text: true };
   const stalls = v => (abs(v.a) > 12 ? ' At such an angle most real airfoils have stalled, which inviscid theory cannot show.' : '');
   const list = [];
@@ -224,7 +225,7 @@ const Play = (function () {
     const t = list.find(x => x.id === id), read = from => {
       const v = {}; t.params.forEach(p => {
         let x = from && from[p.name] != null ? from[p.name] : p.v;
-        if (p.lo != null) { x = Number(x); if (!isFinite(x) || x < p.lo || x > p.hi) no(`${p.label} must be from ${p.lo} to ${p.hi}.`.replace(/-/g, '−')); }
+        if (p.lo != null) { x = Number(x); if (!isFinite(x) || x < p.lo || x > p.hi) no(`${p.label} must be from ${p.lo} to ${p.hi}.`.replace(/-/g, '−')); if (p.whole) x = Math.min(p.hi, p.lo + p.step * Math.round((x - p.lo) / p.step)); }
         v[p.name] = typeof x === 'string' ? x.trim() : x;
       }); return v;
     }, v = read(values);
@@ -258,7 +259,7 @@ const Play = (function () {
   const mix = (k, from, to) => `color-mix(in srgb, var(--${to}) ${(100 * max(0, min(1, k || 0))).toFixed(1)}%, var(--${from}))`;
   const tint = M => (M <= 1 ? mix(M, 'flow-slow', 'flow-sub') : mix((M - 1) / 3, 'flow-super', 'flow-fast'));
 
-  const kit = { G, nice, K, BLUE, RED, GREEN, ORANGE, GRAY, BODY, rad, deg, range, fx, solve, stream, cut, stalls, num, CODE, T0, p0, ease, slope, terms, rows, OLD, tx, n, sci, wrap, mix, tint, beyond };
+  const kit = { G, nice, K, BLUE, RED, GREEN, ORANGE, GRAY, BODY, rad, deg, range, fx, solve, stream, cut, stalls, num, whole, CODE, T0, p0, ease, slope, terms, rows, OLD, tx, n, sci, wrap, mix, tint, beyond };
   const calc = { foil, shock, fan, nu: nuOf, mu, diamond, panels, machOf, areaRatio, pShock, mShock, p0Shock, turn: turnOf, betaMax: betaOf };
   return { kit, calc, list, build, refuse, add: t => list.push(t) };
 })();
@@ -514,7 +515,7 @@ const CLO = (() => {
 })();
 
 (function () {
-  const { K, BLUE, ORANGE, RED, GRAY, range, fx, num, terms, rows, OLD, tx, n } = Play.kit, { max, min, round, abs, log10, log } = Math;
+  const { K, BLUE, ORANGE, RED, GRAY, range, fx, num, whole, terms, rows, OLD, tx, n } = Play.kit, { max, min, round, abs, log10, log } = Math;
   /* ---------- train the closure ---------- */
   /* Channel flow in wall units. A network with five hidden units learns the eddy viscosity of a reference formula (Cess) at some Reynolds numbers, from two
      kinds of inputs. Then the flow is solved with it at any Reynolds number (closure.js). */
@@ -524,7 +525,7 @@ const CLO = (() => {
   const BASE = { inputs: 'y/h and Reynolds number', data: '180 to 590', r: 2.6, seed: 1 }, WALL = { ...BASE, inputs: 'y⁺ and y/h, scaled' };
   Play.add({
     id: 'train-the-closure', name: 'Train the closure', theory: { solve, curve, inside, net, ref },
-    params: [{ name: 'inputs', label: 'Inputs of the network', v: BASE.inputs, of: Object.keys(KIND) }, { name: 'data', label: 'Training Reynolds numbers', v: BASE.data, of: Object.keys(DATA) }, num('r', 'Test: Reynolds number, power of 10', 2.6, 2.2, 4, 0.05), num('seed', 'Random start', 1, 1, 9, 1)],
+    params: [{ name: 'inputs', label: 'Inputs of the network', v: BASE.inputs, of: Object.keys(KIND) }, { name: 'data', label: 'Training Reynolds numbers', v: BASE.data, of: Object.keys(DATA) }, num('r', 'Test: Reynolds number, power of 10', 2.6, 2.2, 4, 0.05), whole(num('seed', 'Random start', 1, 1, 9, 1))],
     play: {
       about: 'A small network learns the turbulence of a channel. Choose what it sees, and test it at Reynolds numbers where it has no data.', still: true, glide: ['r'], carry: v => ({ ...v, seed: round(v.seed) }),
       runs: [{ name: 'Raise the Reynolds number', path: () => [{ set: { r: 2.2 }, s: 0 }, { set: { r: 4 }, s: 8 }] }],

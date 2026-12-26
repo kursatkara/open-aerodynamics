@@ -1,5 +1,5 @@
 (function () {
-  const { K, BLUE, ORANGE, RED, GRAY, range, fx, num, terms, rows, OLD, tx, n } = Play.kit, { max, min, round, abs, log10, sqrt, floor } = Math;
+  const { K, BLUE, ORANGE, RED, GRAY, range, fx, num, whole, terms, rows, OLD, tx, n } = Play.kit, { max, min, round, abs, log10, sqrt, floor } = Math;
   /* ---------- place the points ---------- */
   /* u' = eps u'', u(0) = 0, u(1) = 1. A network with 8 units is trained by the Levenberg-Marquardt method on the residual at evenly spaced points,
      10 or 20 more points in a part of the length, and the two boundary values. */
@@ -16,7 +16,7 @@
   const BASE = { e: 0.1, n: 20, extra: 'None', seed: 1, t: 0 }, THIN = { ...BASE, e: 0.01, n: 30, t: STEPS };
   Play.add({
     id: 'place-the-points', name: 'Place the points', theory: { trained, points, u0, at, res },
-    params: [num('t', 'Training steps', 0, 0, STEPS, 1), num('e', 'Diffusion ε', 0.1, 0.01, 0.3, 0.01), num('n', 'Intervals between even points', 20, 4, 80, 1), { name: 'extra', label: '20 more points', v: 'None', of: Object.keys(EXTRA) }, num('seed', 'Random start', 1, 1, 9, 1)],
+    params: [whole(num('t', 'Training steps', 0, 0, STEPS, 1)), num('e', 'Diffusion ε', 0.1, 0.01, 0.3, 0.01), whole(num('n', 'Intervals between even points', 20, 4, 80, 1)), { name: 'extra', label: '20 more points', v: 'None', of: Object.keys(EXTRA) }, whole(num('seed', 'Random start', 1, 1, 9, 1))],
     play: {
       about: 'A network has to solve a flow equation that is tested only at the blue points. Place them so that the solution is right, not only the loss small.', still: true, glide: ['t'], carry: v => ({ ...v, t: round(v.t) }),
       runs: [{ name: 'Train', path: () => [{ set: { t: 0 }, s: 0 }, { set: { t: STEPS }, s: 8 }] }],

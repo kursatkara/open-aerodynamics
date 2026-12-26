@@ -214,6 +214,7 @@ const Play = (function () {
   }
 
   const num = (name, label, v, lo, hi, step, slide) => ({ name, label, v, lo, hi, step, slide });   // slide = [from, to, step] of its slider, where that differs
+  const whole = p => ({ ...p, whole: true });      // for a number of things: a typed fraction goes to the nearest step
   const CODE = { name: 'code', label: 'NACA airfoil, 4 or 5 digits', v: '2412', text: true };
   const stalls = v => (abs(v.a) > 12 ? ' At such an angle most real airfoils have stalled, which inviscid theory cannot show.' : '');
   const list = [];
@@ -224,7 +225,7 @@ const Play = (function () {
     const t = list.find(x => x.id === id), read = from => {
       const v = {}; t.params.forEach(p => {
         let x = from && from[p.name] != null ? from[p.name] : p.v;
-        if (p.lo != null) { x = Number(x); if (!isFinite(x) || x < p.lo || x > p.hi) no(`${p.label} must be from ${p.lo} to ${p.hi}.`.replace(/-/g, '−')); }
+        if (p.lo != null) { x = Number(x); if (!isFinite(x) || x < p.lo || x > p.hi) no(`${p.label} must be from ${p.lo} to ${p.hi}.`.replace(/-/g, '−')); if (p.whole) x = Math.min(p.hi, p.lo + p.step * Math.round((x - p.lo) / p.step)); }
         v[p.name] = typeof x === 'string' ? x.trim() : x;
       }); return v;
     }, v = read(values);
@@ -258,7 +259,7 @@ const Play = (function () {
   const mix = (k, from, to) => `color-mix(in srgb, var(--${to}) ${(100 * max(0, min(1, k || 0))).toFixed(1)}%, var(--${from}))`;
   const tint = M => (M <= 1 ? mix(M, 'flow-slow', 'flow-sub') : mix((M - 1) / 3, 'flow-super', 'flow-fast'));
 
-  const kit = { G, nice, K, BLUE, RED, GREEN, ORANGE, GRAY, BODY, rad, deg, range, fx, solve, stream, cut, stalls, num, CODE, T0, p0, ease, slope, terms, rows, OLD, tx, n, sci, wrap, mix, tint, beyond };
+  const kit = { G, nice, K, BLUE, RED, GREEN, ORANGE, GRAY, BODY, rad, deg, range, fx, solve, stream, cut, stalls, num, whole, CODE, T0, p0, ease, slope, terms, rows, OLD, tx, n, sci, wrap, mix, tint, beyond };
   const calc = { foil, shock, fan, nu: nuOf, mu, diamond, panels, machOf, areaRatio, pShock, mShock, p0Shock, turn: turnOf, betaMax: betaOf };
   return { kit, calc, list, build, refuse, add: t => list.push(t) };
 })();
@@ -424,7 +425,7 @@ const ENTRY = (() => {
 })();
 
 (function () {
-  const { K, BLUE, RED, GREEN, ORANGE, GRAY, range, fx, num, terms, rows, OLD, tx, n } = Play.kit, { shoot, fitShot, information, inverse, rnd, normal, critical, perD } = ENTRY, { sin, cos, sqrt, abs, log, min, max, exp, PI } = Math;
+  const { K, BLUE, RED, GREEN, ORANGE, GRAY, range, fx, num, whole, terms, rows, OLD, tx, n } = Play.kit, { shoot, fitShot, information, inverse, rnd, normal, critical, perD } = ENTRY, { sin, cos, sqrt, abs, log, min, max, exp, PI } = Math;
   /* ---------- a shot in a ballistic range, and what it tells about two damping coefficients ----------
      Synthetic data: the motion of the model with known coefficients, plus random errors of the angles. */
   const BODY0 = { m: 0.584, I: 1.55e-4, d: 0.07, S: 0.00385, V: 858, Cma: -0.09, CA: 1.58, CLa: -1.58 }, made = {};
@@ -438,7 +439,7 @@ const ENTRY = (() => {
   const base = { C0: 0.3, C2: -0.47, a: 5, N: 30, L: 150, e: 0.5, rho: 1.2, seed: 3, shots: 'One shot' };
   Play.add({
     id: 'ballistic-range', name: 'Ballistic range', theory: { shot },
-    params: [num('C0', 'True damping at small angles C₀', 0.3, -0.8, 0.6, 0.02), num('C2', 'True change to 10°, C₂', -0.47, -1, -0.1, 0.01), num('a', 'Angle at the first station, degrees', 5, 1, 24, 0.5), num('N', 'Stations', 30, 20, 48, 1), num('L', 'Length of the range, m', 150, 60, 200, 5), num('e', 'Error of one angle, degrees', 0.5, 0.1, 1.5, 0.1), num('rho', 'Density of the air, kg/m³', 1.2, 0.6, 1.6, 0.1), { name: 'shots', label: 'Plan', v: 'One shot', of: ['One shot', 'The same shot twice', 'Two amplitudes'] }, num('seed', 'Number of the shot', 3, 1, 40, 1)],
+    params: [num('C0', 'True damping at small angles C₀', 0.3, -0.8, 0.6, 0.02), num('C2', 'True change to 10°, C₂', -0.47, -1, -0.1, 0.01), num('a', 'Angle at the first station, degrees', 5, 1, 24, 0.5), whole(num('N', 'Stations', 30, 20, 48, 1)), num('L', 'Length of the range, m', 150, 60, 200, 5), num('e', 'Error of one angle, degrees', 0.5, 0.1, 1.5, 0.1), num('rho', 'Density of the air, kg/m³', 1.2, 0.6, 1.6, 0.1), { name: 'shots', label: 'Plan', v: 'One shot', of: ['One shot', 'The same shot twice', 'Two amplitudes'] }, whole(num('seed', 'Number of the shot', 3, 1, 40, 1))],
     play: {
       still: true,
       about: 'Fire a model, measure its angle at the stations, and see how well the damping is known afterward.',

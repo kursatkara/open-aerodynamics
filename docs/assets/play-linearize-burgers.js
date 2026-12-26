@@ -214,6 +214,7 @@ const Play = (function () {
   }
 
   const num = (name, label, v, lo, hi, step, slide) => ({ name, label, v, lo, hi, step, slide });   // slide = [from, to, step] of its slider, where that differs
+  const whole = p => ({ ...p, whole: true });      // for a number of things: a typed fraction goes to the nearest step
   const CODE = { name: 'code', label: 'NACA airfoil, 4 or 5 digits', v: '2412', text: true };
   const stalls = v => (abs(v.a) > 12 ? ' At such an angle most real airfoils have stalled, which inviscid theory cannot show.' : '');
   const list = [];
@@ -224,7 +225,7 @@ const Play = (function () {
     const t = list.find(x => x.id === id), read = from => {
       const v = {}; t.params.forEach(p => {
         let x = from && from[p.name] != null ? from[p.name] : p.v;
-        if (p.lo != null) { x = Number(x); if (!isFinite(x) || x < p.lo || x > p.hi) no(`${p.label} must be from ${p.lo} to ${p.hi}.`.replace(/-/g, '−')); }
+        if (p.lo != null) { x = Number(x); if (!isFinite(x) || x < p.lo || x > p.hi) no(`${p.label} must be from ${p.lo} to ${p.hi}.`.replace(/-/g, '−')); if (p.whole) x = Math.min(p.hi, p.lo + p.step * Math.round((x - p.lo) / p.step)); }
         v[p.name] = typeof x === 'string' ? x.trim() : x;
       }); return v;
     }, v = read(values);
@@ -258,7 +259,7 @@ const Play = (function () {
   const mix = (k, from, to) => `color-mix(in srgb, var(--${to}) ${(100 * max(0, min(1, k || 0))).toFixed(1)}%, var(--${from}))`;
   const tint = M => (M <= 1 ? mix(M, 'flow-slow', 'flow-sub') : mix((M - 1) / 3, 'flow-super', 'flow-fast'));
 
-  const kit = { G, nice, K, BLUE, RED, GREEN, ORANGE, GRAY, BODY, rad, deg, range, fx, solve, stream, cut, stalls, num, CODE, T0, p0, ease, slope, terms, rows, OLD, tx, n, sci, wrap, mix, tint, beyond };
+  const kit = { G, nice, K, BLUE, RED, GREEN, ORANGE, GRAY, BODY, rad, deg, range, fx, solve, stream, cut, stalls, num, whole, CODE, T0, p0, ease, slope, terms, rows, OLD, tx, n, sci, wrap, mix, tint, beyond };
   const calc = { foil, shock, fan, nu: nuOf, mu, diamond, panels, machOf, areaRatio, pShock, mShock, p0Shock, turn: turnOf, betaMax: betaOf };
   return { kit, calc, list, build, refuse, add: t => list.push(t) };
 })();
@@ -374,7 +375,7 @@ const QC = (() => {
 })();
 
 (function () {
-  const { K, BLUE, ORANGE, RED, GRAY, range, fx, num, terms, rows, OLD, tx, n } = Play.kit, { max, min, round, sqrt, PI, sin, log10, log2, ceil, abs } = Math;
+  const { K, BLUE, ORANGE, RED, GRAY, range, fx, num, whole, terms, rows, OLD, tx, n } = Play.kit, { max, min, round, sqrt, PI, sin, log10, log2, ceil, abs } = Math;
   /* ---------- linearize Burgers' equation ---------- */
   /* u_t + u u_x = u_xx / Re in six sine waves, and the linear system in which products of the amplitudes up to a given order are unknowns (qubits.js). */
   const START = { 'one wave': [1, 0, 0, 0, 0, 0], 'two waves': [0.8, 0.6, 0, 0, 0, 0], 'two waves, one negative': [0.8, -0.6, 0, 0, 0, 0] }, memo = {}, keys = [], one = (v, order) => { const k = [v.start, v.Re, v.T, order].join('|'); if (!memo[k]) { if (keys.length > 200) delete memo[keys.shift()]; keys.push(k); const r = QC.carleman(START[v.start], { nu: 1 / v.Re, T: max(0.01, v.T), order }); r.err = sqrt(r.exact.reduce((s, a, i) => s + (a - r.lin[i]) ** 2, 0) / r.exact.reduce((s, a) => s + a * a, 0)); memo[k] = r; } return memo[k]; };
@@ -382,7 +383,7 @@ const QC = (() => {
   const BASE = { start: 'one wave', Re: 2, T: 1, order: 2 };
   Play.add({
     id: 'linearize-burgers', name: 'Linearize Burgers’ equation', theory: { state },
-    params: [num('Re', 'Reynolds number', 2, 0.5, 20, 0.5), num('T', 'Time', 1, 0.1, 4, 0.1), num('order', 'Order of the linear system', 2, 1, 5, 1), { name: 'start', label: 'Start', v: 'one wave', of: Object.keys(START) }],
+    params: [num('Re', 'Reynolds number', 2, 0.5, 20, 0.5), num('T', 'Time', 1, 0.1, 4, 0.1), whole(num('order', 'Order of the linear system', 2, 1, 5, 1)), { name: 'start', label: 'Start', v: 'one wave', of: Object.keys(START) }],
     play: {
       about: 'A quantum computer needs a linear system. Products of the unknowns become new unknowns. When does this give the right flow?', still: true, glide: ['T', 'Re'], carry: v => ({ ...v, order: round(v.order) }),
       runs: [{ name: 'Let time run', path: () => [{ set: { T: 0.1 }, s: 0 }, { set: { T: 4 }, s: 8 }] }],

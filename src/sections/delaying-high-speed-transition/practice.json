@@ -80,13 +80,13 @@
     "label": "430 K",
     "unit": "mm",
     "ans": 0.4157,
-    "tol": 0.01
+    "tol": 0.02
    },
    {
     "label": "86 K",
     "unit": "mm",
     "ans": 0.1859,
-    "tol": 0.01
+    "tol": 0.03
    }
   ],
   "hints": [
