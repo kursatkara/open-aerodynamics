@@ -325,7 +325,7 @@ const FIG = (() => {
     return s + text([600, 246], 'the shock is weaker here', { cls: 'axlab', c: 'comp', at: 'middle' }); } });
 
   /* ---------- through Mach 1 ---------- */
-  add('saddle', { w: 340, h: 268, label: 'Mach number along a nozzle for many inlet states. Only two curves pass through Mach 1, and they cross at the throat. All others stay subsonic, stay supersonic, or turn back.', draw() {
+  add('saddle', { w: 340, h: 268, label: 'Mach number along a nozzle for many inlet states. Only two curves pass smoothly through Mach 1, and they cross at the throat. All others stay subsonic, stay supersonic, or turn back.', draw() {
     const P = frame({ x0: 40, y0: 12, w: 290, h: 210, xmin: -1, xmax: 1, ymin: 0, ymax: 2.2, xt: [-1, -0.5, 0, 0.5, 1], yt: range(0, 2, 0.5), fx: v => f(v, 1), fy: v => f(v, 1), xlab: 'distance from the throat', ylab: 'M', dx: 28 }), A = x => 1 + 0.8 * x * x, xs = range(-1, 1, 0.01); let s = P.svg;
     for (const c of [1.06, 1.25, 1.6]) s += P.curve(xs.map(x => [x, sub(c * A(x))]), 'exp', 1.4) + P.curve(xs.map(x => [x, sup(c * A(x))]), 'exp', 1.4);
     for (const c of [0.94, 0.8]) { const e = sqrt((1 / c - 1) / 0.8), o = range(0, 1, 0.02).map(t => e + (1 - e) * t * t); for (const g of [1, -1]) s += P.curve([...o.slice().reverse().map(x => [g * x, sub(c * A(x) + 1e-9)]), ...o.map(x => [g * x, sup(c * A(x) + 1e-9)])], 'mach', 1.4); }

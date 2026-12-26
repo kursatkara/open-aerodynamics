@@ -248,13 +248,13 @@
     <p>Here \(T_0/T=1+\tfrac{\gamma-1}2M^2\). At \(M=1\) the left side is zero. So the bracket has to be zero at the same place, or the slope is infinite and the flow is choked. With area change alone this place is the throat.</p>
   </div><aside>\(4f/D\), \(A\) and \(T_0\) may depend on \(x\).</aside></div>
   <div class="pair">{{fig:saddle}}<div>
-    <p><b>The throat is a saddle point.</b> Each curve in the figure is the flow for one mass flow. Only two curves pass through Mach 1. Both sides of the equation vanish there, so the slope follows from the second derivative of the area:</p>
+    <p><b>The throat is a saddle point.</b> Each curve in the figure is the flow for one mass flow. Only two curves pass smoothly through Mach 1. Both sides of the equation vanish there, so the slope follows from the second derivative of the area:</p>
     <div class="eq">\[ \left(\frac{dM}{dx}\right)^2=\frac{\gamma+1}4\,\frac{1}{A_t}\frac{d^2A}{dx^2} \]</div>
     <p>The plus sign is the nozzle, the minus sign a supersonic diffuser.</p>
   </div></div>
   <div class="r"><div>
     <p><b>With friction the sonic point moves downstream.</b> At \(M=1\) the bracket gives \(\dfrac1A\dfrac{dA}{dx}=\dfrac\gamma2\dfrac{4f}D\gt0\). For a throat with \(A/A_t=1+(x/3D)^2\) and \(4f=0.02\) this is \(x={{v:g.x}}D\), a small but real shift. Heat added near the throat does the same.</p>
-    <p><b>Why computations of nozzles need care.</b> A code that marches in \(x\) from the inlet cannot reach the supersonic branch: the smallest error in the mass flow leads to one of the neighboring curves. Time-marching does not have this problem, because the unsteady flow finds the mass flow by itself.</p>
+    <p><b>Why computations of nozzles need care.</b> A code that marches in \(x\) from the inlet cannot reach the supersonic branch: the smallest error in the mass flow leads to one of the neighboring curves. It has to start at the sonic point, with the slope above, and go both ways. Time-marching does not have this problem, because the unsteady flow finds the mass flow by itself.</p>
     <p><b>The same equation elsewhere.</b> Parker (1958) described the solar wind in this way. Gravity takes the place of the converging part, and the gas passes the speed of sound at a critical distance from the Sun.</p>
   </div><aside>Where the diffuser curve crosses Mach 1 a small disturbance makes a shock. Smooth supersonic diffusion through a throat is therefore not found in practice.</aside></div>
   <div class="lines"><span>Derive the slope at the throat: differentiate the equation once at \(M=1\)</span></div>
