@@ -149,7 +149,7 @@ const FIG = (() => {
       return s; } });
 
   /* ---------- convergence ---------- */
-  add('order', { w: 340, h: 250, label: 'Error of the lift coefficient against the number of panels on logarithmic axes. The lift from the circulation and the lift from the pressures both fall with the slope minus two. The error of the second is about twice as large.', draw() {
+  add('order', { w: 340, h: 250, label: 'Error of the lift coefficient against the number of panels on logarithmic axes. The lift from the circulation and the lift from the pressures both fall with the slope minus two. The error of the second is about 1.6 times as large.', draw() {
     const N = [10, 20, 40, 80, 160], G = frame({ x0: 58, y0: 12, w: 264, h: 190, xmin: 1, xmax: 2.4, ymin: -4, ymax: -1, xt: N.map(n => log10(n)), yt: [-4, -3, -2, -1], fx: x => f(10 ** x, 0), fy: y => ['0.0001', '0.001', '0.01', '0.1'][y + 4], xlab: 'number of panels', ylab: 'error of cₗ', dx: 48 }), e = k => N.map(n => [log10(n), log10(abs(at(0.02, 0.12, n, 4)[k] - REF))]).filter(q => q[1] > -4.2);
     return G.svg + G.curve(e('cl'), 'accent', 2.4) + G.curve(e('clp'), 'exp', 2.4, '6 4') + e('cl').filter(q => q[1] > -4).map(q => dot([G.X(q[0]), G.Y(q[1])], 'accent', 4)).join('') + e('clp').map(q => dot([G.X(q[0]), G.Y(q[1])], 'exp', 4)).join('') + text([G.X(1.28), G.Y(-2.85)], 'from Γ', { c: 'accent', at: 'end', halo: true }) + text([G.X(1.95), G.Y(-1.55)], 'from pressures', { c: 'exp', at: 'middle', halo: true }); } });
 

@@ -1,0 +1,13 @@
+{
+  "wall": "\\tau_w=\\mu\\left(\\frac{\\partial u}{\\partial y}\\right)_{y=0},\\qquad c_f=\\frac{\\tau_w}{\\tfrac12\\rho_\\infty V_\\infty^2}",
+  "thick": "\\begin{gathered}\\delta^*=\\int_0^\\infty\\left(1-\\frac u{u_e}\\right)dy,\\qquad H=\\frac{\\delta^*}\\theta\\\\\\theta=\\int_0^\\infty\\frac u{u_e}\\left(1-\\frac u{u_e}\\right)dy\\end{gathered}",
+  "plate": "\\begin{aligned}\\text{laminar:}\\quad&\\delta=\\frac{5.0\\,x}{\\sqrt{Re_x}},&&C_f=\\frac{1.328}{\\sqrt{Re}}\\\\\\text{turbulent:}\\quad&\\delta=\\frac{0.37\\,x}{Re_x^{1/5}},&&C_f=\\frac{0.074}{Re^{1/5}}\\end{aligned}",
+  "vk": "\\frac{d\\theta}{ds}+(H+2)\\frac{\\theta}{u_e}\\frac{du_e}{ds}=\\frac{\\tau_w}{\\rho u_e^2}",
+  "split": "c_d=\\underbrace{c_{d,f}}_{\\text{friction}}+\\underbrace{c_{d,p}}_{\\text{pressure}}",
+  "sy": "c_d=\\sum_{\\text{sides}}\\frac{2\\,\\theta_{te}}c\\left(\\frac{u_{e,te}}{V_\\infty}\\right)^{(H_{te}+5)/2}",
+  "curv": "\\mu\\left(\\frac{\\partial^2u}{\\partial y^2}\\right)_{y=0}=\\frac{dp}{ds}=-\\rho u_e\\frac{du_e}{ds}",
+  "howarth": "u_e=u_0\\left(1-\\frac xL\\right)\\ \\Rightarrow\\ x_{sep}=0.12\\,L",
+  "cdre": "c_d\\propto Re^{-1/5}",
+  "plus": "y^+=\\frac{u_\\tau y}{\\nu},\\qquad u_\\tau=\\sqrt{\\frac{\\tau_w}{\\rho}}",
+  "cost": "N_{DNS}\\sim Re^{37/14},\\qquad N_{WRLES}\\sim Re^{13/7},\\qquad N_{WMLES}\\sim Re"
+}

@@ -132,15 +132,6 @@
       "summary": "Lift and moment of a wing section: what the shape of the airfoil does, and what the boundary layer changes.",
       "sections": [
         {
-          "slug": "thin-airfoil-theory",
-          "title": "Thin Airfoil Theory",
-          "level": "Undergraduate, with two graduate pages",
-          "summary": "Lift, moment and flaps of a thin airfoil in closed form, from a vortex sheet on the chord line, compared with a panel method and a wind-tunnel test.",
-          "description": "Thin airfoil theory: notes and slides to write on, live figures, practice problems with worked solutions, a playground and a Colab notebook. The vortex sheet, symmetric and cambered airfoils, flaps, leading-edge suction, and a comparison with measured data.",
-          "playground": "thin-airfoil-theory",
-          "notebook": "notebooks/thin-airfoil-theory.ipynb"
-        },
-        {
           "slug": "airfoil-shapes-and-forces",
           "title": "Airfoil Shapes and Forces",
           "level": "Undergraduate, with two graduate pages",
@@ -162,6 +153,15 @@
           ]
         },
         {
+          "slug": "thin-airfoil-theory",
+          "title": "Thin Airfoil Theory",
+          "level": "Undergraduate, with two graduate pages",
+          "summary": "Lift, moment and flaps of a thin airfoil in closed form, from a vortex sheet on the chord line, compared with a panel method and a wind-tunnel test.",
+          "description": "Thin airfoil theory: notes and slides to write on, live figures, practice problems with worked solutions, a playground and a Colab notebook. The vortex sheet, symmetric and cambered airfoils, flaps, leading-edge suction, and a comparison with measured data.",
+          "playground": "thin-airfoil-theory",
+          "notebook": "notebooks/thin-airfoil-theory.ipynb"
+        },
+        {
           "slug": "panel-methods",
           "title": "Panel Methods",
           "level": "Undergraduate, with two graduate pages",
@@ -169,6 +169,32 @@
           "description": "Vortex panel methods: notes and slides to write on, live figures, practice problems with worked solutions, a playground and a Colab notebook. Influence of a panel, the linear system with the Kutta condition, convergence, comparison with measured pressures, and the integral equation behind it.",
           "playground": "panel-method",
           "notebook": "notebooks/panel-methods.ipynb"
+        },
+        {
+          "slug": "real-airfoils",
+          "title": "Real Airfoils",
+          "level": "Undergraduate, with two graduate pages",
+          "summary": "Boundary layers, transition, drag and the three types of stall, compared with wind-tunnel data.",
+          "description": "Drag and stall of airfoils: notes and slides to write on, live figures, practice problems with worked solutions, a playground and a Colab notebook. Boundary layers on an airfoil, friction and pressure drag, the formula of Squire and Young, transition, separation, stall types, laminar separation bubbles, and what a simulation has to resolve.",
+          "playground": "boundary-layer",
+          "notebook": "notebooks/real-airfoils.ipynb",
+          "scripts": [
+            "boundary.js",
+            "polars.js"
+          ]
+        },
+        {
+          "slug": "viscous-inviscid-coupling",
+          "title": "Viscous–Inviscid Coupling",
+          "level": "Graduate",
+          "summary": "Solve the outer flow and the boundary layers together: why the direct method fails at separation, and what replaces it.",
+          "description": "Viscous–inviscid interaction for airfoils: notes and slides to write on, live figures, practice problems with worked solutions, a playground and a Colab notebook. Displacement and transpiration, integral boundary layer equations, the Goldstein singularity, direct, inverse, quasi-simultaneous and Newton methods, transition by the e^N method, comparison with measurements.",
+          "playground": "viscous-airfoil",
+          "notebook": "notebooks/viscous-inviscid-coupling.ipynb",
+          "scripts": [
+            "viscous.js",
+            "polars.js"
+          ]
         }
       ]
     },
@@ -438,6 +464,29 @@
       ]
     },
     {
+      "slug": "boundary-layer",
+      "title": "Boundary Layer",
+      "summary": "Follow the layer along a plate, an airfoil or a cylinder, from laminar flow through transition to separation. Trip it, or change the Reynolds number.",
+      "description": "Interactive boundary layer on a flat plate, an airfoil and a circular cylinder: laminar and turbulent flow, transition, a trip, separation, skin friction, shape factor and drag for Reynolds numbers from ten thousand to thirty million.",
+      "image_alt": "Airfoil with its laminar and turbulent boundary layers, a velocity profile, and the skin friction along the surface",
+      "section": "real-airfoils",
+      "scripts": [
+        "boundary.js",
+        "layers.js"
+      ]
+    },
+    {
+      "slug": "viscous-airfoil",
+      "title": "Viscous Airfoil",
+      "summary": "Give an airfoil its boundary layers. Compare lift, drag and transition for three airfoils, three Reynolds numbers, clean and tripped.",
+      "description": "Interactive airfoil with boundary layers coupled to the outer flow: pressure distribution, lift curve, drag polar, transition and shape factor of the NACA 0012, 2412 and 4412 at Reynolds numbers of 1, 3 and 6 million, with free and fixed transition.",
+      "image_alt": "Airfoil with laminar and turbulent layers, its pressure distribution, drag polar and lift curve",
+      "section": "viscous-inviscid-coupling",
+      "scripts": [
+        "polars.js"
+      ]
+    },
+    {
       "slug": "shock-tube",
       "title": "Shock Tube",
       "summary": "Burst a diaphragm between high and low pressure. A shock runs one way and an expansion the other, side by side with the x–t diagram.",
@@ -563,6 +612,16 @@
       "Colab notebook: panel methods",
       "https://colab.research.google.com/github/kursatkara/open-aerodynamics/blob/master/notebooks/panel-methods.ipynb",
       "A vortex panel method in PyTorch, its tests, and gradients through the solver."
+    ],
+    [
+      "Colab notebook: boundary layers and drag",
+      "https://colab.research.google.com/github/kursatkara/open-aerodynamics/blob/master/notebooks/real-airfoils.ipynb",
+      "Follow the layers along an airfoil and compare the drag with a wind-tunnel test."
+    ],
+    [
+      "Colab notebook: viscous–inviscid coupling",
+      "https://colab.research.google.com/github/kursatkara/open-aerodynamics/blob/master/notebooks/viscous-inviscid-coupling.ipynb",
+      "A coupled airfoil solver in PyTorch, with Newton’s method and the gradient of the drag."
     ],
     [
       "Colab notebook: least squares",
