@@ -21,4 +21,13 @@ G="wall=1 nu=0.000192 kap=0.384 B=4.27 zmean=1 sgs=3 T=24 Tavg=16"
 python tojs.py chan
 ```
 
+Wind over open ground, neutral and without rotation, driven by a constant pressure gradient. The top is a plane without friction:
+
+```sh
+# -> src/shared/windles.js
+A="nx=96 ny=64 nz=64 Lx=6 Ly=1 Lz=3 top=0 wall=2 nu=1e-6 sgs=3 match=3 T=30 Tavg=20 dtp=0.004"
+P="10,2,10;10,4,10;10,7,10;10,13,10;10,26,10;10,39,10;10,51,10;42,7,42;42,13,42;42,26,42;70,7,30;70,13,30;70,26,30"
+./les $A z0=1e-4 probes="$P" out=r/abl4 && ./les $A z0=2e-3 probes="$P" out=r/abl3 && python towind.py
+```
+
 `les.c` explains its keys at the top. `rd.py` reads its output.

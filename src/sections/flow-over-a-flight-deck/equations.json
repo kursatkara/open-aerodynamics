@@ -1,0 +1,11 @@
+{
+  "re": "Re=\\frac{U\\,(2h)}\\nu",
+  "bubble": "\\underbrace{\\int_0^{x_r}v_e\\,dx}_{\\text{taken by the shear layer}}=\\underbrace{q_r}_{\\text{returned at reattachment}}+\\underbrace{q_s}_{\\text{from the sides}}",
+  "cp": "C_p=\\frac{p-p_\\infty}{\\tfrac12\\rho U^2}",
+  "angle": "\\tan\\varepsilon=\\frac{-\\overline w}{\\overline u}",
+  "st": "St=\\frac{fH}U\\quad\\Rightarrow\\quad f=St\\,\\frac UH",
+  "scale": "\\frac{f_m}{f_s}=\\frac{U_m}{U_s}\\,\\frac{H_s}{H_m}",
+  "var": "\\frac{\\sigma_u^2}{U^2}=\\int_{-\\infty}^{\\infty}\\frac{fS(f)}{U^2}\\,d(\\ln f)",
+  "err": "\\sigma_{\\overline u}=\\sigma_u\\sqrt{\\frac{2T_i}T}",
+  "cost": "\\begin{aligned}N_\\text{cells}&\\sim\\Bigl(\\frac L\\Delta\\Bigr)^3,\\qquad N_\\text{steps}\\sim\\frac{UT}\\Delta\\\\ \\text{work}&\\sim N_\\text{cells}N_\\text{steps}\\sim\\Delta^{-4}\\end{aligned}"
+}

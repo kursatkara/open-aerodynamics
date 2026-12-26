@@ -1,0 +1,262 @@
+<!-- Wind near the ground. The pattern is that of thin-airfoil-theory. -->
+
+<section class="page" id="n-idea" data-title="The idea">
+  <div class="first">
+  <p class="eyebrow">Atmospheric and urban wind</p>
+  <h1>Wind near the Ground</h1>
+  <dl class="facts"><div><dt>Level</dt><dd>Undergraduate, with two graduate pages.</dd></div><div><dt>Before you start</dt><dd><a href="turbulence-statistics.html">Turbulence statistics</a>: mean, rms value, intensity. <a href="turbulent-boundary-layers.html">Turbulent boundary layers</a>: logarithmic law.</dd></div><div><dt>Afterwards you can</dt><dd>carry a wind speed from one height or place to another, estimate turbulence and gusts, tell day from night, and say how often a speed is exceeded.</dd></div></dl>
+  </div>
+  <div class="r"><div>
+    <h2>The idea</h2>
+    <p>High above the ground the wind does not feel the surface. Near the ground grass, trees and houses slow it down. The layer in between is a turbulent boundary layer, some hundred meters to two kilometers deep. Everything we build, and most drones, are in its lowest part.</p>
+  </div><aside>Heights are \(z\) here, as usual in the atmosphere. In a wind tunnel or a channel the same height is called \(y\).</aside></div>
+  {{fig:profile}}
+  <div class="r"><div>
+    <h3>Try this</h3>
+    <ol>
+      <li>Keep the speed at 200 m and change the ground from water to city. What happens at 10 m, and what to the turbulence?</li>
+      <li>At which ground does the speed double between 10 m and 200 m?</li>
+      <li>Double the speed at 200 m. What stays the same?</li>
+    </ol>
+  </div><aside>The curve holds for a mean over ten minutes to one hour, in strong wind, over flat and even ground.</aside></div>
+</section>
+
+<section class="slide title" id="s-title" data-title="Wind near the ground">
+  <p class="eyebrow">Atmospheric and urban wind</p>
+  <h2>Wind near the Ground</h2>
+  <p class="big">The same wind above, another wind at your door.</p>
+  {{fig:profile}}
+</section>
+
+<section class="page" id="n-laws" data-title="Two laws for the mean wind">
+  <h2>Two laws for the mean wind</h2>
+  <div class="r"><div>
+    <p><b>Logarithmic law.</b> Near the ground the shear stress is nearly constant, and the eddies have the size of the height. This leads to the same law as at a rough wall:</p>
+    {{eq:log}}
+    <p>\(u_*\) is the friction velocity, \(z_0\) the roughness length. We rarely know \(u_*\). Two heights over the same ground give it away:</p>
+    {{eq:ratio}}
+    <table class="words">
+      <tr><th>ground</th><th>\(z_0\)</th><th>\(\alpha\) near 30 m</th></tr>
+      <tr><td>open water</td><td>0.0002 m</td><td>{{v:a.0}}</td></tr>
+      <tr><td>short grass</td><td>0.01 m</td><td>{{v:a.1}}</td></tr>
+      <tr><td>farmland, single trees</td><td>0.05 m</td><td>{{v:a.2}}</td></tr>
+      <tr><td>suburb, forest</td><td>0.5 m</td><td>{{v:a.3}}</td></tr>
+      <tr><td>city</td><td>1.5 m</td><td>{{v:a.4}}</td></tr>
+    </table>
+    <p><b>Power law.</b> Engineers often write</p>
+    {{eq:power}}
+    <p>It has no theory behind it, but it is easy to use. Its exponent follows from the logarithmic law. Take the slope \(d\ln U/d\ln z\) at the height \(z\):</p>
+    {{eq:alpha}}
+    <h3>Example 1: from the airport to a turbine</h3>
+    <p class="problem">A station on short grass (\(z_0=0.01\) m) measures 6.0 m/s at 10 m. How fast is the wind at 80 m? How much more power does it carry?</p>
+    <p>\(U=6.0\,\dfrac{\ln8000}{\ln1000}=\mathbf{{{v:e1.u}}}\) m/s. Power grows with \(U^3\): \(({{v:e1.u}}/6.0)^3=\mathbf{{{v:e1.p}}}\) times.</p>
+  </div><aside><p>\(\kappa=0.40\) in this part, as usual in wind engineering.</p><p>In a city the zero of the logarithm lies above the ground: replace \(z\) by \(z-d\), with \(d\) about 0.7 of the building height. The law holds only above the roofs.</p><p>\(\alpha\) changes with the height, so one exponent fits only a range of heights.</p></aside></div>
+</section>
+
+<section class="slide" id="s-laws" data-title="Two laws for the mean wind">
+  <h2>From one height to another</h2>
+  <div class="c2 w">
+    <div>
+      {{tex:log}}
+      {{tex:alpha}}
+      <p class="ask">Two sensors on one mast give \(u_*\) and \(z_0\). What does a third one give?</p>
+    </div>
+    <div class="space"><span>6 m/s at 10 m over grass. At 80 m?</span></div>
+  </div>
+</section>
+
+<section class="page" id="n-turbulence" data-title="Turbulence">
+  <h2>Turbulence</h2>
+  <div class="r"><div>
+    <p>Near the ground the rms value of the wind is about \(\sigma_u\approx2.5\,u_*\), and it changes little with the height. Divide by the logarithmic law with \(\kappa=0.40\):</p>
+    {{eq:intensity}}
+    <p>This is the formula of the European standard EN 1991-1-4 for flat ground. The rougher the ground and the lower the height, the more turbulent is the wind. Across the wind \(\sigma_v\) is about 0.8 of \(\sigma_u\), and up and down \(\sigma_w\) about half.</p>
+  </div><aside>\(1/\ln(z/z_0)\) is also the exponent \(\alpha\) of the power law. So in neutral air over even ground one number describes both: a wind with \(\alpha=0.2\) has about 20% turbulence. At night \(\alpha\) is large and the turbulence small.</aside></div>
+  {{fig:les}}
+  <div class="r"><div>
+    <p>The points come from our own LES of a layer 500 m deep, over a field (\(z_0=0.05\) m) and over a city (\(z_0=1\) m). The mean follows the logarithm. The turbulence is about 14% below the formula at 27 m, the lowest height that we use, and a quarter below it at 50 m. Then it falls further. The formula belongs to a much deeper layer. In ours the stress goes to zero at 500 m.</p>
+    <h3>Example 2: at the hub and at the door</h3>
+    <p class="problem">Farmland, \(z_0=0.05\) m, \(U=8.0\) m/s at 10 m. Find the intensity and \(\sigma_u\) at 10 m and at 2 m.</p>
+    <p>At 10 m \(I_u=1/\ln200=\mathbf{{{v:e2.a}}}\)% and \(\sigma_u=\mathbf{{{v:e2.s}}}\) m/s. At 2 m \(U={{v:e2.u}}\) m/s and \(I_u=\mathbf{{{v:e2.b}}}\)%: \(\sigma_u={{v:e2.t}}\) m/s, the same.</p>
+  </div><aside><p>Next to buildings and trees the turbulence is much stronger than this. The formula knows only an even ground.</p><p>In the LES the lowest three cells are too coarse for the eddies there. They are left out.</p></aside></div>
+</section>
+
+<section class="page" id="n-gust" data-title="Gusts">
+  <h2>Gusts</h2>
+  <div class="r"><div>
+    <p>A weather report gives two numbers: a mean over ten minutes and a <b>gust</b>, the largest mean over three seconds. A gust has no meaning without its averaging time. The largest value of a record lies \(g\) rms values above the mean:</p>
+    {{eq:gust}}
+    <p>\(g\) is the <b>peak factor</b>. For three seconds out of ten minutes it is mostly between 2 and 3, for one second between 2.5 and 3.5. We use 3, on the safe side.</p>
+  </div><aside>For a Gaussian record A. G. Davenport (1964) found \(g\approx\sqrt{2\ln\nu T}+\dfrac{0.58}{\sqrt{2\ln\nu T}}\), with \(\nu\) crossings of the mean per second. \(T=600\) s and \(\nu=0.2\) 1/s give {{v:g.d}}.</aside></div>
+  {{fig:gust}}
+  <div class="r"><div>
+    <h3>Try this</h3>
+    <ol>
+      <li>Which gust do you get for averages over 1, 3, 10 and 60 seconds?</li>
+      <li>How does the gust factor change with the turbulence intensity?</li>
+    </ol>
+    <h3>Example 3: may the drone fly?</h3>
+    <p class="problem">A drone may fly in gusts up to 12 m/s. The forecast says 7.0 m/s at 10 m, over farmland. Find the gust at 10 m and at 50 m, with \(g=3\).</p>
+    <p>10 m: \(7.0\,(1+3\times0.189)=\mathbf{{{v:e3.a}}}\) m/s. 50 m: \(U={{v:e3.u}}\) m/s, \(I_u={{v:e3.i}}\), gust \(\mathbf{{{v:e3.b}}}\) m/s. It may fly low, but not high. Between buildings neither number holds.</p>
+  </div><aside><p>The gust grows more slowly with the height than the mean, because the intensity falls.</p><p>A structure feels a gust only if the gust is large enough to cover it. Three seconds at 20 m/s are 60 m of wind.</p></aside></div>
+</section>
+
+<section class="slide" id="s-gust" data-title="Live: gusts">
+  <h2>How strong was the gust?</h2>
+  {{fig:gust}}
+</section>
+
+<section class="page" id="n-day" data-title="Day and night">
+  <h2>Day and night</h2>
+  <div class="r"><div>
+    <p>On a sunny day the ground heats the air. Warm air rises, the eddies become larger and stronger, and they mix fast air down to the ground. In a clear night the ground cools the air. Heavy air lies below light air, eddies have to lift it, and turbulence nearly dies. The lowest air stands still, while 100 m above the wind blows on.</p>
+    <p>A. S. Monin and A. M. Obukhov (1954) compared the two sources of turbulence, shear and heat, by one length \(L\):</p>
+    {{eq:obukhov}}
+    <p>\(H\) is the heat flux from the ground, \(T\) the temperature, \(c_p\) the heat capacity. Day: \(L<0\). Night: \(L>0\). Strong wind or an overcast sky: \(|L|\) very large, <b>neutral</b>, the logarithm alone. The profile gets a correction \(\psi(z/L)\):</p>
+    {{eq:stable}}
+  </div><aside><p>Shear dominates below about \(|L|\), heat above.</p><p>\(\psi=-5z/L\) at night. By day \(\psi=2\ln\frac{1+x}2\) \({}+\ln\frac{1+x^2}2\) \({}-2\arctan x+\frac\pi2\) with \(x=(1-16z/L)^{1/4}\) (A. J. Dyer, 1974).</p></aside></div>
+  {{fig:day}}
+  <div class="r"><div>
+    <h3>Example 4: the same evening</h3>
+    <p class="problem">Farmland, \(z_0=0.05\) m, 4.0 m/s at 10 m. How fast is the wind at 80 m (a) in the neutral case, (b) at night with \(L=50\) m?</p>
+    <p>(a) \(4.0\,\dfrac{\ln1600}{\ln200}=\mathbf{{{v:e4.a}}}\) m/s. (b) \(4.0\,\dfrac{\ln1600+5(80/50)}{\ln200+5(10/50)}=\mathbf{{{v:e4.b}}}\) m/s, nearly twice as much.</p>
+  </div><aside>The formula for the night holds up to about \(z=L\), where turbulence comes in patches. Example (b) goes to 1.6 \(L\) and is a rough estimate only.</aside></div>
+</section>
+
+<section class="slide" id="s-day" data-title="Live: day and night">
+  <h2>What does the sun do to the wind?</h2>
+  {{fig:day}}
+</section>
+
+<section class="page" id="n-change" data-title="From the field into the town">
+  <h2>From the field into the town</h2>
+  <div class="r"><div>
+    <p>The wind that arrives at a town still has the profile of the fields. A new layer grows from the edge, and only inside it the wind knows the new ground. Its height (D. H. Wood, 1982) is about</p>
+    {{eq:inner}}
+    <p>with the larger of the two roughness lengths as \(z_0\).</p>
+  </div><aside>Only the lowest tenth of the new layer has the new logarithmic profile with its new \(u_*\). In between the wind is still changing.</aside></div>
+  {{fig:change}}
+  <div class="r"><div>
+    <h3>Example 5: how far does the field reach?</h3>
+    <p class="problem">\(z_0\) changes from 0.05 m to 0.5 m. How high is the new layer after 500 m? A mast at this place measures at 20 m and at 60 m. Which ground does it feel?</p>
+    <p>\(\delta_i=0.28(0.5)(1000)^{0.8}=\mathbf{{{v:e5.d}}}\) m. At 60 m the mast is above the layer and still measures the wind of the field. At 20 m it is inside, but above the lowest tenth, {{v:e5.t}} m. There the wind belongs to neither ground alone.</p>
+    <p><b>From one place to another</b> we therefore go up and down again: with the logarithm of the first place up to a height where both feel the same wind, often 60 m to 200 m, and with the logarithm of the second place down.</p>
+    <h3>Example 6: airport to town</h3>
+    <p class="problem">Airport: \(z_0=0.03\) m, 8.0 m/s at 10 m. How fast is the wind at 10 m in a suburb with \(z_0=0.5\) m, if both are equal at 100 m?</p>
+    <p>Up: \(8.0\,\dfrac{\ln3333}{\ln333}={{v:e6.a}}\) m/s. Down: \({{v:e6.a}}\,\dfrac{\ln20}{\ln200}=\mathbf{{{v:e6.b}}}\) m/s.</p>
+  </div><aside><p>This is why simulations and wind tunnels need the right ground far ahead of the model.</p><p>Hills add to this: over a crest the wind near the ground can be 1.5 times faster or more.</p></aside></div>
+</section>
+
+<section class="page" id="n-often" data-title="How often does it blow?">
+  <h2>How often does it blow?</h2>
+  <div class="r"><div>
+    <p>For a turbine or a sidewalk one wind is not enough. Over a year the hourly means follow well a <b>Weibull distribution</b>. The share of the time with more than \(U\) is</p>
+    {{eq:weibull}}
+    <p>\(k\) is the shape, near 2 in many places, and \(c\) the scale, about \(1.13\,\overline U\).</p>
+  </div><aside>\(\Gamma\) is the gamma function: \(\overline U=c\,\Gamma(1+1/k)\) and \(\overline{U^3}=c^3\,\Gamma(1+3/k)\).</aside></div>
+  {{fig:often}}
+  <div class="r"><div>
+    <h3>Example 7: a year at the door</h3>
+    <p class="problem">Mean 4.0 m/s, \(k=2\). How many hours of a year have more than 8 m/s? How much more power is in this wind than in a steady one of 4.0 m/s?</p>
+    <p>For \(k=2\) the share is \(e^{-(\pi/4)(U/\overline U)^2}=e^{-\pi}={{v:e7.s}}\)%, or \(\mathbf{{{v:e7.h}}}\) hours. \(\overline{U^3}/\overline U^3=6/\pi=\mathbf{{{v:e7.c}}}\).</p>
+    <p><b>Comfort.</b> Rules for walking areas in cities limit how often a speed may be exceeded, for example 5 m/s in not more than a few percent of the hours. To check a design, one needs both: the statistics of the region, and the ratio of the speed at the door to that at the station. The second comes from a wind tunnel or a CFD simulation, for each wind direction.</p>
+  </div><aside><p>Storms do not follow this curve. The wind that comes once in 50 years needs the statistics of the yearly largest values.</p><p>The limits differ between countries and cities. Look up the rule that holds for your place.</p></aside></div>
+</section>
+
+<section class="slide" id="s-often" data-title="Live: how often does it blow?">
+  <h2>A year of wind</h2>
+  {{fig:often}}
+</section>
+
+<section class="page" id="n-spectrum" data-title="The spectrum of the wind">
+  <p class="eyebrow">Graduate</p>
+  <h2>The spectrum of the wind</h2>
+  <div class="r"><div>
+    <p>J. C. Kaimal and coworkers measured over flat farmland in Kansas in 1968. In neutral air all spectra fall on one curve, if frequency is multiplied by \(z/U\):</p>
+    {{eq:kaimal}}
+    <p>For large \(n\) it falls like \(n^{-2/3}\), the \(-5/3\) law multiplied by \(f\). The largest contribution lies at \(n=1/22\). In time this is a period of \(22\,z/U\).</p>
+  </div><aside>\(S\) is the spectrum with \(\int_0^\infty S\,df=\sigma_u^2\). The integral of the formula gives \(\sigma_u={{v:k.s}}\,u_*\).</aside></div>
+  {{fig:spectrum}}
+  <div class="r"><div>
+    <p>Our LES has the same slope up to about \(n=0.4\), then its cells of 8 m end the spectrum. At low frequency it has too little energy. The box is only 3 km long and 500 m deep, and there is no weather in it. The peak is at a higher frequency than in Kansas.</p>
+    <h3>Example 8: what a tunnel or an LES must hold</h3>
+    <p class="problem">\(z=20\) m, \(U=10\) m/s. Which period and which length carry the most energy? Which cells does an LES need, to reach \(n=1\)?</p>
+    <p>Period \(22(20)/10=\mathbf{{{v:e8.t}}}\) s, length \(U\) times period \(=\mathbf{{{v:e8.l}}}\) m. \(n=1\) is a wave of the length \(z=20\) m. With eight cells for a wave: \(\mathbf{{{v:e8.h}}}\) m.</p>
+  </div><aside><p>Other forms are in use: Th. von Kármán’s with the integral length \(L_u\), and those of the standards. They agree at high frequency and differ at low frequency, where the energy is.</p><p>By day the largest eddies are as deep as the whole layer, 1 km to 2 km, at every height. Then \(z/U\) is not the only scale.</p></aside></div>
+</section>
+
+<section class="page" id="n-where" data-title="Where the logarithm ends">
+  <p class="eyebrow">Graduate</p>
+  <h2>Where the logarithm ends</h2>
+  <div class="r"><div>
+    <p><b>The top.</b> Above the lowest tenth the stress falls, and the rotation of the Earth turns the wind. In a neutral layer the depth is set by the friction velocity and the Coriolis parameter \(f_c=2\Omega\sin\phi\):</p>
+    {{eq:depth}}
+    <p>The factor lies between 0.1 and 0.3, because the stable air above limits the depth too. Between the ground and the top the direction changes by about 10° to 40°, more over rough ground and in stable air.</p>
+    <h3>Example 9: a windy day at 40° latitude</h3>
+    <p class="problem">\(u_*=0.5\) m/s, \(\Omega=7.29\times10^{-5}\) 1/s. Estimate the depth with the factor 0.2. How high does the logarithm reach?</p>
+    <p>\(f_c={{v:e9.f}}\times10^{-5}\) 1/s and \(\delta=\mathbf{{{v:e9.d}}}\) m. The lowest tenth: about {{v:e9.s}} m. Tall buildings and turbines reach beyond it.</p>
+    <p><b>The bottom.</b> Up to two to five times the height of the roughness elements, each element leaves its own trace. This is the <b>roughness sublayer</b>. A profile measured there depends on the place.</p>
+    <p><b>What the theory of Monin and Obukhov assumes:</b> steady, even ground, no mean vertical motion, a stress and a heat flux that are constant with height. It fails in the transition of morning and evening, on slopes, near a coast, and in very stable nights, when the turbulence above does not know the ground.</p>
+    <p><b>For a simulation</b> this means three choices: a neutral or a heated layer, with or without rotation, and a depth. For the wind around one building in a strong wind, a neutral layer without rotation is usually enough. For a city on a summer day it is not.</p>
+  </div><aside><p>The driving wind above the layer is close to the <b>geostrophic</b> wind, where pressure gradient and Coriolis force balance.</p><p>A periodic box without rotation, such as ours, is driven by a constant pressure gradient. Its stress falls in a straight line to the top.</p><p>Low-level jets at night: when the turbulence dies at sunset, the wind above loses its friction, and it swings beyond the geostrophic wind (A. K. Blackadar, 1957).</p></aside></div>
+</section>
+
+<section class="slide" id="s-spectrum" data-title="The spectrum of the wind">
+  <h2>Kansas, 1968, and our LES</h2>
+  {{fig:spectrum}}
+  <p class="ask">What is missing in the LES on the left, and what on the right?</p>
+</section>
+
+<section class="slide" id="s-summary" data-title="Summary">
+  <h2>What we know now</h2>
+  <div class="c2">
+    <div>
+      <ul>
+        <li>\(U\sim\ln(z/z_0)\)</li>
+        <li>\(I_u\approx\alpha\approx1/\ln(z/z_0)\)</li>
+        <li>Gust: \(U(1+g\,I_u)\), with an averaging time</li>
+      </ul>
+    </div>
+    <div>
+      <ul>
+        <li>Day mixes, night separates.</li>
+        <li>New ground needs distance.</li>
+      </ul>
+      <p class="ask">You have the wind at an airport. What do you need, to know the wind on a roof in the city?</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="s-blank" data-title="Work space">
+  <div class="space tall"><span>Work space</span></div>
+</section>
+
+<section class="page" id="n-practice1" data-title="Practice: profiles">
+  <h2>Practice</h2>
+  <p class="intro">Work on the page, then enter your answer. Each problem has hints and a full solution.</p>
+  {{prob:1}}
+  {{prob:2}}
+</section>
+
+<section class="page" id="n-practice2" data-title="Practice: turbulence and gusts">
+  {{prob:3}}
+  {{prob:4}}
+</section>
+
+<section class="page" id="n-practice3" data-title="Practice: night and statistics">
+  {{prob:5}}
+  {{prob:6}}
+</section>
+
+<section class="page" id="n-reference" data-title="Key equations and further reading">
+  <h2>Key equations</h2>
+  <div class="keyeq"><div><h3>Mean wind</h3>{{tex:log}}<h3>Exponent and turbulence</h3>{{tex:alpha}}{{tex:intensity}}</div><div><h3>Gust</h3>{{tex:gust}}<h3>With heat</h3>{{tex:stable}}</div></div>
+  <h3>Symbols</h3>
+  <table class="sym">
+    <tr><td>\(u_*\), \(z_0\)</td><td>friction velocity, roughness length</td><td>\(L\)</td><td>Obukhov length</td></tr>
+    <tr><td>\(I_u\), \(\sigma_u\)</td><td>turbulence intensity, rms value along the wind</td><td>\(\alpha\)</td><td>exponent of the power law</td></tr>
+    <tr><td>\(g\)</td><td>peak factor</td><td>\(k\), \(c\)</td><td>shape and scale of the Weibull distribution</td></tr>
+  </table>
+  <h3>Go further</h3>
+  <ul class="refs"><li><b>Playground:</b> <a href="../playgrounds/wind-from-the-ground-up.html">wind from the ground up</a>.</li><li><b>Colab notebook:</b> <a href="{{notebook}}">profiles, gusts, day and night, a year of wind</a>, with exercises.</li><li>R. B. Stull, <i>An Introduction to Boundary Layer Meteorology</i>, Springer, 1988.</li><li>J. C. Kaimal, J. C. Wyngaard, Y. Izumi and O. R. Coté, “Spectral characteristics of surface-layer turbulence,” <i>Quarterly Journal of the Royal Meteorological Society</i> 98, 1972.</li><li>D. H. Wood, “Internal boundary layer growth following a step change in surface roughness,” <i>Boundary-Layer Meteorology</i> 22, 1982.</li><li>EN 1991-1-4, <i>Eurocode 1: Actions on structures, wind actions</i>, 2005.</li><li>J. D. Holmes and S. Bekele, <i>Wind Loading of Structures</i>, CRC Press, 2020.</li></ul>
+</section>
