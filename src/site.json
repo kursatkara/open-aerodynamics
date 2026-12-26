@@ -461,6 +461,22 @@
             "glide.js",
             "ladson.js"
           ]
+        },
+        {
+          "slug": "bayesian-estimation",
+          "title": "Bayesian Estimation",
+          "level": "Graduate, with four pages for advanced undergraduates",
+          "summary": "What data say about an unknown such as the pitch damping: a probability for every value instead of one number.",
+          "description": "Bayesian estimation for aerodynamics: notes and slides to write on, live figures with a free-oscillation test, practice problems with worked solutions, a playground and a Colab notebook. Prior, likelihood and posterior, linear models, the Metropolis algorithm, averaging over unknown settings, and models that are wrong.",
+          "playground": "pitch-damping",
+          "notebook": "notebooks/bayesian-estimation.ipynb",
+          "scripts": [
+            "numerics.js",
+            "bayes.js",
+            "gauss.js",
+            "glide.js",
+            "ladson.js"
+          ]
         }
       ]
     },
@@ -762,6 +778,18 @@
         "gauss.js",
         "glide.js"
       ]
+    },
+    {
+      "slug": "pitch-damping",
+      "title": "How Much Damping?",
+      "summary": "Release a model, measure its angle, and see how well the damping is known. A random walk draws the answer.",
+      "description": "Interactive Bayesian estimation of pitch damping: change the number of angles, the noise and the expectation before the test, and watch a Metropolis random walk find the probability of the damping.",
+      "image_alt": "A decaying pitch oscillation with measured angles, a cloud of possible frequencies and damping ratios, and a histogram of the damping",
+      "section": "bayesian-estimation",
+      "scripts": [
+        "numerics.js",
+        "bayes.js"
+      ]
     }
   ],
   "tools": [
@@ -839,6 +867,11 @@
       "Colab notebook: Gaussian processes",
       "https://colab.research.google.com/github/kursatkara/open-aerodynamics/blob/master/notebooks/gaussian-processes.ipynb",
       "Estimate and uncertainty, the likelihood with PyTorch, a search for the best angle, and two levels of data."
+    ],
+    [
+      "Colab notebook: Bayesian estimation",
+      "https://colab.research.google.com/github/kursatkara/open-aerodynamics/blob/master/notebooks/bayesian-estimation.ipynb",
+      "The posterior of a damping ratio on a grid, with the Metropolis algorithm and with a linear approximation, and a model that is wrong."
     ]
   ]
 }
