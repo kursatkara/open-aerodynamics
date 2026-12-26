@@ -1,0 +1,333 @@
+<!-- One source for the notes and the slides. The comment at the top of ../thin-airfoil-theory/section.html lists what can be used. -->
+
+<!-- ===================================================== the idea ===================================================== -->
+<section class="page" id="n-idea" data-title="The idea">
+  <div class="first">
+    <p class="eyebrow">Air mobility and drones</p>
+    <h1>Drones in Urban Wind</h1>
+    <dl class="facts">
+      <div><dt>Level</dt><dd>Undergraduate. Three pages near the end are for graduate students.</dd></div>
+      <div><dt>Before you start</dt><dd>Lift and drag coefficients, the lift slope of a wing, standard deviation. The sections on rotors help.</dd></div>
+      <div><dt>Afterwards you can</dt><dd>estimate how a drone reacts to gusts, in which wind it can hold its place, how to plan its route, and how often a landing site must close.</dd></div>
+    </dl>
+  </div>
+  <div class="r"><div>
+    <h2>The idea</h2>
+    <p>An airliner cruises at 230 m/s, high above the weather near the ground. A delivery drone flies at 15 m/s between buildings, where the wind may blow with 10 m/s and changes over a few meters. For the airliner the wind is a correction. For the drone it is half of the problem.</p>
+  </div><aside>The wind over cities is the subject of the part on atmospheric and urban wind. Here we take it as given.</aside></div>
+  {{fig:city}}
+  <div class="r"><div>
+    <p>Three comparisons decide what happens:</p>
+    <ul>
+      <li><b>Wind and airspeed.</b> Can the drone reach its goal, and with how much energy?</li>
+      <li><b>Size of the eddies and response of the drone.</b> Is it shaken, or carried along?</li>
+      <li><b>Forces of the gusts and reserve of thrust.</b> Can it hold its place above the landing site?</li>
+    </ul>
+  </div></div>
+</section>
+
+<section class="slide title" id="s-title" data-title="Drones in urban wind">
+  <p class="eyebrow">Air mobility and drones</p>
+  <h2>Drones in Urban Wind</h2>
+  <p class="big">For a drone the wind is not a correction. It is half of the problem.</p>
+  {{fig:city}}
+</section>
+
+<!-- ===================================================== wind triangle ===================================================== -->
+<section class="page" id="n-triangle" data-title="Mean wind: time and range">
+  <h2>Mean wind: time and range</h2>
+  <div class="r"><div>
+    <p>The forces on an aircraft depend on its velocity relative to the air, \(\mathbf V_a\). Its position depends on the velocity over the ground, \(\mathbf V_g\). The wind \(\mathbf W\) is the difference:</p>
+    {{eq:tri}}
+  </div><aside>\(W_\perp\) and \(W_\parallel\) are the components of the wind across and along the route. \(\beta\) is the angle between the airspeed and the route.</aside></div>
+  {{fig:triangle}}
+  <div class="r"><div>
+    <p>If \(W_\perp>V_a\), the drone cannot stay on its route at all. On a trip out and back along the wind, the loss is always larger than the gain, because the drone spends more time in the headwind:</p>
+    {{eq:trip}}
+    <p class="problem"><b>Example 1.</b> A drone with \(V_a=15\) m/s delivers a package 1 km away and returns. How long does it fly without wind, and with 10 m/s along the route?</p>
+    <p>{{v:t.0}} minutes and \(\mathbf{{{v:t.o}}}\) minutes. With a wind of 6 m/s from the side it would have to point \({{v:t.b}}^\circ\) into the wind and cover the ground with {{v:t.v}} m/s.</p>
+    <p>A battery is therefore planned for the wind of the day, not for the distance. It also pays to fly faster against the wind than with it.</p>
+  </div></div>
+</section>
+
+<section class="slide" id="s-triangle" data-title="Mean wind">
+  <h2>Out and back, the wind always costs time</h2>
+  {{fig:triangle}}
+  {{eq:trip}}
+</section>
+
+<!-- ===================================================== gust ===================================================== -->
+<section class="page" id="n-gust" data-title="One gust">
+  <h2>One gust</h2>
+  <div class="r"><div>
+    <p>A vertical gust \(w\) changes the angle of attack of a wing by \(w/V_a\) and its lift by \(\tfrac12\rho V_a^2Sa\,w/V_a\). Divided by the weight, this is the extra <b>load factor</b></p>
+    {{eq:wing}}
+    <p>What counts is the <b>wing loading</b> \(m/S\). A small drone has a few kg/m², an airliner several hundred. For a multirotor the section on blade elements gives, for a fast gust,</p>
+    {{eq:rotor}}
+    <p>For the camera drone of that section with 1.5 kg this is {{v:r.k}} N per m/s, or \(\Delta n={{v:r.n}}\). A drone with a wing of 5 kg/m² at 15 m/s has {{v:n0}}, six times as much.</p>
+    <p>The load does not last. The aircraft is pushed up and soon moves with the air. With its vertical velocity \(z_v\):</p>
+    {{eq:heave}}
+  </div><aside><p>\(a\) is the lift slope, about 5 per radian for a wing of moderate aspect ratio.</p><p>\(A\) is the area of all disks together and \(\sigma\) their solidity.</p><p>The initial load can be written as \(\Delta n=w/(g\tau_h)\). Light aircraft react <b>strongly</b> but <b>briefly</b>.</p></aside></div>
+  {{fig:gust}}
+  <div class="r"><div>
+    <p>The formula treats the gust as sudden and the lift as immediate. In reality the wing enters the gust over its chord, and the lift builds up over several chord lengths. The section on <a href="gusts.html">gusts</a> shows how much this reduces the load. It matters most if \(V_a\tau_h\) is only a few chords long.</p>
+  </div></div>
+</section>
+
+<section class="slide" id="s-gust" data-title="One gust">
+  <h2>Light aircraft react strongly, but briefly</h2>
+  {{fig:gust}}
+  {{eq:wing}}
+</section>
+
+<!-- ===================================================== turbulence ===================================================== -->
+<section class="page" id="n-band" data-title="Which eddies matter">
+  <h2>Which eddies matter</h2>
+  <div class="r"><div>
+    <p>Turbulence contains eddies of all sizes. A drone that flies with \(V_a\) through waves of the length \(\lambda\) meets them with the frequency \(V_a/\lambda\). Waves that pass slowly compared with \(\tau_h\) carry it along like a boat on a swell. Short ones shake it.</p>
+  </div><aside>Waves shorter than the wing are averaged over its span. This limits the range on the left.</aside></div>
+  {{fig:band}}
+  <div class="r"><div>
+    <p>So the size of the eddies matters as much as their strength. One wave holds an upward and a downward eddy, so the shaded waves of 10 to 100 m belong to eddies of about 5 to 50 m. Such eddies, and smaller ones, form behind roofs, trees and towers. They shake small drones, and no weather forecast contains them.</p>
+    <p>For turbulence with the standard deviation \(\sigma_w\) and eddies of the length \(L\), the load factor has the standard deviation</p>
+    {{eq:rms}}
+    <p class="problem"><b>Example 2.</b> \(\sigma_w=1.5\) m/s and \(L=20\) m. Find \(\sigma_n\) for the small wing drone and for the light aircraft (60 kg/m² at 45 m/s).</p>
+    <p>The drone needs \(T_w={{v:s.t}}\) s to pass an eddy and has \(\tau_h={{v:h0}}\) s: \(\sigma_n=\mathbf{{{v:s.0}}}\). The light aircraft has {{v:s.2}}. For a sudden gust the drone reacts {{v:s.r}} times as strongly, but in turbulence only {{v:s.rr}} times, because it follows the larger eddies.</p>
+    <div class="key"><b>To remember.</b> In a normal distribution the load factor leaves the band \(1\pm3\sigma_n\) for 0.3% of the time. Here this means values below {{v:s.min}}: the drone is briefly <b>weightless</b>, and nothing in it may rely on gravity.</div>
+  </div><aside><p>\(T_w\) is the time to pass an eddy.</p><p>The formula holds for gusts with the correlation \(e^{-t/T_w}\) in time, which is a simple form of the Dryden model of turbulence.</p></aside></div>
+</section>
+
+<section class="slide" id="s-band" data-title="Which eddies matter">
+  <h2>Short waves shake, long waves carry</h2>
+  {{fig:band}}
+  {{eq:rms}}
+</section>
+
+<section class="page" id="n-explore" data-title="See it change">
+  <h2>See it change</h2>
+  {{fig:learn}}
+  <div class="r"><div>
+    <h3>Try this</h3>
+    <ol>
+      <li>Raise the wing loading from 5 to 50 kg/m². How do the peaks change, and how does their duration?</li>
+      <li>Keep the strength of the gusts and make the eddies longer. Why does the load fall?</li>
+      <li>Fly half as fast. Which two effects reduce the load?</li>
+    </ol>
+  </div><aside>The signal is artificial turbulence with the correlation \(e^{-t/T_w}\). \(a=5\), only heave, the lift follows at once.</aside></div>
+  <div class="lines"><span>What I found</span></div>
+</section>
+
+<section class="slide" id="s-live" data-title="Live: loads in turbulence">
+  <h2>Wing loading, speed and eddies</h2>
+  {{fig:learn}}
+</section>
+
+<!-- ===================================================== hover ===================================================== -->
+<section class="page" id="n-hold" data-title="Holding a place in the wind">
+  <h2>Holding a place in the wind</h2>
+  <div class="r"><div>
+    <p>To inspect a facade or to land, a multirotor must stay where it is while the wind pushes it with the drag \(\tfrac12\rho fW^2\). It tilts until the horizontal part of its thrust balances the drag:</p>
+    {{eq:tilt}}
+    <p>Against changes of the wind it needs a controller. With the bandwidth \(\omega_c\) and the damping \(\zeta\) of the controller, the drone moves like a mass on a spring:</p>
+    {{eq:hold}}
+    <p class="problem"><b>Example 3.</b> A drone of 1.5 kg has \(f=0.03\) m², tilts by at most 35° and has \(\omega_c=1.5\) rad/s. In which wind can it hover? What happens when the wind rises from 8 to 12 m/s?</p>
+    <p>\(W_\text{max}={{v:w.m}}\) m/s. At 8 m/s it tilts by \({{v:w.t}}^\circ\). The gust pushes with {{v:w.a}} m/s², and before the controller has learned the new mean wind the drone is displaced by \(\mathbf{{{v:w.x}}}\) m.</p>
+  </div><aside><p>\(f\) is the drag area \(C_DS\). It grows with the tilt, which we neglect.</p><p>\(\delta x\) is the displacement for a lasting change. For a sudden one the drone overshoots a little.</p></aside></div>
+  {{fig:hold}}
+  <div class="r"><div>
+    <p>In the turbulence of the figure (mean 8 m/s, intensity 30%, eddies of 20 m) the drone stays within {{v:w.p}} m. The deviation is larger along the wind, {{v:w.s}} m against {{v:w.y}} m across, because the drag grows with the square of the wind.</p>
+    <p>A faster controller holds the place better, but only as long as the motors and the tilt can follow. Close to a wall there is a second limit: the drone itself changes the flow there, and the wind at the wall is not the wind that a mast on the roof measures.</p>
+  </div></div>
+</section>
+
+<section class="slide" id="s-hold" data-title="Holding a place">
+  <h2>Tilt against the mean wind, control against the gusts</h2>
+  {{fig:hold}}
+  {{eq:hold}}
+</section>
+
+<!-- ===================================================== routes ===================================================== -->
+<section class="page" id="n-route" data-title="Routes that use the wind">
+  <h2>Routes that use the wind</h2>
+  <div class="r"><div>
+    <p>The wind is not the same everywhere. It is weak near the ground and in the shelter of buildings, strong above roofs and in gaps. The shortest route is then not the fastest.</p>
+    <p>Take a wind that grows with height as \(U(z)=8\,(z/60\text{ m})^{0.3}\) m/s, {{v:u.20}} m/s at 20 m and {{v:u.120}} m/s at 120 m, and a drone with \(V_a=15\) m/s that flies 1 km between two points at a height of 20 m.</p>
+  </div><aside>In the United States small drones fly at most 400 ft, 122 m, above the ground.</aside></div>
+  {{fig:route}}
+  <div class="r"><div>
+    <p><b>With the wind</b> it climbs to {{v:u.z}} m and arrives after {{v:u.t}} s instead of {{v:u.g}} s, {{v:u.s}}% earlier. <b>Against the wind</b> it stays low: {{v:u.a}} s instead of {{v:u.h}} s at 120 m. The gain against the wind is much larger, because there the drone spends more time.</p>
+    <p>Time is only one measure. A useful plan weighs four things:</p>
+    <ol>
+      <li><b>Energy.</b> The climb costs \(mgh\), of which little is recovered. For short trips it does not pay.</li>
+      <li><b>Turbulence.</b> The shelter behind a building is also its wake. A route through it can be shorter in time and worse for the loads.</li>
+      <li><b>Reserve.</b> On each leg the wind must stay well below the airspeed, also in gusts.</li>
+      <li><b>Uncertainty.</b> The wind of the forecast is an average over kilometers. A plan that relies on a gap of 20 m needs a model of the city or a measurement.</li>
+    </ol>
+    <p>To compute such a route, the city is divided into cells. Each step from cell to cell gets a cost, for example time plus a penalty for turbulence. A graph search such as Dijkstra’s method then finds the cheapest path.</p>
+  </div></div>
+</section>
+
+<section class="slide" id="s-route" data-title="Routes that use the wind">
+  <h2>High with the wind, low against it</h2>
+  {{fig:route}}
+  <p class="ask">Which costs are missing if we look at time alone?</p>
+</section>
+
+<!-- ===================================================== vertiport ===================================================== -->
+<section class="page" id="n-site" data-title="Where to land">
+  <h2>Where to land</h2>
+  <div class="r"><div>
+    <p>A landing site for air taxis, a <b>vertiport</b>, must be usable on most days. Hourly mean winds follow a <b>Weibull distribution</b> quite well. The part of the time with a wind above \(u\) is</p>
+    {{eq:weib}}
+    <p>Many places have \(k\) near 2, and only the mean \(\overline U\) is needed.</p>
+  </div><aside>\(\Gamma\) is the gamma function, \(\Gamma(1.5)=0.886\). For \(k=2\) the distribution is that of Rayleigh.</aside></div>
+  {{fig:site}}
+  <div class="r"><div>
+    <p class="problem"><b>Example 4.</b> Flights stop when the hourly wind exceeds 12 m/s. How often is a site with \(\overline U=5\) m/s closed, and how often one at a roof edge, where the wind is faster and the mean is 7 m/s?</p>
+    <p>{{v:p5}}% and {{v:p7}}% of the time, about {{v:p5d}} days and {{v:p7d}} days a year. The mean differs by 40%, the time without flights by a factor of nine. Few decisions of a planner matter more than the place on the roof.</p>
+    <p>What the flow over a building suggests:</p>
+    <ul>
+      <li>The flow separates at the windward edge of a flat roof. A pad there stands in the shear layer. A raised pad with an open gap below it lets part of the air pass. A draft of the FAA for vertiports (October 2026) recommends a gap of 6 ft or more under rooftop pads.</li>
+      <li>The approach should lead against the prevailing wind and not through the wake of a taller neighbor.</li>
+      <li>One mast does not describe a roof. The same draft recommends a wind analysis with at least ten years of data. Tests in a wind tunnel or simulations transfer them to the pad.</li>
+      <li>The mean is not enough. Two sites with the same mean can differ in turbulence, and pilots and controllers feel the turbulence.</li>
+    </ul>
+  </div></div>
+</section>
+
+<section class="slide" id="s-site" data-title="Where to land">
+  <h2>A little more wind, many more closed days</h2>
+  {{fig:site}}
+  {{eq:weib}}
+</section>
+
+<!-- ===================================================== graduate ===================================================== -->
+<section class="page" id="n-coupled" data-title="Graduate: flight dynamics in a computed wind">
+  <p class="eyebrow">Graduate</p>
+  <h2>Flight dynamics in a computed wind</h2>
+  <div class="r"><div>
+    <p>To go beyond the heave motion, the six equations of motion of a rigid aircraft are solved in a wind field \(\mathbf W(\mathbf x,t)\) from a large-eddy simulation:</p>
+    {{eq:sixdof}}
+    <p>The wind enters only through the velocity relative to the air. If the wind changes over the span or the length of the aircraft, its gradients enter as an additional rotation \(\boldsymbol\omega_a\). In <b>one-way coupling</b> the aircraft feels the wind but does not change it. This is a good approximation as long as the aircraft is small compared with the eddies and does not hover close to walls or the ground.</p>
+    <h3>What published studies found</h3>
+    <p>Z. Krawczyk, R. K. S. S. Vuppala, R. Paul and K. Kara (2024) flew models of three aircraft, with wing loadings of 245, 45.5 and 29 kg/m², through a simulated urban wind field. They compared it with fields of fewer modes from proper orthogonal decomposition and with the mean wind. The <b>paths</b> were similar. The <b>control activity</b> was not: for the lightest aircraft, a delivery drone, at 45 m height the standard deviation of the elevator angle was 7.6° in the full field, 6.0° with 80% of the energy of the modes, 3.8° with 50%, and 1.1° in the mean wind. The differences grew as the wing loading fell.</p>
+    <p>A later study (2025) with a fixed-wing drone found the largest load factors where the turbulent kinetic energy along the path changed abruptly, for example where the drone left the shelter of the tallest building. A third one (2025) stored the wind in an autoencoder. A section of the field 40 m deep shrank from 7.5 GB to 0.65 GB, with only marginal differences in the flight.</p>
+    <p><b>The lesson for models:</b> choose the wind model by the question. For arrival time the mean wind may do. For control activity, loads and ride quality the eddies near the frequencies of the aircraft must be there, and a reduced model removes these first.</p>
+  </div><aside><p>\(\mathbf R\) rotates from the body axes to the ground axes, \(\delta\) stands for the control inputs, \(\mathbf J\) for the moments of inertia.</p><p>A mean wind without gusts gives no control activity from turbulence, only from the changes along the path.</p></aside></div>
+  <div class="lines"><span>Which frequencies must my wind model contain?</span></div>
+</section>
+
+<section class="slide" id="s-coupled" data-title="Graduate: flight dynamics in a computed wind">
+  <p class="eyebrow">Graduate</p>
+  <h2>The wind enters through the relative velocity</h2>
+  {{eq:sixdof}}
+  <p class="ask">Same path, different control activity: which wind model is good enough?</p>
+</section>
+
+<section class="page" id="n-loads" data-title="Graduate: loads on the structure">
+  <p class="eyebrow">Graduate</p>
+  <h2>Loads on the structure</h2>
+  <div class="r"><div>
+    <p>A structure can fail in two ways: once, by a single high load, or slowly, by <b>fatigue</b>. Both need more than \(\sigma_n\).</p>
+    <p>For a normally distributed load S. O. Rice (1945) found how often per second it crosses the level \(n\) upward:</p>
+    {{eq:rice}}
+    <p>\(N_0\) is the rate of upward crossings of the mean, close to the frequency at which the response is strongest. A level of \(3\sigma_n\) is crossed {{v:e3}} times for 100 crossings of the mean, a level of \(4\sigma_n\) only {{v:e4}} times for 10 000. The largest value expected in the time \(t\) is about \(\sigma_n\sqrt{2\ln N_0t}\). With \(N_0=2\) per second it reaches \({{v:eh}}\,\sigma_n\) within one hour.</p>
+    <p>For fatigue, each amplitude \(s\) uses up a part \(\propto s^{b}\) of the life, with \(b\) from about 4 for welded metal to 10 or more for fiber composites. With such powers rare strong cycles count more than many weak ones.</p>
+    <h3>Where the normal distribution fails</h3>
+    <p>Behind buildings the wind is <b>intermittent</b>: quiet for seconds, then a strong eddy. A drone that crosses a wake meets a short burst. The tails of the distribution are then heavier than normal, and the formula of Rice gives too few high loads. Better ways are</p>
+    <ul>
+      <li>to divide the route into pieces with uniform turbulence and to add their crossings,</li>
+      <li>to compute many flights through a simulated wind and count the loads directly, with the statistical uncertainty of the count,</li>
+      <li>to measure in flight and to correct the model.</li>
+    </ul>
+    <p>The structure itself also responds. If a bending mode of a boom or a wing lies in the range of the gusts or of the rotor frequency, its vibration adds to the load, and rigid-body formulas are no longer enough.</p>
+  </div><aside><p>\(n\) is counted from the mean load here.</p><p>For the simple gust model of this section \(N_0\) is infinite, since its signal has no derivative. The lag of the lift and the size of the wing make it finite.</p></aside></div>
+</section>
+
+<section class="slide" id="s-loads" data-title="Graduate: loads on the structure">
+  <p class="eyebrow">Graduate</p>
+  <h2>How often is a load exceeded?</h2>
+  {{eq:rice}}
+  <p>Expected number of crossings of \(3\sigma_n\) in one hour with \(N_0=2\) per second:</p>
+  <div class="space"><span>Solution</span></div>
+  <p class="ask">Behind a building, will the real number be higher or lower?</p>
+</section>
+
+<section class="page" id="n-snell" data-title="Graduate: the fastest route">
+  <p class="eyebrow">Graduate</p>
+  <h2>The fastest route</h2>
+  <div class="r"><div>
+    <p>E. Zermelo asked in 1931: how must a craft with a constant speed relative to a moving medium be steered to arrive as soon as possible? For the wind \(U(z)\) along \(x\), with the angle \(\theta\) of the airspeed above the horizontal,</p>
+    \[ \dot x=V_a\cos\theta+U(z),\qquad\dot z=V_a\sin\theta. \]
+    <p>The Hamiltonian \(H=p_x\dot x+p_z\dot z-1\) must be largest with respect to \(\theta\), so \((p_x,p_z)=p\,(\cos\theta,\sin\theta)\). Since the final time is free, \(H=0\) and \(p\,(V_a+U\cos\theta)=1\). Since \(H\) does not depend on \(x\), \(p_x=p\cos\theta\) is constant. Together:</p>
+    {{eq:snell}}
+    <p>This is the law of refraction for wind. At the top of the route \(\theta=0\) and the constant is \(1/(V_a+U_\text{top})\). Integration of \(\dot x\) and \(\dot z\) from the start to the top gives the distance. The height of the top is then chosen so that the distance is right.</p>
+    <p>Against the wind the same law would bend the route downward. The ground, or the lowest allowed height, stops it. The best route then follows this limit.</p>
+    <h3>From formula to city</h3>
+    <p>In a general wind \(\mathbf W(\mathbf x)\) the arrival time \(t(\mathbf x)\) obeys \(V_a|\nabla t|+\mathbf W\cdot\nabla t=1\), an equation of the type of the eikonal equation in optics. It can be solved on a mesh with front-tracking methods, or by a graph search with enough directions per cell. With few directions the path becomes a staircase, and its time has an error that does not vanish on finer meshes.</p>
+  </div><aside>\(p_x\) and \(p_z\) are the multipliers of the two equations of motion. They are the components of the gradient of the arrival time.</aside></div>
+  <div class="lines"><span>Show that \(H\) is largest if \((p_x,p_z)\) and the airspeed are parallel.</span></div>
+</section>
+
+<section class="slide" id="s-snell" data-title="Graduate: the fastest route">
+  <p class="eyebrow">Graduate</p>
+  <h2>A law of refraction for wind</h2>
+  {{eq:snell}}
+  <div class="space"><span>Derive it from \(H=p_x\dot x+p_z\dot z-1\)</span></div>
+</section>
+
+<section class="slide" id="s-summary" data-title="Summary">
+  <h2>Summary</h2>
+  <div class="c2 w"><div>
+    {{eq:wing}}
+    {{eq:rms}}
+    {{eq:snell}}
+  </div><div>
+    <ul><li>Out and back, wind always costs time.</li><li>Light aircraft react strongly and briefly.</li><li>Eddies from buildings, up to about 50 m, shake a small drone.</li><li>Tilt sets the largest wind for hovering, control the accuracy.</li><li>High with the wind, low against it.</li><li>The place on the roof decides how often a site is closed.</li></ul>
+  </div></div>
+</section>
+
+<section class="slide" id="s-board" data-title="Empty slide">
+  <div class="space all"><span>Work space</span></div>
+</section>
+
+<!-- ===================================================== practice ===================================================== -->
+<section class="page" id="n-practice1" data-title="Practice: wind triangle and gust">
+  <h2>Practice</h2>
+  <p class="intro">Work on the page, then enter your answer. Each problem has hints and a full solution.</p>
+  {{prob:1}}
+  {{prob:2}}
+</section>
+<section class="page" id="n-practice2" data-title="Practice: hover and turbulence">
+  {{prob:3}}
+  {{prob:4}}
+</section>
+<section class="page" id="n-practice3" data-title="Practice: site and route">
+  {{prob:5}}
+  {{prob:6}}
+</section>
+
+<!-- ===================================================== reference ===================================================== -->
+<section class="page" id="n-reference" data-title="Key equations and further reading">
+  <h2>Key equations</h2>
+  <div class="keyeq">
+    <div><h3>Gusts</h3>{{tex:wing}}{{tex:heave}}{{tex:rms}}</div>
+    <div><h3>Hover, route, site</h3>{{tex:tilt}}{{tex:snell}}{{tex:weib}}</div>
+  </div>
+  <h3>Symbols</h3>
+  <table class="sym"><tr><td>\(V_a\), \(V_g\), \(W\)</td><td>airspeed, speed over the ground, wind</td><td>\(\Delta n\), \(\sigma_n\)</td><td>extra load factor, its standard deviation</td></tr>
+    <tr><td>\(m/S\)</td><td>wing loading</td><td>\(\tau_h\), \(T_w\)</td><td>time constant of heave, time to pass an eddy</td></tr>
+    <tr><td>\(w\), \(\sigma_w\), \(L\)</td><td>gust, its standard deviation, eddy length</td><td>\(\omega_c\), \(\zeta\)</td><td>bandwidth and damping of the controller</td></tr>
+    <tr><td>\(f\)</td><td>drag area</td><td>\(\overline U\), \(k\), \(c\)</td><td>mean wind, shape and scale of the Weibull distribution</td></tr></table>
+  <h3>Go further</h3>
+  <ul class="refs">
+    <li><b>Playground:</b> <a href="../playgrounds/hover-in-gusts.html">hold a drone in gusty wind</a>.</li>
+    <li><b>Colab notebook:</b> <a href="{{notebook}}">gust loads, hover and routes in Python</a>.</li>
+    <li>Z. Krawczyk, R. K. S. S. Vuppala, R. Paul and K. Kara, “Evaluating reduced-order urban wind models for simulating flight dynamics of advanced aerial mobility aircraft,” <i>Aerospace</i> 11, 830, 2024.</li>
+    <li>Z. Krawczyk, R. K. S. S. Vuppala, R. Paul and K. Kara, “Urban wind field effects on the flight dynamics of fixed-wing drones,” <i>Drones</i> 9, 362, 2025.</li>
+    <li>Z. Krawczyk, R. Paul and K. Kara, “Efficient coupling of urban wind fields and drone flight dynamics using convolutional autoencoders,” <i>Drones</i> 9, 802, 2025.</li>
+    <li>Federal Aviation Administration, Engineering Brief 105A, “Vertiport design,” 2024, and draft Advisory Circular 150/5390-4, October 2026.</li>
+    <li>S. O. Rice, “Mathematical analysis of random noise,” <i>Bell System Technical Journal</i> 24, 46–156, 1945.</li>
+    <li>E. Zermelo, “Über das Navigationsproblem bei ruhender oder veränderlicher Windverteilung,” <i>ZAMM</i> 11, 114–124, 1931.</li>
+  </ul>
+</section>
