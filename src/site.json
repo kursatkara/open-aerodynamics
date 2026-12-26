@@ -853,6 +853,32 @@
           "scripts": [
             "ship.js"
           ]
+        },
+        {
+          "slug": "wind-over-the-deck",
+          "title": "Wind over the Deck",
+          "level": "Undergraduate, with two graduate pages",
+          "summary": "What the wind angle and the turbulence of the wind do to the airwake, and how a simulation is compared with a wind tunnel.",
+          "description": "Ship airwakes and wind: notes and slides to write on, live figures, practice problems with worked solutions, a playground and a Colab notebook. Wind triangle, wind angle, upwash, wind over the sea, turbulent inflow, mesh study, hit rate, proper orthogonal decomposition.",
+          "playground": "flight-deck",
+          "figure": "triangle",
+          "notebook": "notebooks/wind-over-the-deck.ipynb",
+          "scripts": [
+            "ship.js"
+          ]
+        },
+        {
+          "slug": "helicopter-in-the-airwake",
+          "title": "A Helicopter in the Airwake",
+          "level": "Undergraduate, with two graduate pages",
+          "summary": "What the airwake does to the thrust, the power and the work of the pilot, and how limits of wind and deck motion come about.",
+          "description": "Helicopters in ship airwakes: notes and slides to write on, live figures, practice problems with worked solutions, a playground and a Colab notebook. Thrust and power behind a hangar, averaging over the rotor, operating limits, deck motion, pilot model, one-way and two-way coupling.",
+          "playground": "hover-in-airwake",
+          "figure": "stern",
+          "notebook": "notebooks/helicopter-in-the-airwake.ipynb",
+          "scripts": [
+            "ship.js"
+          ]
         }
       ]
     },
@@ -2143,6 +2169,28 @@
       "section": "quantum-advantage",
       "scripts": [
         "qubits.js"
+      ]
+    },
+    {
+      "slug": "flight-deck",
+      "title": "Flight Deck",
+      "summary": "Turn the wind, look at the airwake from above and place a helicopter in it.",
+      "description": "Interactive airwake of a simple ship from our large-eddy simulations: turbulence, vertical wind and lost wind speed above the flight deck for seven wind angles, with moving tracers and the wind through a rotor.",
+      "image_alt": "The airwake of a simple ship seen from above with the rotor disk of a helicopter",
+      "section": "wind-over-the-deck",
+      "scripts": [
+        "ship.js"
+      ]
+    },
+    {
+      "slug": "hover-in-airwake",
+      "title": "Hover in the Airwake",
+      "summary": "Hold a helicopter behind the hangar and see how the gusts, the wind angle and the pilot decide about height and work.",
+      "description": "Interactive hover of a helicopter in the airwake of a simple ship: change of thrust, height, correction by the pilot and motion of the deck, for five winds from our large-eddy simulations.",
+      "image_alt": "Thrust, height and pilot correction of a helicopter behind the hangar of a ship over time",
+      "section": "helicopter-in-the-airwake",
+      "scripts": [
+        "ship.js"
       ]
     }
   ],

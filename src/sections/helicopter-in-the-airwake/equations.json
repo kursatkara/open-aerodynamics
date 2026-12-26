@@ -1,0 +1,9 @@
+{
+  "gain": "\\Delta T\\approx k\\,w_r,\\qquad k=\\frac{\\rho A\\,\\Omega R\\,\\sigma\\,a}4,\\qquad w_r=\\frac1A\\int_A w\\,dA",
+  "power": "P=T\\,(\\kappa\\,v_i-w_r)+P_0,\\qquad v_i\\sqrt{V^2+(v_i-w_r)^2}=v_h^2=\\frac T{2\\rho A}",
+  "avg": "\\frac{\\hat w_r}{\\hat w}=\\left|\\frac{2J_1(\\xi)}{\\xi}\\right|,\\qquad\\xi=\\frac{2\\pi R}\\lambda",
+  "limit": "U_\\text{max}(\\alpha)=\\frac{\\sigma_\\text{max}}{\\sigma_w/U\\,(\\alpha)}",
+  "deck": "\\sigma_{\\dot h}\\approx\\frac{2\\pi}{T_p}\\,\\sigma_h,\\qquad v_\\text{touch}=v_d+\\dot h",
+  "heave": "m\\ddot h=k\\,(w-\\dot h)-m\\,(\\omega_c^2\\,h+2\\zeta\\omega_c\\,\\dot h),\\qquad\\tau=\\frac mk",
+  "resp": "\\frac{\\hat h}{\\hat w}=\\frac{1/\\tau}{\\omega_c^2-\\omega^2+i\\omega\\,(1/\\tau+2\\zeta\\omega_c)}"
+}

@@ -1,0 +1,45 @@
+[
+  {
+    "title": "Thrust in sinking air",
+    "text": "<p>A helicopter of 5 t has a rotor with \\(R=6.4\\) m, \\(\\sigma=0.08\\), \\(a=5.7\\) and \\(\\Omega R=218\\) m/s. Behind the hangar the air sinks with 1.2 m/s on average over the disk. How much thrust is lost at fixed controls (\\(\\rho=1.225\\) kg/m³)? Which part of the weight is this?</p>",
+    "parts": [{ "label": "\\(|\\Delta T|\\)", "unit": "kN", "ans": 4.698, "tol": 0.02 }, { "label": "\\(|\\Delta T|/mg\\)", "unit": "%", "ans": 9.578, "tol": 0.02 }],
+    "hints": ["First find \\(k=\\rho A\\,\\Omega R\\,\\sigma a/4\\)."],
+    "solution": "<div class=\"eq\">\\[ k=\\frac{1.225\\,\\pi(6.4)^2(218)(0.08)(5.7)}4={{v:q1.k}}\\text{ N per m/s},\\qquad|\\Delta T|=\\mathbf{ {{v:q1.T}} }\\text{ kN}=\\mathbf{ {{v:q1.p}}\\% }\\ mg \\]</div><p>A lighter helicopter does not lose a much larger part of its weight, because its rotor is smaller as well.</p>"
+  },
+  {
+    "title": "Power against sinking air",
+    "text": "<p>A rotor gives a thrust of 60 kN, and \\(v_h=12\\) m/s. The wind in its plane is 16 m/s. Find the induced velocity for \\(w_r=0\\). How much more power does the rotor need if the air sinks with 1.2 m/s and \\(v_i\\) stays the same?</p>",
+    "parts": [{ "label": "\\(v_i\\)", "unit": "m/s", "ans": 8.041, "tol": 0.01 }, { "label": "\\(\\Delta P\\)", "unit": "kW", "ans": 72, "tol": 0.01 }],
+    "hints": ["\\(v_i\\sqrt{V^2+v_i^2}=v_h^2\\) is a quadratic equation for \\(v_i^2\\).", "\\(\\Delta P=-T\\,w_r\\)"],
+    "solution": "<div class=\"eq\">\\[ v_i^2=\\frac{-16^2+\\sqrt{16^4+4(12)^4}}2,\\qquad v_i=\\mathbf{ {{v:q2.v}} }\\text{ m/s},\\qquad\\Delta P=60(1.2)=\\mathbf{ {{v:q2.P}} }\\text{ kW} \\]</div>"
+  },
+  {
+    "title": "Small and large eddies",
+    "text": "<p>A rotor has the radius 8 m. Which part of a wave of vertical wind with \\(\\lambda=16\\) m remains in the average over the disk? And with \\(\\lambda=64\\) m? Use \\(J_1(3.142)=0.2846\\) and \\(J_1(0.7854)=0.3632\\).</p>",
+    "parts": [{ "label": "\\(16\\) m", "unit": "", "ans": 0.1812, "tol": 0.02 }, { "label": "\\(64\\) m", "unit": "", "ans": 0.9249, "tol": 0.01 }],
+    "hints": ["\\(\\xi=2\\pi R/\\lambda\\)"],
+    "solution": "<div class=\"eq\">\\[ \\xi={{v:q3.k1}}:\\ \\frac{2(0.2846)}{3.142}=\\mathbf{ {{v:q3.a}} },\\qquad \\xi={{v:q3.k2}}:\\ \\frac{2(0.3632)}{0.7854}=\\mathbf{ {{v:q3.b}} } \\]</div><p>An eddy as long as the diameter loses more than four fifths of its effect. One four times as long is felt almost completely.</p>"
+  },
+  {
+    "title": "A limit for the wind",
+    "text": "<p>In a wind tunnel \\(\\sigma_w=0.14\\,U\\) was measured above the landing spot at a certain wind angle. The limit is 1.75 m/s. Find the largest wind over the deck in knots. How large is \\(\\sigma_w\\) at 20 knots?</p>",
+    "parts": [{ "label": "\\(U_\\text{max}\\)", "unit": "knots", "ans": 24.3, "tol": 0.01 }, { "label": "\\(\\sigma_w\\)", "unit": "m/s", "ans": 1.44, "tol": 0.01 }],
+    "hints": ["One knot is 0.5144 m/s."],
+    "solution": "<div class=\"eq\">\\[ U_\\text{max}=\\frac{1.75}{0.14}={{v:q4.U}}\\text{ m/s}=\\mathbf{ {{v:q4.kn}} }\\text{ knots},\\qquad\\sigma_w=0.14(20)(0.5144)=\\mathbf{ {{v:q4.s}} }\\text{ m/s} \\]</div><p>The ratio from the tunnel holds for the full size, because the flow around sharp edges hardly depends on the Reynolds number.</p>"
+  },
+  {
+    "title": "Touchdown on a moving deck",
+    "text": "<p>The deck at the landing spot moves with \\(\\sigma_h=0.5\\) m and a period of 8 s. Find \\(\\sigma_{\\dot h}\\). A helicopter comes down with 1.5 m/s. What is the touchdown velocity if the deck rises with \\(2\\sigma_{\\dot h}\\) at this moment?</p>",
+    "parts": [{ "label": "\\(\\sigma_{\\dot h}\\)", "unit": "m/s", "ans": 0.3927, "tol": 0.01 }, { "label": "\\(v_\\text{touch}\\)", "unit": "m/s", "ans": 2.285, "tol": 0.01 }],
+    "hints": ["\\(\\sigma_{\\dot h}\\approx2\\pi\\sigma_h/T_p\\)"],
+    "solution": "<div class=\"eq\">\\[ \\sigma_{\\dot h}=\\frac{2\\pi(0.5)}8=\\mathbf{ {{v:q5.s}} }\\text{ m/s},\\qquad v_\\text{touch}=1.5+2(0.393)=\\mathbf{ {{v:q5.v}} }\\text{ m/s} \\]</div><p>The energy that the landing gear must take grows with the square: it is more than twice that on a deck at rest.</p>"
+  },
+  {
+    "title": "A pilot in a gust",
+    "graduate": true,
+    "text": "<p>A helicopter has \\(\\tau=1.4\\) s. The pilot holds the height with \\(\\omega_c=1\\) rad/s and \\(\\zeta=0.7\\). A vertical gust has the amplitude 1 m/s and the frequency 0.3 Hz. Find the amplitudes of the height and of the commanded acceleration \\(\\omega_c^2h+2\\zeta\\omega_c\\dot h\\).</p>",
+    "parts": [{ "label": "\\(\\hat h\\)", "unit": "m", "ans": 0.1509, "tol": 0.02 }, { "label": "command", "unit": "m/s²", "ans": 0.4259, "tol": 0.02 }],
+    "hints": ["\\(\\omega=2\\pi f\\)", "The command has the amplitude \\(\\hat h\\sqrt{\\omega_c^4+(2\\zeta\\omega_c\\omega)^2}\\)."],
+    "solution": "<p>\\(\\omega={{v:q6.w}}\\) rad/s. The real part of the denominator is \\({{v:q6.re}}\\), the imaginary part \\({{v:q6.im}}\\).</p><div class=\"eq\">\\[ \\hat h=\\frac{1/1.4}{\\sqrt{2.55^2+3.99^2}}=\\mathbf{ {{v:q6.h}} }\\text{ m},\\qquad\\hat h\\sqrt{1+(1.4\\,\\omega)^2}=\\mathbf{ {{v:q6.c}} }\\text{ m/s}^2 \\]</div><p>The helicopter moves by 15 cm only, but the pilot commands more than half of the acceleration \\(\\hat w/\\tau=0.71\\) m/s² of the gust.</p>"
+  }
+]

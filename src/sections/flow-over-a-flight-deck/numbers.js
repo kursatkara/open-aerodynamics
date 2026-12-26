@@ -4,7 +4,7 @@ module.exports = ({ FIG, SHIP: S }) => {
   [100, 200, 400, 500].forEach(R => put('r' + R, S.reattach(R), 1)); put('r100b', S.reattach(100), 2); put('r200b', S.reattach(200), 2); put('r400b', S.reattach(400), 2);
   put('roof0', S.S.roof[6][0], 1); put('roof1', S.S.roof[6][1], 1); { const [a, b, d] = S.S.xr3[4]; put('g10', a, 2); put('g20', b, 2); put('g40', d, 2); }
   { const nu = 1.5e-5; put('e1.u', 100 * nu / (2 * 0.01), 3); put('e1.x', S.reattach(100) * 10, 0); put('e1.u4', 400 * nu / 0.02, 2); }
-  put('xr', c.xr, 1); put('umin', -100 * c.umin, 0); put('xrb', c.xr, 2); put('xrm', c.xr * 6, 1); put('cp', c.cp[2], 2); put('cpm', -0.5 * 1.225 * 225 * c.cp[2], 0);
+  put('xr', c.xr, 1); put('umin', -100 * c.umin, 0); put('xrf', S.C.b0.xr, 1); put('xrb', c.xr, 2); put('xrm', c.xr * 6, 1); put('cp', c.cp[2], 2); put('cpm', -0.5 * 1.225 * 225 * c.cp[2], 0);
   // across the deck at z = 1.25 H, landing spot at x = 2.25 H
   put('u.o', ln('across', 0, -2.25), 2); put('u.i', ln('across', 0, 0) + 1e-6, 2); put('w.i', -ln('across', 2, 0), 2); put('w.o', -ln('across', 2, -2.25), 2); put('w.m', -min(...c.across.map(p => p[2])), 2); put('su', 100 * ln('across', 3, 0), 0); put('sw', 100 * ln('across', 5, 0), 0); put('su.o', 100 * ln('across', 3, -2.25), 0);
   const U = SHIPS.U, du = (ln('across', 0, -2.25) - ln('across', 0, 0)) * U, w = -ln('across', 2, 0) * U; put('p.du', du, 1); put('p.w', w, 1); put('p.sw', ln('across', 5, 0) * U, 1); put('p.eps', atan(-ln('across', 2, 0) / ln('across', 0, 0)) * 180 / PI, 0);
