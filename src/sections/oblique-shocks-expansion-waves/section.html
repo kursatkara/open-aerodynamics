@@ -1,0 +1,357 @@
+<!-- One source for the notes and the slides. The comment at the top of ../thin-airfoil-theory/section.html lists what can be used. -->
+
+<!-- ===================================================== the idea ===================================================== -->
+<section class="page" id="n-idea" data-title="The idea">
+  <div class="first">
+    <p class="eyebrow">Compressible flow</p>
+    <h1>Oblique Shocks and Expansion Waves</h1>
+    <dl class="facts">
+      <div><dt>Level</dt><dd>Undergraduate. Two pages near the end are for graduate students.</dd></div>
+      <div><dt>Before you start</dt><dd>The Mach angle and isentropic flow, and the relations of the section <a href="normal-shock-waves.html">Normal Shock Waves</a>.</dd></div>
+      <div><dt>Afterwards you can</dt><dd>find the flow behind any sharp corner in supersonic flow, follow a shock through a reflection or a crossing, and compare the losses of two inlets.</dd></div>
+    </dl>
+  </div>
+  <div class="r"><div>
+    <h2>The idea</h2>
+    <p>Subsonic air begins to turn long before it reaches an obstacle, because sound announces the obstacle ahead of it. In a supersonic stream sound cannot travel upstream. The air turns at once, at a wave that starts where the wall turns.</p>
+  </div><aside>Everything here is two-dimensional, steady and inviscid. The gas has constant \(\gamma\), and the values are for air with \(\gamma=1.4\).</aside></div>
+  {{fig:corners}}
+  <div class="r"><div>
+    <p>At a corner <b>into the flow</b> the Mach lines run together and form an <b>oblique shock</b>. At a corner <b>away from the flow</b> they spread apart and form an <b>expansion fan</b>, through which the flow changes smoothly and without losses.</p>
+    <p>Behind either wave the flow is again uniform and parallel to the wall. Many supersonic flows are built from these two parts alone: ramps, wedges, diamond airfoils, inlets, and the jets behind nozzles.</p>
+    <div class="key"><b>To remember.</b> Into the flow: shock, slower, higher pressure. Away from the flow: expansion, faster, lower pressure.</div>
+  </div><aside>There is no length in this problem, only the angle of the corner. This is why each wave is straight and the flow behind it uniform.</aside></div>
+</section>
+
+<section class="slide title" id="s-title" data-title="Oblique shocks and expansion waves">
+  <p class="eyebrow">Compressible flow</p>
+  <h2>Oblique Shocks and Expansion Waves</h2>
+  <p class="big">How does supersonic air turn a corner?</p>
+  {{fig:corners}}
+</section>
+
+<!-- ===================================================== oblique shock ===================================================== -->
+<section class="page" id="n-normal" data-title="Only the normal part counts">
+  <h2>Only the normal part of the velocity counts</h2>
+  {{fig:split}}
+  <div class="r"><div>
+    <p>Let \(\beta\) be the angle between the shock and the flow ahead, and \(\theta\) the angle by which the flow turns. Split the velocity into a part \(u\) normal to the shock and a part \(w\) along it. No pressure difference acts along the shock, so the momentum equation in this direction gives</p>
+    <div class="eq">\[ (\rho_1u_1)\,w_1=(\rho_2u_2)\,w_2\quad\Rightarrow\quad w_1=w_2 \]</div>
+    <p>An observer who moves along the shock at the speed \(w\) sees a normal shock. So all relations for normal shocks hold with the normal Mach numbers</p>
+    {{eq:normal}}
+    {{eq:p}}
+    {{eq:rho}}
+    <p>The two triangles in the figure share \(w\). With \(\tan\beta=u_1/w\) and \(\tan(\beta-\theta)=u_2/w\):</p>
+    {{eq:tan}}
+    <p>Insert {{ref:rho}} and solve for \(\theta\). This is the <b>\(\boldsymbol{\theta}\)–\(\boldsymbol{\beta}\)–\(\boldsymbol{M}\) relation</b>:</p>
+    {{eq:tbm}}
+    <div class="key"><b>To remember.</b> Find \(\beta\), use the normal shock relations with \(M_1\sin\beta\), then divide \(M_{n,2}\) by \(\sin(\beta-\theta)\) to get \(M_2\).</div>
+  </div><aside>\(M_{n,2}\lt1\) always, but \(M_2\) contains \(w\) as well and is usually larger than 1.<br><br>Total pressure depends on the observer. The ratio \(p_{0,2}/p_{0,1}\) across the shock does not, because it depends only on the entropy.</aside></div>
+</section>
+
+<section class="slide" id="s-normal" data-title="Only the normal part counts">
+  <h2>An oblique shock is a normal shock, seen by a moving observer</h2>
+  {{fig:split}}
+  {{eq:normal}}
+  <p class="ask">Why is \(w\) the same on both sides?</p>
+</section>
+
+<section class="slide" id="s-tbm" data-title="The angle relation">
+  <h2>The two triangles share one side</h2>
+  <div class="c2"><div>
+    {{eq:tan}}
+    {{eq:rho}}
+    <p>Together:</p>
+    {{eq:tbm}}
+  </div><div class="space"><span>Derive the relation from the two triangles</span></div></div>
+</section>
+
+<section class="page" id="n-chart" data-title="The angle chart">
+  <h2>The angle chart</h2>
+  {{fig:chart}}
+  <div class="r"><div>
+    <p>Usually \(\theta\) is known and \(\beta\) is wanted.</p>
+    <p><b>Two solutions.</b> For one deflection there is a <b>weak</b> and a <b>strong</b> shock. On a wedge or ramp in a free stream the weak one appears. The strong one needs a high pressure downstream.</p>
+    <p><b>A largest deflection.</b> For \(\theta\gt\theta_{\max}\) there is no attached shock. It moves ahead of the corner and becomes curved, normal to the flow at one point.</p>
+    <p><b>The two ends.</b> At \(\theta=0\) the weak shock becomes a Mach line, \(\beta=\mu\), and the strong one a normal shock, \(\beta=90^\circ\).</p>
+    <h3>Try this</h3>
+    <ol>
+      <li>Keep \(\theta=14^\circ\) and lower \(M_1\). At which Mach number does the shock detach?</li>
+      <li>For \(\theta=10^\circ\) raise \(M_1\) from 2 to 5. What happens to \(\beta\), and to \(p_2/p_1\)?</li>
+    </ol>
+  </div><aside>\(\theta_{\max}\) is {{v:big.2}}° at Mach 2, {{v:big.3}}° at Mach 3, and never more than {{v:big.inf}}° in air.<br><br>Behind a weak shock the flow is supersonic, except in a narrow strip just below the dashed line.</aside></div>
+  <div class="lines"><span>What I found</span></div>
+</section>
+
+<section class="slide" id="s-chart" data-title="Live: the angle chart">
+  <h2>One deflection, two shocks, or none</h2>
+  {{fig:chart}}
+</section>
+
+<section class="page" id="n-examples" data-title="Examples: wedge and inlet">
+  <h2>Two examples</h2>
+  <h3>Example 1: a ramp at \(\boldsymbol{M_1=2.6}\)</h3>
+  <div class="r"><div>
+    <p class="problem">A wall turns by 14° into a stream of air with \(M_1=2.6\), \(p_1=25\) kPa and \(T_1=223\) K. Find the shock angle and the state behind the shock.</p>
+    <p>The deflection is below \(\theta_{\max}={{v:e1.max}}^\circ\), so the shock is attached.</p>
+    <table><tr><th>Quantity</th><th>From</th><th>Result</th></tr>
+      <tr><td>\(\beta\)</td><td>{{ref:tbm}} or the chart, weak</td><td>{{v:e1.b}}°</td></tr>
+      <tr><td>\(M_{n,1}\)</td><td>\(2.6\sin{{v:e1.b}}^\circ\)</td><td>{{v:e1.n1}}</td></tr>
+      <tr><td>\(p_2=25({{v:e1.p}})\)</td><td>{{ref:p}}</td><td>{{v:e1.p2}} kPa</td></tr>
+      <tr><td>\(T_2=223({{v:e1.T}})\)</td><td>\((p_2/p_1)(\rho_1/\rho_2)\)</td><td>{{v:e1.T2}} K</td></tr>
+      <tr><td>\(M_2={{v:e1.n2}}/\sin{{v:e1.bt}}^\circ\)</td><td>{{ref:normal}}</td><td>{{v:e1.M}}</td></tr>
+      <tr><td>\(p_{0,2}/p_{0,1}\)</td><td>normal shock at \(M_{n,1}\)</td><td>{{v:e1.p0}}</td></tr></table>
+  </div><aside>The strong solution would have \(\beta={{v:e1.s}}^\circ\), \(M_2={{v:e1.sM}}\) and \(p_2/p_1={{v:e1.sp}}\).</aside></div>
+  <h3>Example 2: an inlet with two ramps</h3>
+  <div class="r"><div>
+    <p class="problem">An inlet has to slow air from \(M_1=2.8\) to subsonic speed. Compare one normal shock with two ramps of 8° and another 10°, followed by a normal shock.</p>
+    <table><tr><th>Wave</th><th>\(M\) ahead</th><th>\(\beta\)</th><th>\(M\) behind</th><th>\(p_0\) ratio</th></tr>
+      <tr><td>Ramp 1, 8°</td><td>2.800</td><td>{{v:e2a.b}}°</td><td>{{v:e2a.M}}</td><td>{{v:e2a.p0}}</td></tr>
+      <tr><td>Ramp 2, 10°</td><td>{{v:e2a.M}}</td><td>{{v:e2b.b}}°</td><td>{{v:e2b.M}}</td><td>{{v:e2b.p0}}</td></tr>
+      <tr><td>Normal shock</td><td>{{v:e2b.M}}</td><td>90°</td><td>below 1</td><td>{{v:e2.n}}</td></tr></table>
+    <p>Together \(p_{0,4}/p_{0,1}={{v:e2.all}}\). One normal shock at Mach 2.8 leaves only {{v:e2.one}}. The two ramps raise the total pressure at the engine from {{v:e2.pc1}}% to {{v:e2.pc}}% of that in the free stream.</p>
+  </div><aside>Angles are counted from the local flow direction. The second ramp makes an angle of 18° with the free stream, but turns the flow by 10°.</aside></div>
+</section>
+
+<section class="slide" id="s-example1" data-title="Example 1">
+  <h2>Example 1: a ramp at \(\boldsymbol{M_1=2.6}\)</h2>
+  <p>\(\theta=14^\circ\), \(p_1=25\) kPa, \(T_1=223\) K. Find \(\beta\), \(p_2\), \(T_2\), \(M_2\) and \(p_{0,2}/p_{0,1}\).</p>
+  <div class="space tall"><span>Solution</span></div>
+  <p class="foot">Answers: {{v:e1.b}}°, {{v:e1.p2}} kPa, {{v:e1.T2}} K, {{v:e1.M}}, {{v:e1.p0}}</p>
+</section>
+
+<section class="slide" id="s-example2" data-title="Example 2">
+  <h2>Example 2: an inlet with two ramps</h2>
+  <p>\(M_1=2.8\). Compare one normal shock with ramps of 8° and another 10°, followed by a normal shock.</p>
+  <div class="space tall"><span>Solution</span></div>
+  <p class="foot">Answers: total pressure left {{v:e2.one}} with one shock, {{v:e2.all}} with three</p>
+</section>
+
+<!-- ===================================================== expansion ===================================================== -->
+<section class="page" id="n-expansion" data-title="Expansion fans">
+  <h2>Expansion fans</h2>
+  <div class="r"><div>
+    <p>A very small turn \(d\theta\) away from the flow makes one Mach wave, at the angle \(\mu\) with \(\sin\mu=1/M\). As for the shock, the velocity along the wave stays the same: \(V\cos\mu=(V+dV)\cos(\mu+d\theta)\). For small changes this is \(dV/V=\tan\mu\,d\theta\), or</p>
+    {{eq:dtheta}}
+    <p>For constant \(T_0\) the speed and the Mach number are related by</p>
+    {{eq:dV}}
+    <p>Insert it and integrate from \(M=1\). The integral is the <b>Prandtl–Meyer function</b>:</p>
+    {{eq:nu}}
+    <p>For a corner that turns the flow by \(\theta\) away from itself</p>
+    {{eq:turn}}
+  </div><aside>\(d\theta\gt0\) here means a turn away from the flow.<br><br>\(\nu(M)\) is the angle by which a flow at Mach 1 has to turn to reach \(M\). It is tabulated, usually in degrees.</aside></div>
+  {{fig:fan}}
+  <div class="r"><div>
+    <p>Each wave is weak, so the whole fan is isentropic. \(p_0\) and \(T_0\) stay, and</p>
+    {{eq:iso}}
+  </div><aside>For \(M\to\infty\), \(\nu\) approaches {{v:num}}° in air. No corner can turn a flow at Mach 1 further than this.</aside></div>
+</section>
+
+<section class="slide" id="s-expansion" data-title="The Prandtl–Meyer function">
+  <h2>Many weak waves, no loss</h2>
+  {{eq:nu}}
+  <div class="c2"><div>
+    {{eq:dtheta}}
+    {{eq:turn}}
+  </div><div class="space"><span>Derive the first equation: the velocity along the wave stays the same</span></div></div>
+</section>
+
+<section class="slide" id="s-fan" data-title="The fan">
+  <h2>Go up the curve by the angle of the corner</h2>
+  {{fig:fan}}
+  <div class="c2"><div><p>1. Read \(\nu(M_1)\).</p><p>2. Add \(\theta\).</p></div><div><p>3. Read \(M_2\) at \(\nu(M_1)+\theta\).</p><p>4. \(p\) and \(T\) from constant \(p_0\) and \(T_0\).</p></div></div>
+</section>
+
+<section class="page" id="n-corner" data-title="One corner, any angle">
+  <h2>One corner, any angle</h2>
+  <h3>Example 3: an expansion corner</h3>
+  <div class="r"><div>
+    <p class="problem">Air with \(M_1=1.8\), \(p_1=60\) kPa and \(T_1=260\) K flows around a corner of 16° away from the flow. Find the state behind the fan, and the angle the fan covers.</p>
+    <p>\(\nu(1.8)={{v:e3.n1}}^\circ\), so \(\nu(M_2)={{v:e3.n1}}+16={{v:e3.n2}}^\circ\) and \(M_2=\mathbf{{{v:e3.M}}}\). With {{ref:iso}} \(p_2=60({{v:e3.p}})=\mathbf{{{v:e3.p2}}}\) kPa, and in the same way \(T_2=\mathbf{{{v:e3.T2}}}\) K.</p>
+    <p>The first Mach line is at \(\mu_1={{v:e3.m1}}^\circ\) to the flow ahead, the last at \(\mu_2={{v:e3.m2}}^\circ\) to the flow behind. The fan covers \({{v:e3.m1}}+16-{{v:e3.m2}}=\mathbf{{{v:e3.fan}}^\circ}\).</p>
+  </div><aside>This is the case in the figure of the fan.</aside></div>
+  {{fig:corner}}
+  <div class="r"><div>
+    <h3>Try this</h3>
+    <ol>
+      <li>Compare \(\theta=+5^\circ\) and \(-5^\circ\). Are the changes of pressure equal and opposite? Repeat it with 15°.</li>
+      <li>How far can you turn into the flow at \(M_1=2\)? And away from it?</li>
+    </ol>
+  </div><aside>The curves pass through \(\theta=0\) without a kink. For small angles shock and fan relations agree.</aside></div>
+  <div class="lines"><span>What I found</span></div>
+</section>
+
+<section class="slide" id="s-corner" data-title="Live: one corner">
+  <h2>One corner, any angle</h2>
+  {{fig:corner}}
+</section>
+
+<section class="slide" id="s-example3" data-title="Example 3">
+  <h2>Example 3: an expansion corner</h2>
+  <p>\(M_1=1.8\), \(p_1=60\) kPa, \(T_1=260\) K, 16° away from the flow, \(\nu(1.8)={{v:e3.n1}}^\circ\). Find \(M_2\), \(p_2\), \(T_2\) and the angle the fan covers.</p>
+  <div class="space tall"><span>Solution</span></div>
+  <p class="foot">Answers: {{v:e3.M}}, {{v:e3.p2}} kPa, {{v:e3.T2}} K, {{v:e3.fan}}°</p>
+</section>
+
+<!-- ===================================================== reflection ===================================================== -->
+<section class="page" id="n-reflection" data-title="Reflection from a wall">
+  <h2>Reflection from a wall</h2>
+  {{fig:reflect}}
+  <div class="r"><div>
+    <p>A shock turns the flow toward a wall. The wall does not let the air through, so a second shock has to turn it back by the same angle. This is <b>regular reflection</b>. The second shock is not a mirror image of the first: the Mach number ahead of it is lower.</p>
+    <p>If the angle \(\theta\) is larger than \(\theta_{\max}\) for the Mach number \(M_2\) behind the first shock, no such second shock exists. Then a nearly normal shock, the <b>Mach stem</b>, stands at the wall. Three shocks meet at the triple point \(T\). Air that has passed above \(T\) and air that has passed below it have lost different amounts of total pressure, so they flow side by side at different speeds, separated by a <b>slip line</b>.</p>
+    <h3>Example 4: is the reflection regular?</h3>
+    <p class="problem">In a duct at \(M_1=2.9\) a wedge of 12° on the upper wall sends a shock to the lower wall. Find the flow behind the reflected shock.</p>
+    <table><tr><th></th><th>\(M\) ahead</th><th>\(\beta\)</th><th>\(M_n\) ahead</th><th>\(p\) ratio</th><th>\(M\) behind</th></tr>
+      <tr><td>First shock</td><td>2.900</td><td>{{v:e4a.b}}°</td><td>{{v:e4a.n1}}</td><td>{{v:e4a.p}}</td><td>{{v:e4a.M}}</td></tr>
+      <tr><td>Reflected</td><td>{{v:e4a.M}}</td><td>{{v:e4b.b}}°</td><td>{{v:e4b.n1}}</td><td>{{v:e4b.p}}</td><td>{{v:e4b.M}}</td></tr></table>
+    <p>At \(M_2={{v:e4a.M}}\) the largest deflection is {{v:e4.max}}°, more than 12°, so a regular reflection is possible. \(p_3/p_1=({{v:e4a.p}})({{v:e4b.p}})=\mathbf{{{v:e4.p3}}}\).</p>
+  </div><aside>The reflected shock makes the angle \(\beta-\theta\), {{v:e4.a}}°, with the wall, less than the {{v:e4a.b}}° of the first shock.<br><br>At a real wall there is a boundary layer. A strong shock separates it, and the reflection looks different close to the wall.</aside></div>
+</section>
+
+<section class="slide" id="s-reflection" data-title="Reflection from a wall">
+  <h2>The wall asks for a second shock</h2>
+  {{fig:reflect}}
+  <div class="c2"><div><p>Regular: the second shock turns the flow back by the same \(\theta\).</p></div><div><p class="ask">When is there no such second shock?</p></div></div>
+</section>
+
+<section class="slide" id="s-example4" data-title="Example 4">
+  <h2>Example 4: is the reflection regular?</h2>
+  <p>\(M_1=2.9\), wedge of 12° on the upper wall. Find \(M_2\), \(M_3\), \(p_3/p_1\) and the angle of the reflected shock with the wall.</p>
+  <div class="space tall"><span>Solution</span></div>
+  <p class="foot">Answers: {{v:e4a.M}}, {{v:e4b.M}}, {{v:e4.p3}}, {{v:e4.a}}°</p>
+</section>
+
+<section class="page" id="n-crossing" data-title="Shocks that cross">
+  <h2>Shocks that cross</h2>
+  <div class="r"><div>
+    <p>Two shocks from opposite sides cross, and each continues as a shock with a new angle. What is not known in advance is the direction \(\varphi\) of the flow behind the crossing. Two conditions determine the flow there, one above (4) and one below (5) the slip line:</p>
+    {{eq:slip}}
+    <p>The figure solves them. A <b>shock polar</b> shows all pressures and directions that one shock can give. The states behind the crossing lie where the polar of region 2 meets that of region 3.</p>
+  </div><aside>With equal wedges the flow is symmetric, \(\varphi=0\), and each half is a reflection from a wall.</aside></div>
+  {{fig:polar}}
+  <div class="r"><div>
+    <h3>Example 5: 8° against 14° at Mach 3</h3>
+    <p class="problem">Shocks from a wedge of 8° above and one of 14° below cross at \(M_1=3\). Find the direction of the slip line and the pressure behind the crossing.</p>
+    <p>\(M_2={{v:e5.Ma}}\), \(p_2/p_1={{v:e5.pa}}\) and \(M_3={{v:e5.Mb}}\), \(p_3/p_1={{v:e5.pb}}\). Try values of \(\varphi\): the upper stream turns by \(8+\varphi\), the lower one by \(14-\varphi\). The pressures agree at \(\varphi=\mathbf{{{v:e5.phi}}^\circ}\), where \(p/p_1=\mathbf{{{v:e5.p}}}\), \(M_4={{v:e5.M4}}\) and \(M_5={{v:e5.M5}}\).</p>
+    <p>The slip line is almost at \(14-8=6^\circ\), the value for weak waves.</p>
+  </div><aside>Shocks of the <i>same</i> side also meet: two ramps in a row, as in example 2. They merge into one stronger shock, with a slip line and a weak wave behind the point where they meet.</aside></div>
+</section>
+
+<section class="slide" id="s-polar" data-title="Live: shocks that cross">
+  <h2>Same pressure, same direction, different speed</h2>
+  {{fig:polar}}
+</section>
+
+<!-- ===================================================== graduate ===================================================== -->
+<section class="page" id="n-dual" data-title="Graduate: regular or Mach reflection">
+  <p class="eyebrow">Graduate</p>
+  <h2>Regular or Mach reflection?</h2>
+  <div class="r"><div>
+    <p><b>Detachment criterion.</b> Regular reflection ends where the second shock can no longer turn the flow back: \(\theta=\theta_{\max}(M_2)\).</p>
+    <p><b>Von Neumann criterion.</b> Mach reflection becomes possible where a small stem would be in equilibrium with the regular reflection, that is where the pressures are equal:</p>
+    {{eq:neumann}}
+    <p>The right side is the pressure ratio of a normal shock in the free stream.</p>
+  </div><aside>In terms of polars: at the first limit the second polar touches the pressure axis \(\varphi=0\). At the second it cuts this axis at the top of the first polar.</aside></div>
+  {{fig:dual}}
+  <div class="r"><div>
+    <p>Above \(M_1\approx{{v:N0}}\) both patterns are possible between the two limits, from {{v:N3}}° to {{v:D3}}° at Mach 3 and from {{v:N5}}° to {{v:D5}}° at Mach 5. Hornung, Oertel and Sandeman (1979) suggested that the pattern then depends on the history of the flow. Chpoun and co-workers (1995) found such a <b>hysteresis</b> in a wind tunnel at Mach 4.96.</p>
+    <p>Disturbances decide how far regular reflection survives. In a noisy tunnel it changes to Mach reflection close to the von Neumann limit. In a quiet one it can last almost to detachment (Ben-Dor and co-workers, 2002).</p>
+    <div class="key"><b>For a computation.</b> In this range the result can depend on the initial condition, not only on the grid. Approach the angle from both sides before you trust the pattern.</div>
+    <p>Neither criterion gives the height of the Mach stem. It depends on a length: how soon the expansion from the trailing edge of the wedge arrives.</p>
+  </div></div>
+</section>
+
+<section class="slide" id="s-dual" data-title="Graduate: regular or Mach reflection">
+  <p class="eyebrow">Graduate</p>
+  <h2>Between the two limits the history decides</h2>
+  {{fig:dual}}
+  <div class="c2"><div><p>Detachment: \(\theta=\theta_{\max}(M_2)\)</p></div><div><p>Von Neumann: \(p_3\) equals the pressure behind a normal shock at \(M_1\)</p></div></div>
+</section>
+
+<section class="page" id="n-weak" data-title="Graduate: weak waves">
+  <p class="eyebrow">Graduate</p>
+  <h2>Weak waves: how small is small?</h2>
+  <div class="r"><div>
+    <p>For small \(\theta\), positive into the flow, both the shock and the fan have the same series for the pressure:</p>
+    {{eq:second}}
+    <div class="eq">\[ C_1=\frac2{\sqrt{M_1^2-1}},\qquad C_2=\frac{(M_1^2-2)^2+\gamma M_1^4}{2(M_1^2-1)^2} \]</div>
+    <p>They differ first in the term with \(\theta^3\). The reason is the entropy. It rises with the third power of the strength of the shock, and the pressure behind the shock feels it from there on. So to second order a shock may be replaced by an isentropic compression.</p>
+  </div><aside>The first term alone is linearized supersonic flow (Ackeret). With the second term it is Busemann’s second-order theory. Both return in the section on supersonic airfoils.</aside></div>
+  {{fig:weak}}
+  <div class="r"><div>
+    <p><b>At Mach 2 and 10°.</b> \(C_1={{v:c1}}\) and \(C_2={{v:c2}}\). One term gives {{v:g.1}}, two terms {{v:g.2}}, and the exact value is {{v:g.e}}.</p>
+    <p><b>The shock angle</b> begins at the Mach angle and grows with the first power of \(\theta\):</p>
+    {{eq:beta}}
+    <p>At Mach 2 and 10° this gives {{v:g.b}}° instead of {{v:g.be}}°. The Mach line behind the shock, measured from the same direction, is at \(\mu_2+\theta\), and it moves twice as far. A weak shock therefore <b>bisects the angle between the Mach lines ahead and behind</b>.</p>
+    <p><b>Where the series fails.</b> \(C_1\) and \(C_2\) grow without limit for \(M_1\to1\). In transonic flow \(\theta/(M_1^2-1)^{3/2}\) has to be small, not \(\theta\) alone. In hypersonic flow \(M_1\theta\) has to be small.</p>
+  </div><aside>The two conditions at the end are the similarity parameters of transonic and hypersonic small disturbance theory.</aside></div>
+</section>
+
+<section class="slide" id="s-weak" data-title="Graduate: weak waves">
+  <p class="eyebrow">Graduate</p>
+  <h2>To second order a shock is isentropic</h2>
+  {{fig:weak}}
+  {{eq:second}}
+  <div class="eq">\[ C_1=\frac2{\sqrt{M_1^2-1}},\qquad C_2=\frac{(M_1^2-2)^2+\gamma M_1^4}{2(M_1^2-1)^2} \]</div>
+
+</section>
+
+<section class="slide" id="s-summary" data-title="Summary">
+  <h2>Summary</h2>
+  <div class="c2"><div>
+    <div class="eq">\[ M_{n,1}=M_1\sin\beta \]</div>
+    {{eq:tbm}}
+    {{eq:turn}}
+  </div><div>
+    <ul><li>Into the flow: shock. Away from it: fan.</li><li>Only the normal Mach number matters for the jump.</li><li>Weak and strong solution, and a largest \(\theta\).</li><li>A fan is isentropic.</li><li>At a wall: a second shock, or a Mach stem.</li><li>Across a slip line \(p\) and direction agree, speed and \(p_0\) do not.</li></ul>
+  </div></div>
+</section>
+
+<section class="slide" id="s-board" data-title="Empty slide">
+  <div class="space all"><span>Work space</span></div>
+</section>
+
+<!-- ===================================================== practice ===================================================== -->
+<section class="page" id="n-practice1" data-title="Practice: oblique shocks">
+  <h2>Practice</h2>
+  <p class="intro">Work on the page, then enter your answer. Each problem has hints and a full solution.</p>
+  {{prob:1}}
+  {{prob:2}}
+</section>
+<section class="page" id="n-practice2" data-title="Practice: expansions">
+  {{prob:3}}
+  {{prob:4}}
+</section>
+<section class="page" id="n-practice3" data-title="Practice: reflection and inlet">
+  {{prob:5}}
+  {{prob:6}}
+</section>
+<section class="page" id="n-practice4" data-title="Practice: graduate">
+  {{prob:7}}
+  {{prob:8}}
+</section>
+
+<!-- ===================================================== reference ===================================================== -->
+<section class="page" id="n-reference" data-title="Key equations and further reading">
+  <h2>Key equations</h2>
+  <h3>Oblique shock</h3>
+  {{tex:normal}}{{tex:tbm}}
+  <div class="keyeq"><div>{{tex:p}}</div><div>{{tex:rho}}</div></div>
+  <p>The shock is attached for \(\theta\le\theta_{\max}\), the deflection at</p>
+  {{tex:max}}
+  <h3>Expansion fan</h3>
+  {{tex:turn}}{{tex:nu}}{{tex:iso}}
+  <h3>Symbols</h3>
+  <table class="sym"><tr><td>\(\theta\), \(\beta\)</td><td>angle by which the flow turns, angle of the shock with the flow ahead</td><td>\(u\), \(w\)</td><td>velocity normal to the shock and along it</td></tr>
+    <tr><td>\(\mu\), \(\nu\)</td><td>Mach angle, Prandtl–Meyer function</td><td>\(\varphi\)</td><td>direction of the flow, positive upward</td></tr></table>
+  <h3>Go further</h3>
+  <ul class="refs">
+    <li><b>Playgrounds:</b> <a href="../playgrounds/oblique-shocks-expansion-fans.html">two corners in a row</a>, <a href="../playgrounds/shock-reflection-interaction.html">reflection and interaction</a>. <b>Colab notebook:</b> <a href="{{notebook}}">corners, inlets, reflections and polars in Python</a>.</li>
+    <li>J. D. Anderson, <i>Modern Compressible Flow: With Historical Perspective</i>, McGraw-Hill.</li>
+    <li>Ames Research Staff, <i>Equations, Tables, and Charts for Compressible Flow</i>, NACA Report 1135, 1953.</li>
+    <li>H. G. Hornung, H. Oertel and R. J. Sandeman, “Transition to Mach reflexion of shock waves in steady and pseudosteady flow with and without relaxation,” <i>Journal of Fluid Mechanics</i> 90, 1979.</li>
+    <li>A. Chpoun, D. Passerel, H. Li and G. Ben-Dor, “Reconsideration of oblique shock wave reflections in steady flows. Part 1,” <i>Journal of Fluid Mechanics</i> 301, 1995.</li>
+    <li>G. Ben-Dor, M. Ivanov, E. I. Vasilev and T. Elperin, “Hysteresis processes in the regular reflection↔Mach reflection transition in steady flows,” <i>Progress in Aerospace Sciences</i> 38, 2002.</li>
+  </ul>
+</section>
