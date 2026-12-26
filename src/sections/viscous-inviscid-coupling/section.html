@@ -1,0 +1,392 @@
+<!-- One source for the notes and the slides. The comment at the top of ../thin-airfoil-theory/section.html lists what can be used. -->
+
+<!-- ===================================================== the idea ===================================================== -->
+<section class="page" id="n-idea" data-title="The idea">
+  <div class="first">
+    <p class="eyebrow">Airfoils · Graduate</p>
+    <h1>Viscous–Inviscid Coupling</h1>
+    <dl class="facts">
+      <div><dt>Level</dt><dd>Graduate.</dd></div>
+      <div><dt>Before you start</dt><dd>Panel methods, and the momentum integral for a boundary layer.</dd></div>
+      <div><dt>Afterwards you can</dt><dd>write the coupled equations, explain why the direct method fails at separation, choose a coupling scheme, and judge a computed polar.</dd></div>
+    </dl>
+  </div>
+  <div class="r"><div>
+    <h2>The idea</h2>
+    <p>A boundary layer pushes the outer flow away from the wall. The outer flow then belongs to a slightly different body: the airfoil with its layer and its wake.</p>
+  </div><aside>Computed and drawn at true scale: \(\alpha=8^\circ\), \(Re=10^6\). At the trailing edge \(\delta^*\) is {{v:i.ds}}% of the chord on the upper side and {{v:i.dl}}% on the lower side.</aside></div>
+  {{fig:body}}
+  <div class="r"><div>
+    <p>The added body is not symmetric. It is thick on the upper side near the trailing edge, so it turns the rear end of the airfoil up. That takes away camber, and with it lift: \(c_l={{v:i.cl}}\) in place of the inviscid {{v:i.inv}}, a loss of {{v:i.loss}}%.</p>
+    <p>The new pressures act on the layer, which changes again. Outer flow and layer have to be found <b>together</b>. This takes a fraction of a second for one angle of attack and gives lift, drag and the first signs of stall. It is the method behind XFOIL and most airfoil design.</p>
+    <div class="key"><b>To remember.</b> Attached flow: the layer corrects the outer flow a little. Close to separation neither one leads. Both must be solved at the same time.</div>
+  </div></div>
+</section>
+
+<section class="slide title" id="s-title" data-title="Viscous–inviscid coupling">
+  <p class="eyebrow">Airfoils · Graduate</p>
+  <h2>Viscous–Inviscid Coupling</h2>
+  <p class="big">The layer changes the flow that made it</p>
+  {{fig:body}}
+</section>
+
+<!-- ===================================================== displacement ===================================================== -->
+<section class="page" id="n-blow" data-title="A wall that blows">
+  <h2>A wall that blows</h2>
+  <div class="pair"><div>
+    <p>There are two ways to tell the outer flow about the layer. One is to thicken the body by \(\delta^*\). The other keeps the body and lets its wall blow. Integrate the continuity equation across the layer and compare with the outer flow continued to the wall. The difference in the normal velocity is</p>
+    {{eq:blow}}
+    <p>\(m\) is the <b>mass defect</b>. M. J. Lighthill (1958) showed that both descriptions agree to first order. The second is better for computing: the panels stay where they are, and each only gets a source of strength \(dm/ds\).</p>
+  </div>{{fig:mass}}</div>
+  <div class="r"><div>
+    <p>The wake displaces air as well. Behind the trailing edge \(m\) falls, so the sources there are sinks. The panels of the wake carry them.</p>
+    <h3>Example 1: the last five percent</h3>
+    <p class="problem">NACA 2412, \(\alpha=4^\circ\), \(Re=10^6\), upper side. From \(x/c={{v:e1.x}}\) to the trailing edge \(1000\,m/(V_\infty c)\) grows from {{v:e1.ma}} to {{v:e1.mb}} over the length \(\Delta s={{v:e1.ds}}\,c\), and \(u_e\) is about \({{v:e1.u}}\,V_\infty\). Find the blowing velocity, and the angle between the outer flow and the wall.</p>
+    <p>\(v_n/V_\infty=({{v:e1.mb}}-{{v:e1.ma}})\times10^{-3}/{{v:e1.ds}}=\mathbf{{{v:e1.v}}}\). The outer flow leaves the wall at \(\arctan({{v:e1.v}}/{{v:e1.u}})=\mathbf{{{v:e1.d}}^\circ}\).</p>
+    <p>This is as if the end of the upper side were bent up by more than three degrees. The Kutta condition feels it, and the circulation falls.</p>
+    <p><b>Far downstream</b> \(H\to1\) and \(u_e\to V_\infty\), so \(m\to V_\infty\theta_\infty\), and \(m/(V_\infty c)=c_d/2\). Here \(c_d={{v:w.cd}}\), and the curve tends to {{v:w.far}} on the scale of the figure. An airfoil with drag looks from far away like a source of strength \(D'/(\rho_\infty V_\infty)\).</p>
+  </div><aside>NACA 2412, \(\alpha=4^\circ\), \(Re=10^6\). The upper layer turns turbulent at \(x/c={{v:e4.x9}}\). \(H\) falls there, and \(m\) with it.</aside></div>
+</section>
+
+<section class="slide" id="s-blow" data-title="A wall that blows">
+  <h2>To the outer flow, a boundary layer is a wall that blows</h2>
+  <div class="c2"><div>{{fig:mass}}</div><div>
+    {{eq:blow}}
+    <p>Thicker body or blowing wall: the same to first order (Lighthill, 1958)</p>
+    <p class="ask">Where are the sources, and where are the sinks?</p>
+  </div></div>
+</section>
+
+<section class="slide" id="s-example1" data-title="Example 1">
+  <h2>Example 1: the last five percent</h2>
+  <p>Over \(\Delta s={{v:e1.ds}}\,c\) ahead of the trailing edge \(1000\,m/(V_\infty c)\) grows from {{v:e1.ma}} to {{v:e1.mb}}, with \(u_e\approx{{v:e1.u}}\,V_\infty\). Find \(v_n\) and the angle between outer flow and wall.</p>
+  <div class="space tall"><span>Solution</span></div>
+  <p class="foot">Answers: \(v_n={{v:e1.v}}\,V_\infty\), \({{v:e1.d}}^\circ\)</p>
+</section>
+
+<!-- ===================================================== equations ===================================================== -->
+<section class="page" id="n-equations" data-title="The equations of the layer">
+  <h2>The equations of the layer</h2>
+  <div class="r"><div>
+    <p>Integrate the momentum equation across the layer, once as it is and once multiplied by \(u\). The first gives von Kármán’s equation, the second an equation for the kinetic energy. With the local friction coefficient \(c_f=2\tau_w/(\rho u_e^2)\) and after the first has been used in the second:</p>
+    {{eq:mom}}
+    {{eq:energy}}
+    <p>\(H^*\) is the <b>kinetic-energy shape parameter</b> and \(C_{\mathcal D}\) the <b>dissipation coefficient</b>, the rate at which the shear stress turns mean kinetic energy into turbulence and heat:</p>
+    {{eq:defs}}
+  </div><aside>In the wake \(c_f=0\). Upper and lower layer are joined into one, with \(\theta\) and \(\delta^*\) added at the trailing edge.</aside></div>
+  <div class="pair"><div>
+    <p>These are two equations for \(\theta\), \(H\), \(u_e\), \(H^*\), \(c_f\) and \(C_{\mathcal D}\). Three <b>closure relations</b> reduce the unknowns to three:</p>
+    {{eq:closure}}
+    <p>For laminar flow they come from the Falkner–Skan profiles, for turbulent flow from measured families of profiles. We use those of M. Drela and M. B. Giles (1987).</p>
+    <p>The third equation is the outer flow. A panel method is linear, so the speed at each station is its inviscid value plus the effect of all mass defects:</p>
+    {{eq:outer}}
+  </div>{{fig:closure}}</div>
+  <div class="r"><div>
+    <p>The matrix \(D_{ij}\) depends on the outline only. Look at the figure once more. \(H^*\) has a <b>minimum</b>, at \(H=4\) in laminar flow and near \(H={{v:h.min}}\) in this turbulent case. Every difficulty of the next page comes from it.</p>
+  </div><aside>Turbulent curve: \(Re_\theta=u_e\theta/\nu=3000\).</aside></div>
+</section>
+
+<section class="slide" id="s-equations" data-title="The equations of the layer">
+  <h2>Two integrals of the momentum equation, one outer flow</h2>
+  <div class="c2"><div>{{fig:closure}}</div><div>
+    {{eq:mom}}
+    <div class="eq">\[ \begin{aligned}\theta\,\frac{dH^*}{ds}={}&2C_{\mathcal D}-H^*\frac{c_f}2\\&+H^*(H-1)\,\frac{\theta}{u_e}\frac{du_e}{ds}\end{aligned} \]</div>
+    {{eq:outer}}
+    <p>Unknown at each station: \(\theta\), \(\delta^*\), \(u_e\)</p>
+  </div></div>
+</section>
+
+<!-- ===================================================== singularity ===================================================== -->
+<section class="page" id="n-goldstein" data-title="Why the direct method fails">
+  <h2>Why the direct method fails</h2>
+  <div class="pair"><div>
+    <p>The <b>direct method</b> takes \(u_e\) from the outer flow and marches the layer downstream. Neglect the weak dependence of \(H^*\) on \(Re_\theta\) and solve the energy equation for \(dH/ds\):</p>
+    {{eq:sing}}
+    <p>Where \(dH^*/dH=0\) the left side vanishes, and the right side does not. The slope becomes infinite: <b>Goldstein’s singularity</b> (1948), as it appears in the integral equations. In the figure \(H\) climbs to {{v:d.H8}}, and the march ends at {{v:d.x8}}% of the chord.</p>
+  </div>{{fig:direct}}</div>
+  <div class="r"><div>
+    <p>Real flow passes separation smoothly. The singularity is not in the layer, but in the question: near separation the outer flow does not dictate \(u_e\). Let the speed answer to the layer at the same station:</p>
+    {{eq:local}}
+    <p>\(U\) contains the effect of all other stations. Eliminate \(d\theta/ds\) and \(du_e/ds\) from the two equations. What multiplies \(dH/ds\) is now</p>
+    {{eq:coef}}
+    <h3>Example 2: three questions to the same layer</h3>
+    <p class="problem">Evaluate \(A\) with the turbulent closure at \(Re_\theta=3000\) for a prescribed speed (\(\varepsilon=0\)), for \(\varepsilon=0.5\), and for a prescribed mass defect (\(\varepsilon\to\infty\)).</p>
+    <table><tr><th>\(H\)</th><th>speed prescribed</th><th>\(\varepsilon=0.5\)</th><th>mass defect prescribed</th></tr>
+      <tr><td>2.0</td><td>{{v:c0.d}}</td><td>{{v:c0.e}}</td><td>{{v:c0.i}}</td></tr>
+      <tr><td>3.1</td><td>{{v:c1.d}}</td><td>{{v:c1.e}}</td><td>{{v:c1.i}}</td></tr>
+      <tr><td>4.0</td><td>{{v:c2.d}}</td><td>{{v:c2.e}}</td><td>{{v:c2.i}}</td></tr></table>
+    <p>In the first column \(A\) changes sign near \(H=3.1\), so it passes through zero. In the other two it does not. Even at \(H=4\), beyond separation, \(\varepsilon>{{v:c.eps}}\) is enough to keep the coupled problem regular.</p>
+  </div><aside>NACA 2412, \(\alpha=8^\circ\), \(Re=10^6\). Both curves use the same equations of the layer. A. E. P. Veldman (2009) gives a similar analysis for Head’s method. At \(\alpha=4^\circ\), without real separation, the march still ends, at {{v:d.x4}}%, because the inviscid speed drops to zero at the sharp trailing edge.</aside></div>
+</section>
+
+<section class="slide" id="s-goldstein" data-title="Why the direct method fails">
+  <h2>With \(\boldsymbol{u_e}\) prescribed, the layer has no way past separation</h2>
+  <div class="c2"><div>{{fig:direct}}</div><div>
+    {{eq:sing}}
+    <p>\(\dfrac{dH^*}{dH}=0\) at separation: Goldstein’s singularity</p>
+    <p class="ask">Is the singularity in the flow, or in the question?</p>
+  </div></div>
+</section>
+
+<section class="slide" id="s-example2" data-title="Example 2">
+  <h2>Example 2: three questions to the same layer</h2>
+  {{eq:coef}}
+  <p>Turbulent, \(H=4\): \(\dfrac1{H^*}\dfrac{dH^*}{dH}={{v:c2.d}}\). Find \(A\) for \(\varepsilon=0\), \(0.5\) and \(\infty\).</p>
+  <div class="space"><span>Solution</span></div>
+  <p class="foot">Answers: {{v:c2.d}}, {{v:c2.e}}, {{v:c2.i}}. At \(H=2\) all three are negative.</p>
+</section>
+
+<!-- ===================================================== iteration ===================================================== -->
+<section class="page" id="n-schemes" data-title="Who leads?">
+  <h2>Who leads?</h2>
+  <div class="pair"><div>
+    <p>A model with two straight lines shows how coupling schemes behave. The outer flow answers to a mass defect with \(u=U+Dm\). The layer answers to a speed with \(m=M-K(u-U)\): faster flow, thinner layer. Close to separation \(K\) becomes large.</p>
+    <p>Send \(u\) to the layer, \(m\) back to the outer flow, and repeat. The error changes in each round by the factor</p>
+    {{eq:factor}}
+    <p>The iteration diverges for \(DK>1\). \(D\) itself is of the order of \(1/\Delta s\), so <b>a finer grid makes it worse</b>.</p>
+  </div>{{fig:zigzag}}</div>
+  <h3>Example 3: relaxation</h3>
+  <div class="r"><div>
+    <p class="problem">\(U=0.9\), \(D=50\), \(K=0.03\), \(M=0.004\). Find the solution. Iterate directly from \(u=0.9\), and then with half of each change only.</p>
+    <p>Solution: \(u=U+DM/(1+DK)=\mathbf{{{v:e3.u}}}\) and \(m={{v:e3.m}}\times10^{-3}\). Direct, \(DK={{v:e3.DK}}\): \(u={{v:e3.u1}},\ {{v:e3.u2}},\ {{v:e3.u3}},\dots\) diverges. With the relaxation \(\omega=0.5\) the factor is \(1-\omega(1+DK)={{v:e3.f}}\): \(u={{v:e3.r1}},\ {{v:e3.r2}},\ {{v:e3.r3}},\dots\)</p>
+    <table class="words"><tr><th>Scheme</th><th>What is prescribed to the layer</th><th>Behavior</th></tr>
+      <tr><td>Direct</td><td>\(u_e\)</td><td>simple; fails at separation</td></tr>
+      <tr><td>Inverse</td><td>\(\delta^*\) or \(m\)</td><td>passes separation; factor \(-1/(DK)\), slow for attached flow</td></tr>
+      <tr><td>Semi-inverse</td><td>\(\delta^*\) to both sides, corrected from the difference in \(u_e\)</td><td>works for both; needs tuned relaxation</td></tr>
+      <tr><td>Quasi-simultaneous</td><td>a simple law between \(u_e\) and \(m\)</td><td>no singularity; the outer flow corrects the law</td></tr>
+      <tr><td>Fully simultaneous</td><td>nothing: all equations in one system</td><td>Newton’s method; fastest near the solution</td></tr></table>
+  </div><aside>Inverse: D. Catherall and K. W. Mangler (1966). Semi-inverse: J.-C. Le Balleur and J. E. Carter, around 1980. Quasi-simultaneous: A. E. P. Veldman (1981), with \(D\approx4/(\pi\Delta s)\) on a uniform grid. Fully simultaneous: M. Drela and M. B. Giles (1987).</aside></div>
+</section>
+
+<section class="slide" id="s-schemes" data-title="Who leads?">
+  <h2>Who leads, the outer flow or the layer?</h2>
+  <div class="c2"><div>{{fig:zigzag}}</div><div>
+    {{eq:factor}}
+    <p>Close to separation \(K\) is large. On a fine grid \(D\) is large.</p>
+    <p class="ask">What if the layer leads, and the outer flow follows?</p>
+  </div></div>
+</section>
+
+<section class="slide" id="s-example3" data-title="Example 3">
+  <h2>Example 3: relaxation</h2>
+  <p>Outer flow \(u=0.9+50\,m\), layer \(m=0.004-0.03\,(u-0.9)\). Find the solution. Do three direct steps from \(u=0.9\), then three with \(\omega=0.5\).</p>
+  <div class="space tall"><span>Solution</span></div>
+  <p class="foot">Answers: \(u={{v:e3.u}}\). Direct: {{v:e3.u1}}, {{v:e3.u2}}, {{v:e3.u3}}. Relaxed: {{v:e3.r1}}, {{v:e3.r2}}, {{v:e3.r3}}</p>
+</section>
+
+<!-- ===================================================== Newton ===================================================== -->
+<section class="page" id="n-newton" data-title="All at once">
+  <h2>All at once</h2>
+  <div class="r"><div>
+    <p>Write both equations of the layer between each pair of neighboring stations, with \(u_e\) replaced by the outer flow. The unknowns are \(\theta\) and \(m\) at every station of the airfoil and the wake. Newton’s method solves</p>
+    {{eq:newton}}
+  </div><aside>Taking \(m\) and not \(\delta^*\) as the unknown keeps the equation of the outer flow linear.</aside></div>
+  <div class="pair">{{fig:matrix}}{{fig:newton}}</div>
+  <div class="r"><div>
+    <p>The blocks for \(\theta\) are banded, because the layer only knows its neighbors. The blocks for \(m\) are full, because every source is felt everywhere. With {{v:n.st}} stations there are {{v:n.un}} unknowns.</p>
+    <p>The history on the right shows two phases. At first the steps are limited, and transition moves from node to node. Once it has settled, the number of correct digits doubles with each step, and {{v:n.it}} iterations end at an error near \(10^{-10}\). From a poor first guess it can fail; a neighboring angle is a better start.</p>
+    <p><b>Three details decide whether it works.</b></p>
+    <ul>
+      <li><b>Transition</b> inside of an interval. The interval is split there, laminar ahead and turbulent behind. Otherwise the drag jumps when transition passes a node.</li>
+      <li><b>The stagnation point</b> is an unknown too. When it moves, stations change sides.</li>
+      <li><b>Limited steps.</b> No unknown may change by more than about 30% at once.</li>
+    </ul>
+    <p><b>The gradient is nearly free.</b> One more solution, with the transpose of \(\mathbf J\), gives the derivative of the drag for any number of shape parameters \(\mathbf b\):</p>
+    {{eq:adjoint}}
+  </div><aside>\(\boldsymbol\lambda\) is the adjoint solution. The same step gives gradients in PyTorch when the converged solution is treated as an implicit function, without following the iterations backward.</aside></div>
+</section>
+
+<section class="slide" id="s-newton" data-title="All at once">
+  <h2>Newton’s method for the layer and the outer flow together</h2>
+  <div class="c2"><div>{{fig:matrix}}</div><div>{{fig:newton}}</div></div>
+  <p class="foot">{{v:n.st}} stations, {{v:n.un}} unknowns. The last steps converge quadratically.</p>
+</section>
+
+<!-- ===================================================== transition ===================================================== -->
+<section class="page" id="n-transition" data-title="Where the layer turns turbulent">
+  <h2>Where the layer turns turbulent</h2>
+  <div class="pair"><div>
+    <p>Small waves in a laminar layer grow once \(Re_\theta\) exceeds a critical value. Linear stability theory gives the rate. The \(\boldsymbol{e^N}\) <b>method</b> of J. L. van Ingen and of A. M. O. Smith and N. Gamberoni (both 1956) follows the logarithm \(n\) of the amplitude and sets transition where the waves have grown by the factor \(e^N\).</p>
+    <p>Drela and Giles follow only the envelope of all frequencies. Its slope depends on \(H\):</p>
+    {{eq:en}}
+    <p>\(N=9\) means a growth by {{v:t.amp}}. The number is not universal. It stands for the disturbances that enter the layer.</p>
+  </div>{{fig:growth}}</div>
+  <div class="r"><div>
+    <p>L. M. Mack (1977) related \(N\) to the turbulence level \(Tu\) of the stream, for \(Tu\) above about 0.1%:</p>
+    {{eq:mack}}
+    <p>\(Tu\) enters as a fraction. \(N=9\) belongs to {{v:t.9}}%, a good wind tunnel. Usual values are 12 to 14 for a sailplane in calm air and 4 to 8 for a noisy tunnel.</p>
+    <h3>Example 4: a noisier tunnel</h3>
+    <p class="problem">The NACA 2412 at \(\alpha=4^\circ\) and \(Re=10^6\) is tested at \(Tu=0.3\%\). Find \(N\). What does it change?</p>
+    <p>\(N=-8.43-2.4\ln(0.003)=\mathbf{{{v:e4.N}}}\). The coupled calculation moves transition on the upper side from \(x/c={{v:e4.x9}}\) to {{v:e4.x}}, and the drag from {{v:e4.cd9}} to {{v:e4.cd}}: {{v:e4.p}}% more, for the same airfoil at the same Reynolds number.</p>
+    <p><b>Where the method ends.</b> Roughness, sound, or \(Tu\) above a few percent bypass the slow growth of waves. On swept wings crossflow vortices appear first. Then \(N\) has no meaning, or needs a second value.</p>
+  </div><aside>Upper side of the NACA 2412, \(Re=10^6\). At 8° the suction peak drives the growth. At 0° the waves stay weak over the first fifth of the chord.</aside></div>
+</section>
+
+<section class="slide" id="s-transition" data-title="The e^N method">
+  <h2>Transition: waves that have grown by \(\boldsymbol{e^N}\)</h2>
+  <div class="c2"><div>{{fig:growth}}</div><div>
+    <div class="eq">\[ \frac{dn}{ds}=\frac{dn}{dRe_\theta}(H)\,\frac{dRe_\theta}{ds},\qquad n=N \]</div>
+    {{eq:mack}}
+    <p class="ask">Two tunnels measure different drag for the same model. Why?</p>
+  </div></div>
+</section>
+
+<section class="slide" id="s-example4" data-title="Example 4">
+  <h2>Example 4: a noisier tunnel</h2>
+  <p>NACA 2412, \(\alpha=4^\circ\), \(Re=10^6\), \(Tu=0.3\%\). Find \(N\). In which direction do transition and drag move?</p>
+  <div class="space"><span>Solution</span></div>
+  <p class="foot">Answers: \(N={{v:e4.N}}\). Transition from {{v:e4.x9}} to {{v:e4.x}}, \(c_d\) from {{v:e4.cd9}} to {{v:e4.cd}}</p>
+</section>
+
+<!-- ===================================================== explore ===================================================== -->
+<section class="page" id="n-explore" data-title="With and without the layer">
+  <h2>With and without the layer</h2>
+  {{fig:live}}
+  <div class="r"><div>
+    <h3>Try this</h3>
+    <ol>
+      <li>Where along the chord do the two pressure distributions differ most? Raise \(\alpha\) and look again.</li>
+      <li>How does the lost lift change with \(\alpha\), and with the Reynolds number?</li>
+      <li>Which part of the drag grows with \(\alpha\)?</li>
+      <li>Compare camber 0% and 4% at the angles where both have \(c_l\approx0.7\). Which one has less drag, and why?</li>
+    </ol>
+  </div><aside>Solutions of the coupled equations, computed in advance for whole degrees, with free transition and \(N=9\).</aside></div>
+  <div class="lines"><span>What I found</span></div>
+</section>
+
+<section class="slide" id="s-live" data-title="Live: with and without the layer">
+  <h2>With and without the layer</h2>
+  {{fig:live}}
+</section>
+
+<!-- ===================================================== results ===================================================== -->
+<section class="page" id="n-results" data-title="What the coupling changes">
+  <h2>What the coupling changes</h2>
+  {{fig:lift}}
+  <div class="r"><div>
+    <h3>Example 5: lift lost to the layer</h3>
+    <p class="problem">NACA 2412, \(\alpha=4^\circ\), \(Re=10^6\): inviscid \(c_l={{v:e5.i}}\), coupled {{v:e5.c}}. The inviscid slope is {{v:e5.s}} per degree. By how much has the layer turned the airfoil?</p>
+    <p>The loss of {{v:e5.p}}% corresponds to \(\Delta\alpha=({{v:e5.i}}-{{v:e5.c}})/{{v:e5.s}}=\mathbf{{{v:e5.a}}^\circ}\). The moment changes more, from {{v:e5.mi}} to {{v:e5.mc}}: the load is lost near the trailing edge, where the layer is thick.</p>
+    <h3>Against the measurement</h3>
+    <table><tr><th>\(\alpha\)</th><th>\(c_l\) inviscid</th><th>coupled</th><th>measured</th><th>\(c_d\) coupled</th><th>measured</th></tr>
+      <tr><td>4°</td><td>{{v:m4.i}}</td><td>{{v:m4.c}}</td><td>{{v:m4.m}}</td><td>{{v:m4.d}}</td><td>{{v:m4.e}}</td></tr>
+      <tr><td>8°</td><td>{{v:m8.i}}</td><td>{{v:m8.c}}</td><td>{{v:m8.m}}</td><td>{{v:m8.d}}</td><td>{{v:m8.e}}</td></tr>
+      <tr><td>12°</td><td>{{v:m12.i}}</td><td>{{v:m12.c}}</td><td>{{v:m12.m}}</td><td>{{v:m12.d}}</td><td>{{v:m12.e}}</td></tr>
+      <tr><td>14°</td><td>{{v:m14.i}}</td><td>{{v:m14.c}}</td><td>{{v:m14.m}}</td><td>{{v:m14.d}}</td><td>{{v:m14.e}}</td></tr></table>
+    <p>The coupling removes about 70% of the error in lift, and it gives the drag that inviscid theory does not have. The remaining lift is 3% to 5% too high. Beyond {{v:m.last}}° our calculation finds no solution in this case, while the measured lift rises to 17°. A calculation that stops is not a prediction of stall.</p>
+  </div><aside>NACA 0012, \(Re=6\times10^6\), layers tripped at 5% of the chord. Data: C. L. Ladson, NASA TM 4074 (1988), interpolated to whole degrees.</aside></div>
+</section>
+
+<section class="slide" id="s-results" data-title="What the coupling changes">
+  <h2>Less lift, less moment, and a drag</h2>
+  {{fig:lift}}
+  <p class="foot">Left: NACA 0012, \(Re=6\times10^6\), tripped; circles: Ladson (1988). Right: NACA 2412</p>
+</section>
+
+<!-- ===================================================== triple deck ===================================================== -->
+<section class="page" id="n-decks" data-title="How small is the region that couples?">
+  <h2>How small is the region that couples?</h2>
+  <div class="pair"><div>
+    <p>Asymptotic theory answers this for laminar flow and \(Re\to\infty\). Around a trailing edge, a small hump or a point of separation, the layer splits into three <b>decks</b>.</p>
+    <p>The <b>lower deck</b> is so thin and slow that a small rise of pressure stops it. It thickens and lifts the <b>main deck</b> above it, which is only displaced. The <b>upper deck</b> is outer flow, and its answer to the displacement is the pressure. The circle is closed over a short length:</p>
+    {{eq:decks}}
+  </div>{{fig:decks}}</div>
+  <div class="r"><div>
+    <p>K. Stewartson and P. G. Williams, V. Ya. Neiland, and A. F. Messiter found this structure in 1969 and 1970. Within it the pressure is not given. It is an unknown, and Goldstein’s singularity does not appear.</p>
+    <table><tr><th>In percent of the chord</th><th>\(Re=10^6\)</th><th>\(Re=10^7\)</th></tr>
+      <tr><td>length \(Re^{-3/8}\)</td><td>{{v:k.a1}}</td><td>{{v:k.b1}}</td></tr>
+      <tr><td>layer \(Re^{-1/2}\)</td><td>{{v:k.a2}}</td><td>{{v:k.b2}}</td></tr>
+      <tr><td>lower deck \(Re^{-5/8}\)</td><td>{{v:k.a3}}</td><td>{{v:k.b3}}</td></tr></table>
+    <p><b>What this tells a CFD user.</b></p>
+    <ul>
+      <li>The interaction is <b>elliptic</b>. A disturbance is felt upstream over a few times \(Re^{-3/8}c\), although the layer equations are marched downstream.</li>
+      <li>Grid spacing <b>along</b> the wall matters too. At a trailing edge or a laminar separation, cells of 1% of the chord miss the region at \(Re=10^6\).</li>
+      <li>The pressure there varies as \(Re^{-1/4}\), much more slowly than friction. Local interaction does not disappear at high Reynolds number.</li>
+    </ul>
+    <p>Turbulent layers have a different structure, because eddies carry momentum across all of the layer. The scalings above hold for laminar layers only.</p>
+  </div><aside>The figure is not to scale. The orders of magnitude leave out factors that depend on the wall friction ahead of the region.</aside></div>
+</section>
+
+<!-- ===================================================== limits ===================================================== -->
+<section class="page" id="n-limits" data-title="Where it fails, and what comes next">
+  <h2>Where it fails, and what comes next</h2>
+  <div class="r"><div>
+    <h3>What is left out</h3>
+    <ul>
+      <li><b>History of the turbulence.</b> Our closure takes the shear stress from the local \(H\), as in an equilibrium layer. In a strong pressure gradient eddies react late. J. E. Green’s <b>lag-entrainment</b> method and the lag equation of Drela and Giles add one more equation for the shear stress. This matters most near maximum lift.</li>
+      <li><b>Pressure across the layer.</b> It is taken as constant. Behind the trailing edge the wake is curved, and this gives a pressure difference across it that lowers the lift further.</li>
+      <li><b>Stall cells and shedding.</b> Beyond maximum lift the flow is unsteady and three-dimensional. A steady solution in a section does not exist as a flow.</li>
+      <li><b>Thick separation.</b> With \(\delta^*\) of a tenth of the chord the idea of a thin layer is gone.</li>
+    </ul>
+    <p>The first two act in the same direction. For the NACA 0012 at \(Re=10^6\) the coupled solution has its largest lift, {{v:x.cl}}, at {{v:x.a}}°. Such values tend to be too high and too late. Read a computed \(c_{l,max}\) as a trend between airfoils or Reynolds numbers, not as a number for a flight manual.</p>
+    <h3>Where the idea lives on</h3>
+    <ul>
+      <li><b>Design.</b> A polar takes seconds, a RANS polar hours. Many airfoils of wind turbines, sailplanes and drones were shaped in this way, and such results are often the first training data for surrogate models.</li>
+      <li><b>Three dimensions.</b> Integral layers on surface grids, coupled with panel methods, treat wings and bodies. The equations become hyperbolic along the wall.</li>
+      <li><b>Learned closures.</b> The three closure functions are fits from a few families of profiles. With data from resolved simulations they can be learned, through the coupled solver, from pressures and forces. What is learned then stays consistent with the momentum balance.</li>
+      <li><b>Wall models.</b> A wall-modeled LES meets the same question. The outer flow sends a speed and a pressure to a thin model at the wall and gets back a stress. Near separation, the direction in which information flows decides whether the model works.</li>
+    </ul>
+  </div><aside>XFOIL (Drela, 1989) and K. J. Fidkowski’s <i>mfoil</i> (2022) are open codes of this kind. Compare your own solver with both.</aside></div>
+</section>
+
+<section class="slide" id="s-limits" data-title="Where it fails">
+  <h2>What a coupled calculation leaves out</h2>
+  <div class="c2"><div>
+    <ul><li>The late reaction of turbulence</li><li>Pressure differences across layer and wake</li><li>Stall cells and shedding</li></ul>
+  </div><div>
+    <p>So \(c_{l,max}\) comes out too high and too late.</p>
+    <p class="ask">A wall-modeled LES also joins a thin model to an outer flow. What does it prescribe, and what comes back?</p>
+  </div></div>
+</section>
+
+<!-- ===================================================== practice ===================================================== -->
+<section class="page" id="n-practice1" data-title="Practice: sources of the layer">
+  <h2>Practice</h2>
+  <p class="intro">Work on the page, then enter your answer. Each problem has hints and a full solution.</p>
+  {{prob:1}}
+  {{prob:2}}
+</section>
+<section class="page" id="n-practice2" data-title="Practice: iteration and singularity">
+  {{prob:3}}
+  {{prob:4}}
+</section>
+<section class="page" id="n-practice3" data-title="Practice: transition">
+  {{prob:5}}
+  {{prob:6}}
+</section>
+<section class="page" id="n-practice4" data-title="Practice: gradients and scales">
+  {{prob:7}}
+  {{prob:8}}
+</section>
+
+<section class="slide" id="s-recap" data-title="What we know now">
+  <h2>What we know now</h2>
+  <div class="c2"><div>
+    <ul><li>The layer acts on the outer flow like sources of strength \(dm/ds\)</li><li>With \(u_e\) prescribed, separation is singular</li><li>Coupled, the equations pass it</li></ul>
+  </div><div>
+    <ul><li>Newton’s method solves both together and gives gradients</li><li>\(N\) stands for the disturbances of the stream</li></ul>
+    <p class="ask">All of this is two-dimensional. What changes when the wing ends?</p>
+  </div></div>
+</section>
+
+<section class="page" id="n-reference" data-title="Key equations and further reading">
+  <h2>Key equations</h2>
+  <div class="keyeq">
+    <div><h3>Layer and outer flow</h3>{{tex:blow}}{{tex:mom}}{{tex:energy}}{{tex:outer}}</div>
+    <div><h3>Coupling</h3>{{tex:local}}{{tex:coef}}{{tex:newton}}<h3>Transition</h3>{{tex:mack}}</div>
+  </div>
+  <h3>Symbols</h3>
+  <table class="sym"><tr><td>\(m\), \(v_n\)</td><td>mass defect, blowing velocity</td><td>\(H^*\), \(C_{\mathcal D}\)</td><td>energy shape parameter, dissipation coefficient</td></tr>
+    <tr><td>\(D_{ij}\), \(\varepsilon\)</td><td>influence of the mass defects, strength of the coupling</td><td>\(\mathbf J\), \(\mathbf R\), \(\boldsymbol\lambda\)</td><td>Newton matrix, residuals, adjoint</td></tr>
+    <tr><td>\(n\), \(N\), \(Tu\)</td><td>exponent of growth, its value at transition, turbulence level</td><td>\(\Delta s\)</td><td>length of an interval or a region</td></tr></table>
+  <h3>Go further</h3>
+  <ul class="refs">
+    <li><b>Playground:</b> <a href="../playgrounds/viscous-airfoil.html">airfoils with their boundary layers</a>, their polars and transition.</li>
+    <li><b>Colab notebook:</b> <a href="{{notebook}}">a coupled solver in PyTorch</a>, with Newton’s method and gradients.</li>
+    <li>M. Drela and M. B. Giles, “Viscous–inviscid analysis of transonic and low Reynolds number airfoils,” <i>AIAA Journal</i> 25, 1347–1355, 1987.</li>
+    <li>A. E. P. Veldman, “New, quasi-simultaneous method to calculate interacting boundary layers,” <i>AIAA Journal</i> 19, 79–85, 1981; “A simple interaction law for viscous–inviscid interaction,” <i>Journal of Engineering Mathematics</i> 65, 2009.</li>
+    <li>S. Goldstein, “On laminar boundary-layer flow near a position of separation,” <i>QJMAM</i> 1, 43–69, 1948.</li>
+    <li>M. J. Lighthill, “On displacement thickness,” <i>Journal of Fluid Mechanics</i> 4, 383–392, 1958.</li>
+    <li>K. J. Fidkowski, “A coupled inviscid–viscous airfoil analysis solver, revisited,” <i>AIAA Journal</i> 60, 2022.</li>
+  </ul>
+</section>

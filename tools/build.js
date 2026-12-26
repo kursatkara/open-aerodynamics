@@ -38,7 +38,7 @@ function shell(o) {
 
 /* ---------- a section ---------- */
 // its shared scripts, its own list of figures and its numbers. S.scripts names shared scripts beyond airfoil.js and fig.js
-const LIBS = { 'airfoil.js': 'AF', 'boundary.js': 'BL', 'potential.js': 'PF', 'viscous.js': 'VI', 'polars.js': 'POLARS', 'gas.js': 'GAS', 'wing.js': 'WG', 'atmosphere.js': 'ATM', 'numerics.js': 'NU', 'wake.js': 'WAKE', 'sensors.js': 'SENS', 'gauss.js': 'GP', 'glide.js': 'GLIDE', 'ladson.js': 'LADSON', 'pressures.js': 'PRES' }, loaded = {};
+const LIBS = { 'airfoil.js': 'AF', 'boundary.js': 'BL', 'potential.js': 'PF', 'viscous.js': 'VI', 'polars.js': 'POLARS', 'gas.js': 'GAS', 'wing.js': 'WG', 'atmosphere.js': 'ATM', 'numerics.js': 'NU', 'wake.js': 'WAKE', 'ladson.js': 'LADSON', 'pressures.js': 'PRES', 'entry.js': 'ENTRY', 'sensors.js': 'SENS', 'gauss.js': 'GP', 'glide.js': 'GLIDE' }, loaded = {};
 function load(S) {
   if (loaded[S.slug]) return loaded[S.slug]; const dir = `src/sections/${S.slug}/`, box = { module: {}, Math }; vm.runInNewContext(rd('src/shared/fig.js'), box);
   const L = { FIG: box.module.exports }; for (const f of ['airfoil.js', ...(S.scripts || [])]) L[LIBS[f]] = require('../src/shared/' + f);
