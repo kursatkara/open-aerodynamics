@@ -1,0 +1,13 @@
+{
+  "bpf": "f_1=\\frac{B\\,\\Omega}{2\\pi},\\qquad f_m=m\\,f_1",
+  "tip": "M_t=\\frac{\\Omega R}{c_0},\\qquad M_e=0.8\\,M_t",
+  "gutin": "p'_{m,\\text{rms}}=\\frac{mB\\,\\Omega}{2\\sqrt2\\,\\pi c_0r}\\,\\Bigl\\lvert T\\cos\\theta-\\frac{Q\\,c_0}{\\Omega R_e^2}\\Bigr\\rvert\\,J_{mB}(mBM_e\\sin\\theta)",
+  "small": "J_n(z)\\approx\\frac1{n!}\\Bigl(\\frac z2\\Bigr)^n\\quad(z\\ll n)",
+  "thrust": "T\\propto\\rho\\,\\Omega^2R^4,\\qquad P_{\\text{hover}}=\\frac{T^{3/2}}{FM\\,\\sqrt{2\\rho\\pi R^2}}",
+  "jet": "P\\sim\\frac{\\rho_0V_j^8D^2}{c_0^5},\\qquad St=\\frac{fD}{V_j}",
+  "same": "T\\propto\\rho V_j^2D^2=\\text{const.}\\quad\\Rightarrow\\quad P\\sim V_j^6",
+  "mach": "\\cos\\theta=\\frac{c_0}{U_c},\\qquad U_c\\approx0.7\\,V_j",
+  "bbsn": "f=\\frac{U_c}{L_s\\,(1-M_c\\cos\\theta)},\\qquad L_s\\approx1.31\\,D_j\\sqrt{M_j^2-1}",
+  "screech": "f_s=\\frac{U_c}{L_s\\,(1+M_c)}",
+  "tyler": "m=nB+jV_s,\\qquad\\Omega_m=\\frac{nB}{m}\\,\\Omega,\\qquad j=0,\\pm1,\\pm2,\\dots"
+}

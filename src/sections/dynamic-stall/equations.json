@@ -1,0 +1,13 @@
+{
+  "motion": "\\alpha(t)=\\bar\\alpha+\\alpha_1\\sin\\omega t,\\qquad k=\\frac{\\omega c}{2V_\\infty}",
+  "kirch": "c_l=2\\pi\\sin\\alpha\\,\\Bigl(\\frac{1+\\sqrt X}2\\Bigr)^2",
+  "invert": "X=\\Bigl(2\\sqrt{\\frac{c_l}{2\\pi\\sin\\alpha}}-1\\Bigr)^2",
+  "gk": "\\tau_1\\frac{dX}{dt}+X=X_0(\\alpha-\\tau_2\\dot\\alpha)",
+  "ds": "\\alpha_{ds}\\approx\\alpha_{ss}+\\dot\\alpha\\,\\Delta t_{ds}",
+  "delay": "\\frac{\\Delta t_{ds}V_\\infty}c\\approx0.0815\\,r^{-7/9}+4.24,\\qquad r=\\frac{\\dot\\alpha\\,c}{2V_\\infty}",
+  "lags": "\\begin{aligned}\\frac{dc_n'}{ds}&=\\frac{c_n^{p}-c_n'}{T_p},\\qquad\\frac{dX}{ds}=\\frac{X_0(c_n'/2\\pi)-X}{T_f}\\\\ \\frac{dc_v}{ds}&=\\frac{d\\,\\Delta c_n}{ds}-\\frac{c_v}{T_v}\\end{aligned}",
+  "work": "\\frac{\\Delta E}{\\tfrac12\\rho V_\\infty^2c^2}=\\oint c_m\\,d\\alpha",
+  "damp": "\\zeta_a=-\\frac1{\\pi\\alpha_1^2}\\oint c_m\\,d\\alpha",
+  "attached": "\\zeta_a=\\frac{\\pi k}2",
+  "phase": "c_m=\\bar c_m+m_1\\sin\\omega t+m_2\\cos\\omega t\\quad\\Rightarrow\\quad\\oint c_m\\,d\\alpha=\\pi\\alpha_1m_2"
+}
