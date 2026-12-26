@@ -151,14 +151,18 @@ const NU = (() => {
   }
   /* Dynamic mode decomposition: the r x r matrix A = U^T X2 V S^-1 that takes one snapshot to the next in the first r left
      singular vectors U of X1 = [x_0 ... x_(m-2)], with X2 = [x_1 ... x_(m-1)]. Eigenvalues l and modes U w. The amplitudes b
-     fit all the snapshots by least squares: sum over k of |U^T x_k - W L^k b|^2 is smallest. */
-  function dmd(X, G, r, dt) {
-    const m = X.length - 1, { l, V } = symmetric(G.slice(0, m).map(q => q.slice(0, m))), s = l.map(sqrt); r = min(r, s.filter(x => x > 1e-7 * s[0]).length);
-    const R = [...Array(r).keys()], A = R.map(i => R.map(j => { let z = 0; for (let p = 0; p < m; p++) { let y = 0; for (let q = 0; q < m; q++) y += G[p][q + 1] * V[q][j]; z += V[p][i] * y; } return z / (s[i] * s[j]); })), e = eig(A);
-    const c = X.map((_, k) => R.map(i => { let z = 0; for (let p = 0; p < m; p++) z += V[p][i] * G[p][k]; return z / s[i]; }));      // U^T x_k
+     fit all the snapshots by least squares: sum over k of |U^T x_k - W L^k b|^2 is smallest. tls = true: total least squares, which
+     treats errors in X1 and X2 alike (Hemati et al. 2017). */
+  function dmd(X, G, r, dt, tls) {
+    const m = X.length - 1, G1 = G.slice(0, m).map(q => Array.from(q.slice(0, m))); let pick = null;
+    if (tls) { r = min(r, m - 1); const E = symmetric(G1.map((q, i) => q.map((x, j) => x + G[i + 1][j + 1]))).V.map(q => q.slice(0, r)); pick = mul(E, t(E)); }      // onto the r right singular vectors of X1 and X2 together
+    const { l, V } = symmetric(tls ? mul(mul(pick, G1), pick) : G1), s = l.map(sqrt); r = min(r, s.filter(x => x > 1e-7 * s[0]).length);
+    const R = [...Array(r).keys()], C = R.map(j => { const c = V.map(q => q[j] / s[j]); return tls ? mv(pick, c) : c; });      // U = X1 C
+    const A = R.map(i => R.map(j => { let z = 0; for (let p = 0; p < m; p++) { let y = 0; for (let q = 0; q < m; q++) y += G[p][q + 1] * C[j][q]; z += C[i][p] * y; } return z; })), e = eig(A);
+    const c = X.map((_, k) => R.map(i => { let z = 0; for (let p = 0; p < m; p++) z += C[i][p] * G[p][k]; return z; }));      // U^T x_k
     const M = R.map(() => R.map(() => [0, 0])), h = R.map(() => [0, 0]), pw = e.map(() => [1, 0]), in_ = e.map(p => e.map(q => p.v.reduce((a, z, i) => { const y = cmul([z[0], -z[1]], q.v[i]); return [a[0] + y[0], a[1] + y[1]]; }, [0, 0])));
     c.forEach(x => { R.forEach(p => { let y = [0, 0]; e[p].v.forEach((z, i) => { y[0] += z[0] * x[i]; y[1] -= z[1] * x[i]; }); const d = [pw[p][0], -pw[p][1]]; y = cmul(d, y); h[p][0] += y[0]; h[p][1] += y[1]; R.forEach(q => { const z = cmul(cmul(d, pw[q]), in_[p][q]); M[p][q][0] += z[0]; M[p][q][1] += z[1]; }); }); e.forEach((q, i) => { pw[i] = cmul(pw[i], q.l); }); });
-    const b = csolve(M, h), basis = R.map(j => null), U = j => basis[j] || (basis[j] = mix(X.slice(0, m), V.map(q => q[j] / s[j])));
+    const b = csolve(M, h), basis = R.map(j => null), U = j => basis[j] || (basis[j] = mix(X.slice(0, m), C[j]));
     const list = e.map((q, i) => ({ l: q.l, v: q.v, b: b[i], a: hypot(...b[i]), grow: log(max(1e-300, hypot(...q.l))) / dt, f: Math.atan2(q.l[1], q.l[0]) / (2 * PI * dt) })).sort((p, q) => +q.a.toPrecision(6) - +p.a.toPrecision(6) || q.f - p.f);
     return { r, A, list, U, s, at: t => R.map(i => list.reduce((z, q) => { const g = exp(q.grow * t), th = 2 * PI * q.f * t, y = cmul(cmul(q.b, q.v[i]), [g * cos(th), g * Math.sin(th)]); return z + y[0]; }, 0)), mode: (q, part) => mix(R.map(U), q.v.map(z => z[part])) };      // at(t) = the coefficients of the real field in U
   }
@@ -270,7 +274,7 @@ const FIG = (() => {
 
   add('modes', { w: 704, h: 470, label: 'The first four modes of the cylinder wake, each as the crosswise velocity, and their coefficients over two shedding periods. Modes 1 and 2 look alike, shifted along the flow, and oscillate a quarter period apart. Modes 3 and 4 have half the wavelength and twice the frequency.', draw() {
     let s = ''; [0, 1, 2, 3].forEach(j => { const x = j % 2 ? 370 : 14, y = j < 2 ? 30 : 190, g = WAKE.part(phi(j), 1); s += text([x, y - 10], `Mode ${j + 1}, v component: ${f(100 * LAM[j] / ALL, 1)}%`, { cls: 'state' }) + field(x, y, 32, g, big(g)); });
-    [[0, 1, 40], [2, 3, 396]].forEach(([a, b, x]) => { const A = a ? 0.4 : 2, F = frame({ x0: x, y0: 346, w: 294, h: 80, xmin: 0, xmax: 2 * T, ymin: -A, ymax: A, xt: [0, 4, 8], yt: [-A, 0, A], fy: v => f(v, a ? 1 : 0), xlab: 'tU/D', dx: 30 }), t = range(0, 90, 1).map(i => i * 2 * T / 90); s += F.svg + F.curve(t.map(q => [q, coef(a, q)]), 'accent', 2.2) + F.curve(t.map(q => [q, coef(b, q)]), 'exp', 2.2) + text([x + 298, 362], `a${'₁₃'[a / 2]}`, { c: 'accent' }) + text([x + 298, 382], `a${'₂₄'[a / 2]}`, { c: 'exp' }); }); return s; } });
+    [[0, 1, 40], [2, 3, 396]].forEach(([a, b, x]) => { const A = a ? 0.4 : 2, F = frame({ x0: x, y0: 346, w: 294, h: 80, xmin: 0, xmax: 2 * T, ymin: -A, ymax: A, xt: [0, 4, 8], yt: [-A, 0, A], fy: v => f(v, a ? 1 : 0), xlab: 'tU/D', dx: 30 }), t = range(0, 90, 1).map(i => i * 2 * T / 90); s += F.svg + F.curve(t.map(q => [q, coef(a, q)]), 'accent', 2.2) + F.curve(t.map(q => [q, coef(b, q)]), 'exp', 2.2) + text([x + 262, 340], `a${'₁₃'[a / 2]}`, { c: 'accent' }) + text([x + 280, 340], `a${'₂₄'[a / 2]}`, { c: 'exp' }); }); return s; } });
 
   add('energy', { w: 340, h: 250, label: 'Share of the kinetic energy in each mode of the cylinder wake on a logarithmic scale. The points come in pairs, each pair far below the one before it.', draw() {
     const F = frame({ x0: 48, y0: 14, w: 280, h: 190, xmin: 0, xmax: 12.7, ymin: -6, ymax: 0, xt: range(1, 12, 1), yt: [-6, -4, -2, 0], fy: pow, xlab: 'mode j', ylab: 'share of the energy', dx: 40 }); let s = F.svg; LAM.slice(0, 12).forEach((l, j) => { s += dot([F.X(j + 1), F.Y(log10(l / ALL))], j < 2 ? 'accent' : j < 6 ? 'exp' : 'mach', 5); }); return s; } });
