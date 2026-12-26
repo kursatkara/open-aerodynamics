@@ -3,7 +3,7 @@ module.exports = ({ FIG, UN }) => {
   const { f, gust: { CRAFT, sharp, rise, response, pass, sizeS } } = FIG, { PI, atan, max, sqrt } = Math, RD = PI / 180, v = {}, put = (k, x, d) => { v[k] = f(x, d); };
   CRAFT.forEach((c, i) => { put('n' + i, sharp(c), 2); put('g' + i, c[5] / c[2], 3); put('a' + i, atan(c[5] / c[2]) / RD, 1); });
   { const m = 2 * 800 / (1.1 * 1.5 * 4.8 * 9.81), K = 0.88 * m / (5.3 + m); put('e2.m', m, 1); put('e2.K', K, 2); put('e2.n', K * sharp(CRAFT[1]), 2); }
-  put('k.2', UN.kussner(2), 2); put('k.10', UN.kussner(10), 2); put('w.2', UN.wagner(2), 2); { let a = 0, b = 60; for (let i = 0; i < 60; i++) { const m = (a + b) / 2; if (UN.kussner(m) < 0.9) a = m; else b = m; } put('k.90', a / 2, 1); }
+  put('k.2', UN.kussner(2), 2); put('k.10', UN.kussner(10), 2); put('w.2', UN.wagner(2), 2); { let a = 8, b = 20; for (let i = 0; i < 9; i++) { const m = (a + b) / 2; if (UN.kussnerExact(m) < 0.9) a = m; else b = m; } put('k.90', a / 2, 0); }
   put('c20', max(...rise(20).map(q => q[1])) / 2 / PI, 2); put('p20', 0.88 * 20 / 25.3, 2);
   { const k = PI * 0.3 / 1.5; put('e3.k', k, 3); put('e3.S', sizeS(k), 3); put('e3.cl', 2 * PI * 0.1 * sizeS(k), 3); put('e3.q', 2 * PI * 0.1, 3); put('e3.l', 1 / sqrt(1 + 2 * PI * k), 3); }
   { const R = pass(0.8, 0.25), l = R.cl.filter((q, i) => R.t[i] > 4); put('v.min', Math.min(...l), 2); put('v.max', max(...l), 2); }

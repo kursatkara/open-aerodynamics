@@ -9,7 +9,7 @@
   {
     "title": "An airliner climbs through a gust",
     "text": "<p>Wing loading 5000 N/m², \\(\\rho=0.60\\) kg/m³, \\(V_\\infty=200\\) m/s, \\(a=5.2\\) per radian, \\(\\bar c=4\\) m, \\(w_g=12\\) m/s. Find the alleviation factor \\(K_g\\) and the added load factor.</p>",
-    "parts": [{ "label": "\\(K_g\\)", "unit": "", "ans": 0.8287, "tol": 0.01 }, { "label": "\\(\\Delta n\\)", "unit": "", "ans": 0.6205, "tol": 0.01 }],
+    "parts": [{ "label": "\\(K_g\\)", "unit": "", "ans": 0.8264, "tol": 0.01 }, { "label": "\\(\\Delta n\\)", "unit": "", "ans": 0.6188, "tol": 0.01 }],
     "hints": ["First \\(\\mu_g=2(W/S)/(\\rho\\bar c a g_0)\\) with \\(g_0=9.81\\) m/s².", "The sharp-edged formula gives \\(\\Delta n\\) before alleviation."],
     "solution": "<div class=\"eq\">\\[ \\mu_g=\\frac{2(5000)}{0.60(4)(5.2)(9.81)}={{v:p2.m}},\\qquad K_g=\\frac{0.88({{v:p2.m}})}{5.3+{{v:p2.m}}}=\\mathbf{{{v:p2.K}}} \\]</div><div class=\"eq\">\\[ \\Delta n={{v:p2.K}}\\,\\frac{0.60(200)(5.2)(12)}{2(5000)}={{v:p2.K}}({{v:p2.s}})=\\mathbf{{{v:p2.n}}} \\]</div><p>The wings carry 1.62 times the weight for a moment.</p>"
   },

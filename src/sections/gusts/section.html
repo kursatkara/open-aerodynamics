@@ -71,10 +71,10 @@
     <p>When an airfoil changes its angle, the whole chord feels it at once. When it flies into a gust, only the part inside the gust does. H. G. Küssner solved this case in 1936. For a gust with a sharp edge the lift is</p>
     {{eq:kuss}}
     <p>with \(s\) counted from the moment when the leading edge meets the gust. The lift starts from zero, not from one half as for Wagner’s function.</p>
-  </div><aside>The sum of exponentials is the approximation of W. R. Sears and B. O. Sparks (1941). The first moments are not exact: the true function starts like \(\sqrt{s}\).</aside></div>
+  </div><aside>This sum of exponentials is a common approximation. It is good between 1 and 5 chords. The true function starts like \(\sqrt s\), and at 10 chords it is still at 0.93, not 0.96.</aside></div>
   {{fig:step}}
   <div class="r"><div>
-    <p>After one chord, \(s=2\), the lift is at {{v:k.2}} of its steady value, against {{v:w.2}} for the sudden change of the angle. After 5 chords it is at {{v:k.10}}. It takes {{v:k.90}} chords to reach 90%.</p>
+    <p>After one chord, \(s=2\), the lift is at {{v:k.2}} of its steady value, against {{v:w.2}} for the sudden change of the angle. After 5 chords it is at {{v:k.10}}. It takes about {{v:k.90}} chords to reach 90%.</p>
     <p>Any other gust is a sum of small sharp ones:</p>
     {{eq:conv}}
     <p>A gust that is much shorter than ten chords therefore never produces its full load. One that is much longer acts almost like a slow change of the angle of attack.</p>
@@ -175,7 +175,7 @@
   <p class="eyebrow">Graduate</p>
   <h2>Gusts as strong as the flight speed</h2>
   <div class="r"><div>
-    <p>An airliner rarely meets \(G>0.2\). Small aircraft that fly slowly near buildings, mountains or ships meet gusts with \(G\) near one and above. K. Taira (2025) calls this range <b>extreme aerodynamics</b>. What is left of linear theory there? A. R. Jones, O. Cetiner and M. J. Smith (2022) reviewed experiments and computations for single gusts. In short:</p>
+    <p>For an airliner in cruise \(G\) stays small, 0.04 in example 1. Small aircraft that fly slowly near buildings, mountains or ships meet gusts with \(G\) near one and above. K. Taira (2025) calls this range <b>extreme aerodynamics</b>. What is left of linear theory there? A. R. Jones, O. Cetiner and M. J. Smith (2022) reviewed experiments and computations for single gusts. In short:</p>
     <table class="words"><tr><th>Case</th><th>What was found</th></tr>
       <tr><td>Sharp-edged gust across the path</td><td>Lift follows Küssner’s theory until the flow separates, at \(G\approx0.5\) to 0.75</td></tr>
       <tr><td>Smooth gust, \(\sin^2\) profile</td><td>Close agreement at \(G=1\), and up to about 1.5</td></tr>
@@ -210,9 +210,9 @@
   {{fig:meet}}
   <div class="r"><div>
     <p>A clockwise vortex ahead of the airfoil pushes the air at the airfoil down, and the lift falls. When the vortex has passed, it pushes the air up. The change is fastest while the vortex passes the leading edge.</p>
-    <p>In linear theory the vortex moves on a straight line, and the lift is proportional to \(\Gamma\). In truth the airfoil moves the vortex. With \(\Gamma=0.8\,V_\infty c\) at a quarter chord above the plate the lift coefficient goes from {{v:v.min}} to {{v:v.max}}. The two curves of the weak vortex are close. Those of the strong one are not.</p>
-    <p><b>What is missing.</b> The plate has no thickness, and its flow cannot separate at the leading edge. At \(\Delta c_l\) above one it would. In a direct hit the vortex is cut in two. Such cases need a simulation with a resolved boundary layer.</p>
-    <p><b>In a simulation.</b> The vortex has to arrive. A mesh with fewer than about 10 cells across the vortex core lets it decay on the way, and the computed load becomes too small. Test this first without the airfoil.</p>
+    <p>In linear theory the vortex moves on a straight line, and the lift is proportional to \(\Gamma\). In truth the airfoil moves the vortex. With \(\Gamma=0.8\,V_\infty c\) at a quarter chord above the plate the lift coefficient goes from {{v:v.min}} to {{v:v.max}}. The two curves of the weak vortex are close. For the strong one linear theory holds only until the vortex reaches the airfoil. Then the airfoil pushes it up and shed vorticity gathers around it.</p>
+    <p><b>What is missing.</b> The plate has no thickness, and its flow cannot separate at the leading edge. In a real flow a fast and large change of the lift can separate it there. In a direct hit the vortex is cut in two. Such cases need a simulation with a resolved boundary layer.</p>
+    <p><b>In a simulation.</b> The vortex has to arrive. A mesh that is too coarse for the vortex core lets it decay on the way, and the computed load becomes too small. Test this first without the airfoil.</p>
   </div></div>
 </section>
 
@@ -284,7 +284,7 @@
   <h2>Key equations</h2>
   <div class="keyeq">
     <div><h3>Loads</h3>{{tex:ratio}}{{tex:kg}}{{tex:mu}}</div>
-    <div><h3>Response</h3>{{tex:kuss}}{{tex:liep}}{{tex:spec}}</div>
+    <div><h3>Response</h3>{{tex:psi}}{{tex:liep}}{{tex:spec}}</div>
   </div>
   <h3>Symbols</h3>
   <table class="sym"><tr><td>\(w_g\), \(G\)</td><td>speed of the gust, gust ratio</td><td>\(\Delta n\), \(W/S\)</td><td>added load factor, wing loading</td></tr>
