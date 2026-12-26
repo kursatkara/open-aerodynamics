@@ -12,7 +12,7 @@ const SN = (() => {
   const J = (n, x) => { const N = 200 + 4 * Math.ceil(abs(x) + n); let s = 0; for (let i = 0; i < N; i++) { const t = PI * (i + 0.5) / N; s += cos(n * t - x * sin(t)); } return s / N; };      // Bessel function of integer order, midpoint rule on its integral
 
   /* Tones of a rotor with B blades and steady thrust T and torque Q, replaced by forces on a circle of radius a = part R (Gutin). th = angle from the
-     axis on the side to which the air is blown... see angle(): θ = 0 is ahead, where the thrust points. r = distance. Returns the rms pressure of the harmonic m. */
+     axis: θ = 0 is ahead of the rotor, where the thrust points. r = distance. Returns the rms pressure of the harmonic m. */
   function gutin({ B, T, Q, R, om, r, th, m = 1, c = 343, part = 0.8 }) { const a = part * R, n = m * B, M = om * a / c; return n * om / (2 * sqrt(2) * PI * c * r) * abs((T * cos(th) - Q * c / (om * a * a)) * J(n, n * M * sin(th))); }
   /* The same rotor in time: B forces that move on the circle, far field, retarded time. p(t) for one passage of a blade, n points.
      Force on the air: -T/B along the axis (θ = 0 is the direction of the thrust), Q/(a B) along the motion. */

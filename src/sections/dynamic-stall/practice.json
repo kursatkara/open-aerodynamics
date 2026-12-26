@@ -1,0 +1,50 @@
+[
+  {
+    "title": "On the retreating side",
+    "graduate": true,
+    "text": "<p>A helicopter with tip speed 200 m/s and rotor radius 6 m flies at 60 m/s. The blade chord is 0.4 m. For the section at 70% of the radius on the retreating side, find the speed of the air and the reduced frequency of the pitching once per revolution.</p>",
+    "parts": [{ "label": "\\(V\\)", "unit": "m/s", "ans": 80, "tol": 0.005 }, { "label": "\\(k\\)", "unit": "", "ans": 0.08333, "tol": 0.01 }],
+    "hints": ["\\(V=0.7\\,\\Omega R-V_\\infty\\)", "\\(\\omega=\\Omega=\\Omega R/R\\)"],
+    "solution": "<div class=\"eq\">\\[ V=0.7(200)-60=\\mathbf{80}\\text{ m/s},\\qquad\\Omega=\\frac{200}6={{v:p1.w}}\\text{ s}^{-1} \\]</div><div class=\"eq\">\\[ k=\\frac{ {{v:p1.w}}(0.4)}{2(80)}=\\mathbf{{{v:p1.k}}} \\]</div><p>The dynamic pressure on the advancing side is {{v:p1.q}} times larger. To balance the rolling moment the retreating blade needs a much higher lift coefficient, and stalls first.</p>"
+  },
+  {
+    "title": "Where does the flow separate?",
+    "graduate": true,
+    "text": "<p>At \\(\\alpha=17^\\circ\\) an airfoil in steady flow has \\(c_l=1.15\\). Use Kirchhoff’s formula with the lift slope \\(2\\pi\\) to find the point of separation \\(X\\).</p>",
+    "parts": [{ "label": "\\(X\\)", "unit": "", "ans": 0.3388, "tol": 0.015 }],
+    "hints": ["Attached flow would give \\(2\\pi\\sin17^\\circ\\).", "\\(X=\\bigl(2\\sqrt{c_l/(2\\pi\\sin\\alpha)}-1\\bigr)^2\\)"],
+    "solution": "<p>Attached flow would give \\(2\\pi\\sin17^\\circ={{v:p2.c}}\\).</p><div class=\"eq\">\\[ X=\\Bigl(2\\sqrt{\\frac{1.15}{ {{v:p2.c}}}}-1\\Bigr)^2=\\mathbf{{{v:p2.X}}} \\]</div><p>The flow separates at about a third of the chord. The value is that of the model: a measured lift is turned into an effective point of separation.</p>"
+  },
+  {
+    "title": "How long does the vortex stay?",
+    "graduate": true,
+    "text": "<p>A vortex forms at the leading edge of an airfoil with \\(c=1.2\\) m and moves back at \\(0.38\\,V_\\infty\\) with \\(V_\\infty=40\\) m/s. The airfoil pitches at \\(k=0.10\\). How long does the vortex need from \\(x=0.25c\\) to the trailing edge, and which part of a period is this?</p>",
+    "parts": [{ "label": "Time", "unit": "s", "ans": 0.05921, "tol": 0.01 }, { "label": "Part of a period", "unit": "", "ans": 0.06282, "tol": 0.01 }],
+    "hints": ["The distance is \\(0.75c\\).", "\\(\\omega=2kV_\\infty/c\\)"],
+    "solution": "<div class=\"eq\">\\[ t=\\frac{0.75(1.2)}{0.38(40)}=\\mathbf{{{v:p3.t}}}\\text{ s},\\qquad\\omega=\\frac{2(0.10)(40)}{1.2}={{v:p3.w}}\\text{ s}^{-1},\\qquad T=\\frac{2\\pi}\\omega={{v:p3.T}}\\text{ s} \\]</div><p>The part of a period is \\(\\mathbf{{{v:p3.f}}}\\). During this short time the center of pressure moves to the rear, and the nose-down moment has its peak.</p>"
+  },
+  {
+    "title": "A fast pull-up",
+    "graduate": true,
+    "text": "<p>A small wing with \\(c=0.25\\) m flies at 15 m/s and pitches up at \\(60^\\circ\\)/s. Its static stall angle is \\(13^\\circ\\). Use the relation for the stall delay to find the delay in seconds and the angle at which the vortex leaves.</p>",
+    "parts": [{ "label": "\\(\\Delta t_{ds}\\)", "unit": "s", "ans": 0.1249, "tol": 0.01 }, { "label": "\\(\\alpha_{ds}\\)", "unit": "°", "ans": 20.49, "tol": 0.01 }],
+    "hints": ["The pitch rate in \\(r\\) is in radians per second.", "\\(\\alpha_{ds}=\\alpha_{ss}+\\dot\\alpha\\,\\Delta t_{ds}\\)"],
+    "solution": "<div class=\"eq\">\\[ r=\\frac{1.047(0.25)}{2(15)}={{v:p4.r}},\\qquad\\frac{\\Delta t_{ds}V_\\infty}c=0.0815\\,r^{-7/9}+4.24={{v:p4.T}} \\]</div><p>So \\(\\Delta t_{ds}={{v:p4.T}}(0.25)/15=\\mathbf{{{v:p4.t}}}\\) s and \\(\\alpha_{ds}=13^\\circ+60(\\mathbf{{{v:p4.t}}})^\\circ=\\mathbf{{{v:p4.a}}^\\circ}\\).</p>"
+  },
+  {
+    "title": "Is the blade fed or damped?",
+    "graduate": true,
+    "text": "<p>An airfoil pitches with \\(\\alpha_1=5^\\circ\\). The part of the moment coefficient in phase with \\(\\cos\\omega t\\) is \\(m_2=+0.015\\). Find the damping \\(\\zeta_a\\), and the energy per cycle and span for \\(c=0.5\\) m, \\(V_\\infty=50\\) m/s and \\(\\rho=1.2\\) kg/m³.</p>",
+    "parts": [{ "label": "\\(\\zeta_a\\)", "unit": "", "ans": -0.1719, "tol": 0.01 }, { "label": "\\(\\Delta E\\)", "unit": "J/m", "ans": 1.542, "tol": 0.01 }],
+    "hints": ["\\(\\oint c_m\\,d\\alpha=\\pi\\alpha_1m_2\\) with \\(\\alpha_1\\) in radians.", "Multiply by \\(\\tfrac12\\rho V_\\infty^2c^2\\)."],
+    "solution": "<div class=\"eq\">\\[ \\oint c_m\\,d\\alpha=\\pi(0.0873)(0.015)={{v:p5.W}},\\qquad\\zeta_a=-\\frac{m_2}{\\alpha_1}=\\mathbf{{{v:p5.z}}} \\]</div><div class=\"eq\">\\[ \\Delta E=\\tfrac12(1.2)(50)^2(0.5)^2({{v:p5.W}})=\\mathbf{{{v:p5.E}}}\\text{ J/m} \\]</div><p>The air feeds the oscillation. Its amplitude grows until the damping of the structure, or a change of the loop, takes the energy away.</p>"
+  },
+  {
+    "title": "After the vortex has left",
+    "graduate": true,
+    "text": "<p>An airfoil is held at \\(20^\\circ\\), where \\(X_0=0.1\\). At \\(t=0\\) the flow is still attached, \\(X=1\\). With \\(\\tau_1=4.24\\,c/V_\\infty\\), after how many \\(c/V_\\infty\\) is \\(X=0.5\\), and what is \\(c_l\\) then?</p>",
+    "parts": [{ "label": "\\(tV_\\infty/c\\)", "unit": "", "ans": 3.438, "tol": 0.01 }, { "label": "\\(c_l\\)", "unit": "", "ans": 1.566, "tol": 0.01 }],
+    "hints": ["For a constant angle \\(X=X_0+(1-X_0)e^{-t/\\tau_1}\\).", "Kirchhoff’s formula with \\(X=0.5\\)."],
+    "solution": "<div class=\"eq\">\\[ \\frac{tV_\\infty}c=4.24\\ln\\frac{0.9}{0.4}=\\mathbf{{{v:p6.t}}},\\qquad c_l=2\\pi\\sin20^\\circ\\,({{v:p6.K}})=\\mathbf{{{v:p6.c}}} \\]</div><p>In the end the lift falls to {{v:p6.i}}. The model has no vortex, so it cannot show the peaks that follow in an experiment.</p>"
+  }
+]

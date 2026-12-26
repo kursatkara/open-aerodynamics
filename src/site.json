@@ -456,6 +456,42 @@
           "scripts": [
             "unsteady.js"
           ]
+        },
+        {
+          "slug": "dynamic-stall",
+          "title": "Dynamic Stall",
+          "level": "Graduate",
+          "summary": "Why an airfoil that pitches fast holds more lift than in steady flow, how a vortex forms and leaves, and when the air feeds a vibration.",
+          "description": "Dynamic stall: notes and slides to write on, live figures, practice problems with worked solutions, a playground and a Colab notebook. Events of one cycle, Kirchhoff’s formula, the models of Goman and Khrabrov and of Leishman and Beddoes, stall delay and stall flutter.",
+          "playground": "dynamic-stall",
+          "notebook": "notebooks/dynamic-stall.ipynb",
+          "scripts": [
+            "unsteady.js"
+          ]
+        },
+        {
+          "slug": "sound-from-flow",
+          "title": "Sound from Flow",
+          "level": "Undergraduate, with three graduate pages",
+          "summary": "What makes a flow noisy: levels in decibels, three kinds of sources, why speed matters so much, the tone of a wire, and Lighthill’s analogy.",
+          "description": "Aeroacoustics: notes and slides to write on, live figures, practice problems with worked solutions, a playground and a Colab notebook. Decibels, monopole, dipole and quadrupole, scaling with speed, the tone of a cylinder, Lighthill’s analogy, sound from a simulation and trailing-edge noise.",
+          "playground": "sound-sources",
+          "notebook": "notebooks/sound-from-flow.ipynb",
+          "scripts": [
+            "sound.js"
+          ]
+        },
+        {
+          "slug": "jet-and-rotor-noise",
+          "title": "Jet and Rotor Noise",
+          "level": "Undergraduate, with four graduate pages",
+          "summary": "The tones of a propeller or drone, how a rotor becomes quieter, the eighth power law of jets, two sources in a jet, shock cells and screech.",
+          "description": "Rotor and jet noise: notes and slides to write on, live figures, practice problems with worked solutions, a playground and a Colab notebook. Blade passing frequency, Gutin’s formula, quieter rotors, jet mixing noise, Mach waves, shock-associated noise, screech, blade and vane interaction and simulation.",
+          "playground": "rotor-noise",
+          "notebook": "notebooks/jet-and-rotor-noise.ipynb",
+          "scripts": [
+            "sound.js"
+          ]
         }
       ]
     },
@@ -662,6 +698,127 @@
       "n": 17,
       "group": "Data, AI and quantum methods",
       "title": "Quantum computing for fluid dynamics"
+    }
+  ],
+  "paths": [
+    {
+      "slug": "mae-3293",
+      "title": "MAE 3293: Fundamentals of Aerodynamics",
+      "short": "MAE 3293",
+      "summary": "An order for a first course in aerodynamics: from the forces on a body, through airfoils and wings, to supersonic and viscous flow.",
+      "description": "A path through Open Aerodynamics for a first course in aerodynamics, MAE 3293 at Oklahoma State University: fundamentals, potential flow, airfoils, wings, compressible flow and boundary layers, in the order of the course.",
+      "steps": [
+        {
+          "title": "Fundamentals",
+          "about": "Dimensionless numbers, the conservation laws, rotation and circulation, and how forces and speeds are measured.",
+          "sections": [
+            "similarity-and-atmosphere",
+            "conservation-laws",
+            "vorticity-and-circulation",
+            "wind-tunnels-and-measurement"
+          ],
+          "course": []
+        },
+        {
+          "title": "Potential flow",
+          "about": "Simple flows that can be added, and the lift of a cylinder with circulation.",
+          "sections": [
+            "elementary-flows",
+            "lifting-cylinder"
+          ],
+          "course": [
+            [
+              "Chapter 3: Potential Flow and the Lifting Cylinder",
+              "https://kursatkara.github.io/MAE3293_Fundamentals_of_Aerodynamics/lessons/potential-flow-lifting-cylinder.html"
+            ]
+          ]
+        },
+        {
+          "title": "Airfoils",
+          "about": "Shapes and pressures, the Kutta condition, thin airfoil theory, and what a real airfoil does.",
+          "sections": [
+            "airfoil-shapes-and-forces",
+            "circulation-and-kutta-condition",
+            "thin-airfoil-theory",
+            "panel-methods",
+            "real-airfoils"
+          ],
+          "course": [
+            [
+              "Chapter 4: Incompressible Flow over Airfoils",
+              "https://kursatkara.github.io/MAE3293_Fundamentals_of_Aerodynamics/lessons/incompressible-flow-over-airfoils.html"
+            ]
+          ]
+        },
+        {
+          "title": "Wings",
+          "about": "Why a finite wing has drag from its lift, and how to compute both.",
+          "sections": [
+            "downwash-and-trailing-vortices",
+            "lifting-line-theory"
+          ],
+          "course": [
+            [
+              "Chapter 5: Incompressible Flow over Finite Wings",
+              "https://kursatkara.github.io/MAE3293_Fundamentals_of_Aerodynamics/lessons/finite-wings.html"
+            ]
+          ]
+        },
+        {
+          "title": "Compressible flow",
+          "about": "Sound, shocks and expansions, nozzles, and airfoils at high speed.",
+          "sections": [
+            "isentropic-flow",
+            "normal-shock-waves",
+            "oblique-shocks-expansion-waves",
+            "nozzles-and-wind-tunnels",
+            "transonic-flow",
+            "supersonic-airfoils"
+          ],
+          "course": [
+            [
+              "Chapter 7: Compressible Flow: Preliminary Aspects",
+              "https://kursatkara.github.io/MAE3293_Fundamentals_of_Aerodynamics/lessons/compressible-flow-preliminaries.html"
+            ],
+            [
+              "Chapter 8: Normal Shock Waves",
+              "https://kursatkara.github.io/MAE3293_Fundamentals_of_Aerodynamics/lessons/normal-shock-waves.html"
+            ],
+            [
+              "Chapter 9: Oblique Shock and Expansion Waves",
+              "https://kursatkara.github.io/MAE3293_Fundamentals_of_Aerodynamics/lessons/oblique-shock-expansion-waves.html"
+            ],
+            [
+              "Chapter 10: Nozzles, Diffusers, and Wind Tunnels",
+              "https://kursatkara.github.io/MAE3293_Fundamentals_of_Aerodynamics/lessons/nozzles-diffusers-wind-tunnels.html"
+            ]
+          ]
+        },
+        {
+          "title": "Viscous flow",
+          "about": "The boundary layer, transition, separation, and the friction drag of an airplane.",
+          "sections": [
+            "laminar-boundary-layers",
+            "stability-and-transition",
+            "turbulent-boundary-layers",
+            "separation-and-drag-reduction"
+          ],
+          "course": [
+            [
+              "Chapters 17–19: Boundary Layers",
+              "https://kursatkara.github.io/MAE3293_Fundamentals_of_Aerodynamics/lessons/boundary-layers.html"
+            ]
+          ]
+        }
+      ],
+      "further": [
+        "complex-potential",
+        "viscous-inviscid-coupling",
+        "vortex-lattice-and-swept-wings",
+        "delta-wings-and-high-lift",
+        "conical-flow-characteristics",
+        "sonic-boom"
+      ]
     }
   ],
   "playgrounds": [
@@ -1055,6 +1212,39 @@
         "numerics.js",
         "sindy.js"
       ]
+    },
+    {
+      "slug": "dynamic-stall",
+      "title": "Dynamic Stall",
+      "summary": "Pitch an airfoil through its stall angle. Watch the separation come late, the vortex form and leave, and the moment feed or damp the motion.",
+      "description": "Interactive dynamic stall: a pitching airfoil with its point of separation and leading-edge vortex, loops of normal force and moment, and the aerodynamic damping, from the model of Leishman and Beddoes for low speed.",
+      "image_alt": "Airfoil at a high angle of attack with a separated zone and a vortex above it, loops of the normal force and the moment coefficient over the angle of attack compared with the steady curves, and a table of values",
+      "section": "dynamic-stall",
+      "scripts": [
+        "unsteady.js"
+      ]
+    },
+    {
+      "slug": "sound-sources",
+      "title": "Sound Sources",
+      "summary": "One, two or four sources of sound. Change their distance and see the waves, the pattern in each direction, and how opposite sources cancel.",
+      "description": "Interactive sound sources: monopole, two sources in phase, dipole and quadrupole. Pressure field, directivity, radiated power and the level at a listener for any distance between the sources.",
+      "image_alt": "Map of the sound pressure around sources of opposite sign with waves in red and blue, the directivity as a polar curve, the power over the distance of the sources and a table of values",
+      "section": "sound-from-flow",
+      "scripts": [
+        "sound.js"
+      ]
+    },
+    {
+      "slug": "rotor-noise",
+      "title": "Rotor Noise",
+      "summary": "Design a rotor for a given thrust. Change its size, tip speed and number of blades and hear on paper how loud it is, in which direction and with which tones.",
+      "description": "Interactive rotor noise: sound pressure over one turn, tones, directivity and A-weighted level of a rotor with steady thrust and torque, from forces that move on a circle, compared with Gutin’s formula.",
+      "image_alt": "Rotor with its blades and the pattern of its first tone, the sound pressure over one turn, the levels of the tones and a table with tip speed, power and level",
+      "section": "jet-and-rotor-noise",
+      "scripts": [
+        "sound.js"
+      ]
     }
   ],
   "tools": [
@@ -1153,126 +1343,5 @@
       "https://colab.research.google.com/github/kursatkara/open-aerodynamics/blob/master/notebooks/dynamic-stability.ipynb",
       "Pitching motion of a capsule in three experiments, limit cycles, an entry path and a moment with a delay, in Python."
     ]
-  ],
-  "paths": [
-    {
-      "slug": "mae-3293",
-      "title": "MAE 3293: Fundamentals of Aerodynamics",
-      "short": "MAE 3293",
-      "summary": "An order for a first course in aerodynamics: from the forces on a body, through airfoils and wings, to supersonic and viscous flow.",
-      "description": "A path through Open Aerodynamics for a first course in aerodynamics, MAE 3293 at Oklahoma State University: fundamentals, potential flow, airfoils, wings, compressible flow and boundary layers, in the order of the course.",
-      "steps": [
-        {
-          "title": "Fundamentals",
-          "about": "Dimensionless numbers, the conservation laws, rotation and circulation, and how forces and speeds are measured.",
-          "sections": [
-            "similarity-and-atmosphere",
-            "conservation-laws",
-            "vorticity-and-circulation",
-            "wind-tunnels-and-measurement"
-          ],
-          "course": []
-        },
-        {
-          "title": "Potential flow",
-          "about": "Simple flows that can be added, and the lift of a cylinder with circulation.",
-          "sections": [
-            "elementary-flows",
-            "lifting-cylinder"
-          ],
-          "course": [
-            [
-              "Chapter 3: Potential Flow and the Lifting Cylinder",
-              "https://kursatkara.github.io/MAE3293_Fundamentals_of_Aerodynamics/lessons/potential-flow-lifting-cylinder.html"
-            ]
-          ]
-        },
-        {
-          "title": "Airfoils",
-          "about": "Shapes and pressures, the Kutta condition, thin airfoil theory, and what a real airfoil does.",
-          "sections": [
-            "airfoil-shapes-and-forces",
-            "circulation-and-kutta-condition",
-            "thin-airfoil-theory",
-            "panel-methods",
-            "real-airfoils"
-          ],
-          "course": [
-            [
-              "Chapter 4: Incompressible Flow over Airfoils",
-              "https://kursatkara.github.io/MAE3293_Fundamentals_of_Aerodynamics/lessons/incompressible-flow-over-airfoils.html"
-            ]
-          ]
-        },
-        {
-          "title": "Wings",
-          "about": "Why a finite wing has drag from its lift, and how to compute both.",
-          "sections": [
-            "downwash-and-trailing-vortices",
-            "lifting-line-theory"
-          ],
-          "course": [
-            [
-              "Chapter 5: Incompressible Flow over Finite Wings",
-              "https://kursatkara.github.io/MAE3293_Fundamentals_of_Aerodynamics/lessons/finite-wings.html"
-            ]
-          ]
-        },
-        {
-          "title": "Compressible flow",
-          "about": "Sound, shocks and expansions, nozzles, and airfoils at high speed.",
-          "sections": [
-            "isentropic-flow",
-            "normal-shock-waves",
-            "oblique-shocks-expansion-waves",
-            "nozzles-and-wind-tunnels",
-            "transonic-flow",
-            "supersonic-airfoils"
-          ],
-          "course": [
-            [
-              "Chapter 7: Compressible Flow: Preliminary Aspects",
-              "https://kursatkara.github.io/MAE3293_Fundamentals_of_Aerodynamics/lessons/compressible-flow-preliminaries.html"
-            ],
-            [
-              "Chapter 8: Normal Shock Waves",
-              "https://kursatkara.github.io/MAE3293_Fundamentals_of_Aerodynamics/lessons/normal-shock-waves.html"
-            ],
-            [
-              "Chapter 9: Oblique Shock and Expansion Waves",
-              "https://kursatkara.github.io/MAE3293_Fundamentals_of_Aerodynamics/lessons/oblique-shock-expansion-waves.html"
-            ],
-            [
-              "Chapter 10: Nozzles, Diffusers, and Wind Tunnels",
-              "https://kursatkara.github.io/MAE3293_Fundamentals_of_Aerodynamics/lessons/nozzles-diffusers-wind-tunnels.html"
-            ]
-          ]
-        },
-        {
-          "title": "Viscous flow",
-          "about": "The boundary layer, transition, separation, and the friction drag of an airplane.",
-          "sections": [
-            "laminar-boundary-layers",
-            "stability-and-transition",
-            "turbulent-boundary-layers",
-            "separation-and-drag-reduction"
-          ],
-          "course": [
-            [
-              "Chapters 17–19: Boundary Layers",
-              "https://kursatkara.github.io/MAE3293_Fundamentals_of_Aerodynamics/lessons/boundary-layers.html"
-            ]
-          ]
-        }
-      ],
-      "further": [
-        "complex-potential",
-        "viscous-inviscid-coupling",
-        "vortex-lattice-and-swept-wings",
-        "delta-wings-and-high-lift",
-        "conical-flow-characteristics",
-        "sonic-boom"
-      ]
-    }
   ]
 }
