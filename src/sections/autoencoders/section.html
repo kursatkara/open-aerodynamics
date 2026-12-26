@@ -43,13 +43,13 @@
     {{eq:loss}}
     <p>First take both maps linear, with matrices \(\mathbf E\) and \(\mathbf D\). Then \(\mathbf D\mathbf E\) has at most the rank \(c\), and we know the best matrix of this kind from the singular value decomposition: it projects on the first \(c\) POD modes \(\mathbf U_c\).</p>
     {{eq:lin}}
-  </div><aside>This needs \(\sigma_c\gt\sigma_{c+1}\). Baldi and Hornik (1989) also showed that the loss has no other local minimum, only saddle points.</aside></div>
+  </div><aside>This needs \(\sigma_c\gt\sigma_{c+1}\) and at least \(n\) independent snapshots. With fewer, as for most flow fields, \(\mathbf D\mathbf E\) is fixed only for vectors that are sums of the snapshots. Baldi and Hornik (1989) also showed that the loss has no other local minimum, only saddle points.</aside></div>
   <div class="key">
     <h3>To remember</h3>
     <p>POD is the best <b>linear</b> autoencoder. A nonlinear one can only win where the data lie on a <b>curved</b> surface.</p>
   </div>
   <div class="r"><div>
-    <p>The product \(\mathbf D\mathbf E\) is unique, its factors are not. With any invertible matrix \(\mathbf T\), the code \(\mathbf T\boldsymbol z\) and the decoder \(\mathbf D\mathbf T^{-1}\) are as good:</p>
+    <p>On the data, the product \(\mathbf D\mathbf E\) is unique, but its factors are not. With any invertible matrix \(\mathbf T\), the code \(\mathbf T\boldsymbol z\) and the decoder \(\mathbf D\mathbf T^{-1}\) are as good:</p>
     {{eq:same}}
     <p>POD chooses ordered, uncorrelated numbers. A trained autoencoder does not.</p>
   </div></div>
@@ -227,7 +227,7 @@
     <h3>A model in the codes</h3>
     <p>Codes become useful when we know how they move. In the plane of the wake codes the flow spirals out and settles on a ring, as in the Landau equation of the section on governing equations. A second network, or sparse regression, can learn \(\dot{\boldsymbol z}=\boldsymbol g(\boldsymbol z)\). Better still, codes and law are trained <b>together</b>, so that the codes are chosen to make the law short (Champion et al. 2019). One can also project the equations of motion on the curved surface of the decoder (Lee and Carlberg 2020).</p>
     <h3>No help outside the data</h3>
-    <p>We trained the wake network once more with the snapshots before \(tU/D=80\) only, when the vortices are still growing. The training error is {{v:e.t}}%. On all later snapshots it is {{v:e.lo}} and {{v:e.hi}}% in two trainings. The network has never seen a strong wake, and cannot guess it. The POD modes also came from the whole record, which makes this test still too kind.</p>
+    <p>We trained the wake network once more with the snapshots before \(tU/D=80\) only, when the vortices are still growing. The training error is {{v:e.t}}%. On all later snapshots it is about 30 to 50%, depending on the random start. Two POD modes give {{v:e.pod}}% there, so the network is no better. It has never seen a strong wake, and cannot guess it. The POD modes also came from the whole record, which makes this test still too kind.</p>
     <h3>POD or autoencoder?</h3>
     <table class="words"><tr><th></th><th>POD</th><th>Autoencoder</th></tr>
       <tr><td>Solution</td><td>one, from the singular values</td><td>many, from training</td></tr>
@@ -241,7 +241,7 @@
 <section class="slide" id="s-codes" data-title="Graduate: what the codes mean">
   <p class="eyebrow">Graduate</p>
   <h2>What the codes mean, and where they end</h2>
-  <ul><li>Any invertible change of the codes gives the same loss.</li><li>With a law \(\dot{\boldsymbol z}=\boldsymbol g(\boldsymbol z)\) the codes become a model of the flow.</li><li>Trained only before \(tU/D=80\): {{v:e.t}}% there, {{v:e.lo}} and {{v:e.hi}}% later.</li></ul>
+  <ul><li>Any invertible change of the codes gives the same loss.</li><li>With a law \(\dot{\boldsymbol z}=\boldsymbol g(\boldsymbol z)\) the codes become a model of the flow.</li><li>Trained only before \(tU/D=80\): {{v:e.t}}% there, about 30 to 50% later.</li></ul>
   <p class="ask">Your test snapshots lie between the training snapshots. What does the test prove, and what not?</p>
   <div class="space"><span>Notes</span></div>
 </section>
