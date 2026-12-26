@@ -67,12 +67,18 @@ const ENTRY = (() => {
     let y = [a0, w0, V]; for (let i = 0; i < n; i++) { const add = (k, z) => y.map((q, j) => q + z * k[j]), k1 = f(y), k2 = f(add(k1, h / 2)), k3 = f(add(k2, h / 2)), k4 = f(add(k3, h)); y = y.map((q, j) => q + h / 6 * (k1[j] + 2 * k2[j] + 2 * k3[j] + k4[j])); out.push([(i + 1) * h, ...y]); }
     return out;
   }
+  /* the same motion per diameter flown, where the speed drops out: rows [distance/d, a, a']. The damping may depend on the angle. */
+  function ride(b, a0, s, { mode = 2, n = 2000, w0 = 0, rho = b.rho } = {}) {
+    const C = typeof b.C === 'function' ? b.C : () => b.C, k = rho * b.S * b.d / (2 * b.m), kI = rho * b.S * b.d ** 3 / (2 * b.I), g = (mode ? -k * b.CLa : 0) + (mode === 2 ? k * b.CA : 0), h = s / n, out = [[0, a0, w0]], f = (a, w) => (g + kI * C(a) / 2) * w + kI * b.Cma * a;
+    let a = a0, w = w0; for (let i = 1; i <= n; i++) { const k1 = f(a, w), a2 = a + h / 2 * w, w2 = w + h / 2 * k1, k2 = f(a2, w2), a3 = a + h / 2 * w2, w3 = w + h / 2 * k2, k3 = f(a3, w3), a4 = a + h * w3, w4 = w + h * k3, k4 = f(a4, w4); a += h / 6 * (w + 2 * w2 + 2 * w3 + w4); w += h / 6 * (k1 + 2 * k2 + 2 * k3 + k4); out.push([i * h, a, w]); }
+    return out;
+  }
   // per diameter flown: k = rho S d/(2m), kI = rho S d^3/(2I), growth rate and wave number of a'' - 2 g a' + w^2 a = 0
   const perD = (b, rho = b.rho) => { const k = rho * b.S * b.d / (2 * b.m), kI = rho * b.S * b.d ** 3 / (2 * b.I); return { k, kI, w: sqrt(-kI * b.Cma), g: C => 0.5 * (k * (b.CA - b.CLa) + kI * C / 2), gT: C => kI * C / 4, gH: C => 0.5 * (-k * b.CLa + kI * C / 2) }; };
   // damping at which the amplitude neither grows nor shrinks: free to heave, and in free flight with drag
   const critical = b => ({ heave: 2 * b.I * b.CLa / (b.m * b.d * b.d), flight: -2 * b.I * (b.CA - b.CLa) / (b.m * b.d * b.d) });
   const rnd = seed => () => { seed = (seed + 0x6D2B79F5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };      // the same numbers on every computer
   const normal = u => sqrt(-2 * log(1 - u())) * cos(2 * PI * u());
-  return { rad, PLANET, density, altitude, allen, path, heat, peaks, coneCA, outline, cap, newton, about, wind, slope, swing, perD, critical, rnd, normal };
+  return { rad, PLANET, density, altitude, allen, path, heat, peaks, coneCA, outline, cap, newton, about, wind, slope, swing, ride, perD, critical, rnd, normal };
 })();
 if (typeof module !== 'undefined') module.exports = ENTRY;
