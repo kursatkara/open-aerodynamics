@@ -605,6 +605,23 @@
             "waves.js",
             "nose.js"
           ]
+        },
+        {
+          "slug": "delaying-high-speed-transition",
+          "title": "Delaying Transition",
+          "level": "Graduate",
+          "summary": "What a cold wall, a cooled strip and a wall with fine pores do to the waves of a hypersonic boundary layer, where they help, and how breakdown is simulated.",
+          "description": "Delaying transition at high speed for graduate students: notes and slides to write on, live figures, practice problems, a playground and a Colab notebook. Wall cooling, cooled strips, porous walls and metasurfaces, breakdown to turbulence and direct numerical simulation.",
+          "playground": "quiet-wall",
+          "figure": "four",
+          "notebook": "notebooks/delaying-high-speed-transition.ipynb",
+          "scripts": [
+            "mack.js",
+            "growth.js",
+            "waves.js",
+            "porous.js",
+            "quiet.js"
+          ]
         }
       ]
     },
@@ -1555,6 +1572,22 @@
         "growth.js",
         "waves.js",
         "nose.js"
+      ]
+    },
+    {
+      "slug": "quiet-wall",
+      "title": "Quiet Wall",
+      "summary": "Cool the wall of a cone at Mach 6 or give it pores, as a whole or in a strip, and move transition back.",
+      "description": "Interactive design of a wall that delays second-mode transition on a cone at Mach 6: a cooled or porous strip on an insulated or cold wall, N factors of all frequencies and the place where N reaches a chosen value.",
+      "image_alt": "Cone wall with a strip, and below it the N factors of many frequencies with their envelope, compared with the plain wall",
+      "section": "delaying-high-speed-transition",
+      "scripts": [
+        "core.js",
+        "quasi1d.js",
+        "growth.js",
+        "waves.js",
+        "porous.js",
+        "quiet.js"
       ]
     },
     {
