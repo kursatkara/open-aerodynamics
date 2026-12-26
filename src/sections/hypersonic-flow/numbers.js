@@ -12,6 +12,7 @@ module.exports = ({ GAS, HYP, FIG }) => {
   [6, 10].forEach(M => put('k' + M, 4 * (M + 3) / M, 1));
   /* example 3: X-43A at Mach 9.6 and 33.5 km */
   { const a = HYP.air(33.5e3), u = 9.6 * a.a, h0 = HYP.mix(a.T, a.p).h + u * u / 2, p0 = a.p * GAS.pitot(9.6, g); put('e3.p', a.p, 0); put('e3.T', a.T, 0); put('e3.a', a.a, 0); put('e3.u', u / 1000, 2); put('e3.q', 0.7 * a.p * 9.6 ** 2 / 1000, 1); put('e3.T0', a.T * GAS.T0T(9.6, g), 0); put('e3.Te', HYP.T_of(h0, p0), 0); put('e3.h', u * u / 2e6, 2); }
+  put('x51.q', 0.7 * HYP.air(60000 * 0.3048).p * 5.1 ** 2 / 1000, 0);
   /* hot gas */
   { const a = HYP.air(60e3), h = HYP.hot(6000, a), n = GAS.nsFromMn(6000 / a.a, g); put('h.M', 6000 / a.a, 1); put('h.T', h.T / 100, 0); v['h.T'] = String(+v['h.T'] * 100); put('h.T1', a.T * n.T21 / 100, 0); v['h.T1'] = String(+v['h.T1'] * 100); put('h.r', h.ratio, 1); put('h.r1', n.r21, 1); put('h.p', 100 * (h.p / (a.p * n.p21) - 1), 0); put('h.N', 100 * h.x.N, 0); put('h.O', 100 * h.x.O, 0); put('h.d', 100 * 0.78 / h.ratio, 0); put('h.g', (h.ratio + 1) / (h.ratio - 1), 2); put('h.d1', 100 * 0.78 / n.r21, 0); }
   { const u = 7500, a = HYP.air(70e3); put('r.k', kn(u, 70e3, 1) * 1e3, 1); put('r.n', kn(u, 70e3, 0.01), 2); }
