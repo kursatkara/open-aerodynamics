@@ -28,20 +28,37 @@ const Export = (() => {
     box.remove(); return new Promise(ok => cv.toBlob(async b => ok(new Uint8Array(await b.arrayBuffer())), 'image/png'));
   }
 
-  /* pages = [{ key, marks, figs: [{ svg, b, dy, x, w, h }], fields: [{ text, b, dy, x, size }] }] in the order of the PDF;
+  // a text as a picture, so that every letter and symbol the reader can type is in the PDF
+  function letters(m) {
+    const t = Ink.words(m), k = 5, cv = document.createElement('canvas'), w = t.w + 4; cv.width = Math.ceil(w * k); cv.height = Math.ceil(t.h * k); const c = cv.getContext('2d'); c.scale(k, k); c.font = `${m.w}px ${Ink.css('--f-body')}`; c.fillStyle = paper(Ink.token(m)); t.l.forEach((x, i) => c.fillText(x, 0, t.base + i * t.h / t.l.length));
+    return new Promise(ok => cv.toBlob(async b => ok({ bytes: new Uint8Array(await b.arrayBuffer()), w: cv.width / k, h: cv.height / k }), 'image/png'));
+  }
+  // the color and the lines of the design, laid over the page like a tint: what is dark stays dark
+  function paperOn(page, lines, unit, BlendMode, LineCapStyle) {
+    const { width, height } = page.getSize(), s = width / unit, blendMode = BlendMode.Multiply, c = paper('--paper'), rule = rgb(paper('--rule')), slide = unit > 1000; if (c !== '#ffffff') page.drawRectangle({ x: 0, y: 0, width, height, color: rgb(c), blendMode });
+    const put = (step, o, cross) => { for (let y = step; y < height / s; y += step) page.drawLine({ start: { x: 0, y: height - y * s }, end: { x: width, y: height - y * s }, color: rule, blendMode, thickness: s, opacity: 0.26, ...o }); if (cross) for (let x = step; x < unit; x += step) page.drawLine({ start: { x: x * s, y: 0 }, end: { x: x * s, y: height }, color: rule, blendMode, thickness: s, opacity: 0.26, ...o }); };
+    if (lines === 'ruled') put(slide ? 40 : 32); else if (lines === 'grid') put(slide ? 40 : 24, {}, true); else if (lines === 'eng') { put(16, { opacity: 0.2 }, true); put(80, { opacity: 0.2 }, true); } else if (lines === 'dots') { const g = slide ? 40 : 22; put(g, { dashArray: [0.01, g * s], lineCap: LineCapStyle.Round, thickness: 2.4 * s, opacity: 0.6 }); }
+  }
+
+  /* pages = [{ key, own (an added empty page), marks, guests: [{ from, part, m }] (marks of a neighbor that reach into this page), figs: [{ svg, b, dy, x, w, h }], fields: [{ text, b, dy, x, size }] }] in the order of the PDF;
      dy = how far below the top of its block b */
-  async function make({ pdf, map, pages, unit, lib: src, title }) {
+  async function make({ pdf, map, pages, unit, lib: src, title, design }) {
     const [bytes, tops] = await Promise.all([get(pdf).then(r => r.arrayBuffer()), get(map).then(r => r.json()), load(src)]);
-    const { PDFDocument, BlendMode, LineCapStyle, StandardFonts, pushGraphicsState, popGraphicsState, setLineJoin, LineJoinStyle } = PDFLib, doc = await PDFDocument.load(bytes, { updateMetadata: false }), sheets = doc.getPages(), num = pages.some(p => p.fields.length) && await doc.embedFont(StandardFonts.TimesRoman);
-    if (sheets.length !== pages.length) throw new Error('The PDF belongs to another version of this section. Reload the page and try again.'); doc.setTitle(title);
+    const { PDFDocument, BlendMode, LineCapStyle, StandardFonts, pushGraphicsState, popGraphicsState, setLineJoin, LineJoinStyle } = PDFLib, doc = await PDFDocument.load(bytes, { updateMetadata: false }), num = pages.some(p => p.fields.length) && await doc.embedFont(StandardFonts.TimesRoman);
+    if (doc.getPageCount() !== pages.filter(p => !p.own).length) throw new Error('The PDF belongs to another version of this section. Reload the page and try again.'); doc.setTitle(title);
+    const { width: W0, height: H0 } = doc.getPage(0).getSize(); pages.forEach((p, i) => { if (p.own) doc.insertPage(i, [W0, H0]); }); const sheets = doc.getPages(), high = H0 / W0 * unit;      // the reader's own pages
     for (let i = 0; i < pages.length; i++) {
-      const { key, marks, figs, fields } = pages[i], page = sheets[i], { width, height } = page.getSize(), s = width / unit, top = tops[key] || {};
+      const { key, marks, figs, fields, guests } = pages[i], page = sheets[i], { width, height } = page.getSize(), s = width / unit, top = tops[key] || {};
+      if (design != null) paperOn(page, design, unit, BlendMode, LineCapStyle);
       for (const f of figs) { const im = await doc.embedPng(await picture(f.svg, 4)), y = top[f.b]; page.drawImage(im, { x: f.x * s, y: height - (y + f.dy + f.h) * s, width: f.w * s, height: f.h * s }); }
       for (const f of fields) page.drawText(f.text, { x: f.x * s, y: height - (top[f.b] + f.dy + f.size * 0.33) * s, size: f.size * s, font: num, color: rgb(paper('--pen-blue')) });
       page.pushOperators(pushGraphicsState(), setLineJoin(LineJoinStyle.Round));
-      for (const m of [...marks.filter(m => m.t === 'hl'), ...marks.filter(m => m.t === 'pen')]) {
+      // A mark that reaches into the next page of the continuous notes is on that page too, if much of it is there or its own page of the PDF has no room for it.
+      const here = guests.filter(g => { const at = tops[g.from] || {}, own = pages.find(p => p.key === g.from).marks.find(m => m.i === g.m.i), b = Ink.boxOf(own), dy = own.b && at[own.b] != null ? at[own.b] - own.y : 0; return g.part > 0.3 || b[3] + dy > high || b[1] + dy < 0; }).map(g => g.m), all = [...marks, ...here];
+      for (const m of [...all.filter(m => m.t === 'hl'), ...all.filter(m => m.t !== 'hl')]) {
+        if (m.t === 'tx') { const { bytes: b, w, h } = await letters(m), im = await doc.embedPng(b), y = m.p[0][1] + (m.b && top[m.b] != null ? top[m.b] - m.y : 0); page.drawImage(im, { x: m.p[0][0] * s, y: height - (y + h) * s, width: w * s, height: h * s }); continue; }
         const o = Ink.outline(m, m.b && top[m.b] != null ? top[m.b] - m.y : 0), c = rgb(paper(Ink.token(m)));
-        page.drawSvgPath(o.d, { x: 0, y: height, scale: s, ...(o.fill ? { color: c } : { borderColor: c, borderWidth: o.w, borderLineCap: LineCapStyle.Round }), ...(m.t === 'hl' ? { blendMode: BlendMode.Multiply } : {}) });
+        page.drawSvgPath(o.d, { x: 0, y: height, scale: s, ...(o.fill ? { color: c } : { borderColor: c, borderWidth: o.w, borderLineCap: LineCapStyle.Round, ...(o.dash ? { borderDashArray: o.dash } : {}) }), ...(Ink.OPACITY[m.t] ? { opacity: Ink.OPACITY[m.t], borderOpacity: Ink.OPACITY[m.t] } : {}), ...(m.t === 'hl' ? { blendMode: BlendMode.Multiply } : {}) });
       }
       page.pushOperators(popGraphicsState());
     }
@@ -52,7 +69,7 @@ const Export = (() => {
   const IOS = /iP(ad|hone|od)/.test(navigator.userAgent) || (/Mac/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
   // true = done; false = Safari wants a new tap before it opens the share sheet, because making the file took too long
   async function deliver(blob, name) {
-    const files = [new File([blob], name, { type: blob.type })];
+    const D = Export.hook; if (D) return D(blob, name); const files = [new File([blob], name, { type: blob.type })];
     if (IOS && navigator.canShare && navigator.canShare({ files })) { try { await navigator.share({ files }); return true; } catch (e) { if (e.name === 'AbortError') return true; if (e.name === 'NotAllowedError') return false; } }
     const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 60000); return true;
   }

@@ -8,7 +8,8 @@ For people and AI agents who edit this repository.
   only as a planned topic.
 - `src/sections/<slug>/`: `section.html` (notes and slides in one file), `equations.json`, `figures.js`, `numbers.js`, `practice.json`.
 - `src/playgrounds/<slug>/figure.js`: the format is explained at the top of `src/shared/figures.js`.
-- `src/shared/`: `ink.js` (pen and storage), `export.js` (PDFs with marks), `reader.js` (the page around them), `fig.js` (figures),
+- `src/looks.json`: the designs a reader can choose, each with light and dark colors. `build.js` turns them into CSS.
+- `src/shared/`: `ink.js` (pen, other tools and storage), `export.js` (PDFs with marks), `reader.js` (the page around them), `fig.js` (figures),
   `airfoil.js` (thin airfoil theory and the panel method), `style.css`.
 - `tools/`: `build.js`, `print.js` (PDFs), `icons.js` (icons and link previews), `make-notebook.py`, `serve.js` and the checks.
 
@@ -20,10 +21,15 @@ For people and AI agents who edit this repository.
 ## Pages and marks: what must stay as it is
 - A page of the notes is 816 x 1056 units, a slide 1600 x 900. They are scaled, never reflowed (on phones the notes reflow, and the pen
   is off).
+- On the screen the notes are one continuous page: `reader.js` leaves out the page edges and the empty space below each page. Readers can
+  change to separate pages under Design. The width is the same, so lines and marks are too, and the PDF always has the pages. For space to
+  write use `.lines` or `.space`, not the empty bottom of a page.
 - Readers' marks are kept in their browser under `<section slug>/<page id>`, in the units of the page. **Never change the `id` of a page or
   the slug of a section after it is published**, or what readers wrote on it disappears. New pages get new ids.
-- Each mark is tied to the block (`data-b`) it was begun on, and moves with it. The name of a block is a hash of its source text, so
+- Each mark is tied to the block (`data-b`) nearest to its middle, and moves with it. The name of a block is a hash of its source text, so
   a mark on a paragraph that was rewritten stays at its old height. Avoid moving content between published pages.
+- Pages and slides that a reader adds have ids that begin with `x-`. They are kept in `+pages`, and go into the PDF as well.
+- A new type of mark or a new field of a mark has to be added to `clean()` in `ink.js`, which drops what it does not know.
 - Names in storage begin with `oa-` or `open-aerodynamics`: other sites share the address github.io.
 - The PDFs are made at build time. `docs/assets/<slug>.map.json` says where each block is in them, and `export.js` lays marks over them.
 - Leave at least 22 units free at the bottom of a page, because Safari breaks some lines elsewhere (`check-pages.js` tests this).
@@ -41,6 +47,8 @@ For people and AI agents who edit this repository.
 - Our own structure, numbering, examples and problems. Textbooks are cited as references, never copied.
 - Research pages draw only on published results.
 - Simple, exact words: name the flow, the method and the quantity. State the assumptions and where a theory fails. No advertising.
+- Text size and font are the same for every reader, because marks have to stay on their words. A design changes colors and paper only.
+  Inside a figure `--accent` is always the orange of the main result. `check-tools.js` tests the contrast of every design.
 - Red is higher pressure, blue is lower pressure or a clockwise vortex, orange is the main result. Colors are tokens in `style.css`,
   repeated in both dark blocks.
 - Accessibility: every figure has a description, every input a label, headings go down one level at a time.
