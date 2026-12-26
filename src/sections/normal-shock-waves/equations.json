@@ -1,0 +1,22 @@
+{
+  "mass": "\\rho_1u_1=\\rho_2u_2",
+  "mom": "p_1+\\rho_1u_1^2=p_2+\\rho_2u_2^2",
+  "energy": "h_1+\\tfrac12u_1^2=h_2+\\tfrac12u_2^2",
+  "prandtl": "u_1u_2=a^{*2}",
+  "M2": "M_2^2=\\frac{1+\\frac{\\gamma-1}2M_1^2}{\\gamma M_1^2-\\frac{\\gamma-1}2}",
+  "rho": "\\frac{\\rho_2}{\\rho_1}=\\frac{u_1}{u_2}=\\frac{(\\gamma+1)M_1^2}{2+(\\gamma-1)M_1^2}",
+  "p": "\\frac{p_2}{p_1}=1+\\frac{2\\gamma}{\\gamma+1}(M_1^2-1)",
+  "T": "\\frac{T_2}{T_1}=\\frac{p_2}{p_1}\\,\\frac{\\rho_1}{\\rho_2}",
+  "p0": "\\frac{p_{0,2}}{p_{0,1}}=\\left(\\frac{\\rho_2}{\\rho_1}\\right)^{\\gamma/(\\gamma-1)}\\left(\\frac{p_1}{p_2}\\right)^{1/(\\gamma-1)}=e^{-(s_2-s_1)/R}",
+  "weak": "\\frac{s_2-s_1}R\\approx\\frac{2\\gamma}{3(\\gamma+1)^2}\\,(M_1^2-1)^3",
+  "hugoniot": "h_2-h_1=\\tfrac12(p_2-p_1)\\left(\\frac1{\\rho_1}+\\frac1{\\rho_2}\\right)",
+  "hrho": "\\frac{\\rho_2}{\\rho_1}=\\frac{1+\\frac{\\gamma+1}{\\gamma-1}\\frac{p_2}{p_1}}{\\frac{\\gamma+1}{\\gamma-1}+\\frac{p_2}{p_1}}",
+  "pitot": "\\frac{p_{0,2}}{p_1}=\\left(\\frac{\\gamma+1}2M_1^2\\right)^{\\gamma/(\\gamma-1)}\\left(\\frac{\\gamma+1}{2\\gamma M_1^2-(\\gamma-1)}\\right)^{1/(\\gamma-1)}",
+  "ms": "M_s=\\frac{W}{a_1}=\\sqrt{1+\\frac{\\gamma+1}{2\\gamma}\\left(\\frac{p_2}{p_1}-1\\right)}",
+  "up": "u_p=W\\left(1-\\frac{\\rho_1}{\\rho_2}\\right)=\\frac{2a_1}{\\gamma+1}\\left(M_s-\\frac1{M_s}\\right)",
+  "tube": "\\frac{p_4}{p_1}=\\frac{p_2}{p_1}\\left[1-\\frac{\\gamma_4-1}2\\,\\frac{u_p}{a_4}\\right]^{-2\\gamma_4/(\\gamma_4-1)}",
+  "reflect": "\\frac{p_5}{p_2}=\\frac{(3\\gamma-1)\\,p_2/p_1-(\\gamma-1)}{(\\gamma-1)\\,p_2/p_1+(\\gamma+1)}",
+  "becker": "\\tfrac43\\mu\\,\\frac{du}{dx}=\\frac{\\gamma+1}{2\\gamma}\\,\\rho_1u_1\\,\\frac{(u-u_1)(u-u_2)}u",
+  "tanh": "u=\\frac{u_1+u_2}2-\\frac{u_1-u_2}2\\tanh\\frac{2x}\\delta",
+  "rh": "W\\,(\\mathbf U_2-\\mathbf U_1)=\\mathbf F(\\mathbf U_2)-\\mathbf F(\\mathbf U_1)"
+}

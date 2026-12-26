@@ -15,7 +15,8 @@ function paths(page, unit) {
 }
 (async () => {
   const { url, close: stop } = await serve(OUT), browser = await chromium.launch();
-  for (const S of sections) {
+  // the sections given as arguments, or all of them; three at a time, since most of the time is spent waiting
+  const queue = sections.filter(s => !process.argv[2] || process.argv.slice(2).includes(s.slug)); const one = async S => {
     const ctx = await browser.newContext({ viewport: { width: 1024, height: 1366 }, hasTouch: true, serviceWorkers: 'block' }), page = await ctx.newPage(), cdp = await ctx.newCDPSession(page), at = `${S.slug}: `; page.on('pageerror', e => bad.push(at + e.message));
     const wait = () => page.evaluate(() => Reader.ready), open = async h => { await page.goto(url + `learn/${S.slug}.html${h}`); await wait(); };
     const pen = (type, x, y, buttons = 1, pointerType = 'pen') => cdp.send('Input.dispatchMouseEvent', { type, x, y, button: type === 'mouseMoved' && !buttons ? 'none' : 'left', buttons, clickCount: 1, pointerType, force: 0.5 });
@@ -53,6 +54,7 @@ function paths(page, unit) {
     // every answer is accepted, a wrong one is not
     const judged = await page.evaluate(() => [...document.querySelectorAll('.prob')].map(p => { const l = [...p.querySelectorAll('.ans input')], fb = p.querySelector('.fb'); l.forEach(i => { i.value = i.dataset.a.replace('-', '−'); }); p.querySelector('.go').click(); const good = fb.textContent; l[0].value = String(-l[0].dataset.a); p.querySelector('.go').click(); return [good, fb.textContent]; })); judged.forEach(([a, b], i) => { ok(a === 'Correct.', at + `problem ${i + 1}: the right answer gives "${a}"`); ok(/sign/.test(b), at + `problem ${i + 1}: the wrong sign gives "${b}"`); });
     const down = page.waitForEvent('download'); await page.click('#bPdf'); ok((await down).suggestedFilename() === `${S.slug}-notes.pdf`, at + 'Save PDF'); await ctx.close();
-  }
+  };
+  await Promise.all([1, 2, 3].map(async () => { while (queue.length) await one(queue.shift()); }));
   await browser.close(); await stop(); if (bad.length) { console.error(bad.join('\n')); process.exit(1); } console.log(`check-ink: ${done} checks passed`);
 })().catch(e => { console.error(bad.join('\n')); console.error(e); process.exit(1); });

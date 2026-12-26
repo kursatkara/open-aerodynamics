@@ -157,7 +157,7 @@ dialog .x{position:absolute;right:10px;top:10px}
 .slide .space{border:1px solid var(--line);min-height:420px;align-self:stretch;padding:12px 18px}.slide .space.tall{flex:1;min-height:0}.slide .space.all{flex:1;border:0;padding:0}
 .slide .space>span{font-size:24px}.slide .foot{font-size:27px;color:var(--muted)}
 .slide .ask{border-left:7px solid var(--accent);padding:8px 0 8px 22px}.slide .tag{font-weight:600;color:var(--accent)}
-.slide table{font-size:33px}.slide td{padding:11px 16px 11px 0}.slide td:last-child{text-align:right;padding-right:0}
+.slide table{font-size:33px}.slide td{padding:11px 16px 11px 0}.slide td:last-child{text-align:right;padding-right:0}.slide table.words td:last-child{font-family:inherit;text-align:left}
 .slide .rail{height:92px;padding:8px 24px;gap:44px}.slide .ctl{font-size:25px}.slide .ctl input[type=range]{height:40px}.slide .online{font-size:22px}
 .sno{position:absolute;right:30px;bottom:18px;font-size:20px;color:var(--muted)}
 
@@ -241,7 +241,7 @@ body:not(.deck) .deck-only{display:none}
 .acts{display:flex;flex-wrap:wrap;gap:8px}.acts a.btn{text-decoration:none}
 .heropic svg{display:block;width:100%;height:auto}.heropic svg text{font-family:var(--f-body)}
 .topics{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px 28px}.topics h4{margin:0 0 5px;font:600 14px var(--f-body);color:var(--muted)}.topics ul{list-style:none;margin:0;padding:0;display:grid;gap:3px}
-.plain{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}.plain a{font:600 18px var(--f-display);color:var(--ink);text-decoration:none}.plain a:hover{color:var(--accent)}.plain span{display:block;color:var(--muted)}
+.plain{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}.plain a{font:600 18px var(--f-display);color:var(--ink);text-decoration:none}.plain a:hover{color:var(--accent)}.plain a.inl{font:inherit;color:var(--accent);text-decoration:underline}.plain span{display:block;color:var(--muted)}
 .site{border-top:1px solid var(--line);padding-top:14px;font-size:13.5px;color:var(--muted);display:flex;flex-direction:column;gap:5px}
 @media (max-width:760px){.hero,.card{grid-template-columns:minmax(0,1fr)}}
 /* what playground.css expects from the course site */

@@ -1,0 +1,15 @@
+{
+  "mass": "\\frac{d}{dt}\\int_{\\mathcal V}\\rho\\,d\\mathcal V+\\oint_S\\rho\\,\\mathbf V\\cdot\\mathbf n\\,dS=0",
+  "tube": "\\dot m=\\rho_1A_1V_1=\\rho_2A_2V_2",
+  "momentum": "\\frac{d}{dt}\\int_{\\mathcal V}\\rho\\mathbf V\\,d\\mathcal V+\\oint_S\\rho\\mathbf V(\\mathbf V\\cdot\\mathbf n)\\,dS=-\\oint_Sp\\,\\mathbf n\\,dS-\\mathbf F",
+  "theta": "D'=\\rho\\int_0^\\delta u\\,(V_\\infty-u)\\,dy=\\rho V_\\infty^2\\,\\theta",
+  "bernoulli": "p+\\tfrac12\\rho V^2+\\rho gz=\\text{const along a streamline}",
+  "thrust": "w=2v,\\qquad T=2\\rho A(V_\\infty+v)\\,v",
+  "eta": "P=T(V_\\infty+v),\\qquad\\eta=\\frac{TV_\\infty}P=\\frac1{1+v/V_\\infty}",
+  "hover": "v=\\sqrt{\\frac T{2\\rho A}},\\qquad P=Tv=T\\sqrt{\\frac T{2\\rho A}}",
+  "cont": "\\frac{\\partial\\rho}{\\partial t}+\\nabla\\cdot(\\rho\\mathbf V)=0",
+  "cauchy": "\\begin{aligned}\\frac{\\partial(\\rho\\mathbf V)}{\\partial t}+\\nabla\\cdot(\\rho\\mathbf V\\mathbf V)&=\\nabla\\cdot\\boldsymbol\\sigma+\\rho\\mathbf g\\\\\\rho\\frac{D\\mathbf V}{Dt}&=\\nabla\\cdot\\boldsymbol\\sigma+\\rho\\mathbf g\\end{aligned}",
+  "newton": "\\boldsymbol\\sigma=-p\\,\\mathbf I+2\\mu\\left(\\mathbf S-\\tfrac13(\\nabla\\cdot\\mathbf V)\\mathbf I\\right)",
+  "ns": "\\nabla\\cdot\\mathbf V=0,\\qquad\\rho\\frac{D\\mathbf V}{Dt}=-\\nabla p+\\mu\\nabla^2\\mathbf V+\\rho\\mathbf g",
+  "channel": "\\frac uU=\\frac yh+P\\,\\frac yh\\left(1-\\frac yh\\right),\\qquad P=-\\frac{h^2}{2\\mu U}\\frac{dp}{dx}"
+}
