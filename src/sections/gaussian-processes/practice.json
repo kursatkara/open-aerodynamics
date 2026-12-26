@@ -1,0 +1,139 @@
+[
+  {
+    "title": "How strongly are two angles tied?",
+    "text": "<p>A lift curve is described by a process with \\(s=0.2\\) and \\(l=3^\\circ\\). Find the covariance of the values at \\(4^\\circ\\) and \\(7^\\circ\\), and their correlation.</p>",
+    "parts": [
+      {
+        "label": "Covariance",
+        "unit": "",
+        "ans": 0.024261,
+        "tol": 0.01
+      },
+      {
+        "label": "Correlation",
+        "unit": "",
+        "ans": 0.60653,
+        "tol": 0.01
+      }
+    ],
+    "hints": [
+      "The distance is \\(3^\\circ=l\\).",
+      "The correlation is the covariance divided by \\(s^2\\)."
+    ],
+    "solution": "<div class=\"eq\">\\[ k=0.2^2e^{-1/2}=\\mathbf{ {{v:p1.k}}},\\qquad\\frac{k}{s^2}=e^{-1/2}=\\mathbf{ {{v:p1.r}}} \\]</div><p>The correlation depends only on the distance in units of \\(l\\), not on the angles themselves. Such a process is called stationary.</p>"
+  },
+  {
+    "title": "One measured lift coefficient",
+    "text": "<p>Before the test we expect a lift coefficient of \\(m_0=0.9\\) with \\(s=0.2\\) and \\(l=4^\\circ\\). The tunnel gives \\(1.1\\) at \\(10^\\circ\\), without noise. What do we know at \\(14^\\circ\\)?</p>",
+    "parts": [
+      {
+        "label": "\\(m\\)",
+        "unit": "",
+        "ans": 1.02131,
+        "tol": 0.004
+      },
+      {
+        "label": "\\(\\sqrt v\\)",
+        "unit": "",
+        "ans": 0.159012,
+        "tol": 0.01
+      }
+    ],
+    "hints": [
+      "With one point, \\(m=m_0+\\dfrac{k}{s^2}(y-m_0)\\).",
+      "\\(v=s^2-k^2/s^2=s^2(1-e^{-1})\\)"
+    ],
+    "solution": "<div class=\"eq\">\\[ m=0.9+e^{-1/2}(0.2)=\\mathbf{ {{v:p2.m}}},\\qquad\\sqrt v=0.2\\sqrt{1-e^{-1}}=\\mathbf{ {{v:p2.s}}} \\]</div><p>The surprise of \\(+0.2\\) at \\(10^\\circ\\) moves the estimate at \\(14^\\circ\\) by \\(0.12\\). The uncertainty falls by only a fifth.</p>"
+  },
+  {
+    "title": "The same with noise",
+    "text": "<p>The balance has an error of \\(\\sigma=0.1\\). Everything else is as in problem 2. Find \\(m\\) and \\(\\sqrt v\\) at \\(10^\\circ\\), the measured angle itself.</p>",
+    "parts": [
+      {
+        "label": "\\(m\\)",
+        "unit": "",
+        "ans": 1.06,
+        "tol": 0.003
+      },
+      {
+        "label": "\\(\\sqrt v\\)",
+        "unit": "",
+        "ans": 0.0894427,
+        "tol": 0.01
+      }
+    ],
+    "hints": [
+      "\\(\\mathbf K\\) is the number \\(s^2+\\sigma^2=0.05\\).",
+      "\\(v=s^2-s^4/(s^2+\\sigma^2)\\)"
+    ],
+    "solution": "<div class=\"eq\">\\[ m=0.9+\\frac{0.04}{0.05}(0.2)=\\mathbf{ {{v:p3.m}}},\\qquad v=0.04-\\frac{0.04^2}{0.05}=0.008,\\quad\\sqrt v=\\mathbf{ {{v:p3.s}}} \\]</div><p>The estimate does not pass through the point. It lies between what was expected and what was measured. The uncertainty is below that of the balance, because the expectation counts as information too.</p>"
+  },
+  {
+    "title": "A or B?",
+    "text": "<p>The best lift-to-drag ratio so far is 152. For A the model says \\(150\\pm5\\), for B \\(153\\pm1\\) (one standard deviation). Find the expected improvement of each.</p>",
+    "parts": [
+      {
+        "label": "\\(G_A\\)",
+        "unit": "",
+        "ans": 1.1522,
+        "tol": 0.02
+      },
+      {
+        "label": "\\(G_B\\)",
+        "unit": "",
+        "ans": 1.0833,
+        "tol": 0.02
+      }
+    ],
+    "hints": [
+      "\\(z_A=-0.4\\) and \\(z_B=1\\)",
+      "\\(\\Phi(-0.4)={{v:p4.fa}}\\), \\(\\varphi(-0.4)={{v:p4.pa}}\\), \\(\\Phi(1)={{v:p4.fb}}\\), \\(\\varphi(1)={{v:p4.pb}}\\)"
+    ],
+    "solution": "<div class=\"eq\">\\[ G_A=-2({{v:p4.fa}})+5({{v:p4.pa}})=\\mathbf{ {{v:p4.a}}} \\]</div><div class=\"eq\">\\[ G_B=1({{v:p4.fb}})+1({{v:p4.pb}})=\\mathbf{ {{v:p4.b}}} \\]</div><p>A wins by a little, although its estimate is below the best value. B will probably improve the result, but not by much. A could improve it by a lot.</p>"
+  },
+  {
+    "title": "The factor between two sources",
+    "text": "<p>At three angles a coarse grid gives \\(40\\), \\(80\\), \\(120\\) and a fine grid \\(46\\), \\(90\\), \\(130\\). The differences are taken as independent, \\(\\mathbf K\\propto\\mathbf I\\). Find \\(\\rho\\), and the estimate \\(\\rho\\,y_{\\text{cheap}}\\) where the coarse grid gives 100.</p>",
+    "parts": [
+      {
+        "label": "\\(\\rho\\)",
+        "unit": "",
+        "ans": 1.1,
+        "tol": 0.002
+      },
+      {
+        "label": "Estimate",
+        "unit": "",
+        "ans": 110,
+        "tol": 0.002
+      }
+    ],
+    "hints": [
+      "\\(\\hat\\rho=\\sum c_iy_i/\\sum c_i^2\\)"
+    ],
+    "solution": "<div class=\"eq\">\\[ \\hat\\rho=\\frac{40(46)+80(90)+120(130)}{40^2+80^2+120^2}=\\frac{24640}{22400}=\\mathbf{1.1} \\]</div><p>The estimate is \\(1.1(100)=\\mathbf{110}\\). The differences that remain are \\(2\\), \\(2\\) and \\(-2\\). With a length scale for \\(d\\) they would be interpolated and added.</p>"
+  },
+  {
+    "title": "The size of a process",
+    "text": "<p>Three runs lie many length scales apart, so that \\(\\mathbf K=s^2\\mathbf I\\). Their distances from the mean are \\(3\\), \\(-4\\) and \\(5\\). Which \\(s\\) has the largest likelihood, and what is \\(\\ln p\\) there?</p>",
+    "parts": [
+      {
+        "label": "\\(s\\)",
+        "unit": "",
+        "ans": 4.08248,
+        "tol": 0.004
+      },
+      {
+        "label": "\\(\\ln p\\)",
+        "unit": "",
+        "ans": -8.4769,
+        "tol": 0.004
+      }
+    ],
+    "hints": [
+      "\\(\\ln p=-\\dfrac{\\sum d_i^2}{2s^2}-\\dfrac n2\\ln s^2-\\dfrac n2\\ln2\\pi\\)",
+      "Set the derivative with respect to \\(s^2\\) to zero."
+    ],
+    "solution": "<div class=\"eq\">\\[ s^2=\\frac1n\\sum d_i^2=\\frac{50}3,\\quad s=\\mathbf{ {{v:p6.s}}},\\qquad\\ln p=-\\frac32\\left(\\ln\\frac{50}3+\\ln2\\pi+1\\right)=\\mathbf{ {{v:p6.l}}} \\]</div><p>For runs that are not independent the same holds with \\(\\boldsymbol d^{\\mathsf T}\\mathbf R^{-1}\\boldsymbol d/n\\), where \\(\\mathbf R=\\mathbf K/s^2\\) is the correlation matrix, if there is no noise. Then only \\(l\\) has to be searched.</p>"
+  }
+]
