@@ -1,0 +1,13 @@
+{
+  "AR": "A\\!R=\\frac{b^2}{S}",
+  "angles": "\\alpha_{\\text{eff}}=\\alpha-\\alpha_i,\\qquad\\alpha_i\\approx\\frac{w}{V_\\infty}",
+  "tilt": "D_i'=L'\\sin\\alpha_i\\approx L'\\,\\frac{w}{V_\\infty}",
+  "bs": "d\\mathbf V=\\frac{\\Gamma}{4\\pi}\\,\\frac{d\\mathbf l\\times\\mathbf r}{|\\mathbf r|^3}",
+  "straight": "V=\\frac{\\Gamma}{4\\pi h}\\int_A^B\\sin\\theta\\,d\\theta=\\frac{\\Gamma}{4\\pi h}\\left(\\cos A-\\cos B\\right)",
+  "wake": "L=\\rho_\\infty V_\\infty\\Gamma_0\\,b_0,\\qquad b_0=\\frac\\pi4\\,b",
+  "ground": "\\frac{D_{i,\\text{ground}}}{D_i}=1-\\sigma",
+  "prandtl": "\\sigma\\approx\\frac{1-0.66\\,G/b}{1.05+3.7\\,G/b}",
+  "trefftz": "D_i=\\frac{\\rho}{2}\\iint\\left(v^2+w^2\\right)dy\\,dz",
+  "line": "D_i=\\frac\\rho2\\int_{-b/2}^{b/2}\\Gamma\\,w_\\infty\\,dy",
+  "formation": "D_{i,\\text{total}}=2D_i\\,(1+\\sigma)"
+}

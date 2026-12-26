@@ -1,0 +1,299 @@
+<!-- One source for the notes and the slides. The comment at the top of ../thin-airfoil-theory/section.html lists what can be used. -->
+
+<section class="page" id="n-idea" data-title="The idea">
+  <div class="first">
+  <p class="eyebrow">Wings</p>
+  <h1>Vortex Lattice and Swept Wings</h1>
+  <dl class="facts"><div><dt>Level</dt><dd>Undergraduate. Two pages are for graduate students.</dd></div><div><dt>Before you start</dt><dd>Horseshoe vortices, and lifting-line theory.</dd></div><div><dt>Afterwards you can</dt><dd>set up the vortex lattice method, compute loads of swept and short wings, and explain what sweep does to lift, stall and stability.</dd></div></dl>
+  </div>
+  <div class="r"><div>
+    <h2>The idea</h2>
+    <p>Lifting-line theory puts all of the lift on one straight line. This fails for a swept wing, and for a short one. The <b>vortex lattice method</b> covers the whole surface with panels. Each panel has its own horseshoe vortex, and at one point of each panel the air must not pass through the wing.</p>
+    <p>This gives a system of linear equations, one for each panel. It was used by hand with a few panels in the 1940s. A laptop now solves it with a thousand panels in less than a second.</p>
+  </div><aside>V. M. Falkner published a first form of the method in 1943. The name and the present form are from the 1960s.</aside></div>
+  {{fig:lattice}}
+  <div class="r"><div>
+    <p>The method has the assumptions of thin airfoil theory: a thin wing, small angles, no friction, no separation. It gives lift, its distribution, induced drag and moments, but not the drag of friction, and not the stall.</p>
+  </div><aside>Orange: the bound vortices, on the first quarter of each panel. Dots: the points where the condition holds, on the third quarter.</aside></div>
+</section>
+
+<section class="slide title" id="s-title" data-title="Vortex lattice and swept wings">
+  <p class="eyebrow">Wings</p>
+  <h2>Vortex Lattice and Swept Wings</h2>
+  <p class="big">How is a wing computed that is not a line?</p>
+  {{fig:lattice}}
+</section>
+
+<section class="page" id="n-quarter" data-title="Where to put the vortex">
+  <h2>Where to put the vortex</h2>
+  <div class="r"><div>
+    <p>Take one panel of an airfoil with the chord \(c\), a flat plate at the angle \(\alpha\). Its lift is \(\pi\rho V_\infty^2c\,\alpha\), and its center is at \(c/4\). So the vortex should be there, with \(\Gamma=\pi cV_\infty\alpha\).</p>
+    <p>Where does this vortex give exactly the downwash \(V_\infty\alpha\) that the plate needs? At the distance \(x\) behind it</p>
+    <div class="eq">\[ \frac{\Gamma}{2\pi x}=V_\infty\alpha\quad\Rightarrow\quad x=\frac c2 \]</div>
+    <p>This is the point at \(3c/4\). The <b>rule of the quarter points</b> follows: vortex at one quarter of the panel, condition at three quarters. The lift is then exact for any number of equal panels along the chord.</p>
+  </div><aside><p>E. Pistolesi, 1937. The rule contains the Kutta condition: no other condition is needed at the trailing edge.</p><p>It is also exact for the lift of an airfoil with parabolic camber.</p></aside></div>
+  <div class="r"><div>
+    <h3>One horseshoe for a whole wing</h3>
+    <p>Use the rule for a rectangular wing with only <b>one</b> panel. The bound vortex and both trailing vortices give the control point, \(c/2\) behind the middle of the bound vortex, the downwash</p>
+    <div class="eq">\[ w=\frac{\Gamma}{\pi b}\left(1+\sqrt{1+A\!R^2}\right) \]</div>
+    <p>Set it equal to \(V_\infty\alpha\). With \(C_L=2\Gamma/(V_\infty c)\) the lift slope is</p>
+    {{eq:one}}
+    <h3>Example 1: the smallest lattice</h3>
+    <p class="problem">Find the lift slope of a rectangular wing with \(A\!R=5\) from one horseshoe, and compare it with 56 panels per half-wing.</p>
+    <p>\(a=\dfrac{2\pi(5)}{1+\sqrt{26}}=\mathbf{{{v:e1.a}}}\) per radian. The fine lattice gives {{v:e1.b}}, a difference of {{v:e1.p}}%.</p>
+  </div><aside>For \(A\!R\to\infty\) the formula gives \(2\pi\), the airfoil. For \(A\!R\to0\) it gives \(\pi A\!R\), twice the correct value of slender-wing theory, because the real load is not uniform along the span.</aside></div>
+  <div class="lines"><span>Derive \(w\) from the law of Biot and Savart</span></div>
+</section>
+
+<section class="slide" id="s-quarter" data-title="The quarter points">
+  <h2>One quarter and three quarters</h2>
+  <div class="c2 w">
+    <div>
+      <div class="eq">\[ \frac{\Gamma}{2\pi x}=V_\infty\alpha,\qquad\Gamma=\pi cV_\infty\alpha \]</div>
+      {{eq:one}}
+      <p class="ask">Which condition replaces the Kutta condition?</p>
+    </div>
+    <div class="space"><span>One vortex for a flat plate: where is the downwash right?</span></div>
+  </div>
+</section>
+
+<section class="page" id="n-system" data-title="The system of equations">
+  <h2>The system of equations</h2>
+  <div class="r"><div>
+    <p>Number the panels \(j=1\dots N\). The horseshoe of panel \(j\) with \(\Gamma=1\) gives the control point of panel \(i\) the downwash \(a_{ij}\), from three straight vortex pieces. The air must follow the wing at every control point:</p>
+    {{eq:system}}
+    <p>\(\alpha_i\) is the local angle of the surface: the angle of attack plus twist, camber and flap angles. The matrix depends only on the planform. One factorization serves for all angles.</p>
+    <p>Lift and induced drag are</p>
+    {{eq:lift}}
+    <p>\(w_{\infty,k}\) is the downwash far behind the wing at the strip \(k\) of the span, and \(\Gamma_k\) is the sum over the panels of this strip.</p>
+  </div><aside><p>\(\Delta y_j\) is the width of the panel. The bound vortex may be swept: only its width across the stream counts for the lift.</p><p>For a symmetric flow only one half of the wing is needed. The other half is a mirror image.</p></aside></div>
+  <table class="words">
+    <tr><th>step</th><th>what is done</th></tr>
+    <tr><td>1</td><td>divide the planform into \(N_x\times N_y\) panels, narrower near the tips</td></tr>
+    <tr><td>2</td><td>place bound vortices at 1/4 and control points at 3/4 of each panel</td></tr>
+    <tr><td>3</td><td>compute \(a_{ij}\) with the straight-line formula of Biot and Savart</td></tr>
+    <tr><td>4</td><td>solve for \(\Gamma_j\), once for each flight condition</td></tr>
+    <tr><td>5</td><td>sum up lift, moments, and the induced drag from the wake</td></tr>
+  </table>
+  <div class="r"><div>
+    <p><b>How many panels?</b> For a rectangular wing with \(A\!R=6\) the lift slope changes from {{v:c.a}} with \(1\times4\) panels on the half-wing to {{v:c.b}} with \(4\times8\) and {{v:c.c}} with \(8\times32\). A coarse lattice is enough for the lift. Flaps, kinks and the tips need more.</p>
+  </div><aside>Panels of neighboring strips must share their edges. A control point must never lie on a vortex line of another surface, or the velocity is infinite.</aside></div>
+</section>
+
+<section class="slide" id="s-system" data-title="The system">
+  <h2>No flow through the wing</h2>
+  <div class="c2 w">
+    <div>
+      {{eq:system}}
+      <div class="eq">\[ L=\rho_\infty V_\infty\sum_j\Gamma_j\,\Delta y_j \]</div>
+      <p class="ask">What does the matrix depend on?</p>
+    </div>
+    <div class="space"><span>Draw one panel with its horseshoe</span></div>
+  </div>
+</section>
+
+<section class="page" id="n-compare" data-title="Lift slope: four answers">
+  <h2>Lift slope: four answers</h2>
+  {{fig:slope}}
+  <div class="r"><div>
+    <p>The figure compares rectangular wings. Lifting-line theory is good for \(A\!R>6\), and too high for short wings. A formula by H. B. Helmbold (1942) repairs this. In a form that includes sweep it is</p>
+    {{eq:kuchemann}}
+    <p>\(\Lambda_{1/2}\) is the sweep angle of the line at half chord. For straight wings the formula is up to 8% above the lattice, for swept ones closer.</p>
+    <p><b>Why is a short wing different?</b> Its bound vortices are not far from one another in comparison with the span. The flow curves along the chord, and the section behaves as if it had negative camber.</p>
+  </div><aside><p>For \(A\!R\to0\) every wing tends to \(\tfrac\pi2A\!R\).</p><p>Thickness raises the slope a little and friction lowers it. Measured values are usually a few percent below the lattice.</p></aside></div>
+  <div class="r"><div>
+    <h3>Example 2: an airliner wing</h3>
+    <p class="problem">A wing has \(A\!R=9\), a taper of 0.3, and \(28^\circ\) sweep at the quarter chord. Its sweep at half chord is \({{v:e2.h}}^\circ\). Find the lift slope at low speed.</p>
+    <p>\(a=\dfrac{2\pi(9)}{2+\sqrt{4+81(1+\tan^2{{v:e2.h}}^\circ)}}=\mathbf{{{v:e2.a}}}\) per radian. The lattice gives {{v:e2.b}}.</p>
+  </div><aside>Without sweep the lattice gives {{v:e2.c}}.</aside></div>
+</section>
+
+<section class="page" id="n-explore" data-title="Sweep a wing">
+  <h2>Sweep a wing</h2>
+  {{fig:sweep}}
+  <div class="r"><div>
+    <h3>Try this</h3>
+    <ol>
+      <li>Sweep the wing back. Where does the largest \(c_l\) move?</li>
+      <li>Sweep it forward. What changes?</li>
+      <li>Find a taper that gives a nearly elliptic load at \(40^\circ\) of sweep.</li>
+      <li>Follow the center of lift. Compare it with the quarter chord of the mean aerodynamic chord.</li>
+    </ol>
+  </div><aside><p>The result is for a flat wing at \(C_L=0.5\).</p><p>The <b>mean aerodynamic chord</b> is \(\bar c=\frac2S\int_0^{b/2}c^2\,dy\). It is used for moments and the position of the center of gravity.</p></aside></div>
+  <div class="lines"><span>What I found</span></div>
+</section>
+
+<section class="slide" id="s-live" data-title="Live: sweep a wing">
+  <h2>Sweep moves the load outward</h2>
+  {{fig:sweep}}
+</section>
+
+<section class="page" id="n-sweep" data-title="Why wings are swept">
+  <h2>Why wings are swept</h2>
+  <div class="r"><div>
+    <p>Take a very long wing with the sweep angle \(\Lambda\) and split the free stream. The part along the wing, \(V_\infty\sin\Lambda\), changes nothing in a flow without friction. Only the part normal to the wing makes pressure differences:</p>
+    {{eq:sweep}}
+    <p>At high speed the wing behaves as if it flew at the lower Mach number \(M_\infty\cos\Lambda\). This delays the shocks on its upper side. It is the reason for swept wings on airliners. At low speed sweep has only disadvantages: for the same angle of attack the lift is smaller,</p>
+    {{eq:cos}}
+    <p>for the infinite wing.</p>
+  </div><aside><p>A. Busemann showed this in 1935 for supersonic speeds. A. Betz and H. Ludwieg confirmed it below the speed of sound in 1939.</p><p>The angle normal to the wing is \(\alpha/\cos\Lambda\), and the dynamic pressure \(q_\infty\cos^2\Lambda\). The product gives \(\cos\Lambda\).</p></aside></div>
+  <div class="r"><div>
+    <h3>Example 3: Mach number normal to the wing</h3>
+    <p class="problem">An airliner flies at \(M_\infty=0.82\), with \(\Lambda=30^\circ\). Find the normal Mach number. Which sweep is needed for a normal Mach number of 0.68?</p>
+    <p>\(M_n=0.82\cos30^\circ=\mathbf{{{v:e3.m}}}\). For 0.68: \(\cos\Lambda=0.68/0.82\), and \(\Lambda=\mathbf{{{v:e3.L}}}^\circ\).</p>
+    <p><b>The middle and the tips of a real wing</b> do not follow this rule. In the middle the streamlines must be straight, by symmetry. The pressure lines lose their sweep there, and a stronger shock can appear at the root.</p>
+  </div><aside><b>Sweep forward</b> gives the same normal Mach number and moves the load inward. But when such a wing bends up, its tips twist to a higher angle, which bends them further. Composite materials can prevent this divergence.</aside></div>
+</section>
+
+<section class="slide" id="s-sweep" data-title="Why wings are swept">
+  <h2>Only the normal part counts</h2>
+  <div class="c2 w">
+    <div>
+      {{eq:sweep}}
+      {{eq:cos}}
+      <p class="ask">\(M_\infty=0.82\), \(\Lambda=30^\circ\): which Mach number does the airfoil feel?</p>
+    </div>
+    <div class="space"><span>Split the free stream</span></div>
+  </div>
+</section>
+
+<section class="page" id="n-tip" data-title="Stall of a swept wing">
+  <h2>Stall of a swept wing</h2>
+  <div class="r"><div>
+    <p>Each section of a swept wing is in the upwash of the part of the wing ahead of it, which is the part nearer to the root. So the load moves outward, and the largest \(c_l\) is near the tip. In addition the pressure falls toward the tip along lines normal to the stream, and the slow air of the boundary layer flows outward. Both make the stall begin at the <b>tips</b>.</p>
+    <p>On a swept wing the tips are behind the center of gravity. When they lose lift, the nose goes <b>up</b>, and the stall becomes deeper. This is <b>pitch-up</b>.</p>
+    <p>Against it help:</p>
+    <ul>
+      <li>washout, and airfoils with more camber near the tips</li>
+      <li>fences, notches or vortex generators, which stop the flow along the span</li>
+      <li>slats that open more at the outer wing</li>
+      <li>a tail that is not in the wake of the stalled wing</li>
+    </ul>
+  </div><aside><p>At the first swept airplanes this behavior caused many accidents.</p><p>Vortex generators mix fast air into the boundary layer. The section on separation explains why this helps.</p></aside></div>
+  <div class="r"><div>
+    <p><b>The aerodynamic center</b> of a wing is the point about which the moment does not change with the angle of attack. For moderate sweep it is near the quarter chord of the mean aerodynamic chord. For the wing of example 2 the lattice puts it {{v:t.d}}% of \(\bar c\) behind this point. The airplane is stable if its center of gravity is ahead of the aerodynamic center of the whole airplane, tail included.</p>
+  </div><aside>For a straight tapered wing \(\bar c=\dfrac{2c_r}{3}\dfrac{1+\lambda+\lambda^2}{1+\lambda}\) with the root chord \(c_r\) and the taper \(\lambda\).</aside></div>
+  <div class="lines"><span>Sketch the forces on a swept wing before and after the tips stall</span></div>
+</section>
+
+<section class="page" id="n-compress" data-title="Graduate: subsonic compressible flow">
+  <p class="eyebrow">Graduate</p>
+  <h2>Subsonic compressible flow</h2>
+  <div class="r"><div>
+    <p>For a thin wing at subsonic speed, well below the critical Mach number, the potential of the small disturbance satisfies</p>
+    <div class="eq">\[ \beta^2\phi_{xx}+\phi_{yy}+\phi_{zz}=0,\qquad\beta=\sqrt{1-M_\infty^2} \]</div>
+    <p>Stretch the streamwise coordinate, \(x'=x/\beta\). The result is Laplace’s equation for a <b>different wing</b>: longer chords, smaller aspect ratio, more sweep.</p>
+    {{eq:pg}}
+    <p>Compute this wing with the same lattice, and divide its \(C_L\) at the same \(\alpha\) by \(\beta\). This is the rule of Prandtl and Glauert in the form of B. Göthert (1940).</p>
+  </div><aside><p>The slope of a two-dimensional airfoil rises by the full factor \(1/\beta\). A wing gains less, because its equivalent wing has a smaller aspect ratio.</p><p>The rule fails when a shock appears.</p></aside></div>
+  {{fig:mach}}
+  <div class="r"><div>
+    <h3>Example 4: a wing at Mach 0.8</h3>
+    <p class="problem">Find the lift slope of the wing of example 2 at \(M_\infty=0.8\).</p>
+    <p>\(\beta=0.6\). The equivalent wing has \(A\!R'=5.4\) and \(\tan\Lambda'_{1/2}=\tan{{v:e2.h}}^\circ/0.6\), that is \({{v:e4.h}}^\circ\). Its slope by the formula is {{v:e4.i}}, so \(a={{v:e4.i}}/0.6=\mathbf{{{v:e4.a}}}\) per radian, {{v:e4.p}}% more than at low speed. The factor \(1/\beta\) alone would give 67%.</p>
+    <p>Both steps in one formula: \(a=\dfrac{2\pi A\!R}{2+\sqrt{4+A\!R^2\left(\beta^2+\tan^2\Lambda_{1/2}\right)}}\).</p>
+  </div><aside>At \(M_\infty=0\) the formula is the one of the page on lift slopes.</aside></div>
+</section>
+
+<section class="slide" id="s-compress" data-title="Subsonic compressible flow">
+  <p class="eyebrow">Graduate</p>
+  <h2>A stretched wing</h2>
+  {{fig:mach}}
+</section>
+
+<section class="page" id="n-forces" data-title="Graduate: drag, and what comes next">
+  <p class="eyebrow">Graduate</p>
+  <h2>Drag, and what comes next</h2>
+  <div class="r"><div>
+    <p><b>Two ways to the induced drag.</b> The first is the wake plane, with \(w_\infty\). It is reliable. The second is to add the forces on the bound vortices, \(\rho\,\mathbf V_i\times\boldsymbol\Gamma_i\), with the velocity of all other vortices. In this sum the suction at the leading edge is included, and it depends on the spacing of the panels. With even spacing along the chord it converges slowly. The two results must agree. If they do not, the lattice is too coarse.</p>
+    <p><b>Leading-edge suction.</b> On thin wings the flow separates at a sharp leading edge, and the suction is partly lost. The drag then lies between the induced drag and \(C_L\tan\alpha\). The next section shows what a swept wing gets in return.</p>
+    <p><b>Extensions</b></p>
+    <ul>
+      <li>vortex rings in place of horseshoes, for wings with camber and for unsteady motion: the wake is then shed ring by ring</li>
+      <li>wakes that move with the flow, for rotors, close wings and formation flight</li>
+      <li>corrections with section data, for thickness, friction and the beginning of stall</li>
+      <li>fast multipole methods, which replace the full matrix for very many panels</li>
+    </ul>
+  </div><aside><p>S. C. Hedman’s form of the method from 1966 is close to the one here. E. Albano and W. P. Rodden extended it to oscillating wings in 1969, the doublet-lattice method. It is still the standard for flutter.</p><p>A <b>panel method</b> also models the thickness, with sources and doublets on the real surface.</p></aside></div>
+  <div class="r"><div>
+    <h3>Example 5: the cost</h3>
+    <p class="problem">A half-model of an airplane has \(N=3000\) panels. How much memory does the matrix need in double precision, and how many operations its solution, \(\tfrac23N^3\)? How long does this take at \(5\times10^{10}\) operations per second?</p>
+    <p>\(8N^2=\mathbf{{{v:e5.m}}}\) MB, and \(\tfrac23N^3={{v:e5.o}}\times10^{10}\) operations: <b>{{v:e5.t}} s</b>. A RANS solution of the same airplane takes hours on many processors.</p>
+    <p><b>Use today.</b> Preliminary design, loads for the structure, stability derivatives, flutter, and optimization with thousands of cases. Also as the cheap model in multifidelity methods, which correct it with a few expensive simulations.</p>
+  </div><aside>The memory grows with \(N^2\) and the time with \(N^3\). Ten times more panels need a hundred times the memory.</aside></div>
+</section>
+
+<section class="slide" id="s-forces" data-title="What the method can do">
+  <p class="eyebrow">Graduate</p>
+  <h2>Fast, and limited</h2>
+  <div class="c2">
+    <div>
+      <ul>
+        <li>lift, moments, induced drag, stability derivatives</li>
+        <li>time: seconds</li>
+        <li>basis for flutter and optimization</li>
+      </ul>
+    </div>
+    <div>
+      <ul>
+        <li>no friction, no stall, no shocks</li>
+        <li>compare drag from forces and from the wake</li>
+      </ul>
+      <p class="ask">3000 panels: how much memory?</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="s-summary" data-title="Summary">
+  <h2>What we know now</h2>
+  <div class="c2">
+    <div>
+      <ul>
+        <li>Vortex at 1/4, condition at 3/4 of each panel</li>
+        <li>One linear system for the whole wing</li>
+        <li>Short and swept wings have a smaller lift slope.</li>
+      </ul>
+    </div>
+    <div>
+      <ul>
+        <li>Sweep: \(M_n=M_\infty\cos\Lambda\)</li>
+        <li>The load moves to the tips, and the stall begins there.</li>
+      </ul>
+      <p class="ask">What happens at a very large sweep angle?</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="s-blank" data-title="Work space">
+  <div class="space tall"><span>Work space</span></div>
+</section>
+
+<section class="page" id="n-practice1" data-title="Practice: lattice and sweep">
+  <h2>Practice</h2>
+  <p class="intro">Work on the page, then enter your answer. Each problem has hints and a full solution.</p>
+  {{prob:1}}
+  {{prob:2}}
+</section>
+
+<section class="page" id="n-practice2" data-title="Practice: swept wings">
+  {{prob:3}}
+  {{prob:4}}
+</section>
+
+<section class="page" id="n-practice3" data-title="Practice: graduate problems">
+  {{prob:5}}
+  {{prob:6}}
+</section>
+
+<section class="page" id="n-reference" data-title="Key equations and further reading">
+  <h2>Key equations</h2>
+  <div class="keyeq"><div><h3>Lattice</h3>{{tex:system}}<h3>One panel</h3>{{tex:one}}</div><div><h3>Sweep</h3>{{tex:sweep}}<h3>Lift slope</h3>{{tex:kuchemann}}</div></div>
+  <h3>Symbols</h3>
+  <table class="sym">
+    <tr><td>\(a_{ij}\)</td><td>downwash at panel \(i\) from a unit horseshoe at \(j\)</td><td>\(\Lambda\)</td><td>sweep angle, positive backward</td></tr>
+    <tr><td>\(a\)</td><td>lift slope of the wing</td><td>\(\lambda\)</td><td>taper, tip chord over root chord</td></tr>
+    <tr><td>\(\bar c\)</td><td>mean aerodynamic chord</td><td>\(\beta\)</td><td>\(\sqrt{1-M_\infty^2}\)</td></tr>
+  </table>
+  <h3>Go further</h3>
+  <ul class="refs"><li><b>Playground:</b> <a href="../playgrounds/finite-wing.html">the finite wing</a>, for straight wings.</li><li><b>Colab notebook:</b> <a href="{{notebook}}">a vortex lattice code in 40 lines, tested and applied</a>, with exercises.</li><li>J. Katz and A. Plotkin, <i>Low-Speed Aerodynamics</i>, 2nd ed., Cambridge University Press, 2001.</li><li>M. Drela, <i>Flight Vehicle Aerodynamics</i>, MIT Press, 2014.</li><li>J. J. Bertin and R. M. Cummings, <i>Aerodynamics for Engineers</i>, 6th ed., Pearson, 2014.</li><li>J. D. Anderson, <i>Fundamentals of Aerodynamics</i>, McGraw-Hill, chapter on finite wings.</li></ul>
+</section>
