@@ -78,5 +78,11 @@
   "For a taper of 1 at midspan, for 0.4 at about 60% of the half span, for 0.1 at about 90%, close to the tip. At the tip a stall is dangerous, because the ailerons are there.",
   "It has moved inward, from about 80% to about 40% of the half span.",
   "The aspect ratio. From 8 to 16 it halves \\(C_{D,i}\\) at the same \\(C_L\\). The taper changes it by some percent."
- ]
+ ],
+ "photo": {
+  "alt": "Two F/A-18 airplanes in flight. White smoke leaves a wing tip of the airplane ahead and forms a narrow twisted trail that passes over the second airplane.",
+  "credit": "Two F/A-18 of NASA Dryden in the Autonomous Formation Flight program, 2001. Photo: NASA, Carla Thomas, EC01-0328-3 (cropped).",
+  "text": "<p>Smoke from a wing tip of the airplane ahead shows one of its two <b>trailing vortices</b>. The smoke stays in a narrow, twisted trail, because the vortex holds together far behind the airplane.</p><p>Between the two vortices the air moves down, and outside of them it moves up. An airplane that flies with its wing in the rising air needs less power. Birds that fly in a V use the same effect.</p>",
+  "ask": "Sketch the airplane ahead from behind, with both vortices and the direction in which each one turns. Mark where the air moves up."
+ }
 }

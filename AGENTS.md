@@ -67,7 +67,8 @@ For people and AI agents who edit this repository.
 - `src/start/`: the five pages "Start here" (`start` in `site.json`), for readers without any aerodynamics. `start.js` draws their figures and computes
   their numbers, `tools/numbers/start.js` checks them, `questions.json` holds the questions. They have no pen, no slides and no PDF.
 - `concepts.json` in a section (four sections so far): `questions` for the page `n-questions`, asked before the explanation, with a reply to every
-  choice and one that is right, and `try`, the answers to "Try this". `{{questions}}` puts them on the page.
+  choice and one that is right, `photo` (a picture of a real flow for the page `n-photo`; the file is `src/photos/<slug>.jpg`, the credit names the
+  source, and `THIRD-PARTY.md` lists it), and `try`, the answers to "Try this". `{{questions}}` puts them on the page.
 - `level` of a problem in `practice.json`: `warm-up`, `standard`, `challenge` or `design`. A problem keeps its number after it is published, because the
   readers' answers are stored under it. Add new problems at the end. A solution opens after one attempt, or with "Show the solution anyway".
 - `tools/check-finding.js` tests all of this.

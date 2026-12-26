@@ -78,5 +78,11 @@
   "Near the nose on the upper side. The lowest \\(C_p\\) moves to the first percent of the chord and becomes much lower.",
   "The thicker one, with the larger nose radius. The lowest \\(C_p\\) is about \\({{v:q.t6}}\\) for \\(t=6\\%\\) and \\({{v:q.t18}}\\) for \\(t=18\\%\\) with the camber of 2%, and the air has to climb back from it.",
   "It moves far away. The moment stays nose-down while the lift goes to zero, so the arm \\(-c_{m}/c_n\\) grows without limit."
- ]
+ ],
+ "photo": {
+  "alt": "An airfoil that stands upright in a wind tunnel, lit by a thin sheet of green laser light. The sheet draws a bright line across the surface and makes the turbulent mist beside it visible.",
+  "credit": "Particle image velocimetry at an airfoil in the Icing Research Tunnel of NASA Glenn, 2015. Photo: NASA, GRC-2015-C-03761.",
+  "text": "<p>How do we know the flow around an airfoil? Here a thin sheet of laser light cuts through the air, which carries fine particles. The bright line is the place where the sheet meets the surface.</p><p>A camera takes two pictures shortly after each other. The distance that the particles have moved between them gives the velocity at many points at once. The method is called <b>particle image velocimetry</b>.</p>",
+  "ask": "Suppose you know the velocity just outside of the boundary layer. Which part of the force can you find from it, and which part is missing?"
+ }
 }

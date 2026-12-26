@@ -78,5 +78,11 @@
   "Far ahead the tube is infinitely wide, because the air there is at rest. Far behind its area is half of the disk area, so its diameter is 0.71 of the disk diameter.",
   "The lowest pressure is just ahead of the disk, the highest just behind it. The jump is the disk loading \\(T/A\\).",
   "The larger disk. In hover the power is proportional to \\(1/\\sqrt A\\), so twice the area needs 29% less."
- ]
+ ],
+ "photo": {
+  "alt": "Clouds over the sea seen from space. Behind a small island at the bottom a row of cloud swirls leads upward, turning alternately to the left and to the right.",
+  "credit": "Clouds behind the island of Rishiri, Japan, seen from the Space Shuttle in 2001. Photo: NASA, STS100-710-182 (cropped).",
+  "text": "<p>The wind blows from the bottom of the picture to the top, past a volcanic island that stands higher than the clouds. Behind it the clouds show the <b>wake</b>: a row of vortices that turn alternately to the left and to the right.</p><p>On average the air in the wake is slower than the air beside it. The momentum that is missing there is the drag of the island. This section finds such a force without looking at the flow on the island itself.</p>",
+  "ask": "Sketch a control volume around the island. Where does the air enter, and where does it leave with less momentum?"
+ }
 }
