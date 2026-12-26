@@ -1,0 +1,357 @@
+<!-- One source for the notes and the slides. The comment at the top of ../thin-airfoil-theory/section.html lists what can be used. -->
+
+<section class="page" id="n-idea" data-title="The idea">
+  <div class="first">
+  <p class="eyebrow">Foundations</p>
+  <h1>Similarity and the Atmosphere</h1>
+  <dl class="facts"><div><dt>Level</dt><dd>Undergraduate. Two pages near the end are for graduate students.</dd></div><div><dt>Before you start</dt><dd>Units, Newton’s second law, and the ideal gas.</dd></div><div><dt>Afterwards you can</dt><dd>turn a problem into a few dimensionless numbers, scale a model test to flight, and find the state of the air at any altitude.</dd></div></dl>
+  </div>
+  <div class="r"><div>
+    <h2>The idea</h2>
+    <p>A model in a wind tunnel is small, and the airplane it stands for is large. The air is not the same either. Still, a test of one can tell the forces on the other. The reason is that the laws of motion do not know about meters and seconds. They only know ratios.</p>
+    <p>Two flows are <b>similar</b> if the bodies have the same shape and a few dimensionless numbers agree. Then the streamlines have the same shape, and every coefficient is the same.</p>
+  </div><aside>“Same shape” includes the attitude to the stream, and strictly also the roughness of the surface.</aside></div>
+  {{fig:scale}}
+  <div class="r"><div>
+    <p>This section has two halves:</p>
+    <ul>
+      <li>which numbers have to agree, and why there are so few of them,</li>
+      <li>what the air is like at altitude, because its density, viscosity and speed of sound enter these numbers.</li>
+    </ul>
+    <p>They come together in one question: at which speed, pressure and temperature should a model be tested?</p>
+  </div></div>
+</section>
+
+<section class="slide title" id="s-title" data-title="Similarity and the atmosphere">
+  <p class="eyebrow">Foundations</p>
+  <h2>Similarity and the Atmosphere</h2>
+  <p class="big">When does a small model tell the truth about a large airplane?</p>
+  {{fig:scale}}
+</section>
+
+<section class="page" id="n-dimension" data-title="Dimensional analysis">
+  <h2>Dimensional analysis</h2>
+  <div class="r"><div>
+    <p>What can the lift \(L\) of a wing depend on? For a given shape and angle of attack \(\alpha\) there are the density \(\rho_\infty\), the speed \(V_\infty\), a length \(c\), the viscosity \(\mu_\infty\) and the speed of sound \(a_\infty\):</p>
+    <div class="eq">\[ L=f(\rho_\infty,V_\infty,c,\mu_\infty,a_\infty,\alpha) \]</div>
+    <p>To measure this function with ten values of each variable would take a million tests. Most of them would repeat each other. The equation has to hold in any system of units, and this alone removes three variables.</p>
+    <p><b>Buckingham’s theorem.</b> A relation between \(n\) quantities that contain \(k\) independent dimensions can be written with \(n-k\) dimensionless groups. Here there are seven quantities, and mass, length and time are three dimensions, so four groups remain.</p>
+  </div></div>
+  <h3>Finding the groups</h3>
+  <div class="r"><div>
+    <p>Choose three quantities that contain all three dimensions and cannot form a group among themselves: \(\rho_\infty\), \(V_\infty\) and \(c\). Combine each of the others with them. For the lift, \(\Pi=L\,\rho_\infty^x\,V_\infty^y\,c^z\) has the dimensions</p>
+    <div class="eq">\[ \frac{ML}{T^2}\left(\frac M{L^3}\right)^x\left(\frac LT\right)^yL^z \]</div>
+    <p>Mass gives \(x=-1\), time gives \(y=-2\), and length gives \(1+3-2+z=0\), so \(z=-2\): the group is \(L/(\rho_\infty V_\infty^2c^2)\). The viscosity and the speed of sound give two more, and \(\alpha\) is dimensionless already. With the wing area \(S\) for \(c^2\) and the usual factor \(\tfrac12\),</p>
+    {{eq:cl}}
+    {{eq:remach}}
+  </div><aside><p>The choice of \(\rho_\infty\), \(V_\infty\) and \(c\) is a habit. Another choice gives other groups, but they are products of these.</p><p>In the dimensions \(L\) is a length. In the formula it is the lift.</p></aside></div>
+  <div class="key"><b>To remember.</b> Six variables have become three: \(\alpha\), \(Re\) and \(M_\infty\). The drag and the moment follow the same pattern, with \(C_D=D/(q_\infty S)\) and \(C_M=M/(q_\infty Sc)\), and \(q_\infty=\tfrac12\rho_\infty V_\infty^2\).</div>
+  <div class="lines"><span>Find the group that contains the viscosity</span></div>
+</section>
+
+<section class="slide" id="s-dimension" data-title="Dimensional analysis">
+  <h2>Six variables become three numbers</h2>
+  <div class="c2 w">
+    <div>
+      <div class="eq">\[ L=f(\rho_\infty,V_\infty,c,\mu_\infty,a_\infty,\alpha) \]</div>
+      <p>Seven quantities, three dimensions: four groups are left.</p>
+      {{eq:cl}}
+      {{eq:remach}}
+    </div>
+    <div class="space"><span>Find the group \(\Pi=L\,\rho_\infty^xV_\infty^yc^z\)</span></div>
+  </div>
+</section>
+
+<section class="page" id="n-numbers" data-title="What the numbers mean">
+  <h2>What the numbers mean</h2>
+  <div class="r"><div>
+    <p>Each number compares two effects. The inertia of the air, force per area, is of the order \(\rho_\infty V_\infty^2\). A viscous stress is of the order \(\mu_\infty V_\infty/c\). Their ratio is the Reynolds number.</p>
+    <table>
+      <tr><th>Number</th><th>Definition</th><th>Compares</th><th>Matters for</th></tr>
+      <tr><td>Reynolds, \(Re\)</td><td>\(\rho_\infty V_\infty c/\mu_\infty\)</td><td>inertia, friction</td><td>drag, transition, stall</td></tr>
+      <tr><td>Mach, \(M\)</td><td>\(V_\infty/a_\infty\)</td><td>speed, speed of sound</td><td>density changes, shocks</td></tr>
+      <tr><td>Strouhal, \(St\)</td><td>\(f\,c/V_\infty\)</td><td>frequency, passing time</td><td>vortex shedding, flapping</td></tr>
+      <tr><td>Froude, \(Fr\)</td><td>\(V_\infty/\!\sqrt{gc}\)</td><td>inertia, weight</td><td>free flight, water waves</td></tr>
+    </table>
+    <p>Below \(M_\infty\approx0.3\) the density changes by less than about 5%, and the Mach number drops out. The lift of a wing at a small \(\alpha\) hardly depends on \(Re\) either. The drag does, and so does the largest lift.</p>
+  </div><aside>In the Strouhal number \(f\) is a frequency in Hz. A long smooth cylinder sheds vortices at \(St\approx0.2\), based on its diameter, for \(Re\) from about 300 to \(10^5\).</aside></div>
+  <h3>Example 1: from the model to the airplane</h3>
+  <div class="r"><div>
+    <p class="problem">A light airplane with a chord of 1.5 m and a wing area of 16 m² shall land at 30 m/s at sea level. A 1:5 model is tested in sea-level air. Which speed gives the same Reynolds number, and is it a good test? The model has a lift of 105 N at 25 m/s, at the attitude of the landing. What would the airplane have?</p>
+    <table>
+      <tr><th>Quantity</th><th>Relation</th><th>Result</th></tr>
+      <tr><td>\(Re\), airplane</td><td>\(30(1.5)/(1.461\times10^{-5})\)</td><td>{{v:e1.Re}} million</td></tr>
+      <tr><td>Speed for the same \(Re\)</td><td>\(5(30)\)</td><td>{{v:e1.V}} m/s</td></tr>
+      <tr><td>Its Mach number</td><td>\(150/340.3\)</td><td>{{v:e1.M}}</td></tr>
+      <tr><td>\(C_L\), model at 25 m/s</td><td>\(105/[\tfrac12(1.225)(25)^2(0.64)]\)</td><td>{{v:e1.CL}}</td></tr>
+      <tr><td>\(L\), airplane at 30 m/s</td><td>\(\tfrac12(1.225)(30)^2(16)C_L\)</td><td>{{v:e1.L}} N</td></tr>
+      <tr><td>\(Re\), model at 25 m/s</td><td>\(25(0.3)/(1.461\times10^{-5})\)</td><td>{{v:e1.Rem}} million</td></tr>
+    </table>
+  </div><aside>At 150 m/s the Reynolds number agrees but the Mach number does not: 0.44 instead of 0.09. In ordinary air a small model cannot match both.</aside></div>
+  <div class="r"><div>
+    <p>The lift can be scaled with some confidence, as long as the flow is attached on both. The drag and the stall cannot: the model works at one sixth of the Reynolds number.</p>
+  </div></div>
+</section>
+
+<section class="slide" id="s-numbers" data-title="Reynolds and Mach numbers">
+  <h2>Each number compares two effects</h2>
+  <table>
+    <tr><td>\(Re=\rho_\infty V_\infty c/\mu_\infty\)</td><td>inertia against friction</td><td>drag, transition, stall</td></tr>
+    <tr><td>\(M_\infty=V_\infty/a_\infty\)</td><td>speed against the speed of sound</td><td>density changes, shocks</td></tr>
+    <tr><td>\(St=f\,c/V_\infty\)</td><td>a frequency against the passing time</td><td>vortex shedding, flapping</td></tr>
+    <tr><td>\(Fr=V_\infty/\!\sqrt{gc}\)</td><td>inertia against weight</td><td>free flight, water waves</td></tr>
+  </table>
+  <p class="ask">A 1:5 model shall have the Reynolds number of the airplane, in the same air. How fast must the tunnel run? What goes wrong?</p>
+</section>
+
+<section class="slide" id="s-example1" data-title="Example 1">
+  <h2>Example 1: from the model to the airplane</h2>
+  <p>Airplane: \(c=1.5\) m, \(S=16\) m², 30 m/s at sea level. Model 1:5: \(L=105\) N at 25 m/s. Find both Reynolds numbers, \(C_L\), and the lift of the airplane. \(\nu_\infty=1.461\times10^{-5}\) m²/s.</p>
+  <div class="space tall"><span>Solution</span></div>
+  <p class="foot">Answers: \(Re={{v:e1.Re}}\) and {{v:e1.Rem}} million, \(C_L={{v:e1.CL}}\), \(L={{v:e1.L}}\) N</p>
+</section>
+
+<section class="page" id="n-atmosphere" data-title="The standard atmosphere">
+  <h2>The standard atmosphere</h2>
+  <div class="pair">
+    <div>
+      <p>The air at rest carries its own weight. A slice of the height \(dh\) is in balance when the pressure below exceeds the pressure above by its weight per area:</p>
+      {{eq:hydro}}
+      <p>The ideal gas law links the density to the temperature:</p>
+      {{eq:gas}}
+      <p>Together they give \(dp/p=-g_0\,dh/(RT)\). If \(T(h)\) is known, \(p(h)\) follows.</p>
+    </div>
+    {{fig:slice}}
+  </div>
+  <div class="r"><div>
+    <p>The <b>standard atmosphere</b> is an agreement about \(T(h)\), close to the yearly mean at middle latitudes. Up to 11 km the temperature falls by 6.5 K per km. Then it is constant up to 20 km. With \(T=T_1+\lambda(h-h_1)\) the integral is</p>
+    {{eq:gradient}}
+    <p>and in a layer of constant temperature</p>
+    {{eq:iso}}
+    <p>At sea level \(T=288.15\) K, \(p=101\,325\) Pa and \(\rho=1.225\) kg/m³. For air \(R=287.05\) J/(kg K), \(g_0=9.80665\) m/s².</p>
+  </div><aside><p>\(h\) is the <b>geopotential</b> altitude, which takes \(g\) as constant. The geometric altitude is a little larger, by {{v:geo}} m at 11 km.</p><p>\(\lambda\) is the temperature gradient, \(-0.0065\) K/m in the lowest layer.</p></aside></div>
+  <div class="r"><div>
+    <p><b>Speed of sound and viscosity</b> depend on the temperature alone:</p>
+    {{eq:sound}}
+    {{eq:sutherland}}
+  </div><aside>Sutherland’s law, with \(T\) in K and \(\mu\) in Pa s. Warm air is more viscous than cold air. Warm water is less viscous than cold water.</aside></div>
+</section>
+
+<section class="page" id="n-profile" data-title="The state of the air at altitude">
+  <h2>The state of the air at altitude</h2>
+  {{fig:atmos}}
+  <h3>Example 2: the air at 9000 m</h3>
+  <div class="r"><div>
+    <p class="problem">Find temperature, pressure, density, speed of sound and viscosity of the standard atmosphere at \(h=9000\) m. An airliner with a mean chord of 7 m flies there at \(M_\infty=0.80\). Find its speed and its Reynolds number.</p>
+    <table>
+      <tr><th>Quantity</th><th>Relation</th><th>Result</th></tr>
+      <tr><td>\(T\)</td><td>\(288.15-0.0065(9000)\)</td><td>{{v:e2.T}} K</td></tr>
+      <tr><td>\(p\)</td><td>\(101\,325\,({{v:e2.T}}/288.15)^{5.2559}\)</td><td>{{v:e2.p}} Pa</td></tr>
+      <tr><td>\(\rho\)</td><td>\(p/(RT)\)</td><td>{{v:e2.rho}} kg/m³</td></tr>
+      <tr><td>\(a\)</td><td>\(\sqrt{1.4(287.05)T}\)</td><td>{{v:e2.a}} m/s</td></tr>
+      <tr><td>\(\mu\)</td><td>{{ref:sutherland}}</td><td>\({{v:e2.mu}}\times10^{-5}\) Pa s</td></tr>
+      <tr><td>\(V_\infty\)</td><td>\(0.80\,a\)</td><td>{{v:e2.V}} m/s</td></tr>
+      <tr><td>\(Re\)</td><td>\(\rho V_\infty c/\mu\)</td><td>{{v:e2.Re}} million</td></tr>
+    </table>
+  </div><aside><p>The exponent is \(-g_0/(\lambda R)=5.2559\).</p><p>At 9000 m the density is {{v:e2.s%}}% of the sea-level value, but the viscosity has fallen by only {{v:e2.m%}}%. The kinematic viscosity \(\nu=\mu/\rho\) is {{v:e2.nu}} times as large.</p></aside></div>
+  <div class="key"><b>To remember.</b> Pressure and density fall to about one half at 5.5 and 6.7 km. The speed of sound falls from 340 to 295 m/s and stays there in the lower stratosphere.</div>
+</section>
+
+<section class="slide" id="s-atmosphere" data-title="The standard atmosphere">
+  <h2>Weight and an agreed temperature give the pressure</h2>
+  <div class="c2 w">
+    <div>
+      {{eq:hydro}}
+      {{eq:gas}}
+      <p>Below 11 km, with \(\lambda=-0.0065\) K/m:</p>
+      {{eq:gradient}}
+    </div>
+    <div class="space"><span>Integrate \(dp/p=-g_0\,dh/(RT)\) for \(T=T_1+\lambda(h-h_1)\)</span></div>
+  </div>
+</section>
+
+<section class="slide" id="s-profile" data-title="The air at altitude">
+  <h2>Pressure and density fall fast, the viscosity hardly</h2>
+  {{fig:atmos}}
+</section>
+
+<section class="page" id="n-explore" data-title="See it change">
+  <h2>See it change</h2>
+  <p>The orange point is the airplane in flight. The blue point is its model in a sea-level tunnel that runs at the speed of the airplane. The test is similar only if the two points coincide.</p>
+  {{fig:live}}
+  <div class="r"><div>
+    <h3>Try this</h3>
+    <ol>
+      <li>Set the altitude to 0 and the scale to 1. Then change the speed. Which path does the point take?</li>
+      <li>Climb to 11 km at a fixed speed. The Mach number rises and the Reynolds number falls. Why?</li>
+      <li>Now make the model smaller. In which direction does the blue point move?</li>
+      <li>Find an altitude at which a 1:4 model at the flight speed has the Reynolds number of the airplane. What is still different?</li>
+    </ol>
+  </div><aside>Moving the blue point to the right takes speed. Moving it up without moving it to the right takes denser or colder air. The graduate pages come back to this.</aside></div>
+  <div class="lines"><span>What I found</span></div>
+</section>
+
+<section class="slide" id="s-live" data-title="Live: flight and model">
+  <h2>Can the model reach the airplane?</h2>
+  {{fig:live}}
+</section>
+
+<section class="page" id="n-altitudes" data-title="Altitudes and airspeeds">
+  <h2>Altitudes and airspeeds</h2>
+  <div class="r"><div>
+    <p>A real day is not standard. An altimeter is a barometer, and it shows the altitude at which the standard atmosphere has the measured pressure, the <b>pressure altitude</b>. The <b>density altitude</b> is the one with the measured density. Lift, engine and propeller feel the density, so the density altitude decides how long a take-off takes.</p>
+    <p>The lift depends on \(\rho_\infty V_\infty^2\). This makes it useful to name the speed that would give the same dynamic pressure at sea level, the <b>equivalent airspeed</b>:</p>
+    {{eq:eas}}
+    <p>In level flight, lift equals weight \(W\), so the equivalent airspeed at a given \(C_L\) is the same at every altitude. The true airspeed is not:</p>
+    {{eq:level}}
+  </div><aside>At low speed the airspeed indicator shows nearly \(V_e\), because a Pitot-static tube measures \(q_\infty\) and its scale assumes the density at sea level.</aside></div>
+  <h3>Example 3: a hot day on a high airfield</h3>
+  <div class="r"><div>
+    <p class="problem">An airfield has a pressure of 84 000 Pa and a temperature of 32 °C. Find the pressure altitude and the density altitude. An airplane takes off at \(V_e=35\) m/s. What is its true airspeed?</p>
+    <table>
+      <tr><th>Quantity</th><th>Relation</th><th>Result</th></tr>
+      <tr><td>\(\rho\)</td><td>\(84\,000/[287.05(305.15)]\)</td><td>{{v:e3.rho}} kg/m³</td></tr>
+      <tr><td>Pressure altitude</td><td>\(\dfrac{288.15}{0.0065}\left[1-\left(\dfrac{84\,000}{101\,325}\right)^{0.19026}\right]\)</td><td>{{v:e3.hp}} m</td></tr>
+      <tr><td>Density altitude</td><td>\(\dfrac{288.15}{0.0065}\left[1-\left(\dfrac{{{v:e3.rho}}}{1.225}\right)^{0.23496}\right]\)</td><td>{{v:e3.hd}} m</td></tr>
+      <tr><td>\(V_\infty\)</td><td>\(35\sqrt{1.225/{{v:e3.rho}}}\)</td><td>{{v:e3.V}} m/s</td></tr>
+    </table>
+  </div><aside><p>The exponents are the inverses of 5.2559 and 4.2559. The density falls with the lower power because \(T\) in \(\rho=p/(RT)\) falls too.</p><p>The heat adds {{v:e3.d}} m to the altitude that the wing feels.</p></aside></div>
+  <div class="r"><div>
+    <p>The airplane has to reach a speed that is {{v:e3.v%}}% higher than at sea level. At the same acceleration this takes {{v:e3.r%}}% more runway, since the distance grows with \(V_\infty^2\). The engine also has less air to work with.</p>
+  </div></div>
+</section>
+
+<section class="slide" id="s-altitudes" data-title="Equivalent airspeed">
+  <h2>The wing feels \(\boldsymbol{\rho_\infty V_\infty^2}\), not the speed</h2>
+  <div class="c2">
+    <div>
+      {{eq:eas}}
+      {{eq:level}}
+      <p>At a given \(C_L\) and weight, \(V_e\) is the same at every altitude.</p>
+    </div>
+    <div>
+      <p class="tag">Example 3</p>
+      <p>84 000 Pa and 32 °C on an airfield, take-off at \(V_e=35\) m/s</p>
+      <table>
+        <tr><td>Density</td><td>{{v:e3.rho}} kg/m³</td></tr>
+        <tr><td>Pressure altitude</td><td>{{v:e3.hp}} m</td></tr>
+        <tr><td>Density altitude</td><td>{{v:e3.hd}} m</td></tr>
+        <tr><td>True airspeed</td><td>{{v:e3.V}} m/s</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="page" id="n-equations" data-title="Graduate: similarity from the equations">
+  <p class="eyebrow">Graduate</p>
+  <h2>Similarity from the equations of motion</h2>
+  <div class="r"><div>
+    <p>Dimensional analysis needs the full list of variables, and it cannot warn when one is missing. The equations of motion contain the list. Take the momentum equation of an incompressible fluid with gravity,</p>
+    <div class="eq">\[ \rho\left(\frac{\partial\mathbf V}{\partial t}+\mathbf V\cdot\nabla\mathbf V\right)=-\nabla p+\mu\nabla^2\mathbf V+\rho\mathbf g \]</div>
+    <p>and measure lengths in \(c\), velocities in \(V_\infty\), times in a time \(t_0\) that the boundary conditions set, for example a period of flapping, and the pressure as \(p^*=(p-p_\infty)/(\rho V_\infty^2)\). Dividing by \(\rho V_\infty^2/c\) gives</p>
+    {{eq:nondim}}
+    <p>with \(\hat{\mathbf g}\) the direction of gravity. Two flows with the same shape, the same dimensionless boundary conditions and the same three coefficients obey the same equation. If its solution is unique, the flows are the same.</p>
+  </div><aside>With \(t_0=1/f\) the first coefficient is \(c/(V_\infty t_0)=fc/V_\infty=St\).</aside></div>
+  <div class="r"><div>
+    <p><b>What the form shows.</b></p>
+    <ul>
+      <li>For a large \(Re\) the viscous term seems to vanish. It does not, because it holds the highest derivative. Without it the no-slip condition cannot be met. Near a wall the gradients grow until the term matters again, in a layer of thickness \(\delta\sim c/\!\sqrt{Re}\). This is a singular perturbation.</li>
+      <li>Without a free surface gravity disappears: the hydrostatic part can be taken into the pressure. The Froude number then plays no role for the flow. It returns when the model itself flies or falls.</li>
+      <li>For a gas at high speed the energy equation adds \(M_\infty\), the ratio of specific heats, the Prandtl number and the wall temperature.</li>
+    </ul>
+    <div class="key"><b>Where unsteadiness is part of the solution.</b> When a cylinder sheds vortices, no time \(t_0\) is given from outside. The natural unit is then \(c/V_\infty\), the first coefficient is 1, and the Strouhal number is a result: \(St=St(Re)\).</div>
+  </div><aside>A turbulent flow is similar only in its statistics. Two runs with the same numbers differ from moment to moment, because tiny differences grow.</aside></div>
+</section>
+
+<section class="page" id="n-tunnel" data-title="Graduate: matching both numbers">
+  <p class="eyebrow">Graduate</p>
+  <h2>Matching Reynolds and Mach numbers</h2>
+  <div class="r"><div>
+    <p>A large airplane in cruise has \(Re\approx50\) million at \(M\approx0.85\). A model at 1:30 scale in ordinary air reaches a few million. Write the Reynolds number with \(\rho=p/(RT)\) and \(V=M\sqrt{\gamma RT}\):</p>
+    {{eq:rem}}
+    <p>At a fixed \(M\) and a fixed scale there are two ways out: raise the pressure, or lower the temperature. Cold gas helps three times. It is denser, less viscous, and slower at the same Mach number, which costs a factor \(\sqrt T\) but also saves drive power.</p>
+  </div><aside>Raising \(p\) raises the load on the model in the same proportion, since \(q_\infty=\tfrac\gamma2pM^2\). Lowering \(T\) leaves \(q_\infty\) alone. The model keeps its shape.</aside></div>
+  {{fig:cryo}}
+  <div class="r"><div>
+    <h3>Example 4: a cryogenic tunnel</h3>
+    <p class="problem">A model with a mean chord of 0.20 m is tested in nitrogen at \(M=0.85\), first at 300 K and 1 bar, then at 120 K and 3 bar. Compare the Reynolds numbers. Take \(\gamma=1.4\), \(R=296.8\) J/(kg K) and \(\mu=1.663\times10^{-5}\left(\dfrac T{273}\right)^{3/2}\dfrac{380}{T+107}\) Pa s.</p>
+    <p>At 300 K \(\mu={{v:e4.mu1}}\times10^{-5}\) Pa s and \(Re={{v:e4.Re1}}\) million. At 120 K \(\mu={{v:e4.mu2}}\times10^{-5}\) Pa s, and at 3 bar \(Re={{v:e4.Re2}}\) million. The factor {{v:e4.f}} is 3 from the pressure times {{v:e4.fT}} from the temperature.</p>
+  </div><aside>Test sections cooled with liquid nitrogen are used at NASA Langley (National Transonic Facility) and in Cologne (European Transonic Windtunnel). \(T\) is limited from below by condensation in the fastest parts of the flow.</aside></div>
+</section>
+
+<section class="slide" id="s-tunnel" data-title="Graduate: matching both numbers">
+  <p class="eyebrow">Graduate</p>
+  <h2>Cold gas raises \(\boldsymbol{Re}\) without raising the load</h2>
+  {{fig:cryo}}
+  {{eq:rem}}
+</section>
+
+<section class="slide" id="s-nondim" data-title="Graduate: similarity from the equations">
+  <p class="eyebrow">Graduate</p>
+  <h2>The equations of motion name the numbers</h2>
+  {{eq:nondim}}
+  <div class="c2">
+    <div>
+      <ul>
+        <li>\(Re\to\infty\) removes the highest derivative: a boundary layer remains, \(\delta\sim c/\!\sqrt{Re}\)</li>
+        <li>Without a free surface, gravity only adds to the pressure</li>
+      </ul>
+    </div>
+    <div>
+      <p class="ask">A cylinder sheds vortices in a steady stream. Is its Strouhal number given, or is it a result?</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="s-recap" data-title="What we know now">
+  <h2>What we know now</h2>
+  <div class="c2">
+    <div>
+      <ul>
+        <li>The same shape, \(\alpha\), \(Re\) and \(M_\infty\) give the same coefficients.</li>
+        <li>A small model in ordinary air cannot match both \(Re\) and \(M_\infty\).</li>
+      </ul>
+    </div>
+    <div>
+      <ul>
+        <li>\(dp=-\rho g_0\,dh\) and an agreed \(T(h)\) give the standard atmosphere.</li>
+        <li>Equal \(C_L\) and weight mean equal \(V_e\) at every altitude.</li>
+      </ul>
+      <p class="ask">Next: how do the laws of conservation give a force, without the details of the flow?</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="s-board" data-title="Empty slide">
+  <div class="space all"><span>Work space</span></div>
+</section>
+
+<section class="page" id="n-practice1" data-title="Practice: groups and scaling">
+  <h2>Practice</h2>
+  <p class="intro">Work on the page, then enter your answer. Each problem has hints and a full solution.</p>
+  {{prob:1}}
+  {{prob:2}}
+</section>
+
+<section class="page" id="n-practice2" data-title="Practice: the atmosphere">
+  {{prob:3}}
+  {{prob:4}}
+</section>
+
+<section class="page" id="n-practice3" data-title="Practice: airspeed, and a graduate problem">
+  {{prob:5}}
+  {{prob:6}}
+</section>
+
+<section class="page" id="n-reference" data-title="Key equations and further reading">
+  <h2>Key equations</h2>
+  <div class="keyeq"><div><h3>Similarity</h3>{{tex:cl}}{{tex:remach}}{{tex:nondim}}{{tex:rem}}</div><div><h3>Atmosphere</h3>{{tex:hydro}}{{tex:gas}}{{tex:gradient}}{{tex:iso}}{{tex:sound}}{{tex:sutherland}}{{tex:eas}}</div></div>
+  <h3>Symbols</h3>
+  <table class="sym">
+    <tr><td>\(\rho\), \(p\), \(T\)</td><td>density, pressure, temperature</td><td>\(a\), \(\mu\), \(\nu\)</td><td>speed of sound, viscosity, \(\mu/\rho\)</td></tr>
+    <tr><td>\(c\), \(S\), \(W\)</td><td>chord, wing area, weight</td><td>\(h\), \(\lambda\)</td><td>geopotential altitude, temperature gradient</td></tr>
+    <tr><td>\(V_\infty\), \(V_e\)</td><td>true and equivalent airspeed</td><td>\(q_\infty\)</td><td>dynamic pressure \(\tfrac12\rho_\infty V_\infty^2\)</td></tr>
+  </table>
+  <h3>Go further</h3>
+  <ul class="refs"><li><b>Playground:</b> <a href="../playgrounds/low-speed-wind-tunnel.html">a low-speed wind tunnel</a>, where the pressure coefficient stays the same when the speed changes.</li><li><b>Colab notebook:</b> <a href="{{notebook}}">the standard atmosphere and dimensional analysis in Python</a>, with exercises.</li><li><i>U.S. Standard Atmosphere, 1976</i>, NOAA, NASA and U.S. Air Force, NOAA-S/T 76-1562, 1976.</li><li>E. Buckingham, “On physically similar systems; illustrations of the use of dimensional equations,” <i>Physical Review</i> 4, 1914.</li><li>J. D. Anderson, <i>Fundamentals of Aerodynamics</i>, McGraw-Hill. Dimensional analysis and flow similarity.</li><li>J. B. Barlow, W. H. Rae and A. Pope, <i>Low-Speed Wind Tunnel Testing</i>, 3rd ed., Wiley, 1999.</li></ul>
+</section>

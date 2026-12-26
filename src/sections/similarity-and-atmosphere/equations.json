@@ -1,0 +1,14 @@
+{
+  "cl": "C_L=\\frac{L}{\\tfrac12\\rho_\\infty V_\\infty^2S}=F(\\alpha,Re,M_\\infty)",
+  "remach": "Re=\\frac{\\rho_\\infty V_\\infty c}{\\mu_\\infty},\\qquad M_\\infty=\\frac{V_\\infty}{a_\\infty}",
+  "hydro": "dp=-\\rho g_0\\,dh",
+  "gas": "p=\\rho RT",
+  "gradient": "\\frac p{p_1}=\\left(\\frac T{T_1}\\right)^{-g_0/(\\lambda R)},\\qquad\\frac\\rho{\\rho_1}=\\left(\\frac T{T_1}\\right)^{-g_0/(\\lambda R)-1}",
+  "iso": "\\frac p{p_1}=\\frac\\rho{\\rho_1}=e^{-g_0(h-h_1)/(RT)}",
+  "sound": "a=\\sqrt{\\gamma RT},\\qquad\\gamma=1.4",
+  "sutherland": "\\mu=1.458\\times10^{-6}\\,\\frac{T^{3/2}}{T+110.4}",
+  "eas": "V_e=V_\\infty\\sqrt{\\frac{\\rho_\\infty}{\\rho_{\\text{SL}}}},\\qquad q_\\infty=\\tfrac12\\rho_{\\text{SL}}V_e^2",
+  "level": "V_\\infty=\\sqrt{\\frac{2W}{\\rho_\\infty SC_L}}",
+  "nondim": "\\frac{c}{V_\\infty t_0}\\frac{\\partial\\mathbf V^*}{\\partial t^*}+\\mathbf V^*\\cdot\\nabla^*\\mathbf V^*=-\\nabla^*p^*+\\frac1{Re}\\nabla^{*2}\\mathbf V^*+\\frac1{Fr^2}\\hat{\\mathbf g}",
+  "rem": "Re=\\frac{\\rho Vc}\\mu=\\sqrt{\\frac\\gamma R}\\;\\frac{p\\,M\\,c}{\\mu(T)\\sqrt T}"
+}

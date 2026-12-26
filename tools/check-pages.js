@@ -29,7 +29,8 @@ const fs = require('fs'), path = require('path'), { chromium } = require('playwr
     await ctx.close();
   }
   (ids.todo || []).forEach(([f, g, h]) => { if (!ids[g].includes(h) && !['slides', 'notes'].includes(h)) bad.push(`${f}: no #${h} in ${g}`); });
-  const ctx = await browser.newContext(), p = await ctx.newPage(); await p.goto(url); await p.evaluate(() => navigator.serviceWorker.ready); await p.waitForFunction(() => caches.keys().then(k => k.some(n => n.startsWith('open-aerodynamics-')))); await p.waitForFunction(() => navigator.serviceWorker.controller); await close();
+  const ctx = await browser.newContext(), p = await ctx.newPage(); await p.goto(url); await p.evaluate(() => navigator.serviceWorker.ready); await p.waitForFunction(() => caches.keys().then(k => k.some(n => n.startsWith('open-aerodynamics-')))); await p.waitForFunction(() => navigator.serviceWorker.controller); for (const f of files.filter(f => f.startsWith('learn/'))) { await p.goto(url + f); await p.waitForFunction(f => caches.keys().then(async k => { const c = await caches.open(k.find(n => n.startsWith('open-aerodynamics-'))), l = (await c.keys()).map(r => r.url); return l.some(u => u.includes(f)) && l.some(u => u.includes(f.replace('.html', '-slides.pdf'))); }), f); }      // a section is kept when it is opened
+  await close();
   for (const f of ['', ...files]) { try { await p.goto(url + f); if (!(await p.title()).includes(site.name)) bad.push(`offline: ${f} is empty`); } catch (e) { bad.push(`offline: ${f}: ${e.message.split('\n')[0]}`); } }
   await browser.close(); if (bad.length) { console.error([...new Set(bad)].join('\n')); process.exit(1); } console.log(`check-pages: ${files.length} pages passed, wide and phone, and without a connection`);
 })().catch(e => { console.error(e); process.exit(1); });
