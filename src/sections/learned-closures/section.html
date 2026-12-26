@@ -70,13 +70,14 @@
   <div class="r"><div>
     <p>We train two small networks on the eddy viscosity of the reference, with the same data and the same number of units. The first gets the obvious inputs: the place \(y/h\) and \(\ln Re_\tau\). The second uses what is known about walls. Near a wall only \(y^+\) matters, far from it only \(y/h\), and in between \(\nu_t^+\approx\kappa y^+\):</p>
     {{eq:scaled}}
-    <p>The network \(N\) has only the rest to learn, a number between 0 and about 1.</p>
-  </div><aside>\(\kappa=0.41\). Five hidden units. Medians of three random starts.<br><br>We compare the velocity, not the viscosity: we solve the flow with the learned closure.</aside></div>
+    <p>The network \(N\) has only the rest to learn. It is near 1 over most of the height and goes to 0 at the wall. Near the center our factor is too simple, and \(N\) rises: to {{v:n.09}} at \(y/h=0.9\) and {{v:n.097}} at 0.97.</p>
+  </div><aside>\(\kappa=0.41\). Five hidden units. 20 random starts of the training: lines are medians, open circles the worst start.<br><br>We compare the velocity, not the viscosity: we solve the flow with the learned closure.</aside></div>
   {{fig:inputs}}
   <div class="r"><div>
-    <p>Inside the training range (gray) both follow the reference. At \(Re_\tau=5200\) the first network, trained up to 590, has an error of {{v:n.raw3}}%. The second has {{v:n.both3}}%. With data up to 2000 the numbers are {{v:n.raw4}}% and {{v:n.both4}}%.</p>
-    <p>The data were the same. <b>The inputs carried the physics.</b> Scaling made a question outside of the data into one inside: the wall layer at \(Re_\tau=5200\), in wall units, is the wall layer at 590.</p>
-    <p>The good result still depends on luck. The worst of three starts has an error of {{v:n.worst}}% at \(Re_\tau=10^4\). Nothing forces \(N\) to stay near 1 where it has not seen data.</p>
+    <p>Inside the training range (gray) the second network is within a fraction of a percent. The first one has {{v:n.raw550}}% at \(Re_\tau=550\), <b>between</b> two of its training values. At 5200, trained up to 590, its median error is {{v:n.raw3}}%. The second has {{v:n.both3}}%. With data up to 2000 the numbers are {{v:n.raw4}}% and {{v:n.both4}}%.</p>
+    <p><b>The inputs carried the physics.</b> The wall layer at \(Re_\tau=5200\), in wall units, is the wall layer at 590.</p>
+    <h3>A median hides the accident</h3>
+    <p>Of the 20 second networks trained up to 590, {{v:n.good3}} have less than 5% error at 5200. One is wrong by a factor of {{v:n.worst3}}, and nothing in its training error warns us. With data up to 2000 the worst has {{v:n.worst4}}%. So test many starts.</p>
   </div><aside>We also tried a single training Reynolds number, 180. Then the second network fails too: it cannot tell \(y^+\) from \(y/h\).</aside></div>
   <div class="key">
     <h3>To remember</h3>

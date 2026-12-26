@@ -44,7 +44,7 @@
     <h3>Why waves? A case with an exact answer</h3>
     <p>Without the term \(u\,\partial u/\partial x\), only diffusion is left. Every wave then shrinks by its own factor:</p>
     {{eq:heat}}
-    <p>This <b>is</b> a Fourier layer, with \(\mathbf R_k\) equal to the factor, \(\mathbf W=0\) and no \(\sigma\). For a linear equation with constant coefficients on a periodic length, one layer can be exact.</p>
+    <p>This <b>is</b> a Fourier layer, with \(\mathbf R_k\) equal to the factor, \(\mathbf W=0\) and no \(\sigma\). For a linear equation with constant coefficients on a periodic length, one layer can be exact, if the input has no waves above \(K\).</p>
     <h3>Example 1: how many waves?</h3>
     <p class="problem">For \(\nu=0.005\) and \(T=0.25\), by which factor do the waves \(k=1\), 4 and 10 shrink?</p>
     <div class="eq">\[ e^{-0.005\,(2\pi)^2\,0.25}={{v:h.1}},\qquad k=4:\;{{v:h.4}},\qquad k=10:\;{{v:h.10}} \]</div>
@@ -72,7 +72,7 @@
     <p>We measure the relative error, averaged over inputs that were not used in the training:</p>
     {{eq:err}}
     <p>For inputs of the <b>same kind</b> the operator is excellent, with \(E={{v:t.in}}\%\). The best linear map has {{v:d.lin}}%. With 100 examples in place of 1000 the error is still only {{v:d.few}}%. Then we change one property of the input at a time:</p>
-  </div><aside>Kind of the training data: four waves with random coefficients, size 0.5, mean velocity 0.<br><br>The size is the root mean square of \(u_0\).</aside></div>
+  </div><aside>Kind of the training data: four waves with random coefficients, size 0.5, mean velocity 0.<br><br>The size is the root mean square of \(u_0\).<br><br>Means over 400 inputs.</aside></div>
   {{fig:range}}
   <div class="r"><div>
     <p>Each change is small for a solver, and large for the operator. It did not learn Burgers’ equation. It learned what the equation does <b>to such inputs</b>. The viscosity is not even an input, so the operator cannot know that it changed.</p>
@@ -99,7 +99,7 @@
     <table><tr><th>Mean velocity 0.5</th><th>Error</th></tr>
       <tr><td>operator alone</td><td>{{v:t.c50}}%</td></tr>
       <tr><td>mean removed and restored</td><td>{{v:t.y50}}%</td></tr></table>
-    <p>Three lines of code do more than any amount of new data. Look for such rules first: symmetry, invariance, conservation, dimensional analysis.</p>
+    <p>Three lines of code repair this failure, without new data and for every \(c\). Training with many mean velocities could also help, but only near the values in the data. Look for such rules first: symmetry, invariance, conservation, dimensional analysis.</p>
     <h3>Step after step</h3>
     <p>To go further in time we can apply the operator again to its own output. After one step the error is {{v:r.1}}%, after two {{v:r.2}}%, after three {{v:r.3}}%, and after five {{v:r.5}}%. The errors do not only add up. The output of the first step has fronts and less energy, so it is <b>not like the training data</b>. For the second step the operator is already outside.</p>
     <p>A network for many time steps must be trained on inputs from all of them, and tested over the whole time of its use.</p>
@@ -223,7 +223,7 @@
     {{eq:op}}
     {{eq:galilei}}
   </div><div>
-    <ul><li>An operator maps functions to functions.</li><li>It learns the data, not the equation.</li><li>Symmetries repair what data cannot.</li><li>Fixed shapes cannot follow a moving front.</li><li>Compare the cost at equal accuracy.</li></ul>
+    <ul><li>An operator maps functions to functions.</li><li>It learns the data, not the equation.</li><li>A known symmetry needs no data.</li><li>Fixed shapes cannot follow a moving front.</li><li>Compare the cost at equal accuracy.</li></ul>
   </div></div>
 </section>
 
@@ -267,6 +267,6 @@
     <li>H. Wu, H. Luo, H. Wang, J. Wang and M. Long, “Transolver: A fast transformer solver for PDEs on general geometries,” <i>ICML</i>, 2024.</li>
     <li>M. Sakarvadia et al., “The false promise of zero-shot super-resolution in machine-learned operators,” arXiv:2510.06646, 2025.</li>
     <li>M. Elrefaie, D. Shu, M. Klenk and F. Ahmed, “CarBench: A comprehensive benchmark for neural surrogates on high-fidelity 3D car aerodynamics,” arXiv:2512.07847, 2025.</li>
-    <li>B. Tiwari et al., “Data-efficient neural operator surrogates for nonlinear pitch dynamics of blunt-body re-entry vehicles,” <i>Aerospace Science and Technology</i> 177, 112360, 2026.</li>
+    <li>An example for entry vehicles: B. Tiwari et al., “Data-efficient neural operator surrogates for nonlinear pitch dynamics of blunt-body re-entry vehicles,” <i>Aerospace Science and Technology</i> 177, 112360, 2026, <a href="https://doi.org/10.1016/j.ast.2026.112360">doi:10.1016/j.ast.2026.112360</a>.</li>
   </ul>
 </section>
