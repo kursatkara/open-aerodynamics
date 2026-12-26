@@ -1,0 +1,314 @@
+<!-- One source for the notes and the slides. The comment at the top of ../thin-airfoil-theory/section.html lists what can be used. -->
+
+<section class="page" id="n-idea" data-title="The idea">
+  <div class="first">
+  <p class="eyebrow">Wings</p>
+  <h1>Delta Wings and High Lift</h1>
+  <dl class="facts"><div><dt>Level</dt><dd>Undergraduate. Three pages are for graduate students.</dd></div><div><dt>Before you start</dt><dd>Swept wings, leading-edge suction, and stall.</dd></div><div><dt>Afterwards you can</dt><dd>estimate the lift of a slender delta wing with its vortices, and explain how flaps and slats lower the landing speed.</dd></div></dl>
+  </div>
+  <div class="r"><div>
+    <h2>The idea</h2>
+    <p>Every airplane has to land, and at low speed its wing needs a high lift coefficient. This section describes two very different ways to it.</p>
+    <p><b>A slender delta wing</b> lets the flow separate, in an orderly way. The flow leaves its sharp leading edges and rolls up into two strong vortices above the wing. The low pressure below them gives additional lift, up to angles of 30° and more.</p>
+    <p><b>An airliner wing</b> does the opposite. It opens slats and flaps, and keeps the flow attached to every element as long as possible.</p>
+  </div><aside>In both cases lift is limited by what happens to slow air: in the core of a vortex, or in a boundary layer.</aside></div>
+  {{fig:delta}}
+  <div class="r"><div>
+    <p>Delta wings are chosen for supersonic flight, where a slender shape has little wave drag. Vortex lift makes it possible to land them. The price is a high drag and a steep attitude.</p>
+  </div><aside>A cut across the wing, seen from behind. The main vortex pulls the air outward below it, and a small secondary vortex appears near the edge.</aside></div>
+</section>
+
+<section class="slide title" id="s-title" data-title="Delta wings and high lift">
+  <p class="eyebrow">Wings</p>
+  <h2>Delta Wings and High Lift</h2>
+  <p class="big">Two ways to fly slowly</p>
+  {{fig:delta}}
+</section>
+
+<section class="page" id="n-vortexlift" data-title="Vortex lift">
+  <h2>Vortex lift</h2>
+  <div class="r"><div>
+    <p>E. C. Polhamus found a simple model in 1966. The lift of a sharp-edged delta wing has two parts:</p>
+    {{eq:polhamus}}
+    <p>The first is the lift of attached flow, with the normal force of the lattice but without the suction at the leading edge. The second comes from the vortices. Their force on the wing is as large as the lost suction, but it acts normal to the wing.</p>
+    <p>The constants depend only on the planform. For small angles the first part grows with \(\alpha\), the second with \(\alpha^2\).</p>
+  </div><aside>\(K_p\) is the lift slope of the linear theory, per radian. For slender wings \(K_p\approx\tfrac\pi2A\!R\), and it is less for wider ones. \(K_v\) is close to \(\pi\) for all delta wings.</aside></div>
+  <table class="sym">
+    <tr><th>\(A\!R\)</th><th>leading-edge sweep</th><th>\(K_p\)</th><th>\(K_v\)</th><th>\(C_L\) at 10°</th><th>\(C_L\) at 20°</th></tr>
+    <tr><td>0.5</td><td>{{v:t.s1}}°</td><td>{{v:t.p1}}</td><td>{{v:t.v1}}</td><td>{{v:t.a1}}</td><td>{{v:t.b1}}</td></tr>
+    <tr><td>1.0</td><td>{{v:t.s2}}°</td><td>{{v:t.p2}}</td><td>{{v:t.v2}}</td><td>{{v:t.a2}}</td><td>{{v:t.b2}}</td></tr>
+    <tr><td>1.5</td><td>{{v:t.s3}}°</td><td>{{v:t.p3}}</td><td>{{v:t.v3}}</td><td>{{v:t.a3}}</td><td>{{v:t.b3}}</td></tr>
+    <tr><td>2.0</td><td>{{v:t.s4}}°</td><td>{{v:t.p4}}</td><td>{{v:t.v4}}</td><td>{{v:t.a4}}</td><td>{{v:t.b4}}</td></tr>
+  </table>
+  <div class="r"><div>
+    <h3>Example 1: landing a delta wing</h3>
+    <p class="problem">An airplane with a weight of 130 kN has a delta wing with \(A\!R=2\) and an area of 50 m². It approaches at \(13^\circ\). Find its lift coefficient and its speed at sea level, and the speed without vortex lift.</p>
+    <p>\(C_L={{v:t.p4}}\sin13^\circ\cos^213^\circ+{{v:t.v4}}\cos13^\circ\sin^213^\circ={{v:e1.p}}+{{v:e1.v}}=\mathbf{{{v:e1.C}}}\). So \(V_\infty=\sqrt{\dfrac{2W}{\rho SC_L}}=\mathbf{{{v:e1.V}}}\) m/s.</p>
+    <p>With the first part alone it would be {{v:e1.W}} m/s.</p>
+  </div><aside><p>Constants computed with a vortex lattice.</p><p>A straight wing with \(A\!R=8\) reaches this lift at 7° to 8°, but it is not suited to Mach 2.</p></aside></div>
+</section>
+
+<section class="slide" id="s-vortexlift" data-title="Vortex lift">
+  <h2>Two parts of the lift</h2>
+  <div class="c2 w">
+    <div>
+      {{eq:polhamus}}
+      <ul>
+        <li>attached flow without suction</li>
+        <li>the suction, turned by \(90^\circ\)</li>
+      </ul>
+      <p class="ask">Which part is larger at \(20^\circ\) for \(A\!R=1\)?</p>
+    </div>
+    <div class="space"><span>\(K_p={{v:t.p2}}\), \(K_v={{v:t.v2}}\)</span></div>
+  </div>
+</section>
+
+<section class="page" id="n-explore" data-title="See it change">
+  <h2>See it change</h2>
+  {{fig:lift}}
+  <div class="r"><div>
+    <h3>Try this</h3>
+    <ol>
+      <li>At which angle do the vortices give half of the lift, for \(A\!R=1\)?</li>
+      <li>Compare \(C_L\) at \(20^\circ\) for \(A\!R=0.5\) and \(2\).</li>
+      <li>Look at the drag \(C_L\tan\alpha\). How does it compare with a wing that keeps its suction?</li>
+    </ol>
+  </div><aside>The model has no breakdown of the vortices. For wide wings its results are too high at large angles.</aside></div>
+  <div class="lines"><span>What I found</span></div>
+</section>
+
+<section class="slide" id="s-live" data-title="Live: lift of a delta wing">
+  <h2>Lift grows faster than the angle</h2>
+  {{fig:lift}}
+</section>
+
+<section class="page" id="n-breakdown" data-title="When the vortices burst">
+  <h2>When the vortices burst</h2>
+  <div class="r"><div>
+    <p>Air flows along the core of the vortex toward the trailing edge, often at more than twice the flight speed. The pressure in the core rises toward the trailing edge. If the swirl is too strong for the axial flow, the core stops suddenly: a stagnation point appears, and behind it the vortex is wide and turbulent. This is <b>vortex breakdown</b>.</p>
+    <p>With a growing angle the breakdown moves forward over the wing. Behind it the suction on the wing is smaller, and the lift falls below the model. For a sweep of 75° this happens only above about 30°. For 60° the breakdown is over the wing before 15°.</p>
+  </div><aside><p>W. H. Wentz and D. L. Kohlman measured these angles for many delta wings (NASA CR-98737, 1968).</p><p>In sideslip the breakdown is not symmetric. One side loses lift, and the airplane can begin to rock about its axis.</p></aside></div>
+  {{fig:burst}}
+  <div class="r"><div>
+    <p><b>Strakes and canards.</b> A small, highly swept surface ahead of a wing sends its vortex over it. The vortex feeds fast air into the boundary layer of the wing and delays its separation. Many fighters use this to maneuver at high angles.</p>
+    <p><b>Vibration.</b> Behind the breakdown the flow fluctuates with a clear frequency. It shakes the vertical tails, and this has shortened their life.</p>
+  </div><aside>A vortex on the edge of a wing also gives lift to insects and to birds that glide with swept feathers. There it is held in place by the flow along the span.</aside></div>
+  <div class="lines"><span>Sketch the lift curve with and without breakdown</span></div>
+</section>
+
+<section class="page" id="n-landing" data-title="Why airliners need high lift">
+  <h2>Why airliners need high lift</h2>
+  <div class="r"><div>
+    <p>The lowest speed at which the lift can carry the weight is the <b>stall speed</b>:</p>
+    {{eq:stall}}
+    <p>The approach is flown at about \(1.23\,V_s\). The length of the runway grows with the square of this speed. The wing area is chosen for cruise and should be small. So \(C_{L,\max}\) must be large, but only for a few minutes of each flight. This is the task of the <b>high-lift system</b>.</p>
+  </div><aside><p>\(W/S\) is the wing loading. For large airliners it is about 6 to 7 kN/m².</p><p>The certification rules ask for at least \(1.23\,V_s\), with \(V_s\) from flight tests at a load factor of 1.</p></aside></div>
+  <div class="r"><div>
+    <h3>Example 2: with and without flaps</h3>
+    <p class="problem">An airliner lands with a weight of 620 kN and a wing area of 124 m² at sea level. Find the approach speed, \(1.23V_s\), for \(C_{L,\max}=1.5\) of the clean wing, and for 2.9 with slats and flaps.</p>
+    <p>Clean: \(V_s=\sqrt{\dfrac{2(5000)}{1.225(1.5)}}={{v:e2.a}}\) m/s, and the approach would be at {{v:e2.b}} m/s. With slats and flaps: \(V_s={{v:e2.c}}\) m/s and \(\mathbf{{{v:e2.d}}}\) m/s.</p>
+    <p>The kinetic energy at touchdown falls to \(1.5/2.9={{v:e2.r}}\) of the value without flaps.</p>
+  </div><aside><p>This is why the wing of an airliner changes its shape so much shortly before landing.</p><p>A swept wing has a lower maximum: a common estimate is \(0.9\cos\Lambda\) times that of its airfoil.</p></aside></div>
+</section>
+
+<section class="slide" id="s-landing" data-title="Stall speed">
+  <h2>The slowest flight</h2>
+  <div class="c2 w">
+    <div>
+      {{eq:stall}}
+      <p class="tag">Approach at \(\boldsymbol{1.23\,V_s}\)</p>
+      <p class="ask">\(C_{L,\max}\) from 1.5 to 2.9: what happens to the runway length?</p>
+    </div>
+    <div class="space"><span>620 kN, 124 m², sea level</span></div>
+  </div>
+</section>
+
+<section class="page" id="n-flaps" data-title="Flaps">
+  <h2>Flaps</h2>
+  <div class="r"><div>
+    <p>A flap turns the rear part of the airfoil down by \(\eta\). This is additional camber, and thin airfoil theory gives the added lift at constant angle of attack. With the hinge at \(x_h/c=\tfrac12(1-\cos\theta_h)\):</p>
+    {{eq:flap}}
+    <p>A flap of only 25% of the chord has {{v:f.p}}% of the effect of turning the whole airfoil. In reality the flow separates on the flap at 15° to 20°, and the gain is smaller than this formula.</p>
+    <p><b>The Fowler flap</b> also moves back. It increases the chord as well, and opens a slot.</p>
+  </div><aside><p>The formula follows from the coefficients \(A_0\) and \(A_1\) of thin airfoil theory for a broken camber line.</p><p>The angle of zero lift becomes more negative, but the angle of stall gets <b>smaller</b>: with its flap down, the airfoil needs a stronger suction at the nose.</p></aside></div>
+  {{fig:curves}}
+  <div class="r"><div>
+    <h3>Example 3: a simple flap</h3>
+    <p class="problem">An airfoil has a flap of 25% of the chord, deflected by \(15^\circ\). Find the added lift by theory, and with an efficiency of 0.7 for the friction.</p>
+    <p>\(\cos\theta_h=1-2(0.75)=-0.5\), so \(\theta_h=120^\circ\). \(\Delta c_l=2\left(\dfrac\pi3+\sin120^\circ\right)\dfrac{15\pi}{180}={{v:e3.t}}\), and with friction \(\mathbf{{{v:e3.r}}}\).</p>
+  </div><aside>A <b>slat</b> at the nose does not add much lift at a given angle. It moves the stall to higher angles.</aside></div>
+</section>
+
+<section class="slide" id="s-flaps" data-title="Flaps and slats">
+  <h2>Flaps lift the curve, slats extend it</h2>
+  {{fig:curves}}
+</section>
+
+<section class="page" id="n-slots" data-title="Why slots work">
+  <h2>Why slots work</h2>
+  <div class="r"><div>
+    <p>An old explanation says that the air through the slot is fast and gives new energy to the boundary layer. A. M. O. Smith showed in 1975 that this is wrong: the air in the slot has the same total pressure as all other air outside of the boundary layers. He named five effects of a gap between two elements.</p>
+    <ol>
+      <li><b>Slat effect.</b> The circulation of the slat reduces the speed over the nose of the main wing, and so its suction peak.</li>
+      <li><b>Circulation effect.</b> The flap causes upwash at the trailing edge of the main wing, which increases the circulation of the main wing.</li>
+      <li><b>Dumping.</b> The air leaves the main wing into a region of higher speed, near the flap’s nose. Its boundary layer has less pressure rise to overcome.</li>
+      <li><b>Recovery off the surface.</b> The wake of the main wing slows down away from any wall, where it can bear more pressure rise than a boundary layer.</li>
+      <li><b>Fresh boundary layers.</b> Each element starts with a new, thin one.</li>
+    </ol>
+  </div><aside><p>A. M. O. Smith, “High-lift aerodynamics,” <i>J. Aircraft</i> 12(6), 1975.</p><p>The gap must be right within about 1% of the chord. If it is too small, the wake of the front element merges with the boundary layer of the next one.</p></aside></div>
+  {{fig:elements}}
+  <div class="r"><div>
+    <p><b>The first three effects come from potential flow.</b> The velocities behind them can be computed with a panel method for several bodies. The last two belong to the boundary layers.</p>
+  </div><aside>All together an airfoil with slat and flap reaches a \(c_{l,\max}\) of 4 to 5. A swept wing with a fuselage and engines reaches about 3.</aside></div>
+</section>
+
+<section class="page" id="n-slender" data-title="Graduate: slender-wing theory">
+  <p class="eyebrow">Graduate</p>
+  <h2>Slender-wing theory</h2>
+  <div class="r"><div>
+    <p>On a very slender wing the flow changes slowly along the stream. In a plane across the stream the air sees a flat plate of the half-width \(s(x)\) that moves down with the speed \(V_\infty\alpha\). The added mass of this plate is \(\rho\pi s^2\) per unit length. As the wing passes, the plate grows, and the momentum of the added mass grows with it:</p>
+    {{eq:slender}}
+    <p>Integrated over the length, with the span \(b=2s_{\max}\) and \(A\!R=b^2/S\):</p>
+    {{eq:jones}}
+    <p>The induced drag is that of an elliptic load, for every shape of the planform. Behind the widest point the theory gives no lift.</p>
+  </div><aside><p>R. T. Jones, NACA Report 835, 1946. M. M. Munk had used the same idea for airships in 1924.</p><p>The added mass of a plate is in the section on the lifting cylinder.</p><p>The Mach number does not appear. The result also holds in supersonic flow if the wing is well inside of its Mach cone.</p></aside></div>
+  <div class="r"><div>
+    <p><b>Center of lift.</b> For a delta wing \(s\propto x\), so \(dL/dx\propto x\), and the center of lift is at two thirds of the length, the center of the area.</p>
+    <h3>Example 4: how good is it?</h3>
+    <p class="problem">A delta wing has \(A\!R=1\) at \(\alpha=15^\circ\). Compare \(C_L\) by slender-wing theory, by the attached part of Polhamus’ formula, and with the vortices.</p>
+    <p>Slender wing: \(\tfrac\pi2(0.2618)=\mathbf{{{v:e4.s}}}\). Attached part: {{v:e4.p}}. With vortices: \(\mathbf{{{v:e4.C}}}\). Slender-wing theory is too high for attached flow, and too low for the flow with vortices.</p>
+  </div><aside><p>For \(A\!R=1\) the slope \(\tfrac\pi2A\!R\) is already {{v:e4.d}}% higher than the lattice.</p><p>The same theory with vortex sheets that leave the edges was solved by J. H. B. Smith in 1968.</p></aside></div>
+</section>
+
+<section class="page" id="n-suction" data-title="Graduate: the suction analogy">
+  <p class="eyebrow">Graduate</p>
+  <h2>The suction analogy</h2>
+  <div class="r"><div>
+    <p>The normal force of attached flow is \(C_{N,p}=K_p\sin\alpha\cos\alpha\). The suction force lies in the plane of the wing. Its component in the direction of flight is the difference between the drag without suction and the induced drag:</p>
+    <div class="eq">\[ C_T=\left(K_p-K_p^2K_i\right)\sin^2\alpha,\qquad K_i=\frac{dC_{D,i}}{dC_L^2} \]</div>
+    <p>It acts normal to the leading edge, which has the sweep \(\Lambda\). The total suction is therefore larger, \(C_S=C_T/\cos\Lambda\). The analogy says that the vortex turns exactly this force to the upper side. So</p>
+    {{eq:kv}}
+    <p>\(K_p\) and \(K_i\) come from a vortex lattice of the planform. No property of the vortex has to be known.</p>
+  </div><aside><p>Why should it work? A separated flow that attaches again behind the edge needs about the same force to turn it as the attached flow around the edge.</p><p>It gives no information about the pressures. The real suction peak lies under the vortex, well inside of the edge.</p></aside></div>
+  <div class="r"><div>
+    <p><b>Limits.</b> The leading edge must be sharp, the flow must attach again on the wing, and there must be no breakdown. On a rounded edge the separation begins somewhere along the edge, and this place depends on the Reynolds number. This case is much more difficult, also for simulations.</p>
+    <p><b>Drag.</b> Without suction the whole force is normal to the wing, so \(C_{D}=C_{D,0}+C_L\tan\alpha\). At the same \(C_L\) this is far more than the induced drag. With flaps at the leading edge the vortex can act on a surface that leans forward. This gives part of the suction back.</p>
+  </div><aside>The same analogy is used for the side edges of short rectangular wings, and, with a delay, for the leading-edge vortex in dynamic stall.</aside></div>
+  <div class="lines"><span>Derive \(C_T\) from the forces along and normal to the wing</span></div>
+</section>
+
+<section class="slide" id="s-suction" data-title="The suction analogy">
+  <p class="eyebrow">Graduate</p>
+  <h2>The suction, turned by 90°</h2>
+  <div class="c2 w">
+    <div>
+      {{eq:kv}}
+      <p class="tag">Only the planform enters</p>
+      <p class="ask">Which conditions must hold?</p>
+    </div>
+    <div class="space"><span>Forces along and normal to the wing</span></div>
+  </div>
+</section>
+
+<section class="slide" id="s-slender" data-title="Slender-wing theory">
+  <p class="eyebrow">Graduate</p>
+  <h2>A plate that grows</h2>
+  <div class="c2 w">
+    <div>
+      {{eq:slender}}
+      {{eq:jones}}
+      <p class="ask">Where is the center of lift of a delta wing?</p>
+    </div>
+    <div class="space"><span>Added mass of a plate: \(\rho\pi s^2\)</span></div>
+  </div>
+</section>
+
+<section class="page" id="n-simulation" data-title="Graduate: computing maximum lift">
+  <p class="eyebrow">Graduate</p>
+  <h2>Computing maximum lift</h2>
+  <div class="r"><div>
+    <p>The maximum lift of a complete airplane is one of the hardest quantities to compute. The stall is decided by several small flows at the same time: the wakes of slat brackets, the junction of wing and fuselage, the vortices of the engine nacelles, the merging of wakes and boundary layers. Steady RANS models often give the right lift at small angles, and the wrong place and angle of the stall.</p>
+    <p><b>Scale-resolving simulation</b> computes the large turbulent motions. Near the wall they are too small. The number of cells that a boundary layer of length \(L\) needs grows as</p>
+    {{eq:cost}}
+    <p>for large-eddy simulation that resolves the wall layer, and with a wall model.</p>
+  </div><aside><p>H. Choi and P. Moin, <i>Physics of Fluids</i> 24, 011702, 2012. The time step gets smaller as well, so the cost grows even faster.</p><p>RANS: Reynolds-averaged Navier–Stokes equations, with a model for all of the turbulence.</p></aside></div>
+  <div class="r"><div>
+    <h3>Example 5: from the wind tunnel to flight</h3>
+    <p class="problem">A model in a wind tunnel has \(Re=5\times10^6\), the airplane \(3\times10^7\). By which factor does the number of cells grow with both methods?</p>
+    <p>\(Re\) grows by 6. Wall-resolved: \(6^{13/7}=\mathbf{{{v:e5.w}}}\). Wall-modeled: \(\mathbf{6}\).</p>
+    <p><b>State of the art.</b> A NASA workshop in 2025 came to the conclusion that large-eddy simulation with wall models has made substantial progress for this problem. The goal is a prediction of maximum lift as accurate as the flight tests for certification, at a cost that industry can pay. This goal was not yet reached.</p>
+    <p><b>Open points</b> that are named often: transition on slats and flaps, smooth surfaces where separation is not fixed by an edge, the size of the averaging window near stall, and corrections for the walls and the mounting in the wind tunnel used for comparison.</p>
+  </div><aside><p>G. Coleman, M. Malik, C. Rumsey and J. Slotnick, <a href="https://ntrs.nasa.gov/citations/20250006712">NASA/TM-20250006712</a>, 2025.</p><p>The test case is a model of an airliner wing with slats, flaps, nacelle and pylon, the High-Lift Common Research Model.</p></aside></div>
+</section>
+
+<section class="slide" id="s-simulation" data-title="Computing maximum lift">
+  <p class="eyebrow">Graduate</p>
+  <h2>Why is maximum lift so hard to compute?</h2>
+  <div class="c2">
+    <div>
+      <ul>
+        <li>many small separated flows at once</li>
+        <li>wall-resolved LES: \(N\sim Re^{13/7}\)</li>
+        <li>wall-modeled LES: \(N\sim Re\)</li>
+      </ul>
+    </div>
+    <div>
+      <p class="ask">From \(Re=5\times10^6\) to \(3\times10^7\): how many more cells?</p>
+      <div class="space"><span>Work it out</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="s-summary" data-title="Summary">
+  <h2>What we know now</h2>
+  <div class="c2">
+    <div>
+      <ul>
+        <li>Slender delta: vortices replace the lost suction.</li>
+        <li>Breakdown limits the angle.</li>
+        <li>\(V_s=\sqrt{2W/(\rho SC_{L,\max})}\)</li>
+      </ul>
+    </div>
+    <div>
+      <ul>
+        <li>Flaps shift the lift curve, slats extend it.</li>
+        <li>Slots work by the circulation of the neighbors, not by fast air.</li>
+      </ul>
+      <p class="ask">Which of these effects can a panel method show?</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="s-blank" data-title="Work space">
+  <div class="space tall"><span>Work space</span></div>
+</section>
+
+<section class="page" id="n-practice1" data-title="Practice: vortex lift and stall speed">
+  <h2>Practice</h2>
+  <p class="intro">Work on the page, then enter your answer. Each problem has hints and a full solution.</p>
+  {{prob:1}}
+  {{prob:2}}
+</section>
+
+<section class="page" id="n-practice2" data-title="Practice: high lift">
+  {{prob:3}}
+  {{prob:4}}
+</section>
+
+<section class="page" id="n-practice3" data-title="Practice: graduate problems">
+  {{prob:5}}
+  {{prob:6}}
+</section>
+
+<section class="page" id="n-reference" data-title="Key equations and further reading">
+  <h2>Key equations</h2>
+  <div class="keyeq"><div><h3>Delta wing</h3>{{tex:polhamus}}{{tex:kv}}<h3>Slender wing</h3>{{tex:jones}}</div><div><h3>Stall speed</h3>{{tex:stall}}<h3>Flap</h3>{{tex:flap}}</div></div>
+  <h3>Symbols</h3>
+  <table class="sym">
+    <tr><td>\(K_p\), \(K_v\)</td><td>constants of attached and vortex lift</td><td>\(V_s\)</td><td>stall speed</td></tr>
+    <tr><td>\(K_i\)</td><td>slope of \(C_{D,i}\) against \(C_L^2\)</td><td>\(\eta\), \(\theta_h\)</td><td>flap angle, angle of the hinge</td></tr>
+    <tr><td>\(s(x)\)</td><td>local half-span</td><td>\(\Lambda\)</td><td>sweep of the leading edge</td></tr>
+  </table>
+  <h3>Go further</h3>
+  <ul class="refs"><li><b>Playground:</b> <a href="../playgrounds/finite-wing.html">the finite wing</a>, for the attached flow of long wings.</li><li><b>Colab notebook:</b> <a href="{{notebook}}">vortex lift from a lattice, a potential vortex above a plate, and two airfoils in a row</a>, with exercises.</li><li>E. C. Polhamus, “A concept of the vortex lift of sharp-edge delta wings based on a leading-edge-suction analogy,” <a href="https://ntrs.nasa.gov/citations/19670003842">NASA TN D-3767</a>, 1966.</li><li>A. M. O. Smith, “High-lift aerodynamics,” <i>J. Aircraft</i> 12(6), 1975, pp. 501–530.</li><li>D. Hummel, “On the vortex formation over a slender wing at large angles of incidence,” AGARD CP-247, 1978.</li><li>J. D. Anderson, <i>Fundamentals of Aerodynamics</i>, McGraw-Hill, chapter on finite wings.</li></ul>
+</section>

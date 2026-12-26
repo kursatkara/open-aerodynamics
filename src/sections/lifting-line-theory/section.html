@@ -1,0 +1,294 @@
+<!-- One source for the notes and the slides. The comment at the top of ../thin-airfoil-theory/section.html lists what can be used. -->
+
+<section class="page" id="n-idea" data-title="The idea">
+  <div class="first">
+  <p class="eyebrow">Wings</p>
+  <h1>Lifting-Line Theory and Induced Drag</h1>
+  <dl class="facts"><div><dt>Level</dt><dd>Undergraduate. Two pages are for graduate students.</dd></div><div><dt>Before you start</dt><dd>Downwash and trailing vortices, and the lift slope of thin airfoils.</dd></div><div><dt>Afterwards you can</dt><dd>compute the lift distribution of a straight wing, its lift slope and its induced drag, and choose aspect ratio and taper.</dd></div></dl>
+  </div>
+  <div class="r"><div>
+    <h2>The idea</h2>
+    <p>A wing leaves a sheet of vortices behind it. The sheet causes downwash, the downwash changes the lift of every section, and the lift determines the sheet. All three must fit together.</p>
+    <p>L. Prandtl made this problem simple. He put the lift of each section on one line across the span, and used the airfoil theory for each section at its effective angle. This is <b>lifting-line theory</b>.</p>
+  </div><aside>The theory was developed in Göttingen between 1911 and 1918. F. W. Lanchester had described the trailing vortices in 1907.</aside></div>
+  {{fig:load}}
+  <div class="r"><div>
+    <p>The theory holds for straight wings with an aspect ratio above about 4. It explains three facts that every designer uses: induced drag grows with the square of the lift, it falls with the span, and an elliptic distribution of lift has the smallest one.</p>
+  </div><aside>For swept wings and short wings the lift must be spread over the whole surface. The next section does this.</aside></div>
+</section>
+
+<section class="slide title" id="s-title" data-title="Lifting-line theory">
+  <p class="eyebrow">Wings</p>
+  <h2>Lifting-Line Theory and Induced Drag</h2>
+  <p class="big">Which lift distribution does a wing have?</p>
+  {{fig:load}}
+</section>
+
+<section class="page" id="n-equation" data-title="The equation of the lifting line">
+  <h2>The equation of the lifting line</h2>
+  <div class="r"><div>
+    <p>Where the circulation changes by \(d\Gamma\), a vortex of this strength leaves the line. It is semi-infinite, so it gives the point \(y_0\) the velocity \(d\Gamma/[4\pi(y_0-y)]\). Added over the span, the induced angle is</p>
+    {{eq:ai}}
+    <p>The section at \(y_0\) has two expressions for its lift coefficient. From the circulation, \(c_l=2\Gamma/(V_\infty c)\). From airfoil theory, with the lift slope \(a_0\), \(c_l=a_0\,(\alpha-\alpha_i-\alpha_{L=0})\). Together:</p>
+    {{eq:pll}}
+    <p>The shape of the wing gives \(c(y)\), \(\alpha(y)\) and \(\alpha_{L=0}(y)\). The only unknown is \(\Gamma(y)\). Once it is known,</p>
+    {{eq:coeff}}
+  </div><aside><p>The signs: \(\alpha_i\) is positive for downwash. On the right half \(d\Gamma/dy<0\).</p><p>\(\alpha\) is the geometric angle of the section. If it changes along the span, the wing has <b>twist</b>.</p><p>The integral has a singular point at \(y=y_0\). Its principal value is used, as in thin airfoil theory.</p></aside></div>
+  <div class="r"><div>
+    <p><b>What is assumed?</b> The flow at each section is nearly two-dimensional. The sheet is flat and goes straight downstream. The bound vortex is one straight line. So the chord must be small against the span and must change slowly, and the wing must not be swept.</p>
+  </div><aside>Near the tips the flow is not two-dimensional. The error there is small for the whole wing, because the tips carry little lift.</aside></div>
+</section>
+
+<section class="slide" id="s-equation" data-title="The equation">
+  <h2>One equation for the circulation</h2>
+  <div class="c2 w">
+    <div>
+      {{eq:ai}}
+      <div class="eq">\[ \frac{2\Gamma}{V_\infty c}=a_0\,(\alpha-\alpha_i-\alpha_{L=0}) \]</div>
+      <p class="ask">Which quantities are given, which are unknown?</p>
+    </div>
+    <div class="space"><span>Where does each term come from?</span></div>
+  </div>
+</section>
+
+<section class="page" id="n-elliptic" data-title="The elliptic distribution">
+  <h2>The elliptic distribution</h2>
+  <div class="r"><div>
+    <p>Use the angle \(\theta\) in place of \(y\), from one tip, \(\theta=0\), to the other, \(\theta=\pi\). Try an ellipse:</p>
+    {{eq:ell}}
+    <p>The integral is the one of Glauert, and the induced angle is the same at every point of the span:</p>
+    {{eq:ellresult}}
+  </div><aside><p>The integral is known from thin airfoil theory. Here it has the value \(\pi\), wherever the point is.</p><p>\(L=\rho V_\infty\Gamma_0\,\pi b/4\) gives \(\Gamma_0\) from \(C_L\).</p></aside></div>
+  {{fig:elliptic}}
+  <div class="r"><div>
+    <p><b>Which wing has this load?</b> With one airfoil and no twist, \(\alpha_{\text{eff}}\) is constant, so \(c_l\) is constant, and the chord must follow \(\Gamma\): the planform is an ellipse.</p>
+    <h3>Example 1: a light airplane</h3>
+    <p class="problem">An airplane weighs 10.5 kN. Its wing has a span of 11.0 m, an area of 16.2 m² and an elliptic load. At 55 m/s and sea level find \(C_L\), the induced angle, and the induced drag.</p>
+    <p>\(A\!R={{v:e1.R}}\) and \(C_L=\dfrac{10\,500}{0.6125(55)^2(16.2)}=\mathbf{{{v:e1.C}}}\). Then \(\alpha_i=\dfrac{{{v:e1.C}}}{\pi({{v:e1.R}})}={{v:e1.r}}\) rad \(=\mathbf{{{v:e1.a}}}^\circ\), and \(D_i=W\alpha_i=\mathbf{{{v:e1.D}}}\) N.</p>
+  </div><aside>At half the speed \(C_L\) is four times as large. The coefficient \(C_{D,i}\) grows 16 times, and the drag four times.</aside></div>
+</section>
+
+<section class="slide" id="s-elliptic" data-title="The elliptic load">
+  <h2>Constant downwash</h2>
+  <div class="c2 w">
+    <div>
+      <div class="eq">\[ \Gamma=\Gamma_0\sin\theta \]</div>
+      {{eq:ellresult}}
+      <p class="ask">Twice the span at the same lift: what happens to \(D_i\)?</p>
+    </div>
+    <div class="space"><span>Insert into the integral</span></div>
+  </div>
+</section>
+
+<section class="page" id="n-series" data-title="Any distribution">
+  <h2>Any distribution</h2>
+  <div class="r"><div>
+    <p>Every load that is zero at both tips is a sum of sines:</p>
+    {{eq:series}}
+    <p>Insert it into the equation of the lifting line. At each point \(\theta\) a linear equation for the \(A_n\) remains:</p>
+    {{eq:system}}
+    <p>Written at \(N\) points, it is a system for \(N\) coefficients. For a symmetric load only odd \(n\) occur. Only \(A_1\) has lift, but every term has drag:</p>
+    {{eq:drag}}
+    {{eq:delta}}
+    <p>\(\delta\) is a sum of squares. It is zero only for the ellipse. For a given span and lift <b>no other load of a flat wing has less induced drag</b>. The number \(e\) is the <b>span efficiency</b>.</p>
+  </div><aside><p>\(\alpha\) is counted from the angle of zero lift here.</p><p>The second term with \(n\) is the induced angle.</p><p>\(C_L\) needs \(\int\sin n\theta\sin\theta\,d\theta\), which is zero for \(n>1\).</p><p>H. Glauert introduced this solution in 1926.</p></aside></div>
+  <div class="r"><div>
+    <h3>Example 2: two terms by hand</h3>
+    <p class="problem">A rectangular wing without twist has \(A\!R=8\) and a thin symmetric airfoil. Find \(C_L\) and \(\delta\) at \(6^\circ\) from two terms of the series.</p>
+    <p>With \(a_0=2\pi\) and \(c=b/A\!R\) the factor is \(k=\dfrac{4b}{a_0c}=\dfrac{2A\!R}\pi={{v:e2.k}}\). At \(\theta=90^\circ\) and \(45^\circ\):</p>
+    <div class="eq">\[ \begin{aligned}(k+1)A_1-(k+3)A_3&=\alpha\\ (k+\sqrt2)A_1+(k+3\sqrt2)A_3&=\sqrt2\,\alpha\end{aligned} \]</div>
+    <p>The solution is \(A_1={{v:e2.a}}\) and \(A_3={{v:e2.b}}\). So \(C_L=\pi A\!R\,A_1=\mathbf{{{v:e2.C}}}\) and \(\delta=3(A_3/A_1)^2=\mathbf{{{v:e2.d}}}\).</p>
+  </div><aside><p>With 24 terms: \(C_L={{v:e2.CC}}\) and \(\delta={{v:e2.dd}}\). The lift is good with two terms already, \(\delta\) is not.</p><p>The second row is multiplied by \(\sqrt2\).</p></aside></div>
+</section>
+
+<section class="slide" id="s-series" data-title="Any distribution">
+  <h2>A sum of sines</h2>
+  <div class="c2 w">
+    <div>
+      {{eq:series}}
+      <div class="eq">\[ C_{D,i}=\frac{C_L^2}{\pi A\!R}\,(1+\delta) \]</div>
+      <p class="ask">Why has only \(A_1\) lift?</p>
+    </div>
+    <div class="space"><span>\(\int_0^\pi\sin n\theta\,\sin\theta\,d\theta\)</span></div>
+  </div>
+</section>
+
+<section class="page" id="n-explore" data-title="Design a wing">
+  <h2>Design a wing</h2>
+  {{fig:wing}}
+  <div class="r"><div>
+    <h3>Try this</h3>
+    <ol>
+      <li>Without twist, find the taper with the smallest \(\delta\) for \(A\!R=8\).</li>
+      <li>Where is \(c_l\) largest for a taper of 1, 0.4 and 0.1? There the stall is likely to start.</li>
+      <li>Give the wing with a taper of 0.2 a twist of \(-3^\circ\). Where is the largest \(c_l\) now?</li>
+      <li>Which has more influence on \(C_{D,i}\): the taper, or the aspect ratio?</li>
+    </ol>
+  </div><aside><p>Taper is the chord of the tip over that of the root. Negative twist lowers the angle of the tips: <b>washout</b>.</p><p>An early stall near the tips is dangerous. The ailerons are there, and one wing usually stalls first.</p></aside></div>
+  <div class="lines"><span>What I found</span></div>
+</section>
+
+<section class="slide" id="s-live" data-title="Live: design a wing">
+  <h2>Taper, twist and aspect ratio</h2>
+  {{fig:wing}}
+</section>
+
+<section class="page" id="n-aspect" data-title="Lift slope and aspect ratio">
+  <h2>Lift slope and aspect ratio</h2>
+  <div class="r"><div>
+    <p>Without twist \(\alpha_i\) is proportional to \(C_L\). So the wing needs a larger angle than its airfoil for the same lift. From \(C_L=a_0(\alpha-\alpha_i-\alpha_{L=0})\) follows</p>
+    {{eq:slope}}
+    <p>\(\tau\) is a small number for the difference from the ellipse, like \(\delta\). The angle of zero lift does not change: without lift there is no downwash.</p>
+    <p><b>Two wings with the same airfoil</b> can be compared. At the same \(C_L\) their drag and angles differ by</p>
+    {{eq:convert}}
+  </div><aside><p>\(a\) and \(a_0\) are per radian here.</p><p>Prandtl tested rectangular wings with \(A\!R\) from 1 to 7 in Göttingen. With this formula all curves fell on one.</p></aside></div>
+  {{fig:delta}}
+  <div class="r"><div>
+    <h3>Example 3: from the airfoil to the wing</h3>
+    <p class="problem">An airfoil has \(a_0=6.1\) per radian and \(\alpha_{L=0}=-2.5^\circ\). A wing with \(A\!R=9\) and a taper of 0.4 uses it. Find \(C_L\) at \(5^\circ\) and the induced drag coefficient.</p>
+    <p>The solution of the system gives \(\tau={{v:e3.t}}\) and \(\delta={{v:e3.d}}\). So \(a=\dfrac{6.1}{1+\frac{6.1}{9\pi}(1+{{v:e3.t}})}={{v:e3.a}}\) per radian, and \(C_L={{v:e3.a}}\,(7.5)\dfrac{\pi}{180}=\mathbf{{{v:e3.C}}}\). The airfoil has {{v:e3.c}}.</p>
+    <p>\(C_{D,i}=\dfrac{ {{v:e3.C}}^2}{9\pi}(1+{{v:e3.d}})=\mathbf{{{v:e3.D}}}\).</p>
+  </div><aside>A taper of about 0.4 is close to the ellipse, and much simpler to build. It also moves lift toward the root, which makes the wing lighter.</aside></div>
+</section>
+
+<section class="page" id="n-level" data-title="Drag in level flight">
+  <h2>Drag in level flight</h2>
+  <div class="r"><div>
+    <p>In level flight \(L=W\). A simple model of the drag of an airplane is a constant part and a part that grows with the square of the lift:</p>
+    {{eq:polar}}
+    <p>As a force, the first part grows with \(V_\infty^2\), and the second falls with \(1/V_\infty^2\). The induced part does not depend on the wing area, only on the <b>span loading</b> \(W/b\).</p>
+  </div><aside>\(e_0\) is smaller than the \(e\) of the wing: it includes the fuselage and the drag of the sections that changes with lift. Values of 0.7 to 0.85 are common.</aside></div>
+  {{fig:level}}
+  <div class="r"><div>
+    <p>The drag is smallest where both parts are equal. There</p>
+    {{eq:best}}
+    <h3>Example 4: a sailplane</h3>
+    <p class="problem">A sailplane weighs 4.5 kN. It has a span of 18 m, a wing area of 10.8 m², \(C_{D,0}=0.010\) and \(e_0=0.90\). Find its best glide ratio and the speed for it at sea level.</p>
+    <p>\(C_L=\sqrt{\pi(30)(0.90)(0.010)}={{v:e4.C}}\) and \(L/D=\dfrac{{{v:e4.C}}}{2(0.010)}=\mathbf{{{v:e4.E}}}\). The speed is \(\sqrt{\dfrac{2(4500)}{1.225(10.8)({{v:e4.C}})}}=\mathbf{{{v:e4.V}}}\) m/s.</p>
+  </div><aside><p>From a height of 1 km it glides {{v:e4.x}} km in calm air.</p><p>Slower flight has more drag, not less. This is the “back side” of the curve.</p></aside></div>
+</section>
+
+<section class="slide" id="s-level" data-title="Drag in level flight">
+  <h2>Two parts of the drag</h2>
+  {{fig:level}}
+  <p class="ask">What happens to the minimum if the weight is doubled?</p>
+</section>
+
+<section class="page" id="n-optimal" data-title="Graduate: the best load when the span is free">
+  <p class="eyebrow">Graduate</p>
+  <h2>The best load when the span is free</h2>
+  <div class="r"><div>
+    <p>The ellipse is best for a given <b>span</b>. But the span is limited by the weight of the structure, and the weight grows with the bending moment. So hold the lift and a measure of the bending, and let the span \(b\) change against that of the ellipse, \(b_0\).</p>
+    <p><b>Root bending moment fixed</b> (R. T. Jones, 1950). With \(\beta=b/b_0\):</p>
+    <div class="eq">\[ A_1\propto\beta^{-2},\qquad\sum_nA_nm_n\propto\beta^{-3},\qquad m_n=\int_0^\pi\sin n\theta\,|\cos\theta|\,\sin\theta\,d\theta \]</div>
+    <p>Minimize \(\sum nA_n^2\) with a Lagrange multiplier. The solution is \(A_n\propto m_n/n\) for \(n\ge3\), and</p>
+    {{eq:jones}}
+    <p><b>Second moment of the load fixed</b>, a model of the weight of the spar (L. Prandtl, 1933). Then only \(A_1\) and \(A_3\) appear, and</p>
+    {{eq:bell}}
+    <p>The second curve is horizontal at \(\beta=\sqrt{3/2}\): a span {{v:o.b}}% larger, with {{v:o.d}}% less induced drag. This is Prandtl’s solution. With a still longer span the tips would have to push downward.</p>
+  </div><aside><p>The first curve is horizontal at \(\beta=4/3\), with {{v:o.j}}% less drag. At \(\beta=1.15\) the gain is already {{v:o.k}}%.</p><p>Prandtl’s load is called <b>bell-shaped</b>: \(\Gamma\propto(1-(2y/b)^2)^{3/2}\). Near its tips there is upwash, and the induced drag there is negative.</p></aside></div>
+  {{fig:bell}}
+  <div class="r"><div>
+    <p>In both cases the best downwash is no longer constant. For the fixed root moment it is a linear function of \(|y|\). The general condition, by M. M. Munk, is that the downwash must follow the “price” of the lift at each place.</p>
+  </div><aside>Real wings also have limits from flutter, stiffness, fuel volume and the width of the gate at the airport.</aside></div>
+</section>
+
+<section class="slide" id="s-optimal" data-title="The best load when the span is free">
+  <p class="eyebrow">Graduate</p>
+  <h2>The ellipse is not always the best</h2>
+  {{fig:bell}}
+</section>
+
+<section class="page" id="n-slender" data-title="Graduate: very slender wings">
+  <p class="eyebrow">Graduate</p>
+  <h2>Very slender wings</h2>
+  <div class="r"><div>
+    <p>The induced drag falls with \(1/b^2\). This is the reason for the interest in airliners with <b>truss-braced wings</b>, with aspect ratios near 20 in place of about 10. A strut below the wing carries part of the bending, so a thin and long wing stays light.</p>
+    <h3>Example 5: a longer span</h3>
+    <p class="problem">An airliner has a span of 36 m, and in cruise 40% of its drag is induced. Its span is extended to 50 m, with the same weight, speed and profile drag. How much smaller is its drag?</p>
+    <p>The induced part becomes \((36/50)^2={{v:e5.r}}\) of its value. The drag falls by \(0.40(1-{{v:e5.r}})=\mathbf{{{v:e5.p}}}\)%.</p>
+    <p>The best cruise \(C_L\) rises as well, by the square root of \(A\!R\). The airplane should fly higher, or have a smaller wing.</p>
+  </div><aside>In practice the gain is smaller: the wing becomes heavier, the strut and its joints have drag, and at Mach 0.8 the channel between strut and wing can have shocks.</aside></div>
+  <div class="r"><div>
+    <p><b>What becomes difficult?</b></p>
+    <ul>
+      <li><b>Small chords.</b> The Reynolds number falls. This favors laminar flow, but the wing must stay thin at high speed.</li>
+      <li><b>Elasticity.</b> The wing bends and twists under load. Load and shape have to be computed together, and flutter can limit the design.</li>
+      <li><b>Nonplanar shapes.</b> With winglets or a joined strut the wake is no longer flat, and \(e\) can be larger than 1. The limit follows from the same condition: the least energy in the wake for the given lift.</li>
+    </ul>
+    <p><b>Lifting-line theory today.</b> With measured or computed section data in place of \(a_0\) it is solved by iteration and predicts loads up to the first stall. In this form it is used for wings, propellers and wind turbines, thousands of times in one design study.</p>
+  </div><aside><p>A slotted airfoil with natural laminar flow for such a wing: Kumpatla et al., <i>Aerospace</i> 12(3), 251, 2025.</p><p>Beyond stall several solutions exist for the same angle, and the result depends on the start of the iteration.</p></aside></div>
+  <div class="lines"><span>Which changes would you make first to an airplane that flies short routes?</span></div>
+</section>
+
+<section class="slide" id="s-slender" data-title="Very slender wings">
+  <p class="eyebrow">Graduate</p>
+  <h2>Longer, thinner, braced</h2>
+  <div class="c2">
+    <div>
+      <ul>
+        <li>\(D_i\propto1/b^2\)</li>
+        <li>the strut carries the bending</li>
+        <li>the wing bends and twists</li>
+      </ul>
+    </div>
+    <div>
+      <p class="ask">40% induced drag, 36 m to 50 m: how much less drag?</p>
+      <div class="space"><span>Work it out</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="s-summary" data-title="Summary">
+  <h2>What we know now</h2>
+  <div class="c2">
+    <div>
+      <ul>
+        <li>\(C_{D,i}=\dfrac{C_L^2}{\pi eA\!R}\)</li>
+        <li>For a given span the elliptic load is best.</li>
+        <li>Taper near 0.4 is nearly as good.</li>
+      </ul>
+    </div>
+    <div>
+      <ul>
+        <li>A wing has a smaller lift slope than its airfoil.</li>
+        <li>In slow flight induced drag dominates.</li>
+      </ul>
+      <p class="ask">What changes if the wing is swept?</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="s-blank" data-title="Work space">
+  <div class="space tall"><span>Work space</span></div>
+</section>
+
+<section class="page" id="n-practice1" data-title="Practice: induced drag">
+  <h2>Practice</h2>
+  <p class="intro">Work on the page, then enter your answer. Each problem has hints and a full solution.</p>
+  {{prob:1}}
+  {{prob:2}}
+</section>
+
+<section class="page" id="n-practice2" data-title="Practice: lift slope and glide">
+  {{prob:3}}
+  {{prob:4}}
+</section>
+
+<section class="page" id="n-practice3" data-title="Practice: graduate problems">
+  {{prob:5}}
+  {{prob:6}}
+</section>
+
+<section class="page" id="n-reference" data-title="Key equations and further reading">
+  <h2>Key equations</h2>
+  <div class="keyeq"><div><h3>Elliptic load</h3>{{tex:ellresult}}<h3>Any load</h3>{{tex:series}}{{tex:delta}}</div><div><h3>Lift slope</h3>{{tex:slope}}<h3>Level flight</h3>{{tex:polar}}{{tex:best}}</div></div>
+  <h3>Symbols</h3>
+  <table class="sym">
+    <tr><td>\(a\), \(a_0\)</td><td>lift slope of the wing, of the airfoil</td><td>\(A_n\)</td><td>coefficients of the series</td></tr>
+    <tr><td>\(\delta\), \(\tau\)</td><td>corrections of induced drag and slope</td><td>\(e\), \(e_0\)</td><td>efficiency of the wing, of the airplane</td></tr>
+    <tr><td>\(\Gamma_0\)</td><td>circulation in the middle of the span</td><td>\(\beta\)</td><td>span over that of the elliptic wing</td></tr>
+  </table>
+  <h3>Go further</h3>
+  <ul class="refs"><li><b>Playground:</b> <a href="../playgrounds/finite-wing.html">the finite wing</a>.</li><li><b>Colab notebook:</b> <a href="{{notebook}}">the series solution, section data with stall, and the best load</a>, with exercises.</li><li>L. Prandtl, “Applications of modern hydrodynamics to aeronautics,” NACA Report 116, 1921.</li><li>L. Prandtl, “Über Tragflügel kleinsten induzierten Widerstandes,” <i>Zeitschrift für Flugtechnik und Motorluftschiffahrt</i> 24, 1933, pp. 305–306.</li><li>R. T. Jones, “The spanwise distribution of lift for minimum induced drag of wings having a given lift and a given bending moment,” NACA TN 2249, 1950.</li><li>W. F. Phillips and D. O. Snyder, “Modern adaptation of Prandtl’s classic lifting-line theory,” <i>J. Aircraft</i> 37(4), 2000, pp. 662–670.</li><li>J. D. Anderson, <i>Fundamentals of Aerodynamics</i>, McGraw-Hill, chapter on finite wings.</li></ul>
+</section>

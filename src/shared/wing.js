@@ -1,6 +1,6 @@
 /* ---------- finite wings in incompressible, inviscid flow: vortex filaments, Prandtl's lifting line, a vortex lattice ---------- */
 /* Lengths are fractions of the span b and speeds of V∞, so Γ is over bV∞. y = -cos(θ)/2 runs from the left tip (θ = 0) to the right
-   tip (θ = π). Angles are in radians from zero lift. Needs no other script. Checked in tools/check-tables.js. */
+   tip (θ = π). Angles are in radians from zero lift. Needs no other script. Checked in tools/numbers. */
 const WG = (() => {
   const { PI, sin, cos, abs, sqrt, hypot } = Math;
   /* Gauss elimination with pivoting; every row of m holds the matrix row and k right-hand sides. Returns k solutions. */
@@ -56,6 +56,30 @@ const WG = (() => {
   }
   /* ---------- closed forms ---------- */
   const elliptic = (AR, a0 = 2 * PI) => a0 / (1 + a0 / (PI * AR)), helmbold = (AR, a0 = 2 * PI) => { const k = a0 / (PI * AR); return a0 / (sqrt(1 + k * k) + k); };
-  return { wing, horseshoes, filament, segment, lattice, slope: { elliptic, helmbold } };
+  /* ---------- vortex lattice for a flat swept and tapered wing, with the load along the span ---------- */
+  /* sweep = angle of the quarter-chord line in radians. All results are per radian of the angle of attack: slope = dCL/dα, k = CDi/CL²
+     from the wake far behind the wing, gamma[j] and cl[j] at the middle y[j] of each strip of the right half, xac = distance of the
+     center of lift behind the quarter chord of the root, mac = mean aerodynamic chord, xq = its quarter point on the same scale. */
+  function swept({ AR, taper = 1, sweep = 0, nx = 4, ny = 14 }) {
+    const T = Math.tan(sweep), cr = 2 / (AR * (1 + taper)), c = y => cr * (1 - (1 - taper) * 2 * y), Y = Array.from({ length: ny + 1 }, (_, j) => sin(j * PI / (2 * ny)) / 2), M = Array.from({ length: ny }, (_, j) => sin((j + 0.5) * PI / (2 * ny)) / 2);
+    const X = (y, f) => y * T + c(y) * (f - 0.25), P = []; for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) P.push({ j, a: Y[j], b: Y[j + 1], xa: X(Y[j], (i + 0.25) / nx), xb: X(Y[j + 1], (i + 0.25) / nx), x: X(M[j], (i + 0.75) / nx), y: M[j] });
+    const far = (x, y, x0, y0) => (1 + (x - x0) / hypot(x - x0, y - y0)) / (4 * PI * (y - y0)), shoe = (x, y, p) => segment(x, y, p.xa, p.a, p.xb, p.b) + far(x, y, p.xb, p.b) - far(x, y, p.xa, p.a);
+    const [g] = gauss(P.map(q => [...P.map(p => shoe(q.x, q.y, p) + shoe(q.x, -q.y, p)), -1])), gamma = Array(ny).fill(0); let L = 0, m = 0;
+    P.forEach((p, i) => { gamma[p.j] += g[i]; const l = g[i] * (p.b - p.a); L += l; m += l * (p.xa + p.xb) / 2; });
+    const D = Y.map((_, j) => (j < ny ? gamma[j] : 0) - (j ? gamma[j - 1] : gamma[0])), down = y => D.reduce((s, d, j) => s + (j ? d / (2 * PI) * (1 / (y - Y[j]) - 1 / (y + Y[j])) : 0), 0);   // downwash far behind
+    const slope = 4 * AR * L, CDi = 2 * AR * M.reduce((s, y, j) => s + gamma[j] * down(y) * (Y[j + 1] - Y[j]), 0), mac = 2 * cr / 3 * (1 + taper + taper * taper) / (1 + taper);
+    return { slope, k: CDi / slope ** 2, e: slope ** 2 / (PI * AR * CDi), y: M, Y, gamma, cl: gamma.map((v, j) => 2 * v / c(M[j])), chord: c, X, P, g, xac: m / L, mac, xq: (1 + 2 * taper) / (6 * (1 + taper)) * T };
+  }
+  /* ---------- the wake of an elliptic lift distribution, far behind the wing, not rolled up ---------- */
+  /* Lengths in half-spans, velocities over the downwash 2 w0 in the wake. wake(y, z) = [v, w] with w = -1 on the wake itself.
+     mutual(Y, Z) = drag that one such wing adds to a second one with the same span and lift at the lateral distance Y and height Z (in
+     half-spans), over the induced drag of one wing alone. The two wings may be at any distance along the flight direction, if the sum
+     of both drags is counted (Munk). */
+  function wake(y, z) {
+    const a = y * y - z * z - 1, b = 2 * y * z, r = hypot(a, b); let p = sqrt((r + a) / 2), q = sqrt(Math.max(0, r - a) / 2); if (b < 0) q = -q; if (y * p + z * q < 0) { p = -p; q = -q; }     // root of ζ² - 1 with ζ/root → 1 far away
+    const n = p * p + q * q || 1e-30, re = (y * p + z * q) / n, im = (z * p - y * q) / n; return [im, re - 1];
+  }
+  function mutual(Y, Z, n = 400) { let s = 0; for (let i = 0; i < n; i++) { const t = (i + 0.5) * PI / n; s -= sin(t) ** 2 * wake(Y - cos(t), Z)[1]; } return s * 2 / n; }
+  return { wing, horseshoes, filament, segment, lattice, swept, wake, mutual, slope: { elliptic, helmbold } };
 })();
 if (typeof module !== 'undefined') module.exports = WG;
