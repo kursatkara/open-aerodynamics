@@ -1,0 +1,12 @@
+{
+  "sl": "\\frac{dA}{dt}=(\\sigma+i\\omega)A-l\\,|A|^2A+u,\\qquad A=x+iy",
+  "limit": "|A|_\\infty=\\sqrt{\\sigma/l},\\qquad|A|^2=\\frac{\\sigma/l}{1+C\\,e^{-2\\sigma t}},\\quad C=\\frac{\\sigma/l}{|A_0|^2}-1",
+  "law": "u=-K\\,\\mathrm{Re}\\bigl[e^{i\\varphi}A(t-\\tau)\\bigr]",
+  "rate": "\\sigma_c\\approx\\sigma-\\frac K2\\cos(\\omega\\tau-\\varphi)",
+  "char": "(s-\\sigma)^2+\\omega^2+K\\,e^{-s\\tau}\\bigl[(s-\\sigma)\\cos\\varphi-\\omega\\sin\\varphi\\bigr]=0",
+  "lqr": "u=-(k_1x+k_2y),\\qquad k_1=4\\sigma,\\quad k_2=\\frac{4\\sigma^2}\\omega",
+  "dmd": "\\mathbf x_{k+1}\\approx\\mathbf A\\,\\mathbf x_k,\\qquad\\mathbf x_k=\\sum_jb_j\\,\\lambda_j^k\\,\\boldsymbol\\phi_j,\\qquad\\frac{\\ln\\lambda_j}{\\Delta t}=g_j+i\\omega_j",
+  "hankel": "\\mathbf h_k=\\begin{bmatrix}\\mathbf x_k\\\\\\mathbf x_{k-1}\\\\\\vdots\\\\\\mathbf x_{k-d+1}\\end{bmatrix}",
+  "reward": "r=-\\langle c_D\\rangle-\\beta\\,\\bigl|\\langle c_L\\rangle\\bigr|,\\qquad J=\\mathbb E\\Bigl[\\sum_k\\gamma^kr_k\\Bigr]",
+  "search": "\\boldsymbol\\theta\\leftarrow\\boldsymbol\\theta+\\frac{a}{2\\epsilon n}\\sum_{i=1}^n\\bigl[J(\\boldsymbol\\theta+\\epsilon\\mathbf d_i)-J(\\boldsymbol\\theta-\\epsilon\\mathbf d_i)\\bigr]\\mathbf d_i"
+}

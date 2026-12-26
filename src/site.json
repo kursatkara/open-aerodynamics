@@ -14,6 +14,10 @@
       "index.html#learn"
     ],
     [
+      "Paths",
+      "index.html#paths"
+    ],
+    [
       "Playgrounds",
       "index.html#playgrounds"
     ],
@@ -494,7 +498,46 @@
     {
       "n": 8,
       "group": "Advanced flow physics",
-      "title": "Flow control"
+      "title": "Flow control",
+      "summary": "Keeping the flow attached with suction, vanes and jets, more lift from a jet at the trailing edge, and control that reacts to the flow.",
+      "sections": [
+        {
+          "slug": "separation-control",
+          "title": "Delaying Separation",
+          "level": "Undergraduate, with three graduate pages",
+          "summary": "Why a boundary layer separates and how suction, vortex generators and periodic blowing keep it attached, where control has to act, and what it costs.",
+          "description": "Control of flow separation: notes and slides to write on, live figures, practice problems with worked solutions, a playground and a Colab notebook. Suction, the best place for it, laminar flow control, vortex generators, periodic excitation, similar layers with suction, the power of the pump and simulation of separated flow.",
+          "playground": "suction-boundary-layer",
+          "notebook": "notebooks/separation-control.ipynb",
+          "scripts": [
+            "control.js"
+          ]
+        },
+        {
+          "slug": "jets-and-actuators",
+          "title": "Jets and Actuators",
+          "level": "Undergraduate, with three graduate pages",
+          "summary": "Blowing along a wall, the jet flap and its extra lift, jets that follow a curved wall, and fluidic oscillators that sweep a jet without moving parts.",
+          "description": "Active flow control with jets: notes and slides to write on, live figures, practice problems with worked solutions, a playground and a Colab notebook. Momentum coefficient, tangential blowing, jet flap and circulation control, Coanda effect, sweeping jet actuators, scaling and simulation of actuators.",
+          "playground": "jet-flap",
+          "notebook": "notebooks/jets-and-actuators.ipynb",
+          "scripts": [
+            "control.js"
+          ]
+        },
+        {
+          "slug": "feedback-and-learning",
+          "title": "Feedback, Models and Learning",
+          "level": "Graduate",
+          "summary": "A wake as an oscillator, feedback and why delay ruins it, reduced models of actuators, and control laws learned from trials.",
+          "description": "Closed-loop flow control: notes and slides to write on, live figures, practice problems with worked solutions, a playground and a Colab notebook. Stuart–Landau model of a wake, feedback with delay, the least effort to stabilize a flow, dynamic mode decomposition for actuators, and reinforcement learning.",
+          "playground": "wake-control",
+          "notebook": "notebooks/feedback-and-learning.ipynb",
+          "scripts": [
+            "control.js"
+          ]
+        }
+      ]
     },
     {
       "n": 9,
@@ -767,6 +810,127 @@
       "n": 17,
       "group": "Data, AI and quantum methods",
       "title": "Quantum computing for fluid dynamics"
+    }
+  ],
+  "paths": [
+    {
+      "slug": "mae-3293",
+      "title": "MAE 3293: Fundamentals of Aerodynamics",
+      "short": "MAE 3293",
+      "summary": "An order for a first course in aerodynamics: from the forces on a body, through airfoils and wings, to supersonic and viscous flow.",
+      "description": "A path through Open Aerodynamics for a first course in aerodynamics, MAE 3293 at Oklahoma State University: fundamentals, potential flow, airfoils, wings, compressible flow and boundary layers, in the order of the course.",
+      "steps": [
+        {
+          "title": "Fundamentals",
+          "about": "Dimensionless numbers, the conservation laws, rotation and circulation, and how forces and speeds are measured.",
+          "sections": [
+            "similarity-and-atmosphere",
+            "conservation-laws",
+            "vorticity-and-circulation",
+            "wind-tunnels-and-measurement"
+          ],
+          "course": []
+        },
+        {
+          "title": "Potential flow",
+          "about": "Simple flows that can be added, and the lift of a cylinder with circulation.",
+          "sections": [
+            "elementary-flows",
+            "lifting-cylinder"
+          ],
+          "course": [
+            [
+              "Chapter 3: Potential Flow and the Lifting Cylinder",
+              "https://kursatkara.github.io/MAE3293_Fundamentals_of_Aerodynamics/lessons/potential-flow-lifting-cylinder.html"
+            ]
+          ]
+        },
+        {
+          "title": "Airfoils",
+          "about": "Shapes and pressures, the Kutta condition, thin airfoil theory, and what a real airfoil does.",
+          "sections": [
+            "airfoil-shapes-and-forces",
+            "circulation-and-kutta-condition",
+            "thin-airfoil-theory",
+            "panel-methods",
+            "real-airfoils"
+          ],
+          "course": [
+            [
+              "Chapter 4: Incompressible Flow over Airfoils",
+              "https://kursatkara.github.io/MAE3293_Fundamentals_of_Aerodynamics/lessons/incompressible-flow-over-airfoils.html"
+            ]
+          ]
+        },
+        {
+          "title": "Wings",
+          "about": "Why a finite wing has drag from its lift, and how to compute both.",
+          "sections": [
+            "downwash-and-trailing-vortices",
+            "lifting-line-theory"
+          ],
+          "course": [
+            [
+              "Chapter 5: Incompressible Flow over Finite Wings",
+              "https://kursatkara.github.io/MAE3293_Fundamentals_of_Aerodynamics/lessons/finite-wings.html"
+            ]
+          ]
+        },
+        {
+          "title": "Compressible flow",
+          "about": "Sound, shocks and expansions, nozzles, and airfoils at high speed.",
+          "sections": [
+            "isentropic-flow",
+            "normal-shock-waves",
+            "oblique-shocks-expansion-waves",
+            "nozzles-and-wind-tunnels",
+            "transonic-flow",
+            "supersonic-airfoils"
+          ],
+          "course": [
+            [
+              "Chapter 7: Compressible Flow: Preliminary Aspects",
+              "https://kursatkara.github.io/MAE3293_Fundamentals_of_Aerodynamics/lessons/compressible-flow-preliminaries.html"
+            ],
+            [
+              "Chapter 8: Normal Shock Waves",
+              "https://kursatkara.github.io/MAE3293_Fundamentals_of_Aerodynamics/lessons/normal-shock-waves.html"
+            ],
+            [
+              "Chapter 9: Oblique Shock and Expansion Waves",
+              "https://kursatkara.github.io/MAE3293_Fundamentals_of_Aerodynamics/lessons/oblique-shock-expansion-waves.html"
+            ],
+            [
+              "Chapter 10: Nozzles, Diffusers, and Wind Tunnels",
+              "https://kursatkara.github.io/MAE3293_Fundamentals_of_Aerodynamics/lessons/nozzles-diffusers-wind-tunnels.html"
+            ]
+          ]
+        },
+        {
+          "title": "Viscous flow",
+          "about": "The boundary layer, transition, separation, and the friction drag of an airplane.",
+          "sections": [
+            "laminar-boundary-layers",
+            "stability-and-transition",
+            "turbulent-boundary-layers",
+            "separation-and-drag-reduction"
+          ],
+          "course": [
+            [
+              "Chapters 17–19: Boundary Layers",
+              "https://kursatkara.github.io/MAE3293_Fundamentals_of_Aerodynamics/lessons/boundary-layers.html"
+            ]
+          ]
+        }
+      ],
+      "further": [
+        "complex-potential",
+        "viscous-inviscid-coupling",
+        "vortex-lattice-and-swept-wings",
+        "delta-wings-and-high-lift",
+        "conical-flow-characteristics",
+        "sonic-boom"
+      ]
     }
   ],
   "playgrounds": [
@@ -1215,6 +1379,39 @@
       "scripts": [
         "numerics.js",
         "code.js"
+      ]
+    },
+    {
+      "slug": "suction-boundary-layer",
+      "title": "Boundary Layer with Suction",
+      "summary": "Let the pressure rise along a wall and keep the laminar layer attached with suction. Choose its strength and its place, and find the least amount that is enough.",
+      "description": "Interactive laminar boundary layer with a pressure rise and suction through the wall: velocity profiles, wall shear stress, displacement thickness and separation, from the boundary-layer equations.",
+      "image_alt": "Velocity profiles along a wall with suction, the wall shear stress with the place of separation and a table with the amount of suction",
+      "section": "separation-control",
+      "scripts": [
+        "control.js"
+      ]
+    },
+    {
+      "slug": "jet-flap",
+      "title": "Jet Flap",
+      "summary": "Blow a thin jet from the trailing edge of an airfoil and turn the whole flow. Compare the lift with the push of the jet itself.",
+      "description": "Interactive jet flap in linear theory: streamlines, path of the jet, pressure loading, lift and its two parts over the momentum coefficient, jet angle and angle of attack, compared with the formula of Spence.",
+      "image_alt": "Streamlines around a plate with a jet from its trailing edge, the loading along the chord, and the lift over the momentum coefficient",
+      "section": "jets-and-actuators",
+      "scripts": [
+        "control.js"
+      ]
+    },
+    {
+      "slug": "wake-control",
+      "title": "Wake Control",
+      "summary": "Close the loop on a wake that oscillates. Set the gain and the phase, and see what a late signal does.",
+      "description": "Interactive feedback control of a wake model: oscillation and action over time, path in the plane of the state, and growth rate over the delay for a chosen gain, phase, delay and limit of the actuator.",
+      "image_alt": "Oscillation of a wake that decays after the feedback is switched on, its path in the plane, and the growth rate over the delay",
+      "section": "feedback-and-learning",
+      "scripts": [
+        "control.js"
       ]
     },
     {

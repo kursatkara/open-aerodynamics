@@ -1,0 +1,11 @@
+{
+  "cmu": "c_\\mu=\\frac{\\dot m'U_j}{\\tfrac12\\rho V_\\infty^2c}=\\frac{2b}c\\,\\frac{\\rho_jU_j^2}{\\rho V_\\infty^2}",
+  "deficit": "\\rho U^2\\theta=\\int_0^\\infty\\rho u\\,(U-u)\\,dy,\\qquad\\dot m'(U_j-U)\\gtrsim\\rho U^2\\theta",
+  "power": "P'=\\frac{\\dot m'U_j^2}{2\\eta},\\qquad c_P=\\frac{P'}{\\tfrac12\\rho V_\\infty^3c}=\\frac{c_\\mu}{2\\eta}\\,\\frac{U_j}{V_\\infty}",
+  "react": "c_l=\\underbrace{c_\\mu\\sin(\\alpha+\\delta)}_{\\text{reaction}}+\\underbrace{c_{l,p}}_{\\text{pressure on the airfoil}}",
+  "spence": "\\begin{aligned}c_l&=c_{l\\alpha}\\,\\alpha+c_{l\\delta}\\,\\delta\\\\c_{l\\alpha}&=2\\pi\\left(1+0.151\\sqrt{c_\\mu}+0.219\\,c_\\mu\\right)\\\\c_{l\\delta}&=2\\sqrt{\\pi c_\\mu}\\,\\sqrt{1+0.151\\sqrt{c_\\mu}+0.139\\,c_\\mu}\\end{aligned}",
+  "coanda": "\\Delta p=\\frac{J'}R,\\qquad J'=\\rho_jbU_j^2",
+  "osc": "f\\propto\\frac{U_j}h,\\qquad St=\\frac{fh}{U_j}",
+  "sheet": "\\Delta p=\\frac{J'}{R}\\approx J'z'',\\qquad\\Delta p=\\rho V_\\infty\\gamma\\quad\\Rightarrow\\quad\\frac\\gamma{V_\\infty}=\\frac{c_\\mu c}2\\,z''(x)",
+  "integral": "\\begin{gathered}\\alpha-z'(x)=\\frac1{2\\pi V_\\infty}\\int_0^\\infty\\frac{\\gamma(\\xi)}{x-\\xi}\\,d\\xi\\\\ z'=0\\text{ for }x<c,\\qquad z'(c^+)=-\\delta\\end{gathered}"
+}

@@ -6,6 +6,8 @@ For people and AI agents who edit this repository.
 - `src/` is the source, `docs/` is built. Never edit `docs/` by hand. Commit both together. GitHub Pages serves `docs/` on `master`.
 - `src/site.json`: name, menu, the 17 parts of the topic map with their sections, playgrounds, tools. A part without sections appears
   only as a planned topic.
+- `paths` in `site.json`: courses as an order of sections (`docs/paths/<slug>.html`, from `src/templates/path.html`). Published sections that a
+  path does not name are not added to it by themselves.
 - `src/sections/<slug>/`: `section.html` (notes and slides in one file), `equations.json`, `figures.js`, `numbers.js`, `practice.json`.
 - `src/playgrounds/<slug>/figure.js`: the format is explained at the top of `src/shared/figures.js`.
 - `src/looks.json`: the designs a reader can choose, each with light and dark colors. `build.js` turns them into CSS.
