@@ -19,7 +19,7 @@
 <link rel="apple-touch-icon" href="{{root}}assets/icon-180.png">
 <link rel="manifest" href="{{root}}manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="{{name}}">
-<script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+<script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);var k=JSON.parse(localStorage.getItem("oa-look")||"{}");if(k.look)document.documentElement.setAttribute("data-look",k.look);if(k.lines)document.documentElement.setAttribute("data-lines",k.lines);}catch(e){}</script>
 {{styles}}
 </head>
 <body{{bodyclass}}>

@@ -73,8 +73,8 @@ function section(S, set) {
   const js = script(`${S.slug}.js`, ['src/shared/airfoil.js', 'src/shared/fig.js', dir + 'figures.js', 'src/shared/ink-shapes.js', 'src/shared/ink.js', 'src/shared/export.js', 'src/shared/reader.js', 'src/shared/theme.js']);
   const stamp = f => (has('docs/' + f) ? '?v=' + hash(fs.readFileSync(path.join(OUT, f))) : ''), pdf = k => `${S.slug}-${k}.pdf`, map = `assets/${S.slug}.map.json`;
   const data = { slug: S.slug, title: S.title, near, pdf: { notes: pdf('notes') + stamp('learn/' + pdf('notes')), slides: pdf('slides') + stamp('learn/' + pdf('slides')) }, map: '../' + map + stamp(map), lib: '../' + assets['pdf-lib.min.js'] };
-  const controls = `<button type="button" class="btn" id="bContents" aria-expanded="false" aria-controls="drawer">Contents</button><div class="seg" role="group" aria-label="View"><button type="button" class="btn" id="vNotes" aria-pressed="true">Notes</button><button type="button" class="btn" id="vSlides" aria-pressed="false">Slides</button></div><div class="seg" id="zoomer" role="group" aria-label="Size"><button type="button" class="btn" id="zOut" aria-label="Smaller">−</button><button type="button" class="btn" id="zIn" aria-label="Larger">+</button></div>`;
-  const main = fill(rd('src/templates/section.html'), { ...S, notebook: colab(S.notebook), ask: esc(ask(S.title)), license: LICENSE, notes: wrap(notes), slides: wrap(slides), notes_toc: toc(notes), slides_toc: toc(slides), dialogs: val(dialogs.join('\n')), data: JSON.stringify(data).replace(/</g, '\\u003c') });
+  const controls = `<button type="button" class="btn" id="bContents" aria-expanded="false" aria-controls="drawer">Contents</button><div class="seg" role="group" aria-label="View"><button type="button" class="btn" id="vNotes" aria-pressed="true">Notes</button><button type="button" class="btn" id="vSlides" aria-pressed="false">Slides</button></div><div class="seg" id="zoomer" role="group" aria-label="Size"><button type="button" class="btn" id="zOut" aria-label="Smaller">−</button><button type="button" class="btn" id="zIn" aria-label="Larger">+</button></div><button type="button" class="btn" id="bLook" aria-expanded="false" aria-controls="look">Design</button>`;
+  const main = fill(rd('src/templates/section.html'), { ...S, looks: Object.entries(JSON.parse(rd('src/looks.json'))).map(([k, v]) => `<button type="button" data-look="${k}" data-lines="${v.lines}" aria-pressed="false"><i style="background:${v.l.paper};--b:${v.l.bar};--a:${v.l.accent}"></i>${v.name}</button>`).join(''), notebook: colab(S.notebook), ask: esc(ask(S.title)), license: LICENSE, notes: wrap(notes), slides: wrap(slides), notes_toc: toc(notes), slides_toc: toc(slides), dialogs: val(dialogs.join('\n')), data: JSON.stringify(data).replace(/</g, '\\u003c') });
   let html = shell({ out, title: `${S.title} · ${site.name}`, description: S.description, image: S.slug + '-preview.png', body: 'reader', styles: [assets.style, set.css], controls, main, scripts: [js] });
   write(out, set(html, S.slug)); return { out, notes: notes.length, slides: slides.length };
 }
@@ -115,9 +115,15 @@ function relations(tex) {
   return out.map((t, i) => (i < out.length - 1 ? t + '{}' : t));
 }
 
+// the designs a reader can choose, from src/looks.json: the light colors, then the dark ones for both ways of asking for them
+function looks() {
+  const NAME = { bar: 'bar-bg', barink: 'bar-ink' }, set = o => Object.entries(o).map(([k, v]) => `--${NAME[k] || k}:${v}`).join(';') + `;--bg:${o.paper};--panel:${o.paper}`;
+  return Object.entries(JSON.parse(rd('src/looks.json'))).filter(([k]) => k !== 'white').map(([k, { l, d }]) => { const q = `[data-look="${k}"]`; return `:root${q},:root${q} .lightscope{${set(l)}}\n@media (prefers-color-scheme:dark){:root:not([data-theme="light"])${q}{${set(d)}}}\n:root[data-theme="dark"]${q}{${set(d)}}`; }).join('\n');
+}
+
 async function main() {
   fs.mkdirSync(path.join(OUT, 'assets'), { recursive: true }); write('.nojekyll', ''); asset('icon.svg', rd('src/shared/icon.svg'));
-  assets.style = asset('style.css', fonts() + '\n' + rd('src/shared/style.css')); asset('theme.js', rd('src/shared/theme.js')); asset('pdf-lib.min.js', rd('src/vendor/pdf-lib.min.js'));
+  assets.style = asset('style.css', fonts() + '\n' + rd('src/shared/style.css').replace('/*{{looks}}*/', looks())); asset('theme.js', rd('src/shared/theme.js')); asset('pdf-lib.min.js', rd('src/vendor/pdf-lib.min.js'));
   write('manifest.webmanifest', JSON.stringify({ name: site.name, short_name: site.name, description: site.tagline, start_url: './index.html', scope: './', display: 'standalone', background_color: '#fcfcfb', theme_color: '#fcfcfb', icons: [{ src: 'assets/icon-180.png', sizes: '180x180', type: 'image/png' }, { src: 'assets/icon-512.png', sizes: '512x512', type: 'image/png' }] }, null, 1));
   const MJ = await require('mathjax').init({ loader: { load: ['input/tex', 'output/svg', '[tex]/boldsymbol'] }, tex: { packages: { '[+]': ['ams', 'boldsymbol'] } }, svg: { fontCache: 'local' } }), A = MJ.startup.adaptor;
   const set = (html, where) => {
