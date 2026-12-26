@@ -1,0 +1,234 @@
+<!-- One source for the notes and the slides. The comment at the top of ../thin-airfoil-theory/section.html lists what can be used. -->
+
+<!-- ===================================================== the idea ===================================================== -->
+<section class="page" id="n-idea" data-title="The idea">
+  <div class="first">
+    <p class="eyebrow">Quantum computing for fluid dynamics</p>
+    <h1>Quantum Lattice Boltzmann Methods</h1>
+    <dl class="facts">
+      <div><dt>Level</dt><dd>Graduate.</dd></div>
+      <div><dt>Before you start</dt><dd>Qubits and measurement. Quantum solvers for flow equations. A first idea of the lattice Boltzmann method.</dd></div>
+      <div><dt>Afterwards you can</dt><dd>build the circuit for drift and diffusion, compute its probability of success, and say what the velocity squared changes.</dd></div>
+    </dl>
+  </div>
+  <div class="r"><div>
+    <h2>The idea</h2>
+    <p>A lattice Boltzmann method does not store velocity and pressure. At each point it stores a few numbers \(f_i\): how much fluid moves in each direction. One time step has two parts, collision and streaming:</p>
+    {{eq:lbm}}
+  </div><aside>\(f_i\): share of the fluid that moves with the velocity \(c_i\), in cells per step.<br>\(\tau\): relaxation time, in steps. It sets the viscosity.<br>\(f_i^{\text{eq}}\): equilibrium, computed from the density and velocity at the same point.</aside></div>
+  {{fig:step}}
+  <div class="r"><div>
+    <p><b>Streaming</b> moves numbers from point to point and loses nothing. For a quantum computer this is a gate, and a short one: with \(n\) qubits it moves \(2^n\) numbers at once. <b>Collision</b> uses only numbers of one point. But it cannot be undone, and for a flow it contains the velocity squared.</p>
+    <p>So the method separates what is easy from what is hard. We first take a case without the squared velocity, and solve it completely.</p>
+  </div></div>
+</section>
+
+<section class="slide title" id="s-title" data-title="Quantum lattice Boltzmann methods">
+  <p class="eyebrow">Quantum computing for fluid dynamics</p>
+  <h2>Quantum Lattice Boltzmann Methods</h2>
+  <p class="big">Streaming is a gate. Collision is not.</p>
+  {{fig:step}}
+</section>
+
+<!-- ===================================================== drift ===================================================== -->
+<section class="page" id="n-drift" data-title="A warm spot in a steady wind">
+  <h2>A warm spot in a steady wind</h2>
+  <div class="r"><div>
+    <p>A temperature \(\varphi\) is carried by a constant velocity \(u\) and spreads by diffusion. We take two directions, right and left, and \(\tau=1\): each collision goes all the way to equilibrium. Then one step is</p>
+    {{eq:d1q2}}
+    <p>The new value is a mean of the two neighbors, with more weight on the upwind side. This gives</p>
+    {{eq:diff}}
+  </div><aside>\(u\): cells per step, between \(-1\) and 1.<br><br>One step of this random walk has the mean \(u\) and the variance \(1-u^2=2D\).</aside></div>
+  <div class="r"><div>
+    <h3>The circuit</h3>
+    <p>The field sits in the amplitudes of \(n\) qubits. The ancilla decides on the direction. It is turned so that \(\cos^2(\theta/2)=k_+\):</p>
+  </div></div>
+  {{fig:circuit}}
+  {{eq:lcu}}
+  <div class="r"><div>
+    <p>If the measurement gives 0, the field qubits hold exactly the right mean of the two shifted fields. Then the next step begins. If it gives 1, the run is lost.</p>
+    <h3>Example 1: four points</h3>
+    <p class="problem">\(\boldsymbol\varphi=(0,1,0,0)\) and \(u=0.2\). Do one step. How large is the probability of success?</p>
+    <div class="eq">\[ k_+=0.6,\quad k_-=0.4,\qquad\boldsymbol\varphi'=(0.4,\,0,\,0.6,\,0) \]</div>
+    <div class="eq">\[ P=\frac{0.4^2+0.6^2}{1^2}=0.52 \]</div>
+  </div><aside>\(\mathbf S_+\), \(\mathbf S_-\): the shift circuits of the first section of this part, to the right and to the left.<br><br>The trick is called a linear combination of unitaries.</aside></div>
+</section>
+
+<section class="slide" id="s-circuit" data-title="The circuit">
+  <h2>One step of drift and diffusion</h2>
+  {{fig:circuit}}
+  {{eq:d1q2}}
+</section>
+
+<section class="slide" id="s-example1" data-title="Example 1">
+  <h2>Example 1: four points</h2>
+  <p>\(\boldsymbol\varphi=(0,1,0,0)\), \(u=0.2\). One step. Which field, and which probability of success?</p>
+  <div class="space"><span>Notes</span></div>
+</section>
+
+<!-- ===================================================== success ===================================================== -->
+<section class="page" id="n-success" data-title="How often does it succeed?">
+  <h2>How often does it succeed?</h2>
+  <div class="r"><div>
+    <p>All \(T\) steps must succeed. The probabilities of the steps are multiplied, everything in between cancels, and only the first and the last field remain:</p>
+    {{eq:success}}
+    <p>This is the best possible value for a state that holds \(\varphi\) itself.</p>
+  </div><aside>The same limit as for a decaying vortex, in the section on quantum solvers.</aside></div>
+  {{fig:spot}}
+  <div class="r"><div>
+    <h3>Example 2: a hundred steps</h3>
+    <p class="problem">A spot of Gaussian shape with \(\sigma_0=4\) cells, \(u=0.2\), 100 steps. Find \(P\).</p>
+    <div class="eq">\[ P=\frac{\sigma_0}{\sigma_T}=\frac{\sigma_0}{\sqrt{\sigma_0^2+(1-u^2)\,T}}=\frac4{\sqrt{16+96}}={{v:p}}\% \]</div>
+    <p>In three dimensions a round spot has the third power, only {{v:p3}}%. On a uniform background of 1 the same spot in one dimension has {{v:pm}}%, because the background does not decay. But now the spot is a small part of the state, and it needs more runs to be <b>read</b>.</p>
+  </div><aside>\(\sum\varphi^2\) of a Gaussian spot with a fixed amount of heat is proportional to \(1/\sigma\).</aside></div>
+  <div class="lines"><span>Notes</span></div>
+</section>
+
+<section class="page" id="n-worth" data-title="Is it worth it?">
+  <h2>Is it worth it?</h2>
+  <div class="r"><div>
+    <p>An ordinary computer needs about 3 operations per point and step. The circuit needs about \(2n\) gates per step for all \(2^n\) points. If we want one mean value with the error \(\varepsilon\), both need the same time when</p>
+    {{eq:even}}
+    <p>With \(\varepsilon=1\%\), \(P=0.5\), and a gate that is \(10^7\) times slower than an operation, this gives \(n={{v:even}}\) qubits, a grid of {{v:evenM}}&nbsp;000 billion points. The number of steps \(T\) cancels. If we want the whole field, the runs also grow with the number of points, and the circuit <b>never</b> catches up.</p>
+  </div><aside>\(t_q\), \(t_c\): time of a gate and of an operation. We counted friendly: a shift by one cell needs more than \(n\) simple gates.<br><br>For this simple problem an ordinary computer would not do the steps at all. It has the solution in closed form.</aside></div>
+  {{fig:race}}
+  <div class="lines"><span>Notes</span></div>
+</section>
+
+<section class="slide" id="s-success" data-title="How often does it succeed?">
+  <h2>How often do all steps succeed?</h2>
+  {{eq:success}}
+  {{fig:spot}}
+</section>
+
+<section class="slide" id="s-example2" data-title="Example 2">
+  <h2>Example 2: a hundred steps</h2>
+  <p>\(\sigma_0=4\) cells, \(u=0.2\), \(T=100\). Find \(P\) in one and in three dimensions.</p>
+  <div class="space"><span>Notes</span></div>
+</section>
+
+<section class="page" id="n-explore" data-title="See it change">
+  <h2>See it change</h2>
+  {{fig:live}}
+  <div class="r"><div>
+    <h3>Try this</h3>
+    <ol>
+      <li>Make the spot 1 cell wide, then 12. Which one loses more runs? Why?</li>
+      <li>Set the velocity to 0.9 and 0. What happens to the diffusion and to \(P\)?</li>
+      <li>Add a background of 0.5. How many runs are saved?</li>
+      <li>Find a setting that needs more than 10 runs for one success.</li>
+    </ol>
+  </div><aside>Gray: the start. Orange: after the chosen number of steps.<br><br>The domain is periodic.</aside></div>
+  <div class="lines"><span>What I found</span></div>
+</section>
+
+<section class="slide" id="s-live" data-title="Live: drift and spread">
+  <h2>What makes a run succeed?</h2>
+  {{fig:live}}
+</section>
+
+<!-- ===================================================== flow ===================================================== -->
+<section class="page" id="n-flow" data-title="Now a flow">
+  <h2>Now a flow</h2>
+  <div class="r"><div>
+    <p>For a flow the velocity is not given. It is computed from the \(f_i\), and it appears squared in the equilibrium. For one dimension with three directions:</p>
+    {{eq:eq}}
+    <p>The square is made linear as on the pages about quantum solvers: products of two \(f_i\) become new unknowns. Order 1 drops the square. Order 2 keeps the products and drops the products of three. Here is a remarkable point. The squared term is small when the <b>velocity per step</b> is small, that is, at a low Mach number.</p>
+  </div><aside>\(\rho\): density. \(w_0=\tfrac23\), \(w_\pm=\tfrac16\). The viscosity is \(\nu=(\tau-\tfrac12)/3\), and the Mach number is \(\sqrt3\,u\).<br><br>We set \(\rho=1\) in the squared term.</aside></div>
+  {{fig:flow}}
+  <div class="r"><div>
+    <p>Left: within 40 steps the error of order 1 is {{v:o.005}}, {{v:o.01}} and {{v:o.02}}% at the velocities 0.05, 0.1 and 0.2. That of order 2 is {{v:t.005}}, {{v:t.01}} and {{v:t.02}}%. So the errors grow with \(u\) and with \(u^2\).</p>
+    <p>Li et al. (2023) conclude from this that the Mach number, and not the Reynolds number, limits the method. Our small test supports only the first half. Right: with the same velocity but less viscosity, the error after 200 steps is {{v:r.a}}% at \(Re={{v:re.a}}\), {{v:r.b}}% at \(Re={{v:re.b}}\) and {{v:r.c}}% at \(Re={{v:re.c}}\). The small errors of each step add up, and less viscosity removes less of them.</p>
+    <h3>The price</h3>
+    <p>Streaming moves the two factors of a product to <b>different</b> points. So order 2 needs the products of all pairs of points. For a quantum computer this doubles the number of qubits, which is little. But the collision then is no longer local, and the circuits become long. Bastida Zamora et al. (2025) propose an encoding with a local collision.</p>
+  </div><aside>One sine wave of velocity on 16 points. \(Re\) is built with its amplitude, its length and \(\nu\).<br><br>Error: root mean square of the velocity, relative to the start, largest value so far, against the same method with the squared term.<br><br>One wave of sound in one dimension is not a turbulent flow. It is only a test that we can compute completely.</aside></div>
+</section>
+
+<section class="slide" id="s-flow" data-title="Now a flow">
+  <h2>The squared velocity</h2>
+  {{eq:eq}}
+  {{fig:flow}}
+</section>
+
+<!-- ===================================================== evidence ===================================================== -->
+<section class="page" id="n-evidence" data-title="What has been shown?">
+  <h2>What has been shown?</h2>
+  <div class="r"><div>
+    <h3>Many time steps are the hard part</h3>
+    <p>Our circuit for the warm spot is lucky: its two weights add up to 1. For the linear system of a flow they usually add up to more. Then each step loses a constant factor \(p\), and \(T\) steps succeed with \(p^T\). With \(p=0.5\), twenty steps leave one run in a million. There are three ways out. One measures and loads the field again after each step. One solves all steps as a single large linear system. Or one looks for an encoding with less loss.</p>
+    <h3>Published results</h3>
+    <ul>
+      <li><b>Budinski (2021)</b> gave a circuit for drift and diffusion with two directions in one dimension and five in two. It was tested on a simulated quantum computer.</li>
+      <li><b>Sanavio and Succi (2024)</b> studied order 2 for a two-dimensional flow. It was accurate for Reynolds numbers up to about 100. One collision needs about 30&nbsp;000 gates, whatever the size of the grid. For several steps the circuit was too long.</li>
+      <li><b>Bastida Zamora et al. (2025)</b> report a probability of success near 1% for their local encoding, on a simulated quantum computer.</li>
+      <li><b>Ueno et al. (2026)</b> built a complete circuit for the flow around an obstacle with inlet, outlet and walls, on up to \(32\times32\) points at \(Re=1\), with order 1. It would need \(10^{10}\) to \(10^{12}\) of the expensive gates of an error-corrected machine.</li>
+      <li><b>Ray et al. (2026)</b> ran drift and diffusion in a given three-dimensional wind on trapped ions: \(8^3\) points, 6 steps, about 300 gates with two qubits per circuit. About 7500 of 50&nbsp;000 runs could be used. The field was read and loaded again between the steps.</li>
+    </ul>
+    <p>None of these papers shows a flow solver that is faster than an ordinary one. Li et al. (2023) call the advantage “potential”: they assume that the state can be prepared efficiently, and that only a few numbers are read.</p>
+  </div><aside>We read these papers through automatic summaries of their text, that of Budinski and that of Bastida Zamora et al. in parts only.<br><br>State of the literature: December 2026. The field moves fast.<br><br>For comparison: \(32\times32\) points with an ordinary lattice Boltzmann method need about a hundred thousand operations per step.</aside></div>
+  <div class="key">
+    <h3>To remember</h3>
+    <p>Streaming costs almost nothing. Ask how often the collision succeeds, and how the velocity squared is treated.</p>
+  </div>
+</section>
+
+<section class="slide" id="s-evidence" data-title="What has been shown?">
+  <h2>Three-dimensional drift on a real machine</h2>
+  <ul><li>\(8^3\) points, 6 steps, trapped ions (Ray et al. 2026)</li><li>About 7500 of 50&nbsp;000 runs usable</li><li>Read and loaded again between steps</li><li>The wind is given, so there is no squared velocity</li><li>No flow solver has been faster than an ordinary one</li></ul>
+</section>
+
+<section class="slide" id="s-summary" data-title="Summary">
+  <h2>Summary</h2>
+  <div class="c2 w"><div>
+    <div class="eq">\[ \varphi'(x)=k_+\,\varphi(x-1)+k_-\,\varphi(x+1) \]</div>
+    {{eq:success}}
+  </div><div>
+    <ul><li>Streaming is a shift: exact, and short.</li><li>Collision needs an ancilla and luck.</li><li>Diffusion of small spots costs many runs.</li><li>The squared velocity: small error at low Mach number and for short times.</li><li>The whole field: never faster.</li></ul>
+  </div></div>
+</section>
+
+<section class="slide" id="s-board" data-title="Empty slide">
+  <div class="space all"><span>Work space</span></div>
+</section>
+
+<!-- ===================================================== practice ===================================================== -->
+<section class="page" id="n-practice1" data-title="Practice: one step">
+  <h2>Practice</h2>
+  <p class="intro">Work on the page, then enter your answer. Each problem has hints and a full solution.</p>
+  {{prob:1}}
+  {{prob:2}}
+</section>
+<section class="page" id="n-practice2" data-title="Practice: success and products">
+  {{prob:3}}
+  {{prob:4}}
+</section>
+<section class="page" id="n-practice3" data-title="Practice: order and reading">
+  {{prob:5}}
+  {{prob:6}}
+</section>
+
+<!-- ===================================================== reference ===================================================== -->
+<section class="page" id="n-reference" data-title="Key equations and further reading">
+  <h2>Key equations</h2>
+  <div class="keyeq">
+    <div><h3>Drift and spread</h3><div>\(k_\pm=\dfrac{1\pm u}2\), \(D=\dfrac{1-u^2}2\)</div></div>
+    <div><h3>Success</h3><div>\(P=\dfrac{\sum\varphi(T)^2}{\sum\varphi(0)^2}\)</div></div>
+  </div>
+  <h3>Symbols</h3>
+  <table class="sym"><tr><td>\(f_i\), \(c_i\)</td><td>share of a direction, its velocity</td><td>\(\varphi\)</td><td>temperature or another scalar</td></tr>
+    <tr><td>\(\tau\), \(\nu\)</td><td>relaxation time, viscosity</td><td>\(k_\pm\)</td><td>weights of the two shifts</td></tr>
+    <tr><td>\(\mathbf S_\pm\)</td><td>shift by one point</td><td>\(P\), \(T\)</td><td>probability of success, steps</td></tr>
+    <tr><td>\(\theta\)</td><td>angle of the ancilla</td><td>\(n\)</td><td>qubits of the field</td></tr></table>
+  <h3>Go further</h3>
+  <ul class="refs">
+    <li><b>Playground:</b> <a href="../playgrounds/drift-and-spread.html">drift and spread</a>: watch the field and the chance of success, step by step.</li>
+    <li><b>Colab notebook:</b> <a href="{{notebook}}">a quantum lattice Boltzmann method in NumPy</a>, with the circuit gate by gate and the linear system for a flow.</li>
+    <li>L. Budinski, “Quantum algorithm for the advection–diffusion equation simulated with the lattice Boltzmann method,” <i>Quantum Information Processing</i> 20, 57, 2021.</li>
+    <li>X. Li et al., “Potential quantum advantage for simulation of fluid dynamics,” arXiv:2303.16550, 2023.</li>
+    <li>C. Sanavio and S. Succi, “Lattice Boltzmann–Carleman quantum algorithm and circuit for fluid flows at moderate Reynolds number,” arXiv:2310.17973, 2024.</li>
+    <li>A. D. Bastida Zamora, L. Budinski, V. Lahtinen and P. Sagaut, “Quantum lattice Boltzmann method for several time steps: A local Carleman linearization algorithm,” arXiv:2511.13072, 2025.</li>
+    <li>K. Ueno, K. Kanno and Y. Lee, “A demonstration of quantum circuit implementation for obstacle flow using Carleman-linearized lattice Boltzmann method,” arXiv:2605.28135, 2026.</li>
+    <li>S. Ray et al., “Quantum lattice Boltzmann solutions for transport under 3D spatially varying advection on trapped ion hardware,” arXiv:2604.28121, 2026.</li>
+    <li>T. Krüger et al., <i>The Lattice Boltzmann Method: Principles and Practice</i>, Springer, 2017.</li>
+  </ul>
+</section>

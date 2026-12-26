@@ -1,0 +1,9 @@
+{
+  "linear": "\\mathbf A\\,\\boldsymbol x=\\boldsymbol b,\\qquad\\text{calls of }\\mathbf A\\;\\approx\\;\\kappa\\,\\ln\\frac1\\varepsilon,\\qquad\\kappa=\\frac{|\\lambda|_{\\max}}{|\\lambda|_{\\min}}",
+  "poisson": "\\kappa\\approx\\frac{4\\,(n_x+1)^2}{\\pi^2}",
+  "decay": "\\frac{\\partial u}{\\partial t}=\\nu\\,\\frac{\\partial^2u}{\\partial x^2},\\qquad P=\\frac{\\|\\boldsymbol u(T)\\|^2}{\\|\\boldsymbol u(0)\\|^2}",
+  "modes": "u=\\sum_{k=1}^{K}a_k(t)\\sin kx,\\qquad\\frac{\\mathrm da_k}{\\mathrm dt}=-\\nu k^2a_k+\\sum_{i,j}B_{kij}\\,a_ia_j",
+  "carleman": "\\frac{\\mathrm d}{\\mathrm dt}\\begin{pmatrix}\\boldsymbol y_1\\\\\\boldsymbol y_2\\\\\\boldsymbol y_3\\end{pmatrix}=\\begin{pmatrix}\\mathbf A_{11}&\\mathbf A_{12}&0\\\\0&\\mathbf A_{22}&\\mathbf A_{23}\\\\0&0&\\mathbf A_{33}\\end{pmatrix}\\begin{pmatrix}\\boldsymbol y_1\\\\\\boldsymbol y_2\\\\\\boldsymbol y_3\\end{pmatrix},\\qquad\\begin{aligned}\\boldsymbol y_1&=(a_i)\\\\\\boldsymbol y_2&=(a_ia_j)\\\\\\boldsymbol y_3&=(a_ia_ja_k)\\end{aligned}",
+  "one": "\\frac{\\mathrm da}{\\mathrm dt}=-\\nu a-\\beta a^2,\\qquad\\frac{\\mathrm d(a^2)}{\\mathrm dt}=-2\\nu\\,a^2-2\\beta\\,a^3",
+  "ae": "\\varepsilon_{\\text{count}}=\\sqrt{\\frac{p\\,(1-p)}{N}},\\qquad\\varepsilon_{\\text{AE}}\\le\\frac{2\\pi\\sqrt{p\\,(1-p)}}{M}+\\frac{\\pi^2}{M^2}"
+}

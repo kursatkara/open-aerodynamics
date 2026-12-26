@@ -1,0 +1,245 @@
+<!-- One source for the notes and the slides. The comment at the top of ../thin-airfoil-theory/section.html lists what can be used. -->
+
+<!-- ===================================================== the idea ===================================================== -->
+<section class="page" id="n-idea" data-title="The idea">
+  <div class="first">
+    <p class="eyebrow">Quantum computing for fluid dynamics</p>
+    <h1>Qubits and Measurement</h1>
+    <dl class="facts">
+      <div><dt>Level</dt><dd>Advanced undergraduate and graduate. No quantum mechanics needed.</dd></div>
+      <div><dt>Before you start</dt><dd>Vectors, matrices, probability. The idea of a grid.</dd></div>
+      <div><dt>Afterwards you can</dt><dd>store a velocity profile in qubits, move it with a small circuit, and compute how many measurements it takes to read it.</dd></div>
+    </dl>
+  </div>
+  <div class="r"><div>
+    <h2>The idea</h2>
+    <p>A flow on a grid is a long list of numbers. An ordinary computer needs one place in its memory for each of them. The state of \(n\) <b>qubits</b> consists of \(2^n\) numbers, called <b>amplitudes</b>. Three qubits hold 8 velocities, and 30 qubits hold a billion.</p>
+    {{eq:encode}}
+    <p>The amplitudes are the velocities divided by the length of the whole vector. We have to keep this length \(\|\boldsymbol u\|\) on paper, because the sum of all squared amplitudes is always 1.</p>
+  </div><aside>\(M\): number of grid points, \(n\): number of qubits.<br><br>In general amplitudes are complex numbers. Real ones are enough for this section.</aside></div>
+  {{fig:store}}
+  <div class="r"><div>
+    <p>This is where the excitement about quantum computers in fluid dynamics comes from. And here is the catch: <b>nobody can look at the amplitudes</b>. A measurement returns the name of one grid point, at random, and destroys the state. This section shows both sides.</p>
+  </div><aside>We compute everything here on an ordinary computer. For a few qubits this is easy. For 50 it is no longer possible.</aside></div>
+</section>
+
+<section class="slide title" id="s-title" data-title="Qubits and measurement">
+  <p class="eyebrow">Quantum computing for fluid dynamics</p>
+  <h2>Qubits and Measurement</h2>
+  <p class="big">30 qubits can hold a billion velocities. Can we read them?</p>
+  {{fig:store}}
+</section>
+
+<!-- ===================================================== one qubit ===================================================== -->
+<section class="page" id="n-qubit" data-title="One qubit">
+  <h2>One qubit</h2>
+  <div class="r"><div>
+    <p>A bit is 0 or 1. A qubit has an amplitude for each of the two, at the same time. This is called <b>superposition</b>:</p>
+    {{eq:qubit}}
+  </div><aside>\(|0\rangle\), \(|1\rangle\): the two states that a measurement can give.</aside></div>
+  {{fig:qubit}}
+  <div class="r"><div>
+    <p>There are only two things that we can do with it. A <b>gate</b> multiplies the amplitudes by a matrix that keeps the length 1. For real amplitudes this is a rotation or a reflection:</p>
+    {{eq:gates}}
+    <p>And a <b>measurement</b> gives the result \(j\) with the probability</p>
+    {{eq:born}}
+    <p>After it, the qubit is in the state that was found. The amplitudes are lost.</p>
+    <h3>Example 1: two velocities</h3>
+    <p class="problem">One qubit holds the velocities 3 and 4 m/s of two points. Find the amplitudes, the probabilities, and the angle \(\theta\) of the gate \(\mathbf R\) that makes this state from \(|0\rangle\).</p>
+    <div class="eq">\[ \|\boldsymbol u\|=5\text{ m/s},\qquad a=(0.6,\,0.8),\qquad P=(0.36,\,0.64) \]</div>
+    <div class="eq">\[ \theta=2\arccos0.6=106^\circ \]</div>
+    <p>Amplitudes can be negative. With \(-4\) m/s the probabilities would be the same. A direct measurement shows the <b>size</b> of a velocity, never its direction.</p>
+  </div><aside>\(\mathbf R(\theta)\) turns the arrow by \(\theta/2\).<br><br>\(\mathbf H\), the Hadamard gate, makes two equal amplitudes from \(|0\rangle\).<br><br>Every gate can be undone. Remember this for viscosity, which cannot.</aside></div>
+</section>
+
+<section class="slide" id="s-qubit" data-title="One qubit">
+  <h2>One qubit: turn it, or measure it</h2>
+  {{eq:qubit}}
+  {{fig:qubit}}
+</section>
+
+<section class="slide" id="s-example1" data-title="Example 1">
+  <h2>Example 1: two velocities</h2>
+  {{eq:born}}
+  <p>One qubit holds 3 and 4 m/s. Amplitudes? Probabilities? What changes for \(-4\) m/s?</p>
+  <div class="space"><span>Notes</span></div>
+</section>
+
+<!-- ===================================================== many qubits ===================================================== -->
+<section class="page" id="n-many" data-title="Many qubits move a flow">
+  <h2>Many qubits move a flow</h2>
+  <div class="r"><div>
+    <p>We write the number of a grid point in binary form. Each digit is one qubit. A gate on one qubit changes <b>all</b> \(2^n\) amplitudes at once. With <b>controls</b> it changes only those in which other qubits are 1.</p>
+    <p>That is enough for the simplest flow equation, a profile that moves with the constant velocity \(c\):</p>
+    {{eq:advect}}
+    <p>If the profile moves by one cell in each time step, the exact solution is a shift of all values. In binary form this is “add 1 to \(j\)”: the lowest digit always flips, and the next one flips if all digits below it were 1.</p>
+  </div><aside>The point that leaves on the right comes back on the left: periodic boundary.</aside></div>
+  {{fig:shift}}
+  <div class="r"><div>
+    <p>An ordinary computer moves \(M\) numbers. The circuit needs \(n=\log_2M\) gates with controls. For a grid of \(4096^3\) points and 36 qubits, 12 gates move the whole flow by one cell in one direction.</p>
+    <h3>Example 2: watch the binary numbers</h3>
+    <p class="problem">Follow the amplitude of the state 011 through the three gates.</p>
+    <p>Both lower qubits are 1, so gate 1 flips the highest: 111. The lowest is 1, so gate 2 flips the middle one: 101. Gate 3 flips the lowest: <b>100</b>. In decimal numbers, 3 has become 4.</p>
+    <h3>Entangled</h3>
+    <p>If each qubit had only its own two amplitudes, \(n\) qubits would hold \(2n\) numbers, not \(2^n\). Most states cannot be described qubit by qubit. Such qubits are <b>entangled</b>, and gates with controls make them so. Without entanglement an ordinary computer could follow everything.</p>
+  </div><aside>A gate with many controls has to be built from gates on two qubits. This takes a number that grows with the number of controls.<br><br>The gates have to run in this order. Why?</aside></div>
+</section>
+
+<section class="slide" id="s-shift" data-title="A circuit that moves a flow">
+  <h2>Three gates move eight velocities</h2>
+  {{eq:advect}}
+  {{fig:shift}}
+</section>
+
+<!-- ===================================================== read ===================================================== -->
+<section class="page" id="n-read" data-title="Reading the answer">
+  <h2>Reading the answer</h2>
+  <div class="r"><div>
+    <p>One run of the circuit and one measurement give one grid point. So we run everything \(N\) times, count how often each point appears, \(h_j\), and estimate:</p>
+    {{eq:read}}
+  </div><aside>\(\varepsilon\): expected error of all sizes together, as a root mean square, divided by that of the velocity. It holds if most points get several counts.</aside></div>
+  {{fig:shots}}
+  <div class="r"><div>
+    <p>The errors here are {{v:e.0}}%, {{v:e.1}}% and {{v:e.2}}%. A hundred times more runs make the error ten times smaller, as always with random samples. The new point is the \(M\) in the formula: the shots are spread over all points of the grid.</p>
+    <h3>Example 3: a billion points</h3>
+    <p class="problem">30 qubits hold a flow on \(2^{30}\) points. How many runs give all velocities with an error of 1%? How long does this take, if one run needs 1 µs?</p>
+    <div class="eq">\[ N=\frac{M}{4\varepsilon^2}=\frac{2^{30}}{4\cdot10^{-4}}={{v:big.n}}\cdot10^{12},\qquad N\cdot1\text{ µs}={{v:big.d}}\text{ days} \]</div>
+    <p>1 µs is very short. A single cycle of error correction takes about as long on a present machine. <b>Reading the whole field costs more than the grid has points.</b> The advantage of the compact storage is gone.</p>
+  </div><aside>Why \(M/(4\varepsilon^2)\)? The count \(h_j\) scatters by \(\sqrt{h_j}\). So \(\sqrt{h_j}\) itself scatters by \(\frac12\), whatever \(h_j\) is. Every velocity has the error \(\|\boldsymbol u\|/(2\sqrt N)\), and \(\|\boldsymbol u\|=\sqrt M\,u_{\text{rms}}\).</aside></div>
+</section>
+
+<section class="slide" id="s-read" data-title="Reading the answer">
+  <h2>One run, one grid point</h2>
+  {{eq:read}}
+  {{fig:shots}}
+</section>
+
+<section class="slide" id="s-example3" data-title="Example 3">
+  <h2>Example 3: a billion points</h2>
+  <p>\(M=2^{30}\), \(\varepsilon=1\%\), one run in 1 µs. How many runs? How long?</p>
+  <div class="space"><span>Notes</span></div>
+</section>
+
+<section class="page" id="n-explore" data-title="See it change">
+  <h2>See it change</h2>
+  {{fig:live}}
+  <div class="r"><div>
+    <h3>Try this</h3>
+    <ol>
+      <li>Keep 1000 measurements and add one qubit after the other. What happens to the error?</li>
+      <li>Find the number of measurements for an error of 5% with 5 qubits, and with 7. Compare with the formula.</li>
+      <li>Take profile 2, a shear layer. Which part of the answer is wrong, however often you measure?</li>
+      <li>Where in the jet is the <b>relative</b> error of a single velocity largest?</li>
+    </ol>
+  </div><aside>Profiles: 1 jet, 2 shear layer, 3 wave, 4 vortex.</aside></div>
+  <div class="lines"><span>What I found</span></div>
+</section>
+
+<section class="slide" id="s-live" data-title="Live: read a flow">
+  <h2>How many shots for this flow?</h2>
+  {{fig:live}}
+</section>
+
+<!-- ===================================================== one number ===================================================== -->
+<section class="page" id="n-one" data-title="Ask for one number">
+  <h2>Ask for one number</h2>
+  <div class="r"><div>
+    <p>Engineers rarely need a billion velocities. They need a drag, a mean, a maximum. A circuit can collect such a number in <b>one</b> amplitude before the measurement. The simplest case is the mean velocity. We apply \(\mathbf H\) to every qubit. Then the amplitude of the state \(00\ldots0\) is the sum of all amplitudes, divided by \(\sqrt M\):</p>
+    {{eq:mean}}
+    <p>We count how often all qubits are 0. The number of runs depends on the accuracy, but <b>not on the grid</b>.</p>
+  </div><aside>This also shows <b>interference</b>: amplitudes of many states add, and those with different signs cancel.</aside></div>
+  {{fig:cost}}
+  <div class="r"><div>
+    <h3>Example 4: signs come back</h3>
+    <p class="problem">Two points have the velocities \((1,1)\) or \((1,-1)\) m/s. Which results are possible after \(\mathbf H\)?</p>
+    <div class="eq">\[ \mathbf H\,\frac1{\sqrt2}\begin{pmatrix}1\\1\end{pmatrix}=\begin{pmatrix}1\\0\end{pmatrix},\qquad\mathbf H\,\frac1{\sqrt2}\begin{pmatrix}1\\-1\end{pmatrix}=\begin{pmatrix}0\\1\end{pmatrix} \]</div>
+    <p>A direct measurement cannot tell the two flows apart. After one gate, one measurement can. The art of a quantum algorithm is to arrange the interference so that the answer appears with a high probability.</p>
+  </div><aside>“It tries all solutions at once” is not a good description. All amplitudes change at once, but only one result comes out.</aside></div>
+  <div class="key">
+    <h3>To remember</h3>
+    <p>Storing is cheap, reading is expensive. A quantum computer can help only with questions that have a short answer.</p>
+  </div>
+</section>
+
+<section class="slide" id="s-one" data-title="Ask for one number">
+  <h2>The field, or one number?</h2>
+  {{fig:cost}}
+  <p class="ask">Which three numbers would you ask for in a flow around a wing?</p>
+</section>
+
+<!-- ===================================================== machines ===================================================== -->
+<section class="page" id="n-machines" data-title="Real machines">
+  <h2>Real machines</h2>
+  <div class="r"><div>
+    <p>Our qubits were perfect. Real ones lose their state, and every gate has an error. If one gate in 500 fails, a circuit with 300 gates runs without any failure in only {{v:fid}}% of the cases. Flow simulations will need many millions of gates.</p>
+    <h3>Error correction</h3>
+    <p>The way out is to spread one <b>logical</b> qubit over many <b>physical</b> ones, to look for errors all the time, and to repair them. This helps only if the hardware is good enough to begin with. Then a larger code gives fewer errors.</p>
+    <ul>
+      <li><b>Google Quantum AI (2024)</b> held one logical qubit in 101 physical ones, with an error of 0.14% per cycle of 1.1 µs. Each step to a larger code halved the error.</li>
+      <li><b>Wang, Shen et al. (2026)</b> ran two logical qubits in 125 physical ones, with gates between them and a first small algorithm. Errors: about 3% per cycle.</li>
+      <li><b>Ray et al. (2026)</b> followed a transported scalar on \(8\times8\times8\) points for 6 steps, with trapped ions and without error correction. A circuit had about 300 gates on pairs of qubits. After each step the state was measured and loaded again.</li>
+    </ul>
+    <p>These are good results, and they are small. The third one is a flow problem that any phone solves in less than a millisecond. The authors say the same: they test methods for later machines.</p>
+    <h3>What to expect from this part</h3>
+    <p>The next sections use perfect qubits and ask what an algorithm could do <b>in principle</b>: solve flow equations, run a lattice Boltzmann method, and beat an ordinary computer. If the answer is no for perfect qubits, better hardware does not change it.</p>
+  </div><aside>\(0.998^{300}={{v:fid}}\%\)<br><br>We read the second and third paper through automatic summaries of their text, and the abstract of the first.<br><br>The third problem has 512 unknowns, 7 operations per point and 6 steps.<br><br>State of the literature: December 2026. The numbers of qubits grow every year.</aside></div>
+</section>
+
+<section class="slide" id="s-machines" data-title="Real machines">
+  <h2>Real machines in 2026</h2>
+  <ul><li>101 physical qubits make one logical one, error 0.14% per cycle</li><li>A scalar on 512 points, 6 steps, on trapped ions</li><li>Useful flows need millions of gates, so error correction</li></ul>
+  <p class="ask">Is a result on 512 points a failure or a success?</p>
+</section>
+
+<section class="slide" id="s-summary" data-title="Summary">
+  <h2>Summary</h2>
+  <div class="c2 w"><div>
+    {{eq:born}}
+    {{eq:read}}
+  </div><div>
+    <ul><li>\(n\) qubits hold \(2^n\) amplitudes.</li><li>Gates turn the state, and can be undone.</li><li>A measurement gives one point and ends the run.</li><li>The whole field costs \(M/(4\varepsilon^2)\) runs.</li><li>Ask for one number.</li></ul>
+  </div></div>
+</section>
+
+<section class="slide" id="s-board" data-title="Empty slide">
+  <div class="space all"><span>Work space</span></div>
+</section>
+
+<!-- ===================================================== practice ===================================================== -->
+<section class="page" id="n-practice1" data-title="Practice: amplitudes and qubits">
+  <h2>Practice</h2>
+  <p class="intro">Work on the page, then enter your answer. Each problem has hints and a full solution.</p>
+  {{prob:1}}
+  {{prob:2}}
+</section>
+<section class="page" id="n-practice2" data-title="Practice: shots and interference">
+  {{prob:3}}
+  {{prob:4}}
+</section>
+<section class="page" id="n-practice3" data-title="Practice: the mean and noise">
+  {{prob:5}}
+  {{prob:6}}
+</section>
+
+<!-- ===================================================== reference ===================================================== -->
+<section class="page" id="n-reference" data-title="Key equations and further reading">
+  <h2>Key equations</h2>
+  <div class="keyeq">
+    <div><h3>Encoding</h3><div>\(a_j=u_j/\|\boldsymbol u\|\), \(M=2^n\)</div></div>
+    <div><h3>Reading the field</h3><div>\(N=\dfrac{M}{4\varepsilon^2}\)</div></div>
+  </div>
+  <h3>Symbols</h3>
+  <table class="sym"><tr><td>\(a_j\)</td><td>amplitude of the state \(j\)</td><td>\(P(j)\)</td><td>probability of the result \(j\)</td></tr>
+    <tr><td>\(n\), \(M\)</td><td>qubits, grid points</td><td>\(N\), \(h_j\)</td><td>runs, counts</td></tr>
+    <tr><td>\(\mathbf H\), \(\mathbf R(\theta)\)</td><td>gates</td><td>\(\varepsilon\)</td><td>relative error</td></tr></table>
+  <h3>Go further</h3>
+  <ul class="refs">
+    <li><b>Playground:</b> <a href="../playgrounds/read-the-flow.html">read the flow</a>: spend your measurements wisely.</li>
+    <li><b>Colab notebook:</b> <a href="{{notebook}}">A quantum computer in NumPy</a>: gates, the shift circuit, measurements and noise in a few lines.</li>
+    <li>M. A. Nielsen and I. L. Chuang, <i>Quantum Computation and Quantum Information</i>, Cambridge University Press, 2010.</li>
+    <li>S. Aaronson, “Read the fine print,” <i>Nature Physics</i> 11, 2015. On loading and reading.</li>
+    <li>Google Quantum AI and Collaborators, “Quantum error correction below the surface code threshold,” <i>Nature</i> 638, 2025 (online 2024).</li>
+    <li>Y. Wang, F. Shen et al., “A superconducting surface-code processor with lattice-surgery logical operations,” arXiv:2606.06598, 2026.</li>
+    <li>S. Ray et al., “Quantum lattice Boltzmann solutions for transport under 3D spatially varying advection on trapped-ion hardware,” arXiv:2604.28121, 2026.</li>
+  </ul>
+</section>

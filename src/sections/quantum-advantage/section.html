@@ -1,0 +1,240 @@
+<!-- One source for the notes and the slides. The comment at the top of ../thin-airfoil-theory/section.html lists what can be used. -->
+
+<!-- ===================================================== the idea ===================================================== -->
+<section class="page" id="n-idea" data-title="The idea">
+  <div class="first">
+    <p class="eyebrow">Quantum computing for fluid dynamics</p>
+    <h1>Where Could a Quantum Computer Help?</h1>
+    <dl class="facts">
+      <div><dt>Level</dt><dd>Graduate.</dd></div>
+      <div><dt>Before you start</dt><dd>Qubits and measurement. The sections on quantum solvers and on lattice Boltzmann methods help.</dd></div>
+      <div><dt>Afterwards you can</dt><dd>add up the full cost of a quantum computation and judge a claim of a quantum advantage.</dd></div>
+    </dl>
+  </div>
+  <div class="r"><div>
+    <h2>The idea</h2>
+    <p>A circuit with 40 gates may move a trillion numbers. That sounds like the end of all flow solvers. But a computation is a chain, and the circuit is only its middle:</p>
+  </div></div>
+  {{fig:chain}}
+  {{eq:total}}
+  <div class="r"><div>
+    <p>One run gives one measured result. So the whole chain is repeated \(R/P\) times. A claim of an advantage is about the <b>whole</b> time \(t\), compared with the <b>best</b> ordinary method for the <b>same</b> answer. On these pages we go through the chain, and then ask which problems in aerodynamics could pass.</p>
+  </div><aside>\(R\): number of successful runs that the answer needs.<br>\(P\): probability that a run succeeds.<br><br>State of the literature: December 2026.</aside></div>
+</section>
+
+<section class="slide title" id="s-title" data-title="Where could a quantum computer help?">
+  <p class="eyebrow">Quantum computing for fluid dynamics</p>
+  <h2>Where Could a Quantum Computer Help?</h2>
+  <p class="big">Load, compute, read. And again.</p>
+  {{fig:chain}}
+</section>
+
+<!-- ===================================================== load ===================================================== -->
+<section class="page" id="n-load" data-title="Loading">
+  <h2>Loading</h2>
+  <div class="r"><div>
+    <p>\(n\) qubits hold \(2^n\) amplitudes, but every gate has only a few adjustable numbers. So a field <b>without structure</b> needs about \(2^n\) gates.</p>
+    <h3>Example 1: a measured wind field</h3>
+    <p class="problem">\(2^{30}\) values without structure, 10 µs per gate, \(10^4\) runs. How long does the loading take?</p>
+    <div class="eq">\[ 2^{30}\cdot10^{-5}\text{ s}={{v:l.h}}\text{ h per run},\qquad10^4\text{ runs: }{{v:l.y}}\text{ years} \]</div>
+    <p><b>Smooth</b> fields are different. Split the qubits into two halves. The first half says in which block a point lies, \(x_1\), and the second where in the block, \(x_2\). Then write the field as a sum of products:</p>
+    {{eq:load}}
+  </div><aside>One gate after the other. With many extra qubits the gates can run side by side, and the time falls. Then the qubits number about \(2^n\).<br><br>The sum is the singular value decomposition of the field, written as a matrix. \(\chi\) also limits what an ordinary computer has to store. Fields with small \(\chi\) at every cut are called tensor trains or matrix product states.</aside></div>
+  {{fig:load}}
+  <div class="r"><div>
+    <p>On 1024 points a vortex or a shear layer needs only {{v:s.vortex}} products for an error below 1%. A turbulent signal needs {{v:w1}} of 32, and still {{v:w10}} for 10%.</p>
+    <p>So a uniform stream, a jet or a boundary layer profile can be loaded with a short circuit. A turbulent field cannot, at least not in this way. There is a second lesson. If \(\chi\) stays small during the <b>whole</b> computation, an ordinary computer can use the same products, and no quantum computer is needed.</p>
+  </div><aside>Turbulent signal: 500 waves with random phases and a spectrum \(k^{-5/3}\), on 1024 points. Median of 20 signals. For 1% they need {{v:lo}} to {{v:hi}}.</aside></div>
+</section>
+
+<section class="slide" id="s-load" data-title="Loading">
+  <h2>Smooth fields load fast, turbulence does not</h2>
+  {{fig:load}}
+</section>
+
+<section class="slide" id="s-example1" data-title="Example 1">
+  <h2>Example 1: a measured wind field</h2>
+  <p>\(2^{30}\) values, 10 µs per gate, \(10^4\) runs. How long does the loading take?</p>
+  <div class="space"><span>Notes</span></div>
+</section>
+
+<!-- ===================================================== read ===================================================== -->
+<section class="page" id="n-read" data-title="Reading">
+  <h2>Reading</h2>
+  <div class="r"><div>
+    {{eq:read}}
+    <p>\(M\) is the number of grid points. The <b>whole field</b> needs a number of runs that grows with \(M\), and each run needs at least one gate. So the quantum computer already does more work than it takes to write the field down. For a flow whose cost is proportional to \(M\) there is nothing left to win.</p>
+    <p><b>One number</b>, such as the drag, needs \(1/\varepsilon^2\) runs whatever the grid is. Amplitude estimation lowers this to about \(1/\varepsilon\) calls, but in one long circuit.</p>
+    <h3>What do engineers want?</h3>
+    <ul>
+      <li><b>A few numbers:</b> lift, drag, mean heat flux at a point, the probability that a gust exceeds a limit. Possible in principle.</li>
+      <li><b>A picture of the flow</b>, a film, a data set to train a network: the whole field. Not a task for a quantum computer.</li>
+      <li><b>A spectrum or a time series:</b> each instant is measured alone, and the measurement destroys the state. So every point of the series costs its own runs from the start.</li>
+    </ul>
+    <h3>Questions about size</h3>
+    <p>The two ends of the chain also limit how much data may go in and out. Hoefler et al. (2023) estimate that a future quantum computer reads and writes about 10,000 times slower than one graphics card. Their advice is short: big computation on <b>small data</b>.</p>
+  </div><aside>\(\varepsilon\): error relative to the largest possible value. The drag is a small part of the forces that act on the cells, so 1% of the drag may need \(\varepsilon\ll1\%\).<br><br>Aaronson (2015) wrote a short and very readable list of such “fine print” for linear systems.</aside></div>
+  <div class="lines"><span>Notes</span></div>
+</section>
+
+<section class="slide" id="s-read" data-title="Reading">
+  <h2>What do you want to know?</h2>
+  {{eq:read}}
+  <ul><li>Drag, lift, one heat flux: possible in principle</li><li>The whole field: never</li><li>A time series: new runs for every instant</li></ul>
+</section>
+
+<!-- ===================================================== break-even ===================================================== -->
+<section class="page" id="n-cross" data-title="Break-even">
+  <h2>Break-even</h2>
+  <div class="r"><div>
+    <p>Suppose an ordinary computer needs \(N\) evaluations, and a quantum computer only \(N^{1/p}\) calls: quadratic for \(p=2\), cubic for \(p=3\). A call takes the time \(t_q\), an evaluation \(t_c\). Both need the same time when</p>
+    {{eq:cross}}
+    <h3>Example 2: a quadratic speedup</h3>
+    <p class="problem">One call has 100 Toffoli gates of 170 µs each, in total \(t_q=17\) ms. An ordinary core needs \(t_c=33\) ns. When does the quantum computer win?</p>
+    <div class="eq">\[ t^*=0.017\text{ s}\cdot\frac{0.017}{3.3\cdot10^{-8}}={{v:q.h}}\text{ h},\qquad N^*={{v:q.n}}\cdot10^{11} \]</div>
+  </div><aside>These times are those of Babbush et al. (2021), for a quantum computer with error correction. We get their break-even time of a few hours.<br><br>Toffoli gate: a gate with two control qubits. With error correction it is the expensive one.<br><br>The formula has no loading and no repeated runs yet.</aside></div>
+  {{fig:cross}}
+  <div class="r"><div>
+    <p>Before {{v:q.h}} hours the quantum computer is <b>slower</b>, although its method is better. And {{v:q.h}} hours against <b>one</b> core is no fair race. With 1000 cores the break-even moves to {{v:k.d}} days without a single error. A cubic speedup needs {{v:c.s}} seconds, or about six minutes against 1000 cores. So the power \(p\) matters more than anything else.</p>
+    <p>Mean values, integrals and random sampling get at most a quadratic speedup from amplitude estimation. This includes the flow solvers built on it.</p>
+  </div></div>
+</section>
+
+<section class="slide" id="s-cross" data-title="Break-even">
+  <h2>A better method on a slower machine</h2>
+  {{fig:cross}}
+</section>
+
+<section class="slide" id="s-example2" data-title="Example 2">
+  <h2>Example 2: when does a quadratic speedup pay?</h2>
+  {{eq:cross}}
+  <p>\(t_q=17\) ms, \(t_c=33\) ns, \(p=2\). And with 1000 cores?</p>
+  <div class="space"><span>Notes</span></div>
+</section>
+
+<section class="page" id="n-explore" data-title="See it change">
+  <h2>See it change</h2>
+  {{fig:live}}
+  <div class="r"><div>
+    <h3>Try this</h3>
+    <ol>
+      <li>Start with a quadratic speedup. How fast must a call be for a break-even after one minute?</li>
+      <li>Set the cores to \(10^4\), like a large cluster. Which power \(p\) wins within a day?</li>
+      <li>Set \(10^4\) runs for an answer with 1% error. What happens to the break-even?</li>
+      <li>Find the smallest \(p\) that beats a million cores within a week with a call of 10 ms and one run.</li>
+    </ol>
+  </div><aside>Black: ordinary computer, 33 ns per evaluation and core. Orange: quantum computer.<br><br>The values of the sliders are powers of ten.</aside></div>
+  <div class="lines"><span>What I found</span></div>
+</section>
+
+<section class="slide" id="s-live" data-title="Live: break-even">
+  <h2>When does the quantum computer win?</h2>
+  {{fig:live}}
+</section>
+
+<!-- ===================================================== turbulence ===================================================== -->
+<section class="page" id="n-turbulence" data-title="Turbulent flow">
+  <h2>Turbulent flow</h2>
+  <div class="r"><div>
+    <p>A direct simulation of turbulence needs a number of operations of about \(Re^3\). Two studies follow the whole chain for the drag of a body or a similar mean value, with a linearized lattice Boltzmann method:</p>
+    {{eq:re}}
+    {{eq:bound}}
+  </div><aside>\(Re^{9/4}\) points times \(Re^{3/4}\) time steps.<br><br>Lewis et al. (2024): for the state itself, chaos makes the cost of every quantum method exponential in the simulated time.</aside></div>
+  {{fig:gain}}
+  <div class="r"><div>
+    <p><b>Penuel et al. (2024)</b> counted the gates for the drag of a sphere, with ship hulls in mind. They found \(10^{21}\) to \(10^{39}\) logical qubits times gates. Suppose a machine has 10,000 logical qubits and does one of these gates every microsecond. Then the smallest case takes {{v:pen}}&nbsp;000 years. The reason is general: a finer grid needs smaller time steps, and the steps have to be done one after the other. This removes the exponential advantage.</p>
+    <p><b>Jennings et al. (2025)</b> proved an upper limit for the gain of their method, \(Re^{9/8}\) in three dimensions. Their numerical tests in two dimensions gave a much smaller gain, \(Re^{0.31}\). They expect a modest advantage at best, for selected mean values and if large errors are allowed.</p>
+    <p>Ten times the Reynolds number gives a factor of {{v:g}} with the estimate. At \(Re=10^8\) the gain is {{v:g8}}, while a gate is millions of times slower than an ordinary operation. <b>And nobody computes a ship with a direct simulation.</b> Large eddy simulation with wall models, or averaged equations, give the drag with far less work. This is the comparison that counts.</p>
+  </div><aside>The figure sets all constant factors to 1. The red line is a gate that is \(10^7\) times slower.<br><br>In two dimensions: \(Re^{2.25}\) against \(Re^{1.936}\).<br><br>Both methods work only while the linearized equations converge.<br><br>We read these papers through automatic summaries of their text.</aside></div>
+</section>
+
+<section class="slide" id="s-turbulence" data-title="Turbulent flow">
+  <h2>Turbulence: the gain grows slowly</h2>
+  {{eq:re}}
+  {{fig:gain}}
+</section>
+
+<!-- ===================================================== evidence ===================================================== -->
+<section class="page" id="n-evidence" data-title="Where is it realistic?">
+  <h2>Where is it realistic?</h2>
+  <div class="r"><div>
+    <p>A good candidate has small data at both ends, much computation in the middle, a speedup better than quadratic, and no good ordinary method. Turbulent flow and weather fail this test today, as Hoefler et al. (2023) state by name.</p>
+    <h3>Molecules</h3>
+    <p>The best candidates are problems that are <b>quantum mechanical themselves</b>, such as the energy of electrons in a molecule. In aerodynamics they appear at the edge: reaction rates of hot air in hypersonic flow, catalytic walls of a heat shield, better batteries for drones. The quantum computer would deliver a few numbers, and an ordinary flow solver would use them.</p>
+    <p>Even here the race is open. Koh et al. (2026) compared seven hard molecules. The quantum computer of the future was the faster one in all seven. But at 7000 dollars per hour it was clearly the more expensive one in six of them.</p>
+    <h3>The machines</h3>
+    <ul>
+      <li><b>One logical qubit:</b> Google (2024) built one from 101 physical qubits. Its error was 0.14% per cycle of 1.1 µs. The drag of the sphere above would need thousands of them, and \(10^{17}\) gates without one error.</li>
+      <li><b>Speed:</b> an error-corrected gate takes many cycles, and an ordinary processor does \(10^{12}\) or more operations in a second.</li>
+    </ul>
+    <h3>What to do now</h3>
+    <p>For research: work on loading, on reading few numbers, and on linear forms of flow equations that converge. For engineering: use ordinary computers. And there is a gain already. The compressed fields of the loading problem, tensor trains, are now used on <b>ordinary</b> computers. Gourianov et al. (2025) computed the probabilities of concentrations in a turbulent mixture with them.</p>
+  </div><aside>We know of no published stagnation heating or reaction rate of a hypersonic flow that a quantum computer has computed better. This is an outlook, not a result.<br><br>Koh et al. assumed a cycle of 100 µs, and 1.3 to 6.1 million physical qubits in their simpler model. For the seventh molecule the answer depends on how the ordinary method is extrapolated.<br><br>We read these papers through automatic summaries of their text.</aside></div>
+  <div class="key">
+    <h3>To remember</h3>
+    <p>Ask for the whole time: load, compute, read, repeat. Then compare it with the best ordinary method for the same answer.</p>
+  </div>
+</section>
+
+<section class="slide" id="s-evidence" data-title="Where is it realistic?">
+  <h2>A good candidate has</h2>
+  <ul><li>small data in, few numbers out,</li><li>much computation in the middle,</li><li>a speedup better than quadratic,</li><li>no good ordinary method.</li></ul>
+  <p>Molecules: perhaps. Turbulent flow: not with the methods of today.</p>
+</section>
+
+<section class="slide" id="s-summary" data-title="Summary">
+  <h2>Summary</h2>
+  <div class="c2 w"><div>
+    {{eq:total}}
+    <div class="eq">\[ t^*=t_q\left(\frac{t_q}{t_c}\right)^{\frac1{p-1}} \]</div>
+  </div><div>
+    <ul><li>Loading: cheap for smooth fields only.</li><li>Reading: a few numbers, never the field.</li><li>Quadratic is not enough.</li><li>Turbulence: a small gain, slow gates.</li><li>Molecules are the better candidates.</li></ul>
+  </div></div>
+</section>
+
+<section class="slide" id="s-board" data-title="Empty slide">
+  <div class="space all"><span>Work space</span></div>
+</section>
+
+<!-- ===================================================== practice ===================================================== -->
+<section class="page" id="n-practice1" data-title="Practice: loading">
+  <h2>Practice</h2>
+  <p class="intro">Work on the page, then enter your answer. Each problem has hints and a full solution.</p>
+  {{prob:1}}
+  {{prob:2}}
+</section>
+<section class="page" id="n-practice2" data-title="Practice: break-even">
+  {{prob:3}}
+  {{prob:4}}
+</section>
+<section class="page" id="n-practice3" data-title="Practice: turbulence and errors">
+  {{prob:5}}
+  {{prob:6}}
+</section>
+
+<!-- ===================================================== reference ===================================================== -->
+<section class="page" id="n-reference" data-title="Key equations and further reading">
+  <h2>Key equations</h2>
+  <div class="keyeq">
+    <div><h3>Whole time</h3><div>\(t=\dfrac RP\left(t_{\text{load}}+t_{\text{compute}}\right)\)</div></div>
+    <div><h3>Break-even</h3><div>\(t^*=t_q\left(\dfrac{t_q}{t_c}\right)^{1/(p-1)}\)</div></div>
+  </div>
+  <h3>Symbols</h3>
+  <table class="sym"><tr><td>\(R\), \(P\)</td><td>runs needed, probability of success</td><td>\(\chi\)</td><td>number of products</td></tr>
+    <tr><td>\(t_q\), \(t_c\)</td><td>time of a quantum call, of an evaluation</td><td>\(p\)</td><td>power of the speedup</td></tr>
+    <tr><td>\(N\), \(N^*\)</td><td>evaluations, at break-even</td><td>\(\varepsilon\), \(M\)</td><td>error, grid points</td></tr></table>
+  <h3>Go further</h3>
+  <ul class="refs">
+    <li><b>Playground:</b> <a href="../playgrounds/race-to-advantage.html">race to advantage</a>: add loading and reading to the race.</li>
+    <li><b>Colab notebook:</b> <a href="{{notebook}}">the full bill in NumPy</a>, with loading by singular values, break-even and Reynolds numbers.</li>
+    <li>S. Aaronson, “Read the fine print,” <i>Nature Physics</i> 11, 291–293, 2015.</li>
+    <li>R. Babbush et al., “Focus beyond quadratic speedups for error-corrected quantum advantage,” <i>PRX Quantum</i> 2, 010103, 2021.</li>
+    <li>T. Hoefler, T. Häner and M. Troyer, “Disentangling hype from practicality: on realistically achieving quantum advantage,” <i>Communications of the ACM</i> 66(5), 82–87, 2023.</li>
+    <li>D. Lewis, S. Eidenbenz, B. Nadiga and Y. Subaşı, “Limitations for quantum algorithms to solve turbulent and chaotic systems,” <i>Quantum</i> 8, 1509, 2024.</li>
+    <li>J. Penuel et al., “Detailed assessment of calculating drag force with quantum computers: Explicit time-evolution precludes exponential advantage for nonlinear differential equations,” arXiv:2406.06323, 2024.</li>
+    <li>D. Jennings et al., “An end-to-end quantum algorithm for nonlinear fluid dynamics with bounded quantum advantage,” arXiv:2512.03758, 2025.</li>
+    <li>N. Gourianov, P. Givi, D. Jaksch and S. B. Pope, “Tensor networks enable the calculation of turbulence probability distributions,” <i>Science Advances</i> 11, eads5990, 2025.</li>
+    <li>Google Quantum AI, “Quantum error correction below the surface code threshold,” <i>Nature</i> 638, 920–926, 2025 (online 2024).</li>
+    <li>H. Koh, K. Gratsea, H. Zhang and M. Otten, “The price of quantum advantage in computational chemistry,” arXiv:2611.34889, 2026.</li>
+  </ul>
+</section>

@@ -1,0 +1,9 @@
+{
+  "lbm": "f_i(x+c_i,\\,t+1)=f_i(x,t)-\\frac1\\tau\\left(f_i-f_i^{\\text{eq}}\\right)",
+  "d1q2": "\\varphi(x,t+1)=k_+\\,\\varphi(x-1,t)+k_-\\,\\varphi(x+1,t),\\qquad k_\\pm=\\frac{1\\pm u}2",
+  "diff": "\\text{drift }u,\\qquad D=\\frac{1-u^2}2",
+  "lcu": "|\\psi\\rangle\\;\\to\\;\\sqrt{k_+}\\,|0\\rangle\\,\\mathbf S_+|\\psi\\rangle+\\sqrt{k_-}\\,|1\\rangle\\,\\mathbf S_-|\\psi\\rangle\\;\\to\\;|0\\rangle\\left(k_+\\mathbf S_++k_-\\mathbf S_-\\right)|\\psi\\rangle+|1\\rangle\\,(\\ldots)",
+  "success": "P=\\frac{\\sum_x\\varphi(x,T)^2}{\\sum_x\\varphi(x,0)^2}",
+  "eq": "f_i^{\\text{eq}}=w_i\\left[\\rho+3\\,c_i\\,u+\\left(\\tfrac92c_i^2-\\tfrac32\\right)u^2\\right],\\qquad c_i=0,\\,+1,\\,-1",
+  "even": "\\underbrace{\\frac{1}{\\varepsilon^2P}\\,2nT}_{\\text{gates}}\\,t_q=\\underbrace{3\\cdot2^nT}_{\\text{operations}}\\,t_c"
+}
