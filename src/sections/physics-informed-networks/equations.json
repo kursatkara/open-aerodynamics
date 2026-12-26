@@ -1,0 +1,11 @@
+{
+  "ad": "\\frac{du}{dx}=\\varepsilon\\,\\frac{d^2u}{dx^2},\\qquad u(0)=0,\\quad u(1)=1",
+  "exact": "u=\\frac{e^{(x-1)/\\varepsilon}-e^{-1/\\varepsilon}}{1-e^{-1/\\varepsilon}}",
+  "net": "\\hat u(x)=c+\\sum_{i=1}^{h}v_i\\tanh(w_ix+b_i)",
+  "res": "r(x)=\\hat u'(x)-\\varepsilon\\,\\hat u''(x)",
+  "loss": "J=\\frac1N\\sum_{k=1}^{N}r(x_k)^2+\\lambda\\left(\\hat u(0)^2+(\\hat u(1)-1)^2\\right)",
+  "osc": "\\ddot\\theta+2\\zeta\\omega\\,\\dot\\theta+\\omega^2\\theta=0",
+  "inv": "J=\\frac1m\\sum_{k=1}^{m}\\left(\\hat\\theta(t_k)-\\theta_k\\right)^2+\\frac{\\lambda}{N}\\sum_{j=1}^{N}\\left(\\ddot{\\hat\\theta}+g\\,\\dot{\\hat\\theta}+k\\,\\hat\\theta\\right)^2_{t_j}",
+  "square": "\\mathbf A\\boldsymbol u=\\boldsymbol f\\quad\\rightarrow\\quad\\min\\|\\mathbf A\\boldsymbol u-\\boldsymbol f\\|^2\\quad\\Rightarrow\\quad\\kappa\\left(\\mathbf A^{\\mathsf T}\\mathbf A\\right)=\\kappa(\\mathbf A)^2",
+  "ns": "\\boldsymbol r=\\frac{\\partial\\hat{\\boldsymbol u}}{\\partial t}+(\\hat{\\boldsymbol u}\\cdot\\nabla)\\hat{\\boldsymbol u}+\\frac1\\rho\\nabla\\hat p-\\nu\\nabla^2\\hat{\\boldsymbol u},\\qquad s=\\nabla\\cdot\\hat{\\boldsymbol u}"
+}

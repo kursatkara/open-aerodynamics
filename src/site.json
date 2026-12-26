@@ -712,6 +712,47 @@
             "turb.js",
             "hit.js"
           ]
+        },
+        {
+          "slug": "walls-in-les",
+          "title": "Walls in Large-Eddy Simulation",
+          "level": "Graduate",
+          "summary": "Wall models and the cell that feeds them, rough walls, and bodies that cut through a Cartesian grid.",
+          "description": "Walls in large-eddy simulation: notes and slides to write on, live figures, practice problems with worked solutions and a Colab notebook. Wall-stress models, log-layer mismatch, grid requirements, rough walls, limits of wall models, immersed boundary methods and their cost.",
+          "playground": "inside-the-wall-model",
+          "figure": "eddies",
+          "notebook": "notebooks/walls-in-les.ipynb",
+          "scripts": [
+            "walls.js",
+            "channel.js"
+          ]
+        },
+        {
+          "slug": "numerics-and-cost-of-les",
+          "title": "Numerics and Cost of LES",
+          "level": "Graduate",
+          "summary": "What a scheme does to small eddies, when high order pays, what limits a GPU, and the bill for a run.",
+          "description": "Numerics and cost of large-eddy simulation: notes and slides to write on, live figures, practice problems with worked solutions and a Colab notebook. Modified wavenumber, aliasing, energy conservation, numerical dissipation, high-order schemes, time step limits, GPU performance and cost of a run.",
+          "playground": "what-the-grid-sees",
+          "figure": "packet",
+          "notebook": "notebooks/numerics-and-cost-of-les.ipynb",
+          "scripts": [
+            "schemes.js"
+          ]
+        },
+        {
+          "slug": "trusting-a-simulation",
+          "title": "Trusting a Simulation",
+          "level": "Graduate",
+          "summary": "When to start an average, how to give it an error bar, what a grid study can show, and a fair comparison with an experiment.",
+          "description": "Trusting a simulation: notes and slides to write on, live figures, practice problems with worked solutions and a Colab notebook. Start-up of a large-eddy simulation, batch means and error bars, comparing two runs, grid studies with noise, resolved turbulence, and validation with uncertainty.",
+          "playground": "how-long-to-average",
+          "figure": "startup",
+          "notebook": "notebooks/trusting-a-simulation.ipynb",
+          "scripts": [
+            "trust.js",
+            "channel.js"
+          ]
         }
       ]
     },
@@ -923,7 +964,51 @@
     {
       "n": 16,
       "group": "Data, AI and quantum methods",
-      "title": "AI for simulation and design"
+      "title": "AI for simulation and design",
+      "summary": "Networks that stand in for a simulation, help it or steer it, and how to find out whether they can be trusted.",
+      "sections": [
+        {
+          "slug": "neural-networks",
+          "title": "Neural Networks",
+          "level": "Undergraduate, with two graduate pages",
+          "summary": "Curves made of bends that can move: neurons, layers, training by the chain rule, and tests with data that the network has not seen.",
+          "description": "Neural networks for aerodynamics: notes and slides to write on, live figures, practice problems with worked solutions, a playground and a Colab notebook in PyTorch. A lift curve with stall from two neurons, gradient descent and the step size, backpropagation by hand, local minima, test data, width and depth, spectral bias.",
+          "playground": "two-neurons",
+          "notebook": "notebooks/neural-networks.ipynb",
+          "scripts": [
+            "numerics.js",
+            "mlp.js",
+            "ladson.js"
+          ]
+        },
+        {
+          "slug": "surrogate-models",
+          "title": "Surrogate Models",
+          "level": "Undergraduate, with two graduate pages",
+          "summary": "A cheap function in place of a flow solver: when it pays, what it cannot know, and why an optimizer finds its errors.",
+          "description": "Surrogate models for aerodynamics: notes and slides to write on, live figures, practice problems with worked solutions, a playground and a Colab notebook in PyTorch. Networks and polynomials trained on 317 runs of a flow solver, errors inside and outside the data, the search for the best airfoil, honest tests, and how to read a claim of speed.",
+          "playground": "fool-the-surrogate",
+          "notebook": "notebooks/surrogate-models.ipynb",
+          "scripts": [
+            "numerics.js",
+            "mlp.js",
+            "surrogates.js"
+          ]
+        },
+        {
+          "slug": "physics-informed-networks",
+          "title": "Physics-Informed Networks",
+          "level": "Graduate. The first five pages are also for advanced undergraduates",
+          "summary": "A network that is trained on the equation itself: how it works, how it can be wrong with a tiny loss, and where it helps.",
+          "description": "Physics-informed neural networks for aerodynamics: notes and slides to write on, live figures, practice problems with worked solutions, a playground and a Colab notebook in PyTorch. An advection-diffusion layer, collocation points, comparison with finite differences, pitch damping from noisy angles, loss weights and conditioning.",
+          "playground": "place-the-points",
+          "notebook": "notebooks/physics-informed-networks.ipynb",
+          "scripts": [
+            "numerics.js",
+            "pinn.js"
+          ]
+        }
+      ]
     },
     {
       "n": 17,
@@ -1640,6 +1725,54 @@
       "section": "drones-in-urban-wind",
       "scripts": [
         "drone.js"
+      ]
+    },
+    {
+      "slug": "two-neurons",
+      "title": "Two Neurons and a Stall",
+      "summary": "Place two bends so that their sum follows a measured lift curve. Then let the training finish, and see whether it can.",
+      "description": "Interactive neural network with two hidden units: move the neurons by hand, train them on the measured lift curve of the NACA 0012, and see good and poor minima.",
+      "image_alt": "Measured lift coefficients with the curve of a small network, its two neurons, and the error over the training steps",
+      "section": "neural-networks",
+      "scripts": [
+        "numerics.js",
+        "mlp.js",
+        "ladson.js"
+      ]
+    },
+    {
+      "slug": "fool-the-surrogate",
+      "title": "Fool the Surrogate",
+      "summary": "Three networks answer in place of a flow solver. Find a question that they answer wrongly, then show the solver.",
+      "description": "Interactive surrogate model for airfoil drag: choose an airfoil, an angle and the number of training runs, compare three networks with the flow solver, and see where they fail together.",
+      "image_alt": "Drag against the angle of attack from three networks and a flow solver, and the training runs in the plane of camber and thickness",
+      "section": "surrogate-models",
+      "scripts": [
+        "numerics.js",
+        "surrogates.js"
+      ]
+    },
+    {
+      "slug": "place-the-points",
+      "title": "Place the Points",
+      "summary": "A network solves a flow equation that is only tested at some points. Move them, and watch it find a wrong answer with a tiny loss.",
+      "description": "Interactive physics-informed neural network for advection and diffusion: choose the layer thickness, place the points where the equation is tested, train the network, and compare the loss with the true error.",
+      "image_alt": "A network solution with a thin layer, the points where the equation is tested, the residual, and the loss and error over the training steps",
+      "section": "physics-informed-networks",
+      "scripts": [
+        "numerics.js",
+        "pinn.js"
+      ]
+    },
+    {
+      "slug": "inside-the-wall-model",
+      "title": "Inside the Wall Model",
+      "summary": "One velocity goes in, the wall stress comes out. Change the height, the roughness and the error of the LES.",
+      "description": "Interactive wall-stress model for large-eddy simulation: choose the velocity, the height that feeds the model, the roughness of the wall and the error of the LES velocity, and see the profile below the first cells and the wall stress.",
+      "image_alt": "The velocity profile between the wall and the cell that feeds the wall model, and the wall stress",
+      "section": "walls-in-les",
+      "scripts": [
+        "walls.js"
       ]
     }
   ],

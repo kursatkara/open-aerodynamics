@@ -1,0 +1,259 @@
+<!-- One source for the notes and the slides. The comment at the top of ../thin-airfoil-theory/section.html lists what can be used. -->
+
+<!-- ===================================================== the idea ===================================================== -->
+<section class="page" id="n-idea" data-title="The idea">
+  <div class="first">
+    <p class="eyebrow">AI for simulation and design</p>
+    <h1>Surrogate Models</h1>
+    <dl class="facts">
+      <div><dt>Level</dt><dd>Undergraduate. Two pages near the end are for graduate students.</dd></div>
+      <div><dt>Before you start</dt><dd>Neural networks, and lift and drag of real airfoils.</dd></div>
+      <div><dt>Afterwards you can</dt><dd>decide when a surrogate pays, test it honestly, recognize a question that it cannot answer, and use it in a design without being fooled.</dd></div>
+    </dl>
+  </div>
+  <div class="r"><div>
+    <h2>The idea</h2>
+    <p>A flow solver answers one question at a time: one shape, one angle, one flow field. A design asks thousands of such questions. So we run the solver at some well-chosen points, and train a cheap function on the results. This function is a <b>surrogate</b>: it takes the place of the solver.</p>
+    {{eq:sur}}
+  </div><aside>\(y\) stands for a result such as \(c_l\) or \(c_d\). The hat marks the surrogate.</aside></div>
+  {{fig:plan}}
+  <div class="r"><div>
+    <p>In this section the solver is our panel method with boundary layers, for airfoils of the NACA 4-digit series. The three inputs are the angle of attack \(\alpha\), the camber \(m\) and the thickness \(t\).</p>
+    <h3>When does it pay?</h3>
+    <p>\(N\) runs of the solver cost \(N\,C_f\), and the training costs \(C_t\). After that a question costs only \(C_q\). The surrogate is cheaper if the number of questions \(Q\) is large enough:</p>
+    {{eq:even}}
+    <p>For <b>fewer questions than training runs</b>, ask the solver.</p>
+  </div><aside>\(Re=3\cdot10^6\), transition fixed at 5% of the chord, largest camber at 40%. The solver is described in the section on viscous–inviscid coupling.<br><br>\({{v:n}}\) runs for training, \({{v:nt}}\) other runs for the test. The solver found no solution for {{v:lost}} more.</aside></div>
+</section>
+
+<section class="slide title" id="s-title" data-title="Surrogate models">
+  <p class="eyebrow">AI for simulation and design</p>
+  <h2>Surrogate Models</h2>
+  <p class="big">A fast answer in place of a flow solver: when can we believe it?</p>
+  {{fig:plan}}
+</section>
+
+<section class="slide" id="s-pay" data-title="When does it pay?">
+  <h2>When does a surrogate pay?</h2>
+  {{eq:sur}}
+  {{eq:even}}
+  <p class="ask">One solution takes 6 hours. The data set needs 150. For how many questions would you build a surrogate?</p>
+  </section>
+
+<!-- ===================================================== build and test ===================================================== -->
+<section class="page" id="n-build" data-title="Build one, and compare">
+  <h2>Build one, and compare</h2>
+  <div class="r"><div>
+    <p>The training runs fill a box: \(\alpha=0\) to 10°, \(m=0\) to 6%, \(t=9\) to 18% of the chord. We spread them evenly, because a random choice leaves holes and clusters. The test runs are other, random points of the same box. Their error is</p>
+    {{eq:rms}}
+    <p>A network alone proves little. We compare it with something simple, a polynomial fitted by least squares:</p>
+  </div><aside>Points of a Halton sequence, which fills a box evenly for any number of points.<br><br>Network: one hidden layer with 8 units, the median of three trainings.</aside></div>
+  {{fig:error}}
+  <div class="r"><div>
+    <table><tr><th>Training runs</th><th>Drag, quadratic</th><th>Drag, cubic</th><th>Drag, network</th></tr>
+      <tr><td>\(20\)</td><td>{{v:d.q20}}</td><td>–</td><td>{{v:d.n20}}</td></tr>
+      <tr><td>\(80\)</td><td>{{v:d.q80}}</td><td>{{v:d.c80}}</td><td>{{v:d.n80}}</td></tr>
+      <tr><td>\({{v:n}}\)</td><td>{{v:d.q317}}</td><td>{{v:d.c317}}</td><td>{{v:d.n317}}</td></tr></table>
+    <p>With 20 runs the simple quadratic is the better choice. With {{v:n}} runs the network has the smallest error in drag, about half that of the cubic. For the lift, which is almost linear, the cubic is about as good. The winner depends on the number of data and on the function.</p>
+  </div><aside>Errors in counts of drag, 1 count = 0.0001. The drag itself lies between about 87 and 176 counts.</aside></div>
+</section>
+
+<section class="slide" id="s-build" data-title="Build one, and compare">
+  <h2>Compare the network with something simple</h2>
+  {{fig:error}}
+  <p class="ask">Which surrogate would you take with 20 runs? With 317? What would you try with 40 inputs in place of 3?</p>
+</section>
+
+<!-- ===================================================== outside ===================================================== -->
+<section class="page" id="n-outside" data-title="Inside and outside the data">
+  <h2>Inside and outside the data</h2>
+  {{fig:outside}}
+  <div class="r"><div>
+    <p>Inside the box the three networks agree with the solver within about one count. Outside, nothing holds them. At 15° the solver gives {{v:o.s}} counts, and the networks {{v:o.lo}} to {{v:o.hi}}. They cannot know that the boundary layer is about to separate: no run in the training data shows it.</p>
+    <p>Look also at the <b>spread</b> of the three. It grows outside, and this is a useful warning. But it is smaller than the error, and all three are too low. They share the data and the same preference for smooth curves, so they share the error. <b>Agreement is not proof.</b></p>
+  </div><aside>With three inputs we can see where the box ends. With 40 inputs, almost every new design lies outside of the data in some direction.</aside></div>
+  <div class="key">
+    <h3>To remember</h3>
+    <p>A surrogate knows its data, not the flow. It answers every question with the same confidence, also those it was never prepared for.</p>
+  </div>
+  <h3>Example 1: which question can it answer?</h3>
+  <div class="r"><div>
+    <p class="problem">Our surrogate is asked for the drag of (a) the NACA 3414 at 6°, (b) the NACA 0021 at 2°, (c) the NACA 4412 at \(-3\)°, (d) the NACA 4412 at 5° with free transition. Which answers can be trusted?</p>
+    <p>(a) Yes: \(m=3\%\), \(t=14\%\) and 6° lie inside the box. (b) No: the thickness is outside. (c) No: the angle is outside. (d) <b>No</b>, although all three inputs lie inside. All runs have transition fixed at 5%. What was the same in all runs is not an input, and the surrogate cannot warn us.</p>
+  </div></div>
+</section>
+
+<section class="slide" id="s-outside" data-title="Inside and outside the data">
+  <h2>Three networks agree, and are wrong together</h2>
+  {{fig:outside}}
+  <p class="ask">Why does the agreement of several networks not prove that they are right?</p>
+</section>
+
+<section class="slide" id="s-example1" data-title="Example 1">
+  <h2>Example 1: which question can it answer?</h2>
+  <p>Trained on \(\alpha=0\) to 10°, \(m=0\) to 6%, \(t=9\) to 18%, transition fixed at 5%, \(Re=3\cdot10^6\).</p>
+  <ul><li>NACA 3414 at 6°</li><li>NACA 0021 at 2°</li><li>NACA 4412 at \(-3\)°</li><li>NACA 4412 at 5°, free transition</li></ul>
+  <div class="space"><span>Notes</span></div>
+</section>
+
+<!-- ===================================================== design ===================================================== -->
+<section class="page" id="n-design" data-title="An optimizer looks for errors">
+  <h2>An optimizer looks for errors</h2>
+  <div class="r"><div>
+    <p>Now we use the surrogate for what it was made for. Which airfoil has the largest lift-to-drag ratio? We try 68 921 combinations, and give only the winner to the solver:</p>
+  </div><aside>A grid of \(41^3\) points. Mean of three networks for lift and three for drag.</aside></div>
+  {{fig:winner}}
+  <div class="r"><div>
+    <p>With 20 training runs the network promises {{v:w.20in}}, and the solver gives {{v:s.20in}}. With 40 runs the promise is kept: {{v:w.40in}} and {{v:s.40in}}. Then we allow a wider box, up to 14° and \(m=9\%\). The network trained on 80 runs promises {{v:w.80out}} at {{v:a.80out}}°. The solver gives <b>{{v:s.80out}}</b>. It is close to its own limit there, and finds a solution on only one of three grids, so even this value is uncertain.</p>
+    <p>This is no accident. The surrogate is the true function plus an error \(e\):</p>
+    {{eq:opt}}
+    <p>The optimizer cannot tell a good design from a favorable error, so it walks into the region where the errors are largest.</p>
+    <h3>The remedy: ask the solver again</h3>
+    <p>We compute the winner with the solver, add this run to the data, train again, and repeat. Starting from 20 runs, a <b>single</b> added run is enough here: the network now promises {{v:i.p}}, and the solver gives {{v:i.s}}. Two runs later both say {{v:i.p2}}.</p>
+  </div><aside>With all {{v:n}} runs the wide search promises {{v:w.317out}}, and the solver gives {{v:s.317out}}. This time the optimizer was lucky: it stayed at a small angle.<br><br>The section on Gaussian processes chooses the next run by the expected improvement.</aside></div>
+  <div class="key">
+    <h3>To remember</h3>
+    <p>Never report a design from a surrogate alone. Compute the winner with the solver.</p>
+  </div>
+</section>
+
+<section class="slide" id="s-design" data-title="An optimizer looks for errors">
+  <h2>The winner is often an error</h2>
+  {{fig:winner}}
+  <p class="ask">The network promises 121, the solver gives 83. What do you do next?</p>
+</section>
+
+<section class="page" id="n-explore" data-title="See it change">
+  <h2>See it change</h2>
+  {{fig:live}}
+  <div class="r"><div>
+    <h3>Try this</h3>
+    <ol>
+      <li>Begin with 20 runs and 5°. How much does the drag change with more runs? Does the spread of the three networks tell you?</li>
+      <li>With 317 runs, move the angle above 10°. Where does the spread exceed 5 counts?</li>
+      <li>Set the camber to 9% and the thickness to 6%. Is the spread as large as you would expect so far from the data?</li>
+      <li>Find the angle with the largest lift-to-drag ratio for the NACA 4412.</li>
+    </ol>
+  </div><aside>The networks were trained before. The page only evaluates them.</aside></div>
+  <div class="lines"><span>What I found</span></div>
+</section>
+
+<section class="slide" id="s-live" data-title="Live: three networks">
+  <h2>Three networks and their spread</h2>
+  {{fig:live}}
+</section>
+
+<!-- ===================================================== graduate ===================================================== -->
+<section class="page" id="n-split" data-title="Graduate: a test that is too easy">
+  <p class="eyebrow">Graduate</p>
+  <h2>A test that is too easy</h2>
+  <div class="r"><div>
+    <p>Data sets in aerodynamics come in families: a polar of one airfoil, the time steps of one simulation. If we choose the test runs at random, almost each of them has neighbors from the same family in the training data.</p>
+  </div></div>
+  {{fig:split}}
+  <div class="r"><div>
+    <p>We compute polars of eight airfoils, 88 runs, and test in four rounds. Each round keeps a quarter of the data for the test:</p>
+    <table><tr><th>Kept for the test</th><th>Error in drag, counts</th></tr>
+      <tr><td>single runs, at random</td><td>{{v:t.r}}</td></tr>
+      <tr><td>whole airfoils</td><td>{{v:t.f}}</td></tr></table>
+    <p>Same data, same network, but the first test promises an accuracy that a <b>new airfoil</b> will not get. The test must resemble the use. If the surrogate is for new shapes, keep whole shapes away from the training. If it is for later times, keep the end of the record.</p>
+    <p>Kapoor and Narayanan (2023) call this and related faults <b>leakage</b>, and found it in studies from many fields.</p>
+  </div><aside>Medians of three random starts. For whole airfoils the three results lie between {{v:t.flo}} and {{v:t.fhi}}, because with six airfoils left the training depends on chance.</aside></div>
+  <h3>A signal from the literature</h3>
+  <div class="r"><div>
+    <p>The data set AirfRANS holds 1000 RANS solutions of airfoils. In its paper, four networks predict the flow fields and the surface pressure. From these, they rank the airfoils by lift almost correctly (rank correlation 0.91 to 0.97). For drag the rank correlation is zero or negative for all four. A small error in the field is not a small error in the drag.</p>
+  </div><aside>Bonnet et al. (2022), Table 3. Drag is a small difference of large pressure forces, plus friction from the thinnest part of the field.</aside></div>
+</section>
+
+<section class="slide" id="s-split" data-title="Graduate: a test that is too easy">
+  <p class="eyebrow">Graduate</p>
+  <h2>Random test runs are too easy</h2>
+  {{fig:split}}
+  <p>Error in drag: {{v:t.r}} counts for runs at random, {{v:t.f}} counts for whole airfoils.</p>
+  <p class="ask">You have 50 000 snapshots from 10 simulations. How do you choose the test data?</p>
+</section>
+
+<section class="page" id="n-claims" data-title="Graduate: how to read a claim">
+  <p class="eyebrow">Graduate</p>
+  <h2>How to read a claim</h2>
+  <div class="r"><div>
+    <h3>The winner’s error</h3>
+    <p>Even if the surrogate has no bias, the best of many predictions has one. Let the errors \(e_k\) of \(K\) equally good designs have the mean zero. Then</p>
+    {{eq:curse}}
+    <p>For independent normal errors the expected error of the winner grows like \(\sigma\sqrt{2\ln K}\). Decision theory knows this as the <b>optimizer’s curse</b> (Smith and Winkler 2006).</p>
+    <h3>The spread as a warning</h3>
+    <p>With \(M\) trainings from different random starts, called a deep ensemble (Lakshminarayanan et al. 2017), the spread is</p>
+    {{eq:spread}}
+    <p>It measures how far the data fix the network. It does not see what all members have in common: missing physics, a missing input, or a wrong solver. Treat it as a <b>lower bound</b> of the uncertainty.</p>
+    <h3>Faster than what?</h3>
+    <p>McGreivy and Hakim (2024) examined 76 articles in which machine learning was faster than a standard method for a fluid-related equation. In 60 of them, 79%, the standard method was a <b>weak baseline</b>: it solved the problem more accurately than needed for the comparison, or a much faster method exists. They ask for two things:</p>
+    <ol>
+      <li>Compare at equal accuracy or at equal run time.</li>
+      <li>Compare with an efficient method for this problem.</li>
+    </ol>
+  </div><aside>\(\overline{\hat f}\) is the mean of the \(M\) networks.<br><br><b>Questions for a paper</b><br><br>What are the test data, and how close are they to the training data?<br><br>Which simple method was tried?<br><br>Do the costs include the training data?<br><br>Were the final results computed again with a solver?<br><br>Are there cases that failed?</aside></div>
+  <div class="lines"><span>Notes</span></div>
+</section>
+
+<section class="slide" id="s-claims" data-title="Graduate: how to read a claim">
+  <p class="eyebrow">Graduate</p>
+  <h2>“1000 times faster”: than what?</h2>
+  {{eq:curse}}
+  <ul><li>Equal accuracy or equal run time</li><li>An efficient method for the same problem</li><li>The cost of the training data included</li><li>The winner computed again</li></ul>
+  <p class="ask">In 60 of 76 articles the standard method was a weak one. Why might this happen so often?</p>
+</section>
+
+<section class="slide" id="s-summary" data-title="Summary">
+  <h2>Summary</h2>
+  <div class="c2 w"><div>
+    {{eq:sur}}
+    {{eq:rms}}
+  </div><div>
+    <ul><li>A surrogate pays for many questions.</li><li>Compare it with a simple polynomial.</li><li>It cannot know what the data do not show.</li><li>An optimizer looks for its errors: check the winner.</li><li>The test must resemble the use.</li></ul>
+  </div></div>
+</section>
+
+<section class="slide" id="s-board" data-title="Empty slide">
+  <div class="space all"><span>Work space</span></div>
+</section>
+
+<!-- ===================================================== practice ===================================================== -->
+<section class="page" id="n-practice1" data-title="Practice: cost and coefficients">
+  <h2>Practice</h2>
+  <p class="intro">Work on the page, then enter your answer. Each problem has hints and a full solution.</p>
+  {{prob:1}}
+  {{prob:2}}
+</section>
+<section class="page" id="n-practice2" data-title="Practice: errors and winners">
+  {{prob:3}}
+  {{prob:4}}
+</section>
+<section class="page" id="n-practice3" data-title="Practice: graduate">
+  {{prob:5}}
+  {{prob:6}}
+</section>
+
+<!-- ===================================================== reference ===================================================== -->
+<section class="page" id="n-reference" data-title="Key equations and further reading">
+  <h2>Key equations</h2>
+  <div class="keyeq">
+    <div><h3>Surrogate</h3>{{tex:sur}}{{tex:even}}</div>
+    <div><h3>Errors</h3>{{tex:rms}}{{tex:ratio}}</div>
+  </div>
+  <h3>Symbols</h3>
+  <table class="sym"><tr><td>\(f\), \(\hat f\)</td><td>solver, surrogate</td><td>\(N\), \(N_t\)</td><td>training runs, test runs</td></tr>
+    <tr><td>\(m\), \(t\)</td><td>camber, thickness (parts of the chord)</td><td>\(Q\)</td><td>number of questions</td></tr>
+    <tr><td>\(e\), \(\varepsilon\)</td><td>error, its root mean square</td><td>\(C_f\), \(C_t\), \(C_q\)</td><td>cost of a run, the training, a question</td></tr></table>
+  <h3>Go further</h3>
+  <ul class="refs">
+    <li><b>Playground:</b> <a href="../playgrounds/fool-the-surrogate.html">fool the surrogate</a>: find a question that it answers wrongly, then ask the solver.</li>
+    <li><b>Colab notebook:</b> <a href="{{notebook}}">Surrogate models in PyTorch</a>, with the same runs, the comparison, the search for the best airfoil, and both kinds of tests.</li>
+    <li>N. McGreivy and A. Hakim, “Weak baselines and reporting biases lead to overoptimism in machine learning for fluid-related partial differential equations,” <i>Nature Machine Intelligence</i> 6, 2024.</li>
+    <li>F. Bonnet, J. A. Mazari, P. Cinnella and P. Gallinari, “AirfRANS: High fidelity computational fluid dynamics dataset for approximating Reynolds-averaged Navier–Stokes solutions,” <i>NeurIPS</i>, 2022.</li>
+    <li>S. Kapoor and A. Narayanan, “Leakage and the reproducibility crisis in machine-learning-based science,” <i>Patterns</i> 4, 2023.</li>
+    <li>K. Taira, G. Rigas and K. Fukami, “Machine learning in fluid dynamics: A critical assessment,” arXiv:2508.13430, 2025.</li>
+    <li>J. E. Smith and R. L. Winkler, “The optimizer’s curse,” <i>Management Science</i> 52, 2006.</li>
+    <li>B. Lakshminarayanan, A. Pritzel and C. Blundell, “Simple and scalable predictive uncertainty estimation using deep ensembles,” <i>NeurIPS</i>, 2017.</li>
+    <li>A. I. J. Forrester and A. J. Keane, “Recent advances in surrogate-based optimization,” <i>Progress in Aerospace Sciences</i> 45, 2009.</li>
+  </ul>
+</section>

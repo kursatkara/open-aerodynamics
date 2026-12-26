@@ -21,9 +21,14 @@ For people and AI agents who edit this repository.
   `turb.js` (model spectrum, records, spectra from data), `hit.js` and `channel.js` (results of our simulations of turbulence, written by the
   codes in `tools/les/`, see the README there),
   `hyper.js` (atmosphere to 84 km, equilibrium air, heating of plates, cones and noses), `mack.js` (laminar layers at high Mach number and
-  their stability), `growth.js` (table of its growth rates, written by `tools/make-growth.js` in about three minutes), `waves.js` (N factors from this table).
+  their stability), `growth.js` (table of its growth rates, written by `tools/make-growth.js` in about three minutes), `waves.js` (N factors from
+  this table), `modes.js` (modes S and F along a plate, written by `tools/make-modes.js`), `nose.js` (blunt cone: shock, entropy layer, edge, N factors),
+  `walls.js` (wall models, a pipe on a square grid), `schemes.js` (difference schemes for waves, cost of a run), `trust.js` (error bars of a
+  record, grid studies with noise).
 - `scripts` in an entry of `site.json` names the models that a section or playground needs beyond `airfoil.js` (and `core.js`). A new model
   also needs its global name in `LIBS` in `build.js`. `cover` is the section shown at the top of the home page.
+- Models of parts 16 and 17: `mlp.js` (small neural networks), `pinn.js` (networks trained on an equation), `surrogates.js` (runs of the viscous
+  solver and networks trained on them, written by `tools/make-surrogates.js` in about five minutes).
 - `tools/`: `build.js`, `print.js` (PDFs), `icons.js` (icons and link previews), `make-notebook.py`, `serve.js` and the checks.
   `tools/numbers/<slug>.js` holds the independent calculations of a section, `tools/notebooks/<slug>.py` the cells of its notebook.
 

@@ -38,7 +38,7 @@
     <p><b>The relative Mach number</b> decides whether sound is trapped:</p>
     {{eq:Mr}}
     <p>Where \(M_r<-1\), the shaded part of the figure, disturbances of the pressure obey a wave equation, above it they fade out.</p>
-  </div><aside><p>\(c_r=\omega/\alpha_r\) is the phase speed and \(a(y)\) the local speed of sound.</p><p>Here and in all figures: flat plate, \(T_e=60\) K as in a cold wind tunnel, \(Pr=0.72\), Sutherland’s law.</p></aside></div>
+  </div><aside><p>\(c_r=\omega/\alpha_r\) is the phase speed and \(a(y)\) the local speed of sound.</p><p>Here and in the other figures of a flat plate: \(T_e=60\) K as in a cold wind tunnel, \(Pr=0.72\), Sutherland’s law.</p></aside></div>
 </section>
 
 <section class="page" id="n-relative" data-title="From Mach 2 to Mach 10">
@@ -50,7 +50,7 @@
       <tr><td>4</td><td>{{v:g4.y}}</td><td>{{v:g4.c}}</td><td>{{v:g4.m}}</td><td>{{v:g4.a}}</td></tr>
       <tr><td>6</td><td>{{v:g6.y}}</td><td>{{v:g6.c}}</td><td>{{v:g6.m}}</td><td>{{v:g6.a}}</td></tr>
       <tr><td>10</td><td>{{v:g10.y}}</td><td>{{v:g10.c}}</td><td>{{v:g10.m}}</td><td>{{v:g10.a}}</td></tr></table>
-    <p>Three things change together. The inflection point moves to the edge of the layer. The wave therefore travels almost with the stream. And the relative flow at the wall becomes supersonic, first a little below Mach 4, so that sound is trapped from there on.</p>
+    <p>Three things change together. The inflection point moves to the edge of the layer. The wave therefore travels almost with the stream. And the relative flow at the wall becomes supersonic: \(M_r\) passes \(-1\) at about Mach {{v:g.o}}. At first the region of trapped sound is thin. A growing second mode appears only a little below Mach 4.</p>
     <p>\(M_r\) at the wall does not grow without limit, because friction heats the air there and raises its speed of sound.</p>
     <h3>Try this</h3>
     <p>Lower the Mach number until the shaded region disappears. Then cool the wall. What does cooling do to the speed of sound near the wall, and to the trapped region?</p>
@@ -181,12 +181,12 @@
     <tr><td>\(M=10\), \(R=2000\), \(\alpha=0.105\), cold wall</td><td>\(\omega\)</td><td>0.0975 + 0.0020 i</td><td>{{v:v4.r}} + {{v:v4.i}} i</td></tr>
     <tr><td>\(M=4.5\), \(R=1500\), \(\omega=0.23\)</td><td>\(\alpha\)</td><td>0.2534 − 0.0025 i</td><td>{{v:v5.r}} − {{v:v5.i}} i</td></tr></table>
   <div class="r"><div>
-    <p>The first four agree to the digits given, the third and fourth to one unit of the last digit. In the last case the wavelength agrees, but the growth rate is {{v:v5.d}}% higher here. The notebook solves the same case by the matrix method and gets the value of this solver, so the difference seems to lie in the mean flow or the gas properties, not in the method. We have not found the cause.</p>
+    <p>The first four agree to the digits given, the third and fourth to one unit of the last digit. In the last case the wavelength agrees, but the growth rate is {{v:v5.d}}% higher here. The matrix method of the notebook gives the value of this solver. With a <b>bulk viscosity</b> of \(0.8\,\mu\) it gives {{v:v5.r}} − {{v:v5.b}} i, the published value. So Malik’s calculation probably contained one. We conclude this from the numbers alone.</p>
     <div class="key"><b>To remember.</b> A growth rate is a small difference of large terms. It reacts to the wall temperature, the viscosity law and the Prandtl number. Check a new solver against published cases, and state such differences.</div>
     <h3>Example 2: how sensitive is it?</h3>
     <p class="problem">For the second mode at Mach 6, \(R=2000\) and an insulated wall, how much does the largest growth change if the Prandtl number is 0.70 in place of 0.72, and if \(T_e\) is 80 K in place of 60 K?</p>
-    <p>The solver gives \(-\alpha_i\ell={{v:s.a}}\times10^{-3}\) at 60 K and 0.72. With \(Pr=0.70\) it is {{v:s.b}}, and with 80 K it is {{v:s.c}}. An N factor of 10 is a sum of such values over the whole body, so an error of 5% in the growth already shifts it by half a unit.</p>
-  </div><aside><p>Lengths in \(\ell=\sqrt{\nu_ex/u_e}\), \(Pr=0.70\), total temperatures 278, 333, 2333, 2333 and 611 K. The cold wall is at 10% of the recovery temperature, the others are insulated.</p><p>Values of Malik as reprinted in <a href="https://arxiv.org/abs/1712.08239">arXiv:1712.08239</a>, rounded.</p></aside></div>
+    <p>The solver gives \(-\alpha_i\ell={{v:s.a}}\times10^{-3}\) at 60 K and 0.72. With \(Pr=0.70\) it is {{v:s.b}}, with 80 K it is {{v:s.c}}, and with a bulk viscosity of \(0.8\,\mu\) {{v:s.d}}. An N factor of 10 is a sum of such values over the whole body, so an error of 5% in the growth already shifts it by half a unit.</p>
+  </div><aside><p>These pages use the hypothesis of Stokes: no bulk viscosity.</p><p>Lengths in \(\ell=\sqrt{\nu_ex/u_e}\), \(Pr=0.70\), total temperatures 278, 333, 2333, 2333 and 611 K. The cold wall is at 10% of the recovery temperature, the others are insulated.</p><p>Values of Malik as reprinted in <a href="https://arxiv.org/abs/1712.08239">arXiv:1712.08239</a>, rounded.</p></aside></div>
 </section>
 
 <section class="page" id="n-cone" data-title="N factors on a cone">
@@ -198,7 +198,7 @@
     <p>On a sharp cone the layer at \(x\) is that of a plate at \(x/3\). With \(R\) and \(\ell\) of this plate</p>
     {{eq:cone}}
     <p>Each wave grows only over a short part of the cone, where its frequency fits the layer. Then it fades. High frequencies have their turn near the nose, low ones further back.</p>
-  </div><aside><p>Waves that enter with the amplitude \(A_0\) have \(A_0e^N\) at \(x\).</p><p>\(F\) in the figure is based on values at the edge.</p></aside></div>
+  </div><aside><p>Waves that enter with the amplitude \(A_0\) have \(A_0e^N\) at \(x\).</p><p>\(F\) in the figure is based on values at the edge. For this cone \(T_e=72\) K and \(Pr=0.70\), as in the published calculation of Example 3.</p></aside></div>
 </section>
 
 <section class="page" id="n-compare" data-title="Compared with a published result">

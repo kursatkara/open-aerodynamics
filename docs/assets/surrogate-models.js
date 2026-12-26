@@ -1,0 +1,1356 @@
+/* ---------- airfoils in incompressible flow: NACA 4-digit geometry, thin airfoil theory, a vortex panel method, the Joukowski airfoil ---------- */
+/* Lengths are in chords, speeds in units of V∞ and angles in radians. A circulation is positive clockwise, a moment positive nose-up.
+   The panel method is written apart from the one in figures.js, and tools/check-tables.js compares the two. Needs no other script. */
+const AF=(()=>{
+  const PI=Math.PI,{sin,cos,tan,atan,atan2,acos,asin,sqrt,hypot,log,abs,min,max}=Math;
+  /* NACA 4-digit series: largest camber m at x = p, thickness t (all as fractions of the chord), with a closed trailing edge */
+  function naca(m,p,t){
+    const zc=x=>!m?0:x<p?m/(p*p)*(2*p*x-x*x):m/((1-p)**2)*(1-2*p+2*p*x-x*x), slope=x=>!m?0:2*m/(x<p?p*p:(1-p)**2)*(p-x);
+    const half=x=>5*t*(0.2969*sqrt(x)-0.126*x-0.3516*x*x+0.2843*x**3-0.1036*x**4);
+    const side=(x,s)=>{const a=atan(slope(x)),y=half(x);return [x-s*y*sin(a),zc(x)+s*y*cos(a)];};
+    /* n panels (even), closer together at both edges: from the trailing edge along the lower side to the nose and back along the upper side */
+    const outline=n=>{const o=[];for(let i=0;i<=n;i++)o.push(side((1+cos(2*PI*i/n))/2,i<=n/2?-1:1));return o;};
+    return {m,p,t,zc,slope,half,side,outline,nose:1.1019*t*t};}
+  /* thin airfoil theory for the same camber lines. With x = (1 - cos θ)/2 the slope is a + b cos θ on each of the two arcs, so the
+     integrals for A0, A1, A2, ... are exact. */
+  function thin(alpha,m,p,terms=60){
+    const tp=m?acos(1-2*p):PI,arc=(k,t0,t1)=>[k*(p-0.5),k/2,t0,t1],arcs=m?[arc(2*m/(p*p),0,tp),arc(2*m/((1-p)**2),tp,PI)]:[];
+    const S=(k,t)=>k?sin(k*t)/k:t,I=n=>arcs.reduce((s,[a,b,u,v])=>s+a*(S(n,v)-S(n,u))+b/2*(S(n-1,v)-S(n-1,u)+S(n+1,v)-S(n+1,u)),0);   // ∫ (dz/dx) cos nθ dθ
+    const A=[alpha-I(0)/PI];for(let n=1;n<=terms;n++)A.push(2/PI*I(n));
+    const cl=PI*(2*A[0]+A[1]),cm=PI/4*(A[2]-A[1]);
+    const first=t=>2*A[0]*(1+cos(t))/sin(t),rest=t=>{let s=0;for(let n=1;n<=terms;n++)s+=A[n]*sin(n*t);return 2*s;};       // the two parts of γ/V∞
+    return {A,tp,cl,cm,cmle:cm-cl/4,a0:(I(0)-I(1))/PI,first,rest,gamma:t=>first(t)+rest(t),xcp:0.25-cm/cl};}
+  /* vortex panel method: straight panels whose strength γ varies linearly between their ends, no flow through the N midpoints, and
+     the Kutta condition that the strengths at the two ends of the outline add up to zero. pts = outline as above. */
+  function panels(pts){
+    const N=pts.length-1,P=[];for(let j=0;j<N;j++){const [x,y]=pts[j],dx=pts[j+1][0]-x,dy=pts[j+1][1]-y,s=hypot(dx,dy);P.push({x0:x,y0:y,s,c:dx/s,n:dy/s,x:x+dx/2,y:y+dy/2});}
+    /* velocity at (x, y) for unit strength at the first and at the second end of panel q: [u1, v1, u2, v2] */
+    const unit=(q,x,y,self)=>{const dx=x-q.x0,dy=y-q.y0,a=dx*q.c+dy*q.n,b=self?0:dy*q.c-dx*q.n,r1=a*a+b*b,B=self?PI:atan2(b*q.s,r1-a*q.s),L=self?0:0.5*log(r1/((a-q.s)**2+b*b));
+      const u2=(a*B-b*L)/q.s,v2=-(a*L-q.s+b*B)/q.s,u1=B-u2,v1=-L-v2,k=1/(2*PI),t=(u,v)=>[k*(u*q.c-v*q.n),k*(u*q.n+v*q.c)];return [...t(u1,v1),...t(u2,v2)];};
+    const M=[];for(let i=0;i<N;i++){const r=new Float64Array(N+3),e=P[i];P.forEach((q,j)=>{const w=unit(q,e.x,e.y,i===j);r[j]+=-w[0]*e.n+w[1]*e.c;r[j+1]+=-w[2]*e.n+w[3]*e.c;});r[N+1]=e.n;r[N+2]=-e.c;M.push(r);}
+    const K=new Float64Array(N+3);K[0]=K[N]=1;M.push(K);const raw=M.slice(0,2).map(r=>Array.from(r));
+    for(let c=0;c<=N;c++){let b=c;for(let r=c+1;r<=N;r++)if(abs(M[r][c])>abs(M[b][c]))b=r;[M[c],M[b]]=[M[b],M[c]];for(let r=c+1;r<=N;r++){const f=M[r][c]/M[c][c];if(f)for(let k=c;k<=N+2;k++)M[r][k]-=f*M[c][k];}}
+    const G=[1,2].map(m=>{const g=new Float64Array(N+1);for(let r=N;r>=0;r--){let s=M[r][N+m];for(let k=r+1;k<=N;k++)s-=M[r][k]*g[k];g[r]=s/M[r][r];}return g;});
+    /* the strengths are linear in the free stream, so any angle of attack is a sum of the two solutions */
+    const at=alpha=>{const ca=cos(alpha),sa=sin(alpha),g=G[0].map((v,i)=>v*ca+G[1][i]*sa);
+      const vel=(x,y,k=-1)=>{let u=ca,v=sa;for(let j=0;j<N;j++){const w=unit(P[j],x,y,j===k);u+=w[0]*g[j]+w[2]*g[j+1];v+=w[1]*g[j]+w[3]*g[j+1];}return [u,v];};
+      const mid=P.map((q,i)=>{const [u,v]=vel(q.x,q.y,i),w=u*q.c+v*q.n;return {x:q.x,y:q.y,s:q.s,c:q.c,n:q.n,cp:1-w*w,up:i>=N/2,leak:-u*q.n+v*q.c};});
+      let cn=0,ca2=0,cm=0;mid.forEach(q=>{const fx=q.cp*q.s*q.n,fy=-q.cp*q.s*q.c;ca2+=fx;cn+=fy;cm-=(q.x-0.25)*fy-q.y*fx;});
+      let circ=0;P.forEach((q,j)=>{circ+=(g[j]+g[j+1])/2*q.s;});
+      return {g,vel,mid,circ,cl:2*circ,clp:cn*ca-ca2*sa,cd:ca2*ca+cn*sa,cm};};
+    return {N,P,at};}
+  /* Joukowski airfoil z = ζ + 1/ζ of a circle through ζ = 1 with its center at (-e, h), with the fraction k of the Kutta circulation.
+     circle: the lifting cylinder in coordinates X at its center with the stream along the real axis; place(X): the point of the airfoil,
+     turned so that the stream is level, in chords from the quarter chord. */
+  function joukowski(e,h,alpha,k,cylinder){
+    const a=hypot(1+e,h),beta=asin(h/a),map=(x,y)=>{const q=x*x+y*y;return [x+x/q,y-y/q];},circ=4*PI*a*sin(alpha+beta)*k,C=cylinder(1,a,circ);
+    let lo=9,hi=-9;for(let i=0;i<=1440;i++){const t=2*PI*i/1440,x=map(-e+a*cos(t),h+a*sin(t))[0];lo=min(lo,x);hi=max(hi,x);}const c=hi-lo;
+    const zeta=(x,y)=>[-e+x*cos(alpha)-y*sin(alpha),h+x*sin(alpha)+y*cos(alpha)],foil=(x,y)=>{const [u,v]=map(...zeta(x,y));return [(u-lo)/c,v/c];};
+    const place=(x,y)=>{const [u,v]=foil(x,y),d=u-0.25;return [d*cos(alpha)+v*sin(alpha),v*cos(alpha)-d*sin(alpha)];};
+    const te=-(alpha+beta),edge=abs(k-1)<1e-9||abs(sin(alpha+beta))<1e-12?cos(alpha+beta)/a:Infinity;      // angle of the trailing edge on the circle, and the speed there
+    const speed=t=>{const [x,y]=zeta(a*cos(t),a*sin(t)),q=x*x+y*y,w=hypot(1-(x*x-y*y)/(q*q),2*x*y/(q*q));return w<1e-6?edge:abs(C.vt(t))/w;};
+    return {a,beta,c,circ:circ/c,cl:2*circ/c,C,foil,place,te,edge,speed,stag:[PI+asin(min(1,C.g)),-asin(min(1,C.g))]};}
+  return {naca,thin,panels,joukowski};
+})();
+
+/* ---------- numerical methods for the sections on data: least squares, eigenvalues, the SVD, dynamic mode decomposition ----------
+   Matrices are lists of rows, snapshots are lists of long arrays. Parts of it come from Slide Writer (js/learn.js) by the same author.
+     NU.random(seed), NU.normal(seed)   numbers that are the same each time: uniform in 0..1, normal with mean 0 and variance 1
+     NU.mul, NU.t, NU.mv, NU.dot        products and the transpose
+     NU.qr(A)                { Q, R } by Gram-Schmidt done twice; NU.lsq(A, b, lam) = the least-squares solution { x, r, ss, C }, C = (A^T A + lam I)^-1
+     NU.chol(A), NU.cholSolve(L, b)     for symmetric positive definite matrices
+     NU.symmetric(A)         eigenvalues l, largest first, and vectors in the columns of V
+     NU.svd(A)               { U, s, V } of a small matrix, U and V as lists of columns, by one-sided Jacobi rotations
+     NU.snapshots(X), NU.dmd(X, G, r, dt), NU.eig(A)      see below
+     NU.pivots(rows, p)      the p rows that a QR factorization with column pivoting of the transpose picks first
+     NU.bands(g, nx, ny, put, level)    the outline of g > level as SVG path data, put(i, j) = a grid point in units of the figure
+     NU.field(g, nx, ny, put, lim)      colored bands of a field, red above zero and blue below, as SVG text */
+const NU = (() => {
+  const { abs, sqrt, hypot, max, min, exp, log, cos, PI } = Math;
+  const random = seed => { let a = seed >>> 0; return () => { a = (a + 0x6D2B79F5) >>> 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; };
+  const normal = seed => { const r = random(seed); return () => sqrt(-2 * log(1 - r())) * cos(2 * PI * r()); };
+
+  const dot = (a, b) => { let s = 0; for (let i = 0; i < a.length; i++) s += a[i] * b[i]; return s; };
+  const mix = (X, w) => { const o = new Float64Array(X[0].length); w.forEach((k, j) => { if (k) { const x = X[j]; for (let i = 0; i < o.length; i++) o[i] += k * x[i]; } }); return o; };
+
+  /* ---------- matrices ---------- */
+  const t = A => A[0].map((_, j) => A.map(r => r[j])), mv = (A, x) => A.map(r => r.reduce((s, v, j) => s + v * x[j], 0)), mul = (A, B) => { const C = t(B); return A.map(r => C.map(c => r.reduce((s, v, j) => s + v * c[j], 0))); };
+  function qr(A) {
+    const n = A[0].length, Q = [], R = Array.from({ length: n }, () => new Array(n).fill(0));
+    t(A).forEach((v, j) => { v = v.slice(); for (let k = 0; k < 2; k++) for (let i = 0; i < j; i++) { const s = dot(Q[i], v); R[i][j] += s; v = v.map((x, q) => x - s * Q[i][q]); } const l = sqrt(dot(v, v)); R[j][j] = l; Q.push(v.map(x => (l ? x / l : 0))); });
+    return { Q, R };                   // Q as a list of columns
+  }
+  const up = (R, b) => { const n = b.length, x = new Array(n).fill(0); for (let i = n - 1; i >= 0; i--) { let s = b[i]; for (let j = i + 1; j < n; j++) s -= R[i][j] * x[j]; x[i] = s / R[i][i]; } return x; };
+  function lsq(A, b, lam = 0) {        // with lam > 0: ridge regression, as least squares with extra rows
+    const n = A[0].length, I = i => Array.from({ length: n }, (_, j) => +(i === j)), M = lam ? [...A, ...A[0].map((_, i) => I(i).map(v => v * sqrt(lam)))] : A, d = lam ? [...b, ...A[0].map(() => 0)] : b, { Q, R } = qr(M), x = up(R, Q.map(q => dot(q, d)));
+    const r = b.map((v, i) => v - dot(A[i], x)), W = A[0].map((_, i) => up(R, I(i))), C = W.map((_, i) => W.map((__, j) => W.reduce((s, w) => s + w[i] * w[j], 0)));      // columns of R^-1
+    return { x, r, ss: dot(r, r), C };
+  }
+  function chol(A) { const n = A.length, L = A.map(() => new Float64Array(n)); for (let i = 0; i < n; i++) for (let j = 0; j <= i; j++) { let s = A[i][j]; for (let k = 0; k < j; k++) s -= L[i][k] * L[j][k]; if (i === j) { if (!(s > 0)) throw new Error('not positive definite'); L[i][i] = sqrt(s); } else L[i][j] = s / L[j][j]; } return L; }
+  const low = (L, b) => { const y = new Float64Array(b.length); for (let i = 0; i < b.length; i++) { let s = b[i]; for (let k = 0; k < i; k++) s -= L[i][k] * y[k]; y[i] = s / L[i][i]; } return y; };
+  const cholSolve = (L, b) => { const n = b.length, x = low(L, b); for (let i = n - 1; i >= 0; i--) { let s = x[i]; for (let k = i + 1; k < n; k++) s -= L[k][i] * x[k]; x[i] = s / L[i][i]; } return x; };
+  function svd(A) {                    // turns pairs of columns until all are at right angles
+    const flip = A.length < A[0].length, U = flip ? A.map(r => Float64Array.from(r)) : t(A).map(r => Float64Array.from(r)), n = U.length, V = U.map((_, i) => Float64Array.from({ length: n }, (_, j) => +(i === j)));
+    for (let turn = 0; turn < 40; turn++) {
+      let off = 0; for (let p = 0; p < n - 1; p++) for (let q = p + 1; q < n; q++) {
+        const a = dot(U[p], U[p]), b = dot(U[q], U[q]), c = dot(U[p], U[q]); if (abs(c) <= 1e-15 * sqrt(a * b) || !c) continue; off = max(off, abs(c) / sqrt(a * b));
+        const z = (b - a) / (2 * c), h = (z < 0 ? -1 : 1) / (abs(z) + sqrt(1 + z * z)), k = 1 / sqrt(1 + h * h), s = h * k; for (const M of [U, V]) { const x = M[p], y = M[q]; for (let i = 0; i < x.length; i++) { const u = x[i], w = y[i]; x[i] = k * u - s * w; y[i] = s * u + k * w; } }
+      }
+      if (off < 1e-14) break;
+    }
+    const s = U.map(u => sqrt(dot(u, u))), o = s.map((_, i) => i).sort((i, j) => s[j] - s[i]), L = o.map(i => U[i].map(x => (s[i] ? x / s[i] : 0))), R = o.map(i => V[i]); return { U: flip ? R : L, s: o.map(i => s[i]), V: flip ? L : R };
+  }
+  function pivots(rows, p) {           // takes the longest row, removes its direction from all others, and so on
+    const M = rows.map(r => Float64Array.from(r)), out = []; for (let k = 0; k < p; k++) { let b = -1, big = -1; M.forEach((r, i) => { const l = dot(r, r); if (l > big && !out.includes(i)) { big = l; b = i; } }); out.push(b); if (big < 1e-20) continue; const q = M[b].map(x => x / sqrt(big)); M.forEach(r => { const s = dot(r, q); for (let j = 0; j < r.length; j++) r[j] -= s * q[j]; }); } return out;
+  }
+
+  /* ---------- eigenvalues ---------- */
+  // Eigenvalues (largest first) and vectors of a symmetric matrix, by Jacobi rotations. A = rows; vectors in the columns of V.
+  function symmetric(A) {
+    const n = A.length, a = A.map(r => Float64Array.from(r)), V = a.map((_, i) => Float64Array.from({ length: n }, (_, j) => +(i === j)));
+    for (let turn = 0; turn < 30; turn++) {
+      let off = 0, all = 0; for (let i = 0; i < n; i++) { all += a[i][i] ** 2; for (let j = 0; j < i; j++) off += a[i][j] ** 2; } if (off <= 1e-30 * all) break;
+      for (let p = 0; p < n - 1; p++) for (let q = p + 1; q < n; q++) {
+        const h = a[p][q]; if (abs(h) < 1e-300) continue; const z = (a[q][q] - a[p][p]) / (2 * h), t = (z < 0 ? -1 : 1) / (abs(z) + sqrt(z * z + 1)), c = 1 / sqrt(t * t + 1), s = t * c, ap = a[p], aq = a[q];
+        for (let k = 0; k < n; k++) { const x = a[k][p], y = a[k][q]; a[k][p] = c * x - s * y; a[k][q] = s * x + c * y; }
+        for (let k = 0; k < n; k++) { const x = ap[k], y = aq[k]; ap[k] = c * x - s * y; aq[k] = s * x + c * y; const v = V[k], u = v[p], w = v[q]; v[p] = c * u - s * w; v[q] = s * u + c * w; }
+      }
+    }
+    const o = a.map((_, i) => i).sort((i, j) => a[j][j] - a[i][i]); return { l: o.map(i => max(0, a[i][i])), V: V.map(r => o.map(i => r[i])) };
+  }
+  const cmul = (a, b) => [a[0] * b[0] - a[1] * b[1], a[0] * b[1] + a[1] * b[0]], over = (a, b) => { const d = b[0] * b[0] + b[1] * b[1]; return [(a[0] * b[0] + a[1] * b[1]) / d, (a[1] * b[0] - a[0] * b[1]) / d]; }, less = (a, b) => [a[0] - b[0], a[1] - b[1]];      // complex numbers [re, im]
+  function csolve(A, b) {              // a complex linear system, with row exchanges
+    const n = b.length, m = A.map((r, i) => [...r.map(z => z.slice()), b[i].slice()]);
+    for (let i = 0; i < n; i++) {
+      let p = i; for (let r = i + 1; r < n; r++) if (hypot(...m[r][i]) > hypot(...m[p][i])) p = r; [m[i], m[p]] = [m[p], m[i]]; if (hypot(...m[i][i]) < 1e-300) m[i][i] = [1e-300, 0];
+      for (let r = i + 1; r < n; r++) { const q = over(m[r][i], m[i][i]); if (q[0] || q[1]) for (let c = i; c <= n; c++) m[r][c] = less(m[r][c], cmul(q, m[i][c])); }
+    }
+    const x = []; for (let i = n - 1; i >= 0; i--) { let s = m[i][n]; for (let c = i + 1; c < n; c++) s = less(s, cmul(m[i][c], x[c])); x[i] = over(s, m[i][i]); } return x;
+  }
+  // Eigenvalues of a real square matrix by the QR algorithm with shifts, in complex numbers; the vectors by inverse iteration.
+  function eig(A) {
+    const n = A.length, size = max(1e-300, ...A.map(r => hypot(...r))); let H = A.map(r => r.map(x => [x, 0])), k = n; const out = [];
+    for (let turn = 0; k > 0; turn++) {
+      if (k === 1 || H[k - 1].slice(0, k - 1).reduce((s, z) => s + hypot(...z), 0) < 1e-13 * size) { out.push(H[--k][k]); H = H.slice(0, k).map(r => r.slice(0, k)); turn = 0; continue; }
+      if (turn > 500) throw new Error('eig did not converge');
+      const [a, b, c, d] = [H[k - 2][k - 2], H[k - 2][k - 1], H[k - 1][k - 2], H[k - 1][k - 1]], half = [(a[0] + d[0]) / 2, (a[1] + d[1]) / 2], e = less(cmul(half, half), less(cmul(a, d), cmul(b, c))), R = sqrt(hypot(...e)), th = Math.atan2(e[1], e[0]) / 2, root = [R * cos(th), R * Math.sin(th)], one = [half[0] + root[0], half[1] + root[1]], two = less(half, root);
+      const mu = turn % 11 === 10 ? [d[0] + 0.4 * size * cos(turn), d[1] + 0.4 * size * cos(3 * turn)] : hypot(...less(one, d)) < hypot(...less(two, d)) ? one : two, Q = [], S = H.map((r, i) => r.map((z, j) => (i === j ? less(z, mu) : z)));      // Q = columns, by Gram-Schmidt done twice
+      const Rm = H.map(() => H.map(() => [0, 0]));
+      for (let j = 0; j < k; j++) { let v = S.map(r => r[j]); for (let again = 0; again < 2; again++) for (let i = 0; i < j; i++) { let s = [0, 0]; for (let r = 0; r < k; r++) { const z = cmul([Q[i][r][0], -Q[i][r][1]], v[r]); s[0] += z[0]; s[1] += z[1]; } Rm[i][j] = [Rm[i][j][0] + s[0], Rm[i][j][1] + s[1]]; v = v.map((z, r) => less(z, cmul(s, Q[i][r]))); } let l = hypot(...v.flat()); if (l < 1e-15 * size) { l = 0; v = v.map((_, r) => [+(r === j), 0]); for (let i = 0; i < j; i++) { let s = [0, 0]; for (let r = 0; r < k; r++) { const z = cmul([Q[i][r][0], -Q[i][r][1]], v[r]); s[0] += z[0]; s[1] += z[1]; } v = v.map((z, r) => less(z, cmul(s, Q[i][r]))); } const w = hypot(...v.flat()) || 1; v = v.map(z => [z[0] / w, z[1] / w]); } else v = v.map(z => [z[0] / l, z[1] / l]); Rm[j][j] = [l, 0]; Q.push(v); }
+      H = Rm.map((r, i) => H.map((_, j) => { const s = i === j ? mu.slice() : [0, 0]; for (let q = i; q < k; q++) { const z = cmul(r[q], Q[j][q]); s[0] += z[0]; s[1] += z[1]; } return s; }));
+    }
+    const start = random(5), first = A.map(() => [start() - 0.5, start() - 0.5]);
+    return out.map((l, i) => { const near = [l[0] + 1e-9 * size * (1 + i), l[1] + 0.7e-9 * size * (1 + i)], M = A.map((r, a) => r.map((x, b) => (a === b ? less([x, 0], near) : [x, 0]))); let v = first; for (let j = 0; j < 3; j++) { v = csolve(M, v); const s = hypot(...v.flat()); v = v.map(z => [z[0] / s, z[1] / s]); } return { l, v }; });
+  }
+
+  /* ---------- snapshots ---------- */
+  // Snapshots x_0 ... x_(m-1), arrays of n numbers a time dt apart. SVD of all of them, through the m x m matrix X^T X.
+  function snapshots(X) {
+    const m = X.length, G = X.map(() => new Float64Array(m)); for (let i = 0; i < m; i++) for (let j = 0; j <= i; j++) G[i][j] = G[j][i] = dot(X[i], X[j]);
+    const { l, V } = symmetric(G), s = l.map(sqrt), modes = []; return { G, s, V, U: j => modes[j] || (modes[j] = mix(X, V.map(r => r[j] / s[j]))) };
+  }
+  /* Dynamic mode decomposition: the r x r matrix A = U^T X2 V S^-1 that takes one snapshot to the next in the first r left
+     singular vectors U of X1 = [x_0 ... x_(m-2)], with X2 = [x_1 ... x_(m-1)]. Eigenvalues l and modes U w. The amplitudes b
+     fit all the snapshots by least squares: sum over k of |U^T x_k - W L^k b|^2 is smallest. tls = true: total least squares, which
+     treats errors in X1 and X2 alike (Hemati et al. 2017). */
+  function dmd(X, G, r, dt, tls) {
+    const m = X.length - 1, G1 = G.slice(0, m).map(q => Array.from(q.slice(0, m))); let pick = null;
+    if (tls) { r = min(r, m - 1); const E = symmetric(G1.map((q, i) => q.map((x, j) => x + G[i + 1][j + 1]))).V.map(q => q.slice(0, r)); pick = mul(E, t(E)); }      // onto the r right singular vectors of X1 and X2 together
+    const { l, V } = symmetric(tls ? mul(mul(pick, G1), pick) : G1), s = l.map(sqrt); r = min(r, s.filter(x => x > 1e-7 * s[0]).length);
+    const R = [...Array(r).keys()], C = R.map(j => { const c = V.map(q => q[j] / s[j]); return tls ? mv(pick, c) : c; });      // U = X1 C
+    const A = R.map(i => R.map(j => { let z = 0; for (let p = 0; p < m; p++) { let y = 0; for (let q = 0; q < m; q++) y += G[p][q + 1] * C[j][q]; z += C[i][p] * y; } return z; })), e = eig(A);
+    const c = X.map((_, k) => R.map(i => { let z = 0; for (let p = 0; p < m; p++) z += C[i][p] * G[p][k]; return z; }));      // U^T x_k
+    const M = R.map(() => R.map(() => [0, 0])), h = R.map(() => [0, 0]), pw = e.map(() => [1, 0]), in_ = e.map(p => e.map(q => p.v.reduce((a, z, i) => { const y = cmul([z[0], -z[1]], q.v[i]); return [a[0] + y[0], a[1] + y[1]]; }, [0, 0])));
+    c.forEach(x => { R.forEach(p => { let y = [0, 0]; e[p].v.forEach((z, i) => { y[0] += z[0] * x[i]; y[1] -= z[1] * x[i]; }); const d = [pw[p][0], -pw[p][1]]; y = cmul(d, y); h[p][0] += y[0]; h[p][1] += y[1]; R.forEach(q => { const z = cmul(cmul(d, pw[q]), in_[p][q]); M[p][q][0] += z[0]; M[p][q][1] += z[1]; }); }); e.forEach((q, i) => { pw[i] = cmul(pw[i], q.l); }); });
+    const b = csolve(M, h), basis = R.map(j => null), U = j => basis[j] || (basis[j] = mix(X.slice(0, m), C[j]));
+    const list = e.map((q, i) => ({ l: q.l, v: q.v, b: b[i], a: hypot(...b[i]), grow: log(max(1e-300, hypot(...q.l))) / dt, f: Math.atan2(q.l[1], q.l[0]) / (2 * PI * dt) })).sort((p, q) => +q.a.toPrecision(6) - +p.a.toPrecision(6) || q.f - p.f);
+    return { r, A, list, U, s, at: t => R.map(i => list.reduce((z, q) => { const g = exp(q.grow * t), th = 2 * PI * q.f * t, y = cmul(cmul(q.b, q.v[i]), [g * cos(th), g * Math.sin(th)]); return z + y[0]; }, 0)), mode: (q, part) => mix(R.map(U), q.v.map(z => z[part])) };      // at(t) = the coefficients of the real field in U
+  }
+
+  /* ---------- fields ---------- */
+  function rings(g, nx, ny, level) {   // closed lines around the places where g > level, in grid units; marching squares with a rim of low values
+    const W = nx + 1, val = (i, j) => (i < 0 || j < 0 || i >= nx || j >= ny ? -1e30 : g[j * nx + i]), next = new Map(), id = (a, b, h) => 2 * ((b + 1) * (W + 1) + a + 1) + h;
+    const where = e => { const h = e % 2, q = (e - h) / 2, i = q % (W + 1) - 1, j = Math.floor(q / (W + 1)) - 1, a = val(i, j), b = h ? val(i, j + 1) : val(i + 1, j), s = a < -1e29 ? 1 : b < -1e29 ? 0 : (level - a) / (b - a); return h ? [i, j + s] : [i + s, j]; };
+    for (let j = -1; j < ny; j++) for (let i = -1; i < nx; i++) {
+      const v = [val(i, j), val(i + 1, j), val(i + 1, j + 1), val(i, j + 1)], on = v.map(x => x > level), n = on[0] + on[1] + on[2] + on[3]; if (n === 0 || n === 4) continue;
+      const e = [id(i, j, 0), id(i + 1, j, 1), id(i, j + 1, 0), id(i, j, 1)], out = [], into = []; for (let q = 0; q < 4; q++) { const a = on[q], b = on[(q + 1) % 4]; if (a && !b) out.push(q); else if (!a && b) into.push(q); }
+      if (out.length === 1) next.set(e[out[0]], e[into[0]]); else { const mid = (v[0] + v[1] + v[2] + v[3]) / 4 > level; out.forEach(q => next.set(e[q], e[(q + (mid ? 1 : 3)) % 4])); }
+    }
+    const all = []; while (next.size) { const s = next.keys().next().value; let e = s; const l = []; do { l.push(where(e)); const k = next.get(e); next.delete(e); e = k; } while (e !== s && e != null && next.has(e)); all.push(l); } return all;
+  }
+  const n1 = v => String(+v.toFixed(1)), bands = (g, nx, ny, put, level) => rings(g, nx, ny, level).map(l => 'M' + l.map(q => put(q[0], q[1]).map(n1).join(' ')).join('L') + 'Z').join('');
+  const LEVELS = [0.1, 0.3, 0.5, 0.7, 0.9], SHADE = [16, 36, 56, 78, 100], neg = g => g.map(x => -x);
+  const field = (g, nx, ny, put, lim) => [['comp', g], ['exp', neg(g)]].map(([c, h]) => LEVELS.map((k, i) => { const d = bands(h, nx, ny, put, k * lim); return d && `<path d="${d}" style="fill:color-mix(in srgb,var(--${c}) ${SHADE[i]}%,var(--paper));stroke:none"/>`; }).join('')).join('');
+  // the same for a playground: joins the outlines of a level to one line, the ways between them are walked twice and leave no trace
+  function paint(f, g, nx, ny, put, lim) {
+    for (const [c, h] of [['comp', g], ['exp', neg(g)]]) LEVELS.forEach((k, i) => { const line = []; let first = null; rings(h, nx, ny, k * lim).forEach(l => { const p = [...l, l[0]].map(q => put(q[0], q[1])); line.push(...p); if (first) line.push(first); else first = p[0]; }); if (line.length > 3) f.line(line, { c: `color-mix(in srgb,var(--${c}) ${SHADE[i]}%,var(--bg))`, w: 0.1, area: true }); });
+  }
+
+  return { random, normal, t, mv, mul, dot, mix, qr, lsq, chol, low, cholSolve, symmetric, svd, snapshots, eig, csolve, dmd, pivots, rings, bands, field, paint };
+})();
+
+/* Neural networks with any number of layers, tanh between them and none after the last. Used by the sections on neural networks and on surrogate
+   models. All weights are in one list m.p: for each layer the matrix by rows, then the vector b.
+     MLP.make([1, 4, 1], seed)     random weights: { n, p }, n = the numbers of units, first the inputs, last the outputs
+     MLP.run(m, x)                 the outputs for the inputs x                    MLP.layers(m, x)   the values after every layer
+     MLP.back(m, x, e)             the chain rule from the output back: for e = dJ/dy, { g, x } = dJ/dp and dJ/dx
+     MLP.loss(m, X, Y)             the mean squared error, summed over the outputs
+     MLP.fit(m, X, Y, n, decay)    n steps of the Levenberg-Marquardt method; changes m.p and returns the losses. For few weights
+     MLP.descend(m, X, Y, { n, rate, adam, each })   n steps of gradient descent, or of Adam, on all points; each(k, m) is called before step k */
+const MLP = (() => {
+  const { tanh, sqrt, max } = Math;
+  const count = n => n.slice(1).reduce((s, v, i) => s + v * (n[i] + 1), 0);
+  function make(n, seed = 1, wide = 1) { const g = NU.normal(seed), p = []; for (let l = 1; l < n.length; l++) { const last = l === n.length - 1; for (let i = 0; i < n[l] * n[l - 1]; i++) p.push(g() * (last ? 1 / sqrt(n[l - 1]) : wide / sqrt(n[l - 1]))); for (let i = 0; i < n[l]; i++) p.push(last ? 0 : wide * g()); } return { n, p }; }
+  function layers({ n, p }, x) { const out = [x]; let o = 0; for (let l = 1; l < n.length; l++) { const a = out[l - 1], r = n[l], c = n[l - 1], y = new Array(r); for (let i = 0; i < r; i++) { let s = p[o + r * c + i]; for (let j = 0; j < c; j++) s += p[o + i * c + j] * a[j]; y[i] = l < n.length - 1 ? tanh(s) : s; } o += r * (c + 1); out.push(y); } return out; }
+  const run = (m, x) => { const L = layers(m, x); return L[L.length - 1]; };
+  function back(m, x, e, L = layers(m, x)) {
+    const { n, p } = m, g = new Float64Array(p.length); let o = p.length, d = e;
+    for (let l = n.length - 1; l > 0; l--) { const r = n[l], c = n[l - 1], a = L[l - 1]; o -= r * (c + 1); const q = l < n.length - 1 ? d.map((v, i) => v * (1 - L[l][i] ** 2)) : d, b = new Array(c).fill(0); for (let i = 0; i < r; i++) { g[o + r * c + i] = q[i]; for (let j = 0; j < c; j++) { g[o + i * c + j] = q[i] * a[j]; b[j] += q[i] * p[o + i * c + j]; } } d = b; } return { g, x: d };
+  }
+  const loss = (m, X, Y) => X.reduce((s, x, i) => s + run(m, x).reduce((q, v, k) => q + (v - Y[i][k]) ** 2, 0), 0) / X.length;
+  function fit(m, X, Y, n, decay = 1e-4) {
+    const N = m.p.length, q = m.n[m.n.length - 1], cost = () => loss(m, X, Y) * X.length + decay * m.p.reduce((s, v) => s + v * v, 0), out = [loss(m, X, Y)]; let mu = 1, e = cost();
+    for (let k = 0; k < n; k++) {
+      const G = Array.from({ length: N }, () => new Float64Array(N)), g = new Float64Array(N);
+      X.forEach((x, i) => { const L = layers(m, x), y = L[L.length - 1]; for (let c = 0; c < q; c++) { const J = back(m, x, y.map((_, a) => +(a === c)), L).g, r = Y[i][c] - y[c]; for (let a = 0; a < N; a++) { const v = J[a]; if (!v) continue; g[a] += v * r; const R = G[a]; for (let b = 0; b <= a; b++) R[b] += v * J[b]; } } });
+      for (let a = 0; a < N; a++) { g[a] -= decay * m.p[a]; G[a][a] += decay; for (let b = 0; b < a; b++) G[b][a] = G[a][b]; }
+      let ok = false; for (let t = 0; t < 14 && !ok; t++) { const A = G.map((r, i) => { const z = Float64Array.from(r); z[i] += mu; return z; }), s = NU.cholSolve(NU.chol(A), g), old = m.p; m.p = old.map((v, i) => v + s[i]); const f = cost(); if (f < e) { e = f; ok = true; mu = max(1e-9, mu / 3); } else { m.p = old; mu *= 4; } }
+      out.push(loss(m, X, Y)); if (!ok) break;
+    } return out;
+  }
+  function descend(m, X, Y, { n, rate, adam = false, each }) {
+    const N = m.p.length, a = new Float64Array(N), b = new Float64Array(N); m.p = Float64Array.from(m.p);
+    for (let k = 0; k <= n; k++) { if (each) each(k, m); if (k === n) break; const g = new Float64Array(N); X.forEach((x, i) => { const L = layers(m, x), q = back(m, x, L[L.length - 1].map((v, c) => 2 * (v - Y[i][c]) / X.length), L).g; for (let j = 0; j < N; j++) g[j] += q[j]; });
+      for (let j = 0; j < N; j++) { if (adam) { a[j] = 0.9 * a[j] + 0.1 * g[j]; b[j] = 0.999 * b[j] + 0.001 * g[j] * g[j]; m.p[j] -= rate * (a[j] / (1 - 0.9 ** (k + 1))) / (sqrt(b[j] / (1 - 0.999 ** (k + 1))) + 1e-8); } else m.p[j] -= rate * g[j]; } } return m;
+  }
+  return { make, count, run, layers, back, loss, fit, descend };
+})();
+
+/* Written by tools/make-surrogates.js with viscous.js and mlp.js. Do not edit. Each run is [α in degrees, camber m, thickness t, cl, drag in counts],
+   1 count = 0.0001. train, test: runs in the box 0..10 degrees, m = 0..0.06, t = 0.09..0.18; lost: where the solver found no solution. family: 8 airfoils
+   at 11 angles. foils: polars [α, cl, counts]. nets[n]: three networks for lift (l) and three for drag (d) from the first n runs of train, each with one
+   hidden layer of 8 units: value = m + s * output. optima: [n, box, predicted lift/drag, α, m, t, lift/drag from the solver]; the box "out" is 0..14
+   degrees, m = 0..0.09, t = 0.06..0.21. loop: [runs, predicted, α, m, t, solver], where each optimum is added to the runs before the next training. */
+const SURR = {
+train: [[5,0.02,0.108,0.7793,99.7],[2.5,0.04,0.126,0.7215,103.42],[7.5,0.0067,0.144,0.9015,112.89],[1.25,0.0267,0.162,0.4279,104.77],[6.25,0.0467,0.0936,1.215,115.79],[3.75,0.0133,0.1116,0.5654,94.83],[8.75,0.0333,0.1296,1.3281,132.86],[0.63,0.0533,0.1476,0.6526,108.51],[5.63,0.0022,0.1656,0.6423,110.01],[3.13,0.0222,0.0972,0.5964,92.58],[8.13,0.0422,0.1152,1.3616,132.23],[1.88,0.0089,0.1332,0.3073,95.34],[6.88,0.0289,0.1512,1.0734,123.15],[4.38,0.0489,0.1692,1.0066,127.83],[9.38,0.0156,0.1008,1.2019,131.34],[0.31,0.0356,0.1188,0.4293,94.99],[5.31,0.0556,0.1368,1.1962,127.71],[2.81,0.0044,0.1548,0.3586,101.14],[7.81,0.0244,0.1728,1.1127,132.3],[1.56,0.0444,0.1044,0.668,97.26],[6.56,0.0111,0.1224,0.8511,105.45],[4.06,0.0311,0.1404,0.7932,108.65],[9.06,0.0511,0.1584,1.5205,159.35],[0.94,0.0178,0.1764,0.2936,106.06],[5.94,0.0378,0.0907,1.0824,109.7],[3.44,0.0578,0.1087,1.0242,111.42],[8.44,0.0007,0.1267,0.9364,115.93],[2.19,0.0207,0.1447,0.4705,100.9],[7.19,0.0407,0.1627,1.2251,136.61],[4.69,0.0074,0.0943,0.6038,92.83],[9.69,0.0274,0.1123,1.365,143.49],[0.16,0.0474,0.1303,0.5406,100.77],[5.16,0.0141,0.1483,0.7254,107.82],[2.66,0.0341,0.1663,0.6624,111.89],[7.66,0.0541,0.0979,1.4423,136.01],[1.41,0.003,0.1159,0.1902,90.41],[6.41,0.023,0.1339,0.964,112.82],[3.91,0.043,0.1519,0.9018,116.71],[8.91,0.0096,0.1699,1.0747,128.55],[0.78,0.0296,0.1015,0.4166,90.6],[5.78,0.0496,0.1195,1.1894,121.12],[3.28,0.0163,0.1375,0.5441,100.45],[8.28,0.0363,0.1555,1.2993,137.92],[2.03,0.0563,0.1735,0.8261,122.4],[7.03,0.0052,0.1051,0.8346,106.86],[4.53,0.0252,0.1231,0.7835,103.59],[9.53,0.0452,0.1411,1.5285,150.96],[0.47,0.0119,0.1591,0.1813,100.38],[2.97,0.0519,0.0914,0.9098,102.1],[7.97,0.0185,0.1094,1.0845,118.77],[1.72,0.0385,0.1274,0.6177,100.92],[6.72,0.0585,0.1454,1.3705,142.52],[4.22,0.0015,0.1634,0.48,105.41],[9.22,0.0215,0.095,1.2508,134.29],[1.09,0.0415,0.113,0.5825,96.99],[6.09,0.0081,0.131,0.7649,104.61],[3.59,0.0281,0.149,0.7059,108.02],[8.59,0.0481,0.167,1.4355,155.37],[2.34,0.0148,0.0986,0.4255,89.48],[7.34,0.0348,0.1166,1.199,119.64],[4.84,0.0548,0.1346,1.1378,123.66],[9.84,0.0037,0.1526,1.1156,128.46],[0.08,0.0237,0.1706,0.2638,104.47],[5.08,0.0437,0.1022,1.0522,109.39],[2.58,0.0104,0.1202,0.4026,93.71],[7.58,0.0304,0.1382,1.1703,124.23],[1.33,0.0504,0.1562,0.6966,111.76],[6.33,0.017,0.1742,0.8748,120.69],[3.83,0.037,0.1058,0.8391,101.84],[8.83,0.057,0.1238,1.5874,150.19],[0.7,0.0059,0.1418,0.1426,95.89],[5.7,0.0259,0.1598,0.9093,118.14],[3.2,0.0459,0.1778,0.8419,122.85],[8.2,0.0126,0.0922,1.0452,120.19],[1.95,0.0326,0.1102,0.5802,95.63],[6.95,0.0526,0.1282,1.3447,133.1],[4.45,0.0193,0.1462,0.7049,106.82],[9.45,0.0393,0.1642,1.4423,153.2],[0.39,0.0593,0.0958,0.7016,97.86],[5.39,0.0002,0.1138,0.6009,96.48],[2.89,0.0202,0.1318,0.5448,99.24],[7.89,0.0402,0.1498,1.3019,136.75],[1.64,0.0069,0.1678,0.255,103.07],[6.64,0.0269,0.0994,1.0359,111.23],[4.14,0.0469,0.1174,0.9809,110.7],[9.14,0.0136,0.1354,1.1527,126.69],[1.02,0.0336,0.1534,0.48,103.99],[6.02,0.0536,0.1714,1.2262,142.45],[3.52,0.0025,0.103,0.4192,90.35],[8.52,0.0225,0.121,1.1864,125.45],[2.27,0.0425,0.139,0.7204,106.91],[7.27,0.0091,0.157,0.8988,116.27],[4.77,0.0291,0.175,0.835,120.01],[9.77,0.0491,0.1066,1.6006,158.23],[0.23,0.0158,0.1246,0.2007,92.6],[5.23,0.0358,0.1426,0.9722,116.11],[2.73,0.0558,0.1606,0.9056,121.39],[7.73,0.0047,0.1786,0.8917,122.52],[1.48,0.0247,0.0929,0.4404,88.88],[6.48,0.0447,0.1109,1.2148,119.49],[3.98,0.0114,0.1289,0.5685,98.81],[8.98,0.0314,0.1469,1.3257,136.66],[0.86,0.0514,0.1649,0.6504,113],[5.86,0.018,0.0965,0.8512,102.36],[3.36,0.038,0.1145,0.7969,102.67],[8.36,0.058,0.1325,1.5437,150.33],[2.11,0.001,0.1505,0.2445,98.73],[7.11,0.021,0.1685,1.0047,124.89],[4.61,0.041,0.1001,0.9707,105.38],[9.61,0.0077,0.1181,1.1373,128.88],[0.55,0.0277,0.1361,0.3666,97.51],[5.55,0.0477,0.1541,1.1294,128.82],[3.05,0.0143,0.1721,0.4889,108.06],[8.05,0.0343,0.1037,1.268,127.38],[1.8,0.0543,0.1217,0.8013,106.23],[6.8,0.0032,0.1397,0.7872,107.76],[4.3,0.0232,0.1577,0.7268,110.7],[9.3,0.0432,0.1757,1.4484,160.44],[1.17,0.0099,0.1073,0.2404,88.99],[6.17,0.0299,0.1253,1.0157,112.97],[8.67,0.0165,0.1613,1.1273,128.72],[2.42,0.0365,0.1793,0.6554,115.62],[7.42,0.0565,0.0901,1.4443,135.56],[4.92,0.0054,0.1081,0.6071,95.14],[9.92,0.0254,0.1261,1.3621,141.17],[0.04,0.0454,0.1441,0.5007,103.07],[5.04,0.0121,0.1621,0.6865,110.29],[2.54,0.0321,0.0937,0.6414,93.31],[7.54,0.0521,0.1117,1.4079,131.85],[1.29,0.0188,0.1297,0.3515,95.38],[6.29,0.0388,0.1477,1.118,124.75],[3.79,0.0588,0.1657,1.0489,130.48],[8.79,0.0017,0.0973,0.9842,120.46],[0.66,0.0217,0.1153,0.3146,91.84],[5.66,0.0417,0.1333,1.0866,119.29],[3.16,0.0084,0.1513,0.4417,101.61],[8.16,0.0284,0.1693,1.194,136.15],[1.91,0.0484,0.1009,0.7518,99.04],[6.91,0.0151,0.1189,0.9334,108.97],[4.41,0.0351,0.1369,0.8766,110.9],[9.41,0.0551,0.1549,1.5954,166.15],[0.35,0.004,0.1729,0.0814,103.16],[5.35,0.024,0.1045,0.8631,101.69],[2.85,0.044,0.1225,0.8051,105.43],[7.85,0.0106,0.1405,0.9832,115.31],[1.6,0.0306,0.1585,0.5101,105.7],[6.6,0.0506,0.1765,1.2486,145.64],[4.1,0.0173,0.0909,0.6497,92.36],[9.1,0.0373,0.1089,1.4088,140.34],[0.98,0.0573,0.1269,0.7412,106.1],[5.98,0.0062,0.1449,0.7294,107.01],[3.48,0.0262,0.1629,0.6683,110.58],[8.48,0.0462,0.0945,1.4433,140.26],[2.23,0.0128,0.1125,0.3907,91.88],[7.23,0.0328,0.1305,1.1613,121.54],[4.73,0.0528,0.1485,1.0978,125.94],[9.73,0.0195,0.1665,1.2673,139.39],[0.2,0.0395,0.0981,0.4618,91.29],[5.2,0.0595,0.1161,1.2335,123.67],[2.7,0.0005,0.1341,0.3053,95.58],[7.7,0.0205,0.1521,1.0708,122.89],[1.45,0.0405,0.1701,0.5963,111.66],[6.45,0.0072,0.1017,0.7941,103.73],[3.95,0.0272,0.1197,0.7419,101.6],[8.95,0.0472,0.1377,1.4918,146.69],[0.82,0.0138,0.1557,0.2404,100.06],[5.82,0.0338,0.1737,0.9993,127.25],[3.32,0.0538,0.1053,0.9679,107.81],[8.32,0.0027,0.1233,0.9458,115.67],[2.07,0.0227,0.1413,0.4798,100.34],[7.07,0.0427,0.1593,1.2351,136.45],[4.57,0.0094,0.1773,0.6006,112.01],[9.57,0.0294,0.0916,1.3766,143.14],[0.51,0.0494,0.1096,0.605,97.5],[5.51,0.016,0.1276,0.789,104.58],[3.01,0.036,0.1456,0.7293,108.36],[1.76,0.0049,0.0952,0.2503,86.57],[6.76,0.0249,0.1132,1.0271,110.76],[4.26,0.0449,0.1312,0.9689,113.76],[9.26,0.0116,0.1492,1.1424,126.53],[1.13,0.0316,0.1672,0.4661,107.16],[6.13,0.0516,0.0988,1.2545,118.84],[3.63,0.0183,0.1168,0.6075,97.06],[8.63,0.0383,0.1348,1.3678,135.69],[2.38,0.0583,0.1528,0.8979,119.02],[7.38,0.0012,0.1708,0.8199,117.43],[4.88,0.0212,0.1024,0.7798,98.47],[9.88,0.0412,0.1204,1.5264,152.29],[0.12,0.0079,0.1384,0.1004,94.94],[5.12,0.0279,0.1564,0.8686,115.48],[2.62,0.0479,0.1744,0.8016,120.43],[7.62,0.0146,0.106,1.0036,114.25],[1.37,0.0346,0.124,0.5361,98.01],[6.37,0.0546,0.142,1.2965,135.4],[3.87,0.0035,0.16,0.4648,104.26],[8.87,0.0235,0.178,1.2106,140.31],[0.74,0.0435,0.0923,0.567,92.28],[5.74,0.0101,0.1103,0.7503,99.57],[3.24,0.0301,0.1283,0.6931,102.43],[8.24,0.0501,0.1463,1.4435,146.74],[1.99,0.0168,0.1643,0.4005,104.4],[6.99,0.0368,0.0959,1.1838,118.77],[4.49,0.0568,0.1139,1.1278,117.3],[9.49,0.0057,0.1319,1.1025,126.36],[0.43,0.0257,0.1499,0.3289,100.18],[5.43,0.0457,0.1679,1.0868,131.03],[2.93,0.0123,0.0995,0.4633,90.24],[7.93,0.0323,0.1175,1.2329,124.46],[1.68,0.0523,0.1355,0.7627,108.32],[6.68,0.019,0.1535,0.9436,117.36],[4.18,0.039,0.1715,0.8789,121.46],[9.18,0.059,0.1031,1.6449,159.4],[1.05,0.002,0.1211,0.139,91.22],[6.05,0.022,0.1391,0.9123,112.11],[3.55,0.042,0.1571,0.8498,116.19],[8.55,0.0086,0.1751,1.0228,127.53],[2.3,0.0286,0.1067,0.575,94.49],[7.3,0.0486,0.1247,1.3403,131.32],[4.8,0.0153,0.1427,0.7003,105.65],[9.8,0.0353,0.1607,1.441,151.17],[0.27,0.0553,0.1787,0.6174,116.62],[5.27,0.0042,0.093,0.631,95.59],[2.77,0.0242,0.111,0.578,95.3],[7.77,0.0442,0.129,1.3419,132.43],[1.52,0.0109,0.147,0.2875,98.62],[6.52,0.0309,0.165,1.049,126.56],[4.02,0.0509,0.0966,1.015,107.13],[9.02,0.0175,0.1146,1.1842,127.72],[0.9,0.0375,0.1326,0.5142,99.83],[5.9,0.0575,0.1506,1.2708,137.58],[3.4,0.0064,0.1686,0.4429,106],[8.4,0.0264,0.1002,1.2182,126.65],[2.15,0.0464,0.1182,0.7544,103.04],[7.15,0.0131,0.1362,0.9355,112.1],[4.65,0.0331,0.1542,0.8752,115.57],[9.65,0.0531,0.1722,1.5775,175.78],[0.59,0.0198,0.1038,0.2862,88.99],[5.59,0.0398,0.1218,1.0616,114.68],[3.09,0.0598,0.1398,0.9972,119.45],[8.09,0.0001,0.1578,0.8884,116.37],[1.84,0.0201,0.1758,0.4173,107.88],[6.84,0.0401,0.1074,1.2048,117.68],[4.34,0.0067,0.1254,0.5565,97.75],[9.34,0.0267,0.1434,1.3156,134.77],[1.21,0.0467,0.1614,0.6404,111.1],[6.21,0.0134,0.1794,0.8205,119.98],[3.71,0.0334,0.0903,0.7868,96.45],[8.71,0.0534,0.1083,1.5398,147.8],[2.46,0.0023,0.1263,0.2989,93.71],[7.46,0.0223,0.1443,1.0674,120.41],[4.96,0.0423,0.1623,1.0041,124.38],[9.96,0.009,0.0939,1.1899,137.44],[0.02,0.029,0.1119,0.3244,91.61],[5.02,0.049,0.1299,1.097,119.5],[2.52,0.0156,0.1479,0.4504,101.12],[7.52,0.0356,0.1659,1.2044,136.07],[1.27,0.0556,0.0975,0.7597,99.3],[6.27,0.0045,0.1155,0.7451,101.99],[3.77,0.0245,0.1335,0.6898,103.38],[8.77,0.0445,0.1515,1.4365,147.6],[0.64,0.0112,0.1695,0.1911,103.03],[5.64,0.0312,0.1011,0.9758,105.25],[3.14,0.0512,0.1191,0.917,109.15],[8.14,0.0179,0.1371,1.0954,119.66],[1.89,0.0379,0.1551,0.6219,107.9],[6.89,0.0579,0.1731,1.3514,154.03],[4.39,0.0008,0.1047,0.4969,92.17],[9.39,0.0208,0.1227,1.2583,132.98],[0.33,0.0408,0.1407,0.4851,101.53],[5.33,0.0075,0.1587,0.6692,108.76],[2.83,0.0275,0.1767,0.6052,112.76],[7.83,0.0475,0.091,1.3904,133.72],[1.58,0.0142,0.109,0.334,90.42],[6.58,0.0342,0.127,1.1071,117.87],[4.08,0.0542,0.145,1.0442,122.31],[9.08,0.003,0.163,1.0243,124.02],[0.96,0.023,0.0946,0.3633,88.07],[5.96,0.043,0.1126,1.1392,116.01],[3.46,0.0097,0.1306,0.4918,97.59],[8.46,0.0297,0.1486,1.2521,132.35],[2.21,0.0497,0.1666,0.7804,117.45],[7.21,0.0164,0.0982,0.9796,111.89],[4.71,0.0364,0.1162,0.9286,107.48],[9.71,0.0564,0.1342,1.6641,162.22],[0.18,0.0053,0.1522,0.0779,98.06],[5.18,0.0253,0.1702,0.8413,118.53],[2.68,0.0453,0.1018,0.8035,100.46],[7.68,0.0119,0.1198,0.9799,113.84],[1.43,0.0319,0.1378,0.5107,100.6],[6.43,0.0519,0.1558,1.2657,138.21],[3.93,0.0186,0.1738,0.6311,112.19],[8.93,0.0386,0.1054,1.4058,139.83],[0.8,0.0586,0.1234,0.736,105.24],[5.8,0.0016,0.1414,0.6595,104.28],[3.3,0.0216,0.1594,0.5996,107.52],[8.3,0.0416,0.1774,1.3322,150.51],[2.05,0.0082,0.0917,0.3194,86.57],[7.05,0.0282,0.1097,1.0945,114.87],[4.55,0.0482,0.1277,1.0376,116.05],[9.55,0.0149,0.1457,1.2084,131.07],[0.49,0.0349,0.1637,0.4322,105.85],[5.49,0.0549,0.0953,1.2211,116.5],[2.99,0.0038,0.1133,0.3748,91.82],[7.99,0.0238,0.1313,1.1453,120.63],[1.74,0.0438,0.1493,0.6725,108.38],[6.74,0.0105,0.1673,0.8525,117.44],[4.24,0.0305,0.0989,0.8129,99.01],[9.24,0.0505,0.1169,1.5606,151.76],[1.11,0.0171,0.1349,0.3122,96.03],[6.11,0.0371,0.1529,1.0777,124.51],[3.61,0.0571,0.1709,1.0077,129.93],[8.61,0.006,0.1025,1.0129,119.63],[2.36,0.026,0.1205,0.5516,96.99],[7.36,0.046,0.1385,1.313,133.97],[4.86,0.0127,0.1565,0.6739,108.48],[9.86,0.0327,0.1745,1.4058,154.36],[0.1,0.0527,0.1061,0.5957,96.88]],
+test: [[0.12,0.0037,0.1779,0.0527,104.36],[6.99,0.0313,0.1265,1.1202,118.21],[4.66,0.0144,0.1398,0.6755,104.19],[7.3,0.0155,0.104,0.9793,112.07],[7.64,0.0311,0.1077,1.1893,121.71],[3.68,0.0176,0.1381,0.6027,101.98],[2.96,0.0587,0.1123,0.9801,110.71],[8.78,0.0114,0.1029,1.0929,126.68],[1.55,0.0175,0.1393,0.365,97.75],[7.62,0.0045,0.1722,0.8808,120.1],[5.54,0.0373,0.1512,1.019,121.14],[9.66,0.0375,0.1729,1.4329,156.4],[8.28,0.0024,0.1057,0.938,115.63],[3.57,0.0255,0.0918,0.6826,93.57],[0.88,0.0461,0.1232,0.6083,100.4],[4.27,0.0281,0.1752,0.7698,117.55],[7.03,0.0413,0.1198,1.2351,122.9],[3.56,0.0083,0.102,0.4886,91.22],[9.13,0.0193,0.1071,1.216,130.01],[6.32,0.0202,0.0939,0.9263,106.36],[6.84,0.0553,0.1393,1.3545,138.27],[8.27,0.0393,0.1728,1.3145,146.76],[1.17,0.0318,0.1484,0.4783,102.57],[8.91,0.0576,0.1654,1.5566,169.84],[5.94,0.0578,0.1771,1.2491,147.63],[5.49,0.0491,0.0905,1.1589,111.62],[5.16,0.0197,0.1552,0.7855,111.72],[5.49,0.0453,0.1779,1.0811,134.47],[5.58,0.0494,0.1287,1.1625,122.46],[6.42,0.0443,0.1397,1.1942,127.08],[3.12,0.0142,0.0908,0.5057,89.21],[0.24,0.0566,0.165,0.6382,113.44],[6.31,0.0009,0.1457,0.7071,106.78],[2.78,0.0592,0.1485,0.954,120.13],[8.05,0.0375,0.1647,1.2805,140.77],[1.39,0.0597,0.1356,0.8092,110.91],[5.67,0.0097,0.1257,0.737,102.45],[2.11,0.0488,0.1675,0.7593,116.86],[7.36,0.0395,0.1791,1.2169,142.46],[6.09,0.0442,0.176,1.1349,136.69],[4.89,0.0138,0.1426,0.6937,105.39],[7.96,0.0512,0.1071,1.4412,136.79],[5.55,0.0287,0.1373,0.9316,112.7],[1.8,0.015,0.1295,0.3662,95.4],[4.78,0.0103,0.0903,0.6459,93.75],[1.73,0.0014,0.0997,0.208,87.15],[8.76,0.059,0.0954,1.6059,153.88],[1.74,0.0243,0.1349,0.4618,98.55],[7.32,0.0221,0.1224,1.0557,114.27],[7.92,0.0426,0.162,1.3215,143.03],[5.3,0.0479,0.1271,1.1165,119.51],[5.63,0.0176,0.1375,0.8182,108.09],[7.76,0.0048,0.1127,0.9091,112.04],[8.27,0.0496,0.1597,1.429,151.51],[4.3,0.0214,0.1728,0.7022,114.17],[2.51,0.0217,0.1329,0.519,99.03],[8.3,0.0242,0.1777,1.1586,136.88],[5.51,0.0262,0.1205,0.9033,107.06],[5.37,0.0176,0.1696,0.7793,115.64],[5.72,0.0592,0.1657,1.2562,143.26],[4.96,0.0262,0.1528,0.8346,113.2],[9.31,0.033,0.1492,1.3756,141.13],[1.62,0.0416,0.1252,0.6411,101.23],[6.1,0.0514,0.1245,1.2416,125.66],[2.95,0.0054,0.1515,0.3855,100.72],[7.32,0.0579,0.1186,1.4425,137.15],[2.6,0.004,0.1548,0.3311,100.75],[9.26,0.0471,0.1646,1.4949,159.36],[9.63,0.0136,0.1781,1.1872,138.26],[2.83,0.0323,0.1252,0.6732,101.33],[7.14,0.0456,0.1461,1.2815,134.58],[7.26,0.0373,0.1435,1.2078,128.48],[2.72,0.0499,0.1334,0.8527,110.46],[1.4,0.0434,0.1318,0.6348,103],[5.6,0.0331,0.1699,0.9706,124.53],[9.53,0.0092,0.0992,1.1459,130.22],[2.87,0.0314,0.1253,0.6677,101.15],[9.1,0.0514,0.1377,1.5512,152.03],[9.08,0.0167,0.1344,1.1805,127.66]],
+lost: [[5.47,0.0319,0.1771],[3.67,0.0499,0.1433],[8.01,0.056,0.1636],[5.95,0.043,0.1795]],
+family: [[0,0.0394,0.1067,0.4377,92.75],[1,0.0394,0.1067,0.5497,94.72],[2,0.0394,0.1067,0.6616,97.2],[3,0.0394,0.1067,0.7733,100.2],[4,0.0394,0.1067,0.8845,103.75],[5,0.0394,0.1067,0.9953,107.86],[6,0.0394,0.1067,1.1054,112.57],[7,0.0394,0.1067,1.2137,119.19],[8,0.0394,0.1067,1.3181,129.77],[9,0.0394,0.1067,1.4213,140.89],[10,0.0394,0.1067,1.5224,153.12],[0,0.0244,0.1367,0.2689,96.3],[1,0.0244,0.1367,0.3803,97.66],[2,0.0244,0.1367,0.4916,99.53],[3,0.0244,0.1367,0.6027,101.92],[4,0.0244,0.1367,0.7136,104.85],[5,0.0244,0.1367,0.824,108.34],[6,0.0244,0.1367,0.9338,112.41],[7,0.0244,0.1367,1.043,117.11],[8,0.0244,0.1367,1.1512,122.51],[9,0.0244,0.1367,1.2563,130.5],[10,0.0244,0.1367,1.3581,141.05],[0,0.0544,0.1667,0.5862,112.18],[1,0.0544,0.1667,0.697,115.36],[2,0.0544,0.1667,0.8072,119.17],[3,0.0544,0.1667,0.9165,123.64],[4,0.0544,0.1667,1.0249,128.8],[5,0.0544,0.1667,1.1318,134.68],[6,0.0544,0.1667,1.2371,141.34],[7,0.0544,0.1667,1.338,148.62],[8,0.0544,0.1667,1.4368,157.06],[9,0.0544,0.1667,1.5345,167.1],[10,0.0544,0.1667,1.6298,178.6],[0,0.0056,0.1167,0.0622,90],[1,0.0056,0.1167,0.1735,90.47],[2,0.0056,0.1167,0.2847,91.41],[3,0.0056,0.1167,0.3959,92.85],[4,0.0056,0.1167,0.507,94.79],[5,0.0056,0.1167,0.6179,97.26],[6,0.0056,0.1167,0.7284,100.53],[7,0.0056,0.1167,0.8364,107.03],[8,0.0056,0.1167,0.9438,114.47],[9,0.0056,0.1167,1.0501,122.94],[10,0.0056,0.1167,1.1552,131.8],[0,0.0356,0.1467,0.39,100.92],[1,0.0356,0.1467,0.5014,102.88],[2,0.0356,0.1467,0.6126,105.38],[3,0.0356,0.1467,0.7235,108.44],[4,0.0356,0.1467,0.8339,112.08],[5,0.0356,0.1467,0.9436,116.32],[6,0.0356,0.1467,1.0525,121.19],[7,0.0356,0.1467,1.1603,126.73],[8,0.0356,0.1467,1.2669,133],[9,0.0356,0.1467,1.3719,140.08],[10,0.0356,0.1467,1.475,148.07],[0,0.0206,0.1767,0.2202,105.47],[1,0.0206,0.1767,0.3301,106.74],[2,0.0206,0.1767,0.4399,108.57],[3,0.0206,0.1767,0.5496,110.96],[4,0.0206,0.1767,0.659,113.93],[5,0.0206,0.1767,0.7679,117.51],[6,0.0206,0.1767,0.8763,121.73],[7,0.0206,0.1767,0.9837,126.61],[8,0.0206,0.1767,1.0902,132.2],[9,0.0206,0.1767,1.1952,138.59],[10,0.0206,0.1767,1.2985,145.82],[0,0.0506,0.0911,0.5625,92.66],[1,0.0506,0.0911,0.6748,95.08],[2,0.0506,0.0911,0.787,98.03],[3,0.0506,0.0911,0.8988,101.52],[4,0.0506,0.0911,1.0102,105.56],[5,0.0506,0.0911,1.1211,110.19],[6,0.0506,0.0911,1.2314,115.46],[7,0.0506,0.0911,1.3366,126.89],[8,0.0506,0.0911,1.4414,137.83],[9,0.0506,0.0911,1.5443,150.08],[10,0.0506,0.0911,1.6479,169.26],[0,0.0131,0.1211,0.1453,91.4],[1,0.0131,0.1211,0.2567,92.19],[2,0.0131,0.1211,0.368,93.47],[3,0.0131,0.1211,0.4792,95.24],[4,0.0131,0.1211,0.5903,97.52],[5,0.0131,0.1211,0.7012,100.34],[6,0.0131,0.1211,0.8117,103.73],[7,0.0131,0.1211,0.9207,109.08],[8,0.0131,0.1211,1.0274,116.85],[9,0.0131,0.1211,1.1331,125.75],[10,0.0131,0.1211,1.2373,135.53]],
+foils: {"2412":[[-6,-0.4429,98.03],[-5,-0.3338,94.11],[-4,-0.2232,92.41],[-3,-0.1122,91.53],[-2,-0.001,91.16],[-1,0.1104,91.29],[0,0.2218,91.91],[1,0.3333,93.02],[2,0.4448,94.61],[3,0.5561,96.71],[4,0.6673,99.32],[5,0.7781,102.48],[6,0.8886,106.21],[7,0.9981,110.99],[8,1.104,119.65],[9,1.2092,128.75],[10,1.3127,139],[11,1.4139,150.57],[12,1.5111,166.98],[13,1.6075,179.57],[14,1.6975,199.02],[15,1.7824,219.8]],"2421":[[-6,-0.4359,118.43],[-5,-0.3298,116.36],[-4,-0.2235,114.87],[-3,-0.1168,113.94],[-2,-0.01,113.56],[-1,0.0971,113.74],[0,0.2043,114.49],[1,0.3117,115.81],[2,0.4191,117.73],[3,0.5263,120.27],[4,0.6333,123.45],[5,0.7398,127.31],[6,0.8454,131.89],[7,0.9499,137.21],[8,1.0501,143.05],[9,1.148,149.88],[10,1.248,158.54],[11,1.345,168.58],[12,1.4404,180.09],[13,1.5319,193.32],[14,1.6198,208.63],[15,1.7044,226.34],[16,1.7825,247.13]],"4415":[[-6,-0.2292,101.24],[-5,-0.1189,100.07],[-4,-0.0081,99.53],[-3,0.103,99.56],[-2,0.2143,100.13],[-1,0.3257,101.24],[0,0.4372,102.89],[1,0.5486,105.09],[2,0.6597,107.85],[3,0.7704,111.19],[4,0.8806,115.12],[5,0.9899,119.67],[6,1.0983,124.88],[7,1.2055,130.77],[8,1.3113,137.43],[9,1.4153,144.91],[10,1.5171,153.38],[11,1.6137,164.9],[12,1.6995,180.05],[13,1.7836,198.14],[14,1.8627,219.83],[15,1.937,244.74],[16,2.0047,273.97]],"6409":[[-5,0.105,97.02],[-4,0.2177,94.27],[-3,0.3292,92.96],[-2,0.4414,92.59],[-1,0.5534,93.49],[0,0.6659,95.79],[1,0.7784,98.67],[2,0.8905,102.09],[3,1.0023,106.08],[4,1.1134,110.64],[5,1.2238,115.82],[6,1.3334,121.66],[7,1.4383,132.99],[8,1.5412,145.17],[9,1.6423,158.29],[10,1.7443,173.66],[11,1.829,190.14]],"9406":[[-3,0.6644,108.22],[-2,0.7745,103.18],[-1,0.8835,102.66],[0,0.9954,104.63],[1,1.1082,108.13],[2,1.2207,112.99],[3,1.3334,118.57],[4,1.4451,124.83],[5,1.5564,131.89],[6,1.6624,148.17],[8,1.8654,186.86],[9,1.962,203.76],[10,2.0515,231.95],[11,2.1033,317.08]],"0012":[[-6,-0.6657,99.79],[-5,-0.5553,96.74],[-4,-0.4445,94.49],[-3,-0.3335,92.78],[-2,-0.2224,91.58],[-1,-0.1112,90.86],[0,0,90.62],[1,0.1112,90.86],[2,0.2224,91.58],[3,0.3335,92.78],[4,0.4445,94.49],[5,0.5553,96.74],[6,0.6657,99.79],[7,0.7739,105.78],[8,0.8815,112.61],[9,0.9881,120.36],[10,1.0934,129.14],[11,1.1966,140.43],[12,1.2987,152.18],[13,1.3958,168.88]]},
+nets: {"20":{"l":[{"m":0.82728,"s":0.3298638,"p":[0.5271,0.0611,0.0279,-0.383,-0.1691,-0.023,-0.4203,-0.1157,0.4043,0.1998,0.5155,-0.1034,0.383,0.1691,0.023,0.3831,0.169,0.023,-0.383,-0.1691,-0.023,0.3435,0.4094,0.3057,0.1533,-0.017,-0.0321,-0.0334,0.017,0.017,-0.017,0.1945,0.6267,-0.5181,-0.6212,0.5989,0.5181,0.5181,-0.5181,0.6767,-0.0823]},{"m":0.82728,"s":0.3298638,"p":[-0.383,-0.169,-0.023,0.383,0.1691,0.023,0.4203,0.1157,-0.4043,0.383,0.1691,0.023,-0.1998,-0.5155,0.1034,-0.5271,-0.0611,-0.0279,0.383,0.1691,0.023,0.3435,0.4094,0.3057,-0.017,0.017,0.0321,0.017,0.0334,-0.1533,0.017,0.1945,-0.5181,0.5181,0.6212,0.5181,-0.5989,-0.6267,0.5181,0.6767,-0.0823]},{"m":0.82728,"s":0.3298638,"p":[0.1998,0.5155,-0.1034,-0.383,-0.169,-0.023,-0.5271,-0.0611,-0.0279,-0.4203,-0.1157,0.4043,-0.383,-0.169,-0.023,0.3435,0.4094,0.3057,-0.383,-0.169,-0.023,0.383,0.169,0.023,-0.0334,-0.017,-0.1533,-0.0321,-0.017,0.1945,-0.017,0.017,0.5989,-0.5181,-0.6267,-0.6212,-0.5181,0.6767,-0.5181,0.5181,-0.0823]}],"d":[{"m":111.9325,"s":14.37822,"p":[-0.1236,0.9886,0.9061,-1.4777,-0.3854,-0.0424,-1.4022,-0.0447,0.9064,0.3999,0.4396,-0.8213,0.2799,-0.1478,-0.1084,0.673,-0.1641,0.4799,0.2799,-0.1478,-0.1084,-0.2818,0.1504,0.1089,-0.5244,0.5752,-0.0243,-0.263,0.0896,0.4405,0.0896,-0.0865,0.8552,-1.4501,0.9406,0.9362,0.4481,0.9378,0.4481,-0.4501,0.7478]},{"m":111.9325,"s":14.37822,"p":[-0.6595,0.1678,-0.4795,0.2621,-0.0875,-0.084,-0.353,0.2629,0.1525,-0.1264,0.9714,0.8936,1.401,0.044,-0.9008,-1.4816,-0.3963,-0.0574,0.4028,0.4433,-0.8293,0.2621,-0.0876,-0.084,-0.4617,0.1442,0.0773,-0.509,0.0284,0.5645,-0.2676,0.1442,-0.9337,0.4127,-0.5298,0.8537,-0.9449,-1.441,0.9391,0.4128,0.7557]},{"m":111.9325,"s":14.37822,"p":[0.2772,0.1982,-0.8608,0.3898,-0.2597,0.1899,-0.8616,-0.0341,-0.4423,-1.3033,0.1582,0.9024,-0.1994,0.1404,0.0887,0.0147,1.0987,0.8717,-1.4741,-0.3586,0.1302,0.1994,-0.1404,-0.0887,-0.3124,0.4222,-0.2051,0.0575,-0.181,-0.5268,0.7651,0.181,0.7944,0.6709,-0.8479,0.8804,-0.3914,0.8575,-1.4228,0.3914,0.7822]}]},"40":{"l":[{"m":0.840735,"s":0.3476514,"p":[0.5873,0.3923,-0.1241,-0.562,-0.3866,0.0879,-0.2705,-0.1808,0.0441,0.2705,0.1808,-0.0441,0.2705,0.1808,-0.0441,0.4951,-0.0074,-0.0072,-0.2705,-0.1808,0.0441,0.2497,0.3214,0.3198,0.7543,0.6661,0.0468,-0.0468,-0.0468,0.208,0.0468,0.3778,0.8461,-0.8549,-0.5067,0.5067,0.5067,0.625,-0.5067,0.6249,-0.1672]},{"m":0.840735,"s":0.3476514,"p":[-0.6297,-0.2697,0.0912,0.0748,0.3939,-0.1073,0.3142,0.1359,-0.0235,0.3142,0.1359,-0.0235,-0.5444,-0.3256,0.0629,-0.4166,-0.0254,0.0644,0.3142,0.1359,-0.0235,0.2621,0.3128,0.3249,-0.7096,0.1295,-0.0413,-0.0413,0.64,-0.0248,-0.0413,0.3747,-0.8477,0.5574,0.5431,0.5431,-0.8405,-0.5898,0.5431,0.6509,-0.1606]},{"m":0.840735,"s":0.3476514,"p":[0.2907,0.1452,-0.0164,-0.2907,-0.1453,0.0164,-0.4557,-0.0048,0.1152,-0.2912,-0.1448,0.0163,-0.291,-0.145,0.0163,0.2792,0.2689,0.3076,-0.2909,-0.1451,0.0164,0.0813,0.3818,-0.1343,-0.0326,0.0326,-0.2351,0.0323,0.0324,0.3486,0.0325,0.0674,0.7004,-0.7004,-0.8,-0.7005,-0.7005,0.742,-0.7004,0.7294,-0.2335]}],"d":[{"m":113.1155,"s":16.17589,"p":[0.1017,-0.0927,0.0011,-2.2826,-0.7791,0.4478,-0.5532,0.7288,0.7017,-1.5758,0.5321,0.9128,0.867,-0.1743,0.0191,0.9395,-0.0351,0.5874,0.1017,-0.0927,0.0011,1.466,0.4375,-0.3141,0.6847,2.5165,-0.9627,0.376,0.5312,-0.9659,0.6847,-0.191,0.9167,-1.8285,1.0591,0.7233,0.7978,0.6756,0.9167,1.0061,1.3951]},{"m":113.1155,"s":16.17589,"p":[1.8174,-0.4827,-1.5712,-0.0451,0.3675,0.6457,-0.0276,0.2014,-0.6489,1.6631,0.5666,-0.1484,-0.5038,-0.8729,-0.4806,-1.0543,0.5768,1.2275,1.2389,0.5926,0.0224,-0.058,0.143,0.218,-0.9601,1.0767,0.4522,-1.6212,0.9718,1.0968,0.0557,0.5452,-0.8168,1.2858,-0.5139,1.5924,-0.7435,-1.4455,0.6637,0.787,1.1816]},{"m":113.1155,"s":16.17589,"p":[1.0547,-0.5766,-1.2274,-0.0579,0.1427,0.2178,-1.2391,-0.5926,-0.0223,-1.8177,0.4825,1.571,-0.0274,0.2013,-0.6491,0.503,0.8727,0.4808,-1.6635,-0.567,0.1482,-0.0451,0.3675,0.6457,-1.0969,0.5443,-0.0554,0.9602,0.4524,-0.9716,1.6216,1.0771,1.4454,0.7854,-0.6641,0.8169,-0.5139,0.7432,-1.5923,1.2863,1.1822]}]},"80":{"l":[{"m":0.8637075,"s":0.3587453,"p":[0.5649,0.4176,-0.1242,-0.5273,-0.3598,0.1322,-0.2501,-0.213,0.0305,0.2501,0.213,-0.0305,0.3893,-0.0575,-0.1929,0.3732,0.0989,0.1006,-0.2501,-0.213,0.0305,0.2304,0.2405,0.3581,0.8016,0.7197,0.0763,-0.0763,0.2315,0.1597,0.0763,0.2731,0.8722,-0.9194,-0.5481,0.5481,0.5747,0.5775,-0.5481,0.617,-0.2095]},{"m":0.8637075,"s":0.3587453,"p":[-0.6336,-0.3139,0.1333,0.1009,0.3736,-0.0545,0.3671,-0.0071,-0.1777,0.315,0.1528,0.0177,-0.5451,-0.3231,0.1419,-0.315,-0.1528,-0.0177,0.315,0.1528,0.0177,0.2337,0.2466,0.3728,-0.7994,0.1432,0.1004,-0.0474,0.7294,0.0474,-0.0474,0.3012,-0.8825,0.5321,0.5647,0.5581,-0.9129,-0.5581,0.5581,0.6289,-0.1893]},{"m":0.8637075,"s":0.3587453,"p":[0.5451,0.3231,-0.1419,-0.1009,-0.3736,0.0545,-0.6336,-0.3139,0.1333,-0.315,-0.1528,-0.0177,-0.315,-0.1528,-0.0177,0.2337,0.2466,0.3728,-0.315,-0.1528,-0.0177,0.3671,-0.0071,-0.1777,-0.7294,-0.1432,-0.7994,0.0474,0.0474,0.3012,0.0474,0.1004,0.9129,-0.5321,-0.8825,-0.5581,-0.5581,0.6289,-0.5581,0.5647,-0.1893]}],"d":[{"m":114.4373,"s":17.03681,"p":[-0.3585,-0.1227,0.5319,-1.3755,-0.9808,0.0445,0.3266,0.128,0.6957,-2.1641,0.47,1.5516,0.0494,-0.0887,0.2128,0.8639,0.7419,-0.0469,-0.2743,0.5125,0.6018,-1.3702,0.444,1.0354,0.3251,1.6696,-0.7571,1.2883,0.6261,-0.0551,1.3453,1.2985,0.7395,-1.4734,0.7684,0.8367,0.8378,0.9857,0.8546,-1.9608,1.2154]},{"m":114.4373,"s":17.03681,"p":[-0.0491,0.0889,-0.213,-0.2742,0.5125,0.6019,0.3586,0.1226,-0.532,0.8638,0.7419,-0.0469,-0.3266,-0.1279,-0.6957,-1.3702,0.444,1.0354,1.3755,0.9809,-0.0445,-2.1641,0.47,1.5516,-0.6268,1.3453,-0.3249,-0.0551,0.757,1.2985,-1.6695,1.2883,-0.8385,0.8545,-0.739,0.9859,-0.7684,-1.9608,1.4734,0.8367,1.2151]},{"m":114.4373,"s":17.03681,"p":[1.3702,-0.444,-1.0354,0.0493,-0.0887,0.2128,0.3585,0.1227,-0.5319,-2.1641,0.47,1.5516,-0.8639,-0.7419,0.0469,0.3266,0.128,0.6957,-1.3755,-0.9809,0.0445,-0.2743,0.5125,0.6018,-1.2985,0.6262,-0.3251,1.2883,0.0551,-0.7571,1.6695,1.3453,1.9608,0.8379,-0.7395,0.8367,-0.9857,0.7684,-1.4734,0.8546,1.2154]}]},"160":{"l":[{"m":0.8681587,"s":0.3650819,"p":[0.5902,0.4431,-0.0396,-0.4238,-0.3715,-0.1158,-0.2484,-0.1932,0.0527,0.4668,0.2727,-0.1577,0.2803,-0.0875,-0.298,0.4397,0.0856,0.0735,-0.2495,-0.1944,0.054,0.0812,0.226,0.4571,0.946,0.3793,0.0941,-0.6154,0.1969,0.2847,0.0939,0.3314,0.9539,-0.7338,-0.5679,0.8559,0.5152,0.6254,-0.5678,0.4242,-0.2214]},{"m":0.8681587,"s":0.3650819,"p":[-0.678,-0.4098,-0.119,0.0202,0.2921,-0.1383,0.2284,-0.1021,-0.3873,0.2985,0.1417,-0.0534,-0.4267,-0.2099,0.1344,-0.4132,-0.0763,0.0108,0.5252,0.3927,0.1844,0.2086,0.2618,0.2917,-0.9597,0.1227,0.4528,-0.1235,0.5216,-0.0242,-0.4799,0.1197,-0.9797,0.4885,0.4961,0.5737,-0.7989,-0.6054,0.774,0.4952,-0.2247]},{"m":0.8681587,"s":0.3650819,"p":[0.4537,0.2796,-0.0611,-0.2858,-0.1451,0.0402,-0.6593,-0.4481,-0.2124,-0.2858,-0.1451,0.0402,-0.4002,-0.052,0.0368,0.0285,0.3004,-0.134,-0.4788,-0.4031,-0.3027,0.2617,-0.0718,-0.3685,-0.5842,0.1105,-1.0081,0.1105,-0.0302,0.136,0.3485,0.4702,0.8214,-0.5402,-0.9776,-0.5402,-0.5713,0.4717,-0.7366,0.5284,-0.2138]}],"d":[{"m":115.0031,"s":17.46947,"p":[0.0985,0.4807,-0.3166,-0.8056,-0.8514,-0.5415,1.0246,0.4821,-0.0207,-2.0185,0.3987,1.5371,-0.1376,0.3768,0.3299,0.6898,0.5893,0.2509,0.0313,0.0209,0.2228,1.3228,-0.3576,-1.0218,0.694,1.8198,-1.3454,1.2357,0.942,-0.1401,0.7923,-1.2905,-0.6415,-1.4137,1.1593,0.7331,1.2561,1.0314,1.2902,1.7729,1.7483]},{"m":115.0031,"s":17.46947,"p":[0.7852,-0.4475,-0.7274,0.329,-0.0262,0.2213,1.0582,0.3375,-0.5544,0.5482,0.6592,-0.0235,0.3196,-0.7855,-0.0617,-2.0949,0.4563,1.5295,1.2002,0.6487,0.5907,0.7757,0.3909,0.3376,-1.8689,0.6345,1.7795,-1.0929,0.7593,2.5854,-2.0825,-0.3439,-1.5808,1.4132,-0.4139,0.7508,-0.3638,-1.1596,1.4589,1.0794,1.5678]},{"m":115.0031,"s":17.46947,"p":[1.7721,-0.4154,-1.2666,-0.3331,0.1125,0.5918,-0.6285,-0.5632,-0.3724,-0.1904,-0.7964,0.1878,-0.7566,-0.7427,-0.7798,1.0781,0.6935,-0.116,-1.0631,-0.0334,0.7929,-0.6246,0.5522,0.6979,-2.1869,0.2284,0.0944,-0.9219,1.7369,-1.5295,-0.1857,1.7654,1.5257,1.3116,-0.9036,0.3523,-1.1953,1.0199,-0.6702,1.3794,1.9029]}]},"317":{"l":[{"m":0.8716662,"s":0.3633428,"p":[0.3708,0.2124,-0.357,-0.4626,-0.4113,-0.3894,-0.2552,-0.1651,0.0367,0.4432,0.2828,-0.2073,0.3942,-0.0465,-0.114,0.5187,0.438,0.3048,-0.2552,-0.1651,0.0367,0.2552,0.1651,-0.0367,0.6995,0.4024,0.0935,-0.7028,0.2949,0.9564,0.0935,-0.0935,0.6779,-0.6695,-0.5376,0.8406,0.6088,0.9722,-0.5376,0.5376,-0.3502]},{"m":0.8716662,"s":0.3633428,"p":[-0.6209,-0.287,-0.2007,0.0842,0.2616,-0.1164,0.4075,0.1766,-0.3712,0.37,0.0431,-0.0997,-0.4946,-0.2448,0.2025,-0.317,-0.0982,0.0617,0.5118,0.3706,0.3656,0.1523,0.3717,0.2602,-0.8321,-0.1427,0.7266,-0.06,0.6788,0.0838,-0.5051,0.5747,-0.9275,0.5102,0.6974,0.5863,-0.8571,-0.5634,0.6278,0.592,-0.3781]},{"m":0.8716662,"s":0.3633428,"p":[0.4941,0.244,-0.2024,-0.0843,-0.2612,0.1167,-0.6216,-0.2893,-0.2032,-0.314,-0.103,0.0592,-0.5133,-0.3681,-0.3639,0.1454,0.3696,0.257,-0.3721,-0.0412,0.1012,0.4082,0.1761,-0.3714,-0.6776,0.1425,-0.8359,0.0861,0.5012,0.5671,0.0591,0.7278,0.8574,-0.5093,-0.9323,-0.5627,-0.6307,0.5832,-0.5888,0.6969,-0.376]}],"d":[{"m":115.2726,"s":17.51122,"p":[0.0862,0.5487,0.8871,-1.2375,-0.6337,0.0451,-0.3387,0.3288,0.8638,-1.9455,0.4461,1.6319,0.2198,0.0093,-0.0202,0.5939,0.4986,0.4949,1.0635,0.5768,-0.2747,-0.6548,0.4556,0.3968,-0.2166,1.6923,-0.4321,0.84,1.017,-0.1415,-0.1092,0.9803,-1.3384,-2.48,1.797,0.4054,1.6844,1.1108,0.6746,-1.1266,1.9961]},{"m":115.2726,"s":17.51122,"p":[1.6027,-0.2847,-1.1923,0.1412,0.4382,0.4777,0.6851,0.0041,-0.3819,1.2589,0.5956,0.2879,-0.0636,-0.7778,0.0205,-0.9781,0.3133,0.8573,0.7431,0.3243,0.1531,0.4039,-0.2226,-0.0192,-0.8762,1.5494,0.5421,-2.0929,0.8002,0.9877,-0.3503,0.8981,-1.0519,1.2531,-1.3275,2.0968,-0.8424,-1.9504,2.0043,1.7622,1.9717]},{"m":115.2726,"s":17.51122,"p":[2.817,-0.5611,-2.1245,0.0058,-0.2682,0.5012,0.0303,-0.0553,-0.22,-2.1454,0.2832,1.5134,-1.1212,0.0597,0.6583,0.9254,0.8281,0.3911,-0.6558,-0.5492,-0.1836,-0.0629,0.0867,0.2567,-2.5305,-0.6692,-1.2069,1.8214,1.4383,-2.0535,0.3433,0.8239,0.9199,0.5744,-1.5247,1.4287,-2.4448,2.2592,-1.3972,1.7125,2.0061]}]}},
+optima: [[20,"in",115.2,10,0.06,0.09,100.4],[20,"out",130.3,14,0.09,0.06,null],[40,"in",109.2,6.25,0.06,0.09,110.4],[40,"out",115.6,14,0.09,0.13875,63.1],[80,"in",109,6.25,0.06,0.09,110.4],[80,"out",121.3,11.55,0.09,0.13125,83.4],[160,"in",109,6.5,0.06,0.09,110.2],[160,"out",119.7,14,0.01125,0.06,null],[317,"in",109,6.5,0.06,0.09,110.2],[317,"out",117.7,4.2,0.09,0.06,116.3]],
+loop: [[20,115.2,10,0.06,0.09,100.4],[21,108.2,6.25,0.06,0.09,110.4],[22,110.3,6.25,0.06,0.09,110.4],[23,110.4,6.25,0.06,0.09,110.4],[24,110.4,6.25,0.06,0.09,110.4],[25,110.4,6.25,0.06,0.09,110.4],[26,110.4,6.25,0.06,0.09,110.4],[27,110.4,6.25,0.06,0.09,110.4]]};
+
+/* Drawing figures as SVG text. Needs no page, so the build draws every figure once (no script needed to read the page or to
+   print it) and the browser draws it again when a value changes.
+   Colors are names of the tokens in style.css. Points are [x, y] in units of the viewBox, y down.
+   FIG.add(name, { w, h, label, specs, draw }) registers a figure: specs = its controls, draw(S) = the SVG text for the values S.
+     a slider is { k, label, unit, min, max, step, v, dec }
+   Only line, polyline, polygon, path, circle, rect and text are used: export.js redraws these on a canvas for the PDF. */
+const FIG = (() => {
+  const list = {}, { hypot, min, max, abs, ceil } = Math;
+  const f = (x, d = 2) => (!isFinite(x) ? '—' : (abs(x) < 0.5 * 10 ** -d ? 0 : x).toFixed(d).replace('-', '−'));
+  const n1 = v => String(+(+v).toFixed(1)), xy = p => n1(p[0]) + ',' + n1(p[1]);
+  const range = (a, b, s) => { const o = []; for (let v = ceil(a / s - 1e-9) * s; v <= b + 1e-9; v += s) o.push(abs(v) < 1e-9 ? 0 : +v.toFixed(6)); return o; };
+  const line = (a, b, c, w = 1.6, dash = '') => `<line x1="${n1(a[0])}" y1="${n1(a[1])}" x2="${n1(b[0])}" y2="${n1(b[1])}" style="stroke:var(--${c})" stroke-width="${w}"${dash && ` stroke-dasharray="${dash}"`}/>`;
+  const poly = (pts, c, w = 1.6, dash = '') => `<polyline points="${pts.map(xy).join(' ')}" fill="none" style="stroke:var(--${c})" stroke-width="${w}" stroke-linejoin="round"${dash && ` stroke-dasharray="${dash}"`}/>`;
+  const area = (pts, fill, stroke, w = 2) => `<polygon points="${pts.map(xy).join(' ')}" style="fill:var(--${fill});stroke:${stroke ? `var(--${stroke})` : 'none'}" stroke-width="${w}" stroke-linejoin="round"/>`;
+  // text: cls = flab (label), axlab (axis), tick (number); at = start, middle or end; halo keeps it readable over lines
+  const text = (p, s, { cls = 'flab', at = 'start', c = '', halo = false, turn = false } = {}) =>
+    `<text ${turn ? `transform="translate(${n1(p[0])} ${n1(p[1])}) rotate(-90)"` : `x="${n1(p[0])}" y="${n1(p[1])}"`} class="${cls}${halo ? ' halo' : ''}" text-anchor="${at}"${c && ` style="fill:var(--${c})"`}>${s}</text>`;
+  const dot = (p, c, r = 5, open) => `<circle cx="${n1(p[0])}" cy="${n1(p[1])}" r="${r}" style="${open ? `fill:var(--paper);stroke:var(--${c})` : `fill:var(--${c});stroke:none`}" stroke-width="1.8"/>`;
+  const ring = (p, r, c, w = 1.6) => `<circle cx="${n1(p[0])}" cy="${n1(p[1])}" r="${n1(r)}" style="fill:none;stroke:var(--${c})" stroke-width="${w}"/>`;
+  function arrow(a, b, c, w = 1.8, size = 0) {
+    const L = hypot(b[0] - a[0], b[1] - a[1]); if (L < 1) return '';
+    const h = min(0.6 * L, size || 5 + 2.6 * w), u = [(b[0] - a[0]) / L, (b[1] - a[1]) / L], e = [b[0] - 0.8 * h * u[0], b[1] - 0.8 * h * u[1]], s = 0.4 * h;
+    return line(a, e, c, w) + area([b, [b[0] - h * u[0] - s * u[1], b[1] - h * u[1] + s * u[0]], [b[0] - h * u[0] + s * u[1], b[1] - h * u[1] - s * u[0]]], c);
+  }
+  // axes with a grid: { x0, y0, w, h, xmin, xmax, ymin, ymax, xt, yt, fx, fy, xlab, ylab, dx }; returns X, Y and the SVG text
+  function frame(o) {
+    const X = v => o.x0 + (v - o.xmin) / (o.xmax - o.xmin) * o.w, Y = v => o.y0 + o.h - (v - o.ymin) / (o.ymax - o.ymin) * o.h; let s = '';
+    o.xt.forEach(v => { s += line([X(v), o.y0], [X(v), o.y0 + o.h], 'line', 1) + text([X(v), o.y0 + o.h + 17], o.fx ? o.fx(v) : v, { cls: 'tick', at: 'middle' }); });
+    o.yt.forEach(v => { s += line([o.x0, Y(v)], [o.x0 + o.w, Y(v)], 'line', 1) + text([o.x0 - 7, Y(v) + 4], o.fy ? o.fy(v) : v, { cls: 'tick', at: 'end' }); });
+    s += `<rect x="${o.x0}" y="${o.y0}" width="${o.w}" height="${o.h}" style="fill:none;stroke:var(--muted)" stroke-width="1"/>`;
+    if (o.xlab) s += text([o.x0 + o.w / 2, o.y0 + o.h + 35], o.xlab, { cls: 'axlab', at: 'middle' });
+    if (o.ylab) s += text([o.x0 - (o.dx || 36), o.y0 + o.h / 2], o.ylab, { cls: 'axlab', at: 'middle', turn: true });
+    if (o.ymin < 0 && o.ymax > 0) s += line([o.x0, Y(0)], [o.x0 + o.w, Y(0)], 'mach', 1.2);
+    // a curve through values [x, y], cut off at the limits of the plot
+    const curve = (l, c, w = 2.4, dash = '') => {
+      const { ymin: lo, ymax: hi } = o, out = q => !(q[1] <= hi && q[1] >= lo); let part = [], r = '';
+      const go = () => { if (part.length > 1) r += poly(part, c, w, dash); part = []; };
+      const edge = (a, b) => { const y = b[1] > hi ? hi : lo, t = isFinite(b[1]) ? (y - a[1]) / (b[1] - a[1]) : 1; return [X(a[0] + t * (b[0] - a[0])), Y(y)]; };
+      l.forEach((q, i) => { const p = l[i - 1]; if (!out(q)) { if (p && out(p)) part.push(edge(q, p)); part.push([X(q[0]), Y(q[1])]); } else { if (p && !out(p)) part.push(edge(p, q)); go(); } }); go(); return r;
+    };
+    return { X, Y, svg: s, curve };
+  }
+  // rows of values: [[name, value, color], ...] from (x, y) down, the value ends at x + w
+  const rows = (x, y, w, l, step = 24) => l.map(([name, v, c], i) => text([x, y + i * step], name, { cls: 'rowq' }) + text([x + w, y + i * step], v, { cls: 'rowa', at: 'end', c }) + line([x, y + i * step + 7], [x + w, y + i * step + 7], 'line', 1)).join('');
+  const initial = name => Object.fromEntries((list[name].specs || []).map(s => [s.k, s.v]));
+  return { list, add: (name, o) => { list[name] = o; }, initial, svg: (name, S) => list[name].draw({ ...initial(name), ...S }), f, range, line, poly, area, text, dot, ring, arrow, frame, rows, max };
+})();
+
+/* Figures of the section on surrogate models. Uses fig.js (FIG), numerics.js (NU), mlp.js (MLP) and surrogates.js (SURR). Drag in counts. */
+(() => {
+  const { f, line, area, text, dot, frame, rows, arrow, add } = FIG, { sqrt, max, min, log10 } = Math, S = SURR, L = (a, b, n = 100) => Array.from({ length: n + 1 }, (_, i) => a + (b - a) * i / n), hold = g => { let v = null; return () => v || (v = g()); };
+  const scale = q => [q[0] / 5 - 1, q[1] / 0.03 - 1, (q[2] - 0.135) / 0.045], net = (N, q) => N.m + N.s * MLP.run({ n: [3, (N.p.length - 1) / 5, 1], p: N.p }, scale(q))[0], mean = (l, q) => l.reduce((s, N) => s + net(N, q), 0) / l.length;
+  const terms = (x, d) => { const o = []; for (let i = 0; i <= d; i++) for (let j = 0; i + j <= d; j++) for (let k = 0; i + j + k <= d; k++) o.push(x[0] ** i * x[1] ** j * x[2] ** k); return o; }, poly = (T, k, d) => { const c = NU.lsq(T.map(q => terms(scale(q), d)), T.map(q => q[k])).x; return q => NU.dot(terms(scale(q), d), c); }, rms = (g, T, k) => sqrt(T.reduce((s, q) => s + (g(q) - q[k]) ** 2, 0) / T.length);
+  // one network with 8 hidden units, trained here
+  const learn = (T, k, seed, n = 100, decay = 1e-3) => { const y = T.map(q => q[k]), m = y.reduce((s, v) => s + v, 0) / y.length, s = sqrt(y.reduce((a, v) => a + (v - m) ** 2, 0) / y.length), N = MLP.make([3, 8, 1], seed); MLP.fit(N, T.map(scale), y.map(v => [(v - m) / s]), n, decay); return { m, s, p: N.p }; };
+  const SIZES = [20, 40, 80, 160, S.train.length], err = hold(() => SIZES.map(n => { const T = S.train.slice(0, n), e = [3, 4].map(k => { const l = S.nets[n][k === 3 ? 'l' : 'd'], z = l.map(N => rms(q => net(N, q), S.test, k)).sort((a, b) => a - b); return { quad: rms(poly(T, k, 2), S.test, k), cubic: n > 20 ? rms(poly(T, k, 3), S.test, k) : NaN, net: z[1] }; }); return { n, l: e[0], d: e[1] }; }));
+
+  add('plan', { w: 704, h: 236, label: 'A flow solver is run at many chosen points. A network learns the results. New questions go to the network, and only the important answers go back to the solver for a check.', draw() {
+    const box = (x, y, w, h, a, b, c) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" style="fill:var(--soft);stroke:var(--${c})" stroke-width="1.6"/>` + text([x + w / 2, y + h / 2 - 4], a, { at: 'middle', cls: 'state' }) + text([x + w / 2, y + h / 2 + 16], b, { at: 'middle' });
+    return box(20, 40, 170, 70, 'Flow solver', 'slow, about 1 s', 'exp') + arrow([192, 75], [262, 75], 'ink', 2) + box(266, 40, 170, 70, 'Data', '317 runs', 'mach') + arrow([438, 75], [508, 75], 'ink', 2) + box(512, 40, 170, 70, 'Surrogate', 'fast, under 1 µs', 'accent') + text([473, 62], 'train', { at: 'middle' }) + arrow([597, 112], [597, 168], 'accent', 2) + text([597, 190], 'many questions: maps, designs', { at: 'middle', c: 'accent' }) + arrow([478, 184], [105, 184], 'comp', 2) + arrow([105, 184], [105, 114], 'comp', 2) + text([290, 206], 'check the answers that matter', { at: 'middle', c: 'comp' }); } });
+
+  add('error', { w: 704, h: 290, label: 'Error on 79 test runs against the number of training runs, for lift on the left and drag on the right. A quadratic polynomial soon stops improving. A cubic polynomial and the network improve further; for the drag the network is the best with many runs.', draw() {
+    const E = err(), one = (x0, k, lo, hi, t, u) => { const F = frame({ x0, y0: 40, w: 280, h: 192, xmin: 1.25, xmax: 2.55, ymin: lo, ymax: hi, xt: [log10(20), log10(40), log10(80), log10(160), log10(317)], yt: L(lo, hi, 4).filter((_, i) => i % 1 === 0), fx: v => f(10 ** v, 0), fy: v => f(v, u), xlab: 'training runs', dx: 34 }); return text([x0, 30], t, { cls: 'state' }) + F.svg + [['quad', 'mach', ''], ['cubic', 'exp', '6 4'], ['net', 'accent', '']].map(([q, c, d]) => { const P = E.filter(r => isFinite(r[k][q])).map(r => [log10(r.n), (k === 'l' ? 1000 : 1) * r[k][q]]); return F.curve(P, c, 2.4, d) + P.filter(p => p[1] <= hi).map(p => dot([F.X(p[0]), F.Y(p[1])], c, 4)).join(''); }).join(''); };
+    return text([50, 12], 'quadratic, 10 coefficients', { c: 'mach' }) + text([250, 12], 'cubic, 20 coefficients', { c: 'exp' }) + text([430, 12], 'network, 41 weights', { c: 'accent' }) + one(50, 'l', 0, 12, 'error in lift coefficient, × 0.001', 0) + one(404, 'd', 0, 6, 'error in drag, counts', 1); } });
+
+  const curve = (P, g, a, b, c, w, d) => P.curve(L(a, b, 120).map(x => [x, g(x)]), c, w, d);
+  add('outside', { w: 704, h: 290, label: 'Drag of the NACA 2412 against the angle of attack. Between 0 and 10 degrees, where the networks were trained, three networks agree with the solver. Outside, they agree with each other for a while but not with the solver, which gives more drag.', draw() {
+    const P = frame({ x0: 60, y0: 26, w: 420, h: 212, xmin: -6, xmax: 15, ymin: 80, ymax: 230, xt: [-5, 0, 5, 10, 15], yt: [100, 150, 200], fx: v => f(v, 0), fy: v => f(v, 0), xlab: 'angle of attack, degrees', dx: 40 }), n = S.nets[S.train.length].d, F = S.foils['2412'].filter(q => q[0] <= 15), at = a => [a, 0.02, 0.12], last = F[F.length - 1];
+    return text([60, 15], 'drag of the NACA 2412, counts', { cls: 'state' }) + area([[P.X(0), 26], [P.X(10), 26], [P.X(10), 238], [P.X(0), 238]], 'soft') + P.svg + text([P.X(5), 44], 'trained here', { at: 'middle', c: 'mach' }) + n.map(N => curve(P, a => net(N, at(a)), -6, 15, 'accent', 1.8)).join('') + F.map(q => dot([P.X(q[0]), P.Y(q[2])], 'ink', 3.6)).join('') + text([510, 62], 'black: solver', {}) + text([510, 84], 'orange: three networks', { c: 'accent' }) + rows(510, 128, 176, [['At 5°, solver', f(F.find(q => q[0] === 5)[2], 0)], ['networks', span(n, at(5)), 'accent'], [`At ${last[0]}°, solver`, f(last[2], 0)], ['networks', span(n, at(last[0])), 'accent']], 28); } });
+  function span(n, q) { const v = n.map(N => net(N, q)); const a = f(min(...v), 0), b = f(max(...v), 0); return a === b ? a : a + ' to ' + b; }
+
+  const opt = (n, w) => S.optima.find(o => o[0] === n && o[1] === w);
+  add('winner', { w: 704, h: 270, label: 'Lift-to-drag ratio of the best airfoil, as promised by the network and as computed by the solver afterwards. In the trained box the two agree from 40 runs on. In a wider box the network promises 121 and the solver gives 83.', draw() {
+    const P = frame({ x0: 50, y0: 40, w: 634, h: 180, xmin: 0, xmax: 6, ymin: 0, ymax: 140, xt: [], yt: [0, 50, 100], fy: v => f(v, 0), dx: 34 }), bar = (x, v, c) => area([[P.X(x), P.Y(0)], [P.X(x), P.Y(v)], [P.X(x + 0.3), P.Y(v)], [P.X(x + 0.3), P.Y(0)]], c) + text([P.X(x + 0.15), P.Y(v) - 5], f(v, 0), { at: 'middle' }), l = [[20, 'in'], [40, 'in'], [80, 'in'], [40, 'out'], [80, 'out'], [317, 'out']];
+    return text([50, 28], 'best lift-to-drag ratio:', { cls: 'state' }) + text([220, 28], 'promised by the network', { c: 'accent' }) + text([400, 28], 'computed afterwards', { c: 'exp' }) + P.svg + l.map(([n, w], i) => { const o = opt(n, w); return bar(i + 0.18, o[2], 'accent') + bar(i + 0.52, o[6], 'exp') + text([P.X(i + 0.5), 238], `${n} runs`, { at: 'middle' }); }).join('') + line([P.X(3), 40], [P.X(3), 256], 'ink', 1.4, '5 4') + text([P.X(1.5), 258], 'search in the trained box', { at: 'middle', cls: 'state' }) + text([P.X(4.5), 258], 'search in a wider box', { at: 'middle', cls: 'state' }); } });
+
+  // four-fold test of the family of polars: single runs left out at random, or whole airfoils
+  const split = hold(() => { const D = S.family, key = q => q[1] + ' ' + q[2], K = [...new Set(D.map(key))], r = NU.random(3), O = D.map((q, i) => [r(), i]).sort((a, b) => a[0] - b[0]).map(q => D[q[1]]), run = g => [1, 2, 3].map(z => sqrt([0, 1, 2, 3].reduce((s, i) => { const V = O.filter((q, j) => g(q, j) % 4 === i), T = O.filter((q, j) => g(q, j) % 4 !== i), N = learn(T, 4, z, 80, 1e-4); return s + rms(q => net(N, q), V, 4) ** 2; }, 0) / 4)).sort((a, b) => a - b); return { random: run((q, j) => j), foil: run(q => K.indexOf(key(q))), K }; });
+  add('split', { w: 704, h: 236, label: 'Eight airfoils with eleven angles each. Left: test runs chosen at random have neighbors of the same airfoil in the training data. Right: two whole airfoils are kept for the test.', draw() {
+    const D = S.family, K = split().K, r = NU.random(3), T = new Set(D.map((q, i) => [r(), i]).sort((a, b) => a[0] - b[0]).filter((_, j) => j % 4 === 0).map(q => q[1])), one = (x0, t, is) => { const P = frame({ x0, y0: 34, w: 270, h: 150, xmin: -0.6, xmax: 10.6, ymin: 0.4, ymax: 8.6, xt: [0, 5, 10], yt: [], fx: v => f(v, 0), xlab: 'angle of attack, degrees' }); return text([x0, 22], t, { cls: 'state' }) + P.svg + D.map((q, i) => dot([P.X(q[0]), P.Y(1 + K.indexOf(q[1] + ' ' + q[2]))], is(i, q) ? 'comp' : 'mach', 5, !is(i, q))).join(''); };
+    return one(50, 'test runs at random', i => T.has(i)) + one(404, 'whole airfoils for the test', (i, q) => K.indexOf(q[1] + ' ' + q[2]) % 4 === 0) + text([24, 109], 'eight airfoils', { cls: 'axlab', at: 'middle', turn: true }) + text([362, 228], 'red: test', { c: 'comp', at: 'middle' }); } });
+
+  add('live', { w: 704, h: 330, label: 'Drag of a chosen airfoil against the angle of attack from three networks trained on a chosen number of runs.',
+    specs: [{ k: 'n', label: 'Training runs: 1 = 20, 2 = 40, 3 = 80, 4 = 160, 5 = 317', unit: '', min: 1, max: 5, step: 1, v: 1, dec: 0 }, { k: 'm', label: 'Camber', unit: '% of the chord', min: 0, max: 9, step: 0.5, v: 4, dec: 1 }, { k: 't', label: 'Thickness', unit: '% of the chord', min: 6, max: 21, step: 0.5, v: 12, dec: 1 }, { k: 'a', label: 'Angle of attack', unit: '°', min: 0, max: 14, step: 0.5, v: 5, dec: 1 }],
+    draw(V) { const n = SIZES[V.n - 1], E = S.nets[n], q = a => [a, V.m / 100, V.t / 100], g = a => 1e4 * mean(E.l, q(a)) / mean(E.d, q(a)), P = frame({ x0: 60, y0: 26, w: 390, h: 250, xmin: 0, xmax: 14, ymin: 60, ymax: 220, xt: [0, 5, 10], yt: [100, 150, 200], fx: v => f(v, 0), fy: v => f(v, 0), xlab: 'angle of attack, degrees', dx: 40 }), z = E.d.map(N => net(N, q(V.a))), out = V.a > 10 || V.m > 6 || V.t < 9 || V.t > 18;
+      return text([60, 15], 'drag, counts', { cls: 'state' }) + P.svg + E.d.map(N => curve(P, a => net(N, q(a)), 0, 14, 'accent', 1.8)).join('') + line([P.X(V.a), 26], [P.X(V.a), 276], 'mach', 1.4, '5 4') + rows(480, 70, 206, [['Drag, three networks', span(E.d, q(V.a)), 'accent'], ['Lift coefficient', f(mean(E.l, q(V.a)), 2)], ['Lift-to-drag ratio', f(g(V.a), 0)], ['Spread in drag', f(max(...z) - min(...z), 1)]], 34) + text([480, 232], out ? 'outside the trained box' : 'inside the trained box', { cls: 'state', c: out ? 'comp' : 'exp' }); } });
+
+  FIG.su = { S, SIZES, scale, net, mean, poly, rms, learn, err, opt, split, span };
+})();
+
+/* From "ml-to-genai" by Sabit Ekin, https://github.com/sabit-ekin/ml-to-genai (js/ink-shapes.js), unchanged below this notice.
+   Copyright (c) Sabit Ekin. MIT License; the full text is in THIRD-PARTY.md. */
+/* Shapes for the pen (js/ink.js): recognize a hand-drawn line, arc, straight or curved arrow, square, rectangle, triangle, four-sided figure,
+   circle or ellipse, and resize or move the clean version. Pure geometry: no page, no drawing.
+   Tested by `node tools/test_ink_shapes.js`.
+   A shape is one of
+     { k: 'line',  a, b }            two end points
+     { k: 'arrow', a, b, h }         the head is at b; h = length of its two short lines
+     { k: 'arc',   a, b, s, h? }     part of a circle from a to b; s = its height over the chord a-b, divided by the chord
+                                     (the sign is the side); with h a curved arrow
+     { k: 'rect' | 'ellipse', c, r: [half width, half height], t: angle }
+     { k: 'poly',  p: [points], t? } 3 or 4 corners; t = how far it was turned since it was drawn
+   in any unit of length: scale() changes the unit. */
+(function (root) {
+  'use strict';
+  const { abs, atan2, cos, hypot, max, min, PI, sin } = Math;
+  const dist = (a, b) => hypot(a[0] - b[0], a[1] - b[1]);
+  const mean = v => v.reduce((s, x) => s + x, 0) / v.length;
+  const deg = d => d * PI / 180;
+  const rot = (p, t) => [p[0] * cos(t) - p[1] * sin(t), p[0] * sin(t) + p[1] * cos(t)];
+  const bounds = p => { const x = p.map(q => q[0]), y = p.map(q => q[1]); return [min(...x), min(...y), max(...x), max(...y)]; };
+  function segDist(q, a, b) {
+    const dx = b[0] - a[0], dy = b[1] - a[1], l2 = dx * dx + dy * dy;
+    const t = l2 ? max(0, min(1, ((q[0] - a[0]) * dx + (q[1] - a[1]) * dy) / l2)) : 0;
+    return hypot(q[0] - a[0] - t * dx, q[1] - a[1] - t * dy);
+  }
+  const pathLen = p => { let s = 0; for (let i = 1; i < p.length; i++) s += dist(p[i - 1], p[i]); return s; };
+  function resample(p, n) {   // n points at equal distances along the stroke
+    const step = pathLen(p) / (n - 1), out = [p[0]];
+    let need = step, a = p[0];
+    for (let i = 1; i < p.length;) {
+      const d = dist(a, p[i]);
+      if (d >= need && d > 0) { a = [a[0] + (p[i][0] - a[0]) * need / d, a[1] + (p[i][1] - a[1]) * need / d]; out.push(a); need = step; }
+      else { need -= d; a = p[i]; i++; }
+    }
+    while (out.length < n) out.push(p[p.length - 1]);
+    return out.slice(0, n);
+  }
+
+  /* ---------- lines and arrows ---------- */
+  // Level b with a when the line is within `tol` degrees of horizontal or vertical.
+  function level(a, b, tol) {
+    const dx = abs(b[0] - a[0]), dy = abs(b[1] - a[1]), t = Math.tan(deg(tol));
+    return dy < dx * t ? [b[0], a[1]] : dx < dy * t ? [a[0], b[1]] : b;
+  }
+  const bend = (p, a, b) => max(...p.map(q => segDist(q, a, b))) / (dist(a, b) || 1);
+  function asLine(p) {
+    const a = p[0], b = p[p.length - 1], d = dist(a, b);
+    return d > 0 && pathLen(p) < 1.15 * d && bend(p, a, b) < 0.075 ? { k: 'line', a, b: level(a, b, 5) } : null;
+  }
+  // The arc from a to b as n points; s as above (0 = straight).
+  function curve(a, b, s, n) {
+    const d = dist(a, b) || 1e-9, u = [(b[0] - a[0]) / d, (b[1] - a[1]) / d], m = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+    if (abs(s) < 1e-4) return [a, b];
+    const S = abs(s) * d, r = (d * d / 4 + S * S) / (2 * S), phi = 2 * Math.atan(2 * abs(s)), side = Math.sign(s);
+    return Array.from({ length: n }, (_, i) => {
+      if (!i) return a;
+      if (i === n - 1) return b;
+      const t = -phi + 2 * phi * i / (n - 1), x = r * sin(t), y = side * (S - r + r * cos(t));
+      return [m[0] + u[0] * x - u[1] * y, m[1] + u[1] * x + u[0] * y];
+    });
+  }
+  const toPath = (q, o) => { let v = Infinity; for (let i = 1; i < o.length; i++) v = min(v, segDist(q, o[i - 1], o[i])); return v; };
+  function asArc(p) {
+    p = resample(p, 48);
+    const a = p[0], b = p[47], d = dist(a, b), len = pathLen(p);
+    if (d < 0.12 * len) return null;
+    const u = [(b[0] - a[0]) / d, (b[1] - a[1]) / d];
+    let s0 = 0;
+    for (const q of p) { const v = ((q[1] - a[1]) * u[0] - (q[0] - a[0]) * u[1]) / d; if (abs(v) > abs(s0)) s0 = v; }
+    if (abs(s0) < 0.06) return null;
+    let best = null;
+    for (let f = 0.76; f <= 1.13; f += 0.04) {
+      const o = curve(a, b, s0 * f, 25), e = p.map(q => toPath(q, o)), err = mean(e);
+      if (!best || err < best.err) best = { err, far: max(...e), s: s0 * f, len: pathLen(o) };
+    }
+    const [x0, y0, x1, y1] = bounds(p), size = hypot(x1 - x0, y1 - y0);
+    if (best.err > 0.035 * size || best.far > 0.1 * size || len > 1.15 * best.len) return null;
+    return { k: 'arc', a, b: level(a, b, 5), s: best.s };
+  }
+  // What an arrow head can be added to: a line or an arc drawn by hand.
+  const stem = p => (p.length < 3 ? null : asLine(resample(p, 72)) || asArc(p));
+  // Unit direction in which the shape arrives at b.
+  function arrive(s, back) {
+    const o = s.s ? curve(s.a, s.b, s.s, 49) : [s.a, s.b];
+    let i = o.length - 2; while (i > 0 && dist(o[i], s.b) < back) i--;
+    const d = dist(o[i], s.b) || 1;
+    return [(s.b[0] - o[i][0]) / d, (s.b[1] - o[i][1]) / d];
+  }
+  const flip = s => Object.assign({}, s, { a: s.b, b: s.a }, s.s ? { s: -s.s } : {});
+  // One stroke: an arc, a sharp turn, then the head drawn around its end.
+  function asCurvedArrow(p) {
+    const n = 120, k = 3;
+    p = resample(p, n);
+    for (let i = Math.round(n * 0.45); i < n - k; i++) {
+      const v = [p[i][0] - p[i - k][0], p[i][1] - p[i - k][1]], w = [p[i + k][0] - p[i][0], p[i + k][1] - p[i][1]];
+      if (v[0] * w[0] + v[1] * w[1] > -0.1 * hypot(...v) * hypot(...w)) continue;
+      // the sharpest point of this turn
+      let t = i, c = 2;
+      for (let j = i; j < min(i + 2 * k, n - k); j++) {
+        const x = [p[j][0] - p[j - k][0], p[j][1] - p[j - k][1]], y = [p[j + k][0] - p[j][0], p[j + k][1] - p[j][1]];
+        const q = (x[0] * y[0] + x[1] * y[1]) / (hypot(...x) * hypot(...y) || 1);
+        if (q < c) { c = q; t = j; }
+      }
+      // a shaky hand rounds the tip: look for it a little before and after too
+      for (const j of [t, t - 1, t + 1, t - 2, t + 2, t - 4, t + 4, t - 7, t - 10]) {
+        const arc = j < n - k && asArc(p.slice(0, j + 1));
+        if (!arc) continue;
+        const L = pathLen(p.slice(0, j + 1)), h = headAt(p.slice(j + 1), p[j], arrive(arc, 0.12 * L), L, 0.12);
+        if (h) return Object.assign(arc, { h });
+      }
+      return null;
+    }
+    return null;
+  }
+  // The length of the head's short lines when q (points) is a head at tip for a shaft of length L arriving along u, or 0.
+  function headAt(pts, tip, u, L, even = 0.25) {
+    let left = 0, right = 0, back = 0, reach = 0;
+    for (const q of pts) {
+      const v = [q[0] - tip[0], q[1] - tip[1]], along = v[0] * u[0] + v[1] * u[1], side = v[0] * u[1] - v[1] * u[0];
+      if (along > 0.14 * L || hypot(...v) > 0.62 * L) return 0;
+      left = max(left, side); right = max(right, -side); back = max(back, -along); reach = max(reach, hypot(...v));
+    }
+    const big = max(left, right), small = min(left, right);
+    // a short line on both sides of the shaft (one side only is a "1" or a tick)
+    if (big < 0.03 * L || back < 0.03 * L || big < 3 || small < even * big) return 0;
+    if (small < 0.25 * big && reach > 0.35 * L) return 0;   // uneven and long: the tail of a "y"
+    return min(reach, 0.4 * L);
+  }
+  // One stroke: a straight shaft, then the head drawn around its end.
+  function asArrow(p) {
+    const a = p[0], d = p.map(q => dist(a, q)), far = max(...d), n = p.length;
+    let i = d.findIndex((v, j) => v > 0.88 * far && v >= max(...d.slice(j, j + 5)));
+    if (i < n * 0.3 || i > n - 4) return null;
+    const tip = p[i], L = d[i];
+    if (bend(p.slice(0, i + 1), a, tip) > 0.08) return null;
+    const h = headAt(p.slice(i + 1), tip, [(tip[0] - a[0]) / L, (tip[1] - a[1]) / L], L);
+    return h ? { k: 'arrow', a, b: level(a, tip, 5), h } : null;
+  }
+  // Two strokes: a "v" whose point sits on the end of a line or an arc drawn just before.
+  function arrowHead(p, line) {
+    if (p.length < 3 || !line) return null;
+    p = resample(p, 32);
+    const L = pathLen(line.s ? curve(line.a, line.b, line.s, 25) : [line.a, line.b]), chord = [p[0], p[31]];
+    let i = 0, best = 0;
+    p.forEach((q, j) => { const v = segDist(q, ...chord); if (v > best) { best = v; i = j; } });
+    if (i < 6 || i > 25 || pathLen(p) > 1.5 * L || bend(p.slice(0, i + 1), p[0], p[i]) > 0.2 || bend(p.slice(i), p[i], p[31]) > 0.2) return null;
+    const h = (dist(p[0], p[i]) + dist(p[31], p[i])) / 2, near = max(0.6 * h, 0.12 * L);
+    const s = dist(p[i], line.b) <= dist(p[i], line.a) ? line : flip(line);
+    if (dist(p[i], s.b) > near) return null;
+    // both short lines point back along the shaft
+    const u = arrive(s, h);
+    if (chord.some(q => (q[0] - p[i][0]) * u[0] + (q[1] - p[i][1]) * u[1] > -0.2 * h)) return null;
+    return Object.assign({}, s, { k: s.s ? 'arc' : 'arrow', h: min(h, 0.4 * L) });
+  }
+
+  /* ---------- closed shapes ---------- */
+  const polyErr = (p, c) => mean(p.map(q => min(...c.map((v, i) => segDist(q, v, c[(i + 1) % c.length])))));
+  function boxFit(p, kind, t) {   // the box at angle t around the points, and how far the points are from its outline
+    const q = p.map(v => rot(v, -t)), [x0, y0, x1, y1] = bounds(q);
+    const r = [(x1 - x0) / 2, (y1 - y0) / 2], m = [(x0 + x1) / 2, (y0 + y1) / 2];
+    if (min(...r) <= 0) return { err: Infinity };
+    const err = kind === 'rect' ? polyErr(q, [[x0, y0], [x1, y0], [x1, y1], [x0, y1]])
+      : mean(q.map(v => { const X = v[0] - m[0], Y = v[1] - m[1], f = hypot(X / r[0], Y / r[1]) || 1e-9; return abs(1 - 1 / f) * hypot(X, Y); }));
+    return { err, k: kind, c: rot(m, t), r, t };
+  }
+  function bestBox(p, kind, size) {
+    const flat = boxFit(p, kind, 0);
+    let best = flat;
+    for (let d = -42; d <= 45; d += 3) { const f = boxFit(p, kind, deg(d)); if (f.err < best.err) best = f; }
+    // upright unless the tilt is clear
+    const f = abs(best.t) <= deg(9) || flat.err < best.err * 1.25 + 0.004 * size ? flat : best;
+    const [w, h] = f.r;
+    if (max(w, h) / min(w, h) < 1.17) { f.r = [(w + h) / 2, (w + h) / 2]; if (kind === 'ellipse') f.t = 0; }   // a square, a circle
+    return f;
+  }
+  const area = (a, b, c) => abs((b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0])) / 2;
+  // The largest triangle and the largest four-sided figure with corners on the stroke.
+  function inscribed(p) {
+    const n = p.length;
+    let tri = null, A3 = 0, quad = null, A4 = 0;
+    for (let i = 0; i < n; i++) for (let k = i + 1; k < n; k++) {
+      let one = 0, a1 = 0, two = 0, a2 = 0;
+      for (let j = i + 1; j < k; j++) { const s = area(p[i], p[j], p[k]); if (s > a1) { a1 = s; one = j; } }
+      for (let j = k + 1; j < n + i; j++) { const s = area(p[i], p[j % n], p[k]); if (s > a2) { a2 = s; two = j % n; } }
+      if (a1 > A3) { A3 = a1; tri = [p[i], p[one], p[k]]; }
+      if (a1 && a2 && a1 + a2 > A4) { A4 = a1 + a2; quad = [p[i], p[one], p[k], p[two]]; }
+    }
+    return { tri, quad };
+  }
+  function tidyTri(c) {   // a level base, then an upright side or a centered top
+    c = c.map(q => q.slice());
+    for (let i = 0; i < 3; i++) {
+      const a = c[i], b = c[(i + 1) % 3], t = c[(i + 2) % 3], w = abs(a[0] - b[0]);
+      if (abs(a[1] - b[1]) > w * Math.tan(deg(9))) continue;
+      a[1] = b[1] = (a[1] + b[1]) / 2;
+      const m = (a[0] + b[0]) / 2, H = abs(t[1] - a[1]);
+      if (abs(t[0] - m) < 0.12 * w) t[0] = m;
+      else [a, b].forEach(q => { if (abs(t[0] - q[0]) < H * Math.tan(deg(8))) t[0] = q[0]; });
+      return c;
+    }
+    for (let i = 0; i < 3; i++) {   // no level side: an upright one
+      const a = c[i], b = c[(i + 1) % 3], t = c[(i + 2) % 3], h = abs(a[1] - b[1]);
+      if (abs(a[0] - b[0]) > h * Math.tan(deg(9))) continue;
+      a[0] = b[0] = (a[0] + b[0]) / 2;
+      const m = (a[1] + b[1]) / 2;
+      if (abs(t[1] - m) < 0.12 * h) t[1] = m;
+      return c;
+    }
+    return c;
+  }
+  function tidyQuad(c) {
+    c = c.map(q => q.slice());
+    const flat = (a, b) => abs(a[1] - b[1]) < abs(a[0] - b[0]) * Math.tan(deg(11)), up = (a, b) => abs(a[0] - b[0]) < abs(a[1] - b[1]) * Math.tan(deg(11));
+    const [p, q, r, s] = c;
+    if ((flat(p, r) && up(q, s)) || (up(p, r) && flat(q, s))) {   // a diamond: its diagonals are level and upright
+      const [x0, y0, x1, y1] = bounds(c), X = (x0 + x1) / 2, Y = (y0 + y1) / 2;
+      return [[X, y0], [x1, Y], [X, y1], [x0, Y]];
+    }
+    for (let i = 0; i < 4; i++) {
+      const a = c[i], b = c[(i + 1) % 4];
+      if (abs(a[1] - b[1]) < abs(a[0] - b[0]) * Math.tan(deg(8))) a[1] = b[1] = (a[1] + b[1]) / 2;
+      else if (abs(a[0] - b[0]) < abs(a[1] - b[1]) * Math.tan(deg(8))) a[0] = b[0] = (a[0] + b[0]) / 2;
+    }
+    return c;
+  }
+  function asClosed(p, size) {
+    // where the end meets the start: drop what overshoots
+    const n = p.length, k = Math.round(n * 0.2);
+    let i0 = 0, j0 = n - 1, gap = Infinity;
+    for (let i = 0; i < k; i++) for (let j = n - k; j < n; j++) { const d = dist(p[i], p[j]) + 0.002 * size * (i + n - 1 - j); if (d < gap) { gap = d; i0 = i; j0 = j; } }
+    if (gap > 0.17 * pathLen(p)) return null;
+    const rest = p.slice(0, i0).concat(p.slice(j0 + 1));
+    p = resample(p.slice(i0, j0 + 1), 48);
+    const { tri, quad } = inscribed(p);
+    const all = [bestBox(p, 'ellipse', size), bestBox(p, 'rect', size)];
+    if (tri) all.push({ k: 'poly', p: tri, err: polyErr(p, tri) });
+    if (quad) all.push({ k: 'poly', p: quad, err: polyErr(p, quad) * 1.9 + 0.008 * size });   // the most flexible shape has to fit clearly better
+    all.sort((a, b) => a.err - b.err);
+    let best = all[0];
+    if (best.err > 0.05 * size) return null;
+    // what was dropped has to retrace the outline or stay short: the stem of a b, d or P does not
+    const o = path(best);
+    if (rest.some(q => min(...o.slice(1).map((v, i) => segDist(q, o[i], v))) > 0.12 * size)) return null;
+    // and no part of the outline may be missing from the stroke: a "d" has no top left corner
+    if (resample(o, 40).some(q => min(...p.map((v, i) => segDist(q, v, p[(i + 1) % p.length]))) > 0.115 * size)) return null;
+    if (best.k === 'rect' && abs(best.t) > deg(36) && quad) best = { k: 'poly', p: quad };
+    if (best.k === 'poly') return { k: 'poly', p: best.p.length === 3 ? tidyTri(best.p) : tidyQuad(best.p) };
+    return { k: best.k, c: best.c, r: best.r, t: best.t };
+  }
+
+  // The shape a stroke was meant to be, or null. pts in px; before: the line drawn just before (for a separate arrow head).
+  function recognize(pts, opts) {
+    const o = opts || {};
+    pts = pts.map(q => [q[0], q[1]]);
+    if (pts.length < 3) return null;
+    const [x0, y0, x1, y1] = bounds(pts), size = hypot(x1 - x0, y1 - y0);
+    const head = !o.lineOnly && size >= 6 && arrowHead(pts, o.before);
+    if (head) return Object.assign(head, { joined: true });
+    if (size < 24) return null;
+    const p = resample(pts, 72), line = asLine(p);
+    if (line || o.lineOnly) return line;
+    const back = pts.slice().reverse();
+    return asClosed(p, size) || asArrow(p) || asArrow(p.slice().reverse()) || asArc(pts) || asCurvedArrow(pts) || asCurvedArrow(back);
+  }
+
+  /* ---------- a shape as points, and its handles ---------- */
+  const corner = (s, sx, sy) => { const v = rot([sx * s.r[0], sy * s.r[1]], s.t); return [s.c[0] + v[0], s.c[1] + v[1]]; };
+  function path(s) {
+    if (s.a) {
+      const o = s.s ? curve(s.a, s.b, s.s, 49) : [s.a, s.b];
+      if (!s.h) return o;
+      const h = min(s.h, 0.45 * pathLen(o)), u = arrive(s, 0.7 * h), t = atan2(-u[1], -u[0]);
+      const barb = d => [s.b[0] + h * cos(t + d), s.b[1] + h * sin(t + d)];
+      return o.concat([barb(deg(28)), s.b, barb(deg(-28))]);
+    }
+    if (s.k === 'poly') return s.p.concat([s.p[0]]);
+    if (s.k === 'rect') return [[-1, -1], [1, -1], [1, 1], [-1, 1], [-1, -1]].map(q => corner(s, ...q));
+    return Array.from({ length: 65 }, (_, i) => corner(s, cos(i * PI / 32), sin(i * PI / 32)));
+  }
+  // The box that the handles of a closed shape sit on.
+  function frame(s) {
+    if (s.k !== 'poly') return s;
+    const t = s.t || 0, [x0, y0, x1, y1] = bounds(s.p.map(q => rot(q, -t)));
+    return { c: rot([(x0 + x1) / 2, (y0 + y1) / 2], t), r: [(x1 - x0) / 2, (y1 - y0) / 2], t };
+  }
+  const round = s => s.k === 'ellipse' && abs(s.r[0] - s.r[1]) < 1e-3 * s.r[0];   // a circle looks the same however it is turned
+  // Handles as { id, x, y }: the ends or the four corners resize, 'bend' curves a line or arrow, 'move' (off px away from
+  // the shape) moves it, 'turn' (off px from a corner) turns it; the ends of a line, arc or arrow turn it already.
+  // room = [left, top, right, bottom] of the page: 'move' and 'turn' go where they can be reached.
+  function handles(s, off, room) {
+    const at = (id, q) => ({ id, x: q[0], y: q[1] }), R = room || [-Infinity, 0, Infinity, Infinity];
+    const first = list => list.find(q => q[0] >= R[0] + 10 && q[1] >= R[1] + 10 && q[0] <= R[2] - 10 && q[1] <= R[3] - 10) || list[0];
+    if (s.a) {
+      const d = dist(s.a, s.b) || 1, N = [-(s.b[1] - s.a[1]) / d, (s.b[0] - s.a[0]) / d], h = (s.s || 0) * d;
+      const top = [(s.a[0] + s.b[0]) / 2 + N[0] * h, (s.a[1] + s.b[1]) / 2 + N[1] * h];
+      let side = s.s ? Math.sign(s.s) : N[1] > 0 ? -1 : 1;   // outside the curve; above a straight line
+      if (top[1] + N[1] * side * off < 10) side = -side;
+      const out = [at('a', s.a), at('b', s.b), at('move', [top[0] + N[0] * side * off, top[1] + N[1] * side * off])];
+      if (max(d, abs(h)) >= 44) out.push(at('bend', top));
+      return out;
+    }
+    const f = frame(s), out = (x, y) => { const v = rot([x, y], f.t); return [f.c[0] + v[0], f.c[1] + v[1]]; }, [w, h] = f.r, e = off * Math.SQRT1_2;
+    const list = [[-1, -1], [1, -1], [1, 1], [-1, 1]].map((q, i) => at(i, corner(f, ...q)));
+    list.push(at('move', first([out(0, -h - off), out(0, h + off), out(w + off, 0), out(-w - off, 0)])));
+    if (!round(s)) list.push(at('turn', first([[1, -1], [-1, -1], [1, 1], [-1, 1]].map(([x, y]) => out(x * (w + e), y * (h + e))))));
+    return list;
+  }
+  const each = (s, fn) => Object.assign({}, s, s.a ? { a: fn(s.a), b: fn(s.b) } : s.p ? { p: s.p.map(fn) } : { c: fn(s.c) });
+  const shift = (s, dx, dy) => each(s, q => [q[0] + dx, q[1] + dy]);
+  function scale(s, f, about) {
+    const [x, y] = about || [0, 0], o = each(s, q => [x + (q[0] - x) * f, y + (q[1] - y) * f]);
+    if (s.r) o.r = [s.r[0] * f, s.r[1] * f];
+    if (s.h) o.h = s.h * f;
+    return o;
+  }
+  const center = s => (s.a ? [(s.a[0] + s.b[0]) / 2, (s.a[1] + s.b[1]) / 2] : frame(s).c);
+  // Any shape turned by a around any point; turn() below is the one for the hand, around the middle and settling on 45 degrees.
+  function rotate(s, a, c) {
+    const o = each(s, q => { const v = rot([q[0] - c[0], q[1] - c[1]], a); return [c[0] + v[0], c[1] + v[1]]; });
+    if (!s.a && !round(s) && a) o.t = atan2(sin((s.t || 0) + a), cos((s.t || 0) + a));
+    return o;
+  }
+  // The angle at c from p to q, between -180 and 180 degrees.
+  function angle(c, p, q) {
+    const a = atan2(q[1] - c[1], q[0] - c[0]) - atan2(p[1] - c[1], p[0] - c[0]);
+    return atan2(sin(a), cos(a));
+  }
+  // A closed shape turned by a around its middle. It settles on upright and on every 45 degrees.
+  function turn(s, a) {
+    if (s.a || round(s)) return s;
+    const c = center(s), t0 = s.t || 0, step = PI / 4, near = Math.round((t0 + a) / step) * step;
+    if (abs(t0 + a - near) < deg(3)) a = near - t0;
+    const o = Object.assign({}, s, { t: atan2(sin(t0 + a), cos(t0 + a)) });
+    if (s.p) o.p = s.p.map(q => { const v = rot([q[0] - c[0], q[1] - c[1]], a); return [c[0] + v[0], c[1] + v[1]]; });
+    return o;
+  }
+  // A closed shape while the pen that drew it is still down and moves from p to q: away from the middle or toward it
+  // resizes, around the middle turns. A little of either is taken for a slip of the hand. least = shortest lever.
+  function pull(s, p, q, least) {
+    const c = center(s), a = angle(c, p, q), f = max(0.15, dist(q, c) / max(dist(p, c), least));
+    const o = abs(f - 1) < 0.05 ? s : scale(s, f, c);
+    return abs(a) < deg(8) ? o : turn(o, a);
+  }
+  // The shape after its handle `id` was dragged to q. The opposite end or corner stays where it is; least = smallest side.
+  function drag(s, id, q, least) {
+    if (id === 'a') return Object.assign({}, s, { a: level(s.b, q, 2.5) });
+    if (id === 'b') return Object.assign({}, s, { b: level(s.a, q, 2.5) });
+    if (id === 'bend') {   // straight again when it is nearly straight
+      const d = dist(s.a, s.b) || 1, m = [(s.a[0] + s.b[0]) / 2, (s.a[1] + s.b[1]) / 2];
+      const v = max(-3, min(3, ((q[1] - m[1]) * (s.b[0] - s.a[0]) - (q[0] - m[0]) * (s.b[1] - s.a[1])) / (d * d)));
+      const o = { k: abs(v) < 0.04 ? (s.h ? 'arrow' : 'line') : 'arc', a: s.a, b: s.b };
+      if (s.h) o.h = s.h;
+      if (o.k === 'arc') o.s = v;
+      return o;
+    }
+    const f = frame(s), sx = id === 0 || id === 3 ? -1 : 1, sy = id < 2 ? -1 : 1, O = corner(f, -sx, -sy);
+    const v = rot([q[0] - O[0], q[1] - O[1]], -f.t);
+    let w = max(least, v[0] * sx), h = max(least, v[1] * sy);
+    const kx = w / (2 * f.r[0] || 1), ky = h / (2 * f.r[1] || 1);
+    if (s.k === 'poly' ? abs(kx / ky - 1) < 0.07 : abs(w / h - 1) < 0.07) {   // keep a square square, and a triangle's proportions
+      if (s.k === 'poly') { const g = (kx + ky) / 2; w = g * 2 * f.r[0]; h = g * 2 * f.r[1]; } else w = h = (w + h) / 2;
+    }
+    const mid = rot([sx * w / 2, sy * h / 2], f.t), c = [O[0] + mid[0], O[1] + mid[1]];
+    if (s.k !== 'poly') return Object.assign({}, s, { c, r: [w / 2, h / 2] });
+    const gx = w / (2 * f.r[0] || 1), gy = h / (2 * f.r[1] || 1);
+    return Object.assign({}, s, { p: s.p.map(p => { const u = rot([p[0] - O[0], p[1] - O[1]], -f.t), v = rot([u[0] * gx, u[1] * gy], f.t); return [O[0] + v[0], O[1] + v[1]]; }) });
+  }
+
+  /* ---------- a shape dragged out from a to b with the shapes tool ---------- */
+  // o: { h: length of an arrow's short lines, least: smallest side, even: Shift is down (equal sides, or a line at a multiple of 45 degrees) }
+  function make(kind, a, b, o) {
+    const { h = 0, least = 1, even } = o || {}, dx = b[0] - a[0], dy = b[1] - a[1];
+    if (kind === 'line' || kind === 'arrow' || kind === 'curve') {
+      const t = Math.round(atan2(dy, dx) / (PI / 4)) * PI / 4, d = dx * cos(t) + dy * sin(t);
+      const s = { k: kind === 'curve' ? 'arc' : kind, a, b: even ? [a[0] + d * cos(t), a[1] + d * sin(t)] : kind === 'curve' ? b : level(a, b, 2.5) };
+      if (kind === 'curve') s.s = -0.25;   // over the top from left to right, underneath on the way back
+      if (kind !== 'line') s.h = h;
+      return s;
+    }
+    let w = max(least, abs(dx)), v = max(least, abs(dy));
+    if (even || kind === 'square' || kind === 'circle') w = v = max(w, v);
+    else if ((kind === 'rect' || kind === 'ellipse') && abs(w / v - 1) < 0.07) w = v = (w + v) / 2;
+    const x = a[0] + (dx < 0 ? -w : w), y0 = dy < 0 ? a[1] - v : a[1], y1 = y0 + v, X = (a[0] + x) / 2, Y = (y0 + y1) / 2;
+    if (kind === 'triangle') return { k: 'poly', p: [[X, y0], [x, y1], [a[0], y1]] };
+    if (kind === 'right') return { k: 'poly', p: [[a[0], y0], [x, y1], [a[0], y1]] };   // the right angle on the side where the drag began
+    if (kind === 'diamond') return { k: 'poly', p: [[X, y0], [x, Y], [X, y1], [a[0], Y]] };
+    return { k: kind === 'ellipse' || kind === 'circle' ? 'ellipse' : 'rect', c: [X, Y], r: [w / 2, v / 2], t: 0 };
+  }
+
+  root.InkShapes = { recognize, make, stem, path, frame, handles, drag, shift, scale, center, angle, rotate, turn, pull, level, resample };
+})(typeof window !== 'undefined' ? window : globalThis);
+
+/* Writing on pages. A page is any element of fixed size (816 x 1056 or 1600 x 900 units) that reader.js scales. What is written on it
+   is kept in the page's own units, so it stays in place at every zoom, and export.js lays it over the same page of the PDF.
+
+   A mark: { i: id, t: 'pen' | 'pc' (pencil) | 'hl' | 'tx' (text), c: color name, w: width or size of the text,
+             p: [[x, y, pressure?], ...], s: 1 for a clean shape, d: 'dash' | 'dot', x: the words of a text,
+             b: the block of the page nearest to its middle, y: where the top of that block was }
+   It belongs to the page that holds its middle. In the continuous notes it can reach into the page above or below: that page shows
+   its part of it.
+   When the text above a block changes, or another browser breaks its lines elsewhere, the mark moves with its block.
+
+   ribbon() and samples() come from Slide Writer (github.com/kursatkara/slide-writer), after js/ink.js of ml-to-genai by Sabit Ekin; so do
+   the rules for the hand and the Pencil on an iPad. MIT License, see THIRD-PARTY.md. */
+const Ink = (() => {
+  const { hypot, min, max, ceil, round, abs } = Math, NS = 'http://www.w3.org/2000/svg';
+  const INKS = ['black', 'gray', 'blue', 'teal', 'green', 'red', 'orange', 'brown', 'purple', 'pink'], COLORS = { pen: INKS, pc: INKS, shape: INKS, tx: INKS, hl: ['yellow', 'green', 'blue', 'pink', 'orange', 'purple'], laser: ['red', 'green'] };
+  const LINES = [1, 1.6, 2.6, 4.2, 6.5], WIDTHS = { pen: LINES, pc: [1.4, 2.2, 3.4, 5.5, 9], shape: LINES, hl: [8, 12, 19, 28, 40], tx: [14, 17, 21, 27, 36], eraser: [4, 8, 14, 22, 34] };
+  const KINDS = ['line', 'arrow', 'curve', 'rect', 'square', 'ellipse', 'circle', 'triangle', 'right', 'diamond'], TYPES = ['pen', 'pc', 'hl', 'tx'];
+  // how each tool is set; pencil = an Apple Pencil or another stylus was used, finger = a finger may write all the same
+  const LOOK = { pen: { c: 'blue', w: 2, d: '' }, pc: { c: 'gray', w: 2 }, hl: { c: 'yellow', w: 2 }, shape: { k: 'arrow', c: 'blue', w: 2, d: '' }, tx: { c: 'blue', w: 2 }, eraser: { m: 'whole', w: 2 }, laser: { c: 'red' } };
+  const pages = new Map(), state = { tool: null, ...JSON.parse(JSON.stringify(LOOK)), pencil: false, finger: false, flow: false, sel: null };
+  let undo = [], redo = [], onChange = () => {}, active = null, penT = -1e9, laser = [];
+  const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim(), token = m => `--${m.t === 'hl' ? 'hl' : 'pen'}-${m.c}`;
+
+  /* ---------- what is kept on the device: a record for each page, in IndexedDB ---------- */
+  const DB = 'open-aerodynamics', ROOM = 'oa-pending:';
+  let base = null, prefix = '', dirty = new Set(), timer = 0, asked = false;
+  const open = () => base || (base = new Promise((ok, no) => { const r = indexedDB.open(DB, 1); r.onupgradeneeded = () => r.result.createObjectStore('ink'); r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); }));
+  const wait = r => new Promise((ok, no) => { r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); });
+  const chan = typeof BroadcastChannel === 'undefined' ? null : new BroadcastChannel('open-aerodynamics');
+  const gone = new Map();              // pages that the reader removed: their marks are still to be written, and come back with the page
+  const extras = {};                   // other things to keep with the section, such as the values of its figures: { key: value }
+  const valueOf = k => (k.startsWith('+') ? extras[k] : { t: Date.now(), marks: (pages.get(k) || gone.get(k) || { marks: [] }).marks });
+  function keep(k) { dirty.add(k); clearTimeout(timer); timer = setTimeout(flush, 300); }
+  async function flush() {
+    const l = [...dirty]; if (!l.length) return; dirty.clear(); clearTimeout(timer);
+    try {
+      const v = l.map(k => [k, valueOf(k)]), t = (await open()).transaction('ink', 'readwrite'); v.forEach(([k, x]) => t.objectStore('ink').put(x, prefix + k));
+      await new Promise((ok, no) => { t.oncomplete = ok; t.onabort = t.onerror = () => no(t.error); });
+      l.forEach(k => { if (!dirty.has(k)) try { localStorage.removeItem(ROOM + prefix + k); } catch (e) { /* none */ } }); if (chan) chan.postMessage({ prefix, keys: l });
+      if (!asked && navigator.storage && navigator.storage.persist) { asked = true; navigator.storage.persist().catch(() => {}); }
+    } catch (e) { l.forEach(k => dirty.add(k)); onChange('full'); }
+  }
+  // A page that is closing may not finish a write to the database. What is still open goes to localStorage at once.
+  function leave() { dirty.forEach(k => { try { localStorage.setItem(ROOM + prefix + k, JSON.stringify(valueOf(k))); } catch (e) { /* no room: the write below may still arrive */ } }); flush(); }
+  addEventListener('pagehide', leave); document.addEventListener('visibilitychange', () => { if (document.hidden) leave(); });
+  async function read(k) {
+    let v = null; try { v = await wait((await open()).transaction('ink').objectStore('ink').get(prefix + k)); } catch (e) { /* no database */ }
+    try { const q = JSON.parse(localStorage.getItem(ROOM + prefix + k) || 'null'); if (q && (!v || !(v.t > q.t))) { v = q; keep(k); } } catch (e) { /* none */ }
+    return v;
+  }
+  if (chan) chan.onmessage = async e => { if (e.data.prefix !== prefix) return; for (const k of e.data.keys) { const P = pages.get(k); if (P && !dirty.has(k) && !(active && active.P === P)) { const v = await read(k); if (v) { P.marks = clean(v.marks); settle(P); draw(P); } } } onChange(); };
+  const num = x => (typeof x === 'number' && isFinite(x) && abs(x) < 1e5 ? x : 0);
+  // marks from storage or from a file, with everything in them checked
+  const clean = l => (Array.isArray(l) ? l : []).filter(m => m && TYPES.includes(m.t) && Array.isArray(m.p) && m.p.length && (m.t !== 'tx' || (typeof m.x === 'string' && m.x.trim()))).map(m => ({ i: String(m.i || id()).slice(0, 24), t: m.t, c: COLORS[m.t].includes(m.c) ? m.c : COLORS[m.t][0], w: min(120, max(0.5, num(m.w))), p: m.p.map(q => q.slice(0, 3).map(num)), ...(m.s ? { s: 1 } : {}), ...(m.d === 'dash' || m.d === 'dot' ? { d: m.d } : {}), ...(m.t === 'tx' ? { x: m.x.slice(0, 2000) } : {}), ...(m.b ? { b: String(m.b).slice(0, 24), y: num(m.y) } : {}) }));
+  const id = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+
+  /* ---------- the outline of a mark, as the d of a path ---------- */
+  const r2 = x => +x.toFixed(2), half = (a, b) => a.map((v, i) => (v + (b[i] == null ? v : b[i])) / 2);
+  function samples(p) {                // points along the smooth line through the middles between the points
+    if (p.length < 3) return p; const out = [p[0]]; let at = p[0]; const n = p.length;
+    for (let i = 1; i < n; i++) {
+      const c = p[i], end = i === n - 1 ? c : half(c, p[i + 1]), k = max(1, ceil(hypot(end[0] - at[0], end[1] - at[1]) / 3));
+      for (let j = 1; j <= k; j++) { const t = j / k, u = 1 - t; out.push(end.map((e, d) => { const a = at[d] == null ? e : at[d]; return i === n - 1 ? a + (e - a) * t : u * u * a + 2 * u * t * (c[d] == null ? e : c[d]) + t * t * e; })); }
+      at = end;
+    }
+    return out;
+  }
+  function ribbon(S, rad) {            // a band along the line, which stops at a turn too tight for it and starts again, with a disc between
+    const d = [], N = S.length, k = 0.5522847;
+    const disc = ([x, y], r) => d.push('M', x + r, y, 'C', x + r, y - k * r, x + k * r, y - r, x, y - r, 'C', x - k * r, y - r, x - r, y - k * r, x - r, y, 'C', x - r, y + k * r, x - k * r, y + r, x, y + r, 'C', x + k * r, y + r, x + r, y + k * r, x + r, y, 'Z');
+    let A = [], B = [], t = [1, 0];
+    const stop = () => { if (A.length > 1) { [...A, ...B.reverse()].forEach((q, i) => d.push(i ? 'L' : 'M', q[0], q[1])); d.push('Z'); } A = []; B = []; };
+    const unit = (a, b) => { const x = b[0] - a[0], y = b[1] - a[1], l = hypot(x, y); return l ? [x / l, y / l] : null; };
+    const side = (s, u, r) => { A.push([s[0] - u[1] * r, s[1] + u[0] * r]); B.push([s[0] + u[1] * r, s[1] - u[0] * r]); };
+    disc(S[0], rad(S[0]));
+    for (let i = 0; i < N; i++) {
+      const s = S[i], q = rad(s); t = unit(S[max(0, i - 1)], S[min(N - 1, i + 1)]) || t;
+      if (A.length) {
+        const o = S[i - 1], u = unit(o, s); if (!u) continue;
+        const a = [s[0] - t[1] * q, s[1] + t[0] * q], b = [s[0] + t[1] * q, s[1] - t[0] * q], pa = A[A.length - 1], pb = B[B.length - 1];
+        if ((a[0] - pa[0]) * u[0] + (a[1] - pa[1]) * u[1] < 0 || (b[0] - pb[0]) * u[0] + (b[1] - pb[1]) * u[1] < 0) { stop(); disc(o, rad(o)); disc(s, q); side(o, u, rad(o)); side(s, u, q); stop(); }
+      }
+      side(s, t, q);
+    }
+    stop(); if (N > 1) disc(S[N - 1], rad(S[N - 1])); return d;
+  }
+  const rad = m => q => m.w * (m.t === 'pc' && q[2] != null ? 0.3 + 0.35 * q[2] : m.s || q[2] == null ? 0.5 : 0.24 + 0.62 * q[2]);
+  // { d, fill } for the pen, { d, w, dash? } for a line of even width: the highlighter, clean shapes, and dashed or dotted lines
+  function outline(m, dy = 0) {
+    const p = dy ? m.p.map(q => [q[0], q[1] + dy, ...q.slice(2)]) : m.p, join = l => l.map(v => (typeof v === 'number' ? r2(v) : v)).join(' ');
+    if (m.t === 'hl' || m.s || m.d) { const S = m.s ? p : samples(p), l = S.length > 1 ? S : [S[0], [S[0][0] + 0.1, S[0][1]]]; return { d: join(l.flatMap((q, i) => [i ? 'L' : 'M', q[0], q[1]])), w: m.w, ...(m.d ? { dash: m.d === 'dot' ? [0.01, r2(m.w * 2.3)] : [r2(m.w * 3 + 3), r2(m.w * 2.4 + 2)] } : {}) }; }
+    return { d: join(ribbon(samples(p), rad(m))), fill: true };
+  }
+  const OPACITY = { pc: 0.62 };
+  /* a text: its lines, its size on the page, and how far below the top of a line the letters stand */
+  const LEAD = 1.25, pen2d = document.createElement('canvas').getContext('2d');
+  function words(m) {
+    pen2d.font = `${m.w}px ${css('--f-body')}`; const l = m.x.split('\n'), M = pen2d.measureText('x'), up = M.fontBoundingBoxAscent || m.w, down = M.fontBoundingBoxDescent || m.w * 0.3;
+    return { l, w: max(...l.map(t => pen2d.measureText(t).width)), h: l.length * m.w * LEAD, base: (m.w * LEAD - up - down) / 2 + up };
+  }
+  const boxes = new WeakMap();
+  function boxOf(m) {                  // [x0, y0, x1, y1]
+    let b = boxes.get(m); if (b) return b;
+    if (m.t === 'tx') { const t = words(m), [x, y] = m.p[0]; b = [x, y, x + t.w, y + t.h]; } else { const r = m.w / 2; b = [1e9, 1e9, -1e9, -1e9]; for (const [x, y] of m.p) { b[0] = min(b[0], x - r); b[1] = min(b[1], y - r); b[2] = max(b[2], x + r); b[3] = max(b[3], y + r); } }
+    boxes.set(m, b); return b;
+  }
+  const made = new WeakMap();          // the element of a mark; a mark never changes, it is replaced
+  function element(m) {
+    let e = made.get(m); if (e) return e; const c = `var(${token(m)})`;
+    if (m.t === 'tx') {
+      e = document.createElementNS(NS, 'text'); const t = words(m); t.l.forEach((x, i) => { const s = document.createElementNS(NS, 'tspan'); s.setAttribute('x', m.p[0][0]); s.setAttribute('y', r2(m.p[0][1] + t.base + i * m.w * LEAD)); s.textContent = x; e.append(s); }); e.setAttribute('style', `fill:${c};font:${m.w}px var(--f-body);white-space:pre`);
+    } else {
+      e = document.createElementNS(NS, 'path'); const o = outline(m); e.setAttribute('d', o.d);
+      e.setAttribute('style', (o.fill ? `fill:${c}` : `fill:none;stroke:${c};stroke-width:${o.w};stroke-linecap:round;stroke-linejoin:round${o.dash ? `;stroke-dasharray:${o.dash.join(' ')}` : ''}`) + (OPACITY[m.t] ? `;opacity:${OPACITY[m.t]}` : ''));
+    }
+    e.dataset.i = m.i; made.set(m, e); return e;
+  }
+  /* In the continuous notes a page also shows the parts of its neighbors' marks that reach into it. */
+  const tall = P => P.el.offsetHeight, offset = (P, Q) => (P === Q ? 0 : (P.el.getBoundingClientRect().top - Q.el.getBoundingClientRect().top) / scaleOf(Q));      // of page P below page Q
+  const beside = P => (state.flow ? [P.prev, P.next].filter(Boolean) : []), reaches = (Q, P) => { const h = tall(Q); return Q.marks.filter(m => (Q === P.prev ? boxOf(m)[3] > h : boxOf(m)[1] < 0)); };
+  function show(P) {
+    const l = P.marks.map(m => [m, element(m)]); P.guests = new Set();
+    for (const Q of beside(P)) { const g = reaches(Q, P); if (g.length) { const dy = r2(offset(Q, P)); P.guests.add(Q); for (const m of g) { const e = element(m).cloneNode(true); e.setAttribute('transform', `translate(0 ${dy})`); l.push([m, e]); } } }
+    P.hl.replaceChildren(...l.filter(q => q[0].t === 'hl').map(q => q[1])); P.pen.replaceChildren(...l.filter(q => q[0].t !== 'hl').map(q => q[1]));
+  }
+  function draw(P) { show(P); for (const Q of beside(P)) if ((Q.guests && Q.guests.has(P)) || reaches(P, Q).length) show(Q); }
+
+  /* ---------- blocks: what a mark is tied to ---------- */
+  const scaleOf = P => P.el.getBoundingClientRect().width / P.w;
+  const topOf = (P, b) => (b.getBoundingClientRect().top - P.el.getBoundingClientRect().top) / scaleOf(P);
+  // the block under the point or nearest to it; of two that hold it, the inner one
+  function blockAt(P, [x, y]) {
+    const z = scaleOf(P), o = P.el.getBoundingClientRect(), X = o.left + x * z, Y = o.top + y * z; let best = null, far = 1e9;
+    P.el.querySelectorAll('[data-b]').forEach(b => { const r = b.getBoundingClientRect(), d = hypot(max(r.left - X, X - r.right, 0), max(r.top - Y, Y - r.bottom, 0)); if (d <= far) { far = d; best = b; } }); return best;
+  }
+  function settle(P) {                 // moves the marks whose block has moved
+    if (!P.el.getClientRects().length) return; const tops = {};
+    P.marks = P.marks.map(m => {
+      if (!m.b) return m; if (!(m.b in tops)) { const b = P.el.querySelector(`[data-b="${CSS.escape(m.b)}"]`); tops[m.b] = b ? r2(topOf(P, b)) : null; }
+      const y = tops[m.b], dy = y == null ? 0 : y - m.y; return abs(dy) < 0.5 ? m : { ...m, y, p: m.p.map(q => [q[0], r2(q[1] + dy), ...q.slice(2)]) };
+    });
+  }
+
+  // the page that holds the height y of page P, and how far it is below P
+  function pageAt(P, y) { let Q = P, dy = 0; if (state.flow) { while (Q.next && y - dy > tall(Q)) { Q = Q.next; dy = offset(Q, P); } while (Q.prev && y - dy < 0) { Q = Q.prev; dy = offset(Q, P); } } return [Q, dy]; }
+  const shifted = (m, dx, dy) => (dx || dy ? { ...m, p: m.p.map(q => [r2(q[0] + dx), r2(q[1] + dy), ...q.slice(2)]) } : m);
+  // [page, mark]: a mark drawn on P, on the page and tied to the block that hold its middle
+  function home(P, m) { const q = boxOf(m), [Q, dy] = pageAt(P, (q[1] + q[3]) / 2), n = { ...shifted(m, 0, -dy) }, b = blockAt(Q, [(q[0] + q[2]) / 2, (q[1] + q[3]) / 2 - dy]); if (b) { n.b = b.dataset.b; n.y = r2(topOf(Q, b)); } else { delete n.b; delete n.y; } return [Q, n]; }
+
+  /* ---------- changes ---------- */
+  function set(list, now) { list.forEach(([k, l]) => { const P = pages.get(k); if (!P) return; P.marks = l; draw(P); keep(k); }); frameSel(); if (now) onChange('page', list[0] && list[0][0]); else onChange(); }
+  function change(list) { undo.push(list.map(([k]) => [k, pages.get(k).marks])); if (undo.length > 200) undo.shift(); redo = []; set(list); }
+  const there = l => l.some(([k]) => pages.has(k));      // a removed page takes no part in undo and redo
+  function step(from, to) { let l; do l = from.pop(); while (l && !there(l)); if (!l) return; l = l.filter(([k]) => pages.has(k)); to.push(l.map(([k]) => [k, pages.get(k).marks])); set(l, true); }
+
+  /* ---------- the stroke being drawn, on one canvas over the window ---------- */
+  let cv = null, cx = null, frame = 0;
+  // How the canvas lies on the window is measured, not assumed: in Safari on the iPad 100vh is more than innerHeight while its bars show, and
+  // a bitmap of innerHeight stretched over 100vh puts the stroke below the tip of the pen. Returns pixels per CSS px, and the corner.
+  function canvas() {
+    if (!cv) { cv = document.createElement('canvas'); cv.id = 'live'; cv.setAttribute('aria-hidden', 'true'); document.body.append(cv); cx = cv.getContext('2d'); }
+    const r = cv.getBoundingClientRect(), k = min(2, devicePixelRatio || 1), w = max(1, round(r.width * k)), h = max(1, round(r.height * k)); if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
+    return { kx: r.width ? w / r.width : k, ky: r.height ? h / r.height : k, x: r.left, y: r.top };
+  }
+  const soon = () => { if (!frame) frame = requestAnimationFrame(paint); };
+  function paint() {
+    frame = 0; const { kx, ky, x, y } = canvas(); cx.setTransform(1, 0, 0, 1, 0, 0); cx.clearRect(0, 0, cv.width, cv.height); cx.lineCap = cx.lineJoin = 'round';
+    if (active && active.m) {
+      const { P, m } = active, r = P.el.getBoundingClientRect(), s = r.width / P.w; cx.setTransform(kx * s, 0, 0, ky * s, kx * (r.left - x), ky * (r.top - y)); cx.save(); if (!state.flow || !P.flows) { cx.beginPath(); cx.rect(0, 0, P.w, P.h); cx.clip(); }
+      const o = outline(m), path = new Path2D(o.d); cx.fillStyle = cx.strokeStyle = css(token(m)); cx.globalAlpha = m.t === 'hl' ? 0.45 : OPACITY[m.t] || 1; if (o.fill) cx.fill(path); else { cx.lineWidth = o.w; cx.setLineDash(o.dash || []); cx.stroke(path); } cx.restore();
+    }
+    if (active && active.loop) { const r = active.P.el.getBoundingClientRect(), s = r.width / active.P.w; cx.setTransform(kx * s, 0, 0, ky * s, kx * (r.left - x), ky * (r.top - y)); cx.strokeStyle = css('--accent'); cx.lineWidth = 1.6 / s; cx.setLineDash([6 / s, 5 / s]); cx.beginPath(); active.loop.forEach((q, i) => (i ? cx.lineTo(...q) : cx.moveTo(...q))); cx.stroke(); cx.setLineDash([]); }
+    const now = performance.now(); laser = laser.filter(q => now - q[2] < 900); const beam = state.laser.c === 'green' ? '20,190,60' : '255,32,32'; if (laser.length) {
+      cx.setTransform(kx, 0, 0, ky, -kx * x, -ky * y); for (let i = 1; i < laser.length; i++) { const a = laser[i - 1], b = laser[i]; if (b[3]) continue; const f = 1 - (now - b[2]) / 900; for (const [w, c] of [[11 * f, `rgba(${beam},${0.3 * f})`], [4 * f + 1, `rgba(${beam},${f})`]]) { cx.strokeStyle = c; cx.lineWidth = w; cx.beginPath(); cx.moveTo(a[0], a[1]); cx.lineTo(b[0], b[1]); cx.stroke(); } }
+      const q = laser[laser.length - 1]; cx.fillStyle = `rgb(${beam})`; cx.beginPath(); cx.arc(q[0], q[1], 5, 0, 7); cx.fill(); soon();
+    }
+  }
+
+  /* ---------- pointers ---------- */
+  const PALM = 80, REST = 500, HOLD = 480;     // px of a contact taken for the hand; ms after the Pencil in which a touch is; ms to hold still for a clean shape
+  const touches = new Set();
+  const isHand = e => e.pointerType === 'touch' && state.pencil && (!state.finger || performance.now() - penT < REST || max(e.width || 0, e.height || 0) > PALM);
+  for (const t of ['pointerdown', 'pointermove', 'pointerup', 'pointercancel']) addEventListener(t, e => { if (e.pointerType === 'pen') penT = performance.now(); }, { capture: true, passive: true });
+  addEventListener('pointerdown', e => { if (e.pointerType !== 'touch') return; if (e.isPrimary) touches.clear(); touches.add(e.pointerId); if (touches.size > 1 && active && active.type === 'touch' && e.timeStamp - active.t0 < 500) drop(); }, { capture: true, passive: true });   // a second finger: zoom or scroll, not writing
+  for (const t of ['pointerup', 'pointercancel']) addEventListener(t, e => touches.delete(e.pointerId), { capture: true, passive: true });
+  function drop() { if (!active) return; clearTimeout(active.timer); if (active.was) back(active.was); active = null; frameSel(); soon(); }
+  const place = (P, e) => { const r = P.el.getBoundingClientRect(), s = r.width / P.w; return [r2((e.clientX - r.left) / s), r2((e.clientY - r.top) / s)]; };
+  const near = (q, a, b) => { const dx = b[0] - a[0], dy = b[1] - a[1], l = dx * dx + dy * dy, t = l ? max(0, min(1, ((q[0] - a[0]) * dx + (q[1] - a[1]) * dy) / l)) : 0; return hypot(q[0] - a[0] - t * dx, q[1] - a[1] - t * dy); };
+  const hits = (m, q, r) => { if (m.t === 'tx') { const b = boxOf(m); return q[0] > b[0] - r && q[0] < b[2] + r && q[1] > b[1] - r && q[1] < b[3] + r; } const R = r + m.w / 2; return m.p.length < 2 ? hypot(q[0] - m.p[0][0], q[1] - m.p[0][1]) < R : m.p.some((b, i) => i && near(q, m.p[i - 1], b) < R); };
+  const back = was => was.forEach((l, P) => { P.marks = l; draw(P); });      // the pages as they were when the gesture began
+  const alter = (P, l) => { if (!active.was.has(P)) active.was.set(P, P.marks); P.marks = l; draw(P); };
+  function cut(m, q, r) {              // what is left of a stroke when a round eraser has been at q
+    if (m.t === 'tx') return []; const R = r + m.w / 2, S = m.s || m.t === 'hl' || m.d ? (m.s ? m.p : samples(m.p)) : samples(m.p), D = [S[0]];
+    for (let i = 1; i < S.length; i++) { const a = S[i - 1], b = S[i], k = max(1, ceil(hypot(b[0] - a[0], b[1] - a[1]) / 2.5)); for (let j = 1; j <= k; j++) D.push(b.map((v, d) => r2((a[d] == null ? v : a[d]) + (v - (a[d] == null ? v : a[d])) * j / k))); }
+    const out = [[]]; for (const p of D) if (hypot(p[0] - q[0], p[1] - q[1]) > R) out[out.length - 1].push(p); else if (out[out.length - 1].length) out.push([]);
+    return out.filter(l => l.length > 1).map(l => ({ ...m, i: id(), p: l }));
+  }
+  function rub(P, q) {
+    const whole = state.tool !== 'eraser' || state.eraser.m === 'whole', r = whole ? 9 / scaleOf(P) : WIDTHS.eraser[state.eraser.w] * (P.w > 1000 ? 1.75 : 1), [Q, dy] = pageAt(P, q[1]);
+    for (const N of [Q, ...beside(Q)]) { const at = [q[0], q[1] - dy - offset(N, Q)]; if (N.marks.some(m => hits(m, at, r))) alter(N, N.marks.flatMap(m => (!hits(m, at, r) ? [m] : whole ? [] : cut(m, at, r)))); }
+  }
+  const commit = was => { const l = [...was].map(([P, old]) => { const now = P.marks; P.marks = old; return [P.key, now]; }); if (l.length) change(l); };
+
+  /* ---------- select: a loop around marks, or a tap on one; then move, resize, turn, recolor, repeat or delete them ---------- */
+  // state.sel = { B: the page whose units are used, l: [[page, id of the mark]] }
+  const picked = () => { if (!state.sel) return []; const l = state.sel.l.map(([P, i]) => [P, P.marks.find(m => m.i === i)]).filter(q => q[1]); if (!l.length) state.sel = null; return l; };
+  function selBox() { const b = [1e9, 1e9, -1e9, -1e9]; for (const [P, m] of picked()) { const q = boxOf(m), o = offset(P, state.sel.B); b[0] = min(b[0], q[0]); b[1] = min(b[1], q[1] + o); b[2] = max(b[2], q[2]); b[3] = max(b[3], q[3] + o); } const z = 7 / scaleOf(state.sel.B); return [b[0] - z, b[1] - z, b[2] + z, b[3] + z]; }
+  function grips() { const [a, b, c, d] = selBox(), z = scaleOf(state.sel.B); return [['nw', a, b], ['ne', c, b], ['se', c, d], ['sw', a, d], ...(picked().some(q => q[1].t === 'tx') ? [] : [['turn', (a + c) / 2, b - 30 / z]])]; }
+  let frameEl = null;
+  function frameSel() {
+    if (frameEl) { frameEl.remove(); frameEl = null; } if (!picked().length) return; const { B } = state.sel, [a, b, c, d] = selBox(), z = scaleOf(B); frameEl = document.createElementNS(NS, 'svg'); frameEl.setAttribute('class', 'marks sel'); frameEl.setAttribute('aria-hidden', 'true');
+    frameEl.innerHTML = `<rect x="${a}" y="${b}" width="${c - a}" height="${d - b}" style="fill:none;stroke:var(--accent);stroke-width:${1.5 / z};stroke-dasharray:${6 / z} ${4 / z}"/>` + grips().map(([k, x, y]) => (k === 'turn' ? `<path d="M${x} ${b}V${y}" style="stroke:var(--accent);stroke-width:${1.5 / z}"/>` : '') + `<circle cx="${x}" cy="${y}" r="${7 / z}" style="fill:var(--paper);stroke:var(--accent);stroke-width:${2 / z}"/>`).join(''); B.el.append(frameEl);
+  }
+  const letGo = () => { state.sel = null; frameSel(); };
+  function selDown(P, e) {
+    const q = place(P, e), z = scaleOf(P);
+    if (picked().length) {
+      const { B } = state.sel, p = [q[0], q[1] + offset(P, B)], b = selBox(), g = grips().find(([, x, y]) => hypot(p[0] - x, p[1] - y) < 20 / z), inside = p[0] > b[0] && p[0] < b[2] && p[1] > b[1] && p[1] < b[3];
+      if (g || inside) { active.was = new Map(); active.drag = { k: g ? g[0] : 'move', from: p, box: b, items: picked().map(([Q, m]) => [Q, m, offset(Q, B)]) }; return; }
+    }
+    letGo(); active.loop = [q]; onChange();
+  }
+  // the marks of a drag that is under way, with the pen at p (in the units of the page state.sel.B)
+  function selMove(p) {
+    const { k, from, box: [a, b, c, d], items } = active.drag; let f, g = 1;
+    if (k === 'move') f = (x, y) => [x + p[0] - from[0], y + p[1] - from[1]];
+    else if (k === 'turn') { const X = (a + c) / 2, Y = (b + d) / 2; let t = Math.atan2(p[1] - Y, p[0] - X) - Math.atan2(from[1] - Y, from[0] - X); const near45 = round(t / (Math.PI / 4)) * Math.PI / 4; if (abs(t - near45) < 0.05) t = near45; const C = Math.cos(t), S = Math.sin(t); f = (x, y) => [X + (x - X) * C - (y - Y) * S, Y + (x - X) * S + (y - Y) * C]; }
+    else { const X = k.includes('w') ? c : a, Y = k.includes('n') ? d : b, u = [from[0] - X, from[1] - Y]; g = max(0.12, ((p[0] - X) * u[0] + (p[1] - Y) * u[1]) / (u[0] * u[0] + u[1] * u[1])); f = (x, y) => [X + (x - X) * g, Y + (y - Y) * g]; }
+    const news = new Map(); for (const [Q, m, o] of items) { if (!news.has(Q)) news.set(Q, new Map()); news.get(Q).set(m.i, { ...m, ...(m.t === 'tx' ? { w: max(6, r2(m.w * g)) } : {}), p: m.p.map(q => { const [x, y] = f(q[0], q[1] + o); return [r2(x), r2(y - o), ...q.slice(2)]; }) }); }
+    news.forEach((l, Q) => alter(Q, (active.was.get(Q) || Q.marks).map(m => l.get(m.i) || m))); frameSel();
+  }
+  function selUp(e) {
+    const { P, loop, drag, was } = active; active = null; soon();
+    if (drag) {                        // a mark that was moved onto another page goes there
+      const moved = picked(); if (!was.size) return; const B = state.sel.B, l = new Map(), get = Q => { if (!l.has(Q)) l.set(Q, Q.marks); return l.get(Q); }, sel = [];
+      for (const [Q, m] of moved) { const [H, n] = home(Q, m); if (H === Q) l.set(Q, get(Q).map(x => (x === m ? n : x))); else { l.set(Q, get(Q).filter(x => x !== m)); l.set(H, [...get(H), n]); } sel.push([H, n.i]); }
+      was.forEach((old, Q) => { Q.marks = old; }); state.sel = { B, l: sel }; change([...l].map(([Q, m]) => [Q.key, m])); return;
+    }
+    const xs = loop.map(q => q[0]), ys = loop.map(q => q[1]), small = max(...xs) - min(...xs) < 8 / scaleOf(P) && max(...ys) - min(...ys) < 8 / scaleOf(P), l = [];
+    const within = (x, y) => { let c = false; for (let i = 0, j = loop.length - 1; i < loop.length; j = i++) { const [a, b] = loop[i], [u, v] = loop[j]; if ((b > y) !== (v > y) && x < (u - a) * (y - b) / (v - b) + a) c = !c; } return c; };
+    if (small) { const [Q, dy] = pageAt(P, loop[0][1]); for (const N of [Q, ...beside(Q)]) { const at = [loop[0][0], loop[0][1] - dy - offset(N, Q)], m = [...N.marks].reverse().find(m => hits(m, at, 9 / scaleOf(P))); if (m) { l.push([N, m.i]); break; } } }
+    else for (const [N, dy] of [pageAt(P, min(...ys)), pageAt(P, max(...ys))].flatMap(([Q]) => [Q, ...beside(Q)]).filter((q, i, a) => a.indexOf(q) === i).map(Q => [Q, offset(Q, P)])) for (const m of N.marks) { const b = boxOf(m), pts = m.t === 'tx' ? [[b[0], b[1]], [b[2], b[1]], [b[2], b[3]], [b[0], b[3]]] : m.p; if (pts.filter(q => within(q[0], q[1] + dy)).length >= 0.6 * pts.length) l.push([N, m.i]); }
+    state.sel = l.length ? { B: P, l } : null; frameSel(); onChange();
+  }
+  const redo1 = f => { const l = new Map(); for (const [P, m] of picked()) l.set(P, (l.get(P) || P.marks).flatMap(x => (x === m ? f(m) : [x]))); if (l.size) change([...l].map(([P, m]) => [P.key, m])); };
+  function remove() { redo1(() => []); letGo(); onChange(); }
+  function repeat() {
+    const l = new Map(), sel = []; for (const [P, m] of picked()) { const [Q, n] = home(P, { ...shifted(m, 18, 18), i: id() }); l.set(Q, [...(l.get(Q) || Q.marks), n]); sel.push([Q, n.i]); } if (!l.size) return; const { B } = state.sel; change([...l].map(([P, m]) => [P.key, m])); state.sel = { B, l: sel }; frameSel(); onChange();
+  }
+  // o = { c }, { w: step } or { d }, for the marks picked
+  const restyle = o => redo1(m => { const n = { ...m }; if (o.c && COLORS[m.t].includes(o.c)) n.c = o.c; if (o.w != null) n.w = r2(WIDTHS[m.t][o.w] * (state.sel.B.w > 1000 ? 1.75 : 1)); if (o.d != null && (m.t === 'pen')) { if (o.d) n.d = o.d; else delete n.d; } return [n]; });
+
+  /* ---------- text ---------- */
+  let ed = null, spot = null;          // the text being typed; where the text tool was tapped
+  // Safari on the iPad shows its keyboard only for a focus set in the tap itself, so the box opens in the touchend or in the click
+  function openText() {
+    if (!spot || state.tool !== 'tx') return; const { P, q } = spot; spot = null; endText(); const [Q, dy] = pageAt(P, q[1]), at = [q[0], q[1] - dy], old = [...Q.marks].reverse().find(m => m.t === 'tx' && hits(m, at, 3)), w = old ? old.w : WIDTHS.tx[state.tx.w] * (P.w > 1000 ? 1.75 : 1), el = document.createElement('textarea');
+    ed = { P: Q, old, w, c: old ? old.c : state.tx.c, x: old ? old.p[0][0] : max(4, at[0]), y: old ? old.p[0][1] : at[1] - w * 0.6, el }; el.className = 'typing'; el.setAttribute('aria-label', 'Text'); el.value = old ? old.x : ''; el.spellcheck = false; el.wrap = 'off'; el.rows = 1;
+    const fit = () => { const t = words({ x: el.value || ' ', w }); Object.assign(el.style, { left: ed.x + 'px', top: ed.y + 'px', fontSize: w + 'px', width: t.w + w + 'px', height: t.h + 2 + 'px', color: `var(--pen-${ed.c})` }); };
+    el.oninput = fit; el.onkeydown = e => { e.stopPropagation(); if (e.key === 'Escape') endText(); }; el.onblur = endText; if (old) element(old).style.visibility = 'hidden'; Q.el.append(el); fit(); el.focus();
+  }
+  function endText() {
+    if (!ed) return; const { P, old, w, c, x, y, el } = ed, room = P.w - x - 8; ed = null; el.onblur = null; el.remove(); if (old) element(old).style.visibility = '';
+    // a line that would leave the page is broken between two words
+    const wide = t => { pen2d.font = `${w}px ${css('--f-body')}`; return pen2d.measureText(t).width; }, text = el.value.replace(/\r/g, '').replace(/\s+$/, '').split('\n').flatMap(line => { const out = []; let now = ''; for (const t of line.split(/(?<= )/)) { if (now && wide((now + t).trimEnd()) > room) { out.push(now.trimEnd()); now = ''; } now += t; } return [...out, now]; }).join('\n').slice(0, 2000);
+    if (old && (text === old.x)) return; if (!text.trim()) { if (old) change([[P.key, P.marks.filter(m => m !== old)]]); return; }
+    const [Q, m] = home(P, { i: old ? old.i : id(), t: 'tx', c, w: r2(w), x: text, p: [[r2(x), r2(y)]] }); if (Q === P) change([[P.key, old ? P.marks.map(k => (k === old ? m : k)) : [...P.marks, m]]]); else change([[P.key, P.marks.filter(k => k !== old)], [Q.key, [...Q.marks, m]]]);
+  }
+
+  function add(e) {
+    const { P, m, soft } = active, raw = place(P, e), pr = e.pointerType === 'pen' && e.pressure > 0 && (m.t === 'pen' || m.t === 'pc') && !m.d ? e.pressure : null;
+    if (!active.soft) active.soft = [...raw, pr]; else { soft[0] += (raw[0] - soft[0]) * 0.55; soft[1] += (raw[1] - soft[1]) * 0.55; if (pr != null) soft[2] += (pr - soft[2]) * 0.3; }      // takes out the tremor of a fast stylus
+    const s = active.soft, l = m.p[m.p.length - 1]; if (l && hypot(s[0] - l[0], s[1] - l[1]) * scaleOf(P) < 0.6) return; m.p.push([r2(s[0]), r2(s[1]), ...(s[2] == null ? [] : [r2(s[2])])]);
+  }
+  function hold(e) {                   // the pen rests at the end of a stroke: a drawn line, arrow, circle or box becomes a clean one
+    if (!active.at || hypot(e.clientX - active.at[0], e.clientY - active.at[1]) > 4) { active.at = [e.clientX, e.clientY]; clearTimeout(active.timer); active.timer = setTimeout(() => {
+      if (!active || !active.m || active.m.s) return; active.soft = null; add(e); const { P, m } = active, k = scaleOf(P), sh = InkShapes.recognize(m.p.map(q => [q[0] * k, q[1] * k]), { lineOnly: m.t === 'hl' }); if (!sh) return;
+      m.p = InkShapes.path(sh).map(q => [r2(q[0] / k), r2(q[1] / k)]); m.s = 1; soon();
+    }, HOLD); }
+  }
+  function down(P, e) {
+    const side = e.pointerType === 'pen' && (e.button === 5 || e.button === 2 || !!(e.buttons & 34)); if (!state.tool || (e.button > 0 && !side)) return;
+    if (e.pointerType === 'pen' && !state.pencil) { state.pencil = true; try { sessionStorage.setItem('oa-pencil', '1'); } catch (x) { /* private mode */ } onChange(); }
+    if (isHand(e) || (e.pointerType === 'touch' && touches.size > 1)) return;
+    if (active) { if (e.pointerType === 'pen' && active.type !== 'pen') drop(); else return; }
+    e.preventDefault(); try { P.pad.setPointerCapture(e.pointerId); } catch (x) { /* already gone */ }
+    active = { P, id: e.pointerId, type: e.pointerType, t0: e.timeStamp, at0: [e.clientX, e.clientY], far: 0, undo: undo.length }; const { tool } = state;
+    if (side || tool === 'eraser') { active.was = new Map(); active.rub = true; rub(P, place(P, e)); return; }
+    if (tool === 'laser') { active.laser = true; laser.push([e.clientX, e.clientY, performance.now(), 1]); soon(); return; }
+    if (tool === 'tx') { active.type2 = 'tx'; active.q = place(P, e); return; }
+    if (tool === 'select') { selDown(P, e); return; }
+    const s = state[tool], big = P.w > 1000 ? 1.75 : 1; active.m = { i: id(), t: tool === 'shape' ? 'pen' : tool, c: s.c, w: r2(WIDTHS[tool][s.w] * big), ...(s.d ? { d: s.d } : {}), p: [] };
+    if (tool === 'shape') { active.from = place(P, e); active.m.s = 1; active.m.p = [active.from]; } else { add(e); hold(e); } soon();
+  }
+  function move(e) {
+    if (!active || active.id !== e.pointerId) return; const l = e.getCoalescedEvents ? e.getCoalescedEvents() : [], all = l.length ? l : [e], { P } = active; active.far = max(active.far, hypot(e.clientX - active.at0[0], e.clientY - active.at0[1]));
+    if (active.rub) all.forEach(q => rub(P, place(P, q))); else if (active.laser) { all.forEach(q => laser.push([q.clientX, q.clientY, performance.now()])); soon(); }
+    else if (active.q) return; else if (active.loop) { all.forEach(q => active.loop.push(place(P, q))); soon(); } else if (active.drag) { if (active.far > 3) { const q = place(P, e); selMove([q[0], q[1] + offset(P, state.sel.B)]); } }
+    else if (active.from) { const { m, from } = active, q = place(P, e); m.p = InkShapes.path(InkShapes.make(state.shape.k, from, q, { h: max(11 * (P.w > 1000 ? 1.75 : 1), m.w * 4.5), least: 2, even: e.shiftKey })).map(v => [r2(v[0]), r2(v[1])]); soon(); }
+    else { if (!active.m.s) all.forEach(add); hold(e); soon(); }
+  }
+  /* Two quick taps of the Pencil on one spot change to the eraser, and back to the tool before it. The two dots do not stay. The spot is
+     small and the time short, so that the dots of a colon are not taken for it. After js/ink.js of ml-to-genai by Sabit Ekin. */
+  let tap = null, before = 'pen';
+  function flips(a, e) {
+    const p = tap; tap = null; if (a.type !== 'pen' || a.far > 5 || e.timeStamp - a.t0 > 220 || !['pen', 'pc', 'hl', 'eraser'].includes(state.tool) || (a.rub && undo.length > a.undo)) return false;
+    if (!p || a.t0 - p.t > 300 || hypot(a.at0[0] - p.at[0], a.at0[1] - p.at[1]) > 8) { tap = { at: a.at0, t: e.timeStamp, undo: a.undo }; return false; }
+    while (undo.length > p.undo) step(undo, redo); redo = []; if (state.tool === 'eraser') state.tool = before; else { before = state.tool; state.tool = 'eraser'; } onChange('flip'); return true;
+  }
+  function up(e) {
+    if (!active || active.id !== e.pointerId) return; const { P, m, was } = active; if (e.type === 'pointercancel' && active.type === 'touch') { drop(); return; }
+    clearTimeout(active.timer); const a = active; if (a.loop || a.drag) { selUp(e); return; } if (a.q) { active = null; if (a.far < 12 && e.type === 'pointerup') spot = { P, q: a.q }; return; }
+    if (a.rub) { active = null; commit(was); flips(a, e); return; }
+    if (a.from && a.far < 5) { active = null; soon(); return; }
+    if (m && !m.s && e.type === 'pointerup') { active.soft = null; add(e); } active = null; soon(); if (m) { const [Q, n] = home(P, m); change([[Q.key, [...Q.marks, n]]]); flips(a, e); }
+  }
+
+  function attach(el, key, w, h) {
+    const svg = c => { const s = document.createElementNS(NS, 'svg'); s.setAttribute('class', 'marks ' + c); s.setAttribute('aria-hidden', 'true'); el.append(s); return s; };
+    const P = { el, key, w, h, prev: null, next: null, flows: h > w, marks: [], hl: svg('hl'), pen: svg('pen'), pad: document.createElement('div') }; P.pad.className = 'pad'; el.append(P.pad); pages.set(key, P);
+    P.pad.addEventListener('pointerdown', e => down(P, e)); P.pad.addEventListener('pointermove', move); P.pad.addEventListener('pointerup', up); P.pad.addEventListener('pointercancel', up);
+    P.pad.addEventListener('click', openText); P.pad.addEventListener('contextmenu', e => e.preventDefault());
+    // iPad Safari takes quick touches for taps, a text selection or Scribble and then drops their pointer events. Claiming the touch stops that,
+    // and keeps the Pencil from scrolling. A finger's touch is left alone, so that it can scroll and zoom.
+    const claim = e => { if (e.type === 'touchend') openText(); if (state.tool && e.cancelable && (performance.now() - penT < REST || [...e.touches, ...e.changedTouches].some(t => t.touchType === 'stylus' || (state.pencil && 2 * max(t.radiusX || 0, t.radiusY || 0) > PALM)))) e.preventDefault(); };
+    ['touchstart', 'touchmove', 'touchend'].forEach(t => P.pad.addEventListener(t, claim, { passive: false }));
+  }
+  const saveLook = () => { try { localStorage.setItem('oa-ink2', JSON.stringify(Object.fromEntries(Object.keys(LOOK).map(t => [t, state[t]])))); } catch (e) { /* none */ } };
+  function readLook() { const v = JSON.parse(localStorage.getItem('oa-ink2') || '{}'); for (const t in LOOK) { const o = v[t] || {}, s = state[t]; if (COLORS[t] && COLORS[t].includes(o.c)) s.c = o.c; if (WIDTHS[t] && WIDTHS[t][o.w]) s.w = o.w; if (['', 'dash', 'dot'].includes(o.d) && 'd' in s) s.d = o.d; if (KINDS.includes(o.k)) s.k = o.k; if (o.m === 'part' || o.m === 'whole') s.m = o.m; } }
+  return {
+    state, COLORS, WIDTHS, KINDS, OPACITY, pages, attach, outline, words, boxOf, token, css, change, extras, picked, remove, repeat, restyle,
+    // made() runs when the extras are known and before the marks are read: it can add the reader's own pages
+    async start(name, keys, tell, made) {
+      prefix = name + '/'; onChange = tell; try { state.pencil = sessionStorage.getItem('oa-pencil') === '1'; readLook(); } catch (e) { /* none */ }
+      for (const k of keys) extras[k] = await read(k); if (made) made(); await Promise.all([...pages.values()].map(P => this.load(P)));
+    },
+    async load(P) { const v = gone.get(P.key) || await read(P.key); gone.delete(P.key); if (v) { const had = P.marks; P.marks = [...clean(v.marks), ...had]; } },
+    // which pages follow each other without a gap (none: the pages are apart)
+    link(l) { pages.forEach(P => { P.prev = P.next = null; }); state.flow = l.length > 0; l.forEach((P, i) => { P.prev = l[i - 1] || null; P.next = l[i + 1] || null; }); },
+    detach(k) { const P = pages.get(k); if (P) { pages.delete(k); gone.set(k, P); if (state.sel) letGo(); } }, offset, tall, near: blockAt, topOf,
+    settle: () => { if (!active) pages.forEach(P => { if (P.marks.length) settle(P); }); pages.forEach(P => { if (!P.flows || P.el.getClientRects().length) draw(P); }); frameSel(); },
+    pick(tool) { if (active) drop(); endText(); if (tool !== 'select') letGo(); state.tool = tool; onChange(); }, look(t, o) { Object.assign(state[t], o); saveLook(); onChange(); },
+    finger(on) { state.finger = on; onChange(); }, undo: () => step(undo, redo), redo: () => step(redo, undo), can: () => [undo, redo].map(l => l.filter(there).length), busy: () => !!active,
+    keep(k, v) { extras[k] = v; keep(k); }, flush, clean, redraw: soon
+  };
+})();
+
+/* Saves the notes or the slides as a PDF. The clean PDF was made when the site was built (tools/print.js); here the marks are laid
+   over its pages, as vectors. A figure whose values were changed is drawn anew, as a picture, over the one on the page, and typed
+   answers are written into their boxes. map = where each block of a page is in the PDF, in the units of the page. */
+const Export = (() => {
+  let PDFLib = null; const light = {};
+  const load = async src => { try { PDFLib = PDFLib || await import(new URL(src, location.href).href); } catch (e) { throw new Error('A part of the site could not be loaded. Check the connection and try again.'); } };
+  const get = async u => { const r = await fetch(u); if (!r.ok) throw new Error('The PDF of this section could not be loaded. Check the connection and try again.'); return r; };
+  // the colors for paper, whatever the theme on the screen
+  function paper(n) { if (!light[n]) { const e = document.createElement('i'); e.className = 'lightscope'; document.body.append(e); light[n] = getComputedStyle(e).getPropertyValue(n).trim(); e.remove(); } return light[n]; }
+  const rgb = h => PDFLib.rgb(...[1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255));
+
+  /* draws an SVG figure on a canvas: line, polyline, polygon, path, circle, rect and text, as fig.js makes them */
+  function picture(svg, k) {
+    const box = document.createElement('div'); box.className = 'lightscope'; box.style.cssText = 'position:absolute;left:0;top:0;width:704px;opacity:0;pointer-events:none;z-index:-1'; const fig = document.createElement('figure'), q = svg.cloneNode(true); fig.append(q); box.append(fig); document.body.append(box);
+    const V = svg.viewBox.baseVal, cv = document.createElement('canvas'); cv.width = Math.round(V.width * k); cv.height = Math.round(V.height * k); const c = cv.getContext('2d'); c.scale(k, k); c.fillStyle = '#fff'; c.fillRect(0, 0, V.width, V.height);
+    q.querySelectorAll('line,polyline,polygon,path,circle,rect,text').forEach(e => {
+      const s = getComputedStyle(e), a = n => parseFloat(e.getAttribute(n) || 0), fill = s.fill !== 'none' && s.fill, stroke = s.stroke !== 'none' && s.stroke; c.save(); c.lineWidth = parseFloat(s.strokeWidth) || 1; c.lineJoin = s.strokeLinejoin; c.lineCap = s.strokeLinecap; c.setLineDash((e.getAttribute('stroke-dasharray') || '').split(/[ ,]+/).filter(Boolean).map(Number)); if (fill) c.fillStyle = fill; if (stroke) c.strokeStyle = stroke;
+      if (e.tagName === 'text') {
+        const m = e.transform.baseVal.consolidate(); if (m) c.transform(m.matrix.a, m.matrix.b, m.matrix.c, m.matrix.d, m.matrix.e, m.matrix.f); c.font = `${s.fontWeight} ${s.fontSize} ${s.fontFamily}`; c.textAlign = { middle: 'center', end: 'right' }[s.textAnchor] || 'left';
+        if (stroke) c.strokeText(e.textContent, a('x'), a('y')); c.fillText(e.textContent, a('x'), a('y'));
+      } else {
+        const p = new Path2D(e.tagName === 'path' ? e.getAttribute('d') : undefined);
+        if (e.tagName === 'line') { p.moveTo(a('x1'), a('y1')); p.lineTo(a('x2'), a('y2')); } else if (e.points) { [...e.points].forEach((v, i) => (i ? p.lineTo(v.x, v.y) : p.moveTo(v.x, v.y))); if (e.tagName === 'polygon') p.closePath(); } else if (e.tagName === 'circle') p.arc(a('cx'), a('cy'), a('r'), 0, 2 * Math.PI); else if (e.tagName === 'rect') p.rect(a('x'), a('y'), a('width'), a('height'));
+        if (fill) c.fill(p); if (stroke) c.stroke(p);
+      }
+      c.restore();
+    });
+    box.remove(); return new Promise(ok => cv.toBlob(async b => ok(new Uint8Array(await b.arrayBuffer())), 'image/png'));
+  }
+
+  // a text as a picture, so that every letter and symbol the reader can type is in the PDF
+  function letters(m) {
+    const t = Ink.words(m), k = 5, cv = document.createElement('canvas'), w = t.w + 4; cv.width = Math.ceil(w * k); cv.height = Math.ceil(t.h * k); const c = cv.getContext('2d'); c.scale(k, k); c.font = `${m.w}px ${Ink.css('--f-body')}`; c.fillStyle = paper(Ink.token(m)); t.l.forEach((x, i) => c.fillText(x, 0, t.base + i * t.h / t.l.length));
+    return new Promise(ok => cv.toBlob(async b => ok({ bytes: new Uint8Array(await b.arrayBuffer()), w: cv.width / k, h: cv.height / k }), 'image/png'));
+  }
+  // the color and the lines of the design, laid over the page like a tint: what is dark stays dark
+  function paperOn(page, lines, unit, BlendMode, LineCapStyle) {
+    const { width, height } = page.getSize(), s = width / unit, blendMode = BlendMode.Multiply, c = paper('--paper'), rule = rgb(paper('--rule')), slide = unit > 1000; if (c !== '#ffffff') page.drawRectangle({ x: 0, y: 0, width, height, color: rgb(c), blendMode });
+    const put = (step, o, cross) => { for (let y = step; y < height / s; y += step) page.drawLine({ start: { x: 0, y: height - y * s }, end: { x: width, y: height - y * s }, color: rule, blendMode, thickness: s, opacity: 0.26, ...o }); if (cross) for (let x = step; x < unit; x += step) page.drawLine({ start: { x: x * s, y: 0 }, end: { x: x * s, y: height }, color: rule, blendMode, thickness: s, opacity: 0.26, ...o }); };
+    if (lines === 'ruled') put(slide ? 40 : 32); else if (lines === 'grid') put(slide ? 40 : 24, {}, true); else if (lines === 'eng') { put(16, { opacity: 0.2 }, true); put(80, { opacity: 0.2 }, true); } else if (lines === 'dots') { const g = slide ? 40 : 22; put(g, { dashArray: [0.01, g * s], lineCap: LineCapStyle.Round, thickness: 2.4 * s, opacity: 0.6 }); }
+  }
+
+  /* pages = [{ key, own (an added empty page), marks, guests: [{ from, part, m }] (marks of a neighbor that reach into this page), figs: [{ svg, b, dy, x, w, h }], fields: [{ text, b, dy, x, size }] }] in the order of the PDF;
+     dy = how far below the top of its block b */
+  async function make({ pdf, map, pages, unit, lib: src, title, design }) {
+    const [bytes, tops] = await Promise.all([get(pdf).then(r => r.arrayBuffer()), get(map).then(r => r.json()), load(src)]);
+    const { PDFDocument, BlendMode, LineCapStyle, StandardFonts, pushGraphicsState, popGraphicsState, setLineJoin, LineJoinStyle } = PDFLib, doc = await PDFDocument.load(bytes, { updateMetadata: false }), num = pages.some(p => p.fields.length) && await doc.embedFont(StandardFonts.TimesRoman);
+    if (doc.getPageCount() !== pages.filter(p => !p.own).length) throw new Error('The PDF belongs to another version of this section. Reload the page and try again.'); doc.setTitle(title);
+    const { width: W0, height: H0 } = doc.getPage(0).getSize(); pages.forEach((p, i) => { if (p.own) doc.insertPage(i, [W0, H0]); }); const sheets = doc.getPages(), high = H0 / W0 * unit;      // the reader's own pages
+    for (let i = 0; i < pages.length; i++) {
+      const { key, marks, figs, fields, guests } = pages[i], page = sheets[i], { width, height } = page.getSize(), s = width / unit, top = tops[key] || {};
+      if (design != null) paperOn(page, design, unit, BlendMode, LineCapStyle);
+      for (const f of figs) { const im = await doc.embedPng(await picture(f.svg, 4)), y = top[f.b]; page.drawImage(im, { x: f.x * s, y: height - (y + f.dy + f.h) * s, width: f.w * s, height: f.h * s }); }
+      for (const f of fields) page.drawText(f.text, { x: f.x * s, y: height - (top[f.b] + f.dy + f.size * 0.33) * s, size: f.size * s, font: num, color: rgb(paper('--pen-blue')) });
+      page.pushOperators(pushGraphicsState(), setLineJoin(LineJoinStyle.Round));
+      // A mark that reaches into the next page of the continuous notes is on that page too, if much of it is there or its own page of the PDF has no room for it.
+      const here = guests.filter(g => { const at = tops[g.from] || {}, own = pages.find(p => p.key === g.from).marks.find(m => m.i === g.m.i), b = Ink.boxOf(own), dy = own.b && at[own.b] != null ? at[own.b] - own.y : 0; return g.part > 0.3 || b[3] + dy > high || b[1] + dy < 0; }).map(g => g.m), all = [...marks, ...here];
+      for (const m of [...all.filter(m => m.t === 'hl'), ...all.filter(m => m.t !== 'hl')]) {
+        if (m.t === 'tx') { const { bytes: b, w, h } = await letters(m), im = await doc.embedPng(b), y = m.p[0][1] + (m.b && top[m.b] != null ? top[m.b] - m.y : 0); page.drawImage(im, { x: m.p[0][0] * s, y: height - (y + h) * s, width: w * s, height: h * s }); continue; }
+        const o = Ink.outline(m, m.b && top[m.b] != null ? top[m.b] - m.y : 0), c = rgb(paper(Ink.token(m)));
+        page.drawSvgPath(o.d, { x: 0, y: height, scale: s, ...(o.fill ? { color: c } : { borderColor: c, borderWidth: o.w, borderLineCap: LineCapStyle.Round, ...(o.dash ? { borderDashArray: o.dash } : {}) }), ...(Ink.OPACITY[m.t] ? { opacity: Ink.OPACITY[m.t], borderOpacity: Ink.OPACITY[m.t] } : {}), ...(m.t === 'hl' ? { blendMode: BlendMode.Multiply } : {}) });
+      }
+      page.pushOperators(popGraphicsState());
+    }
+    return new Blob([await doc.save()], { type: 'application/pdf' });
+  }
+
+  // On an iPad or iPhone the share sheet saves to Files, AirDrop or a notes app; elsewhere it is a normal download.
+  const IOS = /iP(ad|hone|od)/.test(navigator.userAgent) || (/Mac/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+  // true = done; false = Safari wants a new tap before it opens the share sheet, because making the file took too long
+  async function deliver(blob, name) {
+    const D = Export.hook; if (D) return D(blob, name); const files = [new File([blob], name, { type: blob.type })];
+    if (IOS && navigator.canShare && navigator.canShare({ files })) { try { await navigator.share({ files }); return true; } catch (e) { if (e.name === 'AbortError') return true; if (e.name === 'NotAllowedError') return false; } }
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 60000); return true;
+  }
+  return { make, deliver, picture };
+})();
+
+/* A section of the site: its notes and slides, the figures in them, the pen, the practice problems and the PDFs. */
+(() => {
+  const $ = id => document.getElementById(id), body = document.body, DATA = JSON.parse($('data').textContent), { min, max, round } = Math;
+  const icon = n => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${{
+    pc: '<path d="M12 21l-3.500-7V3h7v11z M8.500 14h7 M12 3v8"/>', shape: '<path d="M3 3h10v10H3z M16.500 9.600a6 6 0 1 1-6.900 6.900"/>', tx: '<path d="M5 7V5h14v2 M12 5v14 M9 19h6"/>', select: '<path d="M6 3l12 9-5.400 1L10 19z"/>', add: '<path d="M12 5v14M5 12h14"/>',
+    pen: '<path d="M4 20l1.2-4.4L16.6 4.2a1.7 1.7 0 0 1 2.4 0l.8.8a1.7 1.7 0 0 1 0 2.4L8.4 18.8z"/><path d="M14.6 6.2l3.2 3.2"/>', hl: '<path d="M9 14l-3 3v2h4l2-2"/><path d="M9 14l8.6-9.4a1.6 1.6 0 0 1 2.3 0l.5.5a1.6 1.6 0 0 1 0 2.3L12 17z"/><path d="M3 22h18"/>', eraser: '<path d="M8.5 19L4 14.5a1.6 1.6 0 0 1 0-2.3L12.2 4a1.6 1.6 0 0 1 2.3 0l5 5a1.6 1.6 0 0 1 0 2.3L11.8 19z"/><path d="M8 8.3l7.2 7.2M8.500 19H20"/>', laser: '<path d="M4 20l9-9"/><circle cx="15.500" cy="8.500" r="2"/><path d="M15.500 2v2M22 8.500h-2M20 4l-1.500 1.500M20 13l-1.500-1.500M11 4l1.500 1.500"/>',
+    undo: '<path d="M8 5L4 9l4 4"/><path d="M4 9h10a5.500 5.500 0 0 1 0 11h-4"/>', redo: '<path d="M16 5l4 4-4 4"/><path d="M20 9H10a5.500 5.500 0 0 0 0 11h4"/>', more: '<circle cx="5" cy="12" r="1.200"/><circle cx="12" cy="12" r="1.200"/><circle cx="19" cy="12" r="1.200"/>', prev: '<path d="M15 5l-7 7 7 7"/>', next: '<path d="M9 5l7 7-7 7"/>' }[n]}</svg>`;
+  const sheets = [...document.querySelectorAll('.sheet')].map(el => { const p = el.firstElementChild, slide = p.classList.contains('slide'); return { el, p, id: p.id, slide, w: slide ? 1600 : 816, h: slide ? 900 : 1056 }; }), notes = sheets.filter(s => !s.slide), slides = sheets.filter(s => s.slide), roll = $('roll'), root = document.documentElement;
+  let look = { look: 'white', lines: 'none', layout: 'flow', pdf: false }; try { look = { ...look, ...JSON.parse(localStorage.getItem('oa-look') || '{}') }; } catch (e) { /* none */ }
+  let view = 'notes', at = 0, zoom = 1; try { zoom = min(2, max(0.6, +localStorage.getItem('oa-zoom') || 1)); } catch (e) { /* none */ }
+  const narrow = () => innerWidth < 700;
+
+  /* ---------- size and view ---------- */
+  function fit() {
+    const w = document.documentElement.clientWidth, room = $('slides');
+    if (narrow()) $('notes').style.height = roll.style.transform = roll.style.marginLeft = '';
+    else if (view === 'notes') { const z = min((w - 12) / 816, 1.35 * zoom); roll.style.transform = `scale(${z})`; roll.style.marginLeft = max(0, (w - 816 * z) / 2) + 'px'; $('notes').style.height = roll.offsetHeight * z + 128 + 'px'; }
+    if (view === 'slides') slides.forEach(s => { const z = min((w - 8) / s.w, (room.clientHeight - 8) / s.h); s.el.style.width = s.w * z + 'px'; s.el.style.height = s.h * z + 'px'; s.p.style.transform = `scale(${z})`; });
+    $('zoomer').hidden = narrow() || view === 'slides';
+  }
+  // The lines to write on fill what is left of a page of the PDF. In the continuous notes they get the same height.
+  function layout() {
+    const flow = look.layout !== 'pages' && !narrow(), hide = $('notes').hidden; $('notes').hidden = false; body.classList.remove('flow'); const l = [...roll.querySelectorAll('.page .lines')], h = l.map(e => { e.style.removeProperty('--h'); return e.offsetHeight; });
+    l.forEach((e, i) => e.style.setProperty('--h', h[i] + 'px')); body.classList.toggle('flow', flow); $('notes').hidden = hide; Ink.link(flow ? notes.map(s => Ink.pages.get(s.id)).filter(Boolean) : []); fit();
+  }
+  const here = () => { if (view === 'slides') return slides[at]; const mid = innerHeight * 0.4; return notes.find(s => s.el.getBoundingClientRect().bottom > mid) || notes[notes.length - 1]; };
+  function setView(v) { view = v; $('notes').hidden = v !== 'notes'; $('slides').hidden = v !== 'slides'; if (!$('look').hidden) $('lookFlow').hidden = v === 'slides'; $('vNotes').setAttribute('aria-pressed', v === 'notes'); $('vSlides').setAttribute('aria-pressed', v === 'slides'); body.classList.toggle('deck', v === 'slides'); fit(); }
+  function go(id, quiet) {             // to a page or a slide
+    const s = sheets.find(x => x.id === id); if (!s) return false; if (s.slide !== (view === 'slides') || !quiet) setView(s.slide ? 'slides' : 'notes');
+    if (s.slide) { at = slides.indexOf(s); slides.forEach(x => x.el.classList.toggle('on', x === s)); fit(); scrollTo(0, 0); } else s.el.scrollIntoView({ block: 'start' });
+    history.replaceState(null, '', '#' + id); Ink.settle(); mark(); return true;
+  }
+  const turn = d => { const s = slides[at + d]; if (s) go(s.id, true); };
+  function mark() {                    // the place in the contents, and the number in the toolbar
+    const s = here(), l = s.slide ? slides : notes; document.querySelectorAll('.drawer li a').forEach(a => a.classList.toggle('on', a.hash === '#' + s.id)); $('pos').textContent = `${l.indexOf(s) + 1} / ${l.length}`; $('bPrev').disabled = s.slide && !at; $('bNext').disabled = s.slide && at === slides.length - 1;
+    document.querySelectorAll('.drawer [data-view]').forEach(e => { e.hidden = e.dataset.view !== view; });
+  }
+  const near = s => DATA.near[s.id] || near(sheets.find(x => x.id === s.after));      // the slide on the subject of a page, and back
+  $('vNotes').onclick = () => view === 'notes' || go(near(slides[at])); $('vSlides').onclick = () => view === 'slides' || go(near(here()));
+  const setZoom = f => { const s = here(), r = s.el.getBoundingClientRect(), y = (90 - r.top) / r.height; zoom = min(2, max(0.6, zoom * f)); try { localStorage.setItem('oa-zoom', zoom); } catch (e) { /* none */ } fit(); const q = s.el.getBoundingClientRect(); scrollBy(0, q.top + y * q.height - 90); };
+  $('zOut').onclick = () => setZoom(1 / 1.15); $('zIn').onclick = () => setZoom(1.15);
+  let tick = 0; addEventListener('scroll', () => { if (!tick) tick = requestAnimationFrame(() => { tick = 0; if (view === 'notes') { mark(); const h = '#' + here().id; if (location.hash !== h) { clearTimeout(fit.t); fit.t = setTimeout(() => history.replaceState(null, '', '#' + here().id), 400); } } }); }, { passive: true });
+  addEventListener('resize', () => { const s = here(); if (body.classList.contains('flow') !== (look.layout !== 'pages' && !narrow())) layout(); fit(); if (view === 'notes' && fit.w !== innerWidth) s.el.scrollIntoView({ block: 'nearest' }); fit.w = innerWidth; Ink.redraw(); tools(); });
+  addEventListener('hashchange', () => go(location.hash.slice(1)));
+
+  /* ---------- contents ---------- */
+  const drawer = $('drawer'), bMenu = $('bContents'), openDrawer = on => { drawer.classList.toggle('open', on); bMenu.setAttribute('aria-expanded', on); if (on) { const a = drawer.querySelector('a.on'); if (a) a.focus({ preventScroll: true }); } };
+  bMenu.onclick = () => openDrawer(!drawer.classList.contains('open')); drawer.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (a) { e.preventDefault(); go(a.hash.slice(1)); openDrawer(false); } });
+  document.addEventListener('pointerdown', e => { if (drawer.classList.contains('open') && !drawer.contains(e.target) && !bMenu.contains(e.target)) openDrawer(false); if (!$('pop').hidden && $('pop').dataset.k !== 'sel' && !$('pop').contains(e.target) && !$('tools').contains(e.target)) $('pop').hidden = true; if (!$('look').hidden && !$('look').contains(e.target) && !$('bLook').contains(e.target)) openLook(false); });
+  addEventListener('keydown', e => {
+    if (e.target.closest('input,select,textarea,dialog')) return; const k = e.key.toLowerCase(), mod = e.ctrlKey || e.metaKey;
+    if ((k === 'delete' || k === 'backspace') && Ink.picked().length) { e.preventDefault(); Ink.remove(); return; }
+    if (k === 'escape') { openDrawer(false); $('pop').hidden = true; if (Ink.state.tool) Ink.pick(null); } else if (mod && k === 'z') { e.preventDefault(); e.shiftKey ? Ink.redo() : Ink.undo(); } else if (mod || e.altKey) return;
+    else if (view === 'slides' && ['arrowright', 'pagedown', ' '].includes(k)) { if (k === ' ' && e.target.closest('button,a')) return; e.preventDefault(); turn(1); } else if (view === 'slides' && ['arrowleft', 'pageup'].includes(k)) { e.preventDefault(); turn(-1); }
+    else if (k === 'n' && view === 'slides' && !narrow()) addPage();
+    else { const t = { p: 'pen', b: 'pc', h: 'hl', u: 'shape', t: 'tx', e: 'eraser', v: 'select', k: 'laser' }[k]; if (t && !narrow()) Ink.pick(Ink.state.tool === t ? null : t); }
+  });
+  // a finger that does not write turns the slides
+  let swipe = null; $('slides').addEventListener('touchstart', e => { swipe = e.touches.length === 1 && e.touches[0].touchType !== 'stylus' && (!Ink.state.tool || (Ink.state.pencil && !Ink.state.finger)) && !e.target.closest('.ctl') && !(visualViewport && visualViewport.scale > 1.05) ? [e.touches[0].clientX, e.touches[0].clientY] : null; }, { passive: true });
+  $('slides').addEventListener('touchend', e => { if (!swipe || Ink.busy()) return; const t = e.changedTouches[0], dx = t.clientX - swipe[0], dy = t.clientY - swipe[1]; swipe = null; if (Math.abs(dx) > 70 && Math.abs(dx) > 2 * Math.abs(dy)) turn(dx < 0 ? 1 : -1); }, { passive: true });
+
+  /* ---------- figures ---------- */
+  const figs = [...document.querySelectorAll('figure[data-fig]')].map(el => {
+    const name = el.dataset.fig, def = FIG.list[name], F = { el, name, key: el.closest('.page,.slide').id + '/' + name, svg: el.querySelector('svg'), S: FIG.initial(name), first: FIG.initial(name) }, rail = el.querySelector('.rail'); if (!def.specs) return F;
+    const syncs = def.specs.map(s => { const c = document.createElement('div'), i = document.createElement('input'), l = document.createElement('label'), o = document.createElement('output'); c.className = 'ctl'; i.type = 'range'; i.min = s.min; i.max = s.max; i.step = s.step; i.id = F.key.replace('/', '-') + '-' + s.k; l.htmlFor = i.id; l.textContent = s.label; l.append(o); c.append(l, i); rail.prepend(c); if (rail.children.length > 1) rail.insertBefore(c, rail.querySelector('.online'));
+      i.oninput = () => { F.S[s.k] = +i.value; F.soon(); keepFigs(); }; return () => { i.value = F.S[s.k]; o.textContent = FIG.f(F.S[s.k], s.dec) + (s.unit === '°' ? '°' : ' ' + s.unit); i.setAttribute('aria-valuetext', o.textContent); }; });
+    let wait = 0; F.draw = () => { wait = 0; F.svg.innerHTML = FIG.svg(name, F.S); syncs.forEach(f => f()); }; F.soon = () => { if (!wait) wait = requestAnimationFrame(F.draw); }; F.set = v => { for (const s of def.specs) if (v && isFinite(v[s.k])) F.S[s.k] = min(s.max, max(s.min, +v[s.k])); F.draw(); }; F.draw(); return F;
+  }), changed = F => F.draw && Object.keys(F.first).some(k => F.first[k] !== F.S[k]);
+  const fields = [...document.querySelectorAll('.ans input')];
+  const values = () => ({ t: Date.now(), figs: Object.fromEntries(figs.filter(changed).map(F => [F.key, { ...F.S }])), answers: Object.fromEntries(fields.filter(i => i.value).map(i => [i.id, i.value])) }), keepFigs = () => Ink.keep('+values', values());
+  function setValues(v) { if (!v) return; figs.forEach(F => { if (F.set && v.figs && v.figs[F.key]) F.set(v.figs[F.key]); }); fields.forEach(i => { if (v.answers && typeof v.answers[i.id] === 'string') i.value = v.answers[i.id].slice(0, 20); }); }
+
+  /* ---------- practice ---------- */
+  const dlg = $('dlg'), show = (title, html) => { $('dlgT').textContent = title; $('dlgB').replaceChildren(html); dlg.showModal(); dlg.scrollTop = 0; }; $('dlgX').onclick = () => dlg.close(); dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+  document.querySelectorAll('.prob').forEach(p => {
+    const n = p.dataset.n, name = `Problem ${n}`, l = [...p.querySelectorAll('.ans input')], fb = p.querySelector('.fb'), hints = [...$('hints' + n).content.children]; let k = 0, tries = 0;
+    const read = i => parseFloat(i.value.replace(/[−–]/g, '-').replace(',', '.'));
+    const judge = () => {
+      const ok = l.map(i => { const v = read(i), a = +i.dataset.a; return !i.value.trim() ? null : Math.abs(v - a) <= Math.abs(a) * i.dataset.tol; }); l.forEach((i, j) => { i.classList.toggle('ok', ok[j] === true); i.classList.toggle('no', ok[j] === false); }); if (ok.every(x => x === null)) { fb.textContent = 'Enter an answer first.'; return; } tries++;
+      const bad = l.find((i, j) => ok[j] === false), sign = bad && Math.abs(read(bad) + +bad.dataset.a) <= Math.abs(+bad.dataset.a) * bad.dataset.tol;
+      fb.textContent = ok.every(x => x) ? 'Correct.' : ok.includes(false) ? (sign ? 'The size is right. Check the sign.' : tries < 2 ? 'Not yet. Try again, or take a hint.' : 'Not yet. A hint or the solution may help.') : 'Right so far. The other answer is missing.';
+    };
+    p.querySelector('.go').onclick = judge; l.forEach(i => { i.oninput = () => { i.classList.remove('ok', 'no'); keepFigs(); }; i.onkeydown = e => { if (e.key === 'Enter') judge(); }; });
+    p.querySelector('.hint').onclick = () => { k = min(k + 1, hints.length); const d = document.createElement('div'); d.className = 'in'; hints.slice(0, k).forEach(h => d.append(h.cloneNode(true))); show(`${name}: hint ${k} of ${hints.length}`, d); };
+    p.querySelector('.sol').onclick = () => { const d = document.createElement('div'); d.className = 'in'; d.append($('sol' + n).content.cloneNode(true)); show(`${name}: solution`, d); };
+  });
+
+  /* ---------- the toolbar ---------- */
+  const say = (t, act) => { const b = $('toast'); b.replaceChildren(document.createTextNode(t)); if (act) { const q = document.createElement('button'); q.className = 'btn'; q.textContent = act[0]; q.onclick = () => { b.hidden = true; act[1](); }; b.append(q); } b.hidden = false; clearTimeout(say.t); if (!act || act[2]) say.t = setTimeout(() => { b.hidden = true; }, 5000); };
+  [['tPen', 'pen'], ['tPencil', 'pc'], ['tShape', 'shape'], ['tText', 'tx'], ['tSelect', 'select'], ['tHl', 'hl'], ['tEraser', 'eraser'], ['tLaser', 'laser'], ['bUndo', 'undo'], ['bRedo', 'redo'], ['bMore', 'more'], ['bPrev', 'prev'], ['bNext', 'next'], ['bAdd', 'add']].forEach(([i, n]) => { $(i).innerHTML = icon(n); });
+  const TOOL = { tPen: 'pen', tPencil: 'pc', tHl: 'hl', tShape: 'shape', tText: 'tx', tEraser: 'eraser', tSelect: 'select', tLaser: 'laser' };
+  function tools() {
+    if (narrow() && Ink.state.tool) { Ink.state.tool = null; }
+    const { tool, pencil, finger } = Ink.state, [u, r] = Ink.can(); for (const i in TOOL) $(i).setAttribute('aria-pressed', tool === TOOL[i]); body.classList.toggle('writing', !!tool); body.dataset.tool = tool || ''; body.classList.toggle('pencil', pencil); body.classList.toggle('finger', finger); $('bUndo').disabled = !u; $('bRedo').disabled = !r;
+    const o = Ink.state[tool], p = $('pop'), k = p.dataset.k; $('bColor').hidden = !o || !tool; if (o && tool) $('bColor').firstElementChild.style.background = o.c ? shade(tool, o.c) : 'var(--mach)';
+    if (Ink.picked().length) selPop(); else if (!p.hidden && k === 'sel') p.hidden = true; else if (!p.hidden && k === 'look') (o && tool ? lookPop() : (p.hidden = true)); mark();
+  }
+  const shade = (t, c) => (t === 'laser' ? { red: '#ff2020', green: '#14be3c' }[c] : `var(--${t === 'hl' ? 'hl' : 'pen'}-${c})`);
+  for (const i in TOOL) $(i).onclick = () => { const on = Ink.state.tool === TOOL[i]; $('pop').hidden = true; Ink.pick(on ? null : TOOL[i]); };
+  $('bUndo').onclick = Ink.undo; $('bRedo').onclick = Ink.redo; $('bPdf').onclick = () => savePdf(view); $('bPrev').onclick = () => turn(-1); $('bNext').onclick = () => turn(1); $('bAdd').onclick = () => addPage();
+  const button = (text, fn, cls = '') => { const b = document.createElement('button'); b.type = 'button'; b.className = 'btn ' + cls; b.innerHTML = text; b.onclick = fn; return b; };
+  function pop(k, l, cls) { const p = $('pop'); p.dataset.k = k; p.className = 'pop ' + (cls || ''); p.replaceChildren(...l); p.hidden = false; }
+  /* the settings of a tool: rows of buttons */
+  const row = (name, l) => { const d = document.createElement('div'), b = document.createElement('b'); d.className = 'row'; d.setAttribute('role', 'group'); d.setAttribute('aria-label', name); b.textContent = name; d.append(b, ...l); return d; };
+  const choice = (html, name, on, fn, cls = '') => { const b = button(html, fn, cls); b.setAttribute('aria-label', name); b.title = name; if (on != null) b.setAttribute('aria-pressed', on); return b; };
+  const SIZE = ['Extra small', 'Small', 'Medium', 'Large', 'Extra large'], DASH = [['', 'Solid', ''], ['dash', 'Dashed', '6 5'], ['dot', 'Dotted', '.01 5']], NAMES = { line: 'Line', arrow: 'Arrow', curve: 'Curved arrow', rect: 'Rectangle', square: 'Square', ellipse: 'Ellipse', circle: 'Circle', triangle: 'Triangle', right: 'Right triangle', diamond: 'Diamond' };
+  const colors = (t, now, fn) => row('Color', Ink.COLORS[t].map(c => choice(`<i style="background:${shade(t, c)}"></i>`, c[0].toUpperCase() + c.slice(1), now === c, () => fn(c), 'color')));
+  const line = (w, dash, c = 'currentColor') => `<svg viewBox="0 0 26 26" aria-hidden="true"><path d="M3 ${13}H23" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/></svg>`;
+  const thick = (t, now, fn) => row(t === 'tx' || t === 'eraser' ? 'Size' : 'Thickness', SIZE.map((n, i) => choice(t === 'tx' ? `<span style="font-size:${13 + 4 * i}px">A</span>` : t === 'eraser' ? `<i style="display:block;border:1.8px solid;border-radius:50%;width:${7 + 6 * i}px;height:${7 + 6 * i}px"></i>` : line(t === 'hl' ? 5 + 3.5 * i : [1, 1.8, 3, 5, 8][i], '', t === 'hl' ? shade('hl', Ink.state.hl.c) : undefined), n, now === i, () => fn(i))));
+  const styles = (now, fn) => row('Line', DASH.map(([d, n, a]) => choice(line(2.4, a), n, now === d, () => fn(d))));
+  const drawn = k => { const s = InkShapes.path(InkShapes.make(k, k === 'line' || k === 'arrow' ? [4, 22] : [3, 5], k === 'line' || k === 'arrow' ? [22, 4] : [23, k === 'square' || k === 'circle' || k === 'triangle' || k === 'diamond' ? 23 : 20], { h: 7 })); return `<svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="${s.map((q, i) => (i ? 'L' : 'M') + q.map(v => v.toFixed(1)).join(' ')).join('')}"/></svg>`; };
+  function lookPop() {
+    const t = Ink.state.tool, s = Ink.state[t], set = o => Ink.look(t, o), l = []; if (!s) return;
+    if (t === 'shape') l.push(row('Shape', Ink.KINDS.map(k => choice(drawn(k), NAMES[k], s.k === k, () => set({ k })))));
+    if (t === 'eraser') l.push(row('Erases', [['whole', 'Whole marks'], ['part', 'Only what it touches']].map(([m, n]) => choice(n, n, s.m === m, () => set({ m }), 'text'))));
+    if (s.c) l.push(colors(t, s.c, c => set({ c }))); if (s.w != null && (t !== 'eraser' || s.m === 'part')) l.push(thick(t, s.w, w => set({ w }))); if (s.d != null) l.push(styles(s.d, d => set({ d })));
+    if (t === 'pen') { const p = document.createElement('p'); p.className = 'note'; p.textContent = 'Hold still at the end of a line, circle or box to make it a clean shape.'; l.push(p); } pop('look', l, 'opts');
+  }
+  function selPop() {
+    const l = Ink.picked().map(q => q[1]), t = l.every(m => m.t === 'hl') ? 'hl' : 'pen', c = l.every(m => m.c === l[0].c) ? l[0].c : null;
+    pop('sel', [row('Marks', [choice('Duplicate', 'Duplicate', null, Ink.repeat, 'text'), choice('Delete', 'Delete', null, Ink.remove, 'text'), choice('Done', 'Done', null, () => Ink.pick('select'), 'text')]), colors(t, c, c => Ink.restyle({ c })), thick(l.every(m => m.t === 'tx') ? 'tx' : t, null, w => Ink.restyle({ w })), ...(l.some(m => m.t === 'pen') ? [styles(null, d => Ink.restyle({ d }))] : [])], 'opts');
+  }
+  $('bColor').onclick = () => { if (!$('pop').hidden && $('pop').dataset.k === 'look') $('pop').hidden = true; else lookPop(); };
+  const all = l => l.map(s => Ink.pages.get(s.id)).filter(P => P.marks.length).map(P => [P.key, []]), wipe = l => { const c = all(l); if (c.length) Ink.change(c); say(c.length ? 'Marks erased.' : 'There are no marks here.', c.length ? ['Undo', Ink.undo, 1] : null); };
+  $('bMore').onclick = () => {
+    if (!$('pop').hidden && $('pop').dataset.k === 'more') { $('pop').hidden = true; return; } const run = f => () => { $('pop').hidden = true; f(); }, w = view === 'slides' ? 'slide' : 'page';
+    pop('more', [button('Save notes as PDF', run(() => savePdf('notes'))), button('Save slides as PDF', run(() => savePdf('slides'))), ...(narrow() ? [] : [
+      button(`Add an empty ${w} after this one`, run(() => addPage())), ...(here().own ? [button(`Remove this ${w}`, run(() => dropPage(here())))] : []),
+      ...(Ink.state.pencil ? [button(Ink.state.finger ? 'Finger: writes. Change to scroll' : 'Finger: scrolls. Change to write', run(() => Ink.finger(!Ink.state.finger)))] : []),
+      button('Back up my marks to a file', run(backup)), button('Open a backup', run(() => $('file').click())), button(`Erase my marks on this ${w}`, run(() => wipe([here()]))), button('Erase all my marks in this section', run(() => wipe(sheets)))])], 'list');
+  };
+
+  /* ---------- the reader's own empty pages and slides: { id, after }, kept with the marks ---------- */
+  const own = () => sheets.filter(s => s.own).map(({ id, after }) => ({ id, after })), keepOwn = () => Ink.keep('+pages', own());
+  function insert({ id, after }) {
+    const a = sheets.find(s => s.id === after); if (!a || sheets.some(s => s.id === id) || !/^x-[a-z0-9]{4,20}$/.test(id)) return null; const el = document.createElement('div'), p = document.createElement('section'), { slide, w, h } = a, lab = document.createElement('span');
+    el.className = 'sheet'; p.className = (slide ? 'slide' : 'page') + ' own'; p.id = id; p.setAttribute('aria-label', slide ? 'My slide' : 'My page'); lab.className = 'lab'; lab.textContent = slide ? 'My slide' : 'My page'; p.append(lab); el.append(p); a.el.after(el);
+    const s = { el, p, id, slide, w, h, after, own: true }, l = slide ? slides : notes; sheets.push(s); l.splice(l.indexOf(a) + 1, 0, s); Ink.attach(p, id, w, h); return s;
+  }
+  const renew = () => { if (view === 'notes') layout(); else Ink.link([]); };
+  async function addPage(o) { const s = insert(o || { id: 'x-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), after: here().id }); if (!s) return; keepOwn(); await Ink.load(Ink.pages.get(s.id)); renew(); go(s.id, true); tools(); }
+  function dropPage(s) {
+    const { id, after } = s, l = s.slide ? slides : notes, i = l.indexOf(s); sheets.filter(x => x.after === id).forEach(x => { x.after = after; }); sheets.splice(sheets.indexOf(s), 1); l.splice(i, 1); Ink.detach(id); s.el.remove(); keepOwn(); if (s.slide) at = max(0, i - 1); renew(); go(after, true); tools();
+    say(s.slide ? 'Slide removed.' : 'Page removed.', ['Undo', () => addPage({ id, after }), 1]);
+  }
+
+  /* ---------- design ---------- */
+  function openLook(on) { $('look').hidden = !on; $('lookFlow').hidden = view === 'slides' || narrow(); $('bLook').setAttribute('aria-expanded', on); if (on) $('pop').hidden = true; }
+  function paintLook() {
+    root.dataset.look = look.look; root.dataset.lines = look.lines; const press = (id, v, k) => $(id).querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset[k] === v)); press('lookCards', look.look, 'look'); press('lookLines', look.lines, 'v'); press('lookTheme', root.dataset.theme || '', 'v'); press('lookLayout', look.layout, 'v'); $('lookPdf').checked = look.pdf;
+  }
+  const setLook = o => { Object.assign(look, o); try { localStorage.setItem('oa-look', JSON.stringify(look)); } catch (e) { /* none */ } paintLook(); };
+  $('bLook').onclick = () => openLook($('look').hidden); $('lookPdf').onchange = () => setLook({ pdf: $('lookPdf').checked }); $('bTheme').addEventListener('click', () => setTimeout(paintLook));
+  $('look').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return; if (b.dataset.look) setLook({ look: b.dataset.look, lines: b.dataset.lines }); else if (b.parentNode.id === 'lookLines') setLook({ lines: b.dataset.v });
+    else if (b.parentNode.id === 'lookTheme') { try { if (b.dataset.v) { root.dataset.theme = b.dataset.v; localStorage.setItem('theme', b.dataset.v); } else { delete root.dataset.theme; localStorage.removeItem('theme'); } } catch (x) { /* none */ } paintLook(); }
+    else { const s = here(); setLook({ layout: b.dataset.v }); layout(); go(s.id, true); }
+  });
+
+  /* ---------- PDF and backup ---------- */
+  // marks of the page above or below that reach into page P in the continuous notes, in the units of P and tied to its blocks; far = how much of the mark is here
+  const guests = P => [P.prev, P.next].filter(Boolean).flatMap(Q => { const dy = Ink.offset(Q, P), h = Ink.tall(P); return Q.marks.filter(m => m.t !== 'tx').map(m => { const b = Ink.boxOf(m), y0 = b[1] + dy, y1 = b[3] + dy, part = (min(y1, h) - max(y0, 0)) / (y1 - y0 || 1); if (part <= 0) return null; const k = Ink.near(P, [(b[0] + b[2]) / 2, max(0, min(h, (y0 + y1) / 2))]); return { from: Q.key, part, m: { ...m, p: m.p.map(q => [q[0], q[1] + dy, ...q.slice(2)]), b: k ? k.dataset.b : '', y: k ? Ink.topOf(P, k) : 0 } }; }).filter(Boolean); });
+  function jobs(l) {                   // positions are taken from the page as it is on the screen, in its own units
+    return l.map(s => {
+      const r = s.p.getBoundingClientRect(), z = r.width / s.w, box = e => { const q = e.getBoundingClientRect(); return { x: (q.left - r.left) / z, y: (q.top - r.top) / z, w: q.width / z, h: q.height / z }; }, block = e => { const b = e.closest('[data-b]'); return { b: b.dataset.b, y: box(b).y }; };
+      const P = Ink.pages.get(s.id);
+      return { key: s.id, own: s.own, marks: P.marks, tall: Ink.tall(P), guests: guests(P),
+        figs: figs.filter(F => s.p.contains(F.el) && changed(F)).map(F => { const q = box(F.svg), V = F.svg.viewBox.baseVal, k = min(q.w / V.width, q.h / V.height), w = V.width * k, h = V.height * k, b = block(F.el); return { svg: F.svg, b: b.b, x: q.x + (q.w - w) / 2, dy: q.y + (q.h - h) / 2 - b.y, w, h }; }),
+        fields: fields.filter(i => s.p.contains(i) && i.value.trim()).map(i => { const q = box(i), b = block(i); return { text: i.value.trim().replace(/[−–]/g, '-').replace(/[^\x20-\x7e]/g, '?'), b: b.b, dy: q.y + q.h / 2 - b.y, x: q.x + 8, size: 16 }; }) };
+    });
+  }
+  async function savePdf(which) {
+    const other = which !== view, l = which === 'slides' ? slides : notes, back = here().id; say('Making the PDF …', ['Hide', () => {}]);
+    try {
+      let pages; if (narrow()) pages = l.map(s => ({ key: s.id, own: s.own, marks: Ink.pages.get(s.id).marks, guests: [], figs: [], fields: [] }));
+      else { if (other) setView(which); l.forEach(s => s.el.classList.add('on')); fit(); Ink.settle(); pages = jobs(l); if (which === 'slides') slides.forEach((s, i) => s.el.classList.toggle('on', i === at)); if (other) go(back); fit(); }
+      const blob = await Export.make({ pdf: DATA.pdf[which], map: DATA.map, lib: DATA.lib, pages, unit: l[0].w, title: `${DATA.title}: ${which}`, design: look.pdf ? look.lines : null }), name = `${DATA.slug}-${which}.pdf`; hand(blob, name, 'The PDF is ready.');
+    } catch (e) { console.error(e); say(e.message || 'The PDF could not be made.'); }
+  }
+  async function hand(blob, name, text) { $('toast').hidden = true; if (!await Export.deliver(blob, name)) say(text, ['Save it', () => hand(blob, name, text)]); }
+  const backup = () => { const marks = {}; Ink.pages.forEach(P => { if (P.marks.length) marks[P.key] = P.marks; }); if (!Object.keys(marks).length && !own().length) { say('There are no marks to back up yet.'); return; } hand(new Blob([JSON.stringify({ app: 'open-aerodynamics', version: 1, section: DATA.slug, marks, pages: own(), values: values() })], { type: 'application/json' }), `${DATA.slug}-marks.json`, 'The backup is ready.'); };
+  $('file').onchange = async () => {
+    const f = $('file').files[0]; $('file').value = ''; if (!f) return; let v; try { v = JSON.parse(await f.text()); } catch (e) { v = null; }
+    if (!v || v.app !== 'open-aerodynamics' || !v.marks) { say('This file is not a backup of marks.'); return; } if (v.section !== DATA.slug) { say('This backup belongs to another section.'); return; }
+    // a page gets the marks of the file that it does not have yet, so nothing written since is lost
+    (Array.isArray(v.pages) ? v.pages : []).forEach(o => insert({ id: String(o.id), after: String(o.after) })); keepOwn(); renew();
+    const l = []; Ink.pages.forEach(P => { const have = new Set(P.marks.map(m => m.i)), add = Ink.clean(v.marks[P.key]).filter(m => !have.has(m.i)); if (add.length) l.push([P.key, [...P.marks, ...add]]); }); if (l.length) { Ink.change(l); Ink.settle(); } setValues(v.values); keepFigs(); say(l.length ? 'The marks of the backup are back.' : 'Everything in this backup is here already.');
+  };
+
+  /* ---------- start ---------- */
+  sheets.forEach(s => Ink.attach(s.p, s.id, s.w, s.h)); paintLook(); layout(); setView('notes'); slides[0].el.classList.add('on');
+  if (!go(location.hash.slice(1) === 'slides' ? slides[0].id : location.hash.slice(1), false)) mark(); tools();
+  addEventListener('beforeprint', () => { $('notes').hidden = view !== 'notes'; $('slides').hidden = view !== 'slides'; });
+  // undo goes to the page it changed only when that page is not on the screen
+  const inView = k => { const s = sheets.find(x => x.id === k), r = s && s.p.getBoundingClientRect(); return !s || (r.height > 0 && r.bottom > 120 && r.top < innerHeight - 120); };
+  const ready = Ink.start(DATA.slug, ['+values', '+pages'], (what, key) => { if (what === 'full') say('Your last marks could not be saved on this device. Back them up to a file from the ••• menu.'); if (what === 'page' && key && !inView(key)) go(key, true); tools(); if (what === 'flip') say(Ink.state.tool === 'eraser' ? 'Eraser. Tap twice to go back.' : 'Back to writing.'); }, () => { const l = Ink.extras['+pages']; if (Array.isArray(l)) { l.forEach(o => insert(o)); layout(); } if (location.hash.startsWith('#x-')) go(location.hash.slice(1), false); }).then(() => { setValues(Ink.extras['+values']); return document.fonts ? document.fonts.ready : null; }).then(() => { layout(); Ink.settle(); tools(); });
+  window.Reader = { ready, go, jobs, figs, notes, slides, savePdf, here, addPage, dropPage, setLook, layout };      // for the checks in tools/
+})();
+
+/* The theme button and the offline copy, on every page. */
+(() => {
+  const root = document.documentElement, dark = () => (root.dataset.theme || (matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light')) === 'dark', b = document.getElementById('bTheme');
+  if (b) b.onclick = () => { root.dataset.theme = dark() ? 'light' : 'dark'; try { localStorage.setItem('theme', root.dataset.theme); } catch (e) { /* none */ } };
+  if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) navigator.serviceWorker.register(document.querySelector('meta[name=root]').content + 'sw.js').catch(() => {});
+})();
