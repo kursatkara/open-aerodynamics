@@ -4,7 +4,7 @@
    text that leaves its page or slide, or a page that scrolls sideways. Also loads the site a second time without a connection. */
 const fs = require('fs'), path = require('path'), { chromium } = require('playwright'), { OUT, site } = require('./build.js'), { serve } = require('./serve.js');
 (async () => {
-  const { url, close } = await serve(OUT), browser = await chromium.launch(), bad = [], list = d => fs.readdirSync(path.join(OUT, d)).filter(f => f.endsWith('.html')).map(f => path.posix.join(d, f)), files = ['.', 'learn', 'playgrounds'].flatMap(list), ids = {};
+  const { url, close } = await serve(OUT), browser = await chromium.launch(), bad = [], list = d => fs.readdirSync(path.join(OUT, d)).filter(f => f.endsWith('.html')).map(f => path.posix.join(d, f)), files = ['.', 'learn', 'paths', 'playgrounds'].flatMap(list), ids = {};
   await Promise.all([['wide', { viewport: { width: 1366, height: 1024 }, colorScheme: 'light' }], ['phone', { viewport: { width: 390, height: 800 }, colorScheme: 'dark', hasTouch: true }]].map(async ([name, opt]) => {
     const ctx = await browser.newContext({ ...opt, serviceWorkers: 'block' });
     const queue = [...files]; await Promise.all([1, 2].map(async () => { while (queue.length) { const f = queue.shift();
