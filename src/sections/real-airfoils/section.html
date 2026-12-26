@@ -1,0 +1,353 @@
+<!-- One source for the notes and the slides. The comment at the top of ../thin-airfoil-theory/section.html lists what can be used. -->
+
+<!-- ===================================================== the idea ===================================================== -->
+<section class="page" id="n-idea" data-title="The idea">
+  <div class="first">
+    <p class="eyebrow">Airfoils</p>
+    <h1>Real Airfoils</h1>
+    <dl class="facts">
+      <div><dt>Level</dt><dd>Undergraduate. Two pages near the end are for graduate students.</dd></div>
+      <div><dt>Before you start</dt><dd>Lift and pressure from inviscid theory. The boundary layer on a flat plate helps.</dd></div>
+      <div><dt>Afterwards you can</dt><dd>estimate the drag of an airfoil, explain what sets it, and say how and why an airfoil stalls.</dd></div>
+    </dl>
+  </div>
+  <div class="r"><div>
+    <h2>The idea</h2>
+    <p>Inviscid theory gives the lift of an airfoil within a few percent, and it is silent about two questions: how large is the <b>drag</b>, and at which angle does the lift end, the <b>stall</b>? Both answers lie in a layer that covers a few percent of the chord.</p>
+  </div><aside>The figure is computed and drawn at its true thickness: NACA 2412, \(\alpha=6^\circ\), \(Re=10^6\).</aside></div>
+  {{fig:layer}}
+  <div class="r"><div>
+    <p>The air touches the wall and does not slip. The speed rises from zero to the speed \(u_e\) of the outer flow within the <b>boundary layer</b>. There the air loses momentum, and what is lost appears as drag.</p>
+    <p>The layer has a life along the surface. It starts at the stagnation point as a <b>laminar</b> layer, becomes <b>turbulent</b> at some point, and may leave the wall before the trailing edge: <b>separation</b>. The pressures of the outer flow decide where. This section follows the layer and reads off drag and stall.</p>
+    <div class="key"><b>To remember.</b> The outer flow gives the pressure to the layer. The layer gives back friction, a wake, and in the end the stall.</div>
+  </div></div>
+</section>
+
+<section class="slide title" id="s-title" data-title="Real airfoils">
+  <p class="eyebrow">Airfoils</p>
+  <h2>Real Airfoils</h2>
+  <p class="big">Drag and stall, from a layer a few percent of the chord thick</p>
+  {{fig:layer}}
+</section>
+
+<!-- ===================================================== the layer ===================================================== -->
+<section class="page" id="n-layer" data-title="How thick is the layer?">
+  <h2>How thick is the layer?</h2>
+  <div class="r"><div>
+    <p>Friction acts through the slope of the velocity profile at the wall:</p>
+    {{eq:wall}}
+    <p>The edge of the layer is where \(u=0.99\,u_e\), at the distance \(\delta\). Two integrals tell more. The <b>displacement thickness</b> \(\delta^*\) is how far the layer pushes the outer flow away. The <b>momentum thickness</b> \(\theta\) counts the momentum that the air has lost so far. Their ratio \(H\) describes the profile:</p>
+    {{eq:thick}}
+    <p>For an airfoil at a small angle, the flat plate gives a first estimate. With \(Re_x=u_ex/\nu\) and the average friction \(C_f\) of one side:</p>
+    {{eq:plate}}
+  </div><aside>Typical values of \(H\): 2.6 for a laminar layer on a flat plate, 1.3 to 1.4 for a turbulent one. It grows as the layer comes closer to separation: to about 4 when laminar, 2.5 to 3 when turbulent.</aside></div>
+  <h3>Example 1: a wing section in flight</h3>
+  <div class="r"><div>
+    <p class="problem">A section with the chord 1.2 m flies at 50 m/s in air with \(\nu=1.46\times10^{-5}\) m²/s. Estimate the thickness of the layer at the trailing edge, and the place of transition if it happens at \(Re_x=5\times10^5\).</p>
+    <table><tr><th>Quantity</th><th>Relation</th><th>Result</th></tr>
+      <tr><td>Reynolds number</td><td>\(V_\infty c/\nu\)</td><td>{{v:e1.Re}} million</td></tr>
+      <tr><td>Transition</td><td>\(x=5\times10^5\,\nu/V_\infty\)</td><td>{{v:e1.x}} m</td></tr>
+      <tr><td>Thickness, turbulent</td><td>\(0.37\,c/Re^{1/5}\)</td><td><b>{{v:e1.d}} mm</b></td></tr>
+      <tr><td>Displacement, \(u/u_e=(y/\delta)^{1/7}\)</td><td>\(\delta^*=\delta/8\)</td><td>{{v:e1.ds}} mm</td></tr>
+      <tr><td>Thickness, if laminar</td><td>\(5c/\sqrt{Re}\)</td><td>{{v:e1.lam}} mm</td></tr></table>
+    <p>The turbulent layer is {{v:e1.p}}% of the chord thick, and the outer flow sees an airfoil that is a few millimeters thicker. This is why the inviscid pressures are so good.</p>
+  </div></div>
+</section>
+
+<section class="slide" id="s-layer" data-title="How thick is the layer?">
+  <h2>How thick is the layer?</h2>
+  {{eq:plate}}
+  <div class="c2"><div>
+    <p>\(\delta^*\): how far the outer flow is pushed away</p>
+    <p>\(\theta\): the momentum lost so far</p>
+    <p>\(H=\delta^*/\theta\): the shape of the profile</p>
+  </div><div>
+    <p class="ask">A section with \(c=1.2\) m at 50 m/s. How many millimeters at the trailing edge?</p>
+  </div></div>
+</section>
+
+<section class="slide" id="s-example1" data-title="Example 1">
+  <h2>Example 1: a wing section in flight</h2>
+  <p>\(c=1.2\) m, \(V_\infty=50\) m/s, \(\nu=1.46\times10^{-5}\) m²/s. Find \(Re\), the place where \(Re_x=5\times10^5\), and \(\delta\) at the trailing edge.</p>
+  <div class="space tall"><span>Solution</span></div>
+  <p class="foot">Answers: \(Re={{v:e1.Re}}\times10^6\), \(x={{v:e1.x}}\) m, \(\delta={{v:e1.d}}\) mm turbulent ({{v:e1.lam}} mm if laminar)</p>
+</section>
+
+<!-- ===================================================== drag ===================================================== -->
+<section class="page" id="n-drag" data-title="Where the drag comes from">
+  <h2>Where the drag comes from</h2>
+  <div class="pair"><div>
+    <p>In two-dimensional flow at low speed there is no wave drag and no induced drag. What remains is called <b>profile drag</b>, and it has two parts:</p>
+    {{eq:split}}
+    <p><b>Friction drag</b> is the sum of \(\tau_w\). <b>Pressure drag</b> appears because the layer displaces the outer flow, most of all near the trailing edge. The pressure there stays below its inviscid value and no longer balances the pressure at the nose.</p>
+    <p>For the NACA 0012 at \(\alpha=0\) friction makes up {{v:d.share}}% of the drag. From 0° to 14° it hardly changes, while the pressure drag grows from {{v:d.p0}} to {{v:d.p14}}.</p>
+  </div>{{fig:split}}</div>
+  <div class="r"><div>
+    <h3>The drag is in the wake</h3>
+    <p>Both parts leave the same trace: momentum that is missing downstream. H. B. Squire and A. D. Young (1937) found it from the values at the trailing edge:</p>
+    {{eq:sy}}
+    <p>No small difference of large pressures is needed. One of the pages for graduate students derives this formula.</p>
+  </div><aside>Curves: coupled calculation, \(Re=6\times10^6\), layers tripped at 5% of the chord. Circles: C. L. Ladson, NASA TM 4074 (1988).</aside></div>
+  <h3>Example 2: NACA 0012 at \(\boldsymbol{\alpha=0}\)</h3>
+  <div class="r"><div>
+    <p class="problem">At \(Re=6\times10^6\), with turbulent layers, a calculation gives at the trailing edge of each side \(\theta_{te}={{v:e2.th}}\,c\), \(H_{te}={{v:e2.H}}\) and \(u_{e,te}={{v:e2.u}}\,V_\infty\). Find the drag coefficient, and compare it with the flat plate.</p>
+    <p>\(c_d=2(2)({{v:e2.th}})({{v:e2.u}})^{{{v:e2.n}}}=\mathbf{{{v:e2.cd}}}\). The measured value is 0.0081.</p>
+    <p>The plate gives \(2C_f=2(0.074)/(6\times10^6)^{1/5}={{v:e2.plate}}\), less by a factor of {{v:e2.f}}. The air flows faster than \(V_\infty\) over most of the airfoil, and a plate has no pressure drag.</p>
+  </div></div>
+</section>
+
+<section class="slide" id="s-drag" data-title="Friction and pressure drag">
+  <h2>Drag is friction plus a pressure that does not recover</h2>
+  <div class="c2"><div>{{fig:split}}</div><div>
+    {{eq:split}}
+    <p>NACA 0012, \(Re=6\times10^6\), tripped. Circles: Ladson (1988)</p>
+    <p class="ask">Which part grows with \(\alpha\), and why?</p>
+  </div></div>
+</section>
+
+<section class="slide" id="s-example2" data-title="Example 2">
+  <h2>Example 2: drag from the trailing edge</h2>
+  {{eq:sy}}
+  <p>NACA 0012, \(\alpha=0\), each side: \(\theta_{te}={{v:e2.th}}\,c\), \(H_{te}={{v:e2.H}}\), \(u_{e,te}={{v:e2.u}}\,V_\infty\)</p>
+  <div class="space"><span>Solution</span></div>
+  <p class="foot">Answer: \(c_d={{v:e2.cd}}\). Measured: 0.0081. Flat plate: {{v:e2.plate}}</p>
+</section>
+
+<!-- ===================================================== transition ===================================================== -->
+<section class="page" id="n-transition" data-title="Laminar or turbulent">
+  <h2>Laminar or turbulent</h2>
+  <p>A turbulent layer has several times the friction of a laminar one. So the drag depends on where the layer changes.</p>
+  {{fig:bucket}}
+  <div class="r"><div>
+    <p>Small disturbances enter the laminar layer from the freestream, from sound and from roughness. Some of them grow as waves, named after Tollmien and Schlichting. When they are large enough the layer breaks down into turbulence. Growth is weak where the pressure falls along the surface, and strong where it rises. So on a smooth airfoil in quiet air transition happens soon <b>behind the suction peak</b>.</p>
+    <p>At \(\alpha=1^\circ\) the NACA 2412 has its lowest pressure far back, and the upper layer stays laminar up to {{v:b.x}}% of the chord. At 6° a peak has formed at the nose, and transition is at {{v:b.x6}}%. The drag is {{v:b.free}} in the first case, against {{v:b.trip}} with both layers tripped near the nose: {{v:b.gain}}% less.</p>
+    <p><b>Laminar airfoils</b>, such as the NACA 6-series, are shaped so that the pressure falls over a long part of both sides. This works only for a range of angles. Beyond it a peak forms at the nose, and the drag jumps up. In the polar this range is the <b>drag bucket</b>.</p>
+    <div class="key"><b>Smooth means smooth.</b> Insects, rain, dirt or a step at a joint can trip the layer at the nose. A design should not depend on laminar flow without a plan to keep the surface clean.</div>
+  </div><aside>Computed with coupled boundary layers and the \(e^N\) method with \(N=9\), for a quiet wind tunnel. The next section explains both.</aside></div>
+</section>
+
+<section class="slide" id="s-transition" data-title="Laminar or turbulent">
+  <h2>Transition sets the friction drag</h2>
+  {{fig:bucket}}
+  <p class="foot">NACA 2412, \(Re=6\times10^6\). Transition comes soon behind the suction peak.</p>
+</section>
+
+<!-- ===================================================== separation ===================================================== -->
+<section class="page" id="n-separation" data-title="Separation">
+  <h2>Separation</h2>
+  <div class="pair"><div>
+    <p>Behind the suction peak the pressure rises toward the trailing edge. This is an <b>adverse pressure gradient</b>. In the outer flow the air pays for it with speed. The air near the wall has little speed to give, and it is the first to stop.</p>
+    <p>At the wall the velocity is zero, and the momentum equation reduces to</p>
+    {{eq:curv}}
+    <p>If the pressure rises, the profile must start with positive curvature. It bends, its slope at the wall falls, and where \(\tau_w=0\) the flow separates.</p>
+  </div>{{fig:profiles}}</div>
+  <div class="r"><div>
+    <p>How much can a layer take? Let the outer speed fall linearly. A laminar layer that begins where the fall begins separates when \(u_e\) has lost only 12%:</p>
+    {{eq:howarth}}
+    <p>A turbulent layer resists much longer, because eddies carry fast air to the wall. This gives a paradox of design: turbulence costs friction, but it keeps the flow attached.</p>
+    <h3>Example 3: can the layer stay laminar?</h3>
+    <p class="problem">On the upper side of an airfoil \(u_e/V_\infty\) falls linearly from 1.30 at \(x/c=0.3\) to 0.92 at the trailing edge. Where does a laminar layer that begins at \(x/c=0.3\) separate?</p>
+    <p>\(L/c=1.30(0.7)/0.38={{v:e3.L}}\), so separation is at \(x/c=0.3+{{v:how}}({{v:e3.L}})=\mathbf{{{v:e3.x}}}\), where \(u_e={{v:e3.u}}\,V_\infty\). The layer that has already grown ahead of \(x/c=0.3\) moves this point further forward. No laminar layer reaches the trailing edge here. Transition has to come first.</p>
+  </div><aside>L. Howarth (1938) solved this flow. The value 0.12 is exact; Thwaites’ method, used here, gives {{v:how}}.</aside></div>
+</section>
+
+<section class="slide" id="s-separation" data-title="Separation">
+  <h2>A rising pressure stops the air at the wall</h2>
+  <div class="c2"><div>{{fig:profiles}}</div><div>
+    <div class="eq">\[ \mu\left(\frac{\partial^2u}{\partial y^2}\right)_{y=0}=\frac{dp}{ds} \]</div>
+    <p>Separation: \(\tau_w=0\)</p>
+    <p>A laminar layer survives a loss of about 12% of \(u_e\), a turbulent one much more.</p>
+    <p class="ask">Why do golf balls have dimples?</p>
+  </div></div>
+</section>
+
+<section class="slide" id="s-example3" data-title="Example 3">
+  <h2>Example 3: can the layer stay laminar?</h2>
+  <p>\(u_e/V_\infty\) falls linearly from 1.30 at \(x/c=0.3\) to 0.92 at the trailing edge. Where does a laminar layer that begins at \(x/c=0.3\) separate?</p>
+  <div class="space tall"><span>Solution</span></div>
+  <p class="foot">Answer: \(L={{v:e3.L}}\,c\), \(x/c={{v:e3.x}}\)</p>
+</section>
+
+<!-- ===================================================== explore ===================================================== -->
+<section class="page" id="n-explore" data-title="Follow the layer">
+  <h2>Follow the layer</h2>
+  {{fig:live}}
+  <div class="r"><div>
+    <h3>Try this</h3>
+    <ol>
+      <li>Raise \(\alpha\) from 0° to 14° at \(Re=10^6\). Follow transition, then separation.</li>
+      <li>At \(\alpha=2^\circ\), move the trip from 1 to 0.1. By how much does the drag grow?</li>
+      <li>Raise the Reynolds number at a fixed angle. Two effects compete in the drag. Which ones?</li>
+      <li>At 12°, can a higher Reynolds number move separation back?</li>
+    </ol>
+  </div><aside>Outer flow: panel method. Laminar layer: Thwaites. Transition: Michel’s criterion, or behind laminar separation. Turbulent layer: Head; separation at \(H=2.4\). The layer does not act back on the outer flow.</aside></div>
+  <div class="lines"><span>What I found</span></div>
+</section>
+
+<section class="slide" id="s-live" data-title="Live: follow the layer">
+  <h2>Follow the layer</h2>
+  {{fig:live}}
+</section>
+
+<!-- ===================================================== stall ===================================================== -->
+<section class="page" id="n-stall" data-title="Three ways to stall">
+  <h2>Three ways to stall</h2>
+  {{fig:stalls}}
+  <div class="r"><div>
+    <p>As \(\alpha\) grows the suction peak rises, and so does the pressure that the layer has to climb. At some angle it fails. How the lift ends depends mainly on the nose. G. B. McCullough and D. E. Gault (1951) described three types:</p>
+    <ul>
+      <li><b>Trailing-edge stall.</b> The turbulent layer separates first at the trailing edge, and the point moves forward as \(\alpha\) grows. The lift curve bends over gently. Thick, well-rounded airfoils stall in this way.</li>
+      <li><b>Leading-edge stall.</b> The laminar layer separates just behind the nose, turns turbulent and reattaches: a short bubble, about 1% of the chord long. At a certain angle it no longer reattaches. The whole upper side separates at once, and the lift drops without warning.</li>
+      <li><b>Thin-airfoil stall.</b> At a sharp nose the flow separates already at a small angle and reattaches further back. This long bubble grows with \(\alpha\) until it reaches the trailing edge. The maximum is low and flat.</li>
+    </ul>
+    <p>Real airfoils often mix the types, and the type can change with the Reynolds number and with roughness.</p>
+    <div class="key"><b>Stall is a matter of angle.</b> An airfoil stalls at an angle of attack, not at a speed. In level flight the pilot meets that angle at a certain speed, and in a turn or a pull-up at a higher one.</div>
+  </div><aside>The curves are sketches. Their thickness ranges are typical, not sharp limits.</aside></div>
+</section>
+
+<section class="slide" id="s-stall" data-title="Three ways to stall">
+  <h2>Three ways to stall</h2>
+  {{fig:stalls}}
+  <p class="ask">Which one would you choose for a training airplane?</p>
+</section>
+
+<!-- ===================================================== Reynolds number ===================================================== -->
+<section class="page" id="n-reynolds" data-title="The Reynolds number">
+  <h2>The Reynolds number</h2>
+  <div class="r"><div>
+    <p>The inviscid lift does not know \(Re\). Drag and maximum lift do. For attached turbulent layers the drag follows the flat plate:</p>
+    {{eq:cdre}}
+    <p>From \(Re=10^6\) to \(6\times10^6\) this is a fall by {{v:re.f}}%. At the same time transition moves forward, which takes back a part of the gain on smooth airfoils. The maximum lift grows with \(Re\), because thinner layers separate later. So results from a small model have to be corrected before they are used for an airplane.</p>
+  </div><aside>\(Re=V_\infty c/\nu\) is about 0.1 to 0.5 million for small drones, 1 to 10 million for wind turbine blades and small airplanes, and 20 to 60 million for airliners.</aside></div>
+  <div class="pair">{{fig:bubble}}<div>
+    <h3>Below half a million</h3>
+    <p>At low Reynolds number the layer is often still laminar when the pressure begins to rise. It separates, becomes turbulent above the wall, and comes back to it. Under it lies a <b>laminar separation bubble</b>.</p>
+    <p>The pressure is nearly constant along the bubble and rises steeply where the flow reattaches. In a measured \(C_p\) this plateau gives the bubble away.</p>
+    <p>A long bubble adds much drag. Airfoils for drones and gliders are shaped so that it stays short, or carry a small trip to avoid it.</p>
+  </div></div>
+</section>
+
+<section class="slide" id="s-reynolds" data-title="The Reynolds number">
+  <h2>Below \(\boldsymbol{Re=5\times10^5}\), look for a bubble</h2>
+  <div class="c2"><div>{{fig:bubble}}</div><div>
+    <ul><li>The laminar layer separates</li><li>It turns turbulent above the wall</li><li>It reattaches, with a steep rise of pressure</li></ul>
+    <p class="ask">Your drone flies at \(Re=2\times10^5\). Would you put a trip on its wing?</p>
+  </div></div>
+</section>
+
+<!-- ===================================================== measurement ===================================================== -->
+<section class="page" id="n-data" data-title="Theory and measurement">
+  <h2>Theory and measurement</h2>
+  {{fig:compare}}
+  <div class="r"><div>
+    <p>NACA 0012 at \(Re=6\times10^6\), with grit near the nose so that both layers are turbulent. The line on the right is the calculation of the live figure: inviscid pressures, then the layers, then the formula of Squire and Young.</p>
+    <p>Up to about 8° both the lift and the drag agree within some percent. Above that the measured lift falls below the inviscid line. It reaches {{v:s.max}} at {{v:s.a}}°, and one degree later it is {{v:s.after}}, while the drag has jumped from {{v:s.cd0}} to {{v:s.cd1}}.</p>
+    <h3>What the simple calculation cannot do</h3>
+    <p>It follows the flow in one direction: outer flow first, then the layer. For the NACA 2412 at \(Re=10^6\) it puts separation at {{v:sep.8}}% of the chord at 8°, {{v:sep.12}}% at 12° and {{v:sep.16}}% at 16°. This is a warning, not a prediction. A separated layer is thick. It changes the outer flow, the suction falls, and with it the pressure rise that caused the separation. To find the lift near stall the outer flow and the layer have to be solved <b>together</b>. The next section does this.</p>
+  </div><aside>Data: C. L. Ladson, NASA TM 4074 (1988), as given by NASA’s Turbulence Modeling Resource. Even in a good tunnel \(c_{l,max}\) differs from test to test, because the stalled flow is three-dimensional and touches the side walls.</aside></div>
+</section>
+
+<section class="slide" id="s-data" data-title="Theory and measurement">
+  <h2>Good until the layer pushes back</h2>
+  {{fig:compare}}
+  <p class="foot">NACA 0012, \(Re=6\times10^6\), tripped. Circles: Ladson (1988)</p>
+</section>
+
+<!-- ===================================================== graduate ===================================================== -->
+<section class="page" id="n-wake" data-title="Drag from the momentum integral">
+  <p class="eyebrow">Graduate</p>
+  <h2>Drag from the momentum integral</h2>
+  <div class="r"><div>
+    <p>Integrate the momentum equation across the layer. The details of the profile disappear, and von Kármán’s equation for \(\theta\) remains. It holds for laminar and turbulent layers:</p>
+    {{eq:vk}}
+    <p>Continue it into the wake, where \(\tau_w=0\). Both layers merge, \(\theta\) is their sum, and</p>
+    <div class="eq">\[ \frac{d\ln\theta}{ds}=-(H+2)\,\frac{d\ln u_e}{ds} \]</div>
+    <p>Far downstream \(u_e\to V_\infty\), \(H\to1\), and the drag is the momentum that is missing: \(D'=\rho_\infty V_\infty^2\theta_\infty\), so \(c_d=2\theta_\infty/c\). Integrate by parts from the trailing edge to infinity:</p>
+    <div class="eq">\[ \ln\frac{\theta_\infty}{\theta_{te}}=(H_{te}+2)\ln\frac{u_{e,te}}{V_\infty}+\int_{te}^{\infty}\ln\frac{u_e}{V_\infty}\,\frac{dH}{ds}\,ds \]</div>
+    <p>One relation between \(H\) and \(u_e\) is missing. Squire and Young took from measurements that \(\ln(u_e/V_\infty)\) falls to zero in proportion to \(H-1\). The integral is then \(-\tfrac12(H_{te}-1)\ln(u_{e,te}/V_\infty)\), and</p>
+    <div class="eq">\[ \theta_\infty=\theta_{te}\left(\frac{u_{e,te}}{V_\infty}\right)^{H_{te}+2-\frac12(H_{te}-1)}=\theta_{te}\left(\frac{u_{e,te}}{V_\infty}\right)^{(H_{te}+5)/2} \]</div>
+    <p><b>Two uses of the same equation.</b> Along the airfoil, in a strong adverse gradient, friction is small against the pressure term. Then \(\theta\propto u_e^{-(H+2)}\): a fall of \(u_e\) by 30% multiplies \(\theta\) by more than three. This is why the last part of the upper side produces most of the wake, and why a suction peak at the nose costs drag even without separation.</p>
+    <p><b>What closes the system.</b> The equation has three unknowns, \(\theta\), \(H\) and \(\tau_w\). A laminar layer needs one more relation (Thwaites) or one more equation. For turbulent layers Head (1958) used the rate at which the layer takes in outer flow, and Drela and Giles (1987) the kinetic energy. The next section works with the second.</p>
+  </div><aside>With \(\rho\), \(u_e\) and \(\theta\) at the trailing edge known, the formula needs no integration of pressures. Panel methods and Euler codes with integral boundary layers use it to this day.</aside></div>
+</section>
+
+<section class="page" id="n-simulation" data-title="What a simulation has to resolve">
+  <p class="eyebrow">Graduate</p>
+  <h2>What a simulation has to resolve</h2>
+  <div class="pair"><div>
+    <p>Near a smooth wall the mean velocity depends only on the distance in wall units:</p>
+    {{eq:plus}}
+    <p>\(u^+=y^+\) holds up to \(y^+\approx5\), and \(u^+=\frac1\kappa\ln y^++B\) from \(y^+\approx30\) to about 15% of \(\delta\), with \(\kappa\approx0.41\) and \(B\approx5.0\).</p>
+    <p>At \(Re=6\times10^6\) and \(c_f=0.0035\), \(y^+=1\) lies at {{v:y1}} millionths of a chord.</p>
+  </div>{{fig:wall}}</div>
+  <div class="r"><div>
+    <p>The eddies near the wall scale with this length, and their number sets the cost. H. Choi and P. Moin (2012) estimate the number of grid points for a flat-plate layer:</p>
+    {{eq:cost}}
+    <p>From \(Re=10^6\) to \(10^7\) this is a factor of {{v:c.dns}} for direct simulation, {{v:c.wr}} for large-eddy simulation that resolves the wall, and 10 with a wall model. The time step shrinks as well.</p>
+    <p><b>RANS</b> models all turbulence. For attached flow it gives the lift and the drag within a few percent, if transition is prescribed. Near \(c_{l,max}\) the result depends on the model, because the models were tuned for attached layers and react too slowly to strong gradients.</p>
+    <p><b>Wall-modeled LES</b> computes the outer eddies, which carry the separated flow, and models the stress at the wall. The model usually assumes the logarithmic law, so two places need care: the laminar run and the bubble at the nose, where there is no logarithmic layer, and the thin layer behind the suction peak, which needs ten or more cells across \(\delta\).</p>
+    <p><b>The span matters.</b> Beyond stall the flow forms cells along the span, a chord or more wide. A periodic slice of 10% or 20% of the chord cannot hold them. It tends to predict stronger, more regular shedding and higher fluctuating loads than a wide domain.</p>
+  </div><aside>\(\delta/c\) near the nose is of the order of \(10^{-3}\). Ten cells across it, with an aspect ratio near one as an LES asks for, is what makes high Reynolds number LES of airfoils expensive.</aside></div>
+</section>
+
+<section class="slide" id="s-simulation" data-title="What a simulation has to resolve">
+  <p class="eyebrow">Graduate</p>
+  <h2>What a simulation has to resolve</h2>
+  <div class="c2"><div>{{fig:wall}}</div><div>
+    <div class="eq">\[ \begin{aligned}N_{DNS}&\sim Re^{37/14}\\N_{WRLES}&\sim Re^{13/7}\\N_{WMLES}&\sim Re\end{aligned} \]</div>
+    <p>Choi and Moin (2012)</p>
+    <p class="ask">Where on an airfoil does a logarithmic wall model have no basis?</p>
+  </div></div>
+</section>
+
+<!-- ===================================================== practice ===================================================== -->
+<section class="page" id="n-practice1" data-title="Practice: layers and friction">
+  <h2>Practice</h2>
+  <p class="intro">Work on the page, then enter your answer. Each problem has hints and a full solution.</p>
+  {{prob:1}}
+  {{prob:2}}
+</section>
+<section class="page" id="n-practice2" data-title="Practice: drag and separation">
+  {{prob:3}}
+  {{prob:4}}
+</section>
+<section class="page" id="n-practice3" data-title="Practice: stall speed and power">
+  {{prob:5}}
+  {{prob:6}}
+</section>
+<section class="page" id="n-practice4" data-title="Practice: graduate">
+  {{prob:7}}
+  {{prob:8}}
+</section>
+
+<section class="slide" id="s-recap" data-title="What we know now">
+  <h2>What we know now</h2>
+  <div class="c2"><div>
+    <ul><li>Drag is friction and incomplete pressure recovery</li><li>Transition sets the friction</li><li>\(c_d\) follows from \(\theta\), \(H\) and \(u_e\) at the trailing edge</li></ul>
+  </div><div>
+    <ul><li>A rising pressure separates the layer</li><li>Three ways to stall, decided at the nose</li></ul>
+    <p class="ask">What happens when the layer changes the flow that made it? Next: viscous–inviscid coupling.</p>
+  </div></div>
+</section>
+
+<section class="page" id="n-reference" data-title="Key equations and further reading">
+  <h2>Key equations</h2>
+  <div class="keyeq">
+    <div><h3>Layer</h3>{{tex:wall}}{{tex:thick}}{{tex:plate}}</div>
+    <div><h3>Drag</h3>{{tex:split}}{{tex:sy}}{{tex:vk}}<h3>Separation</h3>{{tex:howarth}}</div>
+  </div>
+  <h3>Symbols</h3>
+  <table class="sym"><tr><td>\(u_e\), \(\delta\)</td><td>speed at the edge of the layer, its thickness</td><td>\(\delta^*\), \(\theta\), \(H\)</td><td>displacement and momentum thickness, shape factor</td></tr>
+    <tr><td>\(\tau_w\), \(c_f\), \(C_f\)</td><td>wall shear stress, its coefficient, its average</td><td>\(Re\), \(Re_x\)</td><td>Reynolds number with the chord, with the distance \(x\)</td></tr>
+    <tr><td>\(u_\tau\), \(y^+\), \(u^+\)</td><td>friction velocity, distance and speed in wall units</td><td>\(\kappa\), \(B\)</td><td>constants of the logarithmic law</td></tr></table>
+  <h3>Go further</h3>
+  <ul class="refs">
+    <li><b>Playground:</b> <a href="../playgrounds/boundary-layer.html">follow the layer</a> along a plate, an airfoil and a cylinder.</li>
+    <li><b>Colab notebook:</b> <a href="{{notebook}}">compute the layers and the drag of an airfoil in Python</a>, with exercises.</li>
+    <li>I. H. Abbott and A. E. von Doenhoff, <i>Theory of Wing Sections</i>, Dover, 1959.</li>
+    <li>G. B. McCullough and D. E. Gault, “Examples of three representative types of airfoil-section stall at low speed,” NACA TN 2502, 1951.</li>
+    <li>H. B. Squire and A. D. Young, “The calculation of the profile drag of aerofoils,” ARC R&amp;M 1838, 1937.</li>
+    <li>H. Choi and P. Moin, “Grid-point requirements for large eddy simulation: Chapman’s estimates revisited,” <i>Physics of Fluids</i> 24, 011702, 2012.</li>
+    <li>C. L. Ladson, NASA TM 4074, 1988. <a href="https://tmbwg.github.io/turbmodels/naca0012_val.html">Data files</a>.</li>
+  </ul>
+</section>

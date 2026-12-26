@@ -81,6 +81,19 @@
           "description": "Vortex panel methods: notes and slides to write on, live figures, practice problems with worked solutions, a playground and a Colab notebook. Influence of a panel, the linear system with the Kutta condition, convergence, comparison with measured pressures, and the integral equation behind it.",
           "playground": "panel-method",
           "notebook": "notebooks/panel-methods.ipynb"
+        },
+        {
+          "slug": "real-airfoils",
+          "title": "Real Airfoils",
+          "level": "Undergraduate, with two graduate pages",
+          "summary": "Boundary layers, transition, drag and the three types of stall, compared with wind-tunnel data.",
+          "description": "Drag and stall of airfoils: notes and slides to write on, live figures, practice problems with worked solutions, a playground and a Colab notebook. Boundary layers on an airfoil, friction and pressure drag, the formula of Squire and Young, transition, separation, stall types, laminar separation bubbles, and what a simulation has to resolve.",
+          "playground": "boundary-layer",
+          "notebook": "notebooks/real-airfoils.ipynb",
+          "scripts": [
+            "boundary.js",
+            "polars.js"
+          ]
         }
       ]
     },
@@ -218,6 +231,18 @@
         "gas.js",
         "gas-names.js"
       ]
+    },
+    {
+      "slug": "boundary-layer",
+      "title": "Boundary Layer",
+      "summary": "Follow the layer along a plate, an airfoil or a cylinder, from laminar flow through transition to separation. Trip it, or change the Reynolds number.",
+      "description": "Interactive boundary layer on a flat plate, an airfoil and a circular cylinder: laminar and turbulent flow, transition, a trip, separation, skin friction, shape factor and drag for Reynolds numbers from ten thousand to thirty million.",
+      "image_alt": "Airfoil with its laminar and turbulent boundary layers, a velocity profile, and the skin friction along the surface",
+      "section": "real-airfoils",
+      "scripts": [
+        "boundary.js",
+        "layers.js"
+      ]
     }
   ],
   "tools": [
@@ -240,6 +265,11 @@
       "Colab notebook: panel methods",
       "https://colab.research.google.com/github/kursatkara/open-aerodynamics/blob/master/notebooks/panel-methods.ipynb",
       "A vortex panel method in PyTorch, its tests, and gradients through the solver."
+    ],
+    [
+      "Colab notebook: boundary layers and drag",
+      "https://colab.research.google.com/github/kursatkara/open-aerodynamics/blob/master/notebooks/real-airfoils.ipynb",
+      "Follow the layers along an airfoil and compare the drag with a wind-tunnel test."
     ],
     [
       "Slide Writer",
