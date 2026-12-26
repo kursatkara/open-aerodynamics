@@ -1,0 +1,8 @@
+{
+  "sep": "\\tau_w=\\mu\\left(\\frac{\\partial u}{\\partial y}\\right)_{y=0}=0",
+  "wall": "\\mu\\left(\\frac{\\partial^2u}{\\partial y^2}\\right)_{y=0}=\\frac{dp}{dx}",
+  "suction": "u=u_e\\left(1-e^{-v_0y/\\nu}\\right),\\quad\\delta^*=\\frac\\nu{v_0},\\quad c_f=\\frac{2v_0}{u_e}",
+  "three": "\\begin{aligned}u\\frac{\\partial u}{\\partial x}+v\\frac{\\partial u}{\\partial y}+w\\frac{\\partial u}{\\partial z}&=-\\frac1\\rho\\frac{\\partial p}{\\partial x}+\\nu\\frac{\\partial^2u}{\\partial y^2}\\\\ u\\frac{\\partial w}{\\partial x}+v\\frac{\\partial w}{\\partial y}+w\\frac{\\partial w}{\\partial z}&=-\\frac1\\rho\\frac{\\partial p}{\\partial z}+\\nu\\frac{\\partial^2w}{\\partial y^2}\\end{aligned}",
+  "light": "y\\propto\\frac1{\\sqrt{\\tau_wh}}",
+  "fik": "C_f=\\frac6{Re_b}+6\\int_0^1\\left(1-\\frac yh\\right)\\frac{-\\overline{u'v'}}{U_b^2}\\,d\\!\\left(\\frac yh\\right)"
+}
