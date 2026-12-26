@@ -172,6 +172,6 @@ function coneShock(M,tc,g,strong,keep){
 function fanno(M,g){const s=M*M,t=(g+1)/(2+(g-1)*s);return {T:t,p:Math.sqrt(t)/M,p0:AoAs(M,g),fL:(1-s)/(g*s)+(g+1)/(2*g)*Math.log((g+1)*s/(2+(g-1)*s))};}
 // heat added, no friction (Rayleigh)
 function rayleigh(M,g){const s=M*M,p=(1+g)/(1+g*s);return {p,T:s*p*p,T0:2*(1+g)*s/((1+g*s)*(1+g*s))*(1+(g-1)/2*s),p0:p*Math.pow(2/(g+1)*(1+(g-1)/2*s),g/(g-1))};}
-return { Ag, AoAs, Mfromarea, Mfromp, Mofnu, Mstar, NS, T0T, TT0, betaMax, betaSonic, coneAt, coneFromBeta, coneMax, coneMaxOf, coneShock, coneState, critical, nozzle, nsFromMn, nu, numax, oblique, obliqueClosed, p0p, pitot, pm, pp0, rr0, shockFromBeta, slip, thetaMax, thetaOf, tmSlope, tmStep, turn, vOfM, valid, fanno, rayleigh };
+return { Ag, AoAs, Mfromarea, Mfromp, MofV, Mofnu, Mstar, NS, T0T, TT0, betaMax, betaSonic, coneAt, coneFromBeta, coneMax, coneMaxOf, coneShock, coneState, critical, nozzle, nsFromMn, nu, numax, oblique, obliqueClosed, p0p, pitot, pm, pp0, rr0, shockFromBeta, slip, thetaMax, thetaOf, tmSlope, tmStep, turn, vOfM, valid, fanno, rayleigh };
 })();
 if (typeof module !== 'undefined') module.exports = GAS;

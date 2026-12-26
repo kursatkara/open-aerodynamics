@@ -1,0 +1,18 @@
+/* Every number quoted in the notes, the slides and the solutions, computed here and written as {{v:name}} in section.html and
+   practice.json. tools/numbers/sonic-boom.js compares them with independent calculations. */
+module.exports = ({ GAS, FIG }) => {
+  const { f, sb: { air, k, age, flight } } = FIG, { sqrt, PI, log } = Math, rad = PI / 180, G = 1.4, g0 = 9.80665, v = {}, put = (n, x, d) => { v[n] = f(x, d); };
+  { const M = 1.5, d = 0.1, l = 0.2, r = 50, B = sqrt(M * M - 1), I = 4 / 3 * d * d * l ** 1.5, al = k(M) * sqrt(r), F = sqrt(2 * I / al), q = G * M * M * F / sqrt(2 * B * r), a = air(0).a; put('e1.I', I, 5); put('e1.B', B, 3); put('e1.k', k(M), 2); put('e1.al', al, 1); put('e1.F', F, 5); put('e1.r', q, 5); put('e1.dp', 101325 * q, 0); put('e1.L', 2 * al * F, 2); put('e1.V', M * a, 0); put('e1.t', 2 * al * F / M / a * 1000, 2); put('e1.r0', (sqrt(l) / 1.5 / d / d / k(M)) ** 2, 0); }      // example 1: a projectile
+  { put('a.h', 16.8, 1); put('a.g', age(16800), 2); put('e2.ag', air(0).a, 1); put('e2.ah', air(15000).a, 1); put('e2.M', air(0).a / air(15000).a, 2); }      // example 2: cutoff
+  { const r = flight(2, 15850, 62, 140000 * g0); put('e3.q', r.q / 1000, 1); put('e3.A', r.A, 1); put('e3.k', k(2), 2); put('e3.g', age(15850), 3); put('e3.al', r.al, 0); put('e3.F', r.N, 4); put('e3.dp', r.dN, 0); put('e3.V', r.V, 0); put('e3.t', 2 * r.al * r.N / r.V, 2); }      // example 3: an airliner
+  { const go = (l, m, h) => flight(1.4, h, l, 1000 * m * g0), r = go(30, 10, 16800), s = sqrt(30); put('e4.A', r.A, 2); put('e4.al', r.al, 0); put('e4.N', r.N, 4); put('e4.a', 2 * r.al * s, 0); put('e4.b', 8 / 3 * 30 * s, 0); put('e4.C', r.C, 5); put('e4.K', r.K, 0); put('e4.dN', r.dN, 1); put('e4.dC', r.dC, 1); put('e5.l', go(33, 10, 16800).dC, 1); put('e5.W', go(30, 9, 16800).dC, 1); put('e5.h', go(30, 10, 17800).dC, 1); }      // examples 4 and 5: a shaped airplane
+  /* practice */
+  { const a = sqrt(G * 287.053 * 303.15), b = air(14000).a; put('p1.g', a, 1); put('p1.h', b, 1); put('p1.M', a / b, 3); put('p1.V', a, 0); }
+  { put('p2.p', 2 ** -0.75, 3); put('p2.t', 2 ** 0.25, 3); put('p2.l', 2 ** -0.5, 3); }
+  { const M = 1.7, B = sqrt(M * M - 1), q = 0.7 * 10.29 * M * M, A = B * 60 * g0 / 2 / q; put('p3.B', B, 3); put('p3.q', q, 2); put('p3.W', 60 * g0, 1); put('p3.A', A, 2); put('p3.a', B * 60 * g0 * 0.6 / 2 / q + 2.5, 2); }
+  { const M = 1.5, d = 5 * rad, B2 = M * M - 1, p = 3 * G * (G + 1) * M ** 6 * d ** 4 / 2 / B2, c = GAS.coneShock(M, d, G, false, true); put('p4.d', d, 5); put('p4.c', 3 * G * (G + 1) / 2, 2); put('p4.p', p, 5); put('p4.x', c.shock.p21 - 1, 5); }
+  { const M = 1.6, h = 16000, l = 40, B = sqrt(M * M - 1), p = 10.29e3, q = 0.7 * p * M * M, A = B * 40000 * g0 / 2 / q, al = 726, K = 2 * sqrt(p * 101325) * G * M * M / sqrt(2 * B * h), N = sqrt(A / 2 / al / sqrt(l)); put('p5.A', A, 2); put('p5.N', N, 4); put('p5.K', K, 0); put('p5.d', K * N, 1); const a = 2 * al * sqrt(l), b = 8 / 3 * l ** 1.5, C = (sqrt(b * b + 4 * a * A) - b) / 2 / a; put('p6.a', a, 0); put('p6.b', b, 0); put('p6.C', C, 5); put('p6.d', K * C, 1); put('p6.r', N / C, 1); put('p6.I', al * C * C / 2, 4); }
+  { const h = 18000, H = 7000, x = sqrt(h / 2 / H), e = FIG.sb.erf(x), r = sqrt(2 * PI * H) * e / 2 / sqrt(h); put('p7.x', x, 3); put('p7.e', e, 4); put('p7.r', r, 3); put('p7.d', r ** -0.5, 3); }
+  { const M = 1.5, h = 17000, l = 35, B = sqrt(M * M - 1), p = 8.787e3, q = 0.7 * p * M * M, K = 2 * sqrt(p * 101325) * G * M * M / sqrt(2 * B * h), F = 12 / K, al = 670, A = 2 * al * sqrt(l) * F * F + 8 / 3 * l ** 1.5 * F; put('p8.K', K, 0); put('p8.F', F, 5); put('p8.A', A, 2); put('p8.q', q / 1000, 2); put('p8.B', B, 3); put('p8.m', 2 * q * A / B / g0 / 1000, 1); }
+  return v;
+};
