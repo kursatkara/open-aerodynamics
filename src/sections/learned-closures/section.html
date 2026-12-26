@@ -1,0 +1,247 @@
+<!-- One source for the notes and the slides. The comment at the top of ../thin-airfoil-theory/section.html lists what can be used. -->
+
+<!-- ===================================================== the idea ===================================================== -->
+<section class="page" id="n-idea" data-title="The idea">
+  <div class="first">
+    <p class="eyebrow">AI for simulation and design</p>
+    <h1>Learned Turbulence Closures</h1>
+    <dl class="facts">
+      <div><dt>Level</dt><dd>Graduate.</dd></div>
+      <div><dt>Before you start</dt><dd>Neural networks, turbulent boundary layers, RANS and the eddy viscosity.</dd></div>
+      <div><dt>Afterwards you can</dt><dd>say what a network should learn and from which inputs, find a correction from velocity data, and test a learned model where it was not trained.</dd></div>
+    </dl>
+  </div>
+  <div class="r"><div>
+    <h2>The idea</h2>
+    <p>The averaged equations of a turbulent flow contain the Reynolds stress. It needs a model, and the usual models are simple formulas with a few constants. Direct simulations now give this stress at millions of points. Can a network learn a better model from them?</p>
+    <p>We study the question in the simplest turbulent flow, the channel between two plates. In wall units its equation is</p>
+    {{eq:mom}}
+    <p>If the closure is known, one integration gives the velocity. So here we can see exactly what an error in the closure does.</p>
+  </div><aside>\(U^+=U/u_\tau\), \(y^+=y\,u_\tau/\nu\), \(Re_\tau=h\,u_\tau/\nu\), with the friction velocity \(u_\tau\) and the half height \(h\).<br><br>For LES the closure is the subgrid stress. The section on subgrid models treats it.</aside></div>
+  {{fig:flow}}
+  <div class="r"><div>
+    <p>As the reference we need the same flow at many Reynolds numbers. We use the eddy viscosity of Cess (1958), a formula that follows measurements and simulations well. So we know the truth, and can test each idea.</p>
+  </div><aside>Constants of Reynolds and Tiederman (1967). At \(Re_\tau=180\) the formula lies within 0.4 wall units (root mean square) of our own simulation.</aside></div>
+</section>
+
+<section class="slide title" id="s-title" data-title="Learned turbulence closures">
+  <p class="eyebrow">AI for simulation and design</p>
+  <h2>Learned Turbulence Closures</h2>
+  <p class="big">Can a network learn what the averages have lost?</p>
+  {{fig:flow}}
+</section>
+
+<!-- ===================================================== what ===================================================== -->
+<section class="page" id="n-what" data-title="What should the network learn?">
+  <h2>What should the network learn?</h2>
+  <div class="r"><div>
+    <p>We could learn the stress itself, or the eddy viscosity:</p>
+    {{eq:two}}
+    <p>Both seem equal. They are not. With (a) the momentum equation is integrated with a <b>given</b> stress, and the errors \(\Delta s\) add up from the wall to the center:</p>
+    {{eq:expl}}
+    <p>Here \(\delta\) is the relative error of the stress. With (b) the velocity reacts to the closure, and a relative error stays a relative error:</p>
+    {{eq:impl}}
+  </div><aside>\(\hat s\), \(\hat\nu_t\): learned.<br><br>The estimate uses \(s\approx1-y^+/Re_\tau\), whose integral is \(Re_\tau/2\).</aside></div>
+  {{fig:cond}}
+  <div class="r"><div>
+    <h3>Example 1: 0.4%</h3>
+    <p class="problem">The learned stress is 0.4% too small. How large is the error in \(U^+\) at the center for \(Re_\tau=180\) and 5200?</p>
+    <div class="eq">\[ 0.004\cdot\tfrac{180}2={{v:d.180}},\qquad0.004\cdot\tfrac{5200}2={{v:d.5200}} \]</div>
+    <p>The center has \(U^+={{v:u.180}}\) and \({{v:u.5200}}\), so this is {{v:q.180}}% and {{v:q.5200}}%. Even good simulations have errors of about this size in the stress.</p>
+  </div><aside>Wu et al. (2019) inserted the stress of published direct simulations. An error of 0.31% at \(Re_\tau=5200\) led to 21.6% in the velocity.</aside></div>
+</section>
+
+<section class="slide" id="s-what" data-title="What should the network learn?">
+  <h2>Learn the stress, or the viscosity?</h2>
+  {{eq:two}}
+  {{fig:cond}}
+</section>
+
+<section class="slide" id="s-example1" data-title="Example 1">
+  <h2>Example 1: the stress is 0.4% too small</h2>
+  {{eq:expl}}
+  <p>How large is the error at the center for \(Re_\tau=180\) and 5200?</p>
+  <div class="space"><span>Notes</span></div>
+</section>
+
+<!-- ===================================================== inputs ===================================================== -->
+<section class="page" id="n-inputs" data-title="From which inputs?">
+  <h2>From which inputs?</h2>
+  <div class="r"><div>
+    <p>We train two small networks on the eddy viscosity of the reference, with the same data and the same number of units. The first gets the obvious inputs: the place \(y/h\) and \(\ln Re_\tau\). The second uses what is known about walls. Near a wall only \(y^+\) matters, far from it only \(y/h\), and in between \(\nu_t^+\approx\kappa y^+\):</p>
+    {{eq:scaled}}
+    <p>The network \(N\) has only the rest to learn. It is near 1 over most of the height and goes to 0 at the wall. Near the center our factor is too simple, and \(N\) rises: to {{v:n.09}} at \(y/h=0.9\) and {{v:n.097}} at 0.97.</p>
+  </div><aside>\(\kappa=0.41\). Five hidden units. 20 random starts of the training: lines are medians, open circles the worst start.<br><br>We compare the velocity, not the viscosity: we solve the flow with the learned closure.</aside></div>
+  {{fig:inputs}}
+  <div class="r"><div>
+    <p>Inside the training range (gray) the second network is within a fraction of a percent. The first one has {{v:n.raw550}}% at \(Re_\tau=550\), <b>between</b> two of its training values. At 5200, trained up to 590, its median error is {{v:n.raw3}}%. The second has {{v:n.both3}}%. With data up to 2000 the numbers are {{v:n.raw4}}% and {{v:n.both4}}%.</p>
+    <p><b>The inputs carried the physics.</b> The wall layer at \(Re_\tau=5200\), in wall units, is the wall layer at 590.</p>
+    <h3>A median hides the accident</h3>
+    <p>Of the 20 second networks trained up to 590, {{v:n.good3}} have less than 5% error at 5200. One is wrong by a factor of {{v:n.worst3}}, and nothing in its training error warns us. With data up to 2000 the worst has {{v:n.worst4}}%. So test many starts.</p>
+  </div><aside>We also tried a single training Reynolds number, 180. Then the second network fails too: it cannot tell \(y^+\) from \(y/h\).</aside></div>
+  <div class="key">
+    <h3>To remember</h3>
+    <p>Give the network dimensionless inputs that mean the same in all flows, and let it learn a correction to a law that already has the right limits.</p>
+  </div>
+</section>
+
+<section class="slide" id="s-inputs" data-title="From which inputs?">
+  <h2>Same data, other inputs</h2>
+  {{fig:inputs}}
+  <p class="ask">Why can the blue network be right at 5200 without data from there?</p>
+</section>
+
+<section class="page" id="n-explore" data-title="See it change">
+  <h2>See it change</h2>
+  {{fig:live}}
+  <div class="r"><div>
+    <h3>Try this</h3>
+    <ol>
+      <li>Keep the error at 0.5% and increase the Reynolds number. Where does the red curve leave the black one by more than one wall unit?</li>
+      <li>Find the error of the stress that you can accept at \(Re_\tau=10^4\), if the velocity may be wrong by 1%.</li>
+      <li>Change the sign of the error. Is the picture symmetric?</li>
+      <li>Set the largest error. How far does the blue curve move?</li>
+    </ol>
+  </div><aside>A random error with changing sign adds up more slowly than this constant one.</aside></div>
+  <div class="lines"><span>What I found</span></div>
+</section>
+
+<section class="slide" id="s-live" data-title="Live: an error in the closure">
+  <h2>An error in the closure</h2>
+  {{fig:live}}
+</section>
+
+<!-- ===================================================== inversion ===================================================== -->
+<section class="page" id="n-inversion" data-title="A correction from velocities">
+  <h2>A correction from velocities</h2>
+  <div class="r"><div>
+    <p>Often the stress is not known, but some velocities are measured. Then we can ask which correction of an existing model explains them. We multiply its eddy viscosity by an unknown factor \(\beta(y)\) and minimize</p>
+    {{eq:beta}}
+    <p>This is <b>field inversion</b> (Parish and Duraisamy 2016). The second term keeps \(\beta\) near 1 where the data say nothing.</p>
+  </div><aside>Data: {{v:i.n}} velocities of our direct simulation at \(Re_\tau=180\). Model: mixing length \(\kappa y^+\) with van Driest’s damping, at most \(0.09\,Re_\tau\). \(\lambda=0.01\).</aside></div>
+  {{fig:inversion}}
+  <div class="r"><div>
+    <p>The error of the velocity falls from {{v:i.base}} to {{v:i.rms}} wall units. And \(\beta\) is not only a fit: we can compute it from the stress of the simulation, which the inversion never saw, and both agree up to \(y^+\approx120\). Near the center the slope of \(U\) goes to zero, and the velocity hardly depends on \(\beta\). There a weaker prior gives {{v:w.160}} in place of {{v:b.160}}. The data <b>cannot decide</b>.</p>
+    <h3>Does the correction travel?</h3>
+    <p>We use the same \(\beta(y/h)\) at higher Reynolds numbers. The simple model alone has an error of {{v:t.b1000}}% at \(Re_\tau=1000\), and with the correction {{v:t.o1000}}%. What helped at 180 <b>does harm</b> elsewhere. A factor found for one flow is a diagnosis, not yet a model. The next step would be to find \(\beta\) for many flows, and to learn it from local, dimensionless inputs.</p>
+  </div><aside>Errors against the reference of Cess, which itself is uncertain by one or two percent.<br><br>For a real RANS solver the gradient of \(J\) comes from an adjoint solution: see the next section.</aside></div>
+</section>
+
+<section class="slide" id="s-inversion" data-title="A correction from velocities">
+  <h2>Field inversion: what is wrong with the model?</h2>
+  {{eq:beta}}
+  {{fig:inversion}}
+</section>
+
+<!-- ===================================================== tensor ===================================================== -->
+<section class="page" id="n-tensor" data-title="The stress is a tensor">
+  <h2>The stress is a tensor</h2>
+  <div class="r"><div>
+    <p>In a general flow the closure is a symmetric tensor. Its components change when we turn the axes, but the physics does not. A closure must therefore satisfy, for every rotation \(\mathbf Q\),</p>
+    {{eq:frame}}
+    <p>\(\mathbf b\) is the anisotropy of the Reynolds stress, \(\mathbf S\) the strain rate and \(\boldsymbol\Omega\) the rotation rate, both made dimensionless with \(k/\varepsilon\). A network that maps nine components to six knows nothing of this. It has to learn it from many turned copies of the data, and learns it only approximately.</p>
+    <p>The remedy is older than the networks. Pope (1975) showed that every such function of \(\mathbf S\) and \(\boldsymbol\Omega\) is a sum of ten known tensors, with coefficients that depend only on invariants:</p>
+    {{eq:tensor}}
+    <p>Ling, Kurzawski and Templeton (2016) let a network learn the \(g_n\) and multiplied by the tensors in the last layer. The rotation is then exact for any weights. With only \(\mathbf T^{(1)}\) and a negative \(g_1\) we are back at the eddy viscosity.</p>
+    <h3>Does the symmetry make the model more accurate?</h3>
+    <p>Not by itself. Agdestein and Sanderse (2026) compared three networks for LES of isotropic turbulence: one without the symmetry, two with it. With enough weights all three reached the <b>same</b> error, both against filtered data and in the running simulation. The one without the symmetry needed about 25 times as many weights. The common limit comes from the inputs: the local velocity gradient does not determine the stress.</p>
+    <p>So a symmetry saves data and weights. Information that is not in the inputs cannot be learned.</p>
+  </div><aside>\(k\): turbulent kinetic energy, \(\varepsilon\): its dissipation.<br><br>\(\lambda_1=\text{tr}\,\mathbf S^2\), \(\lambda_2=\text{tr}\,\boldsymbol\Omega^2\), and three more.<br><br>Invariants do not change when the axes are turned.<br><br>The section on subgrid models shows the same limit: a model can be right on average and wrong at every point.</aside></div>
+  <div class="lines"><span>Notes</span></div>
+</section>
+
+<section class="slide" id="s-tensor" data-title="The stress is a tensor">
+  <h2>Turn the axes: the physics stays</h2>
+  {{eq:frame}}
+  {{eq:tensor}}
+  <p class="ask">A network predicts \(\tau_{xy}\) from \(S_{xy}\) alone. What does it predict after a turn by 45°?</p>
+</section>
+
+<!-- ===================================================== evidence ===================================================== -->
+<section class="page" id="n-evidence" data-title="What has been shown so far?">
+  <h2>What has been shown so far?</h2>
+  <div class="r"><div>
+    <p>In 2022 a NASA symposium asked this question openly. Teams trained models with their own methods and applied them to the same set of flows: a plate, a channel, a jet, a hump with separation, and an airfoil near stall. The report (Rumsey and Coleman 2022) says:</p>
+    <ul>
+      <li>Improvements for single flows are possible, but very hard to generalize.</li>
+      <li>Most, but not all, learned models kept the logarithmic law on the plate and in the channel.</li>
+      <li>For the NACA 0012 the predicted separation ranged from 26% of the chord to none at all.</li>
+      <li>Many published models cannot be used by others, because code or details are missing.</li>
+    </ul>
+    <p>Much has been published since. We have not found an independent test of the same kind that shows a learned RANS model to be better <b>in general</b> than the standard ones.</p>
+    <h3>A test plan for a learned closure</h3>
+    <ol>
+      <li><b>No harm.</b> Channel and flat plate, at Reynolds numbers far above the training.</li>
+      <li><b>In the solver.</b> The error of the velocity, the friction and the pressure, not of the stress.</li>
+      <li><b>Other flows.</b> At least one with a feature that was not in the training.</li>
+      <li><b>Other grids and codes.</b> Does the solution converge?</li>
+      <li><b>Chance.</b> Several random starts, all of them reported.</li>
+      <li><b>A fair opponent.</b> The best standard model for this flow, not the worst.</li>
+    </ol>
+  </div><aside>We read the report through an automatic summary of its text.<br><br>State of the literature: December 2026.<br><br>A learned closure for one family of flows can be very useful, if this limit is stated. An example is a series of similar airfoils.</aside></div>
+  <div class="key">
+    <h3>To remember</h3>
+    <p>A learned closure is a model like any other. It has to earn its trust in flows that it has not seen.</p>
+  </div>
+</section>
+
+<section class="slide" id="s-evidence" data-title="What has been shown so far?">
+  <h2>A test plan for a learned closure</h2>
+  <ul><li>No harm: channel and plate, higher Reynolds number</li><li>In the solver, not only against the data</li><li>Flows with new features</li><li>Several random starts</li><li>A fair opponent</li></ul>
+  <p class="ask">Your model improves the hump by 30% and makes the flat plate worse by 5%. Would you use it?</p>
+</section>
+
+<section class="slide" id="s-summary" data-title="Summary">
+  <h2>Summary</h2>
+  <div class="c2 w"><div>
+    <div class="eq">\[ |\Delta U^+_{\text{center}}|\lesssim\delta\,\frac{Re_\tau}2 \]</div>
+    {{eq:scaled}}
+  </div><div>
+    <ul><li>Learn a viscosity or a correction, not the stress alone.</li><li>The inputs carry the physics.</li><li>An inversion shows where a model fails.</li><li>A symmetry saves data, not information.</li><li>Test in the solver, in new flows.</li></ul>
+  </div></div>
+</section>
+
+<section class="slide" id="s-board" data-title="Empty slide">
+  <div class="space all"><span>Work space</span></div>
+</section>
+
+<!-- ===================================================== practice ===================================================== -->
+<section class="page" id="n-practice1" data-title="Practice: stress and viscosity">
+  <h2>Practice</h2>
+  <p class="intro">Work on the page, then enter your answer. Each problem has hints and a full solution.</p>
+  {{prob:1}}
+  {{prob:2}}
+</section>
+<section class="page" id="n-practice2" data-title="Practice: units and errors">
+  {{prob:3}}
+  {{prob:4}}
+</section>
+<section class="page" id="n-practice3" data-title="Practice: tensors and priors">
+  {{prob:5}}
+  {{prob:6}}
+</section>
+
+<!-- ===================================================== reference ===================================================== -->
+<section class="page" id="n-reference" data-title="Key equations and further reading">
+  <h2>Key equations</h2>
+  <div class="keyeq">
+    <div><h3>Channel</h3>{{tex:mom}}<div>\(|\Delta U^+|\lesssim\delta\,Re_\tau/2\)</div></div>
+    <div><h3>Learned viscosity</h3>{{tex:scaled}}<div>\(\nu_t^+=\beta(y)\,\nu_{t,\text{model}}^+\)</div></div>
+  </div>
+  <h3>Symbols</h3>
+  <table class="sym"><tr><td>\(\nu_t\), \(s\)</td><td>eddy viscosity, stress</td><td>\(\beta\)</td><td>correction factor</td></tr>
+    <tr><td>\(Re_\tau\), \(y^+\)</td><td>friction Reynolds number, wall distance</td><td>\(\lambda\)</td><td>weight of the prior</td></tr>
+    <tr><td>\(\mathbf S\), \(\boldsymbol\Omega\)</td><td>strain rate, rotation rate</td><td>\(\mathbf T^{(n)}\), \(g_n\)</td><td>basis tensors, coefficients</td></tr></table>
+  <h3>Go further</h3>
+  <ul class="refs">
+    <li><b>Playground:</b> <a href="../playgrounds/train-the-closure.html">train the closure</a>: choose inputs and data, then solve the channel at any Reynolds number.</li>
+    <li><b>Colab notebook:</b> <a href="{{notebook}}">Learned closures in PyTorch</a>, with both forms of the closure, the two kinds of inputs, and the field inversion.</li>
+    <li>K. Duraisamy, G. Iaccarino and H. Xiao, “Turbulence modeling in the age of data,” <i>Annual Review of Fluid Mechanics</i> 51, 2019.</li>
+    <li>J. Wu, H. Xiao, R. Sun and Q. Wang, “Reynolds-averaged Navier–Stokes equations with explicit data-driven Reynolds stress closure can be ill-conditioned,” <i>Journal of Fluid Mechanics</i> 869, 2019.</li>
+    <li>E. J. Parish and K. Duraisamy, “A paradigm for data-driven predictive modeling using field inversion and machine learning,” <i>Journal of Computational Physics</i> 305, 2016.</li>
+    <li>J. Ling, A. Kurzawski and J. Templeton, “Reynolds averaged turbulence modelling using deep neural networks with embedded invariance,” <i>Journal of Fluid Mechanics</i> 807, 2016.</li>
+    <li>C. L. Rumsey and G. N. Coleman, <i>NASA Symposium on Turbulence Modeling: Roadblocks, and the Potential for Machine Learning</i>, NASA TM-20220015595, 2022.</li>
+    <li>S. D. Agdestein and B. Sanderse, “Approaching the optimal closure: equivariance, inductive bias, and Reynolds-number generalization in data-driven LES,” arXiv:2603.05325, 2026.</li>
+    <li>S. B. Pope, “A more general effective-viscosity hypothesis,” <i>Journal of Fluid Mechanics</i> 72, 1975.</li>
+  </ul>
+</section>

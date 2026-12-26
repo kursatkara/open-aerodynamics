@@ -1,0 +1,272 @@
+<!-- One source for the notes and the slides. The comment at the top of ../thin-airfoil-theory/section.html lists what can be used. -->
+
+<!-- ===================================================== the idea ===================================================== -->
+<section class="page" id="n-idea" data-title="The idea">
+  <div class="first">
+    <p class="eyebrow">AI for simulation and design</p>
+    <h1>Neural Operators and Transformers</h1>
+    <dl class="facts">
+      <div><dt>Level</dt><dd>Graduate.</dd></div>
+      <div><dt>Before you start</dt><dd>Neural networks, surrogate models, Fourier series.</dd></div>
+      <div><dt>Afterwards you can</dt><dd>explain a Fourier layer and attention, test an operator outside of its training data, build a symmetry into it, and compare its cost with a solver.</dd></div>
+    </dl>
+  </div>
+  <div class="r"><div>
+    <h2>The idea</h2>
+    <p>A surrogate model maps a few numbers to a few numbers. A flow solver does more: it takes a whole <b>function</b>, such as the velocity now, and returns another one, such as the velocity later. A map from functions to functions is an <b>operator</b>. A <b>neural operator</b> learns it from examples:</p>
+    {{eq:op}}
+    <p>Our example is Burgers’ equation, the simplest model of steepening waves:</p>
+    {{eq:burgers}}
+  </div><aside>\(\nu=0.005\), \(T=0.25\).<br><br>Fast parts of a wave overtake slow ones. Viscosity stops the front from breaking.<br><br>A physics-informed network solves one problem per training. An operator is trained once for a whole family.</aside></div>
+  {{fig:maps}}
+  <div class="r"><div>
+    <p>The examples come from an accurate solver. We train on 1000 random inputs with four waves, and test on others.</p>
+  </div></div>
+</section>
+
+<section class="slide title" id="s-title" data-title="Neural operators and transformers">
+  <p class="eyebrow">AI for simulation and design</p>
+  <h2>Neural Operators and Transformers</h2>
+  <p class="big">Can a network learn to be the solver?</p>
+  {{fig:maps}}
+</section>
+
+<!-- ===================================================== layer ===================================================== -->
+<section class="page" id="n-layer" data-title="A Fourier layer">
+  <h2>A Fourier layer</h2>
+  <div class="r"><div>
+    <p>A network with one weight for each pair of grid points would be tied to its grid. The <b>Fourier neural operator</b> (Li et al. 2021) learns weights for <b>waves</b> instead. First each value \(u_0(x)\) is lifted to a vector \(\boldsymbol v(x)\) with 12 components. Then come three layers of the form</p>
+    {{eq:layer}}
+  </div><aside>\(\hat{\boldsymbol v}_k\): Fourier coefficients of \(\boldsymbol v\).<br><br>\(\mathbf R_k\), \(\mathbf W\), \(\boldsymbol b\): learned.<br><br>\(\sigma\): a smooth nonlinear function. \(K=10\).<br><br>A last small network turns \(\boldsymbol v\) into \(u\).</aside></div>
+  {{fig:layer}}
+  <div class="r"><div>
+    <p>The upper path sees the whole length at once, but only long waves. The lower path sees one point, but all scales. The nonlinear \(\sigma\) creates short waves from long ones, as the steepening does.</p>
+    <h3>Why waves? A case with an exact answer</h3>
+    <p>Without the term \(u\,\partial u/\partial x\), only diffusion is left. Every wave then shrinks by its own factor:</p>
+    {{eq:heat}}
+    <p>This <b>is</b> a Fourier layer, with \(\mathbf R_k\) equal to the factor, \(\mathbf W=0\) and no \(\sigma\). For a linear equation with constant coefficients on a periodic length, one layer can be exact, if the input has no waves above \(K\).</p>
+    <h3>Example 1: how many waves?</h3>
+    <p class="problem">For \(\nu=0.005\) and \(T=0.25\), by which factor do the waves \(k=1\), 4 and 10 shrink?</p>
+    <div class="eq">\[ e^{-0.005\,(2\pi)^2\,0.25}={{v:h.1}},\qquad k=4:\;{{v:h.4}},\qquad k=10:\;{{v:h.10}} \]</div>
+    <p>Diffusion alone leaves less than 1% of the wave \(k=10\). Steep fronts need more waves, and get them from \(\sigma\) and \(\mathbf W\).</p>
+  </div><aside>With \(\sigma\) between the layers, the operator can represent products such as \(u\,\partial u/\partial x\).</aside></div>
+</section>
+
+<section class="slide" id="s-layer" data-title="A Fourier layer">
+  <h2>A Fourier layer</h2>
+  {{eq:layer}}
+  {{fig:layer}}
+</section>
+
+<section class="slide" id="s-example1" data-title="Example 1">
+  <h2>Example 1: how many waves?</h2>
+  {{eq:heat}}
+  <p>\(\nu=0.005\), \(T=0.25\). By which factor do the waves \(k=1\), 4 and 10 shrink?</p>
+  <div class="space"><span>Notes</span></div>
+</section>
+
+<!-- ===================================================== test ===================================================== -->
+<section class="page" id="n-test" data-title="Inside and outside the training data">
+  <h2>Inside and outside the training data</h2>
+  <div class="r"><div>
+    <p>We measure the relative error, averaged over inputs that were not used in the training:</p>
+    {{eq:err}}
+    <p>For inputs of the <b>same kind</b> the operator is excellent, with \(E={{v:t.in}}\%\). The best linear map has {{v:d.lin}}%. With 100 examples in place of 1000 the error is still only {{v:d.few}}%. Then we change one property of the input at a time:</p>
+  </div><aside>Kind of the training data: four waves with random coefficients, size 0.5, mean velocity 0.<br><br>The size is the root mean square of \(u_0\).<br><br>Means over 400 inputs.</aside></div>
+  {{fig:range}}
+  <div class="r"><div>
+    <p>Each change is small for a solver, and large for the operator. It did not learn Burgers’ equation. It learned what the equation does <b>to such inputs</b>. The viscosity is not even an input, so the operator cannot know that it changed.</p>
+    <h3>More variety</h3>
+    <p>We train the same network again with sizes between 0.2 and 1. The errors for the sizes 0.25, 0.5, 0.75 and 1 are now {{v:d.w25}}, {{v:d.w}}, {{v:d.w75}} and {{v:d.w100}}%. The training data must contain the variety of the later use.</p>
+    <h3>Another grid</h3>
+    <p>Trained with 64 points, the operator has the same error with 32 and with 128 points. This is a real advantage over networks that are tied to a grid. But a finer grid does not add physics. Sakarvadia et al. (2025) trained operators at one resolution and tested them at others: for a turbulent flow the loss changed by a factor of about 10. Where a finer grid shows <b>new small scales</b>, the operator has never seen them.</p>
+  </div><aside>Our solutions are smooth enough for 32 points. This is why it works here.</aside></div>
+</section>
+
+<section class="slide" id="s-range" data-title="Inside and outside the training data">
+  <h2>It learned the data, not the equation</h2>
+  {{fig:range}}
+  <p class="ask">Which of these five failures could be repaired without new data?</p>
+</section>
+
+<!-- ===================================================== symmetry ===================================================== -->
+<section class="page" id="n-symmetry" data-title="Use what you know">
+  <h2>Use what you know</h2>
+  <div class="r"><div>
+    <p>One of the failures is unnecessary. If the whole fluid moves with the constant velocity \(c\), we can move with it. In our frame nothing has changed, and later the result is displaced by \(cT\):</p>
+    {{eq:galilei}}
+    <p>This is <b>Galilean invariance</b>. So we remove the mean before the operator, and put it back after:</p>
+    <table><tr><th>Mean velocity 0.5</th><th>Error</th></tr>
+      <tr><td>operator alone</td><td>{{v:t.c50}}%</td></tr>
+      <tr><td>mean removed and restored</td><td>{{v:t.y50}}%</td></tr></table>
+    <p>Three lines of code repair this failure, without new data and for every \(c\). Training with many mean velocities could also help, but only near the values in the data. Look for such rules first: symmetry, invariance, conservation, dimensional analysis.</p>
+    <h3>Step after step</h3>
+    <p>To go further in time we can apply the operator again to its own output. After one step the error is {{v:r.1}}%, after two {{v:r.2}}%, after three {{v:r.3}}%, and after five {{v:r.5}}%. The errors do not only add up. The output of the first step has fronts and less energy, so it is <b>not like the training data</b>. For the second step the operator is already outside.</p>
+    <p>A network for many time steps must be trained on inputs from all of them, and tested over the whole time of its use.</p>
+  </div><aside>The error decreases below that without a mean, because the reference \(\|u\|\) is larger.<br><br>Subtracting the mean uses a symmetry in the data. Networks can also have a symmetry in their structure. Our Fourier layers have one: a displaced input gives a displaced output.</aside></div>
+  <div class="key">
+    <h3>To remember</h3>
+    <p>Test an operator in the way it will be used: with other sizes, other shapes, and over as many steps.</p>
+  </div>
+  <div class="lines"><span>Notes</span></div>
+</section>
+
+<section class="slide" id="s-symmetry" data-title="Use what you know">
+  <h2>A symmetry in place of data</h2>
+  {{eq:galilei}}
+  <p>Mean velocity 0.5: error {{v:t.c50}}% without, {{v:t.y50}}% with this rule.</p>
+  <p class="ask">Which other rule holds for this equation? Think of \(u\to-u\), \(x\to-x\).</p>
+  <div class="space"><span>Notes</span></div>
+</section>
+
+<!-- ===================================================== cost ===================================================== -->
+<section class="page" id="n-cost" data-title="Is it faster?">
+  <h2>Is it faster?</h2>
+  <div class="r"><div>
+    <p>Operators are often called a thousand times faster than a solver. We follow the rule of the section on surrogate models: compare at equal accuracy, with an efficient method. The simple solver has central differences on 128 points and 32 steps of a Runge–Kutta method.</p>
+    <table><tr><th></th><th>Operator</th><th>Simple solver</th></tr>
+      <tr><td>Error</td><td>{{v:t.n32}}%</td><td>{{v:c.fd}}%</td></tr>
+      <tr><td>Multiplications, about</td><td>\({{v:c.no}}\)</td><td>\({{v:c.fdo}}\)</td></tr>
+      <tr><td>Solutions needed before</td><td>1000</td><td>0</td></tr>
+      <tr><td>Works for another \(\nu\)</td><td>no</td><td>yes</td></tr></table>
+    <p>In one dimension there is <b>no gain</b>. The picture changes when the solver is expensive: many dimensions, many small time steps, or an iteration at each step. The operator takes one large step on a coarse grid. Then a real gain is possible, for many questions of the same kind.</p>
+    <h3>When does it make sense?</h3>
+    <ul>
+      <li>There are thousands of similar questions, as in a design study.</li>
+      <li>An error of some percent is acceptable, or the solver checks the end result.</li>
+      <li>The operator gives a start for the solver, which then needs fewer iterations.</li>
+    </ul>
+  </div><aside>Operator with 32 points, transforms computed as plain sums. With fast transforms it needs somewhat less.<br><br>Solver: three stages per step, five multiplications per point.<br><br>A graphics processor runs both quickly, if both are written for it.</aside></div>
+  <div class="lines"><span>Notes</span></div>
+</section>
+
+<section class="slide" id="s-cost" data-title="Is it faster?">
+  <h2>Same error: which cost?</h2>
+  <table><tr><td></td><td><b>Operator</b></td><td><b>Simple solver</b></td></tr>
+    <tr><td>Error</td><td>{{v:t.n32}}%</td><td>{{v:c.fd}}%</td></tr>
+    <tr><td>Multiplications</td><td>\({{v:c.no}}\)</td><td>\({{v:c.fdo}}\)</td></tr></table>
+  <p class="ask">What has to change in the problem for the operator to win?</p>
+</section>
+
+<section class="page" id="n-explore" data-title="See it change">
+  <h2>See it change</h2>
+  {{fig:live}}
+  <div class="r"><div>
+    <h3>Try this</h3>
+    <ol>
+      <li>Go through some input functions. Where along \(x\) is the error largest?</li>
+      <li>Increase the number of waves from 4 to 5. How does the output fail?</li>
+      <li>Change the size. Between which values is the error below 5%?</li>
+      <li>Add a mean velocity of 0.1. Compare the two errors.</li>
+      <li>Find an input for which removing the mean does not help.</li>
+    </ol>
+  </div><aside>This page evaluates the trained operator with 64 points, and the accurate solver with 128.</aside></div>
+  <div class="lines"><span>What I found</span></div>
+</section>
+
+<section class="slide" id="s-live" data-title="Live: a trained operator">
+  <h2>A trained operator and its solver</h2>
+  {{fig:live}}
+</section>
+
+<!-- ===================================================== shapes ===================================================== -->
+<section class="page" id="n-shapes" data-title="Fixed shapes: DeepONet">
+  <h2>Fixed shapes: DeepONet</h2>
+  <div class="r"><div>
+    <p>Another kind of operator is the <b>DeepONet</b> (Lu et al. 2021). One network, the trunk, learns \(p\) shapes \(\tau_k(x)\). A second one, the branch, reads the input at fixed points and gives the coefficients:</p>
+    {{eq:deeponet}}
+    <p>It can be evaluated at any \(x\), also on irregular meshes. An approximation theorem of Chen and Chen (1995) for operators stands behind it. But the shapes are the <b>same for all inputs</b>. Whatever the branch does, the output stays in the space of the shapes:</p>
+    {{eq:bound}}
+    <p>We know the best shapes: they are the POD modes of the outputs. So we can compute the limit before any training.</p>
+  </div><aside>The theorem says that some network exists. It does not say how large it is, or that a training finds it.<br><br>POD: proper orthogonal decomposition, see the part on data-driven aerodynamics.</aside></div>
+  {{fig:shapes}}
+  <div class="r"><div>
+    <p>With 10 shapes at least {{v:p.10}}% error remain, with 40 shapes {{v:p.40}}%. The reason is the front. It can stand anywhere, and a sum of a few fixed shapes cannot move it. The same holds for shocks, wakes and vortices. For smooth fields with fast decreasing singular values, a DeepONet needs few shapes, and is simple and good.</p>
+    <p>The Fourier operator has no such limit, because \(\sigma\) acts <b>after</b> the sum of waves.</p>
+  </div><aside>Relative errors, averaged over the test data. Shapes from the 1000 training outputs.</aside></div>
+</section>
+
+<section class="slide" id="s-shapes" data-title="Fixed shapes: DeepONet">
+  <h2>DeepONet: a sum of fixed shapes</h2>
+  {{eq:deeponet}}
+  {{fig:shapes}}
+</section>
+
+<!-- ===================================================== attention ===================================================== -->
+<section class="page" id="n-attention" data-title="Attention and transformers">
+  <h2>Attention and transformers</h2>
+  <div class="r"><div>
+    <p>A car or an aircraft has no periodic length and no even grid. Many current networks for such shapes are <b>transformers</b>. Their main part is <b>attention</b>. Every point \(i\) asks all points \(j\), and takes a weighted mean of what they hold:</p>
+    {{eq:attention}}
+    <p>The query \(\boldsymbol q_i\), the key \(\boldsymbol k_j\) and the value \(\boldsymbol v_j\) are learned linear functions of the data at the points. Compare this with a Fourier layer: both are sums over all points. There the weights depend only on the distance between two points. Here they <b>depend on the data</b>, and the points can lie anywhere.</p>
+    <h3>The price</h3>
+    <p>For \(N\) points, attention needs \(N^2\) scores. For a surface with \(10^5\) points these are \(10^{10}\) in each layer. One remedy gathers the points into a small number of learned groups. In the Transolver (Wu et al. 2024) these are slices of points with a similar state, such as all points in a wake. The attention acts between the slices, and the cost grows only in proportion to \(N\).</p>
+    <h3>What the comparisons show</h3>
+    <p>The study CarBench (Elrefaie et al. 2025) trained 11 networks on RANS solutions of about 8000 cars and compared the predicted surface pressure. The best transformers had a relative error of 0.14 to 0.16, the Fourier operator 0.30. Trained on two classes of cars and tested on the third, the error of a transformer was between 0.17 and 0.50. The authors list what their study does not show: it gives no errors of drag and lift, and each network was trained only once.</p>
+  </div><aside>\(d\): number of components of \(\boldsymbol q\) and \(\boldsymbol k\).<br><br>The weights \(a_{ij}\) are positive, and their sum over \(j\) is 1.<br><br>Attention does not know where the points are. Their coordinates have to be part of the data.<br><br>For irregular shapes there are also Fourier operators that map the shape to a regular box.<br><br>State of the literature: December 2026. This field changes fast.</aside></div>
+  <div class="key">
+    <h3>To remember</h3>
+    <p>A small mean error in the field is not yet a good drag. Ask for the quantity that you need.</p>
+  </div>
+</section>
+
+<section class="slide" id="s-attention" data-title="Attention and transformers">
+  <h2>Attention: a mean with learned weights</h2>
+  {{eq:attention}}
+  <div class="c2"><div><h3>Fourier layer</h3><ul><li>Weights depend on the distance</li><li>Regular grid, low cost</li></ul></div><div><h3>Attention</h3><ul><li>Weights depend on the data</li><li>Points anywhere, \(N^2\) scores</li></ul></div></div>
+  <p class="ask">Why must the coordinates be part of the data here?</p>
+</section>
+
+<section class="slide" id="s-summary" data-title="Summary">
+  <h2>Summary</h2>
+  <div class="c2 w"><div>
+    {{eq:op}}
+    {{eq:galilei}}
+  </div><div>
+    <ul><li>An operator maps functions to functions.</li><li>It learns the data, not the equation.</li><li>A known symmetry needs no data.</li><li>Fixed shapes cannot follow a moving front.</li><li>Compare the cost at equal accuracy.</li></ul>
+  </div></div>
+</section>
+
+<section class="slide" id="s-board" data-title="Empty slide">
+  <div class="space all"><span>Work space</span></div>
+</section>
+
+<!-- ===================================================== practice ===================================================== -->
+<section class="page" id="n-practice1" data-title="Practice: waves and weights">
+  <h2>Practice</h2>
+  <p class="intro">Work on the page, then enter your answer. Each problem has hints and a full solution.</p>
+  {{prob:1}}
+  {{prob:2}}
+</section>
+<section class="page" id="n-practice2" data-title="Practice: symmetry and attention">
+  {{prob:3}}
+  {{prob:4}}
+</section>
+<section class="page" id="n-practice3" data-title="Practice: cost and shapes">
+  {{prob:5}}
+  {{prob:6}}
+</section>
+
+<!-- ===================================================== reference ===================================================== -->
+<section class="page" id="n-reference" data-title="Key equations and further reading">
+  <h2>Key equations</h2>
+  <div class="keyeq">
+    <div><h3>Operator and equation</h3>{{tex:op}}{{tex:galilei}}</div>
+    <div><h3>Fixed shapes, diffusion</h3>{{tex:deeponet}}<div>\(\hat u_k(T)=e^{-\nu(2\pi k)^2T}\,\hat u_k(0)\)</div></div>
+  </div>
+  <h3>Symbols</h3>
+  <table class="sym"><tr><td>\(u_0\), \(u\)</td><td>velocity at \(t=0\), later</td><td>\(\mathbf R_k\), \(\mathbf W\)</td><td>learned matrices</td></tr>
+    <tr><td>\(k\), \(K\)</td><td>wave number, number of waves</td><td>\(\sigma\)</td><td>nonlinear function</td></tr>
+    <tr><td>\(b_k\), \(\tau_k\)</td><td>coefficients, shapes</td><td>\(a_{ij}\), \(s_{ij}\)</td><td>weight, score of attention</td></tr></table>
+  <h3>Go further</h3>
+  <ul class="refs">
+    <li><b>Playground:</b> <a href="../playgrounds/leave-the-training-set.html">leave the training set</a>: change the input until the operator fails.</li>
+    <li><b>Colab notebook:</b> <a href="{{notebook}}">Neural operators in PyTorch</a>: a Fourier operator, tests outside of the data, the symmetry, and a DeepONet.</li>
+    <li>Z. Li et al., “Fourier neural operator for parametric partial differential equations,” <i>ICLR</i>, 2021.</li>
+    <li>L. Lu, P. Jin, G. Pang, Z. Zhang and G. E. Karniadakis, “Learning nonlinear operators via DeepONet based on the universal approximation theorem of operators,” <i>Nature Machine Intelligence</i> 3, 2021.</li>
+    <li>H. Wu, H. Luo, H. Wang, J. Wang and M. Long, “Transolver: A fast transformer solver for PDEs on general geometries,” <i>ICML</i>, 2024.</li>
+    <li>M. Sakarvadia et al., “The false promise of zero-shot super-resolution in machine-learned operators,” arXiv:2510.06646, 2025.</li>
+    <li>M. Elrefaie, D. Shu, M. Klenk and F. Ahmed, “CarBench: A comprehensive benchmark for neural surrogates on high-fidelity 3D car aerodynamics,” arXiv:2512.07847, 2025.</li>
+    <li>An example for entry vehicles: B. Tiwari et al., “Data-efficient neural operator surrogates for nonlinear pitch dynamics of blunt-body re-entry vehicles,” <i>Aerospace Science and Technology</i> 177, 112360, 2026, <a href="https://doi.org/10.1016/j.ast.2026.112360">doi:10.1016/j.ast.2026.112360</a>.</li>
+  </ul>
+</section>
