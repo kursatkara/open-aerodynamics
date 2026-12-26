@@ -328,6 +328,18 @@
           "scripts": [
             "gas.js"
           ]
+        },
+        {
+          "slug": "transonic-flow",
+          "title": "Compressibility Corrections and Transonic Flow",
+          "level": "Undergraduate, with two graduate pages",
+          "summary": "How pressures and lift grow with the Mach number, when the flow over a wing first reaches the speed of sound, and what the shocks do then.",
+          "description": "Transonic flow: notes and slides to write on, live figures, practice problems with worked solutions, a playground and a Colab notebook. Prandtl–Glauert and Kármán–Tsien rules, critical Mach number, drag rise, sweep, transonic similarity, buffet.",
+          "playground": "compressibility-corrections",
+          "notebook": "notebooks/transonic-flow.ipynb",
+          "scripts": [
+            "gas.js"
+          ]
         }
       ]
     },
@@ -736,6 +748,18 @@
       "description": "Interactive flat plate and diamond airfoil in supersonic flow: shock-expansion theory for the surface pressures, lift, wave drag and center of pressure, compared with linear theory over angle of attack, thickness and Mach number.",
       "image_alt": "Diamond airfoil at an angle of attack with shocks, expansion fans, streamlines and the resulting force, the pressure coefficient along the chord, the lift curve and a table of coefficients",
       "section": "supersonic-airfoils",
+      "scripts": [
+        "gas.js",
+        "gas-names.js"
+      ]
+    },
+    {
+      "slug": "compressibility-corrections",
+      "title": "Compressibility Corrections",
+      "summary": "Raise the Mach number of an airfoil and watch its pressures grow with the rules of Prandtl-Glauert, Kármán-Tsien and Laitone, up to the critical Mach number.",
+      "description": "Interactive compressibility corrections for subsonic airfoils: the Prandtl-Glauert, Kármán-Tsien and Laitone rules applied to a panel-method pressure distribution, the critical pressure coefficient, and the critical Mach number for several NACA airfoils.",
+      "image_alt": "Airfoil with streamlines, its corrected and incompressible pressure coefficients along the chord with the critical value, and the lowest pressure coefficient against Mach number for three rules",
+      "section": "transonic-flow",
       "scripts": [
         "gas.js",
         "gas-names.js"
