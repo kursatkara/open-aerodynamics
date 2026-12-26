@@ -1,0 +1,19 @@
+{
+  "k": "k=\\frac{\\omega c}{2V_\\infty}=\\frac{\\omega b}{V_\\infty},\\qquad b=\\frac c2",
+  "s": "s=\\frac{V_\\infty t}{b},\\qquad\\omega t=ks",
+  "wave": "\\frac{\\lambda}{c}=\\frac{V_\\infty/f}{c}=\\frac{\\pi}{k}",
+  "upwash": "\\varepsilon(x)=\\alpha-\\frac{\\dot h}{V_\\infty}+\\frac{\\dot\\alpha\\,(x-x_a)}{V_\\infty}",
+  "a01": "A_0=\\alpha-\\frac{\\dot h}{V_\\infty}+\\frac{\\dot\\alpha}{V_\\infty}\\Bigl(\\frac c2-x_a\\Bigr),\\qquad A_1=\\frac{\\dot\\alpha}{V_\\infty}\\,\\frac c2",
+  "quasi": "c_{l,\\text{qs}}=2\\pi\\Bigl(A_0+\\frac{A_1}2\\Bigr)=2\\pi\\,\\varepsilon\\bigl(\\tfrac34c\\bigr)=2\\pi\\,\\alpha_{3/4}",
+  "mass": "L'_a=\\pi\\rho b^2\\bigl(V_\\infty\\dot\\alpha-\\ddot h-ab\\,\\ddot\\alpha\\bigr)",
+  "cla": "c_{l,a}=\\pi\\Bigl(\\frac{b\\dot\\alpha}{V_\\infty}-\\frac{b\\ddot h}{V_\\infty^2}-\\frac{ab^2\\ddot\\alpha}{V_\\infty^2}\\Bigr)",
+  "duhamel": "c_{l,c}(s)=2\\pi\\Bigl[\\alpha_{3/4}(0)\\,\\Phi(s)+\\int_0^s\\frac{d\\alpha_{3/4}}{d\\sigma}\\,\\Phi(s-\\sigma)\\,d\\sigma\\Bigr]",
+  "phi": "\\Phi(s)\\approx1-0.165\\,e^{-0.0455s}-0.335\\,e^{-0.300s}",
+  "theo": "c_l=2\\pi\\,C(k)\\,\\alpha_{3/4}+c_{l,a}",
+  "ck": "C(k)=F+iG=\\frac{H_1^{(2)}(k)}{H_1^{(2)}(k)+iH_0^{(2)}(k)}",
+  "shed": "\\gamma_w(\\xi)=\\hat\\gamma\\,e^{i\\omega t}e^{-ik\\xi},\\qquad\\gamma_w(1)\\,V_\\infty=-\\frac{d\\Gamma}{dt}",
+  "ratio": "C(k)=\\frac{\\displaystyle\\int_1^\\infty\\frac{\\xi}{\\sqrt{\\xi^2-1}}\\,e^{-ik\\xi}d\\xi}{\\displaystyle\\int_1^\\infty\\frac{\\xi+1}{\\sqrt{\\xi^2-1}}\\,e^{-ik\\xi}d\\xi}",
+  "states": "\\frac{dz_i}{ds}=-b_iz_i+A_i\\frac{d\\alpha_{3/4}}{ds},\\qquad c_{l,c}=2\\pi\\bigl(\\alpha_{3/4}-z_1-z_2\\bigr)",
+  "suction": "\\overline{c_t}=\\pi\\,(kh_0/b)^2\\,\\lvert C\\rvert^2",
+  "power": "\\overline{c_P}=\\pi\\,(kh_0/b)^2\\,F,\\qquad\\eta=\\frac{\\overline{c_t}}{\\overline{c_P}}=\\frac{F^2+G^2}{F}"
+}
