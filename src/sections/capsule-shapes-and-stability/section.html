@@ -1,0 +1,353 @@
+<!-- One source for the notes and the slides. The comment at the top of ../thin-airfoil-theory/section.html lists what can be used. -->
+
+<!-- ===================================================== the idea ===================================================== -->
+<section class="page" id="n-idea" data-title="The idea">
+  <div class="first">
+    <p class="eyebrow">Entry vehicles</p>
+    <h1>Capsule Shapes and Static Stability</h1>
+    <dl class="facts">
+      <div><dt>Level</dt><dd>Undergraduate. Two pages near the end are for graduate students.</dd></div>
+      <div><dt>Before you start</dt><dd>Pressure coefficient, bow shocks, and the ballistic coefficient from the section on ballistic entry.</dd></div>
+      <div><dt>Afterwards you can</dt><dd>estimate the drag, lift and moment of a capsule from its shape, find its trim angle from the center of gravity, and tell whether it can also fly backward.</dd></div>
+    </dl>
+  </div>
+  <div class="r"><div>
+    <h2>The idea</h2>
+    <p>A capsule has no wings and no fins. Still it holds its heat shield forward, and Viking, Apollo and the Mars Science Laboratory even flew with lift. Both come from the pressure on the heat shield and from the place of the center of gravity.</p>
+  </div><aside>In all figures the stream comes from the left. A positive angle of attack \(\alpha\) lifts the nose.</aside></div>
+  {{fig:pressure}}
+  <div class="r"><div>
+    <p>Move the angle and look at three things. The pressure acts at a right angle to the surface, so the resultant stays close to the <b>axis of the capsule</b>, not to the stream. When the nose points <b>down</b>, the lift points <b>up</b>. And the line of the resultant crosses the axis far behind the heat shield, even behind the whole capsule.</p>
+  </div></div>
+</section>
+
+<section class="slide title" id="s-title" data-title="Capsule shapes and static stability">
+  <p class="eyebrow">Entry vehicles</p>
+  <h2>Capsule Shapes and Static Stability</h2>
+  <p class="big">What holds the heat shield forward?</p>
+  {{fig:pressure}}
+</section>
+
+<!-- ===================================================== Newton ===================================================== -->
+<section class="page" id="n-newton" data-title="Pressure from Newton's picture">
+  <h2>Pressure from Newton’s picture</h2>
+  <div class="pair"><div>
+    <p>At high Mach numbers the bow shock lies close to the body, and the air reaches the wall almost undisturbed. Newton’s picture of a fluid then works surprisingly well: each stream hits the wall, loses its velocity component normal to it, and slides along it.</p>
+    <p>\(\delta\) is the angle between the wall and the stream.</p>
+  </div>{{fig:plate}}</div>
+  <div class="r"><div>
+    <p>A wall of the area \(A\) catches the mass flow \(\rho VA\sin\delta\). Each kilogram loses the normal velocity \(V\sin\delta\). So the pressure rises by \(\rho V^2\sin^2\delta\), and \(C_p=2\sin^2\delta\). Parts of the wall that do not see the stream get \(C_p=0\).</p>
+    <p>The form is right, the factor 2 a little too large. L. Lees proposed to replace it by the pressure at the stagnation point, which can be calculated:</p>
+    {{eq:newton}}
+    <h3>The pressure at the stagnation point</h3>
+    <p>Across a strong normal shock the density rises from \(\rho_\infty\) to \(\rho_2\). With \(\varepsilon=\rho_\infty/\rho_2\), conservation of mass gives the velocity \(\varepsilon V\) behind it, and momentum gives the pressure \(p_2\approx\rho_\infty V^2(1-\varepsilon)\). The slow air then comes to rest, almost without a change of density, and adds \(\tfrac12\rho_2(\varepsilon V)^2=\tfrac12\varepsilon\rho_\infty V^2\). The sum, divided by \(\tfrac12\rho_\infty V^2\):</p>
+    {{eq:cpmax}}
+    <p>For air with \(\gamma=1.4\), \(\varepsilon=1/6\) and \(C_{p,\max}={{v:air.lim}}\). The exact limit, with compression, is {{v:air.ex}}, the value we use for wind tunnels. In flight the hot gas dissociates, \(\varepsilon\) falls, and \(C_{p,\max}\) comes closer to 2.</p>
+    <div class="key"><b>To remember.</b> \(C_p=C_{p,\max}\sin^2\delta\). Only the angle of the wall counts, not what lies upstream of it. This makes the theory simple, and it is also its weakness.</div>
+  </div><aside>The approximation needs \(M_\infty^2\gg1\), so that \(p_\infty\) can be left out. In the hypersonic part of an entry the Mach number is above 5.</aside></div>
+</section>
+
+<section class="slide" id="s-newton" data-title="Newton's picture">
+  <h2>Only the angle of the wall counts</h2>
+  <div class="c2"><div>
+    {{eq:newton}}
+    {{eq:cpmax}}
+    <p>Air with \(\gamma=1.4\): {{v:air.ex}}. Hot gas in flight: closer to 2.</p>
+  </div><div>{{fig:plate}}</div></div>
+</section>
+
+<!-- ===================================================== shapes ===================================================== -->
+<section class="page" id="n-shape" data-title="Sphere-cones">
+  <h2>Sphere-cones</h2>
+  <div class="r"><div>
+    <p>Most probes have a cone with the half angle \(\theta\), rounded to a sphere at the nose. \(R\) is the radius of the base and \(b=R_n/R\) the relative size of the nose. In body axes the force has the axial part \(C_A\) and the normal part \(C_N\). Newton’s pressure, added up over the surface, gives for \(\alpha=0\) and for the slope there</p>
+    {{eq:CA}}
+    {{eq:CNa}}
+  </div><aside>\(b\cos\theta\) is where the sphere meets the cone, as a fraction of \(R\). The graduate page on rings derives both formulas in a few lines.</aside></div>
+  {{fig:shape}}
+  <h3>Example 1: the shape of Viking</h3>
+  <div class="r"><div>
+    <p class="problem">Viking had \(\theta=70^\circ\) and \(b=0.5\). Find \(C_A\) and \(C_{N\alpha}\) for a wind tunnel with air.</p>
+    <p>\(\sin^270^\circ={{v:e1.s2}}\) and \(\tfrac{0.25}2\cos^470^\circ={{v:e1.c4}}\), so \(C_A={{v:air.ex}}({{v:e1.k}})=\mathbf{{{v:e1.A}}}\) and \(C_{N\alpha}=\mathbf{{{v:e1.N}}}\) per radian. The nose hardly matters for the drag of so blunt a cone.</p>
+    <p>All vehicles for Mars since then have used this shape. For Pathfinder \(C_D=1.718\) was computed with the full equations at 4.5 km/s. With \(C_{p,\max}=1.94\) for hot carbon dioxide Newton gives {{v:e1.mars}}.</p>
+  </div><aside>Coefficients use the base area \(S=\pi d^2/4\) and the diameter \(d\).</aside></div>
+</section>
+
+<section class="slide" id="s-shape" data-title="Live: sphere-cones">
+  <h2>From the shape to the coefficients</h2>
+  {{fig:shape}}
+</section>
+
+<section class="slide" id="s-example1" data-title="Example 1">
+  <h2>Example 1: the drag of Viking</h2>
+  <p>\(\theta=70^\circ\), \(b=0.5\), \(C_{p,\max}={{v:air.ex}}\). Find \(C_A\) and \(C_{N\alpha}\).</p>
+  {{eq:CA}}
+  <div class="space tall"><span>Solution</span></div>
+  <p class="foot">Answers: {{v:e1.A}}, {{v:e1.N}} per radian</p>
+</section>
+
+<!-- ===================================================== lift ===================================================== -->
+<section class="page" id="n-lift" data-title="Lift points the other way">
+  <h2>Lift points the other way</h2>
+  <div class="pair"><div>
+    <p>Lift and drag are the parts of the same force across and along the stream:</p>
+    {{eq:CL}}
+    {{eq:CD}}
+    <p>For small angles \(C_L\approx C_{N\alpha}\alpha-C_A\alpha\), so</p>
+    {{eq:CLa}}
+  </div>{{fig:lift}}</div>
+  <div class="r"><div>
+    <p>An airfoil has a large \(C_{N\alpha}\) and almost no axial force. For a blunt body it is the other way round. Its force points along its axis, and when the axis tilts, the large axial force tilts with it. Nose up then means lift <b>down</b>.</p>
+    <p>For a sharp cone \(C_A=C_{p,\max}\sin^2\theta\) and \(C_{N\alpha}=C_{p,\max}\cos^2\theta\). The lift slope is \(C_{p,\max}\cos2\theta\), and changes its sign at \(\theta=45^\circ\). For Viking \(C_{L\alpha}={{v:e1.N}}-{{v:e1.A}}=\mathbf{{{v:e1.L}}}\) per radian. At \(\alpha=10^\circ\) this is \(C_L\approx{{v:e1.10}}\).</p>
+    <div class="key"><b>To remember.</b> A capsule flies with the nose <b>down</b> to get lift <b>up</b>. Its lift is a tilted drag.</div>
+    <p>The sign of \(C_{L\alpha}\) has a second effect. When a wing pitches up it is lifted, and this motion damps the pitching. With a negative slope the motion feeds it. The section on dynamic stability takes this up.</p>
+  </div><aside>\(L/D\) of a capsule is small: 0.18 for Viking and 0.24 for the Mars Science Laboratory, which flew at 16°.</aside></div>
+  <div class="lines"><span>Draw the force on a flat disk at 20°, and split it into lift and drag</span></div>
+</section>
+
+<section class="slide" id="s-lift" data-title="Lift points the other way">
+  <h2>Nose down, lift up</h2>
+  <div class="c2"><div>
+    {{eq:CLa}}
+    <p>Sharp cone: \(C_{L\alpha}=C_{p,\max}\cos2\theta\).</p>
+    <p class="ask">What is the lift slope of a flat disk?</p>
+  </div><div>{{fig:lift}}</div></div>
+</section>
+
+<!-- ===================================================== center of pressure ===================================================== -->
+<section class="page" id="n-stable" data-title="Static stability">
+  <h2>Static stability</h2>
+  <div class="r"><div>
+    <p>The <b>center of pressure</b> is the point where the line of the force crosses the axis. A body is <b>statically stable</b> if it turns back after a small disturbance: a positive \(\alpha\) must give a negative, nose-down moment about the center of gravity.</p>
+    {{eq:Cma}}
+    <p>With \(C_{N\alpha}>0\) the center of pressure has to lie <b>behind</b> the center of gravity.</p>
+    <p>Where does it lie? The pressure on each piece of the surface acts along the normal there. Follow the normals to the axis: the center of pressure is an average of the points where they cross it. For a sphere all normals meet at its center. On a blunt cone they cross behind the body, and beyond 45° the farther the blunter it is:</p>
+    {{eq:xcp}}
+  </div><aside>\(x\) runs from the nose toward the back. For a spherical heat shield, like the one of Apollo, the center of pressure is the center of the sphere, 1.2 diameters behind the nose.</aside></div>
+  <table><tr><th>Sharp cone</th><th>Length of the cone</th><th>Center of pressure</th></tr>
+    <tr><td>\(\theta=30^\circ\)</td><td>{{v:s.l30}} \(d\)</td><td>{{v:s.x30}} \(d\)</td></tr>
+    <tr><td>\(\theta=60^\circ\)</td><td>{{v:s.l60}} \(d\)</td><td>{{v:s.x60}} \(d\)</td></tr>
+    <tr><td>\(\theta=70^\circ\)</td><td>{{v:s.l70}} \(d\)</td><td>{{v:s.x70}} \(d\)</td></tr></table>
+  <div class="r"><div>
+    <p>The force on a cone of 70° acts as if it were applied a whole diameter behind the tip, five times the length of the cone. This is why a capsule is stable without fins, although its center of gravity lies behind most of the heat shield.</p>
+    <div class="key"><b>To remember.</b> For cones beyond 45°, the blunter the heat shield, the farther back its center of pressure. But \(C_{N\alpha}\) falls too, so the moment \(C_{N\alpha}(x_{cp}-x_{cg})\) does not grow without limit.</div>
+    <p>A flat disk is the extreme case. Its center of pressure is at infinity, its normal force is zero, and Newton gives no moment at all.</p>
+  </div><aside>On a real disk the pressure is not uniform, and a small moment remains.</aside></div>
+  <div class="lines"><span>Find \(C_{N\alpha}x_{cp}/d\) of a sharp cone from its tip, and sketch it against \(\theta\)</span></div>
+</section>
+
+<section class="slide" id="s-stable" data-title="Static stability">
+  <h2>The normals meet far behind the capsule</h2>
+  <div class="c2 w"><div>
+    {{eq:Cma}}
+    {{eq:xcp}}
+    <p>70°: {{v:s.x70}} \(d\) from the tip, for a cone only {{v:s.l70}} \(d\) long.</p>
+    <p class="ask">Where is the center of pressure of a spherical heat shield?</p>
+  </div><div class="space"><span>Draw normals on a cone of 30° and one of 70°</span></div></div>
+</section>
+
+<!-- ===================================================== trim ===================================================== -->
+<section class="page" id="n-trim" data-title="Trim by an offset center of gravity">
+  <h2>Trim by an offset center of gravity</h2>
+  {{fig:moment}}
+  <div class="r"><div>
+    <p>Put the center of gravity a little off the axis, at \(z_{cg}\). The axial force now has a lever arm. In the linear range</p>
+    {{eq:Cm}}
+    <p>and \(C_m=0\) gives the <b>trim angle</b>:</p>
+    {{eq:trim}}
+    <p>\(C_{m\alpha}\) is negative, so a center of gravity above the axis gives a nose-down trim angle, and with it lift upward. No flap and no jet has to hold the angle.</p>
+  </div><aside>\(z\) points up when \(\alpha=0\). In the resultant’s view the capsule turns until the force passes through the center of gravity.</aside></div>
+  <h3>Example 2: trim of Viking</h3>
+  <div class="r"><div>
+    <p class="problem">Viking had its center of gravity at \(x_{cg}=0.2209d\) and \(z_{cg}=0.0133d\), with \(d=3.5\) m. Find \(C_{m\alpha}\), the trim angle and \(L/D\) from Newton’s theory. The design values were 11.1° and 0.18.</p>
+    <p>The center of pressure of the blunted cone is at {{v:e1.x}} \(d\) from its nose. \(C_{m\alpha}=-{{v:e1.N}}({{v:e2.d}})=\mathbf{{{v:e2.m}}}\) per radian, or {{v:e2.md}} per degree. The offset is only {{v:e2.z}} mm. By {{ref:trim}} \(|\alpha_T|={{v:e1.A}}(0.0133)/{{v:e2.mp}}\), or <b>{{v:e2.lin}}°</b>, nose down. The full integration also gives {{v:e2.a}}°, with \(L/D=\mathbf{{{v:e2.LD}}}\).</p>
+  </div></div>
+</section>
+
+<section class="slide" id="s-moment" data-title="Live: moment and trim">
+  <h2>The center of gravity sets the angle</h2>
+  {{fig:moment}}
+</section>
+
+<section class="slide" id="s-trim" data-title="Trim">
+  <h2>Trim: the force passes through the center of gravity</h2>
+  <div class="c2"><div>
+    {{eq:Cm}}
+    {{eq:trim}}
+    <p>and for small angles</p>
+    {{eq:LD}}
+  </div><div class="space"><span>Viking: \(z_{cg}=0.0133d\), \(C_{m\alpha}={{v:e2.m}}\). Find \(\alpha_T\)</span></div></div>
+</section>
+
+<!-- ===================================================== tunnel ===================================================== -->
+<section class="page" id="n-tunnel" data-title="Newton against the wind tunnel">
+  <h2>Newton against the wind tunnel</h2>
+  <div class="r"><div>
+    <p>Models of the Viking capsule were tested at Mach 6 and Mach 10.35. The table compares the values at the measured trim angle with Newton’s theory at 11.05°, for the same center of gravity.</p>
+  </div><aside>Measured values from K. T. Edquist, NASA Langley, 2006, tables 5 and 6.</aside></div>
+  <table><tr><th></th><th>Mach 6</th><th>Mach 10.35</th><th>Newton</th></tr>
+    <tr><td>Angle of attack</td><td>11.05°</td><td>11.21°</td><td>11.05°</td></tr>
+    <tr><td>Axial force \(C_A\)</td><td>1.555</td><td>1.564</td><td>{{v:n.CA}}</td></tr>
+    <tr><td>Normal force \(C_N\)</td><td>0.0261</td><td>0.0259</td><td>{{v:n.CN}}</td></tr>
+    <tr><td>Lift \(C_L\)</td><td>−0.2723</td><td>−0.2786</td><td>{{v:n.CL}}</td></tr>
+    <tr><td>Drag \(C_D\)</td><td>1.531</td><td>1.539</td><td>{{v:n.CD}}</td></tr>
+    <tr><td>\(L/D\)</td><td>−0.178</td><td>−0.181</td><td>{{v:n.LD}}</td></tr>
+    <tr><td>Slope \(C_{m\alpha}\), per degree</td><td>−0.00198</td><td>−0.00210</td><td>{{v:n.m}}</td></tr></table>
+  <div class="r"><div>
+    <p><b>What works.</b> The axial force is right to {{v:n.CA%}}%, and with it drag, lift and \(L/D\) <b>at a given angle</b>, because all three come from the axial force.</p>
+    <p><b>What fails.</b> The normal force is {{v:n.CN%}}% too large, and the stability {{v:n.m%}}% too large. Newton’s capsule holds its axis too firmly, and so it trims at {{v:e2.a}}° in place of 11°. With the measured slope {{ref:trim}} gives {{v:n.fix}}°, close to the test.</p>
+    <p><b>Why.</b> The layer behind the bow shock of so blunt a body is subsonic. There the pressure at a point depends on the whole shape and not on the local slope alone. Newton has one constant pressure on the cone. In the real flow the pressure falls toward the shoulder, where the air accelerates to the speed of sound. The axial force is a sum over the whole face and hardly notices. The normal force is a small difference between the upper and the lower side, and it does.</p>
+    <div class="key"><b>To remember.</b> Trust Newton for drag, and for \(L/D\) at a known angle. Do not trust it for the trim angle of a very blunt body. That needs a test or a solution of the flow equations.</div>
+    <p>In flight the trim angle of Viking 1 grew from 10.5° to 12° between Mach 25 and Mach 14, with \(L/D\) between 0.16 and 0.19.</p>
+  </div><aside>One millimeter of offset changes the trim angle of Viking by about {{v:e2.mm}}°. This is why capsules carry ballast, and why a heat shield that burns off unevenly matters.</aside></div>
+</section>
+
+<section class="slide" id="s-tunnel" data-title="Newton against the wind tunnel">
+  <h2>Right for the drag, wrong for the trim</h2>
+  <div class="c2"><div>
+    <table><tr><th>Viking, 11.05°</th><th>Mach 6</th><th>Newton</th></tr><tr><td>\(C_A\)</td><td>1.555</td><td>{{v:n.CA}}</td></tr><tr><td>\(C_N\)</td><td>0.0261</td><td>{{v:n.CN}}</td></tr><tr><td>\(L/D\)</td><td>−0.178</td><td>{{v:n.LD}}</td></tr><tr><td>\(C_{m\alpha}\), 1/°</td><td>−0.00198</td><td>{{v:n.m}}</td></tr></table>
+    <p class="ask">Why is the normal force so much harder to predict than the axial force?</p>
+  </div><div class="space"><span>Sketch the pressure from shoulder to shoulder</span></div></div>
+</section>
+
+<!-- ===================================================== backward ===================================================== -->
+<section class="page" id="n-turn" data-title="Can it fly backward?">
+  <h2>Can it fly backward?</h2>
+  {{fig:turn}}
+  <div class="r"><div>
+    <p>Before entry there is no air to hold the attitude. A probe that has lost its attitude control may arrive tumbling, or with its back forward. Then its unprotected side would be heated.</p>
+    <p>The orange curve shows a capsule with a conical back cover. The moment is negative at small angles: the capsule turns back to nose forward. Beyond about {{v:e3.turn}}° it is positive and turns the capsule the other way, to 180°. This is a second stable position. Tests with the Apollo capsule found one with its tip forward, near 50° from the tip, and a series of flaps and strakes was tried against it. Viking, Pathfinder and Galileo were stable in hypersonic flow both ways.</p>
+    <h3>Example 3: a back that leaves no choice</h3>
+    <p>Replace the back by part of a sphere with its center <b>at the center of gravity</b>. All its normals pass through this point, so its pressure can never produce a moment. Only the heat shield can. The blue curve has no place where it is positive, and any small disturbance turns the probe around. The Mars Microprobes of 1999 had this shape, with a cone of 45° in front.</p>
+    <div class="key"><b>To remember.</b> Pressure on a sphere makes no moment about its center. A back shaped like this allows only one stable position.</div>
+  </div><aside>Newton’s theory, center of gravity of the probe at {{v:e3.xc}} \(d\). At small angles from 180° the moment of the probe is zero in this theory. Then it is the small effects that decide.</aside></div>
+</section>
+
+<section class="slide" id="s-turn" data-title="Live: a full turn">
+  <h2>Can it fly backward?</h2>
+  {{fig:turn}}
+</section>
+
+<!-- ===================================================== graduate ===================================================== -->
+<section class="page" id="n-rings" data-title="Graduate: rings and normals">
+  <p class="eyebrow">Graduate</p>
+  <h2>Rings and normals: all coefficients in three averages</h2>
+  <div class="pair"><div>
+    <p>Take any body of revolution with the outline \(r(x)\) and the local angle \(\tan\delta=dr/dx\), and a stream that reaches all of its front. At a small angle of attack the normal velocity at the polar angle \(\phi\), counted from the windward side, is \(V(\sin\delta+\alpha\cos\delta\cos\phi)\). To first order</p>
+    <div class="eq">\[ \frac{C_p}{C_{p,\max}}=\sin^2\delta+2\alpha\sin\delta\cos\delta\cos\phi \]</div>
+  </div>{{fig:ring}}</div>
+  <div class="r"><div>
+    <p>A ring has the surface \(r\,d\phi\,ds\) with \(dr=\sin\delta\,ds\). Its axial force is \(C_p\sin\delta\), its normal force \(C_p\cos\delta\cos\phi\). Integration over \(\phi\) and division by \(\pi R^2\) turns everything into averages over the <b>base area</b>, \(\langle f\rangle=\int_0^R f\,2r\,dr/R^2\):</p>
+    {{eq:meanA}}
+    {{eq:meanN}}
+    <p>The two add up to a constant, for <b>every</b> shape:</p>
+    {{eq:sum}}
+    <p>So \(C_{L\alpha}=C_{p,\max}-2C_A\). The lift slope is negative as soon as \(C_A>C_{p,\max}/2\). A hemisphere has exactly \(C_A=C_{p,\max}/2\), and by symmetry no lift at all.</p>
+    <p>The force on a surface element acts along the normal, which crosses the axis at \(x+r\tan\delta\). Its moment about this point is zero. The whole normal force therefore acts at the average</p>
+    {{eq:center}}
+    <p>For a sphere the bracket is the constant \(R_n\). For a sharp cone \(\delta=\theta\) is constant, \(x=r/\tan\theta\), and \(\langle r\rangle=\tfrac23R\) gives \(x_{cp}=\tfrac23R(\cot\theta+\tan\theta)\), which is {{ref:xcp}}. For the sphere-cone split the averages at \(r=R_n\cos\theta\).</p>
+  </div><aside>The rule fails when part of the front turns away from the stream, for a cone at \(\alpha>\theta\). For a body with a curved outline there is a correction for the centrifugal force in the layer (Busemann), which modified Newtonian theory leaves out.</aside></div>
+  <div class="lines"><span>Derive {{ref:CA}} from {{ref:meanA}}</span></div>
+</section>
+
+<section class="slide" id="s-rings" data-title="Graduate: rings and normals">
+  <p class="eyebrow">Graduate</p>
+  <h2>Three averages over the base area</h2>
+  <div class="c2"><div>
+    {{eq:meanA}}
+    {{eq:meanN}}
+    {{eq:sum}}
+    {{eq:center}}
+  </div><div>{{fig:ring}}</div></div>
+</section>
+
+<section class="page" id="n-gas" data-title="Graduate: hot gas and the sonic line">
+  <p class="eyebrow">Graduate</p>
+  <h2>Hot gas and the sonic line</h2>
+  <div class="r"><div>
+    <h3>The density ratio</h3>
+    <p>At entry speed the gas dissociates. This takes up energy that would otherwise raise the temperature. The pressure behind the shock is fixed by momentum, so the density rises: \(\varepsilon\) falls from 1/6 to about 0.05 to 0.1. Two things follow.</p>
+    <ul>
+      <li>\(C_{p,\max}=2-\varepsilon\) grows. For \(\varepsilon=0.055\) it is {{v:co2}}, which is {{v:g.r}}% more than the {{v:air.lim}} of a perfect gas. The higher \(C_A\) that Viking showed in flight was attributed to such effects of carbon dioxide.</li>
+      <li>The shock moves closer to the body, since its distance is roughly proportional to \(\varepsilon R_n\).</li>
+    </ul>
+    <p>A tunnel with cold air has neither the right \(\varepsilon\) nor the right distance of the shock, even at the right Mach number.</p>
+    <h3>The sonic line</h3>
+    <p>Air that expands from the stagnation point becomes sonic where \(p/p_0={{v:g.star}}\) for \(\gamma=1.4\). With Newton’s pressure this is the place where \(\sin^2\delta={{v:g.star}}\), or \(\delta={{v:g.th}}^\circ\). A cone of 70° has \(\sin^2\theta={{v:g.70}}\): the layer stays subsonic until the shoulder. A cone of 45° has {{v:g.45}}, just below the limit: the flow becomes supersonic on the nose already.</p>
+    <p>If the subsonic region ends at the nose, the shoulder cannot influence the pressure on the cone. If it reaches to the shoulder, it does. Close to the limit a small change of the state of the gas moves the sonic line over a long distance, and the pressure and the moment change with it.</p>
+    <ul>
+      <li>For the Mars Microprobe, with its cone of 45°, the sonic line moves from the nose to the shoulder between Mach 5 and Mach 2. The axial force rises, and the static stability falls.</li>
+      <li>For Pathfinder computations predicted narrow ranges of speed with \(C_{m\alpha}>0\) at small angles, near \(\alpha=0\). The movement of the sonic line, caused by the chemistry of the gas, was given as the reason. Such instabilities were later seen in flight, for Pathfinder and for the Mars Exploration Rovers. They are bounded: the capsule trims at a small angle and swings back when the range has passed.</li>
+    </ul>
+    <p>Newton’s theory knows none of this. Where it is wrong, the cause is almost always that the pressure is not local.</p>
+  </div><aside>Sources: K. T. Edquist (2006) for Viking and the statements on Pathfinder; R. A. Mitcheltree and others (1997) for the Microprobe. The original study of Pathfinder is by P. A. Gnoffo and others.</aside></div>
+</section>
+
+<section class="slide" id="s-gas" data-title="Graduate: the sonic line">
+  <p class="eyebrow">Graduate</p>
+  <h2>Where does the subsonic region end?</h2>
+  <div class="c2"><div>
+    <p>Sonic for \(p/p_0={{v:g.star}}\), so in Newton’s theory at \(\delta={{v:g.th}}^\circ\).</p>
+    <ul><li>70° cone: subsonic to the shoulder.</li><li>45° cone: close to the limit.</li><li>Hot gas: \(\varepsilon\) smaller, \(C_{p,\max}\) up to {{v:co2}}.</li></ul>
+  </div><div class="space"><span>Sketch the sonic line for 45° and for 70°</span></div></div>
+</section>
+
+<section class="slide" id="s-summary" data-title="Summary">
+  <h2>Summary</h2>
+  <div class="c2"><div>
+    {{eq:newton}}
+    {{eq:CLa}}
+    {{eq:Cma}}
+    {{eq:trim}}
+  </div><div>
+    <ul><li>The force on a capsule points along its axis.</li><li>Nose down gives lift up.</li><li>The center of pressure lies far behind the heat shield.</li><li>A small offset of the center of gravity sets the trim angle.</li><li>Newton: good for drag, not for the trim of very blunt bodies.</li><li>A sphere around the center of gravity makes no moment.</li></ul>
+  </div></div>
+</section>
+
+<section class="slide" id="s-board" data-title="Empty slide">
+  <div class="space all"><span>Work space</span></div>
+</section>
+
+<!-- ===================================================== practice ===================================================== -->
+<section class="page" id="n-practice1" data-title="Practice: pressure and forces">
+  <h2>Practice</h2>
+  <p class="intro">Work on the page, then enter your answer. Each problem has hints and a full solution. Use \(C_{p,\max}=1.84\) unless another value is given.</p>
+  {{prob:1}}
+  {{prob:2}}
+</section>
+<section class="page" id="n-practice2" data-title="Practice: stability and trim">
+  {{prob:3}}
+  {{prob:4}}
+</section>
+<section class="page" id="n-practice3" data-title="Practice: spherical surfaces">
+  {{prob:5}}
+  {{prob:6}}
+</section>
+<section class="page" id="n-practice4" data-title="Practice: graduate">
+  {{prob:7}}
+  {{prob:8}}
+</section>
+
+<!-- ===================================================== reference ===================================================== -->
+<section class="page" id="n-reference" data-title="Key equations and further reading">
+  <h2>Key equations</h2>
+  <div class="keyeq">
+    <div><h3>Forces</h3>{{tex:newton}}{{tex:cpmax}}{{tex:CLa}}{{tex:sum}}</div>
+    <div><h3>Moment</h3>{{tex:Cma}}{{tex:trim}}{{tex:center}}</div>
+  </div>
+  <h3>Symbols</h3>
+  <table class="sym"><tr><td>\(\delta\), \(\theta\)</td><td>angle of the wall to the stream, half angle of the cone</td><td>\(b\)</td><td>nose radius over base radius</td></tr>
+    <tr><td>\(C_A\), \(C_N\)</td><td>axial and normal force coefficients, body axes</td><td>\(\varepsilon\)</td><td>density ratio across the shock, less than 1</td></tr>
+    <tr><td>\(C_{N\alpha}\), \(C_{L\alpha}\), \(C_{m\alpha}\)</td><td>derivatives by \(\alpha\), per radian</td><td>\(\alpha_T\)</td><td>trim angle</td></tr>
+    <tr><td>\(x_{cp}\), \(x_{cg}\), \(z_{cg}\)</td><td>center of pressure and center of gravity, from the nose and from the axis</td><td>\(\langle\;\rangle\)</td><td>average over the base area</td></tr></table>
+  <h3>Go further</h3>
+  <ul class="refs">
+    <li><b>Playground:</b> <a href="../playgrounds/capsule-shapes.html">change the shape and the center of gravity of a capsule</a>.</li>
+    <li><b>Colab notebook:</b> <a href="{{notebook}}">Newtonian aerodynamics in Python</a>: integrate any outline, compare with Viking, find trim angles.</li>
+    <li>K. T. Edquist, <i>Computations of Viking Lander Capsule Hypersonic Aerodynamics with Comparisons to Ground and Flight Data</i>, NASA Langley Research Center, 2006, NTRS 20060047743.</li>
+    <li>R. A. Mitcheltree and others, <i>Aerodynamics of the Mars Microprobe Entry Vehicles</i>, AIAA 97-3658.</li>
+    <li>R. E. Graham, J. E. Hughes and W. C. Moseley, <i>Aerodynamic Stability Characteristics of the Apollo Command Module</i>, NASA TN D-4688, 1968. The second trim position.</li>
+    <li>J. N. Moss and others, <i>Mars Pathfinder Rarefied Aerodynamics: Computations and Measurements</i>, AIAA 98-0298. The drag coefficient of Pathfinder.</li>
+    <li>P. A. Gnoffo and others, <i>Influence of Sonic-Line Location on Mars Pathfinder Probe Aerothermodynamics</i>, Journal of Spacecraft and Rockets 33, 1996, pp. 169–177.</li>
+  </ul>
+</section>
