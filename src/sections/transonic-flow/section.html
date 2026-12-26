@@ -1,0 +1,277 @@
+<!-- One source for the notes and the slides. The comment at the top of ../thin-airfoil-theory/section.html lists what can be used. -->
+
+<!-- ===================================================== the idea ===================================================== -->
+<section class="page" id="n-idea" data-title="The idea">
+  <div class="first">
+    <p class="eyebrow">Compressible flow</p>
+    <h1>Compressibility Corrections and Transonic Flow</h1>
+    <dl class="facts">
+      <div><dt>Level</dt><dd>Undergraduate. Two pages near the end are for graduate students.</dd></div>
+      <div><dt>Before you start</dt><dd><a href="isentropic-flow.html">Isentropic flow</a>, and the pressure coefficient of an airfoil in incompressible flow.</dd></div>
+      <div><dt>Afterwards you can</dt><dd>correct pressure and lift for the Mach number, find the critical Mach number, and choose thickness and sweep for a cruise Mach number.</dd></div>
+    </dl>
+  </div>
+  <div class="r"><div>
+    <h2>The idea</h2>
+    <p>Air speeds up over a wing. So an airplane at Mach 0.8 can have supersonic flow on its wings, although it flies slower than sound. The flight Mach number at which some point first reaches the speed of sound is the <b>critical Mach number</b> \(M_{cr}\).</p>
+  </div><aside>Below \(M_{cr}\) the flow is smooth, and corrections of incompressible results work. Above it there are shocks, and they do not.</aside></div>
+  {{fig:pockets}}
+  <div class="r"><div>
+    <p>The figure shows a thin section, 6% thick, computed for three Mach numbers. Gray is faster than sound.</p>
+    <ul>
+      <li>At {{v:k.m0}} it is subsonic everywhere.</li>
+      <li>At {{v:k.m1}} a supersonic region stands on each side. It ends in a <b>shock</b>.</li>
+      <li>At {{v:k.m2}} the region reaches out beyond the figure, and the shock is strong.</li>
+    </ul>
+    <p>The shocks raise the drag steeply. Passenger airplanes cruise just below this rise, because the product of speed and lift-to-drag ratio is largest there.</p>
+    <div class="key"><b>To remember.</b> Up to about Mach 0.3 the density hardly matters. Up to \(M_{cr}\) a correction is enough. Beyond it a shock decides.</div>
+  </div><aside>The flow is <b>transonic</b> when subsonic and supersonic regions exist together, for thin wings roughly from Mach 0.8 to 1.2.</aside></div>
+</section>
+
+<section class="slide title" id="s-title" data-title="Compressibility corrections and transonic flow">
+  <p class="eyebrow">Compressible flow</p>
+  <h2>Compressibility Corrections and Transonic Flow</h2>
+  <p class="big">Why do airliners all fly at about Mach 0.8?</p>
+  {{fig:pockets}}
+</section>
+
+<!-- ===================================================== Prandtl-Glauert ===================================================== -->
+<section class="page" id="n-rule" data-title="The Prandtl–Glauert rule">
+  <h2>The Prandtl–Glauert rule</h2>
+  <div class="r"><div>
+    <p>For a thin airfoil write the velocity as \(V_\infty\) plus a small part with the potential \(\phi\). If products of small terms are left out, mass and momentum give</p>
+    {{eq:lin}}
+    <p>Only the factor \(1-M_\infty^2\) differs from incompressible flow. Stretch the distance across the stream, \(\eta=y\sqrt{1-M_\infty^2}\), and the equation becomes that of Laplace. So every solution for incompressible flow gives one for subsonic flow:</p>
+    {{eq:pg}}
+    <p>The subscript 0 means the same airfoil at the same angle in incompressible flow. Moment and lift-curve slope grow by the same factor. The slope of a thin airfoil is \(2\pi/\sqrt{1-M_\infty^2}\).</p>
+  </div><aside>The factor is 1.05 at Mach 0.3, 1.25 at 0.6 and 1.67 at 0.8.<br><br>The drag of a smooth subsonic flow without friction stays zero.</aside></div>
+  <h2>Better rules</h2>
+  <div class="r"><div>
+    <p>Near a suction peak the disturbance is not small, and the local Mach number is higher than \(M_\infty\). The rule of <b>Kármán and Tsien</b> takes part of this into account:</p>
+    {{eq:kt}}
+    <p><b>Laitone</b> uses the local Mach number from isentropic flow in the Prandtl–Glauert factor. For suction the three rules always come in this order: Prandtl–Glauert the weakest, Laitone the strongest.</p>
+  </div><aside>None of the three is exact. Their spread shows how uncertain the answer is.</aside></div>
+  <h3>Example 1: a wing at Mach 0.6</h3>
+  <div class="r"><div>
+    <p class="problem">In a low-speed tunnel an airfoil has \(c_l=0.45\) and a lowest \(C_p\) of \(-0.70\). Find both at Mach 0.6 and the same angle.</p>
+    <p>\(\beta=0.8\), so \(c_l=0.45/0.8=\mathbf{{{v:e1.cl}}}\). For the pressure Prandtl–Glauert gives \({{v:e1.pg}}\), Kármán–Tsien \(\mathbf{{{v:e1.kt}}}\), and Laitone \({{v:e1.la}}\).</p>
+  </div></div>
+</section>
+
+<section class="slide" id="s-rule" data-title="The Prandtl–Glauert rule">
+  <h2>Stretch the flow, and it is incompressible</h2>
+  {{eq:lin}}
+  {{eq:pg}}
+  <div class="c2"><div><p class="ask">What happens to the rule at Mach 1?</p></div><div><p class="ask">Which terms did we leave out?</p></div></div>
+</section>
+
+<section class="slide" id="s-example1" data-title="Example 1">
+  <h2>Example 1: a wing at Mach 0.6</h2>
+  <p>In a low-speed tunnel \(c_l=0.45\) and the lowest \(C_p=-0.70\). Find both at Mach 0.6 and the same angle.</p>
+  <div class="space tall"><span>Solution</span></div>
+  <p class="foot">Answers: \(c_l={{v:e1.cl}}\). Lowest \(C_p\): \({{v:e1.pg}}\), \({{v:e1.kt}}\) or \({{v:e1.la}}\)</p>
+</section>
+
+<!-- ===================================================== critical Mach number ===================================================== -->
+<section class="page" id="n-critical" data-title="The critical Mach number">
+  <h2>The critical Mach number</h2>
+  <div class="r"><div>
+    <p>Which pressure belongs to the local speed of sound? Isentropic flow from the free stream to \(M=1\) gives</p>
+    {{eq:crit}}
+    <p>It contains nothing about the airfoil. The airfoil enters through its lowest pressure. \(M_{cr}\) is where the two meet.</p>
+  </div><aside>\(C_{p,cr}\) is \({{v:c.6}}\) at Mach 0.6, \({{v:c.7}}\) at 0.7 and \({{v:c.8}}\) at 0.8.</aside></div>
+  {{fig:critical}}
+  <h3>Example 2: thickness and the critical Mach number</h3>
+  <div class="r"><div>
+    <p class="problem">Find \(M_{cr}\) of symmetric NACA four-digit airfoils at zero lift with 6, 12 and 18% thickness. A panel method gives the lowest \(C_{p,0}\).</p>
+    <table><tr><th>Airfoil</th><th>Lowest \(C_{p,0}\)</th><th>Prandtl–Glauert</th><th>Kármán–Tsien</th></tr>
+      <tr><td>NACA 0006</td><td>{{v:e2.c6}}</td><td>{{v:e2.p6}}</td><td><b>{{v:e2.k6}}</b></td></tr>
+      <tr><td>NACA 0012</td><td>{{v:e2.c12}}</td><td>{{v:e2.p12}}</td><td><b>{{v:e2.k12}}</b></td></tr>
+      <tr><td>NACA 0018</td><td>{{v:e2.c18}}</td><td>{{v:e2.p18}}</td><td><b>{{v:e2.k18}}</b></td></tr></table>
+  </div><aside>With lift the suction peak is deeper, and \(M_{cr}\) falls further.<br><br>Try your own airfoil in the <a href="../playgrounds/compressibility-corrections.html">playground</a>.</aside></div>
+</section>
+
+<section class="slide" id="s-critical" data-title="Live: the critical Mach number">
+  <h2>Where the suction meets the speed of sound</h2>
+  {{fig:critical}}
+</section>
+
+<section class="slide" id="s-example2" data-title="Example 2">
+  <h2>Example 2: thickness and the critical Mach number</h2>
+  {{eq:crit}}
+  <p>Lowest \(C_{p,0}\) at zero lift: \({{v:e2.c6}}\) (6%), \({{v:e2.c12}}\) (12%), \({{v:e2.c18}}\) (18%). Find \(M_{cr}\).</p>
+  <div class="space"><span>Solution</span></div>
+  <p class="foot">Answers with Kármán–Tsien: {{v:e2.k6}}, {{v:e2.k12}}, {{v:e2.k18}}</p>
+</section>
+
+<!-- ===================================================== transonic ===================================================== -->
+<section class="page" id="n-transonic" data-title="Past the critical Mach number">
+  <h2>Past the critical Mach number</h2>
+  {{fig:transonic}}
+  <div class="r"><div>
+    <p>The figure solves an equation that keeps the most important nonlinear term. It is on the page <i>Subsonic here, supersonic there</i>. The section has two parabolic arcs at zero angle.</p>
+    <h3>Try this</h3>
+    <ol>
+      <li>Set 6% and raise the Mach number slowly from 0.80. When does the supersonic region appear? When does the drag?</li>
+      <li>Follow the shock. Where does it stop?</li>
+      <li>Set 12%. At which Mach number does the same picture appear as for 6% at 0.87?</li>
+      <li>Compare the lowest \(C_p\) with the Prandtl–Glauert value.</li>
+    </ol>
+    <p><b>The drag comes later than the supersonic region.</b> A small region ends in a weak shock, and the loss of total pressure grows with the third power of the shock strength.</p>
+  </div><aside>The pressure falls through the region up to the shock, then jumps back above the dashed line.<br><br>The model has no boundary layer and holds for thin sections and weak shocks. On a finer grid the drag at Mach 0.87 grows by about 15%.</aside></div>
+</section>
+
+<section class="slide" id="s-transonic" data-title="Live: a transonic airfoil">
+  <h2>A shock grows on the airfoil</h2>
+  {{fig:transonic}}
+</section>
+
+<section class="page" id="n-rise" data-title="The drag rise">
+  <h2>The drag rise, and how to delay it</h2>
+  <div class="pair">{{fig:rise}}<div>
+    <p>The <b>drag divergence Mach number</b> \(M_{dd}\) is usually defined by \(dc_d/dM_\infty=0.1\). It lies above \(M_{cr}\): by little for the arcs in the figure, by about 0.1 in Lock’s rule below. A cruise Mach number near \(M_{dd}\) costs a little wave drag. A few hundredths more cost a lot.</p>
+    <p><b>Thin</b> sections, <b>sweep</b>, and <b>supercritical</b> sections delay the rise.</p>
+  </div></div>
+  <div class="r"><div>
+    <p><b>Supercritical sections</b> (Whitcomb) are flat on top. The supersonic region is long but not very fast, and its shock is weak. The lift that is missing in front is made at the rear, where the lower side is curved inward.</p>
+    <p><b>Sweep.</b> Only the part of the speed normal to the wing matters, as in supersonic flow.</p>
+    <p>For a first design there is an empirical rule, named after Korn and extended to sweep:</p>
+    {{eq:korn}}
+    <p>\(\kappa\) is 0.87 for older sections and 0.95 for supercritical ones. A second empirical rule, Lock’s, gives the drag:</p>
+    {{eq:lock}}
+    <h3>Example 3: thickness of an airliner wing</h3>
+    <p class="problem">A wing with 27° of sweep and supercritical sections (\(\kappa=0.95\)) shall have \(M_{dd}=0.80\) at \(c_l=0.55\). How thick may it be? How thick without sweep?</p>
+    <p>\(\dfrac{0.95}{\cos27^\circ}={{v:e3.a}}\) and \(\dfrac{0.55}{10\cos^327^\circ}={{v:e3.b}}\), so \(t/c=\cos^227^\circ\,({{v:e3.a}}-{{v:e3.b}}-0.80)=\mathbf{{{v:e3.t}}}\). Without sweep it is \(0.95-0.055-0.80=\mathbf{{{v:e3.t0}}}\).</p>
+    <p><b>Example 4.</b> The same wing at Mach 0.82: \(M_{cr}=0.80-0.108={{v:e4.m}}\), so \(c_{d,w}=20(0.82-{{v:e4.m}})^4=\mathbf{{{v:e4.d}}}\). At Mach 0.80 it is {{v:e4.d0}}.</p>
+  </div><aside>A thicker wing is lighter and holds more fuel. This is what sweep buys.<br><br>The curve for 6% levels off when the shock has reached the trailing edge.</aside></div>
+</section>
+
+<section class="slide" id="s-rise" data-title="The drag rise">
+  <h2>Thin, swept, supercritical</h2>
+  <div class="c2"><div>{{fig:rise}}</div><div>
+    <p>\(M_{dd}\): where \(dc_d/dM_\infty=0.1\)</p>
+    <p class="ask">Why does the drag rise later than the first supersonic point appears?</p>
+    <p class="ask">What does sweep cost?</p>
+  </div></div>
+</section>
+
+<section class="slide" id="s-example3" data-title="Examples 3 and 4">
+  <h2>Examples 3 and 4: an airliner wing</h2>
+  {{eq:korn}}
+  <p>\(\Lambda=27^\circ\), \(\kappa=0.95\), \(c_l=0.55\), \(M_{dd}=0.80\). Find \(t/c\), also without sweep, and \(c_{d,w}\) at Mach 0.82.</p>
+  <div class="space"><span>Solution</span></div>
+  <p class="foot">Answers: {{v:e3.t}}, {{v:e3.t0}}, {{v:e4.d}}</p>
+</section>
+
+<!-- ===================================================== graduate ===================================================== -->
+<section class="page" id="n-tsd" data-title="Graduate: transonic small disturbances">
+  <p class="eyebrow">Graduate</p>
+  <h2>Subsonic here, supersonic there</h2>
+  <div class="r"><div>
+    <p>Near Mach 1 the factor \(1-M_\infty^2\) is itself small, and one product of small terms has to stay:</p>
+    {{eq:tsd}}
+    <p>The bracket is, to this order, \(1-M^2\) with the <i>local</i> Mach number. Where it is positive the equation is elliptic, where it is negative hyperbolic. The solution decides about the type of its own equation, and it can contain shocks.</p>
+  </div><aside>\(\phi\) is in units of \(V_\infty c\). On the surface \(\partial\phi/\partial y=dy_t/dx\), and \(C_p=-2\,\partial\phi/\partial x\).</aside></div>
+  <div class="pair">{{fig:similar}}<div>
+    <p><b>Similarity.</b> For sections of one family with thickness \(\tau=t/c\), stretch \(y\) by \([(\gamma+1)M_\infty^2\tau]^{1/3}\). Then only one number remains:</p>
+    {{eq:simk}}
+    <p>Sections with the same \(\mathcal K\) have the same flow pattern. The figure compares two of them, computed separately.</p>
+  </div></div>
+  {{eq:sim}}
+  <div class="r"><div>
+    <p><b>Example 5.</b> The section with 6% at Mach 0.87 has \(\mathcal K={{v:e5.K}}\). A 12% section has the same value at \(M_\infty=\mathbf{{{v:e5.M}}}\). Its wave drag is \(2^{5/3}\left(\dfrac{0.87}{ {{v:e5.M}} }\right)^{2/3}=\mathbf{{{v:e5.r}}}\) times larger. At Mach 1 (\(\mathcal K=0\)) the drag grows with \(\tau^{5/3}\).</p>
+    <p><b>Numerics.</b> Murman and Cole (1971) used centered differences at subsonic points and upwind differences at supersonic points. Information then travels only downstream in the supersonic region, and shocks appear by themselves. The live figure does this. Upwind schemes for the Euler equations follow the same idea.</p>
+  </div><aside>Across a normal shock the mean of the bracket is zero. The jump is \(\Delta C_p=2\,(C_{p}^*-C_{p,1})\), with \(C_p^*=-\dfrac{2(1-M_\infty^2)}{(\gamma+1)M_\infty^2}\).</aside></div>
+</section>
+
+<section class="slide" id="s-tsd" data-title="Graduate: transonic small disturbances">
+  <p class="eyebrow">Graduate</p>
+  <h2>The solution decides the type of its equation</h2>
+  <div class="c2"><div>{{fig:similar}}</div><div>
+    <div class="eq">\[ \left[1-M_\infty^2-(\gamma+1)M_\infty^2\,\phi_x\right]\phi_{xx}+\phi_{yy}=0 \]</div>
+    {{eq:simk}}
+    <p class="ask">Why are centered differences wrong in the supersonic region?</p>
+  </div></div>
+</section>
+
+<section class="page" id="n-buffet" data-title="Graduate: shock, boundary layer and buffet">
+  <p class="eyebrow">Graduate</p>
+  <h2>Shock, boundary layer and buffet</h2>
+  {{fig:lambda}}
+  <div class="r"><div>
+    <p><b>Interaction.</b> A shock cannot reach the wall, because the innermost part of the boundary layer is subsonic. The pressure rise spreads upstream through this part, the layer thickens ahead of the shock, and compression waves run together above it. A turbulent layer usually stays attached if the Mach number ahead of the shock is below about 1.3. For a stronger shock it separates. The shock then has two legs, a <b>λ-foot</b>.</p>
+    <p>Separation moves the shock forward and takes lift away. An inviscid computation puts the shock too far back.</p>
+    <p><b>Buffet.</b> Beyond a certain lift or Mach number the shock on an airfoil begins to move back and forth by itself, over a good part of the chord, while the separated region grows and shrinks. Lift oscillates, and the structure shakes. The limit of cruise lift is set with a margin to this boundary.</p>
+    <p><b>Why does it oscillate?</b> Two published views:</p>
+    <ul>
+      <li><i>Feedback</i> (Lee). Disturbances travel from the shock to the trailing edge in the separated layer. Pressure waves return through the outer flow and move the shock. The period is the sum of both travel times.</li>
+      <li><i>Global instability</i> (Crouch and others, 2009). The steady flow with the shock becomes unstable at a certain angle, as a cylinder wake does at a certain Reynolds number. A linear analysis of the averaged equations finds the onset and the frequency.</li>
+    </ul>
+    <p><b>How fast?</b> For airfoils \(St=fc/V_\infty\) is about 0.06 to 0.1. With \(c=4\) m and \(V_\infty=240\) m/s, \(St=0.07\) means \(f={{v:g.f}}\) Hz, in the range of the wing’s own bending modes. On swept wings cells of separated flow move outboard, and the band is broader and faster, \(St\approx0.2\) to 0.6.</p>
+  </div><aside>A normal shock at Mach 1.3 raises the pressure by a factor of {{v:g.p}}.<br><br>Laminar layers separate at much weaker shocks.<br><br>The separated region is unsteady over a wide range of scales. Averaged turbulence models can miss the onset. Simulations that resolve the large eddies are used to study it.</aside></div>
+</section>
+
+<section class="slide" id="s-buffet" data-title="Graduate: shock and boundary layer">
+  <p class="eyebrow">Graduate</p>
+  <h2>A strong shock separates the boundary layer</h2>
+  {{fig:lambda}}
+  <div class="c2"><div><p>Buffet of airfoils: \(St=fc/V_\infty\approx0.06\) to 0.1</p></div><div><p class="ask">How does the pressure rise travel upstream in a supersonic flow?</p></div></div>
+</section>
+
+<section class="slide" id="s-summary" data-title="Summary">
+  <h2>Summary</h2>
+  <div class="c2"><div>
+    <div class="eq">\[ C_p=\frac{C_{p,0}}{\sqrt{1-M_\infty^2}} \]</div>
+    <div class="eq">\[ M_{dd}+\frac{c_l}{10}+\frac tc=\kappa\quad(\Lambda=0) \]</div>
+    {{eq:simk}}
+  </div><div>
+    <ul><li>Below \(M_{cr}\): correct the incompressible result.</li><li>\(M_{cr}\): lowest pressure equals \(C_{p,cr}\).</li><li>Above: supersonic region, shock, drag rise.</li><li>Thin, swept and supercritical wings delay it.</li><li>Same \(\mathcal K\), same flow pattern.</li><li>A strong shock separates the flow and can oscillate.</li></ul>
+  </div></div>
+</section>
+
+<section class="slide" id="s-board" data-title="Empty slide">
+  <div class="space all"><span>Work space</span></div>
+</section>
+
+<!-- ===================================================== practice ===================================================== -->
+<section class="page" id="n-practice1" data-title="Practice: corrections">
+  <h2>Practice</h2>
+  <p class="intro">Work on the page, then enter your answer. Each problem has hints and a full solution.</p>
+  {{prob:1}}
+  {{prob:2}}
+</section>
+<section class="page" id="n-practice2" data-title="Practice: the speed of sound">
+  {{prob:3}}
+  {{prob:4}}
+</section>
+<section class="page" id="n-practice3" data-title="Practice: design">
+  {{prob:5}}
+  {{prob:6}}
+</section>
+<section class="page" id="n-practice4" data-title="Practice: graduate">
+  {{prob:7}}
+  {{prob:8}}
+</section>
+
+<!-- ===================================================== reference ===================================================== -->
+<section class="page" id="n-reference" data-title="Key equations and further reading">
+  <h2>Key equations</h2>
+  <h3>Below the critical Mach number</h3>
+  {{tex:pg}}{{tex:kt}}{{tex:crit}}
+  <h3>Design rules (empirical)</h3>
+  {{tex:korn}}{{tex:lock}}
+  <h3>Symbols</h3>
+  <table class="sym"><tr><td>\(C_{p,0}\), \(c_{l,0}\)</td><td>value in incompressible flow</td><td>\(M_{cr}\), \(M_{dd}\)</td><td>critical, drag divergence Mach number</td></tr>
+    <tr><td>\(\kappa\)</td><td>technology factor of the section</td><td>\(\Lambda\)</td><td>sweep</td></tr>
+    <tr><td>\(\tau\)</td><td>thickness \(t/c\)</td><td>\(\mathcal K\)</td><td>transonic similarity parameter</td></tr></table>
+  <h3>Go further</h3>
+  <ul class="refs">
+    <li><b>Playground:</b> <a href="../playgrounds/compressibility-corrections.html">compressibility corrections</a>. <b>Colab notebook:</b> <a href="{{notebook}}">critical Mach number and a transonic flow solver in Python</a>.</li>
+    <li>J. D. Anderson, <i>Modern Compressible Flow: With Historical Perspective</i>, McGraw-Hill.</li>
+    <li>W. H. Mason, <i>Configuration Aerodynamics</i>, course notes, Virginia Tech (Korn and Lock rules).</li>
+    <li>E. M. Murman and J. D. Cole, “Calculation of plane steady transonic flows,” <i>AIAA Journal</i> 9, 1971.</li>
+    <li>B. H. K. Lee, “Self-sustained shock oscillations on airfoils at transonic speeds,” <i>Progress in Aerospace Sciences</i> 37, 2001.</li>
+    <li>J. D. Crouch and others, “Origin of transonic buffet on aerofoils,” <i>Journal of Fluid Mechanics</i> 628, 2009.</li>
+    <li>L. Jacquin and others, “Experimental study of shock oscillation over a transonic supercritical profile,” <i>AIAA Journal</i> 47, 2009.</li>
+  </ul>
+</section>
