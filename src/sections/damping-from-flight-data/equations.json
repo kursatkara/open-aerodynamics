@@ -1,0 +1,15 @@
+{
+  "model": "\\alpha''=\\left[k\\,(C_D-C_{L\\alpha})+\\tfrac\\kappa2\\,C(\\alpha)\\right]\\alpha'+\\kappa\\,C_{m\\alpha}\\,\\alpha",
+  "curve": "C(\\alpha)=C_0+C_2\\left(\\frac\\alpha{10^\\circ}\\right)^2",
+  "delta": "\\ln\\frac{A_{n+1}}{A_n}=\\pi\\,C_D\\,K\\sqrt{\\frac{\\rho Sd}{2m}\\cdot\\frac I{md^2}\\cdot\\frac1{-C_{m\\alpha}}}",
+  "lsq": "\\chi^2(\\mathbf p)=\\sum_{i=1}^N\\frac{\\left[\\alpha_i-\\alpha(s_i;\\mathbf p)\\right]^2}{\\sigma^2}",
+  "step": "\\Delta\\mathbf p=(\\mathbf J^{\\mathsf T}\\mathbf J)^{-1}\\mathbf J^{\\mathsf T}\\mathbf r,\\qquad J_{ij}=\\frac{\\partial\\alpha(s_i;\\mathbf p)}{\\partial p_j}",
+  "cov": "\\operatorname{cov}(\\mathbf p)\\approx\\sigma^2(\\mathbf J^{\\mathsf T}\\mathbf J)^{-1}",
+  "sure": "\\sigma_C\\approx\\frac4\\kappa\\sqrt{\\frac{24}N}\\;\\frac{\\sigma}{A\\,L}",
+  "mean": "\\overline C(A)=C_0+\\frac{C_2}4\\left(\\frac A{10^\\circ}\\right)^2",
+  "limit": "A_{lim}=20^\\circ\\sqrt{\\frac{C_0-C_{crit}}{-C_2}}",
+  "bayes": "p(\\mathbf p\\,|\\,\\text{data})\\propto e^{-\\chi^2(\\mathbf p)/2}\\;p(\\mathbf p)",
+  "num": "C_{num}=-2\\,\\frac{V\\Delta t}d\\,C_{m\\alpha}",
+  "bias": "\\hat C_s=C+b+e_s,\\qquad b\\sim\\mathcal N(0,\\sigma_b^2),\\quad e_s\\sim\\mathcal N(0,\\sigma_s^2)",
+  "fuse": "\\hat C=\\frac{\\hat C_r/\\sigma_r^2+\\hat C_s/(\\sigma_s^2+\\sigma_b^2)}{1/\\sigma_r^2+1/(\\sigma_s^2+\\sigma_b^2)}"
+}
