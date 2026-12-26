@@ -14,6 +14,10 @@
       "index.html#learn"
     ],
     [
+      "Paths",
+      "index.html#paths"
+    ],
+    [
       "Playgrounds",
       "index.html#playgrounds"
     ],
@@ -1149,5 +1153,126 @@
       "https://colab.research.google.com/github/kursatkara/open-aerodynamics/blob/master/notebooks/dynamic-stability.ipynb",
       "Pitching motion of a capsule in three experiments, limit cycles, an entry path and a moment with a delay, in Python."
     ]
+  ],
+  "paths": [
+    {
+      "slug": "mae-3293",
+      "title": "MAE 3293: Fundamentals of Aerodynamics",
+      "short": "MAE 3293",
+      "summary": "An order for a first course in aerodynamics: from the forces on a body, through airfoils and wings, to supersonic and viscous flow.",
+      "description": "A path through Open Aerodynamics for a first course in aerodynamics, MAE 3293 at Oklahoma State University: fundamentals, potential flow, airfoils, wings, compressible flow and boundary layers, in the order of the course.",
+      "steps": [
+        {
+          "title": "Fundamentals",
+          "about": "Dimensionless numbers, the conservation laws, rotation and circulation, and how forces and speeds are measured.",
+          "sections": [
+            "similarity-and-atmosphere",
+            "conservation-laws",
+            "vorticity-and-circulation",
+            "wind-tunnels-and-measurement"
+          ],
+          "course": []
+        },
+        {
+          "title": "Potential flow",
+          "about": "Simple flows that can be added, and the lift of a cylinder with circulation.",
+          "sections": [
+            "elementary-flows",
+            "lifting-cylinder"
+          ],
+          "course": [
+            [
+              "Chapter 3: Potential Flow and the Lifting Cylinder",
+              "https://kursatkara.github.io/MAE3293_Fundamentals_of_Aerodynamics/lessons/potential-flow-lifting-cylinder.html"
+            ]
+          ]
+        },
+        {
+          "title": "Airfoils",
+          "about": "Shapes and pressures, the Kutta condition, thin airfoil theory, and what a real airfoil does.",
+          "sections": [
+            "airfoil-shapes-and-forces",
+            "circulation-and-kutta-condition",
+            "thin-airfoil-theory",
+            "panel-methods",
+            "real-airfoils"
+          ],
+          "course": [
+            [
+              "Chapter 4: Incompressible Flow over Airfoils",
+              "https://kursatkara.github.io/MAE3293_Fundamentals_of_Aerodynamics/lessons/incompressible-flow-over-airfoils.html"
+            ]
+          ]
+        },
+        {
+          "title": "Wings",
+          "about": "Why a finite wing has drag from its lift, and how to compute both.",
+          "sections": [
+            "downwash-and-trailing-vortices",
+            "lifting-line-theory"
+          ],
+          "course": [
+            [
+              "Chapter 5: Incompressible Flow over Finite Wings",
+              "https://kursatkara.github.io/MAE3293_Fundamentals_of_Aerodynamics/lessons/finite-wings.html"
+            ]
+          ]
+        },
+        {
+          "title": "Compressible flow",
+          "about": "Sound, shocks and expansions, nozzles, and airfoils at high speed.",
+          "sections": [
+            "isentropic-flow",
+            "normal-shock-waves",
+            "oblique-shocks-expansion-waves",
+            "nozzles-and-wind-tunnels",
+            "transonic-flow",
+            "supersonic-airfoils"
+          ],
+          "course": [
+            [
+              "Chapter 7: Compressible Flow: Preliminary Aspects",
+              "https://kursatkara.github.io/MAE3293_Fundamentals_of_Aerodynamics/lessons/compressible-flow-preliminaries.html"
+            ],
+            [
+              "Chapter 8: Normal Shock Waves",
+              "https://kursatkara.github.io/MAE3293_Fundamentals_of_Aerodynamics/lessons/normal-shock-waves.html"
+            ],
+            [
+              "Chapter 9: Oblique Shock and Expansion Waves",
+              "https://kursatkara.github.io/MAE3293_Fundamentals_of_Aerodynamics/lessons/oblique-shock-expansion-waves.html"
+            ],
+            [
+              "Chapter 10: Nozzles, Diffusers, and Wind Tunnels",
+              "https://kursatkara.github.io/MAE3293_Fundamentals_of_Aerodynamics/lessons/nozzles-diffusers-wind-tunnels.html"
+            ]
+          ]
+        },
+        {
+          "title": "Viscous flow",
+          "about": "The boundary layer, transition, separation, and the friction drag of an airplane.",
+          "sections": [
+            "laminar-boundary-layers",
+            "stability-and-transition",
+            "turbulent-boundary-layers",
+            "separation-and-drag-reduction"
+          ],
+          "course": [
+            [
+              "Chapter 17–19: Boundary Layers",
+              "https://kursatkara.github.io/MAE3293_Fundamentals_of_Aerodynamics/lessons/boundary-layers.html"
+            ]
+          ]
+        }
+      ],
+      "further": [
+        "complex-potential",
+        "viscous-inviscid-coupling",
+        "vortex-lattice-and-swept-wings",
+        "delta-wings-and-high-lift",
+        "conical-flow-characteristics",
+        "sonic-boom"
+      ]
+    }
   ]
 }
