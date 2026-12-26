@@ -11,7 +11,7 @@ For people and AI agents who edit this repository.
 - `src/looks.json`: the designs a reader can choose, each with light and dark colors. `build.js` turns them into CSS.
 - `src/shared/`: `ink.js` (pen, other tools and storage), `export.js` (PDFs with marks), `reader.js` (the page around them), `fig.js` (figures),
   `style.css`, and the flow models: `entry.js` (entry paths, Newtonian forces and pitching motion of capsules), `airfoil.js` (thin airfoil theory, panel method, Joukowski airfoil), `potential.js` (cylinder, vortices),
-  `boundary.js` (boundary layers), `viscous.js` (panel method coupled with integral boundary layers), `polars.js` (its results, written by
+  `boundary.js` (boundary layers), `stability.js` (waves in laminar layers), `viscous.js` (panel method coupled with integral boundary layers), `polars.js` (its results, written by
   `tools/make-polars.js` in about three minutes), `layers.js` (parts of two playgrounds).
 - `scripts` in an entry of `site.json` names the models that a section or playground needs beyond `airfoil.js` (and `core.js`). A new model
   also needs its global name in `LIBS` in `build.js`. `cover` is the section shown at the top of the home page.

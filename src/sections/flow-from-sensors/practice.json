@@ -1,0 +1,140 @@
+[
+  {
+    "title": "Two readings, two coefficients",
+    "text": "<p>\\(\\mathbf M=\\begin{bmatrix}0.6&amp;0.2\\\\0.3&amp;-0.4\\end{bmatrix}\\), and the sensors read \\(0.5\\) and \\(-0.2\\). Find \\(a_1\\) and \\(a_2\\).</p>",
+    "parts": [
+      {
+        "label": "\\(a_1\\)",
+        "unit": "",
+        "ans": 0.53333,
+        "tol": 0.005
+      },
+      {
+        "label": "\\(a_2\\)",
+        "unit": "",
+        "ans": 0.9,
+        "tol": 0.005
+      }
+    ],
+    "hints": [
+      "\\(\\det\\mathbf M=0.6(-0.4)-0.2(0.3)=-0.30\\)",
+      "Cramer's rule: \\(a_1=\\dfrac{0.5(-0.4)-0.2(-0.2)}{\\det\\mathbf M}\\)"
+    ],
+    "solution": "<div class=\"eq\">\\[ a_1=\\frac{-0.20+0.04}{-0.30}=\\mathbf{ {{v:p1.a}}},\\qquad a_2=\\frac{0.6(-0.2)-0.3(0.5)}{-0.30}=\\mathbf{ {{v:p1.b}}} \\]</div><p>Check with the first sensor: \\(0.6({{v:p1.a}})+0.2({{v:p1.b}})=0.50\\).</p>"
+  },
+  {
+    "title": "How much noise arrives",
+    "text": "<p>The sensors of problem 1 have independent errors with \\(\\sigma=0.02\\). Find the amplification \\(\\lVert\\mathbf M^{-1}\\rVert_F\\) and the root mean square error of \\(\\boldsymbol a\\).</p>",
+    "parts": [
+      {
+        "label": "Amplification",
+        "unit": "",
+        "ans": 2.6874,
+        "tol": 0.005
+      },
+      {
+        "label": "Error",
+        "unit": "",
+        "ans": 0.05375,
+        "tol": 0.01
+      }
+    ],
+    "hints": [
+      "For a \\(2\\times2\\) matrix \\(\\lVert\\mathbf M^{-1}\\rVert_F=\\lVert\\mathbf M\\rVert_F/\\lvert\\det\\mathbf M\\rvert\\).",
+      "\\(\\lVert\\mathbf M\\rVert_F^2=0.36+0.04+0.09+0.16\\)"
+    ],
+    "solution": "<div class=\"eq\">\\[ \\lVert\\mathbf M^{-1}\\rVert_F=\\frac{\\sqrt{0.65}}{0.30}=\\mathbf{ {{v:p2.n}}},\\qquad 0.02({{v:p2.n}})=\\mathbf{ {{v:p2.e}}} \\]</div><p>The rule for \\(2\\times2\\) matrices holds because the inverse has the same four entries, in other places and with other signs, divided by the determinant.</p>"
+  },
+  {
+    "title": "Two pressure sensors behind a rod",
+    "text": "<p>Vortices leave a rod at 40 Hz and move downstream at 8 m/s. At which distance do two sensors in the flow direction measure the wave best? By which factor is the noise larger if they are only 2 cm apart?</p>",
+    "parts": [
+      {
+        "label": "Distance",
+        "unit": "cm",
+        "ans": 5,
+        "tol": 0.005
+      },
+      {
+        "label": "Factor",
+        "unit": "",
+        "ans": 1.7013,
+        "tol": 0.005
+      }
+    ],
+    "hints": [
+      "The wavelength is the speed divided by the frequency.",
+      "Compare \\(\\sqrt2/\\sin(2\\pi d/L)\\) for the two distances."
+    ],
+    "solution": "<p>\\(L=8/40=0.2\\) m, and a quarter of it is \\(\\mathbf5\\) cm. There \\(\\sin(2\\pi d/L)=1\\). For 2 cm the angle is \\(360^\\circ/10=36^\\circ\\):</p><div class=\"eq\">\\[ \\frac{1}{\\sin36^\\circ}=\\mathbf{ {{v:p3.a}}} \\]</div><p>Not a disaster. Sensors that are a little too close are much better than sensors half a wavelength apart, which find nothing.</p>"
+  },
+  {
+    "title": "Angle of attack from two taps",
+    "text": "<p>For a thin flat airfoil at a small angle of attack the pressure difference between the two sides is \\(\\Delta C_p=4\\alpha\\sqrt{(1-x)/x}\\), with \\(x\\) in chords. Two taps at \\(x=0.2\\), one on each side, give \\(\\Delta C_p=0.70\\). Find \\(\\alpha\\), and its standard deviation if each tap has \\(\\sigma=0.02\\).</p>",
+    "parts": [
+      {
+        "label": "\\(\\alpha\\)",
+        "unit": "°",
+        "ans": 5.0134,
+        "tol": 0.005
+      },
+      {
+        "label": "Standard deviation",
+        "unit": "°",
+        "ans": 0.20257,
+        "tol": 0.02
+      }
+    ],
+    "hints": [
+      "\\(\\sqrt{0.8/0.2}=2\\), so \\(\\Delta C_p=8\\alpha\\).",
+      "The variances of the two taps add up: the difference has \\(\\sigma\\sqrt2\\)."
+    ],
+    "solution": "<div class=\"eq\">\\[ \\alpha=\\frac{0.70}{8}=0.0875\\text{ rad}=\\mathbf{ {{v:p4.a}}^\\circ},\\qquad\\frac{0.02\\sqrt2}{8}\\,\\frac{180^\\circ}{\\pi}=\\mathbf{ {{v:p4.e}}^\\circ} \\]</div><p>The lift coefficient follows as \\(2\\pi\\alpha={{v:p4.c}}\\). At \\(x=0.05\\) the factor would be \\(4\\sqrt{19}=17.4\\) in place of 8, so the same noise would give less than half the error. This is why the best taps are near the leading edge.</p>"
+  },
+  {
+    "title": "One sensor with a known variance",
+    "text": "<p>One mode has the value \\(\\phi=0.5\\) at the only sensor. Its coefficient has the variance \\(\\lambda=3\\), the noise \\(\\sigma^2=1\\). Find the gain \\(K\\) in \\(\\hat a=Ky\\), and the variance of the error \\(\\hat a-a\\).</p>",
+    "parts": [
+      {
+        "label": "\\(K\\)",
+        "unit": "",
+        "ans": 0.85714,
+        "tol": 0.005
+      },
+      {
+        "label": "Variance",
+        "unit": "",
+        "ans": 1.71429,
+        "tol": 0.005
+      }
+    ],
+    "hints": [
+      "\\(K=\\lambda\\phi/(\\lambda\\phi^2+\\sigma^2)\\)",
+      "\\(E(\\hat a-a)^2=(K\\phi-1)^2\\lambda+K^2\\sigma^2\\)"
+    ],
+    "solution": "<div class=\"eq\">\\[ K=\\frac{1.5}{0.75+1}=\\mathbf{ {{v:p5.k}}},\\qquad(K\\phi-1)^2\\lambda+K^2\\sigma^2=\\frac{\\lambda\\sigma^2}{\\lambda\\phi^2+\\sigma^2}=\\mathbf{ {{v:p5.v}}} \\]</div><p>Least squares has \\(K=1/\\phi=2\\) and the variance \\(\\sigma^2/\\phi^2=4\\), more than the variance 3 of the coefficient itself. Without the added information the sensor would do harm.</p>"
+  },
+  {
+    "title": "One step of a Kalman filter",
+    "text": "<p>One coefficient, \\(\\mathbf A=1\\), measured directly, \\(\\mathbf M=1\\), with \\(\\sigma^2=0.01\\). After a step its variance is \\(P=0.008\\). The rule adds \\(Q=0.012\\). Find the gain of the next step and the new variance.</p>",
+    "parts": [
+      {
+        "label": "\\(K\\)",
+        "unit": "",
+        "ans": 0.66667,
+        "tol": 0.005
+      },
+      {
+        "label": "\\(P\\)",
+        "unit": "",
+        "ans": 0.0066667,
+        "tol": 0.01
+      }
+    ],
+    "hints": [
+      "\\(P^-=P+Q\\)",
+      "\\(K=P^-/(P^-+\\sigma^2)\\) and \\(P=(1-K)P^-\\)"
+    ],
+    "solution": "<div class=\"eq\">\\[ P^-=0.020,\\qquad K=\\frac{0.020}{0.030}=\\mathbf{ {{v:p6.k}}},\\qquad P=\\tfrac13(0.020)=\\mathbf{ {{v:p6.c}}} \\]</div><p>The filter trusts the new reading twice as much as its own forecast. In the long run \\(P\\) settles where \\(P=(P+Q)\\sigma^2/(P+Q+\\sigma^2)\\), which gives \\(P=0.0065\\).</p>"
+  }
+]

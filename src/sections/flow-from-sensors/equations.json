@@ -1,0 +1,11 @@
+{
+  "model": "\\boldsymbol x\\approx\\sum_{j=1}^ra_j\\boldsymbol\\phi_j=\\boldsymbol\\Phi_r\\,\\boldsymbol a",
+  "sensors": "\\boldsymbol y=\\mathbf C\\boldsymbol x+\\boldsymbol e\\approx\\mathbf M\\,\\boldsymbol a+\\boldsymbol e,\\qquad\\mathbf M=\\mathbf C\\,\\boldsymbol\\Phi_r",
+  "estimate": "\\hat{\\boldsymbol a}=\\mathbf M^{+}\\boldsymbol y,\\qquad\\hat{\\boldsymbol x}=\\boldsymbol\\Phi_r\\,\\hat{\\boldsymbol a}",
+  "noise": "\\sqrt{E\\,\\lVert\\hat{\\boldsymbol a}-\\boldsymbol a\\rVert^2}=\\sigma\\,\\lVert\\mathbf M^{+}\\rVert_F=\\sigma\\sqrt{\\sum_{j=1}^r\\frac1{s_j^2}}",
+  "wave": "\\lVert\\mathbf M^{-1}\\rVert_F=\\frac{\\sqrt2}{\\lvert\\sin(2\\pi d/L)\\rvert}",
+  "prior": "\\hat{\\boldsymbol a}=\\boldsymbol\\Lambda\\mathbf M^{\\mathsf T}\\left(\\mathbf M\\boldsymbol\\Lambda\\mathbf M^{\\mathsf T}+\\sigma^2\\mathbf I\\right)^{-1}\\boldsymbol y",
+  "predict": "\\boldsymbol a_k^-=\\mathbf A\\,\\boldsymbol a_{k-1},\\qquad\\mathbf P_k^-=\\mathbf A\\mathbf P_{k-1}\\mathbf A^{\\mathsf T}+\\mathbf Q",
+  "gain": "\\mathbf K_k=\\mathbf P_k^-\\mathbf M^{\\mathsf T}\\left(\\mathbf M\\mathbf P_k^-\\mathbf M^{\\mathsf T}+\\sigma^2\\mathbf I\\right)^{-1}",
+  "update": "\\boldsymbol a_k=\\boldsymbol a_k^-+\\mathbf K_k\\left(\\boldsymbol y_k-\\mathbf M\\boldsymbol a_k^-\\right),\\qquad\\mathbf P_k=(\\mathbf I-\\mathbf K_k\\mathbf M)\\,\\mathbf P_k^-"
+}

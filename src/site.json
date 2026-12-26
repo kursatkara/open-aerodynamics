@@ -372,6 +372,18 @@
           "scripts": [
             "gas.js"
           ]
+        },
+        {
+          "slug": "supersonic-airfoils",
+          "title": "Supersonic Airfoils",
+          "level": "Undergraduate, with two graduate pages",
+          "summary": "Why a supersonic airfoil is thin and sharp, why it has drag without friction, and where its lift acts.",
+          "description": "Supersonic airfoils: notes and slides to write on, live figures, practice problems with worked solutions, a playground and a Colab notebook. Linear theory, shock-expansion theory, wave drag of lift and thickness, swept wings, the area rule.",
+          "playground": "supersonic-airfoils",
+          "notebook": "notebooks/supersonic-airfoils.ipynb",
+          "scripts": [
+            "gas.js"
+          ]
         }
       ]
     },
@@ -404,6 +416,18 @@
           "description": "Atmospheric entry: notes and slides to write on, live figures, practice problems with worked solutions, a playground and a Colab notebook. The ballistic coefficient, the Allen–Eggers solution, peak deceleration, stagnation-point heating, heat load, shallow entry, lift and the entry corridor.",
           "playground": "atmospheric-entry",
           "notebook": "notebooks/ballistic-entry.ipynb",
+          "scripts": [
+            "entry.js"
+          ]
+        },
+        {
+          "slug": "capsule-shapes-and-stability",
+          "title": "Capsule Shapes and Static Stability",
+          "level": "Undergraduate, with two graduate pages",
+          "summary": "Drag, lift and moment of a capsule from its shape, the trim angle from its center of gravity, and whether it can fly backward.",
+          "description": "Aerodynamics of entry capsules: notes and slides to write on, live figures, practice problems with worked solutions, a playground and a Colab notebook. Modified Newtonian theory, sphere-cones, negative lift slope, center of pressure, trim, backward stability, hot gas and the sonic line.",
+          "playground": "capsule-shapes",
+          "notebook": "notebooks/capsule-shapes-and-stability.ipynb",
           "scripts": [
             "entry.js"
           ]
@@ -486,6 +510,36 @@
           "scripts": [
             "numerics.js",
             "wake.js"
+          ]
+        },
+        {
+          "slug": "flow-from-sensors",
+          "title": "Flow Fields from a Few Sensors",
+          "level": "Graduate, with five pages for advanced undergraduates",
+          "summary": "Rebuild a whole flow field from a handful of readings, choose good places for the sensors, and know the error.",
+          "description": "Flow fields from sparse sensors: notes and slides to write on, live figures with a cylinder wake and an airfoil, practice problems with worked solutions, a playground and a Colab notebook. Gappy POD, amplification of noise, sensor placement by QR with pivoting, pressure taps, prior variances and the Kalman filter.",
+          "playground": "few-sensors",
+          "notebook": "notebooks/flow-from-sensors.ipynb",
+          "scripts": [
+            "numerics.js",
+            "wake.js",
+            "sensors.js",
+            "pressures.js"
+          ]
+        },
+        {
+          "slug": "gaussian-processes",
+          "title": "Gaussian Processes and Multifidelity Models",
+          "level": "Graduate, with five pages for advanced undergraduates",
+          "summary": "A curve with error bars from a few expensive runs, a rule for the next run, and help from cheap data.",
+          "description": "Gaussian process regression and multifidelity models for aerodynamics: notes and slides to write on, live figures with the lift-to-drag ratio of an airfoil, practice problems with worked solutions, a playground and a Colab notebook. Covariance, likelihood, expected improvement, two levels of data, leave-one-out checks and the limits at stall.",
+          "playground": "next-run",
+          "notebook": "notebooks/gaussian-processes.ipynb",
+          "scripts": [
+            "numerics.js",
+            "gauss.js",
+            "glide.js",
+            "ladson.js"
           ]
         }
       ]
@@ -705,12 +759,35 @@
       ]
     },
     {
+      "slug": "supersonic-airfoils",
+      "title": "Supersonic Airfoils",
+      "summary": "Turn a flat plate or a diamond airfoil in a supersonic stream. Follow the shocks and fans to the lift and the wave drag, and see where linear theory holds.",
+      "description": "Interactive flat plate and diamond airfoil in supersonic flow: shock-expansion theory for the surface pressures, lift, wave drag and center of pressure, compared with linear theory over angle of attack, thickness and Mach number.",
+      "image_alt": "Diamond airfoil at an angle of attack with shocks, expansion fans, streamlines and the resulting force, the pressure coefficient along the chord, the lift curve and a table of coefficients",
+      "section": "supersonic-airfoils",
+      "scripts": [
+        "gas.js",
+        "gas-names.js"
+      ]
+    },
+    {
       "slug": "atmospheric-entry",
       "title": "Atmospheric Entry",
       "summary": "Send a capsule into the atmosphere of the Earth or Mars. Change its angle, mass and lift, and watch the deceleration and the heating.",
       "description": "Interactive atmospheric entry: choose planet, entry speed, angle, ballistic coefficient, nose radius and lift, and compare the integrated path with the closed solution of Allen and Eggers.",
       "image_alt": "Altitude against speed of an entering capsule, its deceleration and heating against altitude, and a table with peak values",
       "section": "ballistic-entry",
+      "scripts": [
+        "entry.js"
+      ]
+    },
+    {
+      "slug": "capsule-shapes",
+      "title": "Capsule Shapes",
+      "summary": "Change the heat shield, the back and the center of gravity of a capsule, and see at which angles it can fly.",
+      "description": "Interactive static stability of entry capsules: pressure on a sphere-cone by modified Newtonian theory, the resultant force, the moment over a full turn, trim angle and lift-to-drag ratio.",
+      "image_alt": "A capsule at an angle of attack with pressure arrows and its resultant force, and its moment coefficient over a full turn",
+      "section": "capsule-shapes-and-stability",
       "scripts": [
         "entry.js"
       ]
@@ -761,6 +838,32 @@
       "scripts": [
         "numerics.js",
         "wake.js"
+      ]
+    },
+    {
+      "slug": "few-sensors",
+      "title": "Few Sensors",
+      "summary": "Drag sensors in the wake of a cylinder and watch how well the whole flow is rebuilt from their readings.",
+      "description": "Interactive reconstruction of the flow behind a cylinder from up to eight sensors: move them, add noise, change the number of modes, and compare least squares, a weighted estimate and a Kalman filter.",
+      "image_alt": "Vortex street behind a cylinder with four sensors, the flow rebuilt from them, the difference, and the error over time and against the number of modes",
+      "section": "flow-from-sensors",
+      "scripts": [
+        "numerics.js",
+        "wake.js",
+        "sensors.js"
+      ]
+    },
+    {
+      "slug": "next-run",
+      "title": "The Next Run",
+      "summary": "Spend a few expensive runs well: choose the next angle of attack by hand or by a rule, and watch the uncertainty.",
+      "description": "Interactive Gaussian process for the lift-to-drag ratio of an airfoil: add runs one by one, compare the largest uncertainty with the expected improvement, drag your own runs, and add a cheap curve.",
+      "image_alt": "Lift-to-drag ratio of an airfoil with four runs, the estimate of a Gaussian process with its uncertainty band, and the expected gain that chooses the next run",
+      "section": "gaussian-processes",
+      "scripts": [
+        "numerics.js",
+        "gauss.js",
+        "glide.js"
       ]
     }
   ],
@@ -829,6 +932,21 @@
       "Colab notebook: ballistic entry",
       "https://colab.research.google.com/github/kursatkara/open-aerodynamics/blob/master/notebooks/ballistic-entry.ipynb",
       "Entry paths, a check against six capsules, heating and an entry corridor, in Python."
+    ],
+    [
+      "Colab notebook: flow fields from a few sensors",
+      "https://colab.research.google.com/github/kursatkara/open-aerodynamics/blob/master/notebooks/flow-from-sensors.ipynb",
+      "Sensor placement, pressure taps, holes in a field, a Kalman filter, and a small neural network with PyTorch."
+    ],
+    [
+      "Colab notebook: Gaussian processes",
+      "https://colab.research.google.com/github/kursatkara/open-aerodynamics/blob/master/notebooks/gaussian-processes.ipynb",
+      "Estimate and uncertainty, the likelihood with PyTorch, a search for the best angle, and two levels of data."
+    ],
+    [
+      "Colab notebook: capsule shapes and static stability",
+      "https://colab.research.google.com/github/kursatkara/open-aerodynamics/blob/master/notebooks/capsule-shapes-and-stability.ipynb",
+      "Newtonian forces on any outline, a comparison with Viking, trim angles and backward stability, in Python."
     ]
   ]
 }
