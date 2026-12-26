@@ -1,0 +1,138 @@
+[
+  {
+    "title": "Old test, new test",
+    "text": "<p>An old test gave a drag coefficient of 80 counts with a standard deviation of 10 counts. A new one gives 70 with 5 counts. The errors are independent. Find the mean and the standard deviation of the combination, in counts.</p>",
+    "parts": [
+      {
+        "label": "\\(m\\)",
+        "unit": "counts",
+        "ans": 72,
+        "tol": 0.004
+      },
+      {
+        "label": "\\(\\sqrt v\\)",
+        "unit": "counts",
+        "ans": 4.47213595499958,
+        "tol": 0.01
+      }
+    ],
+    "hints": [
+      "The precisions are \\(1/100\\) and \\(1/25\\)."
+    ],
+    "solution": "<div class=\"eq\">\\[ \\frac1v=\\frac1{100}+\\frac1{25}=0.05,\\qquad m=20\\left(\\frac{80}{100}+\\frac{70}{25}\\right)=\\mathbf{ {{v:p1.m}}},\\qquad\\sqrt v=\\sqrt{20}=\\mathbf{ {{v:p1.s}}} \\]</div><p>The new test is improved by the old one, although only a little: from 5 to 4.5 counts.</p>"
+  },
+  {
+    "title": "How many measurements?",
+    "text": "<p>A lift coefficient is known to \\(\\pm0.010\\) from theory. One measurement has the error \\(\\sigma=0.020\\). How many independent measurements bring the standard deviation down to \\(0.005\\), and what is then the weight of the theory in the mean?</p>",
+    "parts": [
+      {
+        "label": "\\(n\\)",
+        "unit": "",
+        "ans": 12,
+        "tol": 0.001
+      },
+      {
+        "label": "Weight",
+        "unit": "",
+        "ans": 0.25,
+        "tol": 0.01
+      }
+    ],
+    "hints": [
+      "\\(1/v=1/v_0+n/\\sigma^2\\)",
+      "The weight of the prior is \\(v/v_0\\)."
+    ],
+    "solution": "<div class=\"eq\">\\[ \\frac1{0.005^2}=\\frac1{0.010^2}+\\frac n{0.020^2}\\;\\Rightarrow\\;40\\,000=10\\,000+2500\\,n\\;\\Rightarrow\\;n=\\mathbf{12} \\]</div><p>The weight of the theory is \\(0.005^2/0.010^2=\\mathbf{0.25}\\). It is worth as much as four measurements.</p>"
+  },
+  {
+    "title": "A stall alarm",
+    "text": "<p>In 2% of the flight conditions of a test the wing is stalled. A sensor reports stall in 95% of the stalled cases, and by mistake in 5% of the others. It reports stall. How probable is stall? And if a second, independent sensor of the same kind also reports it?</p>",
+    "parts": [
+      {
+        "label": "One alarm",
+        "unit": "",
+        "ans": 0.2794117647058823,
+        "tol": 0.01
+      },
+      {
+        "label": "Two alarms",
+        "unit": "",
+        "ans": 0.880488,
+        "tol": 0.01
+      }
+    ],
+    "hints": [
+      "The unknown has two values. The prior is 0.02 and 0.98.",
+      "The posterior of the first alarm is the prior of the second."
+    ],
+    "solution": "<div class=\"eq\">\\[ p_1=\\frac{0.95(0.02)}{0.95(0.02)+0.05(0.98)}=\\frac{0.019}{0.068}=\\mathbf{ {{v:p3.a}}} \\]</div><div class=\"eq\">\\[ p_2=\\frac{0.95\\,p_1}{0.95\\,p_1+0.05\\,(1-p_1)}=\\mathbf{ {{v:p3.b}}} \\]</div><p>One alarm is more often false than true, because stall is rare. Two alarms together are convincing.</p>"
+  },
+  {
+    "title": "One step of the walk",
+    "text": "<p>The walk is at a point with \\(\\chi^2=40\\). The prior is constant. With which probability does it accept a step to \\(\\chi^2=43\\)? Later, a walk of 10,000 steps with \\(\\tau=10\\) gives a standard deviation of \\(0.21\\) for \\(\\zeta\\) in percent. How accurate is its mean?</p>",
+    "parts": [
+      {
+        "label": "Probability",
+        "unit": "",
+        "ans": 0.22313016014842982,
+        "tol": 0.01
+      },
+      {
+        "label": "Error of the mean",
+        "unit": "%",
+        "ans": 0.006640783086353596,
+        "tol": 0.01
+      }
+    ],
+    "hints": [
+      "\\(p\\propto e^{-\\chi^2/2}\\)",
+      "\\(s_h\\sqrt{\\tau/M}\\)"
+    ],
+    "solution": "<div class=\"eq\">\\[ a=e^{-(43-40)/2}=e^{-1.5}=\\mathbf{ {{v:p4.a}}},\\qquad0.21\\sqrt{\\frac{10}{10\\,000}}=\\mathbf{ {{v:p4.e}}}\\,\\% \\]</div><p>The error of the mean comes from the finite walk. It is 30 times smaller than the uncertainty of \\(\\zeta\\) itself. A longer walk makes only the first one smaller. The second needs more data.</p>"
+  },
+  {
+    "title": "From damping ratio to damping derivative",
+    "text": "<p>A capsule model with the diameter \\(D=0.2\\) m, \\(S=0.0314\\) m\\(^2\\) and the moment of inertia \\(I=0.01\\) kg m\\(^2\\) swings at \\(\\omega=12.57\\) rad/s in air with \\(q=1500\\) Pa and \\(V=50\\) m/s. The damping ratio, without friction, is \\(3.0\\pm0.2\\%\\). The damping derivative \\(C_{m_q}+C_{m_{\\dot\\alpha}}\\) follows from \\(2\\zeta\\omega=-\\dfrac{qSD^2}{2VI}\\,(C_{m_q}+C_{m_{\\dot\\alpha}})\\). Find it with its standard deviation.</p>",
+    "parts": [
+      {
+        "label": "\\(C_{m_q}+C_{m_{\\dot\\alpha}}\\)",
+        "unit": "",
+        "ans": -0.4003,
+        "tol": 0.01
+      },
+      {
+        "label": "Standard deviation",
+        "unit": "",
+        "ans": 0.02669,
+        "tol": 0.01
+      }
+    ],
+    "hints": [
+      "The relation is linear in the damping ratio, so the standard deviation is multiplied by the same factor."
+    ],
+    "solution": "<div class=\"eq\">\\[ \\frac{qSD^2}{2VI}=\\frac{1500(0.0314)(0.04)}{2(50)(0.01)}={{v:p5.k}}\\ \\text{s}^{-1} \\]</div><div class=\"eq\">\\[ -\\frac{2(0.030)(12.57)}{ {{v:p5.k}}}=\\mathbf{ {{v:p5.c}}},\\qquad\\frac{2(0.002)(12.57)}{ {{v:p5.k}}}=\\mathbf{ {{v:p5.s}}} \\]</div><p>The uncertainties of the inertia and of the dynamic pressure would have to be added. In a Bayesian estimate they are further unknowns, each with a prior.</p>"
+  },
+  {
+    "title": "Three unknowns or four?",
+    "text": "<p>Two models are fitted to \\(n=50\\) angles. The first has 3 unknowns and \\(\\chi^2_{\\min}=52\\), the second 4 unknowns and \\(\\chi^2_{\\min}=44\\). By how much is the BIC of the second one lower, and how many times more probable is the second model by this measure?</p>",
+    "parts": [
+      {
+        "label": "\\(\\Delta\\mathrm{BIC}\\)",
+        "unit": "",
+        "ans": 4.087976994571854,
+        "tol": 0.01
+      },
+      {
+        "label": "Ratio",
+        "unit": "",
+        "ans": 7.721344425735362,
+        "tol": 0.03
+      }
+    ],
+    "hints": [
+      "\\(\\ln50=3.912\\)",
+      "The ratio is \\(e^{\\Delta\\mathrm{BIC}/2}\\)."
+    ],
+    "solution": "<div class=\"eq\">\\[ \\Delta\\mathrm{BIC}=(52+3\\ln50)-(44+4\\ln50)=8-\\ln50=\\mathbf{ {{v:p6.d}}},\\qquad e^{\\Delta/2}=\\mathbf{ {{v:p6.r}}} \\]</div><p>That is evidence, but not much. Both models have a \\(\\chi^2\\) close to \\(n\\), so both are acceptable. More angles at small amplitude would decide.</p>"
+  }
+]
