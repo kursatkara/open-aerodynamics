@@ -450,6 +450,18 @@
           "scripts": [
             "entry.js"
           ]
+        },
+        {
+          "slug": "damping-from-flight-data",
+          "title": "Pitch Damping from Flight Data",
+          "level": "Graduate",
+          "summary": "Estimating damping coefficients from a few measured angles: least squares for a motion, uncertainty, posterior samples, and tests combined with simulations.",
+          "description": "Estimating dynamic stability derivatives of entry capsules: notes and slides to write on, live figures, practice problems with worked solutions, a playground and a Colab notebook. Ballistic ranges, nonlinear least squares, covariance, identifiability, Markov chain Monte Carlo, numerical damping, and data fusion with a bias.",
+          "playground": "ballistic-range",
+          "notebook": "notebooks/damping-from-flight-data.ipynb",
+          "scripts": [
+            "entry.js"
+          ]
         }
       ]
     },
@@ -995,6 +1007,17 @@
       "scripts": [
         "entry.js"
       ]
+    },
+    {
+      "slug": "ballistic-range",
+      "title": "Ballistic Range",
+      "summary": "Plan a shot, measure the angle of a model at a few stations, and see how well its damping is known afterward.",
+      "description": "Interactive estimation of pitch damping: synthetic shots in a ballistic range, a fitted motion, confidence regions of two damping coefficients, and the choice of stations, length and amplitude.",
+      "image_alt": "Measured angles of a model along a ballistic range with the fitted motion, and the confidence region of two damping coefficients",
+      "section": "damping-from-flight-data",
+      "scripts": [
+        "entry.js"
+      ]
     }
   ],
   "tools": [
@@ -1092,6 +1115,11 @@
       "Colab notebook: dynamic stability",
       "https://colab.research.google.com/github/kursatkara/open-aerodynamics/blob/master/notebooks/dynamic-stability.ipynb",
       "Pitching motion of a capsule in three experiments, limit cycles, an entry path and a moment with a delay, in Python."
+    ],
+    [
+      "Colab notebook: pitch damping from flight data",
+      "https://colab.research.google.com/github/kursatkara/open-aerodynamics/blob/master/notebooks/damping-from-flight-data.ipynb",
+      "Synthetic range shots, a fitted motion, four hundred repeated shots, Markov chains, numerical damping and data fusion, in Python."
     ]
   ]
 }
