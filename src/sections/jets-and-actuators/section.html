@@ -1,0 +1,300 @@
+<!-- One source for the notes and the slides. The comment at the top of ../thin-airfoil-theory/section.html lists what can be used. -->
+
+<!-- ===================================================== the idea ===================================================== -->
+<section class="page" id="n-idea" data-title="The idea">
+  <div class="first">
+    <p class="eyebrow">Flow control</p>
+    <h1>Jets and Actuators</h1>
+    <dl class="facts">
+      <div><dt>Level</dt><dd>Undergraduate. Three pages near the end are for graduate students.</dd></div>
+      <div><dt>Before you start</dt><dd><a href="separation-control.html">Delaying separation</a>, and the lift of a <a href="thin-airfoil-theory.html">thin airfoil</a>.</dd></div>
+      <div><dt>Afterwards you can</dt><dd>find the momentum and the power of a jet, estimate the lift of a jet flap, and explain how an oscillator sweeps a jet without moving parts.</dd></div>
+    </dl>
+  </div>
+  <div class="r"><div>
+    <h2>The idea</h2>
+    <p>A thin jet carries little mass but much momentum. It can do three things. Along a wall it <b>fills</b> the slow layer. From the trailing edge it acts like a flap without a surface and <b>turns</b> the whole outer flow. And a jet that <b>sweeps</b> from side to side reaches a much wider part of the wall than a steady one.</p>
+  </div><aside>The middle picture is computed with the linear theory of this section.</aside></div>
+  {{fig:idea}}
+  <div class="r"><div>
+    <p>The same number measures all of them: the momentum that the jet brings in each second, compared with the dynamic pressure of the stream.</p>
+  </div></div>
+</section>
+
+<section class="slide title" id="s-title" data-title="Jets and Actuators">
+  <p class="eyebrow">Flow control</p>
+  <h2>Jets and Actuators</h2>
+  <p class="big">Little mass, much momentum</p>
+  {{fig:idea}}
+</section>
+
+<!-- ===================================================== blowing ===================================================== -->
+<section class="page" id="n-blowing" data-title="Blowing along the wall">
+  <h2>Blowing along the wall</h2>
+  <div class="r"><div>
+    <p>A slot of the width \(b\) blows air with the speed \(U_j\) along the wall. For each meter of span the mass flow is \(\dot m'=\rho_jbU_j\), the momentum \(J'=\dot m'U_j\), and the <b>momentum coefficient</b></p>
+    {{eq:cmu}}
+    <p><b>How much is needed?</b> The boundary layer lacks momentum. This deficit is \(\rho U^2\theta\), with the momentum thickness \(\theta\). A jet can fill it only with the momentum that it has above the outer stream:</p>
+    {{eq:deficit}}
+    <p>So the jet must be <b>faster than the stream</b>. A jet with \(U_j<U\) adds mass, but makes the deficit larger. This is an estimate for the least effort. It assumes complete mixing and ignores friction and the pressure rise that follows.</p>
+    <p class="problem"><b>Example 1.</b> Ahead of a flap, \(V_\infty=60\) m/s, \(c=1.0\) m, \(\theta=2\) mm. The slot has \(b=1.0\) mm and \(U_j=200\) m/s. Is this enough, and what does it cost?</p>
+    <p>\(\dot m'={{v:e1.m}}\) kg/(s m), \(J'={{v:e1.J}}\) N/m, and with \(\tfrac12\rho V_\infty^2c={{v:e1.q}}\) N/m \(c_\mu=\mathbf{ {{v:e1.c}}}\). The deficit is {{v:e1.def}} N/m. The jet brings \(\dot m'(U_j-V_\infty)={{v:e1.ex}}\) N/m, about four times as much. The kinetic energy of the jet is \(\mathbf{ {{v:e1.P}}}\) kW for each meter of span.</p>
+    <h3>Momentum is not power</h3>
+    {{eq:power}}
+    <p>The same \(c_\mu\) with a slower jet needs less power, but more mass flow. Always state both.</p>
+  </div><aside><p>\(\rho=1.2\) kg/m³, also in the jet.</p><p>\(\eta\): efficiency of the compressor and the pipes. Example 1 has \(\eta=1\).</p><p>For a jet at high speed the density \(\rho_j\) and the pressure at the exit have to be taken into account.</p></aside></div>
+</section>
+
+<section class="slide" id="s-blowing" data-title="Blowing along the wall">
+  <h2>The jet must be faster than the stream</h2>
+  {{eq:cmu}}
+  <div class="c2"><div>
+    <p>Example 1: \(V_\infty=60\) m/s, \(c=1\) m, \(\theta=2\) mm, \(b=1\) mm, \(U_j=200\) m/s. Find \(c_\mu\), compare with the deficit \(\rho U^2\theta\), find the power.</p>
+    <p class="foot">Answers: {{v:e1.c}}, {{v:e1.ex}} against {{v:e1.def}} N/m, {{v:e1.P}} kW/m</p>
+  </div><div>
+    <div class="space"><span>Solution</span></div>
+  </div></div>
+</section>
+
+<!-- ===================================================== jet flap ===================================================== -->
+<section class="page" id="n-jetflap" data-title="The jet flap">
+  <h2>The jet flap</h2>
+  <div class="r"><div>
+    <p>A jet leaves the trailing edge at the angle \(\delta\) below the chord. The stream bends it back to its own direction. So the pressure below the jet must be higher than above it, as on a flap. This pressure difference acts back on the airfoil and gives it more circulation:</p>
+    {{eq:react}}
+  </div><aside>\(\delta\) and \(\alpha\) in radians. The jet is a sheet without thickness and does not mix.</aside></div>
+  {{fig:lift}}
+  <div class="r"><div>
+    <p>D. A. Spence (1956) solved the linear problem of a thin airfoil with such a jet and gave formulas that fit his results:</p>
+    {{eq:spence}}
+    <p>Our own calculation puts vortices on the airfoil and on the jet. For \(c_\mu\) between 0.5 and 4 it agrees with \(c_{l\delta}\) within {{v:t.err}}%, at \(c_\mu=0.1\) within {{v:t.err1}}%.</p>
+    <p class="problem"><b>Example 2.</b> \(c_\mu=1\), \(\delta=45^\circ\), \(\alpha=0\). Find the lift and the part that is the reaction of the jet.</p>
+    <p>\(c_{l\delta}={{v:e2.ld}}\), so \(c_l=4.03\cdot\frac\pi4=\mathbf{ {{v:e2.s}}}\). The linear theory has \(c_\mu\delta={{v:e2.r}}\) as reaction. The lift is <b>{{v:e2.g}} times</b> the push of the jet.</p>
+    <p>The gain is largest for weak jets, because the lift grows with \(\sqrt{c_\mu}\) and the reaction with \(c_\mu\). The theory is for small angles. At large angles and high lift the flow separates at the leading edge, and the real gain ends.</p>
+  </div></div>
+</section>
+
+<section class="slide" id="s-jetflap" data-title="The jet flap">
+  <h2>The jet turns the whole flow</h2>
+  {{fig:lift}}
+  <p>Example 2: \(c_\mu=1\), \(\delta=45^\circ\). Lift {{v:e2.s}}, reaction {{v:e2.r}}: a gain of {{v:e2.g}}.</p>
+  <p class="ask">Where on the airfoil does the extra lift act?</p>
+</section>
+
+<section class="slide" id="s-spence" data-title="The formulas of Spence">
+  <h2>Lift of a jet flap in linear theory</h2>
+  {{eq:spence}}
+  <div class="space tall"><span>\(c_l\) for \(c_\mu=1\), \(\delta=45^\circ\), \(\alpha=0\)</span></div>
+</section>
+
+<section class="page" id="n-explore" data-title="See it change">
+  <h2>See it change</h2>
+  {{fig:learn}}
+  <div class="r"><div>
+    <h3>Try this</h3>
+    <ol>
+      <li>Set \(\alpha=0\) and \(\delta=40^\circ\). Halve \(c_\mu\) from 1.0 to 0.5. By how much does the lift fall?</li>
+      <li>Follow the jet downstream. In which direction does it end, for any \(\delta\)?</li>
+      <li>Set \(\delta=0\) and \(\alpha=8^\circ\). Does the jet still add lift? Why?</li>
+    </ol>
+  </div><aside>Linear theory. The angles of the jet are drawn as slopes. Streamlines pass outside the jet.</aside></div>
+  <div class="lines"><span>What I found</span></div>
+</section>
+
+<section class="slide" id="s-live" data-title="Live: jet flap">
+  <h2>Strength and angle of the jet</h2>
+  {{fig:learn}}
+</section>
+
+<!-- ===================================================== coanda ===================================================== -->
+<section class="page" id="n-coanda" data-title="Circulation control">
+  <h2>Circulation control</h2>
+  <div class="r"><div>
+    <p>A jet along a curved wall follows it. This is the <b>Coandă effect</b>. The jet takes air with it. Between jet and wall no air can follow, so the pressure falls there, and the higher pressure outside bends the jet. The balance across a thin jet is that of any curved flow:</p>
+    {{eq:coanda}}
+  </div><aside>\(R\): radius of the wall. The formula holds for \(b\ll R\).</aside></div>
+  {{fig:coanda}}
+  <div class="r"><div>
+    <p>On an airfoil with a <b>round trailing edge</b> there is no sharp corner that fixes the place where the flow leaves, and no Kutta condition. A jet from a slot on the upper side moves this place around the edge to the lower side. The circulation then follows the strength of the jet. No flap has to move.</p>
+    <p class="problem"><b>Example 3.</b> The jet of example 1, \(J'=48\) N/m, follows an edge with \(R=20\) mm. How low is the pressure below it?</p>
+    <p>\(\Delta p=48/0.02=\mathbf{ {{v:e3.dp}}}\) Pa, or {{v:e3.cp}} times the dynamic pressure of the stream.</p>
+    <p><b>The compromise.</b> A small radius gives a thin edge with low drag in cruise. But the smaller it is, the stronger is the suction that the jet needs, and the sooner it leaves the wall. If the jet is supersonic, its shock waves also push it off.</p>
+    <p><b>The price of failure.</b> When the air supply stops, the lift is lost at once. This is the first question at certification.</p>
+  </div></div>
+</section>
+
+<section class="slide" id="s-coanda" data-title="Circulation control">
+  <h2>A jet follows a round edge</h2>
+  {{fig:coanda}}
+  {{eq:coanda}}
+</section>
+
+<!-- ===================================================== sweeping jets ===================================================== -->
+<section class="page" id="n-sweeping" data-title="Sweeping jets">
+  <h2>Sweeping jets</h2>
+  <div class="r"><div>
+    <p>A <b>fluidic oscillator</b> turns a steady supply into a jet that sweeps from side to side. The jet enters a chamber and attaches to one of its walls by the Coandă effect. Near the exit a part of it goes into the feedback channel of this side, comes back at the entrance and pushes the jet away. The same then happens at the other wall.</p>
+  </div><aside>Sketch of the principle. Real channels are carefully rounded.</aside></div>
+  {{fig:osc}}
+  <div class="r"><div>
+    <p>The time of a cycle is that of the flow through the channels, so the frequency follows speed and size:</p>
+    {{eq:osc}}
+    <p>In the calculations of S. A. S. Romeo, M. Alam and K. Kara (2026) a mass flow of {{v:f.m0}}, {{v:f.m1}} and {{v:f.m2}} g/s gives 65.9, 131.8 and 263.5 Hz. This is {{v:f.k}} Hz for each gram per second.</p>
+    <p class="problem"><b>Example 4.</b> At {{v:f.22}} g/s M. Alam and K. Kara (2022) found about 350 Hz, with a throat of \(h=6.35\) mm and a Mach number of 0.63 there. Find the Strouhal number.</p>
+    <p>For air with a stagnation temperature of 293 K, \(U_j={{v:e4.U}}\) m/s and \(St=\mathbf{ {{v:e4.St}}}\). In one cycle the jet moves {{v:e4.n}} throat widths, so it is nearly steady.</p>
+    <h3>What has been shown</h3>
+    <p>M. Koklu (2015) compared actuators ahead of a ramp. Sweeping jets did better than steady jets. On a full-size tail of a Boeing 757 in a wind tunnel, 31 sweeping jets raised the side force by more than 20% at a rudder angle of 30° (Lin and others). </p>
+  </div><aside><p>Of the paper by Koklu only the abstract was available when this page was written.</p><p>The assumption of 293 K is ours.</p></aside></div>
+</section>
+
+<section class="slide" id="s-sweeping" data-title="Sweeping jets">
+  <h2>A jet that sweeps without moving parts</h2>
+  {{fig:osc}}
+  {{eq:osc}}
+</section>
+
+<!-- ===================================================== graduate: theory ===================================================== -->
+<section class="page" id="n-theory" data-title="Graduate: theory of the jet flap">
+  <p class="eyebrow">Graduate</p>
+  <h2>Theory of the jet flap</h2>
+  <div class="r"><div>
+    <p>Take the limit of a jet with \(b\to0\), while \(J'\) stays fixed. Its mass flow \(\rho bU_j=\sqrt{\rho bJ'}\) vanishes, its momentum does not. The jet is then a line that carries a pressure difference if it is curved. The outer flow sees a jump of the tangential velocity, a vortex sheet:</p>
+    {{eq:sheet}}
+    <p>The flow must be tangential to the airfoil and to the jet. With the height \(z(x)\) of the jet above the chord line and small angles:</p>
+    {{eq:integral}}
+    <p>The path of the jet is unknown, so this is an integral equation for \(z'\) with its derivative inside the integral. Spence solved it with a series. Our figures use pieces of vortex sheet: a vortex at one quarter of each piece, the condition at three quarters, and a jet of 60 chords.</p>
+  </div><aside><p>\(\gamma\): strength of the sheet, \(z''\): curvature of the jet.</p><p>Far downstream \(z'\to\alpha\) in these axes: the jet is parallel to the stream.</p></aside></div>
+  {{fig:small}}
+  <div class="r"><div>
+    <p><b>Weak jets.</b> For \(c_\mu\to0\) the lift is \(2\sqrt{\pi c_\mu}\,\delta\). The jet then bends within a distance of order \(c_\mu c\), much shorter than the chord. A flap of the length \(\ell\ll c\) has \(c_{l\delta}\approx8\sqrt{\ell/c}\). So a weak jet acts like a flap with a length of \(\frac\pi{16}c_\mu c\).</p>
+    <p><b>Thrust.</b> In this ideal flow the momentum theorem gives a surprising result. The jet ends parallel to the stream with all its momentum. The horizontal force on the airfoil is therefore the full \(J'\), whatever the angle \(\delta\) is. The missing part comes from suction at the leading edge. In a real flow mixing and separation take a share of it.</p>
+  </div><aside>From thin airfoil theory for a small flap: \(c_{l\delta}=2(\pi-\theta_h+\sin\theta_h)\) with \(\pi-\theta_h\approx2\sqrt{\ell/c}\).</aside></div>
+</section>
+
+<section class="slide" id="s-theory" data-title="Graduate: theory of the jet flap">
+  <p class="eyebrow">Graduate</p>
+  <h2>The jet is a vortex sheet with momentum</h2>
+  {{eq:sheet}}
+  <ul><li>Unknown: the path \(z(x)\) of the jet.</li><li>Weak jets: \(c_l\to2\sqrt{\pi c_\mu}\,\delta\).</li><li>Ideal flow: the full thrust \(J'\) for any \(\delta\).</li></ul>
+  <p class="ask">Why must the jet end parallel to the stream?</p>
+</section>
+
+<!-- ===================================================== graduate: scaling ===================================================== -->
+<section class="page" id="n-scaling" data-title="Graduate: design and scaling">
+  <p class="eyebrow">Graduate</p>
+  <h2>Design and scaling</h2>
+  <div class="r"><div>
+    <h3>The exit</h3>
+    <p>M. Alam and K. Kara (2022) changed the shape of the exit nozzle of a sweeping jet actuator at a mass flow of {{v:f.22}} g/s, with two-dimensional unsteady RANS and the SST model. The frequency stayed between 340 and 361 Hz. It is set by the chamber and the feedback channels, not by the exit. The jet itself changed: a longer exit gave a lower mean speed downstream, and a curved exit a higher one. So the frequency and the spreading of the jet can be designed almost separately.</p>
+    <h3>From the model to the airplane</h3>
+    <p>Which number has to be the same in the wind tunnel and in flight? The tests of the vertical tail showed that \(c_\mu\) is <b>necessary but not sufficient</b>. The dimensional analysis shows why. The list of parameters is long:</p>
+    <table class="words"><tr><th>Number</th><th>What it describes</th></tr>
+      <tr><td>\(c_\mu\)</td><td>momentum of all jets together</td></tr>
+      <tr><td>\(U_j/V_\infty\)</td><td>if a jet can add momentum at all, and how far it penetrates</td></tr>
+      <tr><td>\(h/\delta\)</td><td>size of the jet against the boundary layer</td></tr>
+      <tr><td>\(\Delta z/h\)</td><td>distance of the actuators against their size</td></tr>
+      <tr><td>\(F^+\) and \(St\)</td><td>time of the sweeping against the time of the outer flow</td></tr>
+      <tr><td>\(Re\), \(M\), \(M_j\)</td><td>state of the layer, compressibility</td></tr></table>
+    <p>With the same geometry and the same speeds a smaller model has smaller jets and <b>higher</b> frequencies, \(f\propto1/h\). Then \(c_\mu\), \(U_j/V_\infty\), \(F^+\) and \(\Delta z/h\) all agree. What differs is the Reynolds number, and with it \(h/\delta\).</p>
+    <h3>Report what others need</h3>
+    <p>Mass flow, supply pressure and temperature, area and velocity profile of the exit, frequency, the number and distance of the actuators, and the power. Several definitions of \(c_\mu\) are in use for a sweeping jet: with the mean speed from the mass flow, with the measured peak, or with the average of the square. They can differ by a factor of two.</p>
+  </div><aside><p>\(h\): size of the throat, \(\Delta z\): distance between actuators along the span.</p></aside></div>
+</section>
+
+<section class="slide" id="s-scaling" data-title="Graduate: design and scaling">
+  <p class="eyebrow">Graduate</p>
+  <h2>The same momentum coefficient is not enough</h2>
+  <table class="words"><tr><td>\(c_\mu\)</td><td>momentum of all jets</td></tr>
+    <tr><td>\(U_j/V_\infty\)</td><td>can a jet add momentum?</td></tr>
+    <tr><td>\(h/\delta\), \(\Delta z/h\)</td><td>size and distance of the jets</td></tr>
+    <tr><td>\(F^+\), \(St\)</td><td>time of the sweeping</td></tr></table>
+  <p class="ask">A model at one tenth of the size, same speeds. Which of these numbers change?</p>
+</section>
+
+<!-- ===================================================== graduate: simulation ===================================================== -->
+<section class="page" id="n-simulation" data-title="Graduate: computing actuators">
+  <p class="eyebrow">Graduate</p>
+  <h2>Computing actuators</h2>
+  <div class="r"><div>
+    <p>An actuator has a throat of millimeters and hundreds of cycles per second. The wing has meters and a flow time of a tenth of a second. A calculation that contains both is expensive. Three levels are in use:</p>
+    <table class="words"><tr><th>Level</th><th>What it can show</th></tr>
+      <tr><td>The actuator alone, 2-D or 3-D, unsteady</td><td>Frequency, sweep angle, pressure loss. The 2-D frequency of Romeo, Alam and Kara (2026) in their validation case was 350 Hz, against 338 Hz measured.</td></tr>
+      <tr><td>The actuator with its inside, in the outer flow</td><td>The interaction, for a few actuators.</td></tr>
+      <tr><td>The actuator as a boundary condition</td><td>A whole wing with many jets. The unsteady profile at the exit comes from the first level, or from a reduced model of it.</td></tr></table>
+    <p>The last way is the reason for the interest in <b>reduced-order models of actuators</b>. They are part of the <a href="feedback-and-learning.html">next section</a>.</p>
+    <h3>A jet as a curtain</h3>
+    <p>On a swept wing at high lift the air in the boundary layer moves toward the tip, and the tip stalls first. A fence stops this motion, but has drag in cruise. An <b>air curtain</b> replaces it by a thin jet from a slot along the chord, which can be switched off. M. Alam, K. Kara and M. Alexander (AIAA 2022-3296) studied this for a wing with a slot at 45% of the span. Their steady RANS calculations of the wing without control agree with the measured forces within about 4%, and show the flow toward the tip above about 12° angle of attack.</p>
+    <h3>Checks before the result</h3>
+    <ul>
+      <li>Mass flow at the inlet and the exit of the actuator, averaged over whole cycles.</li>
+      <li>Frequency on two meshes and two time steps, some hundred steps per cycle.</li>
+      <li>\(c_\mu\) from the computed profile, not from the nominal speed.</li>
+      <li>The case with the slot, but without the jet. The slot itself can change the flow.</li>
+    </ul>
+  </div><aside><p>Conditions of the measured frequency are in the cited paper.</p><p>The list of checks is a summary of common experience, not the result of one study.</p></aside></div>
+</section>
+
+<section class="slide" id="s-simulation" data-title="Graduate: computing actuators">
+  <p class="eyebrow">Graduate</p>
+  <h2>Millimeters in the jet, meters on the wing</h2>
+  <table class="words"><tr><td>Actuator alone</td><td>frequency, sweep angle, losses</td></tr>
+    <tr><td>With the outer flow</td><td>interaction, a few actuators</td></tr>
+    <tr><td>Boundary condition</td><td>a whole wing, with a model of the exit</td></tr></table>
+  <p class="ask">Which level do you need for the drag of a tail with 31 actuators?</p>
+</section>
+
+<section class="slide" id="s-summary" data-title="Summary">
+  <h2>Summary</h2>
+  <div class="c2 w"><div>
+    {{eq:cmu}}
+    {{eq:coanda}}
+    {{eq:osc}}
+  </div><div>
+    <ul><li>Fill the layer: the jet must be faster than the stream.</li><li>Jet flap: lift several times the reaction, like \(\sqrt{c_\mu}\).</li><li>Round edge: the jet sets the circulation.</li><li>Sweeping jet: frequency from flow time.</li></ul>
+  </div></div>
+</section>
+
+<section class="slide" id="s-board" data-title="Empty slide">
+  <div class="space all"><span>Work space</span></div>
+</section>
+
+<!-- ===================================================== practice ===================================================== -->
+<section class="page" id="n-practice1" data-title="Practice: blowing and jet flap">
+  <h2>Practice</h2>
+  <p class="intro">Work on the page, then enter your answer. Each problem has hints and a full solution.</p>
+  {{prob:1}}
+  {{prob:2}}
+</section>
+<section class="page" id="n-practice2" data-title="Practice: edges and oscillators">
+  {{prob:3}}
+  {{prob:4}}
+</section>
+<section class="page" id="n-practice3" data-title="Practice: graduate problems">
+  {{prob:5}}
+  {{prob:6}}
+</section>
+
+<!-- ===================================================== reference ===================================================== -->
+<section class="page" id="n-reference" data-title="Key equations and further reading">
+  <h2>Key equations</h2>
+  <div class="keyeq">
+    <div><h3>Momentum and edges</h3>{{tex:cmu}}{{tex:coanda}}{{tex:osc}}</div>
+    <div><h3>Jet flap</h3>{{tex:spence}}</div>
+  </div>
+  <h3>Symbols</h3>
+  <table class="sym"><tr><td>\(b\), \(U_j\)</td><td>width of the slot, speed of the jet</td><td>\(c_\mu\)</td><td>momentum coefficient</td></tr>
+    <tr><td>\(\dot m'\), \(J'\)</td><td>mass flow and momentum per span</td><td>\(\delta\)</td><td>angle of the jet below the chord</td></tr>
+    <tr><td>\(R\)</td><td>radius of the wall or of the jet</td><td>\(\gamma\)</td><td>strength of the vortex sheet</td></tr>
+    <tr><td>\(h\)</td><td>size of the throat</td><td>\(f\), \(St\)</td><td>frequency, Strouhal number</td></tr></table>
+  <h3>Go further</h3>
+  <ul class="refs">
+    <li><b>Playground:</b> <a href="../playgrounds/jet-flap.html">the jet flap</a>.</li>
+    <li><b>Colab notebook:</b> <a href="{{notebook}}">jet flap and oscillator in Python</a>.</li>
+    <li>D. A. Spence, “The lift coefficient of a thin, jet-flapped wing,” <i>Proceedings of the Royal Society A</i> 238, 1956.</li>
+    <li>M. Alam and K. Kara, “The influence of exit nozzle geometry on sweeping jet actuator performance,” <i>Fluids</i> 7(2), 69, 2022.</li>
+    <li>S. A. S. Romeo, M. Alam and K. Kara, “Reduced-order modeling of sweeping jet actuators using eigenvalue-sorted dynamic mode decomposition,” <i>Aerospace</i> 13(2), 194, 2026.</li>
+    <li>M. Alam, K. Kara and M. Alexander, “Reduction of spanwise flow over a swept wing using an air curtain produced by rectangular slot,” AIAA 2022-3296.</li>
+    <li>M. Koklu, “The effects of sweeping jet actuator parameters on flow separation control,” AIAA Fluid Dynamics Conference, 2015.</li>
+    <li>J. C. Lin and others, “An overview of active flow control enhanced vertical tail technology development,” AIAA SciTech Conference, 2016.</li>
+  </ul>
+</section>
