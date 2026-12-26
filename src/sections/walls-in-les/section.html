@@ -96,7 +96,7 @@
   <div class="r"><div>
     <ul>
       <li>The <b>mean velocity</b> is good on all three, within {{v:g.u}} in \(U^+\) between \(0.15h\) and \(0.5h\).</li>
-      <li>The <b>fluctuations</b> near the wall are not. In the first cells they are {{v:g.f}} on the coarse grid and {{v:g.h}} on the fine one at the same height \(y=0.1h\). They depend on the grid, and a wall model does not change this.</li>
+      <li>The <b>variance</b> near the wall is not. At \(y=0.1h\) it is {{v:g.f}} on the coarse grid and {{v:g.h}} on the fine one. In boundary layers it is near 5 there (I. Marusic and coworkers, 2013). So the coarse grid is close by chance, and the finer one is not closer.</li>
       <li>So a wall model with a good mean drag can still give wrong wall-pressure fluctuations.</li>
     </ul>
     <p>Usual numbers: 20 to 40 cells across \(\delta\), \(\Delta x\approx\Delta z\approx0.05\delta\) to \(0.1\delta\), \(y_m\approx0.1\delta\), at least three cells below \(y_m\). A thin layer near the nose of a wing has only a few cells across it. There the model is least reliable.</p>
@@ -122,7 +122,7 @@
     <h3>Example 4: wind over a field</h3>
     <p class="problem">The LES velocity 5 m above short grass, \(z_0=0.01\) m, is 6.0 m/s. Find \(u_\tau\) with \(\kappa=0.40\). What would a smooth wall give?</p>
     <p>\(u_\tau=\dfrac{0.40(6.0)}{\ln500}=\mathbf{{{v:e4.u}}}\) m/s. Smooth: {{v:e4.s}} m/s. The grass has {{v:e4.r}} times the stress.</p>
-  </div><aside><p>With \(\kappa=0.40\), \(e^{8.5\kappa}=30\). Some codes write the factor 9.8 and a constant \(C_s=0.5\) for the same thing. Read the manual before you enter a number.</p><p>With heating or cooling of the ground, Monin and Obukhov’s functions correct the logarithm. The section on wind near the ground shows them.</p><p>If the elements are close together, the zero of the logarithm moves up by the displacement height \(d\): use \(y-d\).</p></aside></div>
+  </div><aside><p>With \(\kappa=0.40\), \(e^{8.5\kappa}=30\). Some codes write \(z_0=C_s\,k_s/9.8\). Then \(k_s=30z_0\) needs \(C_s=0.327\). The usual default \(C_s=0.5\) gives a \(z_0\) that is 1.5 times too large.</p><p>With heating or cooling of the ground, Monin and Obukhov’s functions correct the logarithm. The section on wind near the ground shows them.</p><p>If the elements are close together, the zero of the logarithm moves up by the displacement height \(d\): use \(y-d\).</p></aside></div>
 </section>
 
 <section class="slide" id="s-rough" data-title="Rough walls">
@@ -166,7 +166,7 @@
     {{fig:order}}
   </div>
   <div class="r"><div>
-    <p>Right: laminar flow through a round pipe on a square grid, our calculation. If the cells outside are simply set to zero (<b>steps</b>), the volume flow is wrong by {{v:i.s16}}% with 16 cells across the pipe, and the error falls only with the first power of \(h\). With the true distance to the wall it is {{v:i.c16}}%.</p>
+    <p>Right: laminar flow through a round pipe on a square grid, our calculation. If the cells outside are simply set to zero (<b>steps</b>), the volume flow is wrong by {{v:i.s16}}% with 16 cells across the pipe (11% to 28%, depending on where the grid lies), and the error falls only with the first power of \(h\). With the true distance to the wall it is {{v:i.c16}}%.</p>
     <p><b>What to watch for</b></p>
     <ul>
       <li><b>Mass.</b> Interpolated velocities near the surface do not conserve volume exactly. Check the flow through the body.</li>

@@ -69,7 +69,7 @@
  },
  {
   "title": "A vortex on its way",
-  "text": "<p>A vortex shall travel 20 of its wavelengths with a phase error of 0.1. How many cells per wavelength does the second-order scheme need, and how many the sixth-order one with \\(C_6=140\\)?</p>",
+  "text": "<p>A vortex shall travel 20 of its wavelengths with a phase error of 0.1. How many cells per wavelength does the second-order scheme need, and how many the explicit sixth-order one with \\(C_6=140\\)?</p>",
   "parts": [
    {
     "label": "second order",
