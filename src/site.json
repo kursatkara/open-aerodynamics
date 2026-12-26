@@ -499,7 +499,24 @@
     {
       "n": 9,
       "group": "Advanced flow physics",
-      "title": "Hypersonic flow and transition"
+      "title": "Hypersonic flow and transition",
+      "summary": "Flight above Mach 5: thin shock layers, hot air, heating, and how the boundary layer becomes turbulent there.",
+      "sections": [
+        {
+          "slug": "hypersonic-flow",
+          "title": "Hypersonic Flow",
+          "level": "Undergraduate, with three graduate pages",
+          "summary": "What changes above Mach 5: thin shock layers, pressure from one parameter, small lift-to-drag ratios, and air that breaks up.",
+          "description": "Hypersonic flow: notes and slides to write on, live figures, practice problems with worked solutions, a playground and a Colab notebook. Strong shocks, the similarity parameter, Newton’s formula, best glide, the flight corridor, dissociating air, nonequilibrium and low density.",
+          "playground": "cones-and-wedges",
+          "figure": "layers",
+          "notebook": "notebooks/hypersonic-flow.ipynb",
+          "scripts": [
+            "gas.js",
+            "hyper.js"
+          ]
+        }
+      ]
     },
     {
       "n": 10,

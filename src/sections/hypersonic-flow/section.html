@@ -1,0 +1,323 @@
+<!-- One source for the notes and the slides. The comment at the top of ../thin-airfoil-theory/section.html lists what can be used. -->
+
+<section class="page" id="n-idea" data-title="The idea">
+  <div class="first">
+    <p class="eyebrow">Hypersonic flow and transition</p>
+    <h1>Hypersonic Flow</h1>
+    <dl class="facts">
+      <div><dt>Level</dt><dd>Undergraduate. Three pages near the end are for graduate students.</dd></div>
+      <div><dt>Before you start</dt><dd>Normal and oblique shock waves, the expansion fan, and lift and drag coefficients.</dd></div>
+      <div><dt>Afterwards you can</dt><dd>say what changes at high Mach number, estimate pressures, lift and drag in a few lines, and tell when the air stops being a simple gas.</dd></div>
+    </dl>
+  </div>
+  <div class="r"><div>
+    <h2>The idea</h2>
+    <p>At \(M=1\) a flow changes its nature. Nothing of this kind happens at \(M=5\), where hypersonic flow is said to begin. Several effects that were small at Mach 2 grow until they decide the design. The name marks the range in which they can no longer be left out.</p>
+  </div><aside>There is no sharp border. For a slender body the effects come later, for a blunt one earlier. Five is a convention.</aside></div>
+  {{fig:layers}}
+  <div class="r"><div>
+    <p>The figure shows the first effect. The shock comes close to the wall, and all the air that the body pushes aside moves in a thin layer. The others:</p>
+    <table class="words"><tr><th>effect</th><th>reason</th></tr>
+      <tr><td>pressure is not linear in the angle</td><td>\(M_\infty\theta\) is not small</td></tr>
+      <tr><td>hot gas that reacts</td><td>motion becomes heat</td></tr>
+      <tr><td>hot, thick boundary layer</td><td>friction heats it, hot air needs space</td></tr>
+      <tr><td>another kind of transition</td><td>sound is trapped in the layer</td></tr>
+      <tr><td>a layer of entropy</td><td>the shock of a blunt nose is curved</td></tr></table>
+  </div><aside>The first two rows are treated here. Heating, transition and the entropy layer have their own sections.</aside></div>
+</section>
+
+<section class="slide title" id="s-title" data-title="Hypersonic flow">
+  <p class="eyebrow">Hypersonic flow and transition</p>
+  <h2>Hypersonic Flow</h2>
+  <p class="big">What changes above Mach 5?</p>
+  {{fig:layers}}
+</section>
+
+<section class="page" id="n-strong" data-title="Strong shocks have limits">
+  <h2>Strong shocks have limits</h2>
+  <div class="r"><div>
+    <p>Let the normal Mach number \(M_n\) in the shock relations grow. With \(M_n^2\gg1\):</p>
+    {{eq:strong}}
+    <p>The density ratio approaches a constant, 6 for \(\gamma=1.4\). Pressure and temperature grow with \(M_n^2\) and have no limit.</p>
+    <table><tr><th>\(M_n\)</th><th>\(\rho_2/\rho_1\)</th><th>part of the limit</th><th>\(p_2/p_1\)</th><th>\(T_2/T_1\)</th></tr>
+      <tr><td>2</td><td>{{v:s2.r}}</td><td>{{v:s2.d}}%</td><td>{{v:s2.p}}</td><td>{{v:s2.T}}</td></tr>
+      <tr><td>5</td><td>{{v:s5.r}}</td><td>{{v:s5.d}}%</td><td>{{v:s5.p}}</td><td>{{v:s5.T}}</td></tr>
+      <tr><td>10</td><td>{{v:s10.r}}</td><td>{{v:s10.d}}%</td><td>{{v:s10.p}}</td><td>{{v:s10.T}}</td></tr>
+      <tr><td>25</td><td>{{v:s25.r}}</td><td>{{v:s25.d}}%</td><td>{{v:s25.p}}</td><td>{{v:s25.T}}</td></tr></table>
+    <p>Two consequences follow.</p>
+    <ul>
+      <li><b>The layer is thin.</b> The air that enters the shock over the height \(H\) leaves through a height of about \(H/6\) or more. It cannot be compressed further.</li>
+      <li><b>The energy goes into heat.</b> At \(M_n=10\) the temperature grows by a factor of {{v:s10.T}}. From 220 K this is above 4000 K, and no longer true: molecules begin to break, which takes up energy.</li>
+    </ul>
+    <div class="key"><b>To remember.</b> At high Mach number the density behind a shock is nearly fixed, the pressure grows with \(M_n^2\), and the pressure coefficient becomes independent of the Mach number.</div>
+    <p>The last statement follows because \(C_p\) divides the pressure by \(\tfrac12\rho_\infty V_\infty^2\), which also grows with \(M_\infty^2\). It is called <b>Mach number independence</b>. Shape of the shock, pressure coefficient, lift and wave drag coefficient of a blunt body hardly change above about Mach 6, and those of slender bodies settle later.</p>
+  </div><aside><p>\(M_n=M_\infty\sin\beta\). A slender body can fly at Mach 10 and have weak shocks. A blunt nose has a normal shock in any case.</p><p>The principle is due to K. Oswatitsch, 1951. It allows a test at Mach 7 to be used for flight at Mach 15, as far as pressure forces and a simple gas are concerned.</p></aside></div>
+  <div class="lines"><span>Derive the limit of the density ratio</span></div>
+</section>
+
+<section class="slide" id="s-strong" data-title="Strong shocks">
+  <h2>The density has a limit, the temperature has none</h2>
+  {{eq:strong}}
+  <div class="c2"><div>
+    <table><tr><th>\(M_n\)</th><th>\(\rho_2/\rho_1\)</th><th>\(p_2/p_1\)</th><th>\(T_2/T_1\)</th></tr>
+      <tr><td>5</td><td>{{v:s5.r}}</td><td>{{v:s5.p}}</td><td>{{v:s5.T}}</td></tr>
+      <tr><td>10</td><td>{{v:s10.r}}</td><td>{{v:s10.p}}</td><td>{{v:s10.T}}</td></tr>
+      <tr><td>25</td><td>{{v:s25.r}}</td><td>{{v:s25.p}}</td><td>{{v:s25.T}}</td></tr></table>
+    <p class="ask">Which of these numbers would you not believe for real air?</p>
+  </div><div class="space"><span>Let \(M_n^2\gg1\) in the shock relations</span></div></div>
+</section>
+
+<section class="page" id="n-slender" data-title="Slender bodies: one parameter">
+  <h2>Slender bodies: one parameter</h2>
+  <div class="r"><div>
+    <p>For a slender wedge both angles are small and \(M_\infty\) is large. The relation between \(\theta\), \(\beta\) and \(M_\infty\) then becomes a quadratic equation for \(\beta/\theta\):</p>
+    <div class="eq">\[ \left(\frac\beta\theta\right)^2-\frac{\gamma+1}2\,\frac\beta\theta-\frac1{K^2}=0 \]</div>
+    {{eq:tbm}}
+    <p>Mach number and angle enter only as the product \(K\). It is called the <b>hypersonic similarity parameter</b>. The pressure follows from the shock relations:</p>
+    {{eq:cpk}}
+    <p>For small \(K\) this is linear theory, \(C_p=2\theta/M_\infty\). For large \(K\) it is \(C_p=(\gamma+1)\theta^2\) and \(\beta=1.2\,\theta\). The wall that turns away from the stream has its own law, from the expansion fan:</p>
+    {{eq:exp}}
+  </div><aside><p>Start from the relation between \(\theta\), \(\beta\) and \(M\) of an oblique shock, and set \(\tan\theta\approx\theta\), \(\sin\beta\approx\beta\) and \(\cos2\beta\approx1\).</p><p>Beyond \(K=2/(\gamma-1)=5\) the pressure in the expansion is zero: vacuum.</p></aside></div>
+  {{fig:simil}}
+  <div class="r"><div>
+    <p>The points are exact values for many Mach numbers and angles. The same holds for other slender bodies of one family: at equal \(K\) they have equal \(C_p/\theta^2\). H. S. Tsien found this in 1946.</p>
+  </div><aside>At 20° a wedge is no longer slender, and still its exact values lie close to the curve. The errors of \(\sin\theta\approx\theta\) and \(\cos\theta\approx1\) partly cancel.</aside></div>
+</section>
+
+<section class="slide" id="s-slender" data-title="One parameter">
+  <h2>Mach number times angle</h2>
+  {{fig:simil}}
+  {{eq:cpk}}
+</section>
+
+<section class="page" id="n-live" data-title="One wedge, four answers">
+  <h2>One wedge, four answers</h2>
+  {{fig:wedge}}
+  <div class="r"><div>
+    <h3>Try this</h3>
+    <ol>
+      <li>Keep 12° and raise the Mach number. Which numbers stop changing, and which do not?</li>
+      <li>At Mach 3, find an angle at which linear theory is good to 10%. Try the same at Mach 15.</li>
+      <li>Look for the conditions at which Newton’s formula is best.</li>
+    </ol>
+    <h3>Example 1: a wedge at Mach 8</h3>
+    <p class="problem">Find the shock angle and the pressure coefficient on a wedge of 10° at \(M_\infty=8\) with the similarity law, and compare with the exact values and with linear theory.</p>
+    <p>\(K=8(0.1745)={{v:e1.K}}\) and \(\beta/\theta=0.6+\sqrt{0.36+1/K^2}={{v:e1.r}}\). So \(\beta=\mathbf{{{v:e1.b}}}^\circ\) and \(C_p=2(0.1745)^2({{v:e1.r}})=\mathbf{{{v:e1.c}}}\).</p>
+    <p>The exact values are {{v:e1.bx}}° and {{v:e1.cx}}. Linear theory gives {{v:e1.l}}, which is {{v:e1.lp}}% too low, and Newton {{v:e1.n}}, {{v:e1.np}}% too low.</p>
+  </div><aside>Linear theory adds up small disturbances. At \(K=1.4\) the disturbance of the pressure is several times the pressure itself.</aside></div>
+  <div class="lines"><span>What I found</span></div>
+</section>
+
+<section class="slide" id="s-live" data-title="Live: a wedge">
+  <h2>One wedge, four answers</h2>
+  {{fig:wedge}}
+</section>
+
+<section class="slide" id="s-example1" data-title="Example 1">
+  <h2>Example 1: a wedge at Mach 8</h2>
+  <p>\(\theta=10^\circ\), \(M_\infty=8\). Find \(\beta\) and \(C_p\) with the similarity law. How far off is linear theory?</p>
+  <div class="space tall"><span>Solution</span></div>
+  <p class="foot">Answers: {{v:e1.b}}°, {{v:e1.c}}; linear theory {{v:e1.lp}}% too low</p>
+</section>
+
+<section class="page" id="n-newton" data-title="Newton’s formula">
+  <h2>Newton’s formula</h2>
+  <div class="pair"><div>
+    <p>In the <i>Principia</i> of 1687 Newton treated a stream as particles that hit a wall, lose the motion normal to it and slide along. The mass \(\rho V_\infty\sin\theta\) arrives per unit area and time, and each unit loses the speed \(V_\infty\sin\theta\):</p>
+    {{eq:newton}}
+    <p>For air at low speed this is wrong. At high Mach number the layer behind the shock is so thin that the air does move along the wall just after it has met the shock. The picture becomes nearly right.</p>
+  </div>{{fig:newton}}</div>
+  <div class="r"><div>
+    <p>In the exact relations Newton’s formula is the limit \(M_\infty\to\infty\) <b>and</b> \(\gamma\to1\), where the shock lies on the wall. For \(\gamma=1.4\) a wedge has a pressure well above it. At 15° and Mach 20 the exact value is {{v:n.w}} against {{v:n.n}}, or {{v:n.wp}}% more. For a cone it is {{v:n.c}}, only {{v:n.cp}}% more. The layer around a cone is thinner, because it spreads around a growing circumference.</p>
+    <p>Three rules for quick estimates:</p>
+    <ul>
+      <li><b>Slender noses and bodies of revolution:</b> \(C_p=2\sin^2\theta\).</li>
+      <li><b>Wings and wedges:</b> the exact shock for the local angle. This is the <b>tangent-wedge</b> method. The tangent-cone method does the same with cones.</li>
+      <li><b>Blunt bodies:</b> replace the 2 by the pressure coefficient at the stagnation point behind a normal shock, about 1.84 for \(\gamma=1.4\).</li>
+    </ul>
+    <p>Surfaces that the stream cannot see lie in the <b>shadow</b> and get \(C_p=0\).</p>
+  </div><aside>The rule for blunt bodies is used in <a href="capsule-shapes-and-stability.html">Capsule Shapes and Stability</a>. The exact cone is computed in <a href="conical-flow-characteristics.html">Conical Flow and Characteristics</a>.</aside></div>
+</section>
+
+<section class="slide" id="s-newton" data-title="Newton’s formula">
+  <h2>A formula from 1687 that needs Mach 10</h2>
+  <div class="c2"><div>
+    {{eq:newton}}
+    <p>Exact in the limit \(M_\infty\to\infty\), \(\gamma\to1\)</p>
+    <ul><li>good for cones and bodies of revolution</li><li>too low for wedges, by a fifth or more</li><li>\(C_p=0\) in the shadow</li></ul>
+    <p class="ask">Why is it better for a cone than for a wedge?</p>
+  </div><div>{{fig:newton}}</div></div>
+</section>
+
+<section class="page" id="n-glide" data-title="Lift and drag">
+  <h2>Lift and drag</h2>
+  {{fig:glider}}
+  <div class="r"><div>
+    <p>Newton’s formula for the lower side of a flat plate, and a constant \(C_{D0}\) for friction, give</p>
+    {{eq:polar}}
+    <p>The lift grows with the <b>square</b> of the angle. For small angles \(L/D=2\alpha^2/(2\alpha^3+C_{D0})\), and setting the derivative to zero gives</p>
+    {{eq:ld}}
+    <p>At the best angle the drag due to lift, \(2\alpha^3=2C_{D0}\), is twice the friction. At low speed the two are equal.</p>
+    <h3>Example 2: a flat glider</h3>
+    <p class="problem">Friction on both sides gives \(C_{D0}=0.003\). Find the best angle and the largest \(L/D\), and compare with shock and expansion at Mach 10.</p>
+    <p>\(\alpha=0.003^{1/3}={{v:e2.r}}\) rad \(=\mathbf{{{v:e2.a}}}^\circ\) and \((L/D)_{\max}=\mathbf{{{v:e2.l}}}\) with \(C_L={{v:e2.CL}}\). The exact pressures give {{v:e2.xl}} at {{v:e2.xa}}° for Mach 10 and {{v:e2.x20}} for Mach 20. The upper side still carries {{v:e2.up}}% of the lift at Mach 10.</p>
+  </div><aside><p><b>Real vehicles</b> have volume, blunt edges and fins. D. Küchemann collected data of supersonic and hypersonic shapes and found an upper border of about \(4(M+3)/M\): {{v:k6}} at Mach 6 and {{v:k10}} at Mach 10. It is a rule from data, not a law.</p><p>Waveriders can come close to it. They are designed from a known shock, see <a href="conical-flow-characteristics.html">Conical Flow and Characteristics</a>.</p></aside></div>
+</section>
+
+<section class="slide" id="s-glide" data-title="Lift and drag">
+  <h2>Lift grows with the square of the angle</h2>
+  {{fig:glider}}
+  {{eq:ld}}
+</section>
+
+<section class="page" id="n-flight" data-title="Where one can fly">
+  <h2>Where one can fly</h2>
+  {{fig:corridor}}
+  <div class="r"><div>
+    {{eq:q}}
+    <p>The dynamic pressure sets the forces on the structure and the thrust of an engine that breathes air. Too low, and the wings and the engine become huge. Too high, and structure and heating limit the flight. Between about 10 and 100 kPa lies the <b>flight corridor</b>. It is only 15 km high, and a vehicle that accelerates has to climb along it.</p>
+    <h3>Example 3: X-43A</h3>
+    <p class="problem">In November 2004 the X-43A of NASA flew at Mach 9.6 at about 33.5 km. Find the speed, the dynamic pressure and the total temperature.</p>
+    <p>In the standard atmosphere \(p_\infty={{v:e3.p}}\) Pa, \(T_\infty={{v:e3.T}}\) K and \(a_\infty={{v:e3.a}}\) m/s. So \(V_\infty=\mathbf{{{v:e3.u}}}\) km/s and \(q_\infty=0.7({{v:e3.p}})(9.6)^2=\mathbf{{{v:e3.q}}}\) kPa. The total temperature is \({{v:e3.T}}(1+0.2\cdot9.6^2)=\mathbf{{{v:e3.T0}}}\) K for \(\gamma=1.4\).</p>
+    <p>With vibration and dissociation in equilibrium the same energy, {{v:e3.h}} MJ/kg, gives only {{v:e3.Te}} K at the nose. Both values are far above the melting point of steel.</p>
+  </div><aside><p>Mach numbers and altitudes: X-15 on 3 October 1967, 6.7 at 102 100 ft. X-43A: 6.8 at 95 000 ft and 9.6 at 110 000 ft. X-51A on 1 May 2013: 5.1 at 60 000 ft. Values of NASA and the U.S. Air Force, rounded.</p><p>Vehicles that return from orbit cross the figure from the upper right.</p></aside></div>
+</section>
+
+<section class="slide" id="s-flight" data-title="Where one can fly">
+  <h2>A corridor 15 km high</h2>
+  {{fig:corridor}}
+  <p class="ask">Why can a vehicle with an air-breathing engine not simply fly higher to stay cool?</p>
+</section>
+
+<section class="page" id="n-hot" data-title="Graduate: air that breaks up">
+  <p class="eyebrow">Graduate</p>
+  <h2>Air that breaks up</h2>
+  {{fig:hot}}
+  <div class="r"><div>
+    <p>Above about 800 K the molecules vibrate noticeably. At 1 atm oxygen dissociates between about 2500 and 4000 K and nitrogen between 4000 and 9000 K. At lower pressure this happens at lower temperature, because fewer collisions bring the atoms together again. In equilibrium the partial pressures obey the law of mass action:</p>
+    {{eq:mass}}
+    <p>The constants follow from statistical mechanics: from the masses, the rotation, vibration and electronic levels, and the dissociation energies. Behind a normal shock the conservation laws are</p>
+    {{eq:jump}}
+    <p>Guess \(\varepsilon\), compute \(p_2\) and \(h_2\), find the temperature and composition that belong to them, get a new \(\varepsilon\), and repeat. The pressure hardly depends on \(\varepsilon\), so a few steps suffice.</p>
+  </div><aside><p>The model has five species, N₂, O₂, NO, N and O, with constants from Vincenti and Kruger. Ions are left out, which is good up to about 8 km/s.</p><p>Argon, 1% of the air, is left out too.</p></aside></div>
+</section>
+
+<section class="page" id="n-reacting" data-title="Graduate: what the reactions change">
+  <p class="eyebrow">Graduate</p>
+  <h2>What the reactions change</h2>
+  <div class="r"><div>
+    <p><b>At 6 km/s and 60 km</b> (Mach {{v:h.M}}) the simple gas gives {{v:h.T1}} K, the reacting one about {{v:h.T}} K. {{v:h.O}}% of the particles are then oxygen atoms and {{v:h.N}}% nitrogen atoms. The density ratio is {{v:h.r}} instead of {{v:h.r1}}, while the pressure changes by only {{v:h.p}}%.</p>
+    <div class="key"><b>To remember.</b> Reactions change temperature and density behind a shock strongly, and the pressure little. So lift and drag can be found with a simple gas, but shock distance, heating and radiation cannot.</div>
+    <p>The distance of the bow shock from a sphere is about \(0.78R\,\varepsilon\): {{v:h.d}}% of the radius here, against {{v:h.d1}}% without reactions. The moment is more sensitive than the force. The first flight of the Space Shuttle in 1981 needed about twice the predicted deflection of its body flap, and later simulations traced the difference to the high Mach number and the reacting gas, which the wind tunnels did not have.</p>
+  </div><aside>This difference became known as the hypersonic anomaly of STS-1. J. J. Bertin and R. M. Cummings describe it in their review of 2006.</aside></div>
+  <table><tr><th>at 6 km/s, 60 km</th><th>simple gas</th><th>equilibrium</th></tr>
+    <tr><td>temperature behind the shock</td><td>{{v:h.T1}} K</td><td>{{v:h.T}} K</td></tr>
+    <tr><td>density ratio</td><td>{{v:h.r1}}</td><td>{{v:h.r}}</td></tr>
+    <tr><td>distance of the shock from a sphere</td><td>\({{v:h.d1}}\%\) of \(R\)</td><td>\({{v:h.d}}\%\) of \(R\)</td></tr></table>
+  <div class="r"><div>
+    <h3>Three ways to include it in a simulation</h3>
+    <ul>
+      <li><b>An effective \(\gamma\).</b> Choose \(\gamma\) so that the density ratio is right, here \((14.4+1)/(14.4-1)\approx{{v:h.g}}\). This gives the shape of the shock but not the temperature.</li>
+      <li><b>Equilibrium.</b> Pressure and temperature come from tables or curve fits as functions of density and energy. The equations of motion stay the same.</li>
+      <li><b>Finite rates.</b> One more conservation equation for each species. The cost grows with their number, and the fast reactions make the equations stiff.</li>
+    </ul>
+    <p>The first is good for estimates, the second for large bodies in dense air, and the third is needed at high altitude. The next page explains why.</p>
+  </div></div>
+  <div class="lines"><span>For which quantities would you accept the simple gas?</span></div>
+</section>
+
+<section class="slide" id="s-hot" data-title="Graduate: air that breaks up">
+  <p class="eyebrow">Graduate</p>
+  <h2>The energy goes into breaking molecules</h2>
+  {{fig:hot}}
+</section>
+
+<section class="page" id="n-limits" data-title="Graduate: no time, and no collisions">
+  <p class="eyebrow">Graduate</p>
+  <h2>No time, and no collisions</h2>
+  <div class="r"><div>
+    <p><b>Reactions need collisions, and collisions need time.</b> Compare the time that the gas spends near the body with the time that a reaction takes:</p>
+    {{eq:da}}
+    <ul>
+      <li>\(Da\gg1\): the gas is in <b>equilibrium</b> everywhere, as on the page before.</li>
+      <li>\(Da\ll1\): the composition stays as it is, the flow is <b>frozen</b>.</li>
+      <li>\(Da\approx1\): the composition must be computed along with the flow, with one conservation equation and a finite reaction rate for each species.</li>
+    </ul>
+    <p>Dissociation needs collisions of two particles, so its time falls as \(1/\rho\). Recombination needs three, and its time falls as \(1/\rho^2\). In thin air the atoms made at the shock may reach the wall without having recombined. There a <b>catalytic</b> wall lets them recombine and receives their energy. A wall that does not is heated less. Vibration can also lag behind. A common model then uses two temperatures, one for translation and rotation, one for vibration and electrons.</p>
+  </div><aside><p>Named after G. Damköhler.</p><p>The product \(\rho L\) decides about dissociation behind the shock of similar bodies at equal speed. This is why small models are tested at high density. Reactions with three partners do not follow this rule.</p></aside></div>
+  <div class="pair"><div>
+    <p><b>The mean free path</b> \(\lambda\) between collisions grows as the density falls. The Knudsen number compares it with the size of the body:</p>
+    {{eq:kn}}
+    <p>Below about 0.01 the Navier–Stokes equations hold with the gas at rest at the wall. From 0.01 to 0.1 the gas slips along the wall, and its temperature jumps. Beyond about 0.1 the molecules have to be followed. This is done with the direct simulation Monte Carlo method of G. A. Bird.</p>
+  </div>{{fig:rare}}</div>
+  <div class="r"><div>
+    <h3>Example 4: a sharp edge at 70 km</h3>
+    <p class="problem">A vehicle flies at 7.5 km/s at an altitude of 70 km. Find \(Kn\) for a length of 1 m, and for a leading edge with a radius of 1 cm.</p>
+    <p>For 1 m the figure gives \(Kn=\mathbf{{{v:r.k}}}\times10^{-3}\): a continuum. For the edge it is 100 times larger, \(\mathbf{{{v:r.n}}}\). The same vehicle needs two descriptions, and the edge is where the heating is highest.</p>
+  </div><aside>The formula uses \(\lambda=(\mu/\rho)\sqrt{\pi/(2RT)}\) with values of the free stream.</aside></div>
+</section>
+
+<section class="slide" id="s-limits" data-title="Graduate: limits of the simple model">
+  <p class="eyebrow">Graduate</p>
+  <h2>No time, and no collisions</h2>
+  <div class="c2"><div>
+    {{eq:da}}
+    {{eq:kn}}
+    <ul><li>\(Da\gg1\): equilibrium</li><li>\(Da\ll1\): frozen</li><li>\(Kn>0.01\): the gas slips at the wall</li></ul>
+  </div><div>{{fig:rare}}</div></div>
+</section>
+
+<section class="slide" id="s-summary" data-title="Summary">
+  <h2>Summary</h2>
+  <div class="c2"><div>
+    <div class="eq">\[ \frac{C_p}{\theta^2}=f(K),\qquad K=M_\infty\theta \]</div>
+    {{eq:newton}}
+    {{eq:ld}}
+  </div><div>
+    <ul><li>Density behind a shock: at most 6 times, for \(\gamma=1.4\)</li><li>Slender bodies: only \(K=M_\infty\theta\) counts.</li><li>Lift grows as \(\alpha^2\). The best \(L/D\) is small.</li><li>Pressure forces: a simple gas is enough. Temperature and heating: it is not.</li></ul>
+  </div></div>
+</section>
+
+<section class="slide" id="s-board" data-title="Empty slide">
+  <div class="space all"><span>Work space</span></div>
+</section>
+
+<section class="page" id="n-practice1" data-title="Practice: shocks and wedges">
+  <h2>Practice</h2>
+  <p class="intro">Work on the page, then enter your answer. Each problem has hints and a full solution. Use \(\gamma=1.4\).</p>
+  {{prob:1}}
+  {{prob:2}}
+</section>
+<section class="page" id="n-practice2" data-title="Practice: flight">
+  {{prob:3}}
+  {{prob:4}}
+</section>
+<section class="page" id="n-practice3" data-title="Practice: expansion and standoff">
+  {{prob:5}}
+  {{prob:6}}
+</section>
+<section class="page" id="n-practice4" data-title="Practice: low density">
+  {{prob:7}}
+</section>
+
+<section class="page" id="n-reference" data-title="Key equations and further reading">
+  <h2>Key equations</h2>
+  <div class="keyeq">
+    <div><h3>Slender bodies</h3>{{tex:tbm}}{{tex:cpk}}<h3>Newton</h3>{{tex:newton}}</div>
+    <div><h3>Best glide</h3>{{tex:ld}}<h3>Limits</h3>{{tex:da}}{{tex:kn}}</div>
+  </div>
+  <h3>Symbols</h3>
+  <table class="sym"><tr><td>\(K\)</td><td>\(M_\infty\theta\), similarity parameter</td><td>\(\varepsilon\)</td><td>density ratio \(\rho_1/\rho_2\) of the shock</td></tr>
+    <tr><td>\(\beta\), \(\theta\)</td><td>angles of shock and surface</td><td>\(K_1,K_2,K_3\)</td><td>equilibrium constants</td></tr>
+    <tr><td>\(C_{D0}\)</td><td>drag coefficient of friction</td><td>\(Da\), \(Kn\)</td><td>Damköhler and Knudsen number</td></tr></table>
+  <h3>Go further</h3>
+  <ul class="refs">
+    <li><b>Playground:</b> <a href="../playgrounds/cones-and-wedges.html">cones and wedges</a>, to compare both shapes at high Mach number.</li>
+    <li><b>Colab notebook:</b> <a href="{{notebook}}">air in equilibrium behind a shock</a>, the similarity law, and the best glide, in Python.</li>
+    <li>J. D. Anderson, <i>Hypersonic and High-Temperature Gas Dynamics</i>, AIAA Education Series.</li>
+    <li>H. S. Tsien, “Similarity laws of hypersonic flows,” <i>Journal of Mathematics and Physics</i> 25, 1946.</li>
+    <li>W. G. Vincenti and C. H. Kruger, <i>Introduction to Physical Gas Dynamics</i>, Wiley, 1965. The constants of the gas model.</li>
+    <li>J. J. Bertin and R. M. Cummings, “Critical hypersonic aerothermodynamic phenomena,” <i>Annual Review of Fluid Mechanics</i> 38, 2006.</li>
+    <li>D. Küchemann, <i>The Aerodynamic Design of Aircraft</i>, Pergamon, 1978.</li>
+  </ul>
+</section>

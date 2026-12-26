@@ -1,0 +1,14 @@
+{
+  "strong": "\\frac{\\rho_2}{\\rho_1}\\to\\frac{\\gamma+1}{\\gamma-1},\\qquad \\frac{p_2}{p_1}\\to\\frac{2\\gamma}{\\gamma+1}M_{n}^2,\\qquad \\frac{T_2}{T_1}\\to\\frac{2\\gamma(\\gamma-1)}{(\\gamma+1)^2}M_{n}^2",
+  "tbm": "\\frac{\\beta}{\\theta}=\\frac{\\gamma+1}4+\\sqrt{\\left(\\frac{\\gamma+1}4\\right)^2+\\frac1{K^2}},\\qquad K=M_\\infty\\theta",
+  "cpk": "C_p=2\\theta^2\\,\\frac\\beta\\theta=2\\theta^2\\left[\\frac{\\gamma+1}4+\\sqrt{\\left(\\frac{\\gamma+1}4\\right)^2+\\frac1{K^2}}\\right]",
+  "exp": "C_p=-\\frac{2\\theta^2}{\\gamma K^2}\\left[1-\\left(1-\\frac{\\gamma-1}2K\\right)^{2\\gamma/(\\gamma-1)}\\right],\\qquad K<\\frac2{\\gamma-1}",
+  "newton": "C_p=2\\sin^2\\theta",
+  "polar": "C_L=2\\sin^2\\alpha\\cos\\alpha,\\qquad C_D=2\\sin^3\\alpha+C_{D0}",
+  "ld": "\\alpha_{\\max}=C_{D0}^{1/3},\\qquad\\left(\\frac LD\\right)_{\\max}=\\frac23\\,C_{D0}^{-1/3}",
+  "q": "q_\\infty=\\frac\\gamma2\\,p_\\infty M_\\infty^2,\\qquad T_0=T_\\infty\\left(1+\\frac{\\gamma-1}2M_\\infty^2\\right)",
+  "mass": "\\frac{p_{\\mathrm O}^2}{p_{\\mathrm O_2}}=K_1(T),\\qquad\\frac{p_{\\mathrm N}^2}{p_{\\mathrm N_2}}=K_2(T),\\qquad\\frac{p_{\\mathrm N}\\,p_{\\mathrm O}}{p_{\\mathrm{NO}}}=K_3(T)",
+  "jump": "p_2=p_1+\\rho_1u_1^2(1-\\varepsilon),\\qquad h_2=h_1+\\tfrac12u_1^2(1-\\varepsilon^2),\\qquad\\varepsilon=\\frac{\\rho_1}{\\rho_2}",
+  "da": "Da=\\frac{\\tau_{\\text{flow}}}{\\tau_{\\text{chem}}}",
+  "kn": "Kn=\\frac\\lambda L=\\sqrt{\\frac{\\pi\\gamma}2}\\;\\frac{M_\\infty}{Re_L}"
+}
