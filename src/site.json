@@ -691,7 +691,23 @@
     {
       "n": 13,
       "group": "Simulation and real environments",
-      "title": "Ship airwakes"
+      "title": "Ship airwakes",
+      "summary": "The flow behind the hangar of a ship, where helicopters land: how it forms, what the wind does to it, and how a rotor answers.",
+      "sections": [
+        {
+          "slug": "flow-over-a-flight-deck",
+          "title": "Flow over a Flight Deck",
+          "level": "Undergraduate, with two graduate pages",
+          "summary": "Why the air separates behind a hangar, how far downstream it comes back to the deck, and what a pilot meets above the landing spot.",
+          "description": "Ship airwakes: notes and slides to write on, live figures, practice problems with worked solutions, a playground and a Colab notebook. Backward-facing step, reattachment length, flow behind a hangar, downwash, turbulence above a flight deck, Strouhal scaling, bistable wakes.",
+          "playground": "step-flow",
+          "figure": "deck",
+          "notebook": "notebooks/flow-over-a-flight-deck.ipynb",
+          "scripts": [
+            "ship.js"
+          ]
+        }
+      ]
     },
     {
       "n": 14,
@@ -1579,6 +1595,17 @@
       "section": "drones-in-urban-wind",
       "scripts": [
         "drone.js"
+      ]
+    },
+    {
+      "slug": "step-flow",
+      "title": "Flow over a Step",
+      "summary": "Raise the Reynolds number and watch the separation bubble behind a step grow. Look for the second bubble on the upper wall.",
+      "description": "Interactive laminar flow over a backward-facing step: moving tracers, streamlines, velocity profile and reattachment length for Reynolds numbers from 25 to 500, from our own solution of the Navier-Stokes equations.",
+      "image_alt": "Flow over a step in a channel with a separation bubble, a velocity profile, and the length of the bubble over the Reynolds number",
+      "section": "flow-over-a-flight-deck",
+      "scripts": [
+        "ship.js"
       ]
     }
   ],

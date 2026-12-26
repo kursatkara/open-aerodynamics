@@ -1,0 +1,323 @@
+<!-- One source for the notes and the slides. The comment at the top of ../thin-airfoil-theory/section.html lists what can be used. -->
+
+<!-- ===================================================== the idea ===================================================== -->
+<section class="page" id="n-idea" data-title="The idea">
+  <div class="first">
+    <p class="eyebrow">Ship airwakes</p>
+    <h1>Flow over a Flight Deck</h1>
+    <dl class="facts">
+      <div><dt>Level</dt><dd>Undergraduate. Two pages near the end are for graduate students.</dd></div>
+      <div><dt>Before you start</dt><dd>Boundary layers and separation, Bernoulli’s equation, mean and standard deviation of a velocity.</dd></div>
+      <div><dt>Afterwards you can</dt><dd>explain the flow behind a step and behind a hangar, say what a pilot meets above the deck, and turn frequencies from a model into those of a ship.</dd></div>
+    </dl>
+  </div>
+  <div class="r"><div>
+    <h2>The idea</h2>
+    <p>Many ships carry a helicopter. It lands on a small deck behind the hangar, in the wind of the ship and of the weather. The hangar is a block with sharp edges. The air cannot follow them and separates, and the pilot has to land in what follows: the <b>airwake</b> of the ship.</p>
+  </div><aside>All lengths are given in hangar heights \(H\), all velocities in units of the wind over the deck \(U\). \(x\) points aft, \(y\) to starboard, \(z\) up from the deck.</aside></div>
+  {{fig:deck}}
+  <div class="r"><div>
+    <p>Three things in this picture matter for the landing:</p>
+    <ul>
+      <li>a region with slow and reversed flow behind the hangar,</li>
+      <li>a mean flow that descends toward the deck where the helicopter hovers,</li>
+      <li>turbulence, strongest where this flow meets the deck.</li>
+    </ul>
+    <p>The same happens in a simpler flow that has been studied for decades, the flow over a <b>backward-facing step</b>. We start with it.</p>
+  </div></div>
+</section>
+
+<section class="slide title" id="s-title" data-title="Flow over a flight deck">
+  <p class="eyebrow">Ship airwakes</p>
+  <h2>Flow over a Flight Deck</h2>
+  <p class="big">A hangar is a step. The helicopter lands where the flow comes back to the deck.</p>
+  {{fig:deck}}
+</section>
+
+<!-- ===================================================== step ===================================================== -->
+<section class="page" id="n-step" data-title="Flow over a step">
+  <h2>Flow over a step</h2>
+  <div class="r"><div>
+    <p>A channel suddenly becomes twice as high. The flow leaves the edge of the step as a thin <b>shear layer</b>. Below it lies the <b>separation bubble</b>, in which the air circulates slowly. Where the shear layer meets the floor, the flow <b>reattaches</b>. The distance from the step is the <b>reattachment length</b> \(x_r\).</p>
+  </div><aside>\(h\) is the height of the step, \(U\) the mean velocity in the inlet channel, \(\nu\) the kinematic viscosity.</aside></div>
+  {{fig:step}}
+  <div class="r"><div>
+    <p>If the flow is laminar and steady, one number decides:</p>
+    {{eq:re}}
+    <p>The shear layer reaches the floor because viscosity makes it thicker. With a larger \(Re\) this takes longer, and the bubble grows. At \(Re=400\) the flow has a second bubble on the upper wall, from \({{v:roof0}}\,h\) to \({{v:roof1}}\,h\). The main stream slows down as the channel becomes wider, its pressure rises, and the slow layer at the upper wall cannot follow.</p>
+    <p class="problem"><b>Example 1.</b> Air flows over a step of 10 mm. How fast is it at \(Re=100\), and how long is the bubble?</p>
+    <p>With \(\nu=1.5\times10^{-5}\) m²/s, \(U=\mathbf{ {{v:e1.u}} }\) m/s and \(x_r={{v:r100b}}\,h=\mathbf{ {{v:e1.x}} }\) mm. Laminar flow over a step needs very small or very slow flows. Behind a hangar the flow is always turbulent.</p>
+  </div><aside><p>We solved the steady equations for the stream function and the vorticity on three meshes. For \(Re=200\) the bubble is \({{v:g10}}\), \({{v:g20}}\) and \({{v:g40}}\,h\) long with 10, 20 and 40 cells per \(h\), so \({{v:r200b}}\,h\) after extrapolation.</p><p>The flow is taken as two-dimensional. In experiments it becomes three-dimensional near \(Re=400\).</p></aside></div>
+</section>
+
+<section class="slide" id="s-step" data-title="Flow over a step">
+  <h2>The flow leaves the edge and comes back</h2>
+  {{fig:step}}
+  {{eq:re}}
+</section>
+
+<section class="page" id="n-explore" data-title="See it change">
+  <h2>See it change</h2>
+  {{fig:learn}}
+  <div class="r"><div>
+    <h3>Try this</h3>
+    <ol>
+      <li>Raise \(Re\) from 50 to 400. By how much does the bubble grow each time \(Re\) doubles?</li>
+      <li>Set the profile to the middle of the bubble. How fast is the reversed flow compared with \(U\)?</li>
+      <li>Move the profile downstream at \(Re=100\). Where does the parabola of a fully developed channel flow return? Its highest velocity is \(0.75\,U\), since the channel is twice as high.</li>
+    </ol>
+  </div><aside>Between the eight computed Reynolds numbers the figure interpolates.</aside></div>
+  <div class="lines"><span>What I found</span></div>
+</section>
+
+<section class="slide" id="s-live" data-title="Live: the step">
+  <h2>How long is the bubble?</h2>
+  {{fig:learn}}
+</section>
+
+<!-- ===================================================== length ===================================================== -->
+<section class="page" id="n-length" data-title="Turbulent flow: the length settles">
+  <h2>Turbulent flow: the length settles</h2>
+  <div class="r"><div>
+    <p>The laminar bubble does not grow without limit. The shear layer becomes unstable, rolls up into vortices and turns turbulent. Eddies now bring fast air to the floor, much better than viscosity can. The bubble becomes shorter again, and its length stops depending on \(Re\).</p>
+  </div><aside>For the step the Reynolds number in the figure is formed with \(h\), half of the \(Re\) on the page before. The turbulent steps open the channel less, by 13 and 20%.</aside></div>
+  {{fig:length}}
+  <div class="r"><div>
+    <p>For the turbulent step an experiment of Driver and Seegmiller (1985) gave \(6.26\,h\) and a direct simulation of Le, Moin and Kim (1997) \(6.28\,h\), at Reynolds numbers that differ by a factor of seven. This is good news for ships: if the edges are sharp and the flow is turbulent, a small model shows nearly the same bubble as the ship.</p>
+    <p>But behind the hangar the bubble is only two to three heights long. The Reynolds number is not the reason. A look at the mass balance shows what is.</p>
+    <h3>A bubble must be fed</h3>
+    <p>The shear layer carries air out of the bubble all along its length. In a steady mean flow the same amount has to come back:</p>
+    {{eq:bubble}}
+    <p>Behind a long step the air can only return at the reattachment, \(q_s=0\). The hangar is little wider than two heights. Air flows in from both <b>sides</b>, the shear layer is drawn down earlier, and the bubble is short.</p>
+  </div><aside><p>\(v_e\) is the velocity with which the shear layer draws in air from below. All terms are volume flows per unit width.</p></aside></div>
+</section>
+
+<section class="slide" id="s-length" data-title="The length of the bubble">
+  <h2>Six heights behind a step, two to three behind a hangar</h2>
+  {{fig:length}}
+  <p class="ask">The Reynolds number does not explain it. What does?</p>
+</section>
+
+<!-- ===================================================== ship ===================================================== -->
+<section class="page" id="n-deck" data-title="Behind the hangar">
+  <h2>Behind the hangar</h2>
+  <div class="r"><div>
+    <p>We computed the flow over a simple ship with a large-eddy simulation: a pointed bow, a superstructure of the length \(9H\), and a flight deck \(4.5H\) long, \(2.25H\) wide and \(0.75H\) above the water. The wind comes from ahead. This is the mean flow at half the height of the hangar:</p>
+  </div><aside>\(Re_H=UH/\nu=10^4\), far below a ship, with steady wind, a flat sea and no other parts on the deck. The last page of the graduate part describes the method and its limits.</aside></div>
+  {{fig:top}}
+  <div class="r"><div>
+    <p>The air enters from both sides, turns toward the hangar door and rises there. The two eddies in the plan and the one in the side view are cuts through a single vortex with the shape of an <b>arch</b>, which stands on the deck with two feet and spans it below the shear layer from the roof.</p>
+    <p>On the centerline the flow reattaches at \(x_r={{v:xr}}\,H\). The fastest reversed flow has {{v:umin}}% of \(U\). Measurements at sea on a training vessel of the U.S. Naval Academy with a hangar step of 1.5 m gave \(1.5\) to \(2.0\,H\) in one campaign and about \(2.1\,H\) in another. A real deck is not a clean block: the width of the hangar, its rounded edges, rails and the wind at sea all change the length.</p>
+    <p class="problem"><b>Example 2.</b> Where does the flow of our simulation reattach on a ship with a hangar of 6 m?</p>
+    <p>\({{v:xrb}}(6)={{v:xrm}}\) m behind the door. The deck is 27 m long, and a landing spot in its middle, 13.5 m behind the door, lies ahead of this point, below the shear layer.</p>
+  </div></div>
+</section>
+
+<section class="slide" id="s-top" data-title="Seen from above">
+  <h2>Air from the sides feeds the bubble</h2>
+  {{fig:top}}
+</section>
+
+<section class="page" id="n-press" data-title="Pressure and downwash">
+  <h2>Pressure and downwash</h2>
+  <div class="r"><div>
+    <p>The shear layer draws air out of the bubble until the pressure there has fallen enough to bend the layer down to the deck.</p>
+    {{eq:cp}}
+  </div><aside>\(p_\infty\) is the pressure far ahead of the ship, \(\rho\) the density of the air.</aside></div>
+  {{fig:press}}
+  <div class="r"><div>
+    <p>Behind the hangar \(C_p\approx{{v:cp}}\). For a wind of 15 m/s this is a suction of {{v:cpm}} Pa. The low pressure acts on the hangar door as drag. It also pulls the flow above the deck downward. This <b>downwash</b> is what a helicopter meets before it touches down.</p>
+    <p>At the reattachment the air that comes down is stopped and turned, and the pressure rises to about that of the free wind.</p>
+    <div class="key"><b>To remember.</b> Low pressure behind the hangar, a shear layer that bends down, and a downwash above the deck are three views of one thing. Whoever removes the suction, with a rounded edge, a porous plate or blowing, also reduces the downwash.</div>
+  </div></div>
+  <div class="lines"><span>Sketch the streamlines for a hangar that is twice as wide. Where does the flow reattach?</span></div>
+</section>
+
+<section class="slide" id="s-press" data-title="Pressure on the deck">
+  <h2>Suction behind the hangar pulls the flow down</h2>
+  {{fig:press}}
+  {{eq:cp}}
+  <p class="ask">How would you make the suction smaller?</p>
+</section>
+
+<!-- ===================================================== pilot ===================================================== -->
+<section class="page" id="n-pilot" data-title="What the pilot meets">
+  <h2>What the pilot meets</h2>
+  <div class="r"><div>
+    <p>In one common procedure the helicopter first flies beside the ship, on the port side, at the speed of the ship. Then it moves sideways over the deck, hovers above the landing spot, waits for a calm moment and lands. The figure follows this path at the height of the rotor, \(1.25\,H\) above the deck.</p>
+  </div><aside>From our simulation, at \(x=2.25H\), the middle of the deck. rms is the standard deviation of the velocity.</aside></div>
+  {{fig:cross}}
+  <div class="r"><div>
+    <p>On the last \(2H\) of the way three things change together:</p>
+    <ul>
+      <li><b>Headwind.</b> It falls from \({{v:u.o}}\,U\) to \({{v:u.i}}\,U\). Lift and drag fall. The helicopter sinks and drifts toward the hangar.</li>
+      <li><b>Downwash.</b> It grows to \({{v:w.i}}\,U\) at the center and \({{v:w.m}}\,U\) beside it. The angle of attack of all blades falls.</li>
+      <li><b>Fluctuations.</b> Beside the ship the wind was steady. Now the headwind varies with \({{v:su}}\%\) of \(U\) and the vertical wind with \({{v:sw}}\%\).</li>
+    </ul>
+    <p class="problem"><b>Example 3.</b> \(U=15\) m/s, about 29 knots. What does the pilot feel at the landing spot?</p>
+    <p>The headwind has fallen by \(\mathbf{ {{v:p.du}} }\) m/s and the air descends with \(\mathbf{ {{v:p.w}} }\) m/s, as if the wind blew {{v:p.eps}}° downward:</p>
+    {{eq:angle}}
+    <p>On top of it the vertical wind changes with a standard deviation of {{v:p.sw}} m/s. The section on <a href="blade-element-theory.html">blade elements</a> shows how a vertical gust changes the thrust. The pilot answers with the collective lever, again and again.</p>
+  </div></div>
+</section>
+
+<section class="slide" id="s-pilot" data-title="What the pilot meets">
+  <h2>Two hangar heights change everything</h2>
+  {{fig:cross}}
+</section>
+
+<!-- ===================================================== frequency ===================================================== -->
+<section class="page" id="n-freq" data-title="How fast it changes">
+  <h2>How fast it changes</h2>
+  <div class="r"><div>
+    <p>A slow change of the wind is easy to follow. A very fast one passes before the helicopter moves. In between lies a band, from about 0.2 to 2 Hz, in which the pilot has to work against every change. Which part of the airwake lies in it?</p>
+    <p>Eddies of the size of \(H\) are carried past with a velocity of the order of \(U\). Their frequency therefore scales with \(U/H\). The factor is the <b>Strouhal number</b>:</p>
+    {{eq:st}}
+  </div><aside>The band is the one used by Kääriä and others (2009) and in many other studies of ship landings.</aside></div>
+  {{fig:spectrum}}
+  <div class="r"><div>
+    <p>The curves show \(fS(f)\), where \(S\) is the spectral density. On a logarithmic axis equal areas are equal parts of the variance:</p>
+    {{eq:var}}
+    <p class="problem"><b>Example 4.</b> The peak lies at \(St={{v:st}}\). What is this for \(H=6\) m and \(U=15\) m/s?</p>
+    <p>\(f=\mathbf{ {{v:f}} }\) Hz, one gust every {{v:t}} s. The band of the pilot reaches from \(St={{v:b0}}\) to \({{v:b1}}\) and holds {{v:in}}% of the variance of the vertical wind. The airwake of a ship of this size has almost exactly the frequencies that make the most work.</p>
+  </div></div>
+</section>
+
+<section class="page" id="n-scale" data-title="From the model to the ship">
+  <h2>From the model to the ship</h2>
+  <div class="r"><div>
+    <p>Most measurements of airwakes are made with models in wind tunnels. If the Strouhal number is the same for model \(m\) and ship \(s\), their frequencies are related by</p>
+    {{eq:scale}}
+    <p>A model with the scale 1:100 at half the wind speed runs 50 times as fast. One minute at sea is little more than one second in the tunnel. This makes long averages cheap, but the sensors must be fast.</p>
+    <p>The rule holds under two conditions:</p>
+    <ul>
+      <li><b>The flow does not depend on \(Re\).</b> Sharp edges make this likely, because they fix where the flow separates. Round parts, such as masts, funnels and rounded hangar edges, can behave differently on a small model.</li>
+      <li><b>The wind is similar.</b> At sea the wind grows with height and is turbulent. In a tunnel with a uniform stream these effects are missing. The next section deals with them.</li>
+    </ul>
+    <div class="key"><b>To remember.</b> Mean velocities scale with \(U\), lengths with \(H\), times with \(H/U\). Results in this form belong to any ship of the same shape, in any wind from the same direction.</div>
+  </div><aside>For a scale 1:100 the Reynolds number is a hundred times smaller at the same wind speed. A water channel, a pressurized or a very cold tunnel can win back a part of it.</aside></div>
+  <div class="lines"><span>My model: scale, wind speed, frequency of the peak</span></div>
+</section>
+
+<section class="slide" id="s-freq" data-title="How fast it changes">
+  <h2>The airwake has the frequencies that make work</h2>
+  {{fig:spectrum}}
+  {{eq:st}}
+</section>
+
+<!-- ===================================================== graduate ===================================================== -->
+<section class="page" id="n-lean" data-title="Graduate: a wake that leans">
+  <p class="eyebrow">Graduate</p>
+  <h2>A wake that leans</h2>
+  <div class="r"><div>
+    <p>Ship and wind are symmetric, and so is the mean flow over a very long time. The flow at one moment is not. The figure shows the difference of the velocity between the two sides of the deck behind the hangar in our simulation, averaged over one time unit \(H/U\).</p>
+  </div><aside>Mean of \(u\) over \(0.25&lt;y/H&lt;1\) minus the mean over \(-1&lt;y/H&lt;-0.25\), for \(0.8&lt;x/H&lt;2.2\) and \(0.25&lt;z/H&lt;0.8\).</aside></div>
+  {{fig:lean}}
+  <div class="r"><div>
+    <p>The wake leans to one side for twenty to thirty time units, and then to the other. Behind blunt bodies near a wall this is known as <b>bistability</b>: two mirrored states, each stable for a while, and rare switches between them.</p>
+    <p>K. Xu, X. Su and others (2024) studied it for a generic ship with large-eddy simulations and wind-tunnel tests, at a Reynolds number of \(8\times10^4\) with the width of the ship. In a simulation of more than 1100 time units they saw seven switches. With a rounded front of the superstructure the wake hardly switched at all, and the flow reattached later. </p>
+    <h3>What follows for averages</h3>
+    <p>If the signal has the integral time scale \(T_i\), the mean over the time \(T\) has the standard error</p>
+    {{eq:err}}
+    <p>For the usual turbulence \(T_i\) is about \(H/U\). For the leaning wake it is \({{v:Tl}}\,H/U\), and the time needed for a symmetric mean grows by the same factor. A run of 128 time units, {{v:T}} s on a ship with \(H=6\) m and \(U=15\) m/s, sees only a few switches. The mean fields of this section were therefore averaged over both halves of the ship. During one landing the wake may well lean all the time.</p>
+  </div><aside><p>With only a few switches our run cannot tell whether two separate states exist or one state that wanders. It would need a run ten times as long.</p></aside></div>
+</section>
+
+<section class="slide" id="s-lean" data-title="Graduate: a wake that leans">
+  <p class="eyebrow">Graduate</p>
+  <h2>Symmetric on average, never at one moment</h2>
+  {{fig:lean}}
+  {{eq:err}}
+  <p class="ask">How long must the run be for a symmetric mean?</p>
+</section>
+
+<section class="page" id="n-compute" data-title="Graduate: how such a flow is computed">
+  <p class="eyebrow">Graduate</p>
+  <h2>How such a flow is computed</h2>
+  <div class="r"><div>
+    <p>Three families of methods compete:</p>
+    <ul>
+      <li><b>Steady RANS</b> gives one mean flow at a low cost. It models all turbulence. The length of the bubble depends on the model, and there are no gusts that could shake a helicopter.</li>
+      <li><b>Large-eddy simulation</b> computes the eddies that the mesh can hold. In this flow they arise at sharp edges, so their origin does not depend on thin boundary layers, and a moderate mesh gives useful answers.</li>
+      <li><b>Hybrid methods</b>, such as detached-eddy simulation, use RANS in the thin layers at the walls and large-eddy simulation in the wake. Many airwakes for flight simulators have been computed this way.</li>
+    </ul>
+    <h3>The simulation of this section</h3>
+    <p>We used a lattice Boltzmann method with a recursive regularized collision model on 19 velocities and the Smagorinsky model with \(C_s=0.12\). The mesh is uniform, with 12 cells per \(H\) and no refinement at the walls. The box is \(28H\) long, \(14H\) wide and \(7H\) high. The mean was taken over 130 time units \(H/U\) after 40 for the start.</p>
+    <p>Its limits:</p>
+    <ul>
+      <li>12 cells per \(H\) resolve eddies down to about \(H/3\). The shear layer directly behind the edge is too thick.</li>
+      <li>\(Re_H=10^4\) instead of several millions. The positions of separation are fixed by the edges, but not all details of the turbulence.</li>
+      <li>The wind has no turbulence and no boundary layer over the sea.</li>
+    </ul>
+    <p>The next step in any such study is to repeat it on a finer mesh and to compare with measurements. A finer mesh is expensive, because cells and time steps shrink together:</p>
+    {{eq:cost}}
+  </div><aside><p>\(\Delta\) is the size of the cells, \(L\) the size of the box, \(T\) the time that is simulated.</p><p>The code is part of this site, in <code>tools/ship</code> of its repository.</p></aside></div>
+</section>
+
+<section class="slide" id="s-compute" data-title="Graduate: how such a flow is computed">
+  <p class="eyebrow">Graduate</p>
+  <h2>Sharp edges help the simulation</h2>
+  <div class="c2 w"><div>
+    <ul><li>Steady RANS: a mean flow, no gusts</li><li>Hybrid: RANS at the walls, eddies in the wake</li><li>Large-eddy simulation: eddies wherever the mesh holds them</li></ul>
+    {{eq:cost}}
+  </div><div>
+    <div class="space"><span>A mesh with half the cell size: memory, work</span></div>
+  </div></div>
+</section>
+
+<section class="slide" id="s-summary" data-title="Summary">
+  <h2>Summary</h2>
+  <div class="c2 w"><div>
+    {{eq:re}}
+    {{eq:cp}}
+    {{eq:st}}
+  </div><div>
+    <ul><li>The flow separates at the edge and reattaches downstream.</li><li>Laminar: the bubble grows with \(Re\). Turbulent: about six heights.</li><li>Behind a hangar two to three heights, because air comes from the sides.</li><li>Above the deck: less headwind, downwash, turbulence.</li><li>Frequencies scale with \(U/H\) and fall into the band of the pilot’s work.</li></ul>
+  </div></div>
+</section>
+
+<section class="slide" id="s-board" data-title="Empty slide">
+  <div class="space all"><span>Work space</span></div>
+</section>
+
+<!-- ===================================================== practice ===================================================== -->
+<section class="page" id="n-practice1" data-title="Practice: step and scaling">
+  <h2>Practice</h2>
+  <p class="intro">Work on the page, then enter your answer. Each problem has hints and a full solution.</p>
+  {{prob:1}}
+  {{prob:2}}
+</section>
+<section class="page" id="n-practice2" data-title="Practice: above the deck">
+  {{prob:3}}
+  {{prob:4}}
+</section>
+<section class="page" id="n-practice3" data-title="Practice: averages and meshes">
+  {{prob:5}}
+  {{prob:6}}
+</section>
+
+<!-- ===================================================== reference ===================================================== -->
+<section class="page" id="n-reference" data-title="Key equations and further reading">
+  <h2>Key equations</h2>
+  <div class="keyeq">
+    <div><h3>Flow</h3>{{tex:re}}{{tex:cp}}{{tex:angle}}</div>
+    <div><h3>Frequency and averages</h3>{{tex:st}}{{tex:scale}}{{tex:err}}</div>
+  </div>
+  <h3>Symbols</h3>
+  <table class="sym"><tr><td>\(h\), \(H\)</td><td>height of the step, of the hangar</td><td>\(x_r\)</td><td>reattachment length</td></tr>
+    <tr><td>\(U\)</td><td>mean velocity in the inlet, wind over the deck</td><td>\(u,v,w\)</td><td>velocity aft, to starboard, up</td></tr>
+    <tr><td>\(f\), \(St\)</td><td>frequency, Strouhal number</td><td>\(S(f)\)</td><td>spectral density</td></tr>
+    <tr><td>\(\sigma_u\), \(T_i\)</td><td>standard deviation, integral time scale</td><td>\(\varepsilon\)</td><td>angle of the downwash</td></tr></table>
+  <h3>Go further</h3>
+  <ul class="refs">
+    <li><b>Playground:</b> <a href="../playgrounds/step-flow.html">flow over a step</a>.</li>
+    <li><b>Colab notebook:</b> <a href="{{notebook}}">the laminar step and the spectrum of an airwake in Python</a>.</li>
+    <li>B. F. Armaly, F. Durst, J. C. F. Pereira and B. Schönung, “Experimental and theoretical investigation of backward-facing step flow,” <i>Journal of Fluid Mechanics</i> 127, 473–496, 1983.</li>
+    <li>D. M. Driver and H. L. Seegmiller, “Features of a reattaching turbulent shear layer in divergent channel flow,” <i>AIAA Journal</i> 23, 163–171, 1985.</li>
+    <li>H. Le, P. Moin and J. Kim, “Direct numerical simulation of turbulent flow over a backward-facing step,” <i>Journal of Fluid Mechanics</i> 330, 349–374, 1997.</li>
+    <li>C. J. Brownell, L. Luznik, M. R. Snyder, H. S. Kang and C. H. Wilkinson, “In situ velocity measurements in the near-wake of a ship superstructure,” <i>Journal of Aircraft</i> 49, 1440–1450, 2012.</li>
+    <li>L. Luznik, C. J. Brownell, M. R. Snyder and H. S. Kang, “Influence of the atmospheric surface layer on a turbulent flow downstream of a ship superstructure,” <i>Journal of Atmospheric and Oceanic Technology</i> 30, 1803–1819, 2013.</li>
+    <li>C. H. Kääriä, J. S. Forrest, I. Owen and G. D. Padfield, “Simulated aerodynamic loading of an SH-60B helicopter in a ship’s airwake,” 35th European Rotorcraft Forum, 2009.</li>
+    <li>K. Xu, X. Su, I. Jonsson, R. Bensow and S. Krajnović, “Numerical study of a generic ship’s airwake for understanding bi-stability mechanism,” <i>Journal of Fluid Mechanics</i> 991, A6, 2024.</li>
+  </ul>
+</section>
