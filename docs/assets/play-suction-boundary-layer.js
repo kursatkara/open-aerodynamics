@@ -1,0 +1,698 @@
+/* Playgrounds: the figure engine. A playground is a figure of 1600 x 900 units (y down) made anew from its values each time one
+   changes; shared/playground.js puts it on the page as SVG. The engine and the first six playgrounds come from Slide Writer
+   (github.com/kursatkara/slide-writer, js/aero.js and js/play.js), by the same author; the gas dynamics here is that of
+   core.js and quasi1d.js with gamma = 1.4, so tools/check-tables.js covers it.
+
+   A figure is a list of marks:
+     { pts, c, w, dash, fill, area }   a line through points; area = only its inside, in a flat color; c = a token of style.css or a CSS color
+     { arrow: [from, to], c, w }       { x, y, text, size, c }
+
+   Play.add({ id, params, play, make }) registers a playground. params: num(name, label, value, lo, hi, step, [slider lo, hi, step]),
+   { name, label, v, of: [...] } for a choice, { name, label, v: true } for a switch, hidden: true for what has no control.
+   make(f, v) draws on the Fig f with the values v and returns a sentence about the result. It throws an Error with
+   theory = true where the theory has no answer. play:
+     about    one sentence on what can be done
+     steps    questions: { name, ask, pick, right, from, set, then, vs }; pick = the guesses, right = the number of the right one,
+              from = the values it begins with, set = the values that show the answer, vs = true to keep the first values as case A
+     lesson   the steps of the tutorial: { say, set, from, vs }
+     runs     what the buttons play: { name, path(v) } gives [{ set, s }], values to go to and in how many seconds
+     glide    the only values that a question or the tutorial changes little by little; the others are then set at once
+     carry    (v, was) => v, for what depends on the values before, such as whether a tunnel has started
+     still    true when there are no moving tracers
+   and make() may set
+     f.flow = { at(x, y), inlet: [x, top, bottom], out }   the velocity in units per second, for the moving tracers; null outside the
+              flow. With box: [x0, y0, x1, y1] instead of inlet and out they start anywhere in it and live a few seconds
+     f.handles = [{ name, x, y, to(x, y) }]      points to drag: to() gives the new value of the parameter,
+              or an object with the new values of several
+     f.tip = (x, y) => ({ title, tex, say, at })  the equation behind a point of the figure, with its numbers; null for nothing.
+              shared/texmath.js sets tex, and knows the commands listed there
+     v.ref = the values of a second case, drawn in gray behind the one of v, with v.tag = 'A' or 'B' for the one of v */
+const Play = (function () {
+  const { sin, cos, tan, asin, atan, atan2, sqrt, abs, PI, log, hypot, min, max } = Math;
+  const G = 1.4, rad = d => d * PI / 180, deg = r => r * 180 / PI;
+  // Colors of the figures: names of the tokens in style.css
+  const K = 'ink', BLUE = 'exp', RED = 'comp', GREEN = 'stream', ORANGE = 'accent', GRAY = 'mach';
+  const no = m => { throw new Error(m); }, beyond = m => { throw Object.assign(new Error(m), { theory: true }); };
+  const range = (n, f) => Array.from({ length: n }, (_, i) => f(i));
+  const fx = (v, d) => (abs(v) < 0.5 * 10 ** -d ? 0 : v).toFixed(d).replace('-', '−');
+  function solve(f, a, b) {            // the root between a and b, by bisection
+    let fa = f(a); for (let i = 0; i < 80; i++) { const m = (a + b) / 2, v = f(m); if ((v > 0) === (fa > 0)) { a = m; fa = v; } else b = m; }
+    return (a + b) / 2;
+  }
+
+  /* ---------- gas dynamics: core.js and quasi1d.js for gamma = 1.4, angles in radians ---------- */
+  const T0 = M => T0T(M, G), p0 = M => p0p(M, G);                                                  // total to static
+  const areaRatio = M => AoAs(M, G), machOf = (A, sup) => Mfromarea(A, G, sup);                    // A/A*
+  const pShock = Mn => nsFromMn(Mn, G).p21, mShock = Mn => nsFromMn(Mn, G).Mn2, p0Shock = Mn => nsFromMn(Mn, G).p0r;
+  const turnOf = (M, b) => thetaOf(M, b, G), mu = M => asin(1 / M), betaOf = M => betaMax(M, G), nuOf = M => nu(M, G);
+  function shock(M, th) {              // the weak oblique shock: { b, M, p, p0 }, p = p2/p1; null when it is detached or the flow is subsonic
+    if (M <= 1) return null; if (th < 1e-9) return { b: mu(M), M, p: 1, p0: 1 };
+    const w = oblique(M, th, G, false); return w.type === 'shock' ? { b: w.beta, M: w.M2, p: w.p21, p0: w.p0r } : null;
+  }
+  function fan(M, th) {                // Prandtl-Meyer expansion through th
+    const w = pm(M, th, G); return w.type === 'exp' && w.nu2 < numax(G) - 0.02 ? { M: w.M2, p: w.p21, p0: 1 } : null;
+  }
+  const wave = (M, th) => (th >= 0 ? shock(M, th) : fan(M, -th));     // th > 0 turns the flow into itself
+  const needFan = (M, th) => fan(M, th) || beyond('The flow cannot expand through such a large angle.');
+
+  /* Shock-expansion theory for a diamond (half angle e; e = 0 is a flat plate) at angle of attack a. */
+  function diamond(M, a, e) {
+    const one = (th, name) => { const w = wave(M, th) || (th > 0 ? beyond(`The shock on the ${name} side is detached. Raise the Mach number or lower the angles.`) : beyond('The expansion is too strong.')); return w; };
+    const f1 = one(e - a, 'upper'), f3 = one(e + a, 'lower');
+    if (min(f1.M, f3.M) <= 1.0001) beyond('The flow behind the shock is subsonic, so shock-expansion theory does not apply.');
+    const e2 = needFan(f1.M, 2 * e), e4 = needFan(f3.M, 2 * e);
+    const f2 = { M: e2.M, p: f1.p * e2.p }, f4 = { M: e4.M, p: f3.p * e4.p };
+    // Behind the trailing edge both sides have one direction, d (up is positive), and one pressure.
+    const up = -a - e, lo = -a + e;    // directions of the rear faces
+    const pu = d => { const w = wave(f2.M, d - up); return w ? f2.p * w.p : Infinity; }, pl = d => { const w = wave(f4.M, lo - d); return w ? f4.p * w.p : Infinity; };
+    const d = solve(x => { const u = pu(x), l = pl(x); return u === Infinity ? 1 : l === Infinity ? -1 : u - l; }, -0.8, 0.8);
+    if (!(abs(pu(d) - pl(d)) < 1e-6 * (pu(d) + pl(d)))) beyond('The shock at the trailing edge is detached. Raise the Mach number or lower the angles.');
+    const t = tan(e), q = G / 2 * M * M;
+    const cn = ((f3.p - f1.p) + (f4.p - f2.p)) / 2 / q, ca = (f1.p + f3.p - f2.p - f4.p) * t / 2 / q;
+    return { f: [f1, f2, f3, f4], d, up, lo, cp: [f1, f2, f3, f4].map(v => (v.p - 1) / q), cl: cn * cos(a) - ca * sin(a), cd: cn * sin(a) + ca * cos(a) };
+  }
+
+  /* ---------- airfoils ---------- */
+  // NACA 5-digit camber lines at a design lift coefficient of 0.3 (Jacobs and Pinkerton): [m, k1, k2/k1], by the second and third digits
+  const FIVE = { 10: [0.058, 361.4], 20: [0.126, 51.64], 30: [0.2025, 15.957], 40: [0.29, 6.643], 50: [0.391, 3.23], 21: [0.13, 51.99, 0.000764], 31: [0.217, 15.793, 0.00677], 41: [0.318, 6.52, 0.0303], 51: [0.441, 3.191, 0.1355] };
+  function camber(code) {              // [height, slope] of the camber line, as functions of x
+    if (code.length === 4) {
+      const m = +code[0] / 100, p = +code[1] / 10;
+      if (!m) return [() => 0, () => 0];
+      if (!p) no('A cambered airfoil needs a camber position: the second digit cannot be 0.');
+      return [x => (x < p ? m / (p * p) * (2 * p * x - x * x) : m / ((1 - p) ** 2) * (1 - 2 * p + 2 * p * x - x * x)), x => (x < p ? 2 * m / (p * p) * (p - x) : 2 * m / ((1 - p) ** 2) * (p - x))];
+    }
+    const c = FIVE[+code.slice(1, 3)]; if (!c || !+code[0]) no('This five-digit number is not in the series. The first digit is 1 to 9, and the next two are 10, 20, 30, 40 or 50, or 21, 31, 41 or 51 for a reflexed camber line. Example: 23012.');
+    const [m, k1, q] = c, k = k1 / 6 * +code[0] / 2, z = q ? q * (1 - m) ** 3 : 0;
+    if (q) return [x => k * ((x < m ? 1 : q) * (x - m) ** 3 - z * x - m ** 3 * x + m ** 3), x => k * ((x < m ? 3 : 3 * q) * (x - m) ** 2 - z - m ** 3)];
+    return [x => (x < m ? k * (x ** 3 - 3 * m * x * x + m * m * (3 - m) * x) : k * m ** 3 * (1 - x)), x => (x < m ? k * (3 * x * x - 6 * m * x + m * m * (3 - m)) : -k * m ** 3)];
+  }
+  function naca(code) {
+    if (!/^\d{4,5}$/.test(code)) no('Type a NACA number with four or five digits, such as 2412 or 23012.');
+    const t = +code.slice(-2) / 100; if (t < 0.01 || t > 0.4) no('Choose a thickness, the last two digits, from 01 to 40.');
+    const [yc, dy] = camber(code), yt = x => 5 * t * (0.2969 * sqrt(x) - 0.126 * x - 0.3516 * x * x + 0.2843 * x ** 3 - 0.1036 * x ** 4);
+    const side = (x, s) => { const a = atan(dy(x)); return [x - s * yt(x) * sin(a), yc(x) + s * yt(x) * cos(a)]; };
+    // from the trailing edge along the lower side to the nose and back along the upper side
+    const outline = n => { const X = range(n / 2 + 1, i => (1 + cos(2 * PI * i / n)) / 2); return [...X.map(x => side(x, -1)), ...X.slice(0, -1).reverse().map(x => side(x, 1))]; };
+    return about({ label: 'NACA ' + code, yc, side, outline, t, tx: 0.3 });
+  }
+  function about(n) {                  // the largest camber and where it is
+    n.m = 0; n.p = 0; for (let i = 1; i < 400; i++) { const y = n.yc(i / 400); if (abs(y) > abs(n.m)) { n.m = y; n.p = i / 400; } }
+    if (abs(n.m) < 2e-4) n.m = 0;
+    return n;
+  }
+
+  const foil = naca;
+  /* The panel strengths are linear in the free stream, so an airfoil is solved once, for a stream along x and one along y.
+     Any angle of attack is then a sum of the two, which is quick enough to follow a slider. */
+  const cache = {}, bases = {};
+  const few = (o, n) => { const k = Object.keys(o); if (k.length > n) delete o[k[0]]; };
+  function basis(airfoil) {
+    const N = airfoil.panels || 140, P = airfoil.outline(N), X = P.map(q => q[0]), Y = P.map(q => q[1]), mid = [];
+    for (let j = 0; j < N; j++) { const dx = X[j + 1] - X[j], dy = Y[j + 1] - Y[j], th = atan2(dy, dx); mid.push({ x: (X[j] + X[j + 1]) / 2, y: (Y[j] + Y[j + 1]) / 2, s: hypot(dx, dy), th, c: cos(th), n: sin(th), c2: cos(2 * th), n2: sin(2 * th) }); }
+    // influence of panel j on a point (x, y), on the direction th: [n1, n2, t1, t2] for the strengths at its two ends
+    const act = (x, y, th, j) => {
+      const { s: S, th: tj } = mid[j], dx = x - X[j], dy = y - Y[j];
+      const A = -dx * cos(tj) - dy * sin(tj), B = dx * dx + dy * dy, C = sin(th - tj), D = cos(th - tj), E = dx * sin(tj) - dy * cos(tj);
+      const F = log(1 + S * (S + 2 * A) / B), g = atan2(E * S, B + A * S), P1 = dx * sin(th - 2 * tj) + dy * cos(th - 2 * tj), Q = dx * cos(th - 2 * tj) - dy * sin(th - 2 * tj);
+      const n2 = D + 0.5 * Q * F / S - (A * C + D * E) * g / S, t2 = C + 0.5 * P1 * F / S + (A * D - C * E) * g / S;
+      return [0.5 * D * F + C * g - n2, n2, 0.5 * C * F - D * g - t2, t2];
+    };
+    const M = range(N + 1, () => new Float64Array(N + 3)), T = range(N, () => new Float64Array(N + 1));
+    for (let i = 0; i < N; i++) {
+      for (let j = 0; j < N; j++) { const v = i === j ? [-1, 1, PI / 2, PI / 2] : act(mid[i].x, mid[i].y, mid[i].th, j); M[i][j] += v[0]; M[i][j + 1] += v[1]; T[i][j] += v[2]; T[i][j + 1] += v[3]; }
+      M[i][N + 1] = mid[i].n; M[i][N + 2] = -mid[i].c;
+    }
+    M[N][0] = M[N][N] = 1;             // Kutta condition
+    for (let c = 0; c <= N; c++) {     // Gauss elimination with pivoting
+      let b = c; for (let r = c + 1; r <= N; r++) if (abs(M[r][c]) > abs(M[b][c])) b = r;
+      [M[c], M[b]] = [M[b], M[c]];
+      for (let r = c + 1; r <= N; r++) { const f = M[r][c] / M[c][c]; if (f) for (let k = c; k <= N + 2; k++) M[r][k] -= f * M[c][k]; }
+    }
+    const G = [1, 2].map(m => {        // the strengths for each stream
+      const g = new Float64Array(N + 1);
+      for (let r = N; r >= 0; r--) { let s = M[r][N + m]; for (let k = r + 1; k <= N; k++) s -= M[r][k] * g[k]; g[r] = s / M[r][r]; }
+      return g;
+    });
+    const V = G.map((g, m) => mid.map((q, i) => { let v = m ? q.n : q.c; for (let j = 0; j <= N; j++) v += T[i][j] * g[j]; return v; }));   // along each panel
+    return { N, P, X, Y, mid, G, V };
+  }
+  function panels(code, alpha, given) {   // alpha in radians
+    const key = code + '|' + alpha; if (!given && cache[key]) return cache[key];
+    let b = !given && bases[code]; if (given) b = given.base; if (!b) { b = basis(given || foil(code)); if (given) given.base = b; else { bases[code] = b; few(bases, 12); } }
+    const { N, X, Y, mid, G, V } = b, ca = cos(alpha), sa = sin(alpha), g = G[0].map((q, j) => q * ca + G[1][j] * sa);
+    const pts = mid.map((m, i) => { const v = V[0][i] * ca + V[1][i] * sa; return { x: m.x, y: m.y, th: m.th, s: m.s, cp: 1 - v * v, up: i >= N / 2 }; });
+    let cx = 0, cy = 0; pts.forEach(q => { cx += q.cp * q.s * sin(q.th); cy -= q.cp * q.s * cos(q.th); });
+    let gam = 0; mid.forEach((m, j) => { gam += (g[j] + g[j + 1]) / 2 * m.s; });
+    const at = (x, y) => {             // the velocity at a point: act() for th = 0 and th = 90 degrees, tangential parts only
+      let u = ca, v = sa;
+      for (let j = 0; j < N; j++) {
+        const { s: S, c, n, c2, n2 } = mid[j], dx = x - X[j], dy = y - Y[j], A = -dx * c - dy * n, B = dx * dx + dy * dy, E = dx * n - dy * c;
+        const F = log(1 + S * (S + 2 * A) / B) / 2, h = atan2(E * S, B + A * S), p = dx * c2 + dy * n2, q = dy * c2 - dx * n2;
+        const u2 = -n + (q * F + (A * c + n * E) * h) / S, v2 = c + (p * F + (A * n - c * E) * h) / S;
+        u += (-n * F - c * h - u2) * g[j] + u2 * g[j + 1]; v += (c * F - n * h - v2) * g[j] + v2 * g[j + 1];
+      }
+      return [u, v];
+    };
+    const out = { pts, at, outline: b.P, cl: cy * ca - cx * sa, clGamma: 4 * PI * gam }; if (given) return out;
+    cache[key] = out; few(cache, 20); return out;
+  }
+
+  /* ---------- drawing ---------- */
+  let measure = (t, size) => t.length * size * 0.55;
+  class Fig {
+    constructor(held) { this.m = []; this.held = held; this.next = held ? held.slice() : []; }
+    // The end of an axis. While values are changed the axis must not follow every step, or the curve would seem to
+    // stand still: it then changes only when the curve no longer fits or has become small. held[i] is how far axis i reached before.
+    reach(i, x) { if (!this.held) return x; const h = this.held[i]; return (this.next[i] = h != null && h >= x - 1e-9 && x > h / 3 ? h : level(x)); }
+    line(pts, o) { if (pts.length > 1) this.m.push({ pts: pts.map(q => [q[0], q[1]]), c: K, w: 4.5, ...o }); return this; }
+    arrow(a, b, o) { if (hypot(b[0] - a[0], b[1] - a[1]) > 3) this.m.push({ arrow: [a, b], c: K, w: 4.5, ...o }); return this; }
+    double(a, b, o) { const c = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]; return this.arrow(c, a, o).arrow(c, b, o); }
+    dot(p, o) { return this.line(range(13, i => [p[0] + 3.5 * cos(i * PI / 6), p[1] + 3.5 * sin(i * PI / 6)]), { w: 8, ...o }); }
+    // text centered on y; at = 0 left, 0.5 centered, 1 right; halo: true keeps it readable over lines. "C_p" and "p_{0,1}" have subscripts.
+    text(x, y, t, o = {}) {
+      const size = o.size || 30, c = o.c || K, parts = t.split(/(_\{[^}]*\}|_.)/).filter(Boolean).map(s => (s[0] === '_' && s.length > 1 ? { s: s[1] === '{' ? s.slice(2, -1) : s[1], z: size * 0.7, d: size * 0.32 } : { s, z: size, d: 0 }));
+      const w = parts.map(p => measure(p.s, p.z)); let at = x - (o.at == null ? 0.5 : o.at) * w.reduce((a, b) => a + b, 0);
+      parts.forEach((p, i) => { this.m.push({ x: at, y: y - size * 0.62 + p.d + (size - p.z) * 0.6, text: p.s, size: p.z, c, halo: o.halo }); at += w[i]; });
+      return this;
+    }
+    arc(c, r, a, b, o) { const n = max(8, Math.ceil(abs(b - a) * 18)); return this.line(range(n + 1, i => { const t = a + (b - a) * i / n; return [c[0] + r * cos(t), c[1] - r * sin(t)]; }), { w: 2.5, ...o }); }   // angles counterclockwise
+    wall(a, b, o) {                    // a wall from a to b with hatching on its right-hand side, seen along a-b
+      const l = hypot(b[0] - a[0], b[1] - a[1]), u = [(b[0] - a[0]) / l, (b[1] - a[1]) / l], n = Math.floor(l / 26), s = o && o.flip ? -1 : 1;
+      this.line([a, b], { w: 7 }); const h = [];
+      for (let i = 0; i < n; i++) { const p = [a[0] + u[0] * (i + 0.6) * 26, a[1] + u[1] * (i + 0.6) * 26]; h.push([p, [p[0] - u[0] * 14 - s * u[1] * 16, p[1] - u[1] * 14 + s * u[0] * 16]]); }
+      h.forEach(q => this.line(q, { w: 2.5, c: GRAY })); return this;
+    }
+    key(x, y, rows) { rows.forEach(([t, o], i) => this.line([[x, y + i * 40], [x + 56, y + i * 40]], o).text(x + 70, y + i * 40, t, { at: 0, size: 26, c: o.c })); return this; }
+    box(p, o) { return this.line([...p, p[0]], { w: 3, dash: 'dash', c: ORANGE, ...o }); }   // a control volume
+    // axes with ticks; returns the function from values to slide units
+    axes({ x, y, w, h, xr, yr, xt = [], yt = [], xl, yl, dx = 1, dy = 1, zero, grid, base }) {
+      const P = (a, b) => [x + (a - xr[0]) / (xr[1] - xr[0]) * w, y + h - (b - yr[0]) / (yr[1] - yr[0]) * h], floor = base == null ? yr[0] : base, y0 = P(0, floor)[1];
+      if (grid) { xt.forEach(v => this.line([P(v, yr[0]), P(v, yr[1])], { w: 1.2, c: 'line' })); yt.forEach(v => this.line([P(xr[0], v), P(xr[1], v)], { w: 1.2, c: 'line' })); }
+      this.arrow([x, y0], [x + w + 34, y0], { w: 3 }).arrow([x, y + h], [x, y - 34], { w: 3 });
+      if (zero) this.line([P(xr[0], 0), P(xr[1], 0)], { w: 2, c: GRAY, dash: 'dash' });
+      xt.forEach(v => { const q = P(v, floor); this.line([q, [q[0], q[1] + 9]], { w: 3 }); if (!(base != null && v === xr[0])) this.text(q[0], q[1] + 28, fx(v, dx), { size: 24 }); });
+      yt.forEach(v => { const q = P(xr[0], v); this.line([q, [q[0] - 9, q[1]]], { w: 3 }); this.text(q[0] - 16, q[1], fx(v, dy), { size: 24, at: 1 }); });
+      if (xl) this.text(x + w + 44, y0, xl, { at: 0 }); if (yl) this.text(x, y - 56, yl);
+      return P;
+    }
+  }
+  const level = x => { const k = 10 ** Math.floor(Math.log10(x)); return +(k * [1, 1.5, 2, 3, 4, 6, 8, 10].find(m => m * k >= x - 1e-9)).toPrecision(3); };
+  const nice = x => { const k = 10 ** Math.floor(Math.log10(x)), m = x / k; return (m <= 1 ? 1 : m <= 2 ? 2 : m <= 5 ? 5 : 10) * k; };
+  const ticks = (a, b, st) => range(Math.floor((b - a) / st + 1e-6) + 1, i => +(a + i * st).toFixed(6));
+  const cut = (p, step) => p.filter((q, i) => i % step === 0 || i === p.length - 1);
+  const poly = (p, c, a, s) => p.map(([x, y]) => [c[0] + s * (x * cos(a) + y * sin(a)), c[1] - s * (y * cos(a) - x * sin(a))]);   // airfoil units, turned nose up by a
+  const BODY = { fill: true, w: 5 };
+  // Streamlines by a second-order Runge-Kutta march; vel gives [u, v], inside says when to stop.
+  function stream(vel, p, end, h, inside) {
+    const out = [p]; let q = p;
+    for (let i = 0; i < 1500; i++) {
+      const a = vel(...q), l = hypot(...a) || 1e-9, m = [q[0] + h / 2 * a[0] / l, q[1] + h / 2 * a[1] / l], b = vel(...m), k = hypot(...b) || 1e-9;
+      q = [q[0] + h * b[0] / k, q[1] + h * b[1] / k]; if (inside && inside(...q)) break; out.push(q); if (end(q)) break;
+    }
+    return out;
+  }
+
+  const num = (name, label, v, lo, hi, step, slide) => ({ name, label, v, lo, hi, step, slide });   // slide = [from, to, step] of its slider, where that differs
+  const CODE = { name: 'code', label: 'NACA airfoil, 4 or 5 digits', v: '2412', text: true };
+  const stalls = v => (abs(v.a) > 12 ? ' At such an angle most real airfoils have stalled, which inviscid theory cannot show.' : '');
+  const list = [];
+
+  // held: how far the axes reached before, see reach(). Gives the marks, a note, the values used and how far the axes reach now.
+  function build(id, values, widthOf, held) {
+    if (widthOf) measure = widthOf;
+    const t = list.find(x => x.id === id), read = from => {
+      const v = {}; t.params.forEach(p => {
+        let x = from && from[p.name] != null ? from[p.name] : p.v;
+        if (p.lo != null) { x = Number(x); if (!isFinite(x) || x < p.lo || x > p.hi) no(`${p.label} must be from ${p.lo} to ${p.hi}.`.replace(/-/g, '−')); }
+        v[p.name] = typeof x === 'string' ? x.trim() : x;
+      }); return v;
+    }, v = read(values);
+    if (t.play && values && values.ref) { v.ref = read(values.ref); v.tag = values.tag === 'A' ? 'A' : 'B'; }      // a second case, to compare with
+    const f = new Fig(held), note = t.make(f, v); return { marks: f.m, note, v, held: f.next, flow: f.flow, tip: f.tip, handles: f.handles };
+  }
+  // In place of a figure whose values the theory does not cover: a frame as large as the usual figure, with the values and the reason.
+  function refuse(id, values, message, widthOf) {
+    const t = list.find(x => x.id === id), b = [Infinity, Infinity, -Infinity, -Infinity], f = new Fig(), see = (x, y) => { b[0] = min(b[0], x); b[1] = min(b[1], y); b[2] = max(b[2], x); b[3] = max(b[3], y); };
+    build(id, {}, widthOf).marks.forEach(m => (m.pts || m.arrow || [[m.x, m.y], [m.x + measure(m.text, m.size), m.y + m.size]]).forEach(q => see(...q)));
+    const x = (b[0] + b[2]) / 2, y = (b[1] + b[3]) / 2, wide = (b[2] - b[0]) * 0.86, lines = [''];
+    message.split(' ').forEach(w => { const l = lines[lines.length - 1], n = l ? l + ' ' + w : w; if (l && measure(n, 30) > wide) lines.push(w); else lines[lines.length - 1] = n; });
+    const set = t.params.filter(p => p.lo != null).map(p => p.label.replace(', degrees', '') + ' = ' + String(values[p.name] != null ? values[p.name] : p.v).replace('-', '−') + (/degrees/.test(p.label) ? '°' : '')).join(', ');
+    f.box([[b[0], b[1]], [b[2], b[1]], [b[2], b[3]], [b[0], b[3]]], { c: GRAY });
+    const top = y - (lines.length * 40 + 50) / 2 + 20; f.text(x, top, set, { size: 30 }); lines.forEach((l, i) => f.text(x, top + 56 + i * 40, l, { c: RED }));
+    return f.m;
+  }
+  /* ---------- parts that the playgrounds share ---------- */
+  const ease = t => (1 - cos(PI * max(0, min(1, t)))) / 2, slope = (t, l) => (t > 0 && t < 1 ? PI * sin(PI * t) / 2 / l : 0);
+  const terms = (f, t) => f.text(30, 880, 'Model: ' + t, { at: 0, size: 20, c: GRAY });      // what is left out stays on the figure
+  // The table of values, a line every 40 units: [name, value, color]. With a second case there are two columns, A and B.
+  const rows = (f, x, y, list, v, other) => {
+    const two = !!other, size = two ? 22 : 26, far = x + 460, near = x + 330, mine = !two || v.tag === 'B' ? far : near;
+    if (two) f.text(near, y - 36, 'A', { at: 1, size: 26, c: v.tag === 'A' ? BLUE : GRAY }).text(far, y - 36, 'B', { at: 1, size: 26, c: v.tag === 'B' ? BLUE : GRAY });
+    list.forEach(([name, value, c], i) => { f.text(x, y + i * 40, name, { at: 0, size, c: c || K }); f.text(mine, y + i * 40, value, { at: 1, size, c: c || K }); if (two) f.text(mine === far ? near : far, y + i * 40, other[i][1], { at: 1, size, c: GRAY }); });
+  };
+  const OLD = { c: GRAY, dash: 'dash', w: 3 };             // the lines of the second case
+  const tx = String.raw, n = (x, d) => (abs(x) < 0.5 * 10 ** -d ? 0 : x).toFixed(d), sci = x => { const e = Math.floor(Math.log10(abs(x))); return `${n(x / 10 ** e, 2)}\\times10^{${e}}`; };      // numbers for the equations
+  const wrap = (f, x, y, words, o) => words.forEach((t, i) => f.text(x, y + i * 34, t, { at: 0, size: 26, ...o }));
+  // the color of the flow by its Mach number: blue below 1, orange above
+  const mix = (k, from, to) => `color-mix(in srgb, var(--${to}) ${(100 * max(0, min(1, k || 0))).toFixed(1)}%, var(--${from}))`;
+  const tint = M => (M <= 1 ? mix(M, 'flow-slow', 'flow-sub') : mix((M - 1) / 3, 'flow-super', 'flow-fast'));
+
+  const kit = { G, nice, K, BLUE, RED, GREEN, ORANGE, GRAY, BODY, rad, deg, range, fx, solve, stream, cut, stalls, num, CODE, T0, p0, ease, slope, terms, rows, OLD, tx, n, sci, wrap, mix, tint, beyond };
+  const calc = { foil, shock, fan, nu: nuOf, mu, diamond, panels, machOf, areaRatio, pShock, mShock, p0Shock, turn: turnOf, betaMax: betaOf };
+  return { kit, calc, list, build, refuse, add: t => list.push(t) };
+})();
+
+/* ---------- airfoils in incompressible flow: NACA 4-digit geometry, thin airfoil theory, a vortex panel method, the Joukowski airfoil ---------- */
+/* Lengths are in chords, speeds in units of V∞ and angles in radians. A circulation is positive clockwise, a moment positive nose-up.
+   The panel method is written apart from the one in figures.js, and tools/check-tables.js compares the two. Needs no other script. */
+const AF=(()=>{
+  const PI=Math.PI,{sin,cos,tan,atan,atan2,acos,asin,sqrt,hypot,log,abs,min,max}=Math;
+  /* NACA 4-digit series: largest camber m at x = p, thickness t (all as fractions of the chord), with a closed trailing edge */
+  function naca(m,p,t){
+    const zc=x=>!m?0:x<p?m/(p*p)*(2*p*x-x*x):m/((1-p)**2)*(1-2*p+2*p*x-x*x), slope=x=>!m?0:2*m/(x<p?p*p:(1-p)**2)*(p-x);
+    const half=x=>5*t*(0.2969*sqrt(x)-0.126*x-0.3516*x*x+0.2843*x**3-0.1036*x**4);
+    const side=(x,s)=>{const a=atan(slope(x)),y=half(x);return [x-s*y*sin(a),zc(x)+s*y*cos(a)];};
+    /* n panels (even), closer together at both edges: from the trailing edge along the lower side to the nose and back along the upper side */
+    const outline=n=>{const o=[];for(let i=0;i<=n;i++)o.push(side((1+cos(2*PI*i/n))/2,i<=n/2?-1:1));return o;};
+    return {m,p,t,zc,slope,half,side,outline,nose:1.1019*t*t};}
+  /* thin airfoil theory for the same camber lines. With x = (1 - cos θ)/2 the slope is a + b cos θ on each of the two arcs, so the
+     integrals for A0, A1, A2, ... are exact. */
+  function thin(alpha,m,p,terms=60){
+    const tp=m?acos(1-2*p):PI,arc=(k,t0,t1)=>[k*(p-0.5),k/2,t0,t1],arcs=m?[arc(2*m/(p*p),0,tp),arc(2*m/((1-p)**2),tp,PI)]:[];
+    const S=(k,t)=>k?sin(k*t)/k:t,I=n=>arcs.reduce((s,[a,b,u,v])=>s+a*(S(n,v)-S(n,u))+b/2*(S(n-1,v)-S(n-1,u)+S(n+1,v)-S(n+1,u)),0);   // ∫ (dz/dx) cos nθ dθ
+    const A=[alpha-I(0)/PI];for(let n=1;n<=terms;n++)A.push(2/PI*I(n));
+    const cl=PI*(2*A[0]+A[1]),cm=PI/4*(A[2]-A[1]);
+    const first=t=>2*A[0]*(1+cos(t))/sin(t),rest=t=>{let s=0;for(let n=1;n<=terms;n++)s+=A[n]*sin(n*t);return 2*s;};       // the two parts of γ/V∞
+    return {A,tp,cl,cm,cmle:cm-cl/4,a0:(I(0)-I(1))/PI,first,rest,gamma:t=>first(t)+rest(t),xcp:0.25-cm/cl};}
+  /* vortex panel method: straight panels whose strength γ varies linearly between their ends, no flow through the N midpoints, and
+     the Kutta condition that the strengths at the two ends of the outline add up to zero. pts = outline as above. */
+  function panels(pts){
+    const N=pts.length-1,P=[];for(let j=0;j<N;j++){const [x,y]=pts[j],dx=pts[j+1][0]-x,dy=pts[j+1][1]-y,s=hypot(dx,dy);P.push({x0:x,y0:y,s,c:dx/s,n:dy/s,x:x+dx/2,y:y+dy/2});}
+    /* velocity at (x, y) for unit strength at the first and at the second end of panel q: [u1, v1, u2, v2] */
+    const unit=(q,x,y,self)=>{const dx=x-q.x0,dy=y-q.y0,a=dx*q.c+dy*q.n,b=self?0:dy*q.c-dx*q.n,r1=a*a+b*b,B=self?PI:atan2(b*q.s,r1-a*q.s),L=self?0:0.5*log(r1/((a-q.s)**2+b*b));
+      const u2=(a*B-b*L)/q.s,v2=-(a*L-q.s+b*B)/q.s,u1=B-u2,v1=-L-v2,k=1/(2*PI),t=(u,v)=>[k*(u*q.c-v*q.n),k*(u*q.n+v*q.c)];return [...t(u1,v1),...t(u2,v2)];};
+    const M=[];for(let i=0;i<N;i++){const r=new Float64Array(N+3),e=P[i];P.forEach((q,j)=>{const w=unit(q,e.x,e.y,i===j);r[j]+=-w[0]*e.n+w[1]*e.c;r[j+1]+=-w[2]*e.n+w[3]*e.c;});r[N+1]=e.n;r[N+2]=-e.c;M.push(r);}
+    const K=new Float64Array(N+3);K[0]=K[N]=1;M.push(K);const raw=M.slice(0,2).map(r=>Array.from(r));
+    for(let c=0;c<=N;c++){let b=c;for(let r=c+1;r<=N;r++)if(abs(M[r][c])>abs(M[b][c]))b=r;[M[c],M[b]]=[M[b],M[c]];for(let r=c+1;r<=N;r++){const f=M[r][c]/M[c][c];if(f)for(let k=c;k<=N+2;k++)M[r][k]-=f*M[c][k];}}
+    const G=[1,2].map(m=>{const g=new Float64Array(N+1);for(let r=N;r>=0;r--){let s=M[r][N+m];for(let k=r+1;k<=N;k++)s-=M[r][k]*g[k];g[r]=s/M[r][r];}return g;});
+    /* the strengths are linear in the free stream, so any angle of attack is a sum of the two solutions */
+    const at=alpha=>{const ca=cos(alpha),sa=sin(alpha),g=G[0].map((v,i)=>v*ca+G[1][i]*sa);
+      const vel=(x,y,k=-1)=>{let u=ca,v=sa;for(let j=0;j<N;j++){const w=unit(P[j],x,y,j===k);u+=w[0]*g[j]+w[2]*g[j+1];v+=w[1]*g[j]+w[3]*g[j+1];}return [u,v];};
+      const mid=P.map((q,i)=>{const [u,v]=vel(q.x,q.y,i),w=u*q.c+v*q.n;return {x:q.x,y:q.y,s:q.s,c:q.c,n:q.n,cp:1-w*w,up:i>=N/2,leak:-u*q.n+v*q.c};});
+      let cn=0,ca2=0,cm=0;mid.forEach(q=>{const fx=q.cp*q.s*q.n,fy=-q.cp*q.s*q.c;ca2+=fx;cn+=fy;cm-=(q.x-0.25)*fy-q.y*fx;});
+      let circ=0;P.forEach((q,j)=>{circ+=(g[j]+g[j+1])/2*q.s;});
+      return {g,vel,mid,circ,cl:2*circ,clp:cn*ca-ca2*sa,cd:ca2*ca+cn*sa,cm};};
+    return {N,P,at};}
+  /* Joukowski airfoil z = ζ + 1/ζ of a circle through ζ = 1 with its center at (-e, h), with the fraction k of the Kutta circulation.
+     circle: the lifting cylinder in coordinates X at its center with the stream along the real axis; place(X): the point of the airfoil,
+     turned so that the stream is level, in chords from the quarter chord. */
+  function joukowski(e,h,alpha,k,cylinder){
+    const a=hypot(1+e,h),beta=asin(h/a),map=(x,y)=>{const q=x*x+y*y;return [x+x/q,y-y/q];},circ=4*PI*a*sin(alpha+beta)*k,C=cylinder(1,a,circ);
+    let lo=9,hi=-9;for(let i=0;i<=1440;i++){const t=2*PI*i/1440,x=map(-e+a*cos(t),h+a*sin(t))[0];lo=min(lo,x);hi=max(hi,x);}const c=hi-lo;
+    const zeta=(x,y)=>[-e+x*cos(alpha)-y*sin(alpha),h+x*sin(alpha)+y*cos(alpha)],foil=(x,y)=>{const [u,v]=map(...zeta(x,y));return [(u-lo)/c,v/c];};
+    const place=(x,y)=>{const [u,v]=foil(x,y),d=u-0.25;return [d*cos(alpha)+v*sin(alpha),v*cos(alpha)-d*sin(alpha)];};
+    const te=-(alpha+beta),edge=abs(k-1)<1e-9||abs(sin(alpha+beta))<1e-12?cos(alpha+beta)/a:Infinity;      // angle of the trailing edge on the circle, and the speed there
+    const speed=t=>{const [x,y]=zeta(a*cos(t),a*sin(t)),q=x*x+y*y,w=hypot(1-(x*x-y*y)/(q*q),2*x*y/(q*q));return w<1e-6?edge:abs(C.vt(t))/w;};
+    return {a,beta,c,circ:circ/c,cl:2*circ/c,C,foil,place,te,edge,speed,stag:[PI+asin(min(1,C.g)),-asin(min(1,C.g))]};}
+  return {naca,thin,panels,joukowski};
+})();
+
+/* ---------- flow control: laminar boundary layer with suction, airfoil with a jet at its trailing edge, a wake with feedback ---------- */
+/* Needs no other script. */
+const CT = (() => {
+  const { PI, sin, cos, sqrt, exp, abs, max, min, hypot, atan2 } = Math;
+  /* Laminar boundary layer in the outer flow U(x), by an implicit march. Lengths over L, speeds over V, y in L/√Re. vw(x) = velocity at the wall
+     times √Re, negative = suction. It starts at x0 with the profile of a plate, whose thickness is that of a plate of length x0.
+     Ends where the wall shear, which falls like the root of the distance, reaches zero.
+     Returns stations { x, tau, d1, th, u } with tau = ∂u/∂y at the wall, and sep = the place of separation or null */
+  function layer({ U, vw = () => 0, x0 = 1e-3, x1 = 1, dx = 1e-3, N = 160, ymax = 9, keep = [] }) {
+    // the coordinate η = y / δ(x) with δ = √x keeps the grid on the layer: u ux + v uy = U U' + uyy. Stream function ψ = √x F(x, η), u = F_η
+    const h = ymax / N, U1 = x => (U(x + 1e-5) - U(x - 1e-5)) / 2e-5, out = [], shots = [];
+    // Blasius by shooting, F''' + F F''/2 = 0
+    let u = new Float64Array(N + 1), F = new Float64Array(N + 1); { let q = [0, 0, 0.332057]; const d = p => [p[1], p[2], -p[0] * p[2] / 2]; for (let j = 0; j <= N; j++) { u[j] = q[1]; F[j] = q[0]; const a = d(q), b = d(q.map((v, i) => v + h / 2 * a[i])), c = d(q.map((v, i) => v + h / 2 * b[i])), e = d(q.map((v, i) => v + h * c[i])); q = q.map((v, i) => v + h / 6 * (a[i] + 2 * b[i] + 2 * c[i] + e[i])); } }
+    { const s = U(x0) / u[N]; u = u.map(v => v * s); F = F.map(v => v * s + wall(x0) / sqrt(x0)); }
+    const note = x => { const D = sqrt(x), Ue = U(x); let d1 = 0, th = 0; for (let j = 0; j < N; j++) { const a = (u[j] + u[j + 1]) / 2 / Ue; d1 += (1 - a) * h * D; th += a * (1 - a) * h * D; } return { x, tau: (-3 * u[0] + 4 * u[1] - u[2]) / (2 * h * D), d1, th }; };
+    out.push(note(x0)); let x = x0, sep = null; let ks = keep.slice().sort((a, b) => a - b); let P = null, dp = 0;
+    while (x < x1 - 1e-9) {
+      const d = min(dx, max(x * 0.05, 1e-5), x1 - x), X = x + d, Ue = U(X), dU = U1(X), old = u, Fo = F, w = P ? d / dp : 0; let v = Float64Array.from(old), G = Float64Array.from(F), ok = false; const Q = P;
+      // second order backward differences in x after the first step
+      const c0 = Q ? (1 + 2 * w) / (1 + w) : 1, c1 = Q ? -(1 + w) : -1, c2 = Q ? w * w / (1 + w) : 0;
+      for (let it = 0; it < 120; it++) {
+        const a = new Float64Array(N + 1), b = new Float64Array(N + 1), c = new Float64Array(N + 1), r = new Float64Array(N + 1); b[0] = 1; r[0] = 0; b[N] = 1; r[N] = Ue;
+        for (let j = 1; j < N; j++) {
+          // x u u_x - (F/2 + x F_x) u_η = x U U' + u_ηη + (wall) ; F(0) carries the suction: ψ_w = -∫ vw dx
+          const Fx = (c0 * G[j] + c1 * Fo[j] + c2 * (Q ? Q.F[j] : 0)) / d, A = G[j] / 2 + X * Fx, m = X * max(v[j], 0) / d;
+          a[j] = -1 / (h * h) + A / (2 * h); c[j] = -1 / (h * h) - A / (2 * h); b[j] = 2 / (h * h) + m * c0; r[j] = X * Ue * dU - m * (c1 * old[j] + c2 * (Q ? Q.u[j] : 0));
+        }
+        for (let j = 1; j <= N; j++) { const f = a[j] / b[j - 1]; b[j] -= f * c[j - 1]; r[j] -= f * r[j - 1]; } const n = new Float64Array(N + 1); n[N] = r[N] / b[N]; for (let j = N - 1; j >= 0; j--) n[j] = (r[j] - c[j] * n[j + 1]) / b[j];
+        let e = 0; for (let j = 0; j <= N; j++) e = max(e, abs(n[j] - v[j])); v = it < 10 ? n : v.map((q, j) => 0.5 * (q + n[j]));
+        // stream function at the wall from the suction so far
+        const g = new Float64Array(N + 1); g[0] = wall(X) / sqrt(X); for (let j = 1; j <= N; j++) g[j] = g[j - 1] + h * (v[j] + v[j - 1]) / 2; G = g; if (e < 1e-8) { ok = true; break; } if (!(e < 1e3)) break;
+      }
+      const was = out[out.length - 1]; P = { u: old, F: Fo }; dp = d; u = v; F = G; const now = ok ? note(X) : null;
+      if (!now || !(now.tau > 0)) { sep = now ? was.x + (X - was.x) * was.tau / (was.tau - now.tau) : X; if (now && was.tau > 0) { const b = out[max(0, out.length - 6)], t2 = (b.tau ** 2 - was.tau ** 2) / (was.x - b.x); if (t2 > 0) sep = now ? min(was.x + was.tau ** 2 / t2, X) : was.x + was.tau ** 2 / t2; } break; }
+      out.push(now); x = X; while (ks.length && ks[0] <= x + 1e-9) shots.push({ x: ks.shift(), at: x, y: [...u].map((q, j) => j * h * sqrt(x)), u: [...u].map(q => q / Ue) });
+    }
+    return { out, sep, shots };
+    function wall(X) { return -integral(X); }
+    function integral(X) { const c = layer.memo; if (c && c.f === vw && c.x <= X) { c.s += quad(c.x, X); c.x = X; return c.s; } layer.memo = { f: vw, x: X, s: quad(0, X) }; return layer.memo.s; }
+    function quad(p, q) { const n = max(4, Math.ceil((q - p) / 2e-3)); let s = 0; for (let i = 0; i < n; i++) s += vw(p + (i + 0.5) * (q - p) / n); return s * (q - p) / n; }
+  }
+
+  /* Similar layers with suction: f''' + f f'' + β(1 - f'²) = 0, f(0) = s (s > 0 suction), f'(0) = 0, f'(∞) = 1. Returns f''(0) or null */
+  function similar(beta, s = 0, Y = 8, n = 400) {
+    const h = Y / n, run = (w, keep) => { let q = [s, 0, w], l = keep && [[0, 0, w]]; const d = p => [p[1], p[2], -p[0] * p[2] - beta * (1 - p[1] * p[1])]; for (let i = 1; i <= n; i++) { const a = d(q), b = d(q.map((v, i) => v + h / 2 * a[i])), c = d(q.map((v, i) => v + h / 2 * b[i])), e = d(q.map((v, i) => v + h * c[i])); q = q.map((v, i) => v + h / 6 * (a[i] + 2 * b[i] + 2 * c[i] + e[i])); if (keep) l.push([i * h, q[1], q[2]]); if (q[1] > 1.5) return keep ? l : 1; if (q[1] < -0.5) return keep ? l : -1; } return keep ? l : q[1] - 1; };
+    let a = 0, b = 6; if (run(0) > 0) return null; for (let i = 0; i < 60; i++) { const m = (a + b) / 2; if (run(m) > 0) b = m; else a = m; } return { w: (a + b) / 2, profile: run((a + b) / 2, true) };
+  }
+
+  /* Thin airfoil (a flat plate, 0 < x < 1) whose jet leaves the trailing edge, linear theory. The jet is a vortex sheet with the momentum J per span,
+     γ/V = (Cμ/2) z''(x), where cμ = J/(q c). Unknown: the vortices of plate and jet. alpha and delta (the jet's angle to the chord, down) in radians.
+     Returns cl, the share of it that is the reaction of the jet, and the path of the jet */
+  const jets = {};
+  function jet(cmu) {
+    const key = cmu.toFixed(4); if (jets[key]) return jets[key]; const N = 60, M = 110, n = N + M, xb = [], xc = [], ed = [];
+    // plate: x = (1 - cos)/2, fine at both ends; jet: from 1 to about 60 chords, growing steps
+    for (let i = 0; i <= N; i++) ed.push((1 - cos(PI * i / N)) / 2); let d = ed[N] - ed[N - 1]; const Lf = 60; let g = 1.05; { let a = 1.0001, b = 2; for (let i = 0; i < 80; i++) { g = (a + b) / 2; if (d * (g ** M - 1) / (g - 1) > Lf) b = g; else a = g; } } for (let i = 1; i <= M; i++) ed.push(ed[N + i - 1] + d * g ** (i - 1));
+    for (let i = 0; i < n; i++) { const w = ed[i + 1] - ed[i]; xb.push(ed[i] + w / 4); xc.push(ed[i] + 3 * w / 4); }
+    /* z'(x) = w/V with w = -(1/2π)∫γ/(x - x')dx' + α V. On the plate z' = 0 in body axes: α = (1/2π)ΣΓ/(xc - xb). On the jet with slope θ = z' (measured from the chord):
+       θ(xc) = α - (1/2π)ΣΓ/(xc - xb), and Γ_j = (Cμ/2)(θ at the end of the piece - θ at its beginning), θ = -δ at the edge */
+    const A = Array.from({ length: n }, () => new Float64Array(n + 2));
+    for (let i = 0; i < n; i++) { for (let j = 0; j < n; j++) A[i][j] = 1 / (2 * PI * (xc[i] - xb[j])); A[i][n] = 1; A[i][n + 1] = 0;
+      if (i >= N) { for (let j = N; j < i; j++) A[i][j] += 2 / cmu; A[i][i] += 0.75 * 2 / cmu; A[i][n + 1] = 1; } }      // θ(xc) = -δ + (2/Cμ)ΣΓ up to xc; so ΣΓ/(2π..) + (2/Cμ)ΣΓ = α + δ
+    for (let c = 0; c < n; c++) { let b = c; for (let r = c + 1; r < n; r++) if (abs(A[r][c]) > abs(A[b][c])) b = r; [A[c], A[b]] = [A[b], A[c]]; for (let r = c + 1; r < n; r++) { const f = A[r][c] / A[c][c]; if (f) for (let k = c; k < n + 2; k++) A[r][k] -= f * A[c][k]; } }
+    const S = [0, 1].map(m => { const x = new Float64Array(n); for (let r = n - 1; r >= 0; r--) { let s = A[r][n + m]; for (let k = r + 1; k < n; k++) s -= A[r][k] * x[k]; x[r] = s / A[r][r]; } return x; });
+    const plate = S.map((x, m) => { let s = 0; for (let j = 0; j < N; j++) s += x[j]; return 2 * s; });      // pressure lift for α = 1 and δ = 1
+    return (jets[key] = { N, M, ed, xb, G: S, plate, la: plate[0] + cmu, ld: plate[1] + cmu, cmu });          // the reaction of the jet: cμ(α + δ)
+  }
+  function flapped(cmu, alpha, delta) { const q = jet(cmu), { N, M, ed } = q, g = j => q.G[0][j] * alpha + q.G[1][j] * delta; let th = -delta, z = 0; const path = [[1, 0]]; for (let j = N; j < N + M; j++) { const a = th; th += 2 / cmu * g(j); z += (a + th) / 2 * (ed[j + 1] - ed[j]); path.push([ed[j + 1], z]); } return { cl: q.la * alpha + q.ld * delta, react: cmu * (alpha + delta), path, load: Array.from({ length: N }, (_, j) => [(ed[j] + ed[j + 1]) / 2, 2 * g(j) / (ed[j + 1] - ed[j])]) }; }
+  const spence = c => [2 * PI * (1 + 0.151 * sqrt(c) + 0.219 * c), 2 * sqrt(PI * c) * sqrt(1 + 0.151 * sqrt(c) + 0.139 * c)];
+
+  /* A wake as an oscillator: dA/dt = (σ + iω)A - l|A|²A + b u, with u = -K Re(e^{iφ} A(t - τ)), |u| <= umax. A complex. Classical Runge-Kutta steps, the
+     control held over each. returns [t, Re A, Im A, u] */
+  function wake({ sg = 0.1, om = 1, l = 0.1, b = 1, K = 0, phi = 0, tau = 0, umax = Infinity, T = 100, dt = 0.05, on = 0, A0 = [1, 0], ctrl }) {
+    let [x, y] = A0; const out = [[0, x, y, 0]], lag = Math.round(tau / dt), f = (x, y, u) => { const g = sg - l * (x * x + y * y); return [g * x - om * y + b * u, g * y + om * x]; };
+    for (let i = 0; i < T / dt; i++) {
+      const t = i * dt, p = out[max(0, i - lag)]; let u = 0; if (t >= on) u = ctrl ? ctrl(p[1], p[2], t) : -K * (cos(phi) * p[1] - sin(phi) * p[2]); u = max(-umax, min(umax, u));
+      const a = f(x, y, u), q = f(x + dt / 2 * a[0], y + dt / 2 * a[1], u), c = f(x + dt / 2 * q[0], y + dt / 2 * q[1], u), d = f(x + dt * c[0], y + dt * c[1], u); x += dt / 6 * (a[0] + 2 * q[0] + 2 * c[0] + d[0]); y += dt / 6 * (a[1] + 2 * q[1] + 2 * c[1] + d[1]); out.push([t + dt, x, y, u]);
+    } return out;
+  }
+  // growth rate of small disturbances with feedback and delay: the roots s of (s - σ)² + ω² + bK e^{-sτ}[(s - σ)cosφ - ω sinφ] = 0, by Newton from the free one
+  function growth({ sg = 0.1, om = 1, b = 1, K = 0, phi = 0, tau = 0 }) {
+    let best = -Infinity; const F = (r, i) => { const a = r - sg, e = exp(-r * tau), c = b * K * e * cos(i * tau), d = -b * K * e * sin(i * tau), p = a * cos(phi) - om * sin(phi), q = i * cos(phi); return [a * a - i * i + om * om + c * p - d * q, 2 * a * i + c * q + d * p]; };
+    for (let s0 = 0; s0 < 60; s0++) { let r = -1 + 0.35 * (s0 % 6), i = 0.25 * om * Math.floor(s0 / 6), ok = false; for (let n = 0; n < 60; n++) { const [f, g] = F(r, i), e = 1e-6, [a, c] = F(r + e, i), p = (a - f) / e, q = (c - g) / e, D = p * p + q * q; if (!(D > 1e-20)) break; const u = (f * p + g * q) / D, v = (g * p - f * q) / D; r -= u; i -= v; if (hypot(u, v) < 1e-11) { ok = true; break; } if (!(hypot(r, i) < 50)) break; } if (ok && r > best) best = r; } return best;
+  }
+  return { layer, similar, jet, flapped, spence, wake, growth };
+})();
+
+(function () {
+  const { K, BLUE, RED, GREEN, ORANGE, GRAY, BODY, range, fx, num, terms, rows, OLD, tx, n } = Play.kit, { sqrt, max, min, abs, tanh, exp } = Math;
+  /* ---------- laminar layer: outer speed 1 up to x = 0.3, then falling with the slope g; suction q = |v_w| √Re / V between a and b ---------- */
+  const flow = g => x => { const d = x - 0.3, w = 0.05; return 1 - g * (d < -w ? 0 : d > w ? d : (d + w) ** 2 / (4 * w)); }, slot = (q, a, b) => x => -q / 2 * (tanh((x - a) / 0.008) - tanh((x - b) / 0.008)), at = [0.05, 0.15, 0.25, 0.35, 0.45, 0.55, 0.65, 0.75, 0.85, 0.95], memo = new Map();
+  const solve = v => { const b = max(v.b, v.a), k = [v.g, v.q, v.a, b].map(q => q.toFixed(3)).join(); if (memo.has(k)) return memo.get(k); const go = q => CT.layer({ U: flow(v.g), vw: slot(q, v.a, b), dx: 0.005, N: 90, ymax: 9, keep: at }), Z = go(v.q); Z.none = v.q ? go(0).sep : Z.sep; Z.amount = v.q * (b - v.a); Z.b = b; Z.end = Z.out[Z.out.length - 1]; if (memo.size > 60) memo.clear(); memo.set(k, Z); return Z; };
+  const A = { g: 0.5, q: 1.5, a: 0.3, b: 1 }, near = (l, x) => l.reduce((p, q) => (abs(q.x - x) < abs(p.x - x) ? q : p));
+  Play.add({
+    id: 'suction-boundary-layer', name: 'Boundary layer with suction', theory: { solve },
+    params: [num('g', 'Fall of the outer speed', 0.5, 0, 1.2, 0.05), num('q', 'Suction strength', 1.5, 0, 4, 0.1), num('a', 'Suction from x / L', 0.3, 0, 0.9, 0.05), num('b', 'Suction to x / L', 1, 0.1, 1, 0.05)],
+    play: {
+      about: 'Let the outer flow slow down and hold the layer on the wall with suction. Find the best place and the least amount.', still: true, glide: ['q', 'g'],
+      runs: [{ name: 'Turn the suction on', path: v => [{ set: { q: 0 }, s: 0 }, { set: { q: 2 }, s: 6 }, { set: { q: v.q }, s: 0.5 }] }, { name: 'Raise the pressure', path: v => [{ set: { g: 0 }, s: 0 }, { set: { g: 1 }, s: 6 }, { set: { g: v.g }, s: 0.5 }] }],
+      steps: [
+        { name: 'No control', ask: 'The outer speed falls slowly from x = 0.3 on. How far does a laminar layer follow the wall?', pick: ['To the end', 'To about half the wall', 'Only a little beyond the beginning of the fall'], right: 2, from: { ...A, g: 0, q: 0 }, set: { ...A, q: 0 }, then: 'Only to 0.36. The outer speed has fallen by only 3% there. A laminar layer stands almost no pressure rise.' },
+        { name: 'The place', ask: 'We suck the same amount, but between 0.4 and 0.6 instead of 0.3 and 0.5. What happens?', pick: ['Nothing changes', 'It works better', 'It has no effect at all'], right: 2, from: { ...A, q: 1, b: 0.5 }, set: { ...A, q: 1, a: 0.4, b: 0.6 }, vs: true, then: 'No effect. The layer has already separated at 0.36, ahead of the slot. In this model nothing travels upstream. In a real flow a very strong suction could still pull the flow back.' },
+        { name: 'Spread or concentrate', ask: 'An amount of 0.2 is spread over the whole wall. Now we put it between 0.3 and 0.5. Where does the layer separate?', pick: ['Earlier', 'At the same place', 'Later'], right: 2, from: { ...A, q: 0.2, a: 0, b: 1 }, set: { ...A, q: 1, b: 0.5 }, vs: true, then: 'Later, at 0.52 instead of 0.41. Suction where the layer is healthy is mostly lost.' },
+        { name: 'Enough suction', ask: 'Suction acts from 0.3 to the end. Which strength is just enough to hold the layer to the end?', pick: ['About 0.4', 'About 1.4', 'About 4'], right: 1, from: { ...A, q: 0 }, set: { ...A, q: 1.4 }, then: 'About 1.4, in units of V/√Re. At a Reynolds number of one million this is 0.14% of the speed.' },
+        { name: 'Twice the pressure rise', ask: 'The outer speed now falls twice as fast. How much suction holds the layer to the end?', pick: ['The same', 'About twice as much', 'About ten times as much'], right: 1, from: { ...A, q: 1.4 }, set: { ...A, g: 1, q: 3 }, vs: true, then: 'A little more than twice as much, 3 instead of 1.4. The layer must also withstand the pressure rise where the outer flow is already slow.' }
+      ],
+      lesson: [
+        { say: 'Air flows from left to right, and the outer speed is constant. The layer grows, and the profiles stay full.', set: { ...A, g: 0, q: 0 } },
+        { say: 'Now the outer speed falls from 0.3 on. The fluid near the wall stops first. At the red point the wall shear stress is zero, and the layer leaves the wall.', set: { ...A, q: 0 } },
+        { say: 'Suction from 0.3 on, shown by the arrows. The slow fluid disappears through the wall, and separation moves back.', set: { ...A, q: 1 } },
+        { say: 'A little more, and the layer is attached to the end. The gray curve is the wall shear stress without suction.', set: { ...A, q: 1.5 } },
+        { say: 'More suction makes the layer thinner, but the wall shear stress grows. The friction is the price, beside the power of the pump.', set: { ...A, q: 3 } },
+        { say: 'Stop the suction at 0.6. The layer grows again, and separates some distance behind the slot. How far can you go with an amount of 0.6?', set: { ...A, q: 2, b: 0.6 } }
+      ]
+    },
+    make(f, v) {
+      const Z = solve(v), G = v.ref && solve(v.ref), X = x => 90 + 1400 * x, Y0 = 380, W = 105, yk = 34, U = flow(v.g);
+      f.text(60, 42, 'Velocity profiles, the height is strongly enlarged', { at: 0, size: 28 });
+      // the layer up to about three displacement thicknesses
+      const edge = Z.out.filter((q, i) => i % 3 === 0 || i === Z.out.length - 1).map(q => [X(q.x), Y0 - yk * min(8.2, 2.9 * q.d1)]); f.line([[X(0), Y0], ...edge, [edge[edge.length - 1][0], Y0]], { c: 'laminar', w: 0, area: true }).line(edge, { c: BLUE, w: 2, dash: 'dash' }).line([[X(0), Y0], [X(1), Y0]], { c: K, w: 6 });
+      Z.shots.forEach(p => { const x = X(p.x), l = []; for (let i = 0; i < p.y.length && p.y[i] < 8.4; i += 2) { l.push([x + W * p.u[i] * U(p.x), Y0 - yk * p.y[i]]); if (p.u[i] > 0.999 && p.y[i] > 3.2 * near(Z.out, p.x).d1) break; } f.line([[x, Y0], [x, l[l.length - 1][1]]], { c: 'line', w: 2 }).line(l, { c: ORANGE, w: 4 }); });
+      if (Z.sep) f.line(range(31, i => { const u = i / 30 * (1 - Z.sep); return [X(Z.sep + u), Y0 - 270 * (1 - exp(-3 * u))]; }), { c: RED, w: 3, dash: 'dash' }).dot([X(Z.sep), Y0], { c: RED, w: 11 }).text(X(Z.sep) + (Z.sep > 0.88 ? -18 : 60), Y0 - 18, 'separation', { at: Z.sep > 0.88 ? 1 : 0, size: 26, c: RED }); if (G && G.sep) f.dot([X(G.sep), Y0], { c: GRAY, w: 8 });
+      if (v.q > 0) range(41, i => i / 40).filter(x => x >= v.a - 1e-9 && x <= Z.b + 1e-9).forEach(x => f.arrow([X(x), Y0 + 10], [X(x), Y0 + 26 + 14 * v.q], { c: GREEN, w: 3 })); f.text(X(1), Y0 + 112, v.q > 0 ? 'suction' : 'solid wall', { at: 1, size: 24, c: v.q > 0 ? GREEN : GRAY });
+      const S = f.axes({ x: 110, y: 550, w: 760, h: 260, xr: [0, 1], yr: [0, 3], xt: [0, 0.2, 0.4, 0.6, 0.8, 1], yt: [0, 1, 2, 3], dx: 1, dy: 0, xl: '', yl: '' }), T = l => l.filter((q, i) => q.x > 0.005 && (i % 2 === 0 || i > l.length - 6)).map(q => S(q.x, min(3, q.tau))); f.text(135, 520, 'Wall shear stress, in μV√Re / L', { at: 0, size: 26 });
+      if (v.q > 0) f.line(T(solve({ ...v, q: 0 }).out), { c: GRAY, w: 3, dash: 'dash' }); if (G) f.line(T(G.out), OLD); f.line(T(Z.out), { c: ORANGE, w: 5 }); if (Z.sep) f.dot(S(Z.sep, 0), { c: RED, w: 10 });
+      const facts = Z => [['Separation', Z.sep ? 'at ' + fx(Z.sep, 2) + ' L' : 'none', ORANGE], ['without suction', Z.none ? 'at ' + fx(Z.none, 2) + ' L' : 'none'], ['Amount of suction', fx(Z.amount, 2) + ' VL/√Re', GREEN], [Z.sep ? 'δ* at separation' : 'δ* at the end', fx(Z.end.d1, 2) + ' L/√Re'], ['Wall shear there', fx(Z.sep ? 0 : Z.end.tau, 2)]]; rows(f, 980, 570, facts(Z), v, G && facts(G));
+      f.tip = (x, y) => {
+        const q = max(0.01, min(1, (x - 90) / 1400)); if (y < 390 && y > 60) { if (Z.sep && q > Z.sep) return { title: 'Separated flow', say: 'The boundary-layer equations end at the red point. The dashed line is a sketch.' }; const p = near(Z.out, q); return { title: `Layer at x = ${fx(q, 2)} L`, tex: tx`u\frac{\partial u}{\partial x}+v\frac{\partial u}{\partial y}=U\frac{dU}{dx}+\nu\frac{\partial^2u}{\partial y^2}`, say: `Outer speed ${fx(U(q), 2)} V, displacement thickness ${fx(p.d1, 2)} L/√Re, H = ${fx(p.d1 / p.th, 2)}.` }; }
+        if (y >= 390 && y < 495) return { title: 'The wall', tex: tx`v_w=-${n(v.q, 1)}\,\frac V{\sqrt{Re}}`, say: v.q > 0 ? `Between ${fx(v.a, 2)} L and ${fx(Z.b, 2)} L. At Re = 10⁶ this is ${fx(v.q / 10, 2)}% of V.` : 'No flow through the wall.' };
+        if (x < 900 && y > 500) { const r = max(0.01, min(1, (x - 110) / 760)), p = near(Z.out, r); return Z.sep && r > Z.sep ? { title: 'Behind separation', say: 'No solution here.' } : { title: `Wall shear stress at ${fx(r, 2)} L`, tex: tx`\tau_w=\mu\left(\frac{\partial u}{\partial y}\right)_0=${n(p.tau, 2)}\,\frac{\mu V\sqrt{Re}}L`, say: 'It falls where the pressure rises and grows with suction. Zero means separation.' }; }
+        if (x > 940 && y > 520) return { title: 'Amount of suction', tex: tx`\int_0^L|v_w|\,dx=${n(Z.amount, 2)}\,\frac{VL}{\sqrt{Re}}`, say: 'Per meter of span. The pump has to move this volume in each second.' };
+        return null;
+      };
+      terms(f, 'laminar incompressible layer in a given outer flow, solved from the front to the rear until the wall shear stress is zero. Re = VL/ν.');
+      return Z.sep ? `The layer separates at ${fx(Z.sep, 2)} L.${v.q > 0 && Z.none ? ` Without suction it would separate at ${fx(Z.none, 2)} L.` : ''}` : Z.none ? 'The layer stays on the wall to the end. Without suction it would separate.' : 'The layer stays on the wall to the end.';
+    }
+  });
+})();
+
+/* ---------- TeX to MathML, for equations whose numbers change on the page ----------
+   The build sets the fixed equations of a page with MathJax. Those of the playgrounds carry the current numbers, so they are set
+   here, in the browser, as MathML. Only the commands below are known; any other throws, and tools/check-playgrounds.js reads
+   the equations of every playground at many points. A line break \\ starts a new row. */
+const texToMathML = (function () {
+  const SYMBOL = { alpha: 'α', beta: 'β', gamma: 'γ', delta: 'δ', varepsilon: 'ε', zeta: 'ζ', theta: 'θ', lambda: 'λ', mu: 'μ', nu: 'ν', pi: 'π', rho: 'ρ', sigma: 'σ', tau: 'τ', phi: 'φ', psi: 'ψ', kappa: 'κ', omega: 'ω', Gamma: 'Γ', Lambda: 'Λ', Delta: 'Δ', Sigma: 'Σ', infty: '∞' };
+  const OPERATOR = { times: '×', cdot: '⋅', Rightarrow: '⇒', rightarrow: '→', ge: '≥', le: '≤', ne: '≠', approx: '≈', propto: '∝', circ: '∘', dots: '…', '%': '%', '{': '{', '}': '}' };
+  const SPACE = { ',': 0.167, ':': 0.222, ';': 0.278, '!': -0.167, ' ': 0.25, quad: 1, qquad: 2 };
+  const BIG = { sum: '∑', int: '∫', oint: '∮' }, WORD = ['sin', 'cos', 'tan', 'cot', 'ln', 'max', 'min'];
+  const ACCENT = { dot: '˙', hat: '^', tilde: '~', overline: '¯' };
+  const STYLE = { mathrm: 'normal', mathbf: 'bold', boldsymbol: 'bold' };
+  const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const mo = (s, more = '') => `<mo${more}>${esc(s)}</mo>`, row = l => (l.length === 1 ? l[0] : `<mrow>${l.join('')}</mrow>`);
+  const PRIMES = ['', '′', '″', '‴'];
+  return function (tex) {
+    const t = tex.match(/\\text\{[^}]*\}|\\[a-zA-Z]+|\\[\s\S]|\d+(?:\.\d+)?|\s+|[\s\S]/g).filter(x => x.trim() || x[0] === '\\'); let i = 0;
+    const fail = m => { throw new Error(`${m} in the equation ${tex}`); };
+    const raw = () => { if (t[i++] !== '{') fail('A { is missing'); let s = '', d = 1; for (; i < t.length; i++) { if (t[i] === '{') d++; if (t[i] === '}' && !--d) { i++; return s; } s += t[i]; } return fail('A } is missing'); };
+    const delim = () => { const x = t[i++]; return x === '.' ? '' : x === '\\{' ? '{' : x === '\\}' ? '}' : x; };
+    const arg = () => { if (t[i] !== '{') return atom(); i++; const l = list(x => x === '}'); if (t[i++] !== '}') fail('A } is missing'); return row(l); };
+    function atom() {
+      const x = t[i++]; if (x == null) fail('Something is missing');
+      if (x === '{') { i--; return arg(); }
+      if (/^\d/.test(x)) return `<mn>${x}</mn>`;
+      if (/^[a-zA-ZͰ-Ͽ]$/.test(x)) return `<mi>${x}</mi>`;
+      if (x[0] !== '\\') return x === '-' ? mo('−') : '()[]|'.includes(x) ? mo(x, ' stretchy="false"') : /^[=+/<>,.:;'−–*]$/.test(x) ? mo(x) : fail(`${x} is not known`);
+      const c = x.slice(1);
+      if (SYMBOL[c]) return `<mi${/[A-Z]/.test(c) ? ' mathvariant="normal"' : ''}>${SYMBOL[c]}</mi>`;
+      if (OPERATOR[c]) return mo(OPERATOR[c]); if (c in SPACE) return `<mspace width="${SPACE[c]}em"></mspace>`;
+      if (BIG[c]) return mo(BIG[c], ' largeop="true"'); if (WORD.includes(c)) return `<mi>${c}</mi>`;
+      if (c === 'dd') return '<mi mathvariant="normal">d</mi>';
+      if (c === 'frac') { const a = arg(); return `<mfrac>${a}${arg()}</mfrac>`; }
+      if (c === 'tfrac') { const a = arg(); return `<mstyle displaystyle="false" scriptlevel="0"><mfrac>${a}${arg()}</mfrac></mstyle>`; }
+      if (c === 'sqrt') return `<msqrt>${arg()}</msqrt>`;
+      if (c.startsWith('text{')) return `<mtext>${esc(c.slice(5, -1)).replace(/^ | $/g, '\u00a0')}</mtext>`;
+      if (ACCENT[c]) return `<mover accent="true">${arg()}<mo${c === 'overline' ? ' stretchy="true"' : ''}>${ACCENT[c]}</mo></mover>`;
+      if (STYLE[c]) { const s = t[i] === '{' ? raw() : t[i++]; return s.length === 1 && c === 'mathrm' ? `<mi mathvariant="normal">${s}</mi>` : `<mi style="font-weight:${STYLE[c]};font-style:normal">${esc(SYMBOL[s.slice(1)] || s)}</mi>`; }
+      if (c === 'left') { const a = delim(), l = list(q => q === '\\right'); if (t[i++] !== '\\right') fail('A \\right is missing'); const b = delim(), side = (d, f) => (d ? mo(d, ` stretchy="true" form="${f}"`) : ''); return `<mrow>${side(a, 'prefix')}${l.join('')}${side(b, 'postfix')}</mrow>`; }
+      if (c === 'bigg') return mo(delim(), ' stretchy="true" minsize="2.4em"');
+      return fail(`${x} is not known`);
+    }
+    function list(end) {
+      const out = [];
+      while (i < t.length && !end(t[i])) {
+        const at = t[i], under = at === '\\sum' || at === '\\max' || at === '\\min'; let base = atom(), sub = null, sup = null, prime = 0;
+        while (t[i] === '_' || t[i] === '^' || t[i] === "'") { if (t[i] === "'") { prime++; i++; } else if (t[i++] === '_') sub = arg(); else sup = arg(); }
+        if (prime) sup = row([mo(PRIMES[prime]), ...(sup ? [sup] : [])]);
+        const k = under ? ['munder', 'mover', 'munderover'] : ['msub', 'msup', 'msubsup'];
+        if (sub || sup) base = `<${k[sub ? (sup ? 2 : 0) : 1]}>${base}${sub || ''}${sup || ''}</${k[sub ? (sup ? 2 : 0) : 1]}>`; out.push(base);
+      }
+      return out;
+    }
+    const lines = []; while (i < t.length) { lines.push(row(list(x => x === '\\\\'))); i++; }
+    return `<math display="block">${lines.length > 1 ? `<mtable displaystyle="true" columnalign="left" rowspacing="0.6em">${lines.map(l => `<mtr><mtd style="text-align:left">${l}</mtd></mtr>`).join('')}</mtable>` : lines[0]}</math>`;
+  };
+})();
+
+/* The theme button and the offline copy, on every page. */
+(() => {
+  const root = document.documentElement, dark = () => (root.dataset.theme || (matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light')) === 'dark', b = document.getElementById('bTheme');
+  if (b) b.onclick = () => { root.dataset.theme = dark() ? 'light' : 'dark'; try { localStorage.setItem('theme', root.dataset.theme); } catch (e) { /* none */ } };
+  if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) navigator.serviceWorker.register(document.querySelector('meta[name=root]').content + 'sw.js').catch(() => {});
+})();
+
+/* =====================================================================
+   The page of a playground: controls, figure, moving tracers, the equation
+   behind a point, two cases, tutorial and questions. The figure itself is
+   made by the playground's figure.js; its format is in figures.js.
+   ===================================================================== */
+(function () {
+  const $ = id => document.getElementById(id), W = 1600, H = 900, { abs, min, max, hypot } = Math;
+  const game = Play.list[0], { runs = [], steps = [], lesson = [], glide } = game.play, SVG = 'http://www.w3.org/2000/svg';
+  const svg = $('pg_svg'), stage = $('pg_stage'), scroller = $('pg_fig'), tip = $('pg_tip'), esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const make = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.innerHTML = rich(text); return e; };
+  // Symbols in running text: p₀, Cp, pB, Ae/At and the like get real subscripts
+  const DIGIT = { '₀': '0', '₁': '1', '₂': '2', '₃': '3', '₄': '4', '₅': '5', 'ₓ': 'x', 'ₛ': 's', 'ₙ': 'n' };
+  const rich = t => esc(t).replace(/[₀-₉ₓₛₙ]+(?:,[₀-₉ₓₛₙ]+)*/g, s => `<sub>${[...s].map(c => DIGIT[c] || c).join('')}</sub>`).replace(/\bV∞/g, 'V<sub>∞</sub>')
+    .replace(/\b[Cc][pldf]\b|\bC(?:L|Di?)\b|\bp[Be]\b|\bAe\b|\bAt(?=<sub>)|(?<=\/)At\b|\bc[tr]\b/g, m => `${m[0]}<sub>${m.slice(1)}</sub>`).replace(/<\/sub><sub>/g, '');
+  const button = (text, fn, cls = '') => { const b = make('button', ('mini ' + cls).trim(), text); b.type = 'button'; b.onclick = fn; return b; };
+
+  /* ---------- the figure ---------- */
+  const ruler = document.createElement('canvas').getContext('2d'), widthOf = (t, size) => { ruler.font = `100px "Source Sans 3", system-ui, sans-serif`; return ruler.measureText(t).width * size / 100; };
+  const color = c => (/^[a-z-]+$/.test(c) ? `var(--${c})` : c), r1 = x => +x.toFixed(1), points = l => l.map(q => r1(q[0]) + ',' + r1(q[1])).join(' ');
+  function mark(m) {
+    const c = color(m.c);
+    if (m.text != null) return `<text x="${r1(m.x)}" y="${r1(m.y + 0.97 * m.size)}" style="fill:${c};font-size:${r1(m.size)}px${m.halo ? ';paint-order:stroke;stroke:var(--bg);stroke-width:7px;stroke-linejoin:round' : ''}">${esc(m.text)}</text>`;
+    const dash = m.dash === 'dash' ? ` stroke-dasharray="${r1(1.6 * m.w + 8)} ${r1(2.4 * m.w + 8)}"` : m.dash ? ` stroke-dasharray="0.01 ${r1(1.6 * m.w + 7)}"` : '';
+    if (m.arrow) {
+      const [a, b] = m.arrow, l = hypot(b[0] - a[0], b[1] - a[1]), h = min(0.5 * l, 8 + 2.8 * m.w), u = [(b[0] - a[0]) / l, (b[1] - a[1]) / l], e = [b[0] - 0.9 * h * u[0], b[1] - 0.9 * h * u[1]], s = 0.38 * h;
+      return `<polyline points="${points([a, e])}" fill="none" style="stroke:${c}" stroke-width="${m.w}" stroke-linecap="butt"${dash}/><polygon points="${points([b, [b[0] - h * u[0] - s * u[1], b[1] - h * u[1] + s * u[0]], [b[0] - h * u[0] + s * u[1], b[1] - h * u[1] - s * u[0]]])}" style="fill:${c}"/>`;
+    }
+    if (m.area) return `<polygon points="${points(m.pts)}" style="fill:${c}"/>`;
+    return `<polyline points="${points(m.pts)}" style="fill:${m.fill ? 'color-mix(in srgb,' + c + ' 14%,var(--bg))' : 'none'};stroke:${c}" stroke-width="${m.w}" stroke-linejoin="round" stroke-linecap="round"${dash}/>`;
+  }
+  const first = Object.fromEntries(game.params.map(p => [p.name, p.v]));
+  const now = { v: { ...first }, held: [], flow: null, tip: null, handles: [], bad: false };     // what is on the page
+  let run = null, next = null, mode = 'explore', dragged = null;
+
+  function show(v, asIs) {             // draws the figure for the values v; false when they cannot be used
+    if (game.play.carry && !asIs) v = game.play.carry(v, now.v);
+    let marks, note; $('pg_bad').hidden = true;
+    try {
+      const b = Play.build(game.id, v, widthOf, now.held); marks = b.marks; note = b.note;
+      Object.assign(now, { v: b.v, held: b.held, flow: b.flow || null, tip: b.tip || null, handles: b.handles || [], bad: false });
+    } catch (e) {
+      if (!e.theory) { $('pg_bad').innerHTML = rich(e.message + ' The figure is unchanged.'); $('pg_bad').hidden = false; return false; }
+      marks = Play.refuse(game.id, v, e.message, widthOf); note = e.message; Object.assign(now, { v, flow: null, tip: null, bad: true });      // the handles stay, to go back
+    }
+    svg.innerHTML = marks.map(mark).join('') + now.handles.map(h => `<circle class="grip${dragged === h.name ? ' on' : ''}" data-name="${h.name}" cx="${r1(h.x)}" cy="${r1(h.y)}" r="11"/>`).join('');
+    $('pg_note').innerHTML = rich(note); $('pg_note').classList.toggle('playbad', now.bad); sync(); if (tipAt) explain(tipAt); stir(); return true;
+  }
+  const plain = v => { const o = { ...v }; delete o.ref; delete o.tag; return o; };
+  function set(name, x) {             // one value, or an object of several
+     stop(); if (!next) requestAnimationFrame(() => { const v = next; next = null; if (v) show(v); }); next = { ...(next || now.v), ...(typeof name === 'object' ? name : { [name]: x }) }; }
+  function jump(v) { next = null; show(v, true); }      // to values that are right as they are
+
+  /* ---------- controls ---------- */
+  const syncs = [];
+  function sync() { syncs.forEach(f => f()); const ref = now.v.ref; $('pg_compare').setAttribute('aria-pressed', !!ref); $('pg_compare').textContent = ref ? 'Stop comparing' : 'Compare two cases'; $('pg_swap').hidden = !ref; if (ref) $('pg_swap').textContent = `Change case ${now.v.tag === 'A' ? 'B' : 'A'}`; }
+  game.params.filter(p => !p.hidden).forEach(p => {
+    const id = 'pg_' + p.name, box = make('div', 'ctl'), label = make('label'); label.append(make('span', '', p.label)); label.htmlFor = id;
+    if (p.lo != null) {
+      const [a, b, st] = p.slide || [p.lo, p.hi, p.step], row = make('div', 'row'), r = make('input'), t = make('input');
+      Object.assign(r, { type: 'range', min: a, max: b, step: st }); r.setAttribute('aria-label', p.label + ', slider'); Object.assign(t, { type: 'number', id, min: p.lo, max: p.hi, step: 'any' });
+      r.oninput = () => set(p.name, +r.value); t.oninput = () => { const x = parseFloat(t.value); if (isFinite(x) && x >= p.lo && x <= p.hi) set(p.name, x); }; t.onblur = () => sync();
+      row.append(r, t); box.append(label, row); syncs.push(() => { r.value = now.v[p.name]; if (document.activeElement !== t) t.value = +(+now.v[p.name]).toFixed(3); });
+    } else if (p.of) {
+      const s = make('select'); s.id = id; p.of.forEach(o => { const e = document.createElement('option'); e.textContent = e.value = o; s.append(e); }); s.onchange = () => set(p.name, s.value);
+      box.append(label, s); syncs.push(() => { s.value = now.v[p.name]; });
+    } else if (p.text) {
+      const t = make('input'); Object.assign(t, { type: 'text', id, inputMode: 'numeric', maxLength: 5, autocomplete: 'off' }); t.oninput = () => { if (/^\d{4,5}$/.test(t.value.trim())) set(p.name, t.value.trim()); }; t.onchange = () => set(p.name, t.value.trim());
+      box.append(label, t); syncs.push(() => { if (document.activeElement !== t) t.value = now.v[p.name]; });
+    } else {
+      const c = make('input'); c.type = 'checkbox'; c.id = id; box.className = 'check'; c.onchange = () => set(p.name, c.checked); box.append(c, label); syncs.push(() => { c.checked = !!now.v[p.name]; });
+    }
+    $('pg_controls').append(box);
+  });
+  $('pg_reset').onclick = () => { stop(); now.held = []; jump({ ...first }); };
+
+  /* ---------- runs: through [{ set, s }], to the values set in s seconds ---------- */
+  function play(path, label) {
+    stop(); next = null; const me = run = { label }; let i = 0, from = now.v, t0 = performance.now(); runButtons();
+    const step = t => {
+      if (run !== me) return; const { set: to, s } = path[i], k = s ? min(1, max(0, t - t0) / 1000 / s) : 1, v = { ...from };
+      for (const n in to) v[n] = k === 1 ? to[n] : typeof to[n] === 'number' ? from[n] + (to[n] - from[n]) * k : from[n];
+      show(v, path[i].asIs); if (k === 1) { from = now.v; t0 = t; if (++i === path.length) { stop(); return; } } requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }
+  function stop() { if (run) { run = null; runButtons(); } }
+  function runButtons() { [...$('pg_runs').children].forEach(b => { const on = !!run && run.label === b.dataset.name; b.textContent = on ? 'Stop' : b.dataset.name; b.setAttribute('aria-pressed', on); }); }
+  runs.forEach(r => { const b = button(r.name, () => { if (run && run.label === r.name) stop(); else play(r.path(now.v), r.name); }); b.dataset.name = r.name; $('pg_runs').append(b); });
+
+  /* ---------- two cases: the one shown is changed by the controls, the other stays behind it in gray ---------- */
+  $('pg_compare').onclick = () => { stop(); const v = now.v; jump(v.ref ? plain(v) : { ...v, ref: v, tag: 'B' }); if (mode === 'explore') explore(v.ref ? '' : 'Case A is kept in gray. The controls now change case B.'); };
+  $('pg_swap').onclick = () => { stop(); const v = now.v; jump({ ...v.ref, ref: plain(v), tag: v.tag === 'A' ? 'B' : 'A' }); };
+  // To the values of a question or a step of the tutorial. from = where it begins; vs = keep that beside the result, as case A.
+  function toCase(q, begun) {
+    let v = plain(now.v); if (q.from && !begun) v = { ...v, ...q.from };
+    jump(q.vs ? { ...v, ref: v, tag: 'B' } : v); const n = Object.fromEntries(Object.entries(q.set).filter(([k, x]) => typeof x === 'number' && x !== v[k] && (!glide || glide.includes(k))));
+    play([...(Object.keys(n).length ? [{ set: n, s: 1.2 }] : []), { set: q.set, s: 0, asIs: !!glide }], '');
+  }
+
+  /* ---------- explore, tutorial, questions ---------- */
+  const say = (text, acts) => { const l = [make('p', '', text)]; if (acts) { const a = make('div', 'acts'); a.append(...acts); l.push(a); } $('pg_say').replaceChildren(...l); };
+  function explore(text) { say(text || `${game.play.about} Select any part of the figure for the equation behind it.`); }
+  function tutorial(i, focus) {
+    const q = lesson[i], back = button('Back', () => tutorial(i - 1, true)), go = i < lesson.length - 1 ? button('Next', () => tutorial(i + 1, true), 'go') : button('Finish', () => pick('explore'), 'go'); back.disabled = !i;
+    say(q.say, [back, make('span', 'note num', `${i + 1} of ${lesson.length}`), go]); toCase(q); if (focus) go.focus({ preventScroll: true });
+  }
+  function question(i) {
+    const q = steps[i]; stop(); jump({ ...plain(now.v), ...q.from });
+    const others = steps.map((s, j) => { const b = button(String(j + 1), () => question(j)); b.setAttribute('aria-label', `Question ${j + 1}: ${s.name}`); if (j === i) b.setAttribute('aria-current', 'true'); return b; });
+    const answer = k => {
+      picks.forEach((b, j) => { b.disabled = true; if (j === q.right) b.classList.add('yes'); else if (j === k) b.classList.add('no'); }); see.remove();
+      $('pg_say').append(make('p', '', (k == null ? '' : k === q.right ? 'Right. ' : 'Not this one. ') + q.then)); toCase(q, true);
+      if (i < steps.length - 1) { const n = button('Next question', () => question(i + 1), 'go'); picks[picks.length - 1].after(n); n.focus({ preventScroll: true }); }
+    };
+    const picks = q.pick.map((p, k) => button(p, () => answer(k))), see = button('Show the answer', () => answer());
+    const nav = make('span', 'nav'); nav.append(make('span', 'note', 'Question'), ...others); say(q.ask, [...picks, see, nav]);
+  }
+  function pick(m) {
+    stop(); mode = m; document.querySelectorAll('#pg_modes button').forEach(b => b.setAttribute('aria-pressed', b.dataset.mode === m)); noTip();
+    if (m === 'explore') { if (now.v.ref) jump(plain(now.v)); explore(); } else if (m === 'tutorial') tutorial(0); else question(0);
+  }
+  document.querySelectorAll('#pg_modes button').forEach(b => { b.onclick = () => pick(b.dataset.mode); });
+
+  /* ---------- the equation behind a point ---------- */
+  let tipAt = null, cross = null;      // the point explained, and the crosshair of the keyboard
+  const place = e => { const b = svg.getBoundingClientRect(); return [(e.clientX - b.left) / b.width * W, (e.clientY - b.top) / b.height * H]; };
+  function noTip() { tipAt = null; tip.hidden = true; pointer(); }
+  function pointer(p) {                // a ring at the point explained, and the crosshair
+    svg.querySelectorAll('.spot').forEach(e => e.remove()); const g = document.createElementNS(SVG, 'g'); g.setAttribute('class', 'spot');
+    g.innerHTML = (p ? `<circle cx="${r1(p[0])}" cy="${r1(p[1])}" r="9" style="fill:none;stroke:var(--accent)" stroke-width="4"/>` : '') + (cross ? `<path d="M${cross[0] - 24} ${cross[1]}h48M${cross[0]} ${cross[1] - 24}v48" style="stroke:var(--accent)" stroke-width="3"/>` : ''); svg.append(g);
+  }
+  function explain(p) {
+    const q = now.tip && now.tip(...p); if (!q) { noTip(); return; } tipAt = p;
+    const eq = make('div', 'eq'); eq.innerHTML = texToMathML(q.tex); const shut = make('button', 'shut', '×'); shut.type = 'button'; shut.setAttribute('aria-label', 'Close the explanation'); shut.onclick = e => { e.stopPropagation(); noTip(); };
+    tip.replaceChildren(make('b', '', q.title), eq, make('p', '', q.say || ''), shut); tip.hidden = false; pointer(q.at || p);
+    const k = stage.clientWidth / W, [x, y] = (q.at || p).map(z => z * k), left = scroller.scrollLeft, right = left + scroller.clientWidth; tip.style.left = tip.style.top = 0; tip.style.maxWidth = min(560, scroller.clientWidth - 12) + 'px';
+    const w = tip.offsetWidth, h = tip.offsetHeight, end = stage.clientHeight, up = y - h - 16, down = y + 16;
+    let a = max(left + 4, min(right - w - 4, x - w / 2)), b = up >= 4 ? up : down; if (up < 4 && down + h > end - 4) { b = max(4, end - h - 4); a = x > (left + right) / 2 ? max(left + 4, x - w - 18) : min(right - w - 4, x + 18); }
+    tip.style.left = a + 'px'; tip.style.top = b + 'px';
+  }
+  stage.addEventListener('click', e => { if (tip.contains(e.target) || e.target.classList.contains('grip')) return; cross = null; explain(place(e)); });
+  stage.addEventListener('keydown', e => {
+    if (e.target !== stage) { if (e.key === 'Escape') { noTip(); stage.focus(); } return; }
+    const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key], s = e.shiftKey ? 80 : 20;
+    if (d) { cross = cross ? [max(0, min(W, cross[0] + d[0] * s)), max(0, min(H, cross[1] + d[1] * s))] : [W / 3, H / 4]; pointer(); e.preventDefault(); } else if (e.key === 'Enter' && cross) explain(cross); else if (e.key === 'Escape') { cross = null; noTip(); }
+  });
+  stage.addEventListener('blur', () => { if (cross) { cross = null; pointer(tipAt); } });
+
+  /* ---------- points to drag ---------- */
+  svg.addEventListener('pointerdown', e => { const n = e.target.dataset && e.target.dataset.name; if (!n) return; dragged = n; stop(); noTip(); svg.setPointerCapture(e.pointerId); e.preventDefault(); });
+  svg.addEventListener('pointermove', e => { const h = dragged && now.handles.find(q => q.name === dragged); if (!h) return; const q = h.to(...place(e)); set(...(typeof q === 'object' ? [q] : [h.name, q])); });
+  ['pointerup', 'pointercancel'].forEach(k => svg.addEventListener(k, () => { if (dragged) { dragged = null; svg.querySelectorAll('.grip.on').forEach(c => c.classList.remove('on')); } }));
+  // A finger on a handle moves it, not the page
+  svg.addEventListener('touchstart', e => { if (e.target.classList.contains('grip')) e.preventDefault(); }, { passive: false });
+
+  /* ---------- tracers that move with the flow ---------- */
+  const cv = $('pg_flow'), trace = $('pg_trace'); let specks = null, seen = true; trace.checked = !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  $('pg_tracebox').hidden = !!game.play.still; trace.onchange = () => stir(); if (window.IntersectionObserver) new IntersectionObserver(l => { seen = l[l.length - 1].isIntersecting; stir(); }).observe(cv);
+  function stir() { if (!specks && now.flow && trace.checked && seen) { specks = { list: [], t: 0 }; requestAnimationFrame(drift); } }
+  function drift(t) {
+    const c = cv.getContext('2d'), f = now.flow; if (!f || !trace.checked || !seen) { cv.width = cv.width; specks = null; return; }
+    requestAnimationFrame(drift); if (document.hidden) return;
+    const w = Math.round(cv.clientWidth * min(2, window.devicePixelRatio || 1)), h = Math.round(w * H / W); if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
+    const dt = min(0.05, (t - specks.t) / 1000 || 0), [x0, y0, y1] = f.inlet || [], any = Math.random, born = f.box ? () => ({ x: f.box[0] + (f.box[2] - f.box[0]) * any(), y: f.box[1] + (f.box[3] - f.box[1]) * any(), on: 0, left: 1 + 4 * any() }) : () => ({ x: x0, y: y0 + (y1 - y0) * any(), on: any() * 0.2 }); specks.t = t;
+    const go = (p, h) => { const a = f.at(p.x, p.y); if (!a) return false; const b = f.at(p.x + a[0] * h / 2, p.y + a[1] * h / 2) || a; p.u = b; p.x += b[0] * h; p.y += b[1] * h; return f.box ? (p.left -= h) > 0 : p.x < f.out; };
+    if (!specks.list.length) for (let i = 0; i < 170; i++) { const p = born(), k = any() * 320; for (let j = 0; j < k; j++) if (!go(p, 0.05)) Object.assign(p, born()); specks.list.push(p); }
+    c.setTransform(w / W, 0, 0, w / W, 0, 0); c.clearRect(0, 0, W, H); c.strokeStyle = getComputedStyle(cv).getPropertyValue('--stream'); c.lineWidth = 3.4; c.lineCap = 'round'; c.globalAlpha = 0.65; c.beginPath();
+    for (const p of specks.list) { if (p.on > 0) { p.on -= dt; continue; } if (!go(p, dt)) { Object.assign(p, born()); continue; } c.moveTo(p.x - p.u[0] * 0.045, p.y - p.u[1] * 0.045); c.lineTo(p.x, p.y); }
+    c.stroke();
+  }
+
+  /* ---------- first paint, and again once the font that sets the widths is there ---------- */
+  explore(); show(now.v); window.PlayPage = { game, now, show, pick, question, tutorial, explain, noTip };      // for the checks in tools/
+  if (document.fonts && document.fonts.load) document.fonts.load('100px "Source Sans 3"', 'ABab01θρ').then(() => { if (!run) show(now.v, true); });
+})();

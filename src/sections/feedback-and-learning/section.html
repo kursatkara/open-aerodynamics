@@ -1,0 +1,271 @@
+<!-- One source for the notes and the slides. The comment at the top of ../thin-airfoil-theory/section.html lists what can be used. -->
+
+<!-- ===================================================== the idea ===================================================== -->
+<section class="page" id="n-idea" data-title="The idea">
+  <div class="first">
+    <p class="eyebrow">Flow control · Graduate</p>
+    <h1>Feedback, Models and Learning</h1>
+    <dl class="facts">
+      <div><dt>Level</dt><dd>Graduate. The first three pages need only complex numbers and linear differential equations.</dd></div>
+      <div><dt>Before you start</dt><dd><a href="jets-and-actuators.html">Jets and actuators</a>, and <a href="dynamic-mode-decomposition.html">dynamic mode decomposition</a>.</dd></div>
+      <div><dt>Afterwards you can</dt><dd>find gain and phase for a flow that oscillates, say how much delay it stands, judge a reduced model of an actuator, and read a paper on reinforcement learning for flow control critically.</dd></div>
+    </dl>
+  </div>
+  <div class="r"><div>
+    <h2>The idea</h2>
+    <p>The devices of the last two sections act all the time in the same way. <b>Feedback</b> measures the flow and acts only as needed. For a flow that oscillates by itself, a small force at the right moment of each cycle is enough. At the wrong moment the same force makes the oscillation stronger.</p>
+  </div><aside>Right: the oscillator model of the next page.</aside></div>
+  {{fig:idea}}
+  <div class="r"><div>
+    <p>Three questions follow. When to act? The first pages answer it with a small model. Where does the model come from? From data of the flow and of the actuator. And can the law be found without a model? This is the promise of learning.</p>
+  </div></div>
+</section>
+
+<section class="slide title" id="s-title" data-title="Feedback, Models and Learning">
+  <p class="eyebrow">Flow control · Graduate</p>
+  <h2>Feedback, Models and Learning</h2>
+  <p class="big">A small force at the right moment</p>
+  {{fig:idea}}
+</section>
+
+<!-- ===================================================== oscillator ===================================================== -->
+<section class="page" id="n-oscillator" data-title="A wake as an oscillator">
+  <p class="eyebrow">Graduate</p>
+  <h2>A wake as an oscillator</h2>
+  <div class="r"><div>
+    <p>Below a Reynolds number of about 47 the wake of a cylinder is steady. Above it small disturbances grow until vortices are shed with a fixed amplitude. Near this limit one complex number \(A(t)\) describes the oscillation, and it obeys the equation of Stuart and Landau, here with a control force \(u\):</p>
+    {{eq:sl}}
+  </div><aside><p>\(\sigma\): growth rate of small disturbances, \(\omega\): frequency, \(l\): strength of the saturation, here real. Units: \(\omega=1\), so a period is \(2\pi\).</p><p>The control acts on \(x\) only.</p></aside></div>
+  {{fig:osc}}
+  <div class="r"><div>
+    <p>Write \(A=|A|e^{i\vartheta}\). Without control the phase runs evenly, and the amplitude follows</p>
+    {{eq:limit}}
+    <p>For \(\sigma>0\) the steady wake still exists, but it is unstable. <b>Control has to hold the flow at a state that it would leave by itself.</b> Once there, the force needed is as small as the disturbances.</p>
+    <p class="problem"><b>Example 1.</b> \(\sigma=l=0.1\). A disturbance has \(|A_0|=0.01\). When does it reach half of the final amplitude?</p>
+    <p>The final amplitude is 1, so \(C=10^4-1\). Half of it means \(1/|A|^2=4\), so \(C\,e^{-2\sigma t}=3\) and \(t=\ln(3333)/0.2=\mathbf{ {{v:e1.t}}}\), or {{v:e1.n}} periods.</p>
+    <p><b>Limits of the model.</b> It holds close to the first instability. Farther away the frequency changes with the amplitude, more modes appear, and the wake becomes three-dimensional.</p>
+  </div></div>
+</section>
+
+<section class="slide" id="s-oscillator" data-title="A wake as an oscillator">
+  <h2>One complex number for the whole wake</h2>
+  {{fig:osc}}
+  {{eq:sl}}
+</section>
+
+<!-- ===================================================== feedback ===================================================== -->
+<section class="page" id="n-feedback" data-title="Feedback and delay">
+  <p class="eyebrow">Graduate</p>
+  <h2>Feedback and delay</h2>
+  <div class="r"><div>
+    <p>The simplest law pushes against the measured motion, with a gain \(K\) and a phase \(\varphi\). The signal is late by \(\tau\): the sensor sits downstream, and the actuator needs time.</p>
+    {{eq:law}}
+    <p>Averaged over a period, only the part of \(u\) in phase with \(x\) removes energy. As \(u\) acts on one of two components, half of the gain counts:</p>
+    {{eq:rate}}
+    <p class="problem"><b>Example 2.</b> \(\sigma=0.1\), no delay. How much gain is needed?</p>
+    <p>\(\sigma_c<0\) needs \(K>2\sigma=\mathbf{0.2}\). With \(K=0.4\) disturbances decay as fast as they grew before.</p>
+  </div><aside>For \(\tau=\varphi=0\) the estimate is exact as long as \(K<2\omega\).</aside></div>
+  {{fig:delay}}
+  <div class="r"><div>
+    <p>With delay the exact growth rate follows from the roots \(s\) of</p>
+    {{eq:char}}
+    <p class="problem"><b>Example 3.</b> How much delay does the wake stand with \(K=0.4\) and \(\varphi=0\)?</p>
+    <p>The estimate says \(\cos\omega\tau=2\sigma/K=0.5\), so \(\tau={{v:e3.e}}\). The exact equation gives \(\mathbf{ {{v:e3.m}}}\), or {{v:e3.p}} periods. A higher gain does not help: \(K=0.6\) stands {{v:e3.b}}, but \(K=1\) only {{v:e3.a}}.</p>
+    <div class="key"><b>To remember.</b> The delay must be known, and small compared with a period, or it must be corrected with \(\varphi=\omega\tau\). A signal from far downstream is easy to measure and hard to use.</div>
+  </div></div>
+</section>
+
+<section class="slide" id="s-feedback" data-title="Feedback and delay">
+  <h2>More gain does not cure a late signal</h2>
+  {{fig:delay}}
+  {{eq:rate}}
+</section>
+
+<section class="slide" id="s-example3" data-title="Example 3">
+  <h2>Example 3: how late may the signal be?</h2>
+  <p>\(\sigma=0.1\), \(\omega=1\), \(K=0.4\), \(\varphi=0\). Estimate the largest delay for which the wake calms down.</p>
+  <div class="space tall"><span>Solution</span></div>
+  <p class="foot">Estimate: {{v:e3.e}}. Exact: {{v:e3.m}}, or {{v:e3.p}} periods</p>
+</section>
+
+<section class="page" id="n-explore" data-title="See it change">
+  <p class="eyebrow">Graduate</p>
+  <h2>See it change</h2>
+  {{fig:learn}}
+  <div class="r"><div>
+    <h3>Try this</h3>
+    <ol>
+      <li>Set the delay to zero. Which gain stops the oscillation in about two periods? How large is the first action?</li>
+      <li>Set \(K=0.4\) and raise the delay. Compare the last amplitude with the one without control.</li>
+      <li>Set \(\sigma=0.3\). Is there a gain for a delay of 0.15 periods?</li>
+    </ol>
+    <h3>In experiments</h3>
+    <p>K. Roussopoulos (1993) used feedback on cylinders in a wind tunnel and in a water channel. The wake stayed steady up to a Reynolds number about 20% higher. Beyond that, feedback with one sensor made the flow calmer at the sensor, but did not stabilize the wake. On a long cylinder only the region near the sensor was affected.</p>
+  </div><aside><p>The feedback begins at the time 40. \(l=0.1\).</p><p>Of the paper by Roussopoulos only the abstract was available when this page was written.</p></aside></div>
+</section>
+
+<section class="slide" id="s-live" data-title="Live: gain and delay">
+  <h2>Gain against delay</h2>
+  {{fig:learn}}
+</section>
+
+<!-- ===================================================== least effort ===================================================== -->
+<section class="page" id="n-effort" data-title="The least effort">
+  <p class="eyebrow">Graduate</p>
+  <h2>The least effort</h2>
+  <div class="r"><div>
+    <p>Which law stabilizes the wake with the smallest \(\int u^2dt\)? For a linear system with full knowledge of the state the answer is known from optimal control. It moves each unstable eigenvalue to its <b>mirror image</b>: \(\sigma+i\omega\) becomes \(-\sigma+i\omega\). For our model near the steady state this gives</p>
+    {{eq:lqr}}
+    <p><b>Check.</b> The closed loop has the trace \(2\sigma-k_1=-2\sigma\) and the determinant \((\sigma-k_1)\sigma+\omega(\omega+k_2)=\sigma^2+\omega^2\). These are the sum and the product of \(-\sigma\pm i\omega\).</p>
+    <p>So the least effort is \(K\approx4\sigma\), twice the gain at the limit of stability. A lower gain is not cheaper: the oscillation then lasts longer, and the sum of the effort is higher.</p>
+    <h3>What a real flow adds</h3>
+    <table class="words"><tr><th>Difficulty</th><th>Consequence</th></tr>
+      <tr><td>The state is not measured</td><td>An estimator has to find it from a few sensors, see <a href="flow-from-sensors.html">flow from few sensors</a>.</td></tr>
+      <tr><td>The actuator is limited, \(|u|\le u_{max}\)</td><td>A large oscillation cannot be stopped from every state. Start small or pull it down slowly.</td></tr>
+      <tr><td>The base flow changes</td><td>When the oscillation dies, the mean flow and its frequency change. A law made for the vortex street can fail near the steady state.</td></tr>
+      <tr><td>Other modes</td><td>Control of one mode can excite another. This is called spillover.</td></tr>
+      <tr><td>Noise</td><td>High gains amplify it.</td></tr></table>
+    <p>Many flows are not oscillators but <b>amplifiers</b>: a boundary layer or a jet makes large structures from small incoming disturbances. There a sensor upstream measures what comes, and the actuator cancels it. This is feedforward, and here a delay is an advantage: it gives time to compute.</p>
+  </div><aside><p>The weight of the state in the cost is taken to zero. With a weight the gains are higher.</p><p>\(\omega=1\) in the examples.</p></aside></div>
+</section>
+
+<section class="slide" id="s-effort" data-title="The least effort">
+  <h2>The cheapest law mirrors the growth rate</h2>
+  {{eq:lqr}}
+  <div class="c2"><div>
+    <p>Show that the eigenvalues with this law are \(-\sigma\pm i\omega\).</p>
+    <p class="foot">Trace \(-2\sigma\), determinant \(\sigma^2+\omega^2\)</p>
+  </div><div>
+    <div class="space"><span>Solution</span></div>
+  </div></div>
+</section>
+
+<!-- ===================================================== reduced models ===================================================== -->
+<section class="page" id="n-reduced" data-title="Reduced models of actuators">
+  <p class="eyebrow">Graduate</p>
+  <h2>Reduced models of actuators</h2>
+  <div class="r"><div>
+    <p>To compute a wing with many sweeping jets, one replaces each actuator by the flow at its exit as a function of time. Dynamic mode decomposition (DMD) finds a linear rule for the step from one snapshot \(\mathbf x_k\) to the next:</p>
+    {{eq:dmd}}
+  </div><aside>\(\lambda_j\): eigenvalue of the mode \(\boldsymbol\phi_j\), \(b_j\) its strength, \(\Delta t\) the time between snapshots, \(g_j\) the growth rate.</aside></div>
+  {{fig:dmd}}
+  <div class="r"><div>
+    <p class="problem"><b>Example 4.</b> An actuator sweeps with 263.5 Hz. The snapshots are 0.1 ms apart. Where is its eigenvalue, and what does \(|\lambda|=0.999\) mean?</p>
+    <p>The angle is \(2\pi f\Delta t={{v:e4.th}}\), or {{v:e4.deg}}°. \(|\lambda|=0.999\) gives \(g=\ln(0.999)/\Delta t={{v:e4.g}}\) s⁻¹. The mode loses half of its strength in {{v:e4.h}} ms, or {{v:e4.n}} cycles.</p>
+    <p><b>Which modes to keep?</b> The usual order is by strength \(|b_j|\). S. A. S. Romeo, M. Alam and K. Kara (2026) sort by the real part of \(\lambda\): slow modes that hardly decay come first. In two-dimensional calculations of an actuator, faster sweeping needed a larger share of the modes.</p>
+    <p><b>Few points, many delays.</b> The same exit profile occurs when the jet moves left and when it moves right. Past snapshots in the same vector tell the two apart:</p>
+    {{eq:hankel}}
+    <p>With delays, 20 modes were enough for the exit profiles.</p>
+  </div><aside><p>A signal with \(r\) harmonics and a mean needs at least \(2r+1\) entries in \(\mathbf h_k\).</p><p>Our figure uses a synthetic signal, not data of the paper.</p></aside></div>
+</section>
+
+<section class="slide" id="s-reduced" data-title="Reduced models of actuators">
+  <h2>Keep the modes that last</h2>
+  {{fig:dmd}}
+  {{eq:dmd}}
+</section>
+
+<!-- ===================================================== learning ===================================================== -->
+<section class="page" id="n-learning" data-title="Learning a control law">
+  <p class="eyebrow">Graduate</p>
+  <h2>Learning a control law</h2>
+  <div class="r"><div>
+    <p><b>Reinforcement learning</b> looks for a law without a model of the flow. An agent reads the sensors, acts, and receives a reward \(r_k\). Its parameters \(\boldsymbol\theta\) change so that the expected sum of the rewards grows. The simplest method only compares trials with slightly changed parameters:</p>
+    {{eq:search}}
+    <p>It learns the law \(u=-(k_1x+k_2y)\) for the wake model. The signal is late by 0.8, and \(|u|\le0.5\). The reward is the mean of \(-(|A|^2+2u^2)\).</p>
+  </div><aside>\(\mathbf d_i\): random directions, \(\epsilon\): size of the change, \(a\): step, \(n\): number of pairs, here 4. Our own calculation.</aside></div>
+  {{fig:train}}
+  <div class="r"><div>
+    <p>After 480 trials \(k_1={{v:l.k1}}\) and \(k_2={{v:l.k2}}\). The second number is the interesting one. Written as a gain with a phase, \(\varphi={{v:l.ph}}^\circ\), while the delay is \(\omega\tau={{v:l.d}}^\circ\). <b>The method has discovered that its signal is late</b> and corrects most of it.</p>
+    <h3>The same with a network and a real flow</h3>
+    <p>J. Rabault and others (2019) did this with a two-dimensional simulation of a cylinder at \(Re=100\). A neural network read the flow at many points and set two small jets on the cylinder. The reward was the drag, with a penalty for a mean side force:</p>
+    {{eq:reward}}
+    <p>The jets used about 0.5% of the mass flow that meets the cylinder, and the drag fell by about 8%. Without the penalty an agent can lower the drag by turning the flow to one side.</p>
+  </div><aside>\(\gamma<1\): rewards far in the future count less. \(\beta\): weight of the penalty, \(\langle\cdot\rangle\): mean over a shedding period.</aside></div>
+</section>
+
+<section class="slide" id="s-learning" data-title="Learning a control law">
+  <h2>Learning from trials alone</h2>
+  {{fig:train}}
+  <p>Learned: \(k_1={{v:l.k1}}\), \(k_2={{v:l.k2}}\), a phase of {{v:l.ph}}° for a delay of {{v:l.d}}°.</p>
+  <p class="ask">What would the agent learn if the reward contained only the drag?</p>
+</section>
+
+<section class="page" id="n-judge" data-title="How to judge a result">
+  <p class="eyebrow">Graduate</p>
+  <h2>How to judge a result</h2>
+  <div class="r"><div>
+    <p>Reviews such as that of J. Viquerat and others (2021) list many successful cases, most of them two-dimensional and at low Reynolds numbers. Before you believe a gain, or publish one, ask:</p>
+    <table class="words"><tr><th>Question</th><th>Why</th></tr>
+      <tr><td>Compared with what?</td><td>With the best steady jet and with a simple feedback law, not only with no control. In our example two numbers were enough.</td></tr>
+      <tr><td>What does the action cost?</td><td>Put the power of the jets in the balance, not only in the reward.</td></tr>
+      <tr><td>How many trials?</td><td>Each trial is a simulation. Learning on a coarse mesh is common. Then the final law has to be tested on a fine one.</td></tr>
+      <tr><td>How many random starts?</td><td>Results differ from run to run. Show several, with their scatter.</td></tr>
+      <tr><td>Does it work elsewhere?</td><td>At another Reynolds number, with noise, with a delay, with sensors that can be built.</td></tr>
+      <tr><td>What did it learn?</td><td>Plot the action over the state. Often it is a gain and a phase, and can be written in one line.</td></tr></table>
+    <h3>When learning is worth it</h3>
+    <p>If a good model exists, use it: the law of the least effort needs no trial at all. Learning is of interest where the flow is strongly nonlinear, the model is poor, and many trials are cheap, as in an experiment that runs for hours. It can also start from a model-based law and improve it.</p>
+    <h3>Time scales</h3>
+    <p>An action must last long enough to change the flow and short enough to follow it. A useful start is 20 to 50 actions in a period. The factor \(\gamma\) must reach over several periods: \(1/(1-\gamma)\) is about the number of actions that the agent looks ahead.</p>
+  </div><aside>The table and the advice on time scales are a summary of common experience, not the result of one study.</aside></div>
+  <div class="lines"><span>My flow: what is the simplest law to compare with?</span></div>
+</section>
+
+<section class="slide" id="s-judge" data-title="How to judge a result">
+  <h2>Before you believe a gain</h2>
+  <ul><li>Compare with the best steady jet and a simple feedback law.</li><li>Count the power of the actuators.</li><li>Test on a fine mesh, with noise and other Reynolds numbers.</li><li>Show several random starts.</li><li>Look at what was learned.</li></ul>
+  <p class="ask">Which of these checks is missing most often in the papers you know?</p>
+</section>
+
+<section class="slide" id="s-summary" data-title="Summary">
+  <h2>Summary</h2>
+  <div class="c2 w"><div>
+    {{eq:rate}}
+    {{eq:lqr}}
+  </div><div>
+    <ul><li>Near its first instability a wake is one oscillator.</li><li>Phase and delay decide, not the gain.</li><li>Models of actuators: keep the modes that last.</li><li>Learning finds good laws, but compare with simple ones.</li></ul>
+  </div></div>
+</section>
+
+<section class="slide" id="s-board" data-title="Empty slide">
+  <div class="space all"><span>Work space</span></div>
+</section>
+
+<!-- ===================================================== practice ===================================================== -->
+<section class="page" id="n-practice1" data-title="Practice: oscillator and gain">
+  <h2>Practice</h2>
+  <p class="intro">Work on the page, then enter your answer. Each problem has hints and a full solution. Time in units with \(\omega=1\), unless another value is given.</p>
+  {{prob:1}}
+  {{prob:2}}
+</section>
+<section class="page" id="n-practice2" data-title="Practice: delay and modes">
+  {{prob:3}}
+  {{prob:4}}
+</section>
+<section class="page" id="n-practice3" data-title="Practice: least effort and learning">
+  {{prob:5}}
+  {{prob:6}}
+</section>
+
+<!-- ===================================================== reference ===================================================== -->
+<section class="page" id="n-reference" data-title="Key equations and further reading">
+  <h2>Key equations</h2>
+  <div class="keyeq">
+    <div><h3>Wake and feedback</h3>{{tex:law}}{{tex:rate}}{{tex:lqr}}</div>
+    <div><h3>Models and learning</h3>{{tex:hankel}}{{tex:reward}}</div>
+  </div>
+  <h3>Symbols</h3>
+  <table class="sym"><tr><td>\(A=x+iy\)</td><td>state of the oscillator</td><td>\(\lambda_j\)</td><td>eigenvalue of a DMD mode</td></tr>
+    <tr><td>\(\sigma\), \(\omega\), \(l\)</td><td>growth rate, frequency, saturation</td><td>\(g_j\)</td><td>its growth rate</td></tr>
+    <tr><td>\(K\), \(\varphi\), \(\tau\)</td><td>gain, phase, delay</td><td>\(\boldsymbol\theta\)</td><td>parameters of a law</td></tr>
+    <tr><td>\(u\)</td><td>action of the control</td><td>\(r\), \(J\), \(\gamma\)</td><td>reward, its expected sum, discount</td></tr></table>
+  <h3>Go further</h3>
+  <ul class="refs">
+    <li><b>Playground:</b> <a href="../playgrounds/wake-control.html">wake control</a>.</li>
+    <li><b>Colab notebook:</b> <a href="{{notebook}}">feedback, DMD with delays and learning in Python</a>.</li>
+    <li>K. Roussopoulos, “Feedback control of vortex shedding at low Reynolds numbers,” <i>Journal of Fluid Mechanics</i> 248, 1993.</li>
+    <li>S. A. S. Romeo, M. Alam and K. Kara, “Reduced-order modeling of sweeping jet actuators using eigenvalue-sorted dynamic mode decomposition,” <i>Aerospace</i> 13(2), 194, 2026.</li>
+    <li>J. Rabault, M. Kuchta, A. Jensen, U. Réglade and N. Cerardi, “Artificial neural networks trained through deep reinforcement learning discover control strategies for active flow control,” <i>Journal of Fluid Mechanics</i> 865, 2019.</li>
+    <li>J. Viquerat and others, “A review on deep reinforcement learning for fluid mechanics: an update,” arXiv 2107.12206.</li>
+  </ul>
+</section>

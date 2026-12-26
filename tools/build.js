@@ -38,7 +38,7 @@ function shell(o) {
 
 /* ---------- a section ---------- */
 // its shared scripts, its own list of figures and its numbers. S.scripts names shared scripts beyond airfoil.js and fig.js
-const LIBS = { 'airfoil.js': 'AF', 'boundary.js': 'BL', 'stability.js': 'TS', 'potential.js': 'PF', 'viscous.js': 'VI', 'polars.js': 'POLARS', 'gas.js': 'GAS', 'wing.js': 'WG', 'atmosphere.js': 'ATM', 'numerics.js': 'NU', 'wake.js': 'WAKE', 'ladson.js': 'LADSON', 'pressures.js': 'PRES', 'entry.js': 'ENTRY', 'sensors.js': 'SENS', 'gauss.js': 'GP', 'glide.js': 'GLIDE', 'unsteady.js': 'UN', 'sound.js': 'SN', 'control.js': 'CT', 'bayes.js': 'BAYES', 'sindy.js': 'SINDY', 'onset.js': 'ONSET', 'net.js': 'NET', 'code.js': 'CODE', 'mlp.js': 'MLP', 'surrogates.js': 'SURR', 'pinn.js': 'PINN' }, loaded = {};
+const LIBS = { 'airfoil.js': 'AF', 'boundary.js': 'BL', 'stability.js': 'TS', 'potential.js': 'PF', 'viscous.js': 'VI', 'polars.js': 'POLARS', 'gas.js': 'GAS', 'wing.js': 'WG', 'atmosphere.js': 'ATM', 'numerics.js': 'NU', 'wake.js': 'WAKE', 'ladson.js': 'LADSON', 'pressures.js': 'PRES', 'entry.js': 'ENTRY', 'sensors.js': 'SENS', 'gauss.js': 'GP', 'glide.js': 'GLIDE', 'unsteady.js': 'UN', 'sound.js': 'SN', 'control.js': 'CT', 'bayes.js': 'BAYES', 'sindy.js': 'SINDY', 'onset.js': 'ONSET', 'net.js': 'NET', 'code.js': 'CODE', 'hyper.js': 'HYP', 'mack.js': 'MACK', 'mlp.js': 'MLP', 'surrogates.js': 'SURR', 'pinn.js': 'PINN' }, loaded = {};
 function load(S) {
   if (loaded[S.slug]) return loaded[S.slug]; const dir = `src/sections/${S.slug}/`, box = { module: {}, Math }; vm.runInNewContext(rd('src/shared/fig.js'), box);
   const L = { FIG: box.module.exports }; for (const f of ['airfoil.js', ...(S.scripts || [])]) L[LIBS[f]] = require('../src/shared/' + f);
@@ -94,6 +94,12 @@ function playground(P) {
   const related = `<li><a href="../learn/${S.slug}.html">${S.title}</a><span>The section with the derivation, examples and practice problems.</span></li><li><a href="../learn/${S.slug}.html#n-reference">Key equations</a><span>The relations used here, on one page.</span></li>`;
   write(out, shell({ out, title: `${P.title} Playground · ${site.name}`, description: P.description, image: S.slug + '-preview.png', styles: [assets.style, asset('playground.css', rd('src/shared/playground.css'))], main: fill(rd('src/templates/playground.html'), { title: P.title, image_alt: esc(P.image_alt), related, footer: FOOT }), scripts: [js] }));
 }
+// a path: sections of several parts in the order of a course
+function coursePath(P) {
+  const S = k => { const s = sections.find(q => q.slug === k); if (!s) throw new Error(`path ${P.slug}: no section ${k}`); return s; }, out = `paths/${P.slug}.html`, item = k => `<li><a href="../learn/${k}.html">${S(k).title}</a><span>${S(k).summary}</span></li>`;
+  const steps = P.steps.map((q, i) => `<section aria-labelledby="step-${i + 1}"><h2 id="step-${i + 1}">${i + 1}. ${q.title}</h2><p>${q.about}</p>${q.course.length ? `<p class="note">On the course site: ${q.course.map(([t, u]) => `<a class="inl" href="${u}">${t}</a>`).join(', ')}.</p>` : ''}<ol class="plain">${q.sections.map(item).join('')}</ol></section>`).join('\n');
+  write(out, shell({ out, title: `${P.short} path · ${site.name}`, description: P.description, image: site.cover + '-preview.png', styles: [assets.style], main: fill(rd('src/templates/path.html'), { ...P, steps, further: P.further.map(item).join(''), footer: FOOT }), scripts: [assets['theme.js']] }));
+}
 function home(set) {
   const first = sections.find(s => s.slug === site.cover), { FIG } = load(first), thumb = k => `<svg viewBox="0 0 ${FIG.list[k].w} ${FIG.list[k].h}" aria-hidden="true">${FIG.svg(k, {})}</svg>`;
   // the picture of a section: one of its own figures (S.figure), or the picture of its playground
@@ -103,7 +109,7 @@ function home(set) {
   const item = ([t, u, d]) => `<li><a href="${esc(u)}">${t}</a><span>${d}</span></li>`;
   const plays = `<ul class="plain">${site.playgrounds.map(P => item([P.title, `playgrounds/${P.slug}.html`, P.summary])).join('')}</ul>`;
   const reference = sections.map(S => item([S.title, `learn/${S.slug}.html#n-reference`, `Key equations, symbols and further reading. As PDF: <a class="inl" href="learn/${S.slug}-notes.pdf">notes</a> and <a class="inl" href="learn/${S.slug}-slides.pdf">slides</a>.`])).join('');
-  write('index.html', shell({ out: 'index.html', title: `${site.name}: ${site.tagline.toLowerCase()}`, description: `${site.tagline}. Notes and slides to write on, live figures, playgrounds, practice problems and notebooks in aerodynamics, by ${site.author}, ${site.affiliation}.`, image: first.slug + '-preview.png', styles: [assets.style], main: fill(rd('src/templates/home.html'), { ...site, hero: thumb('model'), cards, topics, plays, tools: site.tools.map(item).join(''), reference, footer: FOOT }), scripts: [assets['theme.js']] }));
+  write('index.html', shell({ out: 'index.html', title: `${site.name}: ${site.tagline.toLowerCase()}`, description: `${site.tagline}. Notes and slides to write on, live figures, playgrounds, practice problems and notebooks in aerodynamics, by ${site.author}, ${site.affiliation}.`, image: first.slug + '-preview.png', styles: [assets.style], main: fill(rd('src/templates/home.html'), { ...site, hero: thumb('model'), cards, topics, plays, tools: site.tools.map(item).join(''), paths: site.paths.map(P => item([P.title, `paths/${P.slug}.html`, P.summary])).join(''), reference, footer: FOOT }), scripts: [assets['theme.js']] }));
 }
 
 /* ---------- what the offline copy holds ---------- */
@@ -151,7 +157,7 @@ async function main() {
     const ids = new Map(); return html.replace(/MJX-(\d+)-/g, (m, n) => { if (!ids.has(n)) ids.set(n, ids.size + 1); return `MJX-${ids.get(n)}-`; });      // numbered by page, so that one page does not change with another
   };
   MJ.tex2svg('x'); set.css = asset('math.css', A.textContent(MJ.svgStylesheet()));
-  for (const S of sections) { const r = section(S, set); console.log(r.out, r.notes, 'pages,', r.slides, 'slides'); } site.playgrounds.forEach(playground); home(); offline(); console.log('docs/ written');
+  for (const S of sections) { const r = section(S, set); console.log(r.out, r.notes, 'pages,', r.slides, 'slides'); } site.playgrounds.forEach(playground); site.paths.forEach(coursePath); home(); offline(); console.log('docs/ written');
 }
 module.exports = { site, sections, OUT, ROOT, load, build: main };
 if (require.main === module) main().catch(e => { console.error(e.message || e); process.exit(1); });
