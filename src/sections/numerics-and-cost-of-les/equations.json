@@ -1,0 +1,14 @@
+{
+  "second": "\\frac{\\partial u}{\\partial x}\\approx\\frac{u_{j+1}-u_{j-1}}{2h},\\qquad k'h=\\sin kh",
+  "speed": "u(x,t)=e^{\\,k'_iUt}\\;e^{\\,i(kx-k'_rUt)},\\qquad k'=k'_r+i\\,k'_i",
+  "compact": "\\begin{gathered}\\tfrac13f'_{j-1}+f'_j+\\tfrac13f'_{j+1}=\\tfrac{14}9\\,\\frac{f_{j+1}-f_{j-1}}{2h}+\\tfrac19\\,\\frac{f_{j+2}-f_{j-2}}{4h}\\\\k'h=\\frac{\\tfrac{14}9\\sin kh+\\tfrac1{18}\\sin2kh}{1+\\tfrac23\\cos kh}\\end{gathered}",
+  "alias": "e^{i(k_1+k_2)x_j}=e^{i(k_1+k_2-2\\pi/h)x_j}",
+  "forms": "\\frac{d}{dt}\\sum_j\\frac{u_j^2}2=\\begin{cases}+2D&\\text{for }u\\,u_x\\\\-D&\\text{for }(u^2/2)_x\\end{cases}",
+  "upwind": "\\begin{gathered}U\\,\\frac{u_j-u_{j-1}}h=U\\,\\frac{u_{j+1}-u_{j-1}}{2h}\\qquad\\\\\\qquad-\\frac{Uh}2\\,\\frac{u_{j+1}-2u_j+u_{j-1}}{h^2}\\end{gathered}",
+  "third": "\\nu_{\\text{num}}=Uh\\,\\frac{3-4\\cos x+\\cos2x}{6x^2}\\approx\\frac{Uh\\,x^2}{12}",
+  "kreiss": "M_p=2\\pi\\left(\\frac{2\\pi q}{C_p\\,\\varepsilon}\\right)^{1/p}",
+  "cfl": "\\text{CFL}=\\frac{U\\,\\Delta t}h\\leq\\frac{\\sigma}{\\max(k'h)}",
+  "mach": "\\frac{\\Delta t_{\\text{incompressible}}}{\\Delta t_{\\text{compressible}}}=\\frac{U+a}U=1+\\frac1M",
+  "roof": "\\text{rate}=\\min\\left(P,\\;I\\,B\\right)",
+  "bill": "\\text{GPU hours}=\\frac{N\\,(T/\\Delta t)}{3600\\,R},\\qquad\\Delta t=\\text{CFL}\\,\\frac{h}{U+a}"
+}
