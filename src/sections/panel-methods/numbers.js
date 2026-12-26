@@ -6,6 +6,7 @@ module.exports = ({ AF, FIG }) => {
   { const { G } = lumps([0, 0]); put('e2.G1', G[0] / PI, 2); put('e2.G2', G[1] / PI, 2); }
   for (const N of [10, 20, 40, 80, 160]) { const r = at(0.02, 0.12, N, 4); put(`c${N}.cl`, r.cl, 4); put(`c${N}.cp`, r.clp, 4); put(`c${N}.cd`, r.cd, 4); put(`c${N}.min`, min(...r.mid.map(q => q.cp)), 2); if (N === 40) put(`c${N}.e%`, 100 * abs(r.cl / REF - 1), 2); }
   put('ref', REF, 4); put('ord', log2((REF - at(0.02, 0.12, 40, 4).cl) / (REF - at(0.02, 0.12, 80, 4).cl)), 1);
+  put('c40.x', (REF - at(0.02, 0.12, 40, 4).clp) / (REF - at(0.02, 0.12, 40, 4).cl), 1); put('c40.v', at(0.02, 0.12, 40, 4).clv, 4); put('e2.front', 100 * (0.5 + 1 / PI), 0);
   put('ordp', log2((REF - at(0.02, 0.12, 40, 4).clp) / (REF - at(0.02, 0.12, 80, 4).clp)), 1);
   { const p = a => min(...at(0, 0.12, 400, a).mid.map(q => q.cp)), m = a => min(...CP[a].map(q => q[1])); put('d.p10', p(10), 1); put('d.m10', m(10), 1); put('d.p15', p(15), 1); put('d.m15', m(15), 1); }
   { const c0 = at(0.02, 0.12, 160, 0).cl, c9 = at(0.02, 0.12, 160, 90).cl, z = Math.atan(-c0 / c9) / D, r = 6 * D; put('e3.c0', c0, 4); put('e3.c9', c9, 3); put('e3.z', z, 2); put('e3.cl', c0 * cos(r) + c9 * sin(r), 3); put('e3.r', c9 / (2 * PI), 3); }

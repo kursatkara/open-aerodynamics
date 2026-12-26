@@ -78,7 +78,7 @@
     <div class="eq">\[ \frac1{2\pi}\begin{bmatrix}\dfrac1{1/4}&-\dfrac1{1/4}\\[8pt]\dfrac1{3/4}&\dfrac1{1/4}\end{bmatrix}\begin{bmatrix}g_1\\g_2\end{bmatrix}=\begin{bmatrix}\alpha\\\alpha\end{bmatrix}\quad\Rightarrow\quad\begin{aligned}g_1-g_2&=\tfrac\pi2\alpha\\\tfrac13g_1+g_2&=\tfrac\pi2\alpha\end{aligned} \]</div>
     <p>Adding the two equations gives \(g_1=\mathbf{{{v:e2.G1}}}\,\pi\alpha\), and then \(g_2=\mathbf{{{v:e2.G2}}}\,\pi\alpha\). The lift is \(c_l=2(g_1+g_2)=2\pi\alpha\), again exact. The moment about the quarter chord is</p>
     <div class="eq">\[ c_{m,c/4}=-2\left[g_1\left(\tfrac18-\tfrac14\right)+g_2\left(\tfrac58-\tfrac14\right)\right]=-2\pi\alpha\left(-\tfrac3{32}+\tfrac3{32}\right)=0 \]</div>
-    <p>which is exact too. Three quarters of the lift are carried by the front half of the plate, as the exact load \(\propto\sqrt{(c-x)/x}\) suggests.</p>
+    <p>which is exact too. The front half of the plate carries three quarters of the lift. The exact load \(\propto\sqrt{(c-x)/x}\) gives {{v:e2.front}}%: two vortices get the lift and the moment right, not the distribution.</p>
   </div><aside>For the flat plate this rule is exact for every number of panels (James, 1972). For wings the same rule gives the <b>vortex-lattice method</b>, with horseshoe vortices in place of points. It is still the workhorse of conceptual design.</aside></div>
 </section>
 
@@ -164,7 +164,7 @@
     <p>Two different errors have to be kept apart. The <b>numerical error</b> is the distance from the exact solution of the equations. It falls with \(N\). The <b>modeling error</b> is the distance of the equations from the real flow. No number of panels reduces it.</p>
     <p>Halve the panels and compare the errors \(e\). The order of the method is</p>
     {{eq:order}}
-    <p>The lift from \(\Gamma\) converges with \(p\approx{{v:ord}}\), the lift from the pressures with \(p\approx{{v:ordp}}\), because it has to resolve the suction peak.</p>
+    <p>The lift from \(\Gamma\) converges with \(p\approx{{v:ord}}\), the lift from the pressures of {{ref:surface}} with \(p\approx{{v:ordp}}\). Its error is about {{v:c40.x}} times as large, because it has to resolve the suction peak too.</p>
   </div>{{fig:order}}</div>
   <h3>Example 2: NACA 2412 at \(\boldsymbol{\alpha=4^\circ}\)</h3>
   <div class="r"><div>
@@ -175,6 +175,7 @@
       <tr><td>80</td><td>{{v:c80.cl}}</td><td>{{v:c80.cp}}</td><td>{{v:c80.cd}}</td><td>{{v:c80.min}}</td></tr>
       <tr><td>160</td><td>{{v:c160.cl}}</td><td>{{v:c160.cp}}</td><td>{{v:c160.cd}}</td><td>{{v:c160.min}}</td></tr></table>
     <p>With 40 panels the lift from \(\Gamma\) is within {{v:c40.e%}}% of the value for very many panels, {{v:ref}}. The drag of a potential flow is zero, so \(c_d\) in the table is pure numerical error. It is a free check that every solution should pass.</p>
+    <p>Some programs add up the velocity at the control points instead of using \(|\gamma|=V\). The order is then only one: \(c_l={{v:c40.v}}\) with 40 panels. Flat panels leave out the curvature of the surface, so the air inside is not quite at rest.</p>
     <h3>What goes wrong in practice</h3>
     <ul>
       <li><b>Uneven panels.</b> Neighbors that differ in length by more than a factor of two give wiggles in \(C_p\).</li>

@@ -46,7 +46,7 @@
         {
           "slug": "airfoil-shapes-and-forces",
           "title": "Airfoil Shapes and Forces",
-          "level": "Undergraduate, with one graduate page",
+          "level": "Undergraduate, with two graduate pages",
           "summary": "The names and numbers of airfoils, and how pressure and friction add up to lift, drag and moment.",
           "description": "Airfoil geometry and aerodynamic forces: notes and slides to write on, live figures, practice problems with worked solutions, a playground and a Colab notebook. NACA 4-digit airfoils, pressure and force coefficients, center of pressure, aerodynamic center, similarity, and forces from a wake survey.",
           "playground": "airfoil-forces",

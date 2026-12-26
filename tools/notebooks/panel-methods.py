@@ -104,7 +104,7 @@ def solve(X, Z):
     kutta[0, 0] = kutta[0, -1] = 1.0
     A = torch.cat([W * c[:, None] - U * n[:, None], kutta])
     b = torch.stack([pad(n, (0, 1)), pad(-c, (0, 1))], dim=1)
-    return {"G": torch.linalg.solve(A, b), "A": A, "U": U, "W": W, "c": c, "n": n, "s": s, "x": xm, "z": zm}
+    return {"G": torch.linalg.solve(A, b), "A": A, "c": c, "n": n, "s": s, "x": xm, "z": zm}
 
 
 def flow(S, degrees):
@@ -112,7 +112,7 @@ def flow(S, degrees):
     a = torch.deg2rad(torch.as_tensor(degrees, dtype=torch.float64))
     ca, sa, c, n, s = torch.cos(a), torch.sin(a), S["c"], S["n"], S["s"]
     g = S["G"][:, 0] * ca + S["G"][:, 1] * sa
-    cp = 1 - ((ca + S["U"] @ g) * c + (sa + S["W"] @ g) * n)**2
+    cp = 1 - ((g[1:] + g[:-1]) / 2)**2          # |gamma| = V, equation (9) of the notes
     cn, cx = -torch.sum(cp * s * c), torch.sum(cp * s * n)
     return {"cp": cp, "x": S["x"], "g": g, "cl": torch.sum((g[1:] + g[:-1]) * s), "clp": cn * ca - cx * sa, "cd": cn * sa + cx * ca,
             "cm": torch.sum(cp * s * ((S["x"] - 0.25) * c + S["z"] * n))}
