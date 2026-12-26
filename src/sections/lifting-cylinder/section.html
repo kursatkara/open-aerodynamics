@@ -1,0 +1,300 @@
+<!-- One source for the notes and the slides. The comment at the top of ../thin-airfoil-theory/section.html lists what can be used. -->
+
+<section class="page" id="n-idea" data-title="The idea">
+  <div class="first">
+  <p class="eyebrow">Potential flow</p>
+  <h1>The Lifting Cylinder</h1>
+  <dl class="facts"><div><dt>Level</dt><dd>Undergraduate. Two pages near the end are for graduate students.</dd></div><div><dt>Before you start</dt><dd>Elementary flows, and the pressure coefficient.</dd></div><div><dt>Afterwards you can</dt><dd>compute the pressure around a cylinder with and without circulation, and find the lift of any body from its circulation.</dd></div></dl>
+  </div>
+  <div class="r"><div>
+    <h2>The idea</h2>
+    <p>A circular cylinder is the simplest body on which lift can be studied. The flow around it consists of three elementary flows: a uniform stream, a doublet, and a vortex.</p>
+    <p>Without the vortex the flow is symmetric from top to bottom. The pressures balance, and there is no force. With the vortex the air is faster above and slower below. The pressure above is lower, and the cylinder is lifted.</p>
+  </div><aside>Why study a cylinder, when wings are not round? Because the result for the lift holds for every shape. The next section shows how a circle is turned into other shapes.</aside></div>
+  {{fig:three}}
+  <div class="r"><div>
+    <p>The result is the <b>theorem of Kutta and Joukowski</b>, \(L'=\rho_\infty V_\infty\Gamma\). The lift per unit span depends on the density, the speed and the circulation, and on nothing else. The rest of wing theory rests on it.</p>
+  </div><aside>M. W. Kutta, 1902 and 1910, and N. E. Joukowski, 1906, found it independently.</aside></div>
+</section>
+
+<section class="slide title" id="s-title" data-title="The lifting cylinder">
+  <p class="eyebrow">Potential flow</p>
+  <h2>The Lifting Cylinder</h2>
+  <p class="big">Where does lift come from?</p>
+  {{fig:three}}
+</section>
+
+<section class="page" id="n-cylinder" data-title="The cylinder without lift">
+  <h2>The cylinder without lift</h2>
+  <div class="r"><div>
+    <p>A uniform stream and a doublet give</p>
+    <div class="eq">\[ \psi=V_\infty r\sin\theta-\frac{\kappa}{2\pi}\frac{\sin\theta}{r}=V_\infty r\sin\theta\left(1-\frac{R^2}{r^2}\right),\qquad R^2=\frac{\kappa}{2\pi V_\infty} \]</div>
+    <p>On the circle \(r=R\) the stream function is zero, for every \(\theta\). The circle is a streamline, and it can be a wall. The derivatives give the velocity:</p>
+    {{eq:field}}
+    <p>At the wall \(V_r=0\), as it must be, and</p>
+    {{eq:surface}}
+  </div><aside><p>\(\theta\) is measured from the downstream direction, counterclockwise. The front is at \(\theta=180^\circ\).</p><p>\(V_\theta\) is negative on the upper side, because the air there moves clockwise.</p></aside></div>
+  <div class="r"><div>
+    <p>The stagnation points are at \(\theta=0\) and \(180^\circ\). The highest speed is \(2V_\infty\), at the top and at the bottom, whatever the radius. There \(C_p=-3\).</p>
+    <p><b>Pressure equals \(p_\infty\)</b> where \(\sin\theta=\pm\tfrac12\), that is \(30^\circ\) from the front and from the back. Here the air passes with exactly \(V_\infty\).</p>
+    <h3>Example 1: wind on a chimney</h3>
+    <p class="problem">A chimney with a diameter of 2.0 m stands in a wind of 25 m/s at sea level. Find the pressure at the front and at the side, relative to \(p_\infty\), and the angle from the front at which a pressure hole would read \(p_\infty\).</p>
+    <p>\(q_\infty=\tfrac12(1.225)(25)^2=\mathbf{{{v:e1.q}}}\) Pa at the front, where \(C_p=1\). At the side \(C_p=-3\), so \(p-p_\infty=\mathbf{{{v:e1.s}}}\) Pa. The hole must be \(30^\circ\) from the front.</p>
+  </div><aside>Three holes, at the front and \(30^\circ\) to each side, make a simple instrument. The front hole gives the total pressure, the side holes the static pressure, and their difference the direction of the wind.</aside></div>
+</section>
+
+<section class="slide" id="s-cylinder" data-title="The cylinder without lift">
+  <h2>Stream plus doublet</h2>
+  <div class="c2 w">
+    <div>
+      <div class="eq">\[ \psi=V_\infty r\sin\theta\left(1-\frac{R^2}{r^2}\right) \]</div>
+      {{eq:surface}}
+      <p class="ask">Where is \(C_p=0\)? Where is it lowest?</p>
+    </div>
+    <div class="space"><span>Find \(V_\theta\) on the surface</span></div>
+  </div>
+</section>
+
+<section class="page" id="n-paradox" data-title="No drag?">
+  <h2>No drag?</h2>
+  <div class="r"><div>
+    <p>The pressure is the same at the front and at the back. The cylinder has no drag in this theory. This holds for every closed body in a steady potential flow, and is called <b>d’Alembert’s paradox</b>.</p>
+    <p>A real cylinder has a large drag. Its boundary layer cannot follow the strong pressure rise from \(C_p=-3\) at the side to \(C_p=1\) at the back. It separates, and behind the cylinder there is a wide wake with a pressure below \(p_\infty\).</p>
+  </div><aside>J. le R. d’Alembert, 1752. L. Prandtl gave the explanation in 1904 with the boundary layer.</aside></div>
+  {{fig:cp}}
+  <div class="r"><div>
+    <ul>
+      <li><b>Laminar boundary layer</b>, up to \(Re\approx2\times10^5\): it separates about \(80^\circ\) from the front, before the widest point. \(c_d\approx1.2\).</li>
+      <li><b>Turbulent boundary layer</b>, above \(Re\approx4\times10^5\): it withstands more pressure rise and separates later, at about \(120^\circ\). The wake is narrower, and \(c_d\) falls to about 0.3, then rises again slowly.</li>
+    </ul>
+    <p>The theory is right on the front part. It fails where the flow has separated. For a body with a long, slender rear, such as an airfoil at a small angle, the boundary layer stays attached almost to the end, and the theory is good everywhere except for the drag.</p>
+  </div><aside><p>The dashed line sketches a laminar separation: from about \(80^\circ\) on the pressure stays nearly constant.</p><p>Dimples on a golf ball make the boundary layer turbulent, and so reduce the drag.</p></aside></div>
+</section>
+
+<section class="slide" id="s-paradox" data-title="No drag?">
+  <h2>Theory and a real cylinder</h2>
+  {{fig:cp}}
+  <p class="ask">Why does the theory work at the front and fail at the back?</p>
+</section>
+
+<section class="page" id="n-circulation" data-title="Adding circulation">
+  <h2>Adding circulation</h2>
+  <div class="r"><div>
+    <p>A vortex at the center has circles as streamlines, so it does not disturb the condition at the wall. Add it with the clockwise circulation \(\Gamma\):</p>
+    {{eq:lifting}}
+    <p>There are infinitely many flows around the same cylinder, one for each value of \(\Gamma\). Potential theory alone does not say which one occurs.</p>
+    <p><b>Stagnation points.</b> \(V_\theta=0\) at</p>
+    {{eq:stag}}
+    <p>Both move down with growing circulation. At \(\Gamma=4\pi V_\infty R\) they meet at the bottom. For a larger \(\Gamma\) there is one stagnation point below the cylinder, and some air circles around it forever.</p>
+  </div><aside>For an airfoil the sharp trailing edge decides: the air leaves smoothly there. This is the <b>Kutta condition</b>. A round cylinder has no such edge. There rotation can create circulation, through friction.</aside></div>
+  <div class="r"><div>
+    <h3>Example 2: a cylinder with circulation</h3>
+    <p class="problem">A cylinder with \(R=0.25\) m in a stream of 20 m/s at sea level has the circulation 30 m²/s. Find the stagnation points, the lowest pressure coefficient, and the lift per unit span.</p>
+    <p>\(\sin\theta=-\dfrac{30}{4\pi(20)(0.25)}={{v:e2.s}}\), so \(\theta=\mathbf{{{v:e2.t}}}^\circ\) and \(\mathbf{{{v:e2.t2}}}^\circ\): both \({{v:e2.a}}^\circ\) below the horizontal line.</p>
+    <p>At the top \(V=2(20)+\dfrac{30}{2\pi(0.25)}={{v:e2.V}}\) m/s and \(C_p=1-({{v:e2.V}}/20)^2=\mathbf{{{v:e2.cp}}}\).</p>
+    <p>\(L'=\rho_\infty V_\infty\Gamma=1.225(20)(30)=\mathbf{{{v:e2.L}}}\) N/m, derived on one of the next pages.</p>
+  </div><aside>On the bottom the speed is only \(40-{{v:e2.v}}={{v:e2.b}}\) m/s, and \(C_p={{v:e2.cb}}\).</aside></div>
+</section>
+
+<section class="slide" id="s-circulation" data-title="Adding circulation">
+  <h2>A vortex moves the stagnation points</h2>
+  <div class="c2 w">
+    <div>
+      {{eq:lifting}}
+      {{eq:stag}}
+      <p class="ask">What happens for \(\Gamma>4\pi V_\infty R\)?</p>
+    </div>
+    <div class="space"><span>Set \(V_\theta=0\) and solve for \(\theta\)</span></div>
+  </div>
+</section>
+
+<section class="page" id="n-explore" data-title="See it change">
+  <h2>See it change</h2>
+  {{fig:lift}}
+  <div class="r"><div>
+    <h3>Try this</h3>
+    <ol>
+      <li>Raise the circulation slowly from 0. Follow the stagnation points. At which value do they meet?</li>
+      <li>Compare the pressure at the top and at the bottom. Which side contributes more to the lift?</li>
+      <li>Is there a drag at any value? Use the symmetry of the picture.</li>
+      <li>For a wing \(c_l\approx1\) is a typical value. Which circulation is this for the cylinder?</li>
+    </ol>
+  </div><aside><p>The orange dots are the stagnation points. Red arrows push on the surface, blue arrows pull.</p><p>The figure uses \(c_l=L'/(q_\infty2R)\).</p></aside></div>
+  <div class="lines"><span>What I found</span></div>
+</section>
+
+<section class="slide" id="s-live" data-title="Live: the lifting cylinder">
+  <h2>More circulation, more lift, still no drag</h2>
+  {{fig:lift}}
+</section>
+
+<section class="page" id="n-lift" data-title="The lift">
+  <h2>The lift</h2>
+  <div class="r"><div>
+    <p>Only the pressure acts on the surface. The upward part of the force on a piece \(R\,d\theta\) is \(-(p-p_\infty)\sin\theta\,R\,d\theta\). Divide by \(q_\infty\) and by the diameter \(2R\):</p>
+    <div class="eq">\[ c_l=-\frac12\int_0^{2\pi}C_p\sin\theta\,d\theta,\qquad C_p=1-\left(2\sin\theta+\frac{\Gamma}{2\pi RV_\infty}\right)^2 \]</div>
+    <p>Of the square only the mixed term \(\dfrac{2\Gamma\sin\theta}{\pi RV_\infty}\) gives a contribution, because the integrals of \(\sin\theta\) and \(\sin^3\theta\) over a full turn are zero:</p>
+    <div class="eq">\[ c_l=\frac{\Gamma}{\pi RV_\infty}\int_0^{2\pi}\sin^2\theta\,d\theta=\frac{\Gamma}{RV_\infty} \]</div>
+    <p>Multiply by \(q_\infty2R\). The radius cancels:</p>
+    {{eq:kj}}
+    <p>This is the <b>Kutta–Joukowski theorem</b>. The lift is normal to the stream. It points up for a clockwise circulation in a stream from the left.</p>
+  </div><aside>The drag needs the integral of \(C_p\cos\theta\). All terms vanish, and \(c_d=0\).</aside></div>
+  <div class="key"><b>To remember.</b> \(L'=\rho_\infty V_\infty\Gamma\) holds for any shape of the cross section, not only for the circle. The shape decides how large \(\Gamma\) is.</div>
+  <div class="r"><div>
+    <h3>Example 3: the circulation of a wing</h3>
+    <p class="problem">A light airplane flies at 55 m/s at sea level. A section in the middle of the wing carries 1100 N per meter of span and has a chord of 1.5 m. Find the circulation and the lift coefficient. What difference of the mean speeds above and below the wing does this mean?</p>
+    <p>\(\Gamma=\dfrac{L'}{\rho V_\infty}=\dfrac{1100}{1.225(55)}=\mathbf{{{v:e3.G}}}\) m²/s, and \(c_l=\dfrac{2\Gamma}{V_\infty c}=\mathbf{{{v:e3.cl}}}\).</p>
+    <p>Along the chord \(\Gamma\approx(\overline V_{\text{top}}-\overline V_{\text{bottom}})\,c\), so the mean speeds differ by {{v:e3.dV}} m/s, or {{v:e3.pc}}% of \(V_\infty\).</p>
+  </div><aside>The air above does not have to “catch up” with the air below. In fact it arrives at the trailing edge earlier.</aside></div>
+</section>
+
+<section class="slide" id="s-lift" data-title="The lift">
+  <h2>Kutta and Joukowski</h2>
+  <div class="c2 w">
+    <div>
+      <div class="eq">\[ c_l=-\frac12\int_0^{2\pi}C_p\sin\theta\,d\theta \]</div>
+      <p class="tag">Only the mixed term remains</p>
+      {{eq:kj}}
+      <p>It holds for every shape.</p>
+    </div>
+    <div class="space"><span>Integrate</span></div>
+  </div>
+</section>
+
+<section class="slide" id="s-example3" data-title="Example 3">
+  <h2>Example 3: the circulation of a wing</h2>
+  <p>\(V_\infty=55\) m/s, sea level, \(L'=1100\) N/m, \(c=1.5\) m. Find \(\Gamma\), \(c_l\) and the difference of the mean speeds above and below.</p>
+  <div class="space tall"><span>Solution</span></div>
+  <p class="foot">Answers: \(\Gamma={{v:e3.G}}\) m²/s, \(c_l={{v:e3.cl}}\), {{v:e3.dV}} m/s</p>
+</section>
+
+<section class="page" id="n-rotor" data-title="Rotating cylinders">
+  <h2>Rotating cylinders</h2>
+  <div class="r"><div>
+    <p>Turn a cylinder in a stream. Friction drags the air along with the surface, and circulation arises. The force on it is called the <b>Magnus effect</b>. Spinning balls in tennis, soccer and baseball curve because of it, and ships have been driven by tall rotating cylinders, <b>Flettner rotors</b>.</p>
+    <p>A simple estimate: if the air at the wall took part fully in the rotation with the angular speed \(\Omega\), then \(\Gamma=2\pi R\cdot\Omega R\), and</p>
+    <div class="eq">\[ c_l=2\pi\,\frac{\Omega R}{V_\infty} \]</div>
+    <p>Real cylinders reach clearly less, often less than half, because the boundary layer separates and the circulation outside of it is smaller. They also have drag, and they need power against friction.</p>
+  </div><aside>G. Magnus, 1852. A. Flettner’s ship Buckau crossed the North Sea with two rotors in 1925. Such rotors are again built into cargo ships to save fuel.</aside></div>
+  <div class="r"><div>
+    <h3>Example 4: a ship rotor</h3>
+    <p class="problem">A rotor with a radius of 1.5 m and a height of 20 m stands in a relative wind of 12 m/s. Its surface moves at 18 m/s. Estimate the ideal force with \(\rho=1.225\) kg/m³. What force remains if the real \(c_l\) is 40% of the ideal one?</p>
+    <p>\(\Gamma=2\pi(1.5)(18)=\mathbf{{{v:e4.G}}}\) m²/s and \(L'=1.225(12)({{v:e4.G}})={{v:e4.Lp}}\) N/m, so \(L=\mathbf{{{v:e4.L}}}\) kN in the ideal case, with \(c_l={{v:e4.cl}}\).</p>
+    <p>With 40%: {{v:e4.r}} kN. A sail of the same area has a \(c_l\) of about 1 to 1.5. The rotor gives several times more.</p>
+  </div><aside><p>The surface turns {{v:e4.n}} times per second: \(18/(2\pi\,1.5)\).</p><p>The rotor is a wing with a small aspect ratio. The flow around its tip reduces the lift further, so rotors carry a disk on top.</p></aside></div>
+</section>
+
+<section class="page" id="n-farfield" data-title="Graduate: the theorem for any shape">
+  <p class="eyebrow">Graduate</p>
+  <h2>The theorem for any shape</h2>
+  <div class="r"><div>
+    <p>Take any body in a plane potential flow with the circulation \(\Gamma\). No sources are inside, so far away its velocity is that of a vortex, with corrections that fall with \(1/r^2\):</p>
+    <div class="eq">\[ \mathbf V=\mathbf V_\infty+\frac{\Gamma}{2\pi r}(\sin\theta,\,-\cos\theta)+O(r^{-2}) \]</div>
+    <p>Put a large circle of radius \(r\) around it and apply the balance of momentum. Two parts contribute to the force in the direction \(y\).</p>
+    <p><b>Pressure.</b> To first order \(p-p_\infty=-\rho V_\infty u'\) with \(u'=\Gamma\sin\theta/(2\pi r)\):</p>
+    <div class="eq">\[ -\oint(p-p_\infty)\sin\theta\,r\,d\theta=\frac{\rho V_\infty\Gamma}{2\pi}\int_0^{2\pi}\sin^2\theta\,d\theta=\tfrac12\rho V_\infty\Gamma \]</div>
+    <p><b>Momentum.</b> The mass flow \(\rho V_\infty\cos\theta\,r\,d\theta\) carries the velocity \(v'=-\Gamma\cos\theta/(2\pi r)\):</p>
+    <div class="eq">\[ -\oint\rho V_\infty\cos\theta\,v'\,r\,d\theta=\tfrac12\rho V_\infty\Gamma \]</div>
+    <p>Together \(L'=\rho V_\infty\Gamma\). The neglected terms vanish for \(r\to\infty\). In the \(x\) direction everything cancels, and the drag is zero.</p>
+  </div><aside><p>The air ahead of the body goes up, and behind it goes down. Half of the lift is this change of momentum, and half is the pressure on the large circle.</p><p>“Lift is the reaction to air that is pushed down” is therefore correct only if the control volume is chosen so that the pressure part vanishes, for example a tall and narrow one.</p></aside></div>
+  {{fig:shares}}
+  <div class="r"><div>
+    <p><b>The shares depend on the control surface.</b> On the cylinder itself all of the lift is pressure. On a circle of radius \(r\) the pressure carries the fraction \(\tfrac12(1+R^2/r^2)\). The sum is the same on every circle.</p>
+    <p>In a simulation this is a useful test. Compute the force from the pressure and friction on the wall, and again from a control surface in the flow. A difference shows an error of conservation or insufficient averaging.</p>
+  </div><aside>In unsteady flow the change of momentum inside the volume has to be added.</aside></div>
+</section>
+
+<section class="page" id="n-added" data-title="Graduate: accelerated bodies">
+  <p class="eyebrow">Graduate</p>
+  <h2>Accelerated bodies</h2>
+  <div class="r"><div>
+    <p>In steady potential flow there is no drag. But a body that accelerates through air at rest sets this air in motion, and this takes a force. The kinetic energy of the air around a cylinder with the speed \(U\) is</p>
+    <div class="eq">\[ \frac\rho2\iint(V_r^2+V_\theta^2)\,dA=\frac\rho2\int_R^\infty\frac{U^2R^4}{r^4}\,2\pi r\,dr=\tfrac12\,\rho\pi R^2\,U^2 \]</div>
+    <p>This is the energy of an additional mass, the <b>added mass</b>. The force on the body is</p>
+    {{eq:added}}
+    <p>with \(m_a=\rho\pi R^2\) per unit span for a cylinder (the mass of the displaced fluid) and \(m_a=\tfrac23\rho\pi R^3\) for a sphere (half of it).</p>
+  </div><aside><p>The velocity of the cylinder in air at rest is the field of the doublet alone, \(UR^2/r^2\) in every direction.</p><p>A flat plate of width \(c\) that moves normal to itself has \(m_a=\rho\pi c^2/4\), although it has no volume. This term appears in the theory of flapping and oscillating airfoils.</p></aside></div>
+  <div class="r"><div>
+    <h3>Example 5: a rising bubble</h3>
+    <p class="problem">A small gas bubble is released in water at rest. Its own mass is negligible. Find its first acceleration.</p>
+    <p>The buoyancy is \(\rho\mathcal Vg\) with the volume \(\mathcal V\). It accelerates the added mass \(\tfrac12\rho\mathcal V\). So \(dU/dt=2g=\mathbf{{{v:e5.a}}}\) m/s². Without the added mass the answer would be infinite.</p>
+    <p><b>When does it matter?</b> The ratio of the added mass to the mass of the body is of the order of \(\rho_{\text{fluid}}/\rho_{\text{body}}\). For a steel ball in air it is \(10^{-4}\). For airships, parachutes, very light drones, insects and everything in water it is important.</p>
+  </div><aside><p>If the fluid itself accelerates with \(dV/dt\) around a fixed cylinder, its pressure gradient adds the mass of the displaced fluid, and the force is \(2\rho\pi R^2\,dV/dt\).</p><p>In a coupled simulation of a light body in a dense fluid the added mass makes loosely coupled schemes unstable.</p></aside></div>
+  <div class="space tall"><span>Derive the result for a sphere from \(\phi=-\dfrac{UR^3}{2r^2}\cos\theta\)</span></div>
+</section>
+
+<section class="slide" id="s-farfield" data-title="The theorem for any shape">
+  <p class="eyebrow">Graduate</p>
+  <h2>Half pressure, half momentum</h2>
+  {{fig:shares}}
+</section>
+
+<section class="slide" id="s-added" data-title="Accelerated bodies">
+  <p class="eyebrow">Graduate</p>
+  <h2>The air has to be moved too</h2>
+  <div class="c2 w">
+    <div>
+      {{eq:added}}
+      <ul>
+        <li>cylinder: \(m_a=\rho\pi R^2\)</li>
+        <li>sphere: \(m_a=\tfrac23\rho\pi R^3\)</li>
+        <li>plate: \(m_a=\tfrac14\rho\pi c^2\)</li>
+      </ul>
+    </div>
+    <div class="space"><span>Kinetic energy of the air around a moving cylinder</span></div>
+  </div>
+</section>
+
+<section class="slide" id="s-summary" data-title="Summary">
+  <h2>What we know now</h2>
+  <div class="c2">
+    <div>
+      <ul>
+        <li>Cylinder without circulation: \(C_p=1-4\sin^2\theta\), no force</li>
+        <li>Circulation moves the stagnation points.</li>
+        <li>\(L'=\rho_\infty V_\infty\Gamma\) for every shape</li>
+      </ul>
+    </div>
+    <div>
+      <ul>
+        <li>Potential flow has no drag. Real bodies have, because the flow separates.</li>
+        <li>Potential theory leaves \(\Gamma\) open. The trailing edge or friction decides.</li>
+      </ul>
+      <p class="ask">Next: how does a circle become an airfoil?</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="s-blank" data-title="Work space">
+  <div class="space tall"><span>Work space</span></div>
+</section>
+
+<section class="page" id="n-practice1" data-title="Practice: pressure and circulation">
+  <h2>Practice</h2>
+  <p class="intro">Work on the page, then enter your answer. Each problem has hints and a full solution.</p>
+  {{prob:1}}
+  {{prob:2}}
+</section>
+
+<section class="page" id="n-practice2" data-title="Practice: lift">
+  {{prob:3}}
+  {{prob:4}}
+</section>
+
+<section class="page" id="n-practice3" data-title="Practice: graduate problems">
+  {{prob:5}}
+  {{prob:6}}
+</section>
+
+<section class="page" id="n-reference" data-title="Key equations and further reading">
+  <h2>Key equations</h2>
+  <div class="keyeq"><div><h3>Cylinder</h3>{{tex:surface}}{{tex:lifting}}</div><div><h3>Lift</h3>{{tex:kj}}{{tex:stag}}<h3>Acceleration</h3>{{tex:added}}</div></div>
+  <h3>Symbols</h3>
+  <table class="sym">
+    <tr><td>\(R\), \(\theta\)</td><td>radius, angle from the downstream direction</td><td>\(\Gamma\)</td><td>circulation, positive clockwise</td></tr>
+    <tr><td>\(\kappa\)</td><td>strength of the doublet</td><td>\(L'\), \(c_l\)</td><td>lift per unit span, lift coefficient with \(2R\)</td></tr>
+    <tr><td>\(\Omega\)</td><td>angular speed of a rotating cylinder</td><td>\(m_a\)</td><td>added mass</td></tr>
+  </table>
+  <h3>Go further</h3>
+  <ul class="refs"><li><b>Playground:</b> <a href="../playgrounds/lifting-cylinder.html">the lifting cylinder</a>. Drag its stagnation points.</li><li><b>Colab notebook:</b> <a href="{{notebook}}">forces by integration, the theorem on any contour, and added mass</a>, with exercises.</li><li>L. Prandtl and O. G. Tietjens, <i>Applied Hydro- and Aeromechanics</i>, McGraw-Hill, 1934 (Dover, 1957).</li><li>A. Roshko, “Experiments on the flow past a circular cylinder at very high Reynolds number,” <i>J. Fluid Mech.</i> 10, 1961, pp. 345–356.</li><li>J. D. Anderson, <i>Fundamentals of Aerodynamics</i>, McGraw-Hill. Lifting flow over a cylinder.</li></ul>
+</section>

@@ -81,7 +81,49 @@
     {
       "n": 2,
       "group": "Fundamentals",
-      "title": "Potential flow"
+      "title": "Potential flow",
+      "summary": "Flows without friction and vorticity, built from simple solutions, and where the lift of a body comes from.",
+      "sections": [
+        {
+          "slug": "elementary-flows",
+          "title": "Elementary Flows",
+          "level": "Undergraduate, with two graduate pages",
+          "summary": "Streams, sources, vortices and doublets, and the bodies and walls that appear when they are added.",
+          "description": "Plane potential flow by superposition: notes and slides to write on, live figures, practice problems with worked solutions and a Colab notebook. Pressure coefficient, elementary flows, half-body and Rankine oval, walls by images, axisymmetric bodies and sources on a surface.",
+          "playground": "potential-flow-builder",
+          "figure": "four",
+          "notebook": "notebooks/elementary-flows.ipynb",
+          "scripts": [
+            "potential.js"
+          ]
+        },
+        {
+          "slug": "lifting-cylinder",
+          "title": "The Lifting Cylinder",
+          "level": "Undergraduate, with two graduate pages",
+          "summary": "A doublet, a vortex and a stream: pressure, stagnation points, and the theorem that gives the lift of every wing section.",
+          "description": "Flow around a circular cylinder with and without circulation: notes and slides to write on, live figures, practice problems with worked solutions and a Colab notebook. d’Alembert’s paradox, the Kutta–Joukowski theorem, rotating cylinders and added mass.",
+          "playground": "lifting-cylinder",
+          "figure": "three",
+          "notebook": "notebooks/lifting-cylinder.ipynb",
+          "scripts": [
+            "potential.js"
+          ]
+        },
+        {
+          "slug": "complex-potential",
+          "title": "Complex Potential and Conformal Mapping",
+          "level": "Graduate",
+          "summary": "One complex function for a plane flow, forces from contour integrals, and the change of a circle into other shapes.",
+          "description": "Complex methods for plane potential flow: notes and slides to write on, live figures, practice problems with worked solutions and a Colab notebook. Complex velocity, corner flows, the circle theorem, Blasius’ theorem, the Joukowski mapping, leading-edge suction, Schwarz–Christoffel mapping and a vortex between walls.",
+          "playground": "lifting-cylinder",
+          "figure": "map",
+          "notebook": "notebooks/complex-potential.ipynb",
+          "scripts": [
+            "potential.js"
+          ]
+        }
+      ]
     },
     {
       "n": 3,
@@ -270,6 +312,32 @@
             "numerics.js",
             "pressures.js"
           ]
+        },
+        {
+          "slug": "proper-orthogonal-decomposition",
+          "title": "Proper Orthogonal Decomposition",
+          "level": "Graduate, with four pages for advanced undergraduates",
+          "summary": "The few velocity fields that carry most of the kinetic energy of an unsteady flow, how to compute them and what they do not tell.",
+          "description": "Proper orthogonal decomposition of unsteady flows: notes and slides to write on, live figures with a cylinder wake, practice problems with worked solutions, a playground and a Colab notebook. Energy inner product, method of snapshots, pairs of modes, Galerkin projection and spectral POD.",
+          "playground": "wake-modes",
+          "notebook": "notebooks/proper-orthogonal-decomposition.ipynb",
+          "scripts": [
+            "numerics.js",
+            "wake.js"
+          ]
+        },
+        {
+          "slug": "dynamic-mode-decomposition",
+          "title": "Dynamic Mode Decomposition",
+          "level": "Graduate, with five pages for advanced undergraduates",
+          "summary": "Frequencies, growth rates and their patterns from a series of snapshots, a forecast, and what sampling and noise do to them.",
+          "description": "Dynamic mode decomposition of unsteady flows: notes and slides to write on, live figures with a cylinder wake, practice problems with worked solutions, a playground and a Colab notebook. The best linear rule, eigenvalues, aliasing, delay coordinates, noise and total least squares, and Koopman theory.",
+          "playground": "dynamic-modes",
+          "notebook": "notebooks/dynamic-mode-decomposition.ipynb",
+          "scripts": [
+            "numerics.js",
+            "wake.js"
+          ]
         }
       ]
     },
@@ -311,7 +379,15 @@
       "summary": "Place sources, sinks, vortices and doublets in a stream and drag them. Watch the streamlines, the stagnation points and the body they make.",
       "description": "Interactive potential flow by superposition: drag sources, sinks, vortices and doublets in a uniform stream and see streamlines, stagnation points, dividing streamlines, half-bodies, Rankine ovals, cylinders, and walls by images.",
       "image_alt": "Streamlines of a source in a uniform stream, with its stagnation point and the half-body it makes, the pressure coefficient along the body and a table of strengths",
-      "section": "vorticity-and-circulation"
+      "section": "elementary-flows"
+    },
+    {
+      "slug": "lifting-cylinder",
+      "title": "Lifting Cylinder",
+      "summary": "Give a cylinder circulation and drag its stagnation points. See the pressure on the surface change and the lift grow, while the drag stays zero.",
+      "description": "Interactive lifting flow over a circular cylinder: streamlines, stagnation points on and off the surface, the pressure coefficient around the cylinder and the lift from the Kutta-Joukowski theorem for any circulation, free stream and radius.",
+      "image_alt": "Circular cylinder with circulation, its streamlines, stagnation points and pressure arrows, the pressure coefficient around the surface, the height of the stagnation point against circulation and a table of values",
+      "section": "lifting-cylinder"
     },
     {
       "slug": "thin-airfoil-theory",
@@ -422,6 +498,30 @@
       ]
     },
     {
+      "slug": "wake-modes",
+      "title": "Wake Modes",
+      "summary": "Take snapshots of a vortex street, find the modes with the most energy, and rebuild the flow from a few of them.",
+      "description": "Interactive proper orthogonal decomposition of the flow behind a cylinder at a Reynolds number of 100: choose the snapshots, the noise and the number of modes, and compare the rebuilt flow with the original.",
+      "image_alt": "Vortex street behind a cylinder, the same flow rebuilt from two modes, the first mode, the energies of the modes and the path of two coefficients",
+      "section": "proper-orthogonal-decomposition",
+      "scripts": [
+        "numerics.js",
+        "wake.js"
+      ]
+    },
+    {
+      "slug": "dynamic-modes",
+      "title": "Dynamic Modes",
+      "summary": "Let dynamic mode decomposition learn a vortex street from a few snapshots, read its eigenvalues, and test its forecast.",
+      "description": "Interactive dynamic mode decomposition of the flow behind a cylinder: choose the rank, the time step, the noise and the sensors, and compare the forecast with the real flow.",
+      "image_alt": "Vortex street behind a cylinder, the forecast of dynamic mode decomposition, a dynamic mode, the eigenvalues at the unit circle and the velocity at one point over time",
+      "section": "dynamic-mode-decomposition",
+      "scripts": [
+        "numerics.js",
+        "wake.js"
+      ]
+    },
+    {
       "slug": "atmospheric-entry",
       "title": "Atmospheric Entry",
       "summary": "Send a capsule into the atmosphere of the Earth or Mars. Change its angle, mass and lift, and watch the deceleration and the heating.",
@@ -473,6 +573,16 @@
       "Colab notebook: SVD and PCA",
       "https://colab.research.google.com/github/kursatkara/open-aerodynamics/blob/master/notebooks/svd-and-pca.ipynb",
       "Patterns in airfoil pressures, principal components, noise thresholds and moving fronts, in Python."
+    ],
+    [
+      "Colab notebook: proper orthogonal decomposition",
+      "https://colab.research.google.com/github/kursatkara/open-aerodynamics/blob/master/notebooks/proper-orthogonal-decomposition.ipynb",
+      "Modes of a cylinder wake, a Galerkin model of Burgers' equation and spectral POD, in Python."
+    ],
+    [
+      "Colab notebook: dynamic mode decomposition",
+      "https://colab.research.google.com/github/kursatkara/open-aerodynamics/blob/master/notebooks/dynamic-mode-decomposition.ipynb",
+      "Eigenvalues and forecast of a cylinder wake, one sensor, noise, and fitted exponentials with PyTorch."
     ],
     [
       "Colab notebook: ballistic entry",

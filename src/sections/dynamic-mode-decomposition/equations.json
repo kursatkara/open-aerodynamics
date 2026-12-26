@@ -1,0 +1,12 @@
+{
+  "map": "\\boldsymbol x_{k+1}\\approx\\mathbf A\\,\\boldsymbol x_k,\\qquad k=0,1,\\dots,m-1",
+  "two": "\\mathbf X_1=[\\boldsymbol x_0\\ \\boldsymbol x_1\\dots\\boldsymbol x_{m-1}],\\qquad\\mathbf X_2=[\\boldsymbol x_1\\ \\boldsymbol x_2\\dots\\boldsymbol x_m]",
+  "lsq": "\\min_{\\mathbf A}\\lVert\\mathbf X_2-\\mathbf A\\mathbf X_1\\rVert_F\\quad\\Rightarrow\\quad\\mathbf A=\\mathbf X_2\\mathbf X_1^{+}",
+  "sum": "\\boldsymbol x(t)\\approx\\sum_{j=1}^rb_j\\,\\boldsymbol\\phi_j\\,e^{\\omega_jt},\\qquad\\omega_j=\\frac{\\ln\\lambda_j}{\\Delta t}",
+  "rates": "g_j=\\frac{\\ln\\lvert\\lambda_j\\rvert}{\\Delta t},\\qquad f_j=\\frac{\\arg\\lambda_j}{2\\pi\\,\\Delta t}",
+  "small": "\\tilde{\\mathbf A}=\\mathbf U_r^{\\mathsf T}\\mathbf X_2\\mathbf V_r\\boldsymbol\\Sigma_r^{-1},\\qquad\\tilde{\\mathbf A}\\boldsymbol w_j=\\lambda_j\\boldsymbol w_j,\\qquad\\boldsymbol\\phi_j=\\mathbf U_r\\boldsymbol w_j",
+  "nyquist": "\\Delta t<\\frac1{2f_{\\max}}",
+  "delay": "x_{k+1}=2\\cos\\theta\\,x_k-x_{k-1},\\qquad\\theta=2\\pi f\\,\\Delta t",
+  "bias": "\\hat\\lambda\\approx\\frac{\\lambda}{1+\\sigma^2/s^2}",
+  "koopman": "\\frac d{dt}\\begin{bmatrix}x_1\\\\x_2\\\\x_1^2\\end{bmatrix}=\\begin{bmatrix}\\mu&0&0\\\\0&\\nu&-\\nu\\\\0&0&2\\mu\\end{bmatrix}\\begin{bmatrix}x_1\\\\x_2\\\\x_1^2\\end{bmatrix}"
+}

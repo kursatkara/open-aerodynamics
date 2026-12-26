@@ -1,0 +1,132 @@
+[
+  {
+    "title": "Weights",
+    "text": "<p>A fluctuation is known in two cells with the areas 2 and 1. At three times it is \\(1,\\,1,\\,-2\\) in the first cell and \\(3,\\,-3,\\,0\\) in the second. Find \\(\\lambda_1\\) and the share of the energy in the first mode.</p>",
+    "parts": [
+      {
+        "label": "\\(\\lambda_1\\)",
+        "unit": "",
+        "ans": 6,
+        "tol": 0.005
+      },
+      {
+        "label": "Share",
+        "unit": "%",
+        "ans": 60,
+        "tol": 0.01
+      }
+    ],
+    "hints": [
+      "The two time signals are perpendicular: \\(1(3)+1(-3)+(-2)(0)=0\\). So each mode lives in one cell.",
+      "For each cell, \\(\\lambda\\) is the area times the mean square of the signal."
+    ],
+    "solution": "<p>The signals are uncorrelated, so the correlation matrix is diagonal and each mode is one cell.</p><div class=\"eq\">\\[ \\lambda_A=\\frac{2(1+1+4)}3=4,\\qquad\\lambda_B=\\frac{1(9+9+0)}3=\\mathbf 6 \\]</div><p>The first mode is the second cell with \\(6/10=\\mathbf{60}\\%\\). The larger area of the first cell does not make up for its smaller amplitude.</p>"
+  },
+  {
+    "title": "A traveling wave",
+    "text": "<p>A wave of the amplitude \\(0.2U\\) travels along a line of the length \\(L=3D\\), which holds a whole number of wavelengths. What is \\(\\lambda_1\\), and how many modes are needed for all of the energy?</p>",
+    "parts": [
+      {
+        "label": "\\(\\lambda_1\\)",
+        "unit": "U²D",
+        "ans": 0.03,
+        "tol": 0.005
+      },
+      {
+        "label": "Modes",
+        "unit": "",
+        "ans": 2,
+        "tol": 0.001
+      }
+    ],
+    "hints": [
+      "Example 2 gives \\(\\lambda=A^2L/4\\)."
+    ],
+    "solution": "<div class=\"eq\">\\[ \\lambda_1=\\lambda_2=\\frac{A^2L}4=\\frac{0.2^2(3)}4=\\mathbf{{{v:p2}}}\\ U^2D \\]</div><p>Two modes hold everything. Check: \\(\\lambda_1+\\lambda_2=A^2L/2\\), the integral of the mean square \\(A^2/2\\) over the length.</p>"
+  },
+  {
+    "title": "Partly standing",
+    "text": "<p>\\(u'=3\\cos kx\\cos\\omega t+\\sin kx\\sin\\omega t\\), on whole wavelengths. Which share of the energy does the first mode carry?</p>",
+    "parts": [
+      {
+        "label": "Share",
+        "unit": "%",
+        "ans": 90,
+        "tol": 0.005
+      }
+    ],
+    "hints": [
+      "The two terms are already perpendicular in space and uncorrelated in time. This is the POD.",
+      "\\(\\lambda\\) is proportional to the square of the amplitude."
+    ],
+    "solution": "<div class=\"eq\">\\[ \\frac{\\lambda_1}{\\lambda_1+\\lambda_2}=\\frac{3^2}{3^2+1^2}=\\mathbf{90}\\% \\]</div><p>With \\(\\cos kx\\cos\\omega t=\\tfrac12[\\cos(kx-\\omega t)+\\cos(kx+\\omega t)]\\) this is a wave of the amplitude 2 to the right and one of the amplitude 1 to the left. Equal \\(\\lambda\\) mean a pure traveling wave, one single \\(\\lambda\\) means a standing wave, and all else lies between.</p>"
+  },
+  {
+    "title": "Memory",
+    "text": "<p>A simulation has one million cells with three velocity components, and 500 snapshots are stored in double precision (8 bytes for a number). How much memory do the matrix of all correlations between points and the matrix of the method of snapshots need?</p>",
+    "parts": [
+      {
+        "label": "\\(\\mathbf X\\mathbf X^{\\mathsf T}\\)",
+        "unit": "TB",
+        "ans": 72,
+        "tol": 0.01
+      },
+      {
+        "label": "\\(\\mathbf X^{\\mathsf T}\\mathbf W\\mathbf X\\)",
+        "unit": "MB",
+        "ans": 2,
+        "tol": 0.01
+      }
+    ],
+    "hints": [
+      "\\(N=3\\times10^6\\). One TB is \\(10^{12}\\) bytes."
+    ],
+    "solution": "<div class=\"eq\">\\[ N^2(8)=9\\times10^{12}(8)=\\mathbf{ {{v:p4.t}} }\\text{ TB},\\qquad M^2(8)=250{,}000(8)=\\mathbf 2\\text{ MB} \\]</div><p>The snapshots themselves need \\(NM(8)=12\\) GB, and only two of them have to be in memory at a time.</p>"
+  },
+  {
+    "title": "A Galerkin model",
+    "text": "<p>\\(u_t+Uu_x=\\nu u_{xx}\\) with \\(U=10\\) m/s and \\(\\nu=0.01\\) m²/s is projected on \\(\\cos kx\\) and \\(\\sin kx\\) with the wavelength 0.5 m. Find the growth rate and the frequency of the model.</p>",
+    "parts": [
+      {
+        "label": "Growth rate",
+        "unit": "1/s",
+        "ans": -1.579,
+        "tol": 0.01
+      },
+      {
+        "label": "Frequency",
+        "unit": "Hz",
+        "ans": 20,
+        "tol": 0.005
+      }
+    ],
+    "hints": [
+      "The matrix has the eigenvalues \\(-\\nu k^2\\pm iUk\\).",
+      "\\(k=2\\pi/0.5\\)"
+    ],
+    "solution": "<div class=\"eq\">\\[ k=\\frac{2\\pi}{0.5}={{v:p5.k}}\\text{ m}^{-1},\\qquad-\\nu k^2=\\mathbf{{{v:p5.s}}}\\text{ s}^{-1},\\qquad f=\\frac{Uk}{2\\pi}=\\mathbf{20}\\text{ Hz} \\]</div><p>If only \\(\\cos kx\\) is kept, the convective term gives nothing, since \\(\\cos kx\\) and its derivative are perpendicular. The model decays at the same rate and does not oscillate: half of a pair cannot travel.</p>"
+  },
+  {
+    "title": "Blocks for spectral POD",
+    "text": "<p>A velocity field is recorded at 1000 Hz, 10,240 samples in all. Spectral POD uses blocks of 256 samples that overlap by half. What are the frequency resolution and the number of blocks?</p>",
+    "parts": [
+      {
+        "label": "\\(\\Delta f\\)",
+        "unit": "Hz",
+        "ans": 3.906,
+        "tol": 0.01
+      },
+      {
+        "label": "\\(N_b\\)",
+        "unit": "",
+        "ans": 79,
+        "tol": 0.001
+      }
+    ],
+    "hints": [
+      "A new block starts every 128 samples.",
+      "\\(N_b=(N-N_o)/(N_f-N_o)\\) with the overlap \\(N_o\\)."
+    ],
+    "solution": "<div class=\"eq\">\\[ \\Delta f=\\frac{1000}{256}=\\mathbf{{{v:p6.f}}}\\text{ Hz},\\qquad N_b=\\frac{10{,}240-128}{256-128}=\\mathbf{ {{v:p6.b}} } \\]</div><p>Overlapping blocks are not fully independent, so 79 blocks average less well than 79 separate ones. Blocks of 512 samples would halve \\(\\Delta f\\) and leave 39 blocks.</p>"
+  }
+]
