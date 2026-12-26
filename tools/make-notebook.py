@@ -24,7 +24,7 @@ def make(source):
     def code(text):
         cells.append(nbformat.v4.new_code_cell(text.strip("\n")))
 
-    exec(compile(source.read_text(encoding="utf-8"), str(source), "exec"), {"md": md, "code": code})
+    exec(compile(source.read_text(encoding="utf-8"), str(source), "exec"), {"md": md, "code": code, "ROOT": ROOT})
     nb = nbformat.v4.new_notebook(cells=cells, metadata={
         "kernelspec": {"display_name": "Python 3", "language": "python", "name": "python3"},
         "language_info": {"name": "python"}, "colab": {"provenance": [], "toc_visible": True}})
