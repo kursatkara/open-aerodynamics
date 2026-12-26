@@ -1,0 +1,251 @@
+<!-- Buildings in the wind. The pattern is that of thin-airfoil-theory. -->
+
+<section class="page" id="n-idea" data-title="The idea">
+  <div class="first">
+  <p class="eyebrow">Atmospheric and urban wind</p>
+  <h1>Buildings in the Wind</h1>
+  <dl class="facts"><div><dt>Level</dt><dd>Undergraduate, with two graduate pages.</dd></div><div><dt>Before you start</dt><dd><a href="wind-near-the-ground.html">Wind near the ground</a>: profile, gust. <a href="separation-and-drag-reduction.html">Separation</a>: blunt bodies.</dd></div><div><dt>Afterwards you can</dt><dd>name the vortices around a building, estimate the load on a window and on the foundation, find the wind speed that makes a tower sway, and say where it is windy at its foot.</dd></div></dl>
+  </div>
+  <div class="r"><div>
+    <h2>The idea</h2>
+    <p>A wing keeps the flow attached. A building cannot: the air has to turn around a sharp edge, and it separates there. Behind the edges lie large zones with slow, turbulent air. The difference between the high pressure in front and the low pressure in these zones is the load of the wind.</p>
+    <p>The edge fixes the point of separation. So the flow around a sharp building hardly depends on the Reynolds number. A model of 20 cm in a wind tunnel shows what a house of 20 m does.</p>
+  </div><aside>Round towers are different. Their point of separation moves with the Reynolds number and with the roughness of the surface, and the model does not show the real drag without special care.</aside></div>
+  {{fig:around}}
+  <div class="r"><div>
+    <p>These are mean streamlines from our own LES of a cube in a turbulent wind. The cube is as high as {{v:c.n}} cells. A photo of smoke at one moment looks much wilder.</p>
+  </div><aside>Side view: the plane through the middle. Top view: a plane close to the ground.</aside></div>
+</section>
+
+<section class="slide title" id="s-title" data-title="Buildings in the wind">
+  <p class="eyebrow">Atmospheric and urban wind</p>
+  <h2>Buildings in the Wind</h2>
+  <p class="big">Sharp edges, large loads, and a windy corner.</p>
+  {{fig:around}}
+</section>
+
+<section class="page" id="n-cube" data-title="Around a cube">
+  <h2>Around a cube</h2>
+  <div class="r"><div>
+    <p>Follow the figure from left to right:</p>
+    <ol>
+      <li><b>Stagnation point.</b> It does not lie in the middle of the front wall but at about 0.7 of its height, because the wind is faster at the top.</li>
+      <li><b>Downwash.</b> Below this point the air flows down the wall, against its own wind near the ground. It brings fast air from above to the street.</li>
+      <li><b>Horseshoe vortex.</b> At the foot of the wall this air rolls up and is carried around both sides of the building.</li>
+      <li><b>Roof and side walls.</b> The flow separates at the front edges. Below it lies fast rotating air with very low pressure.</li>
+      <li><b>Wake.</b> Behind the building the air flows back. The point where the flow comes down to the ground again is the point of <b>reattachment</b>.</li>
+    </ol>
+    <table class="words">
+      <tr><th></th><th>our LES</th><th>published LES</th></tr>
+      <tr><td>cells for the height \(h\)</td><td>{{v:c.n}}</td><td>32</td></tr>
+      <tr><td>\(h/z_0\)</td><td>{{v:c.j}}</td><td>600</td></tr>
+      <tr><td>stagnation point, \(z/h\)</td><td>{{v:c.s}}</td><td>0.73</td></tr>
+      <tr><td>reattachment behind the cube, \(x/h\)</td><td>{{v:c.r}}</td><td>1.56</td></tr>
+      <tr><td>reattachment on the roof, \(x/h\)</td><td>{{v:c.t}}</td><td>0.75</td></tr>
+    </table>
+    <p>Stagnation point and pressure in front agree. Our wake is a third longer, and with 12 cells the thin backflow on the roof is not seen at all: the air next to the roof only slows down. This is a typical result of a coarse grid. The backflow at the side walls is there.</p>
+    <h3>Try this</h3>
+    <p>Hold a book upright on a table and blow at it with a hair dryer. Find the horseshoe with a thread.</p>
+  </div><aside><p>The published LES is by H. C. Lim, T. G. Thomas and I. P. Castro (2009). They also measured the flow in a wind tunnel, with 80 mm cubes.</p><p>In a smooth, uniform wind the wake is much longer. Turbulence in the wind mixes the wake with the flow around it and shortens it.</p></aside></div>
+  <p class="space"></p>
+</section>
+
+<section class="page" id="n-pressure" data-title="Pressure on the walls">
+  <h2>Pressure on the walls</h2>
+  <div class="r"><div>
+    <p>We compare the pressure with the dynamic pressure of the undisturbed wind at the height of the roof, \(U_h\):</p>
+    {{eq:cp}}
+  </div><aside>\(p_\infty\) is the pressure far away at the same height, \(\rho=1.25\) kg/m³ the density that wind engineers use.</aside></div>
+  {{fig:press}}
+  <div class="r"><div>
+    <p>Only the front wall is pushed. Roof, side walls and back are pulled outward. This is why storms take roofs off and glass falls out, not in. The highest suction lies close behind the front edges and corners.</p>
+    <p>For a wall, both sides count. The pressure inside follows from the openings: an open window in the front wall raises it, one at the back lowers it.</p>
+    {{eq:net}}
+    <h3>Example 1: the pull on a window</h3>
+    <p class="problem">Gust \(U_h=30\) m/s. A window of 3 m² lies in the side wall near the front edge, \(C_{p,e}=-1.2\). A window in the front wall is open: \(C_{p,i}=+0.6\). Find the force.</p>
+    <p>\(q_h=0.5(1.25)(30^2)={{v:e1.q}}\) Pa. \(F=(-1.2-0.6)(563)(3)=\mathbf{{{v:e1.f}}}\) N, outward. With the front window closed and \(C_{p,i}=-0.2\) it is only \(\mathbf{{{v:e1.g}}}\) N.</p>
+  </div><aside><p>These are mean values. The peaks at one point are two to four times higher for a second or less, and they decide the glass.</p><p>Standards give values for each zone of wall and roof. Use these for a design, not our example.</p></aside></div>
+</section>
+
+<section class="slide" id="s-pressure" data-title="Pressure on the walls">
+  <h2>Which wall is pushed, which is pulled?</h2>
+  {{fig:press}}
+  <p class="ask">You open a window in the front wall. What happens to the load on the roof?</p>
+</section>
+
+<section class="page" id="n-force" data-title="The load on the foundation">
+  <h2>The load on the foundation</h2>
+  <div class="r"><div>
+    <p>Add the strips from the ground to the roof. With the power law \(U=U_h(z/h)^\alpha\) and a force coefficient \(C_f\) that is based on the dynamic pressure at each height:</p>
+    {{eq:base}}
+    {{eq:moment}}
+  </div><aside>\(C_f\) is 2.1 for a very long square bar in a steady wind, 1.2 for a round one, and 1.1 to 1.5 for real square buildings. Air flows over the roof and fills the wake. Turbulence helps too.</aside></div>
+  {{fig:load}}
+  <div class="r"><div>
+    <h3>Example 2: a tower of 100 m</h3>
+    <p class="problem">\(h=100\) m, \(b=30\) m, \(U_h=35\) m/s, \(\alpha=0.2\), \(C_f=1.3\). Find force and moment at the ground.</p>
+    <p>\(q_h={{v:e2.q}}\) Pa. \(F=\dfrac{766(3000)(1.3)}{1.4}=\mathbf{{{v:e2.f}}}\) MN. \(M=F(100)\dfrac{1.4}{2.4}=\mathbf{{{v:e2.m}}}\) MNm.</p>
+    <p>The force grows with \(h^{1+2\alpha}\) and the moment with \(h^{2+2\alpha}\). A tower of twice the height, with the same wind at 100 m, has \(2^{2.4}={{v:e2.r}}\) times the moment. For tall buildings the wind, and not the weight, decides the frame.</p>
+  </div><aside><p>The resultant acts at \(h\,\dfrac{1+2\alpha}{2+2\alpha}\), above the middle.</p><p>Not all gusts cover the whole building at one time. Standards include this, and the sway, in one factor.</p></aside></div>
+</section>
+
+<section class="slide" id="s-force" data-title="Live: the load on the foundation">
+  <h2>How strong must the foundation be?</h2>
+  {{fig:load}}
+</section>
+
+<section class="page" id="n-shedding" data-title="Vortices that push from side to side">
+  <h2>Vortices that push from side to side</h2>
+  <div class="r"><div>
+    <p>Behind a tall building the vortices do not leave from both sides at once. They leave in turn, left, right, left. Each one pulls the building to its side. The frequency follows the Strouhal number:</p>
+    {{eq:strouhal}}
+    <p>If this frequency meets a natural frequency \(f_1\) of the building, the building begins to swing <b>across</b> the wind. The speed for this is the <b>critical speed</b>:</p>
+    {{eq:critical}}
+  </div><aside>\(St\approx0.2\) for a circle below the drag crisis and 0.12 for a square. For a rough estimate of a tall building: \(f_1\approx46/h\) (EN 1991-1-4), \(f_1\) in Hz and \(h\) in m.</aside></div>
+  {{fig:sway}}
+  <div class="r"><div>
+    <h3>Example 3: chimney and tower</h3>
+    <p class="problem">(a) A steel chimney, \(b=2\) m, round, \(f_1=1.0\) Hz. (b) A square tower, \(h=300\) m, \(b=40\) m. (c) The same height with \(b=20\) m. Find the critical speeds.</p>
+    <p>(a) \(1.0(2)/0.2=\mathbf{{{v:e3.a}}}\) m/s. This wind blows every week. (b) \(f_1={{v:e3.f}}\) Hz, \(U_c=0.153(40)/0.12=\mathbf{{{v:e3.b}}}\) m/s, very rare. (c) \(\mathbf{{{v:e3.c}}}\) m/s: a normal storm at 300 m. Slender towers need a remedy.</p>
+    <p><b>Remedies.</b> Change the width with the height, so that each part sheds at its own frequency. Cut or round the corners. Open some floors. Add a damper: a heavy mass near the top that swings against the building. Chimneys get a spiral strake.</p>
+  </div><aside><p>When the building moves by more than a few percent of \(b\), the vortices follow the motion over a range of speeds. This is called <b>lock-in</b>.</p><p>In the figure the force is the same at all heights and the motion does not change the vortices. It shows trends only.</p></aside></div>
+</section>
+
+<section class="slide" id="s-sway" data-title="Live: when does the tower sway?">
+  <h2>When does the tower sway?</h2>
+  {{fig:sway}}
+</section>
+
+<section class="slide" id="s-strouhal" data-title="The critical speed">
+  <h2>The critical speed</h2>
+  <div class="c2 w">
+    <div>
+      {{tex:strouhal}}
+      {{tex:critical}}
+      <p class="ask">Is a wider tower safer from vortices, or a narrower one?</p>
+    </div>
+    <div class="space"><span>Round chimney, \(b=2\) m, \(f_1=1\) Hz. Critical speed?</span></div>
+  </div>
+</section>
+
+<section class="page" id="n-foot" data-title="At the foot of a tower">
+  <h2>At the foot of a tower</h2>
+  <div class="r"><div>
+    <p>A tall building stands in the fast wind above its neighbors and brings some of it down. The figure shows our LES of a square tower with \(h=4b\). Colors give the size of the mean horizontal velocity close to the ground, divided by its value without the tower.</p>
+  </div><aside>For a tower 25 m wide and 100 m high, one cell is 2.5 m and the plane lies {{v:t.z}} m above the ground. The mean of the left and the right half is shown.</aside></div>
+  {{fig:foot}}
+  <div class="r"><div>
+    <p>The ratio reaches {{v:t.max}} at the two front corners, and {{v:t.area}} of the area shown has more than 1.5. The reason is the wind near the roof. Its dynamic pressure drives the air down the wall and around the corners, where this velocity is {{v:t.roof}} \(U_h\). Without the tower the wind at this place is only {{v:t.low}} \(U_h\), because the ground is rough. Close behind the tower, and in front of it, the mean velocity is small.</p>
+    <h3>Example 4: the café at the corner</h3>
+    <p class="problem">Without the tower the mean wind of the year at the place is 3.0 m/s, with \(k=2\). At the corner it is 1.5 times faster. How often does it exceed 5 m/s, before and after?</p>
+    <p>Before: \(e^{-(\pi/4)(5/3)^2}=\mathbf{{{v:e4.a}}}\)%. After, with 4.5 m/s: \(e^{-(\pi/4)(5/4.5)^2}=\mathbf{{{v:e4.b}}}\)%. A place to sit became a place to walk through quickly.</p>
+    <p><b>What helps:</b> a wide, low base around the tower that catches the downwash, a canopy above the door, trees and screens, and doors away from the corners. The ratio belongs to one wind direction. A real study sums over all of them.</p>
+  </div><aside><p>Only one cell lies fully below the plane, and the tower fills 4% of the cross-section. Take the largest ratio as an estimate.</p><p>A cup anemometer averages the speed with all its gusts. At the corners this ratio is nearly the same, in the wakes it is higher.</p><p>The mean ratio is not all. People feel gusts. Where the mean is low and the air turbulent, the gust can still be strong.</p><p>Steady RANS is good where the wind is fast, and poor in the wakes, where it is slow.</p></aside></div>
+</section>
+
+<section class="slide" id="s-foot" data-title="At the foot of a tower">
+  <h2>Where would you put the café?</h2>
+  {{fig:foot}}
+</section>
+
+<section class="page" id="n-wake" data-title="The wake of a tower">
+  <p class="eyebrow">Graduate</p>
+  <h2>The wake of a tower</h2>
+  <div class="r"><div>
+    <p>A tower is not a long bar. Its wake is ruled by three flows: the vortices that leave the sides in turn, the flow over the roof that comes down behind it, and the horseshoe at the ground. Air from the roof fills the wake. The shedding is weaker near the top, and the wake is shorter than that of a long bar.</p>
+  </div><aside>For \(h/b\) below about 2 the flow over the roof wins. Then regular shedding is hard to find. The cube of this section has none that is regular.</aside></div>
+  {{fig:spectrum}}
+  <div class="r"><div>
+    <p>The spectrum of the side velocity beside the wake has a hill at \(St=f\,b/U_h={{v:t.st}}\). Along the axis, at the same height, the side velocity shows nearly the same frequency. The streamwise velocity on the axis would show twice this value: it feels the vortices of both sides.</p>
+    <p>The hill is broad, not a needle. The wind changes its speed all the time, and each speed has its own frequency. Turbulence also breaks the vortices along the height. A tower in a rough wind is pushed less regularly than in a smooth one. This is one reason why a test in uniform, smooth flow is on the wrong side for some buildings and too severe for others.</p>
+    <h3>Example 5: how long must the run be?</h3>
+    <p class="problem">\(b=25\) m, \(U_h=20\) m/s, \(St=0.10\). How many shedding cycles are in ten minutes? For an error of 5% in the rms value of the side force, with about 200 independent samples: how long?</p>
+    <p>\(f=0.10(20)/25={{v:e5.f}}\) Hz: \(\mathbf{{{v:e5.n}}}\) cycles. If each cycle is one sample, 200 cycles are \(\mathbf{{{v:e5.t}}}\) minutes. At model scale 1:250 and 10 m/s, this is \(\mathbf{{{v:e5.m}}}\) s.</p>
+  </div><aside><p>The rms value of a Gaussian signal has the relative error \(1/\sqrt{2N}\) for \(N\) independent samples: 5% for \(N=200\). See <a href="trusting-a-simulation.html">trusting a simulation</a>.</p><p>\({{v:t.cyc}}\) cycles are in our record. So the height of the hill is not well known, its place is.</p></aside></div>
+</section>
+
+<section class="page" id="n-simulate" data-title="Simulating one building">
+  <p class="eyebrow">Graduate</p>
+  <h2>Simulating one building</h2>
+  <div class="r"><div>
+    <p>The Architectural Institute of Japan compared simulations with wind tunnels and field data, and wrote rules for steady RANS that many now use as a first check (Y. Tominaga and coworkers, 2008):</p>
+    <table class="words">
+      <tr><th></th><th>rule</th><th>our cube</th><th>our tower</th></tr>
+      <tr><td>blockage: frontal area over area of the domain</td><td>&lt; 3%</td><td>{{v:s.bc}}%</td><td>{{v:s.bt}}%</td></tr>
+      <tr><td>free space to each side and above</td><td>\(5h\)</td><td>{{v:s.lc}}</td><td>{{v:s.lt}}</td></tr>
+      <tr><td>space behind the building</td><td>\(10h\)</td><td>{{v:s.oc}}</td><td>{{v:s.ot}}</td></tr>
+      <tr><td>cells for each side of the building</td><td>\(\ge10\)</td><td>12</td><td>10</td></tr>
+      <tr><td>cells between ground and the height of interest</td><td>\(\ge3\)</td><td></td><td>{{v:s.k}}</td></tr>
+    </table>
+    <p>Our runs are lessons and not studies: they keep some of these rules and break others. A study would add a finer grid and a larger box, and compare with a measurement.</p>
+    <p><b>What LES needs in addition.</b> The rules above were made for RANS. Three more points matter for LES:</p>
+    <ol>
+      <li><b>Turbulent inflow</b> with the right profile, intensity and length scale, that reaches the building unchanged. Run the empty domain first, and quote the wind <b>at the place of the building</b>, not at the inlet. This is a section of its own.</li>
+      <li><b>Cells at the edges.</b> The free shear layers behind the front edges are thin. Ten cells for a side give the mean load, but not the peaks of the pressure at the roof edge. The published LES with 32 cells found these.</li>
+      <li><b>Time.</b> Count shedding cycles and the large eddies that arrive, not time steps.</li>
+    </ol>
+    <h3>Example 6: a grid for one tower</h3>
+    <p class="problem">\(b=30\) m, \(h=120\) m. The domain has \(20b\times12b\) on the ground and is \(12b\) high. Cells of \(b/20\) in a box \(4b\times3b\times5b\) around the tower, \(b/5\) elsewhere. How many cells? How many with \(b/20\) everywhere?</p>
+    <p>Fine: \(60\times20^3={{v:e6.a}}\) million. Rest: \((2880-60)\times5^3={{v:e6.b}}\) million. Together \(\mathbf{{{v:e6.c}}}\) million, against \(\mathbf{{{v:e6.d}}}\) million.</p>
+  </div><aside><p>An immersed or voxel grid makes sharp, upright walls exact if they lie on cell faces. Turn the building by 30° and they become steps. See <a href="walls-in-les.html">walls in LES</a>.</p><p>Reynolds number: above about \(U_hh/\nu=2\times10^4\) the mean flow around sharp buildings hardly changes. The fluctuations of the pressure still do (Lim, Thomas and Castro).</p></aside></div>
+</section>
+
+<section class="slide" id="s-wake" data-title="The wake of a tower">
+  <h2>A frequency in the noise</h2>
+  {{fig:spectrum}}
+  <p class="ask">Why is the hill broad?</p>
+</section>
+
+<section class="slide" id="s-summary" data-title="Summary">
+  <h2>What we know now</h2>
+  <div class="c2">
+    <div>
+      <ul>
+        <li>Edges fix the separation.</li>
+        <li>Front pushed, all other walls pulled.</li>
+        <li>\(M\sim h^{2+2\alpha}\)</li>
+      </ul>
+    </div>
+    <div>
+      <ul>
+        <li>\(U_c=f_1b/St\)</li>
+        <li>Corners are windy, wakes are not.</li>
+      </ul>
+      <p class="ask">A new tower goes up next to an old one. What changes for the old one?</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="s-blank" data-title="Work space">
+  <div class="space tall"><span>Work space</span></div>
+</section>
+
+<section class="page" id="n-practice1" data-title="Practice: loads">
+  <h2>Practice</h2>
+  <p class="intro">Work on the page, then enter your answer. Each problem has hints and a full solution.</p>
+  {{prob:1}}
+  {{prob:2}}
+</section>
+
+<section class="page" id="n-practice2" data-title="Practice: vortices">
+  {{prob:3}}
+  {{prob:4}}
+</section>
+
+<section class="page" id="n-practice3" data-title="Practice: comfort and simulation">
+  {{prob:5}}
+  {{prob:6}}
+</section>
+
+<section class="page" id="n-reference" data-title="Key equations and further reading">
+  <h2>Key equations</h2>
+  <div class="keyeq"><div><h3>Pressure</h3>{{tex:cp}}<h3>Load at the ground</h3>{{tex:base}}{{tex:moment}}</div><div><h3>Vortices</h3>{{tex:strouhal}}{{tex:critical}}</div></div>
+  <h3>Symbols</h3>
+  <table class="sym">
+    <tr><td>\(h\), \(b\)</td><td>height and width of the building</td><td>\(U_h\), \(q_h\)</td><td>wind speed and dynamic pressure at the roof</td></tr>
+    <tr><td>\(C_p\), \(C_f\)</td><td>pressure and force coefficient</td><td>\(\alpha\)</td><td>exponent of the wind profile</td></tr>
+    <tr><td>\(f_s\), \(f_1\)</td><td>frequency of the vortices, natural frequency</td><td>\(St\), \(U_c\)</td><td>Strouhal number, critical speed</td></tr>
+  </table>
+  <h3>Go further</h3>
+  <ul class="refs"><li><b>Playground:</b> <a href="../playgrounds/the-tower-that-sways.html">the tower that sways</a>.</li><li><b>Colab notebook:</b> <a href="{{notebook}}">loads, sway, comfort, and the pressure around our cube</a>, with exercises.</li><li>H. C. Lim, T. G. Thomas and I. P. Castro, “Flow around a cube in a turbulent boundary layer: LES and experiment,” <i>Journal of Wind Engineering and Industrial Aerodynamics</i> 97, 2009.</li><li>Y. Tominaga and coworkers, “AIJ guidelines for practical applications of CFD to pedestrian wind environment around buildings,” <i>Journal of Wind Engineering and Industrial Aerodynamics</i> 96, 2008.</li><li>H. Mittal, A. Sharma and A. Gairola, “A review on the study of urban wind at the pedestrian level around buildings,” <i>Journal of Building Engineering</i> 18, 2018.</li><li>EN 1991-1-4, <i>Eurocode 1: Actions on structures, wind actions</i>, 2005.</li><li>J. D. Holmes and S. Bekele, <i>Wind Loading of Structures</i>, CRC Press, 2020.</li></ul>
+</section>

@@ -1,0 +1,8 @@
+{
+  "cp": "C_p=\\frac{p-p_\\infty}{q_h},\\qquad q_h=\\tfrac12\\rho\\,U_h^2",
+  "net": "F=(C_{p,e}-C_{p,i})\\,q_h\\,A",
+  "base": "F=\\int_0^h\\tfrac12\\rho\\,U^2\\,b\\,C_f\\,dz=\\frac{q_h\\,b\\,h\\,C_f}{1+2\\alpha}",
+  "moment": "M=\\int_0^h\\tfrac12\\rho\\,U^2\\,b\\,C_f\\,z\\,dz=F\\,h\\,\\frac{1+2\\alpha}{2+2\\alpha}",
+  "strouhal": "f_s=St\\,\\frac{U_h}{b}",
+  "critical": "U_c=\\frac{f_1\\,b}{St}"
+}
