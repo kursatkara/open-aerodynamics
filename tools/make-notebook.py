@@ -30,8 +30,9 @@ def make(source):
         "language_info": {"name": "python"}, "colab": {"provenance": [], "toc_visible": True}})
     for i, c in enumerate(nb.cells):
         c["id"] = f"cell-{i:02d}"
-        for p in ("numpy", "scipy", "sympy", "matplotlib"):
-            c.source = c.source.replace(f"@{p}@", im.version(p))
+        for p in ("numpy", "scipy", "sympy", "matplotlib", "torch"):
+            if f"@{p}@" in c.source:
+                c.source = c.source.replace(f"@{p}@", im.version(p).split("+")[0])
     NotebookClient(nb, timeout=300).execute()
     for c in nb.cells:                       # the times of this run would change the file each time
         c.metadata.pop("execution", None)

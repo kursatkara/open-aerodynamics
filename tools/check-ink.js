@@ -2,7 +2,7 @@
 /* Writes on the notes and the slides with a simulated Pencil in Chromium, at the size of a 12.9-inch iPad, and checks what a reader
    relies on: strokes land where they are drawn, are kept after a reload, can be undone and erased, a hand and a finger do not write,
    a held line becomes straight, and in both PDFs every mark sits on the same text as on the screen, also when the browser breaks
-   the lines of the page elsewhere. */
+   the lines of the page elsewhere. With slugs after the command only these sections are checked. */
 const fs = require('fs'), { chromium } = require('playwright'), { OUT, sections } = require('./build.js'), { serve } = require('./serve.js'), { PDFDocument, PDFRawStream, PDFArray, decodePDFRawStream } = require('../src/vendor/pdf-lib.min.js');
 const bad = []; let done = 0; const ok = (c, t) => { done++; if (!c) bad.push(t); }, close = (a, b, d) => Math.abs(a - b) <= d;
 // the boxes [x0, y0, x1, y1] of the paths that export.js added to a page, in units of the page from its top left corner
@@ -15,7 +15,7 @@ function paths(page, unit) {
 }
 (async () => {
   const { url, close: stop } = await serve(OUT), browser = await chromium.launch();
-  for (const S of sections) {
+  for (const S of sections.filter(s => process.argv.length < 3 || process.argv.includes(s.slug))) {
     const ctx = await browser.newContext({ viewport: { width: 1024, height: 1366 }, hasTouch: true, serviceWorkers: 'block' }), page = await ctx.newPage(), cdp = await ctx.newCDPSession(page), at = `${S.slug}: `; page.on('pageerror', e => bad.push(at + e.message));
     const wait = () => page.evaluate(() => Reader.ready), open = async h => { await page.goto(url + `learn/${S.slug}.html${h}`); await wait(); };
     const pen = (type, x, y, buttons = 1, pointerType = 'pen') => cdp.send('Input.dispatchMouseEvent', { type, x, y, button: type === 'mouseMoved' && !buttons ? 'none' : 'left', buttons, clickCount: 1, pointerType, force: 0.5 });

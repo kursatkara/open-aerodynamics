@@ -44,6 +44,27 @@
       "summary": "Lift and moment of a wing section: what the shape of the airfoil does, and what the boundary layer changes.",
       "sections": [
         {
+          "slug": "airfoil-shapes-and-forces",
+          "title": "Airfoil Shapes and Forces",
+          "level": "Undergraduate, with two graduate pages",
+          "summary": "The names and numbers of airfoils, and how pressure and friction add up to lift, drag and moment.",
+          "description": "Airfoil geometry and aerodynamic forces: notes and slides to write on, live figures, practice problems with worked solutions, a playground and a Colab notebook. NACA 4-digit airfoils, pressure and force coefficients, center of pressure, aerodynamic center, similarity, and forces from a wake survey.",
+          "playground": "airfoil-forces",
+          "notebook": "notebooks/airfoil-shapes-and-forces.ipynb"
+        },
+        {
+          "slug": "circulation-and-kutta-condition",
+          "title": "Circulation and the Kutta Condition",
+          "level": "Undergraduate, with two graduate pages",
+          "summary": "Why one circulation is right, how it gives the lift, and what an airfoil leaves behind when it starts.",
+          "description": "Circulation, the Kutta–Joukowski theorem, the Kutta condition and the starting vortex: notes and slides to write on, live figures, practice problems with worked solutions, a playground and a Colab notebook.",
+          "playground": "joukowski-airfoil",
+          "notebook": "notebooks/circulation-and-kutta-condition.ipynb",
+          "scripts": [
+            "potential.js"
+          ]
+        },
+        {
           "slug": "thin-airfoil-theory",
           "title": "Thin Airfoil Theory",
           "level": "Undergraduate, with two graduate pages",
@@ -51,6 +72,15 @@
           "description": "Thin airfoil theory: notes and slides to write on, live figures, practice problems with worked solutions, a playground and a Colab notebook. The vortex sheet, symmetric and cambered airfoils, flaps, leading-edge suction, and a comparison with measured data.",
           "playground": "thin-airfoil-theory",
           "notebook": "notebooks/thin-airfoil-theory.ipynb"
+        },
+        {
+          "slug": "panel-methods",
+          "title": "Panel Methods",
+          "level": "Undergraduate, with two graduate pages",
+          "summary": "The flow around any airfoil from one system of linear equations, how good the answer is, and what it leaves out.",
+          "description": "Vortex panel methods: notes and slides to write on, live figures, practice problems with worked solutions, a playground and a Colab notebook. Influence of a panel, the linear system with the Kutta condition, convergence, comparison with measured pressures, and the integral equation behind it.",
+          "playground": "panel-method",
+          "notebook": "notebooks/panel-methods.ipynb"
         }
       ]
     },
@@ -139,7 +169,36 @@
     {
       "n": 15,
       "group": "Data, AI and quantum methods",
-      "title": "Data-driven aerodynamics"
+      "title": "Data-driven aerodynamics",
+      "summary": "Laws, patterns and predictions from measured and computed flows, and how far they can be trusted.",
+      "sections": [
+        {
+          "slug": "least-squares",
+          "title": "Fitting Data with Least Squares",
+          "level": "Undergraduate, with two graduate pages",
+          "summary": "From a table of measurements to a lift slope or a drag polar, with the uncertainty of every coefficient and a fair test of the model.",
+          "description": "Least squares for aerodynamic data: notes and slides to write on, live figures, practice problems with worked solutions, a playground and a Colab notebook. Normal equations, projection, confidence intervals, overfitting and cross-validation, QR factorization and ridge regression, with NACA 0012 wind-tunnel data.",
+          "playground": "curve-fitting",
+          "notebook": "notebooks/least-squares.ipynb",
+          "scripts": [
+            "numerics.js",
+            "ladson.js"
+          ]
+        },
+        {
+          "slug": "svd-and-pca",
+          "title": "Patterns in Data: SVD and PCA",
+          "level": "Undergraduate, with two graduate pages",
+          "summary": "How to split a table of data into patterns ordered by size, keep the few that matter, and tell them from noise.",
+          "description": "The singular value decomposition and principal component analysis for aerodynamic data: notes and slides to write on, live figures, practice problems with worked solutions, a playground and a Colab notebook. Low-rank approximation, airfoil pressures, principal axes, the pseudoinverse, noise thresholds and moving fronts.",
+          "playground": "pressure-modes",
+          "notebook": "notebooks/svd-and-pca.ipynb",
+          "scripts": [
+            "numerics.js",
+            "pressures.js"
+          ]
+        }
+      ]
     },
     {
       "n": 16,
@@ -154,12 +213,40 @@
   ],
   "playgrounds": [
     {
+      "slug": "airfoil-forces",
+      "title": "Airfoil Forces",
+      "summary": "Shape an airfoil, read its forces as areas between pressure curves, and take the moment about any point of the chord.",
+      "description": "Interactive forces on an airfoil: change camber, thickness and angle of attack, read normal and axial force as areas of the pressure coefficient, and drag the point about which the moment is taken.",
+      "image_alt": "Airfoil with arrows for the pressure on its surface, the pressure coefficient plotted over x and over z with the areas that give normal and axial force, a table of coefficients, and the moment against the lift",
+      "section": "airfoil-shapes-and-forces"
+    },
+    {
+      "slug": "joukowski-airfoil",
+      "title": "Joukowski Airfoil",
+      "summary": "Turn a lifting cylinder into an airfoil. Move the circle to change thickness and camber, and use the Kutta condition to find the circulation.",
+      "description": "Interactive Joukowski transformation: a lifting cylinder mapped to an airfoil with matching streamlines, the Kutta condition at the trailing edge, the exact pressure coefficient, lift and moment, and the lift curve against thin airfoil theory.",
+      "image_alt": "Circle with streamlines beside the Joukowski airfoil it maps to, the pressure coefficient along the chord, the lift coefficient against angle of attack and a table of values",
+      "section": "circulation-and-kutta-condition"
+    },
+    {
       "slug": "thin-airfoil-theory",
       "title": "Thin Airfoil Theory",
       "summary": "Bend a camber line and turn a flap. Read lift and moment from the coefficients A₀, A₁ and A₂, and check them against a panel method.",
       "description": "Interactive thin airfoil theory: drag the camber line of a NACA 4-digit airfoil and a plain flap, and compare lift, moment and center of pressure with a vortex panel method.",
       "image_alt": "Airfoil with its camber line and vortex sheet, the load along the chord from thin airfoil theory and from a panel method, two lift curves and a table with the coefficients",
       "section": "thin-airfoil-theory"
+    },
+    {
+      "slug": "panel-method",
+      "title": "Panel Method",
+      "summary": "Drag an airfoil into shape and watch its pressure distribution, lift, pitching moment and critical Mach number follow.",
+      "description": "Interactive vortex panel method: shape an airfoil by dragging points on its surface and read the pressure coefficient, lift, pitching moment, critical Mach number, and estimates of transition and separation.",
+      "image_alt": "Airfoil with streamlines and points to drag, its pressure coefficient along the chord from a vortex panel method, and a table with lift, moment and critical Mach number",
+      "section": "panel-methods",
+      "scripts": [
+        "boundary.js",
+        "layers.js"
+      ]
     },
     {
       "slug": "mach-waves-sonic-boom",
@@ -184,13 +271,62 @@
         "gas.js",
         "gas-names.js"
       ]
+    },
+    {
+      "slug": "curve-fitting",
+      "title": "Curve Fitting",
+      "summary": "Fit a polynomial to measured lift or drag, move a point, add a penalty, and see which degree predicts best.",
+      "description": "Interactive least squares with wind-tunnel data of the NACA 0012: choose the degree of the polynomial, the range of the data and a ridge penalty, and compare the error at the points with the leave-one-out error.",
+      "image_alt": "Measured drag polar with a fitted parabola, its residuals and confidence band, the two errors against the degree of the polynomial, and a table of results",
+      "section": "least-squares",
+      "scripts": [
+        "numerics.js",
+        "ladson.js"
+      ]
+    },
+    {
+      "slug": "pressure-modes",
+      "title": "Pressure Modes",
+      "summary": "Rebuild the pressure on an airfoil from a few singular vectors, add noise, and find how many patterns the data contain.",
+      "description": "Interactive singular value decomposition of airfoil pressures: choose the number of modes, the noise, the camber and the thickness, subtract the mean, and compare the rebuilt pressure with the data.",
+      "image_alt": "Pressure on an airfoil rebuilt from singular vectors, the singular values on a logarithmic scale, the first modes along the chord, and a table of results",
+      "section": "svd-and-pca",
+      "scripts": [
+        "numerics.js",
+        "pressures.js"
+      ]
     }
   ],
   "tools": [
     [
+      "Colab notebook: airfoil shapes and forces",
+      "https://colab.research.google.com/github/kursatkara/open-aerodynamics/blob/master/notebooks/airfoil-shapes-and-forces.ipynb",
+      "Draw a NACA airfoil, integrate pressures, and count the holes that this needs."
+    ],
+    [
+      "Colab notebook: circulation and the Kutta condition",
+      "https://colab.research.google.com/github/kursatkara/open-aerodynamics/blob/master/notebooks/circulation-and-kutta-condition.ipynb",
+      "All flows around a Joukowski airfoil, and a sudden start with its wake of vortices."
+    ],
+    [
       "Colab notebook: thin airfoil theory",
       "https://colab.research.google.com/github/kursatkara/open-aerodynamics/blob/master/notebooks/thin-airfoil-theory.ipynb",
       "Coefficients for any camber line, a discrete-vortex check, and exercises, in Python."
+    ],
+    [
+      "Colab notebook: panel methods",
+      "https://colab.research.google.com/github/kursatkara/open-aerodynamics/blob/master/notebooks/panel-methods.ipynb",
+      "A vortex panel method in PyTorch, its tests, and gradients through the solver."
+    ],
+    [
+      "Colab notebook: least squares",
+      "https://colab.research.google.com/github/kursatkara/open-aerodynamics/blob/master/notebooks/least-squares.ipynb",
+      "Fits of measured lift and drag, their uncertainty, cross-validation and ridge regression, in Python."
+    ],
+    [
+      "Colab notebook: SVD and PCA",
+      "https://colab.research.google.com/github/kursatkara/open-aerodynamics/blob/master/notebooks/svd-and-pca.ipynb",
+      "Patterns in airfoil pressures, principal components, noise thresholds and moving fronts, in Python."
     ],
     [
       "Slide Writer",

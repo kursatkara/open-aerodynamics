@@ -29,7 +29,9 @@ const fs = require('fs'), path = require('path'), { chromium } = require('playwr
     await ctx.close();
   }
   (ids.todo || []).forEach(([f, g, h]) => { if (!ids[g].includes(h) && !['slides', 'notes'].includes(h)) bad.push(`${f}: no #${h} in ${g}`); });
-  const ctx = await browser.newContext(), p = await ctx.newPage(); await p.goto(url); await p.evaluate(() => navigator.serviceWorker.ready); await p.waitForFunction(() => caches.keys().then(k => k.some(n => n.startsWith('open-aerodynamics-')))); await p.waitForFunction(() => navigator.serviceWorker.controller); await close();
+  const ctx = await browser.newContext(), p = await ctx.newPage(); await p.goto(url); await p.evaluate(() => navigator.serviceWorker.ready); await p.waitForFunction(() => caches.keys().then(k => k.some(n => n.startsWith('open-aerodynamics-')))); await p.waitForFunction(() => navigator.serviceWorker.controller);
+  // the PDFs of a section are kept when it is opened
+  const pdf = `learn/${site.cover}-notes.pdf`, has = () => p.evaluate(f => caches.match(f, { ignoreSearch: true }).then(r => !!r), pdf); if (await has()) bad.push('offline: a PDF was kept before its section was opened'); await p.goto(url + `learn/${site.cover}.html`); await p.waitForFunction(f => caches.match(f, { ignoreSearch: true }).then(r => !!r), '../' + pdf, { timeout: 10000 }).catch(() => bad.push('offline: the PDF of an opened section is not kept')); await close();
   for (const f of ['', ...files]) { try { await p.goto(url + f); if (!(await p.title()).includes(site.name)) bad.push(`offline: ${f} is empty`); } catch (e) { bad.push(`offline: ${f}: ${e.message.split('\n')[0]}`); } }
   await browser.close(); if (bad.length) { console.error([...new Set(bad)].join('\n')); process.exit(1); } console.log(`check-pages: ${files.length} pages passed, wide and phone, and without a connection`);
 })().catch(e => { console.error(e); process.exit(1); });

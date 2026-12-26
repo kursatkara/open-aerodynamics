@@ -1,0 +1,17 @@
+{
+  "svd": "\\mathbf X=\\mathbf U\\boldsymbol\\Sigma\\mathbf V^{\\mathsf T}=\\sum_{j=1}^{k}\\sigma_j\\,\\boldsymbol u_j\\boldsymbol v_j^{\\mathsf T}",
+  "pair": "\\mathbf X\\boldsymbol v_j=\\sigma_j\\boldsymbol u_j,\\qquad\\mathbf X^{\\mathsf T}\\boldsymbol u_j=\\sigma_j\\boldsymbol v_j",
+  "eig": "\\mathbf X^{\\mathsf T}\\mathbf X\\,\\boldsymbol v_j=\\sigma_j^2\\,\\boldsymbol v_j,\\qquad\\mathbf X\\mathbf X^{\\mathsf T}\\boldsymbol u_j=\\sigma_j^2\\,\\boldsymbol u_j",
+  "trunc": "\\mathbf X_r=\\sum_{j=1}^r\\sigma_j\\,\\boldsymbol u_j\\boldsymbol v_j^{\\mathsf T},\\qquad\\lVert\\mathbf X-\\mathbf X_r\\rVert_F^2=\\sum_{j>r}\\sigma_j^2",
+  "energy": "E_r=\\frac{\\sum_{j\\le r}\\sigma_j^2}{\\sum_j\\sigma_j^2}",
+  "cp": "C_p(s,\\alpha)=1-\\left[a(s)\\cos\\alpha+b(s)\\sin\\alpha\\right]^2",
+  "cp3": "C_p=\\left(1-\\frac{a^2+b^2}2\\right)-\\frac{a^2-b^2}2\\cos2\\alpha-ab\\,\\sin2\\alpha",
+  "cov": "\\mathbf C=\\frac1{n-1}\\,\\mathbf X'\\mathbf X'^{\\mathsf T}=\\mathbf U\\,\\frac{\\boldsymbol\\Sigma^2}{n-1}\\,\\mathbf U^{\\mathsf T}",
+  "scores": "\\boldsymbol a_j=\\boldsymbol u_j^{\\mathsf T}\\mathbf X'=\\sigma_j\\boldsymbol v_j^{\\mathsf T}",
+  "axes": "\\mu_{1,2}=\\frac{\\overline{u'^2}+\\overline{v'^2}}2\\pm\\sqrt{\\left(\\frac{\\overline{u'^2}-\\overline{v'^2}}2\\right)^2+\\overline{u'v'}^2}",
+  "angle": "\\tan2\\theta=\\frac{2\\,\\overline{u'v'}}{\\overline{u'^2}-\\overline{v'^2}}",
+  "pinv": "\\hat{\\boldsymbol c}=\\sum_{j}\\frac{\\boldsymbol u_j^{\\mathsf T}\\boldsymbol y}{\\sigma_j}\\,\\boldsymbol v_j",
+  "floor": "\\sigma_{\\text{noise}}\\approx s\\left(\\sqrt m+\\sqrt n\\right)",
+  "gd": "\\tau=\\omega(\\beta)\\,\\sqrt m\\,s",
+  "omega": "\\omega(\\beta)=\\sqrt{2(\\beta+1)+\\frac{8\\beta}{\\beta+1+\\sqrt{\\beta^2+14\\beta+1}}}"
+}

@@ -1,0 +1,332 @@
+<!-- One source for the notes and the slides. The comment at the top of ../thin-airfoil-theory/section.html lists what can be used. -->
+
+<!-- ===================================================== the idea ===================================================== -->
+<section class="page" id="n-idea" data-title="The idea">
+  <div class="first">
+    <p class="eyebrow">Data-driven aerodynamics</p>
+    <h1>Patterns in Data: SVD and PCA</h1>
+    <dl class="facts">
+      <div><dt>Level</dt><dd>Undergraduate. Two pages near the end are for graduate students.</dd></div>
+      <div><dt>Before you start</dt><dd>Matrix multiplication and least squares. Eigenvalues are repeated here.</dd></div>
+      <div><dt>Afterwards you can</dt><dd>split a table of data into patterns ordered by their importance, keep the few that matter, and say how large the error is.</dd></div>
+    </dl>
+  </div>
+  <div class="r"><div>
+    <h2>The idea</h2>
+    <p>We compute the pressure at 100 points on an airfoil at {{v:n}} angles of attack and write the results as the columns of a matrix. That is 1700 numbers. But the curves look alike. How many different patterns do they really contain?</p>
+  </div><aside>NACA 2412, inviscid panel method, \(\alpha=-4^\circ\) to \(12^\circ\) in steps of \(1^\circ\). Thick lines are the upper surface.</aside></div>
+  {{fig:stack}}
+  <div class="r"><div>
+    <p>The <b>singular value decomposition</b> (SVD) answers this. It writes any matrix as a sum of simple patterns, ordered by size. The size of pattern \(j\) is the <b>singular value</b> \(\sigma_j\). Here three are not zero. All {{v:n}} curves are combinations of three patterns, and three weights per curve replace 100 numbers.</p>
+    <p>The SVD is behind least squares on the computer, behind modes of unsteady flows, and behind the reduced models of the next sections.</p>
+  </div></div>
+</section>
+
+<section class="slide title" id="s-title" data-title="Patterns in data: SVD and PCA">
+  <p class="eyebrow">Data-driven aerodynamics</p>
+  <h2>Patterns in Data: SVD and PCA</h2>
+  <p class="big">How many different patterns does a table of data contain?</p>
+  {{fig:stack}}
+</section>
+
+<!-- ===================================================== the SVD ===================================================== -->
+<section class="page" id="n-svd" data-title="The decomposition">
+  <h2>The decomposition</h2>
+  <div class="r"><div>
+    <p><b>Eigenvectors, repeated.</b> A square matrix \(\mathbf C\) turns most vectors. The ones that it only stretches are its eigenvectors: \(\mathbf C\boldsymbol v=\mu\boldsymbol v\). For a symmetric matrix they are perpendicular to each other and the eigenvalues \(\mu\) are real.</p>
+    <p>A table of data is not square. It maps a vector \(\boldsymbol v\) of \(n\) weights to a vector \(\mathbf X\boldsymbol v\) of \(m\) values. We now need two sets of perpendicular unit vectors, one on each side:</p>
+    {{eq:pair}}
+    <p>All of them together give the <b>singular value decomposition</b> of the \(m\times n\) matrix \(\mathbf X\), with \(k=\min(m,n)\):</p>
+    {{eq:svd}}
+    <p>Every matrix has one. \(\mathbf U\) and \(\mathbf V\) have perpendicular columns of length one, and \(\boldsymbol\Sigma\) is diagonal with \(\sigma_1\ge\sigma_2\ge\dots\ge0\). The number of nonzero \(\sigma_j\) is the <b>rank</b>.</p>
+  </div><aside>For pressures: \(\boldsymbol u_j\) is a pattern along the surface, \(\boldsymbol v_j\) says how much of it each angle of attack contains, and \(\sigma_j\) is its size.</aside></div>
+  <h3>How to find it</h3>
+  <div class="r"><div>
+    <p>Insert one equation of {{ref:pair}} into the other. Both sets are eigenvectors of symmetric matrices, and the eigenvalues are \(\sigma_j^2\):</p>
+    {{eq:eig}}
+    <p>This is good for small examples by hand. A computer works on \(\mathbf X\) directly, because forming \(\mathbf X^{\mathsf T}\mathbf X\) loses all singular values below about \(10^{-8}\sigma_1\).</p>
+  </div><aside>The signs are free: \(-\boldsymbol u_j\) and \(-\boldsymbol v_j\) give the same product. Two programs may return different signs.</aside></div>
+</section>
+
+<section class="slide" id="s-svd" data-title="The decomposition">
+  <h2>Every matrix is a sum of simple patterns</h2>
+  <div class="c2 w"><div>
+    {{eq:svd}}
+    {{eq:pair}}
+    {{eq:eig}}
+  </div><div>
+    <p class="tag">Pressures on an airfoil</p>
+    <ul><li>\(\boldsymbol u_j\): a pattern along the surface</li><li>\(\sigma_j\): its size</li><li>\(\boldsymbol v_j\): how much of it each angle contains</li></ul>
+    <p class="ask">What does the matrix look like when only \(\sigma_1\) is not zero?</p>
+  </div></div>
+</section>
+
+<section class="page" id="n-geometry" data-title="The picture behind it">
+  <h2>The picture behind it: a circle becomes an ellipse</h2>
+  <p>A matrix maps the unit circle to an ellipse. The half axes of the ellipse are \(\sigma_1\boldsymbol u_1\) and \(\sigma_2\boldsymbol u_2\). They are the images of \(\boldsymbol v_1\) and \(\boldsymbol v_2\), which are perpendicular too.</p>
+  {{fig:ellipse}}
+  <h3>Example 1: by hand</h3>
+  <div class="r"><div>
+    <p class="problem">Find the SVD of \(\mathbf X=\begin{bmatrix}4&amp;0\\3&amp;5\end{bmatrix}\) and its best approximation of rank one.</p>
+    <table><tr><th>Step</th><th>Result</th></tr>
+      <tr><td>\(\mathbf X^{\mathsf T}\mathbf X\)</td><td>\(\begin{bmatrix}25&amp;15\\15&amp;25\end{bmatrix}\)</td></tr>
+      <tr><td>eigenvalues \(25\pm15\)</td><td>\(\sigma_1=\sqrt{40}={{v:e1.s1}},\quad\sigma_2=\sqrt{10}={{v:e1.s2}}\)</td></tr>
+      <tr><td>eigenvectors</td><td>\(\boldsymbol v_1=\tfrac1{\sqrt2}(1,1),\quad\boldsymbol v_2=\tfrac1{\sqrt2}(1,-1)\)</td></tr>
+      <tr><td>\(\boldsymbol u_1=\mathbf X\boldsymbol v_1/\sigma_1\)</td><td>\(\tfrac1{\sqrt5}(1,2)\)</td></tr>
+      <tr><td>\(\mathbf X_1=\sigma_1\boldsymbol u_1\boldsymbol v_1^{\mathsf T}\)</td><td>\(\begin{bmatrix}2&amp;2\\4&amp;4\end{bmatrix}\)</td></tr></table>
+  </div><aside>Check: \(\sigma_1\sigma_2=20=\lvert\det\mathbf X\rvert\), and \(\sigma_1^2+\sigma_2^2=50\), the sum of all squared entries.<br>The approximation misses \(\sigma_2/\sqrt{50}={{v:e1.rel}}\) of the size of \(\mathbf X\).</aside></div>
+</section>
+
+<section class="slide" id="s-geometry" data-title="A circle becomes an ellipse">
+  <h2>A circle becomes an ellipse</h2>
+  {{fig:ellipse}}
+</section>
+
+<section class="slide" id="s-example1" data-title="Example 1">
+  <h2>Example 1: by hand</h2>
+  <p>Find the SVD of \(\mathbf X=\begin{bmatrix}4&amp;0\\3&amp;5\end{bmatrix}\) and its best approximation of rank one.</p>
+  <div class="space tall"><span>Solution</span></div>
+  <p class="foot">Answers: \(\sigma_1={{v:e1.s1}}\), \(\sigma_2={{v:e1.s2}}\), \(\mathbf X_1=\begin{bmatrix}2&amp;2\\4&amp;4\end{bmatrix}\)</p>
+</section>
+
+<!-- ===================================================== truncation ===================================================== -->
+<section class="page" id="n-trunc" data-title="Keep what matters">
+  <h2>Keep what matters</h2>
+  <div class="r"><div>
+    <p>Stop the sum after \(r\) terms. The error is known at once from the singular values that were left out:</p>
+    {{eq:trunc}}
+    <p>\(\lVert\mathbf X\rVert_F\) is the <b>Frobenius norm</b>, the root of the sum of all squared entries. No other matrix of rank \(r\) comes closer to \(\mathbf X\). This is the <b>Eckart–Young theorem</b>. The share of the squares that is kept is often called the energy:</p>
+    {{eq:energy}}
+    <p>It is an energy in the physical sense only when the data are velocities. A common choice is the smallest \(r\) with \(E_r\ge99\%\). It is a habit, not a law: a pattern with a small share may still carry the physics of interest.</p>
+  </div><aside>To store \(\mathbf X_r\) takes \(r(m+n+1)\) numbers in place of \(mn\) (problem 4).</aside></div>
+  <h3>Why three patterns for the airfoil?</h3>
+  <div class="r"><div>
+    <p>The flow of the panel method is a sum of solutions: the flow at \(\alpha=0^\circ\) times \(\cos\alpha\) and the one at \(\alpha=90^\circ\) times \(\sin\alpha\). The velocity along the surface coordinate \(s\) is therefore \(a(s)\cos\alpha+b(s)\sin\alpha\), and with Bernoulli’s equation</p>
+    {{eq:cp}}
+    <p>Written with the double angle, this is</p>
+    {{eq:cp3}}
+    <p>Three functions of \(\alpha\), each times a pattern along the surface: \(1\), \(\cos2\alpha\) and \(\sin2\alpha\). So the rank is three for any airfoil with thickness and for three or more angles. The SVD found this without knowing the equations.</p>
+    <table><tr><th>\(j\)</th><td>1</td><td>2</td><td>3</td><td>4</td></tr>
+      <tr><th>\(\sigma_j\)</th><td>{{v:s1}}</td><td>{{v:s2}}</td><td>{{v:s3}}</td><td>\({{v:s4}}\)</td></tr>
+      <tr><th>share of \(\sum\sigma_j^2\)</th><td>{{v:E1}}%</td><td>{{v:E2}}%</td><td>{{v:E3}}%</td><td>0</td></tr></table>
+  </div><aside>In a real flow the boundary layer changes with \(\alpha\), and near stall the flow separates. Then more singular values are not zero.</aside></div>
+</section>
+
+<section class="slide" id="s-trunc" data-title="Keep what matters">
+  <h2>The best approximation of rank \(\boldsymbol r\)</h2>
+  <div class="c2 w"><div>
+    {{eq:trunc}}
+    {{eq:energy}}
+    <p><b>Eckart–Young:</b> no matrix of rank \(r\) comes closer.</p>
+  </div><div>
+    <p class="tag">Pressures of the NACA 2412</p>
+    <table><tr><td>\(j\)</td><td>\(\sigma_j\)</td><td>share</td></tr>
+      <tr><td>1</td><td>{{v:s1}}</td><td>{{v:E1}}%</td></tr>
+      <tr><td>2</td><td>{{v:s2}}</td><td>{{v:E2}}%</td></tr>
+      <tr><td>3</td><td>{{v:s3}}</td><td>{{v:E3}}%</td></tr>
+      <tr><td>4</td><td>\({{v:s4}}\)</td><td>0</td></tr></table>
+  </div></div>
+</section>
+
+<section class="slide" id="s-three" data-title="Why three patterns?">
+  <h2>Why exactly three patterns?</h2>
+  <p>The potential flow is a sum of two solutions, one for \(\alpha=0^\circ\) and one for \(90^\circ\):</p>
+  {{eq:cp}}
+  <div class="space"><span>Use \(\cos^2\alpha=\tfrac12(1+\cos2\alpha)\) and collect the functions of \(\alpha\)</span></div>
+  <p class="ask">What would a separated flow do to the number of patterns?</p>
+</section>
+
+<section class="page" id="n-explore" data-title="See it change">
+  <h2>See it change: rank and noise</h2>
+  <p>Now with random errors in every pressure, as in an experiment. Small dots are the data at one angle, the orange curve is rebuilt from \(r\) singular vectors.</p>
+  {{fig:rank}}
+  <div class="r"><div>
+    <h3>Try this</h3>
+    <ol>
+      <li>Go from \(r=0\) to 3 without noise. Which feature of the curve appears with each step?</li>
+      <li>With noise 0.20, compare \(r=3\) and \(r=8\). At which rank is the rebuilt curve closest to the dashed one?</li>
+      <li>Raise the noise to 0.40. How many singular values still stand above the threshold?</li>
+    </ol>
+  </div><aside>With noise 0.20 the error of the data is {{v:n.17}}. With three vectors it falls to {{v:n.3}}, by the factor {{v:n.gain}}. The noise is spread over all {{v:n}} patterns, the signal only over three.</aside></div>
+  <div class="lines"><span>What I found</span></div>
+</section>
+
+<section class="slide" id="s-live" data-title="Live: rank and noise">
+  <h2>Too few patterns give the wrong peak, too many bring back the noise</h2>
+  {{fig:rank}}
+</section>
+
+<!-- ===================================================== PCA ===================================================== -->
+<section class="page" id="n-pca" data-title="Principal components">
+  <h2>Principal component analysis</h2>
+  <div class="r"><div>
+    <p>Often we want to know how data <b>vary</b>, not how large they are. So we first subtract the mean of each row. With \(\mathbf X'=\mathbf X-\bar{\boldsymbol x}\boldsymbol 1^{\mathsf T}\), where \(\boldsymbol 1\) is a vector of ones, the matrix of variances and covariances and its eigenvectors are</p>
+    {{eq:cov}}
+    <p><b>Principal component analysis</b> (PCA) is the SVD of the data without their mean: here \(\mathbf X'=\mathbf U\boldsymbol\Sigma\mathbf V^{\mathsf T}\). The direction \(\boldsymbol u_1\) has the largest variance of all directions, \(\boldsymbol u_2\) the largest of all that are perpendicular to it, and so on. The coordinates of the data in these directions are the <b>scores</b>:</p>
+    {{eq:scores}}
+    <p>For the airfoil, the mean takes over the constant pattern. Two components remain, with {{v:c1}}% and {{v:c2}}% of the variance.</p>
+  </div><aside>If the rows have different units, such as pressure and temperature, the result depends on the units. Divide each row by its standard deviation, or by a physical scale, and say which.</aside></div>
+  <h3>Example 2: principal axes of velocity fluctuations</h3>
+  <p class="problem">A probe in a boundary layer gives \(\overline{u'^2}=4\), \(\overline{v'^2}=1\) and \(\overline{u'v'}=-1.2\) m²/s². Find the principal axes.</p>
+  {{eq:axes}}
+  <div class="pair">{{fig:cloud}}<div>
+    <p>\(2.5\pm{{v:e2.h}}\), so \(\mu_1=\mathbf{{{v:e2.1}}}\) and \(\mu_2=\mathbf{{{v:e2.2}}}\) m²/s². The first component has {{v:e2.p}}% of the variance.</p>
+    {{eq:angle}}
+    <p>\(\tan2\theta=-2.4/3\), so \(\theta=\mathbf{{{v:e2.t}}^\circ}\): fast fluid moves toward the wall, slow fluid away from it.</p>
+  </div></div>
+</section>
+
+<section class="slide" id="s-pca" data-title="Principal components">
+  <h2>PCA is the SVD of data without their mean</h2>
+  <div class="c2"><div>
+    {{eq:cov}}
+    {{eq:scores}}
+    <ul><li>\(\boldsymbol u_1\): the direction of the largest variance</li><li>Subtract the mean of each row first</li><li>Different units? Scale first, and say how</li></ul>
+  </div><div>{{fig:cloud}}</div></div>
+</section>
+
+<section class="slide" id="s-example2" data-title="Example 2">
+  <h2>Example 2: principal axes of velocity fluctuations</h2>
+  <p>\(\overline{u'^2}=4\), \(\overline{v'^2}=1\), \(\overline{u'v'}=-1.2\) m²/s². Find the variances along the principal axes and the angle of the first one.</p>
+  <div class="space tall"><span>Solution</span></div>
+  <p class="foot">Answers: {{v:e2.1}} and {{v:e2.2}} m²/s², \({{v:e2.t}}^\circ\)</p>
+</section>
+
+<!-- ===================================================== least squares ===================================================== -->
+<section class="page" id="n-lsq" data-title="Least squares again">
+  <h2>Least squares again, and the condition number</h2>
+  <div class="r"><div>
+    <p>With \(\mathbf A=\mathbf U\boldsymbol\Sigma\mathbf V^{\mathsf T}\) the solution of the least-squares problem \(\mathbf A\boldsymbol c\approx\boldsymbol y\) can be read off term by term:</p>
+    {{eq:pinv}}
+    <p>The data are projected on \(\boldsymbol u_j\), divided by \(\sigma_j\), and turned into coefficients along \(\boldsymbol v_j\). A small \(\sigma_j\) amplifies every error in \(\boldsymbol y\). This is why the condition number \(\kappa=\sigma_1/\sigma_n\) matters. If some \(\sigma_j\) is zero, leave its term out. The result is the shortest of all solutions, and the matrix that produces it is the <b>pseudoinverse</b>.</p>
+  </div><aside>Ridge regression multiplies each term by \(\sigma_j^2/(\sigma_j^2+\lambda)\). Leaving out small \(\sigma_j\) is the same idea with a sharp limit.</aside></div>
+  <div class="key"><b>To remember.</b>
+    <ol><li>The SVD writes a matrix as \(\sum\sigma_j\boldsymbol u_j\boldsymbol v_j^{\mathsf T}\), the largest pattern first.</li><li>The first \(r\) terms are the best approximation of rank \(r\), and the error is \(\sqrt{\sum_{j&gt;r}\sigma_j^2}\).</li><li>PCA is the SVD after the mean has been subtracted. The variances are \(\sigma_j^2/(n-1)\).</li><li>The patterns are directions of large variance. They need not be separate physical mechanisms.</li></ol></div>
+  <h3>What the patterns are not</h3>
+  <div class="r"><div>
+    <p>The patterns \(\boldsymbol u_j\) are forced to be perpendicular. Nature is not. For the airfoil, none of them is “the pattern of camber” or “the pattern of thickness”. They are combinations of the three functions in {{ref:cp3}}, and they change when other angles are included. Together they span the right space. One by one they may mean little.</p>
+  </div><aside>Two equal singular values leave the directions undetermined: any rotation of the pair fits as well. We meet this in the wake of a cylinder.</aside></div>
+  <div class="lines"><span>Notes</span></div>
+</section>
+
+<section class="slide" id="s-lsq" data-title="Least squares again">
+  <h2>Small singular values amplify errors</h2>
+  <div class="c2 w"><div>
+    {{eq:pinv}}
+    <p>Project the data on \(\boldsymbol u_j\), divide by \(\sigma_j\), and add \(\boldsymbol v_j\) with this weight.</p>
+    <p>\(\kappa=\sigma_1/\sigma_n\): the largest amplification.</p>
+  </div><div class="space"><span>Insert \(\mathbf A=\mathbf U\boldsymbol\Sigma\mathbf V^{\mathsf T}\) into \(\mathbf A^{\mathsf T}\mathbf A\boldsymbol c=\mathbf A^{\mathsf T}\boldsymbol y\)</span></div></div>
+</section>
+
+<!-- ===================================================== graduate ===================================================== -->
+<section class="page" id="n-noise" data-title="Graduate: signal or noise?">
+  <p class="eyebrow">Graduate</p>
+  <h2>Which singular values are noise?</h2>
+  <div class="r"><div>
+    <p>Let \(\mathbf X\) be a matrix of low rank plus independent errors with the standard deviation \(s\). A matrix of pure noise has singular values too, and random matrix theory says how large they get. For large \(m\) and \(n\) the biggest one is close to</p>
+    {{eq:floor}}
+    <p>A singular value below this floor cannot be told from noise. But a value slightly above it is not worth keeping either, because the noise has turned its vectors \(\boldsymbol u_j\) and \(\boldsymbol v_j\). Gavish and Donoho asked which limit \(\tau\) gives the smallest error of the rebuilt matrix. For known \(s\), \(m\ge n\) and \(\beta=n/m\):</p>
+    {{eq:gd}}
+    {{eq:omega}}
+    <p>Keep the terms with \(\sigma_j&gt;\tau\). For a square matrix \(\omega=4/\sqrt3\).</p>
+  </div><aside>The result holds in the limit of large matrices with fixed \(\beta\) and rank, for independent errors of equal size.</aside></div>
+  <h3>Example 3: the pressures with noise</h3>
+  <div class="r"><div>
+    <p class="problem">\(m=100\), \(n=17\), \(s=0.2\). Which of the measured singular values {{v:n.s3}} \((j=3)\) and {{v:n.s4}} \((j=4)\) should be kept?</p>
+    <p>The floor is \(0.2(\sqrt{100}+\sqrt{17})={{v:n.floor}}\). With \(\beta=0.17\), \(\omega={{v:n.om}}\) and \(\tau={{v:n.om}}(10)(0.2)=\mathbf{{{v:n.th}}}\). The third is kept, the fourth is not. This is the right rank, found from the noisy data alone.</p>
+  </div></div>
+  <h3>When \(s\) is unknown</h3>
+  <div class="r"><div>
+    <p>If \(\mathbf X\) has low rank, most singular values are noise, and their median tells \(s\). For a square matrix this leads to the simple rule \(\tau=2.858\,\sigma_{\text{median}}\). Errors in experiments are often correlated: neighboring vectors in particle image velocimetry share pixels, and pressure lines have a common reference. Correlated noise has a few large singular values, and this rule does not apply. The safest test is to repeat the experiment. Patterns that are physics return, those of noise do not.</p>
+  </div><aside>Better than cutting is shrinking: each \(\sigma_j\) is reduced by the part that noise has added to it.</aside></div>
+</section>
+
+<section class="slide" id="s-noise" data-title="Graduate: signal or noise?">
+  <p class="eyebrow">Graduate</p>
+  <h2>A threshold for the singular values</h2>
+  <div class="c2"><div>
+    {{eq:floor}}
+    <p>The largest singular value of pure noise.</p>
+    <div class="eq">\[ \tau=\omega(\beta)\sqrt m\,s,\qquad\beta=n/m \]</div>
+    <p>Best limit for the rebuilt matrix; \(\omega(1)=4/\sqrt3\) for a square matrix, \(\omega(0.17)={{v:n.om}}\).</p>
+  </div><div class="space"><span>Example 3: \(m=100\), \(n=17\), \(s=0.2\), \(\sigma_3={{v:n.s3}}\), \(\sigma_4={{v:n.s4}}\)</span></div></div>
+</section>
+
+<section class="page" id="n-front" data-title="Graduate: what moves is hard to compress">
+  <p class="eyebrow">Graduate</p>
+  <h2>What moves is hard to compress</h2>
+  <div class="r"><div>
+    <p>A shock that moves with the angle of attack, a gust front, or a vortex that drifts: one shape at many positions. A human sees a single pattern. The SVD does not, because it only adds fixed patterns with varying weights.</p>
+  </div><aside>60 snapshots of \(\tfrac12\left[1+\tanh\frac{x-c}{w}\right]\) with the front at \(c=0.2\) to \(0.8\); widths \(w=0.1\), 0.03 and 0.003; mean subtracted.</aside></div>
+  {{fig:front}}
+  <div class="r"><div>
+    <p>To keep 99% of the variance takes {{v:fr0}} modes for the thick front, {{v:fr1}} for the thinner one and {{v:fr2}} for the very thin one. The reason is known: the singular values of a family of functions fall fast when the functions depend smoothly on the parameter. Smooth here means relative to the distance the front travels. For a jump that moves, \(\sigma_j\) falls only like \(1/j\), and no linear method can do better.</p>
+    <p>In approximation theory this limit is called the <b>Kolmogorov \(\boldsymbol n\)-width</b>: the largest error over all functions of the family, with the best linear space of \(n\) dimensions. If it falls slowly, a reduced model built on any set of fixed modes needs many of them.</p>
+    <p>There are three ways out:</p>
+    <ul>
+      <li><b>Align first.</b> Shift each snapshot so that the fronts coincide, then apply the SVD. The position becomes a separate variable.</li>
+      <li><b>Split the domain.</b> Use separate modes near the shock and away from it.</li>
+      <li><b>Leave linear spaces.</b> An autoencoder maps the data to a curved surface of few dimensions. The last section of this topic does this.</li>
+    </ul>
+  </div><aside>A wave that repeats, such as \(\sin(kx-\omega t)\), is an exception: two modes are enough, since it equals \(\sin kx\cos\omega t-\cos kx\sin\omega t\).</aside></div>
+</section>
+
+<section class="slide" id="s-front" data-title="Graduate: moving fronts">
+  <p class="eyebrow">Graduate</p>
+  <h2>One shape at many positions needs many modes</h2>
+  {{fig:front}}
+  <p class="ask">A shock moves over a wing. How would you help the SVD?</p>
+</section>
+
+<section class="slide" id="s-summary" data-title="Summary">
+  <h2>Summary</h2>
+  <div class="c2 w"><div>
+    {{eq:svd}}
+    {{eq:trunc}}
+    {{eq:cov}}
+  </div><div>
+    <ul><li>A matrix is a sum of patterns, the largest first.</li><li>The first \(r\) give the best approximation of rank \(r\).</li><li>PCA: subtract the mean, then the SVD.</li><li>Noise is spread over all patterns, the signal over few.</li><li>Moving fronts need many patterns.</li></ul>
+  </div></div>
+</section>
+
+<section class="slide" id="s-board" data-title="Empty slide">
+  <div class="space all"><span>Work space</span></div>
+</section>
+
+<!-- ===================================================== practice ===================================================== -->
+<section class="page" id="n-practice1" data-title="Practice: an SVD by hand and the energy">
+  <h2>Practice</h2>
+  <p class="intro">Work on the page, then enter your answer. Each problem has hints and a full solution.</p>
+  {{prob:1}}
+  {{prob:2}}
+</section>
+<section class="page" id="n-practice2" data-title="Practice: principal axes and storage">
+  {{prob:3}}
+  {{prob:4}}
+</section>
+<section class="page" id="n-practice3" data-title="Practice: graduate">
+  {{prob:5}}
+  {{prob:6}}
+</section>
+
+<!-- ===================================================== reference ===================================================== -->
+<section class="page" id="n-reference" data-title="Key equations and further reading">
+  <h2>Key equations</h2>
+  <div class="keyeq">
+    <div><h3>The decomposition</h3>{{tex:svd}}{{tex:pair}}{{tex:pinv}}</div>
+    <div><h3>Keeping a part of it</h3>{{tex:trunc}}{{tex:cov}}{{tex:floor}}</div>
+  </div>
+  <h3>Symbols</h3>
+  <table class="sym"><tr><td>\(\mathbf X\), \(\mathbf X'\)</td><td>matrix of the data, the same without the mean of each row</td><td>\(m\), \(n\)</td><td>number of rows (points) and columns (cases)</td></tr>
+    <tr><td>\(\sigma_j\), \(\boldsymbol u_j\), \(\boldsymbol v_j\)</td><td>singular value, left and right singular vector</td><td>\(r\), \(E_r\)</td><td>rank kept, its share of the squares</td></tr>
+    <tr><td>\(\mathbf C\), \(\mu_j\)</td><td>covariance matrix, its eigenvalues</td><td>\(\tau\), \(s\)</td><td>threshold, standard deviation of the noise</td></tr></table>
+  <h3>Go further</h3>
+  <ul class="refs">
+    <li><b>Playground:</b> <a href="../playgrounds/pressure-modes.html">rebuild airfoil pressures from a few modes</a>.</li>
+    <li><b>Colab notebook:</b> <a href="{{notebook}}">SVD and PCA in Python</a>, from the example by hand to noise and moving fronts.</li>
+    <li>L. N. Trefethen and D. Bau, <i>Numerical Linear Algebra</i>, SIAM, 1997. The SVD and how it is computed.</li>
+    <li>S. L. Brunton and J. N. Kutz, <i>Data-Driven Science and Engineering</i>, 2nd ed., Cambridge University Press, 2022. SVD and PCA.</li>
+    <li>C. Eckart and G. Young, “The approximation of one matrix by another of lower rank,” <i>Psychometrika</i> 1, 1936.</li>
+    <li>M. Gavish and D. L. Donoho, “The optimal hard threshold for singular values is \(4/\sqrt3\),” <i>IEEE Transactions on Information Theory</i> 60, 2014.</li>
+  </ul>
+</section>

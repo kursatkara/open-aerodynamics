@@ -1,0 +1,20 @@
+{
+  "surface": "\\begin{aligned}x_{u,l}&=x\\mp y_t\\sin\\theta\\\\z_{u,l}&=z_c\\pm y_t\\cos\\theta\\end{aligned}\\qquad\\tan\\theta=\\frac{dz_c}{dx}",
+  "camber": "\\frac{z_c}c=\\begin{cases}\\dfrac m{p^2}\\left(2pX-X^2\\right),&X\\le p\\\\[6pt]\\dfrac m{(1-p)^2}\\left(1-2p+2pX-X^2\\right),&X\\ge p\\end{cases}",
+  "thickness": "\\begin{aligned}\\frac{y_t}c=5t\\,\\bigl(&0.2969\\sqrt X-0.1260X\\\\&-0.3516X^2+0.2843X^3-0.1036X^4\\bigr)\\end{aligned}",
+  "nose": "\\frac{r}{c}=1.1019\\,t^2",
+  "element": "d\\mathbf F=(-p\\,\\mathbf n+\\boldsymbol\\tau)\\,ds",
+  "normal": "\\begin{aligned}N'&=\\int_{\\text{LE}}^{\\text{TE}}(p_l\\cos\\theta_l-\\tau_l\\sin\\theta_l)\\,ds_l-\\int_{\\text{LE}}^{\\text{TE}}(p_u\\cos\\theta_u+\\tau_u\\sin\\theta_u)\\,ds_u\\\\A'&=\\int_{\\text{LE}}^{\\text{TE}}(p_l\\sin\\theta_l+\\tau_l\\cos\\theta_l)\\,ds_l+\\int_{\\text{LE}}^{\\text{TE}}(-p_u\\sin\\theta_u+\\tau_u\\cos\\theta_u)\\,ds_u\\end{aligned}",
+  "rotate": "\\begin{aligned}L'&=N'\\cos\\alpha-A'\\sin\\alpha\\\\D'&=N'\\sin\\alpha+A'\\cos\\alpha\\end{aligned}",
+  "coeff": "c_l=\\frac{L'}{q_\\infty c},\\quad c_d=\\frac{D'}{q_\\infty c},\\quad c_m=\\frac{M'}{q_\\infty c^2},\\quad q_\\infty=\\tfrac12\\rho_\\infty V_\\infty^2",
+  "cp": "C_p=\\frac{p-p_\\infty}{q_\\infty}=1-\\left(\\frac V{V_\\infty}\\right)^2",
+  "cn": "c_n=\\int_0^1(C_{p,l}-C_{p,u})\\,dX",
+  "ca": "c_a=\\int_0^1\\left(C_{p,u}\\frac{dz_u}{dx}-C_{p,l}\\frac{dz_l}{dx}\\right)dX",
+  "cmle": "c_{m,\\text{LE}}=-\\int_0^1(C_{p,l}-C_{p,u})\\,X\\,dX",
+  "move": "c_{m,b}=c_{m,a}+c_l\\,\\frac{x_b-x_a}c",
+  "xcp": "\\frac{x_{cp}}c=\\frac14-\\frac{c_{m,c/4}}{c_l}",
+  "ac": "\\frac{x_{ac}}c=\\frac{x_a}c-\\frac{dc_{m,a}}{dc_l}",
+  "similar": "c_l,\\,c_d,\\,c_m=f\\left(\\alpha,\\;Re,\\;M_\\infty\\right),\\qquad Re=\\frac{\\rho_\\infty V_\\infty c}{\\mu_\\infty}",
+  "wake": "\\begin{aligned}D'&=\\int\\rho u\\,(V_\\infty-u)\\,dy\\\\c_d&=2\\int\\frac u{V_\\infty}\\left(1-\\frac u{V_\\infty}\\right)\\frac{dy}c\\end{aligned}",
+  "share": "\\begin{aligned}\\frac{L'_{\\text{pressure}}}{L'}&=\\frac2\\pi\\arctan\\frac ab\\\\\\frac{L'_{\\text{momentum}}}{L'}&=\\frac2\\pi\\arctan\\frac ba\\end{aligned}"
+}
