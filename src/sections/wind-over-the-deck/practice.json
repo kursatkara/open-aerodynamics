@@ -1,0 +1,46 @@
+[
+  {
+    "title": "Wind over the deck",
+    "text": "<p>A ship sails north with 18 knots. The true wind comes from the east with 12 knots. Find the speed and the angle of the wind over the deck.</p>",
+    "parts": [{ "label": "\\(W_d\\)", "unit": "knots", "ans": 21.633, "tol": 0.01 }, { "label": "\\(\\alpha\\)", "unit": "°", "ans": 33.69, "tol": 0.01 }],
+    "hints": ["East is on the starboard side, \\(\\beta=90^\\circ\\)."],
+    "solution": "<div class=\"eq\">\\[ W_d=\\sqrt{18^2+12^2}=\\mathbf{ {{v:q1.V}} }\\text{ knots},\\qquad\\alpha=\\arctan\\frac{12}{18}=\\mathbf{ {{v:q1.a}}^\\circ }\\text{ starboard} \\]</div>"
+  },
+  {
+    "title": "Turn the wind",
+    "text": "<p>The true wind of 20 knots comes from 60° on the starboard bow. How fast must the ship sail so that the wind over the deck comes from 30°? How strong is it then?</p>",
+    "parts": [{ "label": "\\(V_s\\)", "unit": "knots", "ans": 20, "tol": 0.01 }, { "label": "\\(W_d\\)", "unit": "knots", "ans": 34.641, "tol": 0.01 }],
+    "hints": ["Solve \\(\\tan\\alpha=W\\sin\\beta/(V_s+W\\cos\\beta)\\) for \\(V_s\\)."],
+    "solution": "<div class=\"eq\">\\[ V_s=\\frac{20\\sin60^\\circ}{\\tan30^\\circ}-20\\cos60^\\circ=\\mathbf{ {{v:q2.s}} }\\text{ knots},\\qquad W_d=\\frac{20\\sin60^\\circ}{\\sin30^\\circ}=\\mathbf{ {{v:q2.V}} }\\text{ knots} \\]</div><p>The ship can turn the wind toward the bow, but only by making it stronger.</p>"
+  },
+  {
+    "title": "Wind at the height of the rotor",
+    "text": "<p>Over the sea \\(z_0=0.5\\) mm, and at 10 m the mean wind is 12 m/s. Find the mean wind and the turbulence intensity at 20 m.</p>",
+    "parts": [{ "label": "\\(U\\)", "unit": "m/s", "ans": 12.84, "tol": 0.01 }, { "label": "\\(I_u\\)", "unit": "%", "ans": 9.437, "tol": 0.01 }],
+    "hints": ["\\(U(20)/U(10)=\\ln(20/z_0)/\\ln(10/z_0)\\)"],
+    "solution": "<div class=\"eq\">\\[ U=12\\,\\frac{\\ln40\\,000}{\\ln20\\,000}=\\mathbf{ {{v:q3.U}} }\\text{ m/s},\\qquad I_u=\\frac1{\\ln40\\,000}=\\mathbf{ {{v:q3.I}}\\% } \\]</div><p>Over water the wind changes slowly with height. A city has a hundred to a thousand times larger \\(z_0\\) and more than twice the turbulence.</p>"
+  },
+  {
+    "title": "A hit rate by hand",
+    "text": "<p>Five sensors in a wind tunnel gave \\(u/U=0.90,\\,0.75,\\,0.40,\\,0.10,\\,-0.05\\). A simulation gives \\(0.93,\\,0.68,\\,0.52,\\,0.14,\\,0.02\\). Find the hit rate with \\(\\Delta=0.05\\) and the root mean square of the differences.</p>",
+    "parts": [{ "label": "\\(q\\)", "unit": "%", "ans": 60, "tol": 0.01 }, { "label": "rms", "unit": "", "ans": 0.07308, "tol": 0.02 }],
+    "hints": ["A point is a hit if one of the two conditions holds.", "The second sensor differs by 0.07, which is only 9% of its value."],
+    "solution": "<p>Hits are the sensors 1 (0.03), 2 (9%) and 4 (0.04). Sensor 3 differs by 0.12 and 30%, sensor 5 by 0.07 and even in sign.</p><div class=\"eq\">\\[ q=\\frac35=\\mathbf{ {{v:q4.q}}\\% },\\qquad\\sqrt{\\frac{0.03^2+0.07^2+0.12^2+0.04^2+0.07^2}5}=\\mathbf{ {{v:q4.r}} } \\]</div><p>Two of five misses, but the rms value is small. Always give the metric together with the table or a plot.</p>"
+  },
+  {
+    "title": "Toward an infinitely fine mesh",
+    "graduate": true,
+    "text": "<p>The fluctuation \\(\\sigma_w/U\\) at a point is 0.110 on a mesh with 12 cells per \\(H\\) and 0.100 with 16. The method is of second order. Estimate the value on an infinitely fine mesh. By how much does the fine mesh still differ from it?</p>",
+    "parts": [{ "label": "\\(\\phi^*\\)", "unit": "", "ans": 0.08714, "tol": 0.01 }, { "label": "difference", "unit": "", "ans": 0.01286, "tol": 0.02 }],
+    "hints": ["\\(r=16/12\\), \\(p=2\\), \\(\\phi_1\\) belongs to the fine mesh."],
+    "solution": "<div class=\"eq\">\\[ \\phi^*=0.100+\\frac{0.100-0.110}{(4/3)^2-1}=\\mathbf{ {{v:q5.f}} },\\qquad\\phi_1-\\phi^*=\\mathbf{ {{v:q5.d}} } \\]</div><p>The remaining error is larger than the change between the two meshes. This is typical if \\(r\\) is close to one. In large-eddy simulation the filter changes with the mesh as well, and the formula is only a guide.</p>"
+  },
+  {
+    "title": "Energy and amplitude of a mode",
+    "graduate": true,
+    "text": "<p>The eigenvalues of a decomposition add up to 20 (m/s)². The first one is \\(\\lambda_1=6\\) (m/s)². Which share of the energy does the first mode hold? If its coefficient oscillates as a pure sine, what is its amplitude?</p>",
+    "parts": [{ "label": "share", "unit": "%", "ans": 30, "tol": 0.01 }, { "label": "\\(\\hat a_1\\)", "unit": "m/s", "ans": 3.4641, "tol": 0.01 }],
+    "hints": ["\\(\\overline{a_1^2}=\\lambda_1\\), and the mean square of a sine is half the square of its amplitude."],
+    "solution": "<div class=\"eq\">\\[ \\frac6{20}=\\mathbf{ {{v:q6.s}}\\% },\\qquad\\hat a_1=\\sqrt{2\\lambda_1}=\\mathbf{ {{v:q6.a}} }\\text{ m/s} \\]</div>"
+  }
+]

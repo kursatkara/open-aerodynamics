@@ -1,0 +1,276 @@
+<!-- One source for the notes and the slides. The comment at the top of ../thin-airfoil-theory/section.html lists what can be used. -->
+
+<!-- ===================================================== the idea ===================================================== -->
+<section class="page" id="n-idea" data-title="The idea">
+  <div class="first">
+    <p class="eyebrow">Ship airwakes</p>
+    <h1>A Helicopter in the Airwake</h1>
+    <dl class="facts">
+      <div><dt>Level</dt><dd>Undergraduate. Two pages near the end are for graduate students.</dd></div>
+      <div><dt>Before you start</dt><dd>The two sections on ship airwakes, induced velocity of a rotor.</dd></div>
+      <div><dt>Afterwards you can</dt><dd>estimate the change of thrust and power over a deck, say which eddies a rotor feels, and explain how limits of wind and deck motion come about.</dd></div>
+    </dl>
+  </div>
+  <div class="r"><div>
+    <h2>The idea</h2>
+    <p>The last two sections described the air over a flight deck. Now a helicopter flies into it. For the pilot three things count:</p>
+    <ul>
+      <li>the <b>mean</b> vertical wind through the rotor, because it changes the thrust and the power,</li>
+      <li>the <b>difference</b> between the two sides of the rotor, because it tilts the helicopter,</li>
+      <li>the <b>fluctuations</b> that last about as long as the pilot needs to react.</li>
+    </ul>
+  </div><aside>The arrows show the mean vertical wind at the height of the rotor, from our simulations. The helicopter is drawn with a rotor diameter of \(2.7H\).</aside></div>
+  {{fig:stern}}
+  <div class="r"><div>
+    <p>Our example is a helicopter of the size of many naval helicopters: mass 9.5 t, rotor radius 8.2 m, tip speed 220 m/s, solidity 0.082. The hangar is 6.1 m high. The airwakes are those of our simple ship from the last two sections. They are examples of the physics, not data for a real ship. On a finer mesh the vertical wind averaged over the rotor changed by less than ten percent.</p>
+  </div></div>
+</section>
+
+<section class="slide title" id="s-title" data-title="A helicopter in the airwake">
+  <p class="eyebrow">Ship airwakes</p>
+  <h2>A Helicopter in the Airwake</h2>
+  <p class="big">The mean flow costs power. The difference from side to side tilts. The fluctuations cost work.</p>
+  {{fig:stern}}
+</section>
+
+<!-- ===================================================== thrust ===================================================== -->
+<section class="page" id="n-thrust" data-title="Vertical wind changes the thrust">
+  <h2>Vertical wind changes the thrust</h2>
+  <div class="r"><div>
+    <p>Wind from above lowers the angle of attack of every blade element, wind from below raises it. A blade element at the radius \(r\) moves with \(\Omega r\). The change of its angle is \(w/\Omega r\), and with the dynamic pressure \(\tfrac12\rho(\Omega r)^2\) the change of its lift is proportional to \(r\,w\). It sweeps an area that is also proportional to \(r\). So the thrust follows the plain average of \(w\) over the disk:</p>
+  </div><aside>\(A=\pi R^2\) is the disk area, \(\sigma\) the solidity, \(a=5.7\) the lift slope of the blades per radian, \(\Omega R\) the tip speed. The section on <a href="blade-element-theory.html">blade element theory</a> derives this for hover.</aside></div>
+  {{eq:gain}}
+  <div class="r"><div>
+    <p class="problem"><b>Example 1.</b> Our helicopter hovers over the center of the deck. The wind of 15 m/s comes from ahead, and the average over the disk is \(w_r={{v:t.w}}\,U\). The pilot does not move the controls. How much thrust is lost?</p>
+    <p>\(k=1.225\,(211)(220)(0.082)(5.7)/4\approx{{v:t.k}}\) N per m/s. With \(w_r={{v:t.wm}}\) m/s we get \(\Delta T=\mathbf{ {{v:t.dT}} }\) kN, or \(\mathbf{ {{v:t.p}}\% }\) of the weight. The helicopter would sink with {{v:t.acc}} m/s² at first.</p>
+  </div><aside>This holds for a change that is faster than the reaction of the induced velocity, which takes a few turns of the rotor. If the wind changes slowly, the induced velocity makes up for a part of it.</aside></div>
+  {{fig:thrust}}
+  <div class="r"><div>
+    <p>On the way from port to the center the loss grows step by step, if the wind comes from ahead. With wind from 30° or 45° starboard the rotor gains thrust, because it enters the upwash. The largest <b>change</b> comes at 15°: beside the deck the rotor loses {{v:t.p15}}% of the weight, and in the middle nothing. The pilot has to take this back within two hangar heights.</p>
+    <p>C. H. Kääriä and coworkers (2009) flew a model of the helicopter SH-60B through computed airwakes of the frigate shape SFS2 at 40 knots. With wind from ahead the mean thrust fell by about 11% between free air and the centerline above the deck.</p>
+  </div></div>
+</section>
+
+<section class="slide" id="s-thrust" data-title="Vertical wind changes the thrust">
+  <h2>Thrust follows the average over the disk</h2>
+  {{eq:gain}}
+  {{fig:thrust}}
+</section>
+
+<!-- ===================================================== power ===================================================== -->
+<section class="page" id="n-power" data-title="Hover behind the hangar costs power">
+  <h2>Hover behind the hangar costs power</h2>
+  <div class="r"><div>
+    <p>The pilot holds the height, so the thrust must equal the weight again. This costs power for two reasons. The rotor has to climb through air that sinks. And the wind in the plane of the rotor is weaker behind the hangar, so that less air passes through the disk and the induced velocity is larger:</p>
+  </div><aside>\(V\) is the wind in the plane of the rotor, averaged over the disk. \(\kappa=1.15\) covers the losses of a real rotor, \(P_0\) is the profile power. See <a href="rotor-momentum-theory.html">momentum theory of rotors</a>.</aside></div>
+  {{eq:power}}
+  {{fig:power}}
+  <div class="r"><div>
+    <p class="problem"><b>Example 2.</b> Find the power beside the ship and above the deck in the wind of Example 1. There \(V={{v:p.Vo}}\,U\) and \({{v:p.Vi}}\,U\).</p>
+    <p>\(v_h={{v:p.vh}}\) m/s. The equation for \(v_i\) gives {{v:p.vo}} m/s beside the ship and {{v:p.vi}} m/s above the deck. The power is \(\mathbf{ {{v:p.Po}} }\) and \(\mathbf{ {{v:p.Pi}} }\) MW, or {{v:p.r}}% more above the deck. Most of the difference is the work \(-T\,w_r\) against the sinking air.</p>
+    <p>Without any wind the power would be {{v:p.P0}} MW. Wind helps a rotor, and the deck takes a part of this help away. A landing with little wind and a heavy helicopter can therefore be limited by the engines, one with much wind by the gusts.</p>
+    <p>Close to the deck the <b>ground effect</b> gives something back. N. Taymourtash and coworkers (2021) measured the loads on a model rotor above a model ship. Without wind the thrust at the landing point was up to 15% larger than far from the ground. With wind from ahead the gain was smaller.</p>
+  </div></div>
+</section>
+
+<section class="slide" id="s-power" data-title="Power">
+  <h2>Sinking air and less wind: more power</h2>
+  {{eq:power}}
+  {{fig:power}}
+</section>
+
+<!-- ===================================================== averaging ===================================================== -->
+<section class="page" id="n-average" data-title="Which gusts does the rotor feel?">
+  <h2>Which gusts does the rotor feel?</h2>
+  <div class="r"><div>
+    <p>At one point above the deck the vertical wind fluctuates by about {{v:a.pt}}% of \(U\). But a rotor is large. Under a small eddy one part of the disk feels rising air and another sinking air, and the thrust hardly changes. For a wave of vertical wind with the length \(\lambda\) the average can be worked out:</p>
+    {{eq:avg}}
+  </div><aside>\(J_1\) is a Bessel function. The ratio is one for very long waves and zero at \(\lambda=1.64\,R\), when the positive and the negative parts just cancel.</aside></div>
+  {{fig:average}}
+  <div class="r"><div>
+    <p>In our simulation with wind from ahead the average over the disk fluctuates by only {{v:a.t0}}% of \(U\), against {{v:a.p0}}% at a point. At 30° it is {{v:a.t30}}%, although the fluctuations at a point are of similar size: the eddies from the side of the ship are larger, and they cover more of the rotor. A turbulent wind from ahead does the same. Its large gusts raise the value to {{v:a.tt}}%, although the fluctuations at a point hardly change.</p>
+    <p>What does not cancel is the <b>difference</b> between the two halves. Eddies that leave the thrust alone still change the lift on the left and on the right. The helicopter rolls and pitches, and the pilot has to answer.</p>
+  </div></div>
+  {{fig:signal}}
+  <div class="key"><b>To remember.</b> Eddies larger than the rotor change its thrust. Eddies of about its size tilt it. Much smaller ones only shake the blades.</div>
+</section>
+
+<section class="slide" id="s-average" data-title="Which gusts does the rotor feel?">
+  <h2>A large rotor averages small eddies away</h2>
+  {{fig:average}}
+  <p class="ask">Why does a small drone have a harder life over the same deck?</p>
+</section>
+
+<section class="slide" id="s-signal" data-title="Thrust in time">
+  <h2>Lower and steady, or higher and restless</h2>
+  {{fig:signal}}
+</section>
+
+<!-- ===================================================== limits ===================================================== -->
+<section class="page" id="n-limits" data-title="How much wind is too much?">
+  <h2>How much wind is too much?</h2>
+  <div class="r"><div>
+    <p>A pilot reacts to motions of the helicopter with periods between about half a second and five seconds, or <b>0.2 to 2 Hz</b>. Slower changes are easy to follow, faster ones over before the helicopter has moved. The gusts of the hangar, with \(St\approx0.2\), lie inside this band: in a wind of 15 m/s they have {{v:l.f}} Hz.</p>
+    <p>For offshore platforms there is a simple criterion. The guidance of the British Civil Aviation Authority limits the standard deviation of the vertical wind above a helideck to 1.75 m/s. It was found from the workload ratings of pilots in a simulator and lowered from 2.4 m/s after a comparison with some 13 000 real landings. The fluctuations grow in proportion to the wind, so a limit for \(\sigma_w\) is a limit for the wind over the deck, a different one for each direction:</p>
+    {{eq:limit}}
+  </div><aside><p>The band is used in many studies of helicopters and ships, for example by Kääriä and coworkers.</p><p>The criterion was made for fixed platforms and civil helicopters. We use it here only to show the method.</p><p>In the figure the dots are our four angles and their mirror images. The lines between them are only a guide.</p></aside></div>
+  {{fig:envelope}}
+  <div class="r"><div>
+    <p class="problem"><b>Example 3.</b> At the center of the deck \(\sigma_w={{v:l.s0}}\,U\) with wind from ahead. Which wind reaches the limit?</p>
+    <p>\(U_\text{max}=1.75/{{v:l.s0}}={{v:l.U}}\) m/s, or \(\mathbf{ {{v:l.kn}} }\) knots. At the worst place above the deck the wind from 30° reaches it at only {{v:l.w30}} knots, because the edge of the wake lies there.</p>
+    <p>For real ships such diagrams are called <b>ship–helicopter operating limits</b>. They are found step by step: the airwake from a tunnel or a computation, flight tests on land, a first guess of the limits, and flight tests at sea with small steps in wind speed and angle. Power, control positions, attitude and the judgment of the pilots all count.</p>
+  </div></div>
+</section>
+
+<section class="slide" id="s-limits" data-title="How much wind is too much?">
+  <h2>A limit for the gusts is a limit for the wind</h2>
+  {{fig:envelope}}
+  {{eq:limit}}
+</section>
+
+<section class="page" id="n-live" data-title="Try it">
+  <h2>Try it</h2>
+  {{fig:learn}}
+  <div class="r"><div>
+    <h3>Questions</h3>
+    <ol>
+      <li>Leave the wind at 0° and raise it from 10 to 40 knots. What grows in proportion, and what does not?</li>
+      <li>Turn the wind to 30°. The thrust now increases. Why is this not simply good news?</li>
+      <li>Make the helicopter lighter. Which rows change?</li>
+    </ol>
+  </div><aside>Between the angles 0, 15, 30 and 45° of our simulations the values are interpolated.</aside></div>
+  <div class="lines"><span>Notes</span></div>
+</section>
+
+<!-- ===================================================== motion ===================================================== -->
+<section class="page" id="n-motion" data-title="The deck moves, too">
+  <h2>The deck moves, too</h2>
+  <div class="r"><div>
+    <p>In waves the ship rolls, pitches and heaves. The flight deck is far aft, so pitch moves it up and down as well. For a landing the <b>velocity</b> of the deck matters more than its height: it adds to the descent rate \(v_d\) at touchdown.</p>
+    {{eq:deck}}
+  </div><aside><p>\(h\) is the height of the deck at the landing spot, \(\sigma_h\) its standard deviation, \(T_p\) the period of the motion.</p><p>The curve is a sum of 40 waves with random phases and periods near 9 s. It is a model, not a measurement.</p></aside></div>
+  {{fig:motion}}
+  <div class="r"><div>
+    <p class="problem"><b>Example 4.</b> The deck moves with \(\sigma_h=0.6\) m and \(T_p=9\) s. How often is it slower than 0.5 m/s?</p>
+    <p>\(\sigma_{\dot h}=2\pi(0.6)/9={{v:d.s}}\) m/s. For a normal distribution \(|\dot h|<0.5\) m/s holds during \(\operatorname{erf}\bigl(0.5/(\sqrt2\,\sigma_{\dot h})\bigr)=\mathbf{ {{v:d.p}}\% }\) of the time. But much of it consists of short moments when the deck turns around. In the figure, periods of at least six seconds make up {{v:d.q}}% of the two minutes.</p>
+    <p>Large waves come in groups, and between the groups there are <b>quiescent periods</b>. Pilots wait beside or above the deck for one of them. A few quiet waves are not a promise, so the motion is watched for some minutes first. For landings on moving helidecks a study for the British Civil Aviation Authority concluded that the heave rate should be the main quantity to limit, more than roll and pitch.</p>
+    <p>The motion also changes the airwake. In computations by K. Zong and coworkers (2025) the thrust of a rotor above a ship fluctuated by up to 20% in sea state 6, twice as much as in sea state 5.</p>
+  </div></div>
+</section>
+
+<section class="slide" id="s-motion" data-title="The deck moves, too">
+  <h2>Wait for the quiet period</h2>
+  {{fig:motion}}
+  {{eq:deck}}
+</section>
+
+<!-- ===================================================== graduate ===================================================== -->
+<section class="page" id="n-heave" data-title="Graduate: gust, helicopter and pilot">
+  <p class="eyebrow">Graduate</p>
+  <h2>Gust, helicopter and pilot</h2>
+  <div class="r"><div>
+    <p>Why is the band from 0.2 to 2 Hz the hard one? A model with one degree of freedom explains a part of it. The helicopter moves only up and down. The thrust depends on the velocity <i>relative</i> to the air, so the factor \(k\) also damps the motion. The pilot acts like a spring and a damper on the height:</p>
+    {{eq:heave}}
+    <p>For our helicopter \(\tau={{v:h.tau}}\) s. Without a pilot it takes on the velocity of a gust that lasts much longer than \(\tau\). For a gust \(w=\hat w\,e^{i\omega t}\) the height follows from:</p>
+    {{eq:resp}}
+  </div><aside><p>\(\omega_c\) says how fast the pilot reacts, \(\zeta=0.7\) how well damped the motion is.</p><p>A real pilot has a delay of a few tenths of a second and controls six degrees of freedom at once.</p></aside></div>
+  {{fig:heave}}
+  <div class="r"><div>
+    <ul>
+      <li><b>Slow gusts</b> below 0.1 Hz move the helicopter by meters if nobody acts. The pilot has time to cancel them: the command is \(w/\tau\), and the height stays within a small error.</li>
+      <li><b>Fast gusts</b> above 1 Hz accelerate the helicopter by up to \(w/\tau\) as well, but the direction changes before it has moved. At 1 Hz the height changes by {{v:h.h1}} m for a gust of 1 m/s. The pilot feels it and need not act.</li>
+      <li><b>In between</b> the pilot has to act often and with the right timing. A tighter control of the height (\(\omega_c=2\) rad/s) lets the helicopter move less and costs more work: at 0.5 Hz the command is {{v:h.c}} times that with \(\omega_c=0.7\) rad/s.</li>
+    </ul>
+    <p>Add the spectrum of \(w_r\) to this model, and it gives the standard deviations of height and command. At 30° and 15 m/s the vertical wind over the disk has \(\sigma={{v:h.s}}\) m/s. This is an acceleration of about {{v:h.a}} m/s², or {{v:h.g}}% of \(g\).</p>
+  </div></div>
+</section>
+
+<section class="slide" id="s-heave" data-title="Graduate: gust, helicopter and pilot">
+  <p class="eyebrow">Graduate</p>
+  <h2>Gust, helicopter and pilot</h2>
+  {{eq:heave}}
+  {{fig:heave}}
+</section>
+
+<section class="page" id="n-coupling" data-title="Graduate: the rotor changes the airwake">
+  <p class="eyebrow">Graduate</p>
+  <h2>The rotor changes the airwake</h2>
+  <div class="r"><div>
+    <p>So far the airwake acted on the rotor, and the rotor did nothing to the airwake. This is <b>one-way coupling</b>. Is it allowed? Compare two velocities. The induced velocity of our rotor in hover is \(v_h={{v:p.vh}}\) m/s, and far below the rotor it doubles. The wind has 15 m/s. The rotor moves as much air as the wind, so it must change the flow around the hangar.</p>
+    <p>C. Crozon, R. Steijl and G. N. Barakos (2013) computed a rotor one radius above the deck of a frigate in two ways: once by adding the separate flows of ship and rotor, and once with both together. Only the second showed the interaction. The thrust at fixed controls was about 18% lower than that of the rotor alone. They concluded that superposition is not valid close to the deck.</p>
+    <h3>Three levels</h3>
+    <ol>
+      <li><b>One-way.</b> The airwake is computed once and stored. The helicopter flies through the data. Fast enough for flight simulators, and correct for a helicopter at some distance and in strong wind.</li>
+      <li><b>Two-way with a model of the rotor.</b> The forces of the blades are added to the flow equations, on a disk or on moving lines. The rotor then draws air over the hangar and changes the bubble. The blades themselves need no fine mesh.</li>
+      <li><b>Two-way with resolved blades.</b> The mesh follows the surface of every blade. This is the most complete and most expensive computation, used for single cases.</li>
+    </ol>
+    <h3>When does it matter?</h3>
+    <p>A useful measure is the ratio \(v_h/U\). Below about one third the wake of the rotor is blown away at a flat angle and touches the deck far behind the rotor. Near one it falls onto the deck, spreads along it, meets the hangar and can come back to the rotor from above. With \(v_h={{v:p.vh}}\) m/s the wind would have to exceed {{v:c.U}} m/s before the first case is reached. For most landings the coupling matters.</p>
+  </div><aside><p>The limit of one third is our estimate from the angle of the wake: \(\arctan(v_i/U)\) with \(v_i\approx v_h^2/U\) is then about 6°.</p><p>All numbers of this section use one-way coupling. They show trends, and they become wrong in the last meters above the deck.</p></aside></div>
+  <div class="lines"><span>What would I need to compute the last three seconds of a landing?</span></div>
+</section>
+
+<section class="slide" id="s-coupling" data-title="Graduate: the rotor changes the airwake">
+  <p class="eyebrow">Graduate</p>
+  <h2>The rotor changes the airwake</h2>
+  <div class="c2 w"><div>
+    <ul><li><b>One-way:</b> stored airwake, helicopter flies through it</li><li><b>Two-way, modeled rotor:</b> forces on a disk or on lines</li><li><b>Two-way, resolved blades:</b> complete and expensive</li></ul>
+    \[ \frac{v_h}U\approx\frac{ {{v:p.vh}} }{15} \]
+  </div><div class="space"><span>Sketch the wake of the rotor for a strong and for a weak wind</span></div></div>
+</section>
+
+<section class="slide" id="s-summary" data-title="Summary">
+  <h2>Summary</h2>
+  <div class="c2 w"><div>
+    \[ \Delta T\approx\frac{\rho A\,\Omega R\,\sigma\,a}4\,w_r \]
+    {{eq:limit}}
+    {{eq:deck}}
+  </div><div>
+    <ul><li>The mean vertical wind changes thrust and power by about ten percent.</li><li>The rotor averages eddies that are smaller than its diameter.</li><li>Gusts between 0.2 and 2 Hz make work for the pilot.</li><li>Limits depend on the wind angle and on the place above the deck.</li><li>The velocity of the deck decides about the moment of the landing.</li></ul>
+  </div></div>
+</section>
+
+<section class="slide" id="s-board" data-title="Empty slide">
+  <div class="space all"><span>Work space</span></div>
+</section>
+
+<!-- ===================================================== practice ===================================================== -->
+<section class="page" id="n-practice1" data-title="Practice: thrust and power">
+  <h2>Practice</h2>
+  <p class="intro">Work on the page, then enter your answer. Each problem has hints and a full solution.</p>
+  {{prob:1}}
+  {{prob:2}}
+</section>
+<section class="page" id="n-practice2" data-title="Practice: eddies and limits">
+  {{prob:3}}
+  {{prob:4}}
+</section>
+<section class="page" id="n-practice3" data-title="Practice: deck and pilot">
+  {{prob:5}}
+  {{prob:6}}
+</section>
+
+<!-- ===================================================== reference ===================================================== -->
+<section class="page" id="n-reference" data-title="Key equations and further reading">
+  <h2>Key equations</h2>
+  <div class="keyeq">
+    <div><h3>Rotor in the airwake</h3>{{tex:gain}}{{tex:avg}}</div>
+    <div><h3>Limits, deck and pilot</h3>{{tex:limit}}{{tex:deck}}{{tex:resp}}</div>
+  </div>
+  <h3>Symbols</h3>
+  <table class="sym"><tr><td>\(w_r\), \(V\)</td><td>vertical and horizontal wind, averaged over the disk</td><td>\(k\), \(\tau\)</td><td>thrust per m/s of vertical wind, time constant \(m/k\)</td></tr>
+    <tr><td>\(v_i\), \(v_h\)</td><td>induced velocity, the same in hover without wind</td><td>\(\sigma\), \(\sigma_w\)</td><td>solidity, standard deviation of \(w\)</td></tr>
+    <tr><td>\(P_0\), \(\kappa\)</td><td>profile power, factor for losses</td><td>\(h\), \(T_p\), \(v_d\)</td><td>height, period of the deck, descent rate</td></tr>
+    <tr><td>\(\lambda\), \(\xi\), \(J_1\)</td><td>wavelength of a gust, \(2\pi R/\lambda\), Bessel function</td><td>\(\omega_c\), \(\zeta\)</td><td>frequency and damping of the pilot</td></tr></table>
+  <h3>Go further</h3>
+  <ul class="refs">
+    <li><b>Playground:</b> <a href="../playgrounds/hover-in-airwake.html">hold the hover behind the hangar</a>.</li>
+    <li><b>Colab notebook:</b> <a href="{{notebook}}">thrust, power, averaging, deck motion and the pilot model in Python</a>.</li>
+    <li>C. H. Kääriä, J. S. Forrest, I. Owen and G. D. Padfield, “Simulated aerodynamic loading of an SH-60B helicopter in a ship’s airwake,” 35th European Rotorcraft Forum, 2009.</li>
+    <li>C. Crozon, R. Steijl and G. N. Barakos, “Numerical study of rotors in ship airwake,” 39th European Rotorcraft Forum, paper 90, 2013.</li>
+    <li>N. Taymourtash and others, “Experimental study of a helicopter model in shipboard operations,” <i>Aerospace Science and Technology</i> 115, 106774, 2021.</li>
+    <li>A. Hoencamp, M. D. Pavel and D. Stapersma, 39th European Rotorcraft Forum, 2013 (how operating limits are found).</li>
+    <li>K. Zong, L. Qi, Y. Shi, W. Han and S. Ma, “Research of wind–wave–ship coupled effects on ship airwake and helicopter aerodynamic characteristics,” <i>Journal of Marine Science and Engineering</i> 13, 1608, 2025.</li>
+    <li>UK Civil Aviation Authority, “Offshore helideck environmental research,” CAA Paper 2008/02, 2009 (the turbulence criterion of CAP 437).</li>
+  </ul>
+</section>

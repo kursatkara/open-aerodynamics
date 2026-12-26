@@ -1,0 +1,10 @@
+{
+  "wod": "\\mathbf W_d=\\mathbf W-\\mathbf V_s,\\qquad W_d=\\sqrt{(V_s+W\\cos\\beta)^2+(W\\sin\\beta)^2},\\qquad\\tan\\alpha=\\frac{W\\sin\\beta}{V_s+W\\cos\\beta}",
+  "log": "U(z)=\\frac{u_*}\\kappa\\ln\\frac z{z_0},\\qquad z_0=\\alpha_c\\frac{u_*^2}g",
+  "iu": "I_u=\\frac{\\sigma_u}U\\approx\\frac1{\\ln(z/z_0)}",
+  "sum": "\\sigma^2\\approx\\sigma_\\text{wake}^2+\\sigma_\\text{wind}^2",
+  "hit": "\\begin{gathered}q=\\frac1N\\sum_{i=1}^N h_i\\\\[4pt]h_i=\\begin{cases}1&|P_i-O_i|\\le\\Delta\\ \\text{ or }\\ |P_i-O_i|\\le0.25\\,|O_i|\\\\0&\\text{otherwise}\\end{cases}\\end{gathered}",
+  "rich": "\\phi^*=\\phi_1+\\frac{\\phi_1-\\phi_2}{r^{\\,p}-1}",
+  "pod": "\\mathbf u'(\\mathbf x,t)=\\sum_{k=1}^{N}a_k(t)\\,\\boldsymbol\\phi_k(\\mathbf x),\\qquad\\overline{a_ka_l}=\\lambda_k\\,\\delta_{kl}",
+  "quasi": "\\phi(t)\\approx W_d(t)\\,F\\bigl(\\alpha(t)\\bigr)\\quad\\Rightarrow\\quad\\sigma_\\phi^2\\approx F^2\\,\\sigma_u^2+\\Bigl(\\frac{dF}{d\\alpha}\\Bigr)^2\\sigma_v^2"
+}

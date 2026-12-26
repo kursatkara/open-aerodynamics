@@ -1,0 +1,311 @@
+<!-- One source for the notes and the slides. The comment at the top of ../thin-airfoil-theory/section.html lists what can be used. -->
+
+<!-- ===================================================== the idea ===================================================== -->
+<section class="page" id="n-idea" data-title="The idea">
+  <div class="first">
+    <p class="eyebrow">Ship airwakes</p>
+    <h1>Wind over the Deck</h1>
+    <dl class="facts">
+      <div><dt>Level</dt><dd>Undergraduate. Two pages near the end are for graduate students.</dd></div>
+      <div><dt>Before you start</dt><dd>The section on the flow over a flight deck, addition of vectors, standard deviation.</dd></div>
+      <div><dt>Afterwards you can</dt><dd>find the wind that a ship meets, say how its direction and its turbulence change the airwake, and judge how well a simulation agrees with a measurement.</dd></div>
+    </dl>
+  </div>
+  <div class="r"><div>
+    <h2>The idea</h2>
+    <p>The wind that blows over a flight deck is not the wind of the weather. The ship moves, and its own speed adds to it. Often the result does not come from ahead, but from the side, and then the airwake looks quite different.</p>
+    <p>A ship can choose its course and speed for a landing. In this way it also chooses the airwake.</p>
+  </div><aside>Angles are counted from the bow. “From starboard” means from the right for someone who looks forward. Pilots say <b>green</b> for starboard and <b>red</b> for port.</aside></div>
+  {{fig:triangle}}
+  <div class="r"><div>
+    <p>This section asks four questions:</p>
+    <ol>
+      <li>From where and how fast does the wind meet the ship?</li>
+      <li>What does its direction do to the airwake?</li>
+      <li>What does the turbulence of the wind add?</li>
+      <li>How do we know that a computed airwake is right?</li>
+    </ol>
+  </div></div>
+</section>
+
+<section class="slide title" id="s-title" data-title="Wind over the deck">
+  <p class="eyebrow">Ship airwakes</p>
+  <h2>Wind over the Deck</h2>
+  <p class="big">A ship that chooses its course and speed also chooses its airwake.</p>
+  {{fig:triangle}}
+</section>
+
+<!-- ===================================================== triangle ===================================================== -->
+<section class="page" id="n-triangle" data-title="The wind that the ship meets">
+  <h2>The wind that the ship meets</h2>
+  <div class="r"><div>
+    <p>The velocity of the air relative to the ship is the true wind minus the velocity of the ship. With the direction \(\beta\) of the true wind, counted from the bow:</p>
+  </div><aside>\(W\) is the speed of the true wind, \(V_s\) that of the ship, \(W_d\) that of the wind over the deck and \(\alpha\) its angle from the bow.</aside></div>
+  {{eq:wod}}
+  <div class="r"><div>
+    <p class="problem"><b>Example 1.</b> A ship sails with 15 knots. The true wind blows with 20 knots from 45° starboard. Find the wind over the deck.</p>
+    <p>\(W_d=\mathbf{ {{v:e.V}} }\) knots from \(\mathbf{ {{v:e.a}}^\circ }\) starboard. The motion of the ship turns the wind toward the bow and makes it stronger. If the ship sails with the wind from astern at the speed of the wind, the air over the deck stands still. This is no advantage for a helicopter: without wind its rotor needs the most power.</p>
+  </div><aside>One knot is 0.514 m/s. A frigate reaches about 30 knots, so its own motion counts as much as a strong wind.</aside></div>
+  {{fig:learn}}
+  <div class="r"><div>
+    <h3>Try this</h3>
+    <ol>
+      <li>Find the ship speed that turns the wind of Example 1 to 20°.</li>
+      <li>Set the true wind to 90°. How fast must the ship be to get the wind within 30° of the bow?</li>
+    </ol>
+  </div></div>
+</section>
+
+<section class="slide" id="s-triangle" data-title="Wind over the deck">
+  <h2>True wind minus the velocity of the ship</h2>
+  {{fig:learn}}
+  {{eq:wod}}
+</section>
+
+<!-- ===================================================== angle ===================================================== -->
+<section class="page" id="n-maps" data-title="The angle moves the wake">
+  <h2>The angle moves the wake</h2>
+  <div class="r"><div>
+    <p>We repeated the simulation of the last section with the wind from 15, 30 and 45° starboard. The maps show the plane \(1.25H\) above the deck, the height of the rotor.</p>
+  </div><aside>Orange is the turbulent kinetic energy, with steps at 0.01, 0.02, 0.04, 0.06 and 0.09 \(U^2\). The dashed circle is the rotor of a helicopter above the middle of the deck.</aside></div>
+  {{fig:maps}}
+  <div class="r"><div>
+    <p>From ahead, the wake of the hangar lies in the middle of the deck. At 15° it leaves the deck at the port corner and is still weak at this height. From 30° on the air crosses the superstructure and separates along its whole port side. The wake is now that of a much wider body. It covers the <b>port side</b>, and its turbulence is several times as strong: up to {{v:k.30}} \(U^2\) in this plane at 30° and {{v:k.45}} \(U^2\) at 45°, against {{v:k.0}} \(U^2\) from ahead.</p>
+    <p>The boundary between clean and disturbed air is sharp. It starts at the corner of the hangar on the windward side and crosses the deck along the wind. At 30° a rotor of the usual size stands across it: one part in clean air, the other in the wake.</p>
+  </div></div>
+</section>
+
+<section class="slide" id="s-maps" data-title="The angle moves the wake">
+  <h2>Wind from starboard: the wake moves to port</h2>
+  {{fig:maps}}
+</section>
+
+<section class="page" id="n-lift" data-title="Up on one side, down on the other">
+  <h2>Up on one side, down on the other</h2>
+  <div class="r"><div>
+    <p>The mean vertical wind changes even more. From ahead the air descends above the whole deck. From the side the hull stands across the wind like a low wall. The air must climb over it, and an <b>upwash</b> forms above the windward edge of the deck.</p>
+  </div></div>
+  {{fig:lift}}
+  <div class="r"><div>
+    <p>The average over the rotor disk is \({{v:w.30}}\,U\) upward at 30° and \({{v:w.45}}\,U\) at 45°. This helps the rotor. At 15° it is almost zero, but this hides the most awkward case: the air rises with \({{v:r.s}}\,U\) at the starboard edge of the deck and sinks with \({{v:r.p}}\,U\) at the port edge. The difference tries to roll the helicopter.</p>
+  </div></div>
+  {{fig:spot}}
+  <div class="r"><div>
+    <p>Above the <b>center</b> of the deck the fluctuations are {{v:c.0}}% of \(U\) from ahead, {{v:c.15}}% at 15°, {{v:c.30}}% at 30°, when the edge of the wake touches the center, and {{v:c.45}}% at 45°. At the <b>port edge</b> they jump from {{v:p.15}}% at 15° to {{v:p.30}}% at 30°. The side from which the helicopter arrives thus matters as much as the wind speed. With wind from starboard, an approach from port leads through the wake. Navies therefore publish limits for each angle and each procedure.</p>
+  </div><aside>By symmetry the results for wind from port are mirror images.</aside></div>
+</section>
+
+<section class="slide" id="s-lift" data-title="Up and down">
+  <h2>Upwash on the windward side</h2>
+  {{fig:lift}}
+  <p class="ask">The rotor stands across the boundary. What happens to the helicopter?</p>
+</section>
+
+<section class="slide" id="s-spot" data-title="At the landing spot">
+  <h2>A jump at the lee edge between 15° and 30°</h2>
+  {{fig:spot}}
+</section>
+
+<!-- ===================================================== sea ===================================================== -->
+<section class="page" id="n-sea" data-title="The wind over the sea">
+  <h2>The wind over the sea</h2>
+  <div class="r"><div>
+    <p>So far the wind was steady and the same at all heights. Over the open sea it grows with the logarithm of the height, as over any rough surface. The waves are the roughness, and they grow with the wind. H. Charnock (1955) proposed that \(z_0\) depends only on the friction velocity \(u_*\) and on gravity:</p>
+    {{eq:log}}
+    <p>In neutral air the turbulence near the surface has \(\sigma_u\approx2.5\,u_*\). With \(\kappa=0.4\) this gives a simple rule for its intensity:</p>
+    {{eq:iu}}
+  </div><aside><p>\(\alpha_c\) is Charnock’s constant, between 0.011 and 0.018 over the open sea and larger near the coast. The figure uses 0.018.</p><p>\(g\) is the acceleration of gravity, \(\kappa\) the constant of von Kármán.</p></aside></div>
+  {{fig:sea}}
+  <div class="r"><div>
+    <p class="problem"><b>Example 2.</b> The wind at 10 m is 15 m/s. How different is it at the deck (5 m) and at the roof of the hangar (11 m)? How strong is the turbulence?</p>
+    <p>\(u_*={{v:s.u}}\) m/s and \(z_0={{v:s.z}}\) mm give \(\mathbf{ {{v:s.5}} }\) and \(\mathbf{ {{v:s.11}} }\) m/s, and an intensity of {{v:s.I5}}% and {{v:s.I11}}%. The sea is a smooth surface compared with land, where 15 to 25% are common at these heights.</p>
+    <p>The ship changes the profile that its deck sees. Its own speed adds a <b>uniform</b> wind without turbulence. The faster the ship sails against the wind, the weaker the shear and the turbulence relative to \(W_d\).</p>
+  </div></div>
+</section>
+
+<section class="slide" id="s-sea" data-title="The wind over the sea">
+  <h2>Ten percent turbulence over the open sea</h2>
+  {{fig:sea}}
+  {{eq:iu}}
+</section>
+
+<section class="page" id="n-gusty" data-title="Turbulent wind meets the ship">
+  <h2>Turbulent wind meets the ship</h2>
+  <div class="r"><div>
+    <p>Does the turbulence of the wind matter, if the ship makes so much of its own? We gave the wind from ahead gusts with a standard deviation of 10% of \(U\) and eddies of the size \(3H\).</p>
+  </div><aside>The turbulence is made of random waves without divergence and is the same in all directions. It weakens on its way: at \(y=-3H\) beside the deck \(\sigma_w={{v:g.out}}\%\) of \(U\) remain. Shear is not included.</aside></div>
+  {{fig:gusty}}
+  <div class="r"><div>
+    <p><b>Beside</b> the ship the steady wind had no gusts, the turbulent one has {{v:g.out}}%. <b>Above</b> the landing spot the vertical fluctuation changes from {{v:g.0}} to {{v:g.t}}% of \(U\).</p>
+    <p>If the gusts of the wind and those of the wake were independent, their variances would add:</p>
+    {{eq:sum}}
+    <p>With {{v:g.0}} and {{v:g.out}}% this would be {{v:g.sum}}%. The simulation gives less, so they are <b>not</b> independent. The gusts push the wake about: the sideways fluctuation at the spot grows from {{v:g.v0}} to {{v:g.vt}}%. They also mix fast air into the wake, and the mean headwind there rises from {{v:g.u0}} to \({{v:g.ut}}\,U\).</p>
+    <p>A point is not a rotor, though. Averaged over the whole disk, the vertical fluctuation more than doubles, from {{v:g.d0}} to {{v:g.dt}}% of \(U\), because the eddies of the wind are larger than the rotor (see the <a href="helicopter-in-the-airwake.html">next section</a>).</p>
+    <p>R. Thedin and coworkers (2019) placed the frigate shape SFS2 in an atmospheric boundary layer. In simulated approaches the helicopter then needed more control activity between 0.1 and 2 Hz than in a uniform wind.</p>
+    <div class="key"><b>To remember.</b> The ship makes gusts of its own size. The wind brings larger and slower ones. A simulation with uniform wind contains only the first kind.</div>
+  </div></div>
+</section>
+
+<section class="slide" id="s-gusty" data-title="Turbulent wind">
+  <h2>The wind brings its own gusts</h2>
+  {{fig:gusty}}
+  {{eq:sum}}
+</section>
+
+<!-- ===================================================== trust ===================================================== -->
+<section class="page" id="n-mesh" data-title="Is the computation fine enough?">
+  <h2>Is the computation fine enough?</h2>
+  <div class="r"><div>
+    <p>A simulation can be wrong in two ways: it solves the equations inaccurately, or it solves the wrong equations. The first is tested with a finer mesh. We repeated the case from ahead with 16 instead of 12 cells per \(H\), which costs three times as much:</p>
+  </div></div>
+  {{fig:mesh}}
+  <div class="r"><div>
+    <p>On the centerline the bubble is {{v:m.xa}} \(H\) long on the coarse and {{v:m.xb}} \(H\) on the fine mesh. All values in the figure differ by {{v:m.r}} \(U\) (rms). Beside the centerline the two agree. <b>On</b> it they do not: at the landing spot the headwind changes from {{v:m.ua}} to {{v:m.ub}} \(U\) and the downwash from {{v:m.wa}} to {{v:m.wb}} \(U\). The coarse mesh makes the core of the wake too slow.</p>
+    <p>Averages over an area are safer. The vertical wind over the whole rotor is \({{v:m.da}}\) and \({{v:m.db}}\,U\). So we trust the trends and the averages over the rotor to about ten percent, and single values on the centerline less.</p>
+    <p>The averages themselves are uncertain, too. The last section gave the standard error \(\sigma\sqrt{2T_i/T}\). With \(\sigma_u=0.15\,U\), \(T_i=H/U\) and \(T=130\,H/U\) it is {{v:m.se}} \(U\). Differences of this size say nothing about the mesh.</p>
+  </div><aside><p>Blue: \(u\) along the ship. Red: \(w\). Orange and green: the standard deviations of \(u\) and \(w\).</p><p>With two meshes one can see that the result still changes, not how large the remaining error is. This needs three.</p></aside></div>
+  <div class="lines"><span>Which value would I trust, and to how many digits?</span></div>
+</section>
+
+<section class="slide" id="s-mesh" data-title="Is the computation fine enough?">
+  <h2>The same flow on a finer mesh</h2>
+  {{fig:mesh}}
+  <p class="ask">Which differences come from the mesh, and which from a mean over a finite time?</p>
+</section>
+
+<section class="page" id="n-tunnel" data-title="Comparison with a wind tunnel">
+  <h2>Comparison with a wind tunnel</h2>
+  <div class="r"><div>
+    <p>The second question needs a measurement. Many groups use the same simple ship for it, the <b>Simple Frigate Shape</b> SFS2, a set of boxes with a pointed bow. The National Research Council of Canada measured the flow over a model of it with the scale 1:100, and the data are used all over the world.</p>
+    <p>W. Yuan, R. Lee and A. Wall (2016) of the same institute compared a detached-eddy simulation with these data:</p>
+    <ul>
+      <li>With wind from ahead the mean velocities differed by about 3% at most.</li>
+      <li>With wind from 45° starboard the trends were right, but the differences along and across the ship were clearly visible, as in other published work.</li>
+      <li>For a real frigate, with wind from ahead, the simulation had less turbulence than the measurement.</li>
+    </ul>
+    <p>The order is typical. Mean values are easier than fluctuations, wind from ahead is easier than wind from the side, and boxes are easier than ships.</p>
+    <h3>One number for the agreement</h3>
+    <p>For buildings and cities the <b>hit rate</b> is common. A point counts as a hit if the prediction \(P\) is close to the observation \(O\), either in absolute terms or relative to its size:</p>
+    {{eq:hit}}
+    <p>\(\Delta\) should be the uncertainty of the measurement. Between our two meshes the hit rate with \(\Delta=0.03\) is {{v:m.q}}%.</p>
+    <h3>Before the comparison</h3>
+    <ul>
+      <li>Are the wind profile and the turbulence of the tunnel known, and are they the same in the simulation?</li>
+      <li>How much of the tunnel does the model block? Blocked air flows faster around the model.</li>
+      <li>Do both use the same reference velocity, taken at the same place?</li>
+      <li>Is the difference larger than the uncertainty of both averages?</li>
+    </ul>
+  </div><aside><p>We did not compare our own simulation with these data. Our ship has other proportions and a uniform wind, and the values are not available to us in a table. Take its numbers as an example, not as data for a real ship.</p></aside></div>
+</section>
+
+<section class="slide" id="s-tunnel" data-title="Comparison with a wind tunnel">
+  <h2>When does a simulation agree?</h2>
+  {{eq:hit}}
+  <div class="c2 w"><div>
+    <ul><li>Mean values before fluctuations</li><li>Wind from ahead before wind from the side</li><li>Boxes before real ships</li></ul>
+  </div><div>
+    <ul><li>Same wind profile and turbulence?</li><li>Same reference velocity?</li><li>Difference larger than the uncertainty?</li></ul>
+  </div></div>
+</section>
+
+<!-- ===================================================== graduate ===================================================== -->
+<section class="page" id="n-modes" data-title="Graduate: modes of the airwake">
+  <p class="eyebrow">Graduate</p>
+  <h2>Modes of the airwake</h2>
+  <div class="r"><div>
+    <p>A simulation of the airwake fills many gigabytes. For a flight simulator and for understanding we want its essential patterns. <a href="proper-orthogonal-decomposition.html">Proper orthogonal decomposition</a> finds the patterns \(\boldsymbol\phi_k\) that hold the most energy:</p>
+    {{eq:pod}}
+    <p>We applied it to 642 moments of the horizontal velocity in the plane \(0.75H\) above the deck, with wind from ahead.</p>
+  </div><aside>\(a_k\) are the coefficients in time, \(\lambda_k\) their mean squares. Red and blue are faster and slower than the mean.</aside></div>
+  {{fig:modes}}
+  <div class="r"><div>
+    <p>The first two modes belong together. Their patterns are the same, displaced by a quarter of a wavelength, and their coefficients follow each other by a quarter of a period. Together they describe <b>vortices that travel downstream</b>. They are symmetric about the centerline, so the vortices are arches that are shed from the shear layer, not a row that alternates between left and right. Their frequency is \(St={{v:o.st}}\), the peak of the spectrum in the last section.</p>
+    <p>But they hold only {{v:o.e}}% of the energy. For half of it we need {{v:o.50}} modes, for 80% {{v:o.80}}. This is usual for a turbulent wake: a clear pattern on top of broad turbulence. A model with a few modes reproduces the rhythm, and it has far too little turbulence. The section on <a href="drones-in-urban-wind.html">drones in urban wind</a> reports what this means for a flight simulation: similar paths, too little control activity.</p>
+  </div></div>
+</section>
+
+<section class="slide" id="s-modes" data-title="Graduate: modes of the airwake">
+  <p class="eyebrow">Graduate</p>
+  <h2>Two modes, one traveling vortex</h2>
+  {{fig:modes}}
+</section>
+
+<section class="page" id="n-quasi" data-title="Graduate: gusts larger than the ship">
+  <p class="eyebrow">Graduate</p>
+  <h2>Gusts larger than the ship</h2>
+  <div class="r"><div>
+    <p>The wind over the sea contains eddies of ten meters and of several hundred. Those much larger than the ship change the wind over the whole deck at once. If they pass slowly compared with \(H/U\), the airwake has time to adjust, and at every moment it is the one of a steady wind with the present speed and angle. This is the <b>quasi-steady</b> assumption. For a mean quantity \(\phi=W_d\,F(\alpha)\) and small changes:</p>
+    {{eq:quasi}}
+    <p class="problem"><b>Example 3.</b> The mean vertical wind over the disk is \(F={{v:z.0}}\) from ahead and \({{v:z.15}}\) at 15°. The wind has large eddies with \(\sigma_v=0.08\,W_d\). How much does the vertical wind change at a mean angle of 7.5°?</p>
+    <p>\(dF/d\alpha=({{v:z.15}}-({{v:z.0}}))/0.262={{v:z.d}}\) per radian, and \(\sigma_v/W_d=0.08\) is a change of the angle by {{v:z.a}}°. So \(\sigma_w={{v:z.d}}(0.08)\,W_d=\mathbf{ {{v:z.s}} }\,W_d\). The mean at 7.5° is about \({{v:z.m}}\,W_d\), so slow changes of the wind direction by a few degrees almost double the downwash or almost take it away.</p>
+    <h3>Three ranges</h3>
+    <ul>
+      <li><b>Large and slow</b> eddies, \(L\gg\) ship: quasi-steady, as above. They need no new simulation, only the mean fields for several angles.</li>
+      <li><b>Eddies of the size of the ship:</b> the airwake cannot follow at once, and the ship distorts the eddies. Only a simulation or a tunnel with turbulent wind gives the answer.</li>
+      <li><b>Small</b> eddies, \(L\ll H\): they act on the shear layer, which may roll up earlier. Usually they are weak compared with the turbulence of the wake.</li>
+    </ul>
+    <p>A tunnel or a computational box limits the largest eddies by its width. The missing slow part can be added afterwards with the quasi-steady formula. Tests of tall buildings use the same idea.</p>
+  </div><aside><p>\(F\) is known from tests with steady wind. \(\sigma_u\) and \(\sigma_v\) belong only to the slow part of the turbulence. The small change of the angle is \(v'/W_d\).</p><p>A linear \(F\) between 0 and 15° is a rough assumption. More angles would be needed here.</p></aside></div>
+</section>
+
+<section class="slide" id="s-quasi" data-title="Graduate: gusts larger than the ship">
+  <p class="eyebrow">Graduate</p>
+  <h2>Slow gusts change the angle</h2>
+  {{eq:quasi}}
+  <div class="space"><span>Derive it from \(\phi=W_dF(\alpha)\) for small \(u'\) and \(v'\)</span></div>
+</section>
+
+<section class="slide" id="s-summary" data-title="Summary">
+  <h2>Summary</h2>
+  <div class="c2 w"><div>
+    \[ \mathbf W_d=\mathbf W-\mathbf V_s \]
+    {{eq:iu}}
+    {{eq:sum}}
+  </div><div>
+    <ul><li>The motion of the ship turns the wind toward the bow and makes it stronger.</li><li>Wind from the side moves the wake to the lee side and makes it stronger.</li><li>The windward edge gets an upwash, the wake a downwash.</li><li>The sea adds about 10% turbulence with larger eddies.</li><li>Test the mesh, the averaging time and the agreement with measurements, in this order.</li></ul>
+  </div></div>
+</section>
+
+<section class="slide" id="s-board" data-title="Empty slide">
+  <div class="space all"><span>Work space</span></div>
+</section>
+
+<!-- ===================================================== practice ===================================================== -->
+<section class="page" id="n-practice1" data-title="Practice: wind triangle">
+  <h2>Practice</h2>
+  <p class="intro">Work on the page, then enter your answer. Each problem has hints and a full solution.</p>
+  {{prob:1}}
+  {{prob:2}}
+</section>
+<section class="page" id="n-practice2" data-title="Practice: sea and hit rate">
+  {{prob:3}}
+  {{prob:4}}
+</section>
+<section class="page" id="n-practice3" data-title="Practice: mesh and modes">
+  {{prob:5}}
+  {{prob:6}}
+</section>
+
+<!-- ===================================================== reference ===================================================== -->
+<section class="page" id="n-reference" data-title="Key equations and further reading">
+  <h2>Key equations</h2>
+  <div class="keyeq">
+    <div><h3>Wind</h3>\[ \mathbf W_d=\mathbf W-\mathbf V_s \]{{tex:log}}{{tex:iu}}</div>
+    <div><h3>Comparison and modes</h3>{{tex:rich}}{{tex:sum}}{{tex:pod}}</div>
+  </div>
+  <h3>Symbols</h3>
+  <table class="sym"><tr><td>\(W\), \(\beta\)</td><td>true wind and its direction from the bow</td><td>\(u_*\), \(z_0\)</td><td>friction velocity, roughness length</td></tr>
+    <tr><td>\(V_s\)</td><td>speed of the ship</td><td>\(I_u\)</td><td>turbulence intensity</td></tr>
+    <tr><td>\(W_d\) or \(U\), \(\alpha\)</td><td>wind over the deck and its angle</td><td>\(P\), \(O\), \(q\)</td><td>prediction, observation, hit rate</td></tr>
+    <tr><td>\(\phi_1\), \(\phi_2\), \(r\), \(p\)</td><td>results on a fine and a coarse mesh, ratio of the cell sizes, order</td><td>\(a_k\), \(\lambda_k\)</td><td>coefficients and energies of the modes</td></tr></table>
+  <h3>Go further</h3>
+  <ul class="refs">
+    <li><b>Playground:</b> <a href="../playgrounds/flight-deck.html">explore the flight deck</a>.</li>
+    <li><b>Colab notebook:</b> <a href="{{notebook}}">wind triangle, wind over the sea, hit rate and modes in Python</a>.</li>
+    <li>H. Charnock, “Wind stress on a water surface,” <i>Quarterly Journal of the Royal Meteorological Society</i> 81, 639–640, 1955.</li>
+    <li>W. Yuan, R. Lee and A. Wall, “Simulation of unsteady ship airwakes using OpenFOAM,” 30th Congress of the International Council of the Aeronautical Sciences, paper 2016-0094, 2016.</li>
+    <li>R. Thedin, M. P. Kinzel, J. F. Horn and S. Schmitz, “Coupled simulations of atmospheric turbulence-modified ship airwakes and helicopter flight dynamics,” <i>Journal of Aircraft</i> 56, 812–824, 2019.</li>
+    <li>R. Thedin, S. M. Murman, J. Horn and S. Schmitz, “On the unsteadiness of ship airwakes subject to atmospheric boundary-layer inflow from a helicopter operation perspective,” AIAA Aviation Forum, 2019.</li>
+    <li>W. Yuan and others, <i>Journal of Marine Science and Engineering</i> 10, 1304, 2022 (airwakes of the same shape on a moving ship).</li>
+  </ul>
+</section>

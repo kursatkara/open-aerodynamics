@@ -245,11 +245,11 @@
     <p>We used a lattice Boltzmann method with a recursive regularized collision model on 19 velocities and the Smagorinsky model with \(C_s=0.12\). The mesh is uniform, with 12 cells per \(H\) and no refinement at the walls. The box is \(28H\) long, \(14H\) wide and \(7H\) high. The mean was taken over 130 time units \(H/U\) after 40 for the start.</p>
     <p>Its limits:</p>
     <ul>
-      <li>12 cells per \(H\) resolve eddies down to about \(H/3\). The shear layer directly behind the edge is too thick. A run with 8 cells gave \(x_r=3.2\,H\) instead of {{v:xr}}.</li>
+      <li>12 cells per \(H\) resolve eddies down to about \(H/3\). The shear layer directly behind the edge is too thick. With 8 cells \(x_r\) is \(3.2\,H\), with 16 cells \({{v:xrf}}\,H\) instead of {{v:xr}}.</li>
       <li>\(Re_H=10^4\) instead of several millions. The positions of separation are fixed by the edges, but not all details of the turbulence.</li>
       <li>The wind has no turbulence and no boundary layer over the sea.</li>
     </ul>
-    <p>The next step in any such study is to repeat it on a finer mesh and to compare with measurements. A finer mesh is expensive, because cells and time steps shrink together:</p>
+    <p>The <a href="wind-over-the-deck.html">next section</a> compares two meshes and discusses the comparison with measurements. A finer mesh is expensive, because cells and time steps shrink together:</p>
     {{eq:cost}}
   </div><aside><p>\(\Delta\) is the size of the cells, \(L\) the size of the box, \(T\) the time that is simulated.</p><p>The code is part of this site, in <code>tools/ship</code> of its repository.</p></aside></div>
 </section>
