@@ -1,0 +1,296 @@
+<!-- One source for the notes and the slides. The comment at the top of ../thin-airfoil-theory/section.html lists what can be used. -->
+
+<section class="page" id="n-idea" data-title="The idea">
+  <div class="first">
+    <p class="eyebrow">Hypersonic flow and transition</p>
+    <h1>Mack Modes</h1>
+    <dl class="facts">
+      <div><dt>Level</dt><dd>Graduate.</dd></div>
+      <div><dt>Before you start</dt><dd><a href="stability-and-transition.html">Stability and Transition</a> at low speed, and the hot boundary layer of <a href="aerodynamic-heating.html">Aerodynamic Heating</a>.</dd></div>
+      <div><dt>Afterwards you can</dt><dd>say why sound is trapped in a hypersonic boundary layer, estimate its frequency, and read N factors of a cone at Mach 6.</dd></div>
+    </dl>
+  </div>
+  <div class="r"><div>
+    <h2>The idea</h2>
+    <p>At low speed the waves that lead to transition live from friction. Above about Mach 4 another kind takes over. The wave travels with nearly the speed of the stream, and the air near the wall is slow. <b>Relative to the wave this air moves backward at supersonic speed.</b> Sound in such a region runs between the wall and the line where the relative flow is sonic, is reflected on both sides, and draws energy from the shear above.</p>
+  </div><aside>L. M. Mack found these waves in calculations in the 1960s. They were later measured on cones in wind tunnels.</aside></div>
+  {{fig:field}}
+  <div class="r"><div>
+    <p>The figure shows such a wave, computed for a flat plate at Mach 6. The pressure below the sonic line has the pattern of sound in a duct. The temperature changes most near the edge of the layer. In schlieren pictures this band looks like a <b>rope</b>.</p>
+    <p>These waves are called the <b>second mode</b>, or Mack mode. They are short, about {{v:i.l}} times as long as the layer is thick, and their frequencies lie at hundreds of kilohertz.</p>
+  </div><aside>Red is higher, blue lower than the mean. The wave runs to the right and grows by a factor of {{v:i.g}} over one wavelength.</aside></div>
+</section>
+
+<section class="slide title" id="s-title" data-title="Mack modes">
+  <p class="eyebrow">Hypersonic flow and transition</p>
+  <h2>Mack Modes</h2>
+  <p class="big">Sound trapped in a boundary layer</p>
+  {{fig:field}}
+</section>
+
+<section class="page" id="n-seen" data-title="The layer as the wave sees it">
+  <h2>The layer as the wave sees it</h2>
+  {{fig:seen}}
+  <div class="r"><div>
+    <p><b>An inflection point in every hot layer.</b> At low speed a layer without friction is unstable only if its velocity profile has an inflection point. L. Lees and C. C. Lin showed in 1946 that at high speed the density counts as well:</p>
+    {{eq:gip}}
+    <p>On an insulated flat plate this <b>generalized inflection point</b> always exists above the wall. With rising Mach number it moves outward. The layer is then unstable even without the help of friction, and the wave travels about with the speed \(U\) at this point.</p>
+    <p><b>The relative Mach number</b> decides whether sound is trapped:</p>
+    {{eq:Mr}}
+    <p>Where \(M_r<-1\), the shaded part of the figure, disturbances of the pressure obey a wave equation, above it they fade out.</p>
+  </div><aside><p>\(c_r=\omega/\alpha_r\) is the phase speed and \(a(y)\) the local speed of sound.</p><p>Here and in all figures: flat plate, \(T_e=60\) K as in a cold wind tunnel, \(Pr=0.72\), Sutherland’s law.</p></aside></div>
+</section>
+
+<section class="page" id="n-relative" data-title="From Mach 2 to Mach 10">
+  <h2>From Mach 2 to Mach 10</h2>
+  <div class="r"><div>
+    <p>The table follows the insulated layer over the Mach number. The wave is taken to travel with the speed of the stream at the inflection point, in units of \(u_e\).</p>
+    <table><tr><th>\(M_e\)</th><th>inflection at \(y/\delta\)</th><th>speed there</th><th>\(M_r\) at the wall</th><th>sonic line at \(y/\delta\)</th></tr>
+      <tr><td>2</td><td>{{v:g2.y}}</td><td>{{v:g2.c}}</td><td>{{v:g2.m}}</td><td>none</td></tr>
+      <tr><td>4</td><td>{{v:g4.y}}</td><td>{{v:g4.c}}</td><td>{{v:g4.m}}</td><td>{{v:g4.a}}</td></tr>
+      <tr><td>6</td><td>{{v:g6.y}}</td><td>{{v:g6.c}}</td><td>{{v:g6.m}}</td><td>{{v:g6.a}}</td></tr>
+      <tr><td>10</td><td>{{v:g10.y}}</td><td>{{v:g10.c}}</td><td>{{v:g10.m}}</td><td>{{v:g10.a}}</td></tr></table>
+    <p>Three things change together. The inflection point moves to the edge of the layer. The wave therefore travels almost with the stream. And the relative flow at the wall becomes supersonic, first a little below Mach 4, so that sound is trapped from there on.</p>
+    <p>\(M_r\) at the wall does not grow without limit, because friction heats the air there and raises its speed of sound.</p>
+    <h3>Try this</h3>
+    <p>Lower the Mach number until the shaded region disappears. Then cool the wall. What does cooling do to the speed of sound near the wall, and to the trapped region?</p>
+  </div><aside><p>At Mach 2 the relative flow is subsonic everywhere. No sound is trapped, and there is no second mode.</p></aside></div>
+  <div class="lines"><span>Notes</span></div>
+</section>
+
+<section class="slide" id="s-seen" data-title="Live: the layer as the wave sees it">
+  <h2>The layer as the wave sees it</h2>
+  {{fig:seen}}
+</section>
+
+<section class="page" id="n-trapped" data-title="Trapped sound">
+  <h2>Trapped sound</h2>
+  <div class="r"><div>
+    <p>Without friction and heat conduction the equations of a small disturbance \(\hat p(y)\,e^{i\alpha(x-ct)}\) reduce to a single one for the pressure:</p>
+    {{eq:rayleigh}}
+    <p>The factor \(1-M_r^2\) sets the character. Where \(|M_r|>1\) the solution oscillates in \(y\) with the local wave number \(\alpha\sqrt{M_r^2-1}\). Where \(|M_r|<1\) it grows or decays. So the region at the wall is a <b>duct for sound</b>, and only certain wavelengths fit into it.</p>
+    <p>At the wall \(\hat v=0\), and the pressure has a maximum. Near the sonic line it passes through zero. Between the two fits a quarter of a wave:</p>
+    {{eq:quarter}}
+    <p>In waves computed with friction at Mach 4.5 to 8 the left side lies between 0.43 and 0.56 times \(\pi\), so this estimate is good to about 15%. Three or five quarter waves can fit too. These are the third and higher modes, which grow less.</p>
+    <p>For insulated walls the wavelength comes out as {{v:q.lo}} to {{v:q.hi}} times \(\delta\) for Mach numbers from 5 to 8, and the frequency is</p>
+    {{eq:freq}}
+  </div><aside><p>With \(\bar\rho\sim1/T\) at constant pressure.</p><p>\(y_a\) is the height of the relative sonic line. For \(c_r\) take the speed at the generalized inflection point.</p></aside></div>
+  <div class="pair"><div>
+    <h3>Example 1: the sensor</h3>
+    <p class="problem">On a cone in a Mach 6 tunnel the layer is 1.2 mm thick and the speed at its edge is 860 m/s. The wavelength is 2.4 \(\delta\) and the phase speed 0.92 \(u_e\). Which frequency must a pressure sensor resolve?</p>
+    <p>\(\lambda=2.4(1.2)={{v:e1.l}}\) mm and \(f=0.92(860)/\lambda=\mathbf{{{v:e1.f}}}\) kHz.</p>
+    <p>The sensor also has to be smaller than half a wavelength, {{v:e1.h}} mm, or it averages the wave away.</p>
+  </div>{{fig:shape}}</div>
+</section>
+
+<section class="slide" id="s-trapped" data-title="Trapped sound">
+  <h2>A duct for sound</h2>
+  <div class="c2"><div>
+    {{eq:quarter}}
+    <ul><li>maximum of the pressure at the wall</li><li>zero near the relative sonic line</li><li>\(\lambda\approx2.4\,\delta\) at Mach 6</li></ul>
+    <p class="ask">The layer grows downstream. What happens to the frequency that is amplified most?</p>
+  </div><div>{{fig:shape}}</div></div>
+</section>
+
+<section class="slide" id="s-example1" data-title="Example 1">
+  <h2>Example 1: the sensor</h2>
+  <p>\(\delta=1.2\) mm, \(u_e=860\) m/s, \(\lambda=2.4\,\delta\), \(c_r=0.92\,u_e\). Which frequency must a sensor resolve?</p>
+  <div class="space tall"><span>Solution</span></div>
+  <p class="foot">Answer: {{v:e1.f}} kHz</p>
+</section>
+
+<section class="page" id="n-growth" data-title="Which waves grow">
+  <h2>Which waves grow</h2>
+  {{fig:growth}}
+  <div class="r"><div>
+    <h3>Try this</h3>
+    <ol>
+      <li>At Mach 6 find both modes: the broad hill at low frequency and the narrow peak at high frequency.</li>
+      <li>Lower the Mach number to 4 and then to 3. Which mode survives?</li>
+      <li>Cool the wall at Mach 6. One mode disappears. What happens to the other, and to \(\delta\)?</li>
+      <li>Raise \(R\) from 1000 to 3000 with a fixed \(F\) in mind. On which side does a wave enter the peak?</li>
+    </ol>
+    <p><b>Cooling has two faces.</b> It stabilizes the first mode, as at low speed. The second mode stays: at Mach 6 and \(R=2000\) its growth per thickness changes only from {{v:c.g1}} to {{v:c.g2}} between an insulated wall and one at 20% of the recovery temperature. But the cold layer is {{v:c.d}} times thinner. <b>Per length</b> the wave grows {{v:c.k}} times faster, and its frequency is {{v:c.f}} times higher.</p>
+    <div class="key"><b>To remember.</b> The second mode is tuned to the thickness of the layer. All that changes the thickness changes the frequency, and all that changes the thickness along the body moves waves into the amplified band or out of it.</div>
+  </div><aside><p>\(-\alpha_i\delta\) is the growth over a length equal to the thickness of the layer.</p><p>\(\ell=\sqrt{\nu_ex/u_e}\) and \(R=\sqrt{Re_x}\). The frequency \(F=\omega\nu_e/u_e^2\) of a wave stays constant along a flat plate or a cone, while \(\omega\delta/u_e\) grows with \(R\).</p></aside></div>
+</section>
+
+<section class="slide" id="s-growth" data-title="Live: which waves grow">
+  <h2>Which waves grow?</h2>
+  {{fig:growth}}
+</section>
+
+<section class="page" id="n-two" data-title="First and second mode">
+  <h2>First and second mode</h2>
+  {{fig:mach}}
+  <div class="r"><div>
+    <p><b>The first mode</b> continues the waves of low speed. At supersonic speed it is strongest when its crests are <b>oblique</b> to the stream, at 50° to 70°. The component of the Mach number normal to the crests is then smaller. Compare the dashed line, which holds for crests normal to the stream.</p>
+    <p><b>The second mode</b> grows most with crests normal to the stream, because the relative Mach number is then highest. On an insulated plate it appears a little below Mach 4 at this Reynolds number, and soon grows faster than any wave of the first mode.</p>
+    <table class="words"><tr><th></th><th>first mode</th><th>second mode</th></tr>
+      <tr><td>strongest wave</td><td>oblique, 50° to 70°</td><td>along the stream</td></tr>
+      <tr><td>frequency \(\omega\delta/u_e\)</td><td>below about 1.5</td><td>about 1.6 to 2.9</td></tr>
+      <tr><td>cold wall</td><td>calmer</td><td>grows faster</td></tr>
+      <tr><td>porous wall</td><td>little change</td><td>calmer</td></tr>
+      <tr><td>source of energy</td><td>shear at the inflection point</td><td>the same, with sound that is trapped</td></tr></table>
+    <p>In flight walls are much colder than the recovery temperature, so the second mode is the main path to transition on smooth, slender bodies without crossflow above about Mach 5.</p>
+  </div><aside><p>Largest spatial growth over all frequencies at \(R=1500\), insulated wall, total temperature 311 K as long as \(T_e>50\) K. L. M. Mack drew such a figure first, for growth in time.</p><p>The porous wall is the subject of the last section of this part.</p></aside></div>
+</section>
+
+<section class="slide" id="s-two" data-title="First and second mode">
+  <h2>The second mode takes over</h2>
+  {{fig:mach}}
+  <p class="ask">Why is the first mode strongest when its crests are oblique?</p>
+</section>
+
+<section class="page" id="n-theory" data-title="How the waves are computed">
+  <h2>How the waves are computed</h2>
+  <div class="r"><div>
+    <p>Write each quantity as its mean value plus a small wave, and assume that the layer does not change over a wavelength:</p>
+    {{eq:wave}}
+    <p>Put this into the equations of Navier and Stokes for a compressible gas and drop products of small terms. Continuity, momentum, energy and the gas law then form eight ordinary differential equations of first order:</p>
+    {{eq:system}}
+    <p>At the wall \(\hat u=\hat v=\hat w=\hat T=0\), and far away all disturbances decay. Solutions exist only for certain combinations of \(\alpha\), \(\beta\), \(\omega\) and \(R\).</p>
+    <ul>
+      <li><b>In time:</b> choose a real \(\alpha\), find a complex \(\omega\). The wave grows as \(e^{\omega_it}\).</li>
+      <li><b>In space:</b> choose a real \(\omega\), as made by a vibrating source, and find a complex \(\alpha\). The wave grows as \(e^{-\alpha_ix}\). This is what a sensor fixed to the model sees.</li>
+    </ul>
+    <h3>Two ways to solve it</h3>
+    <p><b>As a matrix problem.</b> Represent the profiles by values at some 100 points with spectral or high-order differences. The equations become \(\mathbf L\hat{\mathbf q}=\omega\,\mathbf M\hat{\mathbf q}\), and a library finds all modes at once. The notebook does this.</p>
+    <p><b>By integration from the edge to the wall.</b> The solutions grow at very different rates, and a direct integration loses the slow ones. The solver of these pages therefore integrates a matrix \(\mathbf S\) that links the first four components of \(\mathbf z\) to the last four:</p>
+    {{eq:riccati}}
+    <p>It stays bounded for waves that grow or are nearly neutral. Then \(\alpha\) is changed until the determinant vanishes.</p>
+  </div><aside><p>For waves along the stream \(\hat w=0\), and six equations are left.</p><p><b>What is neglected:</b> the growth of the layer along \(x\), its curvature, and the products of disturbances. Parabolized stability equations keep the first two, and with several waves also the third.</p><p>\(\mathbf A_{ij}\) are the four blocks of \(\mathbf A\).</p></aside></div>
+</section>
+
+<section class="slide" id="s-theory" data-title="Linear stability theory">
+  <h2>An eigenvalue problem again</h2>
+  {{eq:wave}}
+  {{eq:system}}
+  <div class="c2"><div><ul><li><b>In time:</b> \(\alpha\) real, \(\omega\) complex</li><li><b>In space:</b> \(\omega\) real, \(\alpha\) complex</li></ul></div><div><ul><li>zero at the wall</li><li>decay far away</li></ul></div></div>
+</section>
+
+<section class="page" id="n-check" data-title="Can the solver be trusted?">
+  <h2>Can the solver be trusted?</h2>
+  <div class="r"><div>
+    <p>M. R. Malik published test cases for such solvers in 1990. They have become a common standard. The solver of these pages gives:</p>
+  </div></div>
+  <table><tr><th>case</th><th>looked for</th><th>Malik</th><th>this solver</th></tr>
+    <tr><td>\(M=0.5\), \(R=2000\), \(\alpha=0.1\)</td><td>\(\omega\)</td><td>0.0291 + 0.0022 i</td><td>{{v:v1.r}} + {{v:v1.i}} i</td></tr>
+    <tr><td>\(M=2.5\), \(R=3000\), \(\alpha=0.06\), \(\beta=0.1\)</td><td>\(\omega\)</td><td>0.0367 + 0.0006 i</td><td>{{v:v2.r}} + {{v:v2.i}} i</td></tr>
+    <tr><td>\(M=10\), \(R=1000\), \(\alpha=0.12\)</td><td>\(\omega\)</td><td>0.1159 + 0.0002 i</td><td>{{v:v3.r}} + {{v:v3.i}} i</td></tr>
+    <tr><td>\(M=10\), \(R=2000\), \(\alpha=0.105\), cold wall</td><td>\(\omega\)</td><td>0.0975 + 0.0020 i</td><td>{{v:v4.r}} + {{v:v4.i}} i</td></tr>
+    <tr><td>\(M=4.5\), \(R=1500\), \(\omega=0.23\)</td><td>\(\alpha\)</td><td>0.2534 − 0.0025 i</td><td>{{v:v5.r}} − {{v:v5.i}} i</td></tr></table>
+  <div class="r"><div>
+    <p>The first four agree to the digits given, the third and fourth to one unit of the last digit. In the last case the wavelength agrees, but the growth rate is {{v:v5.d}}% higher here. The notebook solves the same case by the matrix method and gets the value of this solver, so the difference seems to lie in the mean flow or the gas properties, not in the method. We have not found the cause.</p>
+    <div class="key"><b>To remember.</b> A growth rate is a small difference of large terms. It reacts to the wall temperature, the viscosity law and the Prandtl number. Check a new solver against published cases, and state such differences.</div>
+    <h3>Example 2: how sensitive is it?</h3>
+    <p class="problem">For the second mode at Mach 6, \(R=2000\) and an insulated wall, how much does the largest growth change if the Prandtl number is 0.70 in place of 0.72, and if \(T_e\) is 80 K in place of 60 K?</p>
+    <p>The solver gives \(-\alpha_i\ell={{v:s.a}}\times10^{-3}\) at 60 K and 0.72. With \(Pr=0.70\) it is {{v:s.b}}, and with 80 K it is {{v:s.c}}. An N factor of 10 is a sum of such values over the whole body, so an error of 5% in the growth already shifts it by half a unit.</p>
+  </div><aside><p>Lengths in \(\ell=\sqrt{\nu_ex/u_e}\), \(Pr=0.70\), total temperatures 278, 333, 2333, 2333 and 611 K. The cold wall is at 10% of the recovery temperature, the others are insulated.</p><p>Values of Malik as reprinted in <a href="https://arxiv.org/abs/1712.08239">arXiv:1712.08239</a>, rounded.</p></aside></div>
+</section>
+
+<section class="page" id="n-cone" data-title="N factors on a cone">
+  <h2>N factors on a cone</h2>
+  {{fig:cone}}
+  <div class="r"><div>
+    <p>As at low speed, the growth is added up along the body for each frequency:</p>
+    {{eq:N}}
+    <p>On a sharp cone the layer at \(x\) is that of a plate at \(x/3\). With \(R\) and \(\ell\) of this plate</p>
+    {{eq:cone}}
+    <p>Each wave grows only over a short part of the cone, where its frequency fits the layer. Then it fades. High frequencies have their turn near the nose, low ones further back.</p>
+  </div><aside><p>Waves that enter with the amplitude \(A_0\) have \(A_0e^N\) at \(x\).</p><p>\(F\) in the figure is based on values at the edge.</p></aside></div>
+</section>
+
+<section class="page" id="n-compare" data-title="Compared with a published result">
+  <h2>Compared with a published result</h2>
+  <div class="r"><div>
+    <h3>Example 3: \(N=10\) on a cone at Mach 6</h3>
+    <p class="problem">For a sharp insulated cone of 5° at Mach 6, K. Kara, P. Balakumar and O. A. Kandil (2011) report \(N=10\) at \(Re_x=11.78\times10^6\) and \(F=0.91\times10^{-4}\), based on the free stream. Compare.</p>
+    <p>Behind the shock of the cone \(M_e={{v:k.M}}\), and the Reynolds number per length is {{v:k.r}} times that of the free stream. The figure on the page before gives {{v:k.x}} million with values at the edge. This is \(\mathbf{{{v:k.X}}}\) million with those of the free stream. The frequency \(F={{v:k.F}}\times10^{-4}\) becomes \(\mathbf{{{v:k.G}}}\times10^{-4}\).</p>
+    <p>Both agree with the published values within 1%. The growth rates come from the same theory, but from another program and another mean flow, so this tests the whole chain of calculations. In quiet tunnels and in flight transition on smooth cones is often found at \(N\) of about 10 or more, in noisy tunnels at about 5. The next section explains this difference.</p>
+    <p>What the comparison does not test: both calculations take the waves as straight and small, and the layer as locally parallel. They say how much a wave has grown, not how large it was at the start.</p>
+  </div><aside><p>K. Kara, P. Balakumar and O. A. Kandil, 2011: see the references. Their mean flow is a solution of the Navier–Stokes equations with the shock.</p></aside></div>
+  <div class="lines"><span>Notes</span></div>
+</section>
+
+<section class="slide" id="s-cone" data-title="N factors on a cone">
+  <h2>Each frequency has its turn</h2>
+  {{fig:cone}}
+  <p class="foot">Published for this cone: \(N=10\) at 11.78 million, based on the free stream. This solver: {{v:k.X}} million.</p>
+</section>
+
+<section class="page" id="n-names" data-title="Names, and what is missing">
+  <h2>Names, and what is missing</h2>
+  <div class="r"><div>
+    <p><b>Fast and slow.</b> Near the leading edge the layer is thin, and two waves of sound skim along the plate: a <b>fast</b> one with \(c_r=1+1/M_e\) and a <b>slow</b> one with \(c_r=1-1/M_e\). Downstream each of them continues as a wave of the layer. They are called mode F and mode S. Their phase speeds approach each other, and where they are nearly equal, they exchange energy. This is <b>synchronization</b>. One of the two becomes unstable there, and this is the wave called second mode.</p>
+    <p>A. Fedorov and A. Tumin proposed in 2011 to use these names, because “first” and “second mode” are often two frequency ranges of one and the same wave. On an insulated plate at Mach 6 this is so: in the live figure the hill passes into the peak without a gap.</p>
+    <p><b>Growth without modes.</b> Several decaying waves together can grow for a while. Streaks along the stream do so, and they matter on blunt and rough bodies, where the second mode is weak.</p>
+    <p><b>After the linear stage.</b> When a second-mode wave has reached some percent of the mean values, it interacts with weak oblique waves. In the <b>fundamental breakdown</b> these have the same frequency, in the subharmonic one half of it. Streaks of high heat flux appear on the wall before the layer becomes turbulent.</p>
+    <p><b>Other paths.</b> A cone at an angle of attack and a swept leading edge have crossflow. Concave walls and separated layers have streaks and vortices. Steps, gaps and roughness can shorten all paths.</p>
+    <h3>What the theory needs from outside</h3>
+    <p>Linear theory gives the <i>ratio</i> of amplitudes. Where transition takes place depends also on the first amplitude: on the disturbances of the stream, and on how they enter the layer. This is <b>receptivity</b>, the subject of the next section of this part.</p>
+  </div><aside><p>For Mach 6: \(c_r=1.17\) and \(0.83\).</p><p>Direct simulations of the breakdown on cones at Mach 6: J. Sivasubramanian and H. F. Fasel (2015), C. Hader and H. F. Fasel (2019).</p></aside></div>
+  <div class="lines"><span>Notes</span></div>
+</section>
+
+<section class="slide" id="s-names" data-title="Fast and slow">
+  <h2>Fast and slow waves meet</h2>
+  <div class="c2"><div>
+    <div class="eq">\[ c_r=1\pm\frac1{M_e}\quad\text{at the leading edge} \]</div>
+    <ul><li>mode F from the fast sound wave</li><li>mode S from the slow sound wave</li><li>equal phase speeds: they exchange energy</li></ul>
+  </div><div class="space"><span>Sketch both phase speeds along the plate</span></div></div>
+</section>
+
+<section class="slide" id="s-summary" data-title="Summary">
+  <h2>Summary</h2>
+  <div class="c2"><div>
+    {{eq:gip}}
+    {{eq:quarter}}
+    <div class="eq">\[ f\approx\frac{0.9\,u_e}{2.4\,\delta}\quad\text{at Mach 6} \]</div>
+  </div><div>
+    <ul><li>Near the wall the flow is supersonic relative to the wave: sound is trapped.</li><li>The second mode is tuned to the thickness of the layer.</li><li>A cold wall calms the first mode and helps the second.</li><li>\(N\) gives a ratio. The first amplitude comes from outside.</li></ul>
+  </div></div>
+</section>
+
+<section class="slide" id="s-board" data-title="Empty slide">
+  <div class="space all"><span>Work space</span></div>
+</section>
+
+<section class="page" id="n-practice1" data-title="Practice: frequency and relative Mach number">
+  <h2>Practice</h2>
+  <p class="intro">Work on the page, then enter your answer. Each problem has hints and a full solution. Use \(\gamma=1.4\) and \(Pr=0.72\).</p>
+  {{prob:1}}
+  {{prob:2}}
+</section>
+<section class="page" id="n-practice2" data-title="Practice: the duct and the N factor">
+  {{prob:3}}
+  {{prob:4}}
+</section>
+<section class="page" id="n-practice3" data-title="Practice: along a cone, and a cold wall">
+  {{prob:5}}
+  {{prob:6}}
+</section>
+
+<section class="page" id="n-reference" data-title="Key equations and further reading">
+  <h2>Key equations</h2>
+  <div class="keyeq">
+    <div><h3>The layer</h3>{{tex:gip}}{{tex:Mr}}<h3>Trapped sound</h3>{{tex:quarter}}</div>
+    <div><h3>Growth</h3>{{tex:wave}}{{tex:cone}}</div>
+  </div>
+  <h3>Symbols</h3>
+  <table class="sym"><tr><td>\(\alpha=\alpha_r+i\alpha_i\)</td><td>wave number along \(x\), growth \(-\alpha_i\)</td><td>\(R\)</td><td>\(\sqrt{Re_x}\)</td></tr>
+    <tr><td>\(\beta\), \(\omega\)</td><td>wave number along \(z\), frequency</td><td>\(\ell\)</td><td>\(\sqrt{\nu_ex/u_e}\)</td></tr>
+    <tr><td>\(c_r\), \(M_r\)</td><td>phase speed, relative Mach number</td><td>\(F\)</td><td>\(\omega\nu_e/u_e^2\)</td></tr>
+    <tr><td>\(U\), \(\bar\rho\), \(T\)</td><td>mean speed, density, temperature</td><td>\(N\)</td><td>logarithm of the amplitude ratio</td></tr></table>
+  <h3>Go further</h3>
+  <ul class="refs">
+    <li><b>Playground:</b> <a href="../playgrounds/mack-mode.html">Mack mode</a>, one wave on its way along a cone.</li>
+    <li><b>Colab notebook:</b> <a href="{{notebook}}">a stability solver</a> for compressible layers with Chebyshev points, in Python.</li>
+    <li>L. M. Mack, “Linear stability theory and the problem of supersonic boundary-layer transition,” <i>AIAA Journal</i> 13, 1975. <a href="https://doi.org/10.2514/3.49693">doi</a></li>
+    <li>M. R. Malik, “Numerical methods for hypersonic boundary layer stability,” <i>Journal of Computational Physics</i> 86, 1990. <a href="https://doi.org/10.1016/0021-9991(90)90106-B">doi</a></li>
+    <li>A. Fedorov, “Transition and stability of high-speed boundary layers,” <i>Annual Review of Fluid Mechanics</i> 43, 2011. <a href="https://doi.org/10.1146/annurev-fluid-122109-160750">doi</a></li>
+    <li>A. Fedorov and A. Tumin, “High-speed boundary-layer instability: old terminology and a new framework,” <i>AIAA Journal</i> 49, 2011. <a href="https://doi.org/10.2514/1.J050835">doi</a></li>
+    <li>K. Kara, P. Balakumar and O. A. Kandil, “Effects of nose bluntness on hypersonic boundary-layer receptivity and stability over cones,” <i>AIAA Journal</i> 49, 2011. <a href="https://doi.org/10.2514/1.J050032">doi</a></li>
+    <li>J. Sivasubramanian and H. F. Fasel, “Direct numerical simulation of transition in a sharp cone boundary layer at Mach 6: fundamental breakdown,” <i>Journal of Fluid Mechanics</i> 768, 2015. <a href="https://doi.org/10.1017/jfm.2014.678">doi</a></li>
+  </ul>
+</section>
