@@ -16,6 +16,7 @@
 {{notes}}
 </div></div>
 <p class="finish"><button type="button" class="btn" id="bDone" aria-pressed="false">Mark this section as finished</button><span class="note">Kept in this browser only.</span></p>
+{{in_path}}
 {{steps}}
 <div id="slides" hidden>
 {{slides}}
@@ -55,6 +56,7 @@
   <div class="set"><h2>Light or dark</h2><div class="seg" id="lookTheme" role="group" aria-label="Light or dark"><button type="button" class="btn" data-v="">Like the device</button><button type="button" class="btn" data-v="light">Light</button><button type="button" class="btn" data-v="dark">Dark</button></div></div>
   <div class="set" id="lookFlow"><h2>Notes</h2><div class="seg" id="lookLayout" role="group" aria-label="Layout of the notes"><button type="button" class="btn" data-v="flow">One continuous page</button><button type="button" class="btn" data-v="pages">Separate pages</button></div></div>
   <label class="on"><input type="checkbox" id="lookPdf">Use this design in saved PDFs too</label>
+  <label class="on"><input type="checkbox" id="lookKeys">Single letters choose the tools (P for the pen), and / opens the search</label>
   <p class="note">Figures keep their own colors, because red and blue stand for high and low pressure. The size of the text follows the − and + buttons, so that your marks stay on the same words.</p>
 </section>
 <div class="toast" id="toast" role="status" hidden></div>

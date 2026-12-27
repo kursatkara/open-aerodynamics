@@ -22,10 +22,10 @@
 <link rel="manifest" href="../manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="Open Aerodynamics">
 <script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);var k=JSON.parse(localStorage.getItem("oa-look")||"{}");if(k.look)document.documentElement.setAttribute("data-look",k.look);if(k.lines)document.documentElement.setAttribute("data-lines",k.lines);}catch(e){}</script>
-<link rel="stylesheet" href="../assets/style.css?v=56737b2d">
+<link rel="stylesheet" href="../assets/style.css?v=ca8226c2">
 <link rel="stylesheet" href="../assets/math.css?v=92e9394e">
 </head>
-<body class="reader" data-part="15" data-here="Topics" data-search="assets/search.js?v=670b1bee" data-words="assets/search-text.js?v=a639a4b8">
+<body class="reader" data-part="15" data-here="Topics" data-search="assets/search.js?v=1845cc7d" data-words="assets/search-text.js?v=d1a9cfc3">
 <a class="skip" href="#main">Skip to the content</a>
 <header class="bar">
   <a class="brand" href="../index.html" aria-label="Open Aerodynamics, home"><img src="../assets/icon.svg" alt="" width="30" height="30"><span>Open Aerodynamics</span></a>
@@ -40,7 +40,7 @@
   <ol data-view="slides" hidden><li><a href="#s-title">Flow fields from a few sensors</a></li><li><a href="#s-method">From sensors to coefficients</a></li><li><a href="#s-example1">Example 1</a></li><li><a href="#s-noise">Where the noise goes</a></li><li><a href="#s-places">Good places</a></li><li><a href="#s-taps">Three pressure taps</a></li><li><a href="#s-live">Live: sensors, modes and noise</a></li><li><a href="#s-prior">Graduate: weigh the modes</a></li><li><a href="#s-filter">Graduate: Kalman filter</a></li><li><a href="#s-filter2">Graduate: predict and correct</a></li><li><a href="#s-limits">When not to trust the picture</a></li><li><a href="#s-summary">Summary</a></li><li><a href="#s-board">Empty slide</a></li></ol>
   <h2>Go on with</h2>
   <ol>
-    <li><a href="#n-practice1">Practice problems</a></li><li><a href="../playgrounds/few-sensors.html">Playground</a></li><li><a href="https://colab.research.google.com/github/kursatkara/open-aerodynamics/blob/master/notebooks/flow-from-sensors.ipynb">Colab notebook</a></li><li><a href="flow-from-sensors-notes.pdf">Notes as a PDF, without marks</a></li><li><a href="flow-from-sensors-slides.pdf">Slides as a PDF, without marks</a></li><li><a href="dynamic-mode-decomposition.html">Before: Dynamic Mode Decomposition</a></li><li><a href="gaussian-processes.html">Next: Gaussian Processes and Multifidelity Models</a></li>
+    <li><a href="#n-practice1">Practice problems</a></li><li><a href="../playgrounds/few-sensors.html">Playground</a></li><li><a href="https://colab.research.google.com/github/kursatkara/open-aerodynamics/blob/master/notebooks/flow-from-sensors.ipynb">Colab notebook</a></li><li><a href="flow-from-sensors-notes.pdf">Notes as a PDF, without marks</a></li><li><a href="flow-from-sensors-slides.pdf">Slides as a PDF, without marks</a></li><li><a href="dynamic-mode-decomposition.html">Before in this topic: Dynamic Mode Decomposition</a></li><li><a href="gaussian-processes.html">Next in this topic: Gaussian Processes and Multifidelity Models</a></li>
     <li><a href="https://github.com/kursatkara/open-aerodynamics/issues/new?title=Flow%20Fields%20from%20a%20Few%20Sensors%3A%20">Ask or report an error</a></li>
   </ol>
   <p class="note">Marks stay on this device, in this browser. Text and figures: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Code: <a href="https://github.com/kursatkara/open-aerodynamics/blob/master/LICENSE">MIT</a>.</p>
@@ -230,6 +230,7 @@
 <p class="pfoot"><span>Flow Fields from a Few Sensors · Open Aerodynamics</span><span>13</span></p></section></div>
 </div></div>
 <p class="finish"><button type="button" class="btn" id="bDone" aria-pressed="false">Mark this section as finished</button><span class="note">Kept in this browser only.</span></p>
+
 <nav class="beside" aria-label="Sections before and after"><a class="was" href="dynamic-mode-decomposition.html"><small>Previous</small>Dynamic Mode Decomposition</a><a class="next" href="gaussian-processes.html"><small>Next</small>Gaussian Processes and Multifidelity Models</a></nav>
 <div id="slides" hidden>
 <div class="sheet"><section class="slide title" id="s-title" aria-label="Flow fields from a few sensors">
@@ -348,6 +349,7 @@
   <div class="set"><h2>Light or dark</h2><div class="seg" id="lookTheme" role="group" aria-label="Light or dark"><button type="button" class="btn" data-v="">Like the device</button><button type="button" class="btn" data-v="light">Light</button><button type="button" class="btn" data-v="dark">Dark</button></div></div>
   <div class="set" id="lookFlow"><h2>Notes</h2><div class="seg" id="lookLayout" role="group" aria-label="Layout of the notes"><button type="button" class="btn" data-v="flow">One continuous page</button><button type="button" class="btn" data-v="pages">Separate pages</button></div></div>
   <label class="on"><input type="checkbox" id="lookPdf">Use this design in saved PDFs too</label>
+  <label class="on"><input type="checkbox" id="lookKeys">Single letters choose the tools (P for the pen), and / opens the search</label>
   <p class="note">Figures keep their own colors, because red and blue stand for high and low pressure. The size of the text follows the − and + buttons, so that your marks stay on the same words.</p>
 </section>
 <div class="toast" id="toast" role="status" hidden></div>
@@ -363,6 +365,6 @@
 <script type="application/json" id="data">{"slug":"flow-from-sensors","title":"Flow Fields from a Few Sensors","near":{"n-idea":"s-title","s-title":"n-idea","n-method":"s-method","s-method":"n-method","s-example1":"n-method","n-noise":"s-noise","s-noise":"n-noise","n-places":"s-places","s-places":"n-places","n-taps":"s-taps","s-taps":"n-taps","n-explore":"s-live","s-live":"n-explore","n-prior":"s-prior","s-prior":"n-prior","n-filter":"s-filter","s-filter":"n-filter","s-filter2":"n-filter","n-limits":"s-limits","s-limits":"n-limits","s-summary":"n-limits","s-board":"n-limits","n-practice1":"s-board","n-practice2":"s-board","n-practice3":"s-board","n-reference":"s-board"},"pdf":{"notes":"flow-from-sensors-notes.pdf?v=7454384b","slides":"flow-from-sensors-slides.pdf?v=58f67b0e"},"map":"../assets/flow-from-sensors.map.json?v=e1e15b0b","lib":"../assets/pdf-lib.min.js?v=72c052d9","tools":{"aero":"../assets/aero.js?v=10489b03","eq":"../assets/eq.js?v=ff45d659","mathjax":"../assets/mathjax.js?v=a4354ff9"}}</script>
 
 <dialog class="find" id="find" aria-label="Search"><form method="dialog"><input type="search" id="q" aria-label="Search topics, pages and playgrounds" placeholder="Search topics, pages and playgrounds" autocomplete="off" spellcheck="false"><button class="btn">Close</button></form><p class="note" id="found" role="status"></p><ol id="hits"></ol></dialog>
-<script src="../assets/flow-from-sensors.js?v=3ccab25d"></script>
+<script src="../assets/flow-from-sensors.js?v=9d122a68"></script>
 </body>
 </html>

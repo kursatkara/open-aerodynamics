@@ -22,10 +22,10 @@
 <link rel="manifest" href="../manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="Open Aerodynamics">
 <script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);var k=JSON.parse(localStorage.getItem("oa-look")||"{}");if(k.look)document.documentElement.setAttribute("data-look",k.look);if(k.lines)document.documentElement.setAttribute("data-lines",k.lines);}catch(e){}</script>
-<link rel="stylesheet" href="../assets/style.css?v=56737b2d">
+<link rel="stylesheet" href="../assets/style.css?v=ca8226c2">
 <link rel="stylesheet" href="../assets/math.css?v=92e9394e">
 </head>
-<body class="reader" data-part="13" data-here="Topics" data-search="assets/search.js?v=670b1bee" data-words="assets/search-text.js?v=a639a4b8">
+<body class="reader" data-part="13" data-here="Topics" data-search="assets/search.js?v=1845cc7d" data-words="assets/search-text.js?v=d1a9cfc3">
 <a class="skip" href="#main">Skip to the content</a>
 <header class="bar">
   <a class="brand" href="../index.html" aria-label="Open Aerodynamics, home"><img src="../assets/icon.svg" alt="" width="30" height="30"><span>Open Aerodynamics</span></a>
@@ -40,7 +40,7 @@
   <ol data-view="slides" hidden><li><a href="#s-title">Wind over the deck</a></li><li><a href="#s-triangle">Wind over the deck</a></li><li><a href="#s-maps">The angle moves the wake</a></li><li><a href="#s-lift">Up and down</a></li><li><a href="#s-spot">At the landing spot</a></li><li><a href="#s-sea">The wind over the sea</a></li><li><a href="#s-gusty">Turbulent wind</a></li><li><a href="#s-mesh">Is the computation fine enough?</a></li><li><a href="#s-tunnel">Comparison with a wind tunnel</a></li><li><a href="#s-modes">Graduate: modes of the airwake</a></li><li><a href="#s-quasi">Graduate: gusts larger than the ship</a></li><li><a href="#s-summary">Summary</a></li><li><a href="#s-board">Empty slide</a></li></ol>
   <h2>Go on with</h2>
   <ol>
-    <li><a href="#n-practice1">Practice problems</a></li><li><a href="../playgrounds/flight-deck.html">Playground</a></li><li><a href="https://colab.research.google.com/github/kursatkara/open-aerodynamics/blob/master/notebooks/wind-over-the-deck.ipynb">Colab notebook</a></li><li><a href="wind-over-the-deck-notes.pdf">Notes as a PDF, without marks</a></li><li><a href="wind-over-the-deck-slides.pdf">Slides as a PDF, without marks</a></li><li><a href="flow-over-a-flight-deck.html">Before: Flow over a Flight Deck</a></li><li><a href="helicopter-in-the-airwake.html">Next: A Helicopter in the Airwake</a></li>
+    <li><a href="#n-practice1">Practice problems</a></li><li><a href="../playgrounds/flight-deck.html">Playground</a></li><li><a href="https://colab.research.google.com/github/kursatkara/open-aerodynamics/blob/master/notebooks/wind-over-the-deck.ipynb">Colab notebook</a></li><li><a href="wind-over-the-deck-notes.pdf">Notes as a PDF, without marks</a></li><li><a href="wind-over-the-deck-slides.pdf">Slides as a PDF, without marks</a></li><li><a href="flow-over-a-flight-deck.html">Before in this topic: Flow over a Flight Deck</a></li><li><a href="helicopter-in-the-airwake.html">Next in this topic: A Helicopter in the Airwake</a></li>
     <li><a href="https://github.com/kursatkara/open-aerodynamics/issues/new?title=Wind%20over%20the%20Deck%3A%20">Ask or report an error</a></li>
   </ol>
   <p class="note">Marks stay on this device, in this browser. Text and figures: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Code: <a href="https://github.com/kursatkara/open-aerodynamics/blob/master/LICENSE">MIT</a>.</p>
@@ -256,6 +256,7 @@
 <p class="pfoot"><span>Wind over the Deck · Open Aerodynamics</span><span>14</span></p></section></div>
 </div></div>
 <p class="finish"><button type="button" class="btn" id="bDone" aria-pressed="false">Mark this section as finished</button><span class="note">Kept in this browser only.</span></p>
+
 <nav class="beside" aria-label="Sections before and after"><a class="was" href="flow-over-a-flight-deck.html"><small>Previous</small>Flow over a Flight Deck</a><a class="next" href="helicopter-in-the-airwake.html"><small>Next</small>A Helicopter in the Airwake</a></nav>
 <div id="slides" hidden>
 <div class="sheet"><section class="slide title" id="s-title" aria-label="Wind over the deck">
@@ -366,6 +367,7 @@
   <div class="set"><h2>Light or dark</h2><div class="seg" id="lookTheme" role="group" aria-label="Light or dark"><button type="button" class="btn" data-v="">Like the device</button><button type="button" class="btn" data-v="light">Light</button><button type="button" class="btn" data-v="dark">Dark</button></div></div>
   <div class="set" id="lookFlow"><h2>Notes</h2><div class="seg" id="lookLayout" role="group" aria-label="Layout of the notes"><button type="button" class="btn" data-v="flow">One continuous page</button><button type="button" class="btn" data-v="pages">Separate pages</button></div></div>
   <label class="on"><input type="checkbox" id="lookPdf">Use this design in saved PDFs too</label>
+  <label class="on"><input type="checkbox" id="lookKeys">Single letters choose the tools (P for the pen), and / opens the search</label>
   <p class="note">Figures keep their own colors, because red and blue stand for high and low pressure. The size of the text follows the − and + buttons, so that your marks stay on the same words.</p>
 </section>
 <div class="toast" id="toast" role="status" hidden></div>
@@ -381,6 +383,6 @@
 <script type="application/json" id="data">{"slug":"wind-over-the-deck","title":"Wind over the Deck","near":{"n-idea":"s-title","s-title":"n-idea","n-triangle":"s-triangle","s-triangle":"n-triangle","n-maps":"s-maps","s-maps":"n-maps","n-lift":"s-lift","s-lift":"n-lift","s-spot":"n-lift","n-sea":"s-sea","s-sea":"n-sea","n-gusty":"s-gusty","s-gusty":"n-gusty","n-mesh":"s-mesh","s-mesh":"n-mesh","n-tunnel":"s-tunnel","s-tunnel":"n-tunnel","n-modes":"s-modes","s-modes":"n-modes","n-quasi":"s-quasi","s-quasi":"n-quasi","s-summary":"n-quasi","s-board":"n-quasi","n-practice1":"s-board","n-practice2":"s-board","n-practice3":"s-board","n-reference":"s-board"},"pdf":{"notes":"wind-over-the-deck-notes.pdf?v=6fbbcd86","slides":"wind-over-the-deck-slides.pdf?v=ce8f8004"},"map":"../assets/wind-over-the-deck.map.json?v=5a17b071","lib":"../assets/pdf-lib.min.js?v=72c052d9","tools":{"aero":"../assets/aero.js?v=10489b03","eq":"../assets/eq.js?v=ff45d659","mathjax":"../assets/mathjax.js?v=a4354ff9"}}</script>
 
 <dialog class="find" id="find" aria-label="Search"><form method="dialog"><input type="search" id="q" aria-label="Search topics, pages and playgrounds" placeholder="Search topics, pages and playgrounds" autocomplete="off" spellcheck="false"><button class="btn">Close</button></form><p class="note" id="found" role="status"></p><ol id="hits"></ol></dialog>
-<script src="../assets/wind-over-the-deck.js?v=9b9f39b2"></script>
+<script src="../assets/wind-over-the-deck.js?v=cf47e61c"></script>
 </body>
 </html>

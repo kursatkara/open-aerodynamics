@@ -56,6 +56,11 @@ For people and AI agents who edit this repository.
 ## Finding, continuing, trusting
 - `src/terms.json`: everyday words and abbreviations for the search, each with one sentence and the page that explains it. A new section adds its terms.
   `docs/assets/search-text.js` holds the text of all pages and is loaded after the titles.
+- `find.js` ranks the pages for a question. When no page has all the words, the pages with the rarest of them come next, and the reader is told so; an unknown
+  word is replaced by the nearest known one. `tools/check-search.js` tests it with the questions in `tools/search-questions.json`: add a question there when a
+  reader does not find something. Symbols (γ, ρ) are names in `terms.json`; other spellings are in `ALSO` in `find.js`.
+- The line "In the … path" on a section (`inPath` in `build.js`) comes from `paths`. Single letters that act on a page have to respect `keys` in `oa-look`, the
+  switch in Design.
 - `src/prerequisites.json`: for each section, phrases of its line "Before you start" and the pages they lead to. The build puts the links in after
   the blocks have their names, so marks stay where they are, and `print.js` leaves them out of the PDFs. The build stops when a phrase is missing.
 - The order of a path: a section may not come before one that it builds on (the build tests the sections of the path against the links above).

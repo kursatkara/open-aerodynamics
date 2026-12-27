@@ -22,10 +22,10 @@
 <link rel="manifest" href="../manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="Open Aerodynamics">
 <script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);var k=JSON.parse(localStorage.getItem("oa-look")||"{}");if(k.look)document.documentElement.setAttribute("data-look",k.look);if(k.lines)document.documentElement.setAttribute("data-lines",k.lines);}catch(e){}</script>
-<link rel="stylesheet" href="../assets/style.css?v=56737b2d">
+<link rel="stylesheet" href="../assets/style.css?v=ca8226c2">
 <link rel="stylesheet" href="../assets/math.css?v=92e9394e">
 </head>
-<body class="reader" data-part="7" data-here="Topics" data-search="assets/search.js?v=670b1bee" data-words="assets/search-text.js?v=a639a4b8">
+<body class="reader" data-part="7" data-here="Topics" data-search="assets/search.js?v=1845cc7d" data-words="assets/search-text.js?v=d1a9cfc3">
 <a class="skip" href="#main">Skip to the content</a>
 <header class="bar">
   <a class="brand" href="../index.html" aria-label="Open Aerodynamics, home"><img src="../assets/icon.svg" alt="" width="30" height="30"><span>Open Aerodynamics</span></a>
@@ -40,7 +40,7 @@
   <ol data-view="slides" hidden><li><a href="#s-title">Dynamic Stall</a></li><li><a href="#s-rotor">Where it occurs</a></li><li><a href="#s-events">What happens in one cycle</a></li><li><a href="#s-kirchhoff">One number for the state of the flow</a></li><li><a href="#s-model">A model with one equation</a></li><li><a href="#s-example3">Example 3</a></li><li><a href="#s-vortexmodel">A model with the vortex</a></li><li><a href="#s-flutter">When the air feeds the vibration</a></li><li><a href="#s-live">Live: change the motion</a></li><li><a href="#s-summary">Summary</a></li><li><a href="#s-board">Empty slide</a></li></ol>
   <h2>Go on with</h2>
   <ol>
-    <li><a href="#n-practice1">Practice problems</a></li><li><a href="../playgrounds/dynamic-stall.html">Playground</a></li><li><a href="https://colab.research.google.com/github/kursatkara/open-aerodynamics/blob/master/notebooks/dynamic-stall.ipynb">Colab notebook</a></li><li><a href="dynamic-stall-notes.pdf">Notes as a PDF, without marks</a></li><li><a href="dynamic-stall-slides.pdf">Slides as a PDF, without marks</a></li><li><a href="gusts.html">Before: Gusts</a></li><li><a href="sound-from-flow.html">Next: Sound from Flow</a></li>
+    <li><a href="#n-practice1">Practice problems</a></li><li><a href="../playgrounds/dynamic-stall.html">Playground</a></li><li><a href="https://colab.research.google.com/github/kursatkara/open-aerodynamics/blob/master/notebooks/dynamic-stall.ipynb">Colab notebook</a></li><li><a href="dynamic-stall-notes.pdf">Notes as a PDF, without marks</a></li><li><a href="dynamic-stall-slides.pdf">Slides as a PDF, without marks</a></li><li><a href="gusts.html">Before in this topic: Gusts</a></li><li><a href="sound-from-flow.html">Next in this topic: Sound from Flow</a></li>
     <li><a href="https://github.com/kursatkara/open-aerodynamics/issues/new?title=Dynamic%20Stall%3A%20">Ask or report an error</a></li>
   </ol>
   <p class="note">Marks stay on this device, in this browser. Text and figures: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Code: <a href="https://github.com/kursatkara/open-aerodynamics/blob/master/LICENSE">MIT</a>.</p>
@@ -243,6 +243,7 @@
 <p class="pfoot"><span>Dynamic Stall · Open Aerodynamics</span><span>13</span></p></section></div>
 </div></div>
 <p class="finish"><button type="button" class="btn" id="bDone" aria-pressed="false">Mark this section as finished</button><span class="note">Kept in this browser only.</span></p>
+
 <nav class="beside" aria-label="Sections before and after"><a class="was" href="gusts.html"><small>Previous</small>Gusts</a><a class="next" href="sound-from-flow.html"><small>Next</small>Sound from Flow</a></nav>
 <div id="slides" hidden>
 <div class="sheet"><section class="slide title" id="s-title" aria-label="Dynamic Stall">
@@ -346,6 +347,7 @@
   <div class="set"><h2>Light or dark</h2><div class="seg" id="lookTheme" role="group" aria-label="Light or dark"><button type="button" class="btn" data-v="">Like the device</button><button type="button" class="btn" data-v="light">Light</button><button type="button" class="btn" data-v="dark">Dark</button></div></div>
   <div class="set" id="lookFlow"><h2>Notes</h2><div class="seg" id="lookLayout" role="group" aria-label="Layout of the notes"><button type="button" class="btn" data-v="flow">One continuous page</button><button type="button" class="btn" data-v="pages">Separate pages</button></div></div>
   <label class="on"><input type="checkbox" id="lookPdf">Use this design in saved PDFs too</label>
+  <label class="on"><input type="checkbox" id="lookKeys">Single letters choose the tools (P for the pen), and / opens the search</label>
   <p class="note">Figures keep their own colors, because red and blue stand for high and low pressure. The size of the text follows the − and + buttons, so that your marks stay on the same words.</p>
 </section>
 <div class="toast" id="toast" role="status" hidden></div>
@@ -361,6 +363,6 @@
 <script type="application/json" id="data">{"slug":"dynamic-stall","title":"Dynamic Stall","near":{"n-idea":"s-title","s-title":"n-idea","n-rotor":"s-rotor","s-rotor":"n-rotor","n-events":"s-events","s-events":"n-events","n-kirchhoff":"s-kirchhoff","s-kirchhoff":"n-kirchhoff","n-model":"s-model","s-model":"n-model","s-example3":"n-model","n-vortexmodel":"s-vortexmodel","s-vortexmodel":"n-vortexmodel","n-flutter":"s-flutter","s-flutter":"n-flutter","n-explore":"s-live","s-live":"n-explore","n-simulation":"s-summary","s-summary":"n-simulation","s-board":"n-simulation","n-practice1":"s-board","n-practice2":"s-board","n-practice3":"s-board","n-reference":"s-board"},"pdf":{"notes":"dynamic-stall-notes.pdf?v=891427a5","slides":"dynamic-stall-slides.pdf?v=89d56ed9"},"map":"../assets/dynamic-stall.map.json?v=f48ef318","lib":"../assets/pdf-lib.min.js?v=72c052d9","tools":{"aero":"../assets/aero.js?v=10489b03","eq":"../assets/eq.js?v=ff45d659","mathjax":"../assets/mathjax.js?v=a4354ff9"}}</script>
 
 <dialog class="find" id="find" aria-label="Search"><form method="dialog"><input type="search" id="q" aria-label="Search topics, pages and playgrounds" placeholder="Search topics, pages and playgrounds" autocomplete="off" spellcheck="false"><button class="btn">Close</button></form><p class="note" id="found" role="status"></p><ol id="hits"></ol></dialog>
-<script src="../assets/dynamic-stall.js?v=b46c9f90"></script>
+<script src="../assets/dynamic-stall.js?v=51acef00"></script>
 </body>
 </html>

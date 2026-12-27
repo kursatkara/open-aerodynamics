@@ -22,10 +22,10 @@
 <link rel="manifest" href="../manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="Open Aerodynamics">
 <script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);var k=JSON.parse(localStorage.getItem("oa-look")||"{}");if(k.look)document.documentElement.setAttribute("data-look",k.look);if(k.lines)document.documentElement.setAttribute("data-lines",k.lines);}catch(e){}</script>
-<link rel="stylesheet" href="../assets/style.css?v=56737b2d">
+<link rel="stylesheet" href="../assets/style.css?v=ca8226c2">
 <link rel="stylesheet" href="../assets/math.css?v=92e9394e">
 </head>
-<body class="reader" data-part="11" data-here="Topics" data-search="assets/search.js?v=670b1bee" data-words="assets/search-text.js?v=a639a4b8">
+<body class="reader" data-part="11" data-here="Topics" data-search="assets/search.js?v=1845cc7d" data-words="assets/search-text.js?v=d1a9cfc3">
 <a class="skip" href="#main">Skip to the content</a>
 <header class="bar">
   <a class="brand" href="../index.html" aria-label="Open Aerodynamics, home"><img src="../assets/icon.svg" alt="" width="30" height="30"><span>Open Aerodynamics</span></a>
@@ -40,7 +40,7 @@
   <ol data-view="slides" hidden><li><a href="#s-title">Trusting a simulation</a></li><li><a href="#s-startup">Live: the start of an average</a></li><li><a href="#s-batch">How long must the pieces be?</a></li><li><a href="#s-noisy">Live: a grid study with noise</a></li><li><a href="#s-two">Errors that add as squares</a></li><li><a href="#s-valid">Live: simulation against experiment</a></li><li><a href="#s-summary">Summary</a></li><li><a href="#s-blank">Work space</a></li></ol>
   <h2>Go on with</h2>
   <ol>
-    <li><a href="#n-practice1">Practice problems</a></li><li><a href="../playgrounds/how-long-to-average.html">Playground</a></li><li><a href="https://colab.research.google.com/github/kursatkara/open-aerodynamics/blob/master/notebooks/trusting-a-simulation.ipynb">Colab notebook</a></li><li><a href="trusting-a-simulation-notes.pdf">Notes as a PDF, without marks</a></li><li><a href="trusting-a-simulation-slides.pdf">Slides as a PDF, without marks</a></li><li><a href="numerics-and-cost-of-les.html">Before: Numerics and Cost of LES</a></li>
+    <li><a href="#n-practice1">Practice problems</a></li><li><a href="../playgrounds/how-long-to-average.html">Playground</a></li><li><a href="https://colab.research.google.com/github/kursatkara/open-aerodynamics/blob/master/notebooks/trusting-a-simulation.ipynb">Colab notebook</a></li><li><a href="trusting-a-simulation-notes.pdf">Notes as a PDF, without marks</a></li><li><a href="trusting-a-simulation-slides.pdf">Slides as a PDF, without marks</a></li><li><a href="numerics-and-cost-of-les.html">Before in this topic: Numerics and Cost of LES</a></li>
     <li><a href="https://github.com/kursatkara/open-aerodynamics/issues/new?title=Trusting%20a%20Simulation%3A%20">Ask or report an error</a></li>
   </ol>
   <p class="note">Marks stay on this device, in this browser. Text and figures: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Code: <a href="https://github.com/kursatkara/open-aerodynamics/blob/master/LICENSE">MIT</a>.</p>
@@ -230,6 +230,7 @@
 <p class="pfoot"><span>Trusting a Simulation · Open Aerodynamics</span><span>12</span></p></section></div>
 </div></div>
 <p class="finish"><button type="button" class="btn" id="bDone" aria-pressed="false">Mark this section as finished</button><span class="note">Kept in this browser only.</span></p>
+
 <nav class="beside" aria-label="Sections before and after"><a class="was" href="numerics-and-cost-of-les.html"><small>Previous</small>Numerics and Cost of LES</a><a class="next" href="wind-near-the-ground.html"><small>Next</small>Wind near the Ground</a></nav>
 <div id="slides" hidden>
 <div class="sheet"><section class="slide title" id="s-title" aria-label="Trusting a simulation">
@@ -324,6 +325,7 @@
   <div class="set"><h2>Light or dark</h2><div class="seg" id="lookTheme" role="group" aria-label="Light or dark"><button type="button" class="btn" data-v="">Like the device</button><button type="button" class="btn" data-v="light">Light</button><button type="button" class="btn" data-v="dark">Dark</button></div></div>
   <div class="set" id="lookFlow"><h2>Notes</h2><div class="seg" id="lookLayout" role="group" aria-label="Layout of the notes"><button type="button" class="btn" data-v="flow">One continuous page</button><button type="button" class="btn" data-v="pages">Separate pages</button></div></div>
   <label class="on"><input type="checkbox" id="lookPdf">Use this design in saved PDFs too</label>
+  <label class="on"><input type="checkbox" id="lookKeys">Single letters choose the tools (P for the pen), and / opens the search</label>
   <p class="note">Figures keep their own colors, because red and blue stand for high and low pressure. The size of the text follows the − and + buttons, so that your marks stay on the same words.</p>
 </section>
 <div class="toast" id="toast" role="status" hidden></div>
@@ -339,6 +341,6 @@
 <script type="application/json" id="data">{"slug":"trusting-a-simulation","title":"Trusting a Simulation","near":{"n-idea":"s-title","s-title":"n-idea","s-startup":"n-idea","n-start":"s-startup","n-error":"s-batch","s-batch":"n-error","n-compare":"s-batch","n-grid":"s-noisy","s-noisy":"n-grid","s-two":"n-grid","n-resolved":"s-two","n-validation":"s-valid","s-valid":"n-validation","n-fair":"s-summary","s-summary":"n-fair","s-blank":"n-fair","n-practice1":"s-blank","n-practice2":"s-blank","n-practice3":"s-blank","n-reference":"s-blank"},"pdf":{"notes":"trusting-a-simulation-notes.pdf?v=6b950b26","slides":"trusting-a-simulation-slides.pdf?v=1e3dd022"},"map":"../assets/trusting-a-simulation.map.json?v=d0f03611","lib":"../assets/pdf-lib.min.js?v=72c052d9","tools":{"aero":"../assets/aero.js?v=10489b03","eq":"../assets/eq.js?v=ff45d659","mathjax":"../assets/mathjax.js?v=a4354ff9"}}</script>
 
 <dialog class="find" id="find" aria-label="Search"><form method="dialog"><input type="search" id="q" aria-label="Search topics, pages and playgrounds" placeholder="Search topics, pages and playgrounds" autocomplete="off" spellcheck="false"><button class="btn">Close</button></form><p class="note" id="found" role="status"></p><ol id="hits"></ol></dialog>
-<script src="../assets/trusting-a-simulation.js?v=f27c3a18"></script>
+<script src="../assets/trusting-a-simulation.js?v=50110ba1"></script>
 </body>
 </html>

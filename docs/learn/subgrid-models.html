@@ -22,10 +22,10 @@
 <link rel="manifest" href="../manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="Open Aerodynamics">
 <script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);var k=JSON.parse(localStorage.getItem("oa-look")||"{}");if(k.look)document.documentElement.setAttribute("data-look",k.look);if(k.lines)document.documentElement.setAttribute("data-lines",k.lines);}catch(e){}</script>
-<link rel="stylesheet" href="../assets/style.css?v=56737b2d">
+<link rel="stylesheet" href="../assets/style.css?v=ca8226c2">
 <link rel="stylesheet" href="../assets/math.css?v=92e9394e">
 </head>
-<body class="reader" data-part="11" data-here="Topics" data-search="assets/search.js?v=670b1bee" data-words="assets/search-text.js?v=a639a4b8">
+<body class="reader" data-part="11" data-here="Topics" data-search="assets/search.js?v=1845cc7d" data-words="assets/search-text.js?v=d1a9cfc3">
 <a class="skip" href="#main">Skip to the content</a>
 <header class="bar">
   <a class="brand" href="../index.html" aria-label="Open Aerodynamics, home"><img src="../assets/icon.svg" alt="" width="30" height="30"><span>Open Aerodynamics</span></a>
@@ -40,7 +40,7 @@
   <ol data-view="slides" hidden><li><a href="#s-title">Filtering and subgrid models</a></li><li><a href="#s-filter">Three filters</a></li><li><a href="#s-equations">The filtered equations</a></li><li><a href="#s-smagorinsky">The Smagorinsky model</a></li><li><a href="#s-prior">Test against filtered data</a></li><li><a href="#s-post">Live: run the model</a></li><li><a href="#s-dynamic">The dynamic procedure</a></li><li><a href="#s-walls">Three simple flows</a></li><li><a href="#s-summary">Summary</a></li><li><a href="#s-blank">Work space</a></li></ol>
   <h2>Go on with</h2>
   <ol>
-    <li><a href="#n-practice1">Practice problems</a></li><li><a href="../playgrounds/what-the-grid-sees.html">Playground</a></li><li><a href="https://colab.research.google.com/github/kursatkara/open-aerodynamics/blob/master/notebooks/subgrid-models.ipynb">Colab notebook</a></li><li><a href="subgrid-models-notes.pdf">Notes as a PDF, without marks</a></li><li><a href="subgrid-models-slides.pdf">Slides as a PDF, without marks</a></li><li><a href="rans-les-dns.html">Before: RANS, LES and DNS</a></li><li><a href="walls-in-les.html">Next: Walls in Large-Eddy Simulation</a></li>
+    <li><a href="#n-practice1">Practice problems</a></li><li><a href="../playgrounds/what-the-grid-sees.html">Playground</a></li><li><a href="https://colab.research.google.com/github/kursatkara/open-aerodynamics/blob/master/notebooks/subgrid-models.ipynb">Colab notebook</a></li><li><a href="subgrid-models-notes.pdf">Notes as a PDF, without marks</a></li><li><a href="subgrid-models-slides.pdf">Slides as a PDF, without marks</a></li><li><a href="rans-les-dns.html">Before in this topic: RANS, LES and DNS</a></li><li><a href="walls-in-les.html">Next in this topic: Walls in Large-Eddy Simulation</a></li>
     <li><a href="https://github.com/kursatkara/open-aerodynamics/issues/new?title=Filtering%20and%20Subgrid%20Models%3A%20">Ask or report an error</a></li>
   </ol>
   <p class="note">Marks stay on this device, in this browser. Text and figures: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Code: <a href="https://github.com/kursatkara/open-aerodynamics/blob/master/LICENSE">MIT</a>.</p>
@@ -249,6 +249,7 @@
 <p class="pfoot"><span>Filtering and Subgrid Models · Open Aerodynamics</span><span>13</span></p></section></div>
 </div></div>
 <p class="finish"><button type="button" class="btn" id="bDone" aria-pressed="false">Mark this section as finished</button><span class="note">Kept in this browser only.</span></p>
+
 <nav class="beside" aria-label="Sections before and after"><a class="was" href="rans-les-dns.html"><small>Previous</small>RANS, LES and DNS</a><a class="next" href="walls-in-les.html"><small>Next</small>Walls in Large-Eddy Simulation</a></nav>
 <div id="slides" hidden>
 <div class="sheet"><section class="slide title" id="s-title" aria-label="Filtering and subgrid models">
@@ -372,6 +373,7 @@
   <div class="set"><h2>Light or dark</h2><div class="seg" id="lookTheme" role="group" aria-label="Light or dark"><button type="button" class="btn" data-v="">Like the device</button><button type="button" class="btn" data-v="light">Light</button><button type="button" class="btn" data-v="dark">Dark</button></div></div>
   <div class="set" id="lookFlow"><h2>Notes</h2><div class="seg" id="lookLayout" role="group" aria-label="Layout of the notes"><button type="button" class="btn" data-v="flow">One continuous page</button><button type="button" class="btn" data-v="pages">Separate pages</button></div></div>
   <label class="on"><input type="checkbox" id="lookPdf">Use this design in saved PDFs too</label>
+  <label class="on"><input type="checkbox" id="lookKeys">Single letters choose the tools (P for the pen), and / opens the search</label>
   <p class="note">Figures keep their own colors, because red and blue stand for high and low pressure. The size of the text follows the − and + buttons, so that your marks stay on the same words.</p>
 </section>
 <div class="toast" id="toast" role="status" hidden></div>
@@ -387,6 +389,6 @@
 <script type="application/json" id="data">{"slug":"subgrid-models","title":"Filtering and Subgrid Models","near":{"n-idea":"s-title","s-title":"n-idea","n-filter":"s-filter","s-filter":"n-filter","n-equations":"s-equations","s-equations":"n-equations","n-smagorinsky":"s-smagorinsky","s-smagorinsky":"n-smagorinsky","n-prior":"s-prior","s-prior":"n-prior","n-post":"s-post","s-post":"n-post","n-dynamic":"s-dynamic","s-dynamic":"n-dynamic","n-walls":"s-walls","s-walls":"n-walls","n-more":"s-summary","s-summary":"n-more","s-blank":"n-more","n-practice1":"s-blank","n-practice2":"s-blank","n-practice3":"s-blank","n-reference":"s-blank"},"pdf":{"notes":"subgrid-models-notes.pdf?v=c68a53b8","slides":"subgrid-models-slides.pdf?v=3b9c5096"},"map":"../assets/subgrid-models.map.json?v=4ae799e5","lib":"../assets/pdf-lib.min.js?v=72c052d9","tools":{"aero":"../assets/aero.js?v=10489b03","eq":"../assets/eq.js?v=ff45d659","mathjax":"../assets/mathjax.js?v=a4354ff9"}}</script>
 
 <dialog class="find" id="find" aria-label="Search"><form method="dialog"><input type="search" id="q" aria-label="Search topics, pages and playgrounds" placeholder="Search topics, pages and playgrounds" autocomplete="off" spellcheck="false"><button class="btn">Close</button></form><p class="note" id="found" role="status"></p><ol id="hits"></ol></dialog>
-<script src="../assets/subgrid-models.js?v=1b121d48"></script>
+<script src="../assets/subgrid-models.js?v=89852c2a"></script>
 </body>
 </html>
