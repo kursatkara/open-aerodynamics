@@ -66,13 +66,13 @@
 <section class="page" id="n-maps" data-title="The angle moves the wake">
   <h2>The angle moves the wake</h2>
   <div class="r"><div>
-    <p>We repeated the simulation of the last section with the wind from 15, 30 and 45° starboard. The maps show the plane \(1.25H\) above the deck, the height of the rotor.</p>
+    <p>We repeated the simulation of the last section with the wind from 30 and 45° starboard. The maps show the plane \(1.25H\) above the deck, the height of the rotor.</p>
   </div><aside>Orange is the turbulent kinetic energy, with steps at 0.01, 0.02, 0.04, 0.06 and 0.09 \(U^2\). The dashed circle is the rotor of a helicopter above the middle of the deck.</aside></div>
   {{fig:maps}}
   <div class="r"><div>
-    <p>From ahead, the wake of the hangar lies in the middle of the deck. At 15° it leaves the deck at the port corner. Its turbulence is weak at this height, but above the landing spot the headwind is only \({{v:h.15}}\,U\), against \({{v:h.0}}\,U\) from ahead. From 30° on the air crosses the superstructure and separates along its whole port side. The wake is wider, covers the <b>port side</b>, and is several times as turbulent: up to {{v:k.30}} \(U^2\) in this plane at 30° and {{v:k.45}} \(U^2\) at 45°, against {{v:k.0}} \(U^2\) from ahead.</p>
+    <p>From ahead, the wake of the hangar lies in the middle of the deck. At 30° and 45° the air crosses the superstructure and separates along its whole port side. The wake is wider, covers the <b>port side</b>, and is several times as turbulent: up to {{v:k.30}} \(U^2\) in this plane at 30° and {{v:k.45}} \(U^2\) at 45°, against {{v:k.0}} \(U^2\) from ahead.</p>
     <p>The boundary to the clean air is sharp. It starts at the corner of the hangar on the windward side and crosses the deck along the wind. At 30° a rotor of the usual size stands across it: one part in clean air, the other in the wake.</p>
-  </div><aside>The case of 15° is the least certain. Above the roof of the hangar its fluctuations stay below 1% of \(U\), so the shear layer is almost laminar there. The smooth wind and the coarse mesh are the likely reasons. On a real ship it becomes turbulent earlier.</aside></div>
+  </div><aside>We computed only these angles. How the flow changes between 0 and 30° is not shown here.</aside></div>
 </section>
 
 <section class="slide" id="s-maps" data-title="The angle moves the wake">
@@ -87,12 +87,12 @@
   </div></div>
   {{fig:lift}}
   <div class="r"><div>
-    <p>The average over the rotor disk is \({{v:w.30}}\,U\) upward at 30° and \({{v:w.45}}\,U\) at 45°. At 15° it is almost zero, but this hides a large difference: the air rises with \({{v:r.s}}\,U\) at the starboard edge of the deck and sinks with \({{v:r.p}}\,U\) at the port edge. The difference tilts the helicopter.</p>
+    <p>The average over the rotor disk is \({{v:w.30}}\,U\) upward at 30° and \({{v:w.45}}\,U\) at 45°. But the average hides a difference. At 30° the air rises with \({{v:r.s}}\,U\) above the starboard edge of the deck, and sinks with \({{v:r.c}}\,U\) between the center and the port edge. Such a difference tilts the helicopter.</p>
   </div><aside>A rotor answers like a gyroscope. With hinged blades the tilt follows about 90° later in the turn, so a difference between left and right mostly <b>pitches</b> the helicopter.</aside></div>
   {{fig:spot}}
   <div class="r"><div>
-    <p>Above the <b>center</b> of the deck the fluctuations are {{v:c.0}}% of \(U\) from ahead, {{v:c.15}}% at 15° (but already {{v:c.x}}% half a hangar height further aft), {{v:c.30}}% at 30°, when the edge of the wake touches the center, and {{v:c.45}}% at 45°. At the <b>port edge</b> they jump from {{v:p.15}}% at 15° to {{v:p.30}}% at 30°. With wind from starboard, an approach from port leads through the wake. Navies therefore set limits for each angle.</p>
-  </div><aside>By symmetry the results for wind from port are mirror images.</aside></div>
+    <p>Above the <b>center</b> of the deck the fluctuations are {{v:c.0}}% of \(U\) from ahead, {{v:c.30}}% at 30°, when the edge of the wake touches the center, and {{v:c.45}}% at 45°. At the <b>port edge</b> they are {{v:p.0}}% from ahead, but {{v:p.30}}% at 30° and {{v:p.45}}% at 45°. With wind from starboard, an approach from port leads through the wake. Navies therefore set limits for each angle.</p>
+  </div><aside>By symmetry the results for wind from port are mirror images. The dotted lines only connect our three angles.</aside></div>
 </section>
 
 <section class="slide" id="s-lift" data-title="Up and down">
@@ -102,7 +102,7 @@
 </section>
 
 <section class="slide" id="s-spot" data-title="At the landing spot">
-  <h2>A jump at the lee edge between 15° and 30°</h2>
+  <h2>Wind from the side: strong gusts at the lee edge</h2>
   {{fig:spot}}
 </section>
 
@@ -236,8 +236,8 @@
   <div class="r"><div>
     <p>The wind over the sea contains eddies of ten meters and of several hundred. Those much larger than the ship change the wind over the whole deck at once. If they pass slowly compared with \(H/U\), the airwake has time to adjust, and at every moment it is the one of a steady wind with the present speed and angle. This is the <b>quasi-steady</b> assumption. For a mean quantity \(\phi=W_d\,F(\alpha)\) and small changes:</p>
     {{eq:quasi}}
-    <p class="problem"><b>Example 3.</b> The mean vertical wind over the disk is \(F={{v:z.0}}\) from ahead and \({{v:z.15}}\) at 15°. The wind has large eddies with \(\sigma_v=0.08\,W_d\). How much does the vertical wind change at a mean angle of 7.5°?</p>
-    <p>\(dF/d\alpha=({{v:z.15}}-({{v:z.0}}))/0.262={{v:z.d}}\) per radian, and \(\sigma_v/W_d=0.08\) is a change of the angle by {{v:z.a}}°. So \(\sigma_w={{v:z.d}}(0.08)\,W_d=\mathbf{ {{v:z.s}} }\,W_d\). The mean at 7.5° is about \({{v:z.m}}\,W_d\), so slow changes of the wind direction by a few degrees almost double the downwash or almost take it away.</p>
+    <p class="problem"><b>Example 3.</b> The mean vertical wind over the disk is \(F={{v:z.30}}\) at 30° and \({{v:z.45}}\) at 45°. The wind has large eddies with \(\sigma_v=0.08\,W_d\). How much does the vertical wind change at a mean angle of 37.5°?</p>
+    <p>\(dF/d\alpha=({{v:z.45}}-{{v:z.30}})/0.262={{v:z.d}}\) per radian, and \(\sigma_v/W_d=0.08\) is a change of the angle by {{v:z.a}}°. So \(\sigma_w={{v:z.d}}(0.08)\,W_d=\mathbf{ {{v:z.s}} }\,W_d\). The mean at 37.5° is about \({{v:z.m}}\,W_d\), so slow changes of the wind direction by a few degrees change the upwash by about a quarter.</p>
     <h3>Three ranges</h3>
     <ul>
       <li><b>Large and slow</b> eddies, \(L\gg\) ship: quasi-steady, as above. They need no new simulation, only the mean fields for several angles.</li>
@@ -245,7 +245,7 @@
       <li><b>Small</b> eddies, \(L\ll H\): they act on the shear layer, which may roll up earlier. Usually they are weak compared with the turbulence of the wake.</li>
     </ul>
     <p>A tunnel or a computational box limits the largest eddies by its width. The missing slow part can be added afterwards with the quasi-steady formula. Tests of tall buildings use the same idea.</p>
-  </div><aside><p>\(F\) is known from tests with steady wind. \(\sigma_u\) and \(\sigma_v\) belong only to the slow part of the turbulence. The small change of the angle is \(v'/W_d\).</p><p>A linear \(F\) between 0 and 15° is a rough assumption. More angles would be needed here.</p></aside></div>
+  </div><aside><p>\(F\) is known from tests with steady wind. \(\sigma_u\) and \(\sigma_v\) belong only to the slow part of the turbulence. The small change of the angle is \(v'/W_d\).</p><p>A linear \(F\) between 30 and 45° is a rough assumption. More angles would be needed here.</p></aside></div>
 </section>
 
 <section class="slide" id="s-quasi" data-title="Graduate: gusts larger than the ship">

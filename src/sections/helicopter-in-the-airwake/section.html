@@ -22,7 +22,7 @@
   </div><aside>The arrows show the mean vertical wind at the height of the rotor, from our simulations. The helicopter is drawn with a rotor diameter of \(2.7H\).</aside></div>
   {{fig:stern}}
   <div class="r"><div>
-    <p>Our example is a helicopter of the size of many naval helicopters: mass 9.5 t, rotor radius 8.2 m, tip speed 220 m/s, solidity 0.082. The hangar is 6.1 m high. The airwakes are those of our simple ship from the last two sections. They are examples of the physics, not data for a real ship. A finer mesh suggests that the vertical wind over the rotor is right to 15 to 20% from ahead. For wind from the side, and above all at 15°, the values are less certain.</p>
+    <p>Our example is a helicopter of the size of many naval helicopters: mass 9.5 t, rotor radius 8.2 m, tip speed 220 m/s, solidity 0.082. The hangar is 6.1 m high. The airwakes are those of our simple ship from the last two sections. They are examples of the physics, not data for a real ship. A finer mesh suggests that the vertical wind over the rotor is right to 15 to 20% from ahead. For wind from the side the values are less certain.</p>
   </div></div>
 </section>
 
@@ -46,7 +46,7 @@
   </div><aside>This holds for a change that is faster than the reaction of the induced velocity, which takes a few turns of the rotor. If the wind changes slowly, the induced velocity makes up for a part of it.</aside></div>
   {{fig:thrust}}
   <div class="r"><div>
-    <p>On the way from port to the center the loss grows step by step, if the wind comes from ahead. With wind from 30° or 45° starboard the rotor gains thrust, because it enters the upwash. The largest <b>change</b> comes at 15°: beside the deck the sinking air takes {{v:t.p15}}% of the weight, and in the middle its average is zero. The pilot has to take this back within two hangar heights.</p>
+    <p>On the way from port to the center the loss grows step by step, if the wind comes from ahead. With wind from 30° or 45° starboard the rotor gains thrust, because it enters the upwash. At 30° this happens within one hangar height: from \(y=-2.5H\) to \(-1.5H\) the thrust rises by {{v:t.up}}% of the weight, and the pilot has to take it back.</p>
     <p>C. H. Kääriä and coworkers (2009) flew a model of the helicopter SH-60B through computed airwakes of the frigate shape SFS2 at 40 knots. With wind from ahead the mean thrust fell by about 11% between free air and the centerline above the deck.</p>
   </div></div>
 </section>
@@ -68,7 +68,6 @@
   <div class="r"><div>
     <p class="problem"><b>Example 2.</b> Find the power beside the ship and above the deck in the wind of Example 1. There \(V={{v:p.Vo}}\,U\) and \({{v:p.Vi}}\,U\).</p>
     <p>\(v_h={{v:p.vh}}\) m/s. The equation for \(v_i\) gives {{v:p.vo}} m/s beside the ship and {{v:p.vi}} m/s above the deck. The power is \(\mathbf{ {{v:p.Po}} }\) and \(\mathbf{ {{v:p.Pi}} }\) MW, or {{v:p.r}}% more above the deck. Most of the difference is the work \(-T\,w_r\) against the sinking air.</p>
-    <p>At 15° nothing sinks on average, but the wind over the disk is only \({{v:p.V15}}\,U\). The rotor then needs {{v:p.P15}} MW, more than from ahead.</p>
     <p>Without any wind the power would be {{v:p.P0}} MW. Wind helps a rotor, and the deck takes a part of this help away. A landing with little wind and a heavy helicopter can therefore be limited by the engines, one with much wind by the gusts.</p>
     <p>Close to the deck the <b>ground effect</b> gives something back. N. Taymourtash and coworkers (2021) measured the loads on a model rotor above a model ship. Without wind the thrust at the landing point was up to 15% larger than far from the ground. With wind from ahead the gain was smaller.</p>
   </div></div>
@@ -114,11 +113,11 @@
     <p>A pilot reacts to motions of the helicopter with periods between about half a second and five seconds, or <b>0.2 to 2 Hz</b>. Slower changes are easy to follow, faster ones hardly move it. The gusts of the hangar, with \(St\approx0.2\), lie inside this band: in a wind of 15 m/s they have {{v:l.f}} Hz.</p>
     <p>For offshore platforms there is a simple criterion. The guidance of the British Civil Aviation Authority limits the standard deviation of the vertical wind above a helideck to 1.75 m/s. It was found from the workload ratings of pilots in a simulator and lowered from 2.4 m/s after a comparison with some 13 000 real landings. The fluctuations grow in proportion to the wind, so a limit for \(\sigma_w\) is a limit for the wind over the deck, a different one for each direction:</p>
     {{eq:limit}}
-  </div><aside><p>The band is used in many studies of helicopters and ships, for example by Kääriä and coworkers.</p><p>The criterion was made for fixed platforms and civil helicopters. We use it here only to show the method.</p><p>In the figure the dots are our four angles and their mirror images. The lines between them are only a guide.</p></aside></div>
+  </div><aside><p>The band is used in many studies of helicopters and ships, for example by Kääriä and coworkers.</p><p>The criterion was made for fixed platforms and civil helicopters. We use it here only to show the method.</p><p>In the figure the dots are our three angles and their mirror images. We computed nothing between them.</p></aside></div>
   {{fig:envelope}}
   <div class="r"><div>
     <p class="problem"><b>Example 3.</b> At the center of the deck \(\sigma_w={{v:l.s0}}\,U\) with wind from ahead. Which wind reaches the limit?</p>
-    <p>\(U_\text{max}=1.75/{{v:l.s0}}={{v:l.U}}\) m/s, or \(\mathbf{ {{v:l.kn}} }\) knots. At the worst place above the deck the wind from 30° reaches it at only {{v:l.w30}} knots, because the edge of the wake lies there. Do not trust the high limit at 15°: this case is the least certain, and the wake passes just behind the spot.</p>
+    <p>\(U_\text{max}=1.75/{{v:l.s0}}={{v:l.U}}\) m/s, or \(\mathbf{ {{v:l.kn}} }\) knots. At the worst place above the deck the wind from 30° reaches it at only {{v:l.w30}} knots, because the edge of the wake lies there.</p>
     <p>For real ships such diagrams are called <b>ship–helicopter operating limits</b>. They come from tests on land, a first guess with a tunnel or a computation, and flight tests at sea in small steps of wind speed and angle.</p>
   </div></div>
 </section>
@@ -139,7 +138,7 @@
       <li>Turn the wind to 30°. The thrust now increases. Why is this not simply good news?</li>
       <li>Make the helicopter lighter. Which rows change?</li>
     </ol>
-  </div><aside>Between the angles 0, 15, 30 and 45° of our simulations the values are interpolated.</aside></div>
+  </div><aside>The wind angles are those of our simulations. Wind from port is the mirror image.</aside></div>
   <div class="lines"><span>Notes</span></div>
 </section>
 

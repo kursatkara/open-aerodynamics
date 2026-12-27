@@ -6,10 +6,10 @@ cells about an hour. Needs gcc and Python with numpy and scipy.
 ```sh
 gcc -O3 -march=native -ffast-math -fopenmp deck.c -o deck -lm
 # cells per hangar height, wind angle in degrees, start and end of the average in H/U, name, turbulence of the wind (rms / U)
-./deck 12 0 40 170 a0n12;  ./deck 12 15 40 170 a15n12;  ./deck 12 30 40 170 a30n12;  ./deck 12 45 40 170 a45n12
+./deck 12 0 40 170 a0n12;  ./deck 12 30 40 170 a30n12;  ./deck 12 45 40 170 a45n12
 ./deck 12 0 40 170 t0n12 0.1;  ./deck 16 0 40 160 a0n16
 # all results and the laminar flow over a step (step.py) -> src/shared/ship.js
-python3 tojs.py . a0=a0n12 a15=a15n12 a30=a30n12 a45=a45n12 t0=t0n12 b0=a0n16
+python3 tojs.py . a0=a0n12 a30=a30n12 a45=a45n12 t0=t0n12 b0=a0n16
 ```
 
 - `deck.c`: large-eddy simulation of the flow over a simple ship. Lattice Boltzmann method, 19 velocities, recursive regularized collision, Smagorinsky model with
