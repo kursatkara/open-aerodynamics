@@ -19,11 +19,17 @@
      glide    the only values that a question or the tutorial changes little by little; the others are then set at once
      carry    (v, was) => v, for what depends on the values before, such as whether a tunnel has started
      still    true when there are no moving tracers
+   limits: [{ when(v, f), say }] beside params holds the warnings that depend on the state. when() sees the values and the Fig after make(),
+   so make() may leave results in f.out for it. say is a text or (v, f) => text. The page shows them under the result, and warn in the result
+   of build() holds them. src/playgrounds/text.json holds what the model line leaves out and what the results were compared with.
    and make() may set
      f.flow = { at(x, y), inlet: [x, top, bottom], out }   the velocity in units per second, for the moving tracers; null outside the
               flow. With box: [x0, y0, x1, y1] instead of inlet and out they start anywhere in it and live a few seconds
      f.handles = [{ name, x, y, to(x, y) }]      points to drag: to() gives the new value of the parameter,
-              or an object with the new values of several
+              or an object with the new values of several. Everything that it changes needs a visible control
+     f.fields = [{ name, label, value, lo, hi, step, set(x) }]   number fields for what has no control of its own, such as the place of a point
+              that is dragged; name is that of the hidden parameter, and the rest is taken from it unless given
+     f.fact(name, value)     a result for the table under the figure; rows() does it for its lines, and terms() keeps the model line
      f.tip = (x, y) => ({ title, tex, say, at })  the equation behind a point of the figure, with its numbers; null for nothing.
               shared/texmath.js sets tex, and knows the commands listed there
      v.ref = the values of a second case, drawn in gray behind the one of v, with v.tag = 'A' or 'B' for the one of v */
@@ -161,7 +167,8 @@ const Play = (function () {
   /* ---------- drawing ---------- */
   let measure = (t, size) => t.length * size * 0.55;
   class Fig {
-    constructor(held) { this.m = []; this.held = held; this.next = held ? held.slice() : []; }
+    constructor(held) { this.m = []; this.facts = []; this.held = held; this.next = held ? held.slice() : []; }
+    fact(name, value, other) { this.facts.push([name, value, other]); return this; }
     // The end of an axis. While values are changed the axis must not follow every step, or the curve would seem to
     // stand still: it then changes only when the curve no longer fits or has become small. held[i] is how far axis i reached before.
     reach(i, x) { if (!this.held) return x; const h = this.held[i]; return (this.next[i] = h != null && h >= x - 1e-9 && x > h / 3 ? h : level(x)); }
@@ -213,11 +220,31 @@ const Play = (function () {
     return out;
   }
 
+  /* ---------- text ---------- */
+  // Symbols in running text as HTML: p₀, C_p, Cp, pB, Ae/At, V_∞ and the like get real subscripts
+  const DIGIT = { '₀': '0', '₁': '1', '₂': '2', '₃': '3', '₄': '4', '₅': '5', 'ₓ': 'x', 'ₛ': 's', 'ₙ': 'n' }, SUB = t => `<sub>${t}</sub>`;
+  const words = t => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/_\{([^}]*)\}|_(\d+|[\wα-ωΑ-Ω∞]+)/g, (m, a, b) => SUB(a || b)).replace(/[₀-₉ₓₛₙ]+(?:,[₀-₉ₓₛₙ]+)*/g, s => SUB([...s].map(c => DIGIT[c] || c).join(''))).replace(/\bV∞/g, 'V<sub>∞</sub>')
+    .replace(/\b[Cc][pldf]\b|\bC(?:L|Di?)\b|\bp[Be]\b|\bAe\b|\bAt(?=<sub>)|(?<=\/)At\b|\bc[tr]\b/g, m => m[0] + SUB(m.slice(1))).replace(/<\/sub><sub>/g, '');
+
   const num = (name, label, v, lo, hi, step, slide) => ({ name, label, v, lo, hi, step, slide });   // slide = [from, to, step] of its slider, where that differs
   const whole = p => ({ ...p, whole: true });      // for a number of things: a typed fraction goes to the nearest step
   const CODE = { name: 'code', label: 'NACA airfoil, 4 or 5 digits', v: '2412', text: true };
   const stalls = v => (abs(v.a) > 12 ? ' At such an angle most real airfoils have stalled, which inviscid theory cannot show.' : '');
   const list = [];
+
+  // One value as a parameter takes it, from a text or a number: { x }, or { say } with the reason why it cannot be used, and then x = the nearest one
+  const plain = x => String(x).replace('-', '−'), span = p => `${plain(p.lo)} to ${plain(p.hi)}`;
+  function value(p, x) {
+    if (p.lo != null) {
+      const y = typeof x === 'string' && !x.trim() ? NaN : Number(x); if (!isFinite(y)) return { say: `${p.label}: type a number from ${span(p)}.` };
+      const z = min(p.hi, max(p.lo, y)), w = p.whole ? +min(p.hi, p.lo + p.step * Math.round((z - p.lo) / p.step)).toFixed(9) : z;
+      return z !== y ? { x: w, say: `${p.label}: the range here is ${span(p)}. It is set to ${plain(w)}.` } : w !== z ? { x: w, say: `${p.label}: only ${p.step === 1 ? 'whole numbers' : `steps of ${p.step}`}. It is set to ${plain(w)}.` } : { x: w };
+    }
+    if (p.of) { const o = p.of.find(o => String(o) === String(x)); return o !== undefined ? { x: o } : { say: `${p.label}: there is no choice “${x}”.` }; }
+    if (p.text) return /^\d{4,5}$/.test(String(x).trim()) ? { x: String(x).trim() } : { say: `${p.label}: type four or five digits.` };
+    if (typeof p.v === 'boolean') return x === true || x === '1' ? { x: true } : x === false || x === '0' ? { x: false } : { say: `${p.label}: 0 or 1.` };
+    return typeof x === 'string' && x.length < 40 ? { x } : { say: `${p.label || p.name}: not known.` };
+  }
 
   // held: how far the axes reached before, see reach(). Gives the marks, a note, the values used and how far the axes reach now.
   function build(id, values, widthOf, held) {
@@ -230,7 +257,9 @@ const Play = (function () {
       }); return v;
     }, v = read(values);
     if (t.play && values && values.ref) { v.ref = read(values.ref); v.tag = values.tag === 'A' ? 'A' : 'B'; }      // a second case, to compare with
-    const f = new Fig(held), note = t.make(f, v); return { marks: f.m, note, v, held: f.next, flow: f.flow, tip: f.tip, handles: f.handles };
+    const f = new Fig(held), note = t.make(f, v), warn = (t.limits || []).filter(l => l.when(v, f)).map(l => (typeof l.say === 'function' ? l.say(v, f) : l.say));
+    const fields = (f.fields || []).map(q => { const p = t.params.find(p => p.name === q.name); return { lo: p.lo, hi: p.hi, step: p.step, whole: p.whole, value: v[q.name], set: x => ({ [q.name]: x }), ...q }; });
+    return { marks: f.m, note, v, held: f.next, flow: f.flow, tip: f.tip, handles: f.handles, facts: f.facts, model: f.model, warn, fields };
   }
   // In place of a figure whose values the theory does not cover: a frame as large as the usual figure, with the values and the reason.
   function refuse(id, values, message, widthOf) {
@@ -245,12 +274,12 @@ const Play = (function () {
   }
   /* ---------- parts that the playgrounds share ---------- */
   const ease = t => (1 - cos(PI * max(0, min(1, t)))) / 2, slope = (t, l) => (t > 0 && t < 1 ? PI * sin(PI * t) / 2 / l : 0);
-  const terms = (f, t) => f.text(30, 880, 'Model: ' + t, { at: 0, size: 20, c: GRAY });      // what is left out stays on the figure
+  const terms = (f, t) => { f.model = t; return f.text(30, 880, 'Model: ' + t, { at: 0, size: 20, c: 'muted' }); };      // what is left out stays on the figure
   // The table of values, a line every 40 units: [name, value, color]. With a second case there are two columns, A and B.
   const rows = (f, x, y, list, v, other) => {
     const two = !!other, size = two ? 22 : 26, far = x + 460, near = x + 330, mine = !two || v.tag === 'B' ? far : near;
     if (two) f.text(near, y - 36, 'A', { at: 1, size: 26, c: v.tag === 'A' ? BLUE : GRAY }).text(far, y - 36, 'B', { at: 1, size: 26, c: v.tag === 'B' ? BLUE : GRAY });
-    list.forEach(([name, value, c], i) => { f.text(x, y + i * 40, name, { at: 0, size, c: c || K }); f.text(mine, y + i * 40, value, { at: 1, size, c: c || K }); if (two) f.text(mine === far ? near : far, y + i * 40, other[i][1], { at: 1, size, c: GRAY }); });
+    list.forEach(([name, value, c], i) => { f.fact(name, value).text(x, y + i * 40, name, { at: 0, size, c: c || K }); f.text(mine, y + i * 40, value, { at: 1, size, c: c || K }); if (two) f.text(mine === far ? near : far, y + i * 40, other[i][1], { at: 1, size, c: GRAY }); });
   };
   const OLD = { c: GRAY, dash: 'dash', w: 3 };             // the lines of the second case
   const tx = String.raw, n = (x, d) => (abs(x) < 0.5 * 10 ** -d ? 0 : x).toFixed(d), sci = x => { const e = Math.floor(Math.log10(abs(x))); return `${n(x / 10 ** e, 2)}\\times10^{${e}}`; };      // numbers for the equations
@@ -261,7 +290,7 @@ const Play = (function () {
 
   const kit = { G, nice, K, BLUE, RED, GREEN, ORANGE, GRAY, BODY, rad, deg, range, fx, solve, stream, cut, stalls, num, whole, CODE, T0, p0, ease, slope, terms, rows, OLD, tx, n, sci, wrap, mix, tint, beyond };
   const calc = { foil, shock, fan, nu: nuOf, mu, diamond, panels, machOf, areaRatio, pShock, mShock, p0Shock, turn: turnOf, betaMax: betaOf };
-  return { kit, calc, list, build, refuse, add: t => list.push(t) };
+  return { kit, calc, list, build, refuse, value, words, add: t => list.push(t) };
 })();
 
 /* ---------- airfoils in incompressible flow: NACA 4-digit geometry, thin airfoil theory, a vortex panel method, the Joukowski airfoil ---------- */
@@ -510,6 +539,7 @@ const GROWTH = {"M":[3,3.5,4,4.5,5,5.5,6,6.5,7,7.5,8],"w":[0.2,0.4,0.6,0.8,1],"R
 "8,0.6":{"d":22.226,"D":19.292,"T":7.053,"g":[[-22,-38,-53,-68,-80,-91,-99,-105,-107,-103,-90,-56,17,136,254,325,336,297,230,160,99,50,11,-22,-49,-73,-94,-114,-132,-149,-165,-180,-195,-209,-222,-234,-246,-258,-271,-285,-300,-318,-338,-800,-800],[-15,-26,-38,-47,-55,-59,-63,-64,-65,-63,-57,-39,10,128,288,403,442,412,336,251,180,126,85,53,27,4,-16,-34,-51,-67,-82,-96,-110,-123,-135,-145,-155,-163,-170,-176,-182,-191,-203,-220,-242],[-11,-20,-28,-33,-36,-37,-37,-38,-37,-36,-33,-23,10,112,299,445,507,484,403,306,227,170,128,96,70,48,29,11,-5,-20,-34,-48,-62,-75,-86,-97,-107,-114,-119,-122,-122,-122,-126,-137,-156],[-9,-16,-20,-22,-22,-21,-20,-19,-19,-18,-16,-10,13,99,300,471,549,535,450,344,258,198,155,124,98,77,58,41,26,11,-3,-17,-30,-43,-55,-66,-76,-84,-90,-91,-88,-82,-77,-81,-96],[-7,-11,-12,-10,-8,-5,-2,0,1,2,2,6,20,85,296,495,592,588,500,382,289,225,182,151,126,105,87,71,56,41,27,14,1,-12,-24,-36,-47,-56,-62,-64,-60,-48,-32,-23,-33],[-5,-7,-5,-2,2,6,10,12,14,15,16,17,26,76,289,510,621,625,536,409,309,243,200,168,144,124,106,90,75,61,48,34,21,8,-4,-16,-27,-37,-45,-48,-44,-29,-5,16,14],[-4,-3,1,6,11,16,21,24,27,28,28,28,33,69,278,522,648,661,570,434,327,259,216,184,160,141,123,108,93,79,66,53,40,27,14,2,-10,-20,-29,-35,-33,-18,16,52,60],[-2,0,6,12,19,25,31,35,37,39,38,38,40,64,264,531,670,691,601,455,342,273,229,198,174,154,138,-800,-800,-800,-800,-800,-800,-800,-800,-800,-800,-800,-800,-800,-800,-800,-800,-800,-800],[-1,3,9,17,25,31,37,42,45,46,46,45,45,62,252,537,685,713,623,471,353,282,237,206,183,164,-800,-800,-800,-800,-800,-800,-800,-800,-800,-800,-800,-800,-800,-800,-800,-800,-800,-800,-800]]},
 "8,0.8":{"d":25.614,"D":22.743,"T":9.404,"g":[[-25,-38,-49,-60,-69,-78,-84,-89,-91,-90,-84,-68,-36,26,119,217,286,313,300,260,211,161,118,80,49,22,-2,-23,-43,-61,-78,-94,-110,-125,-140,-155,-169,-184,-198,-212,-226,-241,-256,-272,-289],[-16,-24,-32,-39,-45,-48,-50,-50,-49,-46,-42,-33,-15,27,114,241,351,409,413,375,317,259,209,168,135,108,85,64,46,29,14,-1,-16,-29,-43,-56,-69,-81,-93,-105,-117,-128,-138,-149,-160],[-11,-17,-23,-26,-27,-26,-24,-21,-19,-16,-13,-7,4,32,104,242,382,465,483,448,385,319,263,220,185,158,135,115,98,82,67,53,39,26,13,0,-12,-24,-36,-47,-57,-67,-76,-85,-93],[-8,-13,-15,-15,-13,-9,-5,-1,2,5,8,12,20,39,96,236,399,502,532,500,432,360,299,253,218,191,168,149,131,116,101,88,75,62,49,37,25,13,2,-9,-20,-29,-38,-46,-52],[-6,-8,-7,-3,3,9,14,19,24,27,30,33,37,50,91,222,411,537,582,555,483,402,336,287,251,223,200,181,165,150,136,123,-800,-800,-800,-800,-800,-800,-800,-800,-800,-800,-800,-800,-800],[-4,-4,0,6,13,21,27,33,38,42,45,47,51,59,89,208,416,560,617,594,518,431,360,309,272,244,222,203,187,172,-800,-800,-800,-800,-800,-800,-800,-800,-800,-800,-800,-800,-800,-800,-800],[-2,0,6,14,23,32,40,47,52,56,59,61,63,68,89,192,418,581,649,632,552,458,382,329,292,264,241,223,-800,-800,-800,-800,-800,-800,-800,-800,-800,-800,-800,-800,-800,-800,-800,-800,-800],[-1,3,12,22,32,41,50,58,64,69,72,74,75,77,90,175,417,597,677,665,583,482,401,346,308,279,257,239,-800,-800,-800,-800,-800,-800,-800,-800,-800,-800,-800,-800,-800,-800,-800,-800,-800],[0,6,16,27,38,48,58,66,72,77,80,82,82,83,92,162,414,608,696,689,605,499,414,358,319,290,268,-800,-800,-800,-800,-800,-800,-800,-800,-800,-800,-800,-800,-800,-800,-800,-800,-800,-800]]},
 "8,1":{"d":28.829,"D":26.027,"T":11.755,"g":[[-29,-39,-46,-52,-58,-63,-68,-71,-73,-73,-69,-61,-44,-14,37,109,188,249,281,283,262,229,193,157,125,96,71,48,28,9,-9,-26,-42,-57,-72,-87,-102,-117,-131,-146,-161,-176,-191,-206,-221],[-17,-22,-27,-31,-34,-36,-36,-34,-32,-28,-24,-17,-7,12,47,111,207,302,366,389,377,343,301,260,224,193,167,144,124,106,90,75,60,46,33,19,6,-6,-19,-32,-45,-57,-70,-82,-95],[-11,-14,-17,-18,-17,-14,-10,-5,-1,4,9,14,21,33,57,108,204,322,411,453,450,416,370,324,284,251,223,200,181,163,147,133,119,106,93,-800,-800,-800,-800,-800,-800,-800,-800,-800,-800],[-7,-10,-10,-8,-3,3,9,16,22,27,32,37,42,51,68,108,197,329,439,496,501,468,418,367,324,289,261,238,218,201,185,171,-800,-800,-800,-800,-800,-800,-800,-800,-800,-800,-800,-800,-800],[-5,-5,-2,4,12,21,30,38,45,51,56,61,65,71,82,110,186,330,464,540,555,523,469,413,365,328,298,275,255,238,223,-800,-800,-800,-800,-800,-800,-800,-800,-800,-800,-800,-800,-800,-800],[-3,-1,5,13,24,34,44,53,61,67,73,78,82,86,94,114,177,325,478,569,592,563,505,444,393,354,323,300,280,263,-800,-800,-800,-800,-800,-800,-800,-800,-800,-800,-800,-800,-800,-800,-800],[-1,3,11,22,34,46,57,67,76,83,89,94,97,101,106,119,168,315,489,595,628,601,539,473,419,377,346,322,302,-800,-800,-800,-800,-800,-800,-800,-800,-800,-800,-800,-800,-800,-800,-800,-800],[0,6,17,30,44,57,69,79,88,96,103,107,111,113,116,125,161,301,496,617,659,635,570,499,440,397,365,341,321,-800,-800,-800,-800,-800,-800,-800,-800,-800,-800,-800,-800,-800,-800,-800,-800],[1,9,22,36,50,64,77,88,98,106,112,117,120,122,124,130,157,288,499,631,681,659,592,517,456,411,378,353,-800,-800,-800,-800,-800,-800,-800,-800,-800,-800,-800,-800,-800,-800,-800,-800,-800]]}},"mach":[{"M":1.3,"Te":232.4,"delta":5.566,"first":[0.01841,0.12,52.91],"flat":[0.01295,0.12],"sec":[0,0]},{"M":1.6,"Te":205.7,"delta":5.91,"first":[0.01701,0.12,55.11],"flat":[0.005997,0.12],"sec":[0,0]},{"M":2,"Te":172.8,"delta":6.487,"first":[0.01636,0.12,64.17],"flat":[0.001553,0.1],"sec":[0,0]},{"M":2.5,"Te":138.2,"delta":7.404,"first":[0.01672,0.12,66.55],"flat":[0.000462,0.12],"sec":[0,0]},{"M":3,"Te":111.1,"delta":8.561,"first":[0.01735,0.14,69],"flat":[0.001058,0.32],"sec":[0,0]},{"M":3.5,"Te":90.14,"delta":9.974,"first":[0.0182,0.16,70.81],"flat":[0.002591,0.46],"sec":[0,0]},{"M":4,"Te":74.05,"delta":11.65,"first":[0.02045,0.36,63.89],"flat":[0.004508,0.64],"sec":[0.02951,2.92]},{"M":4.5,"Te":61.58,"delta":13.62,"first":[0.02271,0.42,65.04],"flat":[0.006626,0.86],"sec":[0.05174,2.7]},{"M":5,"Te":51.83,"delta":15.89,"first":[0.0248,0.58,61.18],"flat":[0.008692,1.08],"sec":[0.06397,2.54]},{"M":5.5,"Te":50,"delta":18.06,"first":[0.02526,0.64,61.8],"flat":[0.009645,1.24],"sec":[0.06812,2.44]},{"M":6,"Te":50,"delta":20.26,"first":[0.02496,0.68,62.24],"flat":[0.009987,1.34],"sec":[0.06862,2.36]},{"M":7,"Te":50,"delta":24.99,"first":[0.02453,1.14,53.7],"flat":[0.009326,1.34],"sec":[0.06507,2.24]},{"M":8,"Te":50,"delta":30.13,"first":[0.02327,1.28,54.2],"flat":[0.007767,1.34],"sec":[0.05919,2.18]},{"M":9,"Te":50,"delta":35.63,"first":[0.0214,1.4,54.56],"flat":[0.005955,1.34],"sec":[0.05274,2.12]},{"M":10,"Te":50,"delta":41.46,"first":[0.01927,1.5,54.83],"flat":[0.004192,1.34],"sec":[0.0465,2.1]}],"cone":{"M":5.585,"Te":72,"Pr":0.7,"d":17.169,"F":[0.5,0.6,0.64,0.68,0.7,0.72,0.74,0.76,0.78,0.8,0.85,0.9,1,1.1,1.2,1.35,1.5,1.75,2],"R":[300,20,111],"N":[[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.01,0.01,0.02,0.03,0.04,0.05,0.06,0.08,0.1,0.12,0.14,0.16,0.18,0.21,0.23,0.26,0.29,0.32,0.35,0.38,0.41,0.45,0.48,0.52,0.55,0.59,0.63,0.66,0.7,0.74,0.78,0.82,0.86,0.9,0.94,0.98,1.02,1.06,1.1,1.14,1.18,1.22,1.26,1.31,1.35,1.39,1.43,1.47,1.51,1.54,1.58,1.62,1.66,1.7,1.73,1.77,1.81,1.84,1.88,1.91,1.94,1.98,2.01,2.04,2.07,2.1,2.13,2.16,2.18,2.21,2.24,2.26,2.29,2.31,2.34,2.36,2.39,2.42,2.44,2.47,2.5,2.54,2.57,2.62,2.67,2.73,2.81,2.91],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.01,0.02,0.02,0.03,0.05,0.06,0.08,0.09,0.11,0.13,0.16,0.18,0.2,0.23,0.25,0.28,0.31,0.34,0.37,0.4,0.43,0.46,0.49,0.52,0.55,0.59,0.62,0.65,0.69,0.72,0.75,0.79,0.82,0.85,0.88,0.92,0.95,0.98,1.01,1.04,1.07,1.1,1.13,1.16,1.19,1.21,1.24,1.27,1.29,1.32,1.34,1.36,1.39,1.41,1.43,1.46,1.48,1.5,1.53,1.55,1.58,1.61,1.65,1.69,1.74,1.81,1.89,2,2.14,2.32,2.53,2.78,3.07,3.4,3.75,4.13,4.53,4.95,5.39,5.84,6.3,6.77,7.25,7.73,8.2,8.68,9.15,9.61,10.05],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.01,0.01,0.02,0.03,0.04,0.05,0.07,0.08,0.1,0.12,0.14,0.16,0.19,0.21,0.24,0.26,0.29,0.31,0.34,0.37,0.4,0.43,0.46,0.49,0.52,0.55,0.58,0.61,0.64,0.67,0.7,0.73,0.76,0.79,0.81,0.84,0.87,0.9,0.92,0.95,0.98,1,1.03,1.05,1.07,1.09,1.12,1.14,1.16,1.18,1.2,1.22,1.25,1.27,1.3,1.33,1.36,1.4,1.44,1.5,1.58,1.68,1.8,1.97,2.17,2.42,2.7,3.02,3.37,3.74,4.14,4.56,5,5.45,5.91,6.38,6.85,7.32,7.79,8.25,8.71,9.15,9.58,9.99,10.38,10.75,11.09,11.41,11.7,11.97],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.01,0.01,0.02,0.03,0.04,0.06,0.07,0.09,0.11,0.13,0.15,0.17,0.19,0.21,0.24,0.26,0.29,0.31,0.34,0.37,0.39,0.42,0.45,0.47,0.5,0.53,0.56,0.58,0.61,0.64,0.66,0.69,0.71,0.74,0.76,0.78,0.81,0.83,0.85,0.87,0.89,0.91,0.93,0.95,0.97,0.99,1.02,1.04,1.06,1.09,1.12,1.15,1.2,1.25,1.32,1.42,1.54,1.71,1.91,2.15,2.43,2.75,3.1,3.48,3.88,4.3,4.74,5.19,5.65,6.11,6.58,7.04,7.5,7.95,8.39,8.81,9.22,9.6,9.96,10.29,10.6,10.87,11.12,11.35,11.55,11.72,11.87,12.01,12.12,12.22],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.01,0.01,0.02,0.03,0.05,0.06,0.07,0.09,0.11,0.13,0.15,0.17,0.19,0.21,0.24,0.26,0.28,0.31,0.33,0.36,0.39,0.41,0.44,0.46,0.49,0.51,0.54,0.56,0.59,0.61,0.64,0.66,0.68,0.71,0.73,0.75,0.77,0.79,0.81,0.83,0.85,0.87,0.89,0.91,0.93,0.95,0.98,1,1.04,1.08,1.13,1.19,1.28,1.39,1.54,1.73,1.96,2.24,2.55,2.89,3.26,3.66,4.07,4.51,4.96,5.41,5.87,6.34,6.8,7.25,7.7,8.13,8.55,8.94,9.32,9.67,9.99,10.28,10.55,10.79,11,11.18,11.34,11.49,11.61,11.72,11.81,11.88,11.95,12],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.01,0.02,0.02,0.03,0.05,0.06,0.08,0.09,0.11,0.13,0.15,0.17,0.19,0.21,0.23,0.26,0.28,0.3,0.33,0.35,0.38,0.4,0.43,0.45,0.47,0.5,0.52,0.54,0.57,0.59,0.61,0.63,0.65,0.67,0.69,0.71,0.73,0.75,0.77,0.79,0.81,0.83,0.85,0.87,0.89,0.92,0.96,1,1.06,1.14,1.24,1.37,1.54,1.75,2.01,2.3,2.63,2.99,3.38,3.79,4.22,4.66,5.11,5.57,6.03,6.49,6.94,7.39,7.82,8.23,8.62,8.99,9.33,9.65,9.94,10.2,10.43,10.63,10.81,10.96,11.1,11.21,11.31,11.4,11.47,11.52,11.57,11.61,11.63,11.65],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.01,0.02,0.03,0.04,0.05,0.06,0.08,0.09,0.11,0.13,0.15,0.17,0.19,0.21,0.23,0.25,0.27,0.3,0.32,0.34,0.37,0.39,0.41,0.43,0.46,0.48,0.5,0.52,0.54,0.56,0.58,0.6,0.62,0.64,0.66,0.67,0.69,0.71,0.73,0.75,0.77,0.79,0.82,0.85,0.89,0.93,1,1.08,1.19,1.34,1.53,1.76,2.03,2.34,2.69,3.06,3.46,3.88,4.32,4.76,5.21,5.67,6.13,6.58,7.02,7.45,7.86,8.26,8.63,8.97,9.28,9.57,9.82,10.05,10.25,10.43,10.58,10.71,10.82,10.92,11,11.06,11.12,11.16,11.19,11.21,11.22,11.23,11.22,11.21],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.01,0.02,0.03,0.04,0.05,0.06,0.08,0.09,0.11,0.13,0.14,0.16,0.18,0.2,0.22,0.25,0.27,0.29,0.31,0.33,0.35,0.37,0.4,0.42,0.44,0.46,0.48,0.5,0.51,0.53,0.55,0.57,0.59,0.6,0.62,0.64,0.65,0.67,0.69,0.72,0.74,0.77,0.81,0.86,0.93,1.02,1.14,1.3,1.5,1.75,2.03,2.35,2.71,3.09,3.5,3.92,4.36,4.81,5.26,5.72,6.17,6.61,7.04,7.46,7.85,8.22,8.57,8.89,9.18,9.44,9.67,9.87,10.04,10.19,10.32,10.44,10.53,10.61,10.67,10.72,10.76,10.79,10.81,10.82,10.82,10.81,10.8,10.77,10.74,10.71],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.01,0.02,0.03,0.04,0.05,0.06,0.08,0.09,0.11,0.12,0.14,0.16,0.18,0.2,0.22,0.24,0.26,0.28,0.3,0.32,0.34,0.36,0.38,0.4,0.42,0.43,0.45,0.47,0.49,0.5,0.52,0.54,0.55,0.57,0.58,0.6,0.62,0.64,0.67,0.7,0.74,0.79,0.86,0.96,1.08,1.25,1.46,1.71,2,2.33,2.69,3.08,3.49,3.92,4.36,4.81,5.26,5.71,6.15,6.59,7.01,7.41,7.79,8.14,8.47,8.77,9.03,9.27,9.48,9.65,9.81,9.94,10.06,10.15,10.23,10.29,10.35,10.38,10.41,10.43,10.44,10.44,10.43,10.41,10.39,10.35,10.31,10.27,10.21,10.16],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.01,0.02,0.03,0.04,0.05,0.06,0.07,0.09,0.1,0.12,0.14,0.15,0.17,0.19,0.21,0.23,0.25,0.27,0.28,0.3,0.32,0.34,0.36,0.37,0.39,0.41,0.42,0.44,0.46,0.47,0.49,0.5,0.52,0.54,0.55,0.58,0.6,0.63,0.67,0.72,0.79,0.89,1.01,1.18,1.39,1.65,1.95,2.28,2.64,3.04,3.45,3.88,4.32,4.76,5.21,5.66,6.09,6.52,6.93,7.32,7.69,8.02,8.33,8.61,8.86,9.07,9.26,9.42,9.56,9.68,9.78,9.86,9.93,9.98,10.02,10.05,10.07,10.08,10.08,10.07,10.05,10.02,9.99,9.95,9.9,9.85,9.78,9.72,9.64,9.56],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.01,0.02,0.02,0.03,0.04,0.05,0.07,0.08,0.09,0.11,0.12,0.14,0.15,0.17,0.18,0.2,0.22,0.23,0.25,0.26,0.27,0.29,0.3,0.32,0.33,0.34,0.35,0.37,0.38,0.4,0.42,0.44,0.47,0.5,0.54,0.6,0.69,0.8,0.96,1.16,1.4,1.69,2.02,2.38,2.77,3.17,3.6,4.03,4.47,4.92,5.35,5.78,6.19,6.58,6.95,7.29,7.6,7.87,8.12,8.33,8.52,8.68,8.81,8.92,9.01,9.09,9.15,9.19,9.22,9.24,9.25,9.25,9.24,9.23,9.2,9.16,9.12,9.07,9.01,8.95,8.88,8.8,8.72,8.63,8.53,8.43,8.32,8.2,8.08,7.96],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.01,0.01,0.02,0.03,0.04,0.05,0.06,0.07,0.08,0.09,0.1,0.12,0.13,0.14,0.15,0.16,0.18,0.19,0.2,0.21,0.22,0.23,0.24,0.25,0.27,0.28,0.3,0.32,0.34,0.38,0.42,0.48,0.57,0.69,0.85,1.06,1.32,1.62,1.95,2.32,2.71,3.12,3.55,3.98,4.42,4.85,5.27,5.67,6.06,6.42,6.75,7.05,7.32,7.55,7.75,7.92,8.07,8.19,8.28,8.36,8.43,8.47,8.51,8.53,8.53,8.53,8.52,8.5,8.47,8.43,8.38,8.33,8.27,8.2,8.12,8.04,7.95,7.85,7.75,7.64,7.52,7.4,7.27,7.14,7,6.85,6.7,6.54,6.38,6.21],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.01,0.01,0.02,0.02,0.03,0.03,0.04,0.05,0.05,0.06,0.06,0.07,0.08,0.08,0.09,0.1,0.11,0.12,0.13,0.16,0.18,0.22,0.28,0.37,0.49,0.66,0.87,1.14,1.45,1.79,2.16,2.56,2.97,3.39,3.81,4.23,4.63,5.02,5.38,5.71,6.01,6.27,6.5,6.69,6.85,6.98,7.09,7.18,7.24,7.29,7.32,7.34,7.34,7.34,7.32,7.29,7.25,7.2,7.15,7.08,7.01,6.93,6.84,6.74,6.64,6.53,6.41,6.29,6.16,6.02,5.87,5.72,5.56,5.4,5.23,5.05,4.86,4.67,4.48,4.27,4.06,3.84,3.62,3.39,3.15,2.91,2.66,2.4],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.01,0.01,0.01,0.02,0.03,0.04,0.06,0.1,0.15,0.22,0.33,0.49,0.69,0.95,1.25,1.6,1.97,2.36,2.76,3.17,3.58,3.97,4.35,4.7,5.01,5.3,5.54,5.75,5.92,6.06,6.18,6.26,6.33,6.37,6.4,6.41,6.41,6.39,6.37,6.33,6.28,6.22,6.16,6.08,6,5.9,5.8,5.69,5.57,5.45,5.31,5.17,5.03,4.87,4.71,4.54,4.36,4.18,3.98,3.78,3.58,3.37,3.15,2.92,2.68,2.44,2.19,1.94,1.67,1.4,1.13,0.84,0.55,0.26,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.01,0.03,0.05,0.09,0.16,0.26,0.4,0.6,0.85,1.15,1.49,1.85,2.24,2.63,3.03,3.42,3.79,4.13,4.45,4.72,4.96,5.15,5.31,5.44,5.54,5.61,5.66,5.69,5.7,5.69,5.68,5.65,5.6,5.55,5.48,5.41,5.32,5.23,5.13,5.01,4.89,4.77,4.63,4.48,4.33,4.17,4,3.82,3.63,3.44,3.24,3.03,2.81,2.59,2.36,2.11,1.87,1.61,1.35,1.08,0.8,0.51,0.22,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.01,0.02,0.05,0.11,0.2,0.33,0.53,0.77,1.07,1.4,1.76,2.14,2.52,2.89,3.24,3.57,3.86,4.11,4.32,4.49,4.62,4.71,4.78,4.82,4.84,4.84,4.83,4.8,4.75,4.7,4.63,4.54,4.45,4.35,4.24,4.11,3.98,3.84,3.69,3.53,3.36,3.18,2.99,2.8,2.59,2.38,2.16,1.92,1.68,1.44,1.18,0.91,0.64,0.35,0.06,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.02,0.06,0.13,0.25,0.42,0.66,0.94,1.26,1.61,1.97,2.33,2.68,3,3.29,3.54,3.74,3.89,4.01,4.09,4.14,4.17,4.17,4.16,4.12,4.07,4.01,3.93,3.84,3.74,3.62,3.5,3.36,3.22,3.06,2.89,2.72,2.53,2.33,2.13,1.91,1.68,1.45,1.2,0.95,0.68,0.41,0.12,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.01,0.03,0.1,0.21,0.38,0.61,0.89,1.21,1.54,1.88,2.2,2.49,2.74,2.94,3.1,3.21,3.28,3.31,3.32,3.3,3.26,3.2,3.13,3.04,2.93,2.82,2.68,2.54,2.38,2.21,2.03,1.84,1.64,1.42,1.19,0.95,0.7,0.44,0.17,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.03,0.11,0.25,0.45,0.7,1,1.31,1.62,1.91,2.16,2.36,2.51,2.61,2.67,2.69,2.68,2.64,2.58,2.5,2.4,2.28,2.15,2.01,1.85,1.67,1.48,1.28,1.07,0.84,0.6,0.18,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]]}};
+// sealed 952ac16a590831c2
 
 /* ---------- growth of second-mode waves from the table in growth.js: interpolation, N factors, cooled and porous strips ---------- */
 /* M and w are taken at the nearest value of the table. R = sqrt(Re_x) of the plate; on a sharp cone Re_x = 3 R² (Mangler). F = omega nu_e/u_e² */
@@ -750,18 +780,15 @@ const Find = (() => {
 
 /* =====================================================================
    The page of a playground: controls, figure, moving tracers, the equation
-   behind a point, two cases, tutorial and questions. The figure itself is
-   made by the playground's figure.js; its format is in figures.js.
+   behind a point, two cases, tutorial and questions, the values in words
+   and tables, and the address of a case. The figure itself is made by the
+   playground's figure.js; its format is in figures.js.
    ===================================================================== */
 (function () {
   const $ = id => document.getElementById(id), W = 1600, H = 900, { abs, min, max, hypot } = Math;
   const game = Play.list[0], { runs = [], steps = [], lesson = [], glide } = game.play, SVG = 'http://www.w3.org/2000/svg';
-  const svg = $('pg_svg'), stage = $('pg_stage'), scroller = $('pg_fig'), tip = $('pg_tip'), esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const svg = $('pg_svg'), stage = $('pg_stage'), scroller = $('pg_fig'), tip = $('pg_tip'), esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'), rich = Play.words;
   const make = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.innerHTML = rich(text); return e; };
-  // Symbols in running text: p₀, Cp, pB, Ae/At and the like get real subscripts
-  const DIGIT = { '₀': '0', '₁': '1', '₂': '2', '₃': '3', '₄': '4', '₅': '5', 'ₓ': 'x', 'ₛ': 's', 'ₙ': 'n' };
-  const rich = t => esc(t).replace(/[₀-₉ₓₛₙ]+(?:,[₀-₉ₓₛₙ]+)*/g, s => `<sub>${[...s].map(c => DIGIT[c] || c).join('')}</sub>`).replace(/\bV∞/g, 'V<sub>∞</sub>')
-    .replace(/\b[Cc][pldf]\b|\bC(?:L|Di?)\b|\bp[Be]\b|\bAe\b|\bAt(?=<sub>)|(?<=\/)At\b|\bc[tr]\b/g, m => `${m[0]}<sub>${m.slice(1)}</sub>`).replace(/<\/sub><sub>/g, '');
   const button = (text, fn, cls = '') => { const b = make('button', ('mini ' + cls).trim(), text); b.type = 'button'; b.onclick = fn; return b; };
 
   /* ---------- the figure ---------- */
@@ -796,21 +823,22 @@ const Find = (() => {
     return `<polyline points="${points(m.pts)}" style="fill:${m.fill ? 'color-mix(in srgb,' + c + ' 14%,var(--bg))' : 'none'};stroke:${c}" stroke-width="${m.w}" stroke-linejoin="round" stroke-linecap="round"${dash}/>`;
   }
   const first = Object.fromEntries(game.params.map(p => [p.name, p.v]));
-  const now = { v: { ...first }, held: [], flow: null, tip: null, handles: [], bad: false };     // what is on the page
+  const now = { v: { ...first }, held: [], flow: null, tip: null, handles: [], fields: [], facts: [], warn: [], bad: false };     // what is on the page
   let run = null, next = null, mode = 'explore', dragged = null;
 
+  const reach = () => max(11, 13 * W / (svg.getBoundingClientRect().width || W));      // a handle is taken within 13 CSS px of its middle
   function show(v, asIs) {             // draws the figure for the values v; false when they cannot be used
     if (game.play.carry && !asIs) v = game.play.carry(v, now.v);
     const held = now.held; let marks, note; $('pg_bad').hidden = true;
     try {
       const b = Play.build(game.id, v, widthOf, held); marks = enlarge(b.marks, v, held); note = b.note;
-      Object.assign(now, { v: b.v, held: b.held, flow: b.flow || null, tip: b.tip || null, handles: b.handles || [], bad: false });
+      Object.assign(now, { v: b.v, held: b.held, flow: b.flow || null, tip: b.tip || null, handles: b.handles || [], fields: b.fields, facts: b.facts, warn: b.warn, model: b.model, bad: false });
     } catch (e) {
       if (!e.theory) { $('pg_bad').innerHTML = rich(e.message + ' The figure is unchanged.'); $('pg_bad').hidden = false; return false; }
-      marks = Play.refuse(game.id, v, e.message, widthOf); note = e.message; Object.assign(now, { v, flow: null, tip: null, bad: true });      // the handles stay, to go back
+      marks = Play.refuse(game.id, v, e.message, widthOf); note = e.message; Object.assign(now, { v, flow: null, tip: null, facts: [], warn: [], bad: true });      // the handles stay, to go back
     }
-    svg.innerHTML = marks.map(mark).join('') + now.handles.map(h => `<circle class="grip${dragged === h.name ? ' on' : ''}" data-name="${h.name}" cx="${r1(h.x)}" cy="${r1(h.y)}" r="11"/>`).join('');
-    $('pg_note').innerHTML = rich(note); $('pg_note').classList.toggle('playbad', now.bad); sync(); if (tipAt) explain(tipAt); stir(); return true;
+    svg.innerHTML = marks.map(mark).join('') + now.handles.map(h => `<circle class="reach" data-name="${h.name}" cx="${r1(h.x)}" cy="${r1(h.y)}" r="${r1(reach())}"/>`).join('') + now.handles.map(h => `<circle class="grip${dragged === h.name ? ' on' : ''}" data-name="${h.name}" cx="${r1(h.x)}" cy="${r1(h.y)}" r="11"/>`).join('');
+    $('pg_note').innerHTML = rich(note); $('pg_note').classList.toggle('playbad', now.bad); now.note = note; tell(); sync(); settle(); if (tipAt) explain(tipAt); stir(); return true;
   }
   const plain = v => { const o = { ...v }; delete o.ref; delete o.tag; return o; };
   function set(name, x) {             // one value, or an object of several
@@ -820,18 +848,59 @@ const Find = (() => {
   const fit = () => { const on = scroller.classList.contains('large'); tight = small.matches && !on ? new Set() : null; $('pg_large').setAttribute('aria-pressed', on); $('pg_large').textContent = on ? 'Fit the screen' : 'Larger figure'; };
   $('pg_large').onclick = () => { noTip(); scroller.classList.toggle('large'); fit(); show(now.v, true); }; small.addEventListener('change', () => { fit(); show(now.v, true); });
 
+  /* ---------- the values in words: warnings, tables and what a screen reader hears ---------- */
+  let shownWarn = '', heard = '', rest = 0, moved = false; const cells = { is: [...document.querySelectorAll('[data-is]')], out: $('pg_out') }, put = (e, t) => { if (e.dataset.t !== t) { e.dataset.t = t; e.innerHTML = rich(t); } };
+  const written = (p, x) => (typeof x === 'boolean' ? (x ? 'yes' : 'no') : typeof x === 'number' ? String(+x.toFixed(3)).replace('-', '−') : x);
+  $('pg_text').classList.add('live'); document.querySelectorAll('#pg_text .now[hidden]').forEach(e => { e.hidden = false; });
+  function tell() {
+    const w = now.warn.join('\n'); if (w !== shownWarn) { shownWarn = w; $('pg_warn').replaceChildren(...now.warn.map(t => make('p', '', t))); $('pg_warn').hidden = !w; }
+    cells.is.forEach(e => put(e, written(null, now.v[e.dataset.is]))); if (now.model) put($('pg_model'), now.model);
+    const first = [...cells.out.rows], same = now.facts.length === first.length && now.facts.every((q, i) => first[i].dataset.name === q[0].trim());
+    // the names of the results can depend on the state: then the first values are not beside them
+    if (same) first.forEach((r, i) => put(r.cells[2], now.facts[i][1])); else first.forEach(r => put(r.cells[2], '–'));
+    const other = $('pg_other'); other.hidden = same || !now.facts.length; if (!other.hidden) { const t = now.facts.map(q => q[0].trim() + ': ' + q[1]).join('; '); put(other, `Now: ${t}.`); }
+  }
+  // After a pause, never while a value moves: the address of the case, and the result for a screen reader
+  function settle() { clearTimeout(rest); rest = setTimeout(() => { if (run || dragged) { settle(); return; } const t = [now.note, ...now.warn].join(' '); if (moved && t !== heard) $('pg_said').innerHTML = rich(t); heard = t; moved = true; keep(); }, 700); }
+
+  /* ---------- the address of a case: the values that differ from the first ones ---------- */
+  const caseOf = v => { const q = new URLSearchParams(); game.params.forEach(p => { const x = v[p.name]; if (x !== first[p.name]) q.set(p.name, typeof x === 'boolean' ? +x : typeof x === 'number' ? +x.toPrecision(10) : x); }); return String(q); };
+  const address = () => { const c = caseOf(now.v); return location.href.split('#')[0] + (c ? '#' + c : ''); };
+  function keep() { const c = caseOf(now.v), h = location.hash.slice(1); if (h !== c && (c || h.includes('='))) try { history.replaceState(history.state, '', c ? '#' + c : location.pathname + location.search); } catch (e) { /* the case is then not in the address; the button still gives it */ } }
+  function fromAddress() {           // the values in the address, each through the check of its range; null when it holds no case
+    const h = location.hash.slice(1); if (!h.includes('=')) return null; const v = { ...first }, no = [];
+    for (const [k, x] of new URLSearchParams(h)) { const p = game.params.find(q => q.name === k); if (!p) { no.push(`“${k.slice(0, 20)}” is not a value of this playground.`); continue; } const q = Play.value(p, x); if (q.x !== undefined) v[k] = q.x; if (q.say) no.push(p.hidden ? 'A place in the link is outside its range.' : q.say); }
+    return { v, say: no.length ? `The link does not fit this playground everywhere. ${no.join(' ')}` : '' };
+  }
+  function open() { const c = fromAddress(); if (!c) return false; stop(); now.held = []; jump(c.v); $('pg_link').textContent = c.say; return true; }
+  addEventListener('hashchange', () => { if (location.hash.slice(1) !== caseOf(now.v)) open(); });
+  $('pg_copy').onclick = async () => {
+    const a = address(), done = $('pg_link'); let ok = false; done.textContent = '';
+    try { await navigator.clipboard.writeText(a); ok = true; } catch (e) { const t = make('textarea', 'sr'); t.value = a; document.body.append(t); t.select(); try { ok = document.execCommand('copy'); } catch (x) { /* shown below */ } t.remove(); $('pg_copy').focus(); }
+    done.textContent = ok ? `Copied. The link opens the playground with ${caseOf(now.v) ? 'these values' : 'the first values'}.` : `Copy this address: ${a}`;
+  };
+
   /* ---------- controls ---------- */
   const syncs = [];
+  // A field for a number. It is read on Enter or when it is left, so that 25 is not taken for 2, and it says what it had to change.
+  function field(t, box, p, get, use) {
+    const said = make('p', 'note playbad'); said.id = t.id + '_say'; said.setAttribute('role', 'status'); box.append(said); t.setAttribute('aria-describedby', said.id); let typing = false;
+    const tellIt = m => { said.innerHTML = m ? rich(m) : ''; t.toggleAttribute('aria-invalid', false); }, step = p.step || 1, write = x => { t.value = +(+x).toFixed(3); };
+    const read = () => { if (!typing) return; typing = false; if (!t.value.trim() && !(t.validity && t.validity.badInput)) { tellIt(''); write(get()); return; } const q = Play.value(p, t.value), r = q.x === undefined ? null : use(q.x); tellIt(q.say || (r && r.say)); write(q.x === undefined || (r && r.say) ? get() : q.x); };
+    t.oninput = () => { typing = true; }; t.onchange = read; t.onblur = read;
+    t.onkeydown = e => { if (e.key === 'Enter') { typing = true; read(); } const d = { ArrowUp: 1, ArrowDown: -1 }[e.key]; if (d) { e.preventDefault(); read(); const x = min(p.hi, max(p.lo, +(+t.value + d * step).toFixed(6))); tellIt(''); if (x !== +t.value) { const r = use(x); if (r && r.say) tellIt(r.say); else write(x); } } };
+    return { sync() { if (!typing) write(get()); }, clear: () => tellIt('') };
+  }
   function sync() { syncs.forEach(f => f()); const ref = now.v.ref; $('pg_compare').setAttribute('aria-pressed', !!ref); $('pg_compare').textContent = ref ? 'Stop comparing' : 'Compare two cases'; $('pg_swap').hidden = !ref; if (ref) $('pg_swap').textContent = `Change case ${now.v.tag === 'A' ? 'B' : 'A'}`; }
   game.params.filter(p => !p.hidden).forEach(p => {
     const id = 'pg_' + p.name, box = make('div', 'ctl'), label = make('label'); label.append(make('span', '', p.label)); label.htmlFor = id;
     if (p.lo != null) {
       const [a, b, st] = p.slide || [p.lo, p.hi, p.step], row = make('div', 'row'), r = make('input'), t = make('input');
       Object.assign(r, { type: 'range', min: a, max: b, step: st }); r.setAttribute('aria-label', p.label + ', slider'); Object.assign(t, { type: 'number', id, min: p.lo, max: p.hi, step: 'any' });
-      r.oninput = () => set(p.name, +r.value); t.oninput = () => { const x = parseFloat(t.value); if (isFinite(x) && x >= p.lo && x <= p.hi) set(p.name, x); }; t.onblur = () => sync();
-      row.append(r, t); box.append(label, row); syncs.push(() => { r.value = now.v[p.name]; if (document.activeElement !== t) t.value = +(+now.v[p.name]).toFixed(3); });
+      box.append(label, row); const f = field(t, box, p, () => now.v[p.name], x => { if (x !== now.v[p.name]) set(p.name, x); }); r.oninput = () => { f.clear(); set(p.name, +r.value); };
+      row.append(r, t); syncs.push(() => { r.value = now.v[p.name]; f.sync(); });
     } else if (p.of) {
-      const s = make('select'); s.id = id; p.of.forEach(o => { const e = document.createElement('option'); e.textContent = e.value = o; s.append(e); }); s.onchange = () => set(p.name, s.value);
+      const s = make('select'); s.id = id; p.of.forEach(o => { const e = document.createElement('option'); e.textContent = e.value = o; s.append(e); }); s.onchange = () => set(p.name, p.of[s.selectedIndex]);
       box.append(label, s); syncs.push(() => { s.value = now.v[p.name]; });
     } else if (p.text) {
       const t = make('input'); Object.assign(t, { type: 'text', id, inputMode: 'numeric', maxLength: 5, autocomplete: 'off' }); t.oninput = () => { if (/^\d{4,5}$/.test(t.value.trim())) set(p.name, t.value.trim()); }; t.onchange = () => set(p.name, t.value.trim());
@@ -839,9 +908,19 @@ const Find = (() => {
     } else {
       const c = make('input'); c.type = 'checkbox'; c.id = id; box.className = 'check'; c.onchange = () => set(p.name, c.checked); box.append(c, label); syncs.push(() => { c.checked = !!now.v[p.name]; });
     }
-    $('pg_controls').append(box);
+    $('pg_controls').append(box); if (p.name === game.play.fields) $('pg_controls').append(make('div', 'fields'));
   });
-  $('pg_reset').onclick = () => { stop(); now.held = []; jump({ ...first }); };
+  // number fields for what is dragged and has no control of its own: f.fields of the figure
+  const extra = document.querySelector('.playctl .fields'); let shown = '', fields = [];
+  if (extra) syncs.push(() => {
+    const key = now.fields.map(q => [q.name, q.label, q.lo, q.hi]).join('|');
+    if (key !== shown) {
+      const had = document.activeElement && extra.contains(document.activeElement) ? document.activeElement.id : ''; shown = key; extra.replaceChildren();
+      fields = now.fields.map((q, i) => { const box = make('div', 'ctl'), t = make('input'), label = make('label', '', q.label), mine = () => now.fields[i] || q; t.id = label.htmlFor = 'pg_' + q.name; Object.assign(t, { type: 'number', min: q.lo, max: q.hi, step: 'any' }); box.append(label, t); extra.append(box); return field(t, box, q, () => mine().value, x => { const o = mine().set(x); if (o.say) return o; set(o); }); }); if (had && $(had)) $(had).focus();
+    }
+    fields.forEach(f => f.sync());
+  });
+  $('pg_reset').onclick = () => { stop(); now.held = []; document.querySelectorAll('.playctl .playbad').forEach(e => { e.textContent = ''; }); jump({ ...first }); $('pg_link').textContent = ''; };
 
   /* ---------- runs: through [{ set, s }], to the values set in s seconds ---------- */
   function play(path, label) {
@@ -908,7 +987,7 @@ const Find = (() => {
     let a = max(left + 4, min(right - w - 4, x - w / 2)), b = up >= 4 ? up : down; if (up < 4 && down + h > end - 4) { b = max(4, end - h - 4); a = x > (left + right) / 2 ? max(left + 4, x - w - 18) : min(right - w - 4, x + 18); }
     tip.style.left = a + 'px'; tip.style.top = b + 'px';
   }
-  stage.addEventListener('click', e => { if (tip.contains(e.target) || e.target.classList.contains('grip')) return; cross = null; explain(place(e)); });
+  stage.addEventListener('click', e => { if (tip.contains(e.target) || e.target.dataset.name) return; cross = null; explain(place(e)); });
   stage.addEventListener('keydown', e => {
     if (e.target !== stage) { if (e.key === 'Escape') { noTip(); stage.focus(); } return; }
     const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key], s = e.shiftKey ? 80 : 20;
@@ -917,11 +996,12 @@ const Find = (() => {
   stage.addEventListener('blur', () => { if (cross) { cross = null; pointer(tipAt); } });
 
   /* ---------- points to drag ---------- */
-  svg.addEventListener('pointerdown', e => { const n = e.target.dataset && e.target.dataset.name; if (!n) return; dragged = n; stop(); noTip(); svg.setPointerCapture(e.pointerId); e.preventDefault(); });
+  // the handle nearest to the finger, where the areas of two of them overlap
+  svg.addEventListener('pointerdown', e => { if (!(e.target.dataset && e.target.dataset.name)) return; const [x, y] = place(e), far = h => hypot(h.x - x, h.y - y), n = now.handles.slice().reverse().sort((a, b) => far(a) - far(b))[0].name; dragged = n; stop(); noTip(); svg.setPointerCapture(e.pointerId); e.preventDefault(); });
   svg.addEventListener('pointermove', e => { const h = dragged && now.handles.find(q => q.name === dragged); if (!h) return; const q = h.to(...place(e)); set(...(typeof q === 'object' ? [q] : [h.name, q])); });
   ['pointerup', 'pointercancel'].forEach(k => svg.addEventListener(k, () => { if (dragged) { dragged = null; svg.querySelectorAll('.grip.on').forEach(c => c.classList.remove('on')); } }));
   // A finger on a handle moves it, not the page
-  svg.addEventListener('touchstart', e => { if (e.target.classList.contains('grip')) e.preventDefault(); }, { passive: false });
+  svg.addEventListener('touchstart', e => { if (e.target.dataset.name) e.preventDefault(); }, { passive: false });
 
   /* ---------- tracers that move with the flow ---------- */
   const cv = $('pg_flow'), trace = $('pg_trace'); let specks = null, seen = true; trace.checked = !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -940,6 +1020,6 @@ const Find = (() => {
   }
 
   /* ---------- first paint, and again once the font that sets the widths is there ---------- */
-  fit(); explore(); show(now.v); window.PlayPage = { game, now, show, pick, question, tutorial, explain, noTip };      // for the checks in tools/
+  fit(); explore(); if (!open()) show(now.v); addEventListener('resize', () => svg.querySelectorAll('.reach').forEach(c => c.setAttribute('r', r1(reach())))); window.PlayPage = { game, now, show, pick, question, tutorial, explain, noTip, address };      // for the checks in tools/
   if (document.fonts && document.fonts.load) document.fonts.load('100px "Source Sans 3"', 'ABab01θρ').then(() => { if (!run) show(now.v, true); });
 })();

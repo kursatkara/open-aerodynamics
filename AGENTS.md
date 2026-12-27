@@ -85,6 +85,17 @@ For people and AI agents who edit this repository.
   names a wrong sign, power of ten or angle unit. `check-answers.js` tests it with every answer of the site.
 - `check-playgrounds.js` holds the tests for what a playground or a drawing says at a limit (nozzle regimes, level flight, short records, the ground,
   drawings in proportion). Values at a limit are computed, never typed as a rounded number. A largest value in one record is not a safety limit: say so.
+- Under every playground stands its text: the model line of `terms()`, what it leaves out and what it was compared with (`src/playgrounds/text.json`,
+  both needed, `[[words|section#page]]` makes a link), and the results with the first values, which `build.js` computes with `figure.js` itself. Never type a
+  result there. Only say "compared with a measurement" where a section of the site shows the comparison.
+- `limits: [{ when(v, f), say }]` in `Play.add` warns when the present values pass a limit of the theory. A fixed sentence in the result is not a warning.
+- What can be dragged also needs a control or a number field (`f.fields`). The address of a playground holds the values that differ from the first ones
+  (`#AR=12&taper=0.1`), under the names of the parameters. **Do not rename a parameter or a choice after it is published**, or links to cases lose it.
+- A typed number is used on Enter or when the field is left, and a message says when it was out of range.
+- `tools/numbers/playgrounds.js` calculates results of playgrounds with formulas of their own a second time, without the code of the site, and compares them with the
+  table that the reader sees. A new playground with its own formulas gets two or three cases there.
+- Tables written by `tools/make-*.js` (`polars.js`, `growth.js`, `modes.js`, `porous.js`, `surrogates.js`) end with a seal (`tools/seal.js`), so a cell changed by hand is
+  found. `node tools/check-numbers.js tables [seed]` tests the seals and calculates some points again (about 10 s). After a change to a solver, run the script again.
 - `tools/check-finding.js` tests all of this.
 
 ## Workflow

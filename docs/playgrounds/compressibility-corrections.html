@@ -23,7 +23,7 @@
 <meta name="apple-mobile-web-app-title" content="Open Aerodynamics">
 <script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);var k=JSON.parse(localStorage.getItem("oa-look")||"{}");if(k.look)document.documentElement.setAttribute("data-look",k.look);if(k.lines)document.documentElement.setAttribute("data-lines",k.lines);}catch(e){}</script>
 <link rel="stylesheet" href="../assets/style.css?v=ca8226c2">
-<link rel="stylesheet" href="../assets/playground.css?v=2397101b">
+<link rel="stylesheet" href="../assets/playground.css?v=5443b35c">
 </head>
 <body data-part="6" data-here="Playgrounds" data-search="assets/search.js?v=1845cc7d" data-words="assets/search-text.js?v=d1a9cfc3">
 <a class="skip" href="#main">Skip to the content</a>
@@ -60,7 +60,10 @@
                 <div class="playtip" id="pg_tip" role="status" hidden></div>
               </div>
             </div>
-            <p class="note" id="pg_note"></p>
+            <p class="note" id="pg_note">The flow is subsonic everywhere. With Prandtl-Glauert the critical Mach number is 0.638, and c<sub>l</sub> grows from 0.497 to 0.622.</p>
+            <p class="sr" id="pg_said" role="status"></p>
+            <div class="playwarn" id="pg_warn" hidden></div>
+            <noscript><p class="note">The figure needs JavaScript. The values and results below do not.</p></noscript>
           </div>
           <aside class="rail" aria-label="Values">
             <div id="pg_controls" class="playctl"></div>
@@ -68,9 +71,28 @@
             <div class="sep"></div>
             <label class="check" id="pg_tracebox"><input type="checkbox" id="pg_trace"> Moving tracers</label>
             <button type="button" class="mini" id="pg_reset">Back to the first values</button>
+            <button type="button" class="mini" id="pg_copy">Copy a link to this case</button>
+            <p class="note" id="pg_link" role="status"></p>
           </aside>
         </div>
       </section>
+<section class="playtext" id="pg_text" aria-labelledby="h-model">
+  <div>
+    <h2 id="h-model">Model and limits</h2>
+    <p>The model: <span id="pg_model">inviscid flow; incompressible C<sub>p</sub> from vortex panels, corrected point by point; γ = 1.4. Valid below the critical Mach number: no shocks or drag rise.</span></p>
+    <p>Shock waves, boundary layers and drag are left out. Above the critical Mach number the corrected values lose their meaning more and more, although the curves go on.</p>
+    <h2>Compared with</h2>
+    <p>Not compared with a measurement. The section compares the three rules with each other.</p>
+    <p class="note">Status of the section <a href="../learn/transonic-flow.html">Compressibility Corrections and Transonic Flow</a>: <a href="../about.html#status">Checked by calculation</a>. Results in its text were calculated a second time with separate code. Kursat Kara has not yet reviewed it.</p>
+  </div>
+  <div>
+    <h2>Example with the first values</h2>
+    <p>The flow is subsonic everywhere. With Prandtl-Glauert the critical Mach number is 0.638, and c<sub>l</sub> grows from 0.497 to 0.622.</p>
+    <table class="vals"><caption>Values and their ranges</caption><thead><tr><th scope="col">Value</th><th scope="col">First</th><th scope="col" class="now" hidden>Now</th><th scope="col">Range</th></tr></thead><tbody><tr><th scope="row">Mach number M∞</th><td>0.6</td><td class="now" data-is="M" hidden></td><td>0.1 to 0.9</td></tr><tr><th scope="row">α, degrees</th><td>2</td><td class="now" data-is="a" hidden></td><td>−4 to 8</td></tr><tr><th scope="row">Airfoil</th><td>NACA 2412</td><td class="now" data-is="foil" hidden></td><td>NACA 0006, NACA 0012, NACA 0018, NACA 2412, NACA 4412</td></tr><tr><th scope="row">Correction</th><td>Prandtl-Glauert</td><td class="now" data-is="rule" hidden></td><td>Prandtl-Glauert, Kármán-Tsien, Laitone</td></tr></tbody></table>
+    <table class="vals"><caption>Results</caption><thead><tr><th scope="col">Result</th><th scope="col">First</th><th scope="col" class="now" hidden>Now</th></tr></thead><tbody id="pg_out"><tr data-name="Lowest C_p, incompressible"><th scope="row">Lowest C<sub>p</sub>, incompressible</th><td>−0.824</td><td class="now" hidden></td></tr><tr data-name="Lowest C_p, Prandtl-Glauert"><th scope="row">Lowest C<sub>p</sub>, Prandtl-Glauert</th><td>−1.030</td><td class="now" hidden></td></tr><tr data-name="Lowest C_p, Kármán-Tsien"><th scope="row">Lowest C<sub>p</sub>, Kármán-Tsien</th><td>−1.148</td><td class="now" hidden></td></tr><tr data-name="Lowest C_p, Laitone"><th scope="row">Lowest C<sub>p</sub>, Laitone</th><td>−1.371</td><td class="now" hidden></td></tr><tr data-name="Critical C_p at this M_∞"><th scope="row">Critical C<sub>p</sub> at this M<sub>∞</sub></th><td>−1.294</td><td class="now" hidden></td></tr><tr data-name="Highest local Mach number"><th scope="row">Highest local Mach number</th><td>0.92</td><td class="now" hidden></td></tr><tr data-name="Critical Mach number"><th scope="row">Critical Mach number</th><td>0.638</td><td class="now" hidden></td></tr><tr data-name="Lift c_l, incompressible"><th scope="row">Lift c<sub>l</sub>, incompressible</th><td>0.497</td><td class="now" hidden></td></tr><tr data-name="Lift c_l, corrected"><th scope="row">Lift c<sub>l</sub>, corrected</th><td>0.622</td><td class="now" hidden></td></tr></tbody></table>
+    <p class="note" id="pg_other" hidden></p>
+  </div>
+</section>
 <section aria-labelledby="h-more">
   <h2 id="h-more">Behind this figure</h2>
   <ul class="plain"><li><a href="../learn/transonic-flow.html">Compressibility Corrections and Transonic Flow</a><span>The section with the derivation, examples and practice problems.</span></li><li><a href="../learn/transonic-flow.html#n-reference">Key equations</a><span>The relations used here, on one page.</span></li></ul>
@@ -80,6 +102,6 @@
 </main>
 
 <dialog class="find" id="find" aria-label="Search"><form method="dialog"><input type="search" id="q" aria-label="Search topics, pages and playgrounds" placeholder="Search topics, pages and playgrounds" autocomplete="off" spellcheck="false"><button class="btn">Close</button></form><p class="note" id="found" role="status"></p><ol id="hits"></ol></dialog>
-<script src="../assets/play-compressibility-corrections.js?v=1f052582"></script>
+<script src="../assets/play-compressibility-corrections.js?v=65b3517e"></script>
 </body>
 </html>

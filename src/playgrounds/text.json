@@ -1,0 +1,290 @@
+{
+ "low-speed-wind-tunnel": {
+  "missing": "The boundary layers of the tunnel, its losses, the blockage by the model and the turbulence of the stream are left out. A real tunnel is calibrated with a Pitot tube.",
+  "compared": "The tunnel itself is not compared with a measurement. The panel method behind the lift is compared with measured lift and pressures of the NACA 0012 in [[Thin Airfoil Theory|thin-airfoil-theory#n-data]] and [[Panel Methods|panel-methods#n-data]]. "
+ },
+ "pitot-tube-venturi": {
+  "missing": "Friction, the boundary layers in the duct, separation behind the throat and the misalignment of the tube are left out. The Mach number in the throat is shown, because at more than about 0.3 the density of the air changes too much for this theory.",
+  "compared": "Not compared with a measurement. The relations are those of Bernoulli and of mass conservation. A real Venturi tube needs a discharge coefficient from a calibration."
+ },
+ "potential-flow-builder": {
+  "missing": "Real flow separates from the rear of blunt bodies, so pressures there are higher in this theory than on a real body, and the drag is zero. Within the core of a real vortex the speed does not grow without limit.",
+  "compared": "Not compared with a measurement. It shows exact solutions of the equations for ideal flow."
+ },
+ "lifting-cylinder": {
+  "missing": "A real cylinder separates, has a large drag, and gets only a part of this lift when it rotates. How much circulation a rotation makes is not part of this theory.",
+  "compared": "Not compared with a measurement. The section explains [[why the drag is zero here and large in reality|lifting-cylinder#n-paradox]]."
+ },
+ "airfoil-forces": {
+  "missing": "Friction and transition are left out. The small drag that remains is an error of the panels: in this theory it is zero. At large angles a real airfoil stalls.",
+  "compared": "The panel method behind the lift is compared with measured lift and pressures of the NACA 0012 in [[Thin Airfoil Theory|thin-airfoil-theory#n-data]] and [[Panel Methods|panel-methods#n-data]]. The other shapes are not compared with a measurement."
+ },
+ "joukowski-airfoil": {
+  "missing": "A real airfoil loses some lift to its boundary layers and stalls at large angles. The circulation can be set to values that no steady real flow has.",
+  "compared": "Not compared with a measurement. The flow is an exact solution for ideal flow."
+ },
+ "thin-airfoil-theory": {
+  "missing": "Both methods leave out friction, so the flap keeps its full effect here, while a real one loses a part of it when the flow separates at its hinge.",
+  "compared": "For the NACA 0012 the section compares [[thin airfoil theory, a panel method and a wind-tunnel test|thin-airfoil-theory#n-data]]. Cambered airfoils and flaps are not compared with a measurement."
+ },
+ "panel-method": {
+  "missing": "The lift is that of ideal flow, too high by the share that the boundary layers take away. Stall is not predicted. The marks for transition and separation are for a Reynolds number of 3 million.",
+  "compared": "Computed pressures of the NACA 0012 are compared with [[a wind-tunnel test|panel-methods#n-data]]. Shapes that you draw are not compared with a measurement."
+ },
+ "boundary-layer": {
+  "missing": "Laminar separation bubbles, roughness and the return of the layer on the outer flow are left out, so lift and drag near stall are beyond it. The drag is meant for attached flow.",
+  "compared": "For the NACA 0012 the section compares [[the computed drag with a wind-tunnel test|real-airfoils#n-data]]. The plate and the cylinder are not compared with a measurement here."
+ },
+ "viscous-airfoil": {
+  "missing": "The flow is two-dimensional and incompressible. The calculation tends to separate too late, so near stall lift is too high. It stops where it finds no solution, and that is not a prediction of stall.",
+  "compared": "For the NACA 0012 the section compares [[computed lift and drag with a wind-tunnel test|viscous-inviscid-coupling#n-results]]. The cambered airfoils are not compared with a measurement."
+ },
+ "finite-wing": {
+  "missing": "Fuselage, sweep, compressibility and the drag of the sections are left out. A real section loses lift to its boundary layer and stalls, so the lift slope is a little too high.",
+  "compared": "Not compared with a measurement. The solution is checked against the exact one for elliptic loading."
+ },
+ "mach-waves-sonic-boom": {
+  "missing": "The strength of the boom, the shape of the airplane, wind and the fall of temperature with height are left out. In the real atmosphere a boom of an airplane at low supersonic speed can bend away and never reach the ground.",
+  "compared": "Not compared with a measurement. The figure is geometry with one speed of sound."
+ },
+ "shock-tube": {
+  "missing": "Friction at the walls, the opening time of the diaphragm and changes of the gas at high temperature are left out. In a real tube the shock is weaker and slows down.",
+  "compared": "Not compared with a measurement. It is the exact solution for ideal gases."
+ },
+ "oblique-shocks-expansion-fans": {
+  "missing": "Boundary layers are left out. In a real flow a strong shock at a corner can separate the layer ahead of it. At high Mach numbers air is no longer a perfect gas with constant specific heats.",
+  "compared": "Not compared with a measurement. The relations are exact for a perfect gas without friction."
+ },
+ "shock-reflection-interaction": {
+  "missing": "The boundary layer on the wall is left out. In a real flow the shock can separate it, and then the reflection looks different. Where two patterns are possible, the choice depends on the history of the flow.",
+  "compared": "Not compared with a measurement. The height of the Mach stem comes from our own solutions of the Euler equations."
+ },
+ "converging-diverging-nozzle": {
+  "missing": "Friction and heat loss are left out. In a real nozzle a shock inside separates the boundary layer, and so does an exit pressure far below the back pressure. The figure then shows a warning.",
+  "compared": "Not compared with a measurement. It is the exact solution of the one-dimensional equations."
+ },
+ "supersonic-wind-tunnel": {
+  "missing": "Friction, the boundary layers and the reflection of waves from the walls are left out. All of them raise the pressure ratio that is needed.",
+  "compared": "Not compared with a measurement. The pressure ratios are the ideal minimum."
+ },
+ "shock-diamonds": {
+  "missing": "Mixing at the edge of the jet makes the cells of a real jet fade after some distance. Round jets have shorter cells than this plane one. A nozzle with a Mach reflection at its axis is not computed.",
+  "compared": "Not compared with a measurement. The length of the cells is compared with linear theory in the table."
+ },
+ "fanno-rayleigh-flow": {
+  "missing": "Friction and heat act alone here, and real ducts often have both. The friction factor is a given number, and changes of the specific heats are left out.",
+  "compared": "Not compared with a measurement. It is the exact solution of the one-dimensional equations."
+ },
+ "supersonic-airfoils": {
+  "missing": "Friction drag, the drag of a blunt nose or base, and the third dimension are left out. A sharp nose with a detached shock is beyond the theory, and the figure then says so.",
+  "compared": "Not compared with a measurement. The figure compares shock-expansion theory with linear theory."
+ },
+ "compressibility-corrections": {
+  "missing": "Shock waves, boundary layers and drag are left out. Above the critical Mach number the corrected values lose their meaning more and more, although the curves go on.",
+  "compared": "Not compared with a measurement. The section compares the three rules with each other."
+ },
+ "cones-and-wedges": {
+  "missing": "Boundary layers, a blunt nose and an angle of attack are left out. At high Mach numbers air is no longer a perfect gas with constant specific heats.",
+  "compared": "Not compared with a measurement. It is the exact solution for a perfect gas without friction."
+ },
+ "hot-skin": {
+  "missing": "Conduction inside the skin, catalysis and chemical reactions of the air are left out, and so is the time the skin needs to warm up. Values are for a wall in balance with radiation.",
+  "compared": "Not compared with a measurement. The section names the usual uncertainty of [[this method for turbulent layers|aerodynamic-heating#n-reference]]."
+ },
+ "mack-mode": {
+  "missing": "The start of the waves, their nonlinear growth and the noise of a tunnel are left out. The N factor says how much a wave has grown, not where transition happens.",
+  "compared": "For a sharp cone at Mach 6 the section compares [[the N factor with a published calculation|mack-modes#n-compare]]. It is not compared with a measurement."
+ },
+ "blunt-cone": {
+  "missing": "Transition behind very blunt noses, where it moves forward again, is outside this model. The layer at each place is computed from the state at its edge alone.",
+  "compared": "The section compares the delay with [[a published calculation|receptivity-and-nose-bluntness#n-delay]] of the full flow. It is not compared with a measurement."
+ },
+ "quiet-wall": {
+  "missing": "Oblique waves, the start of the waves and their nonlinear growth are left out. One wave that shrinks is not a later transition: other waves can grow more.",
+  "compared": "The pattern is compared in words with [[a published simulation|delaying-high-speed-transition#n-place]]. It is not compared with a measurement."
+ },
+ "oscillating-airfoil": {
+  "missing": "Stall, thickness and friction are left out. For large angles or fast motion the flow of a real airfoil separates during the cycle.",
+  "compared": "Not compared with a measurement. It is the exact solution of the linear problem."
+ },
+ "gust-encounter": {
+  "missing": "The elastic wing, pitching motion, the tail and stall are left out. An airplane for passengers is designed with the gusts and safety factors of its regulations, not with this figure.",
+  "compared": "Not compared with a measurement. The section says for which gusts [[linear theory holds in experiments|gusts#n-strong]]."
+ },
+ "dynamic-stall": {
+  "missing": "The constants belong to one airfoil at one Mach number, and other airfoils need their own. The scatter from cycle to cycle in deep stall is left out.",
+  "compared": "The loops are computed with this model and not compared with a measurement."
+ },
+ "sound-sources": {
+  "missing": "Walls, wind, absorption by the air and the size of real sources are left out.",
+  "compared": "Not compared with a measurement. It is the exact solution for point sources."
+ },
+ "rotor-noise": {
+  "missing": "Unsteady loads, the motion of the rotor and other rotors are left out as well. They often decide what a listener hears. The power uses a fixed figure of merit.",
+  "compared": "Not compared with a measurement. It evaluates the formula of Gutin for steady loads."
+ },
+ "atmospheric-entry": {
+  "missing": "Radiation from the hot gas, ablation of the heat shield, wind and changes of the drag coefficient are left out. At high speed and with a large nose, radiation can be larger than convection, and the figure then shows a warning.",
+  "compared": "Not compared with a measurement. The figure compares the integrated path with the theory of Allen and Eggers for a straight one."
+ },
+ "capsule-shapes": {
+  "missing": "The boundary layer, the wake and the subsonic flow between shock and heat shield are left out. The theory is meant for high Mach numbers.",
+  "compared": "For the Viking capsule the section compares [[this theory with a wind-tunnel test|capsule-shapes-and-stability#n-tunnel]]: axial force, drag and lift are close, and the stability is much too large."
+ },
+ "capsule-swing": {
+  "missing": "Real damping coefficients depend on the Mach number and on the history of the wake. Rolling and swinging in two planes are left out.",
+  "compared": "Not compared with a measurement. The section lists [[what flights and tests of capsules have shown|dynamic-stability#n-flight]]."
+ },
+ "ballistic-range": {
+  "missing": "The data are made with a formula, so the true values are known. A real shot also has errors of time and place, roll, and a Mach number that falls along the range.",
+  "compared": "The measured angles are synthetic, so there is no real measurement to compare with."
+ },
+ "curve-fitting": {
+  "missing": "Errors of a wind tunnel are not all independent. A shared error, such as that of the balance or the walls, does not show up in these numbers.",
+  "compared": "The points are measured values of a wind-tunnel test. The curve is fitted to them, so its error at the points is not an independent test."
+ },
+ "pressure-modes": {
+  "missing": "The pressures are those of ideal flow and change almost linearly with the angle, so few modes are enough. Real pressures with stall need more.",
+  "compared": "Not compared with a measurement. The data are computed."
+ },
+ "wake-modes": {
+  "missing": "The wake is two-dimensional, laminar and strictly periodic. Turbulent wakes need many more modes.",
+  "compared": "The computation of the wake is our own and is not compared with a measurement. "
+ },
+ "dynamic-modes": {
+  "missing": "The wake is two-dimensional, laminar and strictly periodic. For turbulent flow or a flow that changes its character one linear step is not enough.",
+  "compared": "The computation of the wake is our own and is not compared with a measurement. "
+ },
+ "few-sensors": {
+  "missing": "The modes come from the same flow that is rebuilt. For another Reynolds number or another shape the errors would be larger.",
+  "compared": "The computation of the wake is our own and is not compared with a measurement. "
+ },
+ "next-run": {
+  "missing": "The runs are calculations with a small error of their own. Near stall the curve bends quickly, and one length scale does not suit all of it.",
+  "compared": "The runs come from the solver of [[Viscous-Inviscid Coupling|viscous-inviscid-coupling#n-results]], which is compared there with a wind-tunnel test of the NACA 0012. The NACA 4412 is not compared here."
+ },
+ "pitch-damping": {
+  "missing": "Friction of the bearings, damping that depends on the angle and errors of the clock are left out. With a wrong model the band can be narrow and still miss the truth.",
+  "compared": "The measured angles are synthetic, so there is no real measurement to compare with."
+ },
+ "find-the-law": {
+  "missing": "The library must hold the right terms, and the angle must cover the range of interest. Outside this range the law that is found can be wrong.",
+  "compared": "The data are synthetic and compared with the known true law."
+ },
+ "two-numbers": {
+  "missing": "The network has seen snapshots of the same wake. It is not a model for another Reynolds number or another body.",
+  "compared": "The computation of the wake is our own and is not compared with a measurement. "
+ },
+ "suction-boundary-layer": {
+  "missing": "Transition, the return of the layer on the outer flow and the energy for the suction are left out. Behind separation the equations end.",
+  "compared": "Not compared with a measurement. "
+ },
+ "jet-flap": {
+  "missing": "Friction, stall, thickness and the mixing of the jet are left out. A jet flap on a wing with ends gets less of this lift.",
+  "compared": "Not compared with a measurement. The figure compares the lift with [[the formula of Spence|jets-and-actuators#n-jetflap]]."
+ },
+ "wake-control": {
+  "missing": "One number stands for the whole wake. At higher Reynolds numbers more waves become unstable, and one sensor with one gain is no longer enough.",
+  "compared": "Not compared with a measurement. It is a model equation."
+ },
+ "rotor-power": {
+  "missing": "Interference between rotors and body, wind, losses of motor and battery that change with the load, and the unsteady flow of the vortex ring state are left out. The battery is counted with fixed values. A flight time is given for level flight only.",
+  "compared": "Not compared with a measured drone. The induced power in slow descent is [[a fit to measurements|rotor-momentum-theory#n-climb]] made with helicopter rotors."
+ },
+ "blade-design": {
+  "missing": "The flow around the hub, the narrowing wake, the Mach number and unsteady loads are left out. The section data are one simple formula and not those of an airfoil.",
+  "compared": "For one rotor in hover the section compares [[the thrust with a measurement|blade-element-theory#n-tip]]: this theory gives more thrust than measured."
+ },
+ "how-long-to-average": {
+  "missing": "Slow changes of the weather or of a tunnel are left out. A record with a trend has no fixed mean, and no averaging time helps.",
+  "compared": "Not compared with a measurement. The records are made with random numbers of known statistics."
+ },
+ "what-the-grid-sees": {
+  "missing": "The model spectrum holds for isotropic turbulence. Near walls the large eddies are small, and the cost is much higher. The modeled part of the stress is not shown.",
+  "compared": "Not compared with a measurement. The curves follow a published model spectrum."
+ },
+ "two-rotors": {
+  "missing": "Unsteady loads, noise, the swirl of the wake and the body between the rotors are left out. In experiments the average forces are close to such theories, and the fluctuations are not.",
+  "compared": "The section compares the related formula in words with [[measurements of overlapping propellers|rotors-close-together#n-overlap]]. The vortex rings themselves are not compared with a measurement."
+ },
+ "hover-in-gusts": {
+  "missing": "Motion up and down, the wake of real buildings, rain, sensors with errors and limits of the motors are left out. One record of random wind is not the worst case.",
+  "compared": "Not compared with a measurement. The wind is artificial."
+ },
+ "two-neurons": {
+  "missing": "The curve is a fit. It knows nothing of the physics, and outside the measured angles it means nothing.",
+  "compared": "The points are measured values of a wind-tunnel test. The curve is fitted to them, so its error is not an independent test."
+ },
+ "fool-the-surrogate": {
+  "missing": "The networks learned from a solver and inherit its errors. The solver has weak points of its own near stall.",
+  "compared": "The networks are compared with the solver, not with a measurement. The solver is compared with [[a wind-tunnel test of the NACA 0012|viscous-inviscid-coupling#n-results]]."
+ },
+ "place-the-points": {
+  "missing": "This is one equation in one dimension. In two or three dimensions training is slower and can end at a wrong answer.",
+  "compared": "Compared with the exact solution of the equation. No measurement is involved."
+ },
+ "inside-the-wall-model": {
+  "missing": "Pressure gradients, separation, heat and changes in time are left out. The model takes the velocity at one point as a mean value.",
+  "compared": "Not compared with a measurement. The constants of the law of the wall come from measurements by others."
+ },
+ "step-flow": {
+  "missing": "Above a Reynolds number of about 400 the flow of a real step is no longer two-dimensional, so the longest bubbles in this figure do not exist in this form.",
+  "compared": "Not compared with a measurement. The section shows measured lengths for [[turbulent flow over a step|flow-over-a-flight-deck#n-length]], which is another case."
+ },
+ "wind-from-the-ground-up": {
+  "missing": "Hills, trees and buildings near the site, the wind of sea breezes and the turning of the wind with height are left out. The town has to reach far enough upwind for this profile.",
+  "compared": "Not compared with a measurement. "
+ },
+ "leave-the-training-set": {
+  "missing": "The operator was trained for one viscosity and one step in time. Its error inside the training set says nothing about inputs outside of it.",
+  "compared": "Compared with a numerical solution of the same equation. No measurement is involved."
+ },
+ "train-the-closure": {
+  "missing": "The closure is for a straight channel. Curved walls, pressure gradients and separation need other data and other inputs.",
+  "compared": "The reference is a formula for the eddy viscosity that follows measurements and simulations. The figure itself is not compared with a measurement."
+ },
+ "design-by-gradient": {
+  "missing": "Friction and stall are left out. A loading that is right in ideal flow can separate in reality, so a design needs a check with a boundary layer.",
+  "compared": "Not compared with a measurement. The derivatives of the adjoint are compared with differences."
+ },
+ "ice-on-the-wing": {
+  "missing": "Ice also changes drag, moment and the way of the stall. The random errors have known sizes here, and in flight they do not.",
+  "compared": "The data are synthetic and compared with the known truth. This is not an advisory for flight."
+ },
+ "check-the-agent": {
+  "missing": "The results are examples made for teaching. A real result can have several mistakes at the same time, or one that none of these checks finds.",
+  "compared": "The results are compared with our own solution and with formulas, not with a measurement."
+ },
+ "the-tower-that-sways": {
+  "missing": "Motion in the wind, sway across several modes and the turbulence and shear of a real city wind are left out. The numbers are for estimates and not for the design of a building.",
+  "compared": "Not compared with a measurement. "
+ },
+ "a-street-in-the-wind": {
+  "missing": "The wind blows straight across the street. Wind along the street, crossings, roofs, trees and warm walls are left out. The mesh is coarse, so values close to a wall are uncertain.",
+  "compared": "Our simulation is not compared with a measurement. The section explains [[what such a comparison needs|wind-in-cities#n-trust]]."
+ },
+ "read-the-flow": {
+  "missing": "Errors of real machines and the cost of preparing the state are left out.",
+  "compared": "Computed on an ordinary computer and compared with the exact velocities. No quantum machine was used."
+ },
+ "linearize-burgers": {
+  "missing": "The method works while the flow changes slowly against viscosity. At larger Reynolds numbers more terms do not help. The cost of loading and reading is left out.",
+  "compared": "Compared with a numerical solution of the same equation. No quantum machine was used."
+ },
+ "drift-and-spread": {
+  "missing": "The method solves a linear equation in one dimension. A turbulent flow is not linear.",
+  "compared": "Computed on an ordinary computer and compared with the known mean and width of the field. No quantum machine was used."
+ },
+ "race-to-advantage": {
+  "missing": "Error correction enters only through the time of one call. The numbers of future machines are guesses, and the crossing point moves with them.",
+  "compared": "Not compared with a measurement. It is a count of operations."
+ },
+ "flight-deck": {
+  "missing": "The Reynolds number is far below that of a ship, the ship is a set of boxes, and the sea does not move it. The values are means and rms values, not limits for a landing.",
+  "compared": "Not compared with a measurement: the ship has other proportions than the models that were tested. The section compares two meshes and says what others found against [[wind-tunnel data|wind-over-the-deck#n-tunnel]]."
+ },
+ "hover-in-airwake": {
+  "missing": "Roll, pitch, sideways motion and the action of the rotor on the airwake are left out. Nothing here is a limit for a landing.",
+  "compared": "Not compared with a measurement: the ship has other proportions than the models that were tested. The section compares two meshes and says what others found against [[wind-tunnel data|wind-over-the-deck#n-tunnel]]."
+ }
+}

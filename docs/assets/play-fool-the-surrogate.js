@@ -19,11 +19,17 @@
      glide    the only values that a question or the tutorial changes little by little; the others are then set at once
      carry    (v, was) => v, for what depends on the values before, such as whether a tunnel has started
      still    true when there are no moving tracers
+   limits: [{ when(v, f), say }] beside params holds the warnings that depend on the state. when() sees the values and the Fig after make(),
+   so make() may leave results in f.out for it. say is a text or (v, f) => text. The page shows them under the result, and warn in the result
+   of build() holds them. src/playgrounds/text.json holds what the model line leaves out and what the results were compared with.
    and make() may set
      f.flow = { at(x, y), inlet: [x, top, bottom], out }   the velocity in units per second, for the moving tracers; null outside the
               flow. With box: [x0, y0, x1, y1] instead of inlet and out they start anywhere in it and live a few seconds
      f.handles = [{ name, x, y, to(x, y) }]      points to drag: to() gives the new value of the parameter,
-              or an object with the new values of several
+              or an object with the new values of several. Everything that it changes needs a visible control
+     f.fields = [{ name, label, value, lo, hi, step, set(x) }]   number fields for what has no control of its own, such as the place of a point
+              that is dragged; name is that of the hidden parameter, and the rest is taken from it unless given
+     f.fact(name, value)     a result for the table under the figure; rows() does it for its lines, and terms() keeps the model line
      f.tip = (x, y) => ({ title, tex, say, at })  the equation behind a point of the figure, with its numbers; null for nothing.
               shared/texmath.js sets tex, and knows the commands listed there
      v.ref = the values of a second case, drawn in gray behind the one of v, with v.tag = 'A' or 'B' for the one of v */
@@ -161,7 +167,8 @@ const Play = (function () {
   /* ---------- drawing ---------- */
   let measure = (t, size) => t.length * size * 0.55;
   class Fig {
-    constructor(held) { this.m = []; this.held = held; this.next = held ? held.slice() : []; }
+    constructor(held) { this.m = []; this.facts = []; this.held = held; this.next = held ? held.slice() : []; }
+    fact(name, value, other) { this.facts.push([name, value, other]); return this; }
     // The end of an axis. While values are changed the axis must not follow every step, or the curve would seem to
     // stand still: it then changes only when the curve no longer fits or has become small. held[i] is how far axis i reached before.
     reach(i, x) { if (!this.held) return x; const h = this.held[i]; return (this.next[i] = h != null && h >= x - 1e-9 && x > h / 3 ? h : level(x)); }
@@ -213,11 +220,31 @@ const Play = (function () {
     return out;
   }
 
+  /* ---------- text ---------- */
+  // Symbols in running text as HTML: p₀, C_p, Cp, pB, Ae/At, V_∞ and the like get real subscripts
+  const DIGIT = { '₀': '0', '₁': '1', '₂': '2', '₃': '3', '₄': '4', '₅': '5', 'ₓ': 'x', 'ₛ': 's', 'ₙ': 'n' }, SUB = t => `<sub>${t}</sub>`;
+  const words = t => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/_\{([^}]*)\}|_(\d+|[\wα-ωΑ-Ω∞]+)/g, (m, a, b) => SUB(a || b)).replace(/[₀-₉ₓₛₙ]+(?:,[₀-₉ₓₛₙ]+)*/g, s => SUB([...s].map(c => DIGIT[c] || c).join(''))).replace(/\bV∞/g, 'V<sub>∞</sub>')
+    .replace(/\b[Cc][pldf]\b|\bC(?:L|Di?)\b|\bp[Be]\b|\bAe\b|\bAt(?=<sub>)|(?<=\/)At\b|\bc[tr]\b/g, m => m[0] + SUB(m.slice(1))).replace(/<\/sub><sub>/g, '');
+
   const num = (name, label, v, lo, hi, step, slide) => ({ name, label, v, lo, hi, step, slide });   // slide = [from, to, step] of its slider, where that differs
   const whole = p => ({ ...p, whole: true });      // for a number of things: a typed fraction goes to the nearest step
   const CODE = { name: 'code', label: 'NACA airfoil, 4 or 5 digits', v: '2412', text: true };
   const stalls = v => (abs(v.a) > 12 ? ' At such an angle most real airfoils have stalled, which inviscid theory cannot show.' : '');
   const list = [];
+
+  // One value as a parameter takes it, from a text or a number: { x }, or { say } with the reason why it cannot be used, and then x = the nearest one
+  const plain = x => String(x).replace('-', '−'), span = p => `${plain(p.lo)} to ${plain(p.hi)}`;
+  function value(p, x) {
+    if (p.lo != null) {
+      const y = typeof x === 'string' && !x.trim() ? NaN : Number(x); if (!isFinite(y)) return { say: `${p.label}: type a number from ${span(p)}.` };
+      const z = min(p.hi, max(p.lo, y)), w = p.whole ? +min(p.hi, p.lo + p.step * Math.round((z - p.lo) / p.step)).toFixed(9) : z;
+      return z !== y ? { x: w, say: `${p.label}: the range here is ${span(p)}. It is set to ${plain(w)}.` } : w !== z ? { x: w, say: `${p.label}: only ${p.step === 1 ? 'whole numbers' : `steps of ${p.step}`}. It is set to ${plain(w)}.` } : { x: w };
+    }
+    if (p.of) { const o = p.of.find(o => String(o) === String(x)); return o !== undefined ? { x: o } : { say: `${p.label}: there is no choice “${x}”.` }; }
+    if (p.text) return /^\d{4,5}$/.test(String(x).trim()) ? { x: String(x).trim() } : { say: `${p.label}: type four or five digits.` };
+    if (typeof p.v === 'boolean') return x === true || x === '1' ? { x: true } : x === false || x === '0' ? { x: false } : { say: `${p.label}: 0 or 1.` };
+    return typeof x === 'string' && x.length < 40 ? { x } : { say: `${p.label || p.name}: not known.` };
+  }
 
   // held: how far the axes reached before, see reach(). Gives the marks, a note, the values used and how far the axes reach now.
   function build(id, values, widthOf, held) {
@@ -230,7 +257,9 @@ const Play = (function () {
       }); return v;
     }, v = read(values);
     if (t.play && values && values.ref) { v.ref = read(values.ref); v.tag = values.tag === 'A' ? 'A' : 'B'; }      // a second case, to compare with
-    const f = new Fig(held), note = t.make(f, v); return { marks: f.m, note, v, held: f.next, flow: f.flow, tip: f.tip, handles: f.handles };
+    const f = new Fig(held), note = t.make(f, v), warn = (t.limits || []).filter(l => l.when(v, f)).map(l => (typeof l.say === 'function' ? l.say(v, f) : l.say));
+    const fields = (f.fields || []).map(q => { const p = t.params.find(p => p.name === q.name); return { lo: p.lo, hi: p.hi, step: p.step, whole: p.whole, value: v[q.name], set: x => ({ [q.name]: x }), ...q }; });
+    return { marks: f.m, note, v, held: f.next, flow: f.flow, tip: f.tip, handles: f.handles, facts: f.facts, model: f.model, warn, fields };
   }
   // In place of a figure whose values the theory does not cover: a frame as large as the usual figure, with the values and the reason.
   function refuse(id, values, message, widthOf) {
@@ -245,12 +274,12 @@ const Play = (function () {
   }
   /* ---------- parts that the playgrounds share ---------- */
   const ease = t => (1 - cos(PI * max(0, min(1, t)))) / 2, slope = (t, l) => (t > 0 && t < 1 ? PI * sin(PI * t) / 2 / l : 0);
-  const terms = (f, t) => f.text(30, 880, 'Model: ' + t, { at: 0, size: 20, c: GRAY });      // what is left out stays on the figure
+  const terms = (f, t) => { f.model = t; return f.text(30, 880, 'Model: ' + t, { at: 0, size: 20, c: 'muted' }); };      // what is left out stays on the figure
   // The table of values, a line every 40 units: [name, value, color]. With a second case there are two columns, A and B.
   const rows = (f, x, y, list, v, other) => {
     const two = !!other, size = two ? 22 : 26, far = x + 460, near = x + 330, mine = !two || v.tag === 'B' ? far : near;
     if (two) f.text(near, y - 36, 'A', { at: 1, size: 26, c: v.tag === 'A' ? BLUE : GRAY }).text(far, y - 36, 'B', { at: 1, size: 26, c: v.tag === 'B' ? BLUE : GRAY });
-    list.forEach(([name, value, c], i) => { f.text(x, y + i * 40, name, { at: 0, size, c: c || K }); f.text(mine, y + i * 40, value, { at: 1, size, c: c || K }); if (two) f.text(mine === far ? near : far, y + i * 40, other[i][1], { at: 1, size, c: GRAY }); });
+    list.forEach(([name, value, c], i) => { f.fact(name, value).text(x, y + i * 40, name, { at: 0, size, c: c || K }); f.text(mine, y + i * 40, value, { at: 1, size, c: c || K }); if (two) f.text(mine === far ? near : far, y + i * 40, other[i][1], { at: 1, size, c: GRAY }); });
   };
   const OLD = { c: GRAY, dash: 'dash', w: 3 };             // the lines of the second case
   const tx = String.raw, n = (x, d) => (abs(x) < 0.5 * 10 ** -d ? 0 : x).toFixed(d), sci = x => { const e = Math.floor(Math.log10(abs(x))); return `${n(x / 10 ** e, 2)}\\times10^{${e}}`; };      // numbers for the equations
@@ -261,7 +290,7 @@ const Play = (function () {
 
   const kit = { G, nice, K, BLUE, RED, GREEN, ORANGE, GRAY, BODY, rad, deg, range, fx, solve, stream, cut, stalls, num, whole, CODE, T0, p0, ease, slope, terms, rows, OLD, tx, n, sci, wrap, mix, tint, beyond };
   const calc = { foil, shock, fan, nu: nuOf, mu, diamond, panels, machOf, areaRatio, pShock, mShock, p0Shock, turn: turnOf, betaMax: betaOf };
-  return { kit, calc, list, build, refuse, add: t => list.push(t) };
+  return { kit, calc, list, build, refuse, value, words, add: t => list.push(t) };
 })();
 
 /* ---------- airfoils in incompressible flow: NACA 4-digit geometry, thin airfoil theory, a vortex panel method, the Joukowski airfoil ---------- */
@@ -469,6 +498,7 @@ foils: {"2412":[[-6,-0.4429,98.03],[-5,-0.3338,94.11],[-4,-0.2232,92.41],[-3,-0.
 nets: {"20":{"l":[{"m":0.82728,"s":0.3298638,"p":[0.5271,0.0611,0.0279,-0.383,-0.1691,-0.023,-0.4203,-0.1157,0.4043,0.1998,0.5155,-0.1034,0.383,0.1691,0.023,0.3831,0.169,0.023,-0.383,-0.1691,-0.023,0.3435,0.4094,0.3057,0.1533,-0.017,-0.0321,-0.0334,0.017,0.017,-0.017,0.1945,0.6267,-0.5181,-0.6212,0.5989,0.5181,0.5181,-0.5181,0.6767,-0.0823]},{"m":0.82728,"s":0.3298638,"p":[-0.383,-0.169,-0.023,0.383,0.1691,0.023,0.4203,0.1157,-0.4043,0.383,0.1691,0.023,-0.1998,-0.5155,0.1034,-0.5271,-0.0611,-0.0279,0.383,0.1691,0.023,0.3435,0.4094,0.3057,-0.017,0.017,0.0321,0.017,0.0334,-0.1533,0.017,0.1945,-0.5181,0.5181,0.6212,0.5181,-0.5989,-0.6267,0.5181,0.6767,-0.0823]},{"m":0.82728,"s":0.3298638,"p":[0.1998,0.5155,-0.1034,-0.383,-0.169,-0.023,-0.5271,-0.0611,-0.0279,-0.4203,-0.1157,0.4043,-0.383,-0.169,-0.023,0.3435,0.4094,0.3057,-0.383,-0.169,-0.023,0.383,0.169,0.023,-0.0334,-0.017,-0.1533,-0.0321,-0.017,0.1945,-0.017,0.017,0.5989,-0.5181,-0.6267,-0.6212,-0.5181,0.6767,-0.5181,0.5181,-0.0823]}],"d":[{"m":111.9325,"s":14.37822,"p":[-0.1236,0.9886,0.9061,-1.4777,-0.3854,-0.0424,-1.4022,-0.0447,0.9064,0.3999,0.4396,-0.8213,0.2799,-0.1478,-0.1084,0.673,-0.1641,0.4799,0.2799,-0.1478,-0.1084,-0.2818,0.1504,0.1089,-0.5244,0.5752,-0.0243,-0.263,0.0896,0.4405,0.0896,-0.0865,0.8552,-1.4501,0.9406,0.9362,0.4481,0.9378,0.4481,-0.4501,0.7478]},{"m":111.9325,"s":14.37822,"p":[-0.6595,0.1678,-0.4795,0.2621,-0.0875,-0.084,-0.353,0.2629,0.1525,-0.1264,0.9714,0.8936,1.401,0.044,-0.9008,-1.4816,-0.3963,-0.0574,0.4028,0.4433,-0.8293,0.2621,-0.0876,-0.084,-0.4617,0.1442,0.0773,-0.509,0.0284,0.5645,-0.2676,0.1442,-0.9337,0.4127,-0.5298,0.8537,-0.9449,-1.441,0.9391,0.4128,0.7557]},{"m":111.9325,"s":14.37822,"p":[0.2772,0.1982,-0.8608,0.3898,-0.2597,0.1899,-0.8616,-0.0341,-0.4423,-1.3033,0.1582,0.9024,-0.1994,0.1404,0.0887,0.0147,1.0987,0.8717,-1.4741,-0.3586,0.1302,0.1994,-0.1404,-0.0887,-0.3124,0.4222,-0.2051,0.0575,-0.181,-0.5268,0.7651,0.181,0.7944,0.6709,-0.8479,0.8804,-0.3914,0.8575,-1.4228,0.3914,0.7822]}]},"40":{"l":[{"m":0.840735,"s":0.3476514,"p":[0.5873,0.3923,-0.1241,-0.562,-0.3866,0.0879,-0.2705,-0.1808,0.0441,0.2705,0.1808,-0.0441,0.2705,0.1808,-0.0441,0.4951,-0.0074,-0.0072,-0.2705,-0.1808,0.0441,0.2497,0.3214,0.3198,0.7543,0.6661,0.0468,-0.0468,-0.0468,0.208,0.0468,0.3778,0.8461,-0.8549,-0.5067,0.5067,0.5067,0.625,-0.5067,0.6249,-0.1672]},{"m":0.840735,"s":0.3476514,"p":[-0.6297,-0.2697,0.0912,0.0748,0.3939,-0.1073,0.3142,0.1359,-0.0235,0.3142,0.1359,-0.0235,-0.5444,-0.3256,0.0629,-0.4166,-0.0254,0.0644,0.3142,0.1359,-0.0235,0.2621,0.3128,0.3249,-0.7096,0.1295,-0.0413,-0.0413,0.64,-0.0248,-0.0413,0.3747,-0.8477,0.5574,0.5431,0.5431,-0.8405,-0.5898,0.5431,0.6509,-0.1606]},{"m":0.840735,"s":0.3476514,"p":[0.2907,0.1452,-0.0164,-0.2907,-0.1453,0.0164,-0.4557,-0.0048,0.1152,-0.2912,-0.1448,0.0163,-0.291,-0.145,0.0163,0.2792,0.2689,0.3076,-0.2909,-0.1451,0.0164,0.0813,0.3818,-0.1343,-0.0326,0.0326,-0.2351,0.0323,0.0324,0.3486,0.0325,0.0674,0.7004,-0.7004,-0.8,-0.7005,-0.7005,0.742,-0.7004,0.7294,-0.2335]}],"d":[{"m":113.1155,"s":16.17589,"p":[0.1017,-0.0927,0.0011,-2.2826,-0.7791,0.4478,-0.5532,0.7288,0.7017,-1.5758,0.5321,0.9128,0.867,-0.1743,0.0191,0.9395,-0.0351,0.5874,0.1017,-0.0927,0.0011,1.466,0.4375,-0.3141,0.6847,2.5165,-0.9627,0.376,0.5312,-0.9659,0.6847,-0.191,0.9167,-1.8285,1.0591,0.7233,0.7978,0.6756,0.9167,1.0061,1.3951]},{"m":113.1155,"s":16.17589,"p":[1.8174,-0.4827,-1.5712,-0.0451,0.3675,0.6457,-0.0276,0.2014,-0.6489,1.6631,0.5666,-0.1484,-0.5038,-0.8729,-0.4806,-1.0543,0.5768,1.2275,1.2389,0.5926,0.0224,-0.058,0.143,0.218,-0.9601,1.0767,0.4522,-1.6212,0.9718,1.0968,0.0557,0.5452,-0.8168,1.2858,-0.5139,1.5924,-0.7435,-1.4455,0.6637,0.787,1.1816]},{"m":113.1155,"s":16.17589,"p":[1.0547,-0.5766,-1.2274,-0.0579,0.1427,0.2178,-1.2391,-0.5926,-0.0223,-1.8177,0.4825,1.571,-0.0274,0.2013,-0.6491,0.503,0.8727,0.4808,-1.6635,-0.567,0.1482,-0.0451,0.3675,0.6457,-1.0969,0.5443,-0.0554,0.9602,0.4524,-0.9716,1.6216,1.0771,1.4454,0.7854,-0.6641,0.8169,-0.5139,0.7432,-1.5923,1.2863,1.1822]}]},"80":{"l":[{"m":0.8637075,"s":0.3587453,"p":[0.5649,0.4176,-0.1242,-0.5273,-0.3598,0.1322,-0.2501,-0.213,0.0305,0.2501,0.213,-0.0305,0.3893,-0.0575,-0.1929,0.3732,0.0989,0.1006,-0.2501,-0.213,0.0305,0.2304,0.2405,0.3581,0.8016,0.7197,0.0763,-0.0763,0.2315,0.1597,0.0763,0.2731,0.8722,-0.9194,-0.5481,0.5481,0.5747,0.5775,-0.5481,0.617,-0.2095]},{"m":0.8637075,"s":0.3587453,"p":[-0.6336,-0.3139,0.1333,0.1009,0.3736,-0.0545,0.3671,-0.0071,-0.1777,0.315,0.1528,0.0177,-0.5451,-0.3231,0.1419,-0.315,-0.1528,-0.0177,0.315,0.1528,0.0177,0.2337,0.2466,0.3728,-0.7994,0.1432,0.1004,-0.0474,0.7294,0.0474,-0.0474,0.3012,-0.8825,0.5321,0.5647,0.5581,-0.9129,-0.5581,0.5581,0.6289,-0.1893]},{"m":0.8637075,"s":0.3587453,"p":[0.5451,0.3231,-0.1419,-0.1009,-0.3736,0.0545,-0.6336,-0.3139,0.1333,-0.315,-0.1528,-0.0177,-0.315,-0.1528,-0.0177,0.2337,0.2466,0.3728,-0.315,-0.1528,-0.0177,0.3671,-0.0071,-0.1777,-0.7294,-0.1432,-0.7994,0.0474,0.0474,0.3012,0.0474,0.1004,0.9129,-0.5321,-0.8825,-0.5581,-0.5581,0.6289,-0.5581,0.5647,-0.1893]}],"d":[{"m":114.4373,"s":17.03681,"p":[-0.3585,-0.1227,0.5319,-1.3755,-0.9808,0.0445,0.3266,0.128,0.6957,-2.1641,0.47,1.5516,0.0494,-0.0887,0.2128,0.8639,0.7419,-0.0469,-0.2743,0.5125,0.6018,-1.3702,0.444,1.0354,0.3251,1.6696,-0.7571,1.2883,0.6261,-0.0551,1.3453,1.2985,0.7395,-1.4734,0.7684,0.8367,0.8378,0.9857,0.8546,-1.9608,1.2154]},{"m":114.4373,"s":17.03681,"p":[-0.0491,0.0889,-0.213,-0.2742,0.5125,0.6019,0.3586,0.1226,-0.532,0.8638,0.7419,-0.0469,-0.3266,-0.1279,-0.6957,-1.3702,0.444,1.0354,1.3755,0.9809,-0.0445,-2.1641,0.47,1.5516,-0.6268,1.3453,-0.3249,-0.0551,0.757,1.2985,-1.6695,1.2883,-0.8385,0.8545,-0.739,0.9859,-0.7684,-1.9608,1.4734,0.8367,1.2151]},{"m":114.4373,"s":17.03681,"p":[1.3702,-0.444,-1.0354,0.0493,-0.0887,0.2128,0.3585,0.1227,-0.5319,-2.1641,0.47,1.5516,-0.8639,-0.7419,0.0469,0.3266,0.128,0.6957,-1.3755,-0.9809,0.0445,-0.2743,0.5125,0.6018,-1.2985,0.6262,-0.3251,1.2883,0.0551,-0.7571,1.6695,1.3453,1.9608,0.8379,-0.7395,0.8367,-0.9857,0.7684,-1.4734,0.8546,1.2154]}]},"160":{"l":[{"m":0.8681587,"s":0.3650819,"p":[0.5902,0.4431,-0.0396,-0.4238,-0.3715,-0.1158,-0.2484,-0.1932,0.0527,0.4668,0.2727,-0.1577,0.2803,-0.0875,-0.298,0.4397,0.0856,0.0735,-0.2495,-0.1944,0.054,0.0812,0.226,0.4571,0.946,0.3793,0.0941,-0.6154,0.1969,0.2847,0.0939,0.3314,0.9539,-0.7338,-0.5679,0.8559,0.5152,0.6254,-0.5678,0.4242,-0.2214]},{"m":0.8681587,"s":0.3650819,"p":[-0.678,-0.4098,-0.119,0.0202,0.2921,-0.1383,0.2284,-0.1021,-0.3873,0.2985,0.1417,-0.0534,-0.4267,-0.2099,0.1344,-0.4132,-0.0763,0.0108,0.5252,0.3927,0.1844,0.2086,0.2618,0.2917,-0.9597,0.1227,0.4528,-0.1235,0.5216,-0.0242,-0.4799,0.1197,-0.9797,0.4885,0.4961,0.5737,-0.7989,-0.6054,0.774,0.4952,-0.2247]},{"m":0.8681587,"s":0.3650819,"p":[0.4537,0.2796,-0.0611,-0.2858,-0.1451,0.0402,-0.6593,-0.4481,-0.2124,-0.2858,-0.1451,0.0402,-0.4002,-0.052,0.0368,0.0285,0.3004,-0.134,-0.4788,-0.4031,-0.3027,0.2617,-0.0718,-0.3685,-0.5842,0.1105,-1.0081,0.1105,-0.0302,0.136,0.3485,0.4702,0.8214,-0.5402,-0.9776,-0.5402,-0.5713,0.4717,-0.7366,0.5284,-0.2138]}],"d":[{"m":115.0031,"s":17.46947,"p":[0.0985,0.4807,-0.3166,-0.8056,-0.8514,-0.5415,1.0246,0.4821,-0.0207,-2.0185,0.3987,1.5371,-0.1376,0.3768,0.3299,0.6898,0.5893,0.2509,0.0313,0.0209,0.2228,1.3228,-0.3576,-1.0218,0.694,1.8198,-1.3454,1.2357,0.942,-0.1401,0.7923,-1.2905,-0.6415,-1.4137,1.1593,0.7331,1.2561,1.0314,1.2902,1.7729,1.7483]},{"m":115.0031,"s":17.46947,"p":[0.7852,-0.4475,-0.7274,0.329,-0.0262,0.2213,1.0582,0.3375,-0.5544,0.5482,0.6592,-0.0235,0.3196,-0.7855,-0.0617,-2.0949,0.4563,1.5295,1.2002,0.6487,0.5907,0.7757,0.3909,0.3376,-1.8689,0.6345,1.7795,-1.0929,0.7593,2.5854,-2.0825,-0.3439,-1.5808,1.4132,-0.4139,0.7508,-0.3638,-1.1596,1.4589,1.0794,1.5678]},{"m":115.0031,"s":17.46947,"p":[1.7721,-0.4154,-1.2666,-0.3331,0.1125,0.5918,-0.6285,-0.5632,-0.3724,-0.1904,-0.7964,0.1878,-0.7566,-0.7427,-0.7798,1.0781,0.6935,-0.116,-1.0631,-0.0334,0.7929,-0.6246,0.5522,0.6979,-2.1869,0.2284,0.0944,-0.9219,1.7369,-1.5295,-0.1857,1.7654,1.5257,1.3116,-0.9036,0.3523,-1.1953,1.0199,-0.6702,1.3794,1.9029]}]},"317":{"l":[{"m":0.8716662,"s":0.3633428,"p":[0.3708,0.2124,-0.357,-0.4626,-0.4113,-0.3894,-0.2552,-0.1651,0.0367,0.4432,0.2828,-0.2073,0.3942,-0.0465,-0.114,0.5187,0.438,0.3048,-0.2552,-0.1651,0.0367,0.2552,0.1651,-0.0367,0.6995,0.4024,0.0935,-0.7028,0.2949,0.9564,0.0935,-0.0935,0.6779,-0.6695,-0.5376,0.8406,0.6088,0.9722,-0.5376,0.5376,-0.3502]},{"m":0.8716662,"s":0.3633428,"p":[-0.6209,-0.287,-0.2007,0.0842,0.2616,-0.1164,0.4075,0.1766,-0.3712,0.37,0.0431,-0.0997,-0.4946,-0.2448,0.2025,-0.317,-0.0982,0.0617,0.5118,0.3706,0.3656,0.1523,0.3717,0.2602,-0.8321,-0.1427,0.7266,-0.06,0.6788,0.0838,-0.5051,0.5747,-0.9275,0.5102,0.6974,0.5863,-0.8571,-0.5634,0.6278,0.592,-0.3781]},{"m":0.8716662,"s":0.3633428,"p":[0.4941,0.244,-0.2024,-0.0843,-0.2612,0.1167,-0.6216,-0.2893,-0.2032,-0.314,-0.103,0.0592,-0.5133,-0.3681,-0.3639,0.1454,0.3696,0.257,-0.3721,-0.0412,0.1012,0.4082,0.1761,-0.3714,-0.6776,0.1425,-0.8359,0.0861,0.5012,0.5671,0.0591,0.7278,0.8574,-0.5093,-0.9323,-0.5627,-0.6307,0.5832,-0.5888,0.6969,-0.376]}],"d":[{"m":115.2726,"s":17.51122,"p":[0.0862,0.5487,0.8871,-1.2375,-0.6337,0.0451,-0.3387,0.3288,0.8638,-1.9455,0.4461,1.6319,0.2198,0.0093,-0.0202,0.5939,0.4986,0.4949,1.0635,0.5768,-0.2747,-0.6548,0.4556,0.3968,-0.2166,1.6923,-0.4321,0.84,1.017,-0.1415,-0.1092,0.9803,-1.3384,-2.48,1.797,0.4054,1.6844,1.1108,0.6746,-1.1266,1.9961]},{"m":115.2726,"s":17.51122,"p":[1.6027,-0.2847,-1.1923,0.1412,0.4382,0.4777,0.6851,0.0041,-0.3819,1.2589,0.5956,0.2879,-0.0636,-0.7778,0.0205,-0.9781,0.3133,0.8573,0.7431,0.3243,0.1531,0.4039,-0.2226,-0.0192,-0.8762,1.5494,0.5421,-2.0929,0.8002,0.9877,-0.3503,0.8981,-1.0519,1.2531,-1.3275,2.0968,-0.8424,-1.9504,2.0043,1.7622,1.9717]},{"m":115.2726,"s":17.51122,"p":[2.817,-0.5611,-2.1245,0.0058,-0.2682,0.5012,0.0303,-0.0553,-0.22,-2.1454,0.2832,1.5134,-1.1212,0.0597,0.6583,0.9254,0.8281,0.3911,-0.6558,-0.5492,-0.1836,-0.0629,0.0867,0.2567,-2.5305,-0.6692,-1.2069,1.8214,1.4383,-2.0535,0.3433,0.8239,0.9199,0.5744,-1.5247,1.4287,-2.4448,2.2592,-1.3972,1.7125,2.0061]}]}},
 optima: [[20,"in",115.2,10,0.06,0.09,100.4],[20,"out",130.3,14,0.09,0.06,null],[40,"in",109.2,6.25,0.06,0.09,110.4],[40,"out",115.6,14,0.09,0.13875,63.1],[80,"in",109,6.25,0.06,0.09,110.4],[80,"out",121.3,11.55,0.09,0.13125,83.4],[160,"in",109,6.5,0.06,0.09,110.2],[160,"out",119.7,14,0.01125,0.06,null],[317,"in",109,6.5,0.06,0.09,110.2],[317,"out",117.7,4.2,0.09,0.06,116.3]],
 loop: [[20,115.2,10,0.06,0.09,100.4],[21,108.2,6.25,0.06,0.09,110.4],[22,110.3,6.25,0.06,0.09,110.4],[23,110.4,6.25,0.06,0.09,110.4],[24,110.4,6.25,0.06,0.09,110.4],[25,110.4,6.25,0.06,0.09,110.4],[26,110.4,6.25,0.06,0.09,110.4],[27,110.4,6.25,0.06,0.09,110.4]]};
+// sealed 6e9dc77163b27a5f
 
 (function () {
   const { K, BLUE, ORANGE, RED, GRAY, range, fx, num, terms, rows, OLD, tx, n } = Play.kit, { max, min, round, abs, tanh } = Math;
@@ -684,18 +714,15 @@ const Find = (() => {
 
 /* =====================================================================
    The page of a playground: controls, figure, moving tracers, the equation
-   behind a point, two cases, tutorial and questions. The figure itself is
-   made by the playground's figure.js; its format is in figures.js.
+   behind a point, two cases, tutorial and questions, the values in words
+   and tables, and the address of a case. The figure itself is made by the
+   playground's figure.js; its format is in figures.js.
    ===================================================================== */
 (function () {
   const $ = id => document.getElementById(id), W = 1600, H = 900, { abs, min, max, hypot } = Math;
   const game = Play.list[0], { runs = [], steps = [], lesson = [], glide } = game.play, SVG = 'http://www.w3.org/2000/svg';
-  const svg = $('pg_svg'), stage = $('pg_stage'), scroller = $('pg_fig'), tip = $('pg_tip'), esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const svg = $('pg_svg'), stage = $('pg_stage'), scroller = $('pg_fig'), tip = $('pg_tip'), esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'), rich = Play.words;
   const make = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.innerHTML = rich(text); return e; };
-  // Symbols in running text: p₀, Cp, pB, Ae/At and the like get real subscripts
-  const DIGIT = { '₀': '0', '₁': '1', '₂': '2', '₃': '3', '₄': '4', '₅': '5', 'ₓ': 'x', 'ₛ': 's', 'ₙ': 'n' };
-  const rich = t => esc(t).replace(/[₀-₉ₓₛₙ]+(?:,[₀-₉ₓₛₙ]+)*/g, s => `<sub>${[...s].map(c => DIGIT[c] || c).join('')}</sub>`).replace(/\bV∞/g, 'V<sub>∞</sub>')
-    .replace(/\b[Cc][pldf]\b|\bC(?:L|Di?)\b|\bp[Be]\b|\bAe\b|\bAt(?=<sub>)|(?<=\/)At\b|\bc[tr]\b/g, m => `${m[0]}<sub>${m.slice(1)}</sub>`).replace(/<\/sub><sub>/g, '');
   const button = (text, fn, cls = '') => { const b = make('button', ('mini ' + cls).trim(), text); b.type = 'button'; b.onclick = fn; return b; };
 
   /* ---------- the figure ---------- */
@@ -730,21 +757,22 @@ const Find = (() => {
     return `<polyline points="${points(m.pts)}" style="fill:${m.fill ? 'color-mix(in srgb,' + c + ' 14%,var(--bg))' : 'none'};stroke:${c}" stroke-width="${m.w}" stroke-linejoin="round" stroke-linecap="round"${dash}/>`;
   }
   const first = Object.fromEntries(game.params.map(p => [p.name, p.v]));
-  const now = { v: { ...first }, held: [], flow: null, tip: null, handles: [], bad: false };     // what is on the page
+  const now = { v: { ...first }, held: [], flow: null, tip: null, handles: [], fields: [], facts: [], warn: [], bad: false };     // what is on the page
   let run = null, next = null, mode = 'explore', dragged = null;
 
+  const reach = () => max(11, 13 * W / (svg.getBoundingClientRect().width || W));      // a handle is taken within 13 CSS px of its middle
   function show(v, asIs) {             // draws the figure for the values v; false when they cannot be used
     if (game.play.carry && !asIs) v = game.play.carry(v, now.v);
     const held = now.held; let marks, note; $('pg_bad').hidden = true;
     try {
       const b = Play.build(game.id, v, widthOf, held); marks = enlarge(b.marks, v, held); note = b.note;
-      Object.assign(now, { v: b.v, held: b.held, flow: b.flow || null, tip: b.tip || null, handles: b.handles || [], bad: false });
+      Object.assign(now, { v: b.v, held: b.held, flow: b.flow || null, tip: b.tip || null, handles: b.handles || [], fields: b.fields, facts: b.facts, warn: b.warn, model: b.model, bad: false });
     } catch (e) {
       if (!e.theory) { $('pg_bad').innerHTML = rich(e.message + ' The figure is unchanged.'); $('pg_bad').hidden = false; return false; }
-      marks = Play.refuse(game.id, v, e.message, widthOf); note = e.message; Object.assign(now, { v, flow: null, tip: null, bad: true });      // the handles stay, to go back
+      marks = Play.refuse(game.id, v, e.message, widthOf); note = e.message; Object.assign(now, { v, flow: null, tip: null, facts: [], warn: [], bad: true });      // the handles stay, to go back
     }
-    svg.innerHTML = marks.map(mark).join('') + now.handles.map(h => `<circle class="grip${dragged === h.name ? ' on' : ''}" data-name="${h.name}" cx="${r1(h.x)}" cy="${r1(h.y)}" r="11"/>`).join('');
-    $('pg_note').innerHTML = rich(note); $('pg_note').classList.toggle('playbad', now.bad); sync(); if (tipAt) explain(tipAt); stir(); return true;
+    svg.innerHTML = marks.map(mark).join('') + now.handles.map(h => `<circle class="reach" data-name="${h.name}" cx="${r1(h.x)}" cy="${r1(h.y)}" r="${r1(reach())}"/>`).join('') + now.handles.map(h => `<circle class="grip${dragged === h.name ? ' on' : ''}" data-name="${h.name}" cx="${r1(h.x)}" cy="${r1(h.y)}" r="11"/>`).join('');
+    $('pg_note').innerHTML = rich(note); $('pg_note').classList.toggle('playbad', now.bad); now.note = note; tell(); sync(); settle(); if (tipAt) explain(tipAt); stir(); return true;
   }
   const plain = v => { const o = { ...v }; delete o.ref; delete o.tag; return o; };
   function set(name, x) {             // one value, or an object of several
@@ -754,18 +782,59 @@ const Find = (() => {
   const fit = () => { const on = scroller.classList.contains('large'); tight = small.matches && !on ? new Set() : null; $('pg_large').setAttribute('aria-pressed', on); $('pg_large').textContent = on ? 'Fit the screen' : 'Larger figure'; };
   $('pg_large').onclick = () => { noTip(); scroller.classList.toggle('large'); fit(); show(now.v, true); }; small.addEventListener('change', () => { fit(); show(now.v, true); });
 
+  /* ---------- the values in words: warnings, tables and what a screen reader hears ---------- */
+  let shownWarn = '', heard = '', rest = 0, moved = false; const cells = { is: [...document.querySelectorAll('[data-is]')], out: $('pg_out') }, put = (e, t) => { if (e.dataset.t !== t) { e.dataset.t = t; e.innerHTML = rich(t); } };
+  const written = (p, x) => (typeof x === 'boolean' ? (x ? 'yes' : 'no') : typeof x === 'number' ? String(+x.toFixed(3)).replace('-', '−') : x);
+  $('pg_text').classList.add('live'); document.querySelectorAll('#pg_text .now[hidden]').forEach(e => { e.hidden = false; });
+  function tell() {
+    const w = now.warn.join('\n'); if (w !== shownWarn) { shownWarn = w; $('pg_warn').replaceChildren(...now.warn.map(t => make('p', '', t))); $('pg_warn').hidden = !w; }
+    cells.is.forEach(e => put(e, written(null, now.v[e.dataset.is]))); if (now.model) put($('pg_model'), now.model);
+    const first = [...cells.out.rows], same = now.facts.length === first.length && now.facts.every((q, i) => first[i].dataset.name === q[0].trim());
+    // the names of the results can depend on the state: then the first values are not beside them
+    if (same) first.forEach((r, i) => put(r.cells[2], now.facts[i][1])); else first.forEach(r => put(r.cells[2], '–'));
+    const other = $('pg_other'); other.hidden = same || !now.facts.length; if (!other.hidden) { const t = now.facts.map(q => q[0].trim() + ': ' + q[1]).join('; '); put(other, `Now: ${t}.`); }
+  }
+  // After a pause, never while a value moves: the address of the case, and the result for a screen reader
+  function settle() { clearTimeout(rest); rest = setTimeout(() => { if (run || dragged) { settle(); return; } const t = [now.note, ...now.warn].join(' '); if (moved && t !== heard) $('pg_said').innerHTML = rich(t); heard = t; moved = true; keep(); }, 700); }
+
+  /* ---------- the address of a case: the values that differ from the first ones ---------- */
+  const caseOf = v => { const q = new URLSearchParams(); game.params.forEach(p => { const x = v[p.name]; if (x !== first[p.name]) q.set(p.name, typeof x === 'boolean' ? +x : typeof x === 'number' ? +x.toPrecision(10) : x); }); return String(q); };
+  const address = () => { const c = caseOf(now.v); return location.href.split('#')[0] + (c ? '#' + c : ''); };
+  function keep() { const c = caseOf(now.v), h = location.hash.slice(1); if (h !== c && (c || h.includes('='))) try { history.replaceState(history.state, '', c ? '#' + c : location.pathname + location.search); } catch (e) { /* the case is then not in the address; the button still gives it */ } }
+  function fromAddress() {           // the values in the address, each through the check of its range; null when it holds no case
+    const h = location.hash.slice(1); if (!h.includes('=')) return null; const v = { ...first }, no = [];
+    for (const [k, x] of new URLSearchParams(h)) { const p = game.params.find(q => q.name === k); if (!p) { no.push(`“${k.slice(0, 20)}” is not a value of this playground.`); continue; } const q = Play.value(p, x); if (q.x !== undefined) v[k] = q.x; if (q.say) no.push(p.hidden ? 'A place in the link is outside its range.' : q.say); }
+    return { v, say: no.length ? `The link does not fit this playground everywhere. ${no.join(' ')}` : '' };
+  }
+  function open() { const c = fromAddress(); if (!c) return false; stop(); now.held = []; jump(c.v); $('pg_link').textContent = c.say; return true; }
+  addEventListener('hashchange', () => { if (location.hash.slice(1) !== caseOf(now.v)) open(); });
+  $('pg_copy').onclick = async () => {
+    const a = address(), done = $('pg_link'); let ok = false; done.textContent = '';
+    try { await navigator.clipboard.writeText(a); ok = true; } catch (e) { const t = make('textarea', 'sr'); t.value = a; document.body.append(t); t.select(); try { ok = document.execCommand('copy'); } catch (x) { /* shown below */ } t.remove(); $('pg_copy').focus(); }
+    done.textContent = ok ? `Copied. The link opens the playground with ${caseOf(now.v) ? 'these values' : 'the first values'}.` : `Copy this address: ${a}`;
+  };
+
   /* ---------- controls ---------- */
   const syncs = [];
+  // A field for a number. It is read on Enter or when it is left, so that 25 is not taken for 2, and it says what it had to change.
+  function field(t, box, p, get, use) {
+    const said = make('p', 'note playbad'); said.id = t.id + '_say'; said.setAttribute('role', 'status'); box.append(said); t.setAttribute('aria-describedby', said.id); let typing = false;
+    const tellIt = m => { said.innerHTML = m ? rich(m) : ''; t.toggleAttribute('aria-invalid', false); }, step = p.step || 1, write = x => { t.value = +(+x).toFixed(3); };
+    const read = () => { if (!typing) return; typing = false; if (!t.value.trim() && !(t.validity && t.validity.badInput)) { tellIt(''); write(get()); return; } const q = Play.value(p, t.value), r = q.x === undefined ? null : use(q.x); tellIt(q.say || (r && r.say)); write(q.x === undefined || (r && r.say) ? get() : q.x); };
+    t.oninput = () => { typing = true; }; t.onchange = read; t.onblur = read;
+    t.onkeydown = e => { if (e.key === 'Enter') { typing = true; read(); } const d = { ArrowUp: 1, ArrowDown: -1 }[e.key]; if (d) { e.preventDefault(); read(); const x = min(p.hi, max(p.lo, +(+t.value + d * step).toFixed(6))); tellIt(''); if (x !== +t.value) { const r = use(x); if (r && r.say) tellIt(r.say); else write(x); } } };
+    return { sync() { if (!typing) write(get()); }, clear: () => tellIt('') };
+  }
   function sync() { syncs.forEach(f => f()); const ref = now.v.ref; $('pg_compare').setAttribute('aria-pressed', !!ref); $('pg_compare').textContent = ref ? 'Stop comparing' : 'Compare two cases'; $('pg_swap').hidden = !ref; if (ref) $('pg_swap').textContent = `Change case ${now.v.tag === 'A' ? 'B' : 'A'}`; }
   game.params.filter(p => !p.hidden).forEach(p => {
     const id = 'pg_' + p.name, box = make('div', 'ctl'), label = make('label'); label.append(make('span', '', p.label)); label.htmlFor = id;
     if (p.lo != null) {
       const [a, b, st] = p.slide || [p.lo, p.hi, p.step], row = make('div', 'row'), r = make('input'), t = make('input');
       Object.assign(r, { type: 'range', min: a, max: b, step: st }); r.setAttribute('aria-label', p.label + ', slider'); Object.assign(t, { type: 'number', id, min: p.lo, max: p.hi, step: 'any' });
-      r.oninput = () => set(p.name, +r.value); t.oninput = () => { const x = parseFloat(t.value); if (isFinite(x) && x >= p.lo && x <= p.hi) set(p.name, x); }; t.onblur = () => sync();
-      row.append(r, t); box.append(label, row); syncs.push(() => { r.value = now.v[p.name]; if (document.activeElement !== t) t.value = +(+now.v[p.name]).toFixed(3); });
+      box.append(label, row); const f = field(t, box, p, () => now.v[p.name], x => { if (x !== now.v[p.name]) set(p.name, x); }); r.oninput = () => { f.clear(); set(p.name, +r.value); };
+      row.append(r, t); syncs.push(() => { r.value = now.v[p.name]; f.sync(); });
     } else if (p.of) {
-      const s = make('select'); s.id = id; p.of.forEach(o => { const e = document.createElement('option'); e.textContent = e.value = o; s.append(e); }); s.onchange = () => set(p.name, s.value);
+      const s = make('select'); s.id = id; p.of.forEach(o => { const e = document.createElement('option'); e.textContent = e.value = o; s.append(e); }); s.onchange = () => set(p.name, p.of[s.selectedIndex]);
       box.append(label, s); syncs.push(() => { s.value = now.v[p.name]; });
     } else if (p.text) {
       const t = make('input'); Object.assign(t, { type: 'text', id, inputMode: 'numeric', maxLength: 5, autocomplete: 'off' }); t.oninput = () => { if (/^\d{4,5}$/.test(t.value.trim())) set(p.name, t.value.trim()); }; t.onchange = () => set(p.name, t.value.trim());
@@ -773,9 +842,19 @@ const Find = (() => {
     } else {
       const c = make('input'); c.type = 'checkbox'; c.id = id; box.className = 'check'; c.onchange = () => set(p.name, c.checked); box.append(c, label); syncs.push(() => { c.checked = !!now.v[p.name]; });
     }
-    $('pg_controls').append(box);
+    $('pg_controls').append(box); if (p.name === game.play.fields) $('pg_controls').append(make('div', 'fields'));
   });
-  $('pg_reset').onclick = () => { stop(); now.held = []; jump({ ...first }); };
+  // number fields for what is dragged and has no control of its own: f.fields of the figure
+  const extra = document.querySelector('.playctl .fields'); let shown = '', fields = [];
+  if (extra) syncs.push(() => {
+    const key = now.fields.map(q => [q.name, q.label, q.lo, q.hi]).join('|');
+    if (key !== shown) {
+      const had = document.activeElement && extra.contains(document.activeElement) ? document.activeElement.id : ''; shown = key; extra.replaceChildren();
+      fields = now.fields.map((q, i) => { const box = make('div', 'ctl'), t = make('input'), label = make('label', '', q.label), mine = () => now.fields[i] || q; t.id = label.htmlFor = 'pg_' + q.name; Object.assign(t, { type: 'number', min: q.lo, max: q.hi, step: 'any' }); box.append(label, t); extra.append(box); return field(t, box, q, () => mine().value, x => { const o = mine().set(x); if (o.say) return o; set(o); }); }); if (had && $(had)) $(had).focus();
+    }
+    fields.forEach(f => f.sync());
+  });
+  $('pg_reset').onclick = () => { stop(); now.held = []; document.querySelectorAll('.playctl .playbad').forEach(e => { e.textContent = ''; }); jump({ ...first }); $('pg_link').textContent = ''; };
 
   /* ---------- runs: through [{ set, s }], to the values set in s seconds ---------- */
   function play(path, label) {
@@ -842,7 +921,7 @@ const Find = (() => {
     let a = max(left + 4, min(right - w - 4, x - w / 2)), b = up >= 4 ? up : down; if (up < 4 && down + h > end - 4) { b = max(4, end - h - 4); a = x > (left + right) / 2 ? max(left + 4, x - w - 18) : min(right - w - 4, x + 18); }
     tip.style.left = a + 'px'; tip.style.top = b + 'px';
   }
-  stage.addEventListener('click', e => { if (tip.contains(e.target) || e.target.classList.contains('grip')) return; cross = null; explain(place(e)); });
+  stage.addEventListener('click', e => { if (tip.contains(e.target) || e.target.dataset.name) return; cross = null; explain(place(e)); });
   stage.addEventListener('keydown', e => {
     if (e.target !== stage) { if (e.key === 'Escape') { noTip(); stage.focus(); } return; }
     const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key], s = e.shiftKey ? 80 : 20;
@@ -851,11 +930,12 @@ const Find = (() => {
   stage.addEventListener('blur', () => { if (cross) { cross = null; pointer(tipAt); } });
 
   /* ---------- points to drag ---------- */
-  svg.addEventListener('pointerdown', e => { const n = e.target.dataset && e.target.dataset.name; if (!n) return; dragged = n; stop(); noTip(); svg.setPointerCapture(e.pointerId); e.preventDefault(); });
+  // the handle nearest to the finger, where the areas of two of them overlap
+  svg.addEventListener('pointerdown', e => { if (!(e.target.dataset && e.target.dataset.name)) return; const [x, y] = place(e), far = h => hypot(h.x - x, h.y - y), n = now.handles.slice().reverse().sort((a, b) => far(a) - far(b))[0].name; dragged = n; stop(); noTip(); svg.setPointerCapture(e.pointerId); e.preventDefault(); });
   svg.addEventListener('pointermove', e => { const h = dragged && now.handles.find(q => q.name === dragged); if (!h) return; const q = h.to(...place(e)); set(...(typeof q === 'object' ? [q] : [h.name, q])); });
   ['pointerup', 'pointercancel'].forEach(k => svg.addEventListener(k, () => { if (dragged) { dragged = null; svg.querySelectorAll('.grip.on').forEach(c => c.classList.remove('on')); } }));
   // A finger on a handle moves it, not the page
-  svg.addEventListener('touchstart', e => { if (e.target.classList.contains('grip')) e.preventDefault(); }, { passive: false });
+  svg.addEventListener('touchstart', e => { if (e.target.dataset.name) e.preventDefault(); }, { passive: false });
 
   /* ---------- tracers that move with the flow ---------- */
   const cv = $('pg_flow'), trace = $('pg_trace'); let specks = null, seen = true; trace.checked = !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -874,6 +954,6 @@ const Find = (() => {
   }
 
   /* ---------- first paint, and again once the font that sets the widths is there ---------- */
-  fit(); explore(); show(now.v); window.PlayPage = { game, now, show, pick, question, tutorial, explain, noTip };      // for the checks in tools/
+  fit(); explore(); if (!open()) show(now.v); addEventListener('resize', () => svg.querySelectorAll('.reach').forEach(c => c.setAttribute('r', r1(reach())))); window.PlayPage = { game, now, show, pick, question, tutorial, explain, noTip, address };      // for the checks in tools/
   if (document.fonts && document.fonts.load) document.fonts.load('100px "Source Sans 3"', 'ABab01θρ').then(() => { if (!run) show(now.v, true); });
 })();

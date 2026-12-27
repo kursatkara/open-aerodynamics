@@ -16,7 +16,7 @@
     params: [whole(num('n', 'Runs', 4, 4, MOST, 1)), { name: 'rule', label: 'How the next run is chosen', v: RULES[1], of: RULES }, { name: 'two', label: 'Add the cheap curve', v: false }, num('l', 'Length scale, degrees (0: from the data)', 0, 0, 15, 0.5), ...HAND.map((a, i) => ({ ...num('a' + i, '', a, -6, 12, 1), hidden: true }))],
     play: {
       about: 'Spend a few expensive runs well: let a Gaussian process choose the next angle of attack, or drag your own runs.', still: true, glide: [],
-      carry: v => ({ ...v, n: round(v.n) }),
+      fields: 'rule', carry: v => ({ ...v, n: round(v.n) }),
       runs: [{ name: 'Add runs one by one', path: () => [{ set: { n: 4 }, s: 0 }, { set: { n: MOST }, s: 9 }] }],
       steps: [
         { name: 'Where is it uncertain?', ask: 'Four runs are done. Where is the uncertainty largest?', pick: ['At the runs', 'Midway between runs', 'At the left end'], right: 2, from: { ...BASE, rule: RULES[0] }, set: { ...BASE, rule: RULES[0] }, then: 'At the left end, −6°. Outside the runs only one side has data. This is where the rule of the largest uncertainty puts the next run.' },
@@ -40,6 +40,7 @@
       if (v.two) { f.line(T.map(a => A(a, cl(G.low(a)))), { c: BLUE, w: 3, dash: 'dash' }).text(A(5.4, 0)[0], A(0, 30)[1], 'cheap curve, Re = 3 million', { at: 0, size: 22, c: BLUE }); }
       if (R) f.line(T.map(a => A(a, cl(R.h.at(a).m))), OLD); f.line(L.map(q => A(q[0], cl(q[1]))), { c: ORANGE, w: 5 });
       G.dear.forEach(q => { if (!W.X.includes(q[0])) f.arc(A(...q), 7, 0, 6.2832, { c: GRAY, w: 3 }); }); W.X.forEach((a, i) => { f.dot(A(a, G.y(a)), { c: K, w: 9 }); if (i > 3) f.text(A(a, 0)[0], A(0, G.y(a))[1] - 26, String(i + 1), { size: 22 }); });
+      if (v.rule === RULES[2]) f.fields = W.X.slice(4).map((a, i) => ({ name: 'a' + i, label: `Run ${i + 5}: angle of attack, degrees`, value: a, step: 1, whole: true }));
       if (v.rule === RULES[2]) f.handles = W.X.slice(4).map((a, i) => ({ name: 'h' + i, x: A(a, 0)[0], y: A(0, G.y(a))[1], to: x => ({ ['a' + i]: max(-6, min(12, round(-6 + (x - 110) / 800 * 18))) }) }));
       // what decides the next run
       const g = T.map(W.g), top = max(...g, 1e-6), nice = [0.1, 0.2, 0.5, 1, 2, 5, 10, 20, 50, 100].find(z => z >= 0.5 * top) || 100, B = f.axes({ x: 110, y: 600, w: 800, h: 180, xr: [-6, 12], yr: [0, 1.15 * max(top, nice)], xt: [-6, -3, 0, 3, 6, 9, 12], yt: [0, nice], dx: 0, dy: nice < 1 ? 1 : 0, xl: '', yl: '' }), gain = v.rule === RULES[1]; f.text(120, 566, gain ? 'Expected gain over the best value' : 'Standard deviation of the estimate', { at: 0, size: 26, c: BLUE }).text(910, 836, 'angle of attack, degrees', { at: 1, size: 24 }); f.line(T.map((a, i) => B(a, g[i])), { c: BLUE, w: 4 });

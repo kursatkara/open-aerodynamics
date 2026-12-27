@@ -23,7 +23,7 @@
 <meta name="apple-mobile-web-app-title" content="Open Aerodynamics">
 <script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);var k=JSON.parse(localStorage.getItem("oa-look")||"{}");if(k.look)document.documentElement.setAttribute("data-look",k.look);if(k.lines)document.documentElement.setAttribute("data-lines",k.lines);}catch(e){}</script>
 <link rel="stylesheet" href="../assets/style.css?v=ca8226c2">
-<link rel="stylesheet" href="../assets/playground.css?v=2397101b">
+<link rel="stylesheet" href="../assets/playground.css?v=5443b35c">
 </head>
 <body data-part="14" data-here="Playgrounds" data-search="assets/search.js?v=1845cc7d" data-words="assets/search-text.js?v=d1a9cfc3">
 <a class="skip" href="#main">Skip to the content</a>
@@ -60,7 +60,10 @@
                 <div class="playtip" id="pg_tip" role="status" hidden></div>
               </div>
             </div>
-            <p class="note" id="pg_note"></p>
+            <p class="note" id="pg_note">CT = 0.0062, figure of merit 0.62.</p>
+            <p class="sr" id="pg_said" role="status"></p>
+            <div class="playwarn" id="pg_warn" hidden></div>
+            <noscript><p class="note">The figure needs JavaScript. The values and results below do not.</p></noscript>
           </div>
           <aside class="rail" aria-label="Values">
             <div id="pg_controls" class="playctl"></div>
@@ -68,9 +71,28 @@
             <div class="sep"></div>
             <label class="check" id="pg_tracebox"><input type="checkbox" id="pg_trace"> Moving tracers</label>
             <button type="button" class="mini" id="pg_reset">Back to the first values</button>
+            <button type="button" class="mini" id="pg_copy">Copy a link to this case</button>
+            <p class="note" id="pg_link" role="status"></p>
           </aside>
         </div>
       </section>
+<section class="playtext" id="pg_text" aria-labelledby="h-model">
+  <div>
+    <h2 id="h-model">Model and limits</h2>
+    <p>The model: <span id="pg_model">blade element momentum theory, Prandtl’s tip loss, lift slope 5.7, c<sub>d</sub> = 0.012 + 0.012 c<sub>l</sub>². Stall at c<sub>l</sub> = 1.2, only a rough model beyond.</span></p>
+    <p>The flow around the hub, the narrowing wake, the Mach number and unsteady loads are left out. The section data are one simple formula and not those of an airfoil.</p>
+    <h2>Compared with</h2>
+    <p>For one rotor in hover the section compares <a class="inl" href="../learn/blade-element-theory.html#n-tip">the thrust with a measurement</a>: this theory gives more thrust than measured.</p>
+    <p class="note">Status of the section <a href="../learn/blade-element-theory.html">Blade Elements and Tip Loss</a>: <a href="../about.html#status">Checked by calculation</a>. Results in its text were calculated a second time with separate code. Kursat Kara has not yet reviewed it.</p>
+  </div>
+  <div>
+    <h2>Example with the first values</h2>
+    <p>CT = 0.0062, figure of merit 0.62.</p>
+    <table class="vals"><caption>Values and their ranges</caption><thead><tr><th scope="col">Value</th><th scope="col">First</th><th scope="col" class="now" hidden>Now</th><th scope="col">Range</th></tr></thead><tbody><tr><th scope="row">Pitch at 0.75 R, degrees</th><td>10</td><td class="now" data-is="t" hidden></td><td>2 to 20</td></tr><tr><th scope="row">Twist from hub to tip, degrees</th><td>0</td><td class="now" data-is="w" hidden></td><td>0 to 35</td></tr><tr><th scope="row">Chord at 0.75 R, c/R</th><td>0.12</td><td class="now" data-is="c" hidden></td><td>0.04 to 0.25</td></tr><tr><th scope="row">Taper: chord at the tip / hub side</th><td>1</td><td class="now" data-is="k" hidden></td><td>0.3 to 1</td></tr><tr><th scope="row">Number of blades</th><td>2</td><td class="now" data-is="B" hidden></td><td>1 to 6</td></tr><tr><th scope="row">Drag of the section c<sub>d0</sub></th><td>0.012</td><td class="now" data-is="d" hidden></td><td>0.006 to 0.04</td></tr><tr><th scope="row">Climb speed / tip speed</th><td>0</td><td class="now" data-is="l" hidden></td><td>0 to 0.1</td></tr></tbody></table>
+    <table class="vals"><caption>Results</caption><thead><tr><th scope="col">Result</th><th scope="col">First</th><th scope="col" class="now" hidden>Now</th></tr></thead><tbody id="pg_out"><tr data-name="C_T"><th scope="row">C<sub>T</sub></th><td>0.0062</td><td class="now" hidden></td></tr><tr data-name="Solidity σ"><th scope="row">Solidity σ</th><td>0.076</td><td class="now" hidden></td></tr><tr data-name="C_T/σ"><th scope="row">C<sub>T</sub>/σ</th><td>0.082</td><td class="now" hidden></td></tr><tr data-name="C_P"><th scope="row">C<sub>P</sub></th><td>0.00055</td><td class="now" hidden></td></tr><tr data-name="induced"><th scope="row">induced</th><td>0.00041</td><td class="now" hidden></td></tr><tr data-name="drag"><th scope="row">drag</th><td>0.00014</td><td class="now" hidden></td></tr><tr data-name="Factor κ"><th scope="row">Factor κ</th><td>1.19</td><td class="now" hidden></td></tr><tr data-name="Figure of merit"><th scope="row">Figure of merit</th><td>0.62</td><td class="now" hidden></td></tr></tbody></table>
+    <p class="note" id="pg_other" hidden></p>
+  </div>
+</section>
 <section aria-labelledby="h-more">
   <h2 id="h-more">Behind this figure</h2>
   <ul class="plain"><li><a href="../learn/blade-element-theory.html">Blade Elements and Tip Loss</a><span>The section with the derivation, examples and practice problems.</span></li><li><a href="../learn/blade-element-theory.html#n-reference">Key equations</a><span>The relations used here, on one page.</span></li></ul>
@@ -80,6 +102,6 @@
 </main>
 
 <dialog class="find" id="find" aria-label="Search"><form method="dialog"><input type="search" id="q" aria-label="Search topics, pages and playgrounds" placeholder="Search topics, pages and playgrounds" autocomplete="off" spellcheck="false"><button class="btn">Close</button></form><p class="note" id="found" role="status"></p><ol id="hits"></ol></dialog>
-<script src="../assets/play-blade-design.js?v=1b698c9b"></script>
+<script src="../assets/play-blade-design.js?v=8184dc72"></script>
 </body>
 </html>

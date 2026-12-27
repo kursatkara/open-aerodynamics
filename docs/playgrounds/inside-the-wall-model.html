@@ -23,7 +23,7 @@
 <meta name="apple-mobile-web-app-title" content="Open Aerodynamics">
 <script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);var k=JSON.parse(localStorage.getItem("oa-look")||"{}");if(k.look)document.documentElement.setAttribute("data-look",k.look);if(k.lines)document.documentElement.setAttribute("data-lines",k.lines);}catch(e){}</script>
 <link rel="stylesheet" href="../assets/style.css?v=ca8226c2">
-<link rel="stylesheet" href="../assets/playground.css?v=2397101b">
+<link rel="stylesheet" href="../assets/playground.css?v=5443b35c">
 </head>
 <body data-part="11" data-here="Playgrounds" data-search="assets/search.js?v=1845cc7d" data-words="assets/search-text.js?v=d1a9cfc3">
 <a class="skip" href="#main">Skip to the content</a>
@@ -60,7 +60,10 @@
                 <div class="playtip" id="pg_tip" role="status" hidden></div>
               </div>
             </div>
-            <p class="note" id="pg_note"></p>
+            <p class="note" id="pg_note">The wall stress is 1.09 Pa.</p>
+            <p class="sr" id="pg_said" role="status"></p>
+            <div class="playwarn" id="pg_warn" hidden></div>
+            <noscript><p class="note">The figure needs JavaScript. The values and results below do not.</p></noscript>
           </div>
           <aside class="rail" aria-label="Values">
             <div id="pg_controls" class="playctl"></div>
@@ -68,9 +71,28 @@
             <div class="sep"></div>
             <label class="check" id="pg_tracebox"><input type="checkbox" id="pg_trace"> Moving tracers</label>
             <button type="button" class="mini" id="pg_reset">Back to the first values</button>
+            <button type="button" class="mini" id="pg_copy">Copy a link to this case</button>
+            <p class="note" id="pg_link" role="status"></p>
           </aside>
         </div>
       </section>
+<section class="playtext" id="pg_text" aria-labelledby="h-model">
+  <div>
+    <h2 id="h-model">Model and limits</h2>
+    <p>The model: <span id="pg_model">air, ν = 1.5 × 10⁻⁵ m²/s, ρ = 1.2 kg/m³. Equilibrium layer with κ = 0.41, B = 5.2. Rough wall: z<sub>0</sub> = ks/30, fully rough.</span></p>
+    <p>Pressure gradients, separation, heat and changes in time are left out. The model takes the velocity at one point as a mean value.</p>
+    <h2>Compared with</h2>
+    <p>Not compared with a measurement. The constants of the law of the wall come from measurements by others.</p>
+    <p class="note">Status of the section <a href="../learn/walls-in-les.html">Walls in Large-Eddy Simulation</a>: <a href="../about.html#status">Checked by calculation</a>. Results in its text were calculated a second time with separate code. Kursat Kara has not yet reviewed it.</p>
+  </div>
+  <div>
+    <h2>Example with the first values</h2>
+    <p>The wall stress is 1.09 Pa.</p>
+    <table class="vals"><caption>Values and their ranges</caption><thead><tr><th scope="col">Value</th><th scope="col">First</th><th scope="col" class="now" hidden>Now</th><th scope="col">Range</th></tr></thead><tbody><tr><th scope="row">Smooth wall</th><td>Law of the wall</td><td class="now" data-is="law" hidden></td><td>Law of the wall, Logarithmic law</td></tr><tr><th scope="row">True velocity at the point, m/s</th><td>20</td><td class="now" data-is="U" hidden></td><td>1 to 60</td></tr><tr><th scope="row">Height of the point, mm</th><td>10</td><td class="now" data-is="y" hidden></td><td>0.2 to 50</td></tr><tr><th scope="row">Which cell feeds the model</th><td>3</td><td class="now" data-is="c" hidden></td><td>1 to 8</td></tr><tr><th scope="row">Sand roughness, mm</th><td>0</td><td class="now" data-is="ks" hidden></td><td>0 to 5</td></tr><tr><th scope="row">Error of the LES velocity, percent</th><td>0</td><td class="now" data-is="e" hidden></td><td>−20 to 20</td></tr></tbody></table>
+    <table class="vals"><caption>Results</caption><thead><tr><th scope="col">Result</th><th scope="col">First</th><th scope="col" class="now" hidden>Now</th></tr></thead><tbody id="pg_out"><tr data-name="Wall stress of the model"><th scope="row">Wall stress of the model</th><td>1.09 Pa</td><td class="now" hidden></td></tr><tr data-name="Stress from the slope"><th scope="row">Stress from the slope</th><td>0.036 Pa</td><td class="now" hidden></td></tr><tr data-name="Friction velocity"><th scope="row">Friction velocity</th><td>0.95 m/s</td><td class="now" hidden></td></tr><tr data-name="Factor between both"><th scope="row">Factor between both</th><td>30</td><td class="now" hidden></td></tr><tr data-name="Height in wall units, y⁺"><th scope="row">Height in wall units, y⁺</th><td>636</td><td class="now" hidden></td></tr><tr data-name="Cell size"><th scope="row">Cell size</th><td>4.0 mm</td><td class="now" hidden></td></tr></tbody></table>
+    <p class="note" id="pg_other" hidden></p>
+  </div>
+</section>
 <section aria-labelledby="h-more">
   <h2 id="h-more">Behind this figure</h2>
   <ul class="plain"><li><a href="../learn/walls-in-les.html">Walls in Large-Eddy Simulation</a><span>The section with the derivation, examples and practice problems.</span></li><li><a href="../learn/walls-in-les.html#n-reference">Key equations</a><span>The relations used here, on one page.</span></li></ul>
@@ -80,6 +102,6 @@
 </main>
 
 <dialog class="find" id="find" aria-label="Search"><form method="dialog"><input type="search" id="q" aria-label="Search topics, pages and playgrounds" placeholder="Search topics, pages and playgrounds" autocomplete="off" spellcheck="false"><button class="btn">Close</button></form><p class="note" id="found" role="status"></p><ol id="hits"></ol></dialog>
-<script src="../assets/play-inside-the-wall-model.js?v=e87d1bcf"></script>
+<script src="../assets/play-inside-the-wall-model.js?v=32558040"></script>
 </body>
 </html>

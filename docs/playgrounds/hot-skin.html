@@ -23,7 +23,7 @@
 <meta name="apple-mobile-web-app-title" content="Open Aerodynamics">
 <script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);var k=JSON.parse(localStorage.getItem("oa-look")||"{}");if(k.look)document.documentElement.setAttribute("data-look",k.look);if(k.lines)document.documentElement.setAttribute("data-lines",k.lines);}catch(e){}</script>
 <link rel="stylesheet" href="../assets/style.css?v=ca8226c2">
-<link rel="stylesheet" href="../assets/playground.css?v=2397101b">
+<link rel="stylesheet" href="../assets/playground.css?v=5443b35c">
 </head>
 <body data-part="9" data-here="Playgrounds" data-search="assets/search.js?v=1845cc7d" data-words="assets/search-text.js?v=d1a9cfc3">
 <a class="skip" href="#main">Skip to the content</a>
@@ -60,7 +60,10 @@
                 <div class="playtip" id="pg_tip" role="status" hidden></div>
               </div>
             </div>
-            <p class="note" id="pg_note"></p>
+            <p class="note" id="pg_note">The nose is at 1953 K. The skin rises from 727 to 1063 K at transition.</p>
+            <p class="sr" id="pg_said" role="status"></p>
+            <div class="playwarn" id="pg_warn" hidden></div>
+            <noscript><p class="note">The figure needs JavaScript. The values and results below do not.</p></noscript>
           </div>
           <aside class="rail" aria-label="Values">
             <div id="pg_controls" class="playctl"></div>
@@ -68,9 +71,28 @@
             <div class="sep"></div>
             <label class="check" id="pg_tracebox"><input type="checkbox" id="pg_trace"> Moving tracers</label>
             <button type="button" class="mini" id="pg_reset">Back to the first values</button>
+            <button type="button" class="mini" id="pg_copy">Copy a link to this case</button>
+            <p class="note" id="pg_link" role="status"></p>
           </aside>
         </div>
       </section>
+<section class="playtext" id="pg_text" aria-labelledby="h-model">
+  <div>
+    <h2 id="h-model">Model and limits</h2>
+    <p>The model: <span id="pg_model">air with constant specific heats, reference temperature, sudden transition, radiation only. The entropy layer of the nose is left out.</span></p>
+    <p>Conduction inside the skin, catalysis and chemical reactions of the air are left out, and so is the time the skin needs to warm up. Values are for a wall in balance with radiation.</p>
+    <h2>Compared with</h2>
+    <p>Not compared with a measurement. The section names the usual uncertainty of <a class="inl" href="../learn/aerodynamic-heating.html#n-reference">this method for turbulent layers</a>.</p>
+    <p class="note">Status of the section <a href="../learn/aerodynamic-heating.html">Aerodynamic Heating</a>: <a href="../about.html#status">Checked by calculation</a>. Results in its text were calculated a second time with separate code. Kursat Kara has not yet reviewed it.</p>
+  </div>
+  <div>
+    <h2>Example with the first values</h2>
+    <p>The nose is at 1953 K. The skin rises from 727 to 1063 K at transition.</p>
+    <table class="vals"><caption>Values and their ranges</caption><thead><tr><th scope="col">Value</th><th scope="col">First</th><th scope="col" class="now" hidden>Now</th><th scope="col">Range</th></tr></thead><tbody><tr><th scope="row">Mach number</th><td>7</td><td class="now" data-is="M" hidden></td><td>4 to 15</td></tr><tr><th scope="row">Altitude, km</th><td>28</td><td class="now" data-is="h" hidden></td><td>15 to 55</td></tr><tr><th scope="row">Nose radius, mm</th><td>5</td><td class="now" data-is="R" hidden></td><td>1 to 100</td></tr><tr><th scope="row">Surface angle, degrees</th><td>5</td><td class="now" data-is="t" hidden></td><td>0 to 15</td></tr><tr><th scope="row">Transition, m from the nose</th><td>2</td><td class="now" data-is="x" hidden></td><td>0.2 to 6</td></tr></tbody></table>
+    <table class="vals"><caption>Results</caption><thead><tr><th scope="col">Result</th><th scope="col">First</th><th scope="col" class="now" hidden>Now</th></tr></thead><tbody id="pg_out"><tr data-name="Nose"><th scope="row">Nose</th><td>1953 K</td><td class="now" hidden></td></tr><tr data-name="1 m, laminar"><th scope="row">1 m, laminar</th><td>783 K</td><td class="now" hidden></td></tr><tr data-name="1 m, turbulent"><th scope="row">1 m, turbulent</th><td>1091 K</td><td class="now" hidden></td></tr><tr data-name="4 m, laminar"><th scope="row">4 m, laminar</th><td>674 K</td><td class="now" hidden></td></tr><tr data-name="4 m, turbulent"><th scope="row">4 m, turbulent</th><td>1035 K</td><td class="now" hidden></td></tr><tr data-name="Edge Mach number"><th scope="row">Edge Mach number</th><td>6.11</td><td class="now" hidden></td></tr><tr data-name="Recovery, turbulent"><th scope="row">Recovery, turbulent</th><td>2204 K</td><td class="now" hidden></td></tr><tr data-name="Re at 1 m"><th scope="row">Re at 1 m</th><td>5.00 × 10⁶</td><td class="now" hidden></td></tr><tr data-name="Dynamic pressure"><th scope="row">Dynamic pressure</th><td>54 kPa</td><td class="now" hidden></td></tr></tbody></table>
+    <p class="note" id="pg_other" hidden></p>
+  </div>
+</section>
 <section aria-labelledby="h-more">
   <h2 id="h-more">Behind this figure</h2>
   <ul class="plain"><li><a href="../learn/aerodynamic-heating.html">Aerodynamic Heating</a><span>The section with the derivation, examples and practice problems.</span></li><li><a href="../learn/aerodynamic-heating.html#n-reference2">Key equations</a><span>The relations used here, on one page.</span></li></ul>
@@ -80,6 +102,6 @@
 </main>
 
 <dialog class="find" id="find" aria-label="Search"><form method="dialog"><input type="search" id="q" aria-label="Search topics, pages and playgrounds" placeholder="Search topics, pages and playgrounds" autocomplete="off" spellcheck="false"><button class="btn">Close</button></form><p class="note" id="found" role="status"></p><ol id="hits"></ol></dialog>
-<script src="../assets/play-hot-skin.js?v=defae49f"></script>
+<script src="../assets/play-hot-skin.js?v=2acc31b8"></script>
 </body>
 </html>

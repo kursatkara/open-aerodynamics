@@ -30,6 +30,7 @@
     id: 'finite-wing', name: 'Finite wing',
     params: [num('AR', 'Aspect ratio b²/S', 8, 4, 20, 0.5), num('taper', 'Taper ratio ct/cr', 0.4, 0.05, 1, 0.05, [0.05, 1, 0.01]), num('CL', 'Lift coefficient CL', 0.5, 0, 1.2, 0.05, [0, 1.2, 0.01]), num('twist', 'Tip twist, degrees', 0, -6, 6, 0.5),
       { name: 'shape', label: 'Planform', v: 'Tapered', of: ['Tapered', 'Elliptic'] }, { name: 'plot', label: 'Plot along the span', v: 'Circulation', of: Object.keys(SPAN) }],
+    limits: [{ when: (v, f) => f.out.cl > 1.2, say: (v, f) => `The section at y/b = ${fx(f.out.y, 2)} needs cl = ${fx(f.out.cl, 2)}. Symmetric airfoils such as the NACA 0012 stall at a cl of about 1.2 to 1.6, depending on the Reynolds number. This theory knows no stall and goes on.` }],
     play: {
       about: 'Change the aspect ratio, taper and twist, and watch the lift along the span, the wake behind the wing and the induced drag.',
       runs: [
@@ -53,7 +54,8 @@
       ]
     },
     make(f, v) {
-      const s = wing(v), old = v.ref && wing(v.ref), mid = 540, B = 640, px = y => mid + B * y, zv = 158, ts = range(61, i => PI * (1 - i / 60)), th = y => Math.acos(max(-1, min(1, 2 * y)));
+      const s = wing(v), old = v.ref && wing(v.ref), mid = 540, B = 640, px = y => mid + B * y, zv = 158, ts = range(61, i => PI * (1 - i / 60)), high = ts.slice(5, 31).reduce((a, t) => (abs(s.cl(t)) > a.cl ? { cl: abs(s.cl(t)), y: abs(cos(t)) / 2 } : a), { cl: 0, y: 0 }), th = y => Math.acos(max(-1, min(1, 2 * y)));
+      f.out = high;
       // the wake, from behind
       f.text(60, 26, 'Far behind the wing, looking forward', { at: 0, size: 26 });
       const steps = (y, z, l) => { let q = [y, z]; const out = [q], ds = 0.006; for (let i = 0; i < l; i++) { const a = s.cross(...q), m = hypot(...a) || 1, h = [q[0] + a[0] / m * ds / 2, q[1] + a[1] / m * ds / 2], b = s.cross(...h), k = hypot(...b) || 1; q = [q[0] + b[0] / k * ds, q[1] + b[1] / k * ds]; if (abs(q[1]) > 0.165 || abs(q[0]) > 0.76) return out; out.push(q); if (i > 20 && hypot(q[0] - y, q[1] - z) < ds * 0.8) { out.push([y, z]); return out; } } return out; };

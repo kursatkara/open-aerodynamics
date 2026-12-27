@@ -23,7 +23,7 @@
 <meta name="apple-mobile-web-app-title" content="Open Aerodynamics">
 <script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);var k=JSON.parse(localStorage.getItem("oa-look")||"{}");if(k.look)document.documentElement.setAttribute("data-look",k.look);if(k.lines)document.documentElement.setAttribute("data-lines",k.lines);}catch(e){}</script>
 <link rel="stylesheet" href="../assets/style.css?v=ca8226c2">
-<link rel="stylesheet" href="../assets/playground.css?v=2397101b">
+<link rel="stylesheet" href="../assets/playground.css?v=5443b35c">
 </head>
 <body data-part="7" data-here="Playgrounds" data-search="assets/search.js?v=1845cc7d" data-words="assets/search-text.js?v=d1a9cfc3">
 <a class="skip" href="#main">Skip to the content</a>
@@ -60,7 +60,10 @@
                 <div class="playtip" id="pg_tip" role="status" hidden></div>
               </div>
             </div>
-            <p class="note" id="pg_note"></p>
+            <p class="note" id="pg_note">The first tone is at 227 Hz with 43 dB. The rotor needs 40 W.</p>
+            <p class="sr" id="pg_said" role="status"></p>
+            <div class="playwarn" id="pg_warn" hidden></div>
+            <noscript><p class="note">The figure needs JavaScript. The values and results below do not.</p></noscript>
           </div>
           <aside class="rail" aria-label="Values">
             <div id="pg_controls" class="playctl"></div>
@@ -68,9 +71,28 @@
             <div class="sep"></div>
             <label class="check" id="pg_tracebox"><input type="checkbox" id="pg_trace"> Moving tracers</label>
             <button type="button" class="mini" id="pg_reset">Back to the first values</button>
+            <button type="button" class="mini" id="pg_copy">Copy a link to this case</button>
+            <p class="note" id="pg_link" role="status"></p>
           </aside>
         </div>
       </section>
+<section class="playtext" id="pg_text" aria-labelledby="h-model">
+  <div>
+    <h2 id="h-model">Model and limits</h2>
+    <p>The model: <span id="pg_model">steady thrust and torque as forces on a circle at 0.8 R, far field, 10 m away. No thickness noise, no gusts, no broadband noise, no ground.</span></p>
+    <p>Unsteady loads, the motion of the rotor and other rotors are left out as well. They often decide what a listener hears. The power uses a fixed figure of merit.</p>
+    <h2>Compared with</h2>
+    <p>Not compared with a measurement. It evaluates the formula of Gutin for steady loads.</p>
+    <p class="note">Status of the section <a href="../learn/jet-and-rotor-noise.html">Jet and Rotor Noise</a>: <a href="../about.html#status">Research preview</a>. Its numbers were checked by calculation. It describes recent research, in part from abstracts, or uses small simulations made for this site. Kursat Kara has not yet reviewed it.</p>
+  </div>
+  <div>
+    <h2>Example with the first values</h2>
+    <p>The first tone is at 227 Hz with 43 dB. The rotor needs 40 W.</p>
+    <table class="vals"><caption>Values and their ranges</caption><thead><tr><th scope="col">Value</th><th scope="col">First</th><th scope="col" class="now" hidden>Now</th><th scope="col">Range</th></tr></thead><tbody><tr><th scope="row">Blades</th><td>2</td><td class="now" data-is="B" hidden></td><td>2 to 8</td></tr><tr><th scope="row">Radius, m</th><td>0.12</td><td class="now" data-is="R" hidden></td><td>0.06 to 0.4</td></tr><tr><th scope="row">Tip Mach number</th><td>0.25</td><td class="now" data-is="M" hidden></td><td>0.1 to 0.85</td></tr><tr><th scope="row">Thrust, N</th><td>4</td><td class="now" data-is="T" hidden></td><td>1 to 20</td></tr><tr><th scope="row">Direction from the thrust, degrees</th><td>90</td><td class="now" data-is="th" hidden></td><td>5 to 175</td></tr></tbody></table>
+    <table class="vals"><caption>Results</caption><thead><tr><th scope="col">Result</th><th scope="col">First</th><th scope="col" class="now" hidden>Now</th></tr></thead><tbody id="pg_out"><tr data-name="First tone"><th scope="row">First tone</th><td>227 Hz</td><td class="now" hidden></td></tr><tr data-name="its level"><th scope="row">its level</th><td>42.7 dB</td><td class="now" hidden></td></tr><tr data-name="all tones, A-weighted"><th scope="row">all tones, A-weighted</th><td>33.3 dBA</td><td class="now" hidden></td></tr><tr data-name="Tip speed"><th scope="row">Tip speed</th><td>86 m/s</td><td class="now" hidden></td></tr><tr data-name="Power in hover"><th scope="row">Power in hover</th><td>40 W</td><td class="now" hidden></td></tr><tr data-name="Mean chord needed"><th scope="row">Mean chord needed</th><td>19 mm</td><td class="now" hidden></td></tr></tbody></table>
+    <p class="note" id="pg_other" hidden></p>
+  </div>
+</section>
 <section aria-labelledby="h-more">
   <h2 id="h-more">Behind this figure</h2>
   <ul class="plain"><li><a href="../learn/jet-and-rotor-noise.html">Jet and Rotor Noise</a><span>The section with the derivation, examples and practice problems.</span></li><li><a href="../learn/jet-and-rotor-noise.html#n-reference">Key equations</a><span>The relations used here, on one page.</span></li></ul>
@@ -80,6 +102,6 @@
 </main>
 
 <dialog class="find" id="find" aria-label="Search"><form method="dialog"><input type="search" id="q" aria-label="Search topics, pages and playgrounds" placeholder="Search topics, pages and playgrounds" autocomplete="off" spellcheck="false"><button class="btn">Close</button></form><p class="note" id="found" role="status"></p><ol id="hits"></ol></dialog>
-<script src="../assets/play-rotor-noise.js?v=26325251"></script>
+<script src="../assets/play-rotor-noise.js?v=f3ecafbd"></script>
 </body>
 </html>

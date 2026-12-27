@@ -23,7 +23,7 @@
 <meta name="apple-mobile-web-app-title" content="Open Aerodynamics">
 <script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);var k=JSON.parse(localStorage.getItem("oa-look")||"{}");if(k.look)document.documentElement.setAttribute("data-look",k.look);if(k.lines)document.documentElement.setAttribute("data-lines",k.lines);}catch(e){}</script>
 <link rel="stylesheet" href="../assets/style.css?v=ca8226c2">
-<link rel="stylesheet" href="../assets/playground.css?v=2397101b">
+<link rel="stylesheet" href="../assets/playground.css?v=5443b35c">
 </head>
 <body data-part="10" data-here="Playgrounds" data-search="assets/search.js?v=1845cc7d" data-words="assets/search-text.js?v=d1a9cfc3">
 <a class="skip" href="#main">Skip to the content</a>
@@ -60,7 +60,10 @@
                 <div class="playtip" id="pg_tip" role="status" hidden></div>
               </div>
             </div>
-            <p class="note" id="pg_note"></p>
+            <p class="note" id="pg_note">The fit gives a damping coefficient at small angles of 0.39, for a true value of 0.30. With this plan its uncertainty is 0.058.</p>
+            <p class="sr" id="pg_said" role="status"></p>
+            <div class="playwarn" id="pg_warn" hidden></div>
+            <noscript><p class="note">The figure needs JavaScript. The values and results below do not.</p></noscript>
           </div>
           <aside class="rail" aria-label="Values">
             <div id="pg_controls" class="playctl"></div>
@@ -68,9 +71,28 @@
             <div class="sep"></div>
             <label class="check" id="pg_tracebox"><input type="checkbox" id="pg_trace"> Moving tracers</label>
             <button type="button" class="mini" id="pg_reset">Back to the first values</button>
+            <button type="button" class="mini" id="pg_copy">Copy a link to this case</button>
+            <p class="note" id="pg_link" role="status"></p>
           </aside>
         </div>
       </section>
+<section class="playtext" id="pg_text" aria-labelledby="h-model">
+  <div>
+    <h2 id="h-model">Model and limits</h2>
+    <p>The model: <span id="pg_model">synthetic data for motion in one plane, linear static stability, known drag and lift slope, normal random errors. Gray: truth, orange: fit.</span></p>
+    <p>The data are made with a formula, so the true values are known. A real shot also has errors of time and place, roll, and a Mach number that falls along the range.</p>
+    <h2>Compared with</h2>
+    <p>The measured angles are synthetic, so there is no real measurement to compare with.</p>
+    <p class="note">Status of the section <a href="../learn/damping-from-flight-data.html">Pitch Damping from Flight Data</a>: <a href="../about.html#status">Research preview</a>. Its numbers were checked by calculation. It describes recent research, in part from abstracts, or uses small simulations made for this site. Kursat Kara has not yet reviewed it.</p>
+  </div>
+  <div>
+    <h2>Example with the first values</h2>
+    <p>The fit gives a damping coefficient at small angles of 0.39, for a true value of 0.30. With this plan its uncertainty is 0.058.</p>
+    <table class="vals"><caption>Values and their ranges</caption><thead><tr><th scope="col">Value</th><th scope="col">First</th><th scope="col" class="now" hidden>Now</th><th scope="col">Range</th></tr></thead><tbody><tr><th scope="row">True damping at small angles C<sub>0</sub></th><td>0.3</td><td class="now" data-is="C0" hidden></td><td>−0.8 to 0.6</td></tr><tr><th scope="row">True change to 10°, C<sub>2</sub></th><td>−0.47</td><td class="now" data-is="C2" hidden></td><td>−1 to −0.1</td></tr><tr><th scope="row">Angle at the first station, degrees</th><td>5</td><td class="now" data-is="a" hidden></td><td>1 to 24</td></tr><tr><th scope="row">Stations</th><td>30</td><td class="now" data-is="N" hidden></td><td>20 to 48</td></tr><tr><th scope="row">Length of the range, m</th><td>150</td><td class="now" data-is="L" hidden></td><td>60 to 200</td></tr><tr><th scope="row">Error of one angle, degrees</th><td>0.5</td><td class="now" data-is="e" hidden></td><td>0.1 to 1.5</td></tr><tr><th scope="row">Density of the air, kg/m³</th><td>1.2</td><td class="now" data-is="rho" hidden></td><td>0.6 to 1.6</td></tr><tr><th scope="row">Plan</th><td>One shot</td><td class="now" data-is="shots" hidden></td><td>One shot, The same shot twice, Two amplitudes</td></tr><tr><th scope="row">Number of the shot</th><td>3</td><td class="now" data-is="seed" hidden></td><td>1 to 40</td></tr></tbody></table>
+    <table class="vals"><caption>Results</caption><thead><tr><th scope="col">Result</th><th scope="col">First</th><th scope="col" class="now" hidden>Now</th></tr></thead><tbody id="pg_out"><tr data-name="C₀ of this fit"><th scope="row">C<sub>0</sub> of this fit</th><td>0.39</td><td class="now" hidden></td></tr><tr data-name="C₂ of this fit"><th scope="row">C<sub>2</sub> of this fit</th><td>−0.71</td><td class="now" hidden></td></tr><tr data-name="C_{mα} of this fit"><th scope="row">C<sub>mα</sub> of this fit</th><td>−0.0896</td><td class="now" hidden></td></tr><tr data-name="Error of C₀, plan"><th scope="row">Error of C<sub>0</sub>, plan</th><td>± 0.058</td><td class="now" hidden></td></tr><tr data-name="Error of C₂, plan"><th scope="row">Error of C<sub>2</sub>, plan</th><td>± 0.136</td><td class="now" hidden></td></tr><tr data-name="Swings in the range"><th scope="row">Swings in the range</th><td>7.3</td><td class="now" hidden></td></tr><tr data-name="Misfit χ²"><th scope="row">Misfit χ²</th><td>23 of 25</td><td class="now" hidden></td></tr></tbody></table>
+    <p class="note" id="pg_other" hidden></p>
+  </div>
+</section>
 <section aria-labelledby="h-more">
   <h2 id="h-more">Behind this figure</h2>
   <ul class="plain"><li><a href="../learn/damping-from-flight-data.html">Pitch Damping from Flight Data</a><span>The section with the derivation, examples and practice problems.</span></li><li><a href="../learn/damping-from-flight-data.html#n-reference">Key equations</a><span>The relations used here, on one page.</span></li></ul>
@@ -80,6 +102,6 @@
 </main>
 
 <dialog class="find" id="find" aria-label="Search"><form method="dialog"><input type="search" id="q" aria-label="Search topics, pages and playgrounds" placeholder="Search topics, pages and playgrounds" autocomplete="off" spellcheck="false"><button class="btn">Close</button></form><p class="note" id="found" role="status"></p><ol id="hits"></ol></dialog>
-<script src="../assets/play-ballistic-range.js?v=c197e6de"></script>
+<script src="../assets/play-ballistic-range.js?v=dc04ae2e"></script>
 </body>
 </html>

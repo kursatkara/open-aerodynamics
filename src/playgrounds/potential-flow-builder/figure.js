@@ -90,7 +90,7 @@
     params: [{ name: 'start', label: 'Start from', v: first.start, of: [...Object.keys(START), OWN] }, num('V', 'Free stream V∞, m/s', 1, 0, 2, 0.05), { name: 'pick', label: 'Element to change', v: 'Element 1', of: SIX.map(i => 'Element ' + i) }, { name: 'kind', label: 'Its kind', v: first.kind, of: [NONE, SOURCE, VORTEX, DOUBLET] }, num('s', 'Its strength, m²/s (doublet m³/s)', first.s, -15, 15, 0.5), { name: 'wall', label: 'Wall below, by images', v: false }, { name: 'divide', label: 'Dividing streamlines', v: true },
       ...ofSix(i => [{ name: 'k' + i, label: 'k', v: first['k' + i], hidden: true }, hide('x' + i, first['x' + i], -4.8, 4.8), hide('y' + i, first['y' + i], -3.4, 3.4), hide('s' + i, first['s' + i], -15, 15)])],
     play: {
-      about: 'Drag the round handles to move the elements. To add one, choose a free element and give it a kind and a strength.',
+      about: 'Drag the round handles to move the elements, or type a place. To add one, choose a free element and give it a kind and a strength.', fields: 's',
       glide: ['V', ...ofSix(i => ['x' + i, 'y' + i, 's' + i])],
       carry(v, was) {
         const i = v.pick.slice(-1); if (!was) return v; if (v.start !== was.start && START[v.start]) return { ...v, ...setup(v.start) };
@@ -147,6 +147,7 @@
       rows(f, 1130, 452, facts(F), v, was && facts(was)); f.text(1130, 782, 'Length unit: 1 m, one tenth of the width of the view', { at: 0, size: 20, c: GRAY });
       const near5 = x => round(x * 20) / 20;
       f.handles = F.E.slice().sort((a, b) => (String(a.i) === on) - (String(b.i) === on)).map(e => { const p = put([e.x, e.y]); return { name: 'x' + e.i, x: p[0], y: p[1], to: (x, y) => { const q = back(x, y); return { ['x' + e.i]: max(-4.8, min(4.8, near5(q[0]))), ['y' + e.i]: max(v.wall ? WALL + 0.3 : -3.4, min(3.4, near5(q[1]))), pick: 'Element ' + e.i }; } }; });
+      const mine1 = F.E.find(e => String(e.i) === on); if (mine1) f.fields = [{ name: 'x' + on, label: `Element ${on}: place x, m`, value: mine1.x, step: 0.05 }, { name: 'y' + on, label: `Element ${on}: place y, m`, value: mine1.y, step: 0.05, ...(v.wall ? { lo: +(WALL + 0.3).toFixed(2) } : {}) }];
       // what a tap explains
       const N = x => n(x, 2), sign = x => (x < 0 ? '-' : '+') + N(abs(x));
       const PSI = { [SOURCE]: e => tx`\psi=\frac{\Lambda}{2\pi}\,\theta,\qquad V_r=\frac{\Lambda}{2\pi r}=\frac{${N(e.s)}}{2\pi r}`, [VORTEX]: e => tx`\psi=\frac{\Gamma}{2\pi}\ln r,\qquad V_\theta=-\frac{\Gamma}{2\pi r}=-\frac{${N(e.s)}}{2\pi r}`, [DOUBLET]: e => tx`\psi=-\frac{\kappa}{2\pi}\,\frac{\sin\theta}{r}${F.V && e.s > 0 ? tx`,\qquad R=\sqrt{\frac{\kappa}{2\pi V_\infty}}=${N(Math.sqrt(e.s / TAU / F.V))}` : ''}` };

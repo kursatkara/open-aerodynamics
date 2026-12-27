@@ -35,7 +35,7 @@
       f.text(880, 72, 'Sway to one side, m', { at: 0, size: 26 }).text(1520, 610, 'wind at the roof, m/s', { at: 1, size: 26 });
       if (O) f.line(us.map(u => A(u, min(lim, O.at(u)))), OLD); f.line(us.map(u => A(u, min(lim, S.at(u)))), { c: ORANGE, w: 5 }); if (S.Uc <= 100) f.line([A(S.Uc, 0), A(S.Uc, lim)], { c: GRAY, w: 2, dash: 'dash' }); const p = A(v.U, min(lim, S.y)); f.dot(p, { c: K, r: 11 });
       f.handles = [{ name: 'wind speed', x: p[0], y: p[1], to: X => ({ U: max(1, min(100, round((X - 880) / 6.4))) }) }];
-      const row = (x, y, a, b, c = K) => f.text(x, y, a, { at: 0, size: 26 }).text(x + 610, y, b, { at: 1, size: 34, c });
+      const row = (x, y, a, b, c = K) => f.fact(a, b).text(x, y, a, { at: 0, size: 26 }).text(x + 610, y, b, { at: 1, size: 34, c });
       row(60, 610, 'Natural frequency of the tower', `${fx(S.f1, 3)} Hz`); row(60, 676, 'Frequency of the vortices', `${fx(S.fs, 3)} Hz`, abs(S.fs / S.f1 - 1) < 0.05 ? RED : K); row(60, 742, 'Critical speed', `${fx(S.Uc, 0)} m/s`, BLUE);
       row(910, 676, 'Sway to one side', `${fx(S.y, S.y < 0.1 ? 3 : 2)} m`, ORANGE); row(910, 742, 'Acceleration at the roof', `${fx(S.acc, S.acc < 0.1 ? 3 : 2)} m/s²`, S.acc > 0.1 ? RED : K);
       f.tip = (a, b) => { if (a > 870 && a < 1525 && b > 100 && b < 545) { const u = max(0.5, (a - 880) / 6.4); return { title: `${fx(u, 0)} m/s`, tex: tx`f_s=St\,\frac{U}{b}=${n(st * u / v.b, 3)}`, say: `In Hz. The sway is ${fx(S.at(u), 2)} m.`, at: A(u, min(lim, S.at(u))) }; } if (a < 740 && b > 100 && b < 545) return { title: 'Critical speed', tex: tx`U_c=\frac{f_1\,b}{St}=${n(S.Uc, 0)}`, say: 'In m/s. The vortices then have the natural frequency of the tower.', at: [cx, top] }; return null; };

@@ -23,7 +23,7 @@
 <meta name="apple-mobile-web-app-title" content="Open Aerodynamics">
 <script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);var k=JSON.parse(localStorage.getItem("oa-look")||"{}");if(k.look)document.documentElement.setAttribute("data-look",k.look);if(k.lines)document.documentElement.setAttribute("data-lines",k.lines);}catch(e){}</script>
 <link rel="stylesheet" href="../assets/style.css?v=ca8226c2">
-<link rel="stylesheet" href="../assets/playground.css?v=2397101b">
+<link rel="stylesheet" href="../assets/playground.css?v=5443b35c">
 </head>
 <body data-part="16" data-here="Playgrounds" data-search="assets/search.js?v=1845cc7d" data-words="assets/search-text.js?v=d1a9cfc3">
 <a class="skip" href="#main">Skip to the content</a>
@@ -60,7 +60,10 @@
                 <div class="playtip" id="pg_tip" role="status" hidden></div>
               </div>
             </div>
-            <p class="note" id="pg_note"></p>
+            <p class="note" id="pg_note">At 600 s the twin estimates the lift slope 3.49, the truth is 3.50, and the consistency is 0.9.</p>
+            <p class="sr" id="pg_said" role="status"></p>
+            <div class="playwarn" id="pg_warn" hidden></div>
+            <noscript><p class="note">The figure needs JavaScript. The values and results below do not.</p></noscript>
           </div>
           <aside class="rail" aria-label="Values">
             <div id="pg_controls" class="playctl"></div>
@@ -68,9 +71,28 @@
             <div class="sep"></div>
             <label class="check" id="pg_tracebox"><input type="checkbox" id="pg_trace"> Moving tracers</label>
             <button type="button" class="mini" id="pg_reset">Back to the first values</button>
+            <button type="button" class="mini" id="pg_copy">Copy a link to this case</button>
+            <p class="note" id="pg_link" role="status"></p>
           </aside>
         </div>
       </section>
+<section class="playtext" id="pg_text" aria-labelledby="h-model">
+  <div>
+    <h2 id="h-model">Model and limits</h2>
+    <p>The model: <span id="pg_model">± is two standard deviations. Linear lift, 200 members, one reading per second, sensor error 0.02. Stall at 60 m/s without ice, at a fixed angle of attack.</span></p>
+    <p>Ice also changes drag, moment and the way of the stall. The random errors have known sizes here, and in flight they do not.</p>
+    <h2>Compared with</h2>
+    <p>The data are synthetic and compared with the known truth. This is not an advisory for flight.</p>
+    <p class="note">Status of the section <a href="../learn/data-assimilation.html">Digital Twins and Data Assimilation</a>: <a href="../about.html#status">Research preview</a>. Its numbers were checked by calculation. It describes recent research, in part from abstracts, or uses small simulations made for this site. Kursat Kara has not yet reviewed it.</p>
+  </div>
+  <div>
+    <h2>Example with the first values</h2>
+    <p>At 600 s the twin estimates the lift slope 3.49, the truth is 3.50, and the consistency is 0.9.</p>
+    <table class="vals"><caption>Values and their ranges</caption><thead><tr><th scope="col">Value</th><th scope="col">First</th><th scope="col" class="now" hidden>Now</th><th scope="col">Range</th></tr></thead><tbody><tr><th scope="row">What may change in the twin</th><td>the wing</td><td class="now" data-is="q" hidden></td><td>the wing, the sensor, both, nothing, the wing, very much</td></tr><tr><th scope="row">Motion of the aircraft, degrees</th><td>0.5</td><td class="now" data-is="amp" hidden></td><td>0 to 3</td></tr><tr><th scope="row">Noise of the sensor</th><td>0.02</td><td class="now" data-is="sd" hidden></td><td>0.01 to 0.06</td></tr><tr><th scope="row">Time, s</th><td>600</td><td class="now" data-is="t" hidden></td><td>10 to 600</td></tr><tr><th scope="row">Random start</th><td>3</td><td class="now" data-is="seed" hidden></td><td>1 to 9</td></tr></tbody></table>
+    <table class="vals"><caption>Results</caption><thead><tr><th scope="col">Result</th><th scope="col">First</th><th scope="col" class="now" hidden>Now</th></tr></thead><tbody id="pg_out"><tr data-name="Lift slope"><th scope="row">Lift slope</th><td>3.49 ± 0.27</td><td class="now" hidden></td></tr><tr data-name="True lift slope"><th scope="row">True lift slope</th><td>3.50</td><td class="now" hidden></td></tr><tr data-name="Safe speed from the twin"><th scope="row">Safe speed from the twin</th><td>75 m/s</td><td class="now" hidden></td></tr><tr data-name="Speed at stall"><th scope="row">Speed at stall</th><td>72 m/s</td><td class="now" hidden></td></tr></tbody></table>
+    <p class="note" id="pg_other" hidden></p>
+  </div>
+</section>
 <section aria-labelledby="h-more">
   <h2 id="h-more">Behind this figure</h2>
   <ul class="plain"><li><a href="../learn/data-assimilation.html">Digital Twins and Data Assimilation</a><span>The section with the derivation, examples and practice problems.</span></li><li><a href="../learn/data-assimilation.html#n-reference">Key equations</a><span>The relations used here, on one page.</span></li></ul>
@@ -80,6 +102,6 @@
 </main>
 
 <dialog class="find" id="find" aria-label="Search"><form method="dialog"><input type="search" id="q" aria-label="Search topics, pages and playgrounds" placeholder="Search topics, pages and playgrounds" autocomplete="off" spellcheck="false"><button class="btn">Close</button></form><p class="note" id="found" role="status"></p><ol id="hits"></ol></dialog>
-<script src="../assets/play-ice-on-the-wing.js?v=d35bc569"></script>
+<script src="../assets/play-ice-on-the-wing.js?v=acc6fb5c"></script>
 </body>
 </html>

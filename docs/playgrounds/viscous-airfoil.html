@@ -23,7 +23,7 @@
 <meta name="apple-mobile-web-app-title" content="Open Aerodynamics">
 <script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);var k=JSON.parse(localStorage.getItem("oa-look")||"{}");if(k.look)document.documentElement.setAttribute("data-look",k.look);if(k.lines)document.documentElement.setAttribute("data-lines",k.lines);}catch(e){}</script>
 <link rel="stylesheet" href="../assets/style.css?v=ca8226c2">
-<link rel="stylesheet" href="../assets/playground.css?v=2397101b">
+<link rel="stylesheet" href="../assets/playground.css?v=5443b35c">
 </head>
 <body data-part="3" data-here="Playgrounds" data-search="assets/search.js?v=1845cc7d" data-words="assets/search-text.js?v=d1a9cfc3">
 <a class="skip" href="#main">Skip to the content</a>
@@ -60,7 +60,10 @@
                 <div class="playtip" id="pg_tip" role="status" hidden></div>
               </div>
             </div>
-            <p class="note" id="pg_note"></p>
+            <p class="note" id="pg_note">c<sub>l</sub> = 0.867 and c<sub>d</sub> = 0.0098. Transition is at x/c = 0.15 on the upper and 0.96 on the lower side.</p>
+            <p class="sr" id="pg_said" role="status"></p>
+            <div class="playwarn" id="pg_warn" hidden></div>
+            <noscript><p class="note">The figure needs JavaScript. The values and results below do not.</p></noscript>
           </div>
           <aside class="rail" aria-label="Values">
             <div id="pg_controls" class="playctl"></div>
@@ -68,9 +71,28 @@
             <div class="sep"></div>
             <label class="check" id="pg_tracebox"><input type="checkbox" id="pg_trace"> Moving tracers</label>
             <button type="button" class="mini" id="pg_reset">Back to the first values</button>
+            <button type="button" class="mini" id="pg_copy">Copy a link to this case</button>
+            <p class="note" id="pg_link" role="status"></p>
           </aside>
         </div>
       </section>
+<section class="playtext" id="pg_text" aria-labelledby="h-model">
+  <div>
+    <h2 id="h-model">Model and limits</h2>
+    <p>The model: <span id="pg_model">coupled panel method and integral boundary layers, transition at N = 9. Interpolated between solutions at whole degrees.</span></p>
+    <p>The flow is two-dimensional and incompressible. The calculation tends to separate too late, so near stall lift is too high. It stops where it finds no solution, and that is not a prediction of stall.</p>
+    <h2>Compared with</h2>
+    <p>For the NACA 0012 the section compares <a class="inl" href="../learn/viscous-inviscid-coupling.html#n-results">computed lift and drag with a wind-tunnel test</a>. The cambered airfoils are not compared with a measurement.</p>
+    <p class="note">Status of the section <a href="../learn/viscous-inviscid-coupling.html">Viscous–Inviscid Coupling</a>: <a href="../about.html#status">Checked by calculation</a>. Results in its text were calculated a second time with separate code. Kursat Kara has not yet reviewed it.</p>
+  </div>
+  <div>
+    <h2>Example with the first values</h2>
+    <p>c<sub>l</sub> = 0.867 and c<sub>d</sub> = 0.0098. Transition is at x/c = 0.15 on the upper and 0.96 on the lower side.</p>
+    <table class="vals"><caption>Values and their ranges</caption><thead><tr><th scope="col">Value</th><th scope="col">First</th><th scope="col" class="now" hidden>Now</th><th scope="col">Range</th></tr></thead><tbody><tr><th scope="row">Airfoil</th><td>NACA 2412</td><td class="now" data-is="foil" hidden></td><td>NACA 0012, NACA 2412, NACA 4412</td></tr><tr><th scope="row">α, degrees</th><td>6</td><td class="now" data-is="a" hidden></td><td>−8 to 18</td></tr><tr><th scope="row">Reynolds number</th><td>1 million</td><td class="now" data-is="re" hidden></td><td>1 million, 3 million, 6 million</td></tr><tr><th scope="row">Transition</th><td>Free</td><td class="now" data-is="tr" hidden></td><td>Free, Tripped at 5%</td></tr></tbody></table>
+    <table class="vals"><caption>Results</caption><thead><tr><th scope="col">Result</th><th scope="col">First</th><th scope="col" class="now" hidden>Now</th></tr></thead><tbody id="pg_out"><tr data-name="Lift c_l"><th scope="row">Lift c<sub>l</sub></th><td>0.867</td><td class="now" hidden></td></tr><tr data-name="Lift, inviscid"><th scope="row">Lift, inviscid</th><td>0.981</td><td class="now" hidden></td></tr><tr data-name="Lift lost"><th scope="row">Lift lost</th><td>11.6%</td><td class="now" hidden></td></tr><tr data-name="Drag c_d"><th scope="row">Drag c<sub>d</sub></th><td>0.0098</td><td class="now" hidden></td></tr><tr data-name="Friction part"><th scope="row">Friction part</th><td>62%</td><td class="now" hidden></td></tr><tr data-name="Lift over drag"><th scope="row">Lift over drag</th><td>89</td><td class="now" hidden></td></tr><tr data-name="Moment about c/4"><th scope="row">Moment about c/4</th><td>−0.042</td><td class="now" hidden></td></tr><tr data-name="Transition, upper x/c"><th scope="row">Transition, upper x/c</th><td>0.15</td><td class="now" hidden></td></tr><tr data-name="Transition, lower x/c"><th scope="row">Transition, lower x/c</th><td>0.96</td><td class="now" hidden></td></tr><tr data-name="H at the end, upper"><th scope="row">H at the end, upper</th><td>2.06</td><td class="now" hidden></td></tr></tbody></table>
+    <p class="note" id="pg_other" hidden></p>
+  </div>
+</section>
 <section aria-labelledby="h-more">
   <h2 id="h-more">Behind this figure</h2>
   <ul class="plain"><li><a href="../learn/viscous-inviscid-coupling.html">Viscous–Inviscid Coupling</a><span>The section with the derivation, examples and practice problems.</span></li><li><a href="../learn/viscous-inviscid-coupling.html#n-reference">Key equations</a><span>The relations used here, on one page.</span></li></ul>
@@ -80,6 +102,6 @@
 </main>
 
 <dialog class="find" id="find" aria-label="Search"><form method="dialog"><input type="search" id="q" aria-label="Search topics, pages and playgrounds" placeholder="Search topics, pages and playgrounds" autocomplete="off" spellcheck="false"><button class="btn">Close</button></form><p class="note" id="found" role="status"></p><ol id="hits"></ol></dialog>
-<script src="../assets/play-viscous-airfoil.js?v=c5639c6a"></script>
+<script src="../assets/play-viscous-airfoil.js?v=5e274419"></script>
 </body>
 </html>

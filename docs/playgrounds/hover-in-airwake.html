@@ -23,7 +23,7 @@
 <meta name="apple-mobile-web-app-title" content="Open Aerodynamics">
 <script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);var k=JSON.parse(localStorage.getItem("oa-look")||"{}");if(k.look)document.documentElement.setAttribute("data-look",k.look);if(k.lines)document.documentElement.setAttribute("data-lines",k.lines);}catch(e){}</script>
 <link rel="stylesheet" href="../assets/style.css?v=ca8226c2">
-<link rel="stylesheet" href="../assets/playground.css?v=2397101b">
+<link rel="stylesheet" href="../assets/playground.css?v=5443b35c">
 </head>
 <body data-part="13" data-here="Playgrounds" data-search="assets/search.js?v=1845cc7d" data-words="assets/search-text.js?v=d1a9cfc3">
 <a class="skip" href="#main">Skip to the content</a>
@@ -60,7 +60,10 @@
                 <div class="playtip" id="pg_tip" role="status" hidden></div>
               </div>
             </div>
-            <p class="note" id="pg_note"></p>
+            <p class="note" id="pg_note">In this record the height changes by up to 0.09 m, and the pilot model corrects the thrust by 0.7% of the weight rms. This is not a limit for a landing.</p>
+            <p class="sr" id="pg_said" role="status"></p>
+            <div class="playwarn" id="pg_warn" hidden></div>
+            <noscript><p class="note">The figure needs JavaScript. The values and results below do not.</p></noscript>
           </div>
           <aside class="rail" aria-label="Values">
             <div id="pg_controls" class="playctl"></div>
@@ -68,9 +71,28 @@
             <div class="sep"></div>
             <label class="check" id="pg_tracebox"><input type="checkbox" id="pg_trace"> Moving tracers</label>
             <button type="button" class="mini" id="pg_reset">Back to the first values</button>
+            <button type="button" class="mini" id="pg_copy">Copy a link to this case</button>
+            <p class="note" id="pg_link" role="status"></p>
           </aside>
         </div>
       </section>
+<section class="playtext" id="pg_text" aria-labelledby="h-model">
+  <div>
+    <h2 id="h-model">Model and limits</h2>
+    <p>The model: <span id="pg_model">motion up and down only, gusts from our simulations of a simple ship, hangar 6.1 m, one-way coupling, no ground effect, waves of 9 s.</span></p>
+    <p>Roll, pitch, sideways motion and the action of the rotor on the airwake are left out. Nothing here is a limit for a landing.</p>
+    <h2>Compared with</h2>
+    <p>Not compared with a measurement: the ship has other proportions than the models that were tested. The section compares two meshes and says what others found against <a class="inl" href="../learn/wind-over-the-deck.html#n-tunnel">wind-tunnel data</a>.</p>
+    <p class="note">Status of the section <a href="../learn/helicopter-in-the-airwake.html">A Helicopter in the Airwake</a>: <a href="../about.html#status">Research preview</a>. Its numbers were checked by calculation. It describes recent research, in part from abstracts, or uses small simulations made for this site. Kursat Kara has not yet reviewed it.</p>
+  </div>
+  <div>
+    <h2>Example with the first values</h2>
+    <p>In this record the height changes by up to 0.09 m, and the pilot model corrects the thrust by 0.7% of the weight rms. This is not a limit for a landing.</p>
+    <table class="vals"><caption>Values and their ranges</caption><thead><tr><th scope="col">Value</th><th scope="col">First</th><th scope="col" class="now" hidden>Now</th><th scope="col">Range</th></tr></thead><tbody><tr><th scope="row">Wind</th><td>from ahead</td><td class="now" data-is="wind" hidden></td><td>from ahead, from ahead, turbulent, 15° starboard, 30° starboard, 45° starboard</td></tr><tr><th scope="row">Place</th><td>above the deck</td><td class="now" data-is="y" hidden></td><td>above the deck, port, beside the deck</td></tr><tr><th scope="row">Wind over the deck, knots</th><td>30</td><td class="now" data-is="U" hidden></td><td>10 to 45</td></tr><tr><th scope="row">Mass, t</th><td>9.5</td><td class="now" data-is="m" hidden></td><td>6 to 12</td></tr><tr><th scope="row">Bandwidth of the pilot, rad/s</th><td>1</td><td class="now" data-is="wc" hidden></td><td>0.3 to 2</td></tr><tr><th scope="row">Heave of the deck, m rms</th><td>0.5</td><td class="now" data-is="s" hidden></td><td>0 to 1.5</td></tr></tbody></table>
+    <table class="vals"><caption>Results</caption><thead><tr><th scope="col">Result</th><th scope="col">First</th><th scope="col" class="now" hidden>Now</th></tr></thead><tbody id="pg_out"><tr data-name="Mean change of thrust"><th scope="row">Mean change of thrust</th><td>−9.9%</td><td class="now" hidden></td></tr><tr data-name="Fluctuation of the thrust, rms"><th scope="row">Fluctuation of the thrust, rms</th><td>1.0%</td><td class="now" hidden></td></tr><tr data-name="Height, rms"><th scope="row">Height, rms</th><td>0.04 m</td><td class="now" hidden></td></tr><tr data-name="Correction by the pilot, rms"><th scope="row">Correction by the pilot, rms</th><td>0.7%</td><td class="now" hidden></td></tr><tr data-name="Power"><th scope="row">Power</th><td>1.44 MW</td><td class="now" hidden></td></tr><tr data-name="far from the ship"><th scope="row">far from the ship</th><td>1.34 MW</td><td class="now" hidden></td></tr><tr data-name="Fastest rise of the deck"><th scope="row">Fastest rise of the deck</th><td>0.7 m/s</td><td class="now" hidden></td></tr></tbody></table>
+    <p class="note" id="pg_other" hidden></p>
+  </div>
+</section>
 <section aria-labelledby="h-more">
   <h2 id="h-more">Behind this figure</h2>
   <ul class="plain"><li><a href="../learn/helicopter-in-the-airwake.html">A Helicopter in the Airwake</a><span>The section with the derivation, examples and practice problems.</span></li><li><a href="../learn/helicopter-in-the-airwake.html#n-reference">Key equations</a><span>The relations used here, on one page.</span></li></ul>
@@ -80,6 +102,6 @@
 </main>
 
 <dialog class="find" id="find" aria-label="Search"><form method="dialog"><input type="search" id="q" aria-label="Search topics, pages and playgrounds" placeholder="Search topics, pages and playgrounds" autocomplete="off" spellcheck="false"><button class="btn">Close</button></form><p class="note" id="found" role="status"></p><ol id="hits"></ol></dialog>
-<script src="../assets/play-hover-in-airwake.js?v=d081e815"></script>
+<script src="../assets/play-hover-in-airwake.js?v=3bb741eb"></script>
 </body>
 </html>
