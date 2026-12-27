@@ -84,5 +84,61 @@
   "credit": "Particle image velocimetry at an airfoil in the Icing Research Tunnel of NASA Glenn, 2015. Photo: NASA, GRC-2015-C-03761.",
   "text": "<p>How do we know the flow around an airfoil? Here a thin sheet of laser light cuts through the air, which carries fine particles. The bright line is the place where the sheet meets the surface.</p><p>A camera takes two pictures shortly after each other. The distance that the particles have moved between them gives the velocity at many points at once. The method is called <b>particle image velocimetry</b>.</p>",
   "ask": "Suppose you know the velocity just outside of the boundary layer. Which part of the force can you find from it, and which part is missing?"
- }
+ },
+ "judge": [
+  {
+   "ask": "Pressures from 20 holes on a model at \\(\\alpha=4^\\circ\\) are integrated. The result is \\(c_l=0.44\\) and \\(c_d=-0.002\\). What do you do with the two numbers?",
+   "choices": [
+    {
+     "text": "Use both. The suction at the nose can pull an airfoil forward.",
+     "reply": "It pulls the axial force forward, but the total drag of a body without an engine is not negative. The number is an error."
+    },
+    {
+     "text": "Use \\(c_l\\), and take the drag from a wake survey.",
+     "reply": "The pressure drag is a small difference of two larger numbers, and 20 holes do not resolve the nose. The lift is much less sensitive.",
+     "right": true
+    },
+    {
+     "text": "Use \\(c_l\\), and add an estimate of the friction to \\(c_d\\).",
+     "reply": "Friction is missing in \\(c_d\\), but the error of the integral stays in the sum. It is as large as the drag itself."
+    }
+   ]
+  },
+  {
+   "ask": "At \\(c_l=0.025\\) a test of a cambered airfoil gives a center of pressure 2.4 chords behind the leading edge. The moment about the quarter chord is \\(c_{m,c/4}=-0.053\\). Is there an error?",
+   "choices": [
+    {
+     "text": "No. With so little lift the center of pressure lies far behind the airfoil.",
+     "reply": "The moment does not vanish with the lift. A small force needs a long arm: \\(0.25+0.053/0.025\\approx2.4\\).",
+     "right": true
+    },
+    {
+     "text": "Yes. The center of pressure has to lie on the airfoil.",
+     "reply": "It is the point where one force would replace the load. Near zero lift this point can lie far outside."
+    },
+    {
+     "text": "No, but the airfoil must be stalled.",
+     "reply": "Stall belongs to a large angle and a large lift. Here the lift is almost zero."
+    }
+   ]
+  },
+  {
+   "ask": "You have the measured curves of a smooth airfoil at \\(Re=6\\times10^6\\) and want to use the same airfoil on a drone at \\(Re=1\\times10^5\\). What do you do?",
+   "choices": [
+    {
+     "text": "Use the curves. Coefficients do not depend on the size.",
+     "reply": "They do not depend on the size alone. They depend on the Reynolds number, and here it is 60 times smaller."
+    },
+    {
+     "text": "Divide the drag by 60 and keep the lift.",
+     "reply": "There is no such proportion, and the drag coefficient usually rises when \\(Re\\) falls. The largest lift changes as well."
+    },
+    {
+     "text": "Look for data near \\(Re=1\\times10^5\\).",
+     "reply": "There the layer often stays laminar, separates and forms a bubble. The drag and the largest lift can be very different.",
+     "right": true
+    }
+   ]
+  }
+ ]
 }

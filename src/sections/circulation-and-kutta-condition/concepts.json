@@ -78,5 +78,61 @@
   "At 100%, the value of the Kutta condition.",
   "On the lower side. Now the air from above turns around the edge.",
   "At \\(\\alpha=-\\beta\\), where \\(\\beta\\) belongs to the center of the circle. For \\(h/b=0.05\\) this is \\({{v:q.b}}^\\circ\\)."
+ ],
+ "judge": [
+  {
+   "ask": "A new program computes the flow without friction around an airfoil with a sharp trailing edge. The surface is a streamline, as it should be. The author concludes that the lift is right. What do you look at first?",
+   "choices": [
+    {
+     "text": "Whether the air leaves the trailing edge smoothly.",
+     "reply": "The surface is a streamline for every circulation. Only the trailing edge shows whether the right one was chosen.",
+     "right": true
+    },
+    {
+     "text": "Nothing more. The condition at the wall fixes the flow.",
+     "reply": "It is fulfilled by infinitely many flows, each with its own lift."
+    },
+    {
+     "text": "Whether the lift is zero, as it must be without friction.",
+     "reply": "Without friction the drag is zero, not the lift. The lift is \\(\\rho_\\infty V_\\infty\\Gamma\\)."
+    }
+   ]
+  },
+  {
+   "ask": "An airfoil is at \\(25^\\circ\\) and deeply stalled. Someone computes its lift from potential flow with the Kutta condition. How does the result compare with the real mean lift?",
+   "choices": [
+    {
+     "text": "It is about right, because the trailing edge is still sharp.",
+     "reply": "The condition assumes that the flow is attached up to the edge. Here it has left the surface near the nose."
+    },
+    {
+     "text": "It is much too high.",
+     "reply": "The separated flow has a much smaller circulation than the attached flow of the calculation.",
+     "right": true
+    },
+    {
+     "text": "It is much too low, because the wake adds suction.",
+     "reply": "The wake adds some suction on the upper side, but far less than the attached flow around the nose would give."
+    }
+   ]
+  },
+  {
+   "ask": "A simulation starts an airfoil suddenly from rest, at a small angle. After 2 chords of travel the flow looks smooth and attached, and the author writes down the lift as the steady value. What do you say?",
+   "choices": [
+    {
+     "text": "This is fine, because the Kutta condition is fulfilled.",
+     "reply": "It is fulfilled almost from the start. The lift still grows, because the starting vortex is near."
+    },
+    {
+     "text": "The lift is too high, because the start gives an extra push.",
+     "reply": "The push from the added mass lasts only for the first moment. After that the lift is below its final value and grows."
+    },
+    {
+     "text": "The run is too short. The lift is still about a fourth too low.",
+     "reply": "The starting vortex still pushes the air at the airfoil down. Wagner’s function gives 76% of the final lift after 2 chords, and 90% only after {{v:w.90}} chords.",
+     "right": true
+    }
+   ]
+  }
  ]
 }

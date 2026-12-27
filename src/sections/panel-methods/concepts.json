@@ -1,0 +1,64 @@
+{
+ "try": [
+  "First over the middle of the chord, where \\(C_p\\) changes slowly: with 8 panels the circles between 10% and 90% of the chord already lie within 0.07 of the line. Last at the nose and close to the trailing edge, where \\(C_p\\) changes within a short distance.",
+  "About 80. The lowest \\(C_p\\) is \\(-8.2\\) with 400 panels. With 20 panels the largest suction at a control point is 60% of this, with 40 it is 83%, and with 80 it is 96%.",
+  "The one from \\(\\Gamma\\). At \\(4^\\circ\\) and with 20 panels its error is about 0.008. The value from the pressures is off by about 0.017.",
+  "No. At \\(4^\\circ\\) it is 0.019 with 20 panels, 0.0044 with 40 and 0.0009 with 80. In potential flow the drag is zero, so this is pure numerical error. It shows how well the pressures are resolved."
+ ],
+ "judge": [
+  {
+   "ask": "Your panel method with 40 panels gives \\(c_d=0.0044\\) for the NACA 2412 at \\(4^\\circ\\). A wind-tunnel test gives a drag of a similar size. What do you conclude?",
+   "choices": [
+    {
+     "text": "The method also predicts the drag.",
+     "reply": "It contains no friction. That the two numbers are of similar size is chance. With 80 panels the method gives 0.0009."
+    },
+    {
+     "text": "The number is the pressure drag, and friction has to be added.",
+     "reply": "In potential flow the pressure drag of a closed body is zero as well. The number is an error of the pressures and disappears with more panels."
+    },
+    {
+     "text": "The number is numerical error. It says nothing about the real drag.",
+     "reply": "The drag of this flow is zero. It falls to about a fourth when the number of panels is doubled, as an error of second order does.",
+     "right": true
+    }
+   ]
+  },
+  {
+   "ask": "The lift coefficient is 0.7394 with 40 panels, 0.7411 with 80 and 0.7415 with 160. A test at the same angle gives a value 7% lower. What brings the calculation closer to the test?",
+   "choices": [
+    {
+     "text": "More panels.",
+     "reply": "The last step changed the lift by only 0.0004. The numerical error is far smaller than the difference to the test."
+    },
+    {
+     "text": "A boundary-layer calculation that is coupled to the panel method.",
+     "reply": "The numerical error is small, so the rest is modeling error. The boundary layer lowers the circulation.",
+     "right": true
+    },
+    {
+     "text": "A more accurate solver for the linear equations.",
+     "reply": "Elimination leaves an error near round-off, many orders below the difference. The equations are solved well. They describe a flow without friction."
+    }
+   ]
+  },
+  {
+   "ask": "The computed \\(C_p\\) of an airfoil jumps up and down from panel to panel over the front part. The outline comes from a table with three decimals. What do you check first?",
+   "choices": [
+    {
+     "text": "The coordinates and the lengths of neighboring panels.",
+     "reply": "\\(C_p\\) follows the curvature of the surface. Rounded coordinates and uneven panels both give such wiggles.",
+     "right": true
+    },
+    {
+     "text": "Whether the boundary layer becomes turbulent there.",
+     "reply": "The method has no boundary layer. Nothing in it can show transition."
+    },
+    {
+     "text": "Whether the wiggles vanish at another angle of attack.",
+     "reply": "The solution for every angle is a sum of the same two solutions, on the same outline. The cause stays."
+    }
+   ]
+  }
+ ]
+}

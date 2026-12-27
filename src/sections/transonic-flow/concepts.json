@@ -1,0 +1,64 @@
+{
+ "judge": [
+  {
+   "ask": "An airfoil has a lowest \\(C_{p,0}=-0.90\\) at low speed. A report gives its lowest pressure at Mach 0.80 with the Prandtl–Glauert rule: \\(C_p=-1.50\\). Do you use it?",
+   "choices": [
+    {
+     "text": "Yes. The rule holds for \\(M_\\infty\\lt1\\).",
+     "reply": "It holds only while the <i>whole</i> flow is subsonic and the disturbances are small. The free stream alone does not decide."
+    },
+    {
+     "text": "No. The rule of Kármán and Tsien has to be used here.",
+     "reply": "It gives another number, \\(-2.14\\), but it also assumes a flow without supersonic regions and shocks."
+    },
+    {
+     "text": "No. The value lies far beyond the critical pressure.",
+     "reply": "At Mach 0.80 \\(C_{p,cr}=-0.43\\). The flow has a supersonic region and very likely a shock. A transonic computation or a test is needed.",
+     "right": true
+    }
+   ]
+  },
+  {
+   "ask": "An unswept wing has a supercritical section with 12% thickness that works at \\(c_l=0.5\\). Some air on it reaches the speed of sound at Mach 0.68. The design team wants to cruise at 0.76. Is this too fast?",
+   "choices": [
+    {
+     "text": "Yes. Above \\(M_{cr}\\) the wave drag is large.",
+     "reply": "A small supersonic region ends in a weak shock. Its loss grows with the third power of its strength, so the drag comes later."
+    },
+    {
+     "text": "Not by this number alone. \\(M_{dd}\\) is the one to check.",
+     "reply": "Korn’s rule gives \\(M_{dd}=0.78\\) for \\(\\kappa=0.95\\). Mach 0.76 is just below it. A test or a computation has to confirm the drag.",
+     "right": true
+    },
+    {
+     "text": "No. Wave drag begins only when the airplane reaches Mach 1.",
+     "reply": "It begins with the shocks on the wing, and it rises steeply near \\(M_{dd}\\), far below Mach 1."
+    }
+   ]
+  },
+  {
+   "ask": "A computation without friction puts the shock on an airfoil at 70% of the chord, a test at 60%. The Mach number ahead of the shock is 1.4. What do you suspect first?",
+   "choices": [
+    {
+     "text": "The interaction of the shock with the boundary layer.",
+     "reply": "Above about Mach 1.3 the shock separates a turbulent boundary layer. Separation moves the shock forward. Next comes a computation with friction.",
+     "right": true
+    },
+    {
+     "text": "The grid. More cells will move the shock to 60%.",
+     "reply": "More cells make the shock thinner. They do not bring in the boundary layer, and without it the shock stays too far back."
+    },
+    {
+     "text": "The test. The boundary layer is too thin to matter.",
+     "reply": "It is thin ahead of the shock. Behind it, separation makes it much thicker, and this changes the pressure over the whole section."
+    }
+   ]
+  }
+ ],
+ "try": [
+  "The supersonic region appears at Mach 0.84. The table shows a drag from Mach 0.86 on: 0.0002 there, 0.0014 at 0.87, 0.0048 at 0.88.",
+  "At the trailing edge, which it reaches at about Mach 0.91. The drag then levels off at 0.037. The table can show a little more than 1, because in the model the shock then stands just behind the edge.",
+  "At about Mach 0.805. The shock is again at 73% of the chord. The drag is not the same: 0.0037 instead of 0.0014. The page on small disturbances gives the rule, which leads to Mach 0.807.",
+  "At 6% and Mach 0.60 they agree: \\(-0.194\\) and \\(-0.191\\). At Mach 0.80 the model has 12% more suction, and at 0.87 it has \\(-0.540\\) against \\(-0.310\\). Past the critical Mach number the linear rule is no longer useful."
+ ]
+}

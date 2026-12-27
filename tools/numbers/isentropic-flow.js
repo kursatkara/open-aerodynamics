@@ -25,4 +25,6 @@ module.exports = ({ GAS, FIG, near, shown, mid, answers }) => {
   shown('p1.T', 300 * exp(log(0.2) / 3.5)); shown('p1.x', exp(log(0.2) / 3.5)); shown('p1.ds', cp * log(215 / 300) + R * log(5)); shown('p2.a', a(293.15)); shown('p2.h', a(293.15, 5 / 3, 2077)); shown('p2.r', sqrt(5 / 3 * 2077 / 1.4 / 287)); shown('p3.s', k); shown('p3.a', a(216.7)); shown('p3.M', M3); shown('p3.mu', asin(1 / M3) * 180 / PI);
   shown('p4.r', T0(0.82)); shown('p4.T0', 223.3 * T0(0.82)); shown('p4.pr', P0(0.82)); shown('p4.p0', 26.5 * P0(0.82)); shown('p5.p', 1.29575); shown('p5.r', P0(0.65)); shown('p5.e', 100 * (1 - 0.29575 / (P0(0.65) - 1))); shown('p6.r', P0(0.6)); shown('p6.x', p6); shown('p6.q', P0(0.6) / p6); shown('p6.M', M6);
   shown('p7.w', 2000); shown('p7.g', w); shown('p7.l', w / 100); shown('p8.c', 8.2); shown('p8.T', 1804); shown('p8.v', hot(6)); shown('p8.p', 100 * (1 - hot(6) / 1804));
+  // concepts.json: the numbers in the answers to "Try this" and in the questions of judgment
+  { const M = (m, c) => Mof(P0(m) / (1 + 0.7 * m * m * c)); near(M(0.25, -8), 0.85, 6e-3, 'judge 1'); near(M(0.25, -10.2), 1, 6e-3, 'judge 1, speed of sound'); near((0.95 - 0.82) * a(223.3), 39, 0.5, 'judge 2'); }
 };

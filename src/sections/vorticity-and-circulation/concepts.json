@@ -1,0 +1,71 @@
+{
+ "try": [
+  [
+   "Yes. The vorticity is \\(-1\\) 1/s, so each element turns clockwise with 0.5 rad/s, although the streamlines are straight.",
+   "It keeps its shape and only turns. The streamlines are circles, as in a solid body.",
+   "They are hyperbolas between the two lines \\(y=\\pm x\\). The element does not turn. For \\(a>0\\) it is stretched along \\(y=x\\) and pressed together along \\(y=-x\\).",
+   "As soon as \\(b\\) is negative. They are long ellipses first, and circles at \\(b=-1\\). At \\(b=0\\) they are straight lines."
+  ],
+  [
+   "The largest speed doubles, from 29.6 to 59.2 m/s with the preset \\(\\Gamma\\). The pressure drop in the center becomes four times as large, because it is proportional to \\((\\Gamma/r_c)^2\\).",
+   "To about two core radii. There the speeds of the two models differ by less than 1%.",
+   "Those with the largest pressure drop, that is with a large \\(\\Gamma\\) and a thin core. Vortices from wing tips and flap edges of heavy airplanes at low speed are the usual ones."
+  ]
+ ],
+ "judge": [
+  {
+   "ask": "In a steady plane flow, smoke moves in circles around a point. A classmate says: “So the air elements turn, and the flow has vorticity.” What would settle the question?",
+   "choices": [
+    {
+     "text": "Nothing more is needed. Circular streamlines mean vorticity.",
+     "reply": "Outside its core a line vortex has circular streamlines and no vorticity. The path of an element does not show whether it turns."
+    },
+    {
+     "text": "The speed at several distances from the center.",
+     "reply": "If the speed grows in proportion to \\(r\\), the air turns like a solid. If it falls with \\(1/r\\), the elements do not turn.",
+     "right": true
+    },
+    {
+     "text": "The pressure in the center.",
+     "reply": "It is below \\(p_\\infty\\) in both cases, because the air needs a force toward the center on every circular path."
+    }
+   ]
+  },
+  {
+   "ask": "Behind a wing, the circulation around curves of growing size about the tip vortex is 100, 130 and 150 m²/s. How do you read this?",
+   "choices": [
+    {
+     "text": "The data are wrong. The circulation of a vortex does not depend on the curve.",
+     "reply": "This holds only if there is no vorticity between the curves. Close behind a wing there is."
+    },
+    {
+     "text": "The vortex becomes stronger with the distance from its center.",
+     "reply": "A larger curve counts more only if it encloses more vorticity. The distance alone adds nothing."
+    },
+    {
+     "text": "There is vorticity between the curves, for example in a wake that has not yet rolled up.",
+     "reply": "By Stokes’ theorem the difference between two curves is the vorticity in the area between them.",
+     "right": true
+    }
+   ]
+  },
+  {
+   "ask": "A report on a tornado uses Bernoulli’s equation from far away to the center. The air is at rest there, so the report finds \\(p=p_\\infty\\) in the center. What is right?",
+   "choices": [
+    {
+     "text": "The pressure is lowest in the center. The equation may not be used across the core.",
+     "reply": "In the core the constant differs from streamline to streamline. The pressure falls all the way to the center. For a Rankine vortex it is \\(\\rho V_c^2\\) below \\(p_\\infty\\).",
+     "right": true
+    },
+    {
+     "text": "The report is right, because the speed is zero at both places.",
+     "reply": "Then nothing would hold the air on its circles. It needs a pressure that falls toward the center."
+    },
+    {
+     "text": "The pressure is highest in the center, because the speed is lowest there.",
+     "reply": "This would push the air outward. The core has vorticity, and Bernoulli’s equation does not connect its streamlines."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,64 @@
+{
+ "try": [
+  "Both points lie on each other and move along the dashed curve. \\(M\\) and \\(Re\\) grow in proportion to the speed, so \\(M/Re\\) stays the same. The path is curved only because the axis of \\(Re\\) is logarithmic.",
+  "The speed of sound falls from 340 to 295 m/s, so \\(M\\) rises by 15%. The density falls to 30% of its value at sea level, the viscosity only to 79%. So \\(Re\\) falls to 37%.",
+  "Straight to the left. \\(Re\\) is proportional to the length, and \\(M\\) does not contain it.",
+  "Near 13.5 km, at every speed. There \\(\\mu/\\rho\\) is four times its value at sea level. The Mach number is still different: at 200 m/s it is 0.68 in flight and 0.59 in the tunnel, because the cold air has a lower speed of sound."
+ ],
+ "judge": [
+  {
+   "ask": "A 1:10 model of a light airplane is tested in sea-level air at the landing speed of the airplane, 40 m/s. The Reynolds number is 0.41 million in the test and 4.1 million in flight. What would you take over for the airplane?",
+   "choices": [
+    {
+     "text": "Every coefficient, because the Mach numbers agree.",
+     "reply": "The Mach number is only 0.12 and hardly matters here. The drag and the largest lift depend on \\(Re\\), which is ten times too small."
+    },
+    {
+     "text": "The lift at small \\(\\alpha\\), but not the largest lift and not the drag.",
+     "reply": "With attached flow the lift hardly depends on \\(Re\\). Stall and friction do, so these two need a test at a higher \\(Re\\) or a correction.",
+     "right": true
+    },
+    {
+     "text": "Nothing, because the Reynolds numbers differ.",
+     "reply": "This is too strict. While the flow is attached on both, \\(C_L\\) at a small \\(\\alpha\\) hardly depends on \\(Re\\)."
+    }
+   ]
+  },
+  {
+   "ask": "A pressurized tunnel gives a model of an airliner the Reynolds number of cruise, but at \\(M=0.2\\). The airliner cruises at \\(M=0.80\\). May the measured drag coefficient be used for cruise?",
+   "choices": [
+    {
+     "text": "No, the Mach number is missing.",
+     "reply": "At \\(M=0.80\\) the density changes strongly, and shocks can form on the wing. A test at \\(M=0.2\\) shows neither.",
+     "right": true
+    },
+    {
+     "text": "Yes, because the drag depends on \\(Re\\).",
+     "reply": "It depends on \\(Re\\) and on \\(M\\). Only below \\(M\\approx0.3\\) does the Mach number drop out."
+    },
+    {
+     "text": "No, a model never has the coefficients of the airplane.",
+     "reply": "It has them if the shape, the attitude, \\(Re\\) and \\(M\\) all agree. Here one of them does not."
+    }
+   ]
+  },
+  {
+   "ask": "At an airfield the pressure altitude is 1500 m, and it is 35 °C. A pilot takes the length of the take-off from a table for the standard atmosphere at 1500 m. What do you say?",
+   "choices": [
+    {
+     "text": "The table is right, because the pressure altitude describes the day.",
+     "reply": "It describes the pressure only. The standard atmosphere has 5 °C at 1500 m, so this air is thinner than the table assumes."
+    },
+    {
+     "text": "The real take-off is shorter, because warm air gives more lift.",
+     "reply": "At the same pressure warm air has a lower density. The airplane needs a higher true airspeed for the same lift."
+    },
+    {
+     "text": "The real take-off is longer. The density altitude has to be used.",
+     "reply": "It is about 2500 m. The wing, the engine and the propeller feel the density.",
+     "right": true
+    }
+   ]
+  }
+ ]
+}

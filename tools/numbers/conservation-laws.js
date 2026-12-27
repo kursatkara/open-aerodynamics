@@ -14,4 +14,8 @@ module.exports = ({ FIG, near, shown, mid, answers }) => {
   // the drone: power against diameter with the disk of above, until 150 W are reached
   const W7 = 3 * 9.80665, pw = (d, T = W7) => T * find(0, T / (PI * d * d)), v7 = 150 / W7; let d7 = 0.1; while (pw(d7) > 150) d7 += 2e-6; shown('p7.T', W7); shown('p7.v', v7); shown('p7.A', PI * d7 * d7); shown('p7.d', d7); shown('p7.big', 100 * (1 - pw(1.1 * d7) / 150)); shown('p7.light', 100 * (1 - pw(d7, 0.9 * W7) / 150)); near(100 * (1 - sqrt(0.5)), 29, 0.5, 'power with twice the area'); near(sqrt(0.5), 0.71, 0.005, 'diameter of the wake in hover');
   answers([[p1 / 1000, F], [9.8, 19.6 * sqrt(3) / 2], [D3, D3 / 220.5], [v4, T * v4], [t5, 1.225 * 0.4 * t5], [25, 10 / 3], [v7, d7]]);
+  // the duct: the speed from equal volumes per second, by bisection
+  { let a = 0, b = 100; for (let i = 0; i < 60; i++) { const c = (a + b) / 2; if (0.2 * c < 0.5 * 10) a = c; else b = c; } shown('duct.V', a); shown('duct.Q', 0.2 * a); shown('duct.m', 1.225 * 0.2 * a); }
+  // concepts.json: the numbers typed in the questions of judgment. The jet of a fan, the propeller of 0.25 m
+  near(61, 0.5 * 1.225 * 100, 0.5, 'dynamic pressure of the jet'); near(91, 10 * find(0, 10 / (PI / 64)), 0.5, 'ideal power for 10 N');
 };
