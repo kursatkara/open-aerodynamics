@@ -8,7 +8,7 @@
          of u and w above the landing spot at the multiples of df (in U/H), sway = difference of u between the two sides of the deck, means of five values, every 5 DT.
          rotor = means and standard deviations of what a rotor (radius 1.35 H, z = 1.25, y = 0, -0.5, ...) feels: T = w for the thrust, L and M = roll
          and pitch, V = wind speed in its plane, fT = frequency * spectrum of T, t = T every DT; point = fluctuation of w at one point.
-         pod = modes of u and v at z = 0.75. a0, a15, a30, a45 = wind angle, t0 = turbulent wind, b0 = finer mesh. An angle means wind from starboard. */
+         pod = modes of u and v at z = 0.75. a0, a30, a45 = wind angle, t0 = turbulent wind, b0 = finer mesh. An angle means wind from starboard. */
 const SHIP = (() => {
   const S = /*STEP*/, C = /*CASES*/, H = /*GRID*/, { floor, max, min } = Math;
   const bytes = s => { const b = atob(s), a = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) a[i] = b.charCodeAt(i); return a.buffer; };

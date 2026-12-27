@@ -2418,7 +2418,7 @@
       "slug": "flight-deck",
       "title": "Flight Deck",
       "summary": "Turn the wind, look at the airwake from above and place a helicopter in it.",
-      "description": "Interactive airwake of a simple ship from our large-eddy simulations: turbulence, vertical wind and lost wind speed above the flight deck for seven wind angles, with moving tracers and the wind through a rotor.",
+      "description": "Interactive airwake of a simple ship from our large-eddy simulations: turbulence, vertical wind and lost wind speed above the flight deck for five wind angles, with moving tracers and the wind through a rotor.",
       "image_alt": "The airwake of a simple ship seen from above with the rotor disk of a helicopter",
       "section": "wind-over-the-deck",
       "scripts": [
@@ -2429,7 +2429,7 @@
       "slug": "hover-in-airwake",
       "title": "Hover in the Airwake",
       "summary": "Hold a helicopter behind the hangar and see how the gusts, the wind angle and the pilot decide about height and work.",
-      "description": "Interactive hover of a helicopter in the airwake of a simple ship: change of thrust, height, correction by the pilot and motion of the deck, for five winds from our large-eddy simulations.",
+      "description": "Interactive hover of a helicopter in the airwake of a simple ship: change of thrust, height, correction by the pilot and motion of the deck, for four winds from our large-eddy simulations.",
       "image_alt": "Thrust, height and pilot correction of a helicopter behind the hangar of a ship over time",
       "section": "helicopter-in-the-airwake",
       "scripts": [
