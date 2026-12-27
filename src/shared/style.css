@@ -50,6 +50,8 @@ input:focus-visible,button:focus-visible,select:focus-visible,summary:focus-visi
 .bar .btn:hover{border-color:currentColor}.bar .btn:hover:not([aria-pressed=true]){color:var(--bar-ink)}.bar :focus-visible{outline-color:var(--bar-ink)}
 .brand{display:flex;align-items:center;gap:9px;font:600 18px/1 var(--f-display);color:var(--bar-ink);text-decoration:none;white-space:nowrap}.brand img{display:block;border-radius:3px}
 .menu{display:flex;gap:18px;margin-right:auto}
+/* the logo of the university: always the official file, on white, so that it is the same in every design */
+.univ{flex:none;display:flex;align-items:center;background:#fff;padding:5px 9px;border:0;border-radius:3px;cursor:pointer}.univ img{display:block;height:30px;width:auto}
 .menu a{color:color-mix(in srgb,var(--bar-ink) 82%,var(--bar-bg));text-decoration:none;font-weight:600;font-size:15px;padding:8px 0}.menu a:hover{color:var(--bar-ink);text-decoration:underline}
 .menu a[aria-current]{color:var(--bar-ink);box-shadow:inset 0 -3px 0 currentColor}
 #bMenu{border-color:transparent;font-size:15px;padding:0 4px 0 8px;gap:2px}#bMenu .short{display:none}#bMenu.on,[data-here=Topics] #bMenu{box-shadow:inset 0 -3px 0 currentColor}#bMenu[aria-expanded=true]{border-color:currentColor}#bMenu[aria-expanded=true] svg{transform:rotate(180deg)}
@@ -238,6 +240,7 @@ body[data-drop]::after{content:"";position:fixed;z-index:31;background:var(--acc
 .opts .btn[aria-pressed=true]{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2.5px var(--ink)}.opts .btn svg{width:26px;height:26px}
 .opts .btn.color i{display:block;width:26px;height:26px;border-radius:50%}
 .look{position:fixed;z-index:34;right:max(8px,env(safe-area-inset-right));top:calc(var(--bar) + env(safe-area-inset-top) + 6px);width:min(372px,calc(100vw - 16px));max-height:calc(100dvh - var(--bar) - 90px);overflow:auto;background:var(--bg);border:1px solid var(--ink);box-shadow:0 3px 16px rgb(0 0 0/.2);padding:14px 16px 16px;display:flex;flex-direction:column;gap:12px}
+.who{gap:8px;line-height:1.45}.who p{margin:0}.who b{font:600 20px/1.3 var(--f-display)}.who ul{list-style:none;margin:0;padding:8px 0 0;border-top:1px solid var(--line)}.who li a{display:block;padding:7px 0}
 .look h2{font-size:15px;font-family:var(--f-body)}.look .set{display:flex;flex-direction:column;gap:6px}.look .seg{flex-wrap:wrap}.look .seg .btn{height:40px;flex:1 0 auto}
 .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.cards button{border:1px solid var(--line);background:none;color:var(--ink);padding:4px 4px 6px;font:600 12px/1.2 var(--f-body);cursor:pointer;display:flex;flex-direction:column;gap:5px;border-radius:0}
 .cards button[aria-pressed=true]{box-shadow:0 0 0 2.5px var(--ink)}.cards i{display:block;height:52px;border:1px solid var(--line);position:relative;overflow:hidden}
@@ -261,12 +264,17 @@ body[data-dock=t] .tune{top:calc(var(--bar) + var(--th,54px) + 20px)}body[data-d
 @media (max-width:760px){.ins .two{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(110px,30%) minmax(0,1fr)}}
 
 /* where the bar is full, its links are in the list of topics */
-@media (max-width:1240px){body.reader .menu{display:none}body.reader #bMenu{margin-right:auto}body.reader :is(#bSearch,#bLook) span{display:none}.bar{gap:4px 12px}body.reader #bMenu .long{display:none}body.reader #bMenu .short{display:inline}body.reader .sitemap .also{display:flex}}
+@media (max-width:1360px){body.reader .menu{display:none}body.reader #bMenu{margin-right:auto}body.reader :is(#bSearch,#bLook) span{display:none}.bar{gap:4px 12px}body.reader #bMenu .long{display:none}body.reader #bMenu .short{display:inline}body.reader .sitemap .also{display:flex}}
 @media (max-width:920px){body.reader .brand span{display:none}.sitemap .cols{grid-template-columns:repeat(2,minmax(0,1fr))}.bar{gap:4px 8px}}
-@media (max-width:760px){.menu{display:none}#bMenu{margin-right:auto}#bMenu .long{display:none}#bMenu .short{display:inline}.sitemap .also{display:flex}}
+@media (max-width:930px){.menu{display:none}#bMenu{margin-right:auto}#bMenu .long{display:none}#bMenu .short{display:inline}.sitemap .also{display:flex}}
 
 @media (max-width:980px){#bLook span{display:none}}
-@media (max-width:360px){.brand span{display:none}}
+@media (max-width:470px){.brand span{display:none}}
+
+/* where the bar of a section has no room left, the logo is on the other pages only */
+@media (max-width:699px){body.reader .univ{margin-left:auto}}
+@media (max-width:469px){body.begin .univ{display:none}}
+@media (max-width:359px){body.reader .univ{display:none}}
 
 /* ---------- narrow screens: the notes reflow, the pen is off ---------- */
 @media (max-width:699px){

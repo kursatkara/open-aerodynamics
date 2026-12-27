@@ -3,6 +3,24 @@
   "tagline": "Interactive lessons from fundamentals to research",
   "author": "Kursat Kara",
   "affiliation": "Oklahoma State University",
+  "who": {
+    "name": "Kursat Kara, Ph.D.",
+    "title": "Associate Professor",
+    "lab": "Director, Kara Aerodynamics Research Laboratory",
+    "unit": "School of Mechanical and Aerospace Engineering",
+    "college": "College of Engineering, Architecture and Technology",
+    "courses": "Developed for MAE 3293 & MAE 5010",
+    "links": [
+      ["Lab website", "https://www.kursatkara.com/"],
+      ["Faculty profile", "https://experts.okstate.edu/kursat.kara"],
+      ["Open Aerodynamics on GitHub", "https://github.com/kursatkara/open-aerodynamics"],
+      ["Mechanical and Aerospace Engineering", "https://ceat.okstate.edu/mae"],
+      ["College of Engineering, Architecture and Technology", "https://ceat.okstate.edu/"],
+      ["Oklahoma State University", "https://go.okstate.edu/"],
+      ["OSU Library", "https://library.okstate.edu/"]
+    ]
+  },
+  "courses": "These materials were developed for MAE 3293 Fundamentals of Aerodynamics and MAE 5010 Data-Driven Methods in Aerospace Engineering at Oklahoma State University. They also cover advanced and research topics beyond the two courses.",
   "base": "https://kursatkara.github.io/open-aerodynamics/",
   "repo": "https://github.com/kursatkara/open-aerodynamics",
   "branch": "master",
