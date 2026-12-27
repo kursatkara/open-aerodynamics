@@ -7,7 +7,8 @@
      shown(k, x)    fails unless the printed number k is x rounded to its digits
      mid(f, a, b)   an integral by the midpoint rule
      answers(l)     the answers of the practice problems, [[part 1, part 2], ...], to 0.06% or, with a second argument, that fraction
-     node tools/check-numbers.js [slug] */
+     node tools/check-numbers.js [slug]
+   The word start in place of a slug tests the pages "Start here", and tables the generated tables in src/shared (tools/numbers/tables.js). */
 const fs = require('fs'), path = require('path'), { sections, load, ROOT } = require('./build.js'), { abs } = Math, bad = []; let n = 0;
 for (const S of sections.filter(s => !process.argv[2] || s.slug === process.argv[2])) {
   const L = load(S), { v } = L, P = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/sections', S.slug, 'practice.json'), 'utf8')), asked = new Set();
@@ -24,4 +25,5 @@ if (!process.argv[2] || process.argv[2] === 'start') {      // the pages "Start 
   const mid = (f, a, b, N = 4000) => { let s = 0; const h = (b - a) / N; for (let i = 0; i < N; i++) s += f(a + (i + 0.5) * h); return s * h; };
   require('./numbers/start.js')({ AF, near, shown, mid, extra: k => v[k] }); near(times.above < times.below - 0.05, true, 0, 'the air above the wing arrives first');
 }
+if (!process.argv[2] || process.argv[2] === 'tables') { const seed = +(process.argv[3] || 1); require('./numbers/tables.js')({ seed, near: (a, b, tol, t) => { n++; if (!(abs(a - b) <= tol)) bad.push(`tables, seed ${seed}: ${t}: ${a}, expected ${b}`); } }); }
 if (bad.length) { console.error(bad.join('\n')); process.exit(1); } console.log(`check-numbers: ${n} comparisons passed`);

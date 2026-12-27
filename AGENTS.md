@@ -92,6 +92,10 @@ For people and AI agents who edit this repository.
 - What can be dragged also needs a control or a number field (`f.fields`). The address of a playground holds the values that differ from the first ones
   (`#AR=12&taper=0.1`), under the names of the parameters. **Do not rename a parameter or a choice after it is published**, or links to cases lose it.
 - A typed number is used on Enter or when the field is left, and a message says when it was out of range.
+- `tools/numbers/playgrounds.js` calculates results of playgrounds with formulas of their own a second time, without the code of the site, and compares them with the
+  table that the reader sees. A new playground with its own formulas gets two or three cases there.
+- Tables written by `tools/make-*.js` (`polars.js`, `growth.js`, `modes.js`, `porous.js`, `surrogates.js`) end with a seal (`tools/seal.js`), so a cell changed by hand is
+  found. `node tools/check-numbers.js tables [seed]` tests the seals and calculates some points again (about 10 s). After a change to a solver, run the script again.
 - `tools/check-finding.js` tests all of this.
 
 ## Workflow

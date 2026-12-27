@@ -41,7 +41,7 @@ else {
     w.on('error', e => { console.error(e); process.exit(1); });
     w.on('message', ({ job, out }) => { const l = Object.keys(out).map(Number).sort((a, b) => a - b); data[[job.code, job.Re / 1e6, job.trip].join(' ')] = Object.fromEntries(l.map(a => ['a' + a, out[a]])); const miss = []; for (let a = l[0]; a <= l[l.length - 1]; a++) if (!out[a]) miss.push(a); console.log(job.code, job.Re, job.trip, 'from', l[0], 'to', l[l.length - 1], miss.length ? 'without ' + miss : ''); next(); if (!--left) done(); }); next();
   }
-  const done = () => { const keys = Object.keys(data).sort(); fs.writeFileSync(path.join(__dirname, '../src/shared/polars.js'), `/* Written by tools/make-polars.js with viscous.js: solutions of the coupled equations. Do not edit.
+  const done = () => { const keys = Object.keys(data).sort(); require('./seal.js').write(path.join(__dirname, '../src/shared/polars.js'), `/* Written by tools/make-polars.js with viscous.js: solutions of the coupled equations. Do not edit.
    POLARS.data['2412 3 free'].a4 = NACA 2412, Re = 3 million, free transition, α = 4°: cl, cm (quarter chord), cd (Squire and Young), cf (friction
    drag), xt = transition on the upper and the lower side, and for each side the speed ue, 10⁴ θ/c and H at the places POLARS.x. */
 const POLARS = { x: ${JSON.stringify(X)}, data: {\n${keys.map(k => JSON.stringify(k) + ':' + JSON.stringify(data[k])).join(',\n')}\n} };

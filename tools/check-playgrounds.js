@@ -3,7 +3,7 @@
    level flight or for long records, the ground in an entry, and drawings in proportion. Then, for every playground: the text under the figure without
    scripts, the warnings at a limit, the address of a case, typed values, and that nothing can be changed by dragging alone. The formulas are compared
    with separate calculations in tools/numbers/playgrounds.js.   node tools/check-playgrounds.js [slug ...] */
-const path = require('path'), { chromium } = require('playwright'), { OUT, site, sections, load } = require('./build.js'), { serve } = require('./serve.js');
+const path = require('path'), { chromium } = require('playwright'), { OUT, site, sections, load, loadPlay } = require('./build.js'), { serve } = require('./serve.js');
 const bad = [], only = process.argv.slice(2), take = s => !only.length || only.includes(s); let done = 0; const ok = (c, t) => { done++; if (!c) bad.push(t); }, near = (a, b, tol, t) => ok(Math.abs(a - b) <= tol, `${t}: ${a}, expected ${b}`);
 
 /* ---------- playgrounds: say(v) = all words of the figure and the note, marks(v) = what is drawn ---------- */
@@ -33,6 +33,12 @@ const TESTS = {
     for (const [x, y] of [[2, 0], [0, 2], [1.2, 1.6], [4, 3], [0, 0]]) { const l = (await marks({ x, y, z: 0.5 })).filter(m => m.pts && m.pts.length > 20).map(m => { const X = m.pts.map(p => p[0]), Y = m.pts.map(p => p[1]), [a, b, c, d] = [Math.min(...X), Math.max(...X), Math.min(...Y), Math.max(...Y)]; return { x: (a + b) / 2, y: (c + d) / 2, w: b - a, h: d - c }; }).filter(q => q.y > 560 && Math.abs(q.w - q.h) < 1.5 && q.x < 700);
       ok(l.length === 2, `two circles: ${l.length}`); if (l.length === 2) { near(Math.hypot(l[0].x - l[1].x, l[0].y - l[1].y) / (l[0].w / 2), Math.hypot(x, y), 0.03, `rotors at ${x}, ${y}`); ok(l.every(q => q.y - q.h / 2 > 570 && q.y + q.h / 2 < 850), `the rotors at ${x}, ${y} leave their place`); } } }
 };
+
+/* ---------- the formulas of the playgrounds against separate calculations ---------- */
+{ const made = {}, get = slug => made[slug] || (made[slug] = loadPlay(site.playgrounds.find(P => P.slug === slug))), facts = (slug, v) => { const L = get(slug); return L.build(L.list[0].id, v, null, []).facts; }, number = t => parseFloat(String(t).replace(/−/g, '-').replace(/[^\d.eE-]/g, m => (m === '-' ? m : ' ')).replace(/(\d) (?=\d{3}\b)/g, '$1').trim().split(/\s+/)[0]);
+  const find = (slug, v, name, k = 0) => { const l = facts(slug, v).filter(q => q[0].trim() === name); if (!l[k]) throw new Error(`${slug}: no result "${name}"`); return l[k][1]; };
+  if (!only.length || only.some(s => site.playgrounds.some(P => P.slug === s))) require('./numbers/playgrounds.js')({ setup: (slug, f) => f(get(slug).list[0].theory), value: (slug, v, name) => number(find(slug, v, name)),
+    shown: (slug, v, name, x, tol, k) => { if (!take(slug)) return; const t = find(slug, v, name, k), y = number(t), d = (/\.(\d+)/.exec(t) || ['', ''])[1].length; near(y, x, tol === undefined ? 0.501 * 10 ** -d : tol, `${slug} at ${JSON.stringify(v).slice(0, 90)}, ${name}`); } }); }
 
 /* ---------- figures in sections ---------- */
 const lib = s => load(sections.find(S => S.slug === s)).FIG, points = d => [...d.matchAll(/(-?[\d.]+)[ ,](-?[\d.]+)/g)].map(m => [+m[1], +m[2]]);

@@ -32,7 +32,7 @@ else (async () => {
   const seen = await all(optima.map(o => o.slice(3))); optima.forEach((o, i) => o.push(seen[i] ? +(1e4 * seen[i][3] / seen[i][4]).toFixed(1) : null)); console.log(optima.map(o => o.join(' ')).join('\n'));
   // from 20 runs on, the optimum is computed with the solver, added to the data, and the networks are trained again
   let T = train.slice(0, 20); const loop = []; for (let k = 0; k < 8; k++) { const o = best(three(T), IN), [r] = await all([o.slice(1)]); loop.push([T.length, +o[0].toFixed(1), ...o.slice(1), r ? +(1e4 * r[3] / r[4]).toFixed(1) : null]); if (r) T = [...T, r]; } console.log(loop.map(o => o.join(' ')).join('\n')); pool.forEach(w => w.terminate());
-  fs.writeFileSync(dir + 'surrogates.js', `/* Written by tools/make-surrogates.js with viscous.js and mlp.js. Do not edit. Each run is [α in degrees, camber m, thickness t, cl, drag in counts],
+  require('./seal.js').write(dir + 'surrogates.js', `/* Written by tools/make-surrogates.js with viscous.js and mlp.js. Do not edit. Each run is [α in degrees, camber m, thickness t, cl, drag in counts],
    1 count = 0.0001. train, test: runs in the box 0..10 degrees, m = 0..0.06, t = 0.09..0.18; lost: where the solver found no solution. family: 8 airfoils
    at 11 angles. foils: polars [α, cl, counts]. nets[n]: three networks for lift (l) and three for drag (d) from the first n runs of train, each with one
    hidden layer of 8 units: value = m + s * output. optima: [n, box, predicted lift/drag, α, m, t, lift/drag from the solver]; the box "out" is 0..14
