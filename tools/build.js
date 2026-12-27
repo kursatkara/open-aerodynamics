@@ -235,8 +235,11 @@ async function main(only = []) {      // only = slugs of the sections whose page
   for (const f of ['aero.js', 'eq.js']) asset(f, rd('src/shared/' + f)); asset('mathjax.js', fs.readFileSync(require.resolve('mathjax/es5/tex-svg-full.js')));      // for the toolbox, loaded when they are needed
   write('manifest.webmanifest', JSON.stringify({ name: site.name, short_name: site.name, description: site.tagline, start_url: './index.html', scope: './', display: 'standalone', background_color: '#fcfcfb', theme_color: '#fcfcfb', icons: [{ src: 'assets/icon.svg', sizes: 'any', type: 'image/svg+xml' }, { src: 'assets/icon-180.png', sizes: '180x180', type: 'image/png' }, { src: 'assets/icon-512.png', sizes: '512x512', type: 'image/png' }] }, null, 1));
   const MJ = await require('mathjax').init({ loader: { load: ['input/tex', 'output/svg', '[tex]/boldsymbol'] }, tex: { packages: { '[+]': ['ams', 'boldsymbol'] } }, svg: { fontCache: 'local' } }), A = MJ.startup.adaptor;
+  /* the same expression as MathML, for screen readers and for programs that read the page, with its TeX beside it. The drawing is hidden from them. It stands
+     before the drawing: behind it, Chromium breaks some lines at another word */
+  const mathml = (src, display) => MJ.tex2mml(src, { display }).replace(/\n\s*/g, '').replace(/ data-[\w-]+="[^"]*"/g, '').replace(/^<math([^>]*)>([\s\S]*)<\/math>$/, (m, a, b) => `<math${a}><semantics><mrow>${b}</mrow><annotation encoding="application/x-tex">${esc(src.replace(/\s+/g, ' ')).replace(/>/g, '&gt;')}</annotation></semantics></math>`);
   const set = (html, where) => {
-    const bad = [], one = (tex, display) => { const src = tex.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').replace(/−/g, '-').trim(), s = A.outerHTML(MJ.tex2svg(src, { display })); if (/data-mjx-error|merror/.test(s)) bad.push(src); return s.replace('<svg ', `<svg aria-label="${esc(src.replace(/\s+/g, ' ')).replace(/>/g, '&gt;')}" `); };
+    const bad = [], one = (tex, display) => { const src = tex.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').replace(/−/g, '-').trim(), s = A.outerHTML(MJ.tex2svg(src, { display })); if (/data-mjx-error|merror/.test(s)) bad.push(src); return s.replace('<svg ', () => `<mjx-assistive-mml display="${display ? 'block' : 'inline'}">${mathml(src, display)}</mjx-assistive-mml><svg aria-hidden="true" `).replace(' role="img"', '').replace(' focusable="false"', '').replace(/ xmlns(:xlink)?="[^"]*"/g, '').replace(/ xlink:href=/g, ' href=').replace(/ data-(c|latex|mml-node(?!="mtable"))="[^"]*"/g, ''); };
     // an expression in a line of text: one longer than 30 ex may break after a relation sign, and punctuation stays with it
     const inline = (before, tex, after) => {
       let parts = [one(tex, false)];
@@ -247,7 +250,10 @@ async function main(only = []) {      // only = slugs of the sections whose page
     };
     html = html.replace(/([(“]*)\\\(([\s\S]*?)\\\)([.,;:!?)”’%]*)/g, (m, before, tex, after) => inline(before, tex, after));
     html = html.replace(/\\\[([\s\S]*?)\\\]/g, (m, t) => one(t, true)); if (bad.length) throw new Error(`${where}: TeX errors in\n${bad.join('\n')}`);
-    const ids = new Map(); return html.replace(/MJX-(\d+)-/g, (m, n) => { if (!ids.has(n)) ids.set(n, ids.size + 1); return `MJX-${ids.get(n)}-`; });      // numbered by page, so that one page does not change with another
+    // every letter is drawn once on a page: its outline is taken out of the expressions and kept at the start of the page
+    const glyphs = new Map(); html = html.replace(/<path id="MJX-\d+-(TEX-[\w-]+)" d="([^"]*)"><\/path>/g, (m, k, d) => { if (glyphs.has(k) && glyphs.get(k) !== d) throw new Error(`${where}: two outlines of ${k}`); glyphs.set(k, d); return ''; }).replace(/<defs><\/defs>/g, '').replace(/"#MJX-\d+-TEX-/g, '"#TEX-');
+    if (!glyphs.size) return html; if (!/<body[^>]*>/.test(html)) throw new Error(`${where}: no place for the letters`);
+    return html.replace(/<body[^>]*>/, m => `${m}\n<svg class="glyphs" aria-hidden="true" width="0" height="0"><defs>${[...glyphs].map(([k, d]) => `<path id="${k}" d="${d}"/>`).join('')}</defs></svg>`);
   };
   MJ.tex2svg('x'); set.css = asset('math.css', A.textContent(MJ.svgStylesheet()));
   for (const S of sections) for (const [, id, t] of rd(`src/sections/${S.slug}/section.html`).replace(/<!--[\s\S]*?-->/g, '').matchAll(/<section class="page[^"]*" id="([\w-]+)" data-title="([^"]*)"/g)) if (t !== S.title && !/^n-(practice|questions|judge)/.test(id) && !/^Key equations/.test(t)) words.push([t, `learn/${S.slug}.html#${id}`, 'Page', S.title, themeOf(S.part).cls, '']);
