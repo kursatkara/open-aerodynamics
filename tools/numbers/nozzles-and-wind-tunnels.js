@@ -28,4 +28,7 @@ module.exports = ({ GAS, FIG, near, num, shown, answers }) => {
   shown('p4.M', b4.M); shown('p4.q', b4.k.p0); shown('p4.a', 3 * b4.k.p0); shown('p4.Me', b4.Me); shown('p4.e', at(b4.Me, 1, 1).p); shown('p4.p', b4.p); shown('p5.m', m5); shown('p5.M', M5); shown('p5.V', e5.V); shown('p5.pe', e5.p / 1e3); shown('p5.vac', F5 / 1e3); shown('p5.sl', (F5 - 101.3e3 * 0.04) / 1e3); shown('p5.d', 101.3 * 0.04);
   shown('p6.r', k6.p0); shown('p6.a', 1 / k6.p0); shown('p6.p', 101.3 / k6.p0); shown('p7.fL', L7); shown('p7.L', L7 * 2.5); shown('p7.p', 300 / p7); shown('p7.pe', p7); shown('p8.t', t8); shown('p8.max', 600 / t8); shown('p8.t2', 2.5 * t8); shown('p8.M', M8);
   { const mom = M => 1 / (1 + 1.4 * M * M), q = M => mom(M) * tt(M) ** 3.5; shown('p8.l', 100 * (1 - q(M8) / q(0.3))); }
+  // concepts.json: the numbers in the answers to "Try this" and in the questions of judgment
+  { const lim = e => [at(sub(e), 1, 1).p, behind(e, e).p], [a1, b1] = lim(2.5), [a6, b6] = lim(6); near(b1, 0.435, 6e-4, 'try 1'); near(a1, 0.961, 6e-4, 'try 2'); near(a6, 0.993, 6e-4, 'try 2'); near(b6, 0.207, 6e-4, 'try 2'); near(600 * at(1, 1, 1).p, 317, 0.6, 'judge 1');
+    const s = root(a => behind(a, 2.5).p - 0.6, 1.0001, 2.5); near(s, 1.88, 6e-3, 'judge 2'); near(sup(s), 2.1, 0.051, 'judge 2, Mach number'); near(1 / jump(2.2).p0, 1.59, 6e-3, 'judge 3'); }
 };

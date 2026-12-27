@@ -1,0 +1,62 @@
+{
+ "judge": [
+  {
+   "ask": "Air flows from a tank at 600 kPa through a converging nozzle into the atmosphere. A pump then lowers the outside pressure to 20 kPa, but the mass flow does not change. What do you check?",
+   "choices": [
+    {
+     "text": "The pump. A lower pressure outside has to draw more air.",
+     "reply": "This holds only until the exit reaches Mach 1. Here that happens at an outside pressure of 317 kPa, far above that of the atmosphere."
+    },
+    {
+     "text": "Nothing. This is what a choked nozzle does.",
+     "reply": "For more mass flow raise the pressure in the tank, lower its temperature, or make the exit larger.",
+     "right": true
+    },
+    {
+     "text": "The flow meter. It must have reached the end of its range.",
+     "reply": "The meter may be right. News of the lower pressure cannot travel upstream through an exit at Mach 1."
+    }
+   ]
+  },
+  {
+   "ask": "In the nozzle of example 3 the theory puts a normal shock at \\(A/A_t=1.88\\). In a test the wall pressure starts to rise further upstream, and gradually. What is the most likely reason?",
+   "choices": [
+    {
+     "text": "The boundary layer separates at the shock.",
+     "reply": "At Mach 2.1 a normal shock separates the boundary layer. The theory has none, so it is good for the regime but not for the wall pressure near the shock. A viscous computation comes next.",
+     "right": true
+    },
+    {
+     "text": "The pressure holes are wrong, because a shock is a sudden jump.",
+     "reply": "The jump is sudden in a flow without friction. At a real wall the boundary layer spreads it over a distance."
+    },
+    {
+     "text": "The pressure in the tank was a little too low.",
+     "reply": "This would move the shock upstream, but by itself it would still give a sudden rise."
+    }
+   ]
+  },
+  {
+   "ask": "A tunnel for Mach 2.2 has a second throat with 1.2 times the area of the first. It does not start: the shock stays ahead of the test section. What helps?",
+   "choices": [
+    {
+     "text": "A higher total pressure.",
+     "reply": "This raises the mass flow that enters and the mass flow that the second throat can pass by the same factor. The second throat stays choked."
+    },
+    {
+     "text": "A smaller second throat, because it has less loss.",
+     "reply": "This helps only after the start. During the start even less air passes through a smaller throat."
+    },
+    {
+     "text": "A larger second throat.",
+     "reply": "Behind a normal shock at Mach 2.2 the air needs at least 1.59 times the area of the first throat. A throat that can be adjusted is opened for the start and then closed again.",
+     "right": true
+    }
+   ]
+  }
+ ],
+ "try": [
+  "At \\(A_e/A_t=2.5\\) it is \\(0.435\\,p_0\\), or 0.44 with the steps of the slider. There the shock stands in the exit. Below this pressure the exit is supersonic.",
+  "The range grows. With \\(A_e/A_t=2.5\\) the shock stands inside from 0.961 down to 0.435, and with 6 from 0.993 down to 0.207. A longer diverging part leads to a higher Mach number, and a stronger shock leaves a lower pressure."
+ ]
+}

@@ -22,4 +22,8 @@ module.exports = ({ FIG, WG, near, shown, mid, answers }) => {
     const w = 150 / 30, De = 1.225 / 2 * E * w * w * 225; near(E, PI, 2e-3, 'energy of the wake'); shown('p5.w', w); shown('p5.D', PI / 8 * 1.225 * 22500); near(De / (PI / 8 * 1.225 * 22500), 1, 1e-3, 'drag from the energy');
     const S3 = [[0, -0.273, -0.035], [-0.273, 0, -0.273], [-0.035, -0.273, 0]], t3 = 3 + S3.flat().reduce((a, b) => a + b, 0); shown('p6.t', t3); shown('p6.r', 100 * (3 - t3) / 3);
     answers([[30, 0.0075 * D], p2, [p3[1], p3[2]], [q, Di(4e4, 12, 50) * (1 - q)], [5, De], [t3, 100 * (3 - t3) / 3]]); }
+  // concepts.json: the numbers in the answers to "Try this" and in the questions of judgment
+  { const ai = (C, R) => { let s = 0; const n = 400; for (let i = 0; i < n; i++) { const t = (i + 0.5) * PI / n; s += sin(t) ** 2 * 2 / n; } return C / (PI * R) * s; };      // angle averaged over an elliptic load
+    near(ai(0.6, 12) / ai(0.6, 6), 0.5, 1e-9, 'try 1'); near(1.2 * ai(1.2, 6) / (0.6 * ai(0.6, 6)), 4, 1e-9, 'try 2'); let R = 2; while (ai(0.5, R) >= 0.01) R++; near(R, 16, 0, 'try 3'); near(ai(1, 5) * D, 3.6, 0.051, 'try 4, induced'); near(D / 2 / PI, 9.1, 0.051, 'try 4, effective'); near((ai(1, 5) + 1 / 2 / PI) * D, 12.8, 0.051, 'try 4');
+    near(0.5 * ai(0.5, 8), 0.0099, 6e-5, 'judge 1'); near(120 * pair(2.2e6, 64.8, 72)[2] - 60, 124, 0.6, 'judge 2'); near(pair(2.2e6, 64.8, 72)[2], 1.53, 6e-3, 'judge 2, sinking speed'); }
 };

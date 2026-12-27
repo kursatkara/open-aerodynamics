@@ -1,0 +1,63 @@
+{
+ "judge": [
+  {
+   "ask": "A diamond with \\(\\varepsilon=8^\\circ\\) flies at Mach 1.5 with \\(\\alpha=5^\\circ\\). Linear theory gives \\(c_l=0.312\\). Shock-expansion theory gives no result. Which value do you report?",
+   "choices": [
+    {
+     "text": "0.312. Linear theory is the more robust one.",
+     "reply": "It always gives a number, also where it does not hold. It does not know that a shock can detach."
+    },
+    {
+     "text": "None of the two theories holds here.",
+     "reply": "The lower front face turns the flow by 13°, but at Mach 1.5 the largest deflection is 12.1°. The shock is detached. A computation or a test is needed.",
+     "right": true
+    },
+    {
+     "text": "The value for the strong shock at the lower nose.",
+     "reply": "Above the largest deflection there is no attached shock at all, neither a weak nor a strong one."
+    }
+   ]
+  },
+  {
+   "ask": "In example 3 linear theory gives the lift within 2%. A colleague wants to take the pressures for the strength of the skin from the same theory. Is this a good idea?",
+   "choices": [
+    {
+     "text": "No. The pressures are less accurate than the lift.",
+     "reply": "On two faces they are off by up to 20%. The second-order errors cancel when the lift of the four faces is added up. On a single face they stay.",
+     "right": true
+    },
+    {
+     "text": "Yes. If the lift is right, the pressures are right too.",
+     "reply": "The lift is a sum over all faces. Errors on single faces can cancel in it, and here they do."
+    },
+    {
+     "text": "No, and the good lift is only a coincidence.",
+     "reply": "It is no coincidence. The second-order term \\(C_2\\theta^2\\) cancels in the lift of every thin symmetric section that closes at its trailing edge."
+    }
+   ]
+  },
+  {
+   "ask": "An airplane is balanced at Mach 0.7. A computation shows that at Mach 1.6 its wing has enough lift. What has to be checked next?",
+   "choices": [
+    {
+     "text": "Nothing. With the same lift the airplane stays balanced.",
+     "reply": "Balance depends on where the lift acts, not only on how large it is."
+    },
+    {
+     "text": "Whether it pitches up, because the lift moves toward the nose.",
+     "reply": "The lift moves the other way. In supersonic flow the load on a thin section is even, and it acts near half chord."
+    },
+    {
+     "text": "Whether the tail can hold the nose up, because the lift moves back.",
+     "reply": "The center moves from about the quarter chord to about half chord. The airplane pitches nose down, and the new balance costs drag or needs a shift of fuel.",
+     "right": true
+    }
+   ]
+  }
+ ],
+ "try": [
+  "At zero for both, nothing disturbs the stream. The angle \\(\\alpha\\) gives lift, and with it drag: at Mach 2.4 and 3° \\(c_l=0.096\\) and \\(c_d=0.0050\\). The thickness \\(\\varepsilon\\) alone gives drag, but no lift: at 4° \\(c_d=0.0090\\).",
+  "The wave at the upper side of the nose. The upper front face is parallel to the stream, so \\(C_p=0\\) there. The lower rear face is parallel to it as well.",
+  "In the pressure. At Mach 3 with \\(\\alpha=\\varepsilon=6^\\circ\\) the lower front face has \\(C_p=0.213\\) instead of 0.148, so linear theory is 30% too low there. In the lift it is only 5% too low."
+ ]
+}

@@ -1,0 +1,64 @@
+{
+ "judge": [
+  {
+   "ask": "A panel method without friction gives a flat, untwisted wing with \\(A\\!R=8\\) the drag coefficient 0.0102 at \\(C_L=0.5\\). Is this an error?",
+   "choices": [
+    {
+     "text": "Yes. Without friction the drag of a body is zero.",
+     "reply": "That holds for a body that leaves no vortices behind. The trailing vortices of this wing grow longer every second, and this takes work."
+    },
+    {
+     "text": "Yes. The drag is false friction that comes from the panels.",
+     "reply": "Panels cause small errors, but this drag is expected. Theory without friction already gives at least \\(C_L^2/(\\pi A\\!R)=0.0099\\)."
+    },
+    {
+     "text": "No. The value is plausible.",
+     "reply": "The smallest induced drag of a flat wing is \\(C_L^2/(\\pi A\\!R)=0.0099\\). A result clearly below it would be a reason for doubt.",
+     "right": true
+    }
+   ]
+  },
+  {
+   "ask": "The airplane of example 3 flies 60 m above the ground. Its vortices sink at 1.53 m/s, so after two minutes the pair would be 124 m below the ground. What is missing in this estimate?",
+   "choices": [
+    {
+     "text": "The image of the pair in the ground.",
+     "reply": "The image vortices cancel the flow through the ground. Near the ground the pair stops sinking, and its two vortices move apart.",
+     "right": true
+    },
+    {
+     "text": "The decay of the vortices.",
+     "reply": "Decay makes the pair sink more slowly. It does not keep the pair out of the ground. Only the condition of no flow through the ground does that."
+    },
+    {
+     "text": "Nothing. The vortices end when they reach the ground.",
+     "reply": "The vortices lie almost parallel to the ground. They do not reach it, because no air flows through it."
+    }
+   ]
+  },
+  {
+   "ask": "In a simulation the drag from a plane one span behind the wing agrees with the pressures on the wing. From a plane ten spans behind, the induced drag is 30% smaller. What do you conclude?",
+   "choices": [
+    {
+     "text": "The far plane is right, because there the wake has rolled up.",
+     "reply": "Rolling up changes the shape of the wake. In a flow without losses it takes no energy away, so it does not explain 30%."
+    },
+    {
+     "text": "The grid has weakened the vortices on the way to the far plane.",
+     "reply": "Numerical diffusion turns induced drag into a loss of total pressure. Use the near plane, or refine the grid in the wake and compare again.",
+     "right": true
+    },
+    {
+     "text": "The induced drag of the wing falls with the distance.",
+     "reply": "The drag is a force on the wing. It cannot depend on the place where the wake is measured."
+    }
+   ]
+  }
+ ],
+ "try": [
+  "Both fall to a half: \\(\\alpha_i=C_L/(\\pi A\\!R)\\) and \\(C_{D,i}=C_L\\alpha_i\\), with the same \\(C_L\\).",
+  "\\(\\alpha_i\\) doubles, and \\(C_{D,i}\\) becomes four times as large, because it contains \\(C_L^2\\).",
+  "\\(D_i/L=\\alpha_i=0.5/(\\pi A\\!R)\\) has to be below 0.01. This needs an aspect ratio of at least 16, as on a sailplane.",
+  "The wing needs 12.8°, counted from zero lift. Its airfoil needs only the effective angle, 9.1°. The difference is the induced angle, 3.6°."
+ ]
+}
