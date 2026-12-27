@@ -1,6 +1,6 @@
 /* Figures of the section on panel methods. Uses fig.js (FIG) and airfoil.js (AF). Lengths in chords, speeds in V∞. */
 (() => {
-  const { f, range, line, poly, area, text, dot, ring, arrow, frame, rows, add } = FIG, { PI, sin, cos, atan2, sqrt, abs, min, max, hypot, log, log10 } = Math, RD = 180 / PI, mid = { at: 'middle' }, kept = {};
+  const { f, range, line, poly, area, text, dot, ring, arrow, frame, rows, add, arrowKey } = FIG, { PI, sin, cos, atan2, sqrt, abs, min, max, hypot, log, log10 } = Math, RD = 180 / PI, mid = { at: 'middle' }, kept = {};
   const solve = (m, t, N) => { const k = [m, t, N].join(); return kept[k] || (kept[k] = AF.panels(AF.naca(m, 0.4, t).outline(N))); }, ends = r => r.mid.map((q, i) => ({ ...q, cp: 1 - ((r.g[i] + r.g[i + 1]) / 2) ** 2 }));
   /* the solution with C_p from the strengths of the panels, eq. (9) of the notes; AF.panels adds up the velocity at the control points */
   const at = (m, t, N, deg) => { const r = solve(m, t, N).at(deg / RD), mid = ends(r), a = deg / RD; let n = 0, x = 0; mid.forEach(q => { n -= q.cp * q.s * q.c; x += q.cp * q.s * q.n; }); return { ...r, mid, clp: n * cos(a) - x * sin(a), cd: n * sin(a) + x * cos(a), clv: r.clp }; };
@@ -24,9 +24,9 @@
   /* ---------- the field of one panel ---------- */
   add('field', { w: 340, h: 250, label: 'The velocity around one straight vortex panel. Above the panel it runs to the right, below it to the left. A point P sees the panel under the angle beta, with the distances r1 and r2 to its two ends.', draw() {
     const u = (x, y) => { const b = atan2(y, x - 1) - atan2(y, x), r1 = hypot(x, y), r2 = hypot(x - 1, y); return [b, log(r2 / r1)]; }, P = (x, y) => [100 + 140 * x, 140 - 140 * y]; let s = '';
-    for (let i = -1; i <= 9; i++) for (const y of [-0.62, -0.38, -0.15, 0.15, 0.38, 0.62]) { const x = 0.5 + (i - 4) * 0.245, w = u(x, y), k = 0.05, m = hypot(...w), z = min(1, 2.7 / m), a = P(x - k * w[0] * z / 2, y - k * w[1] * z / 2), b = P(x + k * w[0] * z / 2, y + k * w[1] * z / 2); if (a[0] > 6 && b[0] < 334 && a[0] < 334 && b[0] > 6) s += arrow(a, b, 'stream', 1.4, 6); }
+    for (let i = -1; i <= 9; i++) for (const y of [-0.62, -0.38, -0.15, 0.15, 0.38, 0.62]) { const x = 0.5 + (i - 4) * 0.245, w = u(x, y), k = 0.05, z = 1, a = P(x - k * w[0] * z / 2, y - k * w[1] * z / 2), b = P(x + k * w[0] * z / 2, y + k * w[1] * z / 2); if (a[0] > 6 && b[0] < 334 && a[0] < 334 && b[0] > 6) s += arrow(a, b, 'stream', 1.4, 6); }
     const p = P(0.7, 0.78); s += line(P(0, 0), P(1, 0), 'accent', 5) + line(P(0, 0), p, 'exp', 1.4) + line(P(1, 0), p, 'exp', 1.4) + dot(p, 'exp', 4.5) + dot(P(0, 0), 'accent', 4) + dot(P(1, 0), 'accent', 4) + text([p[0] + 9, p[1] - 2], 'P', { c: 'exp' }) + text([p[0] + 1, p[1] + 34], 'β', { c: 'exp', at: 'middle', halo: true }) + text([P(0.3, 0.36)[0] - 8, P(0.3, 0.36)[1]], 'r₁', { c: 'exp', at: 'end', halo: true }) + text([P(0.87, 0.36)[0] + 10, P(0.87, 0.36)[1]], 'r₂', { c: 'exp', halo: true });
-    return s + text([170, 160], 'strength γ, length s', { c: 'accent', at: 'middle', halo: true }); } });
+    return s + text([170, 160], 'strength γ, length s', { c: 'accent', at: 'middle', halo: true }) + arrowKey([110, 243], 0.05 * 140 * PI, 'speed γ/2', 'stream', 1.4, 6); } });
 
   /* ---------- one vortex, one control point ---------- */
   add('lump', { w: 340, h: 200, label: 'A flat plate as a single panel. The vortex sits at one quarter of the chord and the control point at three quarters. The velocity that the vortex induces there, downward, cancels the normal component of the freestream.', draw() {

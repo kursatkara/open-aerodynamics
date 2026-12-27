@@ -1,7 +1,7 @@
 /* Figures of the section on capsule shapes and static stability. Uses fig.js (FIG) and entry.js (ENTRY).
    In the drawings the nose points to the left and the stream comes from the left; z points up, and a positive angle of attack lifts the nose. */
 (() => {
-  const { f, range, line, poly, area, text, dot, arrow, frame, rows, add } = FIG, { PI, sin, cos, tan, sqrt, abs, atan2, asin, hypot } = Math, { rad, outline, newton, about, wind, coneCA } = ENTRY, mid = { at: 'middle' }, memo = {}, once = (k, h) => (k in memo ? memo[k] : (memo[k] = h()));
+  const { f, range, line, poly, area, text, dot, arrow, frame, rows, add, arrowKey } = FIG, { PI, sin, cos, tan, sqrt, abs, atan2, asin, hypot } = Math, { rad, outline, newton, about, wind, coneCA } = ENTRY, mid = { at: 'middle' }, memo = {}, once = (k, h) => (k in memo ? memo[k] : (memo[k] = h()));
   const AIR = 1.84, key = (x, y, c, t, dash = '') => line([x, y - 4], [x + 24, y - 4], c, 2.4, dash) + text([x + 30, y], t, { cls: 'axlab', halo: true });
   const CNa = (t, b, C) => C * cos(t) ** 2 * (1 - b * b * cos(t) ** 2 / 2), CMn = (t, b, C) => { const c = cos(t), xa = -b / 2 * (1 / sin(t) - 1); return C * (b * b * c ** 4 / 2 * b / 2 + c * c * (xa * (1 - b * b * c * c) + 2 / 3 / sin(2 * t) * (1 - (b * c) ** 3))); }, xcp = (t, b) => CMn(t, b, 1) / CNa(t, b, 1);      // from the nose, in diameters
   // the angle at which the moment about the center of gravity is zero
@@ -9,14 +9,14 @@
   // put a body into a figure: the point p of the body at the place at, k units per diameter, turned by the angle of attack
   const place = (k, at, p, a) => ([x, z]) => { const u = x - p[0], w = z - p[1]; return [at[0] + k * (u * cos(a) + w * sin(a)), at[1] - k * (w * cos(a) - u * sin(a))]; };
   const both = l => [...l.map(([x, r]) => [x, r]).reverse(), ...l.map(([x, r]) => [x, -r])], cover = th => outline(th, 0.5, { a: 40 * rad, r: 0.2 });
-  function pressures(l, a, C, put, n = 40) { let s = '', gone = 0; for (let i = 1; i < l.length; i++) { const [x0, r0] = l[i - 1], [x1, r1] = l[i], L = hypot(x1 - x0, r1 - r0); gone += L; if (L < 1e-9 || gone < 0.05) continue; gone = 0; for (const side of [1, -1]) { const nx = -(r1 - r0) / L, nz = side * (x1 - x0) / L, v = cos(a) * nx + sin(a) * nz, x = (x0 + x1) / 2, z = side * (r0 + r1) / 2; if (v > -0.05) continue; const q = v * v * C * n; s += arrow(put([x + nx * (q + 9) / 260, z + nz * (q + 9) / 260]), put([x + nx * 0.012, z + nz * 0.012]), 'comp', 1.6); } } return s; }
+  function pressures(l, a, C, put, n = 40) { let s = '', gone = 0; for (let i = 1; i < l.length; i++) { const [x0, r0] = l[i - 1], [x1, r1] = l[i], L = hypot(x1 - x0, r1 - r0); gone += L; if (L < 1e-9 || gone < 0.05) continue; gone = 0; for (const side of [1, -1]) { const nx = -(r1 - r0) / L, nz = side * (x1 - x0) / L, v = cos(a) * nx + sin(a) * nz, x = (x0 + x1) / 2, z = side * (r0 + r1) / 2; if (v > -0.05) continue; const q = v * v * C * n; s += arrow(put([x + nx * (q / 260 + 0.012), z + nz * (q / 260 + 0.012)]), put([x + nx * 0.012, z + nz * 0.012]), 'comp', 1.6); } } return s; }
 
   /* ---------- the pressure on a capsule and its resultant ---------- */
   add('pressure', { w: 704, h: 330, label: 'A Viking capsule at a chosen angle of attack, with arrows for the pressure on its heat shield. The resultant force acts on a line that crosses the axis far behind the capsule. The table lists the force coefficients.',
     specs: [{ k: 'a', label: 'Angle of attack α', unit: '°', min: -25, max: 25, step: 1, v: -11, dec: 0 }],
     draw(S) {
       const a = S.a * rad, l = cover(70 * rad), fore = outline(70 * rad, 0.5), F = newton(fore, a, AIR), W = wind(F, a), put = place(230, [230, 168], [0.22, 0], a), x = F.CN ? -F.Cm / F.CN : 1.035, cx = put([x, 0]), u = [-(W.CD), W.CL]; let s = line(put([-0.35, 0]), put([1.35, 0]), 'mach', 1.2, '8 4 2 4') + area(both(l).map(put), 'soft', 'body', 2.4) + pressures(fore, a, AIR, put);
-      const L = 150, h = hypot(...u), p = put([0.3, 0]), t = (put([-0.33, 0])[0] - cx[0]) / (u[0] / h); s += line(cx, [cx[0] + t * u[0] / h, cx[1] - t * u[1] / h], 'accent', 1.6, '5 5') + dot(cx, 'accent', 5) + text([cx[0] + 9, cx[1] + 20], 'center of pressure', { c: 'accent', cls: 'axlab', halo: true, at: 'end' }) + arrow([12, 300], [92, 300], 'stream', 2.6) + text([12, 288], 'stream', { c: 'stream', cls: 'axlab' });
+      const L = 150, h = hypot(...u), p = put([0.3, 0]), t = (put([-0.33, 0])[0] - cx[0]) / (u[0] / h); s += line(cx, [cx[0] + t * u[0] / h, cx[1] - t * u[1] / h], 'accent', 1.6, '5 5') + dot(cx, 'accent', 5) + text([cx[0] + 9, cx[1] + 20], 'center of pressure', { c: 'accent', cls: 'axlab', halo: true, at: 'end' }) + arrow([12, 300], [92, 300], 'stream', 2.6) + text([12, 288], 'stream', { c: 'stream', cls: 'axlab' }) + arrowKey([12, 24], 40 * 230 / 260, 'Cp = 1', 'comp', 1.6);
       return s + rows(510, 60, 180, [['α', f(S.a, 0) + '°'], ['Axial force', f(F.CA, 3)], ['Normal force', f(F.CN, 3)], ['Drag', f(W.CD, 3), 'comp'], ['Lift', f(W.CL, 3), 'exp'], ['L/D', f(W.CL / W.CD, 3), 'accent']], 34); } });
 
   /* ---------- Newton's picture ---------- */

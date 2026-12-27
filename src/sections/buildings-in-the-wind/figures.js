@@ -1,6 +1,6 @@
 /* Figures of the section on buildings in the wind. Uses fig.js (FIG), bluff.js (BLUFF) and blockles.js (BLES). */
 (() => {
-  const { f, range, line, poly, area, text, dot, arrow, frame, rows, add } = FIG, { sqrt, min, max, log10, floor } = Math, C = BLES.cube, T = BLES.tower;
+  const { f, range, line, poly, area, text, dot, arrow, frame, rows, add, arrowKey } = FIG, { sqrt, min, max, log10, floor } = Math, C = BLES.cube, T = BLES.tower;
   // the part of a line inside x0 < x < x1, y0 < y < y1
   const cut = (l, x0, x1, y0, y1) => { const o = []; let p = []; l.forEach(q => { if (q[0] >= x0 && q[0] <= x1 && q[1] >= y0 && q[1] <= y1) p.push(q); else { if (p.length > 1) o.push(p); p = []; } }); if (p.length > 1) o.push(p); return o; };
 
@@ -12,7 +12,7 @@
 
   add('press', { w: 704, h: 246, label: 'Left: mean pressure coefficient along a path up the front, over the roof and down the back of the cube. It is about plus 0.7 in front, negative on the roof with the lowest value at the front edge, and minus 0.3 at the back. Right: the walls from above with arrows, inward in front, outward on the sides and at the back.', draw() {
     const A = frame({ x0: 46, y0: 12, w: 380, h: 188, xmin: 0, xmax: 3, ymin: -1.2, ymax: 1, xt: [0, 1, 2, 3], yt: [-1, -0.5, 0, 0.5, 1], xlab: 'way along front, roof and back / h', ylab: 'pressure coefficient', dx: 36 }), n = C.n, l = C.front.map((v, i) => [(i + 0.5) / n, v]), r = C.roofcp.map((v, i) => [1 + (i + 0.5) / n, v]), b = C.back.map((v, i) => [3 - (i + 0.5) / n, v]); let o = A.svg + A.curve(l, 'comp', 3) + A.curve(r, 'exp', 3) + A.curve(b.reverse(), 'exp', 3) + [1, 2].map(x => line([A.X(x), 12], [A.X(x), 200], 'mach', 1.2, '5 4')).join('') + [['front', 0.5], ['roof', 1.5], ['back', 2.5]].map(([t, x]) => text([A.X(x), 192], t, { cls: 'tick', at: 'middle' })).join('');
-    const x = 530, y = 62, s = 100, k = 48; o += area([[x, y], [x + s, y], [x + s, y + s], [x, y + s]], 'paper', 'ink', 2.6); [0.14, 0.38, 0.62, 0.86].forEach((q, i) => { o += arrow([x - k * 0.75, y + q * s], [x - 2, y + q * s], 'comp', 2) + arrow([x + s, y + q * s], [x + s + k * 0.45, y + q * s], 'exp', 2); const c = -C.side[floor(q * n)] * k; o += arrow([x + q * s, y], [x + q * s, y - c], 'exp', 2) + arrow([x + q * s, y + s], [x + q * s, y + s + c], 'exp', 2); });
+    const x = 530, y = 62, s = 100, k = 48, mid = l => (l[n / 2 - 1] + l[n / 2]) / 2; o += area([[x, y], [x + s, y], [x + s, y + s], [x, y + s]], 'paper', 'ink', 2.6) + arrowKey([x + 5, y + 54], k, 'Cp = 1', 'exp', 2); [0.14, 0.38, 0.62, 0.86].forEach((q, i) => { o += arrow([x - 2 - k * mid(C.front), y + q * s], [x - 2, y + q * s], 'comp', 2) + arrow([x + s, y + q * s], [x + s - k * mid(C.back), y + q * s], 'exp', 2); const c = -C.side[floor(q * n)] * k; o += arrow([x + q * s, y], [x + q * s, y - c], 'exp', 2) + arrow([x + q * s, y + s], [x + q * s, y + s + c], 'exp', 2); });
     return o + text([x + s / 2, 222], 'from above, at half the height', { cls: 'tick', at: 'middle' }) + text([x - 38, y - 14], 'wind', { cls: 'tick', c: 'mach' }); } });
 
   add('load', { w: 704, h: 250, label: 'A building with the wind profile and the load of each strip, and the resultant force, which acts above the middle.',

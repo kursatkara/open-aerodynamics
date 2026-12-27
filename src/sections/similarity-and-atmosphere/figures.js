@@ -1,6 +1,6 @@
 /* Figures of the section on similarity and the atmosphere. Uses fig.js (FIG), airfoil.js (AF) and atmosphere.js (ATM). */
 (() => {
-  const { f, range, line, poly, area, text, dot, arrow, frame, rows, add } = FIG, { PI, sin, cos, sqrt, log10, min, max, hypot, abs } = Math, mid = { at: 'middle' };
+  const { f, range, line, poly, area, text, dot, arrow, frame, rows, add, DASHED } = FIG, { PI, sin, cos, sqrt, log10, min, max, hypot, abs } = Math, mid = { at: 'middle' };
 
   /* ---------- a large and a small airfoil in similar flows ---------- */
   add('scale', { w: 704, h: 236, label: 'Two airfoils of the same shape and at the same angle of attack, a large one for the airplane and a small one for the model. The streamlines around them have the same shape.', draw() {
@@ -39,8 +39,8 @@
   const n2 = T => 1.663e-5 * (T / 273) ** 1.5 * 380 / (T + 107);
   add('cryo', { w: 704, h: 250, label: 'Change of density, viscosity, speed, Reynolds number and drive power when nitrogen is cooled from 300 kelvin at constant pressure and Mach number. At 100 kelvin the Reynolds number is about 4.6 times as large, and the dynamic pressure is unchanged.', draw() {
     const G = frame({ x0: 60, y0: 12, w: 400, h: 190, xmin: 100, xmax: 300, ymin: 0, ymax: 6, xt: [100, 150, 200, 250, 300], yt: [0, 1, 2, 3, 4, 5, 6], xlab: 'temperature of the gas T, K', ylab: 'ratio to the value at 300 K', dx: 34 }), T = range(100, 300, 5), l = fn => T.map(t => [t, fn(t)]);
-    let s = G.svg + G.curve(l(t => 300 / t), 'comp', 2) + G.curve(l(t => n2(t) / n2(300)), 'stream', 2) + G.curve(l(t => sqrt(t / 300)), 'exp', 2, '7 4') + G.curve(l(t => (300 / t) * sqrt(t / 300) * n2(300) / n2(t)), 'accent', 3.2);
-    [['Reynolds number', 'accent', '1/(μ√T)'], ['density', 'comp', '1/T'], ['dynamic pressure', 'mach', 'constant'], ['speed, drive power', 'exp', '√T'], ['viscosity', 'stream', '≈ T^0.9']].forEach(([a, c, b], i) => { s += line([490, 40 + 34 * i], [518, 40 + 34 * i], c, 3) + text([526, 45 + 34 * i], a) + text([700, 45 + 34 * i], b, { cls: 'tick', at: 'end' }); });
+    let s = G.svg + G.curve(l(t => 300 / t), 'comp', 2, DASHED) + G.curve(l(t => n2(t) / n2(300)), 'stream', 2) + G.curve(l(t => sqrt(t / 300)), 'exp', 2, '7 4') + G.curve(l(t => (300 / t) * sqrt(t / 300) * n2(300) / n2(t)), 'accent', 3.2);
+    [['Reynolds number', 'accent', '1/(μ√T)'], ['density', 'comp', '1/T'], ['dynamic pressure', 'mach', 'constant'], ['speed, drive power', 'exp', '√T'], ['viscosity', 'stream', '≈ T^0.9']].forEach(([a, c, b], i) => { s += line([490, 40 + 34 * i], [518, 40 + 34 * i], c, 3, c === 'comp' ? DASHED : c === 'exp' ? '7 4' : '') + text([526, 45 + 34 * i], a) + text([700, 45 + 34 * i], b, { cls: 'tick', at: 'end' }); });
     return s + line([G.X(100), G.Y(1)], [G.X(300), G.Y(1)], 'mach', 1.6); } });
   FIG.cryo = { n2 };
 })();

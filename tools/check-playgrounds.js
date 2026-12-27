@@ -104,6 +104,38 @@ async function everyPage(url, b) {
     const build = (v, what) => p.evaluate(([v, what]) => { const g = Play.list[0], x = document.createElement('canvas').getContext('2d'), W = (t, s) => { x.font = '100px "Source Sans 3"'; return x.measureText(t).width * s / 100; }, r = Play.build(g.id, { ...Object.fromEntries(g.params.map(p => [p.name, p.v])), ...v }, W, []); return what === 'say' ? [r.note, ...r.marks.map(m => m.text).filter(Boolean)].join(' | ') : JSON.parse(JSON.stringify(r.marks)); }, [v, what]);
     await test({ say: async v => { const t = await build(v, 'say'), i = t.indexOf(' | '); return t.slice(i + 3) + ' | ' + t.slice(0, i); }, marks: v => build(v, 'marks'), play: (f, a) => p.evaluate(f, a) }).catch(e => bad.push(`${slug}: ${e.message.split('\n')[0]}`)); await p.close();
   }));
+<<<<<<< HEAD
   await everyPage(url, b);
   await b.close(); await close(); if (bad.length) { console.error(bad.join('\n')); process.exit(1); } console.log(`check-playgrounds: ${done} checks passed`);
+=======
+  await scales(c, url); await b.close(); await close(); if (bad.length) { console.error(bad.join('\n')); process.exit(1); } console.log(`check-playgrounds: ${done} checks passed`);
+>>>>>>> 399bd2f (Keys, arrow scales and dashed red lines in section figures, with tests)
 })().catch(e => { console.error(bad.join('\n')); console.error(e); process.exit(1); });
+
+/* ---------- scales and limits: every field of colors has a key with three labels, every set of arrows a key arrow, every loop of a stall heads, and a curve
+   that leaves its axes is marked there. Looked at with the first values, at both ends of every slider and in every step of the tutorial ---------- */
+async function scales(c, url) {
+  // sets of small arrows of one length: heads that show the direction along a streamline or a path, without a value
+  const DIRECTION = ['fanno-rayleigh-flow', 'potential-flow-builder'], HEADS = ['dynamic-stall'];
+  const LEAVE = [['hot-skin', { M: 15, h: 15 }, 0], ['pressure-modes', { t: 6 }, 1], ['jet-flap', {}, 1], ['linearize-burgers', { Re: 15, T: 2.3, order: 5 }, 1], ['train-the-closure', { r: 4 }, 1], ['curve-fitting', { d: 9 }, 1], ['wake-control', { K: 1.5 }, 1], ['two-neurons', { v2: 2 }, 1]];
+  const slugs = require('../src/site.json').playgrounds.map(p => p.slug), todo = slugs.slice(), open = async s => { const p = await c.newPage(); await p.goto(`${url}playgrounds/${s}.html`); return p; };
+  await Promise.all([0, 1, 2].map(async () => { while (todo.length) {
+    const s = todo.shift(), p = await open(s), r = await p.evaluate(() => {
+      const g = Play.list[0], d = Object.fromEntries(g.params.map(q => [q.name, q.v])), W = (t, z) => t.length * z / 2, sets = [{}], out = [], t0 = Date.now();
+      for (const k of ['steps', 'lesson']) for (const q of g.play[k] || []) sets.push({ ...q.from, ...q.set }); g.params.forEach(q => { if (!q.hidden && q.lo != null) { const [a, b] = q.slide || [q.lo, q.hi]; sets.push({ [q.name]: a }, { [q.name]: b }); } });
+      for (const v of sets) { if (Date.now() - t0 > 15000 && out.length) break; let m; try { m = Play.build(g.id, { ...d, ...v }, W, []).marks; } catch (e) { continue; }      // a combination that the playground refuses
+        const n = {}; /* long arrows of width 3 are axes */ m.forEach(q => { if (q.arrow && q.key !== 'arrow' && !(q.w === 3 && Math.hypot(q.arrow[1][0] - q.arrow[0][0], q.arrow[1][1] - q.arrow[0][1]) > 100)) n[q.c] = (n[q.c] || 0) + 1; }); const key = k => m.filter(q => q.key === k);
+        out.push({ v: JSON.stringify(v), field: new Set(m.filter(q => q.area && q.key !== 'color' && /color-mix/.test(q.c)).map(q => q.c)).size, labels: key('color').filter(q => q.text).length, arrows: Math.max(0, ...Object.values(n)), arrow: key('arrow').length, heads: key('head').length }); }
+      return out; }); await p.close();
+    const no = (f, t) => { const q = r.find(f); ok(!q, `${s}: ${t} ${q && q.v}`); };
+    no(q => q.field >= 5 && q.labels < 3, 'a field of colors without a key at'); if (!DIRECTION.includes(s)) no(q => q.arrows >= 8 && !q.arrow, 'a set of arrows without a key arrow at'); if (HEADS.includes(s)) no(q => q.heads < 2, 'a loop without heads at');
+  } }));
+  await Promise.all(LEAVE.map(async ([s, v, must]) => { const p = await open(s), q = await p.evaluate(v => { const g = Play.list[0], d = Object.fromEntries(g.params.map(q => [q.name, q.v])), m = Play.build(g.id, { ...d, ...v }, (t, z) => t.length * z / 2, []).marks;
+      // the longest run of equal heights at the upper edge of a curve that also has other heights
+      const flat = m.filter(q => q.pts && !q.area && q.pts.length > 20).map(q => { const y = q.pts.map(a => a[1]), top = Math.min(...y); let n = 0, best = 0; y.forEach(a => { n = Math.abs(a - top) < 0.01 ? n + 1 : 0; best = Math.max(best, n); }); return Math.max(...y) - top > 20 ? best : 0; });
+      return { marks: m.filter(q => q.key === 'limit').length, inside: m.filter(q => q.pts && !q.area && q.pts.length > 20 && q.pts.every(a => a[1] > 0 && a[1] < 900)).length, flat: Math.max(0, ...flat) }; }, v); await p.close();
+    ok(q.marks || (!must && q.inside), `${s}: no curve and no mark at the limit`); if (must) ok(q.flat < 4, `${s}: a curve is flat along the limit, ${q.flat} points`); }));
+  // the fields in sections
+  for (const [s, l] of [['mack-modes', 'field'], ['subgrid-models', 'field'], ['flow-over-a-flight-deck', 'deck top'], ['wind-over-the-deck', 'maps lift modes'], ['blade-element-theory', 'forward'], ['proper-orthogonal-decomposition', 'split modes rebuild'],
+    ['dynamic-mode-decomposition', 'modes'], ['flow-from-sensors', 'rebuilt places live'], ['autoencoders', 'fields']]) { const F = lib(s); l.split(' ').forEach(k => ok((F.svg(k, {}).match(/height="[67]" style="fill:color-mix/g) || []).length >= 4, `${s}, ${k}: a field without a key`)); }
+}

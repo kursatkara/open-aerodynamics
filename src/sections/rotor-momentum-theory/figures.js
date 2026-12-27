@@ -1,6 +1,6 @@
 /* Figures of the section on the thrust of a rotor. Uses fig.js (FIG) and rotor.js (ROTOR). */
 (() => {
-  const { f, range, line, poly, area, text, dot, arrow, frame, rows, add } = FIG, { sqrt, max, min, abs, PI, sin, cos } = Math, R = ROTOR, G0 = 9.81, RHO = 1.225;
+  const { f, range, line, poly, area, text, dot, arrow, frame, rows, add, DASHED } = FIG, { sqrt, max, min, abs, PI, sin, cos } = Math, R = ROTOR, G0 = 9.81, RHO = 1.225;
   // mass, number of rotors, radius
   const CRAFT = [['Camera drone', 1.5, 4, 0.12], ['Air taxi', 2200, 6, 1.45], ['Helicopter', 5000, 1, 7.5]];
   const calc = ([, m, n, r]) => { const T = m * G0, A = n * PI * r * r, v = R.hover(T, A); return { T, A, DL: T / A, v, P: T * v, pm: v * G0 }; };
@@ -49,7 +49,7 @@
   // distributions of the inflow with the same thrust: power over the ideal
   const DIST = [['uniform', () => 1, 'accent'], ['v ~ r', x => x, 'exp'], ['loaded at the hub', x => 1.3 - x, 'comp']], kap = g => { let a = 0, b = 0; for (let i = 0; i < 2000; i++) { const x = (i + 0.5) / 2000, v = max(0, g(x)); a += v ** 3 * x / 2000; b += v * v * x / 2000; } return a / (Math.SQRT2 * b ** 1.5); };
   add('uniform', { w: 704, h: 240, label: 'Three distributions of the induced velocity along the blade with the same thrust. The uniform one needs the least power. One that grows in proportion to the radius needs 13 percent more, one that is strongest at the hub 19 percent more.', draw() {
-    const F = frame({ x0: 56, y0: 22, w: 400, h: 168, xmin: 0, xmax: 1, ymin: 0, ymax: 3, xt: [0, 0.25, 0.5, 0.75, 1], yt: [0, 1, 2, 3], fx: v => f(v, 2), xlab: 'r/R', ylab: 'vi / uniform value', dx: 32 }); let s = F.svg; const l = DIST.map(([n, g, c]) => { let b = 0; for (let i = 0; i < 2000; i++) { const x = (i + 0.5) / 2000; b += 2 * g(x) ** 2 * x / 2000; } const k = 1 / sqrt(b); s += F.curve(range(0, 50, 1).map(i => [i / 50, k * g(i / 50)]), c, 2.8); return [n, 'κ = ' + f(kap(g), 2), c]; }); return s + rows(486, 60, 200, l, 34); } });
+    const F = frame({ x0: 56, y0: 22, w: 400, h: 168, xmin: 0, xmax: 1, ymin: 0, ymax: 3, xt: [0, 0.25, 0.5, 0.75, 1], yt: [0, 1, 2, 3], fx: v => f(v, 2), xlab: 'r/R', ylab: 'vi / uniform value', dx: 32 }); let s = F.svg; const l = DIST.map(([n, g, c]) => { let b = 0; for (let i = 0; i < 2000; i++) { const x = (i + 0.5) / 2000; b += 2 * g(x) ** 2 * x / 2000; } const k = 1 / sqrt(b); s += F.curve(range(0, 50, 1).map(i => [i / 50, k * g(i / 50)]), c, 2.8, c === 'comp' ? DASHED : ''); return [n, 'κ = ' + f(kap(g), 2), c]; }); return s + rows(486, 60, 200, l, 34); } });
 
   // step of the thrust from T1 to T2: the inflow follows
   const step = (r, n = 400, dt = 0.01) => { let v = 1, t = 0; const o = [[0, 1]]; for (let i = 0; i < n; i++) { for (let k = 0; k < 4; k++) v += dt / 8 * (r - v * v); t += dt; o.push([t, v]); } return o; };      // time in units of τ, v = vi/vh: 2 dv/dt = r - v²

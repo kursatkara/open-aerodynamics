@@ -1,6 +1,6 @@
 /* Figures of the section on shapes, names and forces. Uses fig.js (FIG) and airfoil.js (AF). Lengths in chords, speeds in V∞. */
 (() => {
-  const { f, range, line, poly, area, text, dot, arrow, frame, rows, add } = FIG, { PI, sin, cos, atan, atan2, abs, min, max, hypot } = Math, RD = 180 / PI, mid = { at: 'middle' }, solved = {};
+  const { f, range, line, poly, area, text, dot, arrow, frame, rows, add, arrowKey } = FIG, { PI, sin, cos, atan, atan2, abs, min, max, hypot } = Math, RD = 180 / PI, mid = { at: 'middle' }, solved = {};
   const foil = (m, p, t, n = 100) => { const k = [m, p, t, n].join(); return solved[k] || (solved[k] = AF.panels(AF.naca(m, p, t).outline(n))); };
 
   /* C. L. Ladson, NASA TM 4074 (1988): NACA 0012, Re = 6 million, M = 0.15, transition fixed with 120 grit: [α in degrees, cl, cd] */
@@ -47,8 +47,8 @@
       const a = S.a / RD, B = foil(S.m / 100, 0.4, S.t / 100).at(a), F = AF.naca(S.m / 100, 0.4, S.t / 100), c = 260, o = [120, 150], P = ([x, z]) => [o[0] + c * (0.25 + (x - 0.25) * cos(a) + z * sin(a)), o[1] - c * (z * cos(a) - (x - 0.25) * sin(a))];
       let s = area(F.outline(80).map(P), 'soft', 'body', 2.2); const peak = max(...B.mid.map(q => abs(q.cp))), k = min(34, 92 / peak);
       B.mid.forEach((q, i) => { if (i % 3 || abs(q.cp) * k < 3) return; const p = P([q.x, q.y]), e = [q.n * cos(a) + -q.c * sin(a), 0], nx = -q.n, nz = q.c, n = [nx * cos(a) + nz * sin(a), -(nz * cos(a) - nx * sin(a))], L = abs(q.cp) * k, t = [p[0] + (L + 3) * n[0], p[1] + (L + 3) * n[1]], b = [p[0] + 3 * n[0], p[1] + 3 * n[1]]; s += q.cp < 0 ? arrow(b, t, 'exp', 1.3, 6) : arrow(t, b, 'comp', 1.3, 6); });
-      s += arrow([12, 150], [70, 150], 'stream', 2.6) + text([12, 138], 'V∞', { c: 'stream' });
-      const xcp = 0.25 - B.cm / B.cl; if (abs(B.cl) > 0.05 && xcp > -0.1 && xcp < 1.1) { const q = P([xcp, 0]), L = 60 * B.cl; s += arrow([q[0], 268], [q[0], 268 - max(-40, min(46, L * 0.7))], 'accent', 4) + text([q[0] + 10, 262], 'L′', { c: 'accent' }); }
+      s += arrowKey([20, 240], k, 'Cₚ = ±1', 'exp', 1.3, 6) + arrowKey([20, 264], 24, 'cₗ = 1', 'accent', 4) + arrow([12, 150], [70, 150], 'stream', 2.6) + text([12, 138], 'V∞', { c: 'stream' });
+      const xcp = 0.25 - B.cm / B.cl; if (abs(B.cl) > 0.05 && xcp > -0.1 && xcp < 1.1) { const q = P([xcp, 0]), L = 24 * B.cl; s += arrow([q[0], 268], [q[0], 268 - L], 'accent', 4) + text([q[0] + 10, 262], 'L′', { c: 'accent' }); }
       const top = max(1.5, Math.ceil(peak + 0.2)), st = top > 6 ? 2 : top > 3 ? 1 : 0.5, G = frame({ x0: 462, y0: 34, w: 224, h: 330, xmin: 0, xmax: 1, ymin: -1, ymax: top, xt: [0, 0.25, 0.5, 0.75, 1], yt: range(-1, top, st), fy: y => f(-y, st < 1 ? 1 : 0), xlab: 'x/c', ylab: 'Cₚ', dx: 44 }); s += G.svg;
       const up = B.mid.filter(q => q.up), lo = B.mid.filter(q => !q.up); s += area([...lo.map(q => [G.X(q.x), G.Y(-q.cp)]), ...up.map(q => [G.X(q.x), G.Y(-q.cp)])], 'soft') + G.curve(lo.map(q => [q.x, -q.cp]), 'comp') + G.curve(up.map(q => [q.x, -q.cp]), 'exp');
       s += text([676, 54], 'upper surface', { c: 'exp', at: 'end', halo: true }) + text([676, 74], 'lower surface', { c: 'comp', at: 'end', halo: true });

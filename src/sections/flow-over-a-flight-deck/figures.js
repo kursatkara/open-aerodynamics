@@ -1,7 +1,8 @@
 /* Figures of the section on the flow over a flight deck. Uses fig.js (FIG) and ship.js (SHIP). */
 (() => {
-  const { f, range, line, poly, area, text, dot, arrow, frame, rows, add } = FIG, { sqrt, max, min, abs, PI, sin, cos, log10, hypot } = Math, S = SHIP;
+  const { f, range, line, poly, area, text, dot, arrow, frame, rows, add, colorKey } = FIG, { sqrt, max, min, abs, PI, sin, cos, log10, hypot } = Math, S = SHIP;
   const tint = (d, c, p) => (d ? `<path d="${d}" style="fill:color-mix(in srgb,var(--${c}) ${p}%,var(--paper));stroke:none"/>` : '');
+  const shades = title => [[0, 1, 2, 3, 4].map(i => (i ? `color-mix(in srgb,var(--accent) ${1 + 13 * i}%,var(--paper))` : 'paper')), [[0, '0'], [1, '0.01'], [2, '0.02'], [3, '0.03'], [4, '0.04']], { w: 150, title }];      // turbulent energy over U²
   const cut = l => l.filter((_, i) => i % 3 === 0 || i === l.length - 1);
   const heli = (x, y, k, c = 'ink') => line([x - 34 * k, y], [x + 34 * k, y], c, 2.6) + line([x, y], [x, y + 8 * k], c, 2.4) + area([[x - 17 * k, y + 15 * k], [x - 12 * k, y + 8 * k], [x + 9 * k, y + 8 * k], [x + 13 * k, y + 12 * k], [x + 40 * k, y + 10 * k], [x + 40 * k, y + 13 * k], [x + 10 * k, y + 21 * k], [x - 12 * k, y + 21 * k]], c);
 
@@ -15,7 +16,7 @@
     const b = Z(-0.75); s += area([[X(X0), Z(1)], [X(0), Z(1)], [X(0), Z(0)], [X(4.5), Z(0)], [X(4.5), b], [X(X0), b]], 'soft', 'ink', 2) + line([X(X0), b], [X(X1), b], 'exp', 2); return { s, X, Z };
   }
   add('deck', { w: 704, h: 262, label: 'Flow over the hangar and the flight deck of a ship in headwind, from our simulation. The air separates at the edge of the hangar roof. Behind the hangar lies a region with reversed flow that ends three hangar heights downstream. The turbulence is strongest at its rear end, close to the place where a helicopter lands.', draw() {
-    const k = 82, { s, X, Z } = side({ x0: 12, y0: 6, k }); return s + arrow([20, 26], [96, 26], 'exp', 3) + text([104, 31], 'wind U', { c: 'exp', halo: true }) + heli(X(2.25), Z(1.25), 1) + line([X(-0.6), Z(0)], [X(-0.6), Z(1)], 'ink', 1.4) + text([X(-0.6) + 6, Z(0.45)], 'H', {}) + text([X(-1.25), Z(-0.45)], 'hangar', {}) + text([X(1.8), Z(-0.45)], 'flight deck', {}) + dot([X(S.C.a0.xr), Z(0)], 'comp', 5) + text([X(S.C.a0.xr) + 8, Z(-0.24)], 'reattachment', { c: 'comp' }) + text([X(4.9), Z(0.8)], 'orange: turbulence', { c: 'accent', halo: true }); } });
+    const k = 82, { s, X, Z } = side({ x0: 12, y0: 6, k }); return s + arrow([20, 26], [96, 26], 'exp', 3) + text([104, 31], 'wind U', { c: 'exp', halo: true }) + heli(X(2.25), Z(1.25), 1) + line([X(-0.6), Z(0)], [X(-0.6), Z(1)], 'ink', 1.4) + text([X(-0.6) + 6, Z(0.45)], 'H', {}) + text([X(-1.25), Z(-0.45)], 'hangar', {}) + text([X(2.02), Z(-0.45)], 'flight deck', {}) + dot([X(S.C.a0.xr), Z(0)], 'comp', 5) + text([X(S.C.a0.xr) + 8, Z(-0.24)], 'reattachment', { c: 'comp' }) + text([X(4.9), Z(0.8)], 'orange: turbulence', { c: 'accent', halo: true }) + colorKey([X(-0.02), 236], ...shades('')) + text([X(-0.02), 218], 'turbulent energy / U²', { cls: 'axlab' }); } });
 
   /* ---------- laminar step ---------- */
   function stair(Re, { x0, y0, k, L = 13, ky = k }) {
@@ -50,7 +51,7 @@
     seeds.forEach(([x, y, col, m = 400, h = 0.03]) => { s += poly(cut(S.trace(V, x, y, h, m, stop)).map(p => [X(p[0]), Y(p[1])]), col || 'body', 1.4); }); if (n === 0) s += area([[X(X0), Y(1.125)], [X(0), Y(1.125)], [X(0), Y(-1.125)], [X(X0), Y(-1.125)]], 'soft', 'ink', 2); return { s, X, Y };
   }
   add('top', { w: 704, h: 336, label: 'Mean flow at half the height of the hangar, seen from above. Air enters the region behind the hangar from both sides, turns toward the hangar door and forms two eddies. The turbulence is strongest where the two shear layers from the sides meet.', draw() {
-    const e = []; [1.2, 1.35, 1.6, 1.9].forEach(y => e.push([-0.98, y], [-0.98, -y])); [1.13].forEach(y => e.push([0.05, y], [0.05, -y])); [[0.55, 0.72], [0.5, 0.55], [0.9, 0.85]].forEach(([x, y]) => e.push([x, y, 'exp', 130], [x, -y, 'exp', 130])); const q = top({ x0: 40, y0: 8, k: 79, seeds: e }); return q.s + text([q.X(-0.9), q.Y(-0.05)], 'hangar', {}) + text([q.X(3.45), q.Y(0.94)], 'flight deck', { halo: true }) + text([q.X(4.7), q.Y(-1.8)], 'orange: turbulence', { c: 'accent', halo: true }) + text([q.X(0.08), q.Y(0) + 5], 'reversed flow', { c: 'exp', halo: true }); } });
+    const e = []; [1.2, 1.35, 1.6, 1.9].forEach(y => e.push([-0.98, y], [-0.98, -y])); [1.13].forEach(y => e.push([0.05, y], [0.05, -y])); [[0.55, 0.72], [0.5, 0.55], [0.9, 0.85]].forEach(([x, y]) => e.push([x, y, 'exp', 130], [x, -y, 'exp', 130])); const q = top({ x0: 40, y0: 8, k: 79, seeds: e }); return q.s + text([q.X(-0.9), q.Y(-0.05)], 'hangar', {}) + text([q.X(3.45), q.Y(0.94)], 'flight deck', { halo: true }) + text([q.X(3.2), q.Y(-1.8)], 'orange: turbulence', { c: 'accent', halo: true }) + colorKey([q.X(5.05), 324], ...shades('turbulent energy / U²')) + text([q.X(0.08), q.Y(0) + 5], 'reversed flow', { c: 'exp', halo: true }); } });
 
   /* ---------- pressure on the deck ---------- */
   add('press', { w: 704, h: 206, label: 'Pressure coefficient along the center of the flight deck. It is minus 0.2 behind the hangar and rises to about zero where the flow reattaches.', draw() {

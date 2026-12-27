@@ -1,7 +1,7 @@
 /* Figures of the section on turbulent inflow. Uses fig.js (FIG) and inles.js (INLES). */
 (() => {
-  const { f, range, line, poly, area, text, dot, arrow, frame, rows, add } = FIG, { sqrt, min, max } = Math;
-  const RUNS = [['s0', 'second simulation', 'ink', ''], ['s3', 'filtered, 0.15 H', 'accent', ''], ['s3a', 'filtered, 0.05 H', 'exp', ''], ['s2', 'random numbers', 'comp', ''], ['s1', 'mean profile only', 'mach', '6 4']];
+  const { f, range, line, poly, area, text, dot, arrow, frame, rows, add, DASHED } = FIG, { sqrt, min, max } = Math;
+  const RUNS = [['s0', 'second simulation', 'ink', ''], ['s3', 'filtered, 0.15 H', 'accent', ''], ['s3a', 'filtered, 0.05 H', 'exp', ''], ['s2', 'random numbers', 'comp', DASHED], ['s1', 'mean profile only', 'mach', '6 4']];
 
   add('adapt', { w: 704, h: 262, label: 'Variance of the wind along the domain, divided by its right value, for five inflows. The second simulation stays at 1. The filtered numbers start too high, fall below 1 and recover slowly. Random numbers vanish at once, and the run without turbulence at the inlet stays near zero at first; both rise only when turbulence from the ground arrives.',
     specs: [{ k: 'q', label: 'Height: 0.09 H, 0.24 H, 0.49 H', unit: '', min: 1, max: 3, step: 1, v: 2, dec: 0 }],
