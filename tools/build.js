@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /* Builds the pages of the site from src/ into docs/, which GitHub Pages serves.
      npm install        once: MathJax and the two font packages
-     npm run pages      this script
+     npm run pages      this script; with slugs (node tools/build.js thin-airfoil-theory) only the pages of these sections, for a quick look
      npm run build      this script, then tools/print.js, which makes the PDFs
    A section has one source, src/sections/<slug>/section.html, for its notes and its slides. Equations are set here, by MathJax, as
    SVG, and every figure is drawn once here, so a page can be read before its script runs. A TeX error or an unknown name stops the build. */
@@ -133,9 +133,9 @@ function section(S, set) {
   const toc = l => l.map(p => `<li><a href="#${p.id}">${p.title}</a></li>`).join('');
   // from a page to the slide on the same subject, and back
   const near = {}; if (slides.length) pages.forEach((p, i) => { const other = q => q.slide !== p.slide; near[p.id] = ((p.slide ? pages.slice(0, i).reverse().find(other) : pages.slice(i, pages.length).slice(1, 2).find(other) || pages.slice(0, i).reverse().find(other)) || pages.find(other)).id; });
-  const js = script(B ? 'start.js' : `${S.slug}.js`, [...(B ? [] : ['src/shared/airfoil.js', ...(S.scripts || []).map(f => 'src/shared/' + f), 'src/shared/fig.js', dir + 'figures.js']), 'src/shared/ink-shapes.js', 'src/shared/ink.js', 'src/shared/export.js', PROGRESS, 'src/shared/answer.js', 'src/shared/reader.js', ...(more ? ['src/shared/quiz.js'] : []), ...NAV]);
+  const js = script(B ? 'start.js' : `${S.slug}.js`, [...(B ? [] : ['src/shared/airfoil.js', ...(S.scripts || []).map(f => 'src/shared/' + f), 'src/shared/fig.js', dir + 'figures.js']), 'src/shared/ink-shapes.js', 'src/shared/ink.js', 'src/shared/export.js', 'src/shared/insert.js', PROGRESS, 'src/shared/answer.js', 'src/shared/reader.js', ...(more ? ['src/shared/quiz.js'] : []), ...NAV]);
   const stamp = f => (has('docs/' + f) ? '?v=' + hash(fs.readFileSync(path.join(OUT, f))) : ''), pdf = k => `${S.slug}-${k}.pdf`, map = `assets/${keyOf(S)}.map.json`;
-  const data = { slug: keyOf(S), title: S.title, near, pdf: Object.fromEntries((B ? ['notes'] : ['notes', 'slides']).map(k => [k, pdf(k) + stamp(`${folder(S)}/${pdf(k)}`)])), map: '../' + map + stamp(map), lib: '../' + assets['pdf-lib.min.js'] };
+  const data = { slug: keyOf(S), title: S.title, near, pdf: Object.fromEntries((B ? ['notes'] : ['notes', 'slides']).map(k => [k, pdf(k) + stamp(`${folder(S)}/${pdf(k)}`)])), map: '../' + map + stamp(map), lib: '../' + assets['pdf-lib.min.js'], tools: { aero: '../' + assets['aero.js'], eq: '../' + assets['eq.js'], mathjax: '../' + assets['mathjax.js'] } };
   const controls = `<button type="button" class="btn" id="bContents" aria-expanded="false" aria-controls="drawer">Contents</button>${slides.length ? '<div class="seg" role="group" aria-label="View"><button type="button" class="btn" id="vNotes" aria-pressed="true">Notes</button><button type="button" class="btn" id="vSlides" aria-pressed="false">Slides</button></div>' : ''}<div class="seg" id="zoomer" role="group" aria-label="Size"><button type="button" class="btn" id="zOut" aria-label="Smaller">−</button><button type="button" class="btn" id="zIn" aria-label="Larger">+</button></div><button type="button" class="btn" id="bLook" aria-expanded="false" aria-controls="look">Design</button>`;
   // the sections before and after it in the same part, or in "Start here"
   const l = B ? begins : S.part.sections, i = l.findIndex(q => q.slug === S.slug), inPart = [[l[i - 1], 'Before'], [l[i + 1], 'Next']].filter(([q]) => q).map(([q, t]) => `<li><a href="${q.slug}.html">${t}: ${q.title}</a></li>`).join('');
@@ -217,9 +217,10 @@ function looks() {
   return Object.entries(JSON.parse(rd('src/looks.json'))).filter(([k]) => k !== 'white').map(([k, { l, d }]) => { const q = `[data-look="${k}"]`; return `:root${q},:root${q} .lightscope{${set(l)}}\n@media (prefers-color-scheme:dark){:root:not([data-theme="light"])${q}{${set(d)}}}\n:root[data-theme="dark"]${q}{${set(d)}}`; }).join('\n');
 }
 
-async function main() {
+async function main(only = []) {      // only = slugs of the sections whose pages are made; without any, all of them
   fs.mkdirSync(path.join(OUT, 'assets'), { recursive: true }); write('.nojekyll', ''); asset('icon.svg', rd('src/shared/icon.svg'));
   assets.style = asset('style.css', fonts() + '\n' + rd('src/shared/style.css').replace('/*{{looks}}*/', looks())); asset('theme.js', [PROGRESS, ...NAV].map(rd).join('\n')); for (const n of [32, 48]) if (!has(`docs/assets/icon-${n}.png`)) console.warn('run npm run icons: no icon of ' + n + ' px'); asset('pdf-lib.min.js', rd('src/vendor/pdf-lib.min.js'));
+  for (const f of ['aero.js', 'eq.js']) asset(f, rd('src/shared/' + f)); asset('mathjax.js', fs.readFileSync(require.resolve('mathjax/es5/tex-svg-full.js')));      // for the toolbox, loaded when they are needed
   write('manifest.webmanifest', JSON.stringify({ name: site.name, short_name: site.name, description: site.tagline, start_url: './index.html', scope: './', display: 'standalone', background_color: '#fcfcfb', theme_color: '#fcfcfb', icons: [{ src: 'assets/icon.svg', sizes: 'any', type: 'image/svg+xml' }, { src: 'assets/icon-180.png', sizes: '180x180', type: 'image/png' }, { src: 'assets/icon-512.png', sizes: '512x512', type: 'image/png' }] }, null, 1));
   const MJ = await require('mathjax').init({ loader: { load: ['input/tex', 'output/svg', '[tex]/boldsymbol'] }, tex: { packages: { '[+]': ['ams', 'boldsymbol'] } }, svg: { fontCache: 'local' } }), A = MJ.startup.adaptor;
   const set = (html, where) => {
@@ -238,7 +239,7 @@ async function main() {
   };
   MJ.tex2svg('x'); set.css = asset('math.css', A.textContent(MJ.svgStylesheet()));
   for (const S of sections) for (const [, id, t] of rd(`src/sections/${S.slug}/section.html`).replace(/<!--[\s\S]*?-->/g, '').matchAll(/<section class="page[^"]*" id="([\w-]+)" data-title="([^"]*)"/g)) if (t !== S.title && !/^n-(practice|questions|judge)/.test(id) && !/^Key equations/.test(t)) words.push([t, `learn/${S.slug}.html#${id}`, 'Page', S.title, themeOf(S.part).cls, '']);
-  searchIndex(); for (const S of sections) { const r = section(S, set); console.log(r.out, r.notes, 'pages,', r.slides, 'slides'); } site.playgrounds.forEach(playground); site.paths.forEach(coursePath); start(set); home(); about(); offline(); console.log('docs/ written');
+  searchIndex(); for (const S of sections.filter(S => !only.length || only.includes(S.slug))) { const r = section(S, set); console.log(r.out, r.notes, 'pages,', r.slides, 'slides'); } site.playgrounds.forEach(playground); site.paths.forEach(coursePath); start(set); home(); about(); offline(); console.log('docs/ written');
 }
 module.exports = { site, sections, begins, folder, keyOf, OUT, ROOT, load, build: main };
-if (require.main === module) main().catch(e => { console.error(e.message || e); process.exit(1); });
+if (require.main === module) main(process.argv.slice(2)).catch(e => { console.error(e.message || e); process.exit(1); });
