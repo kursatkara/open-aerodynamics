@@ -5,8 +5,8 @@
 Kursat Kara, Oklahoma State University · https://kursatkara.github.io/open-aerodynamics/
 
 Every section has notes and slides that can be written on with a Pencil and saved as a PDF, figures that respond to their values, a
-playground, practice problems with hints and worked solutions, and a Python notebook. After the first visit the site also works
-without a connection. What a reader writes stays on their own device.
+playground, practice problems with hints and worked solutions, and a Python notebook. What a
+reader has opened also works without a connection, and the whole site can be kept on a device. What a reader writes stays on their own device.
 
 A good place to start: [Thin Airfoil Theory](https://kursatkara.github.io/open-aerodynamics/learn/thin-airfoil-theory.html).
 
