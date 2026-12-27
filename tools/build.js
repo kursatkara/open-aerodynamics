@@ -251,9 +251,10 @@ function sitemapXml() {
 }
 function offline() {
   const list = d => fs.readdirSync(path.join(OUT, d), { withFileTypes: true }).flatMap(e => (e.isDirectory() ? list(path.join(d, e.name)) : [path.join(d, e.name)])).filter(f => !/^\.nojekyll$|^sw\.js$|^pages\.json$|preview\.png$/.test(f)).sort(), all = list('.');
-  // every page holds a hash of itself, and pages.json has them all: this is how an open page finds out that there is a newer one (theme.js)
+  // every page holds a hash of itself, and pages.json has them all: this is how an open page finds out that there is a newer one (theme.js).
+  // The words of the search change with every page, so their address does not count
   const pages = {}, BUILD = /(<meta name="build" content=")[0-9a-f]*(">)/;
-  for (const f of all.filter(f => /\.html$/.test(f) && f !== '404.html')) { const t = fs.readFileSync(path.join(OUT, f), 'utf8').replace(BUILD, '$1$2'); pages[f] = hash(t, 10); write(f, t.replace(BUILD, `$1${pages[f]}$2`)); }
+  for (const f of all.filter(f => /\.html$/.test(f) && f !== '404.html')) { const t = fs.readFileSync(path.join(OUT, f), 'utf8').replace(BUILD, '$1$2'); pages[f] = hash(t.replace(/ data-(search|words)="[^"]*"/g, ''), 10); write(f, t.replace(BUILD, `$1${pages[f]}$2`)); }
   write('pages.json', JSON.stringify(pages));
   const text = all.filter(f => /\.(html|css)$/.test(f)).map(f => fs.readFileSync(path.join(OUT, f), 'utf8')).join('\n'), version = hash(all.map(f => f + hash(fs.readFileSync(path.join(OUT, f)), 16)).join(), 10);
   // the address as the pages write it, with ?v= where there is one
