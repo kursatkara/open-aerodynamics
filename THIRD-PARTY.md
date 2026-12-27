@@ -5,7 +5,8 @@
 `src/shared/ink-shapes.js` is taken unchanged from [ml-to-genai](https://github.com/sabit-ekin/ml-to-genai) (`js/ink-shapes.js`).
 In `src/shared/ink.js`, the outline of a stroke (`ribbon`, `samples`) and the rules that tell the Pencil, a finger and the palm apart
 follow `js/ink.js` of the same project, and so do the two taps for the eraser. The idea of notes and slides that can both be written on comes from there too,
-and so does the toolbox that is dragged to an edge of the window (`src/shared/reader.js`).
+and so does the toolbox that is dragged to an edge of the window (`src/shared/reader.js`). The panel for questions and errors (`src/shared/ask.js`)
+follows its `js/feedback.js`: the place of a reader, the selected text, the way back after signing in, and the theme.
 
 MIT License. Copyright (c) Sabit Ekin
 
@@ -34,6 +35,11 @@ DEALINGS IN THE SOFTWARE.
   The file `docs/assets/mathjax.js` is its unchanged `tex-svg-full.js`, loaded when a reader opens the list of equations.
 - [Source Serif 4](https://github.com/adobe-fonts/source-serif) and [Source Sans 3](https://github.com/adobe-fonts/source-sans) by Adobe
   (`docs/assets/*.woff2`), SIL Open Font License 1.1.
+
+## Comments
+
+[giscus](https://github.com/giscus/giscus) (MIT License) shows the GitHub Discussions of this repository. It is not part of the site: its script is loaded from
+giscus.app when a reader opens the panel for questions and errors, and not before.
 
 ## Data
 
