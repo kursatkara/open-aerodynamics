@@ -1,0 +1,32 @@
+# Builds the site and runs every check on each pull request, in parts that run at the same time.
+name: Checks
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [built, text, pages, playgrounds, toolbox, use-1, use-2, use-3, ink-1, ink-2, ink-3]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      # letters without hinting, as on a Mac, an iPad and in the browser that prints the PDFs: with it the text is up to 1% wider and lines break elsewhere
+      - run: |
+          mkdir -p ~/.config/fontconfig
+          echo '<?xml version="1.0"?><!DOCTYPE fontconfig SYSTEM "fonts.dtd"><fontconfig><match target="pattern"><edit name="hinting" mode="assign"><bool>false</bool></edit><edit name="hintstyle" mode="assign"><const>hintnone</const></edit></match><match target="font"><edit name="hinting" mode="assign"><bool>false</bool></edit><edit name="hintstyle" mode="assign"><const>hintnone</const></edit></match></fontconfig>' > ~/.config/fontconfig/fonts.conf
+          fc-match -v sans | grep hint
+      - run: node tools/check-part.js ${{ matrix.part }}

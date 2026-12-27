@@ -123,7 +123,9 @@ For people and AI agents who edit this repository.
    `node tools/check-use.js [slug ...]`, the last part of the check, uses the pages as a reader does: it answers all problems, moves all
    controls to their ends and runs all tutorials (about six minutes for the whole site).
 2. For a notebook, edit `tools/notebooks/<slug>.py` and run `python3 tools/make-notebook.py <slug>`. It executes every cell and stops at an error.
-3. Work on a branch and open a pull request. Merging to `master` publishes.
+3. `.github/workflows/check.yml` runs the build and every check on each pull request, in parts at the same time (`node tools/check-part.js <part>`). The part
+   "built" fails when `docs/` does not belong to `src/`. The version of Playwright is fixed in `package.json`.
+4. Work on a branch and open a pull request. Merging to `master` publishes.
 
 ## Pages and marks: what must stay as it is
 - A page of the notes is 816 x 1056 units, a slide 1600 x 900. They are scaled, never reflowed (on phones the notes reflow, and the pen

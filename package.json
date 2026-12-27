@@ -11,6 +11,7 @@
   "devDependencies": {
     "@fontsource-variable/source-sans-3": "5.1.0",
     "@fontsource-variable/source-serif-4": "5.1.0",
-    "mathjax": "3.2.2"
+    "mathjax": "3.2.2",
+    "playwright": "1.63.0"
   }
 }
