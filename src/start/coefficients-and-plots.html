@@ -1,12 +1,43 @@
-<p>The lift of a wing depends on its shape and angle, but also on its size, on the speed and on the density of the air. To compare wings we take the last three out. We divide the lift by the dynamic pressure and by the wing area \(S\):</p>
-\[ C_L=\frac{L}{\tfrac12\rho V^2\,S} \]
-<p>The result, the <b>lift coefficient</b>, has no unit. The drag coefficient \(C_D\) is made in the same way. For an airfoil, a slice of a wing, we use the force per meter of width and small letters, \(c_l\) and \(c_d\).</p>
-<p><b>An example.</b> An airplane of 10,500 N with a wing of {{v:c.S}} m² flies at 55 m/s at sea level. The dynamic pressure is {{v:c.q}} N/m², so \(C_L={{v:c.cl}}\). At half the speed it needs four times as much: \(C_L={{v:c.slow}}\).</p>
-<h2>Two plots to know</h2>
-{{fig:plots}}
-<p><b>Left: lift over angle.</b> The <b>angle of attack</b> \(\alpha\) is the angle between the airfoil and the oncoming air. The lift grows in proportion to it, up to a largest value, here {{v:c.max}} at {{v:c.amax}}°. Then comes the stall.</p>
-<p><b>Right: lift over drag.</b> Each point is one angle. At small angles the drag coefficient is only about {{v:c.cd}}. A straight line from the origin to a point has the slope \(c_l/c_d\), so the steepest line that still touches the curve marks the best ratio of lift to drag.</p>
-<p class="note">Measured by C. L. Ladson for the NACA 0012 airfoil at a Reynolds number of 6 million, NASA TM 4074, 1988. Transition fixed with grit.</p>
-<h2>A plot that is upside down</h2>
-<p>The <b>pressure coefficient</b> \(C_p=(p-p_\infty)/(\tfrac12\rho V^2)\) compares the pressure with that of the air far away, \(p_\infty\). In aerodynamics it is usually plotted with negative values at the top. The curve of the upper side of the wing then lies above the curve of the lower side.</p>
-<p class="key"><b>To remember.</b> First read what the axes are, and in which direction they grow. Then look for the straight part, the largest value and the place where the curve breaks.</p>
+<section class="page" id="n-idea" data-title="Numbers without units">
+  <div class="first">
+  <p class="eyebrow">Start here</p>
+  <h1>Coefficients and Plots</h1>
+  <dl class="facts"><div><dt>Level</dt><dd>First steps. No knowledge of aerodynamics is needed.</dd></div><div><dt>Before you start</dt><dd>The section <a class="inl" href="pressure-and-speed.html">Pressure and Speed</a>, for the dynamic pressure.</dd></div><div><dt>Afterwards you can</dt><dd>compute a lift coefficient, and read the two plots that every aerodynamicist uses.</dd></div></dl>
+  </div>
+  <div class="r"><div>
+    <h2>Numbers without units</h2>
+    <p>The lift of a wing depends on its shape and angle, but also on its size, on the speed and on the density of the air. To compare wings we take the last three out. We divide the lift by the dynamic pressure and by the wing area \(S\):</p>
+    {{eq:CL}}
+    <p>The result, the <b>lift coefficient</b>, has no unit. The drag coefficient \(C_D\) is made in the same way.</p>
+  </div><aside>For an airfoil, a slice of a wing, we use the force per meter of width and small letters, \(c_l\) and \(c_d\).</aside></div>
+  <div class="r"><div>
+    <h3>Example: the lift coefficient of a light airplane</h3>
+    <p class="problem">An airplane of 10,500 N with a wing of {{v:c.S}} m² flies at 55 m/s at sea level. Find \(C_L\), also at half the speed.</p>
+    <p>The dynamic pressure is {{v:c.q}} N/m², so \(C_L=\mathbf{{{v:c.cl}}}\). At half the speed it needs four times as much: \(C_L=\mathbf{{{v:c.slow}}}\).</p>
+  </div></div>
+</section>
+
+<section class="page" id="n-plots" data-title="Two plots to know">
+  <h2>Two plots to know</h2>
+  {{fig:plots}}
+  <div class="r"><div>
+    <p><b>Left: lift over angle.</b> The <b>angle of attack</b> \(\alpha\) is the angle between the airfoil and the oncoming air. The lift grows in proportion to it, up to a largest value, here {{v:c.max}} at {{v:c.amax}}°. Then comes the stall.</p>
+    <p><b>Right: lift over drag.</b> Each point is one angle. At small angles the drag coefficient is only about {{v:c.cd}}. A straight line from the origin to a point has the slope \(c_l/c_d\), so the steepest line that still touches the curve marks the best ratio of lift to drag.</p>
+  </div><aside>Measured by C. L. Ladson for the NACA 0012 airfoil at a Reynolds number of 6 million, NASA TM 4074, 1988. Transition fixed with grit.</aside></div>
+  <h2>A plot that is upside down</h2>
+  <div class="r"><div>
+    <p>The <b>pressure coefficient</b> compares the pressure with that of the air far away, \(p_\infty\):</p>
+    {{eq:Cp}}
+    <p>In aerodynamics it is usually plotted with negative values at the top. The curve of the upper side of the wing then lies above the curve of the lower side.</p>
+    <div class="key"><b>To remember.</b> First read what the axes are, and in which direction they grow. Then look for the straight part, the largest value and the place where the curve breaks.</div>
+  </div></div>
+</section>
+
+<section class="page" id="n-check" data-title="Check yourself">
+  <h2>Check yourself</h2>
+  <p class="intro">Choose an answer to each question. The reply says why it is right or wrong.</p>
+  {{questions}}
+  <h3>Go on with</h3>
+  <p>{{more}}</p>
+  <div class="lines"><span>My notes</span></div>
+</section>

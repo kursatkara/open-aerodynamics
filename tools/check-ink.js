@@ -3,7 +3,7 @@
    relies on: strokes land where they are drawn, are kept after a reload, can be undone and erased, a hand and a finger do not write,
    a held line becomes straight, and in both PDFs every mark sits on the same text as on the screen, also when the browser breaks
    the lines of the page elsewhere. */
-const fs = require('fs'), { chromium } = require('playwright'), { OUT, sections } = require('./build.js'), { serve } = require('./serve.js'), { PDFDocument, PDFRawStream, PDFArray, decodePDFRawStream } = require('../src/vendor/pdf-lib.min.js');
+const fs = require('fs'), { chromium } = require('playwright'), { OUT, sections, begins, folder, keyOf } = require('./build.js'), { serve } = require('./serve.js'), { PDFDocument, PDFRawStream, PDFArray, decodePDFRawStream } = require('../src/vendor/pdf-lib.min.js');
 const bad = []; let done = 0; const ok = (c, t) => { done++; if (!c) bad.push(t); }, close = (a, b, d) => Math.abs(a - b) <= d;
 // the boxes [x0, y0, x1, y1] of the paths that export.js added to a page, in units of the page from its top left corner
 function paths(page, unit) {
@@ -16,19 +16,21 @@ function paths(page, unit) {
 (async () => {
   const { url, close: stop } = await serve(OUT), browser = await chromium.launch();
   // the sections given as arguments, or all of them; three at a time, since most of the time is spent waiting
-  const queue = sections.filter(s => !process.argv[2] || process.argv.slice(2).includes(s.slug)); const one = async S => {
+  const queue = [...sections, ...begins].filter(s => !process.argv[2] || process.argv.slice(2).includes(s.slug)); const one = async S => {
     const ctx = await browser.newContext({ viewport: { width: 1024, height: 1366 }, hasTouch: true, serviceWorkers: 'block' }), page = await ctx.newPage(), cdp = await ctx.newCDPSession(page), at = `${S.slug}: `; page.on('pageerror', e => bad.push(at + e.message));
-    const wait = () => page.evaluate(() => Reader.ready), open = async h => { await page.goto(url + `learn/${S.slug}.html${h}`); await wait(); };
+    const wait = () => page.evaluate(() => Reader.ready), open = async h => { await page.goto(url + `${folder(S)}/${S.slug}.html${h}`); await wait(); };
     const pen = (type, x, y, buttons = 1, pointerType = 'pen') => cdp.send('Input.dispatchMouseEvent', { type, x, y, button: type === 'mouseMoved' && !buttons ? 'none' : 'left', buttons, clickCount: 1, pointerType, force: 0.5 });
     const draw = async (l, hold) => { await pen('mousePressed', ...l[0]); for (const q of l.slice(1)) await pen('mouseMoved', ...q); if (hold) await page.waitForTimeout(650); await pen('mouseReleased', ...l[l.length - 1], 0); await page.waitForTimeout(30); };
     const spot = (id, sel) => page.evaluate(([id, sel]) => { const p = document.getElementById(id), e = p.querySelector(sel); if (id !== Reader.here().id) Reader.go(id); let r = e.getBoundingClientRect(); if (r.top < 80 || r.bottom > innerHeight - 90) { scrollBy(0, r.top - 300); r = e.getBoundingClientRect(); } const q = p.getBoundingClientRect(), z = q.width / p.offsetWidth; return { x: r.left, y: r.top, w: r.width, h: r.height, X: (r.left - q.left) / z, Y: (r.top - q.top) / z, z, b: e.dataset.b }; }, [id, sel]);
     const marks = id => page.evaluate(id => Ink.pages.get(id).marks, id), line = (r, dy) => Array.from({ length: 21 }, (_, i) => [r.x + 4 + (r.w - 8) * i / 20, r.y + r.h / 2 + dy + 3 * Math.sin(i)]);
     const boxes = async (kind, id) => { const b64 = await page.evaluate(async kind => { const l = Reader[kind], D = JSON.parse(document.getElementById('data').textContent), b = await Export.make({ pdf: D.pdf[kind], map: D.map, lib: D.lib, pages: Reader.jobs(l), unit: l[0].w, title: 'check' }); const u = new Uint8Array(await b.arrayBuffer()); let s = ''; for (let i = 0; i < u.length; i += 32768) s += String.fromCharCode(...u.subarray(i, i + 32768)); return btoa(s); }, kind), doc = await PDFDocument.load(Buffer.from(b64, 'base64')); const i = await page.evaluate(([k, id]) => Reader[k].findIndex(s => s.id === id), [kind, id]); return paths(doc.getPage(i), kind === 'notes' ? 816 : 1600); };
-    const map = JSON.parse(fs.readFileSync(`${OUT}/assets/${S.slug}.map.json`));
+    const map = JSON.parse(fs.readFileSync(`${OUT}/assets/${keyOf(S)}.map.json`));
 
-    for (const [kind, hash] of [['notes', '#notes'], ['slides', '#slides']]) {
-      await open(hash); const id = await page.evaluate(k => { const l = Reader[k].filter(s => s.p.querySelectorAll('.eq').length > 1); return (l[1] || l[0] || Reader[k].filter(s => s.p.querySelector('.eq'))[1]).id; }, kind), unit = kind === 'notes' ? 816 : 1600; await page.evaluate(id => Reader.go(id), id);
-      await page.click('#tHl'); let r = await spot(id, '.eq mjx-container'); const eq = await spot(id, '.eq'); await draw(line(r, 0)); await page.click('#tPen'); await draw(line(r, r.h / 2 + 4)); let m = await marks(id);
+    // the marks are drawn over an equation, and in a section without one over a box
+    const eqs = /class="eq"/.test(fs.readFileSync(`${OUT}/${folder(S)}/${S.slug}.html`, 'utf8')), BLOCK = eqs ? '.eq' : '.key', INNER = eqs ? '.eq mjx-container' : '.key';
+    for (const [kind, hash] of [['notes', '#notes'], ['slides', '#slides']].slice(0, S.begin ? 1 : 2)) {
+      await open(hash); const id = await page.evaluate(k => { const l = Reader[k].filter(s => s.p.querySelectorAll('.eq').length > 1); return (l[1] || l[0] || Reader[k].filter(s => s.p.querySelector('.eq')).slice(0, 2).pop() || Reader[k].find(s => s.p.querySelector('.problem,.key'))).id; }, kind), unit = kind === 'notes' ? 816 : 1600; await page.evaluate(id => Reader.go(id), id);
+      await page.click('#tHl'); let r = await spot(id, INNER); const eq = await spot(id, BLOCK); await draw(line(r, 0)); await page.click('#tPen'); await draw(line(r, r.h / 2 + 4)); let m = await marks(id);
       ok(m.length === 2 && m[0].t === 'hl' && m[1].t === 'pen', at + `${kind}: two strokes give ${m.length} marks`); if (m.length < 2) continue; ok(close(m[1].p[0][0], r.X + 4 / r.z, 1.5) && close(m[1].p[0][1], r.Y + (r.h + 4) / r.z, 1.5), at + `${kind}: a stroke is not where it was drawn`); ok(m[1].p[3].length === 3, at + 'no pressure kept');
       // the stroke under the pen, while it is drawn, also where the canvas is taller than the window, as 100vh is in Safari on an iPad
       for (const css of ['', '#live{height:calc(100vh + 120px)!important}', '#live{top:-40px!important;height:calc(100vh + 90px)!important}']) for (const tool of ['tPen', 'tLaser']) {
@@ -45,15 +47,16 @@ function paths(page, unit) {
       place(await boxes(kind, id), 'PDF');
       await page.evaluate(() => Ink.flush()); await page.reload(); await wait(); ok((await marks(id)).length === 2, at + kind + ': the marks are gone after a reload');
       // another browser breaks a line elsewhere: the equation and what is below it move, and so do the marks on it, but not in the PDF
-      await page.evaluate(([id, b]) => { Reader.go(id); let e = document.querySelector(`#${id} [data-b="${b}"]`); e.style.marginTop = '23px'; Ink.settle(); }, [id, eq.b]); const moved = await marks(id), by = (await spot(id, '.eq')).Y - eq.Y; ok(by > 8 && close(moved[1].p[0][1] - m[1].p[0][1], by, 1), at + kind + ': a mark did not move with its text'); place(await boxes(kind, id), 'PDF after other line breaks');
-      await page.evaluate(b => { document.querySelectorAll(`[data-b="${b}"]`).forEach(e => { e.style.marginTop = ''; }); Ink.settle(); }, eq.b); await page.click('#tEraser'); r = await spot(id, '.eq mjx-container'); const u = r.x + r.w / 2; await draw([[u, r.y + r.h - 10], [u, r.y + r.h + 4], [u, r.y + r.h + 14]]); ok((await marks(id)).length <= 1, at + kind + ': the eraser took nothing'); await page.click('#bUndo'); ok((await marks(id)).length === 2, at + kind + ': undo does not bring back what was erased'); await page.click('#tEraser');
+      await page.evaluate(([id, b]) => { Reader.go(id); let e = document.querySelector(`#${id} [data-b="${b}"]`); e.style.marginTop = '23px'; Ink.settle(); }, [id, eq.b]); const moved = await marks(id), by = (await spot(id, BLOCK)).Y - eq.Y; ok(by > 8 && close(moved[1].p[0][1] - m[1].p[0][1], by, 1), at + kind + ': a mark did not move with its text'); place(await boxes(kind, id), 'PDF after other line breaks');
+      await page.evaluate(b => { document.querySelectorAll(`[data-b="${b}"]`).forEach(e => { e.style.marginTop = ''; }); Ink.settle(); }, eq.b); await page.click('#tEraser'); r = await spot(id, INNER); const u = r.x + r.w / 2; await draw([[u, r.y + r.h - 10], [u, r.y + r.h + 4], [u, r.y + r.h + 14]]); ok((await marks(id)).length <= 1, at + kind + ': the eraser took nothing'); await page.click('#bUndo'); ok((await marks(id)).length === 2, at + kind + ': undo does not bring back what was erased'); await page.click('#tEraser');
     }
-    // a changed figure and a typed answer are kept, and are in the PDF
-    await open('#notes'); const f = await page.evaluate(() => { const F = Reader.figs.find(F => F.draw), i = F.el.querySelector('input'); i.value = i.max; i.dispatchEvent(new Event('input')); const a = document.querySelector('.ans input'); a.value = a.dataset.a; a.dispatchEvent(new Event('input')); return { key: F.key, v: +i.max, k: Object.keys(F.S).find(k => F.S[k] === +i.max) }; });
+    // a changed figure and a typed answer are kept, and are in the PDF. The sections "Start here" have neither
+    await open('#notes'); if (!S.begin) { const f = await page.evaluate(() => { const F = Reader.figs.find(F => F.draw), i = F.el.querySelector('input'); i.value = i.max; i.dispatchEvent(new Event('input')); const a = document.querySelector('.ans input'); a.value = a.dataset.a; a.dispatchEvent(new Event('input')); return { key: F.key, v: +i.max, k: Object.keys(F.S).find(k => F.S[k] === +i.max) }; });
     await page.waitForTimeout(400); await page.evaluate(() => Ink.flush()); await page.reload(); await wait(); const g = await page.evaluate(key => { const j = Reader.jobs(Reader.notes); return { S: Reader.figs.find(F => F.key === key).S, figs: j.flatMap(p => p.figs).length, fields: j.flatMap(p => p.fields).map(q => q.text), a: document.querySelector('.ans input').value }; }, f.key); ok(g.S[f.k] === f.v && g.figs === 1, at + 'a changed figure was not kept'); ok(g.a && g.fields.length === 1, at + 'an answer was not kept');
     // every answer is accepted, a wrong one is not
     const judged = await page.evaluate(() => [...document.querySelectorAll('.prob')].map(p => { const l = [...p.querySelectorAll('.ans input')], fb = p.querySelector('.fb'); l.forEach(i => { i.value = i.dataset.a.replace('-', '−'); }); p.querySelector('.go').click(); const good = fb.textContent; l[0].value = String(-l[0].dataset.a); p.querySelector('.go').click(); return [good, fb.textContent]; })); judged.forEach(([a, b], i) => { ok(a === 'Correct.', at + `problem ${i + 1}: the right answer gives "${a}"`); ok(/sign/.test(b), at + `problem ${i + 1}: the wrong sign gives "${b}"`); });
-    const down = page.waitForEvent('download'); await page.click('#bPdf'); ok((await down).suggestedFilename() === `${S.slug}-notes.pdf`, at + 'Save PDF'); await ctx.close();
+    }
+    const down = page.waitForEvent('download'); await page.click('#bPdf'); ok((await down).suggestedFilename() === `${keyOf(S)}-notes.pdf`, at + 'Save PDF'); await ctx.close();
   };
   await Promise.all([1, 2, 3].map(async () => { while (queue.length) await one(queue.shift()); }));
   await browser.close(); await stop(); if (bad.length) { console.error(bad.join('\n')); process.exit(1); } console.log(`check-ink: ${done} checks passed`);

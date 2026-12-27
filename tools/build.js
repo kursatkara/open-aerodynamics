@@ -43,7 +43,7 @@ const STATUS = { reviewed: ['Reviewed', `Read in full by ${site.author}.`], chec
 const PARTLY = /only the abstract|automatic summar|read only as/i;
 const statusOf = S => { const k = S.status || 'checked'; if (!STATUS[k]) throw new Error(`${S.slug}: unknown status ${k}`);
   // a section that rests on papers which were read only in part is a preview, until Kursat Kara has reviewed it
-  if (k === 'checked' && PARTLY.test(rd(`src/sections/${S.slug}/section.html`))) throw new Error(`${S.slug}: says that a paper was read only as an abstract or a summary, so its status in site.json has to be "preview"`); return k; };
+  if (!S.begin && k === 'checked' && PARTLY.test(rd(`src/sections/${S.slug}/section.html`))) throw new Error(`${S.slug}: says that a paper was read only as an abstract or a summary, so its status in site.json has to be "preview"`); return k; };
 // The time that a section takes, without the pages for graduate students if the section is for undergraduates: 130 words a minute, 8 seconds
 // for an expression in the text, 90 for one on its own line, and 10 minutes for a problem. Rounded to half hours.
 const hours = S => { if (S.hours) return S.hours; const src = rd(`src/sections/${S.slug}/section.html`).replace(/<!--[\s\S]*?-->/g, ''), grad = /^Graduate/.test(S.level), probs = JSON.parse(rd(`src/sections/${S.slug}/practice.json`)); let s = 600 * probs.length;
@@ -83,6 +83,8 @@ function shell(o) {
 const quiz = (l, mark = () => '') => l.map((q, i) => { if (q.choices.filter(c => c.right).length !== 1) throw new Error(`"${q.ask}" needs one right choice`); return `<div class="quiz"${mark(q.ask)}><p><b>${i + 1}</b> ${q.ask}</p><div class="picks" role="group" aria-label="Choices for question ${i + 1}">${q.choices.map(c => `<button type="button" aria-pressed="false"${c.right ? ' data-right' : ''}>${c.text}</button><template>${c.reply}</template>`).join('')}</div><p class="rep" role="status"></p></div>`; }).join('\n');
 
 /* ---------- a section ---------- */
+// the sections "Start here", their folder on the site, and the name under which marks and progress are kept
+const begins = site.start.map(P => ({ ...P, begin: true })), folder = S => (S.begin ? 'start' : 'learn'), keyOf = S => (S.begin ? 'start-' : '') + S.slug;
 // its shared scripts, its own list of figures and its numbers. S.scripts names shared scripts beyond airfoil.js and fig.js
 const LIBS = { 'airfoil.js': 'AF', 'boundary.js': 'BL', 'stability.js': 'TS', 'potential.js': 'PF', 'viscous.js': 'VI', 'polars.js': 'POLARS', 'gas.js': 'GAS', 'wing.js': 'WG', 'atmosphere.js': 'ATM', 'numerics.js': 'NU', 'wake.js': 'WAKE', 'ladson.js': 'LADSON', 'pressures.js': 'PRES', 'entry.js': 'ENTRY', 'sensors.js': 'SENS', 'gauss.js': 'GP', 'glide.js': 'GLIDE', 'unsteady.js': 'UN', 'sound.js': 'SN', 'control.js': 'CT', 'bayes.js': 'BAYES', 'sindy.js': 'SINDY', 'onset.js': 'ONSET', 'net.js': 'NET', 'code.js': 'CODE', 'hyper.js': 'HYP', 'mack.js': 'MACK', 'growth.js': 'GROWTH', 'waves.js': 'WAVES', 'rotor.js': 'ROTOR', 'turb.js': 'TURB', 'hit.js': 'HIT', 'channel.js': 'CHAN', 'drone.js': 'DRONE', 'mlp.js': 'MLP', 'surrogates.js': 'SURR', 'pinn.js': 'PINN', 'walls.js': 'WALLS', 'schemes.js': 'SCHEMES', 'trust.js': 'TRUST', 'ship.js': 'SHIP', 'wind.js': 'WIND', 'windles.js': 'WLES', 'modes.js': 'MODES', 'nose.js': 'NOSE', 'operator-data.js': 'OPDATA', 'operator.js': 'OPER', 'closure.js': 'CLO', 'adjoint.js': 'ADJ', 'assim.js': 'DA', 'agent.js': 'AG', 'porous.js': 'POROUS', 'quiet.js': 'QUIET', 'bluff.js': 'BLUFF', 'blockles.js': 'BLES', 'inles.js': 'INLES', 'streets.js': 'STREETS', 'urban.js': 'URBAN', 'town.js': 'TOWN', 'qubits.js': 'QC' }, loaded = {};
 function load(S) {
@@ -90,19 +92,21 @@ function load(S) {
   const L = { FIG: box.module.exports }; for (const f of ['airfoil.js', ...(S.scripts || [])]) L[LIBS[f]] = require('../src/shared/' + f);
   vm.runInNewContext(rd(dir + 'figures.js'), { ...L, Math, console, isFinite, Object, Array, Number, Float64Array, Map }); return (loaded[S.slug] = { ...L, v: require('../' + dir + 'numbers.js')(L) });
 }
+// A section "Start here" (S.begin) is made in the same way from src/start/, without slides, problems, a notebook and a playground.
 function section(S, set) {
-  const dir = `src/sections/${S.slug}/`, { FIG, v } = load(S), eqs = JSON.parse(rd(dir + 'equations.json')), probs = JSON.parse(rd(dir + 'practice.json')), out = `learn/${S.slug}.html`, live = site.base + out;
+  const B = S.begin, dir = B ? 'src/start/' : `src/sections/${S.slug}/`, { FIG, v } = B ? { FIG: null, v: B.v } : load(S), eqs = JSON.parse(rd(dir + 'equations.json')), probs = B ? [] : JSON.parse(rd(dir + 'practice.json')), out = `${folder(S)}/${S.slug}.html`, live = site.base + out;
   const pick = (o, k, what) => { if (!(k in o)) throw new Error(`${S.slug}: unknown ${what} "${k}"`); return o[k]; }, val = t => t.replace(/\{\{v:([^}]+)\}\}/g, (m, k) => pick(v, k, 'number'));
-  let src = rd(dir + 'section.html').replace(/<!--[\s\S]*?-->/g, '');
+  let src = rd(dir + (B ? S.slug + '.html' : 'section.html')).replace(/<!--[\s\S]*?-->/g, '');
   // every block gets a name made from its source text, to which the marks on it are tied; the same text twice on a page gets a, b, ...
   const seen = {}, named = (page, text) => { const h = hash(text.replace(/\s+/g, ' ').trim(), 7), k = page + h, n = (seen[k] = (seen[k] || 0) + 1); return n > 1 ? h + '-' + n : h; };
   const number = {}; let count = 0; for (const [, k] of src.matchAll(/\{\{eq:([\w-]+)\}\}/g)) if (!number[k]) { pick(eqs, k, 'equation'); number[k] = ++count; }
   const eq = (k, no, b) => `<div class="eq" data-b="${b}">\\[ ${pick(eqs, k, 'equation')} \\]${no ? `<span class="no">(${number[k]})</span>` : ''}</div>`;
   function figure(k, b) {
+    if (B) return pick(B.fig, k, 'figure').replace('<figure>', `<figure data-b="${b}">`);
     const d = pick(FIG.list, k, 'figure'), s = FIG.initial(k), url = d.specs && `<p class="online">Change the values at <a href="${live}">${live.replace('https://', '')}</a></p>`;
     return `<figure data-fig="${k}" data-b="${b}"><svg viewBox="0 0 ${d.w} ${d.h}" role="img" aria-label="${esc(d.label)}">${FIG.svg(k, s)}</svg>${d.specs ? `<div class="rail">${url}</div>` : ''}</figure>`;
   }
-  const dialogs = [], more = has(dir + 'concepts.json') ? JSON.parse(rd(dir + 'concepts.json')) : null; if (more && more.try) dialogs.push(`<template id="try"><ol>${more.try.map(t => `<li>${t}</li>`).join('')}</ol></template>`);
+  const dialogs = [], more = B ? { questions: B.questions[S.slug] } : has(dir + 'concepts.json') ? JSON.parse(rd(dir + 'concepts.json')) : null; if (more && more.try) dialogs.push(`<template id="try"><ol>${more.try.map(t => `<li>${t}</li>`).join('')}</ol></template>`);
   function problem(n, name) {
     const p = pick(probs, n - 1, 'problem');
     dialogs.push(`<template id="hints${n}">${p.hints.map(h => `<p>${h}</p>`).join('')}</template><template id="sol${n}">${p.solution}</template>`);
@@ -115,7 +119,7 @@ function section(S, set) {
     const name = t => named(id, t);
     let h = inner.replace(/<(p|h[1-3]|li|table|dl)\b([^>]*)>/g, (m, tag, rest, i) => `<${tag}${rest} data-b="${name(tag + inner.slice(i, inner.indexOf(`</${tag}>`, i)))}">`)
       .replace(/<div class="(eq|key|lines|space[^"]*)">/g, (m, c, i, all) => `<div class="${c}" data-b="${name(c + all.slice(i, all.indexOf('</div>', i)).replace(/ data-b="[^"]*"/g, ''))}">`);
-    h = refs(h.replace(/\{\{(eq|tex|fig|prob):([\w-]+)\}\}/g, (m, t, k) => (t === 'fig' ? figure(k, name('fig' + k)) : t === 'prob' ? problem(+k, name) : eq(k, t === 'eq', name('eq' + k))))).replace(/\{\{notebook\}\}/g, colab(S.notebook)).replace('{{questions}}', () => quiz(more.questions, t => ` data-b="${name('ask' + t)}"`));
+    h = refs(h.replace(/\{\{(eq|tex|fig|prob):([\w-]+)\}\}/g, (m, t, k) => (t === 'fig' ? figure(k, name('fig' + k)) : t === 'prob' ? problem(+k, name) : eq(k, t === 'eq', name('eq' + k))))).replace(/\{\{notebook\}\}/g, () => colab(S.notebook)).replace('{{more}}', () => B.more(S)).replace('{{questions}}', () => quiz(more.questions, t => ` data-b="${name('ask' + t)}"`));
     if (more && more.photo) h = h.replace('{{photo}}', () => { const q = more.photo, src = asset(`photo-${S.slug}.jpg`, fs.readFileSync(path.join(ROOT, `src/photos/${S.slug}.jpg`))); return `<figure class="photo" data-b="${name('photo')}"><img src="../${src}" alt="${esc(q.alt)}"><figcaption class="note">${q.credit}</figcaption></figure>${q.text}<p class="problem">${q.ask}</p>`; });
     if (more && more.try) h = h.replace('>Try this</h3>', '>Try this <button type="button" class="btn" id="bTry">Answers</button></h3>');
     h = h.replace(/(<div class="lines"[^>]*>(?:<span>[^<]*<\/span>)?)(?=<\/div>)/g, '$1' + RULES);
@@ -126,30 +130,26 @@ function section(S, set) {
   const wrap = l => l.map((p, i) => `<div class="sheet"><section class="${p.cls}" id="${p.id}" aria-label="${esc(p.title)}">${p.html}${p.slide ? `<span class="sno">${i + 1}</span>` : `<p class="pfoot"><span>${S.title} · ${site.name}</span><span>${i + 1}</span></p>`}</section></div>`).join('\n');
   const toc = l => l.map(p => `<li><a href="#${p.id}">${p.title}</a></li>`).join('');
   // from a page to the slide on the same subject, and back
-  const near = {}; pages.forEach((p, i) => { const other = q => q.slide !== p.slide; near[p.id] = ((p.slide ? pages.slice(0, i).reverse().find(other) : pages.slice(i, pages.length).slice(1, 2).find(other) || pages.slice(0, i).reverse().find(other)) || pages.find(other)).id; });
-  const js = script(`${S.slug}.js`, ['src/shared/airfoil.js', ...(S.scripts || []).map(f => 'src/shared/' + f), 'src/shared/fig.js', dir + 'figures.js', 'src/shared/ink-shapes.js', 'src/shared/ink.js', 'src/shared/export.js', PROGRESS, 'src/shared/answer.js', 'src/shared/reader.js', ...(more ? ['src/shared/quiz.js'] : []), ...NAV]);
-  const stamp = f => (has('docs/' + f) ? '?v=' + hash(fs.readFileSync(path.join(OUT, f))) : ''), pdf = k => `${S.slug}-${k}.pdf`, map = `assets/${S.slug}.map.json`;
-  const data = { slug: S.slug, title: S.title, near, pdf: { notes: pdf('notes') + stamp('learn/' + pdf('notes')), slides: pdf('slides') + stamp('learn/' + pdf('slides')) }, map: '../' + map + stamp(map), lib: '../' + assets['pdf-lib.min.js'] };
-  const controls = `<button type="button" class="btn" id="bContents" aria-expanded="false" aria-controls="drawer">Contents</button><div class="seg" role="group" aria-label="View"><button type="button" class="btn" id="vNotes" aria-pressed="true">Notes</button><button type="button" class="btn" id="vSlides" aria-pressed="false">Slides</button></div><div class="seg" id="zoomer" role="group" aria-label="Size"><button type="button" class="btn" id="zOut" aria-label="Smaller">−</button><button type="button" class="btn" id="zIn" aria-label="Larger">+</button></div><button type="button" class="btn" id="bLook" aria-expanded="false" aria-controls="look">Design</button>`;
-  // the sections before and after it in the same part
-  const l = S.part.sections, i = l.findIndex(q => q.slug === S.slug), inPart = [[l[i - 1], 'Before'], [l[i + 1], 'Next']].filter(([q]) => q).map(([q, t]) => `<li><a href="${q.slug}.html">${t}: ${q.title}</a></li>`).join('');
-  const g = themeOf(S.part), all = sections.map(q => ({ title: q.title, url: q.slug + '.html' })), k = sections.indexOf(S), crumb = trail([['Home', '../index.html'], [g.name, `../index.html#theme-${g.cls}`, g.cls], [S.part.title, `../index.html#part-${S.part.n}`], [S.title]], `<span class="count">Section ${i + 1} of ${l.length}</span>`);
-  const main = fill(rd('src/templates/section.html'), { ...S, crumb, steps: beside(all[k - 1], all[k + 1], 'Sections before and after'), beside: inPart, looks: Object.entries(JSON.parse(rd('src/looks.json'))).map(([k, v]) => `<button type="button" data-look="${k}" data-lines="${v.lines}" aria-pressed="false"><i style="background:${v.l.paper};--b:${v.l.bar};--a:${v.l.accent}"></i>${v.name}</button>`).join(''), notebook: colab(S.notebook), ask: esc(report(S.title)), state: `<p class="state"><span>About ${span(hours(S))} with practice</span><a href="../about.html#status" title="${esc(STATUS[statusOf(S)][1])}">${STATUS[statusOf(S)][0]}</a>${tally(S)}</p>`, license: LICENSE, notes: wrap(notes), slides: wrap(slides), notes_toc: toc(notes), slides_toc: toc(slides), dialogs: val(refs(dialogs.join('\n'))), data: JSON.stringify(data).replace(/</g, '\\u003c') });
-  let html = shell({ out, title: `${S.title} · ${site.name}`, description: S.description, image: S.slug + '-preview.png', body: 'reader', here: 'Topics', part: S.part.n, styles: [assets.style, set.css], controls, main, scripts: [js] });
+  const near = {}; if (slides.length) pages.forEach((p, i) => { const other = q => q.slide !== p.slide; near[p.id] = ((p.slide ? pages.slice(0, i).reverse().find(other) : pages.slice(i, pages.length).slice(1, 2).find(other) || pages.slice(0, i).reverse().find(other)) || pages.find(other)).id; });
+  const js = script(B ? 'start.js' : `${S.slug}.js`, [...(B ? [] : ['src/shared/airfoil.js', ...(S.scripts || []).map(f => 'src/shared/' + f), 'src/shared/fig.js', dir + 'figures.js']), 'src/shared/ink-shapes.js', 'src/shared/ink.js', 'src/shared/export.js', PROGRESS, 'src/shared/answer.js', 'src/shared/reader.js', ...(more ? ['src/shared/quiz.js'] : []), ...NAV]);
+  const stamp = f => (has('docs/' + f) ? '?v=' + hash(fs.readFileSync(path.join(OUT, f))) : ''), pdf = k => `${S.slug}-${k}.pdf`, map = `assets/${keyOf(S)}.map.json`;
+  const data = { slug: keyOf(S), title: S.title, near, pdf: Object.fromEntries((B ? ['notes'] : ['notes', 'slides']).map(k => [k, pdf(k) + stamp(`${folder(S)}/${pdf(k)}`)])), map: '../' + map + stamp(map), lib: '../' + assets['pdf-lib.min.js'] };
+  const controls = `<button type="button" class="btn" id="bContents" aria-expanded="false" aria-controls="drawer">Contents</button>${slides.length ? '<div class="seg" role="group" aria-label="View"><button type="button" class="btn" id="vNotes" aria-pressed="true">Notes</button><button type="button" class="btn" id="vSlides" aria-pressed="false">Slides</button></div>' : ''}<div class="seg" id="zoomer" role="group" aria-label="Size"><button type="button" class="btn" id="zOut" aria-label="Smaller">−</button><button type="button" class="btn" id="zIn" aria-label="Larger">+</button></div><button type="button" class="btn" id="bLook" aria-expanded="false" aria-controls="look">Design</button>`;
+  // the sections before and after it in the same part, or in "Start here"
+  const l = B ? begins : S.part.sections, i = l.findIndex(q => q.slug === S.slug), inPart = [[l[i - 1], 'Before'], [l[i + 1], 'Next']].filter(([q]) => q).map(([q, t]) => `<li><a href="${q.slug}.html">${t}: ${q.title}</a></li>`).join('');
+  const g = B ? null : themeOf(S.part), all = (B ? begins : sections).map(q => ({ title: q.title, url: q.slug + '.html' })), k = (B ? begins : sections).indexOf(S), crumb = trail([['Home', '../index.html'], ...(B ? [['Start here', begins[0].slug + '.html']] : [[g.name, `../index.html#theme-${g.cls}`, g.cls], [S.part.title, `../index.html#part-${S.part.n}`]]), [S.title]], `<span class="count">Section ${i + 1} of ${l.length}</span>`);
+  const goOn = `${B ? '' : `<li><a href="#n-practice1">Practice problems</a></li><li><a href="../playgrounds/${S.playground}.html">Playground</a></li><li><a href="${colab(S.notebook)}">Colab notebook</a></li>`}<li><a href="${pdf('notes')}">Notes as a PDF, without marks</a></li>${B ? '' : `<li><a href="${pdf('slides')}">Slides as a PDF, without marks</a></li>`}`;
+  const main = fill(rd('src/templates/section.html'), { ...S, crumb, steps: beside(all[k - 1], all[k + 1] || (B && { title: site.paths[0].title, url: `../paths/${site.paths[0].slug}.html` }), 'Sections before and after'), go_on: goOn + inPart, looks: Object.entries(JSON.parse(rd('src/looks.json'))).map(([k, v]) => `<button type="button" data-look="${k}" data-lines="${v.lines}" aria-pressed="false"><i style="background:${v.l.paper};--b:${v.l.bar};--a:${v.l.accent}"></i>${v.name}</button>`).join(''), ask: esc(report(S.title)), state: `<p class="state"><span>${B ? 'For readers new to aerodynamics' : `About ${span(hours(S))} with practice`}</span><a href="../about.html#status" title="${esc(STATUS[statusOf(S)][1])}">${STATUS[statusOf(S)][0]}</a>${B ? '' : tally(S)}</p>`, license: LICENSE, notes: wrap(notes), slides: wrap(slides), notes_toc: toc(notes), slides_toc: toc(slides), dialogs: val(refs(dialogs.join('\n'))), data: JSON.stringify(data).replace(/</g, '\\u003c') });
+  let html = shell({ out, title: `${S.title} · ${site.name}`, description: B ? S.summary : S.description, image: B ? 'home-preview.png' : S.slug + '-preview.png', body: B ? 'reader begin' : 'reader', here: B ? 'Start here' : 'Topics', part: B ? 0 : S.part.n, styles: [assets.style, set.css], controls, main, scripts: [js] });
   const left = /\{\{[^}]*\}\}/.exec(html); if (left) throw new Error(`${S.slug}: ${left[0]} was not filled in`);
   write(out, set(html, S.slug)); return { out, notes: notes.length, slides: slides.length };
 }
 
-/* ---------- the pages "Start here" ---------- */
+/* ---------- the sections "Start here" ---------- */
 function start(set) {
-  const { FIG, AF } = load(sections.find(S => S.slug === 'airfoil-shapes-and-forces')), { v, fig } = require('../src/start/start.js')({ AF, FIG, FORCE: FIG.forces.FORCE }), asks = JSON.parse(rd('src/start/questions.json')), js = script('start.js', ['src/shared/quiz.js', PROGRESS, ...NAV]);
-  const l = site.start, to = q => q && { title: q.title, url: q.slug + '.html' };
-  l.forEach((P, i) => {
-    const out = `start/${P.slug}.html`, main = fill(rd('src/templates/start.html'), { ...P, n: i + 1, of: l.length, crumb: trail([['Home', '../index.html'], ['Start here', l[0].slug + '.html'], [P.title]]), list: l.map(q => `<li>${q === P ? `<span aria-current="page">${q.title}</span>` : `<a href="${q.slug}.html">${q.title}</a>`}</li>`).join(''), text: rd(`src/start/${P.slug}.html`), questions: quiz(asks[P.slug]), footer: FOOT('../'),
-      more: `The full treatment: ${P.more.map(k => { const [s, h] = k.split('#'), S = sections.find(q => q.slug === s); if (!S || (h && !rd(`src/sections/${s}/section.html`).includes(`id="${h}"`))) throw new Error(`start: no ${k}`); return `<a class="inl" href="../learn/${s}.html${h ? '#' + h : ''}">${S.title}</a>`; }).join(', ')}.`, steps: beside(to(l[i - 1]), to(l[i + 1]) || { title: site.paths[0].title, url: `../paths/${site.paths[0].slug}.html` }, 'Pages before and after') })
-      .replace(/\{\{fig:([\w-]+)\}\}/g, (m, k) => { if (!fig[k]) throw new Error(`${out}: no figure ${k}`); return fig[k]; }).replace(/\{\{v:([^}]+)\}\}/g, (m, k) => { if (!(k in v)) throw new Error(`${out}: no number ${k}`); return v[k]; });
-    const html = shell({ out, title: `${P.title} · ${site.name}`, description: P.summary, image: 'home-preview.png', here: 'Start here', styles: [assets.style, set.css], main, scripts: [js] }), left = /\{\{[^}]*\}\}/.exec(html); if (left) throw new Error(`${out}: ${left[0]} was not filled in`); write(out, set(html, out));
-  });
+  const { FIG, AF } = load(sections.find(S => S.slug === 'airfoil-shapes-and-forces')), { v, fig } = require('../src/start/start.js')({ AF, FIG, FORCE: FIG.forces.FORCE }), questions = JSON.parse(rd('src/start/questions.json'));
+  const more = P => `The full treatment: ${P.more.map(k => { const [s, h] = k.split('#'), S = sections.find(q => q.slug === s); if (!S || (h && !rd(`src/sections/${s}/section.html`).includes(`id="${h}"`))) throw new Error(`start: no ${k}`); return `<a class="inl" href="../learn/${s}.html${h ? '#' + h : ''}">${S.title}</a>`; }).join(', ')}.`;
+  for (const S of begins) { S.begin = { v, fig, questions, more }; const r = section(S, set); console.log(r.out, r.notes, 'pages'); }
 }
 
 /* ---------- playgrounds and the home page ---------- */
@@ -238,5 +238,5 @@ async function main() {
   for (const S of sections) for (const [, id, t] of rd(`src/sections/${S.slug}/section.html`).replace(/<!--[\s\S]*?-->/g, '').matchAll(/<section class="page[^"]*" id="([\w-]+)" data-title="([^"]*)"/g)) if (t !== S.title && !/^n-(practice|questions)/.test(id) && !/^Key equations/.test(t)) words.push([t, `learn/${S.slug}.html#${id}`, 'Page', S.title, themeOf(S.part).cls, '']);
   searchIndex(); for (const S of sections) { const r = section(S, set); console.log(r.out, r.notes, 'pages,', r.slides, 'slides'); } site.playgrounds.forEach(playground); site.paths.forEach(coursePath); start(set); home(); about(); offline(); console.log('docs/ written');
 }
-module.exports = { site, sections, OUT, ROOT, load, build: main };
+module.exports = { site, sections, begins, folder, keyOf, OUT, ROOT, load, build: main };
 if (require.main === module) main().catch(e => { console.error(e.message || e); process.exit(1); });

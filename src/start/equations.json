@@ -1,0 +1,7 @@
+{
+ "level": "L=W,\\qquad T=D",
+ "bernoulli": "p+\\tfrac12\\rho V^2=\\text{constant}",
+ "CL": "C_L=\\frac{L}{\\tfrac12\\rho V^2\\,S}",
+ "Cp": "C_p=\\frac{p-p_\\infty}{\\tfrac12\\rho V^2}",
+ "small": "\\sin\\alpha\\approx\\alpha,\\qquad\\cos\\alpha\\approx1"
+}
