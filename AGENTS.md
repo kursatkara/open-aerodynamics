@@ -63,6 +63,12 @@ For people and AI agents who edit this repository.
   reader does not find something. Symbols (γ, ρ) are names in `terms.json`; other spellings are in `ALSO` in `find.js`.
 - The line "In the … path" on a section (`inPath` in `build.js`) comes from `paths`. Single letters that act on a page have to respect `keys` in `oa-look`, the
   switch in Design.
+- A page is kept on the device when it is opened, the whole site only on request (`about.html#offline`, `src/offline/sw.js`). `CORE` in `sw.js` is what every
+  device gets at the first visit: keep it small. `check-pages.js` tests both.
+- `#p3` is the address of problem 3 of a section. "Cite this section" and the data for search engines are written by `citation` in `build.js`, the
+  list of addresses by `sitemapXml`.
+- The choices of a question in a playground are shown in the order of `Play.order`, so that the right one is not mostly the second. In `concepts.json` the
+  order is as written: mix it there.
 - `src/prerequisites.json`: for each section, phrases of its line "Before you start" and the pages they lead to. The build puts the links in after
   the blocks have their names, so marks stay where they are, and `print.js` leaves them out of the PDFs. The build stops when a phrase is missing.
 - The order of a path: a section may not come before one that it builds on (the build tests the sections of the path against the links above).
@@ -105,7 +111,9 @@ For people and AI agents who edit this repository.
    `node tools/check-use.js [slug ...]`, the last part of the check, uses the pages as a reader does: it answers all problems, moves all
    controls to their ends and runs all tutorials (about six minutes for the whole site).
 2. For a notebook, edit `tools/notebooks/<slug>.py` and run `python3 tools/make-notebook.py <slug>`. It executes every cell and stops at an error.
-3. Work on a branch and open a pull request. Merging to `master` publishes.
+3. `.github/workflows/check.yml` runs the build and every check on each pull request, in parts at the same time (`node tools/check-part.js <part>`). The part
+   "built" fails when `docs/` does not belong to `src/`. The version of Playwright is fixed in `package.json`.
+4. Work on a branch and open a pull request. Merging to `master` publishes.
 
 ## Pages and marks: what must stay as it is
 - A page of the notes is 816 x 1056 units, a slide 1600 x 900. They are scaled, never reflowed (on phones the notes reflow, and the pen
