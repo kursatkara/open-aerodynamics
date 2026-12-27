@@ -161,12 +161,12 @@
   </div><aside>For a slow climb \(P\approx P_h+TV_c/2\): the climb costs only half of what one would expect.</aside></div>
   {{fig:vertical}}
   <div class="r"><div>
-    <p>In a <b>descent</b> the air comes from below while the rotor pushes it down. If the descent is slower than \(2v_h\), there is no jet that leaves on one side, and the control volume has no meaning. The dashed line is a fit to measurements. Between about \({{v:vr1}}\,v_h\) and \({{v:vr2}}\,v_h\) the tip vortices are not carried away. They gather around the disk as a ring, the <b>vortex ring state</b>. Thrust fluctuates, and adding power can make the aircraft sink faster.</p>
+    <p>In a <b>descent</b> the air comes from below while the rotor pushes it down. If the descent is slower than \(2v_h\), there is no jet that leaves on one side, and the control volume has no meaning. The dashed line is a fit to measurements. The tip vortices are not carried away. They gather around the disk as a ring, the <b>vortex ring state</b>, and thrust fluctuates. Between about \({{v:vr1}}\,v_h\) and \({{v:vr2}}\,v_h\) a vertical descent is unstable: sinking faster costs thrust.</p>
     <p>If the descent is faster than \(2v_h\), the air streams up through the disk and gives energy to it. The rotor is a windmill:</p>
     {{eq:wind}}
     <p class="problem"><b>Example 4.</b> The camera drone climbs at 5 m/s. Find the ideal power. Which speeds of descent should it avoid?</p>
-    <p>With \(v_h={{v:vh}}\) m/s, \(V_c/v_h={{v:e4.x}}\) and \(v_i={{v:e4.v}}\) m/s. The power is \(14.7\,(5+{{v:e4.v}})=\mathbf{{{v:e4.P}}}\) W, against {{v:e4.h}} W in hover. Vertical descents between about {{v:vrs}} and {{v:vrs2}} m/s can end in the vortex ring state.</p>
-  </div><aside>The limits of the vortex ring state were found with helicopters (Johnson, 2005). For a real drone the descent limit of its maker counts, and forward flight keeps it out of its wake.</aside></div>
+    <p>With \(v_h={{v:vh}}\) m/s, \(V_c/v_h={{v:e4.x}}\) and \(v_i={{v:e4.v}}\) m/s. The power is \(14.7\,(5+{{v:e4.v}})=\mathbf{{{v:e4.P}}}\) W, against {{v:e4.h}} W in hover. Vertical descents between about {{v:vrs}} and {{v:vrs2}} m/s are unstable.</p>
+  </div><aside>These limits come from a model fitted to helicopter data (Johnson, 2005). In it the vortices add to \(v_i\) from about \({{v:vr0}}\,v_h\). For a real drone the descent limit of its maker counts, and forward flight keeps it out of its wake.</aside></div>
 </section>
 
 <section class="slide" id="s-climb" data-title="Climb and descent">
