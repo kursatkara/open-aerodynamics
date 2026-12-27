@@ -8,4 +8,7 @@ function serve(dir, port = 0) {
   });
   return new Promise(ok => s.listen(port, '127.0.0.1', () => ok({ url: `http://127.0.0.1:${s.address().port}${BASE}`, close: () => new Promise(done => { s.closeAllConnections(); s.close(done); }) })));
 }
-module.exports = { serve }; if (require.main === module) serve(path.join(__dirname, '../docs'), +process.argv[2] || 8000).then(x => console.log(x.url));
+// how Chromium starts for the PDFs and the checks: without hinting, letters are as wide as on a Mac or an iPad. With it the text is up to 1% wider
+// on some computers, for example those of GitHub, and lines break elsewhere
+const LETTERS = { args: ['--font-render-hinting=none'] };
+module.exports = { serve, LETTERS }; if (require.main === module) serve(path.join(__dirname, '../docs'), +process.argv[2] || 8000).then(x => console.log(x.url));

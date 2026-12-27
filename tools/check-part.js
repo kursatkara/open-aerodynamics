@@ -4,7 +4,7 @@
 const { execFileSync } = require('child_process'), path = require('path'), run = (f, ...a) => execFileSync(process.execPath, [path.join(__dirname, f), ...a], { stdio: 'inherit' });
 const third = (l, k) => l.filter((_, i) => i % 3 === k - 1), part = process.argv[2] || '', m = /^(use|ink)-([123])$/.exec(part);
 const PARTS = { text: ['check-numbers.js', 'check-answers.js', 'check-search.js', 'check-keep.js'], pages: ['check-pages.js', 'check-finding.js', 'check-home.js', 'check-tools.js'], playgrounds: ['check-playgrounds.js'], toolbox: ['check-toolbox.js'] };
-if (m) { const { site, sections, begins, reviews } = require('./build.js'), l = m[1] === 'use' ? [...sections, ...site.playgrounds] : [...sections, ...begins, ...reviews]; run(`check-${m[1]}.js`, ...third(l.map(o => o.slug), +m[2])); }
+if (m) { const { site, sections, begins, reviews } = require('./build.js'), l = m[1] === 'use' ? [...sections, ...reviews, ...site.playgrounds] : [...sections, ...begins, ...reviews]; run(`check-${m[1]}.js`, ...third(l.map(o => o.slug), +m[2])); }
 else if (part === 'built') {
   run('build.js'); const git = (...a) => execFileSync('git', a, { cwd: path.join(__dirname, '..'), encoding: 'utf8' }), l = git('status', '--porcelain', '--', 'docs').trim();
   if (l) { console.error('docs/ was not built from src/. Run "npm run build" and commit docs/ too:\n' + l.split('\n').slice(0, 30).join('\n')); process.exit(1); } console.log('docs/ belongs to src/');

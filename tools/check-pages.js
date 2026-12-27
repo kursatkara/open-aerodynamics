@@ -2,9 +2,9 @@
 /* Opens every page in Chromium, on a wide light screen and on a phone in dark, from a local server, and fails on: a script error, a
    request to another site, a broken link or id, an unlabeled control, a value that is not a number in a figure, a skipped heading,
    text that leaves its page or slide, or a page that scrolls sideways. Also loads the site a second time without a connection. */
-const fs = require('fs'), path = require('path'), { chromium } = require('playwright'), { OUT, site, reviews } = require('./build.js'), { serve } = require('./serve.js');
+const fs = require('fs'), path = require('path'), { chromium } = require('playwright'), { OUT, site, reviews } = require('./build.js'), { serve, LETTERS } = require('./serve.js');
 (async () => {
-  const { url, close } = await serve(OUT), browser = await chromium.launch(), bad = [], list = d => fs.readdirSync(path.join(OUT, d)).filter(f => f.endsWith('.html')).map(f => path.posix.join(d, f)), files = ['.', 'start', 'learn', 'paths', 'playgrounds'].flatMap(list), ids = {};
+  const { url, close } = await serve(OUT), browser = await chromium.launch(LETTERS), bad = [], list = d => fs.readdirSync(path.join(OUT, d)).filter(f => f.endsWith('.html')).map(f => path.posix.join(d, f)), files = ['.', 'start', 'learn', 'paths', 'playgrounds'].flatMap(list), ids = {};
   await Promise.all([['wide', { viewport: { width: 1366, height: 1024 }, colorScheme: 'light' }], ['phone', { viewport: { width: 390, height: 800 }, colorScheme: 'dark', hasTouch: true }]].map(async ([name, opt]) => {
     const ctx = await browser.newContext({ ...opt, serviceWorkers: 'block' });
     const queue = [...files]; await Promise.all([1, 2].map(async () => { while (queue.length) { const f = queue.shift();

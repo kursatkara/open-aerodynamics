@@ -1,13 +1,13 @@
 #!/usr/bin/env node
 /* Checks in Chromium what helps a reader to find, to continue and to trust: the search with everyday words, the page about the site,
    links to what a section builds on, progress that survives a reload, and every playground at the width of a phone. */
-const { chromium } = require('playwright'), { OUT, site, sections, begins, reviews } = require('./build.js'), { serve } = require('./serve.js');
+const { chromium } = require('playwright'), { OUT, site, sections, begins, reviews } = require('./build.js'), { serve, LETTERS } = require('./serve.js');
 const bad = []; let done = 0; const ok = (c, t) => { done++; if (!c) bad.push(t); };
 const ASK = [['Angle of attack', 'learn/airfoil-shapes-and-forces.html#n-idea'], ['Cd', 'learn/airfoil-shapes-and-forces.html#n-coefficients'], ['glide ratio', 'learn/lifting-line-theory.html#n-level'],
   ['why does a wing lift', 'start/why-a-wing-lifts.html'], ['XFOIL', 'learn/viscous-inviscid-coupling.html'], ['stall', 'learn/real-airfoils.html#n-stall'], ['thin airfoil', 'learn/thin-airfoil-theory.html'],
   ['how to calculate induced drag', 'learn/downwash-and-trailing-vortices.html#n-downwash'], ['Reynolds number', 'learn/similarity-and-atmosphere.html#n-numbers']];
 (async () => {
-  const { url, close } = await serve(OUT), b = await chromium.launch(), open = async o => { const c = await b.newContext({ serviceWorkers: 'block', ...o }), p = await c.newPage(); p.on('pageerror', e => bad.push(e.message)); return p; };
+  const { url, close } = await serve(OUT), b = await chromium.launch(LETTERS), open = async o => { const c = await b.newContext({ serviceWorkers: 'block', ...o }), p = await c.newPage(); p.on('pageerror', e => bad.push(e.message)); return p; };
   const search = async () => {
     const p = await open({ viewport: { width: 1280, height: 900 } }); await p.goto(url); await p.keyboard.press('/'); await p.waitForFunction(() => window.OATEXT);
     for (const [q, to] of ASK) { await p.fill('#find input', q); const first = await p.$eval('#hits a', a => a.getAttribute('href')).catch(() => 'nothing'); ok(first.endsWith(to), `the search for “${q}” leads to ${first}`); }

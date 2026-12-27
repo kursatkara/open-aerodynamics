@@ -5,7 +5,7 @@
      figures      every control of a figure in a section at both ends, alone and in pairs; the labels of the controls do not touch
      playgrounds  every control at its ends, in the middle and with a typed fraction, all pairs, and all questions, tutorials and runs
    With slugs of sections or playgrounds as arguments only these are tested.   node tools/check-use.js [slug ...] */
-const fs = require('fs'), path = require('path'), { chromium } = require('playwright'), { OUT, ROOT, sections, reviews, dirOf, folder, load, site } = require('./build.js'), { serve } = require('./serve.js');
+const fs = require('fs'), path = require('path'), { chromium } = require('playwright'), { OUT, ROOT, sections, reviews, dirOf, folder, load, site } = require('./build.js'), { serve, LETTERS } = require('./serve.js');
 const bad = [], only = process.argv.slice(2), take = x => !only.length || only.includes(x.slug); let done = 0;
 
 // a number in bold in the solution that is within 6% of the answer has to be accepted
@@ -48,7 +48,7 @@ const play = () => {
   return { n, out: [...out].slice(0, 5) };
 };
 (async () => {
-  const { url, close } = await serve(OUT), browser = await chromium.launch(), at = w => browser.newContext({ viewport: { width: w, height: w === 390 ? 800 : 1366 }, serviceWorkers: 'block' }), wide = await at(1024), phone = await at(390);
+  const { url, close } = await serve(OUT), browser = await chromium.launch(LETTERS), at = w => browser.newContext({ viewport: { width: w, height: w === 390 ? 800 : 1366 }, serviceWorkers: 'block' }), wide = await at(1024), phone = await at(390);
   const jobs = [...sections.filter(take).flatMap(S => [[wide, `learn/${S.slug}.html`, [practice, figures]], [phone, `learn/${S.slug}.html`, [practice]]]), ...reviews.filter(take).flatMap(S => [wide, phone].map(c => [c, `${folder(S)}/${S.slug}.html`, [practice]])), ...site.playgrounds.filter(take).map(P => [wide, `playgrounds/${P.slug}.html`, [play]])];
   await Promise.all([1, 2, 3].map(async () => { while (jobs.length) { const [ctx, f, tests] = jobs.shift(), p = await ctx.newPage(), say = t => bad.push(`${f}${ctx === phone ? ' (phone)' : ''}: ${t}`); p.on('pageerror', e => say(e.message)); await p.goto(url + f); await p.evaluate(() => window.Reader && Reader.ready);
     for (const t of tests) { const r = await p.evaluate(t); done += r.n || 1; (r.out || r).forEach(say); } await p.close(); } }));

@@ -2,10 +2,10 @@
 /* Checks the writing tools and the designs in Chromium with a simulated Pencil: shapes, line styles, pencil, text, erasing a part, selecting
    and moving, the two taps for the eraser, marks across the border of two pages in the continuous notes, the reader's own pages, and all
    of them in the PDF. Then the contrast of every design in src/looks.json. */
-const { chromium } = require('playwright'), { OUT, sections } = require('./build.js'), { serve } = require('./serve.js'), { PDFDocument } = require('../src/vendor/pdf-lib.min.js'), looks = require('../src/looks.json');
+const { chromium } = require('playwright'), { OUT, sections } = require('./build.js'), { serve, LETTERS } = require('./serve.js'), { PDFDocument } = require('../src/vendor/pdf-lib.min.js'), looks = require('../src/looks.json');
 const bad = []; let done = 0; const ok = (c, t) => { done++; if (!c) bad.push(t); };
 (async () => {
-  const { url, close } = await serve(OUT), browser = await chromium.launch(), S = sections[0], ctx = await browser.newContext({ viewport: { width: 1024, height: 1300 }, hasTouch: true, serviceWorkers: 'block' }), p = await ctx.newPage(), cdp = await ctx.newCDPSession(p); p.on('pageerror', e => bad.push(e.message));
+  const { url, close } = await serve(OUT), browser = await chromium.launch(LETTERS), S = sections[0], ctx = await browser.newContext({ viewport: { width: 1024, height: 1300 }, hasTouch: true, serviceWorkers: 'block' }), p = await ctx.newPage(), cdp = await ctx.newCDPSession(p); p.on('pageerror', e => bad.push(e.message));
   const pen = (type, x, y, buttons = 1) => cdp.send('Input.dispatchMouseEvent', { type, x, y, button: 'left', buttons, clickCount: 1, pointerType: 'pen', force: 0.5 }), draw = async l => { await pen('mousePressed', ...l[0]); for (const q of l.slice(1)) await pen('mouseMoved', ...q); await pen('mouseReleased', ...l[l.length - 1], 0); await p.waitForTimeout(30); };
   const seg = (a, b, n = 20) => Array.from({ length: n + 1 }, (_, i) => [a[0] + (b[0] - a[0]) * i / n, a[1] + (b[1] - a[1]) * i / n]), circle = (x, y, r) => Array.from({ length: 41 }, (_, i) => [x + r * Math.cos(i * Math.PI / 20), y + r * Math.sin(i * Math.PI / 20)]);
   const marks = id => p.evaluate(id => Ink.pages.get(id).marks, id), total = () => p.evaluate(() => [...Ink.pages.values()].reduce((n, P) => n + P.marks.length, 0)), set = async (...names) => { if (await p.locator('#pop').isHidden()) await p.click('#bColor'); for (const n of names) await p.click(`#pop [aria-label="${n}"]`); await p.click('#bColor'); };
