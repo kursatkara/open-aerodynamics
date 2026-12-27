@@ -5,7 +5,7 @@
   const kept = new Map(), rms = l => { const m = l.reduce((a, b) => a + b, 0) / l.length; return sqrt(l.reduce((a, b) => a + (b - m) ** 2, 0) / l.length); };
   function solve(v) {
     const key = KEYS.map(k => v[k]).join(); if (kept.has(key)) return kept.get(key); const c = WIND[v.wind], y = PLACE[v.y], U = v.U * KN, o = { ...S.HELO, m: 1000 * v.m }, k = S.gain(o) / o.m, l = Array.from(S.series(c, y)), R = S.C[c].rotor[y], mean = l.reduce((a, b) => a + b, 0) / l.length;
-    const w = t => { const q = t * U / H / 0.2, i = Math.floor(q), a = l[i % l.length], b = l[(i + 1) % l.length]; return a + (q - i) * (b - a); }, N = Math.round(END / dt), P = [], u = v.wc; let h = 0, d = 0; const late = Array(LAG).fill([0, 0]);
+    const w = t => { const q = t * U / H / S.DT, i = Math.floor(q), a = l[i % l.length], b = l[(i + 1) % l.length]; return a + (q - i) * (b - a); }, N = Math.round(END / dt), P = [], u = v.wc; let h = 0, d = 0; const late = Array(LAG).fill([0, 0]);
     for (let i = 0; i <= N; i++) { const t = i * dt, g = (w(t) - mean) * U; late.push([h, d]); const [a, b] = late.shift(), p = -(u * u * a + 1.4 * u * b), acc = k * (g - d) + p; if (i % 5 === 0) P.push([t, 100 * k * w(t) * U / o.g, h, 100 * p / o.g]); d += acc * dt; h += d * dt; }
     const deck = S.deckMotion(max(v.s, 0.0001), 9, END * 10 + 1, 0.1), q = { P, deck, mean: 100 * k * R.T[0] * U / o.g, gust: rms(P.map(p => p[1])), h: rms(P.map(p => p[2])), far: max(...P.map(p => abs(p[2]))), work: rms(P.map(p => p[3])), power: S.power(R.V[0] * U, R.T[0] * U, o) / 1000, out: S.power(U, 0, o) / 1000, up: max(...deck.map(p => p[2])) };
     if (kept.size > 60) kept.clear(); kept.set(key, q); return q;
@@ -46,7 +46,7 @@
         if (px > 880 && py < 300) return { title: 'Correction', tex: tx`F_p=-m\,(\omega_c^2h+2\zeta\omega_c\dot h)`, say: 'The pilot sees height and climb rate 0.2 s late. The damping is 0.7.' }; return null;
       };
       terms(f, 'motion up and down only, gusts from our simulations of a simple ship, hangar 6.1 m, one-way coupling, no ground effect, waves of 9 s.');
-      return `The pilot keeps the height within ${fx(q.far, 2)} m and corrects the thrust by ${fx(q.work, 1)}% of the weight rms.`;
+      return `In this record the height changes by up to ${fx(q.far, 2)} m, and the pilot model corrects the thrust by ${fx(q.work, 1)}% of the weight rms. This is not a limit for a landing.`;
     }
   });
 })();

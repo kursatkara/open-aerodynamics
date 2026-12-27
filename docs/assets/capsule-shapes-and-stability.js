@@ -71,11 +71,13 @@ const ENTRY = (() => {
       qmax: Rn => P.k * V ** 3 * exp(-0.5) * sqrt(rs / (3 * Rn)), Q: Rn => P.k * V * V * sqrt(PI * B * P.H / (Rn * sin(gam))) };
   }
   /* Point mass over a sphere that does not turn, by the fourth-order Runge-Kutta method. gam < 0 downward, LD = lift over drag.
-     Returns rows [t, h, V, gam, deceleration of drag and lift in m/s^2, distance]. Ends on the ground, below Vend, or when it leaves the atmosphere. */
+     Returns rows [t, h, V, gam, deceleration of drag and lift in m/s^2, distance]. Ends on the ground (h = 0), below Vend, or when it leaves the atmosphere. */
   function path(P, B, V, gam, { LD = 0, dt = 0.25, Vend = 150, tmax = 3000, gravity = true } = {}) {
     const rate = ([h, v, a]) => { const D = density(P, h) * v * v / (2 * B), r = P.R + h, g = gravity ? P.g * (P.R / r) ** 2 : 0; return [v * sin(a), -D - g * sin(a), gravity ? (LD * D - (g - v * v / r) * cos(a)) / v : LD * D / v, v * cos(a) * P.R / r]; };
     let y = [P.top, V, gam, 0], t = 0; const out = [], add = (a, b, h) => a.map((q, i) => q + h * b[i]), keep = () => out.push([t, y[0], y[1], y[2], density(P, y[0]) * y[1] * y[1] / (2 * B) * sqrt(1 + LD * LD), y[3]]); keep();
-    while (t < tmax) { const a = rate(y), b = rate(add(y, a, dt / 2)), c = rate(add(y, b, dt / 2)), d = rate(add(y, c, dt)); y = y.map((q, i) => q + dt / 6 * (a[i] + 2 * b[i] + 2 * c[i] + d[i])); t += dt; keep(); if (y[0] < 0 || y[1] < Vend || (y[0] > P.top + 1 && y[2] > 0)) break; }
+    while (t < tmax) { const a = rate(y), b = rate(add(y, a, dt / 2)), c = rate(add(y, b, dt / 2)), d = rate(add(y, c, dt)); y = y.map((q, i) => q + dt / 6 * (a[i] + 2 * b[i] + 2 * c[i] + d[i])); t += dt; keep();
+      if (y[0] < 0) { const a = out[out.length - 2], b = out[out.length - 1], s = a[1] / (a[1] - b[1]); out[out.length - 1] = a.map((q, i) => q + s * (b[i] - q)); out[out.length - 1][1] = 0; break; }      // the last point lies on the ground
+      if (y[1] < Vend || (y[0] > P.top + 1 && y[2] > 0)) break; }
     return out;
   }
   const heat = (P, Rn, rho, V) => P.k * sqrt(rho / Rn) * V ** 3;
@@ -699,26 +701,29 @@ const Ink = (() => {
   const gone = new Map();              // pages that the reader removed: their marks are still to be written, and come back with the page
   const extras = {};                   // other things to keep with the section, such as the values of its figures: { key: value }
   const merges = {};                   // { key: (kept, mine) => both }: how the work of two open tabs of a section comes together, for what is not a page
-  const both = (k, a, b) => (merges[k] ? merges[k](a, b) : b), pending = k => { try { return JSON.parse(localStorage.getItem(ROOM + prefix + k) || 'null'); } catch (e) { return null; } };
+  const both = (k, a, b) => (merges[k] ? merges[k](a, b) : b), OWN = '~' + Math.random().toString(36).slice(2, 10);
+  // What pages have left in localStorage as they closed: [name, text]. For what comes together entry by entry each tab has a name of its own, since two tabs that close at the same moment would overwrite each other.
+  const left = k => { const n = ROOM + prefix + k; try { return Object.keys(localStorage).filter(q => q === n || q.startsWith(n + '~')).map(q => [q, localStorage.getItem(q)]); } catch (e) { return []; } };
+  const pending = (k, l = left(k)) => l.reduce((a, [, s]) => { try { return both(k, a, JSON.parse(s)); } catch (e) { return a; } }, null);
   const valueOf = k => (k.startsWith('+') ? extras[k] : { t: Date.now(), marks: (pages.get(k) || gone.get(k) || { marks: [] }).marks });
   function keep(k) { dirty.add(k); clearTimeout(timer); timer = setTimeout(flush, 300); }
   async function flush() {
     const l = [...dirty]; if (!l.length) return; dirty.clear(); clearTimeout(timer);
     try {
-      const v = l.map(k => [k, valueOf(k)]), t = (await open()).transaction('ink', 'readwrite'); s = t.objectStore('ink');
+      const v = l.map(k => [k, valueOf(k)]), took = [], t = (await open()).transaction('ink', 'readwrite'), s = t.objectStore('ink');
       // read and written in one transaction, so that nothing another tab has kept in the meantime is lost
-      v.forEach(([k, x]) => { if (!merges[k]) { s.put(x, prefix + k); return; } const g = s.get(prefix + k); g.onsuccess = () => { const y = both(k, both(k, g.result, pending(k)), x); s.put(y, prefix + k); if (!dirty.has(k)) extras[k] = y; }; });
+      v.forEach(([k, x]) => { if (!merges[k]) { s.put(x, prefix + k); return; } const g = s.get(prefix + k); g.onsuccess = () => { const q = left(k), y = both(k, q.length ? both(k, g.result, pending(k, q)) : g.result, x); took.push(...q); s.put(y, prefix + k); if (!dirty.has(k)) extras[k] = y; }; });
       await new Promise((ok, no) => { t.oncomplete = ok; t.onabort = t.onerror = () => no(t.error); });
-      l.forEach(k => { if (!dirty.has(k)) try { localStorage.removeItem(ROOM + prefix + k); } catch (e) { /* none */ } }); if (chan) chan.postMessage({ prefix, keys: l });
+      try { took.forEach(([q, s]) => { if (localStorage.getItem(q) === s) localStorage.removeItem(q); }); l.forEach(k => { if (!dirty.has(k)) localStorage.removeItem(ROOM + prefix + k + (merges[k] ? OWN : '')); }); } catch (e) { /* none */ } if (chan) chan.postMessage({ prefix, keys: l });
       if (!asked && navigator.storage && navigator.storage.persist) { asked = true; navigator.storage.persist().catch(() => {}); }
     } catch (e) { l.forEach(k => dirty.add(k)); onChange('full'); }
   }
   // A page that is closing may not finish a write to the database. What is still open goes to localStorage at once.
-  function leave() { dirty.forEach(k => { try { localStorage.setItem(ROOM + prefix + k, JSON.stringify(both(k, pending(k), valueOf(k)))); } catch (e) { /* no room: the write below may still arrive */ } }); flush(); }
+  function leave() { dirty.forEach(k => { try { localStorage.setItem(ROOM + prefix + k + (merges[k] ? OWN : ''), JSON.stringify(valueOf(k))); } catch (e) { /* no room: the write below may still arrive */ } }); flush(); }
   addEventListener('pagehide', leave); document.addEventListener('visibilitychange', () => { if (document.hidden) leave(); });
   async function read(k) {
     let v = null; try { v = await wait((await open()).transaction('ink').objectStore('ink').get(prefix + k)); } catch (e) { /* no database */ }
-    try { const q = JSON.parse(localStorage.getItem(ROOM + prefix + k) || 'null'); if (q && merges[k]) { v = both(k, v, q); extras[k] = v; keep(k); } else if (q && (!v || !(v.t > q.t))) { v = q; keep(k); } } catch (e) { /* none */ }
+    try { const q = merges[k] ? pending(k) : JSON.parse(localStorage.getItem(ROOM + prefix + k) || 'null'); if (q && merges[k]) { v = both(k, v, q); extras[k] = v; keep(k); } else if (q && (!v || !(v.t > q.t))) { v = q; keep(k); } } catch (e) { /* none */ }
     return v;
   }
   if (chan) chan.onmessage = async e => { if (e.data.prefix !== prefix) return; for (const k of e.data.keys) { if (merges[k]) { extras[k] = both(k, await read(k), extras[k]); onChange('extra', k); continue; } const P = pages.get(k); if (P && !dirty.has(k) && !(active && active.P === P)) { const v = await read(k); if (v) { P.marks = clean(v.marks); settle(P); draw(P); } } } onChange(); };

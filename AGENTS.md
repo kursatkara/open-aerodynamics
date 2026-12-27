@@ -59,7 +59,8 @@ For people and AI agents who edit this repository.
 - `src/prerequisites.json`: for each section, phrases of its line "Before you start" and the pages they lead to. The build puts the links in after
   the blocks have their names, so marks stay where they are, and `print.js` leaves them out of the PDFs. The build stops when a phrase is missing.
 - The order of a path: a section may not come before one that it builds on (the build tests the sections of the path against the links above).
-- `status` of a section in `site.json`: nothing (checked by calculation), `preview` (research preview) or `reviewed`. Only Kursat Kara decides that a section is reviewed.
+- `status` of a section in `site.json`: nothing (checked by calculation), `preview` (research preview) or `reviewed`. Only Kursat Kara decides that a section is reviewed. The build stops when a section
+  says that a paper was read only as an abstract or an automatic summary and is not a preview.
 - `contact` in `site.json` is an address for corrections without a GitHub account. While it is empty, the links lead to GitHub.
 - `version` in `site.json` and `CITATION.cff` name the same release. Change both.
 - `progress.js` keeps solved problems and finished sections under `oa-progress`. The study time is an estimate (`hours` in `build.js`).
@@ -73,6 +74,8 @@ For people and AI agents who edit this repository.
   readers' answers are stored under it. Add new problems at the end. A solution opens after one attempt, or with "Show the solution anyway".
 - `answer.js` accepts a whole number in the usual ways of writing (1.2e-3, 1.2 × 10⁻³, 3/4, decimal comma) with the unit of its field or none, and
   names a wrong sign, power of ten or angle unit. `check-answers.js` tests it with every answer of the site.
+- `check-playgrounds.js` holds the tests for what a playground or a drawing says at a limit (nozzle regimes, level flight, short records, the ground,
+  drawings in proportion). Values at a limit are computed, never typed as a rounded number. A largest value in one record is not a safety limit: say so.
 - `tools/check-finding.js` tests all of this.
 
 ## Workflow

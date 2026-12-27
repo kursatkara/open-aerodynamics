@@ -327,6 +327,9 @@ const ROTOR = (() => {
   const hover = (T, A, rho = RHO) => sqrt(T / (2 * rho * A));                                   // induced velocity at the disk
   // vertical flight: induced velocity over its hover value for the climb speed c = Vc/vh. Between -2 and 0 momentum theory has no answer: polynomial fit to measurements (Leishman)
   const climb = c => (c >= 0 ? -c / 2 + sqrt(c * c / 4 + 1) : c <= -2 ? -c / 2 - sqrt(c * c / 4 - 1) : 1 - 1.125 * c - 1.372 * c * c - 1.718 * c ** 3 - 0.655 * c ** 4);
+  // Vertical descent in units of vh between which vortex ring state has led to a loss of control (Johnson, NASA/TP-2005-213477), and the forward speed that ends it.
+  // Rough running has been measured from 0.62 to 1.53 (Drees, 1949, in the same report). The limits come from helicopters, not from small drones.
+  const VRS = { from: 0.45, to: 1.5, V: 0.95 };
   // Glauert: v = vh²/sqrt((V cos α)² + (V sin α + v)²), α = angle of the disk to the stream, positive when it is tilted forward
   function glauert(vh, V, al = 0) { let a = 0, b = vh * 1.0001 + 1e-9; const g = v => v - vh * vh / hypot(V * cos(al), V * sin(al) + v); if (vh <= 0) return 0; for (let i = 0; i < 60; i++) { const m = (a + b) / 2; if (g(m) > 0) b = m; else a = m; } return (a + b) / 2; }
   /* Power of a multirotor or helicopter in level flight. m mass, n rotors of radius R, f = drag area D/q, vt = tip speed, s = solidity,
@@ -375,7 +378,7 @@ const ROTOR = (() => {
     for (let i = 0; i < 6; i++) { const A = b * felt(V, max(b + wb, 0.02), b, back, o), B = a * felt(V, max(a + wa, 0.02), a, d, o); wa = i ? (wa + A) / 2 : A; wb = i ? (wb + B) / 2 : B; a = own(wa); b = own(wb); }
     return { v0, a, b, wa, wb, Pa: a + wa, Pb: b + wb, k: (a + wa + b + wb) / 2 / v0 };
   }
-  return { RHO, G0, hover, climb, glauert, level, bemt, trim, KE, ring, wakeAt, felt, pair };
+  return { RHO, G0, VRS, hover, climb, glauert, level, bemt, trim, KE, ring, wakeAt, felt, pair };
 })();
 
 (function () {
@@ -414,7 +417,8 @@ const ROTOR = (() => {
       const z = at(v)[2]; [[0, 0, q.a, q.wa, BLUE], [v.x, z, q.b, q.wb, GREEN]].forEach(([X, Y, a, w, c]) => { const l = edge(-1, X, Y, a, w, v.V).map(S).filter(inside), r = edge(1, X, Y, a, w, v.V).map(S).filter(inside); f.line([...l, ...r.slice().reverse()], { fill: true, w: 0.01, c: 'soft', op: 0.6 }).line(l, { c, w: 3 }).line(r, { c, w: 3 }); });
       [[0, 0, q.Pa, '1'], [v.x, z, q.Pb, '2']].forEach(([X, Y, P, t]) => { const a = S([X - 1, Y]), b = S([X + 1, Y]), c = S([X, Y]); f.line([a, b], { w: 9, c: K }).arrow([c[0], c[1] + 6], [c[0], c[1] + 6 + 100 * P], { c: ORANGE, w: 5 }).text(c[0], c[1] - 24, t, { size: 26 }); });
       if (v.V) f.arrow([60, 80], [60 + 24 * v.V, 80], { c: BLUE, w: 4 }).text(70 + 24 * v.V, 80, 'V', { at: 0, size: 26, c: BLUE });
-      f.text(60, 560, 'From above', { at: 0, size: 28 }); const U = [180, 740], m = 62; f.arc(U, m, 0, 2 * PI, { c: BLUE, w: 4 }).arc([U[0] + m * v.x, U[1] - m * v.y * 0.62], m, 0, 2 * PI, { c: GREEN, w: 4 }).text(U[0], U[1], '1', { size: 26 }).text(U[0] + m * v.x, U[1] - m * v.y * 0.62, '2', { size: 26 });
+      f.text(60, 560, 'From above', { at: 0, size: 28 }); // one scale for the circles and the distances: rotors that touch at the tips touch here
+      const m = 44, U = [140, 772], V2 = [U[0] + m * v.x, U[1] - m * v.y], away = v.x || v.y ? 1 / hypot(v.x, v.y) : 0, ux = away ? v.x * away : 1, uy = away ? v.y * away : 0; f.arc(U, m, 0, 2 * PI, { c: BLUE, w: 4 }).arc(V2, m, 0, 2 * PI, { c: GREEN, w: 4 }).text(U[0] - 66 * ux, U[1] + 66 * uy, '1', { size: 26, c: BLUE }).text(V2[0] + 66 * ux, V2[1] - 66 * uy, '2', { size: 26, c: GREEN });
       const G = f.axes({ x: 790, y: 90, w: 700, h: 330, xr: [0, 8], yr: [0.6, 2], xt: [0, 2, 4, 6, 8], yt: [0.6, 0.8, 1, 1.2, 1.4, 1.6, 1.8, 2], dx: 0, dy: 1, xl: '', yl: '' }), go = a => SP.map(V => [V, pair(V, at(a)).k]).map(p => G(p[0], min(2, max(0.6, p[1])))); f.text(790, 34, 'Induced power of the pair over two rotors alone', { at: 0, size: 28 }).text(1490, 480, 'flight speed / v_h', { at: 1, size: 24 }).line([G(0, 1), G(8, 1)], { c: GRAY, w: 2, dash: 'dash' }); if (Q) f.line(go(v.ref), OLD); f.line(go(v), { c: GREEN, w: 4.5 }).dot(G(v.V, min(2, max(0.6, q.k))), { c: ORANGE, w: 14 });
       const facts = q => [['Factor κ', fx(q.k, 2), ORANGE], ['Extra induced power', fx(100 * (q.k - 1), 0) + '%', q.k > 1 ? RED : BLUE], ['Air through disk 1, / v_h', fx(q.Pa, 2)], ['   from rotor 2', fx(q.wa, 2), GREEN], ['Air through disk 2, / v_h', fx(q.Pb, 2)], ['   from rotor 1', fx(q.wb, 2), BLUE], ['One rotor alone', fx(q.v0, 2), GRAY]]; rows(f, 790, 560, facts(q), v, Q && facts(Q));
       f.tip = (px, py) => {

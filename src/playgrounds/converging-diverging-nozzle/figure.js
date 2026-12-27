@@ -33,6 +33,7 @@
     design: ['Design condition: p_e = p_B', 'The jet leaves parallel, with no waves.'],
     underexpanded: ['Underexpanded: expansion fans at the lips', 'The exit pressure is above the back pressure. The jet expands further outside the nozzle.']
   };
+  const AT = critical(2, G);           // the three limits for Ae/At = 2, not rounded: a rounded value lies on the other side of the limit
   Play.add({
     id: 'converging-diverging-nozzle', name: 'Converging-diverging nozzle',
     params: [num('pb', 'Back pressure pB/p₀', 0.7, 0.01, 1, 0.005), num('Ae', 'Exit area ratio Ae/At', 2, 1.1, 6, 0.1, [1.1, 6, 0.05]), { name: 'plot', label: 'Plot along the nozzle', v: 'Pressure', of: ['Pressure', 'Mach number'] }],
@@ -43,18 +44,18 @@
         { name: 'Open the exit', path: v => [{ set: { Ae: 1.1 }, s: 0.5 }, { set: { Ae: 6 }, s: 7 }, { set: { Ae: v.Ae }, s: 1.5 }] }
       ],
       steps: [
-        { name: 'When it chokes', ask: 'The exit area is twice the throat area. We lower pB/p₀ slowly from 1. Near which value does the throat choke?', pick: ['0.94', '0.53', '0.09'], right: 0, from: { Ae: 2, pb: 0.98 }, set: { Ae: 2, pb: 0.937 }, then: 'Near 0.94. The ratio 0.528 is the pressure at the sonic throat itself. The diverging section then slows the subsonic flow, and its pressure rises again before the exit.' },
+        { name: 'When it chokes', ask: 'The exit area is twice the throat area. We lower pB/p₀ slowly from 1. Near which value does the throat choke?', pick: ['0.94', '0.53', '0.09'], right: 0, from: { Ae: 2, pb: 0.98 }, set: { Ae: 2, pb: AT.p1 }, then: 'Near 0.94. The ratio 0.528 is the pressure at the sonic throat itself. The diverging section then slows the subsonic flow, and its pressure rises again before the exit.' },
         { name: 'The mass flow', ask: 'pB/p₀ falls from 0.9 to 0.6. What does the mass flow do?', pick: ['It rises', 'It stays', 'It falls'], right: 1, from: { Ae: 2, pb: 0.9 }, set: { Ae: 2, pb: 0.6 }, vs: true, then: 'It stays. The throat has been sonic since 0.937, so no pressure signal from downstream reaches the reservoir. Only p₀, T₀ or the throat area can change the mass flow now.' },
         { name: 'Where the shock goes', ask: 'A normal shock stands in the diverging section at pB/p₀ = 0.8. We lower pB/p₀ to 0.6. What does the shock do?', pick: ['Moves upstream, weaker', 'Stays', 'Moves downstream, stronger'], right: 2, from: { Ae: 2, pb: 0.8 }, set: { Ae: 2, pb: 0.6 }, vs: true, then: 'It moves downstream, from A/At = 1.30 to 1.76. The Mach number ahead of it rises from 1.66 to 2.05, and the loss of total pressure from 13% to 30%. A lower exit pressure needs a larger loss.' },
-        { name: 'Below the design pressure', ask: 'The nozzle runs at its design condition, pB/p₀ = 0.094. We lower pB/p₀ to 0.03. What does the pressure in the exit plane do?', pick: ['Falls to 0.03 p₀', 'Stays at 0.094 p₀', 'Rises'], right: 1, from: { Ae: 2, pb: 0.094 }, set: { Ae: 2, pb: 0.03 }, vs: true, then: 'It stays. The flow leaves supersonic, so the outside pressure cannot act upstream. The jet adjusts outside, through expansion fans at the lips.' },
+        { name: 'Below the design pressure', ask: 'The nozzle runs at its design condition, pB/p₀ = 0.094. We lower pB/p₀ to 0.03. What does the pressure in the exit plane do?', pick: ['Falls to 0.03 p₀', 'Stays at 0.094 p₀', 'Rises'], right: 1, from: { Ae: 2, pb: AT.p6 }, set: { Ae: 2, pb: 0.03 }, vs: true, then: 'It stays. The flow leaves supersonic, so the outside pressure cannot act upstream. The jet adjusts outside, through expansion fans at the lips.' },
         { name: 'The most thrust', ask: 'A rocket nozzle discharges to pB/p₀ = 0.05. Which exit area ratio gives the most thrust?', pick: ['1.2', '2.9, where pe = pB', '6'], right: 1, from: { Ae: 6, pb: 0.05 }, set: { Ae: 2.9, pb: 0.05 }, vs: true, then: '2.9: the thrust is largest when the exit pressure matches the surroundings. At 6 the exit pressure is below pB, and the pressure term of the thrust turns negative. The curve is flat near the best area, so the difference is only 5%.' }
       ],
       lesson: [
         { say: 'A reservoir at p₀ on the left, the back pressure pB on the right. With pB just below p₀ the flow is subsonic everywhere: it speeds up to the throat and slows down behind it.', set: { Ae: 2, pb: 0.97, plot: 'Pressure' } },
-        { say: 'At pB/p₀ = 0.937 the throat becomes sonic. The nozzle is choked, and the mass flow, at the upper right, has reached its largest value.', set: { Ae: 2, pb: 0.937, plot: 'Pressure' } },
+        { say: 'At pB/p₀ = 0.937 the throat becomes sonic. The nozzle is choked, and the mass flow, at the upper right, has reached its largest value.', set: { Ae: 2, pb: AT.p1, plot: 'Pressure' } },
         { say: 'Lower still, and the flow turns supersonic behind the throat, up to a normal shock. The shock settles where the subsonic flow behind it arrives at the exit with exactly pB.', set: { Ae: 2, pb: 0.7, plot: 'Pressure' } },
         { say: 'At pB/p₀ = 0.513 the shock has reached the exit. Below that the nozzle flow is fixed. Here, at 0.15, oblique shocks at the lips raise the pressure of the overexpanded jet to pB.', set: { Ae: 2, pb: 0.15, plot: 'Pressure' } },
-        { say: 'At 0.0939 the exit pressure equals the back pressure. This is the design condition: a parallel jet without waves.', set: { Ae: 2, pb: 0.0939, plot: 'Pressure' } },
+        { say: 'At 0.0939 the exit pressure equals the back pressure. This is the design condition: a parallel jet without waves.', set: { Ae: 2, pb: AT.p6, plot: 'Pressure' } },
         { say: 'Lower pB further and the jet is underexpanded: fans at the lips turn it outward and speed it up. The flow inside does not change.', set: { Ae: 2, pb: 0.03, plot: 'Pressure' } }
       ]
     },
@@ -101,8 +102,8 @@
       const marks = [[k.p6, GREEN, 'design'], [k.p5, RED, 'shock at exit'], [k.p1, BLUE, 'chokes']]; marks.forEach(([p, c], i) => f.line([R(p, 0), R(p, 1.12)], { w: 2, dash: 'dash', c }));
       if (old && v.ref.Ae !== v.Ae) f.line(mass(v.ref.Ae).map(q => R(...q)), OLD); f.line(mass(v.Ae).map(q => R(...q)), { c: BLUE }); if (old) f.dot(R(v.ref.pb, old.mdot), { c: GRAY, w: 12 }); f.dot(R(v.pb, D.mdot), { c: ORANGE, w: 12 });
       const facts = (D, v) => {
-        const { s, jet: J } = D, lip = s.regime === 'shock-inside' ? ['Shock at A/A_t', fx(s.As, 3), RED] : J.kind === 'fan' ? ['Jet turns outward by', `${fx(deg(J.dnu), 1)}°`, BLUE] : J.kind ? ['Lip shock angle β', `${fx(deg(J.beta), 1)}°`, RED] : ['Shock at A/A_t', 'none'];
-        return [['p_B/p_0', fx(v.pb, 3), ORANGE], ['Exit Mach number M_e', fx(D.Me, 3), BLUE], ['Exit pressure p_e/p_0', fx(D.pe, 3)], ['Mass flow, of largest', fx(D.mdot, 3)], lip, ['Total pressure lost', s.regime === 'shock-inside' ? `${fx(100 * (1 - s.p02), 1)}%` : 'none inside'], ['Thrust F/(p_0A_t)', fx(D.thrust, 3), GREEN]];
+        const { s, jet: J } = D, lip = s.regime === 'shock-inside' ? ['Shock at A/A_t', fx(s.As, 3), RED] : J.kind === 'fan' ? ['Jet turns outward by', `${fx(deg(J.dnu), 1)}°`, BLUE] : J.kind ? ['Lip shock angle β', `${fx(deg(J.beta), 1)}°`, RED] : s.regime === 'shock-exit' ? ['Shock at A/A_t', fx(v.Ae, 3), RED] : ['Shock at A/A_t', 'none'];
+        return [['p_B/p_0', fx(v.pb, 3), ORANGE], ['Exit Mach number M_e', fx(D.Me, 3), BLUE], ['Exit pressure p_e/p_0', fx(D.pe, 3)], ['Mass flow, of largest', fx(D.mdot, 3)], lip, ['Total pressure lost', s.regime === 'shock-inside' ? `${fx(100 * (1 - s.p02), 1)}%` : s.regime === 'shock-exit' ? `${fx(100 * (1 - NS(D.Me, G).p0r), 1)}%` : 'none inside'], ['Thrust F/(p_0A_t)', fx(D.thrust, 3), GREEN]];
       };
       const list = facts(D, v), other = old && facts(old, v.ref); if (other) { const i = 4; if (other[i][0] !== list[i][0]) other[i] = [list[i][0], '–']; }
       rows(f, 1130, 440, list, v, other);

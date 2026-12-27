@@ -326,7 +326,7 @@ const CT = (() => {
   /* Laminar boundary layer in the outer flow U(x), by an implicit march. Lengths over L, speeds over V, y in L/√Re. vw(x) = velocity at the wall
      times √Re, negative = suction. It starts at x0 with the profile of a plate, whose thickness is that of a plate of length x0.
      Ends where the wall shear, which falls like the root of the distance, reaches zero.
-     Returns stations { x, tau, d1, th, u } with tau = ∂u/∂y at the wall, and sep = the place of separation or null */
+     Returns stations { x, tau, d1, th, u } with tau = ∂u/∂y at the wall, sep = the place of separation or null, and end = how the march ended: 'end' (at x1), 'zero', 'estimate' or 'failed' (then stop = the last station) */
   function layer({ U, vw = () => 0, x0 = 1e-3, x1 = 1, dx = 1e-3, N = 160, ymax = 9, keep = [] }) {
     // the coordinate η = y / δ(x) with δ = √x keeps the grid on the layer: u ux + v uy = U U' + uyy. Stream function ψ = √x F(x, η), u = F_η
     const h = ymax / N, U1 = x => (U(x + 1e-5) - U(x - 1e-5)) / 2e-5, out = [], shots = [];
@@ -334,7 +334,7 @@ const CT = (() => {
     let u = new Float64Array(N + 1), F = new Float64Array(N + 1); { let q = [0, 0, 0.332057]; const d = p => [p[1], p[2], -p[0] * p[2] / 2]; for (let j = 0; j <= N; j++) { u[j] = q[1]; F[j] = q[0]; const a = d(q), b = d(q.map((v, i) => v + h / 2 * a[i])), c = d(q.map((v, i) => v + h / 2 * b[i])), e = d(q.map((v, i) => v + h * c[i])); q = q.map((v, i) => v + h / 6 * (a[i] + 2 * b[i] + 2 * c[i] + e[i])); } }
     { const s = U(x0) / u[N]; u = u.map(v => v * s); F = F.map(v => v * s + wall(x0) / sqrt(x0)); }
     const note = x => { const D = sqrt(x), Ue = U(x); let d1 = 0, th = 0; for (let j = 0; j < N; j++) { const a = (u[j] + u[j + 1]) / 2 / Ue; d1 += (1 - a) * h * D; th += a * (1 - a) * h * D; } return { x, tau: (-3 * u[0] + 4 * u[1] - u[2]) / (2 * h * D), d1, th }; };
-    out.push(note(x0)); let x = x0, sep = null; let ks = keep.slice().sort((a, b) => a - b); let P = null, dp = 0;
+    out.push(note(x0)); let x = x0, sep = null, end = 'end', stop = null; let ks = keep.slice().sort((a, b) => a - b); let P = null, dp = 0;
     while (x < x1 - 1e-9) {
       const d = min(dx, max(x * 0.05, 1e-5), x1 - x), X = x + d, Ue = U(X), dU = U1(X), old = u, Fo = F, w = P ? d / dp : 0; let v = Float64Array.from(old), G = Float64Array.from(F), ok = false; const Q = P;
       // second order backward differences in x after the first step
@@ -352,10 +352,16 @@ const CT = (() => {
         const g = new Float64Array(N + 1); g[0] = wall(X) / sqrt(X); for (let j = 1; j <= N; j++) g[j] = g[j - 1] + h * (v[j] + v[j - 1]) / 2; G = g; if (e < 1e-8) { ok = true; break; } if (!(e < 1e3)) break;
       }
       const was = out[out.length - 1]; P = { u: old, F: Fo }; dp = d; u = v; F = G; const now = ok ? note(X) : null;
-      if (!now || !(now.tau > 0)) { sep = now ? was.x + (X - was.x) * was.tau / (was.tau - now.tau) : X; if (now && was.tau > 0) { const b = out[max(0, out.length - 6)], t2 = (b.tau ** 2 - was.tau ** 2) / (was.x - b.x); if (t2 > 0) sep = now ? min(was.x + was.tau ** 2 / t2, X) : was.x + was.tau ** 2 / t2; } break; }
+      /* The layer ends in one of two ways. end = 'zero': the shear stress is zero or negative after a converged step. end = 'estimate': the step does not
+         converge, as the equations are singular at separation (Goldstein). Both times τ² falls linearly near the end, and its zero is taken as the place.
+         If that zero is not close, end = 'failed' and sep stays null: this says nothing about separation. */
+      if (!now || !(now.tau > 0)) {
+        const b = out[max(0, out.length - 6)], t2 = (b.tau ** 2 - was.tau ** 2) / (was.x - b.x), zero = t2 > 0 ? was.x + was.tau ** 2 / t2 : Infinity;
+        if (now) { end = 'zero'; sep = min(zero, X); } else if (zero - was.x <= max(4 * dx, 0.03 * was.x)) { end = 'estimate'; sep = zero; } else { end = 'failed'; stop = was.x; } break;
+      }
       out.push(now); x = X; while (ks.length && ks[0] <= x + 1e-9) shots.push({ x: ks.shift(), at: x, y: [...u].map((q, j) => j * h * sqrt(x)), u: [...u].map(q => q / Ue) });
     }
-    return { out, sep, shots };
+    return { out, sep, end, stop, shots };
     function wall(X) { return -integral(X); }
     function integral(X) { const c = layer.memo; if (c && c.f === vw && c.x <= X) { c.s += quad(c.x, X); c.x = X; return c.s; } layer.memo = { f: vw, x: X, s: quad(0, X) }; return layer.memo.s; }
     function quad(p, q) { const n = max(4, Math.ceil((q - p) / 2e-3)); let s = 0; for (let i = 0; i < n; i++) s += vw(p + (i + 0.5) * (q - p) / n); return s * (q - p) / n; }

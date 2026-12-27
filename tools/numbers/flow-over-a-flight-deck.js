@@ -19,7 +19,7 @@ module.exports = ({ SHIP: S, near, num, shown, answers }) => {
   // spectra: the peak of the smoothed curve, the variance from the area against the fluctuations
   { const l = S.C.a0.fw, d = S.C.a0.df; let a = 0, b = 0; l.forEach((q, i) => { a += q * (i + 1) * d; b += q; }); let k = 1; for (let i = 1; i < l.length - 1; i++) if (l[i - 1] + l[i] + l[i + 1] > l[k - 1] + l[k] + l[k + 1]) k = i; near(num('st'), (k + 1) * d, 0.04, 'Strouhal number'); near(num('f'), (k + 1) * d * 2.5, 0.09, 'frequency'); near(num('t'), 1 / num('f'), 0.06, 'period'); let v = 0; l.forEach((q, i) => { v += q / (i + 1); }); near(sqrt(v), 0.1, 0.02, 'fluctuation of w from the spectrum');
     let s = 0; l.forEach((q, i) => { const x = (i + 1) * d; if (x >= 0.08 && x <= 0.8) s += q / (i + 1); }); shown('in', 100 * s / v); }
-  shown('b0', 0.2 * 6 / 15); shown('b1', 2 * 6 / 15); shown('T', 51.2); num('hour');
+  shown('b0', 0.2 * 6 / 15); shown('b1', 2 * 6 / 15); shown('T', 642 * 27 * 0.09 / 12 * 0.4); num('hour');
   { const s = S.C.a0.sway, k = 6.5, e = s.map((x, i) => i < s.length - 6 ? x * s[i + 6] : 0).reduce((a, b) => a + b, 0) / s.reduce((a, b) => a + b * b, 0); near(num('Tl'), 6.5, 1, 'time scale'); near(e, 0.37, 0.2, 'correlation after six time units'); }
   shown('q1.re', 200); shown('q1.x', 49.89); shown('q2.s', 4.4 / 6); shown('q2.m', 2.2 / 0.06); shown('q2.r', 50); shown('q2.R', 8); shown('q2.Rm', 4); shown('q3.w', 1.44); shown('q3.e', 5.254); shown('q4.t', 9); shown('q4.u', 3.3); num('q4.a'); shown('q5.t', 450); shown('q5.s', 180); shown('q6.w', 5.0625); shown('q6.c', 3.375);
   answers([[200, 49.89], [4.4 / 6, 2.2 / 0.06], [1.44, 5.2538], [9, 3.3], [450, 180], [3.375, 5.0625]]);

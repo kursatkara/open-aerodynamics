@@ -6,6 +6,9 @@ const ROTOR = (() => {
   const hover = (T, A, rho = RHO) => sqrt(T / (2 * rho * A));                                   // induced velocity at the disk
   // vertical flight: induced velocity over its hover value for the climb speed c = Vc/vh. Between -2 and 0 momentum theory has no answer: polynomial fit to measurements (Leishman)
   const climb = c => (c >= 0 ? -c / 2 + sqrt(c * c / 4 + 1) : c <= -2 ? -c / 2 - sqrt(c * c / 4 - 1) : 1 - 1.125 * c - 1.372 * c * c - 1.718 * c ** 3 - 0.655 * c ** 4);
+  // Vertical descent in units of vh between which vortex ring state has led to a loss of control (Johnson, NASA/TP-2005-213477), and the forward speed that ends it.
+  // Rough running has been measured from 0.62 to 1.53 (Drees, 1949, in the same report). The limits come from helicopters, not from small drones.
+  const VRS = { from: 0.45, to: 1.5, V: 0.95 };
   // Glauert: v = vh²/sqrt((V cos α)² + (V sin α + v)²), α = angle of the disk to the stream, positive when it is tilted forward
   function glauert(vh, V, al = 0) { let a = 0, b = vh * 1.0001 + 1e-9; const g = v => v - vh * vh / hypot(V * cos(al), V * sin(al) + v); if (vh <= 0) return 0; for (let i = 0; i < 60; i++) { const m = (a + b) / 2; if (g(m) > 0) b = m; else a = m; } return (a + b) / 2; }
   /* Power of a multirotor or helicopter in level flight. m mass, n rotors of radius R, f = drag area D/q, vt = tip speed, s = solidity,
@@ -54,6 +57,6 @@ const ROTOR = (() => {
     for (let i = 0; i < 6; i++) { const A = b * felt(V, max(b + wb, 0.02), b, back, o), B = a * felt(V, max(a + wa, 0.02), a, d, o); wa = i ? (wa + A) / 2 : A; wb = i ? (wb + B) / 2 : B; a = own(wa); b = own(wb); }
     return { v0, a, b, wa, wb, Pa: a + wa, Pb: b + wb, k: (a + wa + b + wb) / 2 / v0 };
   }
-  return { RHO, G0, hover, climb, glauert, level, bemt, trim, KE, ring, wakeAt, felt, pair };
+  return { RHO, G0, VRS, hover, climb, glauert, level, bemt, trim, KE, ring, wakeAt, felt, pair };
 })();
 if (typeof module !== 'undefined') module.exports = ROTOR;

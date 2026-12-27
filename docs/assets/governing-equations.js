@@ -298,7 +298,7 @@ const FIG = (() => {
     return text([50, 16], 'ẋ: differences', { c: 'mach' }) + text([156, 16], 'smoothed, k = 5', { c: 'accent' }) + text([276, 16], 'true', {}) + F.svg + a.slice(0, 161).map((v, i) => dot([F.X(i * H), F.Y(max(-3, min(3, v)))], 'mach', 2)).join('') + F.curve(clean().slice(0, 161).map((u, i) => [i * H, u[1]]), 'ink', 1.4) + F.curve(b.slice(0, 161).map((v, i) => [i * H, v]), 'accent', 2.2) + text([410, 16], 'error of the coefficients', { cls: 'state' }) + P.svg + WIN.map(([s, q], i) => P.curve(q, ['exp', 'accent', 'comp'][i], 2.4)).join('') + text([P.X(2.6), P.Y(0.62)], 'noise 10%', { c: 'comp' }) + text([P.X(8), P.Y(0.03)], '1%', { c: 'exp' }) + text([P.X(0.3), P.Y(0.26)], '5%', { c: 'accent' }); } });
 
   add('live', { w: 704, h: 400, label: 'Data in the plane of angle and rate with the path of the law found, and the coefficients of both equations for the chosen noise, record length, smoothing and threshold.',
-    specs: [{ k: 's', label: 'Noise', unit: '%', min: 0, max: 15, step: 1, v: 3, dec: 0 }, { k: 't', label: 'Length of the record', unit: '', min: 2, max: 30, step: 1, v: 30, dec: 0 }, { k: 'k', label: 'Half width of the window k', unit: '', min: 0, max: 15, step: 1, v: 3, dec: 0 }, { k: 'c', label: 'Threshold λ', unit: '', min: 0, max: 0.5, step: 0.01, v: 0.05, dec: 2 }],
+    specs: [{ k: 's', label: 'Noise', unit: '%', min: 0, max: 15, step: 1, v: 3, dec: 0 }, { k: 't', label: 'Length of the record', unit: '', min: 2, max: 30, step: 1, v: 30, dec: 0 }, { k: 'k', label: 'Half width of window k', unit: '', min: 0, max: 15, step: 1, v: 3, dec: 0 }, { k: 'c', label: 'Threshold λ', unit: '', min: 0, max: 0.5, step: 0.01, v: 0.05, dec: 2 }],
     draw(V) { const n = max(2 * V.k + 2, Math.round(V.t / H)), U = noisy(V.s / 100).slice(0, n + 1), r = S.fit(U, H, { cut: V.c, k: V.k }), M = S.run(S.law(r.c), [1.6, 0], H, N), P = box({ x0: 40, y0: 14, w: 236, h: 236 }), good = [0, 1].every(k => r.c[k].every((v, i) => !!v === !!C0[k][i])); return P.svg + U.map((u, i) => (i % 3 ? '' : dot([P.X(max(-1.8, min(1.8, u[0]))), P.Y(max(-1.8, min(1.8, u[1])))], 'mach', 1.8))).join('') + path(P, clean(), 'ink', 1, '3 4') + path(P, M, 'accent', 2) + bars(330, 24, 360, 88, r.full[0], 1.25, V.c, 'exp') + bars(330, 156, 360, 88, r.full[1], 1.25, V.c, 'accent') + text([330, 14], 'coefficients of ẋ', { c: 'exp' }) + text([330, 148], 'coefficients of ẏ', { c: 'accent' }) + text([40, 322], `ẋ = ${say(r.c[0])}`, { c: 'exp', cls: 'state' }) + text([40, 348], `ẏ = ${say(r.c[1])}`, { c: 'accent', cls: 'state' }) + text([40, 378], good ? 'The right terms are found.' : 'Not the terms of the true law, ẋ = y and ẏ = −x + 0.1 y − x² y.', { c: good ? 'accent' : 'comp' }); } });
 
   // the growth rate of the lift amplitude between two extremes, against the squared amplitude
@@ -744,26 +744,29 @@ const Ink = (() => {
   const gone = new Map();              // pages that the reader removed: their marks are still to be written, and come back with the page
   const extras = {};                   // other things to keep with the section, such as the values of its figures: { key: value }
   const merges = {};                   // { key: (kept, mine) => both }: how the work of two open tabs of a section comes together, for what is not a page
-  const both = (k, a, b) => (merges[k] ? merges[k](a, b) : b), pending = k => { try { return JSON.parse(localStorage.getItem(ROOM + prefix + k) || 'null'); } catch (e) { return null; } };
+  const both = (k, a, b) => (merges[k] ? merges[k](a, b) : b), OWN = '~' + Math.random().toString(36).slice(2, 10);
+  // What pages have left in localStorage as they closed: [name, text]. For what comes together entry by entry each tab has a name of its own, since two tabs that close at the same moment would overwrite each other.
+  const left = k => { const n = ROOM + prefix + k; try { return Object.keys(localStorage).filter(q => q === n || q.startsWith(n + '~')).map(q => [q, localStorage.getItem(q)]); } catch (e) { return []; } };
+  const pending = (k, l = left(k)) => l.reduce((a, [, s]) => { try { return both(k, a, JSON.parse(s)); } catch (e) { return a; } }, null);
   const valueOf = k => (k.startsWith('+') ? extras[k] : { t: Date.now(), marks: (pages.get(k) || gone.get(k) || { marks: [] }).marks });
   function keep(k) { dirty.add(k); clearTimeout(timer); timer = setTimeout(flush, 300); }
   async function flush() {
     const l = [...dirty]; if (!l.length) return; dirty.clear(); clearTimeout(timer);
     try {
-      const v = l.map(k => [k, valueOf(k)]), t = (await open()).transaction('ink', 'readwrite'); s = t.objectStore('ink');
+      const v = l.map(k => [k, valueOf(k)]), took = [], t = (await open()).transaction('ink', 'readwrite'), s = t.objectStore('ink');
       // read and written in one transaction, so that nothing another tab has kept in the meantime is lost
-      v.forEach(([k, x]) => { if (!merges[k]) { s.put(x, prefix + k); return; } const g = s.get(prefix + k); g.onsuccess = () => { const y = both(k, both(k, g.result, pending(k)), x); s.put(y, prefix + k); if (!dirty.has(k)) extras[k] = y; }; });
+      v.forEach(([k, x]) => { if (!merges[k]) { s.put(x, prefix + k); return; } const g = s.get(prefix + k); g.onsuccess = () => { const q = left(k), y = both(k, q.length ? both(k, g.result, pending(k, q)) : g.result, x); took.push(...q); s.put(y, prefix + k); if (!dirty.has(k)) extras[k] = y; }; });
       await new Promise((ok, no) => { t.oncomplete = ok; t.onabort = t.onerror = () => no(t.error); });
-      l.forEach(k => { if (!dirty.has(k)) try { localStorage.removeItem(ROOM + prefix + k); } catch (e) { /* none */ } }); if (chan) chan.postMessage({ prefix, keys: l });
+      try { took.forEach(([q, s]) => { if (localStorage.getItem(q) === s) localStorage.removeItem(q); }); l.forEach(k => { if (!dirty.has(k)) localStorage.removeItem(ROOM + prefix + k + (merges[k] ? OWN : '')); }); } catch (e) { /* none */ } if (chan) chan.postMessage({ prefix, keys: l });
       if (!asked && navigator.storage && navigator.storage.persist) { asked = true; navigator.storage.persist().catch(() => {}); }
     } catch (e) { l.forEach(k => dirty.add(k)); onChange('full'); }
   }
   // A page that is closing may not finish a write to the database. What is still open goes to localStorage at once.
-  function leave() { dirty.forEach(k => { try { localStorage.setItem(ROOM + prefix + k, JSON.stringify(both(k, pending(k), valueOf(k)))); } catch (e) { /* no room: the write below may still arrive */ } }); flush(); }
+  function leave() { dirty.forEach(k => { try { localStorage.setItem(ROOM + prefix + k + (merges[k] ? OWN : ''), JSON.stringify(valueOf(k))); } catch (e) { /* no room: the write below may still arrive */ } }); flush(); }
   addEventListener('pagehide', leave); document.addEventListener('visibilitychange', () => { if (document.hidden) leave(); });
   async function read(k) {
     let v = null; try { v = await wait((await open()).transaction('ink').objectStore('ink').get(prefix + k)); } catch (e) { /* no database */ }
-    try { const q = JSON.parse(localStorage.getItem(ROOM + prefix + k) || 'null'); if (q && merges[k]) { v = both(k, v, q); extras[k] = v; keep(k); } else if (q && (!v || !(v.t > q.t))) { v = q; keep(k); } } catch (e) { /* none */ }
+    try { const q = merges[k] ? pending(k) : JSON.parse(localStorage.getItem(ROOM + prefix + k) || 'null'); if (q && merges[k]) { v = both(k, v, q); extras[k] = v; keep(k); } else if (q && (!v || !(v.t > q.t))) { v = q; keep(k); } } catch (e) { /* none */ }
     return v;
   }
   if (chan) chan.onmessage = async e => { if (e.data.prefix !== prefix) return; for (const k of e.data.keys) { if (merges[k]) { extras[k] = both(k, await read(k), extras[k]); onChange('extra', k); continue; } const P = pages.get(k); if (P && !dirty.has(k) && !(active && active.P === P)) { const v = await read(k); if (v) { P.marks = clean(v.marks); settle(P); draw(P); } } } onChange(); };

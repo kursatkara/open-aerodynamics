@@ -140,10 +140,10 @@
     <p>If the gusts of the wind and those of the wake were independent, their variances would add:</p>
     {{eq:sum}}
     <p>With {{v:g.0}} and {{v:g.out}}% this would be {{v:g.sum}}%. The simulation gives less, so they are <b>not</b> independent. The gusts push the wake about: the sideways fluctuation at the spot grows from {{v:g.v0}} to {{v:g.vt}}%. They also mix fast air into the wake, and the mean headwind there rises from {{v:g.u0}} to \({{v:g.ut}}\,U\).</p>
-    <p>A point is not a rotor, though. Averaged over the whole disk, the vertical fluctuation more than doubles, from {{v:g.d0}} to {{v:g.dt}}% of \(U\), because the eddies of the wind are larger than the rotor (see the <a href="helicopter-in-the-airwake.html">next section</a>).</p>
+    <p>For the rotor the answer is clear. Averaged over the whole disk, the vertical fluctuation more than doubles, from {{v:g.d0}} to {{v:g.dt}}% of \(U\), because the eddies of the wind are larger than the rotor (see the <a href="helicopter-in-the-airwake.html">next section</a>).</p>
     <p>R. Thedin and coworkers (2019) placed the frigate shape SFS2 in an atmospheric boundary layer. In simulated approaches the helicopter then needed more control activity between 0.1 and 2 Hz than in a uniform wind.</p>
     <div class="key"><b>To remember.</b> The ship makes gusts of its own size. The wind brings larger and slower ones. A simulation with uniform wind contains only the first kind.</div>
-  </div></div>
+  </div><aside><p><b>How much of this is the mesh?</b> Both runs used the coarse mesh. In a steady wind a finer one alone changes the headwind at the spot from {{v:g.u0}} to {{v:m.ub}} \(U\) and the sideways fluctuation from {{v:g.v0}} to {{v:g.f}}%.</p><p>So at this point a large part of the change may be the mesh and not the gusts. Over the disk the mesh hardly matters: {{v:g.d0}} and {{v:g.df}}% in a steady wind.</p></aside></div>
 </section>
 
 <section class="slide" id="s-gusty" data-title="Turbulent wind">
@@ -161,8 +161,8 @@
   {{fig:mesh}}
   <div class="r"><div>
     <p>On the centerline the bubble is {{v:m.xa}} \(H\) long on the coarse and {{v:m.xb}} \(H\) on the fine mesh. All values in the figure differ by {{v:m.r}} \(U\) (rms). Beside the centerline the two agree. <b>On</b> it they do not: at the landing spot the headwind changes from {{v:m.ua}} to {{v:m.ub}} \(U\) and the downwash from {{v:m.wa}} to {{v:m.wb}} \(U\). The coarse mesh makes the core of the wake too slow.</p>
-    <p>Averages over an area are safer. The vertical wind over the whole rotor is \({{v:m.da}}\) and \({{v:m.db}}\,U\). Extrapolated to an infinitely fine mesh (Problem 5 shows how) it would be \({{v:m.dx}}\,U\). So we trust the averages over the rotor from ahead to 15 to 20%, and single values on the centerline less. For wind from the side we did not test the mesh.</p>
-    <p>The averages themselves are uncertain, too. The last section gave the standard error \(\sigma\sqrt{2T_i/T}\). With \(\sigma_u=0.15\,U\), \(T_i=H/U\) and \(T=130\,H/U\) it is {{v:m.se}} \(U\). Differences of this size say nothing about the mesh.</p>
+    <p>Averages over an area are safer. The vertical wind over the whole rotor is \({{v:m.da}}\) and \({{v:m.db}}\,U\). Extrapolated to an infinitely fine mesh (Problem 5 shows how) it would be \({{v:m.dx}}\,U\). This assumes an error of second order, which two meshes cannot confirm. So we know how far the average changed, by {{v:m.dd}} \(U\), but not a bound for the error that is left. For wind from the side we did not test the mesh.</p>
+    <p>The averages themselves are uncertain, too. The last section gave the standard error \(\sigma\sqrt{2T_i/T}\). With \(\sigma_u=0.15\,U\), \(T_i=H/U\) and \(T=130\,H/U\) it is {{v:m.se}} \(U\) for one run, and {{v:m.sd}} \(U\) for the difference of two. Smaller differences say nothing about the mesh.</p>
   </div><aside><p>Blue: \(u\) along the ship. Red: \(w\). Orange and green: the standard deviations of \(u\) and \(w\).</p><p>With two meshes one can see that the result still changes, not how large the remaining error is. This needs three.</p></aside></div>
   <div class="lines"><span>Which value would I trust, and to how many digits?</span></div>
 </section>

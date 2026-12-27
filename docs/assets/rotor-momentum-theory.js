@@ -61,6 +61,9 @@ const ROTOR = (() => {
   const hover = (T, A, rho = RHO) => sqrt(T / (2 * rho * A));                                   // induced velocity at the disk
   // vertical flight: induced velocity over its hover value for the climb speed c = Vc/vh. Between -2 and 0 momentum theory has no answer: polynomial fit to measurements (Leishman)
   const climb = c => (c >= 0 ? -c / 2 + sqrt(c * c / 4 + 1) : c <= -2 ? -c / 2 - sqrt(c * c / 4 - 1) : 1 - 1.125 * c - 1.372 * c * c - 1.718 * c ** 3 - 0.655 * c ** 4);
+  // Vertical descent in units of vh between which vortex ring state has led to a loss of control (Johnson, NASA/TP-2005-213477), and the forward speed that ends it.
+  // Rough running has been measured from 0.62 to 1.53 (Drees, 1949, in the same report). The limits come from helicopters, not from small drones.
+  const VRS = { from: 0.45, to: 1.5, V: 0.95 };
   // Glauert: v = vh²/sqrt((V cos α)² + (V sin α + v)²), α = angle of the disk to the stream, positive when it is tilted forward
   function glauert(vh, V, al = 0) { let a = 0, b = vh * 1.0001 + 1e-9; const g = v => v - vh * vh / hypot(V * cos(al), V * sin(al) + v); if (vh <= 0) return 0; for (let i = 0; i < 60; i++) { const m = (a + b) / 2; if (g(m) > 0) b = m; else a = m; } return (a + b) / 2; }
   /* Power of a multirotor or helicopter in level flight. m mass, n rotors of radius R, f = drag area D/q, vt = tip speed, s = solidity,
@@ -109,7 +112,7 @@ const ROTOR = (() => {
     for (let i = 0; i < 6; i++) { const A = b * felt(V, max(b + wb, 0.02), b, back, o), B = a * felt(V, max(a + wa, 0.02), a, d, o); wa = i ? (wa + A) / 2 : A; wb = i ? (wb + B) / 2 : B; a = own(wa); b = own(wb); }
     return { v0, a, b, wa, wb, Pa: a + wa, Pb: b + wb, k: (a + wa + b + wb) / 2 / v0 };
   }
-  return { RHO, G0, hover, climb, glauert, level, bemt, trim, KE, ring, wakeAt, felt, pair };
+  return { RHO, G0, VRS, hover, climb, glauert, level, bemt, trim, KE, ring, wakeAt, felt, pair };
 })();
 
 /* Drawing figures as SVG text. Needs no page, so the build draws every figure once (no script needed to read the page or to
@@ -645,26 +648,29 @@ const Ink = (() => {
   const gone = new Map();              // pages that the reader removed: their marks are still to be written, and come back with the page
   const extras = {};                   // other things to keep with the section, such as the values of its figures: { key: value }
   const merges = {};                   // { key: (kept, mine) => both }: how the work of two open tabs of a section comes together, for what is not a page
-  const both = (k, a, b) => (merges[k] ? merges[k](a, b) : b), pending = k => { try { return JSON.parse(localStorage.getItem(ROOM + prefix + k) || 'null'); } catch (e) { return null; } };
+  const both = (k, a, b) => (merges[k] ? merges[k](a, b) : b), OWN = '~' + Math.random().toString(36).slice(2, 10);
+  // What pages have left in localStorage as they closed: [name, text]. For what comes together entry by entry each tab has a name of its own, since two tabs that close at the same moment would overwrite each other.
+  const left = k => { const n = ROOM + prefix + k; try { return Object.keys(localStorage).filter(q => q === n || q.startsWith(n + '~')).map(q => [q, localStorage.getItem(q)]); } catch (e) { return []; } };
+  const pending = (k, l = left(k)) => l.reduce((a, [, s]) => { try { return both(k, a, JSON.parse(s)); } catch (e) { return a; } }, null);
   const valueOf = k => (k.startsWith('+') ? extras[k] : { t: Date.now(), marks: (pages.get(k) || gone.get(k) || { marks: [] }).marks });
   function keep(k) { dirty.add(k); clearTimeout(timer); timer = setTimeout(flush, 300); }
   async function flush() {
     const l = [...dirty]; if (!l.length) return; dirty.clear(); clearTimeout(timer);
     try {
-      const v = l.map(k => [k, valueOf(k)]), t = (await open()).transaction('ink', 'readwrite'); s = t.objectStore('ink');
+      const v = l.map(k => [k, valueOf(k)]), took = [], t = (await open()).transaction('ink', 'readwrite'), s = t.objectStore('ink');
       // read and written in one transaction, so that nothing another tab has kept in the meantime is lost
-      v.forEach(([k, x]) => { if (!merges[k]) { s.put(x, prefix + k); return; } const g = s.get(prefix + k); g.onsuccess = () => { const y = both(k, both(k, g.result, pending(k)), x); s.put(y, prefix + k); if (!dirty.has(k)) extras[k] = y; }; });
+      v.forEach(([k, x]) => { if (!merges[k]) { s.put(x, prefix + k); return; } const g = s.get(prefix + k); g.onsuccess = () => { const q = left(k), y = both(k, q.length ? both(k, g.result, pending(k, q)) : g.result, x); took.push(...q); s.put(y, prefix + k); if (!dirty.has(k)) extras[k] = y; }; });
       await new Promise((ok, no) => { t.oncomplete = ok; t.onabort = t.onerror = () => no(t.error); });
-      l.forEach(k => { if (!dirty.has(k)) try { localStorage.removeItem(ROOM + prefix + k); } catch (e) { /* none */ } }); if (chan) chan.postMessage({ prefix, keys: l });
+      try { took.forEach(([q, s]) => { if (localStorage.getItem(q) === s) localStorage.removeItem(q); }); l.forEach(k => { if (!dirty.has(k)) localStorage.removeItem(ROOM + prefix + k + (merges[k] ? OWN : '')); }); } catch (e) { /* none */ } if (chan) chan.postMessage({ prefix, keys: l });
       if (!asked && navigator.storage && navigator.storage.persist) { asked = true; navigator.storage.persist().catch(() => {}); }
     } catch (e) { l.forEach(k => dirty.add(k)); onChange('full'); }
   }
   // A page that is closing may not finish a write to the database. What is still open goes to localStorage at once.
-  function leave() { dirty.forEach(k => { try { localStorage.setItem(ROOM + prefix + k, JSON.stringify(both(k, pending(k), valueOf(k)))); } catch (e) { /* no room: the write below may still arrive */ } }); flush(); }
+  function leave() { dirty.forEach(k => { try { localStorage.setItem(ROOM + prefix + k + (merges[k] ? OWN : ''), JSON.stringify(valueOf(k))); } catch (e) { /* no room: the write below may still arrive */ } }); flush(); }
   addEventListener('pagehide', leave); document.addEventListener('visibilitychange', () => { if (document.hidden) leave(); });
   async function read(k) {
     let v = null; try { v = await wait((await open()).transaction('ink').objectStore('ink').get(prefix + k)); } catch (e) { /* no database */ }
-    try { const q = JSON.parse(localStorage.getItem(ROOM + prefix + k) || 'null'); if (q && merges[k]) { v = both(k, v, q); extras[k] = v; keep(k); } else if (q && (!v || !(v.t > q.t))) { v = q; keep(k); } } catch (e) { /* none */ }
+    try { const q = merges[k] ? pending(k) : JSON.parse(localStorage.getItem(ROOM + prefix + k) || 'null'); if (q && merges[k]) { v = both(k, v, q); extras[k] = v; keep(k); } else if (q && (!v || !(v.t > q.t))) { v = q; keep(k); } } catch (e) { /* none */ }
     return v;
   }
   if (chan) chan.onmessage = async e => { if (e.data.prefix !== prefix) return; for (const k of e.data.keys) { if (merges[k]) { extras[k] = both(k, await read(k), extras[k]); onChange('extra', k); continue; } const P = pages.get(k); if (P && !dirty.has(k) && !(active && active.P === P)) { const v = await read(k); if (v) { P.marks = clean(v.marks); settle(P); draw(P); } } } onChange(); };

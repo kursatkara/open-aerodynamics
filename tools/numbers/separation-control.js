@@ -10,6 +10,9 @@ module.exports = ({ CT, near, num, shown, answers }) => {
       const t = (4 * n[1] - n[2]) / 2 / h; if (!(t > 0.02)) { const p = all[all.length - 20] || [x0, 1], s = (p[1] ** 2 - was ** 2) / (xw - p[0]); return xw + was ** 2 / s; } u = n; x = X; was = t; xw = X; all.push([X, t]); }
     return null; };
   const U = x => { const d = x - 0.3; return 1 - 0.5 * (d < -0.05 ? 0 : d > 0.05 ? d : (d + 0.05) ** 2 / 0.2); }, slot = (q, a, b) => x => -q / 2 * (tanh((x - a) / 0.008) - tanh((x - b) / 0.008));
+  // the end of the march: the place is an extrapolated zero of the wall shear stress, and a step that fails far from it is not called separation
+  { const H = CT.layer({ U: x => 1 - x, dx: 5e-4 }); near(H.sep, 0.1198, 8e-4, 'separation in the flow of Howarth'); near(H.end !== 'end' && H.sep > H.out[H.out.length - 1].x, true, 0, 'the place lies behind the last station');
+    const B = CT.layer({ U: x => (x < 0.5 ? 1 : NaN), dx: 5e-3 }); near(B.end === 'failed' && B.sep === null, true, 0, 'a failed step is not separation'); const N = CT.layer({ U: () => 1, dx: 5e-3 }); near(N.end === 'end' && N.sep === null, true, 0, 'a flat plate does not separate'); }
   near(1000 * march(x => 1 - x, () => 0), 119.8, 2, 'separation without suction (Howarth)'); near(num('e1.one'), 1000 * march(x => 1 - x, () => -1), 7, 'suction 1'); near(num('e1.two'), 1000 * march(x => 1 - x, () => -2), 12, 'suction 2');
   near(num('w.no'), march(U, () => 0), 0.012, 'no suction'); near(num('w.all'), march(U, () => -0.2), 0.012, 'whole wall'); near(num('w.best'), march(U, slot(1, 0.3, 0.5)), 0.015, 'best place'); near(num('w.late'), march(U, slot(2, 0.4, 0.5)), 0.012, 'too late');
   shown('e1.x', 1 - 2.2 ** (-1 / 6)); shown('e1.mm', 1000 * (1 - 2.2 ** (-1 / 6))); shown('e1.th', 0.3 * sqrt(nu / 20) * 1000); shown('e1.vw', 1000 * sqrt(3e-4)); shown('e1.part', 5 * sqrt(3e-4));

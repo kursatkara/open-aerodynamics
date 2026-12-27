@@ -6,7 +6,7 @@ module.exports = ({ GAS, FIG, near, shown, mid, answers }) => {
   const P0 = M => exp(mid(T => 3.5 / T, 1, 1 + 0.2 * M * M, 2000)), T0 = M => 1 + 0.2 * M * M, Mof = r => root(M => P0(M) - r, 0, 6), a = (T, g = 1.4, r = R) => { const p = r * T, e = 1e-5, q = d => p * d ** g; return sqrt((q(1 + e) - q(1 - e)) / (2 * e)); };
   for (const M of [0.3, 0.8, 1, 2, 4]) { near(GAS.p0p(M, 1.4) / P0(M), 1, 1e-6, 'total pressure'); near(GAS.T0T(M, 1.4), T0(M), 1e-12, 'total temperature'); near((P0(M) - 1) / (0.7 * M * M), FIG.isen.bern(M), 1e-5, 'pressure rise over q'); }
   near(FIG.isen.bern(0.4), 1 + 0.04 + 0.6 / 24 * 0.0256, 3e-6, 'series');
-  shown('cp', 3.5 * R); shown('cv', 2.5 * R); for (const [k, M] of [['rho.3', 0.3], ['rho.5', 0.5]]) shown(k, 100 * (T0(M) ** 2.5 - 1)); shown('s.T', 1 / 1.2); shown('s.p', 1.2 ** -3.5); shown('s.r', 1.2 ** -2.5);
+  shown('peak', Mof(P0(0.2) / (1 - 10 * 0.7 * 0.04))); shown('cp', 3.5 * R); shown('cv', 2.5 * R); for (const [k, M] of [['rho.3', 0.3], ['rho.5', 0.5]]) shown(k, 100 * (T0(M) ** 2.5 - 1)); shown('s.T', 1 / 1.2); shown('s.p', 1.2 ** -3.5); shown('s.r', 1.2 ** -2.5);
   { const T = 290 * exp(log(4) * R / cp); shown('e1.T', T); shown('e1.ds', cp * log(455 / T)); shown('e1.a', cp * log(455 / 290)); shown('e1.b', R * log(4)); shown('e1.eta', 100 * (T - 290) / 165); }
   { const u = 48 * PI; shown('e2.u', u); shown('e2.e', a(288)); shown('e2.m', a(210, 1.3, 189)); shown('e2.Me', u / a(288)); shown('e2.Mm', u / a(210, 1.3, 189)); shown('e2.rpm', 2400 * 0.8 * a(210, 1.3, 189) / u); }
   // the first sound to reach the observer, over all points where it was sent

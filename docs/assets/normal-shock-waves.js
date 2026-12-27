@@ -332,10 +332,10 @@ const FIG = (() => {
   add('tube', { w: 704, h: 398, label: 'Diagram of position and time for a shock tube after the diaphragm has burst: an expansion fan runs into the high-pressure gas on the left, a contact surface and a shock run to the right. Below it the pressure along the tube at the marked time, and a table with the shock Mach number and the pressures.',
     specs: [{ k: 'p', label: 'Pressure ratio p₄/p₁', unit: '', min: 2, max: 100, step: 1, v: 10, dec: 0 }, { k: 'T', label: 'Temperature ratio T₄/T₁', unit: '', min: 1, max: 6, step: 0.1, v: 1, dec: 1 }],
     draw(S) {
-      const q = tube(S.p, S.T), X = x => 228 + 190 * x / 2.6 / max(1, q.a4 / 1.35, q.W / 2.4), x0 = 24, x1 = 460, Y = t => 214 - 180 * t, tm = 0.62; let s = text([24, 18], `p₄/p₁ = ${f(S.p, 0)},  T₄/T₁ = ${f(S.T, 1)}`, { cls: 'state' }) + line([x0, 214], [x1, 214], 'body', 2) + line([X(0), 214], [X(0), 222], 'ink', 3) + arrow([x0, 214], [x0, 30], 'mach', 1.4) + text([x0 + 8, 40], 'time', { cls: 'axlab', halo: true });
+      const q = tube(S.p, S.T), X = x => 228 + 190 * x / 2.6 / max(1, q.a4 / 1.35, q.W / 2.4), x0 = 24, x1 = 460, Y = t => 214 - 180 * t, tm = min(0.62, 0.92 * (x1 - X(0)) / (X(2.35 * q.W) - X(0))); let s = text([24, 18], `p₄/p₁ = ${f(S.p, 0)},  T₄/T₁ = ${f(S.T, 1)}`, { cls: 'state' }) + line([x0, 214], [x1, 214], 'body', 2) + line([X(0), 214], [X(0), 222], 'ink', 3) + arrow([x0, 214], [x0, 30], 'mach', 1.4) + text([x0 + 8, 40], 'time', { cls: 'axlab', halo: true });
       const ray = (v, c, w, d) => { const t = min(1, (v > 0 ? x1 - X(0) : X(0) - x0) / abs(X(v) - X(0) || 1e-9)); return line([X(0), Y(0)], [X(v * t), Y(t)], c, w, d); };
       const L = 2.35, head = -q.a4, tail = q.u - q.a3; for (let i = 0; i <= 5; i++) s += ray(L * (head + (tail - head) * i / 5), 'exp', i % 5 ? 1.2 : 2.2); s += ray(L * q.u, 'mach', 2.2, '6 5') + ray(L * q.W, 'comp', 3) + line([x0, Y(tm)], [x1, Y(tm)], 'accent', 1.2, '3 4');
-      const lab = (v, t, c, d) => { const x = X(L * v * tm); return text([min(x1 - 6, max(x0 + 4, x + d)), Y(tm) - 7], t, { cls: 'axlab', c, at: d < 0 ? 'end' : 'start', halo: true }); }; s += lab(head, 'expansion', 'exp', -6) + lab(q.u, 'contact', '', 5) + lab(q.W, 'shock', 'comp', 7);
+      const lab = (v, t, c, d) => { const x = X(L * v * tm); return text([min(x1 - 6, max(x0 + 4, x + d)), Y(tm) - 7], t, { cls: 'axlab', c, at: d < 0 ? 'end' : 'start', halo: true }); }; s += lab(head, 'expansion', 'exp', -6) + lab(q.u, 'contact', '', X(L * q.W * tm) - X(L * q.u * tm) > 52 ? 5 : -5) + lab(q.W, 'shock', 'comp', 7);
       const P = p => 368 - 104 * p / S.p, fan = range(0, 12, 1).map(i => { const c = head + (tail - head) * i / 12, a = (2 * q.a4 - 0.4 * c) / 2.4; return [X(L * c * tm), P(S.p * (a / q.a4) ** 7)]; });
       s += line([x0, 368], [x1, 368], 'body', 1.6) + poly([[x0, P(S.p)], ...fan.map(z => [max(x0, z[0]), z[1]]), [X(L * q.W * tm), P(q.r)], [X(L * q.W * tm), P(1)], [x1, P(1)]], 'accent', 2.8) + text([x0 + 4, 258], 'p₄', { cls: 'axlab' }) + text([x1 - 4, 362 - 104 / S.p], 'p₁', { cls: 'axlab', at: 'end' }) + text([(x0 + x1) / 2, 392], 'pressure along the tube at the marked time', { cls: 'axlab', at: 'middle' });
       return s + rows(490, 58, 200, [['Shock Mach number', f(q.W, 3), 'comp'], ['p₂/p₁ behind the shock', f(q.r, 3), 'comp'], ['T₂/T₁', f(q.T2, 3)], ['T₃/T₁ behind the contact', f(q.T3, 3), 'exp'], ['Speed of the gas, uₚ/a₁', f(q.u, 3), 'accent'], ['Mach number, region 2', f(q.M2, 3)], ['p₅/p₁ after reflection', f(q.r * q.r5, 2), 'comp']], 40); } });
@@ -782,26 +782,29 @@ const Ink = (() => {
   const gone = new Map();              // pages that the reader removed: their marks are still to be written, and come back with the page
   const extras = {};                   // other things to keep with the section, such as the values of its figures: { key: value }
   const merges = {};                   // { key: (kept, mine) => both }: how the work of two open tabs of a section comes together, for what is not a page
-  const both = (k, a, b) => (merges[k] ? merges[k](a, b) : b), pending = k => { try { return JSON.parse(localStorage.getItem(ROOM + prefix + k) || 'null'); } catch (e) { return null; } };
+  const both = (k, a, b) => (merges[k] ? merges[k](a, b) : b), OWN = '~' + Math.random().toString(36).slice(2, 10);
+  // What pages have left in localStorage as they closed: [name, text]. For what comes together entry by entry each tab has a name of its own, since two tabs that close at the same moment would overwrite each other.
+  const left = k => { const n = ROOM + prefix + k; try { return Object.keys(localStorage).filter(q => q === n || q.startsWith(n + '~')).map(q => [q, localStorage.getItem(q)]); } catch (e) { return []; } };
+  const pending = (k, l = left(k)) => l.reduce((a, [, s]) => { try { return both(k, a, JSON.parse(s)); } catch (e) { return a; } }, null);
   const valueOf = k => (k.startsWith('+') ? extras[k] : { t: Date.now(), marks: (pages.get(k) || gone.get(k) || { marks: [] }).marks });
   function keep(k) { dirty.add(k); clearTimeout(timer); timer = setTimeout(flush, 300); }
   async function flush() {
     const l = [...dirty]; if (!l.length) return; dirty.clear(); clearTimeout(timer);
     try {
-      const v = l.map(k => [k, valueOf(k)]), t = (await open()).transaction('ink', 'readwrite'); s = t.objectStore('ink');
+      const v = l.map(k => [k, valueOf(k)]), took = [], t = (await open()).transaction('ink', 'readwrite'), s = t.objectStore('ink');
       // read and written in one transaction, so that nothing another tab has kept in the meantime is lost
-      v.forEach(([k, x]) => { if (!merges[k]) { s.put(x, prefix + k); return; } const g = s.get(prefix + k); g.onsuccess = () => { const y = both(k, both(k, g.result, pending(k)), x); s.put(y, prefix + k); if (!dirty.has(k)) extras[k] = y; }; });
+      v.forEach(([k, x]) => { if (!merges[k]) { s.put(x, prefix + k); return; } const g = s.get(prefix + k); g.onsuccess = () => { const q = left(k), y = both(k, q.length ? both(k, g.result, pending(k, q)) : g.result, x); took.push(...q); s.put(y, prefix + k); if (!dirty.has(k)) extras[k] = y; }; });
       await new Promise((ok, no) => { t.oncomplete = ok; t.onabort = t.onerror = () => no(t.error); });
-      l.forEach(k => { if (!dirty.has(k)) try { localStorage.removeItem(ROOM + prefix + k); } catch (e) { /* none */ } }); if (chan) chan.postMessage({ prefix, keys: l });
+      try { took.forEach(([q, s]) => { if (localStorage.getItem(q) === s) localStorage.removeItem(q); }); l.forEach(k => { if (!dirty.has(k)) localStorage.removeItem(ROOM + prefix + k + (merges[k] ? OWN : '')); }); } catch (e) { /* none */ } if (chan) chan.postMessage({ prefix, keys: l });
       if (!asked && navigator.storage && navigator.storage.persist) { asked = true; navigator.storage.persist().catch(() => {}); }
     } catch (e) { l.forEach(k => dirty.add(k)); onChange('full'); }
   }
   // A page that is closing may not finish a write to the database. What is still open goes to localStorage at once.
-  function leave() { dirty.forEach(k => { try { localStorage.setItem(ROOM + prefix + k, JSON.stringify(both(k, pending(k), valueOf(k)))); } catch (e) { /* no room: the write below may still arrive */ } }); flush(); }
+  function leave() { dirty.forEach(k => { try { localStorage.setItem(ROOM + prefix + k + (merges[k] ? OWN : ''), JSON.stringify(valueOf(k))); } catch (e) { /* no room: the write below may still arrive */ } }); flush(); }
   addEventListener('pagehide', leave); document.addEventListener('visibilitychange', () => { if (document.hidden) leave(); });
   async function read(k) {
     let v = null; try { v = await wait((await open()).transaction('ink').objectStore('ink').get(prefix + k)); } catch (e) { /* no database */ }
-    try { const q = JSON.parse(localStorage.getItem(ROOM + prefix + k) || 'null'); if (q && merges[k]) { v = both(k, v, q); extras[k] = v; keep(k); } else if (q && (!v || !(v.t > q.t))) { v = q; keep(k); } } catch (e) { /* none */ }
+    try { const q = merges[k] ? pending(k) : JSON.parse(localStorage.getItem(ROOM + prefix + k) || 'null'); if (q && merges[k]) { v = both(k, v, q); extras[k] = v; keep(k); } else if (q && (!v || !(v.t > q.t))) { v = q; keep(k); } } catch (e) { /* none */ }
     return v;
   }
   if (chan) chan.onmessage = async e => { if (e.data.prefix !== prefix) return; for (const k of e.data.keys) { if (merges[k]) { extras[k] = both(k, await read(k), extras[k]); onChange('extra', k); continue; } const P = pages.get(k); if (P && !dirty.has(k) && !(active && active.P === P)) { const v = await read(k); if (v) { P.marks = clean(v.marks); settle(P); draw(P); } } } onChange(); };

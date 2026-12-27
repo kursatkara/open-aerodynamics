@@ -5,9 +5,9 @@
    CASES: large-eddy simulations of a simple ship. Lengths in hangar heights H, velocities in units of the wind over deck U. x aft from the hangar
          door, y to starboard, z up from the deck. c = center plane, h = horizontal planes at z = 0.5 and 1.25, along and across = lines at z = 1.25
          with u, v, w and their standard deviations, cp = pressure coefficient on the deck at x = 0.1, 0.3, ..., fu and fw = frequency * spectrum
-         of u and w above the landing spot at the multiples of df (in U/H), sway = difference of u between the two sides of the deck, every H/U.
+         of u and w above the landing spot at the multiples of df (in U/H), sway = difference of u between the two sides of the deck, means of five values, every 5 DT.
          rotor = means and standard deviations of what a rotor (radius 1.35 H, z = 1.25, y = 0, -0.5, ...) feels: T = w for the thrust, L and M = roll
-         and pitch, V = wind speed in its plane, fT = frequency * spectrum of T, t = T every 0.2 H/U; point = fluctuation of w at one point.
+         and pitch, V = wind speed in its plane, fT = frequency * spectrum of T, t = T every DT; point = fluctuation of w at one point.
          pod = modes of u and v at z = 0.75. a0, a15, a30, a45 = wind angle, t0 = turbulent wind, b0 = finer mesh. An angle means wind from starboard. */
 const SHIP = (() => {
   const S = /*STEP*/, C = /*CASES*/, H = /*GRID*/, { floor, max, min } = Math;
@@ -27,6 +27,7 @@ const SHIP = (() => {
   const center = (c, q, x, z) => mix(i8(C[c].c[q], Q[q]), H.nx, H.nz, (x - H.x0) / H.dx, (z - H.z0) / H.dx);
   const plane = (c, n, q, x, y) => mix(i8(C[c].h[n][q], Q[q]), H.nx, H.ny, (x - H.x0) / H.dx, (y - H.y0) / H.dx);
   const mode = (n, q, x, y) => { const p = C.a0.pod; return mix(i8(p[q][n], 120), p.nx, p.ny, (x - p.x0) / p.d, (y - p.y0) / p.d); };
+  const DT = 0.2025;                   // time step of the series in H/U: 27 steps of 0.09/12, or 36 of 0.09/16
   const series = (c, y) => i8(C[c].rotor[y].t, 300);
   const inside = (x, z) => (x < 0 ? z < 1 : x < 4.5 ? z < 0 : false);       // the ship in the center plane
   const lines = (c, name, i, s) => { const l = C[c][name], k = (s - (name === 'along' ? -1 : -3.5)) / 0.25, p = max(0, min(l.length - 2, floor(k))), t = max(0, min(1, k - p)); return (1 - t) * l[p][i] + t * l[p + 1][i]; };
@@ -65,6 +66,6 @@ const SHIP = (() => {
   }
   // a line along the velocity f(x, y) = [u, v] from a point, forward (h > 0) or backward, until stop(x, y)
   function trace(f, x, y, h, n, stop) { const l = [[x, y]]; for (let i = 0; i < n; i++) { const a = f(x, y), q = Math.hypot(...a); if (q < 0.004) break; const b = f(x + h / 2 * a[0] / q, y + h / 2 * a[1] / q), r = Math.hypot(...b) || 1; x += h * b[0] / r; y += h * b[1] / r; if (stop(x, y)) break; l.push([x, y]); } return l; }
-  return { HELO, gain, vh, vi, power, heave, left, deckMotion, mode, series, grid, above, contour, trace, S, C, H, reattach, psi, vel, center, plane, inside, line: lines, deck: 4.5, beam: 2.25, high: 0.75 };
+  return { DT, HELO, gain, vh, vi, power, heave, left, deckMotion, mode, series, grid, above, contour, trace, S, C, H, reattach, psi, vel, center, plane, inside, line: lines, deck: 4.5, beam: 2.25, high: 0.75 };
 })();
 if (typeof module !== 'undefined') module.exports = SHIP;

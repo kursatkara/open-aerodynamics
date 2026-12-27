@@ -183,10 +183,10 @@ const FIG = (() => {
       const B = panel(S.t), P = frame({ x0: 50, y0: 40, w: 400, h: 286, xmin: -6, xmax: 20, ymin: -0.8, ymax: 2.4, xt: [-5, 0, 5, 10, 15, 20], yt: range(-0.5, 2, 0.5), fx: v => f(v, 0), fy: v => f(v, 1), xlab: 'α (degrees)', ylab: 'lift coefficient', dx: 34 }), A = range(-6, 20, 0.5);
       let s = text([50, 24], 'NACA 0012: theory and measurement', { cls: 'state' }) + P.svg + P.curve(A.map(d => [d, 2 * PI * d / RD]), 'accent', 2.6) + P.curve(A.map(d => [d, B.at(d / RD).cl]), 'exp', 2.2, '7 5');
       FORCE.forEach(q => { s += dot([P.X(q[0]), P.Y(q[1])], 'ink', 4, true); }); s += text([P.X(18.6), P.Y(0.98)], 'stall', { at: 'middle', halo: true });
-      s += line([66, 58], [90, 58], 'accent', 2.6) + text([96, 62], 'thin airfoil theory, 2πα', { cls: 'axlab', halo: true }) + line([66, 77], [90, 77], 'exp', 2.2, '7 5') + text([96, 81], `panel method, ${f(S.t, 0)}% thick`, { cls: 'axlab', halo: true }) + dot([78, 96], 'ink', 4, true) + text([96, 100], 'measured (Ladson, 1988)', { cls: 'axlab', halo: true });
+      s += line([66, 58], [90, 58], 'accent', 2.6) + text([96, 62], 'thin airfoil theory, 2πα', { cls: 'axlab', halo: true }) + line([66, 77], [90, 77], 'exp', 2.2, '7 5') + text([96, 81], `panel method, ${f(S.t, 0)}% thick`, { cls: 'axlab', halo: true }) + dot([78, 96], 'ink', 4, true) + text([96, 100], 'measured, 12% thick', { cls: 'axlab', halo: true });
       const slope = t => (panel(t).at(2 / RD).cl - panel(t).at(-2 / RD).cl) / 4, Q = frame({ x0: 516, y0: 40, w: 172, h: 130, xmin: 0, xmax: 20, ymin: 0.1, ymax: 0.14, xt: [0, 10, 20], yt: range(0.1, 0.14, 0.01), fy: v => f(v, 2), xlab: 'thickness (% of c)', ylab: 'slope per degree', dx: 42 });
-      s += Q.svg + Q.curve([[0, 2 * PI / RD], [20, 2 * PI / RD]], 'accent', 2.4) + Q.curve([[0, 2 * PI / RD], ...[4, 8, 12, 16, 20].map(t => [t, slope(t)])], 'exp', 2.2, '7 5') + dot([Q.X(S.t), Q.Y(slope(S.t))], 'exp', 5) + dot([Q.X(12), Q.Y(MEASURED)], 'ink', 4, true);
-      return s + rows(486, 240, 206, [['Theory, per degree', f(2 * PI / RD, 4), 'accent'], [`Panels, ${f(S.t, 0)}% thick`, f(slope(S.t), 4), 'exp'], ['Measured, −4° to 8°', f(MEASURED, 4)]], 30);
+      s += Q.svg + Q.curve([[0, 2 * PI / RD], [20, 2 * PI / RD]], 'accent', 2.4) + Q.curve([[0, 2 * PI / RD], ...[4, 8, 12, 16, 20].map(t => [t, slope(t)])], 'exp', 2.2, '7 5') + dot([Q.X(S.t), Q.Y(slope(S.t))], 'exp', 5) + line([Q.X(12), Q.Y(0.1)], [Q.X(12), Q.Y(MEASURED) + 5], 'mach', 1.2, '3 4') + dot([Q.X(12), Q.Y(MEASURED)], 'ink', 4, true) + text([Q.X(12) + 5, Q.Y(0.1025)], 'tested', { cls: 'axlab', halo: true });
+      return s + rows(486, 240, 206, [['Theory, per degree', f(2 * PI / RD, 4), 'accent'], [`Panels, ${f(S.t, 0)}% thick`, f(slope(S.t), 4), 'exp'], ['Measured, 12% thick', f(MEASURED, 4)]], 30);
     } });
   // least-squares slope of the measured lift between −4° and 8°, per degree
   const LIN = FORCE.filter(q => q[0] > -4.1 && q[0] < 8.2), MEASURED = (() => { const n = LIN.length, x = LIN.reduce((s, q) => s + q[0], 0) / n, y = LIN.reduce((s, q) => s + q[1], 0) / n; return LIN.reduce((s, q) => s + (q[0] - x) * (q[1] - y), 0) / LIN.reduce((s, q) => s + (q[0] - x) ** 2, 0); })();
@@ -627,26 +627,29 @@ const Ink = (() => {
   const gone = new Map();              // pages that the reader removed: their marks are still to be written, and come back with the page
   const extras = {};                   // other things to keep with the section, such as the values of its figures: { key: value }
   const merges = {};                   // { key: (kept, mine) => both }: how the work of two open tabs of a section comes together, for what is not a page
-  const both = (k, a, b) => (merges[k] ? merges[k](a, b) : b), pending = k => { try { return JSON.parse(localStorage.getItem(ROOM + prefix + k) || 'null'); } catch (e) { return null; } };
+  const both = (k, a, b) => (merges[k] ? merges[k](a, b) : b), OWN = '~' + Math.random().toString(36).slice(2, 10);
+  // What pages have left in localStorage as they closed: [name, text]. For what comes together entry by entry each tab has a name of its own, since two tabs that close at the same moment would overwrite each other.
+  const left = k => { const n = ROOM + prefix + k; try { return Object.keys(localStorage).filter(q => q === n || q.startsWith(n + '~')).map(q => [q, localStorage.getItem(q)]); } catch (e) { return []; } };
+  const pending = (k, l = left(k)) => l.reduce((a, [, s]) => { try { return both(k, a, JSON.parse(s)); } catch (e) { return a; } }, null);
   const valueOf = k => (k.startsWith('+') ? extras[k] : { t: Date.now(), marks: (pages.get(k) || gone.get(k) || { marks: [] }).marks });
   function keep(k) { dirty.add(k); clearTimeout(timer); timer = setTimeout(flush, 300); }
   async function flush() {
     const l = [...dirty]; if (!l.length) return; dirty.clear(); clearTimeout(timer);
     try {
-      const v = l.map(k => [k, valueOf(k)]), t = (await open()).transaction('ink', 'readwrite'); s = t.objectStore('ink');
+      const v = l.map(k => [k, valueOf(k)]), took = [], t = (await open()).transaction('ink', 'readwrite'), s = t.objectStore('ink');
       // read and written in one transaction, so that nothing another tab has kept in the meantime is lost
-      v.forEach(([k, x]) => { if (!merges[k]) { s.put(x, prefix + k); return; } const g = s.get(prefix + k); g.onsuccess = () => { const y = both(k, both(k, g.result, pending(k)), x); s.put(y, prefix + k); if (!dirty.has(k)) extras[k] = y; }; });
+      v.forEach(([k, x]) => { if (!merges[k]) { s.put(x, prefix + k); return; } const g = s.get(prefix + k); g.onsuccess = () => { const q = left(k), y = both(k, q.length ? both(k, g.result, pending(k, q)) : g.result, x); took.push(...q); s.put(y, prefix + k); if (!dirty.has(k)) extras[k] = y; }; });
       await new Promise((ok, no) => { t.oncomplete = ok; t.onabort = t.onerror = () => no(t.error); });
-      l.forEach(k => { if (!dirty.has(k)) try { localStorage.removeItem(ROOM + prefix + k); } catch (e) { /* none */ } }); if (chan) chan.postMessage({ prefix, keys: l });
+      try { took.forEach(([q, s]) => { if (localStorage.getItem(q) === s) localStorage.removeItem(q); }); l.forEach(k => { if (!dirty.has(k)) localStorage.removeItem(ROOM + prefix + k + (merges[k] ? OWN : '')); }); } catch (e) { /* none */ } if (chan) chan.postMessage({ prefix, keys: l });
       if (!asked && navigator.storage && navigator.storage.persist) { asked = true; navigator.storage.persist().catch(() => {}); }
     } catch (e) { l.forEach(k => dirty.add(k)); onChange('full'); }
   }
   // A page that is closing may not finish a write to the database. What is still open goes to localStorage at once.
-  function leave() { dirty.forEach(k => { try { localStorage.setItem(ROOM + prefix + k, JSON.stringify(both(k, pending(k), valueOf(k)))); } catch (e) { /* no room: the write below may still arrive */ } }); flush(); }
+  function leave() { dirty.forEach(k => { try { localStorage.setItem(ROOM + prefix + k + (merges[k] ? OWN : ''), JSON.stringify(valueOf(k))); } catch (e) { /* no room: the write below may still arrive */ } }); flush(); }
   addEventListener('pagehide', leave); document.addEventListener('visibilitychange', () => { if (document.hidden) leave(); });
   async function read(k) {
     let v = null; try { v = await wait((await open()).transaction('ink').objectStore('ink').get(prefix + k)); } catch (e) { /* no database */ }
-    try { const q = JSON.parse(localStorage.getItem(ROOM + prefix + k) || 'null'); if (q && merges[k]) { v = both(k, v, q); extras[k] = v; keep(k); } else if (q && (!v || !(v.t > q.t))) { v = q; keep(k); } } catch (e) { /* none */ }
+    try { const q = merges[k] ? pending(k) : JSON.parse(localStorage.getItem(ROOM + prefix + k) || 'null'); if (q && merges[k]) { v = both(k, v, q); extras[k] = v; keep(k); } else if (q && (!v || !(v.t > q.t))) { v = q; keep(k); } } catch (e) { /* none */ }
     return v;
   }
   if (chan) chan.onmessage = async e => { if (e.data.prefix !== prefix) return; for (const k of e.data.keys) { if (merges[k]) { extras[k] = both(k, await read(k), extras[k]); onChange('extra', k); continue; } const P = pages.get(k); if (P && !dirty.has(k) && !(active && active.P === P)) { const v = await read(k); if (v) { P.marks = clean(v.marks); settle(P); draw(P); } } } onChange(); };
