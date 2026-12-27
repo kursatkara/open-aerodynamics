@@ -85,6 +85,9 @@ const BLES = {"cube":{"n":12,"z0":0.1224,"stag":0.723,"wake":2.133,"roof":0,"beh
    Colors are names of the tokens in style.css. Points are [x, y] in units of the viewBox, y down.
    FIG.add(name, { w, h, label, specs, draw }) registers a figure: specs = its controls, draw(S) = the SVG text for the values S.
      a slider is { k, label, unit, min, max, step, v, dec }
+   Scales: a field of colors has a colorKey with at least three labels, a set of arrows an arrowKey, a closed loop heads; the comments at
+   these functions say how. A curve that is cut at the limit of its frame can show an arrowhead with its farthest value (say in frame().curve);
+   never draw it as a flat line along the limit. Of a red and an orange curve in one frame the red one is DASHED, unless its name stands beside it.
    Only line, polyline, polygon, path, circle, rect and text are used: export.js redraws these on a canvas for the PDF. */
 const FIG = (() => {
   const list = {}, { hypot, min, max, abs, ceil } = Math;
@@ -104,6 +107,19 @@ const FIG = (() => {
     const h = min(0.6 * L, size || 5 + 2.6 * w), u = [(b[0] - a[0]) / L, (b[1] - a[1]) / L], e = [b[0] - 0.8 * h * u[0], b[1] - 0.8 * h * u[1]], s = 0.4 * h;
     return line(a, e, c, w) + area([b, [b[0] - h * u[0] - s * u[1], b[1] - h * u[1] + s * u[0]], [b[0] - h * u[0] + s * u[1], b[1] - h * u[1] - s * u[0]]], c);
   }
+  // a key for the colors of a field, from low to high: a bar with its upper left corner at p; labels = [[i, text], ...] above it, i counts the borders
+  // between the colors from 0 (i + 0.5 is the middle of color i); the title, quantity and unit, stands to its left. A color is a token or a CSS color
+  const colorKey = (p, colors, labels, { w = 100, h = 7, title = '' } = {}) => { const d = w / colors.length; return colors.map((c, i) => `<rect x="${n1(p[0] + i * d)}" y="${n1(p[1])}" width="${n1(d + 0.2)}" height="${h}" style="fill:${/[(]/.test(c) ? c : `var(--${c})`};stroke:none"/>`).join('')
+    + `<rect x="${n1(p[0])}" y="${n1(p[1])}" width="${n1(w)}" height="${h}" style="fill:none;stroke:var(--mach)" stroke-width="0.8"/>` + labels.map(([i, s]) => text([p[0] + i * d, p[1] - 4], s, { cls: 'tick', at: 'middle' })).join('') + (title && text([p[0] - 6, p[1] + h], title, { cls: 'axlab', at: 'end' })); };
+  // the key of NU.field with the limit lim (colors = NU.tones()), its right end above the corner p of the field; without lim the numbers are shares of the largest value
+  const fieldKey = (p, colors, lim = 1, title = '', w = 100) => { const s = f(0.9 * lim, lim === 1 ? 1 : 2); return colorKey([p[0] - w, p[1] - 9], colors, [[1, '−' + s], [5.5, '0'], [10, s]], { w, h: 6, title }); };
+  const arrowKey = (p, L, s, c, w = 1.8, size = 0) => arrow(p, [p[0] + L, p[1]], c, w, size) + text([p[0] + L + 7, p[1] + 4], s, { cls: 'axlab', c, halo: true });      // an arrow as long as s says
+  // heads that show the direction of a closed loop through the points l, at these parts of its length
+  const heads = (l, c, at = [0.2, 0.7], size = 15) => { const d = [0]; l.forEach((q, i) => { if (i) d.push(d[i - 1] + hypot(q[0] - l[i - 1][0], q[1] - l[i - 1][1])); }); const all = d[d.length - 1];
+    return all < 40 ? '' : at.map(k => { const i = max(1, d.findIndex(x => x >= k * all)), j = max(0, d.findIndex(x => x >= d[i] - size) - 1), b = l[i], a = l[j], L = hypot(b[0] - a[0], b[1] - a[1]) || 1, u = [(b[0] - a[0]) / L, (b[1] - a[1]) / L], g = 0.42 * size; return area([[b[0] + 2 * u[0], b[1] + 2 * u[1]], [b[0] - size * u[0] - g * u[1], b[1] - size * u[1] + g * u[0]], [b[0] - size * u[0] + g * u[1], b[1] - size * u[1] - g * u[0]]], c); }).join(''); };
+  // an arrowhead at the point p of the limit of a frame, for a curve that goes on beyond it, with a text beside it (side 1 right, -1 left)
+  const beyond = (p, up, s, c, side = 1) => { const k = up ? 1 : -1; return area([[p[0], p[1] + k], [p[0] - 5, p[1] + 12 * k], [p[0] + 5, p[1] + 12 * k]], c) + (s ? text([p[0] + 9 * side, p[1] + (up ? 14 : -6)], s, { cls: 'tick', c, halo: true, at: side < 0 ? 'end' : 'start' }) : ''); };
+  const DASHED = '10 3 2 3';
   // axes with a grid: { x0, y0, w, h, xmin, xmax, ymin, ymax, xt, yt, fx, fy, xlab, ylab, dx }; returns X, Y and the SVG text
   function frame(o) {
     const X = v => o.x0 + (v - o.xmin) / (o.xmax - o.xmin) * o.w, Y = v => o.y0 + o.h - (v - o.ymin) / (o.ymax - o.ymin) * o.h; let s = '';
@@ -113,24 +129,26 @@ const FIG = (() => {
     if (o.xlab) s += text([o.x0 + o.w / 2, o.y0 + o.h + 35], o.xlab, { cls: 'axlab', at: 'middle' });
     if (o.ylab) s += text([o.x0 - (o.dx || 36), o.y0 + o.h / 2], o.ylab, { cls: 'axlab', at: 'middle', turn: true });
     if (o.ymin < 0 && o.ymax > 0) s += line([o.x0, Y(0)], [o.x0 + o.w, Y(0)], 'mach', 1.2);
-    // a curve through values [x, y], cut off at the limits of the plot
-    const curve = (l, c, w = 2.4, dash = '') => {
+    // a curve through values [x, y], cut off at the limits of the plot; say(y) = the text at an arrowhead where it leaves them, for the farthest value y on that side
+    const curve = (l, c, w = 2.4, dash = '', say = null) => {
       const { ymin: lo, ymax: hi } = o, out = q => !(q[1] <= hi && q[1] >= lo); let part = [], r = '';
       const go = () => { if (part.length > 1) r += poly(part, c, w, dash); part = []; };
       const edge = (a, b) => { const y = b[1] > hi ? hi : lo, t = isFinite(b[1]) ? (y - a[1]) / (b[1] - a[1]) : 1; return [X(a[0] + t * (b[0] - a[0])), Y(y)]; };
-      l.forEach((q, i) => { const p = l[i - 1]; if (!out(q)) { if (p && out(p)) part.push(edge(q, p)); part.push([X(q[0]), Y(q[1])]); } else { if (p && !out(p)) part.push(edge(p, q)); go(); } }); go(); return r;
+      l.forEach((q, i) => { const p = l[i - 1]; if (!out(q)) { if (p && out(p)) part.push(edge(q, p)); part.push([X(q[0]), Y(q[1])]); } else { if (p && !out(p)) part.push(edge(p, q)); go(); } }); go();
+      if (say) [1, -1].forEach(k => { const far = q => (k > 0 ? q[1] > hi : q[1] < lo), i = l.findIndex((q, i) => far(q) !== (i > 0 && far(l[i - 1])) && i > 0); if (i < 1) return; const a = far(l[i]) ? l[i - 1] : l[i], b = far(l[i]) ? l[i] : l[i - 1], y = l.filter(far).reduce((m, q) => (k * q[1] > k * m ? q[1] : m), k > 0 ? hi : lo), p = edge(a, b); r += beyond(p, k > 0, say(y), c, p[0] > o.x0 + 0.6 * o.w ? -1 : 1); });
+      return r;
     };
     return { X, Y, svg: s, curve };
   }
   // rows of values: [[name, value, color], ...] from (x, y) down, the value ends at x + w
   const rows = (x, y, w, l, step = 24) => l.map(([name, v, c], i) => text([x, y + i * step], name, { cls: 'rowq' }) + text([x + w, y + i * step], v, { cls: 'rowa', at: 'end', c }) + line([x, y + i * step + 7], [x + w, y + i * step + 7], 'line', 1)).join('');
   const initial = name => Object.fromEntries((list[name].specs || []).map(s => [s.k, s.v]));
-  return { list, add: (name, o) => { list[name] = o; }, initial, svg: (name, S) => list[name].draw({ ...initial(name), ...S }), f, range, line, poly, area, text, dot, ring, arrow, frame, rows, max };
+  return { list, add: (name, o) => { list[name] = o; }, initial, svg: (name, S) => list[name].draw({ ...initial(name), ...S }), f, range, line, poly, area, text, dot, ring, arrow, colorKey, fieldKey, arrowKey, heads, beyond, DASHED, frame, rows, max };
 })();
 
 /* Figures of the section on buildings in the wind. Uses fig.js (FIG), bluff.js (BLUFF) and blockles.js (BLES). */
 (() => {
-  const { f, range, line, poly, area, text, dot, arrow, frame, rows, add } = FIG, { sqrt, min, max, log10, floor } = Math, C = BLES.cube, T = BLES.tower;
+  const { f, range, line, poly, area, text, dot, arrow, frame, rows, add, arrowKey } = FIG, { sqrt, min, max, log10, floor } = Math, C = BLES.cube, T = BLES.tower;
   // the part of a line inside x0 < x < x1, y0 < y < y1
   const cut = (l, x0, x1, y0, y1) => { const o = []; let p = []; l.forEach(q => { if (q[0] >= x0 && q[0] <= x1 && q[1] >= y0 && q[1] <= y1) p.push(q); else { if (p.length > 1) o.push(p); p = []; } }); if (p.length > 1) o.push(p); return o; };
 
@@ -142,7 +160,7 @@ const FIG = (() => {
 
   add('press', { w: 704, h: 246, label: 'Left: mean pressure coefficient along a path up the front, over the roof and down the back of the cube. It is about plus 0.7 in front, negative on the roof with the lowest value at the front edge, and minus 0.3 at the back. Right: the walls from above with arrows, inward in front, outward on the sides and at the back.', draw() {
     const A = frame({ x0: 46, y0: 12, w: 380, h: 188, xmin: 0, xmax: 3, ymin: -1.2, ymax: 1, xt: [0, 1, 2, 3], yt: [-1, -0.5, 0, 0.5, 1], xlab: 'way along front, roof and back / h', ylab: 'pressure coefficient', dx: 36 }), n = C.n, l = C.front.map((v, i) => [(i + 0.5) / n, v]), r = C.roofcp.map((v, i) => [1 + (i + 0.5) / n, v]), b = C.back.map((v, i) => [3 - (i + 0.5) / n, v]); let o = A.svg + A.curve(l, 'comp', 3) + A.curve(r, 'exp', 3) + A.curve(b.reverse(), 'exp', 3) + [1, 2].map(x => line([A.X(x), 12], [A.X(x), 200], 'mach', 1.2, '5 4')).join('') + [['front', 0.5], ['roof', 1.5], ['back', 2.5]].map(([t, x]) => text([A.X(x), 192], t, { cls: 'tick', at: 'middle' })).join('');
-    const x = 530, y = 62, s = 100, k = 48; o += area([[x, y], [x + s, y], [x + s, y + s], [x, y + s]], 'paper', 'ink', 2.6); [0.14, 0.38, 0.62, 0.86].forEach((q, i) => { o += arrow([x - k * 0.75, y + q * s], [x - 2, y + q * s], 'comp', 2) + arrow([x + s, y + q * s], [x + s + k * 0.45, y + q * s], 'exp', 2); const c = -C.side[floor(q * n)] * k; o += arrow([x + q * s, y], [x + q * s, y - c], 'exp', 2) + arrow([x + q * s, y + s], [x + q * s, y + s + c], 'exp', 2); });
+    const x = 530, y = 62, s = 100, k = 48, mid = l => (l[n / 2 - 1] + l[n / 2]) / 2; o += area([[x, y], [x + s, y], [x + s, y + s], [x, y + s]], 'paper', 'ink', 2.6) + arrowKey([x + 5, y + 54], k, 'Cp = 1', 'exp', 2); [0.14, 0.38, 0.62, 0.86].forEach((q, i) => { o += arrow([x - 2 - k * mid(C.front), y + q * s], [x - 2, y + q * s], 'comp', 2) + arrow([x + s, y + q * s], [x + s - k * mid(C.back), y + q * s], 'exp', 2); const c = -C.side[floor(q * n)] * k; o += arrow([x + q * s, y], [x + q * s, y - c], 'exp', 2) + arrow([x + q * s, y + s], [x + q * s, y + s + c], 'exp', 2); });
     return o + text([x + s / 2, 222], 'from above, at half the height', { cls: 'tick', at: 'middle' }) + text([x - 38, y - 14], 'wind', { cls: 'tick', c: 'mach' }); } });
 
   add('load', { w: 704, h: 250, label: 'A building with the wind profile and the load of each strip, and the resultant force, which acts above the middle.',

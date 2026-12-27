@@ -99,6 +99,9 @@ const ADJ = (() => {
    Colors are names of the tokens in style.css. Points are [x, y] in units of the viewBox, y down.
    FIG.add(name, { w, h, label, specs, draw }) registers a figure: specs = its controls, draw(S) = the SVG text for the values S.
      a slider is { k, label, unit, min, max, step, v, dec }
+   Scales: a field of colors has a colorKey with at least three labels, a set of arrows an arrowKey, a closed loop heads; the comments at
+   these functions say how. A curve that is cut at the limit of its frame can show an arrowhead with its farthest value (say in frame().curve);
+   never draw it as a flat line along the limit. Of a red and an orange curve in one frame the red one is DASHED, unless its name stands beside it.
    Only line, polyline, polygon, path, circle, rect and text are used: export.js redraws these on a canvas for the PDF. */
 const FIG = (() => {
   const list = {}, { hypot, min, max, abs, ceil } = Math;
@@ -118,6 +121,19 @@ const FIG = (() => {
     const h = min(0.6 * L, size || 5 + 2.6 * w), u = [(b[0] - a[0]) / L, (b[1] - a[1]) / L], e = [b[0] - 0.8 * h * u[0], b[1] - 0.8 * h * u[1]], s = 0.4 * h;
     return line(a, e, c, w) + area([b, [b[0] - h * u[0] - s * u[1], b[1] - h * u[1] + s * u[0]], [b[0] - h * u[0] + s * u[1], b[1] - h * u[1] - s * u[0]]], c);
   }
+  // a key for the colors of a field, from low to high: a bar with its upper left corner at p; labels = [[i, text], ...] above it, i counts the borders
+  // between the colors from 0 (i + 0.5 is the middle of color i); the title, quantity and unit, stands to its left. A color is a token or a CSS color
+  const colorKey = (p, colors, labels, { w = 100, h = 7, title = '' } = {}) => { const d = w / colors.length; return colors.map((c, i) => `<rect x="${n1(p[0] + i * d)}" y="${n1(p[1])}" width="${n1(d + 0.2)}" height="${h}" style="fill:${/[(]/.test(c) ? c : `var(--${c})`};stroke:none"/>`).join('')
+    + `<rect x="${n1(p[0])}" y="${n1(p[1])}" width="${n1(w)}" height="${h}" style="fill:none;stroke:var(--mach)" stroke-width="0.8"/>` + labels.map(([i, s]) => text([p[0] + i * d, p[1] - 4], s, { cls: 'tick', at: 'middle' })).join('') + (title && text([p[0] - 6, p[1] + h], title, { cls: 'axlab', at: 'end' })); };
+  // the key of NU.field with the limit lim (colors = NU.tones()), its right end above the corner p of the field; without lim the numbers are shares of the largest value
+  const fieldKey = (p, colors, lim = 1, title = '', w = 100) => { const s = f(0.9 * lim, lim === 1 ? 1 : 2); return colorKey([p[0] - w, p[1] - 9], colors, [[1, '−' + s], [5.5, '0'], [10, s]], { w, h: 6, title }); };
+  const arrowKey = (p, L, s, c, w = 1.8, size = 0) => arrow(p, [p[0] + L, p[1]], c, w, size) + text([p[0] + L + 7, p[1] + 4], s, { cls: 'axlab', c, halo: true });      // an arrow as long as s says
+  // heads that show the direction of a closed loop through the points l, at these parts of its length
+  const heads = (l, c, at = [0.2, 0.7], size = 15) => { const d = [0]; l.forEach((q, i) => { if (i) d.push(d[i - 1] + hypot(q[0] - l[i - 1][0], q[1] - l[i - 1][1])); }); const all = d[d.length - 1];
+    return all < 40 ? '' : at.map(k => { const i = max(1, d.findIndex(x => x >= k * all)), j = max(0, d.findIndex(x => x >= d[i] - size) - 1), b = l[i], a = l[j], L = hypot(b[0] - a[0], b[1] - a[1]) || 1, u = [(b[0] - a[0]) / L, (b[1] - a[1]) / L], g = 0.42 * size; return area([[b[0] + 2 * u[0], b[1] + 2 * u[1]], [b[0] - size * u[0] - g * u[1], b[1] - size * u[1] + g * u[0]], [b[0] - size * u[0] + g * u[1], b[1] - size * u[1] - g * u[0]]], c); }).join(''); };
+  // an arrowhead at the point p of the limit of a frame, for a curve that goes on beyond it, with a text beside it (side 1 right, -1 left)
+  const beyond = (p, up, s, c, side = 1) => { const k = up ? 1 : -1; return area([[p[0], p[1] + k], [p[0] - 5, p[1] + 12 * k], [p[0] + 5, p[1] + 12 * k]], c) + (s ? text([p[0] + 9 * side, p[1] + (up ? 14 : -6)], s, { cls: 'tick', c, halo: true, at: side < 0 ? 'end' : 'start' }) : ''); };
+  const DASHED = '10 3 2 3';
   // axes with a grid: { x0, y0, w, h, xmin, xmax, ymin, ymax, xt, yt, fx, fy, xlab, ylab, dx }; returns X, Y and the SVG text
   function frame(o) {
     const X = v => o.x0 + (v - o.xmin) / (o.xmax - o.xmin) * o.w, Y = v => o.y0 + o.h - (v - o.ymin) / (o.ymax - o.ymin) * o.h; let s = '';
@@ -127,24 +143,26 @@ const FIG = (() => {
     if (o.xlab) s += text([o.x0 + o.w / 2, o.y0 + o.h + 35], o.xlab, { cls: 'axlab', at: 'middle' });
     if (o.ylab) s += text([o.x0 - (o.dx || 36), o.y0 + o.h / 2], o.ylab, { cls: 'axlab', at: 'middle', turn: true });
     if (o.ymin < 0 && o.ymax > 0) s += line([o.x0, Y(0)], [o.x0 + o.w, Y(0)], 'mach', 1.2);
-    // a curve through values [x, y], cut off at the limits of the plot
-    const curve = (l, c, w = 2.4, dash = '') => {
+    // a curve through values [x, y], cut off at the limits of the plot; say(y) = the text at an arrowhead where it leaves them, for the farthest value y on that side
+    const curve = (l, c, w = 2.4, dash = '', say = null) => {
       const { ymin: lo, ymax: hi } = o, out = q => !(q[1] <= hi && q[1] >= lo); let part = [], r = '';
       const go = () => { if (part.length > 1) r += poly(part, c, w, dash); part = []; };
       const edge = (a, b) => { const y = b[1] > hi ? hi : lo, t = isFinite(b[1]) ? (y - a[1]) / (b[1] - a[1]) : 1; return [X(a[0] + t * (b[0] - a[0])), Y(y)]; };
-      l.forEach((q, i) => { const p = l[i - 1]; if (!out(q)) { if (p && out(p)) part.push(edge(q, p)); part.push([X(q[0]), Y(q[1])]); } else { if (p && !out(p)) part.push(edge(p, q)); go(); } }); go(); return r;
+      l.forEach((q, i) => { const p = l[i - 1]; if (!out(q)) { if (p && out(p)) part.push(edge(q, p)); part.push([X(q[0]), Y(q[1])]); } else { if (p && !out(p)) part.push(edge(p, q)); go(); } }); go();
+      if (say) [1, -1].forEach(k => { const far = q => (k > 0 ? q[1] > hi : q[1] < lo), i = l.findIndex((q, i) => far(q) !== (i > 0 && far(l[i - 1])) && i > 0); if (i < 1) return; const a = far(l[i]) ? l[i - 1] : l[i], b = far(l[i]) ? l[i] : l[i - 1], y = l.filter(far).reduce((m, q) => (k * q[1] > k * m ? q[1] : m), k > 0 ? hi : lo), p = edge(a, b); r += beyond(p, k > 0, say(y), c, p[0] > o.x0 + 0.6 * o.w ? -1 : 1); });
+      return r;
     };
     return { X, Y, svg: s, curve };
   }
   // rows of values: [[name, value, color], ...] from (x, y) down, the value ends at x + w
   const rows = (x, y, w, l, step = 24) => l.map(([name, v, c], i) => text([x, y + i * step], name, { cls: 'rowq' }) + text([x + w, y + i * step], v, { cls: 'rowa', at: 'end', c }) + line([x, y + i * step + 7], [x + w, y + i * step + 7], 'line', 1)).join('');
   const initial = name => Object.fromEntries((list[name].specs || []).map(s => [s.k, s.v]));
-  return { list, add: (name, o) => { list[name] = o; }, initial, svg: (name, S) => list[name].draw({ ...initial(name), ...S }), f, range, line, poly, area, text, dot, ring, arrow, frame, rows, max };
+  return { list, add: (name, o) => { list[name] = o; }, initial, svg: (name, S) => list[name].draw({ ...initial(name), ...S }), f, range, line, poly, area, text, dot, ring, arrow, colorKey, fieldKey, arrowKey, heads, beyond, DASHED, frame, rows, max };
 })();
 
 /* Figures of the section on differentiable solvers. Uses fig.js (FIG) and adjoint.js (ADJ). */
 (() => {
-  const { f, line, text, dot, frame, rows, add } = FIG, { exp, log10, sin, cos, PI, abs, max, min } = Math, A = ADJ, R = A.range, hold = g => { let v = null; return () => v || (v = g()); }, ten = k => (k === 0 ? '1' : '10' + String(k).replace('-', '⁻').replace(/\d/g, d => '⁰¹²³⁴⁵⁶⁷⁸⁹'[d]));
+  const { f, line, text, dot, frame, rows, add, DASHED } = FIG, { exp, log10, sin, cos, PI, abs, max, min } = Math, A = ADJ, R = A.range, hold = g => { let v = null; return () => v || (v = g()); }, ten = k => (k === 0 ? '1' : '10' + String(k).replace('-', '⁻').replace(/\d/g, d => '⁰¹²³⁴⁵⁶⁷⁸⁹'[d]));
   const LOAD = 0.5, make = (memo => (m, l) => memo[m + '|' + l] || (memo[m + '|' + l] = A.design(m, () => l)))({}), main = hold(() => { const D = make(12, LOAD); return { D, H: D.descend(8), F: make(12, LOAD).descend(8, 'differences') }; }), camber = (D, p) => R(81, i => [i / 80, D.camber(p)(i / 80)]), loading = (D, g) => D.load(g).map((q, j) => [D.xv[j], q]);
   const shape = o => frame({ xmin: 0, xmax: 1, ymin: -0.01, ymax: 0.05, xt: [0, 0.5, 1], yt: [0, 0.02, 0.04], fx: v => f(v, v % 1 ? 1 : 0), fy: v => f(v, 2), xlab: 'x/c', dx: 40, ...o }), press = o => frame({ xmin: 0, xmax: 1, ymin: -0.2, ymax: 1.2, xt: [0, 0.5, 1], yt: [0, 0.5, 1], fx: v => f(v, v % 1 ? 1 : 0), fy: v => f(v, 1), xlab: 'x/c', dx: 34, ...o });
 
@@ -161,7 +179,7 @@ const FIG = (() => {
   const steps = hold(() => { const B = A.burgers(), u0 = B.x.map(x => sin(2 * PI * x)), goal = B.x.map(() => 0), w = B.x.map(x => cos(2 * PI * x) + sin(2 * PI * x)), U = B.run(u0), lam = B.back(U, goal), g = A.dot(lam[0], w), J = h => B.cost(B.run(u0.map((q, i) => q + h * w[i]))[B.steps], goal), J0 = J(0), E = R(29, i => { const k = -1 - i / 2, h = 10 ** k, e = d => abs(d / g - 1); return { k, one: e((J(h) - J0) / h), two: e((J(h) - J(-h)) / 2 / h), cs: e(B.complex(u0, w.map(q => q * h), goal) / h) }; }); return { B, u0, U, lam, g, J0, E, w, goal }; });
   add('steps', { w: 704, h: 290, label: 'Left: a sine wave at the start, steepened and lower at the end, and the gradient of the cost with respect to the start. Right: error of the derivative against the step h. One-sided differences are best near 10 to the minus 7, central ones near 10 to the minus 5. Both get worse for smaller steps. The complex step reaches the accuracy of the machine.', draw() {
     const S = steps(), P = frame({ x0: 44, y0: 28, w: 270, h: 200, xmin: 0, xmax: 1, ymin: -1, ymax: 1, xt: [0, 0.5, 1], yt: [-1, 0, 1], fy: v => f(v, 0), xlab: 'x', dx: 26 }), Q = frame({ x0: 400, y0: 28, w: 286, h: 200, xmin: -15, xmax: -1, ymin: -16, ymax: 0, xt: [-15, -10, -5, -1], yt: [-16, -12, -8, -4, 0], fx: ten, fy: ten, xlab: 'step h', dx: 44 }), k = 0.8 / max(...S.lam[0].map(abs)), cl = v => max(-16, min(0, log10(max(1e-16, v)))), c = n => S.E.map(e => [e.k, cl(e[n])]);
-    return text([44, 16], 'start', {}) + text([84, 16], 'end', { c: 'accent' }) + text([118, 16], 'gradient (scaled)', { c: 'exp' }) + P.svg + P.curve(S.B.x.map((x, i) => [x, S.u0[i]]), 'ink', 2.4) + P.curve(S.B.x.map((x, i) => [x, S.U[S.B.steps][i]]), 'accent', 2.4) + P.curve(S.B.x.map((x, i) => [x, k * S.lam[0][i]]), 'exp', 2.4, '6 4') + text([400, 16], 'one-sided', { c: 'comp' }) + text([474, 16], 'central', { c: 'exp' }) + text([534, 16], 'complex step', { c: 'accent' }) + Q.svg + Q.curve(c('one'), 'comp', 2.4) + Q.curve(c('two'), 'exp', 2.4) + Q.curve(c('cs'), 'accent', 2.4); } });
+    return text([44, 16], 'start', {}) + text([84, 16], 'end', { c: 'accent' }) + text([118, 16], 'gradient (scaled)', { c: 'exp' }) + P.svg + P.curve(S.B.x.map((x, i) => [x, S.u0[i]]), 'ink', 2.4) + P.curve(S.B.x.map((x, i) => [x, S.U[S.B.steps][i]]), 'accent', 2.4) + P.curve(S.B.x.map((x, i) => [x, k * S.lam[0][i]]), 'exp', 2.4, '6 4') + text([360, 16], 'one-sided, dashed', { c: 'comp' }) + text([486, 16], 'central', { c: 'exp' }) + text([544, 16], 'complex step', { c: 'accent' }) + Q.svg + Q.curve(c('one'), 'comp', 2.4, DASHED) + Q.curve(c('two'), 'exp', 2.4) + Q.curve(c('cs'), 'accent', 2.4); } });
 
   // the Lorenz system: derivative along a path, and the average over a long time
   const chaos = hold(() => { const T = [1, 2, 3, 5, 7, 10, 14, 18, 22, 26, 30, 35, 40], S = R(12, i => [1 + i % 3, 1 + i % 4, 20 + i]), W = S.map(s => A.lorenz(28, 40, { start: s }).P), size = T.map(t => { const v = W.map(P => abs(P[Math.round(t / 0.005) - 1].d)).sort((a, b) => a - b); return (v[5] + v[6]) / 2; }), RR = [24, 26, 28, 30, 32], m = RR.map(r => A.longMean(r, 2000)), slope = R(5, i => (RR[i] - 28) * m[i]).reduce((a, b) => a + b, 0) / 40; return { T, size, RR, m, slope, rate: Math.log(size[12] / size[6]) / 26 }; });
