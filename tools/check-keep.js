@@ -56,6 +56,7 @@ const bad = []; let done = 0; const ok = (c, t) => { done++; if (!c) bad.push(t)
 
   const first = async () => {              // a first visit that begins in a section, then no connection
     const c = await ctx({ serviceWorkers: 'allow' }), p = await page(c); await p.evaluate(() => navigator.serviceWorker.ready); const has = await p.waitForFunction(async s => { const l = await Promise.all(['notes', 'slides'].map(k => caches.match(`learn/${s}-${k}.pdf`, { ignoreSearch: true }).then(async r => r || caches.match(new URL(`${s}-${k}.pdf`, location.href).href, { ignoreSearch: true })))); return l.every(Boolean); }, SLUG, { timeout: 90000 }).then(() => true).catch(() => false); ok(has, 'the PDFs of the first section are not kept');
+    const q = await c.newPage(); await q.goto(`${url}start/pressure-and-speed.html`); ok(await q.waitForFunction(() => caches.match('pressure-and-speed-notes.pdf', { ignoreSearch: true }).then(r => !!r), null, { timeout: 20000 }).then(() => true).catch(() => false), 'the PDF of a section "Start here" is not kept'); await q.close();
     await c.setOffline(true); await p.reload(); await p.evaluate(() => Reader.ready); ok(/\.pdf$/.test(await save(p, 'Save slides as PDF').catch(() => '')), 'no PDF without a connection'); await c.close();
   };
   await Promise.all([tabs, backup, grade, phone, first].map(f => f().catch(e => bad.push(`${f.name}: ${e.message.split('\n').slice(0, 3).join(' ')}`))));

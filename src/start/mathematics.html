@@ -1,16 +1,43 @@
-<p>You need the calculus of the first year, and vectors. You can start with less and look things up here.</p>
-{{fig:calculus}}
-<table><thead><tr><th scope="col">Tool</th><th scope="col">What it says</th><th scope="col">Where it is used</th></tr></thead><tbody>
+<section class="page" id="n-idea" data-title="Slopes, areas and vectors">
+  <div class="first">
+  <p class="eyebrow">Start here</p>
+  <h1>The Mathematics You Need</h1>
+  <dl class="facts"><div><dt>Level</dt><dd>First steps, and a page to come back to.</dd></div><div><dt>Before you start</dt><dd>The calculus of the first year, and vectors. You can start with less and look things up here.</dd></div><div><dt>Afterwards you can</dt><dd>read the symbols in the formulas of this site, and say what each of them does.</dd></div></dl>
+  </div>
+  <h2>Slopes, areas and vectors</h2>
+  {{fig:calculus}}
+  <table class="words"><thead><tr><th scope="col">Tool</th><th scope="col">What it says</th><th scope="col">Where it is used</th></tr></thead><tbody>
 <tr><th scope="row">Derivative \(\dfrac{df}{dx}\)</th><td>how fast \(f\) changes along \(x\)</td><td>the slope of a surface, the growth of lift with angle</td></tr>
 <tr><th scope="row">Partial derivative \(\dfrac{\partial u}{\partial y}\)</th><td>the change along \(y\) alone, while \(x\) and the time stay fixed</td><td>how the speed changes away from a wall</td></tr>
 <tr><th scope="row">Integral \(\displaystyle\int_a^b f\,dx\)</th><td>the sum of many small pieces \(f\,dx\)</td><td>the force from a pressure along a surface</td></tr>
 <tr><th scope="row">Vector \(\mathbf V=(u,v)\)</th><td>a size and a direction, given by its parts along \(x\) and \(y\)</td><td>velocity, force</td></tr>
 <tr><th scope="row">Dot product \(\mathbf V\cdot\mathbf n\)</th><td>the part of \(\mathbf V\) in the direction of the unit vector \(\mathbf n\)</td><td>how much air passes through a surface</td></tr>
 </tbody></table>
-<h2>Angles in radians</h2>
-<p>The formulas of aerodynamics take angles in radians: multiply degrees by \(\pi/180\). An angle of 5° is {{v:m.rad}}. For small angles the sine is almost the angle itself, \(\sin5^\circ={{v:m.sin}}\), and the cosine is almost 1. Even at 10° the angle is only {{v:m.err}}% larger than its sine. Many theories of this site use this.</p>
-<h2>Splitting a force</h2>
-<p>A force of 1000 N that leans back by 5° from the vertical has a part of \(1000\cos5^\circ={{v:m.L}}\) N upward and a part of \(1000\sin5^\circ={{v:m.D}}\) N backward. A small lean hardly costs lift, but it makes a clear drag.</p>
-<h2>What comes later</h2>
-<p>Surface integrals, complex numbers and differential equations appear in some sections. Each section says at its top what it needs, with a link to the page that explains it.</p>
-<p class="key"><b>To remember.</b> A slope tells how fast something changes. An area adds things up. Most formulas in aerodynamics say one of the two.</p>
+</section>
+
+<section class="page" id="n-angles" data-title="Angles and parts of a force">
+  <h2>Angles in radians</h2>
+  <div class="r"><div>
+    <p>The formulas of aerodynamics take angles in radians: multiply degrees by \(\pi/180\). An angle of 5° is {{v:m.rad}}. For small angles the sine is almost the angle itself, and the cosine is almost 1:</p>
+    {{eq:small}}
+    <p>For 5° the sine is {{v:m.sin}}. Many theories of this site use this.</p>
+  </div><aside>Even at 10° the angle is only {{v:m.err}}% larger than its sine.</aside></div>
+  <h2>Splitting a force</h2>
+  <div class="r"><div>
+    <p>A force of 1000 N that leans back by 5° from the vertical has a part of \(1000\cos5^\circ={{v:m.L}}\) N upward and a part of \(1000\sin5^\circ={{v:m.D}}\) N backward. A small lean hardly costs lift, but it makes a clear drag.</p>
+  </div></div>
+  <h2>What comes later</h2>
+  <div class="r"><div>
+    <p>Surface integrals, complex numbers and differential equations appear in some sections. Each section says at its top what it needs, with a link to the page that explains it.</p>
+    <div class="key"><b>To remember.</b> A slope tells how fast something changes. An area adds things up. Most formulas in aerodynamics say one of the two.</div>
+  </div></div>
+</section>
+
+<section class="page" id="n-check" data-title="Check yourself">
+  <h2>Check yourself</h2>
+  <p class="intro">Choose an answer to each question. The reply says why it is right or wrong.</p>
+  {{questions}}
+  <h3>Go on with</h3>
+  <p>{{more}}</p>
+  <div class="lines"><span>My notes</span></div>
+</section>

@@ -2,11 +2,11 @@
 /* Checks what the toolbox puts on a page, and where it stands, in Chromium at the size of an iPad: every aerodynamics figure in the list, changing the
    values of one, every equation in the list, pictures, tinted shapes, groups, copy and paste between the notes and the slides, taking a figure apart, turning, what the
    eraser leaves, undo, a reload, a backup, damaged marks, both PDFs, and the four edges of the window that the toolbox can be dragged to. */
-const { chromium } = require('playwright'), { OUT, sections } = require('./build.js'), { serve } = require('./serve.js'), { PDFDocument } = require('../src/vendor/pdf-lib.min.js');
+const { chromium } = require('playwright'), { OUT, sections, begins } = require('./build.js'), { serve } = require('./serve.js'), { PDFDocument } = require('../src/vendor/pdf-lib.min.js');
 const bad = []; let done = 0; const ok = (c, t) => { done++; if (!c) bad.push(t); }, near = (a, b, d) => Math.abs(a - b) <= d;
 (async () => {
   const { url, close } = await serve(OUT), browser = await chromium.launch(), S = sections.find(s => s.slug === 'thin-airfoil-theory');
-  const open = async (o = {}) => { const ctx = await browser.newContext({ viewport: { width: 1366, height: 940 }, hasTouch: true, serviceWorkers: 'block', ...o }), p = await ctx.newPage(); p.on('pageerror', e => bad.push(e.message)); p.on('console', m => { if (m.type() === 'error') bad.push('console: ' + m.text()); }); p.on('request', r => { if (!r.url().startsWith(url) && !/^(data|blob):/.test(r.url())) bad.push('request to ' + r.url()); }); await p.goto(url + `learn/${S.slug}.html`); await p.evaluate(() => Reader.ready); return p; };
+  const open = async (o = {}, page = `learn/${S.slug}`) => { const ctx = await browser.newContext({ viewport: { width: 1366, height: 940 }, hasTouch: true, serviceWorkers: 'block', ...o }), p = await ctx.newPage(); p.on('pageerror', e => bad.push(e.message)); p.on('console', m => { if (m.type() === 'error') bad.push('console: ' + m.text()); }); p.on('request', r => { if (!r.url().startsWith(url) && !/^(data|blob):/.test(r.url())) bad.push('request to ' + r.url()); }); await p.goto(url + page + '.html'); await p.evaluate(() => Reader.ready); return p; };
   const picked = p => p.evaluate(() => Ink.picked().map(q => q[1])), marks = p => p.evaluate(() => [...Ink.pages.values()].flatMap(P => P.marks)), press = (p, name) => p.locator(`#pop [aria-label="${name}"]`).click();
   const drag = async (p, a, b) => { await p.mouse.move(...a); await p.mouse.down(); await p.mouse.move((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, { steps: 4 }); await p.mouse.move(...b, { steps: 4 }); await p.mouse.up(); await p.waitForTimeout(40); };
   const figure = async (p, id) => { await p.click('#bFig'); await p.click(`#figList [data-id="${id}"]`); await p.click('#figAdd'); await p.waitForTimeout(40); };
@@ -61,6 +61,10 @@ const bad = []; let done = 0; const ok = (c, t) => { done++; if (!c) bad.push(t)
   const still = async () => {            // a slide stays where it is when a tool is chosen, at every width: a stroke would miss its place
     const p = await open(); await p.click('#vSlides'); for (const w of [1366, 1180, 1112, 1080, 1040, 1024, 1012, 980, 900, 834, 820, 768, 744]) { await p.setViewportSize({ width: w, height: 1100 }); await p.waitForTimeout(80); const at = () => p.evaluate(() => { const r = document.querySelector('#slides .sheet.on').getBoundingClientRect(); return [r.left, r.top, r.width].map(Math.round).join(); }), a = await at(); await p.click('#tHl'); await p.waitForTimeout(80); const b = await at(); await p.click('#tHl'); ok(a === b, `${w} wide: the slide moves from ${a} to ${b} when a tool is chosen`); } await p.context().close();
   };
-  await Promise.all([lists, work, edges, still].map(f => f().catch(e => bad.push(`${f.name}: ${e.message.split('\n').slice(0, 4).join(' ')}`))));
+  const begin = async () => {           // the sections "Start here" have notes and no slides, and the same toolbox
+    const p = await open({}, 'start/' + begins[0].slug); await figure(p, 'airfoil'); let [m] = await picked(p); ok(m && m.t === 'fig', 'Start here: no figure'); await p.click('#bEq'); await p.click('#eqList .item >> nth=0'); await p.click('#eqAdd'); [m] = await picked(p); ok(m && m.t === 'eq', 'Start here: no equation');
+    await p.evaluate(() => Reader.setDock('l')); await p.evaluate(() => Ink.flush()); await p.reload(); await p.evaluate(() => Reader.ready); ok((await marks(p)).length === 2 && await p.evaluate(() => document.body.dataset.dock) === 'l', 'Start here: marks or the place of the toolbox are not kept'); ok(await p.evaluate(async () => (await Reader.make('notes')).blob.size > 1e4), 'Start here: no PDF'); await p.context().close();
+  };
+  await Promise.all([lists, work, edges, still, begin].map(f => f().catch(e => bad.push(`${f.name}: ${e.message.split('\n').slice(0, 4).join(' ')}`))));
   await browser.close(); await close(); if (bad.length) { console.error([...new Set(bad)].join('\n')); process.exit(1); } console.log(`check-toolbox: ${done} checks passed`);
 })().catch(e => { console.error(e); process.exit(1); });

@@ -65,8 +65,10 @@ For people and AI agents who edit this repository.
 - `version` in `site.json` and `CITATION.cff` name the same release. Change both.
 - `progress.js` keeps solved problems and finished sections under `oa-progress`. The study time is an estimate (`hours` in `build.js`).
 - On a phone the figure of a playground fits the screen, and `enlarge` in `playground.js` draws its labels larger where there is room.
-- `src/start/`: the five pages "Start here" (`start` in `site.json`), for readers without any aerodynamics. `start.js` draws their figures and computes
-  their numbers, `tools/numbers/start.js` checks them, `questions.json` holds the questions. They have no pen, no slides and no PDF.
+- `src/start/`: the five sections "Start here" (`start` in `site.json`), for readers without any aerodynamics. They are built like the other sections
+  (`S.begin` in `build.js`) on the same paper, with pen, side notes and a PDF, but have no slides, problems, notebook or playground. Their pages have ids that
+  must stay, and marks are kept under `start-<slug>`. `equations.json` holds their numbered equations. `start.js` draws their figures and computes their
+  numbers, `tools/numbers/start.js` checks them, `questions.json` holds the questions of the last page.
 - `concepts.json` in a section (four sections so far): `questions` for the page `n-questions`, asked before the explanation, with a reply to every
   choice and one that is right, `photo` (a picture of a real flow for the page `n-photo`; the file is `src/photos/<slug>.jpg`, the credit names the
   source, and `THIRD-PARTY.md` lists it), and `try`, the answers to "Try this". `{{questions}}` puts them on the page.
