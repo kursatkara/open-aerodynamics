@@ -21,7 +21,8 @@
 {{slides}}
 </div>
 </main>
-<div class="tools" id="tools" role="toolbar" aria-label="Pen and pages">
+<div class="tools" id="tools" role="toolbar" aria-label="Toolbox">
+  <button type="button" class="btn pen-only grip" id="bGrip" aria-label="Move the toolbox" title="Drag to another edge of the screen, or tap to choose"></button>
   <button type="button" class="btn pen-only" id="tPen" aria-label="Pen" title="Pen (P)"></button>
   <button type="button" class="btn pen-only" id="tPencil" aria-label="Pencil" title="Pencil (B)"></button>
   <button type="button" class="btn pen-only" id="tHl" aria-label="Highlighter" title="Highlighter (H)"></button>
@@ -31,6 +32,10 @@
   <button type="button" class="btn pen-only" id="tSelect" aria-label="Select marks" title="Select marks (V)"></button>
   <button type="button" class="btn pen-only" id="tLaser" aria-label="Laser pointer" title="Laser pointer (K)"></button>
   <button type="button" class="btn pen-only swatch" id="bColor" aria-label="Settings of this tool" title="Color, thickness and style" hidden><i></i></button>
+  <span class="sep pen-only"></span>
+  <button type="button" class="btn pen-only" id="bFig" aria-haspopup="dialog" aria-label="Aerodynamics figures" title="Aerodynamics figures (M)"></button>
+  <button type="button" class="btn pen-only" id="bEq" aria-haspopup="dialog" aria-label="Equation" title="Equation in LaTeX (Q)"></button>
+  <button type="button" class="btn pen-only" id="bPic" aria-label="Picture" title="Picture (I)"></button>
   <span class="sep pen-only"></span>
   <button type="button" class="btn pen-only" id="bUndo" aria-label="Undo" title="Undo"></button>
   <button type="button" class="btn pen-only" id="bRedo" aria-label="Redo" title="Redo"></button>
@@ -54,6 +59,7 @@
 </section>
 <div class="toast" id="toast" role="status" hidden></div>
 <input type="file" id="file" accept=".json,application/json" hidden aria-label="Backup of your work">
+<input type="file" id="picFile" accept="image/*" hidden aria-label="Picture to put on the page">
 <dialog id="dlg" aria-labelledby="dlgT"><h2 id="dlgT"></h2><button type="button" class="btn x" id="dlgX" aria-label="Close">✕</button><div id="dlgB"></div></dialog>
 {{dialogs}}
 <script type="application/json" id="data">{{data}}</script>

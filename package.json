@@ -5,7 +5,7 @@
   "scripts": {
     "build": "node tools/build.js && node tools/print.js",
     "pages": "node tools/build.js",
-    "check": "node tools/check-numbers.js && node tools/check-answers.js && node tools/check-keep.js && node tools/check-playgrounds.js && node tools/check-pages.js && node tools/check-home.js && node tools/check-finding.js && node tools/check-ink.js && node tools/check-tools.js && node tools/check-use.js",
+    "check": "node tools/check-numbers.js && node tools/check-answers.js && node tools/check-keep.js && node tools/check-playgrounds.js && node tools/check-pages.js && node tools/check-home.js && node tools/check-finding.js && node tools/check-ink.js && node tools/check-toolbox.js && node tools/check-tools.js && node tools/check-use.js",
     "icons": "node tools/icons.js"
   },
   "devDependencies": {
