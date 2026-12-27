@@ -33,7 +33,7 @@
       f.line(pts, { fill: 'soft', c: K, w: 5 }); f.line([[cx - 70, cy], [cx + 70, cy]], { c: GRAY, w: 2, dash: 'dot' });
       const lim = f.reach(2, max(S.peak, O ? O.peak : 0, 0.05) * 1.15), dl = lim < 1 ? 3 : lim < 10 ? 2 : 1, A = f.axes({ x: 880, y: 110, w: 640, h: 430, xr: [0, 100], yr: [0, lim], xt: range(6, i => 20 * i), yt: range(5, i => lim * i / 4), dx: 0, dy: dl, xl: '', yl: '' }), us = range(401, i => 0.25 * i);
       f.text(880, 72, 'Sway to one side, m', { at: 0, size: 26 }).text(1520, 610, 'wind at the roof, m/s', { at: 1, size: 26 });
-      if (O) f.line(us.map(u => A(u, min(lim, O.at(u)))), OLD); f.line(us.map(u => A(u, min(lim, S.at(u)))), { c: ORANGE, w: 5 }); if (S.Uc <= 100) f.line([A(S.Uc, 0), A(S.Uc, lim)], { c: GRAY, w: 2, dash: 'dash' }); const p = A(v.U, min(lim, S.y)); f.dot(p, { c: K, r: 11 });
+      if (O) f.within(A, us.map(u => [u, O.at(u)]), 0, lim, OLD); f.within(A, us.map(u => [u, S.at(u)]), 0, lim, { c: ORANGE, w: 5 }, y => fx(y, dl)); if (S.Uc <= 100) f.line([A(S.Uc, 0), A(S.Uc, lim)], { c: GRAY, w: 2, dash: 'dash' }); const p = A(v.U, min(lim, S.y)); f.dot(p, { c: K, r: 11 });
       f.handles = [{ name: 'wind speed', x: p[0], y: p[1], to: X => ({ U: max(1, min(100, round((X - 880) / 6.4))) }) }];
       const row = (x, y, a, b, c = K) => f.fact(a, b).text(x, y, a, { at: 0, size: 26 }).text(x + 610, y, b, { at: 1, size: 34, c });
       row(60, 610, 'Natural frequency of the tower', `${fx(S.f1, 3)} Hz`); row(60, 676, 'Frequency of the vortices', `${fx(S.fs, 3)} Hz`, abs(S.fs / S.f1 - 1) < 0.05 ? RED : K); row(60, 742, 'Critical speed', `${fx(S.Uc, 0)} m/s`, BLUE);

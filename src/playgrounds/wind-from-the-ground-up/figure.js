@@ -36,7 +36,7 @@
       if (O) { f.line(hs(O.a).map(h => A(min(um, O.st(h)), h)), OLD); f.line(hs(O.b).map(h => B(min(um, O.si(h)), h)), OLD); }
       f.line([A(S.UB, ZB), B(S.UB, ZB)], { c: GRAY, w: 3, dash: 'dash' }).text(A(S.UB, ZB)[0] + 14, A(0, ZB)[1] - 24, `${fx(S.UB, 1)} m/s at both`, { at: 0, size: 24 });
       f.line(hs(S.a).map(h => A(S.st(h), h)), { c: BLUE, w: 5 }); f.line(hs(S.b).map(h => B(S.si(h), h)), { c: ORANGE, w: 5 });
-      if (neutral) f.line(hs(S.b).filter(h => h > 12 * S.b).map(h => B(min(um, S.si(h) * (1 + 3 / log(h / S.b))), h)), { c: RED, w: 2 });
+      if (neutral) f.line(hs(S.b).filter(h => h > 12 * S.b).map(h => B(min(um, S.si(h) * (1 + 3 / log(h / S.b))), h)), { c: RED, w: 2, dash: 'dash' });
       const low = 20 * S.b; if (low > 4) f.line([B(0, low), B(um, low)], { c: GRAY, w: 2, dash: 'dot' });
       f.line([[120, 692], [580, 692]], { w: 6 }).line([[620, 692], [1080, 692]], { w: 6 }); const p = B(S.u, v.z), q = A(v.U, 10); f.line([B(0, v.z), p], { c: ORANGE, w: 2 }).dot(q, { c: BLUE, r: 10 }).dot(p, { c: K, r: 11 });
       f.handles = [{ name: 'height at the site', x: p[0], y: p[1], to: (X, Y) => ({ z: max(2, min(120, round((690 - Y) / 600 * TOP))) }) }];

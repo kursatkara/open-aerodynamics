@@ -61,7 +61,7 @@
       const steps = (y, z, l) => { let q = [y, z]; const out = [q], ds = 0.006; for (let i = 0; i < l; i++) { const a = s.cross(...q), m = hypot(...a) || 1, h = [q[0] + a[0] / m * ds / 2, q[1] + a[1] / m * ds / 2], b = s.cross(...h), k = hypot(...b) || 1; q = [q[0] + b[0] / k * ds, q[1] + b[1] / k * ds]; if (abs(q[1]) > 0.165 || abs(q[0]) > 0.76) return out; out.push(q); if (i > 20 && hypot(q[0] - y, q[1] - z) < ds * 0.8) { out.push([y, z]); return out; } } return out; };
       if (v.CL > 0.005) [0.53, 0.58, 0.64, 0.71].forEach(y => [1, -1].forEach(k => { const l = steps(y, 0, 420).map(q => [px(k * q[0]), zv - B * q[1]]); if (l.length > 8) f.line(l, { w: 2, c: GREEN }); }));
       f.line([[px(-0.5), zv], [px(0.5), zv]], { w: 7 });
-      if (v.CL > 0.005) [-0.4, -0.2, 0, 0.2, 0.4].forEach(y => { const l = min(100, 900 * 2 * s.wash(th(y))); f.arrow([px(y), zv + 8], [px(y), zv + 8 + l], { c: BLUE, w: 3.5 }); });
+      if (v.CL > 0.005) [-0.4, -0.2, 0, 0.2, 0.4].forEach(y => { const l = 1100 * s.wash(th(y)); f.arrow([px(y), zv + (l < 0 ? -8 : 8)], [px(y), zv + (l < 0 ? -8 : 8) + l], { c: BLUE, w: 3.5 }); }); f.arrowKey(660, 26, 55, 'downwash of 0.1 V_∞ far behind', { c: BLUE, w: 3.5 });
       // the planform, true to scale, with a straight quarter-chord line
       const Yq = 372, form = (s, o) => { const e = ts.map(t => [cos(t) / 2, s.chord(t)]); f.line([...e.map(([y, c]) => [px(y), Yq - c * B / 4]), ...e.slice().reverse().map(([y, c]) => [px(y), Yq + c * B * 3 / 4]), [px(e[0][0]), Yq - e[0][1] * B / 4]], o); };
       form(s, BODY); if (old) form(old, OLD); f.line([[px(-0.5), Yq], [px(0.5), Yq]], { w: 2, dash: 'dash', c: GRAY }).text(px(0.5) + 24, Yq, 'c/4', { at: 0, size: 24, c: GRAY }).text(60, 330, 'Planform', { at: 0, size: 26 });

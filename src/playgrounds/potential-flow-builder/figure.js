@@ -129,7 +129,7 @@
       if (v.divide) F.stag.forEach(q => { if (abs(q[0]) < XM && q[1] < YM && q[1] >= base - 1e-6) f.dot(put(q), { c: ORANGE, w: 13 }); });
       if (v.wall) f.wall(put([-XM, WALL]), put([XM, WALL]));
       const shown = {}; F.E.forEach(e => { const p = put([e.x, e.y]), k = `${e.x.toFixed(1)}|${e.y.toFixed(1)}`, i = (shown[k] = (shown[k] || 0) + 1); f.text(p[0] + 20, p[1] - 24 * i - 2, `${called(e)} ${fx(e.s, abs(e.s * 2 % 1) > 1e-6 ? 2 : 1)}`, { at: 0, size: 24, c: String(e.i) === on ? ORANGE : K, halo: true }); });
-      if (F.V) f.arrow([50, 28], [50 + 70 * min(1.6, F.V), 28], { c: GREEN }).text(60 + 70 * min(1.6, F.V), 28, ` V_∞ = ${fx(F.V, 2)} m/s`, { at: 0, size: 26, c: GREEN }); else f.text(50, 28, 'No free stream', { at: 0, size: 26, c: GREEN });
+      if (F.V) f.arrow([50, 28], [50 + 55 * F.V, 28], { c: GREEN }).text(60 + 55 * F.V, 28, ` V_∞ = ${fx(F.V, 2)} m/s`, { at: 0, size: 26, c: GREEN }); else f.text(50, 28, 'No free stream', { at: 0, size: 26, c: GREEN });
       if (!F.E.length) f.text(550, 740, 'Choose a kind for element 1 to add a source, a vortex or a doublet.', { size: 24 });
       // the pressure along the dividing streamline, or the speed along the wall
       const cpWall = G => range(81, i => { const x = -XM + i / 8, q = G.vel(x, WALL); return [x, G.V ? 1 - q[0] ** 2 / G.V ** 2 : abs(q[0])]; }), X = 1190, wallToo = v.wall; let Q = null, plot = null;

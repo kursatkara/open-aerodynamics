@@ -9,11 +9,13 @@
     const o = { w: w / W, V: V / W, roll: L / G, rms: sqrt(2 / 3 * k / 240) }; if (kept.size > 90) kept.clear(); kept.set(key, o); return o;
   }
   const maps = new Map();
+  // the limits of the colors, in parts of the wind over the deck, and the color above them
+  const LV = { Turbulence: [[0.05, 0.1, 0.15, 0.2, 0.25], 'accent', 'rms fluctuation / U'], 'Vertical wind': [[0.05, 0.1, 0.2, 0.3], 'comp', 'up (red) or down (blue) / U'], 'Lost wind speed': [[0.1, 0.25, 0.5, 0.75], 'exp', 'lost speed / U'] };
   function map(v) {
     const key = [v.a, v.show, v.z].join(); if (maps.has(key)) return maps.get(key); const [Y1, Y0] = reach(v), up = v.z === 'rotor' ? 1 : 0, box = [-1, 7, Y1, Y0], X = x => 60 + 104 * (x + 1), Y = y => 430 - 104 * y, solid = (x, y) => up === 0 && x < 0.02 && abs(y) < 1.12, get = (x, y) => (solid(x, y) ? 0 : v.show === 'Turbulence' ? sqrt(2 / 3 * max(0, at(v, 'k', x, y, up))) : v.show === 'Vertical wind' ? at(v, 'w', x, y, up) : 1 - hypot(at(v, 'u', x, y, up), at(v, 'v', x, y, up))), G = S.grid(get, box, 64, 50), o = [];
     const put = (H, l, c, p) => { const d = S.above(H, box, l, X, Y), pts = [[0, 0]]; d.split('Z').filter(Boolean).forEach(q => { let x = 0, y = 0, first = null; q.replace(/([MLHV])([^MLHV]*)/g, (_, t, a) => { const b = a.trim().split(' ').map(Number); if (t === 'H') x = b[0]; else if (t === 'V') y = b[0]; else [x, y] = b; pts.push([x, y]); first = first || [x, y]; return ''; }); pts.push(first, [0, 0]); }); if (pts.length > 1) o.push([pts, { area: true, c: `color-mix(in srgb,var(--${c}) ${p}%,var(--bg))` }]); };
-    const lv = v.show === 'Turbulence' ? [0.05, 0.1, 0.15, 0.2, 0.25] : v.show === 'Vertical wind' ? [0.05, 0.1, 0.2, 0.3] : [0.1, 0.25, 0.5, 0.75], M = G.map(r => r.map(q => -q));
-    lv.forEach((l, i) => { if (v.show === 'Vertical wind') { put(G, l, 'comp', 16 + 16 * i); put(M, l, 'exp', 16 + 16 * i); } else put(G, l, v.show === 'Turbulence' ? 'accent' : 'exp', 16 + 14 * i); }); if (maps.size > 24) maps.clear(); maps.set(key, o); return o;
+    const [lv, c0] = LV[v.show], M = G.map(r => r.map(q => -q));
+    lv.forEach((l, i) => { if (v.show === 'Vertical wind') { put(G, l, 'comp', 16 + 16 * i); put(M, l, 'exp', 16 + 16 * i); } else put(G, l, c0, 16 + 14 * i); }); if (maps.size > 24) maps.clear(); maps.set(key, o); return o;
   }
   const ONE = { a: 0, show: 'Turbulence', z: 'rotor', x: 2.25, y: 0, U: 30, H: 6 };
   Play.add({
@@ -39,7 +41,8 @@
     },
     make(f, v) {
       const q = solve(v), Q = v.ref && solve(v.ref), X = x => 60 + 104 * (x + 1), Y = y => 430 - 104 * y, U = v.U * KN, [Y1, Y0] = reach(v), up = v.z === 'rotor' ? 1 : 0;
-      f.text(60, 28, `${v.show} ${up ? 'at the height of the rotor' : 'at half the height of the hangar'}, seen from above`, { at: 0, size: 26 }); map(v).forEach(([p, o]) => f.line(p, o));
+      f.text(60, 28, `${v.show} ${up ? 'at the height of the rotor' : 'at half the height of the hangar'}, seen from above`, { at: 0, size: 26 }); map(v).forEach(([p, o]) => f.line(p, o)); const [lv, c0, what] = LV[v.show], both = v.show === 'Vertical wind', hue = (c, i) => `color-mix(in srgb,var(--${c}) ${16 + (both ? 16 : 14) * i}%,var(--bg))`, m = lv.length;
+      f.colorKey(330, 838, [...(both ? lv.map((_, i) => hue('exp', m - 1 - i)) : []), 'var(--bg)', ...lv.map((_, i) => hue(c0, i))], [...(both ? lv.map((l, i) => [m - i, fx(-l, 2)]).filter((q, i) => i % 2) : []), ...(both ? [[m + 0.5, '0']] : [[0, '0']]), ...lv.map((l, i) => [(both ? m : 0) + 1 + i, fx(l, 2)]).filter((q, i) => !both || i % 2)], { w: both ? 450 : 330, title: what });
       f.line([[X(-1), Y(1.125)], [X(4.5), Y(1.125)], [X(4.5), Y(-1.125)], [X(-1), Y(-1.125)]], { w: 4 }).line([[X(0), Y(1.125)], [X(0), Y(-1.125)]], { w: 4 }).text(X(-0.5), Y(0), 'hangar', { size: 24 }).text(X(5.3), Y(1.0), 'deck', { size: 24 });
       if (Q) f.arc([X(v.ref.x), Y(v.ref.y)], 104 * R, 0, 2 * PI, OLD); f.arc([X(v.x), Y(v.y)], 104 * R, 0, 2 * PI, { c: K, w: 3.5, dash: 'dash' }).dot([X(v.x), Y(v.y)], { w: 14, c: ORANGE });
       const a = v.a * PI / 180, C = [1010, 170], e = [C[0] + 75 * cos(a), C[1] + 75 * sin(a)]; f.arrow([C[0] - 75 * cos(a), C[1] - 75 * sin(a)], e, { c: BLUE, w: 6 }).text(C[0], 62, 'wind', { c: BLUE, size: 26 });

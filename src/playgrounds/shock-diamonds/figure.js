@@ -86,7 +86,7 @@
       const edge = (J, o) => [1, -1].forEach(u => { const l = J.X.map((x, i) => [x, J.E[i]]).filter(q => q[0] <= WIDE); const at = l.findIndex(q => k * q[1] > HIGH); f.line((at < 0 ? l : l.slice(0, at)).map(q => [px(q[0]), Y - u * k * q[1]]), o); }); if (old) edge(old, OLD); edge(J, { c: K, w: 3 });
       [1, -1].forEach(u => f.line([[70, Y - u * k * 0.62], [px(0) - 40, Y - u * k * 0.97], [px(0), Y - u * k]], { w: 9, c: 'body' })); f.line([[60, Y], [px(WIDE), Y]], { w: 1.5, c: GRAY, dash: 'dash' }).text(70, Y - 78, 'Nozzle', { at: 0, size: 24 });
       if (J.stop != null) { const x = px(J.X[count - 1]); f.line([[x + 6, Y - 20], [x + 6, Y + 20]], { c: RED, w: 7 }).text(x + 30, Y - 20, 'Mach disk: subsonic flow behind it.', { at: 0, size: 24, c: RED, halo: true }).text(x + 30, Y + 16, 'The calculation ends here.', { at: 0, size: 24, c: RED, halo: true }); }
-      f.text(60, 26, state(J), { at: 0, size: 26 }).text(px(WIDE), 26, 'Blue: below p_B. Red: above.', { at: 1, size: 24, c: GRAY });
+      f.text(60, 26, state(J), { at: 0, size: 26 }).colorKey(px(WIDE) - 238, 30, range(17, i => color(i - 8)), [[1, '0.38'], [8.5, '1'], [16, '2.7']], { w: 238, title: 'p/p_B' });
       // the pressure on the axis, on the same scale along x
       const list = [J, old].filter(Boolean), hi = f.reach(0, 1.1 * max(1.2, ...list.flatMap(j => j.mid))), step = nice(hi / 4), Q = f.axes({ x: X0, y: 520, w: k * WIDE, h: 260, xr: [0, WIDE], yr: [0, hi], xt: range(9, i => 2 * i), yt: range(Math.floor(hi / step + 1e-6) + 1, i => i * step), dx: 0, dy: step < 1 ? 1 : 0, xl: '', yl: '' });
       f.text(X0 + 16, 482, 'Pressure on the axis, p/p_B', { at: 0, size: 26 }).text(px(WIDE), 836, 'x in half exit heights', { at: 1, size: 24 }); f.line([Q(0, 1), Q(WIDE, 1)], { w: 2, c: GRAY, dash: 'dash' });
@@ -96,7 +96,7 @@
       rows(f, 1130, 70, facts(J), v, old && facts(old));
       // which jet belongs to which pressure
       const lg = Math.log2, W = f.axes({ x: 1190, y: 420, w: 330, h: 370, xr: [1.3, 3], yr: [lg(0.09), lg(3)], xt: [1.5, 2, 2.5, 3], yt: [], dx: 1, xl: '', yl: '' }); [0.1, 0.2, 0.5, 1, 2, 3].forEach(p => { const q = W(1.3, lg(p)); f.line([q, [q[0] - 9, q[1]]], { w: 3 }).text(q[0] - 14, q[1], fx(p, 1), { size: 22, at: 1 }); });
-      f.text(1206, 384, 'p_e/p_B', { at: 0, size: 26 }).text(1520, 850, 'M_e', { at: 1, size: 26 }).line([W(1.3, 0), W(3, 0)], { c: K, w: 3 }).line(Ms.map((M, i) => W(M, lg(limits[i]))), { c: ORANGE, w: 3 }).line(Ms.map(M => W(M, lg(bound(M)))), { c: RED, w: 3 });
+      f.text(1206, 384, 'p_e/p_B', { at: 0, size: 26 }).text(1520, 850, 'M_e', { at: 1, size: 26 }).line([W(1.3, 0), W(3, 0)], { c: K, w: 3 }).line(Ms.map((M, i) => W(M, lg(limits[i]))), { c: ORANGE, w: 3 }).line(Ms.map(M => W(M, lg(bound(M)))), { c: RED, w: 3, dash: 'dash' });
       f.text(1505, W(3, 0.8)[1], 'expansion fans', { at: 1, size: 22, c: BLUE }).text(1505, W(3, -0.5)[1], 'shocks', { at: 1, size: 22, c: RED }).text(W(2.42, 0)[0], W(3, -1.8)[1], 'Mach disk', { at: 1, size: 22, c: ORANGE }).text(1200, W(1.3, -3.05)[1], 'shock in the nozzle', { at: 0, size: 22, c: GRAY });
       if (old) f.dot(W(old.Me, lg(old.r)), { c: GRAY, w: 10 }); const dot = W(J.Me, lg(J.r));
       f.handles = [{ name: 'r', x: dot[0], y: dot[1], to: (x, y) => { const Me = +(Math.round(20 * max(1.3, min(3, 1.3 + 1.7 * (x - 1190) / 330))) / 20).toFixed(2), r = 2 ** (lg(0.09) + (790 - y) / 370 * (lg(3) - lg(0.09))); return { Me, r: +(Math.ceil(50 * max(0.3, bound(Me) * 1.02, min(3, r))) / 50).toFixed(2) }; } }];

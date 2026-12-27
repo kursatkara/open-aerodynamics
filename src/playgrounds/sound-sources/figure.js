@@ -28,7 +28,9 @@
     },
     make(f, v) {
       const Z = solve(v), G = v.ref && solve(v.ref), S = Z.S, X0 = 60, Y0 = 70, C = 16, NX = 50, NY = 48, U = 160, cx = X0 + C * NX / 2, cy = Y0 + C * NY / 2, big = max(...range(72, i => Z.at(i * 5 * RD)));
-      f.text(60, 42, 'Sound pressure now, 5 by 4.8 wavelengths', { at: 0, size: 28 });
+      f.text(60, 42, 'Pressure × distance now', { at: 0, size: 28 });
+      f.colorKey(640, 42, range(9, i => (i === 4 ? 'var(--paper)' : `color-mix(in srgb, var(--${i > 4 ? 'comp' : 'exp'}) ${17 * abs(i - 4)}%, var(--paper))`)), [[1, fx(-0.875 * big, big < 0.1 ? 3 : 2)], [4.5, '0'], [8, fx(0.875 * big, big < 0.1 ? 3 : 2)]], { w: 220, title: 'one source = 1' });
+      ['The colors cover 5 by 4.8 wavelengths. They show', 'the pressure times the distance, which keeps its size', 'outward. The pressure itself falls as 1 / distance.'].forEach((t, i) => f.text(930, 762 + 30 * i, t, { at: 0, size: 22, c: GRAY }));
       // the pressure times the distance, so that the waves keep their color outward; cells of one color in a row are one mark
       const cell = (i, j) => { const x = (X0 + (i + 0.5) * C - cx) / U, y = (cy - Y0 - (j + 0.5) * C) / U, [a, b] = SN.field(S, 2 * PI, x, y), r = max(hypot(x, y), 0.12), p = (a * cos(2 * PI * v.t) + b * sin(2 * PI * v.t)) * r / big; return max(-4, min(4, round(4 * p))); };
       for (let j = 0; j < NY; j++) { let i = 0; while (i < NX) { const q = cell(i, j); let e = i + 1; while (e < NX && cell(e, j) === q) e++; if (q) f.line([[X0 + i * C, Y0 + j * C], [X0 + e * C, Y0 + j * C], [X0 + e * C, Y0 + (j + 1) * C], [X0 + i * C, Y0 + (j + 1) * C]], { c: q > 0 ? `color-mix(in srgb, var(--comp) ${q * 17}%, var(--paper))` : `color-mix(in srgb, var(--exp) ${-q * 17}%, var(--paper))`, w: 0, area: true }); i = e; } }
@@ -44,7 +46,7 @@
         if (x > 900) return { title: 'Radiated power', tex: v.kind === KIND[3] ? tx`\frac P{P_1}=4-8\frac{\sin kd}{kd}+4\frac{\sin\sqrt2kd}{\sqrt2kd}=${n(Z.W, 4)}` : v.kind === KIND[0] ? tx`P_1=\frac{4\pi A^2}{2\rho_0c_0}` : tx`\frac P{P_1}=2\left(1${v.kind === KIND[1] ? '+' : '-'}\frac{\sin kd}{kd}\right)=${n(Z.W, 4)}`, say: 'The sum over all directions.' };
         return null;
       };
-      terms(f, 'point sources of one frequency in air at rest, without walls. Near the sources the colors show the pressure times the distance.');
+      terms(f, 'point sources of one frequency in air at rest, without walls. Closer than 0.12 wavelengths to the center the distance is taken as 0.12.');
       return v.kind === KIND[0] ? 'One source sends the same sound in all directions.' : `Together they send ${fx(Z.W, Z.W < 0.1 ? 3 : 2)} times the power of one source, ${fx(10 * log10(Z.W), 1)} dB.`;
     }
   });

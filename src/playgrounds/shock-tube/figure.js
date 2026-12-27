@@ -68,6 +68,7 @@
       if (t > 0) f.line([[px(touch), y0], [px(touch), y1]], { c: GREEN, w: 4, dash: 'dash' }).line([[px(front), y0], [px(front), y1]], { c: RED, w: 6 }); else f.line([[px(s.x0), y0], [px(s.x0), y1]], { w: 6 });
       f.line([[px(0), y0], [px(TUBE), y0], [px(TUBE), y1], [px(0), y1], [px(0), y0], [px(TUBE), y0]], { w: 6 });
       f.text(L, 30, `${v.gas} at ${+v.P.toFixed(1)} p_1`, { at: 0, size: 26 }).text(px(TUBE), 30, 'Air at p_1, 15 °C', { at: 1, size: 26 }).text(px(s.x0), 30, t > 0 ? '' : 'Diaphragm', { size: 26 });
+      { const gas = v.plot === 'Pressure' || v.plot === 'Density', at = k => (gas ? lo * (hi / lo) ** k : lo + k * (hi - lo)), d = hi < 20 ? 1 : 0; f.colorKey(1200, 104, range(9, i => hue(at((i + 0.5) / 9))), [0, 0.5, 1].map(k => [9 * k, fx(at(k), d)]), { w: 340, h: 18, size: 22 }).text(1200, 142, `colors of the tube: ${label}`, { at: 0, size: 22 }); }
       // x-t diagram
       const top = f.reach(1, max(s.end, old ? old.end : 0) * 1e3 * 1.04), st = nice(top / 3.5), Q = f.axes({ x: L, y: 205, w: W, h: 235, xr: [0, TUBE], yr: [0, top], xt: [], yt: range(Math.floor(top / st + 1e-9) + 1, i => i * st), dy: st < 1 ? 1 : 0, xl: '', yl: '' }), T = s.end * 1e3;
       f.text(L + 16, 196, 't, ms', { at: 0, size: 24 });

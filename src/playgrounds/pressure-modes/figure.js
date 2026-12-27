@@ -34,10 +34,10 @@
       ]
     },
     make(f, v) {
-      const W = solve(v), { P, C, S } = W, j = round(v.a) + 4, G = v.ref && solve(v.ref), jr = v.ref && round(v.ref.a) + 4, Q = f.axes({ x: 110, y: 90, w: 740, h: 650, xr: [0, 1], yr: [2, -6], xt: [0, 0.25, 0.5, 0.75, 1], yt: [2, 1, 0, -1, -2, -3, -4, -5, -6], dx: 2, dy: 0, xl: '', yl: '', grid: true }), cl = y => max(-6, min(2, y));
+      const W = solve(v), { P, C, S } = W, j = round(v.a) + 4, G = v.ref && solve(v.ref), jr = v.ref && round(v.ref.a) + 4, Q = f.axes({ x: 110, y: 90, w: 740, h: 650, xr: [0, 1], yr: [2, -6], xt: [0, 0.25, 0.5, 0.75, 1], yt: [2, 1, 0, -1, -2, -3, -4, -5, -6], dx: 2, dy: 0, xl: '', yl: '', grid: true });
       f.text(126, 40, 'Pressure coefficient, suction up', { at: 0, size: 28 }).text(850, 806, 'x/c', { at: 1, size: 26 });
-      const draw = (g, o) => [upper(P), lower(P)].forEach(I => f.line(I.map(i => Q(P.x[i], cl(g(i)))), o));
-      if (G) [upper(G.P), lower(G.P)].forEach(I => f.line(I.map(i => Q(G.P.x[i], cl(G.at(v.ref.r, i, jr)))), OLD));
+      const draw = (g, o) => f.within(Q, range(100, i => [P.x[i], g(i)]), -6, 2, o, o.w > 4 ? y => fx(y, 1) : null);
+      if (G) f.within(Q, range(100, i => [G.P.x[i], G.at(v.ref.r, i, jr)]), -6, 2, OLD);
       if (v.s) draw(i => C.X[i][j], { c: BLUE, w: 3, dash: 'dash' });
       range(100, i => { const y = P.X[i][j]; if (y > -6 && y < 2) f.dot(Q(P.x[i], y), { c: K, w: 5 }); }); draw(i => W.at(v.r, i, j), { c: ORANGE, w: 5 });
       f.text(840, 120, v.s ? 'dots: with noise · dashed: true · orange: rebuilt' : 'dots: data · orange: rebuilt', { at: 1, size: 22 });
@@ -48,7 +48,7 @@
       if (G) range(17, k => G.S.s[k] > 10 ** lo && f.arc(E(k + 1, lg(G.S.s[k])), 12, 0, 6.2832, { c: GRAY, w: 3 })); range(17, k => S.s[k] > 10 ** lo && f.dot(E(k + 1, lg(S.s[k])), { c: k < v.r ? ORANGE : K, w: 8 }));
       // the first modes along the chord
       const big = 0.6, U = f.axes({ x: 1010, y: 420, w: 520, h: 170, xr: [0, 1], yr: [-big, big], xt: [0, 0.5, 1], yt: [-0.5, 0, 0.5], dx: 1, dy: 1, xl: '', yl: '' }), sg = k => { const u = S.U[k]; let s = 0; u.forEach(x => { s += x; }); return s > 0 ? -1 : 1; }, shown = min(3, v.r, W.keep); f.text(1020, 384, 'Modes', { at: 0, size: 26 });
-      range(shown, k => [upper(P), lower(P)].forEach((I, q) => f.line(I.map(i => U(P.x[i], max(-big, min(big, -sg(k) * S.U[k][i])))), { c: COL[k], w: q ? 2.5 : 5 }))); range(shown, k => f.text(1200 + 60 * k, 384, `u${'₁₂₃'[k]}`, { at: 0, size: 26, c: COL[k] })); if (shown) f.text(1536, 384, 'thick: upper side', { at: 1, size: 22 });
+      range(shown, k => [upper(P), lower(P)].forEach((I, q) => f.line(I.map(i => U(P.x[i], max(-big, min(big, -sg(k) * S.U[k][i])))), { c: COL[k], w: q ? 2.5 : 5, dash: k === 2 ? 'dash' : undefined }))); range(shown, k => f.text(1110 + 60 * k, 384, `u${'₁₂₃'[k]}${k === 2 ? ', dashed' : ''}`, { at: 0, size: 26, c: COL[k] })); if (shown) f.text(1536, 384, 'thick: upper side', { at: 1, size: 22 });
       const facts = (W, v) => [['Share of the squares kept', `${fx(100 * W.share(v.r), 1)}%`, ORANGE], ['Error of the rebuilt pressure', fx(W.err[v.r], 3), ORANGE], ['Error of the data', fx(v.s ? sqrt(W.P.X.reduce((s, q, i) => s + q.reduce((a, x, c) => a + (x - W.C.X[i][c]) ** 2, 0), 0) / 1700) : 0, 3)], ['Modes above the threshold', String(W.keep), RED]]; rows(f, 960, 680, facts(W, v), v, G && facts(G, v.ref));
       f.tip = (x, y) => {
         if (x > 1000 && y > 70 && y < 330) { const k = max(0, min(16, round((x - 1010) / 520 * 17.6) - 1)); return { title: `Singular value ${k + 1}`, tex: tx`\sigma_{${k + 1}}=${S.s[k] > 1e-3 ? n(S.s[k], 2) : '0'},\qquad\frac{\sigma_{${k + 1}}^2}{\sum\sigma_j^2}=${n(100 * (W.share(k + 1) - W.share(k)), 2)}\%${W.th ? tx`\\ \tau=\omega(\beta)\sqrt{m}\,s=1.67(10)(${n(v.s, 2)})=${n(W.th, 2)}` : ''}`, say: W.th ? (S.s[k] > W.th ? 'Above the threshold: this mode makes the rebuilt pressure better.' : 'Below the threshold: this mode is mostly noise.') : S.s[k] > 1e-3 ? 'One of the patterns that the data contain.' : 'Zero up to rounding: the data do not contain another pattern.', at: E(k + 1, lg(S.s[k])) }; }

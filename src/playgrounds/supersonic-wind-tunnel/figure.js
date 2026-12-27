@@ -95,7 +95,7 @@
       [-1, 1].forEach(k => f.line(at.map(x => [px(x), Y + k * (wall(x) + 3)]), { w: 7 }));
       const stand = (x, m) => { const h = wall(x); f.line([[px(x), Y - h], [px(x), Y + h]], { c: RED, w: 7 }).text(px(x), Y - max(...[-0.06, 0, 0.06].map(d => wall(min(1, x + d)))) - 24, `M = ${fx(m, 2)}`, { c: RED, size: 24 }); };
       if (D.x1 != null) stand(D.x1, s.m1); if (D.x2 != null) stand(D.x2, s.m2);
-      f.text(px(0.02), Y, 'p_0', { at: 0 }).text(px(1) + 12, Y, 'p_B', { at: 0 });
+      f.machKey(330, 740, { title: 'Mach number' }); f.text(px(0.02), Y, 'p_0', { at: 0 }).text(px(1) + 12, Y, 'p_B', { at: 0 });
       [[0.21, 'Nozzle'], [(X[2] + X[3]) / 2, 'Test section'], [0.83, 'Diffuser']].forEach(([x, t]) => f.text(px(x), 392, t, { size: 26 }));
       f.text(px(X[1]), Y + hh(1) + 30, 'A_{t1}', { size: 24 }); f.text(px(X[4]), Y + hh(v.r2) + 30, 'A_{t2}', { size: 24 });
       // the model, and its waves when the flow over it is supersonic

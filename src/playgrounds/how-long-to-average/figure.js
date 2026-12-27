@@ -44,7 +44,7 @@
       // the running value and the band
       const Q = f.axes({ x: 120, y: 480, w: 880, h: 300, xr: [0, tl], yr: [base - lim, base + lim], xt: range(5, i => tl * i / 4), yt: [base - lim, base, base + lim], dx: tl % 4 ? 1 : 0, dy: 2, xl: '', yl: '', grid: true }), k = std ? 0.5 : 1, e = t => min(lim, k * s0 * sqrt(2 * v.ts / t)), ts = range(121, i => tl * max(0.004, (i / 120) ** 2));
       f.line([...ts.map(t => Q(t, base + e(t))), ...ts.slice().reverse().map(t => Q(t, base - e(t)))], { c: 'line', area: true }).line([Q(0, base), Q(tl, base)], { c: GRAY, w: 2, dash: 'dash' }).text(120, 436, std ? 'Standard deviation up to this time, m/s' : 'Mean up to this time, m/s', { at: 0, size: 28 });
-      f.line(W.run.filter((_, i) => i % step === 0 || i === W.N - 1).map((u, i, l) => Q(i === l.length - 1 ? tl : i * step * dt, base + max(-lim, min(lim, s0 * u)))), { c: ORANGE, w: 4 });
+      f.within(Q, W.run.filter((_, i) => i % step === 0 || i === W.N - 1).map((u, i, l) => [i === l.length - 1 ? tl : i * step * dt, base + s0 * u]), base - lim, base + lim, { c: ORANGE, w: 4 }, y => fx(y, 1));
       const end = Q(tl, base + max(-lim, min(lim, s0 * W.run[W.N - 1]))); f.dot(end, { c: ORANGE }); f.handles = [{ name: 'averaging time', x: end[0], y: end[1], to: x => ({ T: max(5, min(600, 5 * round((x - 120) / 880 * tl / 5))) }) }];
       // the histogram of all records
       const nb = 24, H = w => { const h = new Array(nb).fill(0); w.all.forEach(a => { const j = floor((a * (w === W ? s0 : U * v.ref.I / 100) + lim) / (2 * lim) * nb); if (j >= 0 && j < nb) h[j]++; }); return h; }, h = H(W), top = max(...h, REC * 2 * lim / nb / (th * sqrt(2 * PI))) * 1.08, G = (c, y) => [1130 + 380 * c / top, 780 - (y + lim) / (2 * lim) * 300];

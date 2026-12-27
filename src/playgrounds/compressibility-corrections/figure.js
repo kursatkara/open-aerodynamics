@@ -74,7 +74,7 @@
       // the lowest pressure against the Mach number, with the three rules
       const least = S.least.cp, tall = f.reach(1, max(1, min(8, 1.8 * max(-least, old ? -old.least.cp : 0, -(S.low[v.rule] == null ? 0 : S.low[v.rule]) / 1.6)))), W = f.axes({ x: 1190, y: 510, w: 330, h: 260, xr: [0, 1], yr: [0, tall], xt: [0, 0.5, 1], yt: [], dx: 1, xl: '', yl: '' }), step = tall > 4 ? 2 : tall > 1.6 ? 1 : 0.5;
       for (let y = 0; y <= tall + 1e-9; y += step) { const q = W(0, y); f.line([q, [q[0] - 9, q[1]]], { w: 3 }).text(q[0] - 14, q[1], fx(-y, 1), { size: 22, at: 1 }); }
-      const over = (g, o, from = 0) => { const l = []; for (let i = 0; i <= 240; i++) { const m = from + (0.995 - from) * i / 240, y = g(m); if (y == null || -y > tall) { if (l.length) break; continue; } l.push(W(m, -y)); } f.line(l, o); };
+      const over = (g, o, from = 0) => { const l = []; for (let i = 0; i <= 240; i++) { const m = from + (0.995 - from) * i / 240, y = g(m); if (y == null) { if (l.length) break; continue; } l.push([m, -y]); if (-y > tall && l.length > 1 && l[l.length - 2][1] <= tall) break; } f.within(W, l, 0, tall, o); };
       f.text(1206, 466, 'Lowest C_p', { at: 0, size: 26 }).text(1520, 838, 'M_∞', { at: 1, size: 26 }); over(critical, { c: K, w: 3, dash: 'dash' }, 0.05); if (old) over(m => correct(v.ref.rule, old.least.cp, m), OLD);
       RULES.filter(r => r !== v.rule).concat(v.rule).forEach(r => over(m => correct(r, least, m), { c: INK[r], w: r === v.rule ? 5 : 2.5 }));
       const cr = [S.Mcr, -critical(S.Mcr)]; if (cr[1] <= tall) f.line([W(cr[0], 0), W(...cr)], { w: 2, c: GRAY, dash: 'dash' }).dot(W(...cr), { c: K, w: 9 });

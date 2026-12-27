@@ -90,12 +90,12 @@
       if (old && (old.a !== a || old.e !== e)) { const [A, B] = old.sides; f.line([put(1, A.P[0]), put(1, A.P[1]), put(1, A.P[2]), put(-1, B.P[1]), put(1, A.P[0])], OLD); }
       f.line(plate ? [nose, tail] : [nose, top, tail, low, nose], { w: plate ? 7 : 5 });
       f.arrow([LEFT, 28], [LEFT + 70, 28], { c: GREEN }).text(LEFT + 84, 28, `M_∞ = ${fx(v.M, 2)}`, { at: 0, size: 26, c: GREEN });
-      if (U.lids.length || L.lids.length) f.text(FAR, 28, 'Empty regions: two waves have met there, not computed', { at: 1, size: 20, c: GRAY });
+      if (U.lids.length || L.lids.length) f.text(FAR, 28, 'Empty: waves have met, not computed', { at: 1, size: 20, c: GRAY });
       // the faces by number, and the force at the center of pressure
       const mid = (p, q, k) => { const l = hypot(q[0] - p[0], q[1] - p[1]) || 1; return [(p[0] + q[0]) / 2 + k * 24 * (q[1] - p[1]) / l, (p[1] + q[1]) / 2 - k * 24 * (q[0] - p[0]) / l]; };
       const half = [nose, top, tail, low], spots = plate ? [mid(nose, tail, 1), mid(nose, tail, -1)] : [mid(half[0], half[1], 1), mid(half[1], half[2], 1), mid(half[0], half[3], -1), mid(half[3], half[2], -1)];
       spots.forEach((q, i) => f.text(q[0] + (plate ? -70 : 0), q[1], plate ? ['Upper', 'Lower'][i] : String(i + 1), { size: 24, halo: true, c: i < (plate ? 1 : 2) ? BLUE : RED }));
-      const size = hypot(s.cl, s.cd), from = s.xcp == null || s.xcp < -0.2 || s.xcp > 1.2 ? 0.5 : s.xcp, O = [nose[0] + from * (tail[0] - nose[0]), nose[1] + from * (tail[1] - nose[1])], long = min(170, 600 * size); if (size > 0.004) f.arrow(O, [O[0] + long * s.cd / size, O[1] - long * s.cl / size], { c: ORANGE, w: 6 });
+      const size = hypot(s.cl, s.cd), from = s.xcp == null || s.xcp < -0.2 || s.xcp > 1.2 ? 0.5 : s.xcp, O = [nose[0] + from * (tail[0] - nose[0]), nose[1] + from * (tail[1] - nose[1])], { unit, k: ks } = f.steps(max(size, old ? hypot(old.cl, old.cd) : 0), 170, [0.3, 1.2]), long = ks * size; f.arrowKey(LEFT + 300, 28, 170 / 3, `force coefficient ${fx(unit / 3, 1)}`, { c: ORANGE, w: 6 }); if (size > 0.004) f.arrow(O, [O[0] + long * s.cd / size, O[1] - long * s.cl / size], { c: ORANGE, w: 6 });
       // the pressure along the chord
       const box = { x: 110, y: 565, w: 890, h: 215 }, both = (r, i) => [r.cp[i], r.cp[i + 1]], every = [...s.cp, ...lin.cp, ...(old ? old.cp : [])], hi = f.reach(0, max(0.05, ...every.map(q => -q)) * 1.1), down = f.reach(1, max(0.05, ...every) * 1.1), st = nice((hi + down) / 5), Q = f.axes({ ...box, xr: [0, 1], yr: [-down, hi], xt: [0, 0.25, 0.5, 0.75, 1], dx: 2, xl: '', yl: '', zero: true });
       for (let y = Math.ceil(-down / st) * st; y <= hi + 1e-9; y += st) { const q = Q(0, y); f.line([q, [q[0] - 9, q[1]]], { w: 3 }).text(q[0] - 16, q[1], fx(-y, st < 0.1 ? 2 : 1), { size: 24, at: 1 }); }

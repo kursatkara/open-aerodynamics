@@ -40,9 +40,9 @@
       const lift = v.what === 'Lift', F = fit(v) || Play.kit.beyond('There are more coefficients than points. Lower the degree or use more points.'), G = v.ref && v.ref.what === v.what && fit(v.ref), D = data(v), unit = lift ? '' : ' counts', dg = lift ? 4 : 1;
       const Q = f.axes({ x: 110, y: 90, w: 830, h: 650, xr: lift ? [-5, 16] : [-0.6, 1.7], yr: lift ? [-0.6, 1.8] : [60, 200], xt: lift ? [-5, 0, 5, 10, 15] : [-0.5, 0, 0.5, 1, 1.5], yt: lift ? [-0.5, 0, 0.5, 1, 1.5] : [60, 80, 100, 120, 140, 160, 180, 200], dx: lift ? 0 : 1, dy: lift ? 1 : 0, xl: '', yl: '', grid: true }), lim = lift ? [-0.6, 1.8] : [60, 200], X = range(231, i => (lift ? -5 + 21 * i / 230 : -0.6 + 2.3 * i / 230));
       f.text(126, 40, lift ? 'Lift coefficient c_l' : 'Drag c_d, counts', { at: 0, size: 28 }).text(940, 806, lift ? 'α, degrees' : 'lift coefficient c_l', { at: 1, size: 26 });
-      const cl = y => max(lim[0], min(lim[1], y)), draw = (g, o) => { let l = []; const go = () => { f.line(l, o); l = []; }; X.forEach(x => { const y = g(x); if (y >= lim[0] && y <= lim[1]) l.push(Q(x, y)); else go(); }); go(); };
+      const cl = y => max(lim[0], min(lim[1], y)), draw = (g, o, say) => f.within(Q, X.map(x => [x, g(x)]), ...lim, o, say);
       if (F.s) f.line([...X.map(x => Q(x, cl(F.at(x) + F.t * F.se(x)))), ...X.slice().reverse().map(x => Q(x, cl(F.at(x) - F.t * F.se(x))))], { c: 'laminar', w: 0.1, area: true });
-      if (G) draw(G.at, OLD); F.D.forEach(q => f.line([Q(q.x, cl(q.y)), Q(q.x, cl(F.at(q.x)))], { c: RED, w: 4 })); draw(F.at, { c: ORANGE, w: 5 });
+      if (G) draw(G.at, OLD); F.D.forEach(q => f.line([Q(q.x, cl(q.y)), Q(q.x, cl(F.at(q.x)))], { c: RED, w: 4 })); draw(F.at, { c: ORANGE, w: 5 }, y => fx(y, lift ? 1 : 0));
       D.forEach((q, i) => { if (q.y < lim[0] || q.y > lim[1]) return; if (q.on) f.dot(Q(q.x, q.y), { c: K }); else f.arc(Q(q.x, q.y), 9, 0, 6.2832, { c: GRAY, w: 3 }); });
       const k = D[v.i], h = Q(k.x, cl(k.y)); f.handles = [{ name: 'dy', x: h[0], y: h[1], to: (x, y) => { const z = lim[0] + (740 - y) / 650 * (lim[1] - lim[0]), q = data({ ...v, dy: 0 })[v.i].y; return max(-30, min(30, round((z - q) / (lift ? 0.01 : 1)))); } }];
       // both errors against the degree
