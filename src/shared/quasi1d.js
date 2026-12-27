@@ -1,6 +1,7 @@
 /* ---------- quasi-one-dimensional isentropic flow and nozzle solver ---------- */
 const AoAs=(M,g)=>Math.pow(2/(g+1)*(1+(g-1)/2*M*M),(g+1)/(2*(g-1)))/M;
-function Mfromarea(ar,g,sup){ // ar=A/A* >=1
+function Mfromarea(ar,g,sup){ // ar=A/A* >=1; a smaller area has no isentropic flow, and gives no number
+  if(!(ar>=1-1e-9)) return NaN;
   if(ar<=1) return 1;
   let lo,hi;
   if(sup){lo=1;hi=2;while(AoAs(hi,g)<ar)hi*=2;for(let i=0;i<100;i++){const m=(lo+hi)/2;if(AoAs(m,g)<ar)lo=m;else hi=m;}}
@@ -10,8 +11,8 @@ const pp0=(M,g)=>Math.pow(1+(g-1)/2*M*M,-g/(g-1));
 const TT0=(M,g)=>1/(1+(g-1)/2*M*M);
 const rr0=(M,g)=>Math.pow(1+(g-1)/2*M*M,-1/(g-1));
 const Mfromp=(r,g)=>Math.sqrt(Math.max(0,2/(g-1)*(Math.pow(r,-(g-1)/g)-1))); // r=p/p0
-/* normal shock at Mach M */
-function NS(M,g){const n=nsFromMn(M,g);return {M2:n.Mn2,p21:n.p21,T21:n.T21,r21:n.r21,p0r:n.p0r};}
+/* normal shock at Mach M. Below Mach 1 the entropy would fall: no numbers */
+function NS(M,g){if(!(M>=1-1e-9))return {M2:NaN,p21:NaN,T21:NaN,r21:NaN,p0r:NaN};const n=nsFromMn(M,g);return {M2:n.Mn2,p21:n.p21,T21:n.T21,r21:n.r21,p0r:n.p0r};}
 /* Pitot reading p_Pitot/p1: isentropic below M = 1, Rayleigh Pitot formula (Anderson Eq. 8.80) above */
 function pitot(M,g){if(M<=1)return 1/pp0(M,g);const s=M*M;return Math.pow((g+1)*(g+1)*s/(4*g*s-2*(g-1)),g/(g-1))*(1-g+2*g*s)/(g+1);}
 const Mstar=(M,g)=>Math.sqrt((g+1)*M*M/(2+(g-1)*M*M));

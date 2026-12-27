@@ -22,7 +22,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="Open Aerodynamics">
 <script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);var k=JSON.parse(localStorage.getItem("oa-look")||"{}");if(k.look)document.documentElement.setAttribute("data-look",k.look);if(k.lines)document.documentElement.setAttribute("data-lines",k.lines);}catch(e){}</script>
-<link rel="stylesheet" href="assets/style.css?v=ee4dc29b">
+<link rel="stylesheet" href="assets/style.css?v=cda8a938">
 </head>
 <body data-here="" data-search="assets/search.js?v=1845cc7d" data-words="assets/search-text.js?v=99177c85">
 <a class="skip" href="#main">Skip to the content</a>
@@ -65,10 +65,15 @@
   <h2 id="h-data">What the site stores</h2>
   <p>Marks, answers and progress stay in your browser, on this device. The site does not send them anywhere. Clearing the data of the browser deletes them, so save a backup of your work (marks, added pages, answers, figures and progress) from the ••• menu of a section. Opening a backup never replaces an answer without asking.</p>
 </section>
+<section id="offline" aria-labelledby="h-off">
+  <h2 id="h-off">Without a connection</h2>
+  <p>Every page that you open is kept on this device, with its PDFs. It opens again without a connection. The whole site is kept only if you want it.</p>
+  <p><button type="button" class="btn" id="bWhole" hidden>Keep the whole site on this device</button> <span class="note" id="wholeSays" role="status"></span></p>
+</section>
 <footer class="site"><span>Open Aerodynamics. Kursat Kara, Oklahoma State University.</span><span>Text and figures: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Code: <a href="https://github.com/kursatkara/open-aerodynamics/blob/master/LICENSE">MIT</a>. <a href="about.html">About, status and citing</a> · <a href="https://github.com/kursatkara/open-aerodynamics">Source</a> · <a href="https://github.com/kursatkara/open-aerodynamics/issues/new?title=Question%3A%20">Ask or report an error</a> · <a href="https://github.com/kursatkara/open-aerodynamics/blob/master/THIRD-PARTY.md">Third-party parts</a></span></footer>
 </main>
 
 <dialog class="find" id="find" aria-label="Search"><form method="dialog"><input type="search" id="q" aria-label="Search topics, pages and playgrounds" placeholder="Search topics, pages and playgrounds" autocomplete="off" spellcheck="false"><button class="btn">Close</button></form><p class="note" id="found" role="status"></p><ol id="hits"></ol></dialog>
-<script src="assets/theme.js?v=b9f8f94a"></script>
+<script src="assets/theme.js?v=5216b2f9"></script>
 </body>
 </html>
