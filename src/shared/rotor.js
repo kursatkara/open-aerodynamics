@@ -6,9 +6,10 @@ const ROTOR = (() => {
   const hover = (T, A, rho = RHO) => sqrt(T / (2 * rho * A));                                   // induced velocity at the disk
   // vertical flight: induced velocity over its hover value for the climb speed c = Vc/vh. Between -2 and 0 momentum theory has no answer: polynomial fit to measurements (Leishman)
   const climb = c => (c >= 0 ? -c / 2 + sqrt(c * c / 4 + 1) : c <= -2 ? -c / 2 - sqrt(c * c / 4 - 1) : 1 - 1.125 * c - 1.372 * c * c - 1.718 * c ** 3 - 0.655 * c ** 4);
-  // Vertical descent in units of vh between which vortex ring state has led to a loss of control (Johnson, NASA/TP-2005-213477), and the forward speed that ends it.
+  // Vortex ring state in units of vh (Johnson, NASA/TP-2005-213477, Table 4). first: descent at which his model leaves the baseline curve (point D).
+  // from, to: stability boundary in vertical descent, where d(Vz + v)/dVz = 0 (points N and X). V: forward speed above which there is no unstable range (point M).
   // Rough running has been measured from 0.62 to 1.53 (Drees, 1949, in the same report). The limits come from helicopters, not from small drones.
-  const VRS = { from: 0.45, to: 1.5, V: 0.95 };
+  const VRS = { first: 0.2, from: 0.45, to: 1.5, V: 0.95 };
   // Glauert: v = vh²/sqrt((V cos α)² + (V sin α + v)²), α = angle of the disk to the stream, positive when it is tilted forward
   function glauert(vh, V, al = 0) { let a = 0, b = vh * 1.0001 + 1e-9; const g = v => v - vh * vh / hypot(V * cos(al), V * sin(al) + v); if (vh <= 0) return 0; for (let i = 0; i < 60; i++) { const m = (a + b) / 2; if (g(m) > 0) b = m; else a = m; } return (a + b) / 2; }
   /* Power of a multirotor or helicopter in level flight. m mass, n rotors of radius R, f = drag area D/q, vt = tip speed, s = solidity,
