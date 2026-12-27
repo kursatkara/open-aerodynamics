@@ -714,29 +714,33 @@ const Ink = (() => {
   const chan = typeof BroadcastChannel === 'undefined' ? null : new BroadcastChannel('open-aerodynamics');
   const gone = new Map();              // pages that the reader removed: their marks are still to be written, and come back with the page
   const extras = {};                   // other things to keep with the section, such as the values of its figures: { key: value }
+  const merges = {};                   // { key: (kept, mine) => both }: how the work of two open tabs of a section comes together, for what is not a page
+  const both = (k, a, b) => (merges[k] ? merges[k](a, b) : b), pending = k => { try { return JSON.parse(localStorage.getItem(ROOM + prefix + k) || 'null'); } catch (e) { return null; } };
   const valueOf = k => (k.startsWith('+') ? extras[k] : { t: Date.now(), marks: (pages.get(k) || gone.get(k) || { marks: [] }).marks });
   function keep(k) { dirty.add(k); clearTimeout(timer); timer = setTimeout(flush, 300); }
   async function flush() {
     const l = [...dirty]; if (!l.length) return; dirty.clear(); clearTimeout(timer);
     try {
-      const v = l.map(k => [k, valueOf(k)]), t = (await open()).transaction('ink', 'readwrite'); v.forEach(([k, x]) => t.objectStore('ink').put(x, prefix + k));
+      const v = l.map(k => [k, valueOf(k)]), t = (await open()).transaction('ink', 'readwrite'); s = t.objectStore('ink');
+      // read and written in one transaction, so that nothing another tab has kept in the meantime is lost
+      v.forEach(([k, x]) => { if (!merges[k]) { s.put(x, prefix + k); return; } const g = s.get(prefix + k); g.onsuccess = () => { const y = both(k, both(k, g.result, pending(k)), x); s.put(y, prefix + k); if (!dirty.has(k)) extras[k] = y; }; });
       await new Promise((ok, no) => { t.oncomplete = ok; t.onabort = t.onerror = () => no(t.error); });
       l.forEach(k => { if (!dirty.has(k)) try { localStorage.removeItem(ROOM + prefix + k); } catch (e) { /* none */ } }); if (chan) chan.postMessage({ prefix, keys: l });
       if (!asked && navigator.storage && navigator.storage.persist) { asked = true; navigator.storage.persist().catch(() => {}); }
     } catch (e) { l.forEach(k => dirty.add(k)); onChange('full'); }
   }
   // A page that is closing may not finish a write to the database. What is still open goes to localStorage at once.
-  function leave() { dirty.forEach(k => { try { localStorage.setItem(ROOM + prefix + k, JSON.stringify(valueOf(k))); } catch (e) { /* no room: the write below may still arrive */ } }); flush(); }
+  function leave() { dirty.forEach(k => { try { localStorage.setItem(ROOM + prefix + k, JSON.stringify(both(k, pending(k), valueOf(k)))); } catch (e) { /* no room: the write below may still arrive */ } }); flush(); }
   addEventListener('pagehide', leave); document.addEventListener('visibilitychange', () => { if (document.hidden) leave(); });
   async function read(k) {
     let v = null; try { v = await wait((await open()).transaction('ink').objectStore('ink').get(prefix + k)); } catch (e) { /* no database */ }
-    try { const q = JSON.parse(localStorage.getItem(ROOM + prefix + k) || 'null'); if (q && (!v || !(v.t > q.t))) { v = q; keep(k); } } catch (e) { /* none */ }
+    try { const q = JSON.parse(localStorage.getItem(ROOM + prefix + k) || 'null'); if (q && merges[k]) { v = both(k, v, q); extras[k] = v; keep(k); } else if (q && (!v || !(v.t > q.t))) { v = q; keep(k); } } catch (e) { /* none */ }
     return v;
   }
-  if (chan) chan.onmessage = async e => { if (e.data.prefix !== prefix) return; for (const k of e.data.keys) { const P = pages.get(k); if (P && !dirty.has(k) && !(active && active.P === P)) { const v = await read(k); if (v) { P.marks = clean(v.marks); settle(P); draw(P); } } } onChange(); };
+  if (chan) chan.onmessage = async e => { if (e.data.prefix !== prefix) return; for (const k of e.data.keys) { if (merges[k]) { extras[k] = both(k, await read(k), extras[k]); onChange('extra', k); continue; } const P = pages.get(k); if (P && !dirty.has(k) && !(active && active.P === P)) { const v = await read(k); if (v) { P.marks = clean(v.marks); settle(P); draw(P); } } } onChange(); };
   const num = x => (typeof x === 'number' && isFinite(x) && abs(x) < 1e5 ? x : 0);
   // marks from storage or from a file, with everything in them checked
-  const clean = l => (Array.isArray(l) ? l : []).filter(m => m && TYPES.includes(m.t) && Array.isArray(m.p) && m.p.length && (m.t !== 'tx' || (typeof m.x === 'string' && m.x.trim()))).map(m => ({ i: String(m.i || id()).slice(0, 24), t: m.t, c: COLORS[m.t].includes(m.c) ? m.c : COLORS[m.t][0], w: min(120, max(0.5, num(m.w))), p: m.p.map(q => q.slice(0, 3).map(num)), ...(m.s ? { s: 1 } : {}), ...(m.d === 'dash' || m.d === 'dot' ? { d: m.d } : {}), ...(m.t === 'tx' ? { x: m.x.slice(0, 2000) } : {}), ...(m.b ? { b: String(m.b).slice(0, 24), y: num(m.y) } : {}) }));
+  const clean = l => (Array.isArray(l) ? l : []).filter(m => m && TYPES.includes(m.t) && Array.isArray(m.p) && m.p.length && m.p.every(q => Array.isArray(q) && q.length > 1) && (m.t !== 'tx' || (typeof m.x === 'string' && m.x.trim()))).map(m => ({ i: String(m.i || id()).slice(0, 24), t: m.t, c: COLORS[m.t].includes(m.c) ? m.c : COLORS[m.t][0], w: min(120, max(0.5, num(m.w))), p: m.p.map(q => q.slice(0, 3).map(num)), ...(m.s ? { s: 1 } : {}), ...(m.d === 'dash' || m.d === 'dot' ? { d: m.d } : {}), ...(m.t === 'tx' ? { x: m.x.slice(0, 2000) } : {}), ...(m.b ? { b: String(m.b).slice(0, 24), y: num(m.y) } : {}) }));
   const id = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
 
   /* ---------- the outline of a mark, as the d of a path ---------- */
@@ -1013,7 +1017,7 @@ const Ink = (() => {
   const saveLook = () => { try { localStorage.setItem('oa-ink2', JSON.stringify(Object.fromEntries(Object.keys(LOOK).map(t => [t, state[t]])))); } catch (e) { /* none */ } };
   function readLook() { const v = JSON.parse(localStorage.getItem('oa-ink2') || '{}'); for (const t in LOOK) { const o = v[t] || {}, s = state[t]; if (COLORS[t] && COLORS[t].includes(o.c)) s.c = o.c; if (WIDTHS[t] && WIDTHS[t][o.w]) s.w = o.w; if (['', 'dash', 'dot'].includes(o.d) && 'd' in s) s.d = o.d; if (KINDS.includes(o.k)) s.k = o.k; if (o.m === 'part' || o.m === 'whole') s.m = o.m; } }
   return {
-    state, COLORS, WIDTHS, KINDS, OPACITY, pages, attach, outline, words, boxOf, token, css, change, extras, picked, remove, repeat, restyle,
+    state, COLORS, WIDTHS, KINDS, OPACITY, pages, attach, outline, words, boxOf, token, css, change, extras, merges, picked, remove, repeat, restyle,
     // made() runs when the extras are known and before the marks are read: it can add the reader's own pages
     async start(name, keys, tell, made) {
       prefix = name + '/'; onChange = tell; try { state.pencil = sessionStorage.getItem('oa-pencil') === '1'; readLook(); } catch (e) { /* none */ }
@@ -1123,6 +1127,46 @@ const Progress = (() => {
   return { of, solve, finish, paint };
 })();
 
+/* Reads what a reader typed as the answer of a problem. No DOM, so that tools/check-answers.js can test it.
+   Answer.read(text, unit) gives { v: [every sensible reading] } or { why: 'number' | 'unit' }. "10,819" is read as 10819 and as 10.819, because
+   both are usual; the answer counts if one reading is right. The unit of the field may stand behind the number, any other text may not. */
+const Answer = (() => {
+  const SUP = '⁰¹²³⁴⁵⁶⁷⁸⁹', { abs, PI } = Math, plain = s => s.replace(/[⁰¹²³⁴-⁹]/g, c => SUP.indexOf(c)).replace(/⁻/g, '-').replace(/⁺/g, '');
+  const same = u => plain(u).replace(/[−–—]/g, '-').replace(/\\cdot|\\[()]|[\s{}^*·⋅×.]/g, '').replace(/μ/g, 'µ').replace(/^(deg|degrees?)$/, '°').replace(/^percent$/, '%');
+  const power = u => { const q = /10\^?(-?\d+)/.exec(plain(u).replace(/[{}\s]/g, '')); return q ? 10 ** q[1] : 1; };      // of a unit such as "× 10⁻³"
+  // digits with separators: the numbers they can mean
+  function digits(s) {
+    const group = c => new RegExp(`^[1-9]\\d{0,2}([${c}]\\d{3})+$`), out = []; let t = s;
+    if (/[ ']/.test(t)) { const [a, ...r] = t.split(/(?=[.,])/); if (r.length > 1 || !group(" '").test(a) || /[ ']/.test(r.join(''))) return []; t = a.replace(/[ ']/g, '') + r.join(''); }
+    if (/^(\d+[.,]?\d*|[.,]\d+)$/.test(t)) out.push(+t.replace(',', '.'));
+    if (group(',').test(t) || (group('.').test(t) && t.split('.').length > 2)) out.push(+t.replace(/[.,]/g, ''));
+    const q = /^(.*)([.,])(\d*)$/.exec(t); if (q && q[1].includes(q[2] === '.' ? ',' : '.') && group(q[2] === '.' ? ',' : '.').test(q[1])) out.push(+`${q[1].replace(/[.,]/g, '')}.${q[3]}`);
+    return out;
+  }
+  const NUM = "([-+]?)\\s*((?:\\d|[.,](?=\\d))(?:[\\d.,]|[ '](?=\\d))*)(?:e([-+]?\\d+))?", ONE = new RegExp(`^${NUM}$`, 'i'), TWO = new RegExp(`^${NUM}\\s*/\\s*${NUM}$`, 'i'), HEAD = new RegExp(`^${NUM}`, 'i');
+  const value = ([sign, d, e]) => digits(d.trim()).map(x => (sign === '-' ? -1 : 1) * x * 10 ** (e || 0));
+  function number(t) {
+    let q = ONE.exec(t); if (q) return value(q.slice(1, 4)); q = TWO.exec(t); if (!q) return [];
+    const a = value(q.slice(1, 4)), b = value(q.slice(4, 7)).filter(x => x); return a.flatMap(x => b.map(y => x / y));
+  }
+  function read(text, unit = '') {
+    let t = text.replace(/[−–—]/g, '-').replace(/[\u00a0\u2009\u202f]/g, ' ').replace(/’/g, "'").trim(), part = 1; const u = same(unit);
+    if (u) { for (let i = 1; i < t.length; i++) if (same(t.slice(i)) === u && (!/^[\d.,-]/.test(t.slice(i)) || t[i - 1] === ' ') && t.slice(0, i).trim()) { const v = read(t.slice(0, i)); if (v.v) return v; } } else if (/%$/.test(t)) { t = t.slice(0, -1).trim(); part = 0.01; }
+    t = t.replace(/10([⁻⁺]?[⁰¹²³⁴-⁹]+)/g, (m, e) => `10^${plain(e)}`).replace(/(\d[.,]?)\s*[×x*·⋅]\s*10\s*(?:\^|\*\*)\s*\(?\s*([-+]?\d+)\s*\)?/i, '$1e$2').replace(/^([-+]?)\s*10\s*(?:\^|\*\*)\s*\(?\s*([-+]?\d+)\s*\)?/, '$11e$2').replace(/(\d)\s+(e[-+]?\d)/i, '$1$2');
+    const v = number(t).filter(isFinite).map(x => x * part), p = power(unit); if (v.length) return { v: p !== 1 && /\de/i.test(t) ? [...v, ...v.map(x => x / p)] : v };
+    const h = HEAD.exec(t), rest = h ? t.slice(h[0].length).trim() : ''; return { why: h && value(h.slice(1, 4)).length && /^[a-zµΩ°%√/]/i.test(rest) && !/^(e|x)[-+\d]*$/i.test(rest) && !/^\/\s*[-+\d]/.test(rest) ? 'unit' : 'number' };
+  }
+  const near = (x, a, tol) => abs(x - a) <= abs(a) * tol, right = (v, a, tol) => v.some(x => near(x, a, tol));
+  // the usual slips, by name; '' if it is none of them
+  function slip(v, a, tol, unit = '') {
+    if (!a) return ''; if (right(v.map(x => -x), a, tol)) return 'The size is right. Check the sign.';
+    const by = k => right(v.map(x => x / k), a, tol), D = 180 / PI; if (by(D)) return 'Too large by a factor of 57.3. Check degrees and radians.'; if (by(1 / D)) return unit === '°' ? 'This looks like radians. The answer is asked in degrees.' : 'Too small by a factor of 57.3. Check degrees and radians.';
+    for (let e = 1; e < 10; e++) for (const s of [e, -e]) if (by(10 ** s)) return `The digits are right, but the number is too ${s > 0 ? 'large' : 'small'} by a factor of ${e > 3 ? '10' + [...String(e)].map(c => SUP[c]).join('') : 10 ** e}. Check ${e === 2 ? 'the units, and percent or fraction' : 'the units'}.`;
+    return '';
+  }
+  return { read, right, slip };
+})();
+
 /* A section of the site: its notes and slides, the figures in them, the pen, the practice problems and the PDFs. */
 (() => {
   const $ = id => document.getElementById(id), body = document.body, DATA = JSON.parse($('data').textContent), { min, max, round } = Math;
@@ -1188,27 +1232,42 @@ const Progress = (() => {
   const figs = [...document.querySelectorAll('figure[data-fig]')].map(el => {
     const name = el.dataset.fig, def = FIG.list[name], F = { el, name, key: el.closest('.page,.slide').id + '/' + name, svg: el.querySelector('svg'), S: FIG.initial(name), first: FIG.initial(name) }, rail = el.querySelector('.rail'); if (!def.specs) return F;
     const syncs = def.specs.map(s => { const c = document.createElement('div'), i = document.createElement('input'), l = document.createElement('label'), o = document.createElement('output'); c.className = 'ctl'; i.type = 'range'; i.min = s.min; i.max = s.max; i.step = s.step; i.id = F.key.replace('/', '-') + '-' + s.k; l.htmlFor = i.id; l.textContent = s.label; l.append(o); c.append(l, i); rail.prepend(c); if (rail.children.length > 1) rail.insertBefore(c, rail.querySelector('.online'));
-      i.oninput = () => { F.S[s.k] = +i.value; F.soon(); keepFigs(); }; return () => { i.value = F.S[s.k]; o.textContent = s.show ? s.show(F.S[s.k]) : FIG.f(F.S[s.k], s.dec) + (s.unit === '°' ? '°' : ' ' + s.unit); i.setAttribute('aria-valuetext', o.textContent); }; });
-    let wait = 0; F.draw = () => { wait = 0; F.svg.innerHTML = FIG.svg(name, F.S); syncs.forEach(f => f()); }; F.soon = () => { if (!wait) wait = requestAnimationFrame(F.draw); }; F.set = v => { for (const s of def.specs) if (v && isFinite(v[s.k])) F.S[s.k] = min(s.max, max(s.min, +v[s.k])); F.draw(); }; F.draw(); return F;
+      i.oninput = () => { F.S[s.k] = +i.value; F.soon(); keepFigs(F.key); }; return () => { i.value = F.S[s.k]; o.textContent = s.show ? s.show(F.S[s.k]) : FIG.f(F.S[s.k], s.dec) + (s.unit === '°' ? '°' : (s.unit ? ' ' + s.unit : '')); i.setAttribute('aria-valuetext', o.textContent); }; });
+    let wait = 0; F.draw = () => { wait = 0; F.svg.innerHTML = FIG.svg(name, F.S); syncs.forEach(f => f()); }; F.soon = () => { if (!wait) wait = requestAnimationFrame(F.draw); }; F.set = v => { for (const s of def.specs) if (v && isFinite(v[s.k])) F.S[s.k] = min(s.max, max(s.min, +v[s.k])); F.draw(); }; F.fits = v => def.specs.some(s => isFinite(v[s.k]) && v[s.k] !== null && +v[s.k] !== F.S[s.k]); F.says = v => def.specs.filter(s => isFinite(v[s.k])).map(s => (s.show ? s.show(+v[s.k]) : FIG.f(+v[s.k], s.dec) + (s.unit === '°' ? '°' : s.unit ? ' ' + s.unit : ''))).join(', '); F.draw(); return F;
   }), changed = F => F.draw && Object.keys(F.first).some(k => F.first[k] !== F.S[k]);
   const fields = [...document.querySelectorAll('.ans input')];
-  const values = () => ({ t: Date.now(), figs: Object.fromEntries(figs.filter(changed).map(F => [F.key, { ...F.S }])), answers: Object.fromEntries(fields.filter(i => i.value).map(i => [i.id, i.value])) }), keepFigs = () => Ink.keep('+values', values());
-  function setValues(v) { if (!v) return; figs.forEach(F => { if (F.set && v.figs && v.figs[F.key]) F.set(v.figs[F.key]); }); fields.forEach(i => { if (v.answers && typeof v.answers[i.id] === 'string') i.value = v.answers[i.id].slice(0, 20); }); back.forEach(f => f()); }
+  /* What is kept: { t, figs: { key: values }, answers: { id: text }, at: { key or id: when the reader changed it } }. A key in at that has no value
+     was emptied or set back. Two tabs, or the kept values and those on the page, come together one by one: the later change of each counts. */
+  const LONG = 40, plain = o => (o && typeof o === 'object' && !Array.isArray(o) ? o : {}), at_ = {};
+  const when = (v, kind, k) => { const t = +plain(v.at)[k]; return t > 0 ? t : k in plain(v[kind]) ? +v.t || 0 : -1; };
+  const values = () => ({ t: Date.now(), figs: Object.fromEntries(figs.filter(changed).map(F => [F.key, { ...F.S }])), answers: Object.fromEntries(fields.filter(i => i.value).map(i => [i.id, i.value])), at: { ...at_ } }), keepFigs = k => { at_[k] = Date.now(); Ink.keep('+values', values()); };
+  Ink.merges['+values'] = (a, b) => {
+    a = plain(a); b = plain(b); const o = { t: max(+a.t || 0, +b.t || 0), figs: {}, answers: {}, at: {} };
+    for (const kind of ['figs', 'answers']) for (const k of new Set([a, b].flatMap(v => [...Object.keys(plain(v[kind])), ...Object.keys(plain(v.at)).filter(q => q.includes('/') === (kind === 'figs'))]))) { const x = when(a, kind, k), y = when(b, kind, k), v = plain((x > y ? a : b)[kind]); o.at[k] = max(x, y); if (k in v) o[kind][k] = v[k]; }
+    return o;
+  };
+  const text = v => (typeof v === 'string' ? v.slice(0, LONG) : '');
+  function setValues(v) {              // what was changed later than on this page
+    if (!v) return; const touched = new Set(), newer = (kind, k) => { const t = when(v, kind, k); if (t < 0 || t <= (at_[k] ?? -1)) return false; at_[k] = t; return true; };
+    figs.forEach(F => { if (F.set && newer('figs', F.key)) F.set(plain(v.figs)[F.key] || F.first); });
+    fields.forEach(i => { if (newer('answers', i.id) && i.value !== text(plain(v.answers)[i.id])) { i.value = text(plain(v.answers)[i.id]); touched.add(i.closest('.prob')); } }); back.forEach(f => f(touched));
+  }
 
   /* ---------- practice ---------- */
   const dlg = $('dlg'), show = (title, html) => { $('dlgT').textContent = title; $('dlgB').replaceChildren(html); dlg.showModal(); dlg.scrollTop = 0; }; $('dlgX').onclick = () => dlg.close(); dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
-  const back = [];      // for each problem: shows again that the answer kept from an earlier visit is right
+  const back = [];      // for each problem: forgets the judgment of an answer that was replaced, and shows that the answer on the page is right
   document.querySelectorAll('.prob').forEach(p => {
     const n = p.dataset.n, name = `Problem ${n}`, l = [...p.querySelectorAll('.ans input')], fb = p.querySelector('.fb'), hints = [...$('hints' + n).content.children]; let k = 0, tries = 0;
-    const read = i => { const t = i.value.replace(/[−–]/g, '-').replace(/,/g, '.'), q = /^\s*(-?[\d.]+)\s*\/\s*([\d.]+)\s*$/.exec(t); return q ? q[1] / q[2] : parseFloat(t); };
+    const read = i => Answer.read(i.value, i.dataset.unit), right = i => { const r = read(i); return !!r.v && Answer.right(r.v, +i.dataset.a, +i.dataset.tol); }, which = i => (l.length > 1 ? `${['First', 'Second', 'Third', 'Fourth', 'Fifth', 'Sixth'][l.indexOf(i)] || 'One'} answer: ` : ''), clear = () => { l.forEach(i => i.classList.remove('ok', 'no')); fb.textContent = ''; };
     const judge = () => {
-      const ok = l.map(i => { const v = read(i), a = +i.dataset.a; return !i.value.trim() ? null : Math.abs(v - a) <= Math.abs(a) * i.dataset.tol; }); l.forEach((i, j) => { i.classList.toggle('ok', ok[j] === true); i.classList.toggle('no', ok[j] === false); }); if (ok.every(x => x === null)) { fb.textContent = 'Enter an answer first.'; return; } tries++;
-      const bad = l.find((i, j) => ok[j] === false), sign = bad && Math.abs(read(bad) + +bad.dataset.a) <= Math.abs(+bad.dataset.a) * bad.dataset.tol;
+      const odd = l.find(i => i.value.trim() && read(i).why); if (odd) { clear(); odd.classList.add('no'); fb.textContent = which(odd) + (read(odd).why === 'unit' ? `Enter only the number${odd.dataset.unit ? `, in ${odd.dataset.unit}` : ''}.` : 'I cannot read this as a number. Write it like 10819, 1.08e4 or 3/4.'); return; }
+      const ok = l.map(i => (i.value.trim() ? right(i) : null)); l.forEach((i, j) => { i.classList.toggle('ok', ok[j] === true); i.classList.toggle('no', ok[j] === false); }); if (ok.every(x => x === null)) { fb.textContent = 'Enter an answer first.'; return; } tries++;
+      const slips = l.filter((i, j) => ok[j] === false).map(i => [i, Answer.slip(read(i).v, +i.dataset.a, +i.dataset.tol, i.dataset.unit)]).filter(q => q[1]).map(([i, t]) => which(i) + t).join(' ');
       if (ok.every(x => x)) Progress.solve(DATA.slug, +n);
-      fb.textContent = ok.every(x => x) ? 'Correct.' : ok.includes(false) ? (sign ? 'The size is right. Check the sign.' : tries < 2 ? 'Not yet. Try again, or take a hint.' : 'Not yet. A hint or the solution may help.') : 'Right so far. The other answer is missing.';
+      fb.textContent = ok.every(x => x) ? 'Correct.' : ok.includes(false) ? (slips ? slips : tries < 2 ? 'Not yet. Try again, or take a hint.' : 'Not yet. A hint or the solution may help.') : 'Right so far. The other answer is missing.';
     };
-    back.push(() => { if (l.every(i => i.value.trim() && Math.abs(read(i) - i.dataset.a) <= Math.abs(i.dataset.a) * i.dataset.tol)) { l.forEach(i => i.classList.add('ok')); fb.textContent = 'Correct.'; } });
-    p.querySelector('.go').onclick = judge; l.forEach(i => { i.oninput = () => { i.classList.remove('ok', 'no'); keepFigs(); }; i.onkeydown = e => { if (e.key === 'Enter') judge(); }; });
+    back.push(touched => { if (touched.has(p)) clear(); if (l.every(i => i.value.trim() && right(i))) { l.forEach(i => i.classList.add('ok')); fb.textContent = 'Correct.'; } });
+    p.querySelector('.go').onclick = judge; l.forEach(i => { i.oninput = () => { i.classList.remove('ok', 'no'); fb.textContent = ''; keepFigs(i.id); }; i.onkeydown = e => { if (e.key === 'Enter') judge(); }; });
     p.querySelector('.hint').onclick = () => { k = min(k + 1, hints.length); const d = document.createElement('div'); d.className = 'in'; hints.slice(0, k).forEach(h => d.append(h.cloneNode(true))); show(`${name}: hint ${k} of ${hints.length}`, d); };
     const solution = () => { const d = document.createElement('div'); d.className = 'in'; d.append($('sol' + n).content.cloneNode(true)); show(`${name}: solution`, d); };
     p.querySelector('.sol').onclick = () => {      // after one attempt, or at once if the reader insists
@@ -1217,7 +1276,7 @@ const Progress = (() => {
   });
 
   if ($('bTry')) $('bTry').onclick = () => { const d = document.createElement('div'); d.className = 'in'; d.append($('try').content.cloneNode(true)); show('Try this: answers', d); };
-  { const b = $('bDone'), done = () => Progress.of(DATA.slug).done, paint = () => { b.textContent = done() ? '✓ Finished' : 'Mark this section as finished'; b.setAttribute('aria-pressed', done()); }; b.onclick = () => { Progress.finish(DATA.slug, !done()); paint(); }; paint(); }
+  let paintDone = () => {}; { const b = $('bDone'), done = () => Progress.of(DATA.slug).done, paint = () => { b.textContent = done() ? '✓ Finished' : 'Mark this section as finished'; b.setAttribute('aria-pressed', done()); }; b.onclick = () => { Progress.finish(DATA.slug, !done()); paint(); }; paint(); paintDone = paint; }
 
   /* ---------- the toolbar ---------- */
   const say = (t, act) => { const b = $('toast'); b.replaceChildren(document.createTextNode(t)); if (act) { const q = document.createElement('button'); q.className = 'btn'; q.textContent = act[0]; q.onclick = () => { b.hidden = true; act[1](); }; b.append(q); } b.hidden = false; clearTimeout(say.t); if (!act || act[2]) say.t = setTimeout(() => { b.hidden = true; }, 5000); };
@@ -1258,23 +1317,29 @@ const Progress = (() => {
   const all = l => l.map(s => Ink.pages.get(s.id)).filter(P => P.marks.length).map(P => [P.key, []]), wipe = l => { const c = all(l); if (c.length) Ink.change(c); say(c.length ? 'Marks erased.' : 'There are no marks here.', c.length ? ['Undo', Ink.undo, 1] : null); };
   $('bMore').onclick = () => {
     if (!$('pop').hidden && $('pop').dataset.k === 'more') { $('pop').hidden = true; return; } const run = f => () => { $('pop').hidden = true; f(); }, w = view === 'slides' ? 'slide' : 'page';
-    pop('more', [button('Save notes as PDF', run(() => savePdf('notes'))), button('Save slides as PDF', run(() => savePdf('slides'))), ...(narrow() ? [] : [
+    pop('more', [button('Save notes as PDF', run(() => savePdf('notes'))), button('Save slides as PDF', run(() => savePdf('slides'))), button('Back up my work to a file', run(backup)), button('Open a backup', run(() => $('file').click())), ...(narrow() ? [] : [
       button(`Add an empty ${w} after this one`, run(() => addPage())), ...(here().own ? [button(`Remove this ${w}`, run(() => dropPage(here())))] : []),
       ...(Ink.state.pencil ? [button(Ink.state.finger ? 'Finger: writes. Change to scroll' : 'Finger: scrolls. Change to write', run(() => Ink.finger(!Ink.state.finger)))] : []),
-      button('Back up my marks to a file', run(backup)), button('Open a backup', run(() => $('file').click())), button(`Erase my marks on this ${w}`, run(() => wipe([here()]))), button('Erase all my marks in this section', run(() => wipe(sheets)))])], 'list');
+      button(`Erase my marks on this ${w}`, run(() => wipe([here()]))), button('Erase all my marks in this section', run(() => wipe(sheets)))])], 'list');
   };
 
   /* ---------- the reader's own empty pages and slides: { id, after }, kept with the marks ---------- */
-  const own = () => sheets.filter(s => s.own).map(({ id, after }) => ({ id, after })), keepOwn = () => Ink.keep('+pages', own());
-  function insert({ id, after }) {
+  // t = when it was added or moved, gone = when it was removed; a removed page stays in the list, so that another tab does not bring it back
+  const gone = new Map(), list = v => (Array.isArray(v) ? v : []).filter(o => o && o.id), last = o => max(+o.t || 0, +o.gone || 0), own = () => sheets.filter(s => s.own).map(({ id, after, t }) => ({ id, after, t })), keepOwn = () => Ink.keep('+pages', [...own(), ...gone.values()]);
+  Ink.merges['+pages'] = (a, b) => { const o = new Map(list(a).map(q => [q.id, q])); list(b).forEach(q => { if (!o.has(q.id) || last(q) >= last(o.get(q.id))) o.set(q.id, q); }); return [...o.values()]; };
+  function insertAll(l) {              // a page can stand after another page of the reader, or after one that was removed
+    l = list(l); l.filter(o => o.gone && !sheets.some(s => s.id === o.id)).forEach(o => gone.set(o.id, o)); const by = new Map(l.map(o => [o.id, o])), place = (o, n = 0) => { const q = by.get(o.after); return q && q.gone && n < 50 ? place(q, n + 1) : o.after; };
+    let wait = l.filter(o => !o.gone), out = [], n; do { n = wait.length; wait = wait.filter(o => { const s = insert({ id: String(o.id), after: String(place(o)), t: o.t }); if (s) out.push(s); return !s && !sheets.some(x => x.id === o.id); }); } while (wait.length && wait.length < n); return out;
+  }
+  function insert({ id, after, t }) {
     const a = sheets.find(s => s.id === after); if (!a || sheets.some(s => s.id === id) || !/^x-[a-z0-9]{4,20}$/.test(id)) return null; const el = document.createElement('div'), p = document.createElement('section'), { slide, w, h } = a, lab = document.createElement('span');
     el.className = 'sheet'; p.className = (slide ? 'slide' : 'page') + ' own'; p.id = id; p.setAttribute('aria-label', slide ? 'My slide' : 'My page'); lab.className = 'lab'; lab.textContent = slide ? 'My slide' : 'My page'; p.append(lab); el.append(p); a.el.after(el);
-    const s = { el, p, id, slide, w, h, after, own: true }, l = slide ? slides : notes; sheets.push(s); l.splice(l.indexOf(a) + 1, 0, s); Ink.attach(p, id, w, h); return s;
+    const s = { el, p, id, slide, w, h, after, t: +t || 0, own: true }, l = slide ? slides : notes; sheets.push(s); l.splice(l.indexOf(a) + 1, 0, s); Ink.attach(p, id, w, h); return s;
   }
   const renew = () => { if (view === 'notes') layout(); else Ink.link([]); };
-  async function addPage(o) { const s = insert(o || { id: 'x-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), after: here().id }); if (!s) return; keepOwn(); await Ink.load(Ink.pages.get(s.id)); renew(); go(s.id, true); tools(); }
+  async function addPage(o) { const s = insert(o || { id: 'x-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), after: here().id, t: Date.now() }); if (!s) return; s.t = Date.now(); gone.delete(s.id); keepOwn(); await Ink.load(Ink.pages.get(s.id)); renew(); go(s.id, true); tools(); }
   function dropPage(s) {
-    const { id, after } = s, l = s.slide ? slides : notes, i = l.indexOf(s); sheets.filter(x => x.after === id).forEach(x => { x.after = after; }); sheets.splice(sheets.indexOf(s), 1); l.splice(i, 1); Ink.detach(id); s.el.remove(); keepOwn(); if (s.slide) at = max(0, i - 1); renew(); go(after, true); tools();
+    const { id, after } = s, l = s.slide ? slides : notes, i = l.indexOf(s); sheets.filter(x => x.after === id).forEach(x => { x.after = after; x.t = Date.now(); }); gone.set(id, { id, after, gone: Date.now() }); sheets.splice(sheets.indexOf(s), 1); l.splice(i, 1); Ink.detach(id); s.el.remove(); keepOwn(); if (s.slide) at = max(0, i - 1); renew(); go(after, true); tools();
     say(s.slide ? 'Slide removed.' : 'Page removed.', ['Undo', () => addPage({ id, after }), 1]);
   }
 
@@ -1300,25 +1365,47 @@ const Progress = (() => {
       const P = Ink.pages.get(s.id);
       return { key: s.id, own: s.own, marks: P.marks, tall: Ink.tall(P), guests: guests(P),
         figs: figs.filter(F => s.p.contains(F.el) && changed(F)).map(F => { const q = box(F.svg), V = F.svg.viewBox.baseVal, k = min(q.w / V.width, q.h / V.height), w = V.width * k, h = V.height * k, b = block(F.el); return { svg: F.svg, b: b.b, x: q.x + (q.w - w) / 2, dy: q.y + (q.h - h) / 2 - b.y, w, h }; }),
-        fields: fields.filter(i => s.p.contains(i) && i.value.trim()).map(i => { const q = box(i), b = block(i); return { text: i.value.trim().replace(/[−–]/g, '-').replace(/[^\x20-\x7e]/g, '?'), b: b.b, dy: q.y + q.h / 2 - b.y, x: q.x + 8, size: 16 }; }) };
+        fields: fields.filter(i => s.p.contains(i) && i.value.trim()).map(i => { const q = box(i), b = block(i); return { text: i.value.trim().replace(/[−–]/g, '-').replace(/[⁻⁰¹²³⁴-⁹]+/g, m => '^' + [...m].map(c => (c === '⁻' ? '-' : '⁰¹²³⁴⁵⁶⁷⁸⁹'.indexOf(c))).join('')).replace(/[^\x20-\x7e\xa1-\xff]/g, ' '), b: b.b, dy: q.y + q.h / 2 - b.y, x: q.x + 8, size: 16 }; }) };
     });
   }
   async function savePdf(which) {
-    const other = which !== view, l = which === 'slides' ? slides : notes, back = here().id; say('Making the PDF …', ['Hide', () => {}]);
+    say('Making the PDF …', ['Hide', () => {}]);
     try {
-      let pages; if (narrow()) pages = l.map(s => ({ key: s.id, own: s.own, marks: Ink.pages.get(s.id).marks, guests: [], figs: [], fields: [] }));
-      else { if (other) setView(which); l.forEach(s => s.el.classList.add('on')); fit(); Ink.settle(); pages = jobs(l); if (which === 'slides') slides.forEach((s, i) => s.el.classList.toggle('on', i === at)); if (other) go(back); fit(); }
-      const blob = await Export.make({ pdf: DATA.pdf[which], map: DATA.map, lib: DATA.lib, pages, unit: l[0].w, title: `${DATA.title}: ${which}`, design: look.pdf ? look.lines : null }), name = `${DATA.slug}-${which}.pdf`; hand(blob, name, 'The PDF is ready.');
+      if (narrow()) { hand(await onDesk(which), `${DATA.slug}-${which}.pdf`, 'The PDF is ready.'); return; }
+      const { blob, name } = await make(which); hand(blob, name, 'The PDF is ready.');
     } catch (e) { console.error(e); say(e.message || 'The PDF could not be made.'); }
   }
+  // On a phone the notes are laid out anew, so nothing is where it is in the PDF. The same section in a wide frame out of sight has every answer, figure and mark in its place.
+  async function onDesk(which) {
+    await Ink.flush(); const f = document.createElement('iframe'); f.title = 'PDF'; f.setAttribute('aria-hidden', 'true'); f.tabIndex = -1; f.style.cssText = 'position:fixed;left:-3000px;top:0;width:1100px;height:900px;border:0;visibility:hidden';
+    try {
+      f.src = location.pathname + location.search; document.body.append(f); await new Promise((ok, no) => { f.onload = ok; f.onerror = no; setTimeout(() => no(new Error('The PDF could not be made. Check the connection and try again.')), 60000); });
+      const R = f.contentWindow.Reader; await R.ready; R.setValues(values()); await new Promise(ok => setTimeout(ok, 60)); const { blob } = await R.make(which); return new Blob([await blob.arrayBuffer()], { type: 'application/pdf' });
+    } finally { f.remove(); }
+  }
+  async function make(which) {
+      const other = which !== view, l = which === 'slides' ? slides : notes, back = here().id;
+      let pages; { if (other) setView(which); l.forEach(s => s.el.classList.add('on')); fit(); Ink.settle(); pages = jobs(l); if (which === 'slides') slides.forEach((s, i) => s.el.classList.toggle('on', i === at)); if (other) go(back); fit(); }
+      const blob = await Export.make({ pdf: DATA.pdf[which], map: DATA.map, lib: DATA.lib, pages, unit: l[0].w, title: `${DATA.title}: ${which}`, design: look.pdf ? look.lines : null }), name = `${DATA.slug}-${which}.pdf`; return { blob, name };
+  }
   async function hand(blob, name, text) { $('toast').hidden = true; if (!await Export.deliver(blob, name)) say(text, ['Save it', () => hand(blob, name, text)]); }
-  const backup = () => { const marks = {}; Ink.pages.forEach(P => { if (P.marks.length) marks[P.key] = P.marks; }); if (!Object.keys(marks).length && !own().length) { say('There are no marks to back up yet.'); return; } hand(new Blob([JSON.stringify({ app: 'open-aerodynamics', version: 1, section: DATA.slug, marks, pages: own(), values: values() })], { type: 'application/json' }), `${DATA.slug}-marks.json`, 'The backup is ready.'); };
+  const backup = () => { const marks = {}; Ink.pages.forEach(P => { if (P.marks.length) marks[P.key] = P.marks; }); const v = values(), done = Progress.of(DATA.slug); if (!Object.keys(marks).length && !own().length && !Object.keys(v.figs).length && !Object.keys(v.answers).length && !done.p.length && !done.done) { say('There is nothing to back up in this section yet.'); return; } hand(new Blob([JSON.stringify({ app: 'open-aerodynamics', version: 1, section: DATA.slug, marks, pages: own(), values: v, progress: done })], { type: 'application/json' }), `${DATA.slug}-backup.json`, 'The backup is ready.'); };
   $('file').onchange = async () => {
     const f = $('file').files[0]; $('file').value = ''; if (!f) return; let v; try { v = JSON.parse(await f.text()); } catch (e) { v = null; }
-    if (!v || v.app !== 'open-aerodynamics' || !v.marks) { say('This file is not a backup of marks.'); return; } if (v.section !== DATA.slug) { say('This backup belongs to another section.'); return; }
+    if (!v || v.app !== 'open-aerodynamics' || !v.marks) { say('This file is not a backup of this site, or it is damaged. Nothing was changed.'); return; } if (v.section !== DATA.slug) { say('This backup belongs to another section. Nothing was changed.'); return; }
+    let marks; try { marks = Object.fromEntries(Object.entries(plain(v.marks)).map(([k, l]) => [k, Ink.clean(l)])); } catch (e) { say('This backup is damaged. Nothing was changed.'); return; }
     // a page gets the marks of the file that it does not have yet, so nothing written since is lost
-    (Array.isArray(v.pages) ? v.pages : []).forEach(o => insert({ id: String(o.id), after: String(o.after) })); keepOwn(); renew();
-    const l = []; Ink.pages.forEach(P => { const have = new Set(P.marks.map(m => m.i)), add = Ink.clean(v.marks[P.key]).filter(m => !have.has(m.i)); if (add.length) l.push([P.key, [...P.marks, ...add]]); }); if (l.length) { Ink.change(l); Ink.settle(); } setValues(v.values); keepFigs(); say(l.length ? 'The marks of the backup are back.' : 'Everything in this backup is here already.');
+    const pages = insertAll(list(v.pages).map(o => ({ id: o.id, after: o.after, t: Date.now() }))); if (pages.length) { pages.forEach(s => gone.delete(s.id)); keepOwn(); for (const s of pages) await Ink.load(Ink.pages.get(s.id)); renew(); }
+    const l = []; let n = 0; Ink.pages.forEach(P => { const have = new Set(P.marks.map(m => m.i)), add = (marks[P.key] || []).filter(m => !have.has(m.i)); n += add.length; if (add.length) l.push([P.key, [...P.marks, ...add]]); }); if (l.length) { Ink.change(l); Ink.settle(); }
+    const o = plain(v.progress); (Array.isArray(o.p) ? o.p : []).filter(k => document.querySelector(`.prob[data-n="${+k}"]`)).forEach(k => Progress.solve(DATA.slug, +k)); if (o.done === true && !Progress.of(DATA.slug).done) { Progress.finish(DATA.slug, true); paintDone(); }
+    // answers and figures: what is empty here is filled, what differs is the reader's choice
+    const theirs = plain(v.values), some = (k, w) => (k ? `${k} ${w}${k > 1 ? 's' : ''}` : ''), fill = [], differ = [];
+    fields.forEach(i => { const x = text(plain(theirs.answers)[i.id]); if (x && x !== i.value) (i.value ? differ : fill).push({ name: `Problem ${i.closest('.prob').dataset.n}`, now: i.value, x, k: i.id, kind: 'answers' }); });
+    figs.forEach(F => { const x = plain(plain(theirs.figs)[F.key]); if (F.set && F.fits(x)) (changed(F) ? differ : fill).push({ name: 'Figure', now: F.says(F.S), x: F.says(x), k: F.key, kind: 'figs', v: x }); });
+    const put = l => { const t = Date.now(), w = { t, figs: {}, answers: {}, at: {} }; l.forEach(q => { w.at[q.k] = max(t, (at_[q.k] || 0) + 1); w[q.kind][q.k] = q.v || q.x; }); setValues(w); Ink.keep('+values', values()); }, end = more => { const w = [some(n, 'mark'), some(pages.length, 'page'), some(more.filter(q => q.kind === 'answers').length, 'answer'), some(more.filter(q => q.kind === 'figs').length, 'figure')].filter(Boolean); say(w.length ? `Added from the backup: ${w.join(', ')}.` : 'Nothing was added. Your work here stays as it is.'); };
+    if (fill.length) put(fill); if (!differ.length) { end(fill); return; }
+    const d = document.createElement('div'), p = document.createElement('p'), u = document.createElement('ul'); d.className = 'in'; p.textContent = 'Some of your answers or figures here differ from this backup. Which ones do you want?'; differ.forEach(q => { const e = document.createElement('li'); e.textContent = `${q.name}: now ${q.now}, in the backup ${q.x}`; u.append(e); });
+    const mine = button('Keep what is here now', () => { dlg.close(); end(fill); }), other = button('Take those of the backup', () => { dlg.close(); put(differ); end([...fill, ...differ]); }); mine.id = 'bMine'; other.id = 'bTheirs'; d.append(p, u, mine, ' ', other); show('Open a backup', d); mine.focus();
   };
 
   /* ---------- start ---------- */
@@ -1327,8 +1414,13 @@ const Progress = (() => {
   addEventListener('beforeprint', () => { $('notes').hidden = view !== 'notes'; $('slides').hidden = view !== 'slides'; });
   // undo goes to the page it changed only when that page is not on the screen
   const inView = k => { const s = sheets.find(x => x.id === k), r = s && s.p.getBoundingClientRect(); return !s || (r.height > 0 && r.bottom > 120 && r.top < innerHeight - 120); };
-  const ready = Ink.start(DATA.slug, ['+values', '+pages'], (what, key) => { if (what === 'full') say('Your last marks could not be saved on this device. Back them up to a file from the ••• menu.'); if (what === 'page' && key && !inView(key)) go(key, true); tools(); if (what === 'flip') say(Ink.state.tool === 'eraser' ? 'Eraser. Tap twice to go back.' : 'Back to writing.'); }, () => { const l = Ink.extras['+pages']; if (Array.isArray(l)) { l.forEach(o => insert(o)); layout(); } if (location.hash.startsWith('#x-')) go(location.hash.slice(1), false); }).then(() => { setValues(Ink.extras['+values']); return document.fonts ? document.fonts.ready : null; }).then(() => { layout(); Ink.settle(); tools(); });
-  window.Reader = { ready, go, jobs, figs, notes, slides, savePdf, here, addPage, dropPage, setLook, layout };      // for the checks in tools/
+  // another tab of this section has kept something: answers and figures are taken over at once, new pages when nobody is writing
+  async function fromTab(key) {
+    if (key === '+values') { setValues(Ink.extras[key]); return; } if (Ink.busy()) { setTimeout(() => fromTab(key), 1500); return; } const s = here(), y = s.el.getBoundingClientRect().top, l = insertAll(Ink.extras[key]); if (!l.length) return;
+    for (const q of l) await Ink.load(Ink.pages.get(q.id)); if (view === 'slides') at = slides.indexOf(s); renew(); if (view === 'notes') scrollBy(0, s.el.getBoundingClientRect().top - y); Ink.settle(); tools();
+  }
+  const ready = Ink.start(DATA.slug, ['+values', '+pages'], (what, key) => { if (what === 'extra') { fromTab(key); return; } if (what === 'full') say('Your last work could not be saved on this device. Back it up to a file from the ••• menu.'); if (what === 'page' && key && !inView(key)) go(key, true); tools(); if (what === 'flip') say(Ink.state.tool === 'eraser' ? 'Eraser. Tap twice to go back.' : 'Back to writing.'); }, () => { if (insertAll(Ink.extras['+pages']).length) layout(); if (location.hash.startsWith('#x-')) go(location.hash.slice(1), false); }).then(() => { setValues(Ink.extras['+values']); return document.fonts ? document.fonts.ready : null; }).then(() => { layout(); Ink.settle(); tools(); });
+  window.Reader = { ready, setValues, make, go, jobs, figs, notes, slides, savePdf, here, addPage, dropPage, setLook, layout };      // for the checks in tools/
 })();
 
 /* Finding the way, on every page: the list of all topics under the bar, the search, and on the home page the place in the menu. */
@@ -1377,5 +1469,5 @@ const Progress = (() => {
 (() => {
   const root = document.documentElement, dark = () => (root.dataset.theme || (matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light')) === 'dark', b = document.getElementById('bTheme');
   if (b) b.onclick = () => { root.dataset.theme = dark() ? 'light' : 'dark'; try { localStorage.setItem('theme', root.dataset.theme); } catch (e) { /* none */ } };
-  if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) navigator.serviceWorker.register(document.querySelector('meta[name=root]').content + 'sw.js').catch(() => {});
+  if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) navigator.serviceWorker.register(document.querySelector('meta[name=root]').content + 'sw.js').then(() => navigator.serviceWorker.ready).then(r => r.active.postMessage({ page: location.pathname })).catch(() => {});
 })();

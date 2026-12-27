@@ -29,29 +29,33 @@ const Ink = (() => {
   const chan = typeof BroadcastChannel === 'undefined' ? null : new BroadcastChannel('open-aerodynamics');
   const gone = new Map();              // pages that the reader removed: their marks are still to be written, and come back with the page
   const extras = {};                   // other things to keep with the section, such as the values of its figures: { key: value }
+  const merges = {};                   // { key: (kept, mine) => both }: how the work of two open tabs of a section comes together, for what is not a page
+  const both = (k, a, b) => (merges[k] ? merges[k](a, b) : b), pending = k => { try { return JSON.parse(localStorage.getItem(ROOM + prefix + k) || 'null'); } catch (e) { return null; } };
   const valueOf = k => (k.startsWith('+') ? extras[k] : { t: Date.now(), marks: (pages.get(k) || gone.get(k) || { marks: [] }).marks });
   function keep(k) { dirty.add(k); clearTimeout(timer); timer = setTimeout(flush, 300); }
   async function flush() {
     const l = [...dirty]; if (!l.length) return; dirty.clear(); clearTimeout(timer);
     try {
-      const v = l.map(k => [k, valueOf(k)]), t = (await open()).transaction('ink', 'readwrite'); v.forEach(([k, x]) => t.objectStore('ink').put(x, prefix + k));
+      const v = l.map(k => [k, valueOf(k)]), t = (await open()).transaction('ink', 'readwrite'); s = t.objectStore('ink');
+      // read and written in one transaction, so that nothing another tab has kept in the meantime is lost
+      v.forEach(([k, x]) => { if (!merges[k]) { s.put(x, prefix + k); return; } const g = s.get(prefix + k); g.onsuccess = () => { const y = both(k, both(k, g.result, pending(k)), x); s.put(y, prefix + k); if (!dirty.has(k)) extras[k] = y; }; });
       await new Promise((ok, no) => { t.oncomplete = ok; t.onabort = t.onerror = () => no(t.error); });
       l.forEach(k => { if (!dirty.has(k)) try { localStorage.removeItem(ROOM + prefix + k); } catch (e) { /* none */ } }); if (chan) chan.postMessage({ prefix, keys: l });
       if (!asked && navigator.storage && navigator.storage.persist) { asked = true; navigator.storage.persist().catch(() => {}); }
     } catch (e) { l.forEach(k => dirty.add(k)); onChange('full'); }
   }
   // A page that is closing may not finish a write to the database. What is still open goes to localStorage at once.
-  function leave() { dirty.forEach(k => { try { localStorage.setItem(ROOM + prefix + k, JSON.stringify(valueOf(k))); } catch (e) { /* no room: the write below may still arrive */ } }); flush(); }
+  function leave() { dirty.forEach(k => { try { localStorage.setItem(ROOM + prefix + k, JSON.stringify(both(k, pending(k), valueOf(k)))); } catch (e) { /* no room: the write below may still arrive */ } }); flush(); }
   addEventListener('pagehide', leave); document.addEventListener('visibilitychange', () => { if (document.hidden) leave(); });
   async function read(k) {
     let v = null; try { v = await wait((await open()).transaction('ink').objectStore('ink').get(prefix + k)); } catch (e) { /* no database */ }
-    try { const q = JSON.parse(localStorage.getItem(ROOM + prefix + k) || 'null'); if (q && (!v || !(v.t > q.t))) { v = q; keep(k); } } catch (e) { /* none */ }
+    try { const q = JSON.parse(localStorage.getItem(ROOM + prefix + k) || 'null'); if (q && merges[k]) { v = both(k, v, q); extras[k] = v; keep(k); } else if (q && (!v || !(v.t > q.t))) { v = q; keep(k); } } catch (e) { /* none */ }
     return v;
   }
-  if (chan) chan.onmessage = async e => { if (e.data.prefix !== prefix) return; for (const k of e.data.keys) { const P = pages.get(k); if (P && !dirty.has(k) && !(active && active.P === P)) { const v = await read(k); if (v) { P.marks = clean(v.marks); settle(P); draw(P); } } } onChange(); };
+  if (chan) chan.onmessage = async e => { if (e.data.prefix !== prefix) return; for (const k of e.data.keys) { if (merges[k]) { extras[k] = both(k, await read(k), extras[k]); onChange('extra', k); continue; } const P = pages.get(k); if (P && !dirty.has(k) && !(active && active.P === P)) { const v = await read(k); if (v) { P.marks = clean(v.marks); settle(P); draw(P); } } } onChange(); };
   const num = x => (typeof x === 'number' && isFinite(x) && abs(x) < 1e5 ? x : 0);
   // marks from storage or from a file, with everything in them checked
-  const clean = l => (Array.isArray(l) ? l : []).filter(m => m && TYPES.includes(m.t) && Array.isArray(m.p) && m.p.length && (m.t !== 'tx' || (typeof m.x === 'string' && m.x.trim()))).map(m => ({ i: String(m.i || id()).slice(0, 24), t: m.t, c: COLORS[m.t].includes(m.c) ? m.c : COLORS[m.t][0], w: min(120, max(0.5, num(m.w))), p: m.p.map(q => q.slice(0, 3).map(num)), ...(m.s ? { s: 1 } : {}), ...(m.d === 'dash' || m.d === 'dot' ? { d: m.d } : {}), ...(m.t === 'tx' ? { x: m.x.slice(0, 2000) } : {}), ...(m.b ? { b: String(m.b).slice(0, 24), y: num(m.y) } : {}) }));
+  const clean = l => (Array.isArray(l) ? l : []).filter(m => m && TYPES.includes(m.t) && Array.isArray(m.p) && m.p.length && m.p.every(q => Array.isArray(q) && q.length > 1) && (m.t !== 'tx' || (typeof m.x === 'string' && m.x.trim()))).map(m => ({ i: String(m.i || id()).slice(0, 24), t: m.t, c: COLORS[m.t].includes(m.c) ? m.c : COLORS[m.t][0], w: min(120, max(0.5, num(m.w))), p: m.p.map(q => q.slice(0, 3).map(num)), ...(m.s ? { s: 1 } : {}), ...(m.d === 'dash' || m.d === 'dot' ? { d: m.d } : {}), ...(m.t === 'tx' ? { x: m.x.slice(0, 2000) } : {}), ...(m.b ? { b: String(m.b).slice(0, 24), y: num(m.y) } : {}) }));
   const id = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
 
   /* ---------- the outline of a mark, as the d of a path ---------- */
@@ -328,7 +332,7 @@ const Ink = (() => {
   const saveLook = () => { try { localStorage.setItem('oa-ink2', JSON.stringify(Object.fromEntries(Object.keys(LOOK).map(t => [t, state[t]])))); } catch (e) { /* none */ } };
   function readLook() { const v = JSON.parse(localStorage.getItem('oa-ink2') || '{}'); for (const t in LOOK) { const o = v[t] || {}, s = state[t]; if (COLORS[t] && COLORS[t].includes(o.c)) s.c = o.c; if (WIDTHS[t] && WIDTHS[t][o.w]) s.w = o.w; if (['', 'dash', 'dot'].includes(o.d) && 'd' in s) s.d = o.d; if (KINDS.includes(o.k)) s.k = o.k; if (o.m === 'part' || o.m === 'whole') s.m = o.m; } }
   return {
-    state, COLORS, WIDTHS, KINDS, OPACITY, pages, attach, outline, words, boxOf, token, css, change, extras, picked, remove, repeat, restyle,
+    state, COLORS, WIDTHS, KINDS, OPACITY, pages, attach, outline, words, boxOf, token, css, change, extras, merges, picked, remove, repeat, restyle,
     // made() runs when the extras are known and before the marks are read: it can add the reader's own pages
     async start(name, keys, tell, made) {
       prefix = name + '/'; onChange = tell; try { state.pencil = sessionStorage.getItem('oa-pencil') === '1'; readLook(); } catch (e) { /* none */ }
