@@ -1,0 +1,64 @@
+{
+ "try": [
+  "All lengths double, and the shape stays the same. The lowest \\(C_p\\) stays at \\(-0.59\\), because it does not depend on the size.",
+  "The sink takes in all the air of the source. So the streamline that separates the two flows has to come back to the axis behind the sink.",
+  "A circle. The lowest \\(C_p\\) tends to \\(-3\\), the value of the cylinder. In the figure it reaches about \\(-2.8\\) at the smallest \\(L\\) with a sink and the strongest source.",
+  "They are the same, because the oval and its flow are symmetric. The pressures at the front and at the back balance, so the drag is zero. A real oval has drag, from friction and from its wake."
+ ],
+ "judge": [
+  {
+   "ask": "A program for steady potential flow of constant density reports \\(C_p=1.3\\) at a point near the nose of a body. What do you do?",
+   "choices": [
+    {
+     "text": "Accept it. The pressure at a blunt nose is high.",
+     "reply": "It is highest at the stagnation point, and there \\(C_p\\) is 1. There is no speed lower than zero."
+    },
+    {
+     "text": "Accept it if the stream is fast enough.",
+     "reply": "The speed raises the pressure, but also \\(q_\\infty\\). The highest \\(C_p\\) stays 1."
+    },
+    {
+     "text": "Look for an error in the program.",
+     "reply": "With \\(C_p=1-(V/V_\\infty)^2\\) no value above 1 is possible.",
+     "right": true
+    }
+   ]
+  },
+  {
+   "ask": "A long strut is modeled by sources and sinks. The theory gives no drag, but a wind-tunnel test does. Which part of the computed pressures would you still use?",
+   "choices": [
+    {
+     "text": "None. A theory that misses the drag is wrong everywhere.",
+     "reply": "The drag comes from friction and from the wake. On the front part, where the boundary layer is thin, the pressures are good."
+    },
+    {
+     "text": "Those on the front part, where the boundary layer is thin and attached.",
+     "reply": "There the outer flow hardly feels the boundary layer. Near the tail the computed rise to \\(C_p=1\\) does not occur in the test.",
+     "right": true
+    },
+    {
+     "text": "Those near the tail, because the flow has settled there.",
+     "reply": "There the error is largest. The boundary layer has grown, and it often separates before the end of the body."
+    }
+   ]
+  },
+  {
+   "ask": "A car on a road is modeled by sources and sinks in a uniform stream along the road. The model has no road yet. How do you add it?",
+   "choices": [
+    {
+     "text": "With mirror images below the road, of the opposite sign.",
+     "reply": "Then the vertical velocities add up at the road, and air passes through it. The opposite sign belongs to vortices."
+    },
+    {
+     "text": "With mirror images below the road, of the same sign.",
+     "reply": "By symmetry the vertical velocities cancel at the road, so the road is a streamline.",
+     "right": true
+    },
+    {
+     "text": "Not at all. The stream is already parallel to the road.",
+     "reply": "The stream is, but the sources and sinks also send air up and down. Without images it passes through the road."
+    }
+   ]
+  }
+ ]
+}

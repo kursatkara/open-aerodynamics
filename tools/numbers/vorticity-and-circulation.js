@@ -18,4 +18,7 @@ module.exports = ({ FIG, v, near, shown, mid, answers }) => {
   const r5 = r1 * sqrt(1.5e-5 / 200), V5 = 0.02 / (2 * PI) * V1 * r1 / r5; shown('p5.r', 1000 * r5); shown('p5.V', V5);
   { const A = [[20, -90], [50, -20]]; let S2 = 0, O2 = 0; for (let i = 0; i < 2; i++) for (let j = 0; j < 2; j++) { S2 += ((A[i][j] + A[j][i]) / 2) ** 2; O2 += ((A[i][j] - A[j][i]) / 2) ** 2; } shown('p6.w', A[1][0] - A[0][1]); shown('p6.Q', (O2 - S2) / 2); near(S2, 1600, 1e-9, 'S squared'); near((O2 - S2) / 2, 20 * -20 + 90 * 50, 1e-9, 'determinant'); }
   answers([[600, -1.2], [30 / (2 * PI), 3.75], [V3, p3], [q[0], -q[1]], [1000 * r5, V5], [140, 4100]]);
+  // concepts.json: the numbers typed in the answers to "Try this". The element u = ay, v = bx with a = 1, b = 0; two cores; the distance at which the models agree
+  { near(-1, FIG.vort.near(1, 0).w, 1e-9, 'vorticity of the shear flow'); near(0, FIG.vort.near(1, 1).w, 1e-9, 'no rotation for a = b'); near(29.6, 260 / (2 * PI) * (1 - exp(-r1 * r1 / 4)), 0.05, 'largest speed, core 1 m'); near(59.2, 260 / (2 * PI * 0.5) * (1 - exp(-r1 * r1 / 4)), 0.05, 'largest speed, core 0.5 m'); near(exp(-r1 * r1), 0, 0.01, 'difference of the models at two core radii');
+    const drop = rc => { const { V } = FIG.vort.core(260, rc); return 1.225 * (mid(r => V(r) ** 2 / r, 1e-9, 100, 400000) + (260 / (2 * PI)) ** 2 / 2e4); }; near(drop(0.5) / drop(1), 4, 0.01, 'pressure drop with half the core'); }
 };

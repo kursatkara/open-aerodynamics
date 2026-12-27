@@ -84,5 +84,61 @@
   "credit": "Clouds behind the island of Rishiri, Japan, seen from the Space Shuttle in 2001. Photo: NASA, STS100-710-182 (cropped).",
   "text": "<p>The wind blows from the bottom of the picture to the top, past a volcanic island that stands higher than the clouds. Behind it the clouds show the <b>wake</b>: a row of vortices that turn alternately to the left and to the right.</p><p>On average the air in the wake is slower than the air beside it. The momentum that is missing there is the drag of the island. This section finds such a force without looking at the flow on the island itself.</p>",
   "ask": "Sketch a control volume around the island. Where does the air enter, and where does it leave with less momentum?"
- }
+ },
+ "judge": [
+  {
+   "ask": "The jet of a table fan moves at 10 m/s through a room where the air is at rest. A classmate uses Bernoulli’s equation from the room to the jet, and finds that the pressure in the jet is 61 Pa lower than in the room. What do you say?",
+   "choices": [
+    {
+     "text": "It is right, because the speed is low and friction is small.",
+     "reply": "The fan stands between the two places and adds energy. The total pressure is higher in the jet than in the room."
+    },
+    {
+     "text": "It is wrong. The pressure in the jet is almost that of the room.",
+     "reply": "A free jet with straight streamlines takes the pressure of the air around it. The 61 Pa are extra total pressure from the fan.",
+     "right": true
+    },
+    {
+     "text": "It is wrong. The pressure in the jet is 61 Pa higher than in the room.",
+     "reply": "Such a jet would spread to the sides at once. The total pressure is higher by 61 Pa, the static pressure is not."
+    }
+   ]
+  },
+  {
+   "ask": "A student measures the speed in the wake a tenth of a chord behind an airfoil, and takes the drag from the missing momentum alone, as if the pressure were \\(p_\\infty\\). What do you check first?",
+   "choices": [
+    {
+     "text": "The static pressure where the speed was measured.",
+     "reply": "So close behind the body it differs from \\(p_\\infty\\), and then it is a part of the balance. Farther downstream it can be left out.",
+     "right": true
+    },
+    {
+     "text": "The friction on the surface of the airfoil, which is missing.",
+     "reply": "It is not missing. Friction has already slowed the air that arrives in the wake."
+    },
+    {
+     "text": "The flow close to the nose of the airfoil.",
+     "reply": "The balance needs the flow only on the control surface. This is its advantage."
+    }
+   ]
+  },
+  {
+   "ask": "An advertisement says that a propeller of 0.25 m diameter gives a thrust of 10 N in hover, in free air at sea level, with a power of 50 W at its shaft. Do you believe it?",
+   "choices": [
+    {
+     "text": "Yes, if the blades are very good.",
+     "reply": "Even a disk without any losses needs 91 W for this thrust. Good blades come close to this limit but cannot pass it."
+    },
+    {
+     "text": "That depends on the number of blades.",
+     "reply": "The limit from momentum and energy does not contain the blades. It holds for any number of them."
+    },
+    {
+     "text": "No. It is less than the ideal power.",
+     "reply": "The ideal disk needs \\(P=T^{3/2}/\\sqrt{2\\rho A}=91\\) W. A real propeller needs more.",
+     "right": true
+    }
+   ]
+  }
+ ]
 }

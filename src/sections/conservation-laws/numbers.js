@@ -2,6 +2,7 @@
    practice.json. tools/numbers/conservation-laws.js compares them with independent calculations. */
 module.exports = ({ FIG }) => {
   const { f, disk: { induced } } = FIG, { PI, sqrt, sin, cos } = Math, v = {}, put = (k, x, d) => { v[k] = f(x, d); };
+  put('duct.Q', 0.5 * 10, 1); put('duct.m', 1.225 * 0.5 * 10, 2); put('duct.V', 0.5 * 10 / 0.2, 0);
   put('e1.th', 8 / 6, 2); put('e1.D', 1.225 * 225 * 0.008 / 6, 3);
   { const w = induced(50, 2000 / PI); put('e2.v', w, 2); put('e2.P', 2000 * (50 + w) / 1000, 1); put('e2.eta', 50 / (50 + w), 3); }
   { const p = 499 * (625 - 16), A = PI / 4 * 0.0025, m = 998 * 25 * PI / 4 * 0.0004; put('p1.p', p / 1000, 1); put('p1.m', m, 3); put('p1.pA', p * A, 1); put('p1.dm', 21 * m, 1); put('p1.F', p * A - 21 * m, 1); }

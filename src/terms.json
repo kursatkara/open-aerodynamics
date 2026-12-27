@@ -217,6 +217,18 @@
   "at": "similarity-and-atmosphere#n-numbers"
  },
  {
+  "term": "Viscosity",
+  "also": [
+   "dynamic viscosity",
+   "kinematic viscosity",
+   "viscous",
+   "internal friction",
+   "shear stress"
+  ],
+  "says": "The friction inside a fluid. When one layer slides over another, the friction force per area is the viscosity times the change of the speed per distance across the layers.",
+  "at": "similarity-and-atmosphere#n-dimension"
+ },
+ {
   "term": "Mach number",
   "also": [
    "ma",

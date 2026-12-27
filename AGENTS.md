@@ -71,7 +71,7 @@ For people and AI agents who edit this repository.
   numbers, `tools/numbers/start.js` checks them, `questions.json` holds the questions of the last page.
 - `concepts.json` in a section (four sections so far): `questions` for the page `n-questions`, asked before the explanation, with a reply to every
   choice and one that is right, `photo` (a picture of a real flow for the page `n-photo`; the file is `src/photos/<slug>.jpg`, the credit names the
-  source, and `THIRD-PARTY.md` lists it), and `try`, the answers to "Try this". `{{questions}}` puts them on the page.
+  source, and `THIRD-PARTY.md` lists it), and `try`, one answer to each prompt of "Try this" (a list of lists when a section has two such pages; the build compares the numbers). `{{questions}}` puts them on the page.
   `judge` holds two or three questions of judgment for the page `n-judge` ("Judge the result", before the practice problems, `{{judge}}`): a result, a plot
   or a claim, and the reader decides whether to trust it, which model to use or what to check next. They are not a second set of definitions or sums.
 - `level` of a problem in `practice.json`: `warm-up`, `standard`, `challenge` or `design`. A problem keeps its number after it is published, because the

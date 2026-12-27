@@ -1,0 +1,70 @@
+{
+ "try": [
+  [
+   "It becomes about 8 times narrower. The factor \\(1/\\sqrt N\\) alone gives 6.3. The rest comes from \\(t\\), which falls from 2.78 to 1.97.",
+   "With the preset set of readings, from \\(N=8\\) on. As a mean over many sets it happens when the half width falls below the bias, at about \\(N=7\\). A narrow interval shows only that the random error is small.",
+   "In 5 of the 60 sets. In the long run it is 1 of 20, which would be 3 of 60. Such a small count varies."
+  ],
+  [
+   "It lies farther from zero. Its standard deviation is \\(\\sigma_u\\sqrt{2T_u/T}\\), which is 0.14 for \\(T_u=1\\) s and 0.32 for 5 s, because the record holds fewer independent values.",
+   "With the preset set of random numbers nowhere. Over many sets the mean is outside for about 5% of the time.",
+   "Compute the autocorrelation of the signal and integrate it to its first zero. The record must be much longer than the result."
+  ]
+ ],
+ "judge": [
+  {
+   "ask": "Behind a cylinder there is a region where the air flows back toward the body. You want the size and the direction of the velocity there. Which method do you choose?",
+   "choices": [
+    {
+     "text": "A Pitot-static tube.",
+     "reply": "It measures correctly only if the air comes from the front, within some degrees. Here the direction is unknown and changes."
+    },
+    {
+     "text": "A single hot wire.",
+     "reply": "The wire is cooled in the same way by air from the front and from behind. It cannot tell reversed flow."
+    },
+    {
+     "text": "Particle image velocimetry.",
+     "reply": "The displacement of the particles has a direction, so reversed flow is measured like any other.",
+     "right": true
+    }
+   ]
+  },
+  {
+   "ask": "Two tunnels test the same airfoil at the same angle. They report \\(c_l=0.652\\pm0.004\\) and \\(0.671\\pm0.004\\), 95% intervals from repeated readings. What do you do next?",
+   "choices": [
+    {
+     "text": "Compare Reynolds number, transition, wall corrections and the zero of the angle.",
+     "reply": "The difference of 0.019 is much larger than the scatter. Something that is the same in all readings of one tunnel must be different.",
+     "right": true
+    },
+    {
+     "text": "Take many more readings in both tunnels.",
+     "reply": "This makes the intervals narrower, but they are already too narrow to explain the difference. More readings do not remove a systematic error."
+    },
+    {
+     "text": "Use the mean of the two values, 0.662, with \\(\\pm0.003\\).",
+     "reply": "This treats the difference as chance. The intervals do not even touch, so at least one of them leaves out an error."
+    }
+   ]
+  },
+  {
+   "ask": "A student sets the same fan speed in every run and reports the same air speed for all of them. Between the runs a small model was replaced by a large one. Do you trust the air speed?",
+   "choices": [
+    {
+     "text": "Yes, the fan moves the same volume of air at the same number of turns.",
+     "reply": "The volume also depends on the pressure losses in the circuit, and a large model raises them."
+    },
+    {
+     "text": "No. It has to come from the measured pressure drop of the contraction.",
+     "reply": "This difference gives \\(q\\) in the test section, whatever the fan does. The blockage of the large model needs a correction as well.",
+     "right": true
+    },
+    {
+     "text": "No. It has to come from the power of the motor.",
+     "reply": "The power depends on the same losses and on the density. It is no better than the fan speed."
+    }
+   ]
+  }
+ ]
+}

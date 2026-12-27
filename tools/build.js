@@ -106,7 +106,8 @@ function section(S, set) {
     const d = pick(FIG.list, k, 'figure'), s = FIG.initial(k), url = d.specs && `<p class="online">Change the values at <a href="${live}">${live.replace('https://', '')}</a></p>`;
     return `<figure data-fig="${k}" data-b="${b}"><svg viewBox="0 0 ${d.w} ${d.h}" role="img" aria-label="${esc(d.label)}">${FIG.svg(k, s)}</svg>${d.specs ? `<div class="rail">${url}</div>` : ''}</figure>`;
   }
-  const dialogs = [], more = B ? { questions: B.questions[S.slug] } : has(dir + 'concepts.json') ? JSON.parse(rd(dir + 'concepts.json')) : null; if (more && more.try) dialogs.push(`<template id="try"><ol>${more.try.map(t => `<li>${t}</li>`).join('')}</ol></template>`);
+  const dialogs = [], more = B ? { questions: B.questions[S.slug] } : has(dir + 'concepts.json') ? JSON.parse(rd(dir + 'concepts.json')) : null; // answers to "Try this": a list, or a list of lists when the section has several such pages, in their order
+  const tries = !more || !more.try ? [] : Array.isArray(more.try[0]) ? more.try : [more.try]; let tried = 0; tries.forEach((l, i) => dialogs.push(`<template id="try${i || ''}"><ol>${l.map(t => `<li>${t}</li>`).join('')}</ol></template>`));
   function problem(n, name) {
     const p = pick(probs, n - 1, 'problem');
     dialogs.push(`<template id="hints${n}">${p.hints.map(h => `<p>${h}</p>`).join('')}</template><template id="sol${n}">${p.solution}</template>`);
@@ -121,11 +122,12 @@ function section(S, set) {
       .replace(/<div class="(eq|key|lines|space[^"]*)">/g, (m, c, i, all) => `<div class="${c}" data-b="${name(c + all.slice(i, all.indexOf('</div>', i)).replace(/ data-b="[^"]*"/g, ''))}">`);
     h = refs(h.replace(/\{\{(eq|tex|fig|prob):([\w-]+)\}\}/g, (m, t, k) => (t === 'fig' ? figure(k, name('fig' + k)) : t === 'prob' ? problem(+k, name) : eq(k, t === 'eq', name('eq' + k))))).replace(/\{\{notebook\}\}/g, () => colab(S.notebook)).replace('{{more}}', () => B.more(S)).replace('{{questions}}', () => quiz(more.questions, t => ` data-b="${name('ask' + t)}"`)).replace('{{judge}}', () => quiz(more.judge, t => ` data-b="${name('judge' + t)}"`));
     if (more && more.photo) h = h.replace('{{photo}}', () => { const q = more.photo, src = asset(`photo-${S.slug}.jpg`, fs.readFileSync(path.join(ROOT, `src/photos/${S.slug}.jpg`))); return `<figure class="photo" data-b="${name('photo')}"><img src="../${src}" alt="${esc(q.alt)}"><figcaption class="note">${q.credit}</figcaption></figure>${q.text}<p class="problem">${q.ask}</p>`; });
-    if (more && more.try) h = h.replace('>Try this</h3>', '>Try this <button type="button" class="btn" id="bTry">Answers</button></h3>');
+    if (tried < tries.length && />Try this<\/h3>/.test(h)) { const asks = (h.split('>Try this</h3>')[1].match(/<ol[^>]*>([\s\S]*?)<\/ol>/) || ['', ''])[1].split('<li').length - 1; if (asks !== tries[tried].length) throw new Error(`${S.slug}: ${asks} prompts and ${tries[tried].length} answers on ${id}`); h = h.replace('>Try this</h3>', `>Try this <button type="button" class="btn" id="bTry${tried || ''}">Answers</button></h3>`); tried++; }
     h = h.replace(/(<div class="lines"[^>]*>(?:<span>[^<]*<\/span>)?)(?=<\/div>)/g, '$1' + RULES);
     const need = BEFORE[S.slug]; if (id === 'n-idea' && need) h = h.replace(/(<dt>Before you start<\/dt><dd>)([\s\S]*?)(<\/dd>)/, (m, a, t, b) => { for (const k in need) { if (t.split(k).length !== 2) throw new Error(`${S.slug}: "${k}" is not once in what comes before`); t = t.replace(k, `<a class="need" href="${need[k].replace(/^([\w-]+)/, '$1.html')}">${k}</a>`); } return a + t + b; });
     pages.push({ cls, id, title, slide: cls.startsWith('slide'), html: val(h) });
   }
+  if (tried !== tries.length) throw new Error(`${S.slug}: more lists of answers than pages with "Try this"`);
   const notes = pages.filter(p => !p.slide), slides = pages.filter(p => p.slide), ids = new Set(pages.map(p => p.id)); if (ids.size !== pages.length) throw new Error(S.slug + ': two pages have the same id');
   const wrap = l => l.map((p, i) => `<div class="sheet"><section class="${p.cls}" id="${p.id}" aria-label="${esc(p.title)}">${p.html}${p.slide ? `<span class="sno">${i + 1}</span>` : `<p class="pfoot"><span>${S.title} · ${site.name}</span><span>${i + 1}</span></p>`}</section></div>`).join('\n');
   const toc = l => l.map(p => `<li><a href="#${p.id}">${p.title}</a></li>`).join('');

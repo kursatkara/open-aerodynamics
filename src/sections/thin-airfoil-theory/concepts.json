@@ -1,0 +1,65 @@
+{
+ "try": [
+  "All coefficients but \\(A_0=\\alpha\\) are zero, so \\(c_l=2\\pi\\alpha\\) and \\(c_{m,c/4}=0\\). At \\(4^\\circ\\) the lift coefficient is 0.439. Only at \\(\\alpha=0\\) is there no load at all.",
+  "The lift coefficient is 0.503, all of it from camber. The load is symmetric about midchord, so it acts there, and \\(c_{m,c/4}=-0.126\\).",
+  "The dashed part adds \\(2\\pi\\alpha\\), 0.439 at \\(4^\\circ\\). The moment about the quarter chord stays at \\(-0.126\\). The center of pressure moves forward, from 0.50 to 0.38 at \\(4^\\circ\\).",
+  "At \\(4^\\circ\\) with 2% camber \\(c_l\\) rises from 0.649 to 0.772, and \\(c_{m,c/4}\\) goes from \\(-0.045\\) to \\(-0.091\\). The slope near the trailing edge becomes steeper, and it counts most.",
+  "At \\(-2.08^\\circ\\). A couple is left, with \\(c_m=-0.053\\) about every point. The center of pressure is infinitely far away."
+ ],
+ "judge": [
+  {
+   "ask": "A NACA 2412 is at \\(\\alpha=14^\\circ\\) and \\(Re=3\\times10^6\\). Thin airfoil theory gives \\(c_l=1.76\\). What do you do with this number?",
+   "choices": [
+    {
+     "text": "Use it. The theory agrees with tests within about 1%.",
+     "reply": "This holds for the lift slope of the NACA 0012 in attached flow. At \\(14^\\circ\\) the airfoil is close to its stall, which the theory does not contain."
+    },
+    {
+     "text": "Reduce it a little for the thickness, and use it.",
+     "reply": "Without friction, thickness raises the lift. What is missing at this angle is the effect of the boundary layer, and it has no simple factor."
+    },
+    {
+     "text": "Reject it, and look for a test or a method with a boundary layer.",
+     "reply": "Close to the stall the boundary layer decides the lift. The theory gives a straight line at every angle.",
+     "right": true
+    }
+   ]
+  },
+  {
+   "ask": "You want to use \\(c_l=2\\pi\\alpha\\) for a NACA 0012 at \\(Re=6\\times10^6\\), between \\(-6^\\circ\\) and \\(6^\\circ\\), and you allow an error of 5%. Which measurement supports this?",
+   "choices": [
+    {
+     "text": "The largest lift coefficient, {{v:d.max}}.",
+     "reply": "It belongs to \\({{v:d.amax}}^\\circ\\), far outside of the range, and the theory says nothing about it."
+    },
+    {
+     "text": "The slope of the measured lift curve in this range, {{v:d.meas}} per degree.",
+     "reply": "The theory gives {{v:d.th}}. This is the quantity, the range and the Reynolds number that you need. At another \\(Re\\) it has to be checked again.",
+     "right": true
+    },
+    {
+     "text": "The drag coefficient, which is only about 0.008.",
+     "reply": "A small drag is a sign of attached flow, but it does not measure the lift. The theory gives no drag at all."
+    }
+   ]
+  },
+  {
+   "ask": "For the NACA 0012 the test gives a lift slope of {{v:d.meas}} per degree, thin airfoil theory {{v:d.th}}, and a panel method with the true thickness {{v:d.pan}}. What follows?",
+   "choices": [
+    {
+     "text": "Thin airfoil theory describes the flow better, because it is closer to the test.",
+     "reply": "It leaves out the thickness and the boundary layer. For this airfoil the two errors nearly cancel."
+    },
+    {
+     "text": "Two errors of thin airfoil theory nearly cancel. For another airfoil or \\(Re\\) they may not.",
+     "reply": "Thickness raises the slope and the boundary layer lowers it. The panel method contains only the first of the two.",
+     "right": true
+    },
+    {
+     "text": "The panel method has a programming error, because it uses the true shape.",
+     "reply": "The true shape does not make a flow without friction real. The difference is the effect of the boundary layer."
+    }
+   ]
+  }
+ ]
+}
