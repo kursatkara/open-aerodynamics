@@ -1,0 +1,63 @@
+{
+ "judge": [
+  {
+   "ask": "On a smooth flat plate with constant pressure, transition is measured at \\(Re_x=1.8\\times10^6\\). The \\(e^N\\) method with \\(N=9\\) gives \\(3.2\\times10^6\\). What do you conclude?",
+   "choices": [
+    {
+     "text": "The computed growth rates are too small.",
+     "reply": "The growth of the waves is the same in every tunnel. What differs is how large they are at the start, and this is hidden in \\(N\\)."
+    },
+    {
+     "text": "The critical Reynolds number is lower in this tunnel.",
+     "reply": "The critical value belongs to the profile, and the profile of the plate is the same here. It says where waves begin to grow, not where transition is."
+    },
+    {
+     "text": "The disturbances in this tunnel are larger than in a quiet one. \\(N\\approx6\\) describes this tunnel, and may not be used for flight.",
+     "reply": "The largest \\(N\\) at \\(1.8\\times10^6\\) is 6. Waves that start larger need less growth. The value belongs to the tunnel, not to the plate.",
+     "right": true
+    }
+   ]
+  },
+  {
+   "ask": "A wall-resolved large-eddy simulation of a flat plate has a perfectly smooth stream at the inflow. The layer is still laminar at \\(Re_x=10^7\\). The author writes that the plate stays laminar up to this value. Do you accept this?",
+   "choices": [
+    {
+     "text": "No. The simulation has nothing to amplify. It has to be repeated with stated disturbances at the inflow.",
+     "reply": "Linear theory gives \\(N\\approx12\\) already at half of this distance. The waves grow, but from almost zero. The result says what the disturbances were, not where transition is in a real stream.",
+     "right": true
+    },
+    {
+     "text": "Yes. The equations of motion were solved with a fine grid, so the result is correct.",
+     "reply": "It may be a correct solution, but for a stream without disturbances. No tunnel and no flight has one, so the statement about the plate does not follow."
+    },
+    {
+     "text": "No. The grid is too coarse, and a finer one will show transition.",
+     "reply": "A finer grid makes numerical errors smaller, and with them the only disturbances that are left. The layer would stay laminar at least as long."
+    }
+   ]
+  },
+  {
+   "ask": "A wing with a sweep of \\(35^\\circ\\) is designed with a falling pressure up to 60% of the chord. A calculation for plane waves shows almost no growth up to there. What can still end the laminar flow before 60%?",
+   "choices": [
+    {
+     "text": "Nothing that grows in the layer: a falling pressure calms all waves.",
+     "reply": "It calms the waves of Tollmien and Schlichting. On a swept wing the same falling pressure drives the crossflow, which has an instability of its own."
+    },
+    {
+     "text": "Crossflow vortices, which the calculation does not contain.",
+     "reply": "The crossflow profile has a point of inflection and is unstable without help of friction. Above about \\(25^\\circ\\) to \\(30^\\circ\\) of sweep it usually decides, and a falling pressure makes it stronger.",
+     "right": true
+    },
+    {
+     "text": "The waves of Tollmien and Schlichting, because a falling pressure amplifies them.",
+     "reply": "A falling pressure makes the profile full and damps these waves. A rising pressure amplifies them."
+    }
+   ]
+  }
+ ],
+ "try": [
+  "The frequency of the wave is fixed, but the layer grows. Measured with the thicker layer the wave becomes shorter and shorter, until it leaves the region of growth through the upper branch of the neutral curve. The wave with \\(F=40\\times10^{-6}\\) grows from \\(Re_x=0.48\\) to 2.0 million and reaches \\(N=6.1\\).",
+  "\\(F=26\\times10^{-6}\\), at \\(Re_x\\approx3.2\\) million. Lower frequencies reach \\(N=9\\) later, because they begin to grow later. From \\(F=28\\times10^{-6}\\) on the waves decay before they reach it.",
+  "\\(N=6\\) is reached at \\(Re_x\\approx1.8\\) million, 1.4 million earlier. The first wave there has a higher frequency, \\(F\\approx38\\times10^{-6}\\). So transition comes after 57% of the distance."
+ ]
+}

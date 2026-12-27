@@ -1,0 +1,64 @@
+{
+ "judge": [
+  {
+   "ask": "A model of a smooth round mast has \\(c_d=1.2\\) in a tunnel at \\(Re=10^5\\). The full-size mast works at \\(Re=2\\times10^6\\). An engineer uses 1.2 for it, because blunt bodies have mostly pressure drag, which does not depend on viscosity. What do you say?",
+   "choices": [
+    {
+     "text": "Accept it. Only friction depends on the Reynolds number.",
+     "reply": "The pressure drag depends on where the layer separates, and this depends on whether the layer is laminar or turbulent. So the Reynolds number decides."
+    },
+    {
+     "text": "Correct it with the friction law of a plate, \\(C_f\\sim Re^{-1/5}\\).",
+     "reply": "Friction is only a few percent of the drag of a cylinder. The law of the plate says nothing about the wake."
+    },
+    {
+     "text": "Reject it. The drag crisis lies between the two values, so the test does not represent the mast.",
+     "reply": "At \\(10^5\\) the layer separates while laminar, at \\(2\\times10^6\\) it is turbulent before it separates. The coefficient is then much lower for a smooth mast. The test needs the right \\(Re\\), or data for this range.",
+     "right": true
+    }
+   ]
+  },
+  {
+   "ask": "A sailplane wing has attached layers on both sides, laminar over half of the chord. Someone proposes a trip near the nose, because dimples make a golf ball fly farther. What do you expect?",
+   "choices": [
+    {
+     "text": "Less drag: a turbulent layer always leaves a narrower wake.",
+     "reply": "This helps when the laminar layer would separate. Here nothing separates, so there is no wide wake to make narrow."
+    },
+    {
+     "text": "More drag: the trip adds turbulent friction, and there is no separation that it could delay.",
+     "reply": "A slender body has mostly friction drag. A trip pays only where a laminar layer separates, for example at low Reynolds number.",
+     "right": true
+    },
+    {
+     "text": "More drag: a turbulent layer separates earlier than a laminar one.",
+     "reply": "The drag does rise, but not for this reason. A turbulent layer bears about three times the pressure rise of a laminar one."
+    }
+   ]
+  },
+  {
+   "ask": "A direct simulation of a channel at \\(Re_\\tau=200\\) shows 40% less friction with an oscillating wall. A press release promises airliners that burn 40% less fuel. What is wrong?",
+   "choices": [
+    {
+     "text": "Only the share: friction is half of the drag, so the saving is 20%.",
+     "reply": "The share is one correction. The power that moves the wall is missing as well, and the effect at the much higher \\(Re_\\tau\\) of an airplane is smaller."
+    },
+    {
+     "text": "The share of friction in the drag, the power that moves the wall, and the Reynolds number of flight are all left out.",
+     "reply": "Friction is about half of the drag. Counting the power, the best net saving in channels at low \\(Re_\\tau\\) was about 7%. An airplane has \\(Re_\\tau\\) above \\(10^4\\), where the effect is smaller.",
+     "right": true
+    },
+    {
+     "text": "Nothing, if the grid was fine enough.",
+     "reply": "A fine grid makes the friction of this channel right. It does not make the channel an airplane, and it does not count the power of the control."
+    }
+   ]
+  }
+ ],
+ "try": [
+  "\\(H=2.6\\) in the laminar part. In the turbulent part it is about 1.4 and falls slowly toward the end. These are the values of a plate.",
+  "At a loss of 50%, with the trip at 10% and \\(Re=10^{6.5}\\). It appears near the end, at \\(x/L=0.97\\), and moves forward as the slowdown grows. At 48% the layer is still attached, but \\(H\\) has already risen to 2.3.",
+  "With the trip at the rear and \\(Re=10^5\\) the laminar layer separates before it reaches the trip. At a loss of 26% this is at \\(x/L=0.47\\), and the model assumes a bubble and a turbulent layer behind it. At 36% or more the layer is too thin for this in the model, and it stays off.",
+  "At a loss of 26% and \\(Re=10^{6.5}\\), any place behind 20%: transition comes by itself at \\(x/L=0.19\\), and \\(1000\\,\\theta/L\\) is 2.52 against 2.99 with the trip at 2%. The longer the layer is laminar, the less momentum it loses, as long as it stays attached. The model does not count the drag of a bubble."
+ ]
+}
