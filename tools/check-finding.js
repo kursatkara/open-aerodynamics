@@ -87,6 +87,19 @@ const ASK = [['Angle of attack', 'learn/airfoil-shapes-and-forces.html#n-idea'],
     await p.goto(url + at + '.html?giscus=x#n-momentum'); g = await got(); ok(await p.locator('.asker').isVisible() && !(await p.evaluate(() => location.search)) && await p.evaluate(() => location.hash.length > 1), 'after signing in the reader does not come back to the panel and the place');
     const P = site.playgrounds[0].slug; await p.goto(`${url}playgrounds/${P}.html`); await p.locator('footer a[data-ask]').click(); g = await got(); ok(g.term === 'playgrounds/' + P, 'a playground asks for ' + g.term); await p.goto(url + 'index.html'); await p.locator('footer a[data-ask]').click(); g = await got(); ok(g.term === 'home', 'the home page asks for ' + g.term);
     await p.setViewportSize({ width: 320, height: 640 }); ok(await p.evaluate(() => document.documentElement.scrollWidth <= 320 && document.querySelector('.asker').scrollWidth <= 320), 'the panel is wider than a small phone'); there = false; await p.reload(); await p.locator('footer a[data-ask]').click(); await p.waitForFunction(() => /cannot be loaded/.test(document.querySelector('.asker .wait').textContent)); ok(await p.locator('.asker .wait a[href$="/discussions"]').count() === 1, 'no other way when the comments cannot be loaded'); await ctx.close(); };
-  await Promise.all([questions(), search(), before(), phone(), phone(), walk(), small(), keys(), rest(), review(), talk()]);
+  // a page that stays open says that the site has a newer one: only then, once, and not again after "Later" until the next version
+  const fresh = async () => {
+    const ctx = await b.newContext({ viewport: { width: 390, height: 780 }, serviceWorkers: 'block' }), p = await ctx.newPage(), all = JSON.parse(require('fs').readFileSync(require('path').join(OUT, 'pages.json'), 'utf8')); let now = all;
+    await ctx.route('**/pages.json*', r => r.fulfill({ json: now })); const note = p.locator('.fresh'), later = async () => { await p.evaluate(() => { const d = Date.now; Date.now = () => d() + 11 * 60000; document.dispatchEvent(new Event('visibilitychange')); }); await p.waitForTimeout(500); };
+    for (const f of ['learn/thin-airfoil-theory.html', 'playgrounds/finite-wing.html']) {
+      now = all; await p.goto(url + f); await later(); ok(!await note.count(), `${f}: speaks of a new version when there is none`);
+      now = { ...all, 'about.html': 'x' }; await later(); ok(!await note.count(), `${f}: speaks of a new version of another page`);
+      now = { ...all, [f]: 'one' }; await later(); ok(await note.count() === 1 && await p.evaluate(() => document.documentElement.scrollWidth) <= 390, `${f}: no notice of a new version, or wider than a phone`); await note.getByRole('button', { name: 'Later' }).click();
+      await later(); ok(!await note.count(), `${f}: the notice comes back after "Later"`);
+      now = { ...all, [f]: 'two' }; await later(); await Promise.all([p.waitForNavigation(), note.getByRole('button', { name: 'Reload' }).click()]); ok(!await note.count(), `${f}: the notice does not reload the page`);
+    }
+    await ctx.close();
+  };
+  await Promise.all([questions(), search(), before(), phone(), phone(), walk(), small(), keys(), rest(), review(), talk(), fresh()]);
   await b.close(); await close(); if (bad.length) { console.error(bad.join('\n')); process.exit(1); } console.log(`check-finding: ${done} checks passed`);
 })().catch(e => { console.error(bad.join('\n')); console.error(e); process.exit(1); });
