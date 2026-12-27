@@ -1336,7 +1336,11 @@
       "description": "A path through Open Aerodynamics for a first course in aerodynamics, MAE 3293 at Oklahoma State University: fundamentals, potential flow, airfoils, wings, compressible flow and boundary layers, in the order of the course.",
       "review": {
         "slug": "mae-3293-review",
-        "scripts": ["gas.js", "atmosphere.js", "boundary.js"],
+        "scripts": [
+          "gas.js",
+          "atmosphere.js",
+          "boundary.js"
+        ],
         "title": "Review Problems and Equation Sheet",
         "summary": "Twenty mixed problems from all steps of the path, in no order, and its key equations on two pages, each with the condition under which it holds.",
         "level": "Undergraduate"
@@ -1452,6 +1456,159 @@
         "delta-wings-and-high-lift",
         "conical-flow-characteristics",
         "sonic-boom"
+      ],
+      "before": "<b>Before the first step:</b> <a class=\"inl\" href=\"../start/forces-on-an-airplane.html\">Start here</a>, five short sections on forces, pressure, lift, coefficients and the mathematics you need."
+    },
+    {
+      "slug": "data-driven-aerodynamics",
+      "title": "Data-Driven Methods in Aerodynamics",
+      "short": "Data-driven methods",
+      "summary": "An order for a graduate course: from least squares and the SVD, through modes and estimation, to neural networks that work with the flow equations.",
+      "description": "A path through Open Aerodynamics for a graduate course on data-driven methods: least squares, SVD and PCA, POD, DMD, Gaussian processes, neural networks, physics-informed networks, neural operators and data assimilation, with notebooks in Python.",
+      "before": "<b>What you need:</b> linear algebra, calculus and Python. Surrogate models and differentiable solvers use airfoils and panel methods from the <a class=\"inl\" href=\"mae-3293.html\">MAE 3293 path</a>, and learned closures use turbulent boundary layers and RANS.",
+      "steps": [
+        {
+          "title": "Fits and decompositions",
+          "about": "What a fit can say, and how a matrix of data is taken apart.",
+          "sections": [
+            "least-squares",
+            "svd-and-pca"
+          ],
+          "course": []
+        },
+        {
+          "title": "Modes of a flow",
+          "about": "Patterns by energy and by frequency, and a flow rebuilt from a few sensors.",
+          "sections": [
+            "proper-orthogonal-decomposition",
+            "dynamic-mode-decomposition",
+            "flow-from-sensors"
+          ],
+          "course": []
+        },
+        {
+          "title": "Models with uncertainty",
+          "about": "Predictions that say how far they can be trusted, and equations found from data.",
+          "sections": [
+            "gaussian-processes",
+            "bayesian-estimation",
+            "governing-equations"
+          ],
+          "course": []
+        },
+        {
+          "title": "Neural networks",
+          "about": "What a network learns, what it compresses, and what happens when the flow equation is part of the training.",
+          "sections": [
+            "neural-networks",
+            "autoencoders",
+            "physics-informed-networks"
+          ],
+          "course": []
+        },
+        {
+          "title": "Networks for simulation and design",
+          "about": "Fast replacements of a solver, their errors, and gradients of the solver itself.",
+          "sections": [
+            "surrogate-models",
+            "neural-operators",
+            "differentiable-solvers"
+          ],
+          "course": []
+        },
+        {
+          "title": "Data and models together",
+          "about": "Measurements that correct a simulation, and closures of turbulence that were learned.",
+          "sections": [
+            "data-assimilation",
+            "learned-closures"
+          ],
+          "course": []
+        }
+      ],
+      "further": [
+        "ai-agents",
+        "feedback-and-learning",
+        "trusting-a-simulation",
+        "quantum-pde-solvers"
+      ]
+    },
+    {
+      "slug": "airwakes-and-urban-wind",
+      "title": "Airwakes and Urban Wind",
+      "short": "Airwakes and urban wind",
+      "summary": "An order for research on ship airwakes, wind in cities and flight in both: boundary layers, turbulence, simulation, wind, and rotors in it.",
+      "description": "A path through Open Aerodynamics for research on ship airwakes and urban wind: boundary layers, separation, turbulence statistics, large-eddy simulation, wind near the ground, buildings, cities, flight decks, and helicopters and drones in the wake.",
+      "before": "<b>What you need:</b> a first course in fluid mechanics. The sections on rotors and drones also use airfoils and wings from the <a class=\"inl\" href=\"mae-3293.html\">MAE 3293 path</a>. Several sections are research previews with small simulations: their status is shown at each of them.",
+      "steps": [
+        {
+          "title": "Fundamentals",
+          "about": "Dimensionless numbers and the conservation laws.",
+          "sections": [
+            "similarity-and-atmosphere",
+            "conservation-laws"
+          ],
+          "course": []
+        },
+        {
+          "title": "Boundary layers and separation",
+          "about": "What friction does at a wall, and how the flow leaves it.",
+          "sections": [
+            "laminar-boundary-layers",
+            "stability-and-transition",
+            "turbulent-boundary-layers",
+            "separation-and-drag-reduction"
+          ],
+          "course": []
+        },
+        {
+          "title": "Turbulence and its simulation",
+          "about": "Statistics of a record, what RANS, LES and DNS compute, and how far a result can be trusted.",
+          "sections": [
+            "turbulence-statistics",
+            "rans-les-dns",
+            "trusting-a-simulation"
+          ],
+          "course": []
+        },
+        {
+          "title": "Wind",
+          "about": "The atmosphere near the ground, buildings, turbulent inflow, and cities.",
+          "sections": [
+            "wind-near-the-ground",
+            "buildings-in-the-wind",
+            "turbulent-inflow",
+            "wind-in-cities"
+          ],
+          "course": []
+        },
+        {
+          "title": "Ship airwakes",
+          "about": "The flow over a flight deck, with wind from ahead and from the side.",
+          "sections": [
+            "flow-over-a-flight-deck",
+            "wind-over-the-deck"
+          ],
+          "course": []
+        },
+        {
+          "title": "Flight in the wake",
+          "about": "A rotor in hover, a helicopter over the deck, and drones between buildings.",
+          "sections": [
+            "rotor-momentum-theory",
+            "helicopter-in-the-airwake",
+            "drones-in-urban-wind"
+          ],
+          "course": []
+        }
+      ],
+      "further": [
+        "subgrid-models",
+        "walls-in-les",
+        "numerics-and-cost-of-les",
+        "proper-orthogonal-decomposition",
+        "rotors-close-together",
+        "gusts"
       ]
     }
   ],
@@ -2402,19 +2559,28 @@
       "slug": "heat-work-and-entropy",
       "title": "Heat, Work and Entropy",
       "summary": "The first law for a moving gas, isentropic flow, and why a shock raises entropy.",
-      "more": ["isentropic-flow", "normal-shock-waves#n-second"]
+      "more": [
+        "isentropic-flow",
+        "normal-shock-waves#n-second"
+      ]
     },
     {
       "slug": "averages-and-scatter",
       "title": "Averages and Scatter",
       "summary": "Mean, standard deviation and correlation of a fluctuating velocity, and how sure a mean is.",
-      "more": ["turbulence-statistics", "trusting-a-simulation#n-error"]
+      "more": [
+        "turbulence-statistics",
+        "trusting-a-simulation#n-error"
+      ]
     },
     {
       "slug": "matrices-and-oscillations",
       "title": "Matrices and Oscillations",
       "summary": "Linear systems, eigenvalues, the SVD, and complex numbers for waves that grow or decay.",
-      "more": ["svd-and-pca", "dynamic-mode-decomposition"]
+      "more": [
+        "svd-and-pca",
+        "dynamic-mode-decomposition"
+      ]
     }
   ],
   "start": [
