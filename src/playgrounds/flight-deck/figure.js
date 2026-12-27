@@ -1,6 +1,6 @@
 (function () {
-  const { K, BLUE, RED, GREEN, ORANGE, GRAY, range, fx, num, terms, rows, OLD, tx, n } = Play.kit, { max, min, abs, PI, sin, cos, sqrt, hypot } = Math, S = SHIP, CASE = { 0: 'a0', 15: 'a15', 30: 'a30', 45: 'a45' }, KN = 0.5144, R = 1.35;
-  /* ---------- mean flow above the deck of a simple ship from four simulations; wind from port is the mirror image ---------- */
+  const { K, BLUE, RED, GREEN, ORANGE, GRAY, range, fx, num, terms, rows, OLD, tx, n } = Play.kit, { max, min, abs, PI, sin, cos, sqrt, hypot } = Math, S = SHIP, CASE = { 0: 'a0', 30: 'a30', 45: 'a45' }, KN = 0.5144, R = 1.35;
+  /* ---------- mean flow above the deck of a simple ship from three simulations; wind from port is the mirror image ---------- */
   const at = (v, q, x, y, up = 1) => { const c = CASE[abs(v.a)], s = v.a < 0 ? -1 : 1, z = S.plane(c, up, q, x, s * y); return q === 'v' ? s * z : z; };
   const reach = v => (abs(v.a) ? (v.a > 0 ? [-3.45, 2.9] : [-2.9, 3.45]) : [-2.9, 2.9]), kept = new Map();
   function solve(v) {
@@ -20,7 +20,7 @@
   const ONE = { a: 0, show: 'Turbulence', z: 'rotor', x: 2.25, y: 0, U: 30, H: 6 };
   Play.add({
     id: 'flight-deck', name: 'Flight deck', theory: { solve },
-    params: [{ name: 'a', label: 'Wind from, degrees (+ starboard, − port)', v: 0, of: [-45, -30, -15, 0, 15, 30, 45] }, { name: 'show', label: 'Colors', v: 'Turbulence', of: ['Turbulence', 'Vertical wind', 'Lost wind speed'] }, { name: 'z', label: 'Height', v: 'rotor', of: ['rotor', 'half the hangar'] }, num('x', 'Helicopter, x/H aft of the hangar', 2.25, 0.5, 6, 0.05), num('y', 'Helicopter, y/H to starboard', 0, -2, 2, 0.05), num('U', 'Wind over the deck, knots', 30, 5, 50, 1), num('H', 'Hangar height, m', 6, 3, 10, 0.5)],
+    params: [{ name: 'a', label: 'Wind from, degrees (+ starboard, − port)', v: 0, of: [-45, -30, 0, 30, 45] }, { name: 'show', label: 'Colors', v: 'Turbulence', of: ['Turbulence', 'Vertical wind', 'Lost wind speed'] }, { name: 'z', label: 'Height', v: 'rotor', of: ['rotor', 'half the hangar'] }, num('x', 'Helicopter, x/H aft of the hangar', 2.25, 0.5, 6, 0.05), num('y', 'Helicopter, y/H to starboard', 0, -2, 2, 0.05), num('U', 'Wind over the deck, knots', 30, 5, 50, 1), num('H', 'Hangar height, m', 6, 3, 10, 0.5)],
     play: {
       about: 'Choose the wind angle, look at the airwake from above and place a helicopter in it.', glide: ['x', 'y'],
       runs: [{ name: 'Fly in from port', path: v => [{ set: { y: -2, x: 2.25 }, s: 0 }, { set: { y: 0 }, s: 6 }, { set: { x: v.x, y: v.y }, s: 0.5 }] }, { name: 'Fly in from starboard', path: v => [{ set: { y: 2, x: 2.25 }, s: 0 }, { set: { y: 0 }, s: 6 }, { set: { x: v.x, y: v.y }, s: 0.5 }] }],
@@ -54,7 +54,7 @@
         if (px < 900) { const x = (px - 60) / 104 - 1, y = (430 - py) / 104; if (x < -1 || x > 7 || y < Y1 || y > Y0) return null; return { title: `x = ${fx(x, 1)} H, y = ${fx(y, 1)} H`, tex: tx`\overline u=${n(at(v, 'u', x, y, up), 2)}\,U\\ \overline v=${n(at(v, 'v', x, y, up), 2)}\,U\\ \overline w=${n(at(v, 'w', x, y, up), 2)}\,U\\ \sigma=${n(sqrt(2 / 3 * max(0, at(v, 'k', x, y, up))), 2)}\,U`, say: 'Mean velocity aft, to starboard and up, and the fluctuation of one component on average.' }; }
         if (py > 520) return { title: 'Frequency of the gusts', tex: tx`f=St\,\frac UH=${n(0.2 * U / v.H, 2)}\text{ Hz}`, say: 'Pilots work hardest between 0.2 and 2 Hz.' }; return { title: 'What the rotor sees', tex: tx`w_r=\frac1A\int w\,dA`, say: 'A blade element at the radius r has a lift proportional to r times w, and it sweeps an area proportional to r. So the thrust follows the plain average over the disk.' };
       };
-      terms(f, 'large-eddy simulation of a simple ship at a Reynolds number of 10 000 in steady wind, at 0, 15, 30 and 45°. The helicopter does not change the flow.');
+      terms(f, 'large-eddy simulation of a simple ship at a Reynolds number of 10 000 in steady wind, at 0, 30 and 45°. The helicopter does not change the flow.');
       return `The air ${abs(q.w) < 0.005 ? 'neither rises nor sinks' : q.w > 0 ? `rises with ${fx(q.w * U, 1)} m/s` : `sinks with ${fx(-q.w * U, 1)} m/s`} on average over the rotor, and the velocity fluctuates by ${fx(q.rms * U, 1)} m/s rms in each direction, as a mean over the disk and the three directions. Single points can have more.`;
     }
   });

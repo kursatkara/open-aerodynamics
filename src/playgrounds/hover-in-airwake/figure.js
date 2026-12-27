@@ -1,6 +1,6 @@
 (function () {
   const { K, BLUE, RED, GREEN, ORANGE, GRAY, range, fx, num, terms, rows, OLD, tx, n } = Play.kit, { sqrt, max, min, abs, PI } = Math, S = SHIP, KN = 0.5144, H = 6.1, dt = 0.02, LAG = 10, END = 36;
-  const WIND = { 'from ahead': 'a0', 'from ahead, turbulent': 't0', '15° starboard': 'a15', '30° starboard': 'a30', '45° starboard': 'a45' }, PLACE = { 'above the deck': 0, 'port, beside the deck': -2 }, KEYS = ['wind', 'y', 'U', 'm', 'wc', 's'];
+  const WIND = { 'from ahead': 'a0', 'from ahead, turbulent': 't0', '30° starboard': 'a30', '45° starboard': 'a45' }, PLACE = { 'above the deck': 0, 'port, beside the deck': -2 }, KEYS = ['wind', 'y', 'U', 'm', 'wc', 's'];
   /* ---------- height of a hovering helicopter: gusts averaged over the rotor from our simulations, a pilot who sees height and climb rate 0.2 s late ---------- */
   const kept = new Map(), rms = l => { const m = l.reduce((a, b) => a + b, 0) / l.length; return sqrt(l.reduce((a, b) => a + (b - m) ** 2, 0) / l.length); };
   function solve(v) {
