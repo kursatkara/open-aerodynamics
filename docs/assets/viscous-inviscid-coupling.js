@@ -1490,7 +1490,7 @@ const Answer = (() => {
     grip: '<g fill="currentColor" stroke="none"><circle cx="9" cy="5" r="1.500"/><circle cx="15" cy="5" r="1.500"/><circle cx="9" cy="12" r="1.500"/><circle cx="15" cy="12" r="1.500"/><circle cx="9" cy="19" r="1.500"/><circle cx="15" cy="19" r="1.500"/></g>',
     undo: '<path d="M8 5L4 9l4 4"/><path d="M4 9h10a5.500 5.500 0 0 1 0 11h-4"/>', redo: '<path d="M16 5l4 4-4 4"/><path d="M20 9H10a5.500 5.500 0 0 0 0 11h4"/>', more: '<circle cx="5" cy="12" r="1.200"/><circle cx="12" cy="12" r="1.200"/><circle cx="19" cy="12" r="1.200"/>', prev: '<path d="M15 5l-7 7 7 7"/>', next: '<path d="M9 5l7 7-7 7"/>' }[n]}</svg>`;
   const sheets = [...document.querySelectorAll('.sheet')].map(el => { const p = el.firstElementChild, slide = p.classList.contains('slide'); return { el, p, id: p.id, slide, w: slide ? 1600 : 816, h: slide ? 900 : 1056 }; }), notes = sheets.filter(s => !s.slide), slides = sheets.filter(s => s.slide), roll = $('roll'), root = document.documentElement;
-  let look = { look: 'white', lines: 'none', layout: 'flow', pdf: false, keys: true }; try { look = { ...look, ...JSON.parse(localStorage.getItem('oa-look') || '{}') }; } catch (e) { /* none */ }
+  const look = Look.now;      // look.js: the design, the paper and the layout
   let view = 'notes', at = 0, zoom = 1, grow = 1;      // grow = the size of the slides, 1 = the whole slide in the window
   try { zoom = min(2, max(0.6, +localStorage.getItem('oa-zoom') || 1)); } catch (e) { /* none */ }
   const narrow = () => innerWidth < 700;
@@ -1532,7 +1532,7 @@ const Answer = (() => {
   /* ---------- contents ---------- */
   const drawer = $('drawer'), bMenu = $('bContents'), openDrawer = on => { drawer.classList.toggle('open', on); bMenu.setAttribute('aria-expanded', on); if (on) { const a = drawer.querySelector('a.on'); if (a) a.focus({ preventScroll: true }); } };
   bMenu.onclick = () => openDrawer(!drawer.classList.contains('open')); drawer.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (a) { e.preventDefault(); go(a.hash.slice(1)); openDrawer(false); } });
-  document.addEventListener('pointerdown', e => { if (drawer.classList.contains('open') && !drawer.contains(e.target) && !bMenu.contains(e.target)) openDrawer(false); if (!$('pop').hidden && $('pop').dataset.k !== 'sel' && !$('pop').contains(e.target) && !$('tools').contains(e.target)) $('pop').hidden = true; if (!$('look').hidden && !$('look').contains(e.target) && !$('bLook').contains(e.target)) openLook(false); });
+  document.addEventListener('pointerdown', e => { if (drawer.classList.contains('open') && !drawer.contains(e.target) && !bMenu.contains(e.target)) openDrawer(false); if (!$('pop').hidden && $('pop').dataset.k !== 'sel' && !$('pop').contains(e.target) && !$('tools').contains(e.target)) $('pop').hidden = true; });
   addEventListener('keydown', e => {
     if (e.target.closest('input,select,textarea,dialog')) return; const k = e.key.toLowerCase(), mod = e.ctrlKey || e.metaKey;
     const KEYS = { l: 'line', a: 'arrow', r: 'rect', o: 'ellipse', g: 'triangle' };
@@ -1717,19 +1717,9 @@ const Answer = (() => {
     say(s.slide ? 'Slide removed.' : 'Page removed.', ['Undo', () => addPage({ id, after }), 1]);
   }
 
-  /* ---------- design ---------- */
-  function openLook(on) { $('look').hidden = !on; $('lookFlow').hidden = view === 'slides' || narrow(); $('bLook').setAttribute('aria-expanded', on); if (on) { $('pop').hidden = true; $('lookCards').querySelector('[aria-pressed=true]').focus({ preventScroll: true }); } else if ($('look').contains(document.activeElement)) $('bLook').focus({ preventScroll: true }); }
-  function paintLook() {
-    root.dataset.look = look.look; root.dataset.lines = look.lines; const press = (id, v, k) => $(id).querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset[k] === v)); press('lookCards', look.look, 'look'); press('lookLines', look.lines, 'v'); press('lookTheme', root.dataset.theme || '', 'v'); press('lookLayout', look.layout, 'v'); $('lookPdf').checked = look.pdf; $('lookKeys').checked = look.keys;
-  }
-  const setLook = o => { Object.assign(look, o); try { localStorage.setItem('oa-look', JSON.stringify(look)); } catch (e) { /* none */ } paintLook(); };
-  $('bLook').onclick = () => openLook($('look').hidden); $('lookPdf').onchange = () => setLook({ pdf: $('lookPdf').checked }); $('lookKeys').onchange = () => setLook({ keys: $('lookKeys').checked }); $('bTheme').addEventListener('click', () => setTimeout(paintLook));
-  addEventListener('keydown', e => { if (e.key === 'Escape' && !$('look').hidden) { openLook(false); $('bLook').focus({ preventScroll: true }); } });
-  $('look').addEventListener('click', e => {
-    const b = e.target.closest('button'); if (!b) return; if (b.dataset.look) setLook({ look: b.dataset.look, lines: b.dataset.lines }); else if (b.parentNode.id === 'lookLines') setLook({ lines: b.dataset.v });
-    else if (b.parentNode.id === 'lookTheme') { try { if (b.dataset.v) { root.dataset.theme = b.dataset.v; localStorage.setItem('theme', b.dataset.v); } else { delete root.dataset.theme; localStorage.removeItem('theme'); } } catch (x) { /* none */ } paintLook(); }
-    else { const s = here(); setLook({ layout: b.dataset.v }); layout(); go(s.id, true); }
-  });
+  /* ---------- appearance: look.js has the panel, a section adds the layout of its notes ---------- */
+  Look.on.open = () => { $('lookFlow').hidden = view === 'slides' || narrow(); $('pop').hidden = true; };
+  Look.on.layout = change => { const s = here(); change(); layout(); go(s.id, true); };
 
   /* ---------- PDF and backup ---------- */
   // marks of the page above or below that reach into page P in the continuous notes, in the units of P and tied to its blocks; far = how much of the mark is here
@@ -1784,7 +1774,7 @@ const Answer = (() => {
   };
 
   /* ---------- start ---------- */
-  sheets.forEach(s => Ink.attach(s.p, s.id, s.w, s.h)); paintLook(); setDock(); layout(); setView('notes'); if (slides.length) slides[0].el.classList.add('on');
+  sheets.forEach(s => Ink.attach(s.p, s.id, s.w, s.h)); setDock(); layout(); setView('notes'); if (slides.length) slides[0].el.classList.add('on');
   const first = location.hash;
   if (!go(slides.length && location.hash.slice(1) === 'slides' ? slides[0].id : location.hash.slice(1), false)) mark(); tools();
   addEventListener('beforeprint', () => { $('notes').hidden = view !== 'notes'; $('slides').hidden = view !== 'slides'; });
@@ -1799,7 +1789,7 @@ const Answer = (() => {
   // in a narrow window the notes reflow and the marks cannot be shown: say that they are still there
   let told = false; const hidden = () => { if (told || !narrow()) return; const n = [...Ink.pages.values()].reduce((s, P) => s + P.marks.length, 0); if (!n) return; told = true; say(`Your ${n === 1 ? 'mark is' : n + ' marks are'} kept, but not shown in a window this narrow. A wider window or a tablet shows ${n === 1 ? 'it' : 'them'}.`, ['Back up', backup]); };
   ready.then(() => { if (/^#p\d+$/.test(first)) go(first.slice(1), true); hidden(); }); addEventListener('resize', () => { clearTimeout(hidden.t); hidden.t = setTimeout(hidden, 400); });
-  window.Reader = { ready, setValues, make, go, jobs, figs, notes, slides, savePdf, here, addPage, dropPage, setLook, layout, setDock };      // for the checks in tools/
+  window.Reader = { ready, setValues, make, go, jobs, figs, notes, slides, savePdf, here, addPage, dropPage, setLook: Look.set, layout, setDock };      // for the checks in tools/
 })();
 
 /* The rank of the pages for a question. Only calculation, so that it can be tested without a page (tools/check-search.js).
@@ -1864,7 +1854,7 @@ const Find = (() => {
   document.addEventListener('pointerdown', e => { if (!map.hidden && !map.contains(e.target) && !bMenu.contains(e.target)) menu(false); });
   map.addEventListener('focusout', e => { if (e.relatedTarget && !map.contains(e.relatedTarget) && e.relatedTarget !== bMenu) menu(false); });
 
-  const noKeys = () => { try { return JSON.parse(localStorage.getItem('oa-look') || '{}').keys === false; } catch (e) { return false; } };      // the switch in Design
+  const noKeys = () => { try { return JSON.parse(localStorage.getItem('oa-look') || '{}').keys === false; } catch (e) { return false; } };      // the switch in Appearance
   /* ---------- search: the titles and terms are loaded when it is opened for the first time, then the text of all pages. find.js ranks them ---------- */
   let list = null, texts = null; const script = (src, done) => { const s = document.createElement('script'); s.src = root + src; s.onload = done; s.onerror = () => { if (!list || !list.length) { list = null; $('found').textContent = 'The search could not be loaded.'; } }; document.head.append(s); };
   function load() {
@@ -1889,10 +1879,8 @@ const Find = (() => {
   if (parts.length) { let wait = 0; const spy = () => { wait = 0; const end = innerHeight + scrollY > document.documentElement.scrollHeight - 4, s = end ? parts[parts.length - 1] : parts.filter(e => e.getBoundingClientRect().top < innerHeight * 0.4).pop(), id = s && s.id; bMenu.classList.toggle('on', id === 'learn'); document.querySelectorAll('.menu a').forEach(a => { if (a.hash === '#' + id) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); }); }; addEventListener('scroll', () => { if (!wait) wait = requestAnimationFrame(spy); }, { passive: true }); spy(); }
 })();
 
-/* The theme button and the offline copy, on every page. */
+/* The offline copy, new versions and questions, on every page. */
 (() => {
-  const root = document.documentElement, dark = () => (root.dataset.theme || (matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light')) === 'dark', b = document.getElementById('bTheme');
-  if (b) b.onclick = () => { root.dataset.theme = dark() ? 'light' : 'dark'; try { localStorage.setItem('theme', root.dataset.theme); } catch (e) { /* none */ } };
   if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) navigator.serviceWorker.register(document.querySelector('meta[name=root]').content + 'sw.js').then(() => navigator.serviceWorker.ready).then(r => r.active.postMessage({ page: location.pathname })).catch(() => {});
   // a page that stays open asks from time to time whether the site has a newer one, and offers to reload; it never reloads by itself
   const home = new URL(document.querySelector('meta[name=root]').content, location.href), mine = document.querySelector('meta[name=build]'), name = location.pathname.slice(home.pathname.length) || 'index.html';

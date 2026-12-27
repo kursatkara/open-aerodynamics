@@ -261,10 +261,11 @@ body[data-dock=t] .tune{top:calc(var(--bar) + var(--th,54px) + 20px)}body[data-d
 @media (max-width:760px){.ins .two{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(110px,30%) minmax(0,1fr)}}
 
 /* where the bar is full, its links are in the list of topics */
-@media (max-width:1240px){body.reader .menu{display:none}body.reader #bMenu{margin-right:auto}body.reader #bSearch span{display:none}.bar{gap:4px 12px}body.reader #bMenu .long{display:none}body.reader #bMenu .short{display:inline}body.reader .sitemap .also{display:flex}}
+@media (max-width:1240px){body.reader .menu{display:none}body.reader #bMenu{margin-right:auto}body.reader :is(#bSearch,#bLook) span{display:none}.bar{gap:4px 12px}body.reader #bMenu .long{display:none}body.reader #bMenu .short{display:inline}body.reader .sitemap .also{display:flex}}
 @media (max-width:920px){body.reader .brand span{display:none}.sitemap .cols{grid-template-columns:repeat(2,minmax(0,1fr))}.bar{gap:4px 8px}}
 @media (max-width:760px){.menu{display:none}#bMenu{margin-right:auto}#bMenu .long{display:none}#bMenu .short{display:inline}.sitemap .also{display:flex}}
 
+@media (max-width:980px){#bLook span{display:none}}
 @media (max-width:360px){.brand span{display:none}}
 
 /* ---------- narrow screens: the notes reflow, the pen is off ---------- */
@@ -300,7 +301,7 @@ body[data-dock=t] .tune{top:calc(var(--bar) + var(--th,54px) + 20px)}body[data-d
 .asker[hidden]{display:none}.asker h2{font-size:20px;margin:0 44px 8px 0}.asker p{margin:0 0 10px}.asker .x{position:absolute;right:10px;top:10px}.asker .at{border:1px solid var(--line);padding:10px 12px;margin:0 0 12px}.asker .at p{margin:0 0 8px}.asker .at .said{margin:8px 0 0}.asker blockquote{margin:0 0 8px;padding-left:10px;border-left:3px solid var(--accent);font-size:14px}.asker textarea{width:100%;font:13px/1.4 monospace;background:var(--bg);color:var(--ink);border:1px solid var(--line)}.asker iframe{width:100%;border:0;min-height:150px}
 /* ---------- paper: tools/print.js makes the PDFs with these rules ---------- */
 @media print{
-  :root{--paper:#fff}#roll{width:auto;transform:none!important;margin:0!important}#roll .sheet+.sheet{margin:0}.page,.slide{background-image:none!important}.bar,.sitemap,.crumb,p.state,.finish,.inpath,.cite,.beside,.drawer,.tools,.pop,.tune,.asker,.toast,#live,.pad,.marks,.skip,dialog{display:none!important}
+  :root{--paper:#fff}#roll{width:auto;transform:none!important;margin:0!important}#roll .sheet+.sheet{margin:0}.page,.slide{background-image:none!important}.bar,.sitemap,.crumb,p.state,.finish,.inpath,.cite,.beside,.drawer,.tools,.pop,.tune,.asker,.look,.toast,#live,.pad,.marks,.skip,dialog{display:none!important}
   body.reader{background:#fff}#notes,.reader #notes,#slides{display:block;padding:0;height:auto!important;overflow:visible}#notes[hidden],#slides[hidden]{display:none!important}
   .sheet,#slides .sheet:not(.on){display:block;width:auto!important;height:auto!important;break-after:page;break-inside:avoid}.sheet:last-child{break-after:auto}
   .page,.slide{position:relative;transform:none!important;box-shadow:none}

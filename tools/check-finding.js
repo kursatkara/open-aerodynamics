@@ -56,7 +56,7 @@ const ASK = [['Angle of attack', 'learn/airfoil-shapes-and-forces.html#n-idea'],
   const keys = async () => {
     const p = await open({ viewport: { width: 1180, height: 820 } }), focus = () => p.evaluate(() => { const e = document.activeElement; return e.id || e.dataset.look || e.textContent; });
     await p.goto(url + 'learn/conservation-laws.html'); await p.evaluate(() => Reader.ready); await p.keyboard.press('p'); ok(await p.locator('#tPen[aria-pressed=true]').count() === 1, 'the key P does not choose the pen'); await p.keyboard.press('Escape');
-    await p.focus('#bLook'); await p.keyboard.press('Enter'); ok(await p.evaluate(() => document.getElementById('lookCards').contains(document.activeElement)), 'Design opens without the focus in it'); await p.uncheck('#lookKeys'); await p.focus('#lookPdf'); await p.keyboard.press('Escape'); ok(await focus() === 'bLook', 'the focus is lost when Design is closed');
+    await p.focus('#bLook'); await p.keyboard.press('Enter'); ok(await p.evaluate(() => document.getElementById('lookCards').contains(document.activeElement)), 'Appearance opens without the focus in it'); await p.uncheck('#lookKeys'); await p.focus('#lookPdf'); await p.keyboard.press('Escape'); ok(await focus() === 'bLook', 'the focus is lost when Appearance is closed');
     await p.keyboard.press('p'); await p.keyboard.press('/'); ok(await p.locator('#tPen[aria-pressed=true]').count() === 0 && await p.locator('#find[open]').count() === 0, 'a single letter works although it is switched off');
     const hid = await p.evaluate(() => { const b = document.getElementById('tools').getBoundingClientRect(); let n = 0; for (const e of document.querySelectorAll('.prob input, .prob button')) { e.focus(); const r = e.getBoundingClientRect(); if (r.top >= b.top && r.bottom <= innerHeight && r.right > b.left && r.left < b.right) n++; } return n; }); ok(!hid, `${hid} fields lie behind the toolbar when they have the focus`);
     await p.evaluate(() => { Ink.change([['n-idea', [{ t: 'pen', c: 'blue', w: 2, p: [[100, 100, 0.5], [200, 120, 0.5], [220, 180, 0.5]] }]]]); }); await p.click('#bMore'); await p.getByText('Erase all my marks in this section').click(); ok(/erases 1 mark on 1 page/.test(await p.textContent('#dlgB')) && await focus() === 'Cancel', 'erasing all marks does not ask first'); await p.keyboard.press('Enter'); ok(await p.evaluate(() => Ink.pages.get('n-idea').marks.length) === 1, 'the marks are erased without a yes');
@@ -87,6 +87,18 @@ const ASK = [['Angle of attack', 'learn/airfoil-shapes-and-forces.html#n-idea'],
     await p.goto(url + at + '.html?giscus=x#n-momentum'); g = await got(); ok(await p.locator('.asker').isVisible() && !(await p.evaluate(() => location.search)) && await p.evaluate(() => location.hash.length > 1), 'after signing in the reader does not come back to the panel and the place');
     const P = site.playgrounds[0].slug; await p.goto(`${url}playgrounds/${P}.html`); await p.locator('footer a[data-ask]').click(); g = await got(); ok(g.term === 'playgrounds/' + P, 'a playground asks for ' + g.term); await p.goto(url + 'index.html'); await p.locator('footer a[data-ask]').click(); g = await got(); ok(g.term === 'home', 'the home page asks for ' + g.term);
     await p.setViewportSize({ width: 320, height: 640 }); ok(await p.evaluate(() => document.documentElement.scrollWidth <= 320 && document.querySelector('.asker').scrollWidth <= 320), 'the panel is wider than a small phone'); there = false; await p.reload(); await p.locator('footer a[data-ask]').click(); await p.waitForFunction(() => /cannot be loaded/.test(document.querySelector('.asker .wait').textContent)); ok(await p.locator('.asker .wait a[href$="/discussions"]').count() === 1, 'no other way when the comments cannot be loaded'); await ctx.close(); };
+  // "Appearance" is in the bar of every page, and a choice on one page holds on the others; paper and layout are offered only where there are notes
+  const looking = async () => {
+    const ctx = await b.newContext({ viewport: { width: 390, height: 780 }, serviceWorkers: 'block' }), p = await ctx.newPage(), paper = () => p.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--paper').trim());
+    await ctx.route(site.base + '**', async r => r.fulfill({ response: await r.fetch({ url: r.request().url().replace(site.base, url) }) }));      // the page for a wrong address names its files with the whole address
+    for (const f of ['index.html', 'about.html', 'models.html', '404.html', `paths/${site.paths[0].slug}.html`, `playgrounds/${site.playgrounds[0].slug}.html`, `learn/${sections[0].slug}.html`, `start/${begins[0].slug}.html`]) {
+      await p.goto(url + f); await p.click('#bLook'); const seen = await p.evaluate(() => { const r = document.getElementById('look').getBoundingClientRect(); return { fits: r.left >= 0 && r.right <= innerWidth && r.bottom <= innerHeight && document.documentElement.scrollWidth <= innerWidth, notes: !!document.getElementById('lookLines'), section: !!document.getElementById('notes') }; });
+      ok(seen.fits, `${f}: Appearance does not fit a phone`); ok(seen.notes === seen.section, `${f}: paper and layout belong to the notes only`); await p.keyboard.press('Escape'); ok(await p.locator('#look').isHidden(), `${f}: Escape does not close Appearance`);
+    }
+    await p.goto(url + 'index.html'); const plain = await paper(); await p.click('#bLook'); await p.click('#lookCards [data-look=warm]'); const warm = await paper(); await p.click('#lookTheme [data-v=dark]'); const night = await paper(); ok(new Set([plain, warm, night]).size === 3, 'a choice on the home page does not change its colors');
+    await p.mouse.click(20, 700); ok(await p.locator('#look').isHidden(), 'a click beside Appearance does not close it'); await p.goto(url + `learn/${sections[0].slug}.html`); ok(await paper() === night, 'a choice on the home page does not hold in a section'); await p.click('#bLook'); await p.click('#lookTheme [data-v=""]'); ok(await paper() === warm, '"Like the device" does not go back');
+    await ctx.close();
+  };
   // a page that stays open says that the site has a newer one: only then, once, and not again after "Later" until the next version
   const fresh = async () => {
     const ctx = await b.newContext({ viewport: { width: 390, height: 780 }, serviceWorkers: 'block' }), p = await ctx.newPage(), all = JSON.parse(require('fs').readFileSync(require('path').join(OUT, 'pages.json'), 'utf8')); let now = all;
@@ -100,6 +112,6 @@ const ASK = [['Angle of attack', 'learn/airfoil-shapes-and-forces.html#n-idea'],
     }
     await ctx.close();
   };
-  await Promise.all([questions(), search(), before(), phone(), phone(), walk(), small(), keys(), rest(), review(), talk(), fresh()]);
+  await Promise.all([questions(), search(), before(), phone(), phone(), walk(), small(), keys(), rest(), review(), talk(), fresh(), looking()]);
   await b.close(); await close(); if (bad.length) { console.error(bad.join('\n')); process.exit(1); } console.log(`check-finding: ${done} checks passed`);
 })().catch(e => { console.error(bad.join('\n')); console.error(e); process.exit(1); });
