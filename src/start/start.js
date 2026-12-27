@@ -22,11 +22,24 @@ module.exports = ({ AF, FIG, FORCE }) => {
   const add = (k, w, h, label, s) => { fig[k] = `<figure><svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}">${s}</svg></figure>`; };
 
   /* ---------- the four forces ---------- */
-  { const c = [330, 150]; let s = line([20, 150], [640, 150], 'mach', 1.2, '6 6') + text([636, 142], 'flight path', { at: 'end', cls: 'axlab' });
-    const body = [[205, 152], [214, 141], [238, 134], [262, 120], [306, 119], [336, 131], [450, 139], [462, 108], [486, 107], [480, 147], [452, 154], [330, 168], [240, 167], [213, 161]];
-    s += area(body, 'soft', 'body', 2.4) + area([[285, 133], [292, 128], [360, 134], [358, 138], [290, 139]], 'paper', 'body', 2) + poly([[202, 122], [202, 180]], 'body', 3.2) + line([262, 167], [256, 186], 'body', 2) + line([330, 167], [336, 186], 'body', 2) + dot([255, 190], 'body', 6) + dot([337, 190], 'body', 6);
-    s += arrow([c[0], 116], [c[0], 26], 'accent', 4.5) + text([c[0] + 14, 44], 'Lift L', { c: 'accent' }) + arrow([c[0], 182], [c[0], 272], 'ink', 4.5) + text([c[0] + 14, 266], 'Weight W') + arrow([196, 150], [136, 150], 'stream', 4.5) + text([136, 134], 'Thrust T', { c: 'stream' }) + arrow([492, 150], [552, 150], 'comp', 4.5) + text([500, 176], 'Drag D', { c: 'comp' });
-    add('forces', 660, 290, 'An airplane in level flight to the left with four arrows: lift up and weight down of equal length, thrust forward and drag backward of equal, smaller length.', s); }
+  { // a light airplane from the side, nose to the left; lift and weight act at one point, thrust and drag on one line, so nothing turns
+    const x = 322, y = 150, up = 112, along = 62, sym = (word, letter) => `${word} <tspan font-style="italic">${letter}</tspan>`;
+    const shape = (d, fill, stroke = 'body', w = 2) => `<path d="${d}" style="fill:${fill ? `var(--${fill})` : 'none'};stroke:${stroke ? `var(--${stroke})` : 'none'}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"/>`;
+    const wheel = (a, b, r) => dot([a, b], 'body', r) + dot([a, b], 'paper', r * 0.38);
+    let s = line([20, y], [640, y], 'mach', 1.2, '6 6') + text([20, y + 18], 'flight path', { cls: 'axlab' });
+    s += shape('M246 176L240 193M350 175L366 194', '', 'body', 3) + wheel(239, 197, 7) + wheel(368, 198, 8.5);
+    s += shape('M436 138C452 134 462 112 472 90Q474 86 479 86L497 86Q502 86 502 91L507 146Z', 'soft') + shape('M489 87L494 143', '', 'body', 1.3);
+    s += shape('M218 139C232 132 250 130 268 129L296 105L372 105C392 112 412 128 436 134L506 142Q513 146 506 151C460 160 420 172 380 176C340 180 280 180 246 177C228 175 220 170 217 163Z', 'soft', 'body', 2.2);
+    s += shape('M277 129L298 111L315 111L315 131L277 131ZM329 111L352 111L352 131L329 131ZM360 111L371 111C382 115 392 121 402 129L360 131Z', 'paper', 'body', 1.5);
+    s += shape('M266 131C264 146 264 162 266 177', '', 'body', 1.2) + shape('M356 109L356 164Q356 170 350 170L290 170Q284 170 281 163L272 134', '', 'body', 1.2) + shape('M224 160L240 160', '', 'body', 1.6);
+    s += shape('M452 141C452 137 462 136 472 137L512 141L472 144C462 145 452 144 452 141Z', 'paper', 'body', 1.6);
+    s += shape('M278 102C278 95 292 92.5 308 92.5C334 92.5 360 98 384 105C356 107 330 108 304 108C288 108 278 107 278 102Z', 'paper', 'body', 2.2);
+    s += shape('M218 139C208 141 202 146 201 151C202 156 208 161 217 163Z', 'body') + shape('M211 104C206 116 206 134 209 150C206 166 206 184 211 196C215 184 215 166 213 150C215 134 215 116 211 104Z', 'body', '', 0);
+    const force = (a, b, c) => arrow(a, b, 'paper', 9) + arrow(a, b, c, 4.5);
+    s += force([x, y], [x, y - up], 'accent') + force([x, y], [x, y + up], 'ink') + arrow([198, y], [198 - along, y], 'stream', 4.5) + arrow([516, y], [516 + along, y], 'comp', 4.5);
+    s += dot([x, y], 'ink', 6.5) + dot([x, y], 'paper', 2.5);
+    s += text([x + 14, 50], sym('Lift', 'L'), { c: 'accent' }) + text([x + 14, 258], sym('Weight', 'W')) + text([126, 134], sym('Thrust', 'T'), { c: 'stream' }) + text([522, 176], sym('Drag', 'D'), { c: 'comp' });
+    add('forces', 660, 290, 'A light airplane with a high wing in level flight to the left, seen from the side, with four arrows. Lift points up and weight points down from the same point below the wing, and they are equally long. Thrust points forward from the propeller and drag points backward behind the tail, equally long and shorter than the other two.', s); }
 
   /* ---------- a duct with a throat ---------- */
   { const X = x => 60 + 560 * x, A = x => 1 - 0.25 * (1 - cos(2 * PI * Math.min(1, Math.max(0, (x - 0.15) / 0.7)))), xs = range(0, 1, 0.01), Y = 78; let s = '';
