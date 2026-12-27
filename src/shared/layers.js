@@ -12,7 +12,7 @@
     }
     const old = Object.keys(airs); if (old.length > 60) delete airs[old[0]]; return (airs[key] = { top, low, cd, P, Re });
   }
-  const profile = (q, e) => (e >= 1 ? 1 : q.lam ? 2 * e - 2 * e ** 3 + e ** 4 + q.L / 6 * e * (1 - e) ** 3 : e ** ((q.H - 1) / 2));      // u/ue at y/delta: Pohlhausen's quartic, or a power law
-  const ALONG = { 'Skin friction cf': ['c_f', q => q.cf * q.u * q.u], 'Shape factor H': ['H', q => q.H], 'Thickness δ': ['δ', q => q.d99], 'Edge speed': ['u_e/V_∞', q => q.u] }, HOWS = { trip: 'by the trip', natural: 'natural', bubble: 'in a bubble' };
+  const quartic = (e, L) => 2 * e - 2 * e ** 3 + e ** 4 + L / 6 * e * (1 - e) ** 3, profile = (q, e) => (e >= 1 ? 1 : q.lam ? quartic(e * q.d99 / q.full, q.L) : e ** ((q.H - 1) / 2));      // u/ue at y/delta: Pohlhausen's quartic, or a power law
+  const ALONG = { 'Skin friction': ['τ_w/q_∞', q => q.cf * q.u * q.u], 'Shape factor H': ['H', q => q.H], 'Thickness δ': ['δ', q => q.d99], 'Edge speed': ['u_e/V_∞', q => q.u] }, HOWS = { trip: 'by the trip', natural: 'natural', bubble: 'in a bubble' };
   Play.layers = { march, around, layer, profile, ALONG, HOWS };
 })();

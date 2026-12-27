@@ -237,6 +237,7 @@ print(f"NACA 0012, alpha = 0, Re = 6 million, tripped: c_d = {r['cd']:.5f}, of w
 assert abs(r["cd"] - 0.0081) < 0.0006
 
 # C. L. Ladson, NASA TM 4074 (1988): Re = 6 million, transition fixed with grit. alpha, c_l, c_d
+# Only the angles from 0 to 14 degrees, before the stall. The site keeps all 17 points that it uses, from -4 to 19 degrees, in src/shared/ladson.js.
 ladson = np.array([[-0.01, -0.0120, 0.00811], [2.15, 0.2236, 0.00823], [4.11, 0.4397, 0.00879], [6.01, 0.6487, 0.00842], [8.08, 0.8701, 0.00995],
                    [10.10, 1.0775, 0.01175], [11.23, 1.1849, 0.01248], [12.13, 1.2720, 0.01282], [13.26, 1.3699, 0.01408], [14.30, 1.4571, 0.01628]])
 deg = np.arange(0, 11)

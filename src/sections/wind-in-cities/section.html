@@ -49,6 +49,11 @@
     <p class="problem">Buildings of 20 m, wind of 5 m/s at 40 m across the street. Find the strongest mean wind at 2 m in a street of 10 m, and in one of 40 m.</p>
     <p>\(h/W=2\): \({{v:s.u0}}(5)=\mathbf{{{v:e1.a}}}\) m/s, no wind that anybody feels. \(h/W=1/2\): \({{v:s.u2}}(5)=\mathbf{{{v:e1.b}}}\) m/s, a light breeze from the wrong side.</p>
   </div><aside><p>All values are divided by \(U_{2h}\). They come from one LES for each street, with the depth of the layer only \(4h\). Another depth changes them.</p><p>The last column describes our five runs. In the diagram of Oke for long streets the limits are at about \(h/W=0.65\) and 0.3.</p><p>If the wind blows along the street, it is channeled and can be faster than over open ground. At an angle the vortex and the channel flow add up to a spiral.</p><p>Real streets have ends, trees, cars and roofs of different height. All of these disturb the vortex.</p></aside></div>
+  <div class="key"><p><b>How this was computed.</b> Our own LES, not measurements. \(H=4h\) is the depth of the layer and \(u_*\) the friction velocity.</p><table class="sym">
+    <tr><td>Domain</td><td>periodic, \(2H\) to \(2.5H\) long, \(H\) wide</td><td>Grid</td><td>cells of \(h/16\), 8 across the narrowest street</td></tr>
+    <tr><td>Start</td><td>\(5\,H/u_*\) left out</td><td>Average</td><td>\(9\,H/u_*\), and along the street</td></tr>
+    <tr><td>Standard error</td><td>not recorded</td><td>Second grid</td><td>not done</td></tr>
+    <tr><td>Measurement</td><td>not compared</td><td>Code</td><td><code>tools/les</code></td></tr></table></div>
 </section>
 
 <section class="slide" id="s-regimes" data-title="Three kinds of street flow">
@@ -113,7 +118,7 @@
   <h2>One tall building in a town</h2>
   <div class="r"><div>
     <p>Our second LES has 28 blocks of 25 m by 25 m with streets of 20 m. They are 20 m to 40 m high, except one tower of 90 m. The map shows the size of the mean horizontal velocity at 6 m, divided by its value in the open country.</p>
-  </div><aside>One cell is 2.5 m. The wind comes from open country with \(z_0=0.16\) m. Numbers in the blocks are heights in meters.</aside></div>
+  </div><aside>One cell is 2.5 m. The wind comes from open country with \(z_0=0.16\) m. Numbers in the blocks are heights in meters. <a href="#n-trust">How this was computed</a>.</aside></div>
   {{fig:town}}
   <div class="r"><div>
     <p>{{v:c.text}}</p>
@@ -186,6 +191,11 @@
     <p>\(P/O=1.25,\ 0.90,\ 2.2,\ 1.1\): FAC2 \(=\mathbf{{{v:e6.f}}}\). The third sensor stands in a wake. There a small error of position is a large error of speed.</p>
     <p><b>What is open.</b> Trees, moving traffic, balconies, and the many hours of light and turning wind. City simulations with a building model from a laser scan and cells of 1 m are now possible on a few GPUs. Knowing the inflow, the surface temperatures and the vegetation is harder than the computation.</p>
   </div><aside><p>Tests with open data exist, for example Joint Urban 2003 in Oklahoma City, with tracer gas and many wind sensors in downtown, and MUST with 120 containers in the desert of Utah.</p><p>Limits for FB and FAC2 come from the study of pollutants, where a factor of 2 is good. For wind speed one expects better.</p></aside></div>
+  <div class="key"><p><b>How this was computed.</b> The town with the tall building is our own LES, not a measurement.</p><table class="sym">
+    <tr><td>Domain</td><td>\(3.75H\times2H\), \(H=160\) m high</td><td>Grid</td><td>\(240\times128\times64\) cells of 2.5 m</td></tr>
+    <tr><td>Start</td><td>\(0.8\,H/u_*\) left out</td><td>Average</td><td>\(1.6\,H/u_*\), one wind direction</td></tr>
+    <tr><td>Standard error</td><td>not recorded</td><td>Second grid</td><td>not done</td></tr>
+    <tr><td>Measurement</td><td>not compared</td><td>Code</td><td><code>tools/les</code>, without the start field</td></tr></table></div>
 </section>
 
 <section class="slide" id="s-summary" data-title="Summary">

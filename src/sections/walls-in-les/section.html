@@ -79,7 +79,7 @@
     </ol>
     <p>With cell 1 the mean error between \(0.15h\) and \(0.5h\) runs from \({{v:m.a}}\) (no model) to \({{v:m.b}}\) (Smagorinsky, 0.17). With cell 3 the range is \({{v:m.c}}\) to \({{v:m.d}}\). The magnitude falls in all five cases. Two models are good in both.</p>
     <p><b>Why.</b> S. Kawai and J. Larsson (2012): the first cells <b>must</b> be wrong, because the eddies at the height of one cell are not larger than the cell. So use a height that is several cells away from the wall, and still inside the logarithmic layer. X. I. A. Yang, G. I. Park and P. Moin (2017) name a second cause. The model ties the wall stress to the velocity in the first cell at each moment. This damps the turbulence there. A short mean of the input in time removes most of the error.</p>
-  </div><aside><p>The mismatch belongs to the whole of scheme, subgrid model, grid and wall model. It cannot be blamed on one of them.</p><p>An error of 1 in \(U^+\approx24\) is 4% in the velocity and about 8% in the friction.</p></aside></div>
+  </div><aside><p>The mismatch belongs to the whole of scheme, subgrid model, grid and wall model. It cannot be blamed on one of them.</p><p><a href="#n-cost">How this was computed</a>.</p><p>An error of 1 in \(U^+\approx24\) is 4% in the velocity and about 8% in the friction.</p></aside></div>
 </section>
 
 <section class="slide" id="s-mismatch" data-title="Live: the log-layer mismatch">
@@ -203,6 +203,11 @@
     <tr><td>Does the drag change with \(y_m\)?</td><td>less than the error you accept</td></tr>
     <tr><td>Is mass conserved at the body?</td><td>net flow through the surface far below the flow past it</td></tr>
   </table>
+  <div class="key"><p><b>How this was computed.</b> The channels of this section are our own simulations, not measurements.</p><table class="sym">
+    <tr><td>Domain</td><td>\(2\pi h\times2h\times\pi h\), periodic, \(h\) half the height</td><td>Grid</td><td>\(64\times48\times48\) cells</td></tr>
+    <tr><td>Start</td><td>\(8\,h/u_\tau\) left out</td><td>Average</td><td>\(16\,h/u_\tau\) and both horizontal directions</td></tr>
+    <tr><td>Standard error</td><td>not recorded</td><td>Other grids</td><td>24, 40 and 72 cells in height, for one model</td></tr>
+    <tr><td>Compared with</td><td>a direct simulation, no measurement</td><td>Code</td><td><code>tools/les</code></td></tr></table></div>
   <div class="lines"><span>Your case: write down \(\delta\), \(u_\tau\), \(y_m\), \(h\)</span></div>
 </section>
 

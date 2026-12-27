@@ -27,7 +27,7 @@ const BL = (() => {
     return { m, beta: 2 * m / (m + 1), fw: w, y, ds, th, H: ds / th, d99, u };
   }
   /* ---------- flat plate, by the Reynolds number ---------- */
-  const lam = { delta: 5.0, ds: 1.721, th: 0.664, cf: Re => 0.664 / sqrt(Re), CF: Re => 1.328 / sqrt(Re) };      // Blasius
+  const lam = { delta: 4.91, ds: 1.721, th: 0.664, cf: Re => 0.664 / sqrt(Re), CF: Re => 1.328 / sqrt(Re) };      // Blasius
   const tur = { delta: Re => 0.37 * Re ** -0.2, cf: Re => 0.0592 * Re ** -0.2, CF: Re => 0.074 * Re ** -0.2 };    // fifth-root formulas; delta over x
   const schlichting = Re => 0.455 / log10(Re) ** 2.58;                                                             // turbulent from the leading edge, to Re of 10^9
   const mixed = (Re, cr) => (Re <= cr ? lam.CF(Re) : tur.CF(Re) - cr / Re * (tur.CF(cr) - lam.CF(cr)));
@@ -43,12 +43,14 @@ const BL = (() => {
      at x/c = 0.975, before the inviscid stagnation point of the trailing edge, where the method means nothing. */
   const H1of = H => (H <= 1.6 ? 3.3 + 0.8234 * (H - 1.1) ** -1.287 : 3.3 + 1.5501 * (H - 0.6778) ** -3.064), Hof = h => (h <= 3.32 ? 3 : h >= H1of(1.6) ? 1.1 + (0.8234 / (h - 3.3)) ** (1 / 1.287) : 0.6778 + (1.5501 / (h - 3.3)) ** (1 / 3.064));
   const drag2 = (H, Rt) => 0.246 * 10 ** (-0.678 * H) * max(Rt, 20) ** -0.268;
+  /* 99% thickness of a laminar layer over θ, from the similar solutions with the same λ = θ²u'/ν: 7.39 on a flat plate (δ = 4.91 x/√Re) */
+  const EDGE = [[-0.068, 8.1], [-0.055, 7.49], [-0.028, 7.34], [0, 7.394], [0.048, 7.72], [0.0855, 8.14]], edge = l => { const i = EDGE.findIndex(q => q[0] >= l); if (i <= 0) return EDGE[i ? EDGE.length - 1 : 0][1]; const [a, b] = [EDGE[i - 1], EDGE[i]]; return a[1] + (b[1] - a[1]) * (l - a[0]) / (b[0] - a[0]); };
   function march(line, Re, trip) {     // line = [{ s, x, y, u }] from the start, x = the coordinate that is shown (0 to 1)
     const N = line.length, du = line.map((q, i) => { const a = line[max(0, i - 1)], b = line[min(N - 1, i + 1)]; if (!i || i === N - 1) return (b.u - a.u) / (b.s - a.s); const h = q.s - a.s, k = b.s - q.s; return ((q.u - a.u) / h * k + (b.u - q.u) / k * h) / (h + k); });
     const out = [], nu = 1 / Re, SUB = 6; let I = 0, turn = null, how = '', off = null, bubble = null, t = 0, H = 0, h1 = 0, lam = true;
     const turbulent = (q, why) => { lam = false; turn = q.x; how = why; H = 1.4; h1 = H1of(H); };
     const note = (q, d) => { const Rt = q.u * t * Re; let cf, l = 0; if (lam) { l = max(-0.09, min(0.25, t * t * d * Re)); cf = 2 * (l >= 0 ? 0.22 + 1.57 * l - 1.8 * l * l : 0.22 + 1.402 * l + 0.018 * l / (0.107 + l)) / max(Rt, 1e-9); H = l >= 0 ? 2.61 - 3.75 * l + 5.24 * l * l : 2.088 + 0.0731 / (0.14 + l); } else cf = drag2(H, Rt);
-      const L = l < 0 ? 12 * l / 0.09 : 12 * min(1, l / 0.095), d99 = lam ? t / (37 / 315 - L / 945 - L * L / 9072) : t * (h1 + H); out.push({ ...q, d, t, H, cf: max(0, cf), lam, l, L, Rt, Rx: q.u * q.s * Re, d99 }); };
+      const L = l < 0 ? 12 * l / 0.09 : 12 * min(1, l / 0.095), full = lam ? t / (37 / 315 - L / 945 - L * L / 9072) : t * (h1 + H), d99 = lam ? t * edge(l) : full; out.push({ ...q, d, t, H, cf: max(0, cf), lam, l, L, Rt, Rx: q.u * q.s * Re, d99, full }); };      // full = where Pohlhausen's quartic ends
     const flat = line[0].u > 0.5; t = flat ? 0 : sqrt(0.075 * nu / du[0]); note(line[0], du[0]);
     for (let i = 1; i < N && off == null; i++) {
       const a = line[i - 1], b = line[i], ds = (b.s - a.s) / SUB;
@@ -74,6 +76,6 @@ const BL = (() => {
   const wake = q => 2 * q.end.t * q.end.u ** ((q.end.H + 5) / 2), drag = (top, low) => (top.off == null && low.off == null ? wake(top) + wake(low) : null);
   /* Thwaites' method for ue = U(1 - x/L), with x in units of L: θ²U/(νL), λ, and the place where λ = -0.09 */
   const howarth = { theta2: x => 0.075 * ((1 - x) ** -6 - 1), lambda: x => -0.075 * ((1 - x) ** -6 - 1), sep: 1 - (1 + 0.09 / 0.075) ** (-1 / 6) };
-  return { SEP, reach, integrate, similar, lam, tur, schlichting, mixed, joined, KAPPA, B, spalding, march, around, drag, howarth };
+  return { SEP, reach, integrate, similar, lam, tur, schlichting, mixed, joined, KAPPA, B, spalding, march, around, drag, howarth, edge };
 })();
 if (typeof module !== 'undefined') module.exports = BL;

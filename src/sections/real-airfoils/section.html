@@ -40,7 +40,7 @@
     {{eq:thick}}
     <p>For an airfoil at a small angle, the flat plate gives a first estimate. With \(Re_x=u_ex/\nu\) and the average friction \(C_f\) of one side:</p>
     {{eq:plate}}
-  </div><aside>Typical values of \(H\): 2.6 for a laminar layer on a flat plate, 1.3 to 1.4 for a turbulent one. It grows as the layer comes closer to separation: to about 4 when laminar, 2.5 to 3 when turbulent.</aside></div>
+  </div><aside>\(u_e\) is the speed at the edge of the layer. The live figure divides \(\tau_w\) by \(\tfrac12\rho V_\infty^2\) instead, because the drag is the sum of \(\tau_w\).<br><br>Typical values of \(H\): 2.6 for a laminar layer on a flat plate, 1.3 to 1.4 for a turbulent one. It grows as the layer comes closer to separation: to about 4 when laminar, 2.5 to 3 when turbulent.</aside></div>
   <h3>Example 1: a wing section in flight</h3>
   <div class="r"><div>
     <p class="problem">A section with the chord 1.2 m flies at 50 m/s in air with \(\nu=1.46\times10^{-5}\) m²/s. Estimate the thickness of the layer at the trailing edge, and the place of transition if it happens at \(Re_x=5\times10^5\).</p>
@@ -49,7 +49,7 @@
       <tr><td>Transition</td><td>\(x=5\times10^5\,\nu/V_\infty\)</td><td>{{v:e1.x}} m</td></tr>
       <tr><td>Thickness, turbulent</td><td>\(0.37\,c/Re^{1/5}\)</td><td><b>{{v:e1.d}} mm</b></td></tr>
       <tr><td>Displacement, \(u/u_e=(y/\delta)^{1/7}\)</td><td>\(\delta^*=\delta/8\)</td><td>{{v:e1.ds}} mm</td></tr>
-      <tr><td>Thickness, if laminar</td><td>\(5c/\sqrt{Re}\)</td><td>{{v:e1.lam}} mm</td></tr></table>
+      <tr><td>Thickness, if laminar</td><td>\(4.91\,c/\sqrt{Re}\)</td><td>{{v:e1.lam}} mm</td></tr></table>
     <p>The turbulent layer is {{v:e1.p}}% of the chord thick, and the outer flow sees an airfoil that is a few millimeters thicker. This is why inviscid pressures are close to the measured ones.</p>
   </div></div>
 </section>
@@ -244,7 +244,7 @@
     <p>Up to about 8° the drag agrees within some percent. The inviscid lift is {{v:l.4}}% too high at 4° and {{v:l.8}}% at 8°, and the gap widens above that. The measured lift reaches {{v:s.max}} at {{v:s.a}}°, and one degree later it is {{v:s.after}}, while the drag has jumped from {{v:s.cd0}} to {{v:s.cd1}}.</p>
     <h3>What the simple calculation cannot do</h3>
     <p>It follows the flow in one direction: outer flow first, then the layer. For the NACA 2412 at \(Re=10^6\) it puts separation at {{v:sep.8}}% of the chord at 8°, {{v:sep.12}}% at 12° and {{v:sep.16}}% at 16°. This is a warning, not a prediction. A separated layer is thick. It changes the outer flow, the suction falls, and with it the pressure rise that caused the separation. To find the lift near stall the outer flow and the layer have to be solved <b>together</b>. The next section does this.</p>
-  </div><aside>Data: C. L. Ladson, NASA TM 4074 (1988), as given by NASA’s Turbulence Modeling Resource. Even in a good tunnel \(c_{l,max}\) differs from test to test, because the stalled flow is three-dimensional and touches the side walls.</aside></div>
+  </div><aside>Data: C. L. Ladson, NASA TM 4074 (1988), Mach 0.15, 120 grit, as given by NASA’s Turbulence Modeling Resource. The figure leaves out the angles below 0° and, on the right, the two points after the stall. Even in a good tunnel \(c_{l,max}\) differs from test to test, because the stalled flow is three-dimensional and touches the side walls.</aside></div>
 </section>
 
 <section class="slide" id="s-data" data-title="Theory and measurement">

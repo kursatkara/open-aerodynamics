@@ -17,4 +17,15 @@ module.exports = ({ TRUST, CHAN, near, num, shown, answers }) => {
   const p2 = sd([0.52, 0.46, 0.5, 0.55, 0.47]) / sqrt(5); shown('p1.a', 2 * 4 * (0.12 / 0.01) ** 2); shown('p1.b', 2 * 4 * (0.12 / 0.005) ** 2); shown('p2.m', 2.5 / 5); shown('p2.s', p2); shown('p3.s', Math.hypot(6, 8) / 1e3); shown('p3.r', (0.842 - 0.824) / 0.01); shown('p4.f', (4 * 6.2 - 6.8) / 3); shown('p4.s', 0.05 * Math.hypot(4, 1) / 3); shown('p5.a', Math.hypot(2, 6, 3) / 100); shown('p5.b', Math.hypot(2, 3) / 100); shown('p6.a', -0.32); shown('p6.b', -0.08);
   { let t = 0; for (let x = 1.8; x < 9; x += 1e-4) t += 2 * exp(-x * x / 2) / sqrt(2 * Math.PI) * 1e-4; near(1 / t, 14, 0.5, 'chance of 1.8 standard errors'); }
   answers([[1152, 4608], [0.5, p2], [0.01, 1.8], [6, 0.05 * sqrt(17) / 3], [0.07, sqrt(13) / 100], [-0.32, -0.08]], 1e-3);
+  // "How this was computed": the numbers in the boxes of all sections are those of the commands in tools/les/README.md and tools/ship/README.md
+  { const fs = require('fs'), path = require('path'), root = path.join(__dirname, '../..'), les = fs.readFileSync(root + '/tools/les/README.md', 'utf8'), ship = fs.readFileSync(root + '/tools/ship/README.md', 'utf8');
+    const box = (slug, run, text) => { const page = fs.readFileSync(`${root}/src/sections/${slug}/section.html`, 'utf8'); for (const r of run) near(les.includes(r) || ship.includes(r), true, 0, `${slug}: ${r} is not in the README`); for (const t of text) near(page.includes(t), true, 0, `${slug}: ${t} is not on the page`); };
+    box('turbulence-statistics', ['hit.py 192 0.0031'], ['\\(192^3\\) points', '\\nu=0.0031', 't=2.2']);
+    box('rans-les-dns', ['nx=96 ny=80 nz=96', 'T=18 Tavg=15', 'T=10 Tavg=1'], ['96\\times80\\times96', '13\\,h/u_\\tau\\) are left out, the next 15']);
+    box('walls-in-les', ['nx=64 ny=48 nz=48', 'T=24 Tavg=16', 'ny=24', 'ny=40', 'ny=72'], ['64\\times48\\times48', '8\\,h/u_\\tau\\) left out', '16\\,h/u_\\tau', '24, 40 and 72 cells']);
+    box('wind-near-the-ground', ['nx=96 ny=64 nz=64 Lx=6 Ly=1 Lz=3', 'T=30 Tavg=20'], ['96\\times64\\times64', '6H\\times3H', '10\\,H/u_*\\) left out', '20\\,H/u_*']);
+    box('turbulent-inflow', ['nx=288 ny=40 nz=48 Lx=18 Ly=1 Lz=2', 'T=10 Tavg=6'], ['288\\times48\\times40', '18H\\times2H', '4\\,H/u_*\\) left out', '6\\,H/u_*']);
+    box('wind-in-cities', ['ny=64 nz=64 Lz=1', 'T=14 Tavg=9', 'nx=240 ny=64 nz=128 Lx=3.75 Ly=1 Lz=2', 'T=2.4 Tavg=1.6'], ['240\\times128\\times64', '3.75H\\times2H', '5\\,H/u_*\\) left out', '9\\,H/u_*', '0.8\\,H/u_*\\) left out', '1.6\\,H/u_*']);
+    box('buildings-in-the-wind', ['nx=192 ny=72 nz=72 Lx=2.6667 Ly=1 Lz=1', 'T=3.2 Tavg=2.2', 'nx=240 ny=80 nz=120 Lx=3 Ly=1 Lz=1.5', 'T=2.2 Tavg=1.4'], ['192\\times72\\times72', '240\\times120\\times80', '1.0\\,H/u_*\\) left out', '2.2\\,H/u_*', '0.8\\,H/u_*\\) are left out, the next 1.4']);
+    box('flow-over-a-flight-deck', ['./deck 12 0 40 170', './deck 16 0 40 160'], ['130 time units', 'mean over 120']); }
 };

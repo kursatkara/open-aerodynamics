@@ -44,6 +44,11 @@
     <p><b>Filtered random numbers</b> have the right variance and eddies of the right size. They survive. But they are not yet real eddies: the variance is first too high, then falls to 0.8 to 0.9, and the shear stress \(-\overline{u'w'}\) needs more than \(10H\) to come back.</p>
     <p><b>A second simulation</b>, periodic and running at the same time, gives the right wind at once. We pay with twice the cells.</p>
   </div><aside><p>This is one test, with one code, one grid, and an inflow method in a simple form. Published methods do better than ours, with adaptation lengths of 5 to 10 depths. We expect the same order of the five in other codes.</p><p>The filtered numbers are not free of divergence. The pressure solver corrects this in the first cells and changes the variance. We did not look for the exact cause of the high values near the inlet; they depend on the details of the method.</p></aside></div>
+  <div class="key"><p><b>How this was computed.</b> Our own simulations, not measurements. \(H\) is the depth of the layer.</p><table class="sym">
+    <tr><td>Domain</td><td>\(18H\times2H\), \(H\) high. A second, periodic box runs beside it</td><td>Grid</td><td>\(288\times48\times40\) cells</td></tr>
+    <tr><td>Start</td><td>\(4\,H/u_*\) left out</td><td>Average</td><td>\(6\,H/u_*\) and across the wind</td></tr>
+    <tr><td>Standard error</td><td>not recorded</td><td>Second grid</td><td>not done</td></tr>
+    <tr><td>Compared with</td><td>the periodic box, no measurement</td><td>Code</td><td><code>tools/les</code></td></tr></table></div>
 </section>
 
 <section class="page" id="n-families" data-title="Three families">

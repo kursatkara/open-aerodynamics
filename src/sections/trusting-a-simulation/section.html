@@ -139,6 +139,7 @@
   <div class="r"><div>
     <p>In most LES the cell size is also the width of the filter. A finer grid changes the error of the scheme <b>and</b> the model. There is no fixed solution to converge to, except the DNS at the end. What can converge are the large eddies and the means that depend on them.</p>
     <p>An example is our channel with a wall model, on 12, 20 and 36 cells to the center (<a href="walls-in-les.html">Walls in Large-Eddy Simulation</a>). The mean velocity in the logarithmic layer differs from the reference by \({{v:c.a}}\), \({{v:c.b}}\) and \({{v:c.c}}\) in wall units. This is less than 1%, but it does not fall steadily: no order can be found. The variance at \(y=0.1h\) falls from {{v:c.f}} to {{v:c.h}} and still depends on the grid.</p>
+    <p>The standard errors of these runs were not recorded, so we cannot say which part of the differences is noise. The section on walls says <a href="walls-in-les.html#n-cost">how they were computed</a>.</p>
     <p><b>Is the turbulence resolved?</b> Several signs, each with a gap:</p>
     <table class="words">
       <tr><th>sign</th><th>good</th><th>what it misses</th></tr>

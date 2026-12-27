@@ -47,5 +47,7 @@
     const Z = waves(), one = (x0, title) => frame({ x0, y0: 30, w: 270, h: 184, xmin: 0, xmax: 0.5, ymin: -1, ymax: 3, xt: [0, 0.1, 0.2, 0.3, 0.4, 0.5], yt: [-1, 0, 1, 2, 3], fx: v => f(v, 1), fy: pow, xlab: 'frequency', dx: 40 }), A = one(50), B = one(416), lg = l => l.map(q => [q[0], max(-1, log10(q[1]))]);
     return text([50, 20], 'Spectrum of a₁, ordinary POD', { cls: 'state' }) + A.svg + A.curve(lg(Z.psd), 'mach', 2.4) + text([416, 20], 'Eigenvalues of spectral POD', { cls: 'state' }) + B.svg + B.curve(lg(Z.lam), 'accent', 2.6) + B.curve(lg(Z.lam.map(q => [q[0], q[2]])), 'exp', 2) + text([B.X(0.27), B.Y(2.4)], 'first', { c: 'accent' }) + text([B.X(0.33), B.Y(-0.75)], 'second', { c: 'exp' }) + text([A.X(0.06), A.Y(2.75)], 'both waves in one mode', { c: 'mach' }); } });
 
-  FIG.pod = { LAM, ALL, share, coef, waves, T, M, W, F1, F2 };
+  // the largest velocity error at any point over one period, with r modes; r = 0 gives the largest fluctuation. center = the largest u' on the centerline
+  const local = { peak: r => { let e = 0; for (let k = 0; k < 48; k++) { const x = WAKE.at(k * T / 48), R = range(0, r - 1, 1), y = r ? NU.mix(R.map(S.U), R.map(j => NU.dot(S.U(j), x))) : x.map(() => 0); for (let i = 0; i < x.length; i += 2) e = max(e, Math.hypot(x[i] - y[i], x[i + 1] - y[i + 1])); } return e; }, get center() { let e = 0; for (let k = 0; k < 48; k++) { const x = WAKE.at(k * T / 48); for (let i = 0; i < WAKE.nx; i++) e = max(e, abs(x[2 * ((WAKE.ny - 1) / 2 * WAKE.nx + i)])); } return e; } };
+  FIG.pod = { local, LAM, ALL, share, coef, waves, T, M, W, F1, F2 };
 })();
