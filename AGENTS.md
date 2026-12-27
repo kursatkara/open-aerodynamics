@@ -77,6 +77,8 @@ For people and AI agents who edit this repository.
 - Questions and errors: `ask.js` is the panel behind every link `a[data-ask]`, with the GitHub Discussions of the repository shown by giscus (`comments` in `site.json` holds
   the ids; an empty `categoryId` turns the panel off). A thread is found by the address of its page, so a renamed page loses its thread. Nothing is loaded from
   giscus.app before a reader opens the panel. `talk` in `check-finding.js` tests it with a stand-in.
+- Every page holds a hash of itself (`<meta name="build">`), and `docs/pages.json` has them all. A page that stays open compares the two (`theme.js`: after 4 s, every 15 minutes, and when the
+  reader comes back to it) and offers to reload. It never reloads by itself. `fresh` in `check-finding.js` tests it.
 - `version` in `site.json` and `CITATION.cff` name the same release. Change both.
 - `progress.js` keeps solved problems and finished sections under `oa-progress`. The study time is an estimate (`hours` in `build.js`).
 - On a phone the figure of a playground fits the screen, and `enlarge` in `playground.js` draws its labels larger where there is room.
