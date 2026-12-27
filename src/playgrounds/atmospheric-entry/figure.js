@@ -12,6 +12,7 @@
   Play.add({
     id: 'atmospheric-entry', name: 'Atmospheric entry', theory: { entry },
     params: [{ name: 'p', label: 'Planet', v: 'Earth', of: ['Earth', 'Mars'] }, num('V', 'Entry speed, km/s', 11, 3, 14, 0.1), num('g', 'Entry angle below the horizon, degrees', 10, 3, 60, 0.5), num('B', 'Ballistic coefficient β, kg/m²', 100, 20, 1000, 5), num('LD', 'Lift/drag (+ up, − down)', 0, -0.5, 0.5, 0.05), num('Rn', 'Nose radius, m', 0.5, 0.1, 6, 0.1), num('h', 'Look at the altitude, km', 60, 0, 120, 1)],
+    limits: [{ when: v => (v.V >= (v.p === 'Earth' ? 10 : 7) && v.Rn >= 1) || v.V >= 12, say: 'Radiation from the hot gas is left out. At this speed and nose size it can be as large as convection or larger, and it grows with the nose radius, so a blunter nose is not always the cooler one. For Apollo 4, at 10.7 km/s, NASA lists 219 W/cm² by convection and 317 W/cm² by radiation.' }],
     play: {
       still: true, glide: ['V', 'g', 'B', 'LD', 'Rn', 'h'],
       about: 'A capsule enters the atmosphere of the Earth or Mars. Drag the dot along its path, and change the angle, the mass and the lift.',

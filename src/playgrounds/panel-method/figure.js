@@ -24,7 +24,8 @@
     params: [{ name: 'start', label: 'Start from', v: 'NACA 2412', of: [...Object.keys(START), 'Your own'] }, num('a', 'α, degrees', 4, -8, 14, 0.5), whole(num('N', 'Panels', 100, 10, 140, 2)), { name: 'field', label: 'Streamlines', v: true },
       ...SIX.map((k, i) => ({ ...num(k, k, START['NACA 2412'][i], i < 3 ? -0.05 : -0.22, i < 3 ? 0.22 : 0.08, 0.001), hidden: true }))],
     play: {
-      about: 'Drag the round handles to shape an airfoil, and watch its Cp, lift, pitching moment and critical Mach number follow.',
+      fields: 'a',
+      about: 'Drag the round handles or type numbers to shape an airfoil, and watch its Cp, lift, pitching moment and critical Mach number follow.',
       carry(v, was) { const o = { ...v }; o.N = 2 * Math.round(o.N / 2); if (was && o.start !== was.start && START[o.start]) return { ...o, ...six(o.start) }; if (START[o.start] && SIX.some((k, i) => o[k] !== START[o.start][i])) o.start = 'Your own'; return o; },
       runs: [
         { name: 'Sweep α', path: v => [{ set: { a: -4 }, s: 1 }, { set: { a: 12 }, s: 6 }, { set: { a: v.a }, s: 1.5 }] },
@@ -66,6 +67,7 @@
       rows(f, 1120, 70, facts(W, P), v, old && facts(old, old.P)); f.text(1120, 392, 'The last two are for Re = 3 million.', { at: 0, size: 22, c: GRAY });
       f.flow = { inlet: [40, 60, 430], out: 1010, at: (x, y) => { if (y < 45 || y > 450 || inside(x, y)) return null; const q = vel(x, y); return [q[0] * 200, q[1] * 200]; } };
       const lim = (k, y) => +max(k[0] === 'u' ? -0.05 : -0.22, min(k[0] === 'u' ? 0.22 : 0.08, y)).toFixed(4);
+      f.fields = SIX.map((k, i) => ({ name: k, label: `${i < 3 ? 'Upper' : 'Lower'} side, y/c at x/c = ${HX[i % 3]}`, step: 0.005 }));
       f.handles = [...SIX.map((k, i) => { const p = put([HX[i % 3], v[k]]); return { name: k, x: p[0], y: p[1], to: (x, y) => lim(k, back(x, y)[1]) }; }), (p => ({ name: 'a', x: p[0], y: p[1], to: (x, y) => +max(-8, min(14, deg(Math.atan2(y - Yc, x - X0 - c / 4)))).toFixed(1) }))(put([1.03, 0]))];
       // what a tap explains
       const skin = q => { const r = sqrt(max(0, 1 - q.cp)); return { title: `${q.up ? 'Upper' : 'Lower'} side, x/c = ${fx(q.x, 2)}`, tex: tx`C_p=1-\left(\frac{V}{V_\infty}\right)^2=1-${n2(r)}^2=${n2(q.cp)},\qquad |\gamma|=V=${n2(r)}\,V_\infty`, say: 'On the surface the strength of the vortex sheet is the speed of the flow along it.' }; }, n2 = x => (abs(x) < 0.005 ? 0 : x).toFixed(2), q = look(W, P);

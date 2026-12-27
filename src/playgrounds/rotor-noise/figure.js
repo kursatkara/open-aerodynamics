@@ -8,6 +8,9 @@
   Play.add({
     id: 'rotor-noise', name: 'Rotor noise', theory: { solve },
     params: [whole(num('B', 'Blades', 2, 2, 8, 1)), num('R', 'Radius, m', 0.12, 0.06, 0.4, 0.01), num('M', 'Tip Mach number', 0.25, 0.1, 0.85, 0.01), num('T', 'Thrust, N', 4, 1, 20, 1), num('th', 'Direction from the thrust, degrees', 90, 5, 175, 5)],
+    limits: [
+      { when: (v, f) => f.out.solid > 0.4, say: (v, f) => `The blades need a mean chord of ${fx(1000 * f.out.chord, 0)} mm, ${fx(f.out.chord / v.R, 1)} times the radius. Together they would cover ${fx(100 * f.out.solid, 0)}% of the disk${f.out.solid > 1 ? ', so this rotor cannot be built' : ', far more than on usual rotors'}. Choose a larger radius, faster tips or less thrust.` },
+      { when: v => v.M > 0.6, say: 'Thickness noise, from the air that the blades push aside, is left out. It grows quickly with the tip speed, so at this tip Mach number the real rotor is louder than shown, most of all in its plane.' }],
     play: {
       about: 'Choose a rotor for a given thrust and see its tones, its direction of loudest sound, its power and the blades it needs.', still: true, glide: ['R', 'M', 'th'],
       runs: [{ name: 'Speed up the tips', path: v => [{ set: { M: 0.15 }, s: 0 }, { set: { M: 0.8 }, s: 7 }, { set: { M: v.M }, s: 0.5 }] }, { name: 'Walk around the rotor', path: v => [{ set: { th: 5 }, s: 0 }, { set: { th: 175 }, s: 7 }, { set: { th: v.th }, s: 0.5 }] }],
@@ -28,7 +31,7 @@
       ]
     },
     make(f, v) {
-      const Z = solve(v), G = v.ref && solve(v.ref), cx = 400, cy = 285, R0 = 215, ang = range(120, i => 1 + i * 178 / 119), top = max(...ang.map(d => Z.tone(1, d)), ...(G ? ang.map(d => G.tone(1, d)) : [])), hi = 20 * Math.ceil((top + 1) / 20), lo = hi - 60, rad = L => R0 * max(0, (L - lo) / 60);
+      const Z = solve(v), G = v.ref && solve(v.ref); f.out = { chord: Z.chord, solid: v.B * Z.chord / (PI * v.R) }; const cx = 400, cy = 285, R0 = 215, ang = range(120, i => 1 + i * 178 / 119), top = max(...ang.map(d => Z.tone(1, d)), ...(G ? ang.map(d => G.tone(1, d)) : [])), hi = 20 * Math.ceil((top + 1) / 20), lo = hi - 60, rad = L => R0 * max(0, (L - lo) / 60);
       // directivity around the rotor, seen from the side
       f.text(60, 42, `First tone in each direction, ${lo} to ${hi} dB`, { at: 0, size: 28 }); [20, 40, 60].forEach(q => { f.line(range(91, i => [cx + R0 * q / 60 * cos(4 * i * RD), cy - R0 * q / 60 * sin(4 * i * RD)]), { c: 'line', w: 2 }).text(cx - R0 * q / 60 * cos(PI / 4) - 6, cy - R0 * q / 60 * sin(PI / 4) - 6, String(lo + q), { at: 1, size: 22, c: GRAY }); });
       const loop = (Q, o) => { const h = ang.map(d => [rad(Q.tone(1, d)) * sin(d * RD), rad(Q.tone(1, d)) * cos(d * RD)]); f.line([...h.map(p => [cx + p[0], cy - p[1]]), ...h.slice().reverse().map(p => [cx - p[0], cy - p[1]])], o); }; if (G) loop(G, OLD); loop(Z, { c: ORANGE, w: 5 });

@@ -1,8 +1,10 @@
 #!/usr/bin/env node
 /* Checks what the figures say and draw where a formula, a limit or a scale decides it: the states at the limits of a nozzle, results that hold only in
-   level flight or for long records, the ground in an entry, and drawings in proportion.   node tools/check-playgrounds.js */
-const path = require('path'), { chromium } = require('playwright'), { OUT, sections, load } = require('./build.js'), { serve } = require('./serve.js');
-const bad = []; let done = 0; const ok = (c, t) => { done++; if (!c) bad.push(t); }, near = (a, b, tol, t) => ok(Math.abs(a - b) <= tol, `${t}: ${a}, expected ${b}`);
+   level flight or for long records, the ground in an entry, and drawings in proportion. Then, for every playground: the text under the figure without
+   scripts, the warnings at a limit, the address of a case, typed values, and that nothing can be changed by dragging alone. The formulas are compared
+   with separate calculations in tools/numbers/playgrounds.js.   node tools/check-playgrounds.js [slug ...] */
+const path = require('path'), { chromium } = require('playwright'), { OUT, site, sections, load } = require('./build.js'), { serve } = require('./serve.js');
+const bad = [], only = process.argv.slice(2), take = s => !only.length || only.includes(s); let done = 0; const ok = (c, t) => { done++; if (!c) bad.push(t); }, near = (a, b, tol, t) => ok(Math.abs(a - b) <= tol, `${t}: ${a}, expected ${b}`);
 
 /* ---------- playgrounds: say(v) = all words of the figure and the note, marks(v) = what is drawn ---------- */
 const TESTS = {
@@ -40,12 +42,62 @@ const lib = s => load(sections.find(S => S.slug === s)).FIG, points = d => [...d
 { const F = lib('transonic-flow'), s = F.svg('pockets', {}), all = [...s.matchAll(/<(?:path|polyline|polygon)[^>]*(?:d|points)="([^"]+)"[^>]*>/g)].map(m => ({ t: m[0], p: points(m[1]) })), zones = all.filter(m => /fill:var\(--line\)/.test(m.t)), reds = all.filter(m => /--comp/.test(m.t)); ok(zones.length === 4 && reds.length === 4, `transonic zones ${zones.length}, shocks ${reds.length}`);
   reds.forEach(r => { const y0 = r.p[0][1], up = Math.sign(r.p[r.p.length - 1][1] - y0), z = zones.find(q => Math.sign(q.p[5][1] - q.p[0][1]) === up && Math.min(...q.p.map(a => a[0])) < r.p[0][0] && Math.max(...q.p.map(a => a[0])) > r.p[0][0] - 12); ok(z && r.p.slice(1).every(a => { let h = 0; for (let i = 1; i < z.p.length; i++) { const [b, c] = [z.p[i - 1], z.p[i]]; if (Math.min(b[0], c[0]) <= a[0] + 1.5 && Math.max(b[0], c[0]) >= a[0] - 1.5) h = Math.max(h, Math.abs(b[1] - y0) , Math.abs(c[1] - y0)); } return Math.abs(a[1] - y0) <= h + 1; }), 'a shock stands outside the supersonic zone'); }); }
 
+/* ---------- every playground: text, warnings, addresses, typed values, handles ---------- */
+// [slug, values, words of the warning, or null where none may stand]. The first six are the cases of finding PG-01.
+const WARN = [['viscous-airfoil', { a: 18 }, 'has separated on the upper side'], ['finite-wing', { AR: 8, taper: 0.1, CL: 1.2 }, 'stall at a cl'], ['rotor-noise', { R: 0.06, M: 0.1, T: 20 }, 'cannot be built'], ['rotor-noise', { M: 0.85, T: 1, R: 0.4 }, 'Thickness noise'], ['atmospheric-entry', { V: 14, Rn: 6 }, 'Radiation'], ['converging-diverging-nozzle', { pb: 0.05, Ae: 6 }, 'separate from the wall'],
+  ['viscous-airfoil', {}, null], ['finite-wing', {}, null], ['rotor-noise', {}, null], ['atmospheric-entry', {}, null], ['converging-diverging-nozzle', { pb: 1 }, null], ['converging-diverging-nozzle', { pb: 0.15 }, null]];
+// Values that a handle changes without a control or a number field for them: field names over all choices of the state after the change
+const dragOnly = () => {
+  const g = Play.list[0], open = g.params.filter(p => !p.hidden), seen = new Set(open.map(p => p.name)), out = new Set(), make = v => { try { return Play.build(g.id, v, null, []); } catch (e) { return null; } }, states = [{}]; if (!g.params.some(p => p.hidden)) return [];
+  const one = f => open.flatMap(p => f(p).map(x => ({ [p.name]: x }))), pick = one(p => p.of || (typeof p.v === 'boolean' ? [!p.v] : [])), most = one(p => (p.lo != null ? [p.hi] : [])); states.push(...pick, ...most, ...pick.flatMap(a => most.map(b => ({ ...a, ...b })))); const known = new Set();
+  for (const s of states) { const b = make(s); (b && b.handles ? b.handles : []).forEach(h => { let q = h.to(h.x + 60, h.y - 40); if (typeof q !== 'object') q = { [h.name]: q }; const l = Object.keys(q).filter(k => !seen.has(k) && q[k] !== b.v[k]); if (!l.length || known.has(h.name + l) || !make({ ...b.v, ...q })) return; known.add(h.name + l);
+    const after = { ...b.v, ...q }, F = new Set([after, ...open.filter(p => p.of).flatMap(p => p.of.map(x => ({ ...after, [p.name]: x })))].flatMap(v => { const c = make(v); return c ? c.fields.map(f => f.name) : []; })); l.filter(k => !F.has(k)).forEach(k => out.add(`${h.name} changes ${k}`)); }); }
+  return [...out];
+};
+// other values for as many parameters as possible, one after the other, where the theory has an answer
+const another = () => { const g = Play.list[0], v = {}; g.params.forEach(p => { const x = p.of ? p.of[p.of.length - 1] : p.text ? '4415' : p.lo == null ? (typeof p.v === 'boolean' ? !p.v : p.v) : p.whole ? Math.min(p.hi, p.v + p.step) : +(p.v + 0.137 * ((p.v > (p.lo + p.hi) / 2 ? p.lo : p.hi) - p.v)).toFixed(3); try { Play.build(g.id, { ...v, [p.name]: x }, null, []); v[p.name] = x; } catch (e) { /* not this one */ } }); PlayPage.show({ ...PlayPage.now.v, ...v }, true); return { to: PlayPage.address(), v: PlayPage.now.v, n: Object.keys(v).length }; };
+const typed = async () => {
+  const out = [], { now } = PlayPage, wait = () => new Promise(q => requestAnimationFrame(() => requestAnimationFrame(q))), g = Play.list[0];
+  for (const p of g.params.filter(p => p.lo != null && !p.hidden)) for (const x of [p.lo - 1, p.hi + 1]) {
+    const t = document.getElementById('pg_' + p.name), was = now.v[p.name], say = document.getElementById('pg_' + p.name + '_say'); t.value = x; t.dispatchEvent(new Event('input', { bubbles: true })); await wait(); if (now.v[p.name] !== was) out.push(`${p.name} is applied while it is typed`);
+    t.dispatchEvent(new Event('change', { bubbles: true })); await wait(); const end = String(x < p.lo ? p.lo : p.hi).replace('-', '−'); if (!say.textContent.includes(`It is set to ${end}.`) || !say.getClientRects().length || say.getAttribute('role') !== 'status') out.push(`${p.name} = ${x}: no message with its range, "${say.textContent}"`);
+  }
+  return out;
+};
+async function everyPage(url, b) {
+  const near2 = (p, w) => p.evaluate(w => { const c = document.createElement('canvas').getContext('2d', { willReadFrequently: true }), rgb = s => { c.fillStyle = s; c.fillRect(0, 0, 1, 1); return [...c.getImageData(0, 0, 1, 1).data].slice(0, 3); }, lum = a => a.map(x => (x /= 255) <= 0.03928 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4).reduce((s, x, i) => s + x * [0.2126, 0.7152, 0.0722][i], 0), back = getComputedStyle(document.body).backgroundColor, out = [];
+    [...document.querySelectorAll('#pg_text *, #pg_note')].filter(e => e.getClientRects().length && [...e.childNodes].some(n => n.nodeType === 3 && n.data.trim()) && !e.closest('sub')).forEach(e => { const s = getComputedStyle(e), [x, y] = [lum(rgb(s.color)), lum(rgb(back))].sort((a, b) => b - a), k = (x + 0.05) / (y + 0.05); if (parseFloat(s.fontSize) < 13 || k < 4.5) out.push(`${e.tagName} ${s.fontSize} ${k.toFixed(1)}:1`); }); return [...new Set(out)].concat(document.documentElement.scrollWidth > innerWidth ? [`wider than ${w} px`] : []); }, w);
+  const plain = await b.newContext({ javaScriptEnabled: false, serviceWorkers: 'block' }), slugs = site.playgrounds.map(P => P.slug).filter(take), text = o => o.replace(/\s+/g, ' ').trim();
+  const ctxs = await Promise.all([[390, 'light'], [820, 'dark'], [1280, 'light']].map(([w, colorScheme]) => b.newContext({ viewport: { width: w, height: 900 }, colorScheme, serviceWorkers: 'block' }).then(c => { c.w = w; return c; })));
+  await Promise.all(ctxs.map(async ctx => { while (slugs.length) {
+    const s = slugs.shift(), at = `${url}playgrounds/${s}.html`, no = t => ok(false, `${s}: ${t}`), q = await plain.newPage(), p = await ctx.newPage(); p.on('pageerror', e => no(e.message));
+    try {
+      await q.goto(at); const st = await q.$eval('#pg_text', e => ({ t: e.textContent, n: e.querySelectorAll('#pg_out tr').length, v: e.querySelectorAll('[data-is]').length })), words = text(st.t).split(' ').length; ok(words >= 80 && st.n && st.v && !/undefined|NaN|\[\[|\{\{/.test(st.t), `${s}: ${words} words without scripts, ${st.n} results`); ok(/compared|Compared/.test(st.t) && /Status of the section/.test(st.t), `${s}: no comparison or status`);
+      await p.goto(at); await p.evaluate(() => document.fonts.ready); const off = await p.$$eval('#pg_out tr', l => l.filter(r => r.cells[1].textContent !== r.cells[2].textContent).map(r => r.textContent)); ok(!off.length, `${s}: the results made by the build differ from the page: ${off}`); (await near2(p, ctx.w)).forEach(t => no(t)); ok(!(await p.evaluate(() => location.hash)), `${s}: an address with a case at the start`);
+      const grips = await p.$$eval('.reach', l => l.map(c => c.getBoundingClientRect().width)); ok(grips.every(w => w >= 24), `${s}: a handle of ${Math.min(...grips)} px at ${ctx.w} px`);
+      (await p.evaluate(dragOnly)).forEach(t => no(`only by dragging: ${t}`)); (await p.evaluate(typed)).forEach(t => no(t));
+      await p.goto(at + '#none'); const a = await p.evaluate(another); await p.goto('about:blank'); await p.goto(a.to); const c = await p.evaluate(() => ({ v: PlayPage.now.v, say: document.getElementById('pg_link').textContent })); ok(a.n > 1 && !c.say && Object.keys(a.v).every(k => typeof a.v[k] === 'object' || c.v[k] === a.v[k] || Math.abs(c.v[k] - a.v[k]) < 1e-9), `${s}: a link to a case gives other values: ${a.to.split('#')[1]} ${c.say}`);
+    } catch (e) { no(e.message.split('\n')[0]); } await p.close(); await q.close();
+  } }));
+  const p = await ctxs[2].newPage(), hash = v => '#' + new URLSearchParams(v);
+  for (const [s, v, want] of WARN.filter(w => take(w[0]))) { await p.goto('about:blank'); await p.goto(`${url}playgrounds/${s}.html${hash(v)}`); const t = await p.$eval('#pg_warn', e => (e.hidden ? null : e.textContent)); ok(want ? t && t.includes(want) : t === null, `${s} at ${JSON.stringify(v)}: the warning reads ${t}`); }
+  if (take('finite-wing')) {      // the result is said once, after a pause, and the address follows; a wrong address does no harm
+    await p.goto('about:blank'); await p.goto(url + 'playgrounds/finite-wing.html'); await p.waitForTimeout(900); const said = await p.evaluate(async () => { const e = document.getElementById('pg_said'), r = document.querySelector('#pg_controls input[type=range]'); let n = 0; new MutationObserver(() => n++).observe(e, { childList: true, subtree: true, characterData: true }); for (let i = 0; i < 12; i++) { r.value = 6 + i / 2; r.dispatchEvent(new Event('input')); await new Promise(q => setTimeout(q, 60)); } const early = n; await new Promise(q => setTimeout(q, 1100)); return { early, n, t: e.textContent, h: location.hash, role: e.getAttribute('role'), note: document.getElementById('pg_note').textContent }; });
+    ok(said.early === 0 && said.n === 1 && said.role === 'status' && said.t === said.note && said.h === '#AR=11.5', `the result is said ${said.n} times, ${said.early} of them while the slider moves; address ${said.h}`);
+    await p.goto('about:blank'); await p.goto(url + 'playgrounds/finite-wing.html#AR=99&shape=Round&CL=x&nope=%3Cb%3E1'); const w = await p.evaluate(() => ({ v: PlayPage.now.v, t: document.getElementById('pg_link').textContent })); ok(w.v.AR === 20 && w.v.shape === 'Tapered' && w.v.CL === 0.5 && /range here is 4 to 20/.test(w.t) && /nope/.test(w.t), `a wrong address: ${JSON.stringify(w)}`);
+    await p.fill('#pg_AR', '12'); await p.press('#pg_AR', 'Enter'); await p.waitForTimeout(100); ok(await p.evaluate(() => PlayPage.now.v.AR) === 12, 'Enter does not apply a typed value'); await p.press('#pg_AR', 'ArrowUp'); await p.waitForTimeout(100); ok(await p.evaluate(() => PlayPage.now.v.AR) === 12.5, 'an arrow key does not step a value');
+  }
+  // without dragging: an element, a point of the airfoil and a sensor by their fields
+  for (const [s, id, x, get] of [['potential-flow-builder', 'pg_x1', '1.25', v => v.x1 === 1.25], ['panel-method', 'pg_u2', '0.1', v => v.u2 === 0.1], ['few-sensors', 'pg_x0', '3', v => v.x0 === 32 && v.place === 'By hand']].filter(q => take(q[0]))) { await p.goto(`${url}playgrounds/${s}.html`); await p.fill('#' + id, x); await p.press('#' + id, 'Enter'); await p.waitForTimeout(150); ok(get(await p.evaluate(() => PlayPage.now.v)), `${s}: the field ${id} does not move its point`); }
+}
+
 (async () => {
   const { url, close } = await serve(OUT), b = await chromium.launch(), c = await b.newContext({ viewport: { width: 1280, height: 800 }, serviceWorkers: 'block' });
-  await Promise.all(Object.entries(TESTS).map(async ([slug, test]) => {
+  await Promise.all(Object.entries(TESTS).filter(([s]) => take(s)).map(async ([slug, test]) => {
     const p = await c.newPage(); p.on('pageerror', e => bad.push(`${slug}: ${e.message}`)); await p.goto(`${url}playgrounds/${slug}.html`);
     const build = (v, what) => p.evaluate(([v, what]) => { const g = Play.list[0], x = document.createElement('canvas').getContext('2d'), W = (t, s) => { x.font = '100px "Source Sans 3"'; return x.measureText(t).width * s / 100; }, r = Play.build(g.id, { ...Object.fromEntries(g.params.map(p => [p.name, p.v])), ...v }, W, []); return what === 'say' ? [r.note, ...r.marks.map(m => m.text).filter(Boolean)].join(' | ') : JSON.parse(JSON.stringify(r.marks)); }, [v, what]);
     await test({ say: async v => { const t = await build(v, 'say'), i = t.indexOf(' | '); return t.slice(i + 3) + ' | ' + t.slice(0, i); }, marks: v => build(v, 'marks'), play: (f, a) => p.evaluate(f, a) }).catch(e => bad.push(`${slug}: ${e.message.split('\n')[0]}`)); await p.close();
   }));
+  await everyPage(url, b);
   await b.close(); await close(); if (bad.length) { console.error(bad.join('\n')); process.exit(1); } console.log(`check-playgrounds: ${done} checks passed`);
 })().catch(e => { console.error(bad.join('\n')); console.error(e); process.exit(1); });

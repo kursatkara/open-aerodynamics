@@ -158,12 +158,21 @@ function start(set) {
 }
 
 /* ---------- playgrounds and the home page ---------- */
+// What stands under the figure as text comes from the figure itself, made here once with its first values. src/playgrounds/text.json adds, for every
+// playground, what its model line leaves out (missing) and what its results were compared with on this site (compared).
+const TEXT = JSON.parse(rd('src/playgrounds/text.json')), minus = x => String(x).replace('-', '−');
+function firstCase(P, dir) {
+  const box = { console, Math, performance, atob, btoa }; box.window = box; vm.createContext(box); vm.runInContext(['src/shared/figures.js', 'src/shared/airfoil.js', ...(P.scripts || []).map(f => 'src/shared/' + f), dir + 'figure.js'].map(f => node(rd(f))).join('\n') + '\n;this.Play = Play;', box);
+  const g = box.Play.list[0], b = box.Play.build(g.id, {}, null, []), w = box.Play.words, t = TEXT[P.slug]; if (!t || !t.missing || !t.compared) throw new Error(`playgrounds/text.json: nothing on ${P.slug}`); if (!b.model || !b.facts.length || b.warn.some(q => /NaN|undefined/.test(q))) throw new Error(`${P.slug}: no model line or no results`);
+  const written = x => (typeof x === 'boolean' ? (x ? 'yes' : 'no') : typeof x === 'number' ? minus(+x.toFixed(3)) : w(x)), span = p => (p.lo != null ? `${minus(p.lo)} to ${minus(p.hi)}` : p.of ? p.of.map(w).join(', ') : p.text ? '4 or 5 digits' : 'yes, no'), refs = s => w(s).replace(/\[\[([^|\]]+)\|([\w-]+)(#[\w-]+)?\]\]/g, (m, a, k, h) => { if (!sections.some(q => q.slug === k) || (h && !rd(`src/sections/${k}/section.html`).includes(`id="${h.slice(1)}"`))) throw new Error(`playgrounds/text.json: no ${k}${h || ''}`); return `<a class="inl" href="../learn/${k}.html${h || ''}">${a}</a>`; });
+  return { note: w(b.note), model: w(b.model), missing: refs(t.missing), compared: refs(t.compared), values: g.params.filter(p => !p.hidden).map(p => `<tr><th scope="row">${w(p.label)}</th><td>${written(p.v)}</td><td class="now" data-is="${p.name}" hidden></td><td>${span(p)}</td></tr>`).join(''), results: b.facts.map(([k, x]) => `<tr data-name="${esc(k.trim())}"><th scope="row">${w(k.trim())}</th><td>${w(x)}</td><td class="now" hidden></td></tr>`).join('') };
+}
 function playground(P) {
   const S = sections.find(s => s.slug === P.section), dir = `src/playgrounds/${P.slug}/`, out = `playgrounds/${P.slug}.html`;
   const js = script(`play-${P.slug}.js`, ['src/shared/figures.js', 'src/shared/airfoil.js', ...(P.scripts || []).map(f => 'src/shared/' + f), dir + 'figure.js', 'src/shared/texmath.js', PROGRESS, ...NAV, 'src/shared/playground.js']);
   const related = `<li><a href="../learn/${S.slug}.html">${S.title}</a><span>The section with the derivation, examples and practice problems.</span></li><li><a href="../learn/${S.slug}.html#${keysOf(S)}">Key equations</a><span>The relations used here, on one page.</span></li>`;
   const p = partOf(P), g = themeOf(p), i = plays.findIndex(q => q.slug === P.slug), to = q => q && { title: q.title, url: q.slug + '.html' }, crumb = trail([['Home', '../index.html'], ['Playgrounds', '../index.html#playgrounds'], [g.name, `../index.html#play-${g.cls}`, g.cls], [P.title]]);
-  write(out, shell({ out, here: 'Playgrounds', part: p.n, title: `${P.title} Playground · ${site.name}`, description: P.description, image: S.slug + '-preview.png', styles: [assets.style, asset('playground.css', rd('src/shared/playground.css'))], main: fill(rd('src/templates/playground.html'), { title: P.title, crumb, steps: beside(to(plays[i - 1]), to(plays[i + 1]), 'Playgrounds before and after'), image_alt: esc(P.image_alt), related, footer: FOOT('../') }), scripts: [js] }));
+  write(out, shell({ out, here: 'Playgrounds', part: p.n, title: `${P.title} Playground · ${site.name}`, description: P.description, image: S.slug + '-preview.png', styles: [assets.style, asset('playground.css', rd('src/shared/playground.css'))], main: fill(rd('src/templates/playground.html'), { ...firstCase(P, dir), state: `Status of the section <a href="../learn/${S.slug}.html">${S.title}</a>: <a href="../about.html#status">${STATUS[statusOf(S)][0]}</a>. ${STATUS[statusOf(S)][1]}`, title: P.title, crumb, steps: beside(to(plays[i - 1]), to(plays[i + 1]), 'Playgrounds before and after'), image_alt: esc(P.image_alt), related, footer: FOOT('../') }), scripts: [js] }));
 }
 // a path: sections of several parts in the order of a course
 function coursePath(P) {

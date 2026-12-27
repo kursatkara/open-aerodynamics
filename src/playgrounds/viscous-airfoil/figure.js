@@ -16,6 +16,7 @@
   Play.add({
     id: 'viscous-airfoil', name: 'Viscous airfoil', theory: { solve },
     params: [{ name: 'foil', label: 'Airfoil', v: 'NACA 2412', of: Object.keys(FOILS) }, num('a', 'α, degrees', 6, -8, 18, 1), { name: 're', label: 'Reynolds number', v: '1 million', of: Object.keys(RE) }, { name: 'tr', label: 'Transition', v: 'Free', of: Object.keys(TRIP) }],
+    limits: [{ when: (v, f) => f.out.off.length > 0, say: (v, f) => `The turbulent layer has separated on the ${f.out.off.join(' and the ')} side: its shape factor H at the trailing edge is above 3. The calculation tends to separate too late, so the lift is probably too high. Read this as a trend, not as a maximum lift for a design.` }],
     play: {
       about: 'Give an airfoil its boundary layers and read lift, drag and transition from the coupled solution. Drag the trailing edge to change the angle.',
       glide: ['a'], still: () => true,
@@ -37,7 +38,7 @@
       ]
     },
     make(f, v) {
-      const S = solve(v), old = v.ref && solve(v.ref), al = rad(v.a), c = 760, X0 = 170, Yc = 230, put = ([x, y], a = al) => [X0 + c * (0.25 + (x - 0.25) * cos(a) + y * sin(a)), Yc - c * (y * cos(a) - (x - 0.25) * sin(a))], thick = 3;
+      const S = solve(v), old = v.ref && solve(v.ref); f.out = { off: ['upper', 'lower'].filter((s, k) => [S.up, S.lo][k][2][25] > 3 && S.xt[k] < 0.95) }; const al = rad(v.a), c = 760, X0 = 170, Yc = 230, put = ([x, y], a = al) => [X0 + c * (0.25 + (x - 0.25) * cos(a) + y * sin(a)), Yc - c * (y * cos(a) - (x - 0.25) * sin(a))], thick = 3;
       f.text(40, 28, `${v.foil}, Re = ${v.re}`, { at: 0, size: 26 }).text(1060, 28, 'δ* drawn three times too thick', { at: 1, size: 22, c: GRAY }); f.arrow([30, 120], [110, 120], { c: 'stream', w: 5 }).text(30, 90, 'V∞', { at: 0, size: 26, c: 'stream' });
       if (old) f.line(old.F.outline(100).map(q => put(q, rad(v.ref.a))), OLD);
       // the layers: displacement thickness along both sides, laminar up to transition

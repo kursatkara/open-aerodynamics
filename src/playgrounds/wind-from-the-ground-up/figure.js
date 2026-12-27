@@ -40,7 +40,7 @@
       const low = 20 * S.b; if (low > 4) f.line([B(0, low), B(um, low)], { c: GRAY, w: 2, dash: 'dot' });
       f.line([[120, 692], [580, 692]], { w: 6 }).line([[620, 692], [1080, 692]], { w: 6 }); const p = B(S.u, v.z), q = A(v.U, 10); f.line([B(0, v.z), p], { c: ORANGE, w: 2 }).dot(q, { c: BLUE, r: 10 }).dot(p, { c: K, r: 11 });
       f.handles = [{ name: 'height at the site', x: p[0], y: p[1], to: (X, Y) => ({ z: max(2, min(120, round((690 - Y) / 600 * TOP))) }) }];
-      let y = 120; const row = (a, b, c = K) => { f.text(1130, y, a, { at: 0, size: 25 }).text(1570, y, b, { at: 1, size: 34, c }); y += 74; };
+      let y = 120; const row = (a, b, c = K) => { f.fact(a, b).text(1130, y, a, { at: 0, size: 25 }).text(1570, y, b, { at: 1, size: 34, c }); y += 74; };
       row(`Site, mean at ${fx(v.z, 0)} m`, `${fx(S.u, 1)} m/s`, ORANGE); if (neutral) { row('Turbulence there', `${fx(100 * S.I, 0)}%`); row('Gust there, 3 s', `${fx(S.gust, 1)} m/s`, RED); } y += 24;
       row('Station, mean at 10 m', `${fx(v.U, 1)} m/s`, BLUE); if (neutral) { row('Turbulence there', `${fx(100 * S.I0, 0)}%`); row('Gust there, 3 s', `${fx(S.gust0, 1)} m/s`, RED); } y += 10;
       if (!neutral) f.text(1130, y, 'The rule for gusts holds only', { at: 0, size: 25 }).text(1130, y + 34, 'for a neutral wind.', { at: 0, size: 25 }); if (S.low) f.text(1130, 640, 'Too close to houses and trees:', { at: 0, size: 25, c: RED }).text(1130, 674, 'the law does not hold here.', { at: 0, size: 25, c: RED });
