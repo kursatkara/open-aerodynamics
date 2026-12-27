@@ -184,5 +184,173 @@
     }
    ]
   }
+ ],
+ "heat-work-and-entropy": [
+  {
+   "ask": "Air flows steadily through a long pipe with friction. The walls are insulated. What happens to its total temperature?",
+   "choices": [
+    {
+     "text": "It falls, because friction takes energy out of the flow.",
+     "reply": "Friction turns energy of motion into internal energy, and both stay in the stream. What falls is the total pressure."
+    },
+    {
+     "text": "It rises, because friction heats the air.",
+     "reply": "The static temperature may rise, but then the speed falls. The sum \\(T+V^2/(2c_p)\\) needs heat or shaft work to change."
+    },
+    {
+     "text": "It stays the same.",
+     "reply": "No heat passes the wall, and the wall does not move, so it does no work on the stream.",
+     "right": true
+    }
+   ]
+  },
+  {
+   "ask": "Air leaves a compressor without heat exchange, but warmer than the isentropic relation says. Why?",
+   "choices": [
+    {
+     "text": "Friction and mixing in the machine have raised the entropy.",
+     "reply": "At the same pressure a higher temperature means a higher entropy. The machine needs more work than an ideal one.",
+     "right": true
+    },
+    {
+     "text": "The first law is violated.",
+     "reply": "The energy balance holds. The shaft gives more work, and this shows as the higher temperature."
+    },
+    {
+     "text": "Heat must have come in from outside.",
+     "reply": "The question excludes this. Losses inside the machine raise the temperature in the same way."
+    }
+   ]
+  },
+  {
+   "ask": "What stays the same across a normal shock that stands still?",
+   "choices": [
+    {
+     "text": "The total pressure.",
+     "reply": "It falls, and the entropy that the shock makes is the reason. Only an isentropic change would keep it."
+    },
+    {
+     "text": "The total temperature.",
+     "reply": "No heat and no shaft work are added, so \\(h_0\\) and, for a perfect gas, \\(T_0\\) are the same on both sides.",
+     "right": true
+    },
+    {
+     "text": "The entropy.",
+     "reply": "Friction and conduction inside the shock make entropy. It is the same only for a wave of vanishing strength."
+    }
+   ]
+  }
+ ],
+ "averages-and-scatter": [
+  {
+   "ask": "A probe in a flow takes 1000 readings per second in place of 100, for the same time. The slower rate already followed all eddies. What happens to the standard error of the mean?",
+   "choices": [
+    {
+     "text": "It becomes about three times smaller.",
+     "reply": "This would hold for independent readings, by \\(\\sqrt{10}\\). Readings within one eddy are nearly copies of each other."
+    },
+    {
+     "text": "It hardly changes.",
+     "reply": "The number of independent values is \\(T/(2\\mathcal T)\\). It depends on the length of the record, not on the rate.",
+     "right": true
+    },
+    {
+     "text": "It becomes ten times smaller.",
+     "reply": "Even for independent readings the error falls only with the square root of their number."
+    }
+   ]
+  },
+  {
+   "ask": "Two velocities have the correlation coefficient zero. What follows?",
+   "choices": [
+    {
+     "text": "There is no linear relation between them.",
+     "reply": "This is all that it says. With \\(v'=u'^2-\\sigma_u^2\\) and a symmetric \\(u'\\) the coefficient is zero, although \\(u'\\) fixes \\(v'\\).",
+     "right": true
+    },
+    {
+     "text": "They are independent.",
+     "reply": "Independent quantities have the correlation zero, but the reverse is not true in general."
+    },
+    {
+     "text": "One of them does not fluctuate.",
+     "reply": "Then its standard deviation would be zero, and the coefficient would not be defined."
+    }
+   ]
+  },
+  {
+   "ask": "The mean wind is 8 m/s with \\(\\sigma_u=2\\) m/s. The standard error of this mean is 0.2 m/s. What does the 0.2 m/s describe?",
+   "choices": [
+    {
+     "text": "How far a gust typically is from the mean.",
+     "reply": "This is the standard deviation \\(\\sigma_u\\), 2 m/s. It does not get smaller in a longer record."
+    },
+    {
+     "text": "The largest possible error of the mean.",
+     "reply": "About one mean in 20 is farther off than two standard errors, and an error of the probe is not included."
+    },
+    {
+     "text": "How much the mean would scatter if the measurement were repeated.",
+     "reply": "Under the same conditions about 95 of 100 such means lie within 0.4 m/s of the true one.",
+     "right": true
+    }
+   ]
+  }
+ ],
+ "matrices-and-oscillations": [
+  {
+   "ask": "A linear rule in continuous time has the eigenvalues \\(-0.2\\pm3i\\) and \\(0.1\\). What happens to a small disturbance in the long run?",
+   "choices": [
+    {
+     "text": "It dies out, because the oscillation is damped.",
+     "reply": "The pair decays. But a general disturbance also holds a part of the third eigenvector, and that part grows."
+    },
+    {
+     "text": "It grows without oscillating.",
+     "reply": "The real eigenvalue \\(0.1\\) is positive. Its part \\(e^{0.1t}\\) grows and in the end is larger than the rest.",
+     "right": true
+    },
+    {
+     "text": "It grows and oscillates with \\(\\omega=3\\).",
+     "reply": "The part with \\(\\omega=3\\) has the growth rate \\(-0.2\\) and dies out. The growing part is real."
+    }
+   ]
+  },
+  {
+   "ask": "From one snapshot to the next a mode is multiplied by \\(\\mu=0.9i\\). What does it do?",
+   "choices": [
+    {
+     "text": "It decays, and it turns by a quarter of a cycle in each step.",
+     "reply": "The size 0.9 is below 1, and the angle of \\(i\\) is 90°.",
+     "right": true
+    },
+    {
+     "text": "It keeps its size, because the real part of \\(\\mu\\) is zero.",
+     "reply": "This test belongs to continuous time. For factors per step the size \\(\\lvert\\mu\\rvert\\) decides."
+    },
+    {
+     "text": "It grows, because the imaginary part is positive.",
+     "reply": "The sign of the imaginary part only gives the direction in which the mode turns."
+    }
+   ]
+  },
+  {
+   "ask": "You want the strongest patterns in a table of 200 snapshots of the pressure at 5000 points. What do you use?",
+   "choices": [
+    {
+     "text": "The eigenvectors of the table.",
+     "reply": "Eigenvectors exist only for square matrices. This table has 5000 rows and 200 columns."
+    },
+    {
+     "text": "The solution of a linear system with the table.",
+     "reply": "A linear system finds one unknown vector. Here no right-hand side is given."
+    },
+    {
+     "text": "The singular value decomposition of the table.",
+     "reply": "It exists for every matrix, and it orders the patterns by their size.",
+     "right": true
+    }
+   ]
+  }
  ]
 }

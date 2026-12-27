@@ -1,0 +1,99 @@
+<section class="page" id="n-idea" data-title="Mean and scatter">
+  <div class="first">
+  <p class="eyebrow">Bridge</p>
+  <h1>Averages and Scatter</h1>
+  <dl class="facts"><div><dt>For</dt><dd>Readers who meet turbulence, measurements or data without a course in statistics.</dd></div><div><dt>Before you start</dt><dd>Sums, square roots and the exponential function.</dd></div><div><dt>Afterwards you can</dt><dd>describe a record by its mean and standard deviation, and say how sure a mean is.</dd></div></dl>
+  </div>
+  <div class="r"><div>
+    <h2>Mean and scatter</h2>
+    <p>A probe in a turbulent stream never shows the same velocity twice. Two numbers describe most of what it shows. The <b>mean</b> \(\overline u\) says where the values lie. The <b>standard deviation</b> \(\sigma_u\) says how far they typically are from it. Its square is the <b>variance</b>:</p>
+    {{eq:mean}}
+  </div><aside>We divide by \(N-1\), because the mean itself was found from the same values. For many values the difference does not matter.</aside></div>
+  {{fig:record}}
+  <div class="r"><div>
+    <h3>Example: five readings</h3>
+    <p class="problem">A probe shows 9.8, 10.4, 10.1, 9.7 and 10.5 m/s. Find the mean and the standard deviation.</p>
+    <p>The mean is \(\mathbf{{{v:a.m}}}\) m/s. The squares of the differences add up to {{v:a.sum}} m²/s², so \(\sigma_u^2={{v:a.sum}}/4={{v:a.var}}\) m²/s² and \(\sigma_u=\mathbf{{{v:a.sd}}}\) m/s.</p>
+    <p>The variance has the square of the unit. The standard deviation has the unit of the velocity itself, so it can be compared with the mean. Their ratio \(\sigma_u/\overline u\) is the turbulence intensity.</p>
+  </div><aside>In texts on turbulence \(\sigma_u\) is often called the rms value of the fluctuation: the root of the mean of its square.</aside></div>
+</section>
+
+<section class="page" id="n-products" data-title="Averages of a fluctuating velocity">
+  <h2>Averages of a fluctuating velocity</h2>
+  <div class="r"><div>
+    <p>Split the velocity into its mean and a fluctuation \(u'\). The fluctuation has the mean zero, but its square has not:</p>
+    {{eq:split}}
+    <p>The average of a sum is the sum of the averages. The average of a product is <b>not</b> the product of the averages:</p>
+    {{eq:product}}
+  </div><aside>To see this, multiply out \((\overline u+u')(\overline v+v')\) and average each term. The terms with a single fluctuation vanish.</aside></div>
+  <div class="r"><div>
+    <h3>Example: dynamic pressure in gusty wind</h3>
+    <p class="problem">A wind has a mean of 10 m/s and a standard deviation of 2 m/s. How much larger is its mean dynamic pressure than that of a steady wind of 10 m/s?</p>
+    <p>\(\overline{u^2}=10^2+2^2={{v:a.sq}}\) m²/s². The mean dynamic pressure is \(\mathbf{{{v:a.sq%}}}\)% larger, for a constant density.</p>
+  </div></div>
+  <h2>Do two quantities move together?</h2>
+  <div class="r"><div>
+    <p>The average \(\overline{u'v'}\) is the <b>covariance</b>. It is positive if \(u\) and \(v\) are mostly high at the same time and low at the same time. Divided by both standard deviations it is the <b>correlation coefficient</b>:</p>
+    {{eq:corr}}
+  </div><aside>In a turbulent layer \(-\rho_{\text{air}}\overline{u'v'}\) is a stress, the Reynolds stress. A correlation carries momentum there.</aside></div>
+  {{fig:clouds}}
+  <div class="r"><div>
+    <p>A correlation of zero does not mean that the two are independent. It only says that there is no <i>linear</i> relation. And a high correlation does not say which one causes the other.</p>
+  </div></div>
+</section>
+
+<section class="page" id="n-error" data-title="How sure is a mean?">
+  <h2>How sure is a mean?</h2>
+  <div class="r"><div>
+    <p>Measure again, and the mean comes out a little different. The mean of a finite record is itself a random number, and its standard deviation is the <b>standard error</b>. For \(N\) <b>independent</b> values it is</p>
+    {{eq:root}}
+    <p>Four times as many values halve the error. But readings that follow each other quickly in a flow are not independent. An eddy that is felt now is still felt a moment later. The <b>integral time scale</b> \(\mathcal T\) measures how long a flow remembers. A record of the length \(T\) holds only this many independent values:</p>
+    {{eq:neff}}
+  </div><aside>\(\mathcal T\) is the area under the correlation of \(u'(t)\) with \(u'(t+\tau)\), over all delays \(\tau>0\).<br><br>The formula holds if \(T\) is much longer than \(\mathcal T\), and if the conditions do not drift.</aside></div>
+  {{fig:error}}
+  <p class="note">\(T_i\) is \(\mathcal T\). Circles: the scatter of the means of 500 computed records, with ten readings in each \(\mathcal T\).</p>
+  <div class="r"><div>
+    <h3>Example: ten minutes of wind</h3>
+    <p class="problem">A wind has \(\sigma_u=1.5\) m/s and \(\mathcal T=5\) s. A probe takes 10 readings per second for 10 minutes. How sure is the mean? How long must one measure for a standard error of 0.1 m/s?</p>
+    <p>\(N_{\text{eff}}=600/(2\cdot5)={{v:a.N}}\), so the standard error is \(1.5/\sqrt{ {{v:a.N}} }=\mathbf{{{v:a.err}}}\) m/s. If all 6000 readings were counted as independent, the result would be {{v:a.naive}} m/s, {{v:a.ratio}} times too small. For 0.1 m/s the record needs \(T=2(5)(1.5/0.1)^2\) s, or \(\mathbf{{{v:a.long}}}\) minutes.</p>
+    <div class="key"><b>To remember.</b> A faster probe does not make a mean more certain. A longer record does.</div>
+  </div></div>
+</section>
+
+<section class="page" id="n-normal" data-title="The normal distribution and its limits">
+  <h2>When many causes add up</h2>
+  <div class="r"><div>
+    <p>The variance of a sum contains the covariance:</p>
+    {{eq:sum}}
+    <p>Two independent disturbances with \(\sigma=0.6\) and 0.8 m/s together give {{v:a.ind}} m/s. Only if they rise and fall exactly together do they give {{v:a.same}} m/s.</p>
+    <p>If many small independent causes add up, none of them dominant, their sum is close to a <b>normal distribution</b>, whatever each cause looks like:</p>
+    {{eq:normal}}
+    <p>Its two numbers, mean and standard deviation, fix all the rest:</p>
+    <table class="words"><thead><tr><th scope="col">Range around the mean</th><th scope="col">Share inside</th><th scope="col">Outside</th></tr></thead><tbody>
+<tr><th scope="row">\(\pm1\,\sigma\)</th><td>{{v:a.in1}}%</td><td>one value in {{v:a.out1}}</td></tr>
+<tr><th scope="row">\(\pm2\,\sigma\)</th><td>{{v:a.in2}}%</td><td>one value in {{v:a.out2}}</td></tr>
+<tr><th scope="row">\(\pm3\,\sigma\)</th><td>{{v:a.in3}}%</td><td>one value in {{v:a.out3}}</td></tr>
+</tbody></table>
+  </div><aside>\(f\) is a density: \(f\,du\) is the share of the values between \(u\) and \(u+du\). The area under the curve is 1.<br><br>The mean of many independent values is nearly normal too. This is why \(\pm2\) standard errors hold the true mean in about 95 of 100 cases.</aside></div>
+  <h3>Where it misleads</h3>
+  <div class="r"><div>
+    <ul>
+    <li><b>Rare values.</b> The velocity at a point of a turbulent flow is often close to normal. Its gradients, and pressures below a separated flow, have far more extreme values than the bell curve says.</li>
+    <li><b>Quantities that cannot be negative</b>, such as a kinetic energy or a wind speed near zero. Their distribution is not symmetric.</li>
+    <li><b>The largest value.</b> It has no fixed place. Of 100 independent normal values the largest lies on average {{v:a.top100}} \(\sigma\) above the mean, of 1000 it is {{v:a.top1000}} \(\sigma\). A longer record brings a larger one, so the largest value seen is not a limit.</li>
+    <li><b>Systematic errors.</b> A probe that reads 2% too high does so every time. No averaging removes this, and the standard error does not show it.</li>
+    </ul>
+    <div class="key"><b>To remember.</b> Give a mean with its standard error, and say what the error leaves out.</div>
+  </div></div>
+</section>
+
+<section class="page" id="n-check" data-title="Check yourself">
+  <h2>Check yourself</h2>
+  <p class="intro">Choose an answer to each question. The reply says why it is right or wrong.</p>
+  {{questions}}
+  <h3>Try it</h3>
+  <p>Guess first: how much longer must a record be for half the error? Then try <a class="inl" href="../playgrounds/how-long-to-average.html">How Long to Average?</a></p>
+  <h3>Go on with</h3>
+  <p>{{more}}</p>
+  <div class="lines"><span>My notes</span></div>
+</section>

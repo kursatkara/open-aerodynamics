@@ -535,5 +535,153 @@
   ],
   "says": "A RANS model with one equation for the kinetic energy k of the turbulence and one for a rate ω that sets its scale.",
   "at": "rans-les-dns#n-rans"
+ },
+ {
+  "term": "Entropy",
+  "also": [
+   "second law of thermodynamics",
+   "second law",
+   "reversible",
+   "irreversible"
+  ],
+  "says": "A property of the state of a gas that cannot fall when no heat is exchanged. It rises through friction, mixing and shock waves.",
+  "at": "start/heat-work-and-entropy#n-entropy"
+ },
+ {
+  "term": "Enthalpy",
+  "also": [
+   "internal energy",
+   "specific heat",
+   "cp and cv"
+  ],
+  "says": "The internal energy of a gas plus the work needed to push it into its place, per kilogram.",
+  "at": "start/heat-work-and-entropy#n-idea"
+ },
+ {
+  "term": "First law of thermodynamics",
+  "also": [
+   "first law",
+   "total enthalpy",
+   "energy balance"
+  ],
+  "says": "Heat added and work done on a gas change its internal energy, and in a steady stream its enthalpy and kinetic energy.",
+  "at": "start/heat-work-and-entropy#n-flow"
+ },
+ {
+  "term": "Standard deviation",
+  "also": [
+   "sigma",
+   "rms value",
+   "root mean square",
+   "scatter"
+  ],
+  "says": "The typical distance of the values of a record from their mean. Its square is the variance.",
+  "at": "start/averages-and-scatter#n-idea"
+ },
+ {
+  "term": "Correlation",
+  "also": [
+   "covariance",
+   "correlation coefficient"
+  ],
+  "says": "Says how far two quantities rise and fall together, from −1 to 1.",
+  "at": "start/averages-and-scatter#n-products"
+ },
+ {
+  "term": "Standard error",
+  "also": [
+   "error of a mean",
+   "error of the mean",
+   "independent samples",
+   "effective number of samples"
+  ],
+  "says": "The scatter of a mean if the measurement were repeated. It falls with the length of the record.",
+  "at": "start/averages-and-scatter#n-error"
+ },
+ {
+  "term": "Normal distribution",
+  "also": [
+   "gaussian",
+   "gaussian distribution",
+   "bell curve"
+  ],
+  "says": "The bell curve that a sum of many small independent causes follows.",
+  "at": "start/averages-and-scatter#n-normal"
+ },
+ {
+  "term": "Eigenvalue",
+  "also": [
+   "eigenvector",
+   "eigenvalues",
+   "eigenvectors"
+  ],
+  "says": "The factor by which a matrix stretches a vector whose direction it keeps, the eigenvector.",
+  "at": "start/matrices-and-oscillations#n-idea"
+ },
+ {
+  "term": "Matrix",
+  "also": [
+   "matrices",
+   "linear algebra",
+   "matrix multiplication",
+   "linear system"
+  ],
+  "says": "A rule that takes a vector and gives another one, written as a table of numbers.",
+  "at": "start/matrices-and-oscillations#n-idea"
+ },
+ {
+  "term": "Condition number",
+  "also": [
+   "ill-conditioned"
+  ],
+  "says": "The ratio of the largest to the smallest singular value. It says how much errors can grow in a linear system.",
+  "at": "start/matrices-and-oscillations#n-projection"
+ },
+ {
+  "term": "Complex amplitude",
+  "also": [
+   "complex numbers",
+   "complex number",
+   "phase",
+   "euler formula"
+  ],
+  "says": "One complex number that holds the amplitude and the phase of an oscillation.",
+  "at": "start/matrices-and-oscillations#n-complex"
+ },
+ {
+  "term": "Damping ratio",
+  "also": [
+   "damped oscillator",
+   "damped oscillation"
+  ],
+  "says": "How strongly an oscillator is damped, as a share of the damping at which it no longer swings.",
+  "at": "start/matrices-and-oscillations#n-damped"
+ },
+ {
+  "term": "Which model may I use?",
+  "also": [
+   "which model",
+   "choose a model",
+   "model selection",
+   "range of validity",
+   "limits of a model"
+  ],
+  "says": "A table of common questions, each with a model, its range, its typical error and the next better one.",
+  "at": "models"
+ },
+ {
+  "term": "Unit conversion",
+  "also": [
+   "si to us units",
+   "units",
+   "imperial units",
+   "psi",
+   "psf",
+   "slug",
+   "knots",
+   "btu"
+  ],
+  "says": "A table that turns SI units into US units, for density, pressure, loading, heat flux and speed.",
+  "at": "models#units"
  }
 ]

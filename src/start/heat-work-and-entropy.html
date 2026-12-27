@@ -1,0 +1,94 @@
+<section class="page" id="n-idea" data-title="The state of a gas">
+  <div class="first">
+  <p class="eyebrow">Bridge</p>
+  <h1>Heat, Work and Entropy</h1>
+  <dl class="facts"><div><dt>For</dt><dd>Readers who meet fast flow, shock waves or heating without a course in thermodynamics.</dd></div><div><dt>Before you start</dt><dd>Force, work and energy, the logarithm, and the section <a class="inl" href="pressure-and-speed.html">Pressure and Speed</a>.</dd></div><div><dt>Afterwards you can</dt><dd>write the energy balance of a moving gas, and say when a flow is isentropic and why a shock is not.</dd></div></dl>
+  </div>
+  <h2>The state of a gas</h2>
+  <div class="r"><div>
+    <p>Pressure \(p\), density \(\rho\) and absolute temperature \(T\), in kelvin, describe the <b>state</b> of a gas at rest. For a perfect gas two of them fix the third. If the specific heats \(c_v\) and \(c_p\) are constant too, the temperature alone fixes the energy:</p>
+    {{eq:gas}}
+    <p>The <b>internal energy</b> \(e\) is the energy of the motion of the molecules, per kilogram. The <b>enthalpy</b> \(h\) adds \(p/\rho\), the work that it takes to push one kilogram into a place where the pressure is \(p\).</p>
+  </div><aside>Air: \(R=287\) J/(kg·K), \(\gamma=c_p/c_v=1.4\), so \(c_v={{v:h.cv}}\) and \(c_p={{v:h.cp}}\) J/(kg·K). These values are good below about 800 K.</aside></div>
+  <div class="r"><div>
+    <h3>Example: air at sea level</h3>
+    <p class="problem">Air has 101,325 Pa and 288.15 K. Find its density, internal energy and enthalpy.</p>
+    <p>\(\rho=101325/(287\cdot288.15)=\mathbf{{{v:h.rho}}}\) kg/m³. \(e=\mathbf{{{v:h.e}}}\) kJ/kg, \(p/\rho={{v:h.pv}}\) kJ/kg, and \(h=\mathbf{{{v:h.h}}}\) kJ/kg.</p>
+  </div></div>
+  <h2>Heat and work change the state</h2>
+  <div class="r"><div>
+    <p>A gas does not contain heat or work. Both are ways in which energy enters or leaves. The <b>first law</b> counts them. For one kilogram of gas that stays together and is not moving as a whole,</p>
+    {{eq:first}}
+    <p>\(q\) is the heat added and \(w\) the work done on the gas. Compress a gas without heat, and it gets warmer: the work has become internal energy.</p>
+  </div><aside>Some books count the work done <i>by</i> the gas. Then the formula has a minus sign.</aside></div>
+</section>
+
+<section class="page" id="n-flow" data-title="The first law for a moving gas">
+  <h2>The first law for a moving gas</h2>
+  <div class="r"><div>
+    <p>Now let the gas flow steadily through a duct or a machine, in at section 1 and out at section 2. Two things are new. The gas has kinetic energy, \(\tfrac12V^2\) per kilogram. And the gas behind pushes it in, while it has to push away the gas ahead. This work is \(p_1/\rho_1-p_2/\rho_2\). Together with \(e\) it gives the enthalpy:</p>
+    {{eq:steady}}
+    <p>\(w_s\) is the work of a shaft on the gas, as in a compressor. For a duct or a stream without a machine it is zero. If no heat is exchanged either, the sum on each side stays the same. This sum is the <b>total enthalpy</b> \(h_0\), and with \(h=c_pT\) it defines the <b>total temperature</b>:</p>
+    {{eq:total}}
+  </div><aside>The change of height is left out. For air it matters only over hundreds of meters.<br><br>Friction at a wall at rest does no work on the stream as a whole. So \(h_0\) also stays constant in a duct with friction, if no heat passes the wall.</aside></div>
+  {{fig:energy}}
+  <div class="r"><div>
+    <h3>Example: how warm is the nose of an airplane?</h3>
+    <p class="problem">An airplane flies at 250 m/s through air of 220 K. How warm is the air that is brought to rest at its nose? What is the result for a car at 30 m/s?</p>
+    <p>\(V^2/(2c_p)=250^2/2009={{v:h.rise}}\) K, so \(T_0=\mathbf{{{v:h.T0}}}\) K. For the car the rise is only \(\mathbf{{{v:h.r30}}}\) K. This is why temperature plays no part in slow flow.</p>
+    <div class="key"><b>To remember.</b> In steady flow without heat and without shaft work the total temperature of a perfect gas stays the same. Speed is paid for with temperature.</div>
+  </div></div>
+</section>
+
+<section class="page" id="n-entropy" data-title="Entropy">
+  <h2>Entropy tells the direction</h2>
+  <div class="r"><div>
+    <p>The first law would allow a stream to speed up by itself while it cools, at the same pressure. This is never seen. The <b>second law</b> says what is possible. It uses one more property of the state, the <b>entropy</b> \(s\) per kilogram. When a piece of gas receives the heat \(\delta q\) at the temperature \(T\),</p>
+    {{eq:second}}
+    <p>The equal sign holds for a <b>reversible</b> change: slow enough for the gas to stay in balance, without friction, and without mixing or conduction of heat inside it. Everything else makes additional entropy. So in a gas that exchanges no heat, the entropy can stay the same or rise. It cannot fall.</p>
+  </div><aside>A gas that is cooled can lose entropy. Its surroundings then gain at least as much.</aside></div>
+  <div class="r"><div>
+    <p>Entropy is a property of the state, so its change depends only on the two end states. For a perfect gas with constant specific heats</p>
+    {{eq:entropy}}
+    <h3>Example: a valve</h3>
+    <p class="problem">Air leaks slowly through a valve, from 300 kPa to 100 kPa, without heat. How much does the entropy rise?</p>
+    <p>No heat, no shaft work and little speed: \(h\) and with it \(T\) stay the same. So \(s_2-s_1=287\ln3=\mathbf{{{v:h.valve}}}\) J/(kg·K). No energy is lost, but the pressure that could have driven a turbine is gone.</p>
+  </div></div>
+  <h2>Isentropic flow</h2>
+  <div class="r"><div>
+    <p>A change without heat and without losses keeps \(s\) constant. It is <b>isentropic</b>. Set \(s_2=s_1\), and one ratio fixes the others:</p>
+    {{eq:isen}}
+    <p>Twice the pressure means {{v:h.two}} times the temperature and {{v:h.r2}} times the density: air of 288 K is heated to {{v:h.T2}} K. Outside of boundary layers, wakes and shock waves the flow around a body is very nearly isentropic, because friction and conduction matter only where velocity and temperature change over short distances.</p>
+  </div><aside>\(\gamma/(\gamma-1)=3.5\) for air.<br><br>“Adiabatic” means only that no heat is exchanged. The valve is adiabatic, but not isentropic.</aside></div>
+</section>
+
+<section class="page" id="n-shock" data-title="Why a shock raises entropy">
+  <h2>Why a shock raises entropy</h2>
+  <div class="r"><div>
+    <p>A shock wave slows a supersonic stream within a very short distance. At Mach 2 and sea level this is under a thousandth of a millimeter. There friction and conduction inside the gas are strong. No heat comes from outside, so the total temperature stays the same, but the entropy rises.</p>
+  </div></div>
+  {{fig:shock}}
+  <div class="r"><div>
+    <h3>Example: a normal shock at Mach 2</h3>
+    <p class="problem">Compare a normal shock at \(M_1=2\) with an isentropic compression to the same pressure.</p>
+    <p>The laws of mass, momentum and energy give a pressure {{v:h.p}} times as high and a temperature {{v:h.Ts}} times as high. The isentropic compression needs only {{v:h.Ti}} times the temperature. The entropy rises by \(1004.5\ln{{v:h.Ts}}-287\ln{{v:h.p}}=\mathbf{{{v:h.ds}}}\) J/(kg·K).</p>
+  </div><aside>The three laws alone decide how much entropy is made. Viscosity and conduction only decide how thick the shock is.</aside></div>
+  <h2>What entropy costs</h2>
+  <div class="r"><div>
+    <p>Bring a stream to rest without losses, and it reaches the <b>total pressure</b> \(p_0\). At the same total temperature, a rise of entropy is a loss of total pressure:</p>
+    {{eq:loss}}
+    <p>Behind the shock at Mach 2 the total pressure is \(\mathbf{{{v:h.p0}}}\) of its value ahead: {{v:h.lost}}% are lost. This pressure is missing in the engine behind an inlet, and it shows as the wave drag of a wing.</p>
+    <div class="key"><b>To remember.</b> Energy is never lost. What a flow loses is total pressure, and entropy measures it.</div>
+  </div></div>
+</section>
+
+<section class="page" id="n-check" data-title="Check yourself">
+  <h2>Check yourself</h2>
+  <p class="intro">Choose an answer to each question. The reply says why it is right or wrong.</p>
+  {{questions}}
+  <h3>Try it</h3>
+  <p>Guess first: where does the entropy rise in a nozzle with a normal shock? Then lower the back pressure in <a class="inl" href="../playgrounds/converging-diverging-nozzle.html">Converging-Diverging Nozzle</a>.</p>
+  <h3>Go on with</h3>
+  <p>{{more}}</p>
+  <div class="lines"><span>My notes</span></div>
+</section>

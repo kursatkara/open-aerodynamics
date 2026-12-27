@@ -1,0 +1,634 @@
+{
+ "rows": [
+  {
+   "id": "thin-airfoil",
+   "group": "Airfoils and wings",
+   "ask": "Lift and moment of a thin airfoil at a small angle",
+   "model": "Thin airfoil theory",
+   "needs": "Camber line, angle of attack, flap",
+   "range": "Attached flow at a Reynolds number of a million or more, thickness up to about 12%, angle well below stall",
+   "not": "Drag, maximum lift, the pressure peak at a round nose",
+   "error": "NACA 0012: lift slope {{v:thin-airfoil-theory/d.th%}}% above the wind-tunnel test, because two errors cancel. At 10° the lift is {{v:thin-airfoil-theory/d.ten}}% too high",
+   "next": "<a href=\"#panel\">Panel method</a>, for the pressure",
+   "play": [
+    "thin-airfoil-theory"
+   ],
+   "from": {
+    "thin-airfoil-theory#n-data": [
+     "NACA 0012 has been measured",
+     "Attached flow at a Reynolds number of a million or more, thickness up to about 12%, and",
+     "At \\(\\alpha=10^\\circ\\) the theory gives",
+     "It says nothing about drag or"
+    ]
+   }
+  },
+  {
+   "id": "panel",
+   "group": "Airfoils and wings",
+   "ask": "Pressures around an airfoil of any shape",
+   "model": "Panel method for ideal flow",
+   "needs": "Outline of the airfoil, angle of attack",
+   "range": "Attached flow at a high Reynolds number",
+   "not": "Drag, stall, transition",
+   "error": "“Within some percent” for pressure, lift and moment. The lift slope of the NACA 0012 is {{v:thin-airfoil-theory/d.pan%}}% too high, and the suction peak too strong: −{{v:panel-methods/d.p10}} against −{{v:panel-methods/d.m10}} measured at 10°",
+   "next": "<a href=\"#airfoil-drag\">Panel method with boundary layers</a>",
+   "play": [
+    "panel-method",
+    "airfoil-forces"
+   ],
+   "from": {
+    "panel-methods#n-data": [
+     "Pressures, lift and moment of attached flow at high Reynolds number, within some percent. It gives no drag, no stall and no transition",
+     "at 10°, where a solution with 400 panels gives",
+     "NACA 0012, computed"
+    ],
+    "thin-airfoil-theory#n-data": [
+     "too much, although it uses the true shape"
+    ]
+   }
+  },
+  {
+   "id": "airfoil-drag",
+   "group": "Airfoils and wings",
+   "ask": "Drag of an airfoil in attached flow",
+   "model": "Panel method coupled with integral boundary layers",
+   "needs": "Outline, angle, Reynolds number, and the turbulence of the stream or the place of transition",
+   "range": "Plane, incompressible flow, below maximum lift",
+   "not": "Stall. A calculation that stops is not a prediction of it",
+   "error": "NACA 0012, \\(Re=6\\times10^6\\): lift 3% to 5% too high up to {{v:viscous-inviscid-coupling/m.last}}°. Drag {{v:viscous-inviscid-coupling/m4.d}} against {{v:viscous-inviscid-coupling/m4.e}} measured at 4°, {{v:viscous-inviscid-coupling/m14.d}} against {{v:viscous-inviscid-coupling/m14.e}} at 14°",
+   "next": "RANS with prescribed transition. See <a href=\"#simulation\">which simulation</a>",
+   "play": [
+    "viscous-airfoil"
+   ],
+   "from": {
+    "viscous-inviscid-coupling#n-results": [
+     "The remaining lift is 3% to 5% too high",
+     "A calculation that stops is not a prediction of stall",
+     "NACA 0012, \\(Re=6\\times10^6\\)",
+     "4°",
+     "14°"
+    ]
+   }
+  },
+  {
+   "id": "maximum-lift",
+   "group": "Airfoils and wings",
+   "ask": "Maximum lift and stall",
+   "model": "A wind-tunnel test at the right Reynolds number, or LES or a hybrid method",
+   "needs": "A tunnel with known corrections, or a wide domain and much computing time",
+   "range": "Use a computed value from boundary-layer methods as a trend between airfoils or Reynolds numbers only",
+   "not": "One number for all tunnels: stalled flow is three-dimensional",
+   "error": "The coupled method gives {{v:viscous-inviscid-coupling/x.cl}} for the NACA 0012 at \\(Re=10^6\\). Such values tend to be too high and too late",
+   "next": "The flight test",
+   "play": [
+    "viscous-airfoil"
+   ],
+   "from": {
+    "viscous-inviscid-coupling#n-limits": [
+     "NACA 0012 at \\(Re=10^6\\)",
+     "Such values tend to be too high and too late",
+     "as a trend between airfoils or Reynolds numbers"
+    ],
+    "real-airfoils#n-data": [
+     "differs from test to test, because the stalled flow is three-dimensional"
+    ],
+    "rans-les-dns#n-choose": [
+     "maximum lift"
+    ]
+   }
+  },
+  {
+   "id": "straight-wing",
+   "group": "Airfoils and wings",
+   "ask": "Lift and induced drag of a straight wing",
+   "model": "Lifting-line theory",
+   "needs": "Span, chord and twist along the span, lift slope of the sections",
+   "range": "Straight wings with an aspect ratio above about 4. The lift slope is good above 6",
+   "not": "Stall, friction drag, swept and short wings",
+   "error": "Not compared with a measurement on this site",
+   "next": "<a href=\"#swept-wing\">Vortex lattice</a>",
+   "play": [
+    "finite-wing"
+   ],
+   "from": {
+    "lifting-line-theory#n-idea": [
+     "The theory holds for straight wings with an aspect ratio above about 4",
+     "For swept wings and short wings the lift must be spread over the whole surface"
+    ],
+    "vortex-lattice-and-swept-wings#n-compare": [
+     "Lifting-line theory is good for \\(A\\!R>6\\), and too high for short wings"
+    ]
+   }
+  },
+  {
+   "id": "swept-wing",
+   "group": "Airfoils and wings",
+   "ask": "Lift and induced drag of a swept or short wing",
+   "model": "Vortex lattice method",
+   "needs": "Plan form, twist, camber",
+   "range": "Thin wings at small angles, no separation, no shock",
+   "not": "Friction drag, stall",
+   "error": "Measured lift slopes are usually a few percent below the lattice",
+   "next": "Panel or RANS methods for the whole airplane",
+   "play": [
+    "finite-wing"
+   ],
+   "from": {
+    "vortex-lattice-and-swept-wings#n-idea": [
+     "a thin wing, small angles, no friction, no separation",
+     "but not the drag of friction, and not the stall"
+    ],
+    "vortex-lattice-and-swept-wings#n-compare": [
+     "Measured values are usually a few percent below the lattice"
+    ],
+    "vortex-lattice-and-swept-wings#n-compress": [
+     "The rule fails when a shock appears"
+    ]
+   }
+  },
+  {
+   "id": "friction",
+   "group": "Friction, separation and transition",
+   "ask": "Friction drag of a smooth surface",
+   "model": "Formulas for a flat plate, with transition at a given place",
+   "needs": "Length, wetted area, speed, viscosity, place of transition",
+   "range": "Low speed. Turbulent from the leading edge: \\(5\\times10^5\\) to \\(10^7\\), with Schlichting’s formula up to \\(10^9\\)",
+   "not": "Pressure drag, separation, rough walls",
+   "error": "The simple correction for transition is good to a few percent. At Mach 0.8 the friction is about 5% lower than the formulas say, at Mach 3 about 40%",
+   "next": "<a href=\"#airfoil-drag\">Boundary layers with the real pressure</a>",
+   "play": [
+    "boundary-layer"
+   ],
+   "from": {
+    "turbulent-boundary-layers#n-plate": [
+     "For \\(Re_x\\) from \\(5\\times10^5\\) to \\(10^7\\), turbulent from the leading edge",
+     "valid up to \\(10^9\\)",
+     "At \\(M_\\infty=0.8\\) friction is about 5% lower, at Mach 3 about 40%",
+     "It is simple and good to a few percent"
+    ]
+   }
+  },
+  {
+   "id": "separation",
+   "group": "Friction, separation and transition",
+   "ask": "Where the flow separates",
+   "model": "Integral boundary layer in a given pressure",
+   "needs": "Pressure along the wall, Reynolds number, transition",
+   "range": "Up to the point of separation. A laminar layer in a linearly falling speed separates after a loss of only 12%",
+   "not": "What the flow does behind that point: the separated layer changes the pressure itself",
+   "error": "A warning, not a prediction, once the separated region is large",
+   "next": "<a href=\"#airfoil-drag\">The coupled method</a>, then <a href=\"#simulation\">a simulation</a>",
+   "play": [
+    "boundary-layer"
+   ],
+   "from": {
+    "real-airfoils#n-separation": [
+     "when \\(u_e\\) has lost only 12%"
+    ],
+    "real-airfoils#n-data": [
+     "This is a warning, not a prediction"
+    ]
+   }
+  },
+  {
+   "id": "transition",
+   "group": "Friction, separation and transition",
+   "ask": "Where the flow becomes turbulent",
+   "model": "The \\(e^N\\) method",
+   "needs": "Laminar profiles along the wall, and a value of \\(N\\) for the surroundings",
+   "range": "Small waves on smooth walls. \\(N\\approx9\\) fits quiet tunnels at low speed. On smooth cones at Mach 6, \\(N\\) is about 10 or more in quiet tunnels and in flight, and about 5 in noisy tunnels",
+   "not": "How large the waves were at the start. Roughness and strong turbulence, which skip the slow growth",
+   "error": "The growth on a cone at Mach 6 agrees with a published calculation within 1%. The place of transition is as uncertain as \\(N\\)",
+   "next": "DNS, or a test in a quiet tunnel or in flight",
+   "play": [
+    "boundary-layer",
+    "mack-mode"
+   ],
+   "from": {
+    "stability-and-transition#n-en": [
+     "Measurements in quiet wind tunnels fit \\(N\\approx9\\)",
+     "The disturbances from outside are hidden in the choice of"
+    ],
+    "mack-modes#n-compare": [
+     "on a cone at Mach 6",
+     "Both agree with the published values within 1%",
+     "at \\(N\\) of about 10 or more, in noisy tunnels at about 5"
+    ]
+   }
+  },
+  {
+   "id": "incompressible",
+   "group": "Fast flow",
+   "ask": "May I treat the air as incompressible?",
+   "model": "Constant density",
+   "needs": "The largest Mach number in the flow, not only that of the flight",
+   "range": "Below Mach 0.3",
+   "not": "Any effect of temperature or sound",
+   "error": "The density changes by {{v:isentropic-flow/rho.3}}% at Mach 0.3 and by {{v:isentropic-flow/rho.5}}% at Mach 0.5",
+   "next": "<a href=\"#compressibility\">Compressibility corrections</a>",
+   "play": [
+    "pitot-tube-venturi"
+   ],
+   "from": {
+    "isentropic-flow#n-idea": [
+     "At \\(M=0.3\\) the density changes by",
+     "at \\(M=0.5\\) by",
+     "The largest \\(M\\) in the flow counts"
+    ]
+   }
+  },
+  {
+   "id": "compressibility",
+   "group": "Fast flow",
+   "ask": "Pressure and lift of an airfoil at high subsonic speed",
+   "model": "Rules of Prandtl–Glauert, Kármán–Tsien and Laitone",
+   "needs": "The incompressible pressure or lift, the Mach number",
+   "range": "Below the critical Mach number, thin airfoils at small angles",
+   "not": "Shock waves, wave drag",
+   "error": "None of the three is exact, and their spread shows the uncertainty. At Mach 0.6 a pressure coefficient of −0.70 becomes −{{v:transonic-flow/e1.pg}}, −{{v:transonic-flow/e1.kt}} or −{{v:transonic-flow/e1.la}}",
+   "next": "<a href=\"#transonic\">A transonic method</a>",
+   "play": [
+    "compressibility-corrections"
+   ],
+   "from": {
+    "transonic-flow#n-rule": [
+     "None of the three is exact. Their spread shows how uncertain the answer is",
+     "a wing at Mach 0.6",
+     "\\(-0.70\\)"
+    ],
+    "transonic-flow#n-reference": [
+     "critical"
+    ]
+   }
+  },
+  {
+   "id": "transonic",
+   "group": "Fast flow",
+   "ask": "Shock and wave drag of a thin airfoil near Mach 1",
+   "model": "Transonic small-disturbance equation",
+   "needs": "Thickness and Mach number",
+   "range": "Thin sections and weak shocks",
+   "not": "The boundary layer, and so buffet and the separation behind a strong shock",
+   "error": "On a finer grid the drag at Mach 0.87 grows by about 15%. Not compared with a measurement",
+   "next": "RANS. A turbulent layer usually stays attached up to about Mach 1.3 ahead of the shock",
+   "play": [
+    "compressibility-corrections"
+   ],
+   "from": {
+    "transonic-flow#n-transonic": [
+     "The model has no boundary layer and holds for thin sections and weak shocks. On a finer grid the drag at Mach 0.87 grows by about 15%"
+    ],
+    "transonic-flow#n-buffet": [
+     "A turbulent layer usually stays attached if the Mach number ahead of the shock is below about 1.3"
+    ]
+   }
+  },
+  {
+   "id": "shocks",
+   "group": "Fast flow",
+   "ask": "State behind a shock wave or an expansion",
+   "model": "Relations for normal and oblique shocks, Prandtl–Meyer expansion",
+   "needs": "Mach number and turning angle",
+   "range": "A perfect gas with constant specific heats, below about 800 K",
+   "not": "What the shock does to a boundary layer. A shock that is detached and curved",
+   "error": "Exact for a perfect gas. With real specific heats the total temperature differs by {{v:isentropic-flow/h.1%}}% at Mach 3. At Mach 5 it is {{v:isentropic-flow/h.v5}} K and not {{v:isentropic-flow/h.c5}} K",
+   "next": "Air in chemical equilibrium, for hypersonic flight",
+   "play": [
+    "shock-tube",
+    "oblique-shocks-expansion-fans"
+   ],
+   "from": {
+    "isentropic-flow#n-gas": [
+     "below about 800 K its specific heats are nearly constant"
+    ],
+    "isentropic-flow#n-real": [
+     "at \\(M=3\\). At \\(M=5\\) it is"
+    ]
+   }
+  },
+  {
+   "id": "supersonic-airfoil",
+   "group": "Fast flow",
+   "ask": "Lift and wave drag of a thin supersonic airfoil",
+   "model": "Linear theory, or shock-expansion theory",
+   "needs": "Shape of the faces, angle, Mach number",
+   "range": "Sharp nose, attached shocks, supersonic flow behind them",
+   "not": "Friction drag, blunt noses, flow near Mach 1",
+   "error": "For a thin diamond at Mach 2.4 the forces of the two theories agree within 2%, single pressures differ by up to 20%. Not compared with a measurement",
+   "next": "The Euler equations, then RANS",
+   "play": [
+    "supersonic-airfoils"
+   ],
+   "from": {
+    "supersonic-airfoils#n-example3": [
+     "flies at Mach 2.4",
+     "The forces agree within 2%, although the pressures of faces 2 and 3 are off by up to 20%"
+    ],
+    "supersonic-airfoils#n-live": [
+     "The theory fails if a shock is detached, or if the flow behind it is subsonic"
+    ],
+    "supersonic-airfoils#n-linear": [
+     "Near Mach 1 the theory fails"
+    ]
+   }
+  },
+  {
+   "id": "nozzle",
+   "group": "Fast flow",
+   "ask": "Mass flow, choking and thrust of a nozzle",
+   "model": "Quasi-one-dimensional flow",
+   "needs": "Area along the axis, total pressure and temperature, back pressure",
+   "range": "Steady flow, uniform over each section, area that changes slowly, no friction",
+   "not": "Separation from the wall and side loads",
+   "error": "Not compared with a measurement. In a real nozzle a shock inside separates the boundary layer, and the pressure rises more gradually",
+   "next": "The Euler equations for the shape, RANS for separation",
+   "play": [
+    "converging-diverging-nozzle"
+   ],
+   "from": {
+    "nozzles-and-wind-tunnels#n-idea": [
+     "We treat the flow as quasi-one-dimensional: steady, inviscid, and uniform over each cross-section. This is good if the area changes slowly"
+    ],
+    "nozzles-and-wind-tunnels#n-back": [
+     "In a real nozzle a shock inside separates the boundary layer from the wall, and the pressure rises more gradually than here"
+    ]
+   }
+  },
+  {
+   "id": "blunt-body",
+   "group": "Fast flow",
+   "ask": "Drag of a blunt body in hypersonic flow",
+   "model": "Newton’s formula, modified",
+   "needs": "Shape and angle of attack",
+   "range": "High Mach numbers. Drag, and the ratio of lift to drag at a known angle",
+   "not": "The trim angle and the stability of a very blunt body",
+   "error": "Viking capsule against tests: axial force within {{v:capsule-shapes-and-stability/n.CA%}}%, normal force {{v:capsule-shapes-and-stability/n.CN%}}% and stability {{v:capsule-shapes-and-stability/n.m%}}% too large",
+   "next": "A wind-tunnel test, or a solution of the flow equations",
+   "play": [
+    "capsule-shapes"
+   ],
+   "from": {
+    "capsule-shapes-and-stability#n-tunnel": [
+     "Trust Newton for drag, and for \\(L/D\\) at a known angle. Do not trust it for the trim angle of a very blunt body",
+     "That needs a test or a solution of the flow equations"
+    ]
+   }
+  },
+  {
+   "id": "skin-heating",
+   "group": "Fast flow",
+   "ask": "Heat flux and temperature of the skin in fast flight",
+   "model": "Reference temperature with formulas for a plate",
+   "needs": "Speed, density, wall temperature, laminar or turbulent",
+   "range": "Attached layer without a strong pressure change along the wall",
+   "not": "The place of transition, and peaks where a shock meets the wall",
+   "error": "Laminar: friction {{v:aerodynamic-heating/r3a.d}}% to {{v:aerodynamic-heating/r10c.d}}% off the full equations. Turbulent: errors of 10 to 20% are common",
+   "next": "The boundary layer equations, then RANS",
+   "play": [
+    "hot-skin"
+   ],
+   "from": {
+    "aerodynamic-heating#n-reference": [
+     "errors of 10 to 20% are common"
+    ],
+    "aerodynamic-heating#n-idea": [
+     "At the point of transition"
+    ]
+   }
+  },
+  {
+   "id": "entry",
+   "group": "Fast flow",
+   "ask": "Peak deceleration and heating of a capsule",
+   "model": "Equations of motion in an exponential atmosphere, or the straight path of Allen and Eggers",
+   "needs": "Speed and angle at entry, ballistic coefficient, nose radius",
+   "range": "Entry without lift. The straight path is for steep entries",
+   "not": "Radiation of the hot gas, heating behind the nose, a real atmosphere",
+   "error": "Six capsules: deceleration {{v:ballistic-entry/fl.a0}}% below to {{v:ballistic-entry/fl.a}}% above, heating {{v:ballistic-entry/fl.q0}}% below to {{v:ballistic-entry/fl.q}}% above the published values, which are themselves partly computed",
+   "next": "The real atmosphere with lift, and a solution of the hot flow",
+   "play": [
+    "atmospheric-entry"
+   ],
+   "from": {
+    "ballistic-entry#n-flown": [
+     "the values that NASA lists for the six capsules",
+     "most at the shallow entries",
+     "so they are not measurements in the strict sense"
+    ]
+   }
+  },
+  {
+   "id": "unsteady-lift",
+   "group": "Unsteady flow and sound",
+   "ask": "Lift of an airfoil that oscillates or meets a gust",
+   "model": "Linear theory: Theodorsen, Wagner, Küssner, Sears",
+   "needs": "Motion or gust, reduced frequency \\(k\\) with the half chord",
+   "range": "Attached flow, small angles. Below \\(k=0.01\\) steady theory is enough. A sharp gust: up to a gust ratio of about 0.5 to 0.75, a smooth one up to about 1.5",
+   "not": "Dynamic stall, loads at transonic speed",
+   "error": "At \\(k=0.05\\) the lift due to circulation is 8% smaller than steady theory says. The linear theory is not compared with a measurement on this site",
+   "next": "A vortex method, then a simulation",
+   "play": [
+    "oscillating-airfoil",
+    "gust-encounter"
+   ],
+   "from": {
+    "unsteady-airfoils#n-frequency": [
+     "below 0.01 | steady",
+     "At \\(k=0.05\\) the lift due to circulation is 8% smaller than in steady flow"
+    ],
+    "gusts#n-strong": [
+     "\\(G\\approx0.5\\) to 0.75",
+     "up to about 1.5"
+    ]
+   }
+  },
+  {
+   "id": "rotor-tones",
+   "group": "Unsteady flow and sound",
+   "ask": "Tones of a rotor in hover",
+   "model": "Gutin’s formula",
+   "needs": "Thrust, torque, blades, tip speed, distance and direction",
+   "range": "Steady loads on the blades, a listener far away",
+   "not": "The noise of a real drone: gusts, the wake of the arms and the other rotors, broadband noise. Thickness noise at high tip speed",
+   "error": "Tested against our own calculation in time, not against a measurement. A real drone is much louder",
+   "next": "Loads from a simulation, with an acoustic analogy",
+   "play": [
+    "rotor-noise"
+   ],
+   "from": {
+    "jet-and-rotor-noise#n-gutin": [
+     "We tested the formula against a computation with moving forces in time"
+    ],
+    "jet-and-rotor-noise#n-quiet": [
+     "A real drone is much louder than this"
+    ]
+   }
+  },
+  {
+   "id": "hover-power",
+   "group": "Rotors",
+   "ask": "Power of a rotor in hover",
+   "model": "Momentum theory with a figure of merit",
+   "needs": "Thrust, disk area, density, figure of merit",
+   "range": "Hover, climb and level flight. In vertical descent only down to about {{v:rotor-momentum-theory/vr1}} times the induced velocity in hover",
+   "not": "The shape of the blades, loads and noise",
+   "error": "The result is as good as the figure of merit: about 0.75 to 0.8 for full-size helicopters, 0.5 to 0.65 for small propellers",
+   "next": "<a href=\"#blade-thrust\">Blade elements</a>",
+   "play": [
+    "rotor-power"
+   ],
+   "from": {
+    "rotor-momentum-theory#n-merit": [
+     "Full-size helicopter rotors reach about 0.75 to 0.8",
+     "and reach about 0.5 to 0.65"
+    ],
+    "rotor-momentum-theory#n-climb": [
+     "a vertical descent is unstable"
+    ]
+   }
+  },
+  {
+   "id": "blade-thrust",
+   "group": "Rotors",
+   "ask": "Thrust of given blades at a given pitch",
+   "model": "Blade elements with momentum theory and tip loss",
+   "needs": "Chord, twist, airfoil data, pitch, tip speed",
+   "range": "Trends with pitch, twist and solidity",
+   "not": "The tip vortex that passes close under the next blade. Loads that change around the disk",
+   "error": "One rotor with two short blades in hover, with tip loss: {{v:blade-element-theory/r8}}% too much thrust at a pitch of 8°",
+   "next": "Lifting line with a wake, then resolved blades",
+   "play": [
+    "blade-design"
+   ],
+   "from": {
+    "blade-element-theory#n-tip": [
+     "too much thrust at 8°",
+     "The blades are only six chords long, and the tip vortex of one blade passes close under the next one"
+    ]
+   }
+  },
+  {
+   "id": "two-rotors",
+   "group": "Rotors",
+   "ask": "Power of two rotors close together",
+   "model": "Momentum theory for coaxial rotors, vortex rings, overlap formula",
+   "needs": "Distance and overlap of the disks, thrust of each",
+   "range": "Averages in hover",
+   "not": "Fluctuating loads, vibration, noise",
+   "error": "Two disks at the same place need 41% more induced power. Measured small propellers side by side lose less than about 3% of their thrust, coaxial pairs about 22 to 26% of their efficiency",
+   "next": "Resolved blades or vortex particles",
+   "play": [
+    "two-rotors"
+   ],
+   "from": {
+    "rotors-close-together#n-coaxial": [
+     "The pair needs 41% more induced power than two rotors far apart"
+    ],
+    "rotors-close-together#n-overlap": [
+     "The coaxial pair lost about 22 to 26% of its efficiency",
+     "the loss of thrust stays below about 3%"
+    ]
+   }
+  },
+  {
+   "id": "wind-profile",
+   "group": "Wind, buildings and ships",
+   "ask": "Mean wind at another height",
+   "model": "Logarithmic law, or the power law",
+   "needs": "Wind at one height, roughness of the ground",
+   "range": "Mean over ten minutes to one hour, strong wind, flat and even ground, the lowest tenth of the layer, above the roughness elements",
+   "not": "Slopes, coasts, very stable nights, and the wind between houses",
+   "error": "Not compared with a measurement on this site",
+   "next": "A profile corrected for stability, or an LES of the site",
+   "play": [
+    "wind-from-the-ground-up"
+   ],
+   "from": {
+    "wind-near-the-ground#n-idea": [
+     "The curve holds for a mean over ten minutes to one hour, in strong wind, over flat and even ground"
+    ],
+    "wind-near-the-ground#n-where": [
+     "Above the lowest tenth the stress falls",
+     "It fails in the transition of morning and evening, on slopes, near a coast, and in very stable nights"
+    ]
+   }
+  },
+  {
+   "id": "building",
+   "group": "Wind, buildings and ships",
+   "ask": "Wind loads and wind speeds at one building",
+   "model": "LES with turbulent inflow, or steady RANS for mean values",
+   "needs": "Wind profile and turbulence, 10 cells or more for each side, blockage below 3%",
+   "range": "Sharp edges and \\(U_hh/\\nu\\) above about \\(2\\times10^4\\): the mean flow then hardly depends on the Reynolds number",
+   "not": "On a coarse grid the peaks of the pressure at the roof edge",
+   "error": "Our cube with 12 cells for a side: the wake reaches {{v:buildings-in-the-wind/c.r}} heights behind it, a published LES with 32 cells has 1.56",
+   "next": "A finer grid, and a wind-tunnel test for the design",
+   "play": [
+    "the-tower-that-sways"
+   ],
+   "from": {
+    "buildings-in-the-wind#n-simulate": [
+     "blockage: frontal area over area of the domain | &lt; 3%",
+     "\\(\\ge10\\)",
+     "Ten cells for a side give the mean load, but not the peaks of the pressure at the roof edge",
+     "above about \\(U_hh/\\nu=2\\times10^4\\) the mean flow around sharp buildings hardly changes"
+    ],
+    "buildings-in-the-wind#n-cube": [
+     "with 12 cells the thin backflow on the roof is not seen at all",
+     "32",
+     "1.56"
+    ]
+   }
+  },
+  {
+   "id": "ship-airwake",
+   "group": "Wind, buildings and ships",
+   "ask": "Airwake above the deck of a ship",
+   "model": "LES or detached-eddy simulation",
+   "needs": "Shape of the ship, wind over the deck with its turbulence, a long average",
+   "range": "Mean velocities with wind from ahead",
+   "not": "Limits for a landing. Our own ship is a set of boxes in a uniform wind",
+   "error": "A published simulation of a simple frigate shape and its wind-tunnel test: mean velocities within about 3% with wind from ahead, clear differences at 45°. Our two meshes agree at {{v:wind-over-the-deck/m.q}}% of the points",
+   "next": "Ship and rotor computed together, tests at sea",
+   "play": [
+    "flight-deck",
+    "hover-in-airwake"
+   ],
+   "from": {
+    "wind-over-the-deck#n-tunnel": [
+     "With wind from ahead the mean velocities differed by about 3% at most",
+     "With wind from 45° starboard the trends were right",
+     "Our ship has other proportions and a uniform wind"
+    ]
+   }
+  },
+  {
+   "id": "simulation",
+   "group": "Simulation",
+   "ask": "RANS, LES or DNS?",
+   "model": "RANS for similar attached flows. LES or a hybrid for separated flow behind bodies. DNS for the physics of small regions",
+   "needs": "Three grids, turbulent inflow, an average that is long enough",
+   "range": "LES: about 80% of the energy resolved everywhere, which away from walls needs cells of about \\(L/{{v:rans-les-dns/s.n}}\\) with \\(L=k^{3/2}/\\varepsilon\\)",
+   "not": "Without a comparison, whether the model is right. A fine grid only shows that the equations are solved well",
+   "error": "RANS in attached flow: lift and drag within a few percent, if transition is prescribed. Near maximum lift the result depends on the turbulence model",
+   "next": "The next method in this order, and a measurement with its uncertainty",
+   "play": [
+    "what-the-grid-sees",
+    "how-long-to-average"
+   ],
+   "from": {
+    "rans-les-dns#n-les": [
+     "if about 80% of the energy is resolved everywhere",
+     "where \\(L=k^{3/2}/\\varepsilon\\)"
+    ],
+    "rans-les-dns#n-choose": [
+     "LES with a wall model, or a hybrid of RANS near walls and LES outside"
+    ],
+    "real-airfoils#n-simulation": [
+     "For attached flow it gives the lift and the drag within a few percent, if transition is prescribed",
+     "the result depends on the model"
+    ]
+   }
+  }
+ ]
+}

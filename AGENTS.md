@@ -56,7 +56,7 @@ For people and AI agents who edit this repository.
 - `check-home.js` tests all of this. `node tools/icons.js site` makes only the icons and the link preview of the home page.
 
 ## Finding, continuing, trusting
-- `src/terms.json`: everyday words and abbreviations for the search, each with one sentence and the page that explains it. A new section adds its terms.
+- `src/terms.json`: everyday words and abbreviations for the search, each with one sentence and the page that explains it. The page is `<slug>#<page>`, `start/<slug>#<page>` or `models`. A new section adds its terms.
   `docs/assets/search-text.js` holds the text of all pages and is loaded after the titles.
 - `find.js` ranks the pages for a question. When no page has all the words, the pages with the rarest of them come next, and the reader is told so; an unknown
   word is replaced by the nearest known one. `tools/check-search.js` tests it with the questions in `tools/search-questions.json`: add a question there when a
@@ -69,7 +69,7 @@ For people and AI agents who edit this repository.
   list of addresses by `sitemapXml`.
 - The choices of a question in a playground are shown in the order of `Play.order`, so that the right one is not mostly the second. In `concepts.json` the
   order is as written: mix it there.
-- `src/prerequisites.json`: for each section, phrases of its line "Before you start" and the pages they lead to. The build puts the links in after
+- `src/prerequisites.json`: for each section, phrases of its line "Before you start" and the pages they lead to. An address `start/<slug>` is a section "Start here" or a bridge. The build puts the links in after
   the blocks have their names, so marks stay where they are, and `print.js` leaves them out of the PDFs. The build stops when a phrase is missing.
 - The order of a path: a section may not come before one that it builds on (the build tests the sections of the path against the links above).
 - `status` of a section in `site.json`: nothing (checked by calculation), `preview` (research preview) or `reviewed`. Only Kursat Kara decides that a section is reviewed. The build stops when a section
@@ -78,10 +78,22 @@ For people and AI agents who edit this repository.
 - `version` in `site.json` and `CITATION.cff` name the same release. Change both.
 - `progress.js` keeps solved problems and finished sections under `oa-progress`. The study time is an estimate (`hours` in `build.js`).
 - On a phone the figure of a playground fits the screen, and `enlarge` in `playground.js` draws its labels larger where there is room.
+- `review` of a path in `site.json`: a page after its last section, `docs/paths/<slug>.html`, from `src/reviews/<slug>/`. `build.js` makes it like a section
+  "Start here" (`S.review`), so pen, progress, backup and PDF work, and what readers do is kept under its slug. `practice.json` is that of a section, with
+  `uses` in each problem: the pages it needs, which the build names only in the solution. The problems stand in no order of topics, and no title or text may
+  name the section; the first hint is about the choice of the method, the second about the equations. A new problem goes to the end, on a new page.
+  `sheet.json` is the equation sheet, two pages of two columns: `["section:equation", "condition"]`. The TeX comes from `equations.json` of the section and is
+  never typed again. `tools/numbers/<slug>.js` checks the numbers as in a section, `review` in `check-finding.js` the rules above.
 - `src/start/`: the five sections "Start here" (`start` in `site.json`), for readers without any aerodynamics. They are built like the other sections
   (`S.begin` in `build.js`) on the same paper, with pen, side notes and a PDF, but have no slides, problems, notebook or playground. Their pages have ids that
   must stay, and marks are kept under `start-<slug>`. `equations.json` holds their numbered equations. `start.js` draws their figures and computes their
   numbers, `tools/numbers/start.js` checks them, `questions.json` holds the questions of the last page.
+- `bridges` in `site.json`: three sections on thermodynamics, statistics and linear algebra. They are made like "Start here" (`begins` in `build.js`
+  holds both, `S.bridge` tells them apart) and live in `src/start/` too, but `bridges.js` and `tools/numbers/bridges.js` hold their figures and numbers. They are listed on the
+  home page under Paths and on the pages "Start here", and are not counted among the five. "Used by" is made from `prerequisites.json`.
+- `src/models/`: the page "Which Model May I Use?" (`docs/models.html`). In `rows.json` a number is `{{v:slug/name}}` from `numbers.js` of that section, or it stands in a sentence
+  that the row quotes under `from`. The build stops when a quoted sentence is no longer on its page, or when a number has no source: then change the row as well.
+  `units.js` holds the table of units, `tools/numbers/models.js` tests it. `node tools/build.js models` makes only this page and the pages without a section.
 - `concepts.json` in a section (the sections of the MAE 3293 path): `questions` for the page `n-questions`, asked before the explanation, with a reply to every
   choice and one that is right, `photo` (a picture of a real flow for the page `n-photo`; the file is `src/photos/<slug>.jpg`, the credit names the
   source, and `THIRD-PARTY.md` lists it), and `try`, one answer to each prompt of "Try this" (a list of lists when a section has two such pages; the build compares the numbers). `{{questions}}` puts them on the page.

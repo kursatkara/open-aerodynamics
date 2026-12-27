@@ -1,0 +1,92 @@
+[
+  [
+    [
+      { "title": "Air and similarity", "rows": [
+        ["similarity-and-atmosphere:hydro", "Air at rest; \\(h\\) is the geopotential altitude."],
+        ["similarity-and-atmosphere:gradient", "Layer in which \\(T\\) changes by \\(\\lambda\\) per meter."],
+        ["similarity-and-atmosphere:iso", "Layer with constant \\(T\\)."],
+        ["similarity-and-atmosphere:sutherland", "Air, \\(T\\) in K, \\(\\mu\\) in Pa s."],
+        ["similarity-and-atmosphere:remach", "Definitions. Flows over similar shapes are similar if both agree."],
+        ["similarity-and-atmosphere:level", "Level flight at constant speed: \\(L=W\\)."],
+        ["similarity-and-atmosphere:eas", "\\(M<0.3\\); \\(V_\\infty\\) is the true airspeed."] ] },
+      { "title": "Measurement", "rows": [
+        ["wind-tunnels-and-measurement:pitot", "Steady flow, \\(M<0.3\\)."],
+        ["wind-tunnels-and-measurement:speed", "Tunnel with contraction ratio \\(C\\), \\(M<0.3\\), no losses."],
+        ["wind-tunnels-and-measurement:rel", "\\(R\\propto x^ay^b\\), small independent errors."] ] },
+      { "title": "Conservation laws", "rows": [
+        ["conservation-laws:tube", "Steady flow, uniform across each area."],
+        ["conservation-laws:bernoulli", "Steady, constant density, no friction. Everywhere the same constant only without rotation."],
+        ["conservation-laws:thrust", "Ideal propeller disk, constant density."],
+        ["conservation-laws:eta", "The same. Without forward speed \\(P=Tv\\)."],
+        ["conservation-laws:theta", "One side of a flat plate, constant density. Behind a body: integral across the whole wake, where \\(p=p_\\infty\\) again."] ] }
+    ],
+    [
+      { "title": "Potential flow", "rows": [
+        ["vorticity-and-circulation:gamma", "Definition, positive clockwise."],
+        ["vorticity-and-circulation:line", "Long straight vortex, outside of its core."],
+        ["elementary-flows:cp", "Second form: constant density, no friction, no rotation."],
+        ["elementary-flows:halfcp", "Source in a stream; \\(\\beta\\) from the upstream direction at the source."],
+        ["lifting-cylinder:lifting", "Surface of a cylinder in ideal flow."],
+        ["lifting-cylinder:stag", "The same, for \\(|\\Gamma|\\le4\\pi V_\\infty R\\)."],
+        ["lifting-cylinder:kj", "Any plane body in steady ideal flow."] ] },
+      { "title": "Airfoils", "rows": [
+        ["airfoil-shapes-and-forces:rotate", "Axes only; always valid."],
+        ["airfoil-shapes-and-forces:xcp", "Small \\(\\alpha\\), \\(c_l\\ne0\\)."],
+        ["thin-airfoil-theory:A0", "Thin section, small angles, low speed, attached flow; \\(x=\\tfrac c2(1-\\cos\\theta)\\)."],
+        ["thin-airfoil-theory:An", "The same."],
+        ["thin-airfoil-theory:lift", "The same. Without camber \\(c_l=2\\pi\\alpha\\)."],
+        ["thin-airfoil-theory:moment", "The same, for every \\(\\alpha\\)."],
+        ["panel-methods:lift", "Vortex panels on the surface, ideal flow."] ] },
+      { "title": "Wings", "rows": [
+        ["downwash-and-trailing-vortices:wake", "Elliptic load, wake rolled up."],
+        ["lifting-line-theory:drag", "Straight wing, large \\(A\\!R\\), low speed. Elliptic load: \\(\\delta=0\\)."],
+        ["lifting-line-theory:slope", "The same. Elliptic load: \\(\\tau=0\\)."],
+        ["lifting-line-theory:polar", "Level flight, attached flow."],
+        ["lifting-line-theory:best", "Largest \\(L/D\\) of this polar."] ] }
+    ]
+  ],
+  [
+    [
+      { "title": "Isentropic flow", "rows": [
+        ["isentropic-flow:state", "Perfect gas with constant specific heats, as in all of this page."],
+        ["isentropic-flow:a", "Perfect gas."],
+        ["isentropic-flow:mu", "Mach cone of a small disturbance."],
+        ["isentropic-flow:T0", "No heat, no work. Also across shocks."],
+        ["isentropic-flow:p0", "The same, and no losses: not across shocks."],
+        ["isentropic-flow:cp2", "Definition, at every Mach number."] ] },
+      { "title": "Shocks and expansions", "rows": [
+        ["normal-shock-waves:p", "Normal shock at rest, \\(M_1>1\\). Oblique: with \\(M_{n,1}\\)."],
+        ["normal-shock-waves:rho", "The same."],
+        ["normal-shock-waves:M2", "The same. Oblique: \\(M_{n,2}\\) from \\(M_{n,1}\\)."],
+        ["normal-shock-waves:pitot", "Pitot tube in supersonic flow, with its shock."],
+        ["oblique-shocks-expansion-waves:normal", "Plane oblique shock."],
+        ["oblique-shocks-expansion-waves:tbm", "Attached shock, \\(\\theta\\le\\theta_{\\max}\\)."],
+        ["oblique-shocks-expansion-waves:nu", "\\(M\\ge1\\)."],
+        ["oblique-shocks-expansion-waves:turn", "Expansion fan: no losses, \\(p_0\\) constant."] ] },
+      { "title": "Nozzles", "rows": [
+        ["nozzles-and-wind-tunnels:am", "One-dimensional flow without losses."],
+        ["nozzles-and-wind-tunnels:mdot", "Choked throat, \\(M=1\\) at \\(A^*\\)."],
+        ["nozzles-and-wind-tunnels:thrust", "Nozzle fed from air at rest, back pressure \\(p_B\\)."] ] }
+    ],
+    [
+      { "title": "Airfoils at high speed", "rows": [
+        ["transonic-flow:pg", "Thin section, subsonic flow everywhere."],
+        ["transonic-flow:crit", "Flow without losses up to the point where \\(M=1\\)."],
+        ["transonic-flow:korn", "Empirical; \\(\\kappa=0.87\\) for older sections, 0.95 for supercritical ones."],
+        ["supersonic-airfoils:ack", "\\(M_\\infty>1\\), small angles, attached waves."],
+        ["supersonic-airfoils:cl", "The same, plane section."],
+        ["supersonic-airfoils:cd", "The same, without friction."] ] },
+      { "title": "Boundary layers", "rows": [
+        ["laminar-boundary-layers:thick", "Definitions, constant density."],
+        ["laminar-boundary-layers:plate", "Smooth flat plate, laminar, low speed."],
+        ["laminar-boundary-layers:karman", "Plane, steady, constant density."],
+        ["stability-and-transition:crit", "Flat plate: below it all small waves decay."],
+        ["stability-and-transition:N", "Growth of one small wave from \\(x_0\\)."],
+        ["turbulent-boundary-layers:plate", "Smooth plate, turbulent from the leading edge, \\(Re\\) about \\(5\\times10^5\\) to \\(10^7\\)."],
+        ["turbulent-boundary-layers:units", "Definitions."],
+        ["turbulent-boundary-layers:log", "Smooth wall, \\(y^+>30\\) and \\(y<0.15\\delta\\)."],
+        ["separation-and-drag-reduction:sep", "Wall shear stress; it is zero where a steady plane flow separates."],
+        ["real-airfoils:howarth", "Laminar, \\(u_e\\) falls along a straight line."] ] }
+    ]
+  ]
+]

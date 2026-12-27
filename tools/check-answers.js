@@ -1,10 +1,10 @@
 #!/usr/bin/env node
 /* Checks the reading of typed answers (src/shared/answer.js): every answer of every problem in the usual ways to write a number, the usual
    slips by name, and entries that are no number. */
-const fs = require('fs'), path = require('path'), A = require('../src/shared/answer.js'), DIR = path.join(__dirname, '../src/sections');
+const fs = require('fs'), path = require('path'), A = require('../src/shared/answer.js'), SRC = path.join(__dirname, '../src');
 const bad = []; let done = 0; const ok = (c, t) => { done++; if (!c) bad.push(t); }, says = (t, u) => JSON.stringify(A.read(t, u));
 const group = (s, c) => { const [, m, a, b] = /^(-?)(\d+)(.*)$/.exec(s); return m + a.replace(/\B(?=(\d{3})+$)/g, c) + b; };
-for (const slug of fs.readdirSync(DIR)) JSON.parse(fs.readFileSync(path.join(DIR, slug, 'practice.json'), 'utf8')).forEach((p, i) => p.parts.forEach((q, j) => {
+for (const kind of ['sections', 'reviews']) for (const slug of fs.readdirSync(path.join(SRC, kind))) JSON.parse(fs.readFileSync(path.join(SRC, kind, slug, 'practice.json'), 'utf8')).forEach((p, i) => p.parts.forEach((q, j) => {
   const at = `${slug}: problem ${i + 1}, part ${j + 1}: `, { ans: a, tol, unit = '' } = q, s = String(a), [m, e] = a.toExponential().split('e'), sup = [...String(+e)].map(c => (c === '-' ? '⁻' : '⁰¹²³⁴⁵⁶⁷⁸⁹'[c])).join('');
   const ways = [s, s.replace('-', '−'), group(s, ','), group(s, ' '), group(s, '\u202f'), `${m}e${+e}`, `${m}*10^${+e}`, `${m} × 10${sup}`, `${m}x10^(${+e})`, s.replace('.', ','), ` ${s} `, ...(unit ? [`${s} ${unit.replace(/\\\(|\\\)|\\cdot|[{}]/g, '')}`] : [])];
   for (const w of ways) { const r = A.read(w, unit); ok(r.v && A.right(r.v, a, tol), at + `“${w}” is not accepted for ${a} ${unit}: ${says(w, unit)}`); }

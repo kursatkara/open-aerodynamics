@@ -5,12 +5,12 @@
      figures      every control of a figure in a section at both ends, alone and in pairs; the labels of the controls do not touch
      playgrounds  every control at its ends, in the middle and with a typed fraction, all pairs, and all questions, tutorials and runs
    With slugs of sections or playgrounds as arguments only these are tested.   node tools/check-use.js [slug ...] */
-const fs = require('fs'), path = require('path'), { chromium } = require('playwright'), { OUT, ROOT, sections, load, site } = require('./build.js'), { serve, LETTERS } = require('./serve.js');
+const fs = require('fs'), path = require('path'), { chromium } = require('playwright'), { OUT, ROOT, sections, reviews, dirOf, folder, load, site } = require('./build.js'), { serve, LETTERS } = require('./serve.js');
 const bad = [], only = process.argv.slice(2), take = x => !only.length || only.includes(x.slug); let done = 0;
 
 // a number in bold in the solution that is within 6% of the answer has to be accepted
-for (const S of sections.filter(take)) {
-  const { v } = load(S), P = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/sections', S.slug, 'practice.json'), 'utf8'));
+for (const S of [...sections, ...reviews].filter(take)) {
+  const { v } = load(S), P = JSON.parse(fs.readFileSync(path.join(ROOT, dirOf(S), 'practice.json'), 'utf8'));
   P.forEach((p, i) => {
     const t = p.solution.replace(/\{\{v:([^}]+)\}\}/g, (m, k) => v[k]).replace(/−/g, '-').replace(/\\,|\{,\}| /g, ''), l = [];
     for (const [, x, e] of t.matchAll(/(-?\d*\.?\d+)(?:(?:\\times|\\cdot)10\^\{?(-?\d+)\}?)?/g)) { l.push(+x); if (e) l.push(x * 10 ** e); }
@@ -49,7 +49,7 @@ const play = () => {
 };
 (async () => {
   const { url, close } = await serve(OUT), browser = await chromium.launch(LETTERS), at = w => browser.newContext({ viewport: { width: w, height: w === 390 ? 800 : 1366 }, serviceWorkers: 'block' }), wide = await at(1024), phone = await at(390);
-  const jobs = [...sections.filter(take).flatMap(S => [[wide, `learn/${S.slug}.html`, [practice, figures]], [phone, `learn/${S.slug}.html`, [practice]]]), ...site.playgrounds.filter(take).map(P => [wide, `playgrounds/${P.slug}.html`, [play]])];
+  const jobs = [...sections.filter(take).flatMap(S => [[wide, `learn/${S.slug}.html`, [practice, figures]], [phone, `learn/${S.slug}.html`, [practice]]]), ...reviews.filter(take).flatMap(S => [wide, phone].map(c => [c, `${folder(S)}/${S.slug}.html`, [practice]])), ...site.playgrounds.filter(take).map(P => [wide, `playgrounds/${P.slug}.html`, [play]])];
   await Promise.all([1, 2, 3].map(async () => { while (jobs.length) { const [ctx, f, tests] = jobs.shift(), p = await ctx.newPage(), say = t => bad.push(`${f}${ctx === phone ? ' (phone)' : ''}: ${t}`); p.on('pageerror', e => say(e.message)); await p.goto(url + f); await p.evaluate(() => window.Reader && Reader.ready);
     for (const t of tests) { const r = await p.evaluate(t); done += r.n || 1; (r.out || r).forEach(say); } await p.close(); } }));
   await browser.close(); await close(); if (bad.length) { console.error(bad.join('\n')); process.exit(1); } console.log(`check-use: ${done} checks passed`);

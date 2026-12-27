@@ -1,0 +1,96 @@
+<section class="page" id="n-idea" data-title="What a matrix does">
+  <div class="first">
+  <p class="eyebrow">Bridge</p>
+  <h1>Matrices and Oscillations</h1>
+  <dl class="facts"><div><dt>For</dt><dd>Readers who meet modes, stability or fits to data without a course in linear algebra.</dd></div><div><dt>Before you start</dt><dd>Vectors, derivatives, sine and cosine, as in <a class="inl" href="mathematics.html">The Mathematics You Need</a>.</dd></div><div><dt>Afterwards you can</dt><dd>say what eigenvalues, singular values and a complex amplitude mean for a flow.</dd></div></dl>
+  </div>
+  <div class="r"><div>
+    <h2>What a matrix does</h2>
+    <p>A matrix takes a vector and gives another one. Each entry of the result is a row of the matrix times the vector:</p>
+    {{eq:times}}
+    <p>In aerodynamics the vectors are long. One can hold the velocities at all points of a flow, or the strengths of all panels of an airfoil. The matrix is then a rule: from the panel strengths to the velocities at the wall, or from the flow now to the flow a moment later.</p>
+  </div><aside>\((\mathbf A\boldsymbol x)_i=\sum_ja_{ij}x_j\). The order matters: \(\mathbf A\mathbf B\) is in general not \(\mathbf B\mathbf A\).<br><br>\(\boldsymbol x^{\mathsf T}\) is the vector written as a row. \(\boldsymbol y^{\mathsf T}\boldsymbol x\) is the dot product.</aside></div>
+  <div class="r"><div>
+    <h2>Linear systems</h2>
+    <p>Often the result is known, and the vector is not:</p>
+    {{eq:system}}
+    <p>With the matrix above and \(\boldsymbol b=(4,5)\), the equations \(2x_1+x_2=4\) and \(x_1+2x_2=5\) give \(\boldsymbol x=(1,2)\). A panel method does the same with a hundred unknowns: which strengths let no air through the wall?</p>
+    <p>A square system has exactly one solution if no row is a combination of the others. If the rows are <i>almost</i> dependent, small errors in \(\boldsymbol b\) can become large errors in \(\boldsymbol x\). The system is then <b>ill-conditioned</b>.</p>
+  </div><aside>A person eliminates one unknown after the other. A computer does the same, in an order that keeps rounding errors small.</aside></div>
+  <h2>Eigenvectors keep their direction</h2>
+  <div class="r"><div>
+    <p>Most vectors are turned by a matrix. A few are only stretched. These are the <b>eigenvectors</b>, and the factor is the <b>eigenvalue</b> \(\lambda\):</p>
+    {{eq:eigen}}
+    <p>The matrix above has \(\boldsymbol v=(1,1)\) with \(\lambda=3\) and \(\boldsymbol v=(1,-1)\) with \(\lambda=1\). Check it: \((2+1,\,1+2)=3\,(1,1)\).</p>
+  </div><aside>A symmetric matrix has real eigenvalues, and its eigenvectors can be chosen at right angles.</aside></div>
+</section>
+
+<section class="page" id="n-projection" data-title="Projection and the SVD">
+  <h2>Projection: how much of a pattern is there?</h2>
+  <div class="r"><div>
+    <p>Two vectors are <b>orthogonal</b> if their dot product is zero. Let \(\boldsymbol q\) have the length 1. Then every vector splits into a part along \(\boldsymbol q\) and a rest that is orthogonal to it:</p>
+    {{eq:project}}
+    <p>The number \(c\) says how much of the pattern \(\boldsymbol q\) is in \(\boldsymbol x\). For \(\boldsymbol x=(3,1)\) and \(\boldsymbol q=(1,1)/\sqrt2\) it is {{v:m.c}}. The part along \(\boldsymbol q\) is \((2,2)\), and the rest is \((1,-1)\). No other multiple of \(\boldsymbol q\) comes closer to \(\boldsymbol x\).</p>
+  </div><aside>Least squares is a projection too. It takes the nearest vector that the model can make, and the error that is left is orthogonal to it.</aside></div>
+  <h2>The SVD: patterns in order of size</h2>
+  {{fig:circle}}
+  <div class="r"><div>
+    <p>A matrix turns the unit circle, or in more dimensions the unit sphere, into an ellipse. The half axes of the ellipse are the <b>singular values</b> \(\sigma_1\ge\sigma_2\ge\dots\). They exist for every matrix, also for one that is not square. This is the <b>singular value decomposition</b>:</p>
+    {{eq:svd}}
+    <p>The \(\boldsymbol v_j\) are orthogonal directions on the circle, and the \(\boldsymbol u_j\) are the orthogonal axes of the ellipse. Each term is one pattern. The matrix on the right has \(\sigma_1={{v:m.s1}}\) and \(\sigma_2={{v:m.s2}}\). Their squares add up to {{v:m.sq}}, like the squares of all entries. The first pattern alone holds {{v:m.share}}% of it.</p>
+    <p>Let each column be one snapshot of a wake. The \(\boldsymbol u_j\) are then its strongest patterns. This is proper orthogonal decomposition (POD).</p>
+    <div class="key"><b>To remember.</b> Eigenvectors belong to a rule that is used again and again. Singular vectors belong to a table of data, or to a rule that is used once.</div>
+  </div><aside>The ratio \(\sigma_1/\sigma_{\min}\) is the <b>condition number</b> of a square matrix, {{v:m.kappa}} here. It says by how much relative errors can grow in a linear system.</aside></div>
+</section>
+
+<section class="page" id="n-complex" data-title="Complex numbers for oscillations">
+  <h2>Complex numbers for oscillations</h2>
+  <div class="r"><div>
+    <p>A complex number \(z=a+ib\), with \(i^2=-1\), is a point in a plane. It has a size \(\lvert z\rvert=\sqrt{a^2+b^2}\) and an angle, its <b>phase</b> \(\arg z\). Euler’s formula describes a point that runs around the unit circle with the angular frequency \(\omega\):</p>
+    {{eq:euler}}
+    <p>A real oscillation is the shadow of such a point on the real axis. One complex number \(\hat x\) holds both its amplitude and its phase:</p>
+    {{eq:real}}
+  </div><aside>\(\omega=2\pi f\), with \(f\) in hertz. A cycle takes \(1/f\).</aside></div>
+  <div class="r"><div>
+    <p>The gain: a derivative in time becomes a multiplication by \(i\omega\). A differential equation for the oscillation becomes an equation between numbers.</p>
+    <h3>Example: one amplitude for two parts</h3>
+    <p class="problem">A lift coefficient varies as \(0.3\cos\omega t+0.4\sin\omega t\). Find its amplitude and its phase.</p>
+    <p>It is the real part of \((0.3-0.4i)\,e^{i\omega t}\). The size is \(\mathbf{0.5}\) and the phase \(\mathbf{-{{v:m.lag}}^\circ}\): the maximum comes {{v:m.lag}}° later than that of a cosine.</p>
+  </div><aside>The sign: \(\operatorname{Re}(-i\,e^{i\omega t})=\sin\omega t\).</aside></div>
+  <h2>Growth and decay</h2>
+  <div class="r"><div>
+    <p>Let a small disturbance follow a linear rule in time. If \(\mathbf A\) has a full set of eigenvectors, the disturbance is a sum of them, each with its own exponential:</p>
+    {{eq:rate}}
+    <p>The real part \(g\) of an eigenvalue is a <b>growth rate</b>, the imaginary part \(\omega\) an angular frequency. If every \(g\) is negative, all small disturbances die out in the end, and the state is <b>stable</b>. One positive \(g\) is enough to make it unstable.</p>
+  </div><aside>For a real matrix complex eigenvalues come in pairs, \(g\pm i\omega\). Together they make a real oscillation.<br><br>If the eigenvectors are far from orthogonal, a disturbance can grow for a while although every \(g\) is negative.</aside></div>
+</section>
+
+<section class="page" id="n-damped" data-title="One oscillator, three views">
+  <h2>One oscillator, three views</h2>
+  {{fig:growth}}
+  <div class="r"><div>
+    <p>A mass on a spring with a damper is the simplest case. A capsule that swings a little in the wind follows the same equation. With the damping ratio \(\zeta<1\),</p>
+    {{eq:damped}}
+    <h3>Example: how fast does it die out?</h3>
+    <p class="problem">An oscillator has \(\omega_0=2\pi\) per second and \(\zeta=0.05\). Find the growth rate, the loss of amplitude in one cycle, and the time to half the amplitude.</p>
+    <p>\(g=-0.05\,(2\pi)=\mathbf{{{v:m.g}}}\) per second, and \(\omega={{v:m.w}}\) per second. After one cycle \(e^{2\pi g/\omega}={{v:m.per}}\) of the amplitude is left, so it loses {{v:m.loss}}%. Half of it is gone after \(\ln2/0.314=\mathbf{{{v:m.half}}}\) s.</p>
+  </div><aside>With \(\boldsymbol x=(x,\dot x)\) the equation has the form \(\dot{\boldsymbol x}=\mathbf A\boldsymbol x\), with \(\mathbf A=\begin{bmatrix}0&1\\-\omega_0^2&-2\zeta\omega_0\end{bmatrix}\).</aside></div>
+  <h2>From one snapshot to the next</h2>
+  <div class="r"><div>
+    <p>A camera or a simulation gives the flow only at times \(\Delta t\) apart. A linear rule then takes each snapshot to the next one. Its eigenvalues \(\mu\) are factors per step:</p>
+    {{eq:step}}
+    <p>For the oscillator and \(\Delta t=0.1\) s, \(\lvert\mu\rvert={{v:m.mu}}\) and \(\arg\mu={{v:m.arg}}^\circ\). A size below 1 means decay. Dynamic mode decomposition (DMD) finds such factors from data.</p>
+    <div class="key"><b>To remember.</b> In continuous time look at the sign of the real part. In steps look whether the size is below or above 1.</div>
+  </div><aside>The angle is known only up to full turns. If the oscillation turns by more than half a cycle in one step, the frequency comes out wrong.</aside></div>
+</section>
+
+<section class="page" id="n-check" data-title="Check yourself">
+  <h2>Check yourself</h2>
+  <p class="intro">Choose an answer to each question. The reply says why it is right or wrong.</p>
+  {{questions}}
+  <h3>Try it</h3>
+  <p>Guess first: how many patterns does a periodic wake need? Then add modes in <a class="inl" href="../playgrounds/wake-modes.html">Wake Modes</a>.</p>
+  <h3>Go on with</h3>
+  <p>{{more}}</p>
+  <div class="lines"><span>My notes</span></div>
+</section>
