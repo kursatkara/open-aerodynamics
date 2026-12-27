@@ -2549,7 +2549,7 @@
       "The linear case, a wake with two codes in PyTorch, test errors against POD, and training on the beginning only."
     ]
   ],
-  "contact": "",
+  "contact": "kursat.kara@okstate.edu",
   "version": [
     "1.0.0",
     "2026-12-26"
