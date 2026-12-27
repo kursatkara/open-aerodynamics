@@ -6,7 +6,7 @@ const fs = require('fs'), path = require('path'), { pathToFileURL } = require('u
 const { site, sections, begins, folder, keyOf, OUT, build } = require('./build.js');
 (async () => {
   const browser = await chromium.launch();
-  for (const S of [...sections, ...begins].filter(S => process.argv.length < 3 || process.argv.includes(S.slug))) {
+  const queue = [...sections, ...begins].filter(S => process.argv.length < 3 || process.argv.includes(S.slug)); const one = async S => {
     const map = {};
     for (const [kind, w, h, opt] of [['notes', 816, 1056, { width: '816px', height: '1056px' }], ['slides', 1600, 900, { width: '1280px', height: '720px', scale: 0.8 }]].slice(0, S.begin ? 1 : 2)) {
       const page = await browser.newPage({ viewport: { width: w, height: h }, colorScheme: 'light' }); await page.emulateMedia({ media: 'print', colorScheme: 'light' });
@@ -23,6 +23,7 @@ const { site, sections, begins, folder, keyOf, OUT, build } = require('./build.j
       const bytes = await doc.save(); fs.writeFileSync(path.join(OUT, folder(S), `${S.slug}-${kind}.pdf`), bytes); console.log(`${folder(S)}/${S.slug}-${kind}.pdf`, r.n, 'pages', Math.round(bytes.length / 1024), 'KB'); await page.close();
     }
     fs.writeFileSync(path.join(OUT, 'assets', keyOf(S) + '.map.json'), JSON.stringify(map));
-  }
+  };
+  await Promise.all([1, 2, 3].map(async () => { while (queue.length) await one(queue.shift()); }));
   await browser.close(); await build();
 })().catch(e => { console.error(e); process.exit(1); });
