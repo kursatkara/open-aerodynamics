@@ -3,7 +3,7 @@
    level flight or for long records, the ground in an entry, and drawings in proportion. Then, for every playground: the text under the figure without
    scripts, the warnings at a limit, the address of a case, typed values, and that nothing can be changed by dragging alone. The formulas are compared
    with separate calculations in tools/numbers/playgrounds.js.   node tools/check-playgrounds.js [slug ...] */
-const path = require('path'), { chromium } = require('playwright'), { OUT, site, sections, load, loadPlay } = require('./build.js'), { serve } = require('./serve.js');
+const path = require('path'), { chromium } = require('playwright'), { OUT, site, sections, load, loadPlay } = require('./build.js'), { serve, LETTERS } = require('./serve.js');
 const bad = [], only = process.argv.slice(2), take = s => !only.length || only.includes(s); let done = 0; const ok = (c, t) => { done++; if (!c) bad.push(t); }, near = (a, b, tol, t) => ok(Math.abs(a - b) <= tol, `${t}: ${a}, expected ${b}`);
 
 /* ---------- playgrounds: say(v) = all words of the figure and the note, marks(v) = what is drawn ---------- */
@@ -98,7 +98,7 @@ async function everyPage(url, b) {
 }
 
 (async () => {
-  const { url, close } = await serve(OUT), b = await chromium.launch(), c = await b.newContext({ viewport: { width: 1280, height: 800 }, serviceWorkers: 'block' });
+  const { url, close } = await serve(OUT), b = await chromium.launch(LETTERS), c = await b.newContext({ viewport: { width: 1280, height: 800 }, serviceWorkers: 'block' });
   await Promise.all(Object.entries(TESTS).filter(([s]) => take(s)).map(async ([slug, test]) => {
     const p = await c.newPage(); p.on('pageerror', e => bad.push(`${slug}: ${e.message}`)); await p.goto(`${url}playgrounds/${slug}.html`);
     const build = (v, what) => p.evaluate(([v, what]) => { const g = Play.list[0], x = document.createElement('canvas').getContext('2d'), W = (t, s) => { x.font = '100px "Source Sans 3"'; return x.measureText(t).width * s / 100; }, r = Play.build(g.id, { ...Object.fromEntries(g.params.map(p => [p.name, p.v])), ...v }, W, []); return what === 'say' ? [r.note, ...r.marks.map(m => m.text).filter(Boolean)].join(' | ') : JSON.parse(JSON.stringify(r.marks)); }, [v, what]);

@@ -1,10 +1,10 @@
 #!/usr/bin/env node
 /* Checks in Chromium that nothing a reader does is lost: two open tabs of one section, backups opened over newer work, damaged backups,
    the grading on the page, the PDF saved on a phone, and the PDFs of the first section of a first visit without a connection. */
-const { chromium } = require('playwright'), fs = require('fs'), os = require('os'), path = require('path'), { OUT } = require('./build.js'), { serve } = require('./serve.js');
+const { chromium } = require('playwright'), fs = require('fs'), os = require('os'), path = require('path'), { OUT } = require('./build.js'), { serve, LETTERS } = require('./serve.js');
 const bad = []; let done = 0; const ok = (c, t) => { done++; if (!c) bad.push(t); }, dir = fs.mkdtempSync(path.join(os.tmpdir(), 'oa-')), SLUG = 'thin-airfoil-theory';
 (async () => {
-  const { url, close } = await serve(OUT), b = await chromium.launch(), T = `${url}learn/${SLUG}.html`, ans = (p, n, i = 0) => p.locator(`#p${n}-${i}`), said = (p, n) => p.locator(`.prob[data-n="${n}"] .fb`).textContent();
+  const { url, close } = await serve(OUT), b = await chromium.launch(LETTERS), T = `${url}learn/${SLUG}.html`, ans = (p, n, i = 0) => p.locator(`#p${n}-${i}`), said = (p, n) => p.locator(`.prob[data-n="${n}"] .fb`).textContent();
   const ctx = (o = {}) => b.newContext({ viewport: { width: 1280, height: 900 }, serviceWorkers: 'block', acceptDownloads: true, ...o }), page = async c => { const p = await c.newPage(); p.on('pageerror', e => bad.push(e.message)); await p.goto(T); await p.evaluate(() => Reader.ready); return p; };
   const menu = async (p, name) => { await p.click('#bMore'); await p.locator('#pop button', { hasText: name }).click(); }, toast = p => p.locator('#toast').textContent();
   const save = async (p, name) => { const w = p.waitForEvent('download', { timeout: 60000 }); await menu(p, name); const f = path.join(dir, `${Math.random().toString(36).slice(2)}-${(await w).suggestedFilename()}`); await (await w).saveAs(f); return f; };

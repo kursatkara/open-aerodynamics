@@ -1,14 +1,14 @@
 #!/usr/bin/env node
 /* Checks the way through the site in Chromium: the flow at the top of the home page at every angle, every moving picture over its whole
    time, the tour and its pause button, the list of topics, the search, and the line that says where a page is. */
-const fs = require('fs'), path = require('path'), { chromium } = require('playwright'), { OUT, ROOT, site, sections } = require('./build.js'), { serve } = require('./serve.js'), F = require('../src/shared/flowmap.js');
+const fs = require('fs'), path = require('path'), { chromium } = require('playwright'), { OUT, ROOT, site, sections } = require('./build.js'), { serve, LETTERS } = require('./serve.js'), F = require('../src/shared/flowmap.js');
 const bad = []; let done = 0; const ok = (c, t) => { done++; if (!c) bad.push(t); };
 (async () => {
   // the flow: the airfoil is a streamline, and the speed is the same above and below the trailing edge (Kutta condition)
   for (const deg of [-4, 0, 5, 12]) { const al = deg * Math.PI / 180, S = F.state(al, site.themes.map(g => ({ parts: site.parts.filter(p => p.group === g.name) }))), rel = p => [(p[0] - 412) / 61, (228 - p[1]) / 61];
     ok(Math.max(...S.foil.slice(3, 78).map(p => Math.abs(F.psi(...rel(p), al)))) < 1e-9, `the airfoil is not a streamline at ${deg}°`); S.rows.concat(S.thin).forEach((l, i) => { const v = l.pts.filter((p, k) => k % 10 === 0).map(p => F.psi(...rel(p), al)); ok(Math.max(...v) - Math.min(...v) < 1e-3, `line ${i} is not a streamline at ${deg}°`); });
     ok(S.rows.every((l, i) => !i || l.pts.every((p, k) => p[1] > S.rows[i - 1].pts[k][1] + 40)), `two lines come close at ${deg}°`); }
-  const { url, close } = await serve(OUT), b = await chromium.launch(), ctx = await b.newContext({ viewport: { width: 1280, height: 1000 }, serviceWorkers: 'block' }), p = await ctx.newPage(); p.on('pageerror', e => bad.push(e.message)); await p.goto(url);
+  const { url, close } = await serve(OUT), b = await chromium.launch(LETTERS), ctx = await b.newContext({ viewport: { width: 1280, height: 1000 }, serviceWorkers: 'block' }), p = await ctx.newPage(); p.on('pageerror', e => bad.push(e.message)); await p.goto(url);
   // names of stops: inside the figure, and not on each other
   for (const w of [1280, 1024, 760]) { await p.setViewportSize({ width: w, height: 1000 }); for (const deg of [-4, 5, 12]) { const r = await p.evaluate(d => { const a = document.getElementById('angle'); a.value = d; a.dispatchEvent(new Event('input')); const s = document.querySelector('.map svg').getBoundingClientRect(), l = [...document.querySelectorAll('.sn,.tn')].map(e => [e.textContent, e.getBoundingClientRect()]), out = []; l.forEach(([t, q], i) => { if (q.left < s.left - 1 || q.right > s.right + 1 || q.top < s.top - 1 || q.bottom > s.bottom + 1) out.push(t + ' leaves the figure'); l.slice(i + 1).forEach(([u, v]) => { if (q.left < v.right && v.left < q.right && q.top < v.bottom && v.top < q.bottom) out.push(t + ' lies on ' + u); }); }); return out; }, deg); ok(!r.length, `${w} px, ${deg}°: ${r.join('; ')}`); } }
   await p.setViewportSize({ width: 1280, height: 1000 });

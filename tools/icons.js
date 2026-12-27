@@ -2,9 +2,9 @@
 /* The Home Screen icons, from src/shared/icon.svg, and the pictures for link previews. Run after a change to either: npm run icons
    With the word site it makes only the icons and the picture of the home page. The PNG icons and favicon.ico are for Safari before
    version 26, which does not show an SVG icon. */
-const fs = require('fs'), path = require('path'), { pathToFileURL } = require('url'), { chromium } = require('playwright'), { sections, site, OUT, ROOT } = require('./build.js');
+const fs = require('fs'), path = require('path'), { pathToFileURL } = require('url'), { chromium } = require('playwright'), { LETTERS } = require('./serve.js'), { sections, site, OUT, ROOT } = require('./build.js');
 (async () => {
-  const b = await chromium.launch(), svg = fs.readFileSync(path.join(ROOT, 'src/shared/icon.svg')).toString('base64');
+  const b = await chromium.launch(LETTERS), svg = fs.readFileSync(path.join(ROOT, 'src/shared/icon.svg')).toString('base64');
   const png = {}; for (const n of [32, 48, 180, 512]) { const p = await b.newPage({ viewport: { width: n, height: n } }); await p.setContent(`<body style="margin:0"><img src="data:image/svg+xml;base64,${svg}" width="${n}" height="${n}" style="display:block">`); png[n] = await p.screenshot({ path: path.join(OUT, 'assets', `icon-${n}.png`) }); await p.close(); }
   // favicon.ico: a list of the two small pictures, then the PNG files themselves
   { const l = [32, 48], head = Buffer.alloc(6 + 16 * l.length); head.writeUInt16LE(1, 2); head.writeUInt16LE(l.length, 4); let at = head.length; l.forEach((n, i) => { const o = 6 + 16 * i; head[o] = head[o + 1] = n; head.writeUInt16LE(1, o + 4); head.writeUInt16LE(32, o + 6); head.writeUInt32LE(png[n].length, o + 8); head.writeUInt32LE(at, o + 12); at += png[n].length; }); fs.writeFileSync(path.join(OUT, 'favicon.ico'), Buffer.concat([head, ...l.map(n => png[n])])); }
