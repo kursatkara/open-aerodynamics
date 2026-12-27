@@ -72,8 +72,8 @@
     return s + text([374, 240], 'f H/U', { cls: 'axlab', at: 'middle' }) + text([60, 12], 'Frequency in Hz for H = 6 m and U = 15 m/s', { cls: 'axlab' }) + text([X(0.29), F.Y(0.0205)], 'wind along the ship', { c: 'exp' }) + text([X(0.105), F.Y(0.0085)], 'vertical', { c: 'comp', at: 'end' }) + text([X(0.45), F.Y(0.0145)], 'band of the pilot’s work', {}); } });
 
   /* ---------- the wake leans ---------- */
-  add('lean', { w: 704, h: 226, label: 'Difference between the wind on the starboard and the port side behind the hangar over 128 time units. It stays on one side for twenty to thirty time units and then changes to the other side.', draw() {
-    const l = S.C.a0.sway, F = frame({ x0: 60, y0: 16, w: 628, h: 154, xmin: 0, xmax: 130, ymin: -0.15, ymax: 0.15, xt: [0, 25, 50, 75, 100, 125], yt: [-0.1, 0, 0.1], fy: v => f(v, 1), xlab: 'time t U/H', ylab: 'Δu/U', dx: 40 }); return F.svg + F.curve(l.map((v, i) => [i + 0.5, v]), 'accent', 2.6) + text([F.X(2), F.Y(0.12)], 'faster on the starboard side', {}) + text([F.X(2), F.Y(-0.135)], 'faster on the port side', {}); } });
+  add('lean', { w: 704, h: 226, label: 'Difference between the wind on the starboard and the port side behind the hangar over 130 time units. It stays on one side for twenty to thirty time units and then changes to the other side.', draw() {
+    const l = S.C.a0.sway, F = frame({ x0: 60, y0: 16, w: 628, h: 154, xmin: 0, xmax: 130, ymin: -0.15, ymax: 0.15, xt: [0, 25, 50, 75, 100, 125], yt: [-0.1, 0, 0.1], fy: v => f(v, 1), xlab: 'time t U/H', ylab: 'Δu/U', dx: 40 }); return F.svg + F.curve(l.map((v, i) => [5 * S.DT * (i + 0.5), v]), 'accent', 2.6) + text([F.X(2), F.Y(0.12)], 'faster on the starboard side', {}) + text([F.X(2), F.Y(-0.135)], 'faster on the port side', {}); } });
 
   FIG.dr = { side, stair, top, tint, heli, peak, smooth, SHIPS, TURB, profile };
 })();

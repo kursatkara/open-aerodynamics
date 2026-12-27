@@ -16,11 +16,13 @@ const ENTRY = (() => {
       qmax: Rn => P.k * V ** 3 * exp(-0.5) * sqrt(rs / (3 * Rn)), Q: Rn => P.k * V * V * sqrt(PI * B * P.H / (Rn * sin(gam))) };
   }
   /* Point mass over a sphere that does not turn, by the fourth-order Runge-Kutta method. gam < 0 downward, LD = lift over drag.
-     Returns rows [t, h, V, gam, deceleration of drag and lift in m/s^2, distance]. Ends on the ground, below Vend, or when it leaves the atmosphere. */
+     Returns rows [t, h, V, gam, deceleration of drag and lift in m/s^2, distance]. Ends on the ground (h = 0), below Vend, or when it leaves the atmosphere. */
   function path(P, B, V, gam, { LD = 0, dt = 0.25, Vend = 150, tmax = 3000, gravity = true } = {}) {
     const rate = ([h, v, a]) => { const D = density(P, h) * v * v / (2 * B), r = P.R + h, g = gravity ? P.g * (P.R / r) ** 2 : 0; return [v * sin(a), -D - g * sin(a), gravity ? (LD * D - (g - v * v / r) * cos(a)) / v : LD * D / v, v * cos(a) * P.R / r]; };
     let y = [P.top, V, gam, 0], t = 0; const out = [], add = (a, b, h) => a.map((q, i) => q + h * b[i]), keep = () => out.push([t, y[0], y[1], y[2], density(P, y[0]) * y[1] * y[1] / (2 * B) * sqrt(1 + LD * LD), y[3]]); keep();
-    while (t < tmax) { const a = rate(y), b = rate(add(y, a, dt / 2)), c = rate(add(y, b, dt / 2)), d = rate(add(y, c, dt)); y = y.map((q, i) => q + dt / 6 * (a[i] + 2 * b[i] + 2 * c[i] + d[i])); t += dt; keep(); if (y[0] < 0 || y[1] < Vend || (y[0] > P.top + 1 && y[2] > 0)) break; }
+    while (t < tmax) { const a = rate(y), b = rate(add(y, a, dt / 2)), c = rate(add(y, b, dt / 2)), d = rate(add(y, c, dt)); y = y.map((q, i) => q + dt / 6 * (a[i] + 2 * b[i] + 2 * c[i] + d[i])); t += dt; keep();
+      if (y[0] < 0) { const a = out[out.length - 2], b = out[out.length - 1], s = a[1] / (a[1] - b[1]); out[out.length - 1] = a.map((q, i) => q + s * (b[i] - q)); out[out.length - 1][1] = 0; break; }      // the last point lies on the ground
+      if (y[1] < Vend || (y[0] > P.top + 1 && y[2] > 0)) break; }
     return out;
   }
   const heat = (P, Rn, rho, V) => P.k * sqrt(rho / Rn) * V ** 3;

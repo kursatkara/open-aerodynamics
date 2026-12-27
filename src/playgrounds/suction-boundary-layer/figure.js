@@ -36,7 +36,7 @@
       if (v.q > 0) range(41, i => i / 40).filter(x => x >= v.a - 1e-9 && x <= Z.b + 1e-9).forEach(x => f.arrow([X(x), Y0 + 10], [X(x), Y0 + 26 + 14 * v.q], { c: GREEN, w: 3 })); f.text(X(1), Y0 + 112, v.q > 0 ? 'suction' : 'solid wall', { at: 1, size: 24, c: v.q > 0 ? GREEN : GRAY });
       const S = f.axes({ x: 110, y: 550, w: 760, h: 260, xr: [0, 1], yr: [0, 3], xt: [0, 0.2, 0.4, 0.6, 0.8, 1], yt: [0, 1, 2, 3], dx: 1, dy: 0, xl: '', yl: '' }), T = l => l.filter((q, i) => q.x > 0.005 && (i % 2 === 0 || i > l.length - 6)).map(q => S(q.x, min(3, q.tau))); f.text(135, 520, 'Wall shear stress, in μV√Re / L', { at: 0, size: 26 });
       if (v.q > 0) f.line(T(solve({ ...v, q: 0 }).out), { c: GRAY, w: 3, dash: 'dash' }); if (G) f.line(T(G.out), OLD); f.line(T(Z.out), { c: ORANGE, w: 5 }); if (Z.sep) f.dot(S(Z.sep, 0), { c: RED, w: 10 });
-      const facts = Z => [['Separation', Z.sep ? 'at ' + fx(Z.sep, 2) + ' L' : 'none', ORANGE], ['without suction', Z.none ? 'at ' + fx(Z.none, 2) + ' L' : 'none'], ['Amount of suction', fx(Z.amount, 2) + ' VL/√Re', GREEN], [Z.sep ? 'δ* at separation' : 'δ* at the end', fx(Z.end.d1, 2) + ' L/√Re'], ['Wall shear there', fx(Z.sep ? 0 : Z.end.tau, 2)]]; rows(f, 980, 570, facts(Z), v, G && facts(G));
+      const facts = Z => [['Separation', Z.sep ? 'at ' + fx(Z.sep, 2) + ' L' : Z.end === 'failed' ? `not found up to ${fx(Z.stop, 2)} L` : 'none', ORANGE], ['without suction', Z.none ? 'at ' + fx(Z.none, 2) + ' L' : 'none'], ['Amount of suction', fx(Z.amount, 2) + ' VL/√Re', GREEN], [Z.sep ? 'δ* at separation' : 'δ* at the end', fx(Z.end.d1, 2) + ' L/√Re'], ['Wall shear there', fx(Z.sep ? 0 : Z.end.tau, 2)]]; rows(f, 980, 570, facts(Z), v, G && facts(G));
       f.tip = (x, y) => {
         const q = max(0.01, min(1, (x - 90) / 1400)); if (y < 390 && y > 60) { if (Z.sep && q > Z.sep) return { title: 'Separated flow', say: 'The boundary-layer equations end at the red point. The dashed line is a sketch.' }; const p = near(Z.out, q); return { title: `Layer at x = ${fx(q, 2)} L`, tex: tx`u\frac{\partial u}{\partial x}+v\frac{\partial u}{\partial y}=U\frac{dU}{dx}+\nu\frac{\partial^2u}{\partial y^2}`, say: `Outer speed ${fx(U(q), 2)} V, displacement thickness ${fx(p.d1, 2)} L/√Re, H = ${fx(p.d1 / p.th, 2)}.` }; }
         if (y >= 390 && y < 495) return { title: 'The wall', tex: tx`v_w=-${n(v.q, 1)}\,\frac V{\sqrt{Re}}`, say: v.q > 0 ? `Between ${fx(v.a, 2)} L and ${fx(Z.b, 2)} L. At Re = 10⁶ this is ${fx(v.q / 10, 2)}% of V.` : 'No flow through the wall.' };
@@ -44,8 +44,8 @@
         if (x > 940 && y > 520) return { title: 'Amount of suction', tex: tx`\int_0^L|v_w|\,dx=${n(Z.amount, 2)}\,\frac{VL}{\sqrt{Re}}`, say: 'Per meter of span. The pump has to move this volume in each second.' };
         return null;
       };
-      terms(f, 'laminar incompressible layer in a given outer flow, solved from the front to the rear until the wall shear stress is zero. Re = VL/ν.');
-      return Z.sep ? `The layer separates at ${fx(Z.sep, 2)} L.${v.q > 0 && Z.none ? ` Without suction it would separate at ${fx(Z.none, 2)} L.` : ''}` : Z.none ? 'The layer stays on the wall to the end. Without suction it would separate.' : 'The layer stays on the wall to the end.';
+      terms(f, 'laminar incompressible layer in a given outer flow, solved from the front to the rear. The last steps to separation are extrapolated. Re = VL/ν.');
+      return Z.end === 'failed' ? `The calculation stops at ${fx(Z.stop, 2)} L before the wall shear stress is small. This says nothing about separation.` : Z.sep ? `The layer separates at ${fx(Z.sep, 2)} L.${v.q > 0 && Z.none ? ` Without suction it would separate at ${fx(Z.none, 2)} L.` : ''}` : Z.none ? 'The layer stays on the wall to the end. Without suction it would separate.' : 'The layer stays on the wall to the end.';
     }
   });
 })();

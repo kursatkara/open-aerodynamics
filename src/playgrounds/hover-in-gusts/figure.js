@@ -44,7 +44,7 @@
         if (px < 900 && py < 560) return { title: 'Tilt', tex: tx`\tan\theta=\frac{\rho fW^2}{2mg}`, say: 'The horizontal part of the thrust balances the drag.' }; return null;
       };
       terms(f, 'drag with constant drag area, position controller with damping 0.8 and a slow integral part, tilt follows within 0.12 s, artificial turbulence. Height is held.');
-      return S.lim > 0.5 ? `The drone is at its largest tilt for ${fx(S.lim, 0)}% of the time and is pushed up to ${fx(S.far, 1)} m away.` : `The drone stays within ${fx(S.far, 2)} m of its place.`;
+      return S.lim > 0.5 ? `The drone is at its largest tilt for ${fx(S.lim, 0)}% of the time and is pushed up to ${fx(S.far, 1)} m away.` : `In this one minute of wind the drone moves up to ${fx(S.far, 2)} m from its place. Another minute gives another distance: this is not a safe distance to a wall.`;
     }
   });
 })();

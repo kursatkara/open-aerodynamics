@@ -337,11 +337,13 @@ const ENTRY = (() => {
       qmax: Rn => P.k * V ** 3 * exp(-0.5) * sqrt(rs / (3 * Rn)), Q: Rn => P.k * V * V * sqrt(PI * B * P.H / (Rn * sin(gam))) };
   }
   /* Point mass over a sphere that does not turn, by the fourth-order Runge-Kutta method. gam < 0 downward, LD = lift over drag.
-     Returns rows [t, h, V, gam, deceleration of drag and lift in m/s^2, distance]. Ends on the ground, below Vend, or when it leaves the atmosphere. */
+     Returns rows [t, h, V, gam, deceleration of drag and lift in m/s^2, distance]. Ends on the ground (h = 0), below Vend, or when it leaves the atmosphere. */
   function path(P, B, V, gam, { LD = 0, dt = 0.25, Vend = 150, tmax = 3000, gravity = true } = {}) {
     const rate = ([h, v, a]) => { const D = density(P, h) * v * v / (2 * B), r = P.R + h, g = gravity ? P.g * (P.R / r) ** 2 : 0; return [v * sin(a), -D - g * sin(a), gravity ? (LD * D - (g - v * v / r) * cos(a)) / v : LD * D / v, v * cos(a) * P.R / r]; };
     let y = [P.top, V, gam, 0], t = 0; const out = [], add = (a, b, h) => a.map((q, i) => q + h * b[i]), keep = () => out.push([t, y[0], y[1], y[2], density(P, y[0]) * y[1] * y[1] / (2 * B) * sqrt(1 + LD * LD), y[3]]); keep();
-    while (t < tmax) { const a = rate(y), b = rate(add(y, a, dt / 2)), c = rate(add(y, b, dt / 2)), d = rate(add(y, c, dt)); y = y.map((q, i) => q + dt / 6 * (a[i] + 2 * b[i] + 2 * c[i] + d[i])); t += dt; keep(); if (y[0] < 0 || y[1] < Vend || (y[0] > P.top + 1 && y[2] > 0)) break; }
+    while (t < tmax) { const a = rate(y), b = rate(add(y, a, dt / 2)), c = rate(add(y, b, dt / 2)), d = rate(add(y, c, dt)); y = y.map((q, i) => q + dt / 6 * (a[i] + 2 * b[i] + 2 * c[i] + d[i])); t += dt; keep();
+      if (y[0] < 0) { const a = out[out.length - 2], b = out[out.length - 1], s = a[1] / (a[1] - b[1]); out[out.length - 1] = a.map((q, i) => q + s * (b[i] - q)); out[out.length - 1][1] = 0; break; }      // the last point lies on the ground
+      if (y[1] < Vend || (y[0] > P.top + 1 && y[2] > 0)) break; }
     return out;
   }
   const heat = (P, Rn, rho, V) => P.k * sqrt(rho / Rn) * V ** 3;
@@ -476,7 +478,7 @@ const ENTRY = (() => {
       // the chosen altitude
       f.line([W(0, look), W(14, look)], { c: GRAY, w: 1.5 }).line([D(0, look), D(4, look)], { c: GRAY, w: 1.5 }); const p = W(here[2] / km, look), E = W(v.V, top); f.dot(p, { c: ORANGE, w: 18 }).dot(D(here[4] / G0 / sa, look), { c: BLUE, w: 14 }).dot(D(q(here) / 1e4 / sq, look), { c: RED, w: 14 });
       // the table
-      const state = (S, v) => (S.out ? 'leaves again' : S.end[1] <= 0 && S.end[2] > 1000 ? `ground at ${fx(S.end[2] / km, 1)} km/s` : 'stays'), facts = (S, v) => [['Largest deceleration', `${fx(S.k.a / G0, 1)} g`, BLUE], ['at altitude', `${fx(S.k.ha / km, 1)} km`], ['straight path', S.A.ha > 0 ? `${fx(S.A.amax / G0, 1)} g` : 'at the ground', GRAY], ['Largest heating', `${fx(S.k.q / 1e4, 0)} W/cm²`, RED], ['at altitude', `${fx(S.k.hq / km, 1)} km`], ['Heat load', `${fx(S.k.Q / 1e7, 1)} kJ/cm²`], ['The capsule', state(S, v)]];
+      const state = (S, v) => (S.out ? 'leaves again' : S.end[1] <= 0 && S.end[2] > 1000 ? `ground at ${fx(S.end[2] / km, 1)} km/s` : 'stays'), facts = (S, v) => [['Largest deceleration', `${fx(S.k.a / G0, 1)} g`, BLUE], ['at altitude', S.k.ha > 0 ? `${fx(S.k.ha / km, 1)} km` : 'at the ground'], ['straight path', S.A.ha > 0 ? `${fx(S.A.amax / G0, 1)} g` : 'at the ground', GRAY], ['Largest heating', `${fx(S.k.q / 1e4, 0)} W/cm²`, RED], ['at altitude', S.k.hq > 0 ? `${fx(S.k.hq / km, 1)} km` : 'at the ground'], ['Heat load', `${fx(S.k.Q / 1e7, 1)} kJ/cm²`], ['The capsule', state(S, v)]];
       rows(f, 1130, 70, facts(S, v), v, T && facts(T, v.ref));
       // at the chosen altitude
       const now = [['Time from 125 km', `${fx(here[0], 0)} s`], ['Speed', `${fx(here[2] / km, 2)} km/s`, ORANGE], ['Angle to the horizon', `${fx(here[3] / rad, 1)}°`], ['Air density, g/m³', density(S.P, here[1]) * 1000 < 0.01 ? '< 0.01' : fx(density(S.P, here[1]) * 1000, 2)]]; f.text(1130, 415, `At ${fx(look, 0)} km`, { at: 0, size: 26, c: ORANGE }); now.forEach(([a, b, c], i) => f.text(1130, 455 + 38 * i, a, { at: 0, size: 24 }).text(1550, 455 + 38 * i, b, { at: 1, size: 24, c: c || K }));
@@ -497,7 +499,7 @@ const ENTRY = (() => {
         if (x > 130 && x < 530) return r ? { ...speed(r), at: W(r[2] / km, min(top, r[1] / km)) } : null; if (x > 640 && x < 1040) { if (!r) return null; const a = r[4] / G0 / sa, b = q(r) / 1e4 / sq, u = (x - 640) / 100; return abs(u - a) < abs(u - b) ? { title: `Deceleration at ${fx(h, 0)} km`, tex: tx`a=\frac{\rho V^2}{2\beta}${v.LD ? tx`\sqrt{1+(L/D)^2}` : ''}=${N(r[4] / G0, 1)}\ \text{g}`, say: 'What an instrument on board measures: drag and lift over mass, without gravity.', at: D(a, h) } : { title: `Heating at ${fx(h, 0)} km`, tex: tx`\dot q=k\sqrt{\frac{\rho}{R_n}}\,V^3=${N(q(r) / 1e4, 1)}\ \text{W/cm}^2`, say: 'The law of Sutton and Graves for the stagnation point.', at: D(b, h) }; } return null;
       };
       terms(f, `point mass, planet at rest, ${v.p === 'Earth' ? 'ρ = 1.225 exp(−h/7.2 km)' : 'ρ = 0.020 exp(−h/11.1 km)'} kg/m³, constant β. Heating by convection only. Dashed: straight path, no gravity.`);
-      return S.out ? `The capsule leaves the atmosphere again. Its lowest altitude is ${fx(S.low / km, 0)} km and its largest deceleration ${fx(S.k.a / G0, 1)} g.` : `The largest deceleration is ${fx(S.k.a / G0, 1)} g at ${fx(S.k.ha / km, 0)} km, and the largest heating ${fx(S.k.q / 1e4, 0)} W/cm² at ${fx(S.k.hq / km, 0)} km.`;
+      return S.out ? `The capsule leaves the atmosphere again. Its lowest altitude is ${fx(S.low / km, 0)} km and its largest deceleration ${fx(S.k.a / G0, 1)} g.` : S.k.ha <= 0 ? `The vehicle hits the ground at ${fx(S.end[2] / km, 1)} km/s, before the deceleration has reached its peak. It is ${fx(S.k.a / G0, 1)} g there.` : `The largest deceleration is ${fx(S.k.a / G0, 1)} g at ${fx(S.k.ha / km, 0)} km, and the largest heating ${fx(S.k.q / 1e4, 0)} W/cm² at ${fx(S.k.hq / km, 0)} km.`;
     }
   });
 })();

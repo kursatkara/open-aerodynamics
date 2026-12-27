@@ -524,7 +524,8 @@
           "notebook": "notebooks/jet-and-rotor-noise.ipynb",
           "scripts": [
             "sound.js"
-          ]
+          ],
+          "status": "preview"
         }
       ],
       "short": "Unsteady flow|and sound",
@@ -546,7 +547,8 @@
           "notebook": "notebooks/separation-control.ipynb",
           "scripts": [
             "control.js"
-          ]
+          ],
+          "status": "preview"
         },
         {
           "slug": "jets-and-actuators",
@@ -558,7 +560,8 @@
           "notebook": "notebooks/jets-and-actuators.ipynb",
           "scripts": [
             "control.js"
-          ]
+          ],
+          "status": "preview"
         },
         {
           "slug": "feedback-and-learning",
@@ -1227,7 +1230,8 @@
           "notebook": "notebooks/differentiable-solvers.ipynb",
           "scripts": [
             "adjoint.js"
-          ]
+          ],
+          "status": "preview"
         },
         {
           "slug": "data-assimilation",
@@ -1239,7 +1243,8 @@
           "notebook": "notebooks/data-assimilation.ipynb",
           "scripts": [
             "assim.js"
-          ]
+          ],
+          "status": "preview"
         },
         {
           "slug": "ai-agents",
@@ -1274,7 +1279,8 @@
           "notebook": "notebooks/qubits-and-measurement.ipynb",
           "scripts": [
             "qubits.js"
-          ]
+          ],
+          "status": "preview"
         },
         {
           "slug": "quantum-pde-solvers",

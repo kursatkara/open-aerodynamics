@@ -40,7 +40,10 @@ const plays = site.playgrounds.map(P => ({ ...P, of: partOf(P) })).sort((a, b) =
 const PROGRESS = 'src/shared/progress.js', NAV = ['src/shared/nav.js', 'src/shared/theme.js'], words = [];
 // what a reader may expect of a section. "checked" is the rule; site.json names the others
 const STATUS = { reviewed: ['Reviewed', `Read in full by ${site.author}.`], checked: ['Checked by calculation', `Results in its text were calculated a second time with separate code. ${site.author} has not yet reviewed it.`], preview: ['Research preview', `Its numbers were checked by calculation. It describes recent research, in part from abstracts, or uses small simulations made for this site. ${site.author} has not yet reviewed it.`] };
-const statusOf = S => { const k = S.status || 'checked'; if (!STATUS[k]) throw new Error(`${S.slug}: unknown status ${k}`); return k; };
+const PARTLY = /only the abstract|automatic summar|read only as/i;
+const statusOf = S => { const k = S.status || 'checked'; if (!STATUS[k]) throw new Error(`${S.slug}: unknown status ${k}`);
+  // a section that rests on papers which were read only in part is a preview, until Kursat Kara has reviewed it
+  if (k === 'checked' && PARTLY.test(rd(`src/sections/${S.slug}/section.html`))) throw new Error(`${S.slug}: says that a paper was read only as an abstract or a summary, so its status in site.json has to be "preview"`); return k; };
 // The time that a section takes, without the pages for graduate students if the section is for undergraduates: 130 words a minute, 8 seconds
 // for an expression in the text, 90 for one on its own line, and 10 minutes for a problem. Rounded to half hours.
 const hours = S => { if (S.hours) return S.hours; const src = rd(`src/sections/${S.slug}/section.html`).replace(/<!--[\s\S]*?-->/g, ''), grad = /^Graduate/.test(S.level), probs = JSON.parse(rd(`src/sections/${S.slug}/practice.json`)); let s = 600 * probs.length;

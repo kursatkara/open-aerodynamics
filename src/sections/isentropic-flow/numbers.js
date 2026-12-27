@@ -2,7 +2,7 @@
    practice.json. tools/numbers/isentropic-flow.js compares them with independent calculations. */
 module.exports = ({ GAS, FIG }) => {
   const { f, isen: { bern, hot, gam } } = FIG, { PI, sin, asin, sqrt, log, tan } = Math, v = {}, put = (k, x, d) => { v[k] = f(x, d); }, G = 1.4, R = 287, CP = 3.5 * R, a = (T, g = G, r = R) => sqrt(g * r * T), T0 = M => GAS.T0T(M, G), p0 = M => GAS.p0p(M, G), Mof = r => sqrt(5 * (r ** (2 / 7) - 1));
-  put('cp', CP, 1); put('cv', 2.5 * R, 1); put('rho.3', 100 * (p0(0.3) / T0(0.3) - 1), 1); put('rho.5', 100 * (p0(0.5) / T0(0.5) - 1), 0); put('s.T', 1 / T0(1), 4); put('s.p', 1 / p0(1), 4); put('s.r', T0(1) / p0(1), 4);
+  put('peak', sqrt(5 * ((p0(0.2) / (1 - 10 * 0.7 * 0.04)) ** (2 / 7) - 1)), 1); put('cp', CP, 1); put('cv', 2.5 * R, 1); put('rho.3', 100 * (p0(0.3) / T0(0.3) - 1), 1); put('rho.5', 100 * (p0(0.5) / T0(0.5) - 1), 0); put('s.T', 1 / T0(1), 4); put('s.p', 1 / p0(1), 4); put('s.r', T0(1) / p0(1), 4);
   { const t = 290 * 4 ** (2 / 7), d = CP * log(455 / 290) - R * log(4); put('e1.T', t, 1); put('e1.ds', d, 1); put('e1.a', CP * log(455 / 290), 1); put('e1.b', R * log(4), 1); put('e1.eta', 100 * (t - 290) / (455 - 290), 0); }      // example 1: compressor
   { const u = PI * 1.2 * 2400 / 60, e = a(288), m = a(210, 1.3, 189); put('e2.u', u, 1); put('e2.e', e, 1); put('e2.m', m, 1); put('e2.Me', u / e, 2); put('e2.Mm', u / m, 2); put('e2.rpm', 0.8 * m / (PI * 1.2) * 60, 0); }      // example 2: a rotor on Earth and on Mars
   { const M = 1.6, h = 12, A = a(216.7), x = h * sqrt(M * M - 1); put('e3.mu', asin(1 / M) * 180 / PI, 1); put('e3.x', x, 1); put('e3.a', A, 0); put('e3.t', x * 1000 / (M * A), 0);

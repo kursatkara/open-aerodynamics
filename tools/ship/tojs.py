@@ -33,7 +33,7 @@ def series(name):
     i = np.arange(d[0]); return a, g('tsx0') - 0.5 / N + (2 * i + (i % 2 == 0)) / N, g('y0') + 2 * np.arange(d[1]) / N, g('tsz0') - 0.5 / N + 2 * np.arange(d[2]) / N      # centers of the cells
 
 
-DT = 0.2                                                                 # time step of the series in H/U
+DT = 27 * 0.09 / 12                                                      # time step of the series in H/U: deck.c writes every int(0.2 N/U + 0.5) steps, 0.2025 for N = 12 and 16
 between = lambda a, lo, hi: np.where((a >= lo - 1e-6) & (a <= hi + 1e-6))[0]
 
 

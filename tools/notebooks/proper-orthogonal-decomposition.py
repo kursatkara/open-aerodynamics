@@ -206,13 +206,17 @@ q = sum(np.sqrt(2) * np.real(slow(N) * np.exp(2j*np.pi*(kk * xs[:, None] - ff * 
 def spectral_pod(q, Nf, overlap=0.5):
     step = int(Nf * (1 - overlap)); win = np.sin(np.pi * (np.arange(Nf) + 0.5) / Nf)**2
     blocks = np.stack([q[:, i:i + Nf] for i in range(0, q.shape[1] - Nf + 1, step)])          # (blocks, points, Nf)
-    Qh = np.fft.rfft(blocks * win, axis=2) * np.sqrt(2 / np.sum(win**2))
+    Qh = np.fft.rfft(blocks * win, axis=2) / np.sqrt(np.sum(win**2))
+    Qh[:, :, 1:(Nf + 1) // 2] *= np.sqrt(2)                     # these frequencies stand for a positive and a negative one; zero and Nf/2 occur once
     lam, modes = [], []
     for m in range(Qh.shape[2]):
         u, s, _ = np.linalg.svd(Qh[:, :, m].T / np.sqrt(len(blocks)), full_matrices=False)
         lam.append(s**2); modes.append(u)
     return np.fft.rfftfreq(Nf), np.array(lam), modes, len(blocks)
 
+
+for r in [np.ones(256), (-1.0)**np.arange(256), np.sqrt(2) * np.cos(np.pi * np.arange(256) / 8)]:      # each has the mean square 1
+    assert abs(spectral_pod(r[None], Nf)[1].sum() / Nf - 1) < 1e-9
 
 freq, lamf, modes, Nb = spectral_pod(q, Nf)
 u, s, vt = np.linalg.svd(q, full_matrices=False)

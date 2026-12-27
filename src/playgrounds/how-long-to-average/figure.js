@@ -1,15 +1,16 @@
 (function () {
-  const { K, BLUE, ORANGE, RED, GRAY, BODY, range, fx, num, whole, terms, OLD, tx, n } = Play.kit, { sqrt, max, min, abs, round, floor, exp, PI } = Math, DT = 0.5, R0 = exp(-DT), REC = 240, U = 10;
+  const { K, BLUE, ORANGE, RED, GRAY, BODY, range, fx, num, whole, terms, OLD, tx, n } = Play.kit, { sqrt, max, min, abs, round, floor, exp, PI } = Math, DT = 0.5, REC = 240, U = 10;
   /* ---------- how long to average ---------- */
   /* A velocity record with a correlation exp(-t/ts), repeated 240 times. Each record gives one mean or one standard deviation. */
   const cache = {};
   function solve(v) {
-    const N = max(4, round(v.T / v.ts / DT)), key = [N, v.stat, v.rec].join('|'); if (cache[key]) return cache[key];
+    // two values per time scale, and at least 16 in the record: a short record is divided more finely, not made longer
+    const N = max(16, round(v.T / v.ts / DT)), dt = v.T / N, R0 = exp(-dt / v.ts), key = [N, R0, v.stat, v.rec].join('|'); if (cache[key]) return cache[key];
     const std = v.stat !== 'Mean', z = TURB.normal(4242), all = []; let own = null;
     for (let q = 1; q <= REC; q++) { const l = q === v.rec ? [] : null; let u = z(), m = 0, s = 0; for (let i = 0; i < N; i++) { if (l) l.push(u); m += u; s += u * u; u = R0 * u + sqrt(1 - R0 * R0) * z(); } all.push(std ? sqrt(max(0, s / N - (m / N) ** 2)) - 1 : m / N); if (l) own = l; }
     // the running value of the chosen record
     const run = []; let m = 0, s = 0; own.forEach((u, i) => { m += u; s += u * u; run.push(std ? sqrt(max(0, s / (i + 1) - (m / (i + 1)) ** 2)) - 1 : m / (i + 1)); });
-    const av = all.reduce((a, b) => a + b) / REC, sd = sqrt(all.reduce((a, b) => a + (b - av) ** 2, 0) / REC), W = { N, all, own, run, sd, av }; if (Object.keys(cache).length > 60) delete cache[Object.keys(cache)[0]]; return (cache[key] = W);
+    const av = all.reduce((a, b) => a + b) / REC, sd = sqrt(all.reduce((a, b) => a + (b - av) ** 2, 0) / REC), W = { N, dt, all, own, run, sd, av }; if (Object.keys(cache).length > 60) delete cache[Object.keys(cache)[0]]; return (cache[key] = W);
   }
   // the standard deviation of the result in units of the standard deviation of the record, for a long time
   const theory = v => (v.stat === 'Mean' ? sqrt(2 * v.ts / v.T) : sqrt(2 * v.ts / v.T) / 2);
@@ -38,7 +39,7 @@
     },
     make(f, v) {
       const W = solve(v), O = v.ref && solve(v.ref), std = v.stat !== 'Mean', s0 = U * v.I / 100, base = std ? s0 : U, th = theory(v) * s0, D = max(0.1, min(4, 3.2 * max(th, W.sd * s0))), lim = f.reach(0, D), tl = v.T, P = f.axes({ x: 120, y: 90, w: 880, h: 250, xr: [0, tl], yr: [U - 3.2 * s0, U + 3.2 * s0], xt: range(5, i => tl * i / 4), yt: [U - 2 * s0, U, U + 2 * s0], dx: tl % 4 ? 1 : 0, dy: 1, xl: '', yl: '', grid: true });
-      const step = max(1, floor(W.N / 700)), dt = v.ts * DT; f.text(120, 40, `Record ${v.rec}: wind speed, m/s`, { at: 0, size: 28 }).text(1000, 392, 'time, s', { at: 1, size: 24 });
+      const step = max(1, floor(W.N / 700)), dt = W.dt; f.text(120, 40, `Record ${v.rec}: wind speed, m/s`, { at: 0, size: 28 }).text(1000, 392, 'time, s', { at: 1, size: 24 });
       f.line(W.own.filter((_, i) => i % step === 0).map((u, i) => P(min(tl, i * step * dt), U + s0 * max(-3.2, min(3.2, u)))), { c: BLUE, w: 2 }).line([P(0, U), P(tl, U)], { c: GRAY, w: 2, dash: 'dash' });
       // the running value and the band
       const Q = f.axes({ x: 120, y: 480, w: 880, h: 300, xr: [0, tl], yr: [base - lim, base + lim], xt: range(5, i => tl * i / 4), yt: [base - lim, base, base + lim], dx: tl % 4 ? 1 : 0, dy: 2, xl: '', yl: '', grid: true }), k = std ? 0.5 : 1, e = t => min(lim, k * s0 * sqrt(2 * v.ts / t)), ts = range(121, i => tl * max(0.004, (i / 120) ** 2));
@@ -56,8 +57,8 @@
         if (a > 1120 && b > 470 && b < 790) return { title: 'The histogram', tex: tx`${n(th, 2)}\ \rightarrow\ ${n(W.sd * s0, 2)}`, say: `Width in m/s: theory, then the ${REC} records.`, at: G(0.6 * top, 0) };
         if (a > 120 && a < 1000 && b < 350 && b > 90) return { title: 'The record', tex: tx`\rho=e^{-\tau/T_i},\ T_i=${n(v.ts, 1)}`, say: 'Two values lose their likeness after a few integral time scales, in s.', at: P(tl / 2, U) }; return null;
       };
-      terms(f, 'normal distribution, correlation exp(−t/time scale), two values per time scale. Mean 10 m/s.');
-      return `${std ? 'The standard deviation' : 'The mean'} from ${fx(v.T, 0)} s scatters by ${fx(W.sd * s0, 2)} m/s.`;
+      terms(f, 'normal distribution, correlation exp(−t/time scale), at least two values per time scale. Mean 10 m/s.');
+      return `${std ? 'The standard deviation' : 'The mean'} from ${fx(v.T, 0)} s scatters by ${fx(W.sd * s0, 2)} m/s.${v.T < 10 * v.ts ? ' The record is shorter than ten time scales, too short for the formula.' : ''}`;
     }
   });
 })();

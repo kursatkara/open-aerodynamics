@@ -5,11 +5,12 @@
   function point(v, V, C) {
     const A = v.n * PI * v.R * v.R, W = v.m * G0, D = 0.5 * RHO * V * V * v.f, T = hypot(W, D), al = atan2(D, W), vh = sqrt(T / 2 / RHO / A), vt = sqrt(6 * W / (RHO * A * SIG * CL)), X = V * cos(al) - C * sin(al), N = V * sin(al) + C * cos(al);
     const gl = () => { let a = 0, b = 3 * vh; for (let i = 0; i < 50; i++) { const q = (a + b) / 2; if (q - vh * vh / hypot(X, N + q) > 0) b = q; else a = q; } return (a + b) / 2; }, q = min(1, V / vh), vi = C >= 0 ? gl() : (1 - q) * vh * ROTOR.climb(C / vh) + (q ? q * gl() : 0);
-    const ind = KAP * T * vi, prof = RHO * A * vt ** 3 * SIG * CD / 8 * (1 + 4.65 * (X / vt) ** 2), par = D * V, up = W * C, P = ind + prof + par + up; return { V, T, al, vh, vt, vi, N, X, ind, prof, par, up, P, DL: T / A, ring: C / vh < -0.6 && C / vh > -1.5 && V < 0.9 * vh };
+    const ind = KAP * T * vi, prof = RHO * A * vt ** 3 * SIG * CD / 8 * (1 + 4.65 * (X / vt) ** 2), par = D * V, up = W * C, P = ind + prof + par + up; return { V, T, al, vh, vt, vi, N, X, ind, prof, par, up, P, DL: T / A, ring: -C / vh >= ROTOR.VRS.from && -C / vh <= ROTOR.VRS.to && V < ROTOR.VRS.V * vh };
   }
   function solve(v) {
-    const key = [v.V, v.C, v.m, v.R, v.n, v.f, v.b].join(); if (kept.has(key)) return kept.get(key); const l = range(126, i => point(v, i / 5, v.C)), h = point(v, 0, 0), now = point(v, v.V, v.C), end = l.reduce((a, b) => (b.P < a.P ? b : a)), far = l.slice(3).reduce((a, b) => (b.P / b.V < a.P / a.V ? b : a)), E = v.b / 100 * v.m * 200 * 3600 * 0.7;
-    const S = { l, h, now, end, far, E, t: now.P > 0 ? E / now.P : Infinity }; if (kept.size > 90) kept.clear(); kept.set(key, S); return S;
+    const key = [v.V, v.C, v.m, v.R, v.n, v.f, v.b].join(); if (kept.has(key)) return kept.get(key); const l = range(126, i => point(v, i / 5, v.C)), level = v.C ? range(126, i => point(v, i / 5, 0)) : l, h = point(v, 0, 0), now = point(v, v.V, v.C), end = level.reduce((a, b) => (b.P < a.P ? b : a)), far = level.slice(3).reduce((a, b) => (b.P / b.V < a.P / a.V ? b : a)), E = v.b / 100 * v.m * 200 * 3600 * 0.7;
+    const S = { l, h, now, end, far, E, t: v.C || now.P <= 0 ? null : E / now.P };      // a battery is emptied in level flight: a climb or descent ends much earlier
+    if (kept.size > 90) kept.clear(); kept.set(key, S); return S;
   }
   const CAM = { V: 0, C: 0, m: 1.5, R: 0.12, n: 4, f: 0.015, b: 30 };
   Play.add({
@@ -53,7 +54,7 @@
       const lim = f.reach(1, max(1.35 * S.h.P, 1.15 * max(0, q.P), Q ? 1.35 * Q.h.P : 0)), t = Play.kit.nice(lim / 5), B = f.axes({ x: 910, y: 80, w: 600, h: 320, xr: [0, 25], yr: [0, lim], xt: [0, 5, 10, 15, 20, 25], yt: range(12, i => i * t).filter(a => a <= lim), dx: 0, dy: 0, xl: '', yl: '' }), C = (l, g, o) => { let p = []; l.forEach(a => { const y = g(a); if (y >= 0 && y <= lim) p.push(B(a.V, y)); else { f.line(p, o); p = []; } }); f.line(p, o); };
       f.text(910, 30, 'Power, W, over the speed, m/s', { at: 0, size: 28 }); if (v.C === 0) { const k = S.far.P / S.far.V, e = min(25, lim / k); f.line([B(0, 0), B(e, e * k)], { c: GREEN, w: 2.5, dash: 'dash' }); } if (Q) C(Q.l, a => a.P, OLD);
       C(S.l, a => a.ind, { c: BLUE, w: 3 }); C(S.l, a => a.prof, { c: GRAY, w: 3 }); C(S.l, a => a.par, { c: RED, w: 3 }); C(S.l, a => a.P, { c: ORANGE, w: 5.5 }); if (v.C === 0) f.dot(B(S.far.V, S.far.P), { c: GREEN, w: 10 }); if (q.P >= 0 && q.P <= lim) f.dot(B(v.V, q.P), { c: ORANGE, w: 14 });
-      const min_ = s => (s < 3e4 ? fx(s / 60, 0) + ' min' : '—'), facts = S => [['Disk loading, N/m²', fx(S.now.DL, 0)], ['Power now', fx(S.now.P, 0) + ' W', ORANGE], ['Power in hover', fx(S.h.P, 0) + ' W'], ['Flight time now', min_(S.t), ORANGE], ['Longest flight', `${fx(S.end.V, 0)} m/s, ${min_(S.E / S.end.P)}`], ['Longest range', `${fx(S.far.V, 0)} m/s, ${fx(S.E / S.far.P * S.far.V / 1000, 0)} km`, GREEN]]; rows(f, 960, 520, facts(S), v, Q && facts(Q));
+      const min_ = s => (s === null ? 'level flight only' : fx(s / 60, 0) + ' min'), facts = S => [['Disk loading, N/m²', fx(S.now.DL, 0)], ['Power now', S.now.P > 0 ? fx(S.now.P, 0) + ' W' : 'none, windmill', ORANGE], ['Power in hover', fx(S.h.P, 0) + ' W'], ['Flight time now', min_(S.t), ORANGE], ['Longest level flight', `${fx(S.end.V, 0)} m/s, ${min_(S.E / S.end.P)}`], ['Longest level range', `${fx(S.far.V, 0)} m/s, ${fx(S.E / S.far.P * S.far.V / 1000, 0)} km`, GREEN]]; rows(f, 960, 520, facts(S), v, Q && facts(Q));
       f.tip = (px, py) => {
         if (px < 880 && py < 610) return { title: 'Induced velocity', tex: tx`v_h=\sqrt{\frac{T}{2\rho A}}=${n(q.vh, 2)}\,\text{m/s}\\ v_i=${n(q.vi, 2)}\,\text{m/s}`, say: q.ring ? 'Momentum theory does not hold here. The value comes from a fit to measurements.' : 'In forward flight v follows from Glauert’s formula.' };
         if (px < 880) return { title: 'Parts of the power', tex: tx`P=\kappa Tv_i+P_0(1+4.65\mu^2)+Dv`, say: `With a climb, the weight times the climb speed is added: ${fx(q.up, 0)} W.` };
@@ -61,7 +62,7 @@
         return { title: 'Energy of the battery', tex: tx`E=${n(v.b / 100 * v.m, 2)}\,\text{kg}\cdot200\,\text{Wh/kg}\cdot0.7=${n(S.E / 3600, 0)}\,\text{Wh}`, say: '70% of the energy reaches the shafts, and the battery is emptied completely.' };
       };
       terms(f, 'momentum theory with Glauert’s formula, κ = 1.2, solidity 0.1, blade drag 0.025. Rotors do not disturb each other. Slow descent: fit to measurements.');
-      return q.ring ? 'The drone sinks into its own wake: vortex ring state. The numbers are only a rough guide here.' : `The drone needs ${fx(q.P, 0)} W, ${fx(100 * q.P / S.h.P, 0)}% of the power in hover.`;
+      return q.P <= 0 ? 'The air that streams up drives the rotors: windmill state. They take no power. The makers of drones set much lower limits for the descent.' : q.ring ? 'The drone sinks into its own wake: vortex ring state. The numbers are only a rough guide here.' : `The drone needs ${fx(q.P, 0)} W, ${fx(100 * q.P / S.h.P, 0)}% of the power in hover.`;
     }
   });
 })();

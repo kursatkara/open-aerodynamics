@@ -36,11 +36,11 @@
   }
   const pocket = (r, X, Y, side) => { const l = r.X.map((x, i) => [x, r.zone[i]]).filter(q => q[1] > 0 && q[0] > -0.02 && q[0] < 1.1); if (l.length < 2) return ''; const a = l[0][0], b = l[l.length - 1][0]; return area([[X(a), Y(0)], ...l.map(q => [X(q[0]), Y(side * q[1])]), [X(b), Y(0)]], 'line'); };
   const lens = (t, X, Y, c = 'soft') => area([...range(0, 1, 0.02).map(x => [X(x), Y(2 * t * x * (1 - x))]), ...range(0, 1, 0.02).reverse().map(x => [X(x), Y(-2 * t * x * (1 - x))])], c, 'body', 2.4);
-  const front = (r, X, Y) => { if (!r.on.length) return ''; const i = r.on[r.on.length - 1], hgt = max(...r.zone.slice(max(0, i - 3), i + 1)); return [1, -1].map(k => line([X(r.shock), Y(0)], [X(r.shock), Y(k * hgt * 0.9)], 'comp', 4)).join(''); };
+  const front = (r, X, Y) => { if (!r.on.length) return ''; const i = r.on[r.on.length - 1], edge = [[r.shock, 0]]; for (let j = i; j > i - 4 && r.zone[j] > edge[edge.length - 1][1]; j--) { const [x, y] = edge[edge.length - 1], t = min(1, (0.5 - y) / (r.zone[j] - y)); edge.push([x + t * (r.X[j] - x), y + t * (r.zone[j] - y)]); if (t < 1) break; } return [1, -1].map(k => poly(edge.map(q => [X(q[0]), Y(k * q[1])]), 'comp', 4)).join(''); };      // the rear edge of the supersonic zone
 
   /* ---------- three Mach numbers ---------- */
   add('pockets', { w: 704, h: 214, label: 'A thin airfoil at three Mach numbers. At Mach 0.80 the flow is subsonic everywhere. At Mach 0.87 a region of supersonic flow stands over the middle and ends in a shock. At Mach 0.90 the region is much larger, and the shock is near the trailing edge.', draw() {
-    return [0.8, 0.87, 0.9].map((M, i) => { const r = tsd(M, 0.06), x0 = 26 + i * 236, X = x => x0 + 172 * x, Y = y => 96 - 172 * min(0.5, max(-0.5, y)); return pocket(r, X, Y, 1) + pocket(r, X, Y, -1) + lens(0.06, X, Y) + front(r, X, Y) + text([X(0.5), 200], 'M∞ = ' + f(M, 2), mid); }).join(''); } });
+    return [0.8, 0.87, 0.9].map((M, i) => { const r = tsd(M, 0.06), x0 = 26 + i * 236, X = x => x0 + 172 * x, Y = y => 96 - 172 * min(0.5, max(-0.5, y)); return pocket(r, X, Y, 1) + pocket(r, X, Y, -1) + lens(0.06, X, Y) + front(r, X, Y) + text([X(0.5), 200], 'M∞ = ' + f(M, 2), mid); }).join('') + text([16, 14], 'gray: faster than sound, red: shock', { cls: 'axlab' }); } });
 
   /* ---------- live: from the incompressible pressure to the critical Mach number ---------- */
   const RULES = [['Prandtl–Glauert', pg, 'exp'], ['Kármán–Tsien', kt, 'accent'], ['Laitone', la, 'stream']];
