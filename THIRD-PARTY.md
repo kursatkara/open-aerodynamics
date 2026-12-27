@@ -46,6 +46,11 @@ giscus.app when a reader opens the panel for questions and errors, and not befor
 NACA 0012 measurements: C. L. Ladson, NASA TM 4074 (1988), and N. Gregory and C. L. O'Reilly, ARC R&M 3726 (1970), from the data
 files of NASA's [Turbulence Modeling Resource](https://tmbwg.github.io/turbmodels/naca0012_val.html).
 
+## Logo of Oklahoma State University
+`src/shared/osu-logo.png`, in the top bar of every page, is a registered mark of Oklahoma State University. It is the official file, unchanged, and is used
+with permission. Neither the MIT License nor the CC BY 4.0 license of the site covers it: a copy or a changed version of this site has to leave it out,
+unless the university permits its use. Rules: [brand.okstate.edu](https://brand.okstate.edu/branding-guidelines/logos-and-marks/logo-usage-specifications).
+
 ## Photos
 The files in `src/photos/` are from the NASA Image and Video Library (images.nasa.gov). NASA material is generally not protected by copyright in the
 United States. It is used here with credit, and its use does not mean that NASA endorses this site. The CC BY 4.0 license of the site does not cover it.

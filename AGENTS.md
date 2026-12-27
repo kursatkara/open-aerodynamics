@@ -52,6 +52,9 @@ For people and AI agents who edit this repository.
   Joukowski airfoil). A part needs `short` (its name there; `|` breaks the line) and `picture` (a playground whose picture stands for it).
 - Every playground needs `src/playgrounds/<slug>/thumb.svg` (400 x 210) and a line in `PLAN` of `thumbs.js` that says how it moves. It is
   listed under the part of its `section`, or under `part` if it has that. All movement stops with one button and with reduced motion.
+- `src/shared/osu-logo.png` is the official logo of Oklahoma State University, at the right end of the bar. It is not covered by the licenses of the site
+  (`THIRD-PARTY.md`). Never redraw, recolor, crop or distort it. It stands on white (`.univ`), so that it is the same in every design. On phones the
+  sections "Start here" have no room for it.
 - Every page has the bar, the line that says where it is (`trail` in `build.js`) and links to the pages before and after. They are outside
   the pages of the notes, so marks and PDFs do not depend on them. The words of the search are collected in `build.js`.
 - `check-home.js` tests all of this. `node tools/icons.js site` makes only the icons and the link preview of the home page.

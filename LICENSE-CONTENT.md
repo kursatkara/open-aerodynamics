@@ -7,5 +7,7 @@ You may share and adapt them for any purpose if you give credit, link to the lic
 
 > Kursat Kara, *Open Aerodynamics*, Oklahoma State University, https://kursatkara.github.io/open-aerodynamics/ (CC BY 4.0)
 
+The logo of Oklahoma State University is not covered by this license, see [THIRD-PARTY.md](THIRD-PARTY.md).
+
 The code is licensed under the MIT License, see [LICENSE](LICENSE). Parts by others keep their own licenses, see
 [THIRD-PARTY.md](THIRD-PARTY.md).
