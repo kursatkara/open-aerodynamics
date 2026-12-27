@@ -74,7 +74,6 @@ For people and AI agents who edit this repository.
 - The order of a path: a section may not come before one that it builds on (the build tests the sections of the path against the links above).
 - `status` of a section in `site.json`: nothing (checked by calculation), `preview` (research preview) or `reviewed`. Only Kursat Kara decides that a section is reviewed. The build stops when a section
   says that a paper was read only as an abstract or an automatic summary and is not a preview.
-- `contact` in `site.json` is an address for corrections without a GitHub account. It stands beside the link to GitHub in the footer, in each section and on the About page.
 - `version` in `site.json` and `CITATION.cff` name the same release. Change both.
 - `progress.js` keeps solved problems and finished sections under `oa-progress`. The study time is an estimate (`hours` in `build.js`).
 - On a phone the figure of a playground fits the screen, and `enlarge` in `playground.js` draws its labels larger where there is room.
