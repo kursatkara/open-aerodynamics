@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /* Checks in Chromium what helps a reader to find, to continue and to trust: the search with everyday words, the page about the site,
    links to what a section builds on, progress that survives a reload, and every playground at the width of a phone. */
-const { chromium } = require('playwright'), { OUT, site, sections } = require('./build.js'), { serve } = require('./serve.js');
+const { chromium } = require('playwright'), { OUT, site, sections, reviews } = require('./build.js'), { serve } = require('./serve.js');
 const bad = []; let done = 0; const ok = (c, t) => { done++; if (!c) bad.push(t); };
 const ASK = [['Angle of attack', 'learn/airfoil-shapes-and-forces.html#n-idea'], ['Cd', 'learn/airfoil-shapes-and-forces.html#n-coefficients'], ['glide ratio', 'learn/lifting-line-theory.html#n-level'],
   ['why does a wing lift', 'start/why-a-wing-lifts.html'], ['XFOIL', 'learn/viscous-inviscid-coupling.html'], ['stall', 'learn/real-airfoils.html#n-stall'], ['thin airfoil', 'learn/thin-airfoil-theory.html'],
@@ -42,6 +42,13 @@ const ASK = [['Angle of attack', 'learn/airfoil-shapes-and-forces.html#n-idea'],
   const walk = async () => { const p = await open({ viewport: { width: 1280, height: 900 }, javaScriptEnabled: false }); for (const P of site.paths) { const l = P.steps.flatMap(q => q.sections), seen = []; await p.goto(`${url}learn/${l[0]}.html`, { waitUntil: 'domcontentloaded' });
     for (;;) { seen.push(p.url().split('/').pop().replace('.html', '')); const q = p.locator(`.inpath[data-path="${P.slug}"]`); ok(new RegExp(`step ${seen.length} of ${l.length}`).test(await q.textContent()), `${seen[seen.length - 1]}: its step in the path ${P.slug} is wrong`); const to = await q.locator('a').last().getAttribute('href'); if (/paths\//.test(to) || seen.length > l.length) break; await p.goto(new URL(to, p.url()).href, { waitUntil: 'domcontentloaded' }); }
     ok(seen.join() === l.join(), `the path ${P.slug} leads to ${seen.join(', ')}`); } };
+  // the review of a path: the path and its last section lead to it, no problem names a section before the solution is open, all sections are used, and
+  // what a reader does there is kept under a name of its own
+  const review = async () => { const p = await open({ viewport: { width: 1280, height: 900 } }); for (const R of reviews) { const l = R.path.steps.flatMap(q => q.sections), to = `a[href$="paths/${R.slug}.html"]`, used = new Set();
+    await p.goto(`${url}paths/${R.path.slug}.html`); ok(await p.locator(`main a[href="${R.slug}.html"]`).count() === 1, `${R.slug}: not on its path`); await p.goto(`${url}learn/${l[l.length - 1]}.html`); ok(await p.locator('.inpath ' + to).count() === 1, `${R.slug}: the last section does not lead to it`);
+    await p.goto(`${url}paths/${R.slug}.html`); await p.evaluate(() => Reader.ready); const r = await p.evaluate(() => ({ text: [...document.querySelectorAll('.prob')].map(e => [e.textContent, !e.querySelector('a[href*="learn/"]')]), uses: [...document.querySelectorAll('template[id^=sol]')].map(t => [...t.content.querySelectorAll('a')].map(a => a.getAttribute('href').replace(/^.*learn\/|\.html.*$/g, ''))), hints: [...document.querySelectorAll('template[id^=hints]')].map(t => t.content.children.length) }));
+    r.text.forEach(([t, none], i) => ok(none && !l.some(k => t.toLowerCase().includes(sections.find(s => s.slug === k).title.toLowerCase())), `${R.slug}: problem ${i + 1} names its section`)); r.uses.forEach((u, i) => { ok(u.length > 0, `${R.slug}: solution ${i + 1} names no section`); u.forEach(k => used.add(k)); }); r.hints.forEach((n, i) => ok(n === 2, `${R.slug}: problem ${i + 1} has ${n} hints`)); ok(l.every(k => used.has(k)), `${R.slug}: no problem for ${l.filter(k => !used.has(k)).join(', ')}`);
+    await p.locator('#p1 input').evaluateAll(l => l.forEach(i => { i.value = i.dataset.a; i.dispatchEvent(new Event('input', { bubbles: true })); })); await p.click('#p1 .go'); await p.waitForTimeout(900); await p.reload(); await p.evaluate(() => Reader.ready); await p.waitForTimeout(300); ok(await p.locator('#p1 input.ok').count() > 0, `${R.slug}: a solved problem is forgotten`); ok(await p.evaluate(k => Object.keys(JSON.parse(localStorage.getItem('oa-progress'))).join() === k, R.slug), `${R.slug}: its progress is not under its own name`); } };
   // the smallest phones, and the keyboard
   const small = async () => { const p = await open({ viewport: { width: 320, height: 640 } }); for (const u of ['index.html', 'about.html', `paths/${site.paths[0].slug}.html`, 'start/pressure-and-speed.html', 'learn/thin-airfoil-theory.html', 'playgrounds/pitot-tube-venturi.html']) { await p.goto(url + u); await p.evaluate(() => document.fonts.ready); const w = await p.evaluate(() => document.documentElement.scrollWidth); ok(w <= 320, `${u}: ${w} wide in a window of 320`); } };
   const keys = async () => {
@@ -68,6 +75,6 @@ const ASK = [['Angle of attack', 'learn/airfoil-shapes-and-forces.html#n-idea'],
     const map = require('fs').readFileSync(require('path').join(OUT, 'sitemap.xml'), 'utf8').match(/<loc>/g).length; ok(map === 2 + site.start.length + site.paths.length + sections.length + site.playgrounds.length, `the sitemap holds ${map} addresses`);
     const c = {}; for (const P of site.playgrounds) { await p.goto(`${url}playgrounds/${P.slug}.html`, { waitUntil: 'load' }); for (const k of await p.evaluate(() => (Play.list[0].play.steps || []).filter(q => q.pick.length === 3).map(q => Play.order(q).indexOf(q.right)))) c[k] = (c[k] || 0) + 1; } const all = c[0] + c[1] + c[2]; ok([0, 1, 2].every(k => c[k] / all > 0.25 && c[k] / all < 0.4), `the right choice is too often in one place: ${JSON.stringify(c)}`);
   };
-  await Promise.all([questions(), search(), before(), phone(), phone(), walk(), small(), keys(), rest()]);
+  await Promise.all([questions(), search(), before(), phone(), phone(), walk(), small(), keys(), rest(), review()]);
   await b.close(); await close(); if (bad.length) { console.error(bad.join('\n')); process.exit(1); } console.log(`check-finding: ${done} checks passed`);
 })().catch(e => { console.error(bad.join('\n')); console.error(e); process.exit(1); });

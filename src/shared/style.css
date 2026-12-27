@@ -117,6 +117,8 @@ table td:last-child{font-family:var(--f-num)}.r table td:last-child,.r table th:
 .lines{flex:1;min-height:60px;position:relative;overflow:hidden}.lines i{display:block;height:32px;border-bottom:1px solid var(--line)}
 .lines>span{position:absolute;left:0;top:4px}.lines>span,.space>span{font-size:12.5px;color:var(--muted);background:var(--paper);padding-right:8px}
 .keyeq{display:grid;grid-template-columns:1fr 1fr;gap:0 34px;font-size:14.5px}.keyeq>div{display:flex;flex-direction:column;gap:9px}.keyeq .eq{justify-content:flex-start}
+/* the equation sheet of a review: each equation with its condition beside it, or below it where there is no room */
+.page.tight{padding-left:46px;padding-right:46px}.keyeq.all{font-size:12px;gap:0 22px;grid-template-columns:1.06fr 1fr}.keyeq.all>div{gap:5px;min-width:0}.keyeq.all h3{font-size:15px;margin-top:3px}.keyeq.all .row{display:flex;flex-wrap:wrap;align-items:center;gap:1px 12px}.keyeq.all .eq{flex:none;max-width:100%}.keyeq.all .when{flex:1 1 118px;font-size:12px;line-height:1.25;color:var(--muted)}.keyeq.all .when a{color:inherit}
 .sym{font-size:13.5px}.sym td:last-child{font-family:inherit}.sym td:nth-child(odd){white-space:nowrap;font-weight:600}
 .refs{font-size:14px}
 
@@ -267,7 +269,7 @@ body[data-dock=t] .tune{top:calc(var(--bar) + var(--th,54px) + 20px)}body[data-d
   .reader .crumb{padding:6px 16px}.crumb .count{display:none}.reader .beside{padding:16px 16px 90px}.sitemap .cols{grid-template-columns:minmax(0,1fr)}.beside{gap:8px}
   #notes,.reader #notes{padding:0;height:auto!important}#roll{width:auto;transform:none!important;margin:0!important}#roll .sheet+.sheet{margin:0}
   .page,body.flow .page{position:static;width:auto;height:auto;padding:26px 16px;box-shadow:none;border-bottom:1px solid var(--line);overflow:visible}
-  .page .r,.page .pair,.page .pair:has(>figure:first-child),.keyeq,.facts div{grid-template-columns:minmax(0,1fr)}
+  .page .r,.page .pair,.page .pair:has(>figure:first-child),.keyeq,.keyeq.all,.facts div{grid-template-columns:minmax(0,1fr)}.keyeq.all{font-size:14px}.page.tight{padding-left:16px;padding-right:16px}
   .page figure{overflow-x:auto}.page figure>svg{min-width:600px}.page .pair figure>svg{min-width:0;max-width:400px}.page .rail{height:auto;flex-direction:column;align-items:stretch;gap:8px}
   .page .eq,.page table{overflow-x:auto;max-width:100%}.page .eq{justify-content:safe center;padding-right:0}.page .eq:has(.no){padding-right:32px}.slide .eq:has(.no){padding-right:64px}
 .eq .no{position:static;margin-left:14px}

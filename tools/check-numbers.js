@@ -9,9 +9,9 @@
      answers(l)     the answers of the practice problems, [[part 1, part 2], ...], to 0.06% or, with a second argument, that fraction
      node tools/check-numbers.js [slug]
    The word start in place of a slug tests the pages "Start here", and tables the generated tables in src/shared (tools/numbers/tables.js). */
-const fs = require('fs'), path = require('path'), { sections, load, ROOT } = require('./build.js'), { abs } = Math, bad = []; let n = 0;
-for (const S of sections.filter(s => !process.argv[2] || s.slug === process.argv[2])) {
-  const L = load(S), { v } = L, P = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/sections', S.slug, 'practice.json'), 'utf8')), asked = new Set();
+const fs = require('fs'), path = require('path'), { sections, reviews, dirOf, load, ROOT } = require('./build.js'), { abs } = Math, bad = []; let n = 0;
+for (const S of [...sections, ...reviews].filter(s => !process.argv[2] || s.slug === process.argv[2])) {
+  const L = load(S), { v } = L, P = JSON.parse(fs.readFileSync(path.join(ROOT, dirOf(S), 'practice.json'), 'utf8')), asked = new Set();
   const near = (a, b, tol, t) => { n++; if (!(abs(a - b) <= tol)) bad.push(`${S.slug}: ${t}: ${a}, expected ${b}`); }, num = k => { if (!(k in v)) throw new Error('no number ' + k); asked.add(k); return parseFloat(v[k].replace('−', '-')); };
   const shown = (k, x) => { const d = ((v[k] || num(k)).split('.')[1] || '').length; near(num(k), x, 0.501 * 10 ** -d, k); };
   const mid = (f, a, b, N = 4000) => { let s = 0; const h = (b - a) / N; for (let i = 0; i < N; i++) s += f(a + (i + 0.5) * h); return s * h; };

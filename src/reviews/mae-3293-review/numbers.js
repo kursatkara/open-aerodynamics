@@ -1,0 +1,26 @@
+/* Every number in the hints and solutions of the review, computed here and written as {{v:name}} in practice.json.
+   tools/numbers/mae-3293-review.js compares them, and the answers, with independent calculations. */
+module.exports = ({ GAS, ATM, BL }) => {
+  const { PI, sqrt, log, exp, asin } = Math, D = 180 / PI, g = 1.4, v = {}, put = (k, x, d) => { v[k] = x.toFixed(d).replace('-', '−'); };
+  { const V = sqrt(1800 / (0.957 * 1.6)), u = 0.5 * sqrt(0.01 ** 2 + 0.04 ** 2); put('p1.V', V, 1); put('p1.r', 100 * u, 2); put('p1.u', u * V, 2); put('p1.big', 0.05 * 50 * V / 100, 2); }
+  { const n = GAS.NS(2.6, g), a = GAS.p0p(n.M2, g); put('p2.p21', n.p21, 3); put('p2.M2', n.M2, 3); put('p2.a', a, 3); put('p2.r', n.p21 * a, 3); put('p2.p', 14.1 * n.p21 * a, 1); put('p2.T', 216.7 * (1 + 0.2 * 2.6 ** 2), 0); put('p2.isen', 14.1 * GAS.p0p(2.6, g), 0); }
+  { const a = 0.5 / (2 * PI) - 0.04; put('p3.t', 0.5 / (2 * PI), 5); put('p3.r', a, 5); put('p3.a', a * D, 2); put('p3.z', -0.04 * D, 2); put('p3.m', -PI * 0.02, 4); put('p3.x', 0.25 + PI * 0.02 / 0.5, 3); }
+  { put('p4.q', 980, 0); put('p4.D', 980 * 1.2 * 0.004, 2); put('p4.c', 1.2 * 0.004 / 0.008, 2); put('p4.n', 150, 0); }
+  { const b = 34 * PI / 4, G = 600e3 / (1.225 * 75 * b), w = 2 * G / (PI * b); put('p5.b', b, 1); put('p5.G', G, 0); put('p5.h', b / 2, 2); put('p5.one', w / 2, 2); put('p5.w', w, 2); put('p5.a', w / 70 * D, 1); }
+  { const B = sqrt(1 - 0.49), c = -0.65 / B, p = 1 + 0.7 * 0.49 * c, t = GAS.p0p(0.7, g); put('p6.B', B, 4); put('p6.c', c, 3); put('p6.p', p, 4); put('p6.t', t, 4); put('p6.r', t / p, 4); put('p6.M', sqrt(5 * ((t / p) ** (1 / 3.5) - 1)), 2); put('p6.cr', (GAS.p0p(0.7, g) / GAS.p0p(1, g) - 1) / (0.7 * 0.49), 3); }
+  { const b = 0.3 / (2 * PI), c = -4 / PI ** 2; put('p7.b', 1000 * b, 1); put('p7.c', c, 3); put('p7.q', 0.6125 * 625, 1); put('p7.p', 0.6125 * 625 * c, 0); put('p7.y', 1000 * b * PI / 2, 0); }
+  { const L = 35 * 1.5 / 1.5e-5, c = 35 * 0.3 / 1.5e-5, C = BL.mixed(L, c), q = 0.6 * 35 * 35; put('p8.L', L / 1e6, 2); put('p8.c', c / 1e5, 1); put('p8.t', BL.tur.CF(L), 5); put('p8.tc', BL.tur.CF(c), 5); put('p8.lc', BL.lam.CF(c), 5); put('p8.C', C, 5); put('p8.C3', 1000 * C, 2); put('p8.q', q, 0); put('p8.D', q * 12 * C, 1); put('p8.all', q * 12 * BL.tur.CF(L), 1); }
+  { const A = GAS.AoAs(2.2, g), At = 0.04 / A, m = 5e5 * At * sqrt(g / 287 * (2 / 2.4) ** 6) / sqrt(300), s = GAS.oblique(2.2, 8 / D, g), p = 500 * GAS.pp0(2.2, g); put('p9.A', A, 3); put('p9.At', At, 5); put('p9.m', m, 1); put('p9.p1', p, 1); put('p9.b', s.beta * D, 1); put('p9.Mn', s.Mn1, 3); put('p9.r', s.p21, 3); put('p9.p', p * s.p21, 1); }
+  { const r = 70100 / (287 * 268.7), V = sqrt(1800 / r), m = ATM.mu(268.7); put('p10.r', r, 3); put('p10.V', V, 1); put('p10.m', 1e5 * m, 3); put('p10.R', r * V * 0.35 / m / 1e5, 2); put('p10.M', V / sqrt(1.4 * 287 * 268.7), 2); put('p10.sl', sqrt(1800 / 1.225), 1); }
+  { const n1 = GAS.nu(1.6, g), M = GAS.Mofnu(n1 + 14 / D, g), r = GAS.pp0(M, g) / GAS.pp0(1.6, g), s = GAS.NS(M, g).p21; put('p11.n1', n1 * D, 2); put('p11.n2', n1 * D + 14, 2); put('p11.M', M, 2); put('p11.r', r, 4); put('p11.p2', 60 * r, 1); put('p11.s', s, 2); put('p11.p3', 60 * r * s, 0); }
+  { const G = 1.02 * 1.22 - 1.01 * 0.96; put('p12.u', 1.02 * 1.22, 4); put('p12.l', 1.01 * 0.96, 4); put('p12.G', G, 4); put('p12.c', 2 * G, 3); put('p12.g', G * 75, 1); put('p12.L', 1.225 * 50 * G * 75, 0); }
+  { const s = log(2.5) / 0.3, d = log(10) / s; put('p13.n', log(2.5), 3); put('p13.s', s, 2); put('p13.n2', log(10), 3); put('p13.d', d, 2); put('p13.x', 1.05 + d, 2); put('p13.R', 20 * (1.05 + d) / 1.5e-5 / 1e6, 1); put('p13.b', 0.9 / (0.06 / 0.3), 1); }
+  { const B = sqrt(1.8 ** 2 - 1), a = 3 / D, cl = 4 * a / B, cd = 4 / B * (a * a + 0.05 ** 2), q = 0.7 * 26500 * 3.24; put('p14.B', B, 4); put('p14.a', a, 5); put('p14.cl', cl, 4); put('p14.cd', cd, 5); put('p14.q', q / 1000, 1); put('p14.L', q * cl / 1000, 2); put('p14.E', cl / cd, 1); }
+  { const I = 0.12 * (0.2 / 2 - 0.04 / 3); put('p15.I', 1000 * I, 1); put('p15.D', 1.225 * 1600 * I, 1); put('p15.c', 2 * I / 0.03, 3); }
+  { const a = 2 * PI / 1.25, C = a * 8 / D; put('p16.a', a, 3); put('p16.t', 8 / D, 4); put('p16.C', C, 3); put('p16.D', C * C / (8 * PI), 4); put('p16.s', 2 * PI * 8 / D, 3); put('p16.i', C / (8 * PI) * D, 1); }
+  { put('p17.L', 1.5, 1); put('p17.x', 18, 0); put('p17.u', 1.5 * 0.88, 2); put('p17.c', 1 - 1.32 ** 2, 2); put('p17.e', 1 - 0.81, 2); }
+  { const G = 4 * PI * 8 * 0.6; put('p18.G', G, 1); put('p18.L', 1.225 * 8 * G, 0); put('p18.V', 32, 0); put('p18.c', -15, 0); put('p18.l', 4 * PI, 1); }
+  { const u = 0.41 * 3.4 / log(4); put('p19.u', u, 3); put('p19.t', 1.2 * u * u, 2); put('p19.y1', u * 1e-3 / 1.5e-5, 0); put('p19.y2', u * 4e-3 / 1.5e-5, 0); put('p19.c', u * exp(0) * (log(u * 1e-3 / 1.5e-5) / 0.41 + 5), 1); }
+  { const q = 0.5 * 0.909 * 4900, C = 22000 / (q * 18), AR = 13.5 ** 2 / 18, Ci = C * C / (PI * 0.82 * AR), Dr = q * 18 * (0.024 + Ci), A = PI * 1.9 ** 2 / 4, w = -35 + sqrt(35 * 35 + Dr / (2 * 0.909 * A)); put('p20.q', q, 0); put('p20.C', C, 3); put('p20.AR', AR, 2); put('p20.Ci', Ci, 4); put('p20.CD', 0.024 + Ci, 4); put('p20.D', Dr, 0); put('p20.A', A, 3); put('p20.v', w, 2); put('p20.P', Dr * (70 + w) / 1000, 1); put('p20.e', 100 * 70 / (70 + w), 0); }
+  return v;
+};

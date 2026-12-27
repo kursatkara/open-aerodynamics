@@ -3,10 +3,10 @@
    a page is in the PDF (docs/assets/<slug>.map.json). export.js uses that to lay the marks over the PDF. Then builds the pages once
    more, so that they name the new files. With slugs as arguments only these sections are printed. */
 const fs = require('fs'), path = require('path'), { pathToFileURL } = require('url'), { chromium } = require('playwright'), { PDFDocument } = require('../src/vendor/pdf-lib.min.js');
-const { site, sections, begins, folder, keyOf, OUT, build } = require('./build.js');
+const { site, sections, begins, reviews, folder, keyOf, OUT, build } = require('./build.js');
 (async () => {
   const browser = await chromium.launch();
-  const queue = [...sections, ...begins].filter(S => process.argv.length < 3 || process.argv.includes(S.slug)); const one = async S => {
+  const queue = [...sections, ...begins, ...reviews].filter(S => process.argv.length < 3 || process.argv.includes(S.slug)); const one = async S => {
     const map = {};
     for (const [kind, w, h, opt] of [['notes', 816, 1056, { width: '816px', height: '1056px' }], ['slides', 1600, 900, { width: '1280px', height: '720px', scale: 0.8 }]].slice(0, S.begin ? 1 : 2)) {
       const page = await browser.newPage({ viewport: { width: w, height: h }, colorScheme: 'light' }); await page.emulateMedia({ media: 'print', colorScheme: 'light' });

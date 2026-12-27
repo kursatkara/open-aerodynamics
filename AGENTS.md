@@ -78,6 +78,12 @@ For people and AI agents who edit this repository.
 - `version` in `site.json` and `CITATION.cff` name the same release. Change both.
 - `progress.js` keeps solved problems and finished sections under `oa-progress`. The study time is an estimate (`hours` in `build.js`).
 - On a phone the figure of a playground fits the screen, and `enlarge` in `playground.js` draws its labels larger where there is room.
+- `review` of a path in `site.json`: a page after its last section, `docs/paths/<slug>.html`, from `src/reviews/<slug>/`. `build.js` makes it like a section
+  "Start here" (`S.review`), so pen, progress, backup and PDF work, and what readers do is kept under its slug. `practice.json` is that of a section, with
+  `uses` in each problem: the pages it needs, which the build names only in the solution. The problems stand in no order of topics, and no title or text may
+  name the section; the first hint is about the choice of the method, the second about the equations. A new problem goes to the end, on a new page.
+  `sheet.json` is the equation sheet, two pages of two columns: `["section:equation", "condition"]`. The TeX comes from `equations.json` of the section and is
+  never typed again. `tools/numbers/<slug>.js` checks the numbers as in a section, `review` in `check-finding.js` the rules above.
 - `src/start/`: the five sections "Start here" (`start` in `site.json`), for readers without any aerodynamics. They are built like the other sections
   (`S.begin` in `build.js`) on the same paper, with pen, side notes and a PDF, but have no slides, problems, notebook or playground. Their pages have ids that
   must stay, and marks are kept under `start-<slug>`. `equations.json` holds their numbered equations. `start.js` draws their figures and computes their

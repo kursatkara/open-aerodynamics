@@ -3,7 +3,7 @@
    relies on: strokes land where they are drawn, are kept after a reload, can be undone and erased, a hand and a finger do not write,
    a held line becomes straight, and in both PDFs every mark sits on the same text as on the screen, also when the browser breaks
    the lines of the page elsewhere. */
-const fs = require('fs'), { chromium } = require('playwright'), { OUT, sections, begins, folder, keyOf } = require('./build.js'), { serve } = require('./serve.js'), { PDFDocument, PDFRawStream, PDFArray, decodePDFRawStream } = require('../src/vendor/pdf-lib.min.js');
+const fs = require('fs'), { chromium } = require('playwright'), { OUT, sections, begins, reviews, folder, keyOf } = require('./build.js'), { serve } = require('./serve.js'), { PDFDocument, PDFRawStream, PDFArray, decodePDFRawStream } = require('../src/vendor/pdf-lib.min.js');
 const bad = []; let done = 0; const ok = (c, t) => { done++; if (!c) bad.push(t); }, close = (a, b, d) => Math.abs(a - b) <= d;
 // the boxes [x0, y0, x1, y1] of the paths that export.js added to a page, in units of the page from its top left corner
 function paths(page, unit) {
@@ -16,7 +16,7 @@ function paths(page, unit) {
 (async () => {
   const { url, close: stop } = await serve(OUT), browser = await chromium.launch();
   // the sections given as arguments, or all of them; three at a time, since most of the time is spent waiting
-  const queue = [...sections, ...begins].filter(s => !process.argv[2] || process.argv.slice(2).includes(s.slug)); const one = async S => {
+  const queue = [...sections, ...begins, ...reviews].filter(s => !process.argv[2] || process.argv.slice(2).includes(s.slug)); const one = async S => {
     const ctx = await browser.newContext({ viewport: { width: 1024, height: 1366 }, hasTouch: true, serviceWorkers: 'block' }), page = await ctx.newPage(), cdp = await ctx.newCDPSession(page), at = `${S.slug}: `; page.on('pageerror', e => bad.push(at + e.message));
     const wait = () => page.evaluate(() => Reader.ready), open = async h => { await page.goto(url + `${folder(S)}/${S.slug}.html${h}`); await wait(); };
     const pen = (type, x, y, buttons = 1, pointerType = 'pen') => cdp.send('Input.dispatchMouseEvent', { type, x, y, button: type === 'mouseMoved' && !buttons ? 'none' : 'left', buttons, clickCount: 1, pointerType, force: 0.5 });

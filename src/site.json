@@ -1334,6 +1334,13 @@
       "short": "MAE 3293",
       "summary": "An order for a first course in aerodynamics: from the forces on a body, through airfoils and wings, to supersonic and viscous flow.",
       "description": "A path through Open Aerodynamics for a first course in aerodynamics, MAE 3293 at Oklahoma State University: fundamentals, potential flow, airfoils, wings, compressible flow and boundary layers, in the order of the course.",
+      "review": {
+        "slug": "mae-3293-review",
+        "scripts": ["gas.js", "atmosphere.js", "boundary.js"],
+        "title": "Review Problems and Equation Sheet",
+        "summary": "Twenty mixed problems from all steps of the path, in no order, and its key equations on two pages, each with the condition under which it holds.",
+        "level": "Undergraduate"
+      },
       "steps": [
         {
           "title": "Fundamentals",
