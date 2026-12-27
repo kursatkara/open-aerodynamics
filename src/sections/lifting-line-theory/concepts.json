@@ -84,5 +84,61 @@
   "credit": "Two F/A-18 of NASA Dryden in the Autonomous Formation Flight program, 2001. Photo: NASA, Carla Thomas, EC01-0328-3 (cropped).",
   "text": "<p>Smoke from a wing tip of the airplane ahead shows one of its two <b>trailing vortices</b>. The smoke stays in a narrow, twisted trail, because the vortex holds together far behind the airplane.</p><p>Between the two vortices the air moves down, and outside of them it moves up. An airplane that flies with its wing in the rising air needs less power. Birds that fly in a V use the same effect.</p>",
   "ask": "Sketch the airplane ahead from behind, with both vortices and the direction in which each one turns. Mark where the air moves up."
- }
+ },
+ "judge": [
+  {
+   "ask": "You want the lift slope of a wing from the lifting line of this section. For which wing do you trust the result?",
+   "choices": [
+    {
+     "text": "A delta wing with an aspect ratio of 2.",
+     "reply": "The chord is not small against the span, and the flow at a section is not nearly two-dimensional. The lift has to be spread over the surface."
+    },
+    {
+     "text": "A straight tapered wing with an aspect ratio of 10.",
+     "reply": "The chord is small against the span and changes slowly, and the line is straight. This holds while the flow is attached and the Mach number is low.",
+     "right": true
+    },
+    {
+     "text": "A wing with an aspect ratio of 9 that is swept back by \\(35^\\circ\\).",
+     "reply": "The aspect ratio is large enough, but the bound vortex is not one straight line. Its two halves induce velocities on each other."
+    }
+   ]
+  },
+  {
+   "ask": "A wing with \\(A\\!R=8\\), a taper of 0.4 and no twist makes 40% of the drag of an airplane as induced drag. A consultant promises 5% less total drag from an elliptic planform with the same span. Do you believe it?",
+   "choices": [
+    {
+     "text": "Yes, because the ellipse has the smallest induced drag.",
+     "reply": "It has, but the tapered wing is already within 1.5% of it. This is about 0.6% of the total drag at most."
+    },
+    {
+     "text": "No, because the ellipse has more induced drag than a tapered wing.",
+     "reply": "For a given span and lift no flat wing has less induced drag than the elliptic load. The question is how much there is to gain."
+    },
+    {
+     "text": "No. The tapered wing is already very close to the ellipse.",
+     "reply": "For this wing \\(\\delta\\) is below 0.015. Of 40% of the drag this is about half a percent.",
+     "right": true
+    }
+   ]
+  },
+  {
+   "ask": "An airplane cruises so fast that only 10% of its drag is induced. Which change do you study first to reduce the drag in cruise?",
+   "choices": [
+    {
+     "text": "A smaller wetted area and smoother surfaces.",
+     "reply": "The other 90% come mostly from the friction and the form of the surfaces. There is much more to gain.",
+     "right": true
+    },
+    {
+     "text": "A span that is 20% longer.",
+     "reply": "The induced drag falls by 31%, but this is only 3% of the total. The added area and weight take a part of it back."
+    },
+    {
+     "text": "A twist that makes the load elliptic.",
+     "reply": "It removes only the small part \\(\\delta\\) of an induced drag that is itself small."
+    }
+   ]
+  }
+ ]
 }

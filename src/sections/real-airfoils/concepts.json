@@ -1,0 +1,64 @@
+{
+ "judge": [
+  {
+   "ask": "A calculation for the NACA 0012 at \\(\\alpha=0\\) and \\(Re=6\\times10^6\\) lets transition happen freely and gives \\(c_d=0.0053\\). The test at the same \\(Re\\) gives 0.0081. What do you check first?",
+   "choices": [
+    {
+     "text": "Whether the layers in the test were tripped near the nose.",
+     "reply": "With layers tripped at 5% of the chord the same method gives 0.0081. Ladson’s test used grit near the nose. A drag coefficient means little without the place of transition.",
+     "right": true
+    },
+    {
+     "text": "Whether the calculation has left out the induced drag.",
+     "reply": "There is none in two-dimensional flow, and at \\(\\alpha=0\\) this airfoil has no lift."
+    },
+    {
+     "text": "Whether the pressure drag is wrong, because the layer has separated.",
+     "reply": "At \\(\\alpha=0\\) this airfoil has no separation of importance, and pressure drag is only about 15% of the total. The large part is friction, and transition sets it."
+    }
+   ]
+  },
+  {
+   "ask": "The method of the live figure (outer flow first, then the layer) puts separation on the upper side of the NACA 2412 at 82% of the chord for \\(\\alpha=14^\\circ\\), \\(Re=10^6\\). Its inviscid lift is \\(c_l=1.93\\). Which number would you give to a designer?",
+   "choices": [
+    {
+     "text": "\\(c_l=1.93\\), because lift comes from the pressure and not from friction.",
+     "reply": "The pressure itself changes when the layer separates. Inviscid lift is already some percent too high at small angles, and far too high near stall."
+    },
+    {
+     "text": "\\(c_l=0.82\\times1.93\\), because only the attached part gives lift.",
+     "reply": "The attached part does not keep its pressure when the rear separates. Separation lowers the suction over the whole upper side, and there is no such simple rule."
+    },
+    {
+     "text": "Neither as a prediction. Take the result as a warning, and solve the outer flow and the layer together.",
+     "reply": "The method does not let the thick layer act back on the outer flow. It can say that separation is near. Lift and drag at this angle need a coupled method or a test.",
+     "right": true
+    }
+   ]
+  },
+  {
+   "ask": "The lift of an airfoil rises almost linearly up to \\(15^\\circ\\) and drops by a third within half a degree. Pressures show attached flow over the whole rear part up to the last angle. To raise \\(c_{l,max}\\), vortex generators at 60% of the chord are proposed. What do you expect?",
+   "choices": [
+    {
+     "text": "A clearly higher maximum, because the generators give the turbulent layer new momentum.",
+     "reply": "They would do this for a stall that begins at the trailing edge. Here the rear layer is attached until the end and does not need help."
+    },
+    {
+     "text": "Little. The flow fails at the nose, so the remedy has to act there, for example a slat or a rounder nose.",
+     "reply": "A sudden drop with an attached rear part is the sign of leading-edge stall. The bubble behind the nose no longer closes, far ahead of the generators.",
+     "right": true
+    },
+    {
+     "text": "Little, because this is thin-airfoil stall, and the whole upper side has been separated since small angles.",
+     "reply": "In thin-airfoil stall a long bubble grows with \\(\\alpha\\) and the slope falls early. Here the lift is almost linear, and the rear is attached."
+    }
+   ]
+  }
+ ],
+ "try": [
+  "Transition on the upper side moves forward: from \\(x/c=0.50\\) at 0° to 0.25 at 4° and 0.13 at 6°. From 8° on it sits just behind the nose, after a short bubble. Then separation of the turbulent layer appears near the trailing edge, at 0.96 for 8°, and moves forward to 0.82 at 14°.",
+  "From 0.0076 to 0.0112, by almost one half. The first steps change nothing, because transition comes by itself at \\(x/c=0.67\\) below and 0.38 above. The trip counts only where it is ahead of these points.",
+  "The friction of a layer in a given state falls with \\(Re\\), but transition moves forward, and a longer part is turbulent. At 2° the first effect wins: \\(c_d\\) falls from 0.0102 at \\(10^{5.5}\\) to 0.0076 at \\(10^6\\) and 0.0060 at \\(10^7\\), while transition above moves from 0.40 to 0.21.",
+  "Yes. Separation moves from \\(x/c=0.88\\) at \\(10^6\\) to 0.96 at \\(10^7\\), and at \\(10^{7.5}\\) the table shows none. At \\(10^{5.7}\\) and below the laminar layer leaves the wall just behind the nose and does not come back in this model. These are trends: the layer does not act back on the outer flow here."
+ ]
+}

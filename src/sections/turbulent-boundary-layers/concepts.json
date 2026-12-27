@@ -1,0 +1,64 @@
+{
+ "judge": [
+  {
+   "ask": "A simulation without a wall model computes the friction as \\(\\tau_w=\\mu u_1/y_1\\) from the first point. The check afterwards shows that this point lies at \\(y^+=12\\). Suppose that \\(u_1\\) itself is right. What do you do with the friction?",
+   "choices": [
+    {
+     "text": "Keep it: viscosity matters up to \\(y^+=30\\), so the formula holds.",
+     "reply": "Viscosity matters there, but the profile is no longer straight. \\(u^+=y^+\\) holds only up to about 5."
+    },
+    {
+     "text": "Reject it: it is about a fifth too low. Move the first point to \\(y^+\\approx1\\).",
+     "reply": "At \\(y^+=12\\) the law of the wall gives \\(u^+\\approx9.4\\) and not 12. The straight line from the wall to this point is flatter than the profile at the wall.",
+     "right": true
+    },
+    {
+     "text": "Reject it: it is too high, because the eddies near the wall add friction.",
+     "reply": "The eddies make the profile steep at the wall and flat farther out. A straight line to a point farther out is then too flat, so the friction is too low."
+    }
+   ]
+  },
+  {
+   "ask": "The friction of a painted hull is measured in towing tests at growing speed. Up to \\(Re_L=10^8\\) \\(C_f\\) falls as for a smooth plate. Beyond this it stays constant. What is the most likely reason?",
+   "choices": [
+    {
+     "text": "Turbulent friction no longer depends on the Reynolds number when it is high enough.",
+     "reply": "On a smooth wall it goes on falling: Schlichting’s formula gives 26% less at \\(10^9\\) than at \\(10^8\\)."
+    },
+    {
+     "text": "The layer has become laminar again.",
+     "reply": "A higher speed works in the other direction. Laminar friction would also be many times lower and would fall like \\(1/\\sqrt{Re_L}\\)."
+    },
+    {
+     "text": "The paint is no longer smooth in wall units. Measure its height and compute \\(k_s^+\\).",
+     "reply": "With the speed \\(u_\\tau\\) rises and the sublayer gets thinner. When the grains stand out of it, the friction depends on \\(k_s/x\\) and no longer on \\(Re\\).",
+     "right": true
+    }
+   ]
+  },
+  {
+   "ask": "A report on a wall-modeled LES says: the model takes the velocity at \\(y^+=200\\), which is 40% of \\(\\delta\\). This is above 30, so the logarithmic law is valid. Do you agree?",
+   "choices": [
+    {
+     "text": "No. The point must also lie below about 15% of \\(\\delta\\), and here this means \\(y^+=75\\).",
+     "reply": "The layer is only 500 wall units thick. At 40% of \\(\\delta\\) the wake of the outer layer adds to the logarithm. In a layer as thin as this, resolving the wall is a real alternative.",
+     "right": true
+    },
+    {
+     "text": "Yes. The logarithmic law holds from \\(y^+=30\\) to the edge of the layer.",
+     "reply": "It ends at about 15% of \\(\\delta\\). Farther out the profile depends on \\(y/\\delta\\) and on the pressure gradient."
+    },
+    {
+     "text": "No. The first point must always lie at \\(y^+\\approx1\\).",
+     "reply": "This is the rule for simulations that resolve the wall. A wall model needs a point in the logarithmic layer, so \\(y^+\\) must be much larger."
+    }
+   ]
+  }
+ ],
+ "try": [
+  "The logarithmic and the outer part grow: the edge moves from \\(y^+=790\\) at \\(Re_x=10^6\\) to about 250 000 at \\(10^9\\). The sublayer and the buffer layer stay where they are, below \\(y^+=30\\).",
+  "\\(H\\) falls from 1.42 to 1.21. The loss of speed in the outer part is a fixed number of \\(u_\\tau\\), and \\(u_\\tau/u_e\\) falls with the Reynolds number. So the profile gets fuller.",
+  "About 790 at \\(10^6\\) and 250 000 at \\(10^9\\). The largest eddies scale with \\(\\delta\\), the smallest ones near the wall with \\(\\nu/u_\\tau\\). The range between them grows by a factor of about 320, and a grid that resolves both soon becomes too large. This is the reason for wall models.",
+  "\\(0.30\\,u_e\\) at \\(10^6\\) and \\(0.63\\,u_e\\) at \\(10^9\\). In the first case this height is at \\(y^+=8\\), just outside of the sublayer. In the second it is at \\(y^+=2500\\), far into the logarithmic layer."
+ ]
+}

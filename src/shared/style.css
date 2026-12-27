@@ -131,7 +131,7 @@ figure svg text{font-family:var(--f-body)}
 /* questions with replies */
 .quiz{display:flex;flex-direction:column;gap:7px}.quiz+.quiz{border-top:1px solid var(--line);padding-top:12px;margin-top:4px}.quiz>p:first-child>b:first-child{color:var(--accent);margin-right:4px}.picks{position:relative;z-index:6;display:flex;flex-direction:column;gap:6px;align-items:stretch}
 .picks button{min-height:34px;padding:5px 12px;border:1px solid var(--line);background:var(--paper,var(--bg));color:var(--ink);font:15.5px/1.35 var(--f-body);text-align:left;cursor:pointer;touch-action:manipulation}.picks button:hover{border-color:var(--accent)}.picks button[aria-pressed=true]{border-color:var(--ink)}.picks button.ok{border-color:var(--ok);box-shadow:inset 4px 0 0 var(--ok)}.picks button.no{border-color:var(--bad);box-shadow:inset 4px 0 0 var(--bad)}
-.page .quiz{gap:5px}.page .quiz+.quiz{padding-top:8px;margin-top:0}.page .picks{gap:5px}@media (min-width:700px){.page .picks button{min-height:29px;padding:3px 12px}}.rep{min-height:44px;font-size:15.5px;line-height:22px}#bTry{position:absolute;z-index:6;margin:-6px 0 0 8px;height:30px}
+.page .quiz{gap:5px}.page .quiz+.quiz{padding-top:8px;margin-top:0}.page .picks{gap:5px}@media (min-width:700px){.page .picks button{min-height:29px;padding:3px 12px}}.rep{min-height:44px;font-size:15.5px;line-height:22px}[id^=bTry]{position:absolute;z-index:6;margin:-6px 0 0 8px;height:30px}
 .words th[scope=row]{font:inherit;color:inherit;font-weight:600}table.words td:last-child{font-family:inherit}
 /* on a phone the drawings of "Start here" fit the screen, with larger labels; without the switch to the slides the bar needs one row */
 @media (max-width:699px){body.begin .bar{flex-wrap:nowrap;gap:4px 6px}:root:has(body.begin){--bar:52px!important}.begin .page figure>svg{min-width:0!important}.begin .flab,.begin .axlab,.begin .tick{font-size:19px}}
@@ -258,6 +258,6 @@ body:not(.deck) .deck-only{display:none}
   body.reader{background:#fff}#notes,.reader #notes,#slides{display:block;padding:0;height:auto!important;overflow:visible}#notes[hidden],#slides[hidden]{display:none!important}
   .sheet,#slides .sheet:not(.on){display:block;width:auto!important;height:auto!important;break-after:page;break-inside:avoid}.sheet:last-child{break-after:auto}
   .page,.slide{position:relative;transform:none!important;box-shadow:none}
-  .rail{background:none;border-color:transparent;padding:0}.rail .ctl{display:none}.online{display:block}.ans .btn,.fb{visibility:hidden}#bTry{display:none}.rep{visibility:hidden}.picks button{border-color:transparent;padding-left:0}.picks button::before{content:"○  "}
+  .rail{background:none;border-color:transparent;padding:0}.rail .ctl{display:none}.online{display:block}.ans .btn,.fb{visibility:hidden}[id^=bTry]{display:none}.rep{visibility:hidden}.picks button{border-color:transparent;padding-left:0}.picks button::before{content:"○  "}
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }

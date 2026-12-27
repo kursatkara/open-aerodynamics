@@ -1,0 +1,68 @@
+{
+ "judge": [
+  {
+   "ask": "An inlet has ramps of 8° and 10°, chosen for Mach 2.8 as in example 2. It shall also work at Mach 1.6. What do you check first?",
+   "choices": [
+    {
+     "text": "Nothing. The turning angles are the same, so the losses are too.",
+     "reply": "The shocks and their losses depend on the Mach number as well as on the angles."
+    },
+    {
+     "text": "Whether the shock of the second ramp is still attached.",
+     "reply": "Behind the first ramp the Mach number is only 1.32, and the largest deflection is 7.2°. The second ramp turns by 10°, so its shock detaches.",
+     "right": true
+    },
+    {
+     "text": "Whether the first shock has become much stronger.",
+     "reply": "It is weaker: \\(M_{n,1}\\) falls from 1.28 to 1.19. The problem comes behind it, where the Mach number is low."
+    }
+   ]
+  },
+  {
+   "ask": "For a wedge of 10° in a free stream at Mach 2 a program returns \\(\\beta=83.7^\\circ\\) and \\(M_2=0.60\\). All shock relations are satisfied. Do you use this result?",
+   "choices": [
+    {
+     "text": "No. It is the strong solution.",
+     "reply": "The relations have two solutions. On a wedge in a free stream the weak one appears, here with \\(\\beta=39.3^\\circ\\) and \\(M_2=1.64\\).",
+     "right": true
+    },
+    {
+     "text": "Yes. A result that satisfies all relations is the flow.",
+     "reply": "Two different results satisfy them. The pressure downstream decides which one appears, and a free stream does not give the high pressure that this one needs."
+    },
+    {
+     "text": "No. Behind an attached shock the flow is never subsonic.",
+     "reply": "It is subsonic behind every strong shock, and also behind a weak one close to the largest deflection."
+    }
+   ]
+  },
+  {
+   "ask": "Graduate: two groups compute a wedge of 20.5° in a duct at Mach 3, both without friction, on fine grids. One finds a regular reflection, the other a Mach reflection. Which one is wrong?",
+   "choices": [
+    {
+     "text": "The regular one. A Mach stem is stronger, so it wins.",
+     "reply": "Strength does not decide. At this angle the reflected shock can still turn the flow back, so a regular reflection exists."
+    },
+    {
+     "text": "The one with the Mach reflection. It needs a deflection above the detachment limit.",
+     "reply": "It is possible from the von Neumann limit on, which is 19.7° at Mach 3. The detachment limit is 21.5°."
+    },
+    {
+     "text": "Perhaps neither. Ask how each computation was started.",
+     "reply": "Between 19.7° and 21.5° both patterns are possible at Mach 3. Which one appears depends on the start and on disturbances.",
+     "right": true
+    }
+   ]
+  }
+ ],
+ "try": [
+  [
+   "Just below Mach 1.6: \\(\\theta_{\\max}\\) is 14° at \\(M_1=1.57\\). With the steps of the slider the shock is attached at 1.60 and detached at 1.55.",
+   "\\(\\beta\\) falls from 39.3° to 19.4°, and still \\(p_2/p_1\\) rises from 1.71 to 3.04. The pressure depends on \\(M_1\\sin\\beta\\), which grows from 1.27 to 1.66."
+  ],
+  [
+   "No. At \\(M_1=2\\) and 5° the pressure rises by 32% of \\(p_1\\) and falls by 25%. At 15° it rises by 119% and falls by 61%. Equal and opposite changes are the limit of very small angles.",
+   "Into the flow up to 23.0°. For a larger angle the shock detaches. Away from the flow much further: at 40°, the end of the slider, the pressure is 5% of \\(p_1\\). The theory ends at 104.1°, where the pressure is zero. In a real flow the model fails before that, because the gas becomes too thin or condenses."
+  ]
+ ]
+}

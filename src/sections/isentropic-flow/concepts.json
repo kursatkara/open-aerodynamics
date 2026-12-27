@@ -1,0 +1,58 @@
+{
+ "judge": [
+  {
+   "ask": "A wing with flaps flies at \\(M_\\infty=0.25\\). Near its nose \\(C_p=-8\\) is measured. A colleague treats the whole flow as incompressible, because \\(M_\\infty\\) is below 0.3. What do you say?",
+   "choices": [
+    {
+     "text": "This is right, because the Mach number of the free stream decides.",
+     "reply": "The largest Mach number in the flow decides. The air is much faster at the nose than far away."
+    },
+    {
+     "text": "The flow at the nose is supersonic, and a shock has to follow.",
+     "reply": "Not yet. At \\(M_\\infty=0.25\\) the speed of sound is reached at \\(C_p=-10.2\\)."
+    },
+    {
+     "text": "Near the nose the density has to be included.",
+     "reply": "In isentropic flow this pressure belongs to a local Mach number of 0.85. Far from the suction peak the incompressible model is still good.",
+     "right": true
+    }
+   ]
+  },
+  {
+   "ask": "At 10 km (\\(T=223.3\\) K) the Pitot tube of an airliner gives \\(M=0.82\\). The speed over ground from satellites, divided by the speed of sound, gives 0.95. Which value belongs in \\(C_L\\)?",
+   "choices": [
+    {
+     "text": "0.82. The other value contains the wind.",
+     "reply": "The wing feels its speed relative to the air. A tailwind of 39 m/s explains the difference.",
+     "right": true
+    },
+    {
+     "text": "0.95. Satellites measure speed more accurately than a Pitot tube.",
+     "reply": "The value may be accurate, but it is the speed over the ground. The forces depend on the speed relative to the air."
+    },
+    {
+     "text": "0.95. The Pitot tube reads too low, because the air is compressed.",
+     "reply": "The relation between \\(p_0/p\\) and \\(M\\) contains the compression. Below Mach 1 there is no shock ahead of the tube, and it reads \\(p_0\\)."
+    }
+   ]
+  },
+  {
+   "ask": "Steady flow in an insulated duct without a machine: the probes show the same total temperature at both ends, but a total pressure that is 2% higher at the exit. What do you do?",
+   "choices": [
+    {
+     "text": "Accept it. The duct is a diffuser, and a diffuser raises the pressure.",
+     "reply": "A diffuser raises the <i>static</i> pressure. The total pressure contains the speed already, and here it cannot rise."
+    },
+    {
+     "text": "Check the probes and where they stand.",
+     "reply": "A higher \\(p_0\\) at the same \\(T_0\\) means a lower entropy, which the second law forbids here. An error of the probes, or a flow that is not uniform, is more likely.",
+     "right": true
+    },
+    {
+     "text": "Accept it. Constant \\(T_0\\) shows that the flow is isentropic.",
+     "reply": "Constant \\(T_0\\) shows only that no heat and no work were added. Friction and shocks lower \\(p_0\\) and leave \\(T_0\\) as it is."
+    }
+   ]
+  }
+ ]
+}

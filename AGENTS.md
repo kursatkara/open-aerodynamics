@@ -69,9 +69,11 @@ For people and AI agents who edit this repository.
   (`S.begin` in `build.js`) on the same paper, with pen, side notes and a PDF, but have no slides, problems, notebook or playground. Their pages have ids that
   must stay, and marks are kept under `start-<slug>`. `equations.json` holds their numbered equations. `start.js` draws their figures and computes their
   numbers, `tools/numbers/start.js` checks them, `questions.json` holds the questions of the last page.
-- `concepts.json` in a section (four sections so far): `questions` for the page `n-questions`, asked before the explanation, with a reply to every
+- `concepts.json` in a section (the sections of the MAE 3293 path): `questions` for the page `n-questions`, asked before the explanation, with a reply to every
   choice and one that is right, `photo` (a picture of a real flow for the page `n-photo`; the file is `src/photos/<slug>.jpg`, the credit names the
-  source, and `THIRD-PARTY.md` lists it), and `try`, the answers to "Try this". `{{questions}}` puts them on the page.
+  source, and `THIRD-PARTY.md` lists it), and `try`, one answer to each prompt of "Try this" (a list of lists when a section has two such pages; the build compares the numbers). `{{questions}}` puts them on the page.
+  `judge` holds two or three questions of judgment for the page `n-judge` ("Judge the result", before the practice problems, `{{judge}}`): a result, a plot
+  or a claim, and the reader decides whether to trust it, which model to use or what to check next. They are not a second set of definitions or sums.
 - `level` of a problem in `practice.json`: `warm-up`, `standard`, `challenge` or `design`. A problem keeps its number after it is published, because the
   readers' answers are stored under it. Add new problems at the end. A solution opens after one attempt, or with "Show the solution anyway".
 - `answer.js` accepts a whole number in the usual ways of writing (1.2e-3, 1.2 × 10⁻³, 3/4, decimal comma) with the unit of its field or none, and

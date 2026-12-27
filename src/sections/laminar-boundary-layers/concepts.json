@@ -1,0 +1,64 @@
+{
+ "judge": [
+  {
+   "ask": "A thin flat plate is towed along its own plane at 5 m/s and at 10 m/s. Hot wires show a laminar layer over the whole plate at both speeds. The measured drag is 4.0 times as large at 10 m/s. What does this result say?",
+   "choices": [
+    {
+     "text": "It confirms laminar friction, because every force of the air grows with \\(\\tfrac12\\rho V_\\infty^2\\).",
+     "reply": "The dynamic pressure grows by 4, but \\(C_f\\) falls like \\(1/\\sqrt{Re_L}\\). Laminar friction alone grows by \\(2^{3/2}=2.83\\)."
+    },
+    {
+     "text": "The layer must be turbulent, because turbulent friction grows faster.",
+     "reply": "The hot wires exclude it. A layer that is turbulent at both speeds would also give less than 4, namely \\(2^{9/5}=3.5\\)."
+    },
+    {
+     "text": "Most of the measured force is not friction. Pressure on the edges, or an angle to the stream, should be checked first.",
+     "reply": "A pressure force with a constant coefficient grows by 4. Laminar friction would give 2.83, so the plate measures mostly something else.",
+     "right": true
+    }
+   ]
+  },
+  {
+   "ask": "On a diffuser wall the outer speed falls as \\(u_e=U(1-x/L)\\), and the laminar layer separates at \\(x/L=0.12\\). A colleague proposes ten times the Reynolds number to move this point downstream. What do you expect if the outer flow keeps its shape?",
+   "choices": [
+    {
+     "text": "The point moves only if the layer becomes turbulent before it. A laminar layer separates at the same \\(x/L\\).",
+     "reply": "In \\(\\lambda=(\\theta^2/\\nu)\\,du_e/dx\\) the viscosity cancels, because \\(\\theta^2\\) is proportional to \\(\\nu\\). The layer gets thinner, but it bears no larger loss of speed.",
+     "right": true
+    },
+    {
+     "text": "The point moves downstream, because a thinner layer bears a larger pressure rise.",
+     "reply": "The layer does get thinner. But \\(\\lambda\\) contains \\(\\theta^2/\\nu\\), which stays the same, and so does the place where \\(\\lambda=-0.09\\)."
+    },
+    {
+     "text": "The point moves upstream, because there is less friction to hold the layer.",
+     "reply": "Friction does not hold the layer at the wall. The friction coefficient falls, but the place where it becomes zero depends only on the shape of \\(u_e(x)\\)."
+    }
+   ]
+  },
+  {
+   "ask": "A program marches the boundary-layer equations with a given pressure. Near one point the friction falls to zero like a square root, and the next steps do not converge. A grid twice as fine stops at the same point. What is the next step?",
+   "choices": [
+    {
+     "text": "Refine the grid again until the program passes the point.",
+     "reply": "Two grids stop at the same place, so the grid is not the cause. The solution is singular there: \\(v\\) grows without limit."
+    },
+    {
+     "text": "Report the point as separation, and solve the layer and the outer flow together to go further.",
+     "reply": "Near separation the layer pushes the outer flow away. The pressure can then no longer be given in advance.",
+     "right": true
+    },
+    {
+     "text": "Set the friction to zero behind the point and continue with the same pressure.",
+     "reply": "This hides the problem. With this pressure the equations have no solution behind the point, and the real pressure there is a different one."
+    }
+   ]
+  }
+ ],
+ "try": [
+  "It is the flat plate, the flow of Blasius: \\(c_f\\sqrt{Re_x}=0.664\\), \\(H=2.59\\) and \\(\\delta\\sqrt{Re_x}/x=4.91\\), as on the page before. The two curves coincide.",
+  "The layer gets thinner and the friction rises. From \\(m=0\\) to \\(m=1\\) the value of \\(\\delta\\sqrt{Re_x}/x\\) falls from 4.91 to 2.38, and \\(c_f\\sqrt{Re_x}\\) rises from 0.664 to 2.465. \\(H\\) falls to 2.22: the profile is fuller.",
+  "At \\(m=-0.0904\\). The slider ends just before it, at \\(m=-0.09\\), where \\(f''(0)=0.019\\) is only 6% of the value of the plate and \\(H=3.8\\). The last step from \\(-0.08\\) takes away most of what is left: friction depends strongly on \\(m\\) near separation.",
+  "At the wall the equation gives \\(f'''(0)=-m\\). For \\(m>0\\) the curvature is negative and stays negative up to the edge. For \\(m=0\\) it is zero at the wall. For \\(m<0\\) it is positive at the wall, so the profile has a point of inflection inside of the layer."
+ ]
+}

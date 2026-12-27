@@ -1,0 +1,64 @@
+{
+ "try": [
+  "At the value 1, that is at \\(\\Gamma=4\\pi V_\\infty R\\). They meet at the bottom.",
+  "The top. At the value 0.4 the lowest \\(C_p\\) at the top is \\(-6.8\\), and at the bottom it is \\(-0.4\\). The upper half then gives 96% of the lift, counted from \\(p_\\infty\\).",
+  "No. The front and the back are mirror images, so their pressures balance along the stream.",
+  "The figure has \\(c_l=\\Gamma/(RV_\\infty)\\), so \\(\\Gamma=RV_\\infty\\). On the slider this is \\(1/(4\\pi)=0.08\\). The stagnation points move down by only \\(4.6^\\circ\\)."
+ ],
+ "judge": [
+  {
+   "ask": "A student drills a pressure hole at the back of a chimney to measure the total pressure of the wind, because the theory gives \\(C_p=1\\) there. What do you think of the plan?",
+   "choices": [
+    {
+     "text": "It works. The back is a stagnation point like the front.",
+     "reply": "Only in the theory without friction. The boundary layer separates before it gets there."
+    },
+    {
+     "text": "It fails. The hole will read a pressure below \\(p_\\infty\\).",
+     "reply": "The back lies in the wake. A hole reads the total pressure only at the front, facing the wind.",
+     "right": true
+    },
+    {
+     "text": "It fails, because \\(C_p=-3\\) at the back.",
+     "reply": "This is the theoretical value at the sides. At the back the theory gives 1, and a real flow gives a value below 0."
+    }
+   ]
+  },
+  {
+   "ask": "For a rotor sail the formula \\(c_l=2\\pi\\,\\Omega R/V_\\infty\\) gives 12.6 when the surface moves twice as fast as the wind. How do you size the rotor?",
+   "choices": [
+    {
+     "text": "With measured values of \\(c_l\\) and \\(c_d\\) for rotors.",
+     "reply": "The formula is an upper estimate. Real rotors often reach less than half of it. They also have drag and an end effect.",
+     "right": true
+    },
+    {
+     "text": "With 12.6, because the Kutta–Joukowski theorem holds for every shape.",
+     "reply": "The theorem is not the weak point. The estimate of \\(\\Gamma\\) is: the air outside of the boundary layer does not follow the surface fully."
+    },
+    {
+     "text": "With 0, because a cylinder has no sharp trailing edge.",
+     "reply": "A cylinder at rest has no mean lift. When it turns, friction creates circulation."
+    }
+   ]
+  },
+  {
+   "ask": "Two programs compute the potential flow around the same cylinder in the same stream. One gives no lift, the other gives a large lift. In both the wall is a streamline. Which one is right?",
+   "choices": [
+    {
+     "text": "The one without lift, because the cylinder is symmetric.",
+     "reply": "The shape alone does not decide. A turning cylinder has the same shape and does have lift."
+    },
+    {
+     "text": "The one with lift. The other has missed the vortex.",
+     "reply": "Without a cause such as rotation there is no reason for a circulation. The vortex is an addition, not a duty."
+    },
+    {
+     "text": "Both solve the equations. The problem did not say what \\(\\Gamma\\) is.",
+     "reply": "Potential theory allows every \\(\\Gamma\\). Rotation, or a sharp trailing edge, has to fix it.",
+     "right": true
+    }
+   ]
+  }
+ ]
+}

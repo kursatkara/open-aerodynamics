@@ -1,0 +1,64 @@
+{
+ "judge": [
+  {
+   "ask": "A solver for flow without friction gives a normal shock at \\(M_1=2\\) in air. It has \\(p_2/p_1=4.50\\), but it is 3 mm thick. A real shock at sea level has less than a thousandth of a millimeter. Can you use \\(p_2\\)?",
+   "choices": [
+    {
+     "text": "Yes. The jump does not depend on the thickness.",
+     "reply": "Mass, momentum and energy fix the state behind the shock, and 4.50 is the exact value. The thickness here is that of a few cells.",
+     "right": true
+    },
+    {
+     "text": "No. The grid first has to resolve the inside of the shock.",
+     "reply": "This is needed only for the flow <i>inside</i> the shock. The conservation laws give the jump, whatever happens inside."
+    },
+    {
+     "text": "Yes. The 3 mm show how viscous the air is.",
+     "reply": "This solver contains no viscosity of air. The thickness follows the grid: with cells of half the size it is about half as large."
+    }
+   ]
+  },
+  {
+   "ask": "A nozzle is designed for Mach 2.0. A Pitot tube behind it reads \\(5.64\\,p_1\\), where \\(p_1\\) is the static pressure at the wall. A student puts this ratio into the isentropic formula and finds Mach 1.79. What is wrong?",
+   "choices": [
+    {
+     "text": "The nozzle does not reach its design Mach number.",
+     "reply": "The reading fits Mach 2.0, once the shock ahead of the tube is included."
+    },
+    {
+     "text": "The tube reads too much, because the shock compresses the air.",
+     "reply": "It reads less than the total pressure of the stream, which is \\(7.82\\,p_1\\). The shock has cost the difference."
+    },
+    {
+     "text": "The formula. There is a shock ahead of the tube.",
+     "reply": "Rayleigh’s formula contains this shock and gives Mach 2.0 for the same reading.",
+     "right": true
+    }
+   ]
+  },
+  {
+   "ask": "A shock runs with \\(M_s=2\\) into air at rest at 300 K. A student says: “\\(T_0\\) does not change across a shock, so the air behind it has \\(T_0=300\\) K.” Is this right?",
+   "choices": [
+    {
+     "text": "Yes. No heat is added, so \\(T_0\\) is constant.",
+     "reply": "Even the static temperature behind this shock is 506 K. For an observer at rest the moving shock does work on the air."
+    },
+    {
+     "text": "No. \\(T_0\\) is constant only for an observer who moves with the shock.",
+     "reply": "For this observer the flow is steady. In the laboratory the air behind the shock is at 506 K and moves at 434 m/s, so its \\(T_0\\) is 600 K.",
+     "right": true
+    },
+    {
+     "text": "No. Friction in the shock raises \\(T_0\\) for every observer.",
+     "reply": "Friction only turns kinetic energy into heat. For an observer who moves with the shock their sum stays the same."
+    }
+   ]
+  }
+ ],
+ "try": [
+  "Only the total pressure: \\(p_{0,2}/p_{0,1}=0.993\\). The pressure has already risen by 51%, the density by 34% and the temperature by 13%, and \\(M_2\\) is 0.84.",
+  "At \\(M_1=2.50\\). There 49.9% of the total pressure is left.",
+  "The density ratio is 5.0, so 1.0 is missing. The temperature ratio is 5.8 and has no limit: for large \\(M_1\\) it grows with \\(M_1^2\\), and at Mach 10 it is 20. This holds for constant specific heats. Real air at such temperatures takes up energy in its molecules and stays cooler.",
+  "Both. \\(u_2/a_1\\) is 0.89 at \\(M_1=1.2\\), falls to its smallest value 0.745 at \\(M_1=\\sqrt5=2.24\\), and rises again to 1.00 at \\(M_1=5\\)."
+ ]
+}
