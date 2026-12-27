@@ -12,7 +12,7 @@ For people and AI agents who edit this repository.
 - `src/playgrounds/<slug>/figure.js`: the format is explained at the top of `src/shared/figures.js`.
   A parameter that counts something (points, modes, blades) is written `whole(num(...))`, so that a typed fraction is rounded.
 - `src/looks.json`: the designs a reader can choose, each with light and dark colors. `build.js` turns them into CSS.
-- `src/shared/`: `ink.js` (pen, other tools and storage), `export.js` (PDFs with marks), `reader.js` (the page around them), `fig.js` (figures),
+- `src/shared/`: `ink.js` (pen, other tools and storage), `export.js` (PDFs with marks), `answer.js` (reads a typed answer), `reader.js` (the page around them), `fig.js` (figures),
   `style.css`, `nav.js` (list of topics, search, on every page), the home page (`home.js`, `home.css`, `flowmap.js`, `thumbs.js`), and the flow models: `entry.js` (entry paths, Newtonian forces and pitching motion of capsules), `airfoil.js` (thin airfoil theory, panel method, Joukowski airfoil), `potential.js` (cylinder, vortices),
   `unsteady.js` (oscillating airfoils, gusts, a vortex method in time, dynamic stall), `sound.js` (point sources, rotating forces),
   `control.js` (boundary layer with suction, jet flap, wake oscillator),
@@ -71,6 +71,8 @@ For people and AI agents who edit this repository.
   source, and `THIRD-PARTY.md` lists it), and `try`, the answers to "Try this". `{{questions}}` puts them on the page.
 - `level` of a problem in `practice.json`: `warm-up`, `standard`, `challenge` or `design`. A problem keeps its number after it is published, because the
   readers' answers are stored under it. Add new problems at the end. A solution opens after one attempt, or with "Show the solution anyway".
+- `answer.js` accepts a whole number in the usual ways of writing (1.2e-3, 1.2 × 10⁻³, 3/4, decimal comma) with the unit of its field or none, and
+  names a wrong sign, power of ten or angle unit. `check-answers.js` tests it with every answer of the site.
 - `tools/check-finding.js` tests all of this.
 
 ## Workflow
@@ -92,6 +94,8 @@ For people and AI agents who edit this repository.
   a mark on a paragraph that was rewritten stays at its old height. Avoid moving content between published pages.
 - Pages and slides that a reader adds have ids that begin with `x-`. They are kept in `+pages`, and go into the PDF as well.
 - A new type of mark or a new field of a mark has to be added to `clean()` in `ink.js`, which drops what it does not know.
+- What is kept beside marks (`+values`, `+pages`) comes together entry by entry with what another tab or a backup holds: the later change of each
+  answer, figure or page counts (`Ink.merges` in `reader.js`). A new thing to keep needs its time in `at`. `check-keep.js` tests this.
 - Names in storage begin with `oa-` or `open-aerodynamics`: other sites share the address github.io.
 - The PDFs are made at build time. `docs/assets/<slug>.map.json` says where each block is in them, and `export.js` lays marks over them.
 - Leave at least 22 units free at the bottom of a page, because Safari breaks some lines elsewhere (`check-pages.js` tests this).
