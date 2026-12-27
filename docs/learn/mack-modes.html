@@ -22,10 +22,10 @@
 <link rel="manifest" href="../manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="Open Aerodynamics">
 <script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);var k=JSON.parse(localStorage.getItem("oa-look")||"{}");if(k.look)document.documentElement.setAttribute("data-look",k.look);if(k.lines)document.documentElement.setAttribute("data-lines",k.lines);}catch(e){}</script>
-<link rel="stylesheet" href="../assets/style.css?v=191f525b">
+<link rel="stylesheet" href="../assets/style.css?v=cc11b236">
 <link rel="stylesheet" href="../assets/math.css?v=92e9394e">
 </head>
-<body class="reader" data-part="9" data-here="Topics" data-search="assets/search.js?v=670b1bee" data-words="assets/search-text.js?v=a639a4b8">
+<body class="reader" data-part="9" data-here="Topics" data-search="assets/search.js?v=1845cc7d" data-words="assets/search-text.js?v=d1a9cfc3">
 <a class="skip" href="#main">Skip to the content</a>
 <header class="bar">
   <a class="brand" href="../index.html" aria-label="Open Aerodynamics, home"><img src="../assets/icon.svg" alt="" width="30" height="30"><span>Open Aerodynamics</span></a>
@@ -40,7 +40,7 @@
   <ol data-view="slides" hidden><li><a href="#s-title">Mack modes</a></li><li><a href="#s-seen">Live: the layer as the wave sees it</a></li><li><a href="#s-trapped">Trapped sound</a></li><li><a href="#s-example1">Example 1</a></li><li><a href="#s-growth">Live: which waves grow</a></li><li><a href="#s-two">First and second mode</a></li><li><a href="#s-theory">Linear stability theory</a></li><li><a href="#s-cone">N factors on a cone</a></li><li><a href="#s-names">Fast and slow</a></li><li><a href="#s-summary">Summary</a></li><li><a href="#s-board">Empty slide</a></li></ol>
   <h2>Go on with</h2>
   <ol>
-    <li><a href="#n-practice1">Practice problems</a></li><li><a href="../playgrounds/mack-mode.html">Playground</a></li><li><a href="https://colab.research.google.com/github/kursatkara/open-aerodynamics/blob/master/notebooks/mack-modes.ipynb">Colab notebook</a></li><li><a href="mack-modes-notes.pdf">Notes as a PDF, without marks</a></li><li><a href="mack-modes-slides.pdf">Slides as a PDF, without marks</a></li><li><a href="aerodynamic-heating.html">Before: Aerodynamic Heating</a></li><li><a href="receptivity-and-nose-bluntness.html">Next: Receptivity and Nose Bluntness</a></li>
+    <li><a href="#n-practice1">Practice problems</a></li><li><a href="../playgrounds/mack-mode.html">Playground</a></li><li><a href="https://colab.research.google.com/github/kursatkara/open-aerodynamics/blob/master/notebooks/mack-modes.ipynb">Colab notebook</a></li><li><a href="mack-modes-notes.pdf">Notes as a PDF, without marks</a></li><li><a href="mack-modes-slides.pdf">Slides as a PDF, without marks</a></li><li><a href="aerodynamic-heating.html">Before in this topic: Aerodynamic Heating</a></li><li><a href="receptivity-and-nose-bluntness.html">Next in this topic: Receptivity and Nose Bluntness</a></li>
     <li><a href="https://github.com/kursatkara/open-aerodynamics/issues/new?title=Mack%20Modes%3A%20">Ask or report an error</a></li>
   </ol>
   <p class="note">Marks stay on this device, in this browser. Text and figures: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Code: <a href="https://github.com/kursatkara/open-aerodynamics/blob/master/LICENSE">MIT</a>.</p>
@@ -258,6 +258,7 @@
 <p class="pfoot"><span>Mack Modes · Open Aerodynamics</span><span>15</span></p></section></div>
 </div></div>
 <p class="finish"><button type="button" class="btn" id="bDone" aria-pressed="false">Mark this section as finished</button><span class="note">Kept in this browser only.</span></p>
+
 <nav class="beside" aria-label="Sections before and after"><a class="was" href="aerodynamic-heating.html"><small>Previous</small>Aerodynamic Heating</a><a class="next" href="receptivity-and-nose-bluntness.html"><small>Next</small>Receptivity and Nose Bluntness</a></nav>
 <div id="slides" hidden>
 <div class="sheet"><section class="slide title" id="s-title" aria-label="Mack modes">
@@ -355,6 +356,7 @@
   <div class="set"><h2>Light or dark</h2><div class="seg" id="lookTheme" role="group" aria-label="Light or dark"><button type="button" class="btn" data-v="">Like the device</button><button type="button" class="btn" data-v="light">Light</button><button type="button" class="btn" data-v="dark">Dark</button></div></div>
   <div class="set" id="lookFlow"><h2>Notes</h2><div class="seg" id="lookLayout" role="group" aria-label="Layout of the notes"><button type="button" class="btn" data-v="flow">One continuous page</button><button type="button" class="btn" data-v="pages">Separate pages</button></div></div>
   <label class="on"><input type="checkbox" id="lookPdf">Use this design in saved PDFs too</label>
+  <label class="on"><input type="checkbox" id="lookKeys">Single letters choose the tools (P for the pen), and / opens the search</label>
   <p class="note">Figures keep their own colors, because red and blue stand for high and low pressure. The size of the text follows the − and + buttons, so that your marks stay on the same words.</p>
 </section>
 <div class="toast" id="toast" role="status" hidden></div>
@@ -369,6 +371,6 @@
 <script type="application/json" id="data">{"slug":"mack-modes","title":"Mack Modes","near":{"n-idea":"s-title","s-title":"n-idea","n-seen":"s-title","n-relative":"s-seen","s-seen":"n-relative","n-trapped":"s-trapped","s-trapped":"n-trapped","s-example1":"n-trapped","n-growth":"s-growth","s-growth":"n-growth","n-two":"s-two","s-two":"n-two","n-theory":"s-theory","s-theory":"n-theory","n-check":"s-theory","n-cone":"s-theory","n-compare":"s-cone","s-cone":"n-compare","n-names":"s-names","s-names":"n-names","s-summary":"n-names","s-board":"n-names","n-practice1":"s-board","n-practice2":"s-board","n-practice3":"s-board","n-reference":"s-board"},"pdf":{"notes":"mack-modes-notes.pdf?v=6bffe263","slides":"mack-modes-slides.pdf?v=7f355f0f"},"map":"../assets/mack-modes.map.json?v=dd33ef75","lib":"../assets/pdf-lib.min.js?v=72c052d9"}</script>
 
 <dialog class="find" id="find" aria-label="Search"><form method="dialog"><input type="search" id="q" aria-label="Search topics, pages and playgrounds" placeholder="Search topics, pages and playgrounds" autocomplete="off" spellcheck="false"><button class="btn">Close</button></form><p class="note" id="found" role="status"></p><ol id="hits"></ol></dialog>
-<script src="../assets/mack-modes.js?v=403964b5"></script>
+<script src="../assets/mack-modes.js?v=c7418070"></script>
 </body>
 </html>

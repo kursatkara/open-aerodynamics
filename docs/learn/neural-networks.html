@@ -22,10 +22,10 @@
 <link rel="manifest" href="../manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="Open Aerodynamics">
 <script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);var k=JSON.parse(localStorage.getItem("oa-look")||"{}");if(k.look)document.documentElement.setAttribute("data-look",k.look);if(k.lines)document.documentElement.setAttribute("data-lines",k.lines);}catch(e){}</script>
-<link rel="stylesheet" href="../assets/style.css?v=191f525b">
+<link rel="stylesheet" href="../assets/style.css?v=cc11b236">
 <link rel="stylesheet" href="../assets/math.css?v=92e9394e">
 </head>
-<body class="reader" data-part="16" data-here="Topics" data-search="assets/search.js?v=670b1bee" data-words="assets/search-text.js?v=a639a4b8">
+<body class="reader" data-part="16" data-here="Topics" data-search="assets/search.js?v=1845cc7d" data-words="assets/search-text.js?v=d1a9cfc3">
 <a class="skip" href="#main">Skip to the content</a>
 <header class="bar">
   <a class="brand" href="../index.html" aria-label="Open Aerodynamics, home"><img src="../assets/icon.svg" alt="" width="30" height="30"><span>Open Aerodynamics</span></a>
@@ -40,7 +40,7 @@
   <ol data-view="slides" hidden><li><a href="#s-title">Neural networks</a></li><li><a href="#s-idea">Bends that move</a></li><li><a href="#s-neuron">One neuron</a></li><li><a href="#s-net">Layers</a></li><li><a href="#s-train">Going downhill</a></li><li><a href="#s-example1">Example 1</a></li><li><a href="#s-example2">Example 2</a></li><li><a href="#s-starts">A poor minimum</a></li><li><a href="#s-gap">Test points</a></li><li><a href="#s-live">Live: learn a lift curve</a></li><li><a href="#s-can">Graduate: width and depth</a></li><li><a href="#s-back">Graduate: backpropagation</a></li><li><a href="#s-waves">Graduate: long waves first</a></li><li><a href="#s-summary">Summary</a></li><li><a href="#s-board">Empty slide</a></li></ol>
   <h2>Go on with</h2>
   <ol>
-    <li><a href="#n-practice1">Practice problems</a></li><li><a href="../playgrounds/two-neurons.html">Playground</a></li><li><a href="https://colab.research.google.com/github/kursatkara/open-aerodynamics/blob/master/notebooks/neural-networks.ipynb">Colab notebook</a></li><li><a href="neural-networks-notes.pdf">Notes as a PDF, without marks</a></li><li><a href="neural-networks-slides.pdf">Slides as a PDF, without marks</a></li><li><a href="surrogate-models.html">Next: Surrogate Models</a></li>
+    <li><a href="#n-practice1">Practice problems</a></li><li><a href="../playgrounds/two-neurons.html">Playground</a></li><li><a href="https://colab.research.google.com/github/kursatkara/open-aerodynamics/blob/master/notebooks/neural-networks.ipynb">Colab notebook</a></li><li><a href="neural-networks-notes.pdf">Notes as a PDF, without marks</a></li><li><a href="neural-networks-slides.pdf">Slides as a PDF, without marks</a></li><li><a href="surrogate-models.html">Next in this topic: Surrogate Models</a></li>
     <li><a href="https://github.com/kursatkara/open-aerodynamics/issues/new?title=Neural%20Networks%3A%20">Ask or report an error</a></li>
   </ol>
   <p class="note">Marks stay on this device, in this browser. Text and figures: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Code: <a href="https://github.com/kursatkara/open-aerodynamics/blob/master/LICENSE">MIT</a>.</p>
@@ -241,6 +241,7 @@
 <p class="pfoot"><span>Neural Networks · Open Aerodynamics</span><span>13</span></p></section></div>
 </div></div>
 <p class="finish"><button type="button" class="btn" id="bDone" aria-pressed="false">Mark this section as finished</button><span class="note">Kept in this browser only.</span></p>
+
 <nav class="beside" aria-label="Sections before and after"><a class="was" href="autoencoders.html"><small>Previous</small>Autoencoders</a><a class="next" href="surrogate-models.html"><small>Next</small>Surrogate Models</a></nav>
 <div id="slides" hidden>
 <div class="sheet"><section class="slide title" id="s-title" aria-label="Neural networks">
@@ -362,6 +363,7 @@
   <div class="set"><h2>Light or dark</h2><div class="seg" id="lookTheme" role="group" aria-label="Light or dark"><button type="button" class="btn" data-v="">Like the device</button><button type="button" class="btn" data-v="light">Light</button><button type="button" class="btn" data-v="dark">Dark</button></div></div>
   <div class="set" id="lookFlow"><h2>Notes</h2><div class="seg" id="lookLayout" role="group" aria-label="Layout of the notes"><button type="button" class="btn" data-v="flow">One continuous page</button><button type="button" class="btn" data-v="pages">Separate pages</button></div></div>
   <label class="on"><input type="checkbox" id="lookPdf">Use this design in saved PDFs too</label>
+  <label class="on"><input type="checkbox" id="lookKeys">Single letters choose the tools (P for the pen), and / opens the search</label>
   <p class="note">Figures keep their own colors, because red and blue stand for high and low pressure. The size of the text follows the − and + buttons, so that your marks stay on the same words.</p>
 </section>
 <div class="toast" id="toast" role="status" hidden></div>
@@ -376,6 +378,6 @@
 <script type="application/json" id="data">{"slug":"neural-networks","title":"Neural Networks","near":{"n-idea":"s-title","s-title":"n-idea","s-idea":"n-idea","n-neuron":"s-neuron","s-neuron":"n-neuron","s-net":"n-neuron","n-train":"s-train","s-train":"n-train","s-example1":"n-train","n-chain":"s-example2","s-example2":"n-chain","n-test":"s-example2","n-gap":"s-starts","s-starts":"n-gap","s-gap":"n-gap","n-explore":"s-live","s-live":"n-explore","n-can":"s-can","s-can":"n-can","n-back":"s-back","s-back":"n-back","s-waves":"n-back","s-summary":"n-back","s-board":"n-back","n-practice1":"s-board","n-practice2":"s-board","n-practice3":"s-board","n-reference":"s-board"},"pdf":{"notes":"neural-networks-notes.pdf?v=6aa11910","slides":"neural-networks-slides.pdf?v=79c5f634"},"map":"../assets/neural-networks.map.json?v=fedda1d8","lib":"../assets/pdf-lib.min.js?v=72c052d9"}</script>
 
 <dialog class="find" id="find" aria-label="Search"><form method="dialog"><input type="search" id="q" aria-label="Search topics, pages and playgrounds" placeholder="Search topics, pages and playgrounds" autocomplete="off" spellcheck="false"><button class="btn">Close</button></form><p class="note" id="found" role="status"></p><ol id="hits"></ol></dialog>
-<script src="../assets/neural-networks.js?v=92ca7c7e"></script>
+<script src="../assets/neural-networks.js?v=31631dad"></script>
 </body>
 </html>

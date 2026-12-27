@@ -22,10 +22,10 @@
 <link rel="manifest" href="../manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="Open Aerodynamics">
 <script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);var k=JSON.parse(localStorage.getItem("oa-look")||"{}");if(k.look)document.documentElement.setAttribute("data-look",k.look);if(k.lines)document.documentElement.setAttribute("data-lines",k.lines);}catch(e){}</script>
-<link rel="stylesheet" href="../assets/style.css?v=191f525b">
+<link rel="stylesheet" href="../assets/style.css?v=cc11b236">
 <link rel="stylesheet" href="../assets/math.css?v=92e9394e">
 </head>
-<body class="reader" data-part="7" data-here="Topics" data-search="assets/search.js?v=670b1bee" data-words="assets/search-text.js?v=a639a4b8">
+<body class="reader" data-part="7" data-here="Topics" data-search="assets/search.js?v=1845cc7d" data-words="assets/search-text.js?v=d1a9cfc3">
 <a class="skip" href="#main">Skip to the content</a>
 <header class="bar">
   <a class="brand" href="../index.html" aria-label="Open Aerodynamics, home"><img src="../assets/icon.svg" alt="" width="30" height="30"><span>Open Aerodynamics</span></a>
@@ -40,7 +40,7 @@
   <ol data-view="slides" hidden><li><a href="#s-title">Jet and Rotor Noise</a></li><li><a href="#s-gutin">The tones of a rotor</a></li><li><a href="#s-example1">Example 1</a></li><li><a href="#s-quiet">How a rotor becomes quieter</a></li><li><a href="#s-live">Live: blades and tip speed</a></li><li><a href="#s-jet">The noise of a jet</a></li><li><a href="#s-two">Graduate: two sources in a jet</a></li><li><a href="#s-supersonic">Graduate: supersonic jets</a></li><li><a href="#s-interaction">Graduate: blades and vanes</a></li><li><a href="#s-simulation">Graduate: computing jet noise</a></li><li><a href="#s-summary">Summary</a></li><li><a href="#s-board">Empty slide</a></li></ol>
   <h2>Go on with</h2>
   <ol>
-    <li><a href="#n-practice1">Practice problems</a></li><li><a href="../playgrounds/rotor-noise.html">Playground</a></li><li><a href="https://colab.research.google.com/github/kursatkara/open-aerodynamics/blob/master/notebooks/jet-and-rotor-noise.ipynb">Colab notebook</a></li><li><a href="jet-and-rotor-noise-notes.pdf">Notes as a PDF, without marks</a></li><li><a href="jet-and-rotor-noise-slides.pdf">Slides as a PDF, without marks</a></li><li><a href="sound-from-flow.html">Before: Sound from Flow</a></li>
+    <li><a href="#n-practice1">Practice problems</a></li><li><a href="../playgrounds/rotor-noise.html">Playground</a></li><li><a href="https://colab.research.google.com/github/kursatkara/open-aerodynamics/blob/master/notebooks/jet-and-rotor-noise.ipynb">Colab notebook</a></li><li><a href="jet-and-rotor-noise-notes.pdf">Notes as a PDF, without marks</a></li><li><a href="jet-and-rotor-noise-slides.pdf">Slides as a PDF, without marks</a></li><li><a href="sound-from-flow.html">Before in this topic: Sound from Flow</a></li>
     <li><a href="https://github.com/kursatkara/open-aerodynamics/issues/new?title=Jet%20and%20Rotor%20Noise%3A%20">Ask or report an error</a></li>
   </ol>
   <p class="note">Marks stay on this device, in this browser. Text and figures: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Code: <a href="https://github.com/kursatkara/open-aerodynamics/blob/master/LICENSE">MIT</a>.</p>
@@ -233,6 +233,7 @@
 <p class="pfoot"><span>Jet and Rotor Noise · Open Aerodynamics</span><span>13</span></p></section></div>
 </div></div>
 <p class="finish"><button type="button" class="btn" id="bDone" aria-pressed="false">Mark this section as finished</button><span class="note">Kept in this browser only.</span></p>
+
 <nav class="beside" aria-label="Sections before and after"><a class="was" href="sound-from-flow.html"><small>Previous</small>Sound from Flow</a><a class="next" href="separation-control.html"><small>Next</small>Delaying Separation</a></nav>
 <div id="slides" hidden>
 <div class="sheet"><section class="slide title" id="s-title" aria-label="Jet and Rotor Noise">
@@ -350,6 +351,7 @@
   <div class="set"><h2>Light or dark</h2><div class="seg" id="lookTheme" role="group" aria-label="Light or dark"><button type="button" class="btn" data-v="">Like the device</button><button type="button" class="btn" data-v="light">Light</button><button type="button" class="btn" data-v="dark">Dark</button></div></div>
   <div class="set" id="lookFlow"><h2>Notes</h2><div class="seg" id="lookLayout" role="group" aria-label="Layout of the notes"><button type="button" class="btn" data-v="flow">One continuous page</button><button type="button" class="btn" data-v="pages">Separate pages</button></div></div>
   <label class="on"><input type="checkbox" id="lookPdf">Use this design in saved PDFs too</label>
+  <label class="on"><input type="checkbox" id="lookKeys">Single letters choose the tools (P for the pen), and / opens the search</label>
   <p class="note">Figures keep their own colors, because red and blue stand for high and low pressure. The size of the text follows the − and + buttons, so that your marks stay on the same words.</p>
 </section>
 <div class="toast" id="toast" role="status" hidden></div>
@@ -364,6 +366,6 @@
 <script type="application/json" id="data">{"slug":"jet-and-rotor-noise","title":"Jet and Rotor Noise","near":{"n-idea":"s-title","s-title":"n-idea","n-gutin":"s-gutin","s-gutin":"n-gutin","s-example1":"n-gutin","n-quiet":"s-quiet","s-quiet":"n-quiet","n-explore":"s-live","s-live":"n-explore","n-jet":"s-jet","s-jet":"n-jet","n-two":"s-two","s-two":"n-two","n-supersonic":"s-supersonic","s-supersonic":"n-supersonic","n-interaction":"s-interaction","s-interaction":"n-interaction","n-simulation":"s-simulation","s-simulation":"n-simulation","s-summary":"n-simulation","s-board":"n-simulation","n-practice1":"s-board","n-practice2":"s-board","n-practice3":"s-board","n-reference":"s-board"},"pdf":{"notes":"jet-and-rotor-noise-notes.pdf?v=b669ce71","slides":"jet-and-rotor-noise-slides.pdf?v=b409262b"},"map":"../assets/jet-and-rotor-noise.map.json?v=c6191dc6","lib":"../assets/pdf-lib.min.js?v=72c052d9"}</script>
 
 <dialog class="find" id="find" aria-label="Search"><form method="dialog"><input type="search" id="q" aria-label="Search topics, pages and playgrounds" placeholder="Search topics, pages and playgrounds" autocomplete="off" spellcheck="false"><button class="btn">Close</button></form><p class="note" id="found" role="status"></p><ol id="hits"></ol></dialog>
-<script src="../assets/jet-and-rotor-noise.js?v=155a96f9"></script>
+<script src="../assets/jet-and-rotor-noise.js?v=3f7b0ebb"></script>
 </body>
 </html>

@@ -5,7 +5,8 @@
    "aoa",
    "alpha",
    "incidence",
-   "angle of incidence"
+   "angle of incidence",
+   "α"
   ],
   "says": "The angle between the freestream and the chord line.",
   "at": "airfoil-shapes-and-forces#n-idea"
@@ -35,7 +36,8 @@
    "cl",
    "coefficient of lift",
    "lift equation",
-   "lift formula"
+   "lift formula",
+   "c l"
   ],
   "says": "The lift divided by the dynamic pressure and an area. For an airfoil, the lift per unit span divided by the dynamic pressure and the chord.",
   "at": "airfoil-shapes-and-forces#n-coefficients"
@@ -46,7 +48,8 @@
    "cd",
    "coefficient of drag",
    "drag equation",
-   "drag formula"
+   "drag formula",
+   "c d"
   ],
   "says": "The drag divided by the dynamic pressure and an area. For an airfoil, the drag per unit span divided by the dynamic pressure and the chord.",
   "at": "airfoil-shapes-and-forces#n-coefficients"
@@ -63,7 +66,8 @@
  {
   "term": "Pressure coefficient",
   "also": [
-   "cp"
+   "cp",
+   "c p"
   ],
   "says": "The difference between the local pressure and that of the freestream, divided by the dynamic pressure.",
   "at": "elementary-flows#n-cp"
@@ -203,7 +207,10 @@
    "swept wings",
    "wing sweep",
    "sweep",
-   "sweepback"
+   "sweepback",
+   "wing sweep",
+   "sweep",
+   "λ"
   ],
   "says": "A wing whose tips lie behind its root (or, rarely, ahead of it). Sweep delays the drag rise at high speed.",
   "at": "vortex-lattice-and-swept-wings#n-sweep"
@@ -211,7 +218,8 @@
  {
   "term": "Reynolds number",
   "also": [
-   "re"
+   "re",
+   "inertia and viscosity"
   ],
   "says": "Density times speed times length, divided by the viscosity. It compares the inertia of the air with friction.",
   "at": "similarity-and-atmosphere#n-numbers"
@@ -223,7 +231,9 @@
    "kinematic viscosity",
    "viscous",
    "internal friction",
-   "shear stress"
+   "shear stress",
+   "μ",
+   "mu"
   ],
   "says": "The friction inside a fluid. When one layer slides over another, the friction force per area is the viscosity times the change of the speed per distance across the layers.",
   "at": "similarity-and-atmosphere#n-dimension"
@@ -232,7 +242,8 @@
   "term": "Mach number",
   "also": [
    "ma",
-   "speed relative to sound"
+   "speed relative to sound",
+   "m"
   ],
   "says": "The speed of the flow divided by the local speed of sound.",
   "at": "similarity-and-atmosphere#n-numbers"
@@ -316,14 +327,17 @@
   "term": "Streamline",
   "also": [
    "streamlines",
-   "stream function"
+   "stream function",
+   "pathline",
+   "streakline"
   ],
-  "says": "A line that is parallel to the velocity at each of its points.",
+  "says": "A line that is parallel to the velocity at each of its points. In steady flow it is also the path of the air.",
   "at": "vorticity-and-circulation#n-potential"
  },
  {
   "term": "Circulation",
   "also": [
+   "Γ",
    "gamma"
   ],
   "says": "The sum of the velocity along a closed curve. Clockwise is positive on this site.",
@@ -359,7 +373,8 @@
  {
   "term": "Boundary layer",
   "also": [
-   "bl"
+   "bl",
+   "δ"
   ],
   "says": "The thin layer at a wall in which friction slows the air.",
   "at": "laminar-boundary-layers#n-idea"
@@ -469,5 +484,56 @@
   ],
   "says": "Flight at rest. The thrust of the rotor equals the weight.",
   "at": "rotor-momentum-theory#n-hover"
+ },
+ {
+  "term": "Ratio of specific heats",
+  "also": [
+   "γ",
+   "gamma",
+   "heat capacity ratio"
+  ],
+  "says": "The specific heat at constant pressure divided by that at constant volume, 1.4 for air at usual temperatures.",
+  "at": "isentropic-flow#n-gas"
+ },
+ {
+  "term": "Vortex sheet",
+  "also": [
+   "γ",
+   "vortex sheet strength"
+  ],
+  "says": "Vortices spread along a line. Its strength is the circulation per length, equal to the jump of the velocity across the sheet.",
+  "at": "thin-airfoil-theory#n-sheet"
+ },
+ {
+  "term": "Density",
+  "also": [
+   "ρ",
+   "rho",
+   "air density"
+  ],
+  "says": "The mass of the air per volume, 1.225 kg/m³ at sea level in the standard atmosphere.",
+  "at": "similarity-and-atmosphere#n-atmosphere"
+ },
+ {
+  "term": "Prandtl–Meyer function",
+  "also": [
+   "ν m",
+   "ν",
+   "nu m",
+   "prandtl-meyer angle"
+  ],
+  "says": "The angle through which a flow at Mach 1 turns while it expands to a given Mach number.",
+  "at": "oblique-shocks-expansion-waves#n-expansion"
+ },
+ {
+  "term": "k–ω model",
+  "also": [
+   "k ω",
+   "k omega",
+   "sst",
+   "two-equation model"
+  ],
+  "says": "A RANS model with one equation for the kinetic energy k of the turbulence and one for a rate ω that sets its scale.",
+  "at": "rans-les-dns#n-rans"
  }
 ]

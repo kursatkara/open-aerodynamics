@@ -22,10 +22,10 @@
 <link rel="manifest" href="../manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="Open Aerodynamics">
 <script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);var k=JSON.parse(localStorage.getItem("oa-look")||"{}");if(k.look)document.documentElement.setAttribute("data-look",k.look);if(k.lines)document.documentElement.setAttribute("data-lines",k.lines);}catch(e){}</script>
-<link rel="stylesheet" href="../assets/style.css?v=191f525b">
+<link rel="stylesheet" href="../assets/style.css?v=cc11b236">
 <link rel="stylesheet" href="../assets/math.css?v=92e9394e">
 </head>
-<body class="reader" data-part="3" data-here="Topics" data-search="assets/search.js?v=670b1bee" data-words="assets/search-text.js?v=a639a4b8">
+<body class="reader" data-part="3" data-here="Topics" data-search="assets/search.js?v=1845cc7d" data-words="assets/search-text.js?v=d1a9cfc3">
 <a class="skip" href="#main">Skip to the content</a>
 <header class="bar">
   <a class="brand" href="../index.html" aria-label="Open Aerodynamics, home"><img src="../assets/icon.svg" alt="" width="30" height="30"><span>Open Aerodynamics</span></a>
@@ -40,7 +40,7 @@
   <ol data-view="slides" hidden><li><a href="#s-title">Airfoil shapes and forces</a></li><li><a href="#s-naca">The NACA recipe</a></li><li><a href="#s-example1">Example 1</a></li><li><a href="#s-forces">From stress to force</a></li><li><a href="#s-components">Lift and drag</a></li><li><a href="#s-coefficients">Coefficients</a></li><li><a href="#s-example2">Example 2</a></li><li><a href="#s-live">Live: pressure on an airfoil</a></li><li><a href="#s-moment">Two special points</a></li><li><a href="#s-example3">Example 3</a></li><li><a href="#s-data">Measured characteristics</a></li><li><a href="#s-example4">Example 4</a></li><li><a href="#s-farfield">Drag from the wake</a></li><li><a href="#s-recap">What we know now</a></li></ol>
   <h2>Go on with</h2>
   <ol>
-    <li><a href="#n-practice1">Practice problems</a></li><li><a href="../playgrounds/airfoil-forces.html">Playground</a></li><li><a href="https://colab.research.google.com/github/kursatkara/open-aerodynamics/blob/master/notebooks/airfoil-shapes-and-forces.ipynb">Colab notebook</a></li><li><a href="airfoil-shapes-and-forces-notes.pdf">Notes as a PDF, without marks</a></li><li><a href="airfoil-shapes-and-forces-slides.pdf">Slides as a PDF, without marks</a></li><li><a href="circulation-and-kutta-condition.html">Next: Circulation and the Kutta Condition</a></li>
+    <li><a href="#n-practice1">Practice problems</a></li><li><a href="../playgrounds/airfoil-forces.html">Playground</a></li><li><a href="https://colab.research.google.com/github/kursatkara/open-aerodynamics/blob/master/notebooks/airfoil-shapes-and-forces.ipynb">Colab notebook</a></li><li><a href="airfoil-shapes-and-forces-notes.pdf">Notes as a PDF, without marks</a></li><li><a href="airfoil-shapes-and-forces-slides.pdf">Slides as a PDF, without marks</a></li><li><a href="circulation-and-kutta-condition.html">Next in the MAE 3293 path: Circulation and the Kutta Condition</a></li><li><a href="circulation-and-kutta-condition.html">Next in this topic: Circulation and the Kutta Condition</a></li>
     <li><a href="https://github.com/kursatkara/open-aerodynamics/issues/new?title=Airfoil%20Shapes%20and%20Forces%3A%20">Ask or report an error</a></li>
   </ol>
   <p class="note">Marks stay on this device, in this browser. Text and figures: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Code: <a href="https://github.com/kursatkara/open-aerodynamics/blob/master/LICENSE">MIT</a>.</p>
@@ -302,6 +302,7 @@
 <p class="pfoot"><span>Airfoil Shapes and Forces · Open Aerodynamics</span><span>19</span></p></section></div>
 </div></div>
 <p class="finish"><button type="button" class="btn" id="bDone" aria-pressed="false">Mark this section as finished</button><span class="note">Kept in this browser only.</span></p>
+<p class="inpath" data-path="mae-3293"><b>In the <a class="inl" href="../paths/mae-3293.html">MAE 3293 path</a></b>, step 7 of 23. Before: <a class="inl" href="lifting-cylinder.html">The Lifting Cylinder</a> · Next: <a class="inl" href="circulation-and-kutta-condition.html">Circulation and the Kutta Condition</a></p>
 <nav class="beside" aria-label="Sections before and after"><a class="was" href="complex-potential.html"><small>Previous</small>Complex Potential and Conformal Mapping</a><a class="next" href="circulation-and-kutta-condition.html"><small>Next</small>Circulation and the Kutta Condition</a></nav>
 <div id="slides" hidden>
 <div class="sheet"><section class="slide title" id="s-title" aria-label="Airfoil shapes and forces">
@@ -445,6 +446,7 @@
   <div class="set"><h2>Light or dark</h2><div class="seg" id="lookTheme" role="group" aria-label="Light or dark"><button type="button" class="btn" data-v="">Like the device</button><button type="button" class="btn" data-v="light">Light</button><button type="button" class="btn" data-v="dark">Dark</button></div></div>
   <div class="set" id="lookFlow"><h2>Notes</h2><div class="seg" id="lookLayout" role="group" aria-label="Layout of the notes"><button type="button" class="btn" data-v="flow">One continuous page</button><button type="button" class="btn" data-v="pages">Separate pages</button></div></div>
   <label class="on"><input type="checkbox" id="lookPdf">Use this design in saved PDFs too</label>
+  <label class="on"><input type="checkbox" id="lookKeys">Single letters choose the tools (P for the pen), and / opens the search</label>
   <p class="note">Figures keep their own colors, because red and blue stand for high and low pressure. The size of the text follows the − and + buttons, so that your marks stay on the same words.</p>
 </section>
 <div class="toast" id="toast" role="status" hidden></div>
@@ -463,6 +465,6 @@
 <script type="application/json" id="data">{"slug":"airfoil-shapes-and-forces","title":"Airfoil Shapes and Forces","near":{"n-idea":"s-title","s-title":"n-idea","n-questions":"s-title","n-photo":"s-title","n-shape":"s-naca","s-naca":"n-shape","n-example1":"s-example1","s-example1":"n-example1","n-forces":"s-forces","s-forces":"n-forces","s-components":"n-forces","n-coefficients":"s-coefficients","s-coefficients":"n-coefficients","s-example2":"n-coefficients","n-explore":"s-live","s-live":"n-explore","n-moment":"s-moment","s-moment":"n-moment","s-example3":"n-moment","n-data":"s-data","s-data":"n-data","s-example4":"n-data","n-farfield":"s-example4","n-farlift":"s-farfield","s-farfield":"n-farlift","n-judge":"s-farfield","n-practice1":"s-farfield","n-practice2":"s-farfield","n-practice3":"s-farfield","n-practice4":"s-farfield","n-practice-design":"s-recap","s-recap":"n-practice-design","n-reference":"s-recap"},"pdf":{"notes":"airfoil-shapes-and-forces-notes.pdf?v=4f49cea8","slides":"airfoil-shapes-and-forces-slides.pdf?v=c6e90f17"},"map":"../assets/airfoil-shapes-and-forces.map.json?v=b6fcd263","lib":"../assets/pdf-lib.min.js?v=72c052d9"}</script>
 
 <dialog class="find" id="find" aria-label="Search"><form method="dialog"><input type="search" id="q" aria-label="Search topics, pages and playgrounds" placeholder="Search topics, pages and playgrounds" autocomplete="off" spellcheck="false"><button class="btn">Close</button></form><p class="note" id="found" role="status"></p><ol id="hits"></ol></dialog>
-<script src="../assets/airfoil-shapes-and-forces.js?v=e2505aa6"></script>
+<script src="../assets/airfoil-shapes-and-forces.js?v=690090a8"></script>
 </body>
 </html>

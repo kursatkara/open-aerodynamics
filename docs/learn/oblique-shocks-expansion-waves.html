@@ -22,10 +22,10 @@
 <link rel="manifest" href="../manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="Open Aerodynamics">
 <script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);var k=JSON.parse(localStorage.getItem("oa-look")||"{}");if(k.look)document.documentElement.setAttribute("data-look",k.look);if(k.lines)document.documentElement.setAttribute("data-lines",k.lines);}catch(e){}</script>
-<link rel="stylesheet" href="../assets/style.css?v=191f525b">
+<link rel="stylesheet" href="../assets/style.css?v=cc11b236">
 <link rel="stylesheet" href="../assets/math.css?v=92e9394e">
 </head>
-<body class="reader" data-part="6" data-here="Topics" data-search="assets/search.js?v=670b1bee" data-words="assets/search-text.js?v=a639a4b8">
+<body class="reader" data-part="6" data-here="Topics" data-search="assets/search.js?v=1845cc7d" data-words="assets/search-text.js?v=d1a9cfc3">
 <a class="skip" href="#main">Skip to the content</a>
 <header class="bar">
   <a class="brand" href="../index.html" aria-label="Open Aerodynamics, home"><img src="../assets/icon.svg" alt="" width="30" height="30"><span>Open Aerodynamics</span></a>
@@ -40,7 +40,7 @@
   <ol data-view="slides" hidden><li><a href="#s-title">Oblique shocks and expansion waves</a></li><li><a href="#s-normal">Only the normal part counts</a></li><li><a href="#s-tbm">The angle relation</a></li><li><a href="#s-chart">Live: the angle chart</a></li><li><a href="#s-example1">Example 1</a></li><li><a href="#s-example2">Example 2</a></li><li><a href="#s-expansion">The Prandtl–Meyer function</a></li><li><a href="#s-fan">The fan</a></li><li><a href="#s-corner">Live: one corner</a></li><li><a href="#s-example3">Example 3</a></li><li><a href="#s-reflection">Reflection from a wall</a></li><li><a href="#s-example4">Example 4</a></li><li><a href="#s-polar">Live: shocks that cross</a></li><li><a href="#s-dual">Graduate: regular or Mach reflection</a></li><li><a href="#s-weak">Graduate: weak waves</a></li><li><a href="#s-summary">Summary</a></li><li><a href="#s-board">Empty slide</a></li></ol>
   <h2>Go on with</h2>
   <ol>
-    <li><a href="#n-practice1">Practice problems</a></li><li><a href="../playgrounds/oblique-shocks-expansion-fans.html">Playground</a></li><li><a href="https://colab.research.google.com/github/kursatkara/open-aerodynamics/blob/master/notebooks/oblique-shocks-expansion-waves.ipynb">Colab notebook</a></li><li><a href="oblique-shocks-expansion-waves-notes.pdf">Notes as a PDF, without marks</a></li><li><a href="oblique-shocks-expansion-waves-slides.pdf">Slides as a PDF, without marks</a></li><li><a href="normal-shock-waves.html">Before: Normal Shock Waves</a></li><li><a href="nozzles-and-wind-tunnels.html">Next: Nozzles and Supersonic Wind Tunnels</a></li>
+    <li><a href="#n-practice1">Practice problems</a></li><li><a href="../playgrounds/oblique-shocks-expansion-fans.html">Playground</a></li><li><a href="https://colab.research.google.com/github/kursatkara/open-aerodynamics/blob/master/notebooks/oblique-shocks-expansion-waves.ipynb">Colab notebook</a></li><li><a href="oblique-shocks-expansion-waves-notes.pdf">Notes as a PDF, without marks</a></li><li><a href="oblique-shocks-expansion-waves-slides.pdf">Slides as a PDF, without marks</a></li><li><a href="nozzles-and-wind-tunnels.html">Next in the MAE 3293 path: Nozzles and Supersonic Wind Tunnels</a></li><li><a href="normal-shock-waves.html">Before in this topic: Normal Shock Waves</a></li><li><a href="nozzles-and-wind-tunnels.html">Next in this topic: Nozzles and Supersonic Wind Tunnels</a></li>
     <li><a href="https://github.com/kursatkara/open-aerodynamics/issues/new?title=Oblique%20Shocks%20and%20Expansion%20Waves%3A%20">Ask or report an error</a></li>
   </ol>
   <p class="note">Marks stay on this device, in this browser. Text and figures: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Code: <a href="https://github.com/kursatkara/open-aerodynamics/blob/master/LICENSE">MIT</a>.</p>
@@ -277,6 +277,7 @@
 <p class="pfoot"><span>Oblique Shocks and Expansion Waves · Open Aerodynamics</span><span>16</span></p></section></div>
 </div></div>
 <p class="finish"><button type="button" class="btn" id="bDone" aria-pressed="false">Mark this section as finished</button><span class="note">Kept in this browser only.</span></p>
+<p class="inpath" data-path="mae-3293"><b>In the <a class="inl" href="../paths/mae-3293.html">MAE 3293 path</a></b>, step 15 of 23. Before: <a class="inl" href="normal-shock-waves.html">Normal Shock Waves</a> · Next: <a class="inl" href="nozzles-and-wind-tunnels.html">Nozzles and Supersonic Wind Tunnels</a></p>
 <nav class="beside" aria-label="Sections before and after"><a class="was" href="normal-shock-waves.html"><small>Previous</small>Normal Shock Waves</a><a class="next" href="nozzles-and-wind-tunnels.html"><small>Next</small>Nozzles and Supersonic Wind Tunnels</a></nav>
 <div id="slides" hidden>
 <div class="sheet"><section class="slide title" id="s-title" aria-label="Oblique shocks and expansion waves">
@@ -412,6 +413,7 @@
   <div class="set"><h2>Light or dark</h2><div class="seg" id="lookTheme" role="group" aria-label="Light or dark"><button type="button" class="btn" data-v="">Like the device</button><button type="button" class="btn" data-v="light">Light</button><button type="button" class="btn" data-v="dark">Dark</button></div></div>
   <div class="set" id="lookFlow"><h2>Notes</h2><div class="seg" id="lookLayout" role="group" aria-label="Layout of the notes"><button type="button" class="btn" data-v="flow">One continuous page</button><button type="button" class="btn" data-v="pages">Separate pages</button></div></div>
   <label class="on"><input type="checkbox" id="lookPdf">Use this design in saved PDFs too</label>
+  <label class="on"><input type="checkbox" id="lookKeys">Single letters choose the tools (P for the pen), and / opens the search</label>
   <p class="note">Figures keep their own colors, because red and blue stand for high and low pressure. The size of the text follows the − and + buttons, so that your marks stay on the same words.</p>
 </section>
 <div class="toast" id="toast" role="status" hidden></div>
@@ -430,6 +432,6 @@
 <script type="application/json" id="data">{"slug":"oblique-shocks-expansion-waves","title":"Oblique Shocks and Expansion Waves","near":{"n-idea":"s-title","s-title":"n-idea","n-normal":"s-normal","s-normal":"n-normal","s-tbm":"n-normal","n-chart":"s-chart","s-chart":"n-chart","n-examples":"s-example1","s-example1":"n-examples","s-example2":"n-examples","n-expansion":"s-expansion","s-expansion":"n-expansion","s-fan":"n-expansion","n-corner":"s-corner","s-corner":"n-corner","s-example3":"n-corner","n-reflection":"s-reflection","s-reflection":"n-reflection","s-example4":"n-reflection","n-crossing":"s-polar","s-polar":"n-crossing","n-dual":"s-dual","s-dual":"n-dual","n-weak":"s-weak","s-weak":"n-weak","s-summary":"n-weak","s-board":"n-weak","n-judge":"s-board","n-practice1":"s-board","n-practice2":"s-board","n-practice3":"s-board","n-practice4":"s-board","n-reference":"s-board"},"pdf":{"notes":"oblique-shocks-expansion-waves-notes.pdf?v=e5021df7","slides":"oblique-shocks-expansion-waves-slides.pdf?v=3b23ed86"},"map":"../assets/oblique-shocks-expansion-waves.map.json?v=509b786e","lib":"../assets/pdf-lib.min.js?v=72c052d9"}</script>
 
 <dialog class="find" id="find" aria-label="Search"><form method="dialog"><input type="search" id="q" aria-label="Search topics, pages and playgrounds" placeholder="Search topics, pages and playgrounds" autocomplete="off" spellcheck="false"><button class="btn">Close</button></form><p class="note" id="found" role="status"></p><ol id="hits"></ol></dialog>
-<script src="../assets/oblique-shocks-expansion-waves.js?v=2e5781ae"></script>
+<script src="../assets/oblique-shocks-expansion-waves.js?v=3e423ffa"></script>
 </body>
 </html>

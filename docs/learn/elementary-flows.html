@@ -22,10 +22,10 @@
 <link rel="manifest" href="../manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="Open Aerodynamics">
 <script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);var k=JSON.parse(localStorage.getItem("oa-look")||"{}");if(k.look)document.documentElement.setAttribute("data-look",k.look);if(k.lines)document.documentElement.setAttribute("data-lines",k.lines);}catch(e){}</script>
-<link rel="stylesheet" href="../assets/style.css?v=191f525b">
+<link rel="stylesheet" href="../assets/style.css?v=cc11b236">
 <link rel="stylesheet" href="../assets/math.css?v=92e9394e">
 </head>
-<body class="reader" data-part="2" data-here="Topics" data-search="assets/search.js?v=670b1bee" data-words="assets/search-text.js?v=a639a4b8">
+<body class="reader" data-part="2" data-here="Topics" data-search="assets/search.js?v=1845cc7d" data-words="assets/search-text.js?v=d1a9cfc3">
 <a class="skip" href="#main">Skip to the content</a>
 <header class="bar">
   <a class="brand" href="../index.html" aria-label="Open Aerodynamics, home"><img src="../assets/icon.svg" alt="" width="30" height="30"><span>Open Aerodynamics</span></a>
@@ -40,7 +40,7 @@
   <ol data-view="slides" hidden><li><a href="#s-title">Elementary flows</a></li><li><a href="#s-cp">The pressure coefficient</a></li><li><a href="#s-table">The four elementary flows</a></li><li><a href="#s-half">A source in a stream</a></li><li><a href="#s-live">Live: half-body and oval</a></li><li><a href="#s-images">Walls by images</a></li><li><a href="#s-example4">Example 4</a></li><li><a href="#s-three">Three dimensions</a></li><li><a href="#s-boundary">Sources on the surface</a></li><li><a href="#s-summary">Summary</a></li><li><a href="#s-blank">Work space</a></li></ol>
   <h2>Go on with</h2>
   <ol>
-    <li><a href="#n-practice1">Practice problems</a></li><li><a href="../playgrounds/potential-flow-builder.html">Playground</a></li><li><a href="https://colab.research.google.com/github/kursatkara/open-aerodynamics/blob/master/notebooks/elementary-flows.ipynb">Colab notebook</a></li><li><a href="elementary-flows-notes.pdf">Notes as a PDF, without marks</a></li><li><a href="elementary-flows-slides.pdf">Slides as a PDF, without marks</a></li><li><a href="lifting-cylinder.html">Next: The Lifting Cylinder</a></li>
+    <li><a href="#n-practice1">Practice problems</a></li><li><a href="../playgrounds/potential-flow-builder.html">Playground</a></li><li><a href="https://colab.research.google.com/github/kursatkara/open-aerodynamics/blob/master/notebooks/elementary-flows.ipynb">Colab notebook</a></li><li><a href="elementary-flows-notes.pdf">Notes as a PDF, without marks</a></li><li><a href="elementary-flows-slides.pdf">Slides as a PDF, without marks</a></li><li><a href="lifting-cylinder.html">Next in the MAE 3293 path: The Lifting Cylinder</a></li><li><a href="lifting-cylinder.html">Next in this topic: The Lifting Cylinder</a></li>
     <li><a href="https://github.com/kursatkara/open-aerodynamics/issues/new?title=Elementary%20Flows%3A%20">Ask or report an error</a></li>
   </ol>
   <p class="note">Marks stay on this device, in this browser. Text and figures: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Code: <a href="https://github.com/kursatkara/open-aerodynamics/blob/master/LICENSE">MIT</a>.</p>
@@ -255,6 +255,7 @@
 <p class="pfoot"><span>Elementary Flows · Open Aerodynamics</span><span>14</span></p></section></div>
 </div></div>
 <p class="finish"><button type="button" class="btn" id="bDone" aria-pressed="false">Mark this section as finished</button><span class="note">Kept in this browser only.</span></p>
+<p class="inpath" data-path="mae-3293"><b>In the <a class="inl" href="../paths/mae-3293.html">MAE 3293 path</a></b>, step 5 of 23. Before: <a class="inl" href="wind-tunnels-and-measurement.html">Wind Tunnels and Measurement</a> · Next: <a class="inl" href="lifting-cylinder.html">The Lifting Cylinder</a></p>
 <nav class="beside" aria-label="Sections before and after"><a class="was" href="wind-tunnels-and-measurement.html"><small>Previous</small>Wind Tunnels and Measurement</a><a class="next" href="lifting-cylinder.html"><small>Next</small>The Lifting Cylinder</a></nav>
 <div id="slides" hidden>
 <div class="sheet"><section class="slide title" id="s-title" aria-label="Elementary flows">
@@ -387,6 +388,7 @@
   <div class="set"><h2>Light or dark</h2><div class="seg" id="lookTheme" role="group" aria-label="Light or dark"><button type="button" class="btn" data-v="">Like the device</button><button type="button" class="btn" data-v="light">Light</button><button type="button" class="btn" data-v="dark">Dark</button></div></div>
   <div class="set" id="lookFlow"><h2>Notes</h2><div class="seg" id="lookLayout" role="group" aria-label="Layout of the notes"><button type="button" class="btn" data-v="flow">One continuous page</button><button type="button" class="btn" data-v="pages">Separate pages</button></div></div>
   <label class="on"><input type="checkbox" id="lookPdf">Use this design in saved PDFs too</label>
+  <label class="on"><input type="checkbox" id="lookKeys">Single letters choose the tools (P for the pen), and / opens the search</label>
   <p class="note">Figures keep their own colors, because red and blue stand for high and low pressure. The size of the text follows the − and + buttons, so that your marks stay on the same words.</p>
 </section>
 <div class="toast" id="toast" role="status" hidden></div>
@@ -402,6 +404,6 @@
 <script type="application/json" id="data">{"slug":"elementary-flows","title":"Elementary Flows","near":{"n-idea":"s-title","s-title":"n-idea","n-cp":"s-cp","s-cp":"n-cp","n-laplace":"s-table","s-table":"n-laplace","n-halfbody":"s-half","s-half":"n-halfbody","n-explore":"s-live","s-live":"n-explore","n-closed":"s-live","n-images":"s-images","s-images":"n-images","s-example4":"n-images","n-three":"s-example4","n-boundary":"s-three","s-three":"n-boundary","s-boundary":"n-boundary","s-summary":"n-boundary","s-blank":"n-boundary","n-judge":"s-blank","n-practice1":"s-blank","n-practice2":"s-blank","n-practice3":"s-blank","n-reference":"s-blank"},"pdf":{"notes":"elementary-flows-notes.pdf?v=f47d66e3","slides":"elementary-flows-slides.pdf?v=ce582add"},"map":"../assets/elementary-flows.map.json?v=8f8699a9","lib":"../assets/pdf-lib.min.js?v=72c052d9"}</script>
 
 <dialog class="find" id="find" aria-label="Search"><form method="dialog"><input type="search" id="q" aria-label="Search topics, pages and playgrounds" placeholder="Search topics, pages and playgrounds" autocomplete="off" spellcheck="false"><button class="btn">Close</button></form><p class="note" id="found" role="status"></p><ol id="hits"></ol></dialog>
-<script src="../assets/elementary-flows.js?v=c8e91bf8"></script>
+<script src="../assets/elementary-flows.js?v=f12158f7"></script>
 </body>
 </html>

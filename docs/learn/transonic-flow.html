@@ -22,10 +22,10 @@
 <link rel="manifest" href="../manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="Open Aerodynamics">
 <script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);var k=JSON.parse(localStorage.getItem("oa-look")||"{}");if(k.look)document.documentElement.setAttribute("data-look",k.look);if(k.lines)document.documentElement.setAttribute("data-lines",k.lines);}catch(e){}</script>
-<link rel="stylesheet" href="../assets/style.css?v=191f525b">
+<link rel="stylesheet" href="../assets/style.css?v=cc11b236">
 <link rel="stylesheet" href="../assets/math.css?v=92e9394e">
 </head>
-<body class="reader" data-part="6" data-here="Topics" data-search="assets/search.js?v=670b1bee" data-words="assets/search-text.js?v=a639a4b8">
+<body class="reader" data-part="6" data-here="Topics" data-search="assets/search.js?v=1845cc7d" data-words="assets/search-text.js?v=d1a9cfc3">
 <a class="skip" href="#main">Skip to the content</a>
 <header class="bar">
   <a class="brand" href="../index.html" aria-label="Open Aerodynamics, home"><img src="../assets/icon.svg" alt="" width="30" height="30"><span>Open Aerodynamics</span></a>
@@ -40,7 +40,7 @@
   <ol data-view="slides" hidden><li><a href="#s-title">Compressibility corrections and transonic flow</a></li><li><a href="#s-rule">The Prandtl–Glauert rule</a></li><li><a href="#s-example1">Example 1</a></li><li><a href="#s-critical">Live: the critical Mach number</a></li><li><a href="#s-example2">Example 2</a></li><li><a href="#s-transonic">Live: a transonic airfoil</a></li><li><a href="#s-rise">The drag rise</a></li><li><a href="#s-example3">Examples 3 and 4</a></li><li><a href="#s-tsd">Graduate: transonic small disturbances</a></li><li><a href="#s-buffet">Graduate: shock and boundary layer</a></li><li><a href="#s-summary">Summary</a></li><li><a href="#s-board">Empty slide</a></li></ol>
   <h2>Go on with</h2>
   <ol>
-    <li><a href="#n-practice1">Practice problems</a></li><li><a href="../playgrounds/compressibility-corrections.html">Playground</a></li><li><a href="https://colab.research.google.com/github/kursatkara/open-aerodynamics/blob/master/notebooks/transonic-flow.ipynb">Colab notebook</a></li><li><a href="transonic-flow-notes.pdf">Notes as a PDF, without marks</a></li><li><a href="transonic-flow-slides.pdf">Slides as a PDF, without marks</a></li><li><a href="supersonic-airfoils.html">Before: Supersonic Airfoils</a></li><li><a href="conical-flow-characteristics.html">Next: Conical Flow and the Method of Characteristics</a></li>
+    <li><a href="#n-practice1">Practice problems</a></li><li><a href="../playgrounds/compressibility-corrections.html">Playground</a></li><li><a href="https://colab.research.google.com/github/kursatkara/open-aerodynamics/blob/master/notebooks/transonic-flow.ipynb">Colab notebook</a></li><li><a href="transonic-flow-notes.pdf">Notes as a PDF, without marks</a></li><li><a href="transonic-flow-slides.pdf">Slides as a PDF, without marks</a></li><li><a href="supersonic-airfoils.html">Next in the MAE 3293 path: Supersonic Airfoils</a></li><li><a href="supersonic-airfoils.html">Before in this topic: Supersonic Airfoils</a></li><li><a href="conical-flow-characteristics.html">Next in this topic: Conical Flow and the Method of Characteristics</a></li>
     <li><a href="https://github.com/kursatkara/open-aerodynamics/issues/new?title=Compressibility%20Corrections%20and%20Transonic%20Flow%3A%20">Ask or report an error</a></li>
   </ol>
   <p class="note">Marks stay on this device, in this browser. Text and figures: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Code: <a href="https://github.com/kursatkara/open-aerodynamics/blob/master/LICENSE">MIT</a>.</p>
@@ -231,6 +231,7 @@
 <p class="pfoot"><span>Compressibility Corrections and Transonic Flow · Open Aerodynamics</span><span>13</span></p></section></div>
 </div></div>
 <p class="finish"><button type="button" class="btn" id="bDone" aria-pressed="false">Mark this section as finished</button><span class="note">Kept in this browser only.</span></p>
+<p class="inpath" data-path="mae-3293"><b>In the <a class="inl" href="../paths/mae-3293.html">MAE 3293 path</a></b>, step 17 of 23. Before: <a class="inl" href="nozzles-and-wind-tunnels.html">Nozzles and Supersonic Wind Tunnels</a> · Next: <a class="inl" href="supersonic-airfoils.html">Supersonic Airfoils</a></p>
 <nav class="beside" aria-label="Sections before and after"><a class="was" href="supersonic-airfoils.html"><small>Previous</small>Supersonic Airfoils</a><a class="next" href="conical-flow-characteristics.html"><small>Next</small>Conical Flow and the Method of Characteristics</a></nav>
 <div id="slides" hidden>
 <div class="sheet"><section class="slide title" id="s-title" aria-label="Compressibility corrections and transonic flow">
@@ -340,6 +341,7 @@
   <div class="set"><h2>Light or dark</h2><div class="seg" id="lookTheme" role="group" aria-label="Light or dark"><button type="button" class="btn" data-v="">Like the device</button><button type="button" class="btn" data-v="light">Light</button><button type="button" class="btn" data-v="dark">Dark</button></div></div>
   <div class="set" id="lookFlow"><h2>Notes</h2><div class="seg" id="lookLayout" role="group" aria-label="Layout of the notes"><button type="button" class="btn" data-v="flow">One continuous page</button><button type="button" class="btn" data-v="pages">Separate pages</button></div></div>
   <label class="on"><input type="checkbox" id="lookPdf">Use this design in saved PDFs too</label>
+  <label class="on"><input type="checkbox" id="lookKeys">Single letters choose the tools (P for the pen), and / opens the search</label>
   <p class="note">Figures keep their own colors, because red and blue stand for high and low pressure. The size of the text follows the − and + buttons, so that your marks stay on the same words.</p>
 </section>
 <div class="toast" id="toast" role="status" hidden></div>
@@ -357,6 +359,6 @@
 <script type="application/json" id="data">{"slug":"transonic-flow","title":"Compressibility Corrections and Transonic Flow","near":{"n-idea":"s-title","s-title":"n-idea","n-rule":"s-rule","s-rule":"n-rule","s-example1":"n-rule","n-critical":"s-critical","s-critical":"n-critical","s-example2":"n-critical","n-transonic":"s-transonic","s-transonic":"n-transonic","n-rise":"s-rise","s-rise":"n-rise","s-example3":"n-rise","n-tsd":"s-tsd","s-tsd":"n-tsd","n-buffet":"s-buffet","s-buffet":"n-buffet","s-summary":"n-buffet","s-board":"n-buffet","n-judge":"s-board","n-practice1":"s-board","n-practice2":"s-board","n-practice3":"s-board","n-practice4":"s-board","n-reference":"s-board"},"pdf":{"notes":"transonic-flow-notes.pdf?v=4ff7f48a","slides":"transonic-flow-slides.pdf?v=ccea4710"},"map":"../assets/transonic-flow.map.json?v=f1f8f2c6","lib":"../assets/pdf-lib.min.js?v=72c052d9"}</script>
 
 <dialog class="find" id="find" aria-label="Search"><form method="dialog"><input type="search" id="q" aria-label="Search topics, pages and playgrounds" placeholder="Search topics, pages and playgrounds" autocomplete="off" spellcheck="false"><button class="btn">Close</button></form><p class="note" id="found" role="status"></p><ol id="hits"></ol></dialog>
-<script src="../assets/transonic-flow.js?v=1e1e3fdc"></script>
+<script src="../assets/transonic-flow.js?v=cd0cd5ad"></script>
 </body>
 </html>

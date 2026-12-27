@@ -22,10 +22,10 @@
 <link rel="manifest" href="../manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="Open Aerodynamics">
 <script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);var k=JSON.parse(localStorage.getItem("oa-look")||"{}");if(k.look)document.documentElement.setAttribute("data-look",k.look);if(k.lines)document.documentElement.setAttribute("data-lines",k.lines);}catch(e){}</script>
-<link rel="stylesheet" href="../assets/style.css?v=191f525b">
+<link rel="stylesheet" href="../assets/style.css?v=cc11b236">
 <link rel="stylesheet" href="../assets/math.css?v=92e9394e">
 </head>
-<body class="reader" data-part="1" data-here="Topics" data-search="assets/search.js?v=670b1bee" data-words="assets/search-text.js?v=a639a4b8">
+<body class="reader" data-part="1" data-here="Topics" data-search="assets/search.js?v=1845cc7d" data-words="assets/search-text.js?v=d1a9cfc3">
 <a class="skip" href="#main">Skip to the content</a>
 <header class="bar">
   <a class="brand" href="../index.html" aria-label="Open Aerodynamics, home"><img src="../assets/icon.svg" alt="" width="30" height="30"><span>Open Aerodynamics</span></a>
@@ -40,7 +40,7 @@
   <ol data-view="slides" hidden><li><a href="#s-title">Conservation laws</a></li><li><a href="#s-laws">Mass and momentum</a></li><li><a href="#s-plate">The drag of a plate</a></li><li><a href="#s-example1">Example 1</a></li><li><a href="#s-bernoulli">Bernoulli’s equation</a></li><li><a href="#s-disk">The propeller as a disk</a></li><li><a href="#s-live">Live: the actuator disk</a></li><li><a href="#s-example2">Example 2</a></li><li><a href="#s-ns">Graduate: the Navier–Stokes equations</a></li><li><a href="#s-channel">Graduate: an exact solution</a></li><li><a href="#s-recap">What we know now</a></li><li><a href="#s-board">Empty slide</a></li></ol>
   <h2>Go on with</h2>
   <ol>
-    <li><a href="#n-practice1">Practice problems</a></li><li><a href="../playgrounds/pitot-tube-venturi.html">Playground</a></li><li><a href="https://colab.research.google.com/github/kursatkara/open-aerodynamics/blob/master/notebooks/conservation-laws.ipynb">Colab notebook</a></li><li><a href="conservation-laws-notes.pdf">Notes as a PDF, without marks</a></li><li><a href="conservation-laws-slides.pdf">Slides as a PDF, without marks</a></li><li><a href="similarity-and-atmosphere.html">Before: Similarity and the Atmosphere</a></li><li><a href="vorticity-and-circulation.html">Next: Vorticity and Circulation</a></li>
+    <li><a href="#n-practice1">Practice problems</a></li><li><a href="../playgrounds/pitot-tube-venturi.html">Playground</a></li><li><a href="https://colab.research.google.com/github/kursatkara/open-aerodynamics/blob/master/notebooks/conservation-laws.ipynb">Colab notebook</a></li><li><a href="conservation-laws-notes.pdf">Notes as a PDF, without marks</a></li><li><a href="conservation-laws-slides.pdf">Slides as a PDF, without marks</a></li><li><a href="vorticity-and-circulation.html">Next in the MAE 3293 path: Vorticity and Circulation</a></li><li><a href="similarity-and-atmosphere.html">Before in this topic: Similarity and the Atmosphere</a></li><li><a href="vorticity-and-circulation.html">Next in this topic: Vorticity and Circulation</a></li>
     <li><a href="https://github.com/kursatkara/open-aerodynamics/issues/new?title=Conservation%20Laws%3A%20">Ask or report an error</a></li>
   </ol>
   <p class="note">Marks stay on this device, in this browser. Text and figures: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Code: <a href="https://github.com/kursatkara/open-aerodynamics/blob/master/LICENSE">MIT</a>.</p>
@@ -289,6 +289,7 @@
 <p class="pfoot"><span>Conservation Laws · Open Aerodynamics</span><span>17</span></p></section></div>
 </div></div>
 <p class="finish"><button type="button" class="btn" id="bDone" aria-pressed="false">Mark this section as finished</button><span class="note">Kept in this browser only.</span></p>
+<p class="inpath" data-path="mae-3293"><b>In the <a class="inl" href="../paths/mae-3293.html">MAE 3293 path</a></b>, step 2 of 23. Before: <a class="inl" href="similarity-and-atmosphere.html">Similarity and the Atmosphere</a> · Next: <a class="inl" href="vorticity-and-circulation.html">Vorticity and Circulation</a></p>
 <nav class="beside" aria-label="Sections before and after"><a class="was" href="similarity-and-atmosphere.html"><small>Previous</small>Similarity and the Atmosphere</a><a class="next" href="vorticity-and-circulation.html"><small>Next</small>Vorticity and Circulation</a></nav>
 <div id="slides" hidden>
 <div class="sheet"><section class="slide title" id="s-title" aria-label="Conservation laws">
@@ -444,6 +445,7 @@
   <div class="set"><h2>Light or dark</h2><div class="seg" id="lookTheme" role="group" aria-label="Light or dark"><button type="button" class="btn" data-v="">Like the device</button><button type="button" class="btn" data-v="light">Light</button><button type="button" class="btn" data-v="dark">Dark</button></div></div>
   <div class="set" id="lookFlow"><h2>Notes</h2><div class="seg" id="lookLayout" role="group" aria-label="Layout of the notes"><button type="button" class="btn" data-v="flow">One continuous page</button><button type="button" class="btn" data-v="pages">Separate pages</button></div></div>
   <label class="on"><input type="checkbox" id="lookPdf">Use this design in saved PDFs too</label>
+  <label class="on"><input type="checkbox" id="lookKeys">Single letters choose the tools (P for the pen), and / opens the search</label>
   <p class="note">Figures keep their own colors, because red and blue stand for high and low pressure. The size of the text follows the − and + buttons, so that your marks stay on the same words.</p>
 </section>
 <div class="toast" id="toast" role="status" hidden></div>
@@ -460,6 +462,6 @@
 <script type="application/json" id="data">{"slug":"conservation-laws","title":"Conservation Laws","near":{"n-idea":"s-title","s-title":"n-idea","n-questions":"s-title","n-photo":"s-title","n-duct":"s-title","n-mass":"s-laws","s-laws":"n-mass","n-plate":"s-plate","s-plate":"n-plate","s-example1":"n-plate","n-bernoulli":"s-bernoulli","s-bernoulli":"n-bernoulli","n-disk":"s-bernoulli","n-explore":"s-disk","s-disk":"n-explore","s-live":"n-explore","s-example2":"n-explore","n-ns":"s-example2","n-channel":"s-ns","s-ns":"n-channel","s-channel":"n-channel","s-recap":"n-channel","s-board":"n-channel","n-judge":"s-board","n-practice1":"s-board","n-practice2":"s-board","n-practice3":"s-board","n-practice-design":"s-board","n-reference":"s-board"},"pdf":{"notes":"conservation-laws-notes.pdf?v=9692d175","slides":"conservation-laws-slides.pdf?v=7e0a891f"},"map":"../assets/conservation-laws.map.json?v=23211932","lib":"../assets/pdf-lib.min.js?v=72c052d9"}</script>
 
 <dialog class="find" id="find" aria-label="Search"><form method="dialog"><input type="search" id="q" aria-label="Search topics, pages and playgrounds" placeholder="Search topics, pages and playgrounds" autocomplete="off" spellcheck="false"><button class="btn">Close</button></form><p class="note" id="found" role="status"></p><ol id="hits"></ol></dialog>
-<script src="../assets/conservation-laws.js?v=d8aa53ce"></script>
+<script src="../assets/conservation-laws.js?v=a3d9eb80"></script>
 </body>
 </html>
