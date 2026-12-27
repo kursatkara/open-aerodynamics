@@ -15,8 +15,9 @@
 <div id="notes"><div id="roll">
 {{notes}}
 </div></div>
-<p class="finish"><button type="button" class="btn" id="bDone" aria-pressed="false">Mark this section as finished</button><span class="note">Kept in this browser only.</span></p>
+<p class="finish"><button type="button" class="btn" id="bDone" aria-pressed="false">Mark this section as read</button><span class="note">Kept in this browser only.</span></p>
 {{in_path}}
+{{cite}}
 {{steps}}
 <div id="slides" hidden>
 {{slides}}
@@ -42,7 +43,7 @@
   <button type="button" class="btn pen-only" id="bRedo" aria-label="Redo" title="Redo"></button>
   <span class="sep pen-only"></span>
   <button type="button" class="btn deck-only" id="bPrev" aria-label="Previous slide"></button>
-  <span class="pos" id="pos" aria-live="off"></span>
+  <span class="posname" id="posName" aria-hidden="true"></span><span class="pos" id="pos" aria-live="off"></span>
   <button type="button" class="btn deck-only" id="bNext" aria-label="Next slide"></button>
   <button type="button" class="btn deck-only pen-only" id="bAdd" aria-label="Add an empty slide" title="Add an empty slide after this one (N)"></button>
   <span class="sep"></span>
