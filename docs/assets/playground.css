@@ -18,6 +18,7 @@
 .fig .stage svg{min-width:0}
 .stage svg text{white-space:pre;user-select:none;-webkit-user-select:none}
 .stage canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.stage .reach{fill:transparent;cursor:grab;touch-action:none}
 .stage .grip{fill:var(--panel);stroke:var(--accent);stroke-width:4;cursor:grab;touch-action:none}
 .stage .grip.on{fill:var(--accent);cursor:grabbing}
 .playtip{position:absolute;z-index:2;width:max-content;max-width:min(560px,92vw);background:var(--panel);border:1px solid var(--ink);border-top:3px solid var(--accent);padding:10px 14px;display:flex;flex-direction:column;gap:6px;cursor:default;box-shadow:0 4px 18px rgb(0 0 0/.18)}
@@ -30,7 +31,17 @@
 .playctl{display:flex;flex-direction:column;gap:14px}
 .playctl .ctl label{display:block}
 .playctl .ctl input[type=text]{width:100%;font-family:var(--f-num);font-size:15px;padding:5px 6px;border:1px solid var(--mach);border-radius:0;background:var(--soft);color:var(--ink)}
-.playbad{color:var(--bad)}
+.playbad{color:var(--bad)}.playctl .ctl .playbad:empty,#pg_link:empty{display:none}.playctl .playbad{margin:4px 0 0}
+.playctl .fields{display:flex;flex-direction:column;gap:8px}.playctl .fields:empty{display:none}.playctl .fields .ctl{display:grid;grid-template-columns:minmax(0,1fr) 76px;gap:0 8px;align-items:center}.playctl .fields .ctl label{font-size:14px}.playctl .fields .ctl .playbad{grid-column:1/-1}
+.playctl .fields input{width:100%;font-family:var(--f-num);font-size:15px;padding:5px 6px;border:1px solid var(--mach);border-radius:0;background:var(--soft);color:var(--ink)}
+#pg_link{overflow-wrap:anywhere}
+.sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+/* a limit of the theory that the present values pass */
+.playwarn{border-left:4px solid var(--bad);background:color-mix(in srgb,var(--bad) 7%,transparent);padding:8px 14px;font-size:15.5px;display:flex;flex-direction:column;gap:6px}.playwarn[hidden]{display:none}.playwarn p{margin:0}
+/* the model, its limits and the values as text */
+.playtext{display:grid;grid-template-columns:minmax(0,1fr);gap:24px 48px;align-items:start}.playtext>div{display:flex;flex-direction:column;gap:10px;min-width:0}.playtext p{margin:0;overflow-wrap:break-word}.playtext h2:not(:first-child){margin-top:14px}
+.vals caption{text-align:left;font-weight:600;font-size:14px;padding:8px 0 4px}.vals th[scope=row]{font:inherit;color:inherit;font-weight:400}.vals td{font-family:var(--f-num);overflow-wrap:break-word}.vals th[scope=col]{font-size:13px}
+@media (min-width:1000px){.playtext{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}}
 #pg_large{display:none}
 @media (max-width:860px){.playctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}}
 @media (max-width:920px){.stage{min-width:0}}

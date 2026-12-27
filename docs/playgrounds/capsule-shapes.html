@@ -23,7 +23,7 @@
 <meta name="apple-mobile-web-app-title" content="Open Aerodynamics">
 <script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);var k=JSON.parse(localStorage.getItem("oa-look")||"{}");if(k.look)document.documentElement.setAttribute("data-look",k.look);if(k.lines)document.documentElement.setAttribute("data-lines",k.lines);}catch(e){}</script>
 <link rel="stylesheet" href="../assets/style.css?v=ca8226c2">
-<link rel="stylesheet" href="../assets/playground.css?v=2397101b">
+<link rel="stylesheet" href="../assets/playground.css?v=5443b35c">
 </head>
 <body data-part="10" data-here="Playgrounds" data-search="assets/search.js?v=1845cc7d" data-words="assets/search-text.js?v=d1a9cfc3">
 <a class="skip" href="#main">Skip to the content</a>
@@ -60,7 +60,10 @@
                 <div class="playtip" id="pg_tip" role="status" hidden></div>
               </div>
             </div>
-            <p class="note" id="pg_note"></p>
+            <p class="note" id="pg_note">The capsule trims at −7.3 degrees with a lift-to-drag ratio of 0.11. It is also stable with its back forward.</p>
+            <p class="sr" id="pg_said" role="status"></p>
+            <div class="playwarn" id="pg_warn" hidden></div>
+            <noscript><p class="note">The figure needs JavaScript. The values and results below do not.</p></noscript>
           </div>
           <aside class="rail" aria-label="Values">
             <div id="pg_controls" class="playctl"></div>
@@ -68,9 +71,28 @@
             <div class="sep"></div>
             <label class="check" id="pg_tracebox"><input type="checkbox" id="pg_trace"> Moving tracers</label>
             <button type="button" class="mini" id="pg_reset">Back to the first values</button>
+            <button type="button" class="mini" id="pg_copy">Copy a link to this case</button>
+            <p class="note" id="pg_link" role="status"></p>
           </aside>
         </div>
       </section>
+<section class="playtext" id="pg_text" aria-labelledby="h-model">
+  <div>
+    <h2 id="h-model">Model and limits</h2>
+    <p>The model: <span id="pg_model">modified Newtonian theory with C<sub>p,max</sub> = 1.84, in the plane of symmetry; no pressure on parts out of the stream. Red arrow: drag, blue: lift.</span></p>
+    <p>The boundary layer, the wake and the subsonic flow between shock and heat shield are left out. The theory is meant for high Mach numbers.</p>
+    <h2>Compared with</h2>
+    <p>For the Viking capsule the section compares <a class="inl" href="../learn/capsule-shapes-and-stability.html#n-tunnel">this theory with a wind-tunnel test</a>: axial force, drag and lift are close, and the stability is much too large.</p>
+    <p class="note">Status of the section <a href="../learn/capsule-shapes-and-stability.html">Capsule Shapes and Static Stability</a>: <a href="../about.html#status">Checked by calculation</a>. Results in its text were calculated a second time with separate code. Kursat Kara has not yet reviewed it.</p>
+  </div>
+  <div>
+    <h2>Example with the first values</h2>
+    <p>The capsule trims at −7.3 degrees with a lift-to-drag ratio of 0.11. It is also stable with its back forward.</p>
+    <table class="vals"><caption>Values and their ranges</caption><thead><tr><th scope="col">Value</th><th scope="col">First</th><th scope="col" class="now" hidden>Now</th><th scope="col">Range</th></tr></thead><tbody><tr><th scope="row">Half angle of the heat shield θ, degrees</th><td>70</td><td class="now" data-is="th" hidden></td><td>30 to 80</td></tr><tr><th scope="row">Nose radius / base radius</th><td>0.5</td><td class="now" data-is="b" hidden></td><td>0.1 to 1</td></tr><tr><th scope="row">Radius of the back end / base radius</th><td>0.4</td><td class="now" data-is="rb" hidden></td><td>0 to 0.95</td></tr><tr><th scope="row">Center of gravity behind the nose, x/d</th><td>0.25</td><td class="now" data-is="xc" hidden></td><td>0.05 to 0.8</td></tr><tr><th scope="row">Center of gravity off the axis, z/d</th><td>0.013</td><td class="now" data-is="zc" hidden></td><td>−0.05 to 0.05</td></tr><tr><th scope="row">Angle of attack α, degrees</th><td>10</td><td class="now" data-is="a" hidden></td><td>−180 to 180</td></tr></tbody></table>
+    <table class="vals"><caption>Results</caption><thead><tr><th scope="col">Result</th><th scope="col">First</th><th scope="col" class="now" hidden>Now</th></tr></thead><tbody id="pg_out"><tr data-name="C_D at this angle"><th scope="row">C<sub>D</sub> at this angle</th><td>1.564</td><td class="now" hidden></td></tr><tr data-name="C_L at this angle"><th scope="row">C<sub>L</sub> at this angle</th><td>−0.239</td><td class="now" hidden></td></tr><tr data-name="C_{Nα}, 1/rad"><th scope="row">C<sub>Nα</sub>, 1/rad</th><td>0.212</td><td class="now" hidden></td></tr><tr data-name="Center of pressure, x/d"><th scope="row">Center of pressure, x/d</th><td>1.04</td><td class="now" hidden></td></tr><tr data-name="C_{mα}, 1/rad"><th scope="row">C<sub>mα</sub>, 1/rad</th><td>−0.167</td><td class="now" hidden></td></tr><tr data-name="Trim, nose forward"><th scope="row">Trim, nose forward</th><td>−7.3°</td><td class="now" hidden></td></tr><tr data-name="L/D in this trim"><th scope="row">L/D in this trim</th><td>0.110</td><td class="now" hidden></td></tr><tr data-name="Stable backward?"><th scope="row">Stable backward?</th><td>yes</td><td class="now" hidden></td></tr></tbody></table>
+    <p class="note" id="pg_other" hidden></p>
+  </div>
+</section>
 <section aria-labelledby="h-more">
   <h2 id="h-more">Behind this figure</h2>
   <ul class="plain"><li><a href="../learn/capsule-shapes-and-stability.html">Capsule Shapes and Static Stability</a><span>The section with the derivation, examples and practice problems.</span></li><li><a href="../learn/capsule-shapes-and-stability.html#n-reference">Key equations</a><span>The relations used here, on one page.</span></li></ul>
@@ -80,6 +102,6 @@
 </main>
 
 <dialog class="find" id="find" aria-label="Search"><form method="dialog"><input type="search" id="q" aria-label="Search topics, pages and playgrounds" placeholder="Search topics, pages and playgrounds" autocomplete="off" spellcheck="false"><button class="btn">Close</button></form><p class="note" id="found" role="status"></p><ol id="hits"></ol></dialog>
-<script src="../assets/play-capsule-shapes.js?v=a5fa952d"></script>
+<script src="../assets/play-capsule-shapes.js?v=26f37e3a"></script>
 </body>
 </html>

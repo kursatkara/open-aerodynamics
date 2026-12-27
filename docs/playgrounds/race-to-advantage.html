@@ -23,7 +23,7 @@
 <meta name="apple-mobile-web-app-title" content="Open Aerodynamics">
 <script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);var k=JSON.parse(localStorage.getItem("oa-look")||"{}");if(k.look)document.documentElement.setAttribute("data-look",k.look);if(k.lines)document.documentElement.setAttribute("data-lines",k.lines);}catch(e){}</script>
 <link rel="stylesheet" href="../assets/style.css?v=ca8226c2">
-<link rel="stylesheet" href="../assets/playground.css?v=2397101b">
+<link rel="stylesheet" href="../assets/playground.css?v=5443b35c">
 </head>
 <body data-part="17" data-here="Playgrounds" data-search="assets/search.js?v=1845cc7d" data-words="assets/search-text.js?v=d1a9cfc3">
 <a class="skip" href="#main">Skip to the content</a>
@@ -60,7 +60,10 @@
                 <div class="playtip" id="pg_tip" role="status" hidden></div>
               </div>
             </div>
-            <p class="note" id="pg_note"></p>
+            <p class="note" id="pg_note">The quantum computer wins for problems that take the ordinary one longer than 50 min.</p>
+            <p class="sr" id="pg_said" role="status"></p>
+            <div class="playwarn" id="pg_warn" hidden></div>
+            <noscript><p class="note">The figure needs JavaScript. The values and results below do not.</p></noscript>
           </div>
           <aside class="rail" aria-label="Values">
             <div id="pg_controls" class="playctl"></div>
@@ -68,9 +71,28 @@
             <div class="sep"></div>
             <label class="check" id="pg_tracebox"><input type="checkbox" id="pg_trace"> Moving tracers</label>
             <button type="button" class="mini" id="pg_reset">Back to the first values</button>
+            <button type="button" class="mini" id="pg_copy">Copy a link to this case</button>
+            <p class="note" id="pg_link" role="status"></p>
           </aside>
         </div>
       </section>
+<section class="playtext" id="pg_text" aria-labelledby="h-model">
+  <div>
+    <h2 id="h-model">Model and limits</h2>
+    <p>The model: <span id="pg_model">Ordinary computer: 33 ns per evaluation and core, perfectly parallel. Loading: 1 µs per value. No errors, one quantum computer.</span></p>
+    <p>Error correction enters only through the time of one call. The numbers of future machines are guesses, and the crossing point moves with them.</p>
+    <h2>Compared with</h2>
+    <p>Not compared with a measurement. It is a count of operations.</p>
+    <p class="note">Status of the section <a href="../learn/quantum-advantage.html">Where Could a Quantum Computer Help?</a>: <a href="../about.html#status">Research preview</a>. Its numbers were checked by calculation. It describes recent research, in part from abstracts, or uses small simulations made for this site. Kursat Kara has not yet reviewed it.</p>
+  </div>
+  <div>
+    <h2>Example with the first values</h2>
+    <p>The quantum computer wins for problems that take the ordinary one longer than 50 min.</p>
+    <table class="vals"><caption>Values and their ranges</caption><thead><tr><th scope="col">Value</th><th scope="col">First</th><th scope="col" class="now" hidden>Now</th><th scope="col">Range</th></tr></thead><tbody><tr><th scope="row">Speedup</th><td>quadratic</td><td class="now" data-is="speed" hidden></td><td>quadratic, cubic, quartic, exponential</td></tr><tr><th scope="row">Time per quantum call, power of 10</th><td>−2</td><td class="now" data-is="tq" hidden></td><td>−6 to 0</td></tr><tr><th scope="row">Ordinary cores, power of 10</th><td>0</td><td class="now" data-is="cores" hidden></td><td>0 to 6</td></tr><tr><th scope="row">Answer</th><td>yes or no</td><td class="now" data-is="answer" hidden></td><td>yes or no, one number to 1%, the whole field to 1%</td></tr><tr><th scope="row">Data to load</th><td>nothing</td><td class="now" data-is="load" hidden></td><td>nothing, every value</td></tr></tbody></table>
+    <table class="vals"><caption>Results</caption><thead><tr><th scope="col">Result</th><th scope="col">First</th><th scope="col" class="now" hidden>Now</th></tr></thead><tbody id="pg_out"><tr data-name="Break-even after"><th scope="row">Break-even after</th><td>50 min</td><td class="now" hidden></td></tr><tr data-name="Size at break-even"><th scope="row">Size at break-even</th><td>10¹¹</td><td class="now" hidden></td></tr><tr data-name="Runs for the answer"><th scope="row">Runs for the answer</th><td>1</td><td class="now" hidden></td></tr><tr data-name="One quantum call"><th scope="row">One quantum call</th><td>10 ms</td><td class="now" hidden></td></tr></tbody></table>
+    <p class="note" id="pg_other" hidden></p>
+  </div>
+</section>
 <section aria-labelledby="h-more">
   <h2 id="h-more">Behind this figure</h2>
   <ul class="plain"><li><a href="../learn/quantum-advantage.html">Where Could a Quantum Computer Help?</a><span>The section with the derivation, examples and practice problems.</span></li><li><a href="../learn/quantum-advantage.html#n-reference">Key equations</a><span>The relations used here, on one page.</span></li></ul>
@@ -80,6 +102,6 @@
 </main>
 
 <dialog class="find" id="find" aria-label="Search"><form method="dialog"><input type="search" id="q" aria-label="Search topics, pages and playgrounds" placeholder="Search topics, pages and playgrounds" autocomplete="off" spellcheck="false"><button class="btn">Close</button></form><p class="note" id="found" role="status"></p><ol id="hits"></ol></dialog>
-<script src="../assets/play-race-to-advantage.js?v=7371d290"></script>
+<script src="../assets/play-race-to-advantage.js?v=f924ae5d"></script>
 </body>
 </html>

@@ -23,7 +23,7 @@
 <meta name="apple-mobile-web-app-title" content="Open Aerodynamics">
 <script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);var k=JSON.parse(localStorage.getItem("oa-look")||"{}");if(k.look)document.documentElement.setAttribute("data-look",k.look);if(k.lines)document.documentElement.setAttribute("data-lines",k.lines);}catch(e){}</script>
 <link rel="stylesheet" href="../assets/style.css?v=ca8226c2">
-<link rel="stylesheet" href="../assets/playground.css?v=2397101b">
+<link rel="stylesheet" href="../assets/playground.css?v=5443b35c">
 </head>
 <body data-part="9" data-here="Playgrounds" data-search="assets/search.js?v=1845cc7d" data-words="assets/search-text.js?v=d1a9cfc3">
 <a class="skip" href="#main">Skip to the content</a>
@@ -60,7 +60,10 @@
                 <div class="playtip" id="pg_tip" role="status" hidden></div>
               </div>
             </div>
-            <p class="note" id="pg_note"></p>
+            <p class="note" id="pg_note">This wave is largest at Re<sub>x</sub> = 8.7 million with N = 8.0.</p>
+            <p class="sr" id="pg_said" role="status"></p>
+            <div class="playwarn" id="pg_warn" hidden></div>
+            <noscript><p class="note">The figure needs JavaScript. The values and results below do not.</p></noscript>
           </div>
           <aside class="rail" aria-label="Values">
             <div id="pg_controls" class="playctl"></div>
@@ -68,9 +71,28 @@
             <div class="sep"></div>
             <label class="check" id="pg_tracebox"><input type="checkbox" id="pg_trace"> Moving tracers</label>
             <button type="button" class="mini" id="pg_reset">Back to the first values</button>
+            <button type="button" class="mini" id="pg_copy">Copy a link to this case</button>
+            <p class="note" id="pg_link" role="status"></p>
           </aside>
         </div>
       </section>
+<section class="playtext" id="pg_text" aria-labelledby="h-model">
+  <div>
+    <h2 id="h-model">Model and limits</h2>
+    <p>The model: <span id="pg_model">linear, locally parallel theory, waves along the stream, sharp cone, perfect gas, 60 K at the edge. Oblique waves are left out.</span></p>
+    <p>The start of the waves, their nonlinear growth and the noise of a tunnel are left out. The N factor says how much a wave has grown, not where transition happens.</p>
+    <h2>Compared with</h2>
+    <p>For a sharp cone at Mach 6 the section compares <a class="inl" href="../learn/mack-modes.html#n-compare">the N factor with a published calculation</a>. It is not compared with a measurement.</p>
+    <p class="note">Status of the section <a href="../learn/mack-modes.html">Mack Modes</a>: <a href="../about.html#status">Checked by calculation</a>. Results in its text were calculated a second time with separate code. Kursat Kara has not yet reviewed it.</p>
+  </div>
+  <div>
+    <h2>Example with the first values</h2>
+    <p>This wave is largest at Re<sub>x</sub> = 8.7 million with N = 8.0.</p>
+    <table class="vals"><caption>Values and their ranges</caption><thead><tr><th scope="col">Value</th><th scope="col">First</th><th scope="col" class="now" hidden>Now</th><th scope="col">Range</th></tr></thead><tbody><tr><th scope="row">Mach number at the edge</th><td>6</td><td class="now" data-is="M" hidden></td><td>3 to 8</td></tr><tr><th scope="row">Wall temperature / recovery temperature</th><td>1</td><td class="now" data-is="w" hidden></td><td>0.2 to 1</td></tr><tr><th scope="row">Frequency F, 10⁻⁴</th><td>1</td><td class="now" data-is="F" hidden></td><td>0.3 to 4</td></tr><tr><th scope="row">Place Re<sub>x</sub>, millions</th><td>6</td><td class="now" data-is="x" hidden></td><td>0.5 to 24</td></tr></tbody></table>
+    <table class="vals"><caption>Results</caption><thead><tr><th scope="col">Result</th><th scope="col">First</th><th scope="col" class="now" hidden>Now</th></tr></thead><tbody id="pg_out"><tr data-name="ωδ/uₑ here"><th scope="row">ωδ/uₑ here</th><td>2.76</td><td class="now" hidden></td></tr><tr data-name="Growth here, −αᵢδ"><th scope="row">Growth here, −αᵢδ</th><td>0.032</td><td class="now" hidden></td></tr><tr data-name="N here"><th scope="row">N here</th><td>6.5</td><td class="now" hidden></td></tr><tr data-name="Amplitude ratio"><th scope="row">Amplitude ratio</th><td>662</td><td class="now" hidden></td></tr><tr data-name="Largest N"><th scope="row">Largest N</th><td>8.0</td><td class="now" hidden></td></tr><tr data-name="at Reₓ"><th scope="row">at Re<sub>x</sub></th><td>8.7 × 10⁶</td><td class="now" hidden></td></tr><tr data-name="Envelope: N = 5"><th scope="row">Envelope: N = 5</th><td>4.1 × 10⁶</td><td class="now" hidden></td></tr><tr data-name="N = 10"><th scope="row">N = 10</th><td>11.0 × 10⁶</td><td class="now" hidden></td></tr><tr data-name="δ/ℓ"><th scope="row">δ/ℓ</th><td>19.5</td><td class="now" hidden></td></tr></tbody></table>
+    <p class="note" id="pg_other" hidden></p>
+  </div>
+</section>
 <section aria-labelledby="h-more">
   <h2 id="h-more">Behind this figure</h2>
   <ul class="plain"><li><a href="../learn/mack-modes.html">Mack Modes</a><span>The section with the derivation, examples and practice problems.</span></li><li><a href="../learn/mack-modes.html#n-reference">Key equations</a><span>The relations used here, on one page.</span></li></ul>
@@ -80,6 +102,6 @@
 </main>
 
 <dialog class="find" id="find" aria-label="Search"><form method="dialog"><input type="search" id="q" aria-label="Search topics, pages and playgrounds" placeholder="Search topics, pages and playgrounds" autocomplete="off" spellcheck="false"><button class="btn">Close</button></form><p class="note" id="found" role="status"></p><ol id="hits"></ol></dialog>
-<script src="../assets/play-mack-mode.js?v=15a44e6f"></script>
+<script src="../assets/play-mack-mode.js?v=6740a010"></script>
 </body>
 </html>

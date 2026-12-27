@@ -23,7 +23,7 @@
 <meta name="apple-mobile-web-app-title" content="Open Aerodynamics">
 <script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);var k=JSON.parse(localStorage.getItem("oa-look")||"{}");if(k.look)document.documentElement.setAttribute("data-look",k.look);if(k.lines)document.documentElement.setAttribute("data-lines",k.lines);}catch(e){}</script>
 <link rel="stylesheet" href="../assets/style.css?v=ca8226c2">
-<link rel="stylesheet" href="../assets/playground.css?v=2397101b">
+<link rel="stylesheet" href="../assets/playground.css?v=5443b35c">
 </head>
 <body data-part="1" data-here="Playgrounds" data-search="assets/search.js?v=1845cc7d" data-words="assets/search-text.js?v=d1a9cfc3">
 <a class="skip" href="#main">Skip to the content</a>
@@ -60,7 +60,10 @@
                 <div class="playtip" id="pg_tip" role="status" hidden></div>
               </div>
             </div>
-            <p class="note" id="pg_note"></p>
+            <p class="note" id="pg_note">V<sub>2</sub> = √(2Δp / ρ(1 − (A<sub>2</sub>/A<sub>1</sub>)²)) = 30.2 m/s, with ρ = 1.225 kg/m³. No losses, and no effect of the walls on the airfoil. Chord 0.30 m; heights and airfoil are not to scale. c<sub>l</sub> is from an inviscid panel method.</p>
+            <p class="sr" id="pg_said" role="status"></p>
+            <div class="playwarn" id="pg_warn" hidden></div>
+            <noscript><p class="note">The figure needs JavaScript. The values and results below do not.</p></noscript>
           </div>
           <aside class="rail" aria-label="Values">
             <div id="pg_controls" class="playctl"></div>
@@ -68,9 +71,28 @@
             <div class="sep"></div>
             <label class="check" id="pg_tracebox"><input type="checkbox" id="pg_trace"> Moving tracers</label>
             <button type="button" class="mini" id="pg_reset">Back to the first values</button>
+            <button type="button" class="mini" id="pg_copy">Copy a link to this case</button>
+            <p class="note" id="pg_link" role="status"></p>
           </aside>
         </div>
       </section>
+<section class="playtext" id="pg_text" aria-labelledby="h-model">
+  <div>
+    <h2 id="h-model">Model and limits</h2>
+    <p>The model: <span id="pg_model">incompressible, no losses, inviscid airfoil (no stall), wall effect on the airfoil left out. Heights and airfoil not to scale.</span></p>
+    <p>The boundary layers of the tunnel, its losses, the blockage by the model and the turbulence of the stream are left out. A real tunnel is calibrated with a Pitot tube.</p>
+    <h2>Compared with</h2>
+    <p>The tunnel itself is not compared with a measurement. The panel method behind the lift is compared with measured lift and pressures of the NACA 0012 in <a class="inl" href="../learn/thin-airfoil-theory.html#n-data">Thin Airfoil Theory</a> and <a class="inl" href="../learn/panel-methods.html#n-data">Panel Methods</a>. </p>
+    <p class="note">Status of the section <a href="../learn/similarity-and-atmosphere.html">Similarity and the Atmosphere</a>: <a href="../about.html#status">Checked by calculation</a>. Results in its text were calculated a second time with separate code. Kursat Kara has not yet reviewed it.</p>
+  </div>
+  <div>
+    <h2>Example with the first values</h2>
+    <p>V<sub>2</sub> = √(2Δp / ρ(1 − (A<sub>2</sub>/A<sub>1</sub>)²)) = 30.2 m/s, with ρ = 1.225 kg/m³. No losses, and no effect of the walls on the airfoil. Chord 0.30 m; heights and airfoil are not to scale. c<sub>l</sub> is from an inviscid panel method.</p>
+    <table class="vals"><caption>Values and their ranges</caption><thead><tr><th scope="col">Value</th><th scope="col">First</th><th scope="col" class="now" hidden>Now</th><th scope="col">Range</th></tr></thead><tbody><tr><th scope="row">Pressure drop p<sub>1</sub> − p<sub>2</sub>, Pa</th><td>550</td><td class="now" data-is="dp" hidden></td><td>0 to 8000</td></tr><tr><th scope="row">Contraction ratio A<sub>1</sub>/A<sub>2</sub></th><td>9</td><td class="now" data-is="cr" hidden></td><td>1.5 to 16</td></tr><tr><th scope="row">α, degrees</th><td>4</td><td class="now" data-is="a" hidden></td><td>−8 to 14</td></tr><tr><th scope="row">NACA airfoil, 4 or 5 digits</th><td>2412</td><td class="now" data-is="code" hidden></td><td>4 or 5 digits</td></tr></tbody></table>
+    <table class="vals"><caption>Results</caption><thead><tr><th scope="col">Result</th><th scope="col">First</th><th scope="col" class="now" hidden>Now</th></tr></thead><tbody id="pg_out"><tr data-name="Test-section speed V_2"><th scope="row">Test-section speed V<sub>2</sub></th><td>30.2 m/s</td><td class="now" hidden></td></tr><tr data-name="Settling chamber V_1"><th scope="row">Settling chamber V<sub>1</sub></th><td>3.4 m/s</td><td class="now" hidden></td></tr><tr data-name="Dynamic pressure q"><th scope="row">Dynamic pressure q</th><td>557 Pa</td><td class="now" hidden></td></tr><tr data-name="Mach number"><th scope="row">Mach number</th><td>0.089</td><td class="now" hidden></td></tr><tr data-name="Reynolds number"><th scope="row">Reynolds number</th><td>0.62 million</td><td class="now" hidden></td></tr><tr data-name="c_l, inviscid"><th scope="row">c<sub>l</sub>, inviscid</th><td>0.737</td><td class="now" hidden></td></tr><tr data-name="Lift per meter of span"><th scope="row">Lift per meter of span</th><td>123 N/m</td><td class="now" hidden></td></tr></tbody></table>
+    <p class="note" id="pg_other" hidden></p>
+  </div>
+</section>
 <section aria-labelledby="h-more">
   <h2 id="h-more">Behind this figure</h2>
   <ul class="plain"><li><a href="../learn/similarity-and-atmosphere.html">Similarity and the Atmosphere</a><span>The section with the derivation, examples and practice problems.</span></li><li><a href="../learn/similarity-and-atmosphere.html#n-reference">Key equations</a><span>The relations used here, on one page.</span></li></ul>
@@ -80,6 +102,6 @@
 </main>
 
 <dialog class="find" id="find" aria-label="Search"><form method="dialog"><input type="search" id="q" aria-label="Search topics, pages and playgrounds" placeholder="Search topics, pages and playgrounds" autocomplete="off" spellcheck="false"><button class="btn">Close</button></form><p class="note" id="found" role="status"></p><ol id="hits"></ol></dialog>
-<script src="../assets/play-low-speed-wind-tunnel.js?v=4a21748e"></script>
+<script src="../assets/play-low-speed-wind-tunnel.js?v=afad8155"></script>
 </body>
 </html>
