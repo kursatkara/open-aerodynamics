@@ -8,7 +8,7 @@
      mid(f, a, b)   an integral by the midpoint rule
      answers(l)     the answers of the practice problems, [[part 1, part 2], ...], to 0.06% or, with a second argument, that fraction
      node tools/check-numbers.js [slug]
-   The word start in place of a slug tests the pages "Start here", and tables the generated tables in src/shared (tools/numbers/tables.js). */
+   The word start in place of a slug tests the pages "Start here" and the bridges, models the page "Which model may I use?", and tables the generated tables in src/shared (tools/numbers/tables.js). */
 const fs = require('fs'), path = require('path'), { sections, reviews, dirOf, load, ROOT } = require('./build.js'), { abs } = Math, bad = []; let n = 0;
 for (const S of [...sections, ...reviews].filter(s => !process.argv[2] || s.slug === process.argv[2])) {
   const L = load(S), { v } = L, P = JSON.parse(fs.readFileSync(path.join(ROOT, dirOf(S), 'practice.json'), 'utf8')), asked = new Set();
@@ -23,7 +23,9 @@ if (!process.argv[2] || process.argv[2] === 'start') {      // the pages "Start 
   const { FIG, AF } = load(sections.find(S => S.slug === 'airfoil-shapes-and-forces')), { v, times } = require('../src/start/start.js')({ AF, FIG, FORCE: FIG.forces.FORCE });
   const near = (a, b, tol, s) => { n++; if (!(abs(a - b) <= tol)) bad.push(`start: ${s}: ${a}, expected ${b}`); }, shown = (k, x) => near(parseFloat(v[k].replace('−', '-')), x, 0.501 * 10 ** -(v[k].split('.')[1] || '').length, k);
   const mid = (f, a, b, N = 4000) => { let s = 0; const h = (b - a) / N; for (let i = 0; i < N; i++) s += f(a + (i + 0.5) * h); return s * h; };
+  { const { v: w, spread } = require('../src/start/bridges.js')({ FIG }), asked = new Set(), has = k => { asked.add(k); return parseFloat(w[k].replace('−', '-')); }; require('./numbers/bridges.js')({ near, mid, spread, shown: (k, x) => near(has(k), x, 0.501 * 10 ** -(w[k].split('.')[1] || '').length, k) }); const rest = Object.keys(w).filter(k => !asked.has(k)); if (rest.length) bad.push('bridges: no calculation of ' + rest.join(' ')); }
   require('./numbers/start.js')({ AF, near, shown, mid, extra: k => v[k] }); near(times.above < times.below - 0.05, true, 0, 'the air above the wing arrives first');
 }
+if (!process.argv[2] || process.argv[2] === 'models') require('./numbers/models.js')({ near: (a, b, tol, t) => { n++; if (!(abs(a - b) <= tol)) bad.push(`models: ${t}: ${a}, expected ${b}`); } });      // the page "Which model may I use?"
 if (!process.argv[2] || process.argv[2] === 'tables') { const seed = +(process.argv[3] || 1); require('./numbers/tables.js')({ seed, near: (a, b, tol, t) => { n++; if (!(abs(a - b) <= tol)) bad.push(`tables, seed ${seed}: ${t}: ${a}, expected ${b}`); } }); }
 if (bad.length) { console.error(bad.join('\n')); process.exit(1); } console.log(`check-numbers: ${n} comparisons passed`);

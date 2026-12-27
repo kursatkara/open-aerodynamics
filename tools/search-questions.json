@@ -60,6 +60,11 @@
   ["interactive oblique shock and expansion fan","playgrounds/oblique-shocks-expansion-fans"]
  ],
  "short": [
+  ["entropy","start/heat-work-and-entropy#n-entropy"],
+  ["standard deviation","start/averages-and-scatter#n-idea"],
+  ["eigenvalue","start/matrices-and-oscillations#n-idea"],
+  ["which model may I use","models"],
+  ["psf","models#units"],
   ["Γ","learn/vorticity-and-circulation#n-circulation"],
   ["γ","learn/isentropic-flow#n-gas"],
   ["α","learn/airfoil-shapes-and-forces#n-idea"],

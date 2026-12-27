@@ -2282,6 +2282,11 @@
   ],
   "tools": [
     [
+      "Which Model May I Use?",
+      "models.html",
+      "For each question a model, what it needs, where it holds, what it cannot say, and the next better one. With a table of units."
+    ],
+    [
       "Colab notebook: thin airfoil theory",
       "https://colab.research.google.com/github/kursatkara/open-aerodynamics/blob/master/notebooks/thin-airfoil-theory.ipynb",
       "Coefficients for any camber line, a discrete-vortex check, and exercises, in Python."
@@ -2391,6 +2396,26 @@
   "version": [
     "1.0.0",
     "2026-12-26"
+  ],
+  "bridges": [
+    {
+      "slug": "heat-work-and-entropy",
+      "title": "Heat, Work and Entropy",
+      "summary": "The first law for a moving gas, isentropic flow, and why a shock raises entropy.",
+      "more": ["isentropic-flow", "normal-shock-waves#n-second"]
+    },
+    {
+      "slug": "averages-and-scatter",
+      "title": "Averages and Scatter",
+      "summary": "Mean, standard deviation and correlation of a fluctuating velocity, and how sure a mean is.",
+      "more": ["turbulence-statistics", "trusting-a-simulation#n-error"]
+    },
+    {
+      "slug": "matrices-and-oscillations",
+      "title": "Matrices and Oscillations",
+      "summary": "Linear systems, eigenvalues, the SVD, and complex numbers for waves that grow or decay.",
+      "more": ["svd-and-pca", "dynamic-mode-decomposition"]
+    }
   ],
   "start": [
     {

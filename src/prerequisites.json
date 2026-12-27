@@ -1,6 +1,7 @@
 {
  "vorticity-and-circulation": {
-  "Conservation of mass": "conservation-laws#n-mass"
+  "Conservation of mass": "conservation-laws#n-mass",
+  "partial derivatives": "start/mathematics"
  },
  "wind-tunnels-and-measurement": {
   "Similarity": "similarity-and-atmosphere",
@@ -33,7 +34,8 @@
  },
  "panel-methods": {
   "The vortex sheet": "thin-airfoil-theory#n-sheet",
-  "the Kutta condition": "circulation-and-kutta-condition#n-kutta"
+  "the Kutta condition": "circulation-and-kutta-condition#n-kutta",
+  "systems of linear equations": "start/matrices-and-oscillations"
  },
  "real-airfoils": {
   "Lift and pressure from inviscid theory": "thin-airfoil-theory",
@@ -77,12 +79,14 @@
  },
  "isentropic-flow": {
   "Bernoulli’s equation": "conservation-laws#n-bernoulli",
-  "conservation of mass and momentum": "conservation-laws#n-mass"
+  "conservation of mass and momentum": "conservation-laws#n-mass",
+  "the first law of thermodynamics": "start/heat-work-and-entropy#n-flow"
  },
  "unsteady-airfoils": {
   "Thin airfoil theory": "thin-airfoil-theory",
   "the starting vortex": "circulation-and-kutta-condition#n-start",
-  "added mass": "lifting-cylinder#n-added"
+  "added mass": "lifting-cylinder#n-added",
+  "complex numbers for oscillations": "start/matrices-and-oscillations#n-complex"
  },
  "gusts": {
   "Lift slope": "thin-airfoil-theory#n-lift",
@@ -116,14 +120,16 @@
   "the section on ballistic entry": "ballistic-entry"
  },
  "dynamic-stability": {
-  "Static stability of capsules": "capsule-shapes-and-stability"
+  "Static stability of capsules": "capsule-shapes-and-stability",
+  "the free vibration of a mass on a spring with a damper": "start/matrices-and-oscillations#n-damped"
  },
  "damping-from-flight-data": {
   "The section on dynamic stability": "dynamic-stability",
   "the section on least squares": "least-squares"
  },
  "turbulence-statistics": {
-  "Turbulent boundary layers": "turbulent-boundary-layers"
+  "Turbulent boundary layers": "turbulent-boundary-layers",
+  "Mean and variance": "start/averages-and-scatter"
  },
  "rans-les-dns": {
   "Turbulence statistics and spectra": "turbulence-statistics"
@@ -134,10 +140,12 @@
  },
  "flow-over-a-flight-deck": {
   "Boundary layers and separation": "separation-and-drag-reduction",
-  "Bernoulli’s equation": "conservation-laws#n-bernoulli"
+  "Bernoulli’s equation": "conservation-laws#n-bernoulli",
+  "mean and standard deviation of a velocity": "start/averages-and-scatter"
  },
  "wind-over-the-deck": {
-  "The section on the flow over a flight deck": "flow-over-a-flight-deck"
+  "The section on the flow over a flight deck": "flow-over-a-flight-deck",
+  "standard deviation": "start/averages-and-scatter"
  },
  "helicopter-in-the-airwake": {
   "The two sections on ship airwakes": "wind-over-the-deck",
@@ -157,20 +165,25 @@
  "drones-in-urban-wind": {
   "Lift and drag coefficients": "airfoil-shapes-and-forces#n-coefficients",
   "the lift slope of a wing": "lifting-line-theory#n-aspect",
-  "The sections on rotors": "rotor-momentum-theory"
+  "The sections on rotors": "rotor-momentum-theory",
+  "standard deviation": "start/averages-and-scatter"
  },
  "least-squares": {
-  "the lift and drag coefficients of an airfoil": "airfoil-shapes-and-forces#n-coefficients"
+  "the lift and drag coefficients of an airfoil": "airfoil-shapes-and-forces#n-coefficients",
+  "Matrix multiplication": "start/matrices-and-oscillations"
  },
  "svd-and-pca": {
-  "least squares": "least-squares"
+  "least squares": "least-squares",
+  "Matrix multiplication": "start/matrices-and-oscillations"
  },
  "proper-orthogonal-decomposition": {
   "The SVD and principal components": "svd-and-pca"
  },
  "dynamic-mode-decomposition": {
   "Least squares": "least-squares",
-  "the SVD": "svd-and-pca"
+  "the SVD": "svd-and-pca",
+  "eigenvalues": "start/matrices-and-oscillations",
+  "complex numbers": "start/matrices-and-oscillations#n-complex"
  },
  "flow-from-sensors": {
   "Least squares": "least-squares",
@@ -178,10 +191,14 @@
   "proper orthogonal decomposition": "proper-orthogonal-decomposition"
  },
  "gaussian-processes": {
-  "Least squares": "least-squares"
+  "Least squares": "least-squares",
+  "the normal distribution": "start/averages-and-scatter#n-normal",
+  "matrices": "start/matrices-and-oscillations"
  },
  "bayesian-estimation": {
-  "Least squares": "least-squares"
+  "Least squares": "least-squares",
+  "the normal distribution": "start/averages-and-scatter#n-normal",
+  "the damped oscillator": "start/matrices-and-oscillations#n-damped"
  },
  "governing-equations": {
   "Least squares": "least-squares"
@@ -212,17 +229,20 @@
  "differentiable-solvers": {
   "Neural networks (the chain rule backward)": "neural-networks",
   "panel methods": "panel-methods",
-  "thin airfoil theory": "thin-airfoil-theory"
+  "thin airfoil theory": "thin-airfoil-theory",
+  "linear algebra": "start/matrices-and-oscillations"
  },
  "data-assimilation": {
   "Flow fields from a few sensors": "flow-from-sensors",
-  "Bayesian estimation": "bayesian-estimation"
+  "Bayesian estimation": "bayesian-estimation",
+  "Mean, variance and covariance": "start/averages-and-scatter#n-products"
  },
  "ai-agents": {
   "Laminar boundary layers": "laminar-boundary-layers"
  },
  "quantum-pde-solvers": {
-  "Qubits and measurement": "qubits-and-measurement"
+  "Qubits and measurement": "qubits-and-measurement",
+  "Eigenvalues, the condition number": "start/matrices-and-oscillations"
  },
  "quantum-lattice-boltzmann": {
   "Qubits and measurement": "qubits-and-measurement",
@@ -232,5 +252,17 @@
   "Qubits and measurement": "qubits-and-measurement",
   "quantum solvers": "quantum-pde-solvers",
   "lattice Boltzmann methods": "quantum-lattice-boltzmann"
+ },
+ "conservation-laws": {
+  "integrals over a surface": "start/mathematics"
+ },
+ "similarity-and-atmosphere": {
+  "the ideal gas": "start/heat-work-and-entropy"
+ },
+ "normal-shock-waves": {
+  "entropy": "start/heat-work-and-entropy#n-entropy"
+ },
+ "qubits-and-measurement": {
+  "Vectors, matrices": "start/matrices-and-oscillations"
  }
 }
