@@ -22,7 +22,7 @@
 <link rel="manifest" href="../manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="Open Aerodynamics">
 <script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);var k=JSON.parse(localStorage.getItem("oa-look")||"{}");if(k.look)document.documentElement.setAttribute("data-look",k.look);if(k.lines)document.documentElement.setAttribute("data-lines",k.lines);}catch(e){}</script>
-<link rel="stylesheet" href="../assets/style.css?v=cc11b236">
+<link rel="stylesheet" href="../assets/style.css?v=ca8226c2">
 <link rel="stylesheet" href="../assets/math.css?v=92e9394e">
 </head>
 <body class="reader begin" data-here="Start here" data-search="assets/search.js?v=1845cc7d" data-words="assets/search-text.js?v=d1a9cfc3">
@@ -100,7 +100,8 @@
 
 </div>
 </main>
-<div class="tools" id="tools" role="toolbar" aria-label="Pen and pages">
+<div class="tools" id="tools" role="toolbar" aria-label="Toolbox">
+  <button type="button" class="btn pen-only grip" id="bGrip" aria-label="Move the toolbox" title="Drag to another edge of the screen, or tap to choose"></button>
   <button type="button" class="btn pen-only" id="tPen" aria-label="Pen" title="Pen (P)"></button>
   <button type="button" class="btn pen-only" id="tPencil" aria-label="Pencil" title="Pencil (B)"></button>
   <button type="button" class="btn pen-only" id="tHl" aria-label="Highlighter" title="Highlighter (H)"></button>
@@ -110,6 +111,10 @@
   <button type="button" class="btn pen-only" id="tSelect" aria-label="Select marks" title="Select marks (V)"></button>
   <button type="button" class="btn pen-only" id="tLaser" aria-label="Laser pointer" title="Laser pointer (K)"></button>
   <button type="button" class="btn pen-only swatch" id="bColor" aria-label="Settings of this tool" title="Color, thickness and style" hidden><i></i></button>
+  <span class="sep pen-only"></span>
+  <button type="button" class="btn pen-only" id="bFig" aria-haspopup="dialog" aria-label="Aerodynamics figures" title="Aerodynamics figures (M)"></button>
+  <button type="button" class="btn pen-only" id="bEq" aria-haspopup="dialog" aria-label="Equation" title="Equation in LaTeX (Q)"></button>
+  <button type="button" class="btn pen-only" id="bPic" aria-label="Picture" title="Picture (I)"></button>
   <span class="sep pen-only"></span>
   <button type="button" class="btn pen-only" id="bUndo" aria-label="Undo" title="Undo"></button>
   <button type="button" class="btn pen-only" id="bRedo" aria-label="Redo" title="Redo"></button>
@@ -134,11 +139,12 @@
 </section>
 <div class="toast" id="toast" role="status" hidden></div>
 <input type="file" id="file" accept=".json,application/json" hidden aria-label="Backup of your work">
+<input type="file" id="picFile" accept="image/*" hidden aria-label="Picture to put on the page">
 <dialog id="dlg" aria-labelledby="dlgT"><h2 id="dlgT"></h2><button type="button" class="btn x" id="dlgX" aria-label="Close">✕</button><div id="dlgB"></div></dialog>
 
-<script type="application/json" id="data">{"slug":"start-why-a-wing-lifts","title":"Why a Wing Lifts","near":{},"pdf":{"notes":"why-a-wing-lifts-notes.pdf?v=7329675f"},"map":"../assets/start-why-a-wing-lifts.map.json?v=4c9c79c0","lib":"../assets/pdf-lib.min.js?v=72c052d9"}</script>
+<script type="application/json" id="data">{"slug":"start-why-a-wing-lifts","title":"Why a Wing Lifts","near":{},"pdf":{"notes":"why-a-wing-lifts-notes.pdf?v=7329675f"},"map":"../assets/start-why-a-wing-lifts.map.json?v=4c9c79c0","lib":"../assets/pdf-lib.min.js?v=72c052d9","tools":{"aero":"../assets/aero.js?v=10489b03","eq":"../assets/eq.js?v=ff45d659","mathjax":"../assets/mathjax.js?v=a4354ff9"}}</script>
 
 <dialog class="find" id="find" aria-label="Search"><form method="dialog"><input type="search" id="q" aria-label="Search topics, pages and playgrounds" placeholder="Search topics, pages and playgrounds" autocomplete="off" spellcheck="false"><button class="btn">Close</button></form><p class="note" id="found" role="status"></p><ol id="hits"></ol></dialog>
-<script src="../assets/start.js?v=477b24b9"></script>
+<script src="../assets/start.js?v=b940755d"></script>
 </body>
 </html>

@@ -4,7 +4,8 @@
 
 `src/shared/ink-shapes.js` is taken unchanged from [ml-to-genai](https://github.com/sabit-ekin/ml-to-genai) (`js/ink-shapes.js`).
 In `src/shared/ink.js`, the outline of a stroke (`ribbon`, `samples`) and the rules that tell the Pencil, a finger and the palm apart
-follow `js/ink.js` of the same project, and so do the two taps for the eraser. The idea of notes and slides that can both be written on comes from there too.
+follow `js/ink.js` of the same project, and so do the two taps for the eraser. The idea of notes and slides that can both be written on comes from there too,
+and so does the toolbox that is dragged to an edge of the window (`src/shared/reader.js`).
 
 MIT License. Copyright (c) Sabit Ekin
 
@@ -30,6 +31,7 @@ DEALINGS IN THE SOFTWARE.
 
 - [pdf-lib](https://github.com/Hopding/pdf-lib) 1.17.1 (`src/vendor/pdf-lib.min.js`), MIT License: see `src/vendor/pdf-lib-LICENSE.txt`.
 - [MathJax](https://www.mathjax.org) 3.2.2 sets the equations when the site is built, Apache License 2.0. Its glyph outlines are in the pages.
+  The file `docs/assets/mathjax.js` is its unchanged `tex-svg-full.js`, loaded when a reader opens the list of equations.
 - [Source Serif 4](https://github.com/adobe-fonts/source-serif) and [Source Sans 3](https://github.com/adobe-fonts/source-sans) by Adobe
   (`docs/assets/*.woff2`), SIL Open Font License 1.1.
 

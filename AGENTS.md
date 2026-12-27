@@ -12,7 +12,7 @@ For people and AI agents who edit this repository.
 - `src/playgrounds/<slug>/figure.js`: the format is explained at the top of `src/shared/figures.js`.
   A parameter that counts something (points, modes, blades) is written `whole(num(...))`, so that a typed fraction is rounded.
 - `src/looks.json`: the designs a reader can choose, each with light and dark colors. `build.js` turns them into CSS.
-- `src/shared/`: `ink.js` (pen, other tools and storage), `export.js` (PDFs with marks), `answer.js` (reads a typed answer), `reader.js` (the page around them), `fig.js` (figures),
+- `src/shared/`: `ink.js` (pen, other tools and storage), `insert.js` (dialogs for figures, equations and pictures), `aero.js` (the computed aerodynamics figures of the toolbox), `eq.js` (its list of equations, and LaTeX to outlines), `export.js` (PDFs with marks), `answer.js` (reads a typed answer), `reader.js` (the page around them), `fig.js` (figures),
   `style.css`, `nav.js` (list of topics, search, on every page), the home page (`home.js`, `home.css`, `flowmap.js`, `thumbs.js`), and the flow models: `entry.js` (entry paths, Newtonian forces and pitching motion of capsules), `airfoil.js` (thin airfoil theory, panel method, Joukowski airfoil), `potential.js` (cylinder, vortices),
   `unsteady.js` (oscillating airfoils, gusts, a vortex method in time, dynamic stall), `sound.js` (point sources, rotating forces),
   `control.js` (boundary layer with suction, jet flap, wake oscillator),
@@ -88,7 +88,7 @@ For people and AI agents who edit this repository.
 - `tools/check-finding.js` tests all of this.
 
 ## Workflow
-1. Edit `src/`, then `npm run build` and `npm run check`. Both must pass. `npm run icons` after a change to the icon or to the first slide.
+1. Edit `src/`, then `npm run build` and `npm run check`. While you work, `node tools/build.js <slug>` writes the page of one section in seconds. Both must pass. `npm run icons` after a change to the icon or to the first slide.
    `node tools/check-use.js [slug ...]`, the last part of the check, uses the pages as a reader does: it answers all problems, moves all
    controls to their ends and runs all tutorials (about six minutes for the whole site).
 2. For a notebook, edit `tools/notebooks/<slug>.py` and run `python3 tools/make-notebook.py <slug>`. It executes every cell and stops at an error.
@@ -106,6 +106,13 @@ For people and AI agents who edit this repository.
   a mark on a paragraph that was rewritten stays at its old height. Avoid moving content between published pages.
 - Pages and slides that a reader adds have ids that begin with `x-`. They are kept in `+pages`, and go into the PDF as well.
 - A new type of mark or a new field of a mark has to be added to `clean()` in `ink.js`, which drops what it does not know.
+- An equation, a picture and a figure (`eq`, `im`, `fig`) are marks with one point, a size, a scale and an angle. The outlines are in the mark, so
+  an old mark looks the same after `aero.js`, `eq.js` or MathJax changes. The `id` and the names of the values of a figure in `aero.js` must stay, or its
+  sliders no longer open. Drawing one on the page is in `ink.js`, in the PDF in `export.js`: change both.
+- `aero.js`, `eq.js` and `mathjax.js` are files of their own in `docs/assets/`, loaded when a reader opens a dialog, not with the page.
+  `aero.js` and the list in `eq.js` come from Slide Writer (kursatkara/slide-writer); a fix may be needed in both.
+- The toolbox stands at one of the four edges of the window (`body[data-dock]`, kept as `oa-dock`). A new button must fit at 740 px of height on the left and
+  on the right too. `check-toolbox.js` tests this, and all of what the toolbox puts on a page.
 - What is kept beside marks (`+values`, `+pages`) comes together entry by entry with what another tab or a backup holds: the later change of each
   answer, figure or page counts (`Ink.merges` in `reader.js`). A new thing to keep needs its time in `at`. `check-keep.js` tests this.
 - Names in storage begin with `oa-` or `open-aerodynamics`: other sites share the address github.io.
