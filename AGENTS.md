@@ -13,7 +13,8 @@ For people and AI agents who edit this repository.
   A field of colors needs a key (`colorKey`), a set of arrows a key arrow (`arrowKey`), and a curve that leaves its axes is cut with a mark
   (`within`), never drawn flat along the limit. `fig.js` has the same for sections. `check-playgrounds.js` tests this.
   A parameter that counts something (points, modes, blades) is written `whole(num(...))`, so that a typed fraction is rounded.
-- `src/looks.json`: the designs a reader can choose, each with light and dark colors. `build.js` turns them into CSS.
+- `src/looks.json`: the designs a reader can choose, each with light and dark colors. `build.js` turns them into CSS. `look.js` is the panel "Appearance" in the top bar of every page
+  (`Look.now` is the choice); `src/templates/look-notes.html` is the part of it that only the sections have.
 - `src/shared/`: `ink.js` (pen, other tools and storage), `insert.js` (dialogs for figures, equations and pictures), `aero.js` (the computed aerodynamics figures of the toolbox), `eq.js` (its list of equations, and LaTeX to outlines), `export.js` (PDFs with marks), `answer.js` (reads a typed answer), `reader.js` (the page around them), `fig.js` (figures),
   `style.css`, `nav.js` (list of topics, search, on every page), the home page (`home.js`, `home.css`, `flowmap.js`, `thumbs.js`), and the flow models: `entry.js` (entry paths, Newtonian forces and pitching motion of capsules), `airfoil.js` (thin airfoil theory, panel method, Joukowski airfoil), `potential.js` (cylinder, vortices),
   `unsteady.js` (oscillating airfoils, gusts, a vortex method in time, dynamic stall), `sound.js` (point sources, rotating forces),
@@ -62,7 +63,7 @@ For people and AI agents who edit this repository.
   word is replaced by the nearest known one. `tools/check-search.js` tests it with the questions in `tools/search-questions.json`: add a question there when a
   reader does not find something. Symbols (γ, ρ) are names in `terms.json`; other spellings are in `ALSO` in `find.js`.
 - The line "In the … path" on a section (`inPath` in `build.js`) comes from `paths`. Single letters that act on a page have to respect `keys` in `oa-look`, the
-  switch in Design.
+  switch in Appearance.
 - A page is kept on the device when it is opened, the whole site only on request (`about.html#offline`, `src/offline/sw.js`). `CORE` in `sw.js` is what every
   device gets at the first visit: keep it small. `check-pages.js` tests both.
 - `#p3` is the address of problem 3 of a section. "Cite this section" and the data for search engines are written by `citation` in `build.js`, the
@@ -135,7 +136,7 @@ For people and AI agents who edit this repository.
 - A page of the notes is 816 x 1056 units, a slide 1600 x 900. They are scaled, never reflowed (on phones the notes reflow, and the pen
   is off).
 - On the screen the notes are one continuous page: `reader.js` leaves out the page edges and the empty space below each page. Readers can
-  change to separate pages under Design. The width is the same, so lines and marks are too, and the PDF always has the pages. For space to
+  change to separate pages under Appearance. The width is the same, so lines and marks are too, and the PDF always has the pages. For space to
   write use `.lines` or `.space`, not the empty bottom of a page.
 - Readers' marks are kept in their browser under `<section slug>/<page id>`, in the units of the page. **Never change the `id` of a page or
   the slug of a section after it is published**, or what readers wrote on it disappears. New pages get new ids.
