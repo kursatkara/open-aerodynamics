@@ -4,10 +4,11 @@
   /* ---------- thin airfoil theory against the vortex panel method ---------- */
   /* The camber line is that of the NACA 4-digit series, two parabolas that meet at the highest point (p, m), with a plain flap behind the
      hinge xh. The flap adds -tan(δ) (x - xh) to the camber line. Lengths are in chords, speeds in units of V∞, x = (1 - cos θ)/2. The
-     slope dz/dx is a + b cos θ on each piece, so the integrals for the coefficients are exact. */
+     slope dz/dx is a + b cos θ on each piece, so the integrals for the coefficients are exact. For the coefficients the slope of the flap
+     is δ itself, as in the notes: the theory is linear in all angles. */
   const M = 160, solved = {};
   function theory(v) {
-    const { m, p } = v, tp = acos(1 - 2 * p), th = acos(1 - 2 * v.xh), d = tan(rad(v.d)), al = rad(v.a);
+    const { m, p } = v, tp = acos(1 - 2 * p), th = acos(1 - 2 * v.xh), d = rad(v.d), D = tan(d), al = rad(v.a);
     const piece = (k, t0, t1) => [k * (p - 0.5), k / 2, t0, t1], parts = [piece(2 * m / (p * p), 0, tp), piece(2 * m / ((1 - p) ** 2), tp, PI)];
     const S = (k, t) => (k ? sin(k * t) / k : t), F = (k, [a, b, t0, t1]) => a * (S(k, t1) - S(k, t0)) + b / 2 * (S(k - 1, t1) - S(k - 1, t0) + S(k + 1, t1) - S(k + 1, t0));      // the integral of (a + b cos θ) cos kθ
     const line = k => (parts.reduce((s, q) => s + F(k, q), 0)), flap = k => (k ? d * sin(k * th) / k : -d * (PI - th));      // of the slopes without and with the flap
@@ -15,7 +16,7 @@
     // the strength of the sheet; the series of the flap has a closed form with a logarithm at the hinge
     const bend = t => d / PI * log(max(1e-9, abs(sin((t + th) / 2))) / max(1e-9, abs(sin((t - th) / 2)))), gamma = t => 2 * (A0 * (1 + cos(t)) / sin(t) + L.reduce((s, q, i) => s + q * sin((i + 1) * t), 0) + bend(t));
     const cl = PI * (2 * A0 + A[0]), cm = PI / 4 * (A[1] - A[0]);
-    const zc = x => (x < p ? m / (p * p) * (2 * p * x - x * x) : m / ((1 - p) ** 2) * (1 - 2 * p + 2 * p * x - x * x)) - (x > v.xh ? d * (x - v.xh) : 0), slope = x => (x < p ? 2 * m / (p * p) : 2 * m / ((1 - p) ** 2)) * (p - x) - (x > v.xh ? d : 0);
+    const zc = x => (x < p ? m / (p * p) * (2 * p * x - x * x) : m / ((1 - p) ** 2) * (1 - 2 * p + 2 * p * x - x * x)) - (x > v.xh ? D * (x - v.xh) : 0), slope = x => (x < p ? 2 * m / (p * p) : 2 * m / ((1 - p) ** 2)) * (p - x) - (x > v.xh ? D : 0);
     return { A0, A, a0, gamma, cl, cm, xcp: abs(cl) < 0.02 ? null : 0.25 - cm / cl, tau: 1 - (th - sin(th)) / PI, th, zc, slope, al };
   }
   function panels(v) {                 // the airfoil with its thickness, solved once for each shape
@@ -93,7 +94,7 @@
       const moments = () => ({ title: 'Moment about the quarter chord', tex: tx`c_{m,c/4}=\frac\pi4(A_2-A_1)=\frac\pi4\left[${N4(T.A[1])}${minus(T.A[0])}\right]=${N3(T.cm)}`, say: 'No α in it: the quarter chord is the aerodynamic center. Positive is nose-up.' });
       const mPanel = () => ({ title: 'Moment from the panel method', tex: tx`c_{m,c/4}=\frac{1}{c^2}\oint C_p\left[\left(x-\tfrac c4\right)\mathrm dx+y\,\mathrm dy\right]=${N3(moment(P))}`, say: 'From the pressures on the airfoil with its thickness. It changes a little with α.' });
       const center = () => ({ title: 'Center of pressure', tex: T.xcp == null ? tx`x_{cp}=\frac c4-c\,\frac{c_{m,c/4}}{c_l},\qquad c_l\rightarrow0` : tx`\frac{x_{cp}}{c}=\frac14-\frac{c_{m,c/4}}{c_l}=\frac14-\frac{${N3(T.cm)}}{${N3(T.cl)}}=${N(T.xcp)}`, say: 'It moves with α, and runs away from the airfoil when the lift goes to zero.' });
-      const flap = () => ({ title: 'The flap', tex: tx`\Delta c_l=2\pi\tau\tan\delta=2\pi(${N3(T.tau)})(${N3(tan(rad(v.d)))})=${N3(2 * PI * T.tau * tan(rad(v.d)))}\\ \tau=1-\frac{\theta_h-\sin\theta_h}{\pi},\qquad \cos\theta_h=1-\frac{2x_h}{c}`, say: `τ compares the flap with turning the whole airfoil. This flap has ${fx(100 * (1 - v.xh), 0)}% of the chord and does ${fx(100 * T.tau, 0)}% of the work.` });
+      const flap = () => ({ title: 'The flap', tex: tx`\Delta c_l=2\pi\tau\delta=2\pi(${N3(T.tau)})(${N3(rad(v.d))})=${N3(2 * PI * T.tau * rad(v.d))}\\ \tau=1-\frac{\theta_h-\sin\theta_h}{\pi},\qquad \cos\theta_h=1-\frac{2x_h}{c}`, say: `τ compares the flap with turning the whole airfoil. This flap has ${fx(100 * (1 - v.xh), 0)}% of the chord and does ${fx(100 * T.tau, 0)}% of the work.` });
       const camber = () => ({ title: 'The camber line', tex: tx`\frac zc=\frac{m}{p^2}\left(2p\frac xc-\frac{x^2}{c^2}\right)\quad\frac xc\le p\\ \frac zc=\frac{m}{(1-p)^2}\left(1-2p+2p\frac xc-\frac{x^2}{c^2}\right)\quad\frac xc>p`, say: `NACA 4-digit series with m = ${fx(V.m, 3)} and p = ${fx(v.p, 2)}. In the theory the airfoil is this line, and the vortices lie on the chord.` });
       const table = [zero, other(1), other(2), free, lifts, check, moments, mPanel, center];
       f.tip = (x, y) => {

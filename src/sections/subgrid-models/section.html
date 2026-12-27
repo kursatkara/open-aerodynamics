@@ -131,7 +131,7 @@
     </ul>
     {{eq:clark}}
     <p>Its correlation is {{v:a.g1}} for a narrow filter and still {{v:a.g0}} for the widest one. Is it the better model? In a simulation it is unstable: it takes out too little energy, and it can amplify small waves without limit.</p>
-  </div><aside><p>The lesson of forty years of such tests: <b>a high correlation does not make a good model, and a low one does not make a bad model.</b></p><p>It holds for models trained by machine learning as well.</p></aside></div>
+  </div><aside><p>The lesson of forty years of such tests: <b>a high correlation does not make a good model, and a low one does not make a bad model.</b></p><p>It holds for models trained by machine learning as well.</p><p><b>How this was computed.</b> See <a href="turbulence-statistics.html#n-structure">the simulation</a>: our own direct simulation, one run, not a measurement. The LES of test 2 start from its filtered field. Their standard error is not recorded. Code: <code>tools/les</code>.</p></aside></div>
   <div class="r"><div>
     <h3>Example 4: read the figure</h3>
     <p class="problem">An LES has cells of \(20\eta\). Which correlation do you expect for both models?</p>

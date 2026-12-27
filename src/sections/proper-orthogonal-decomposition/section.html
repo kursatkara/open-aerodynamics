@@ -75,6 +75,11 @@
     <p>with the eigenvalues 24, 8 and 0, so \(\lambda_1=24/3=\mathbf 8\) and \(\lambda_2=8/3=\mathbf{2.67}\). The first eigenvector is \((1,1,-2)/\sqrt6\), and \(\mathbf X\boldsymbol\psi_1\) is not zero only in cell B. The first mode lives in B, with 75% of the energy.</p>
     <p>Without the weights the sums of squares are 8 in A and 6 in B. The order is reversed: the first mode would be the small cell.</p>
   </div><aside>Check with {{ref:energy}}: the mean of \(1(u_A^2)+4(u_B^2)\) is \((8+24)/3=10.67\), equal to \(\lambda_1+\lambda_2\).</aside></div>
+  <div class="key"><p><b>How the wake was computed.</b> Our own two-dimensional simulation, not a measurement. The data hold only the mean and six harmonics of the shedding frequency. So they are exactly periodic, and no more than 12 modes carry energy. What was left out is 0.2% of the fluctuation.</p><table class="sym">
+    <tr><td>Domain</td><td>\(42D\times40D\), uniform flow, Mach number 0.14</td><td>Grid</td><td>32 cells for \(D\), data every \(D/8\)</td></tr>
+    <tr><td>Start, record</td><td>not recorded</td><td>Second grid</td><td>20 cells for \(D\): first harmonic changes by 3%</td></tr>
+    <tr><td>Standard error</td><td>none, the flow is periodic</td><td>Measurement</td><td>not compared here</td></tr>
+    <tr><td>Method</td><td>lattice Boltzmann, 9 velocities</td><td>Code</td><td><code>wake.c</code>, in the repository <code>slide-writer</code></td></tr></table></div>
 </section>
 
 <section class="slide" id="s-snapshots" data-title="The method of snapshots">
@@ -107,7 +112,7 @@
       <li><b>The coefficients of a pair</b> are a cosine and a sine: \(a_2\) follows \(a_1\) by a quarter period.</li>
       <li><b>The next pair is the second harmonic:</b> half the wavelength and twice the frequency.</li>
     </ul>
-  </div><aside>\(\lambda_1={{v:l1}}\), \(\lambda_2={{v:l2}}\) and \(\sum\lambda_j={{v:all}}\), all in \(U^2D^2\). Half the sum over the area is \(\overline{k}={{v:area}}\,U^2\), the mean kinetic energy of the fluctuation in this window.</aside></div>
+  </div><aside>The data hold only the mean and six harmonics, so at most 12 modes carry energy (<a href="#n-snapshots">how the flow was computed</a>).<br><br>\(\lambda_1={{v:l1}}\), \(\lambda_2={{v:l2}}\) and \(\sum\lambda_j={{v:all}}\), all in \(U^2D^2\). Half the sum over the area is \(\overline{k}={{v:area}}\,U^2\), the mean kinetic energy of the fluctuation in this window.</aside></div>
 </section>
 
 <section class="slide" id="s-wake" data-title="The modes of a wake">
@@ -161,6 +166,9 @@
       <li>With \(r=3\), does the error at every moment lie between those of \(r=2\) and \(r=4\)?</li>
     </ol>
   </div><aside>On average over a period the error is {{v:e2}}% with two modes, {{v:e4}}% with four and {{v:e6}}% with six: \(\sqrt{1-E_r}\), where \(E_r\) is the share of the energy.</aside></div>
+  <div class="r"><div>
+    <p><b>Energy is an average.</b> Two modes hold {{v:c2}}% of the energy, but their largest local error is \({{v:loc.2}}\,U\), {{v:loc.r}}% of the largest fluctuation. On the centerline \(u'\) reaches \({{v:loc.c}}\,U\), and the two modes give zero there at all times. Report the error at the place that matters.</p>
+  </div><aside>Largest local error with four modes: \({{v:loc.4}}\,U\), with six: \({{v:loc.6}}\,U\).</aside></div>
   <div class="lines"><span>What I found</span></div>
 </section>
 

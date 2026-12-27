@@ -30,7 +30,7 @@
     "hints": ["Solve the extended Korn rule for \\(t/c\\).", "\\(M_n=M_\\infty\\cos\\Lambda\\)."],
     "solution": "<p>\\(0.95/\\cos35^\\circ={{v:p6.a}}\\) and \\(0.05/\\cos^335^\\circ={{v:p6.b}}\\). \\(t/c=\\cos^235^\\circ({{v:p6.a}}-{{v:p6.b}}-0.85)=\\mathbf{{{v:p6.t}}}\\).</p><p>\\(M_n=0.85\\cos35^\\circ=\\mathbf{{{v:p6.n}}}\\).</p><p>Real wings are thinner than this toward the tip. The rule knows nothing of the flow near the body and the tip, where the sweep works less well.</p>" },
   { "title": "The same flow at half the thickness",
-    "text": "<p>A section with 10% thickness has been tested at Mach 0.82. At which Mach number has a 5% section of the same family the same flow pattern? What is the ratio of its wave drag to that of the thicker section?</p>",
+    "text": "<p>A section with 10% thickness has been tested at Mach 0.82. Use the transonic similarity rule with \\(\\mathcal K=(1-M_\\infty^2)/(2.4M_\\infty^2\\tau)^{2/3}\\). At which Mach number has a 5% section of the same family the same flow pattern? What is the ratio of its wave drag to that of the thicker section?</p>",
     "parts": [{"label": "\\(M_\\infty\\)", "unit": "", "ans": 0.879, "tol": 0.003}, {"label": "Ratio", "unit": "", "ans": 0.301, "tol": 0.01}],
     "hints": ["\\(\\mathcal K=\\dfrac{1-M_\\infty^2}{(2.4M_\\infty^2\\tau)^{2/3}}\\) has to be equal.", "\\(c_{d,w}\\propto\\tau^{5/3}M_\\infty^{-2/3}\\) for the same \\(\\mathcal K\\)."],
     "solution": "<p>\\(\\mathcal K={{v:p7.K}}\\). For \\(\\tau=0.05\\) this needs \\(M_\\infty=\\mathbf{{{v:p7.M}}}\\).</p><p>The ratio is \\(2^{-5/3}(0.82/{{v:p7.M}})^{2/3}=\\mathbf{{{v:p7.r}}}\\).</p>", "graduate": true },

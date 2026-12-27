@@ -15,7 +15,7 @@
     <h2>The idea</h2>
     <p>Proper orthogonal decomposition finds patterns but knows nothing about time. <b>Dynamic mode decomposition</b> (DMD) asks the opposite question: which rule takes each snapshot to the next one? It looks for the best <b>linear</b> rule, a matrix. The eigenvalues of this matrix are the frequencies and growth rates in the data, and its eigenvectors are the patterns that belong to them.</p>
     <p>Once the rule is known, it can be applied again and again. This gives a forecast:</p>
-  </div><aside>The flow behind a cylinder at \(Re=100\), \(St={{v:St}}\). DMD saw \(12\,D/U\), two periods. The gray curve is the flow.</aside></div>
+  </div><aside>The flow behind a cylinder at \(Re=100\), \(St={{v:St}}\). DMD saw \(12\,D/U\), two periods. The gray curve is the flow. It is our own simulation, kept as its mean and six harmonics, so it is exactly periodic. <a href="proper-orthogonal-decomposition.html#n-snapshots">How it was computed</a>.</aside></div>
   {{fig:forecast0}}
   <div class="r"><div>
     <p>The blue dots are all that DMD has seen of this point. The orange curve continues with an error of {{v:err6}}% at \(tU/D=24\), taken over the whole field.</p>

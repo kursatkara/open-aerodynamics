@@ -4,16 +4,19 @@
   const { sin, cos, sqrt, abs, PI, min, max, hypot } = Math;
   /* ---------- an airfoil to shape ---------- */
   /* Each side is y = sqrt(x) (1 - x) S(x), a round nose and a sharp trailing edge, with a parabola S through three points that can
-     be dragged. The flow is the linear-vortex panel method of shared/figures.js, with a choice of the number of panels. */
+     be dragged. A NACA airfoil has its exact outline until a handle moves. The flow is the linear-vortex panel method of shared/figures.js, with a choice of the number of panels. */
   const HX = [0.1, 0.4, 0.75], SIX = ['u1', 'u2', 'u3', 'l1', 'l2', 'l3'], shapeOf = x => sqrt(x) * (1 - x);
   const START = Object.fromEntries([...['0012', '2412', '4412', '0018'].map(c => { const o = C.foil(c).outline(2000), at = (l, x) => { const i = l.findIndex(q => q[0] >= x), [a, b] = [l[i - 1], l[i]]; return +(a[1] + (b[1] - a[1]) * (x - a[0]) / (b[0] - a[0])).toFixed(4); }; const lo = o.slice(0, 1001).reverse(), up = o.slice(1000); return [`NACA ${c}`, [...HX.map(x => at(up, x)), ...HX.map(x => at(lo, x))]]; }), ['Reflexed', [0.062, 0.084, 0.03, -0.036, -0.036, -0.024]], ['Flat top', [0.043, 0.076, 0.058, -0.03, -0.046, -0.02]]]);
   const six = name => ({ start: name, ...Object.fromEntries(SIX.map((k, i) => [k, START[name][i]])) });
-  const madeOf = {};
+  const sixOf = Object.entries(START).filter(q => /^NACA/.test(q[0])), madeOf = {};
+  function exact(code) {               // the true outline of a NACA airfoil, as long as no handle has moved
+    const { outline } = C.foil(code), o = outline(2000), at = l => x => { let a = 0, b = l.length - 1; while (b - a > 1) { const i = (a + b) >> 1; if (l[i][0] < x) a = i; else b = i; } return l[a][1] + (l[b][1] - l[a][1]) * max(0, min(1, (x - l[a][0]) / (l[b][0] - l[a][0]))); }; return { outline, up: at(o.slice(1000)), lo: at(o.slice(0, 1001).reverse()) };
+  }
   function shaped(v) {                 // { foil, P(alpha) }
     const key = [...SIX.map(k => v[k]), v.N].join('|'); if (madeOf[key]) return madeOf[key];
-    const side = k => { const y = HX.map((x, i) => v[k + (i + 1)] / shapeOf(x)); return x => shapeOf(max(0, x)) * HX.reduce((s, a, i) => s + y[i] * HX.reduce((p, b, j) => (i === j ? p : p * (x - b) / (a - b)), 1), 0); }, up = side('u'), lo = side('l');
+    const side = k => { const y = HX.map((x, i) => v[k + (i + 1)] / shapeOf(x)); return x => shapeOf(max(0, x)) * HX.reduce((s, a, i) => s + y[i] * HX.reduce((p, b, j) => (i === j ? p : p * (x - b) / (a - b)), 1), 0); }, name = sixOf.find(q => SIX.every((k, i) => v[k] === q[1][i])), true4 = name && exact(name[0].slice(5)), up = true4 ? true4.up : side('u'), lo = true4 ? true4.lo : side('l');
     let t = 0, tx = 0, m = 0; for (let i = 1; i < 200; i++) { const x = i / 200, d = up(x) - lo(x), c = (up(x) + lo(x)) / 2; if (d < 0.002 * min(1, (1 - x) * 10)) { const e = new Error('The upper and lower sides touch or cross here. Move a point back.'); e.theory = true; throw e; } if (d > t) { t = d; tx = x; } if (abs(c) > abs(m)) m = c; }
-    const outline = n => { const X = range(n / 2 + 1, i => (1 + cos(2 * PI * i / n)) / 2); return [...X.map(x => [x, lo(x)]), ...X.slice(0, -1).reverse().map(x => [x, up(x)])]; };
+    const outline = true4 ? true4.outline : n => { const X = range(n / 2 + 1, i => (1 + cos(2 * PI * i / n)) / 2); return [...X.map(x => [x, lo(x)]), ...X.slice(0, -1).reverse().map(x => [x, up(x)])]; };
     const foil = { panels: v.N, outline, up, lo, t, tx, m }, by = {}, old = Object.keys(madeOf); if (old.length > 12) delete madeOf[old[0]];
     return (madeOf[key] = { foil, P: a => { const k = a.toFixed(6), l = Object.keys(by); if (l.length > 6) delete by[l[0]]; return by[k] || (by[k] = C.panels('', a, foil)); } });
   }
@@ -32,9 +35,9 @@
         { name: 'More panels', path: () => [{ set: { N: 10 }, s: 0 }, { set: { N: 140 }, s: 8 }] }
       ],
       steps: [
-        { name: 'Camber', ask: 'A NACA 0012 at α = 0 makes no lift. We bend it into a NACA 2412, still at α = 0. What is cl now?', pick: ['Still 0', 'About 0.25', 'About 1'], right: 1, from: { ...six('NACA 0012'), a: 0, N: 100 }, set: { ...six('NACA 2412'), a: 0, N: 100 }, vs: true, then: 'About 0.25. Camber speeds up the flow over the top and slows it below, so the two Cp curves part although α is zero.' },
+        { name: 'Camber', ask: 'A NACA 0012 at α = 0 makes no lift. We bend it into a NACA 2412, still at α = 0. What is cl now?', pick: ['Still 0', 'About 0.26', 'About 1'], right: 1, from: { ...six('NACA 0012'), a: 0, N: 100 }, set: { ...six('NACA 2412'), a: 0, N: 100 }, vs: true, then: 'About 0.26. Camber speeds up the flow over the top and slows it below, so the two Cp curves part although α is zero.' },
         { name: 'Where the angle acts', ask: 'α goes from 2° to 8°. Where does the pressure on the upper side change the most?', pick: ['Near the nose', 'At midchord', 'At the trailing edge'], right: 0, from: { ...six('NACA 0012'), a: 2, N: 100 }, set: { ...six('NACA 0012'), a: 8, N: 100 }, vs: true, then: 'Near the nose. The stagnation point moves under the nose and the air races around it: a suction peak, followed by steeply rising pressure.' },
-        { name: 'Thickness and Mach number', ask: 'We go from 12% to 18% thickness at α = 0. What happens to the critical Mach number?', pick: ['It rises', 'It stays', 'It falls'], right: 2, from: { ...six('NACA 0012'), a: 0, N: 100 }, set: { ...six('NACA 0018'), a: 0, N: 100 }, vs: true, then: 'It falls, from 0.74 to 0.68. The air must speed up more to pass a thicker body, so it reaches the speed of sound at a lower flight Mach number.' },
+        { name: 'Thickness and Mach number', ask: 'We go from 12% to 18% thickness at α = 0. What happens to the critical Mach number?', pick: ['It rises', 'It stays', 'It falls'], right: 2, from: { ...six('NACA 0012'), a: 0, N: 100 }, set: { ...six('NACA 0018'), a: 0, N: 100 }, vs: true, then: 'It falls, from 0.745 to 0.685. The air must speed up more to pass a thicker body, so it reaches the speed of sound at a lower flight Mach number.' },
         { name: 'A flying wing', ask: 'We turn the rear of a cambered airfoil up. What happens to the pitching moment about the quarter chord?', pick: ['More nose-down', 'No change', 'Less nose-down'], right: 2, from: { ...six('NACA 2412'), a: 4, N: 100 }, set: { ...six('Reflexed'), a: 4, N: 100 }, vs: true, then: 'Less nose-down, here even slightly nose-up. The rear carries a download. Tailless airplanes use such reflexed airfoils, and pay with some lift.' },
         { name: 'How many panels', ask: 'We solve the same airfoil with 10 panels and then with 100. How far off is the lift with 10?', pick: ['Less than 1%', 'Some percent', 'More than half'], right: 1, from: { ...six('NACA 2412'), a: 4, N: 10 }, set: { ...six('NACA 2412'), a: 4, N: 100 }, vs: true, then: 'Some percent. The lift comes out well early. The suction peak near the nose needs far more panels, so look there before you trust a solution.' }
       ],
@@ -63,7 +66,7 @@
       [[up, BLUE], [lo, RED]].forEach(([l, col]) => { f.line(l.map(q => Q(q.x, -q.cp)), { c: col }); if (v.N <= 60) l.forEach(q => f.dot(Q(q.x, -q.cp), { c: col, w: 5 })); });
       f.text(X0 + c, 500, 'Lower surface', { at: 1, size: 24, c: RED }).text(X0 + c - 180, 500, 'Upper surface', { at: 1, size: 24, c: BLUE });
       const look = (W, P) => { const least = min(...P.pts.map(q => q.cp)), t = P.look || (P.look = v.N >= 40 && P.pts.length >= 40 ? around(P, 3e6, 1)[0] : null); return { least, mc: critical(least), cm: moment(P), t }; };
-      const facts = (W, P) => { const q = look(W, P); return [['Lift coefficient c_l', fx(P.cl, 3), BLUE], ['Moment about c/4, c_m', fx(q.cm, 3)], ['Lowest C_p', fx(q.least, 2)], ['Critical Mach number', q.mc ? fx(q.mc, 3) : '–', RED], ['Thickness', `${fx(W.foil.t * 100, 1)}%`], ['Largest camber', `${fx(W.foil.m * 100, 1)}%`], ['Transition, upper side', q.t ? (q.t.turn == null ? 'none' : fx(q.t.turn, 2)) : '–'], ['Separation, upper side', q.t ? (q.t.off == null ? 'none' : fx(q.t.off, 2)) : '–', ORANGE]]; };
+      const facts = (W, P) => { const q = look(W, P); return [['Lift coefficient c_l', fx(P.clGamma, 3), BLUE], ['Moment about c/4, c_m', fx(q.cm, 3)], ['Lowest C_p', fx(q.least, 2)], ['Critical Mach number', q.mc ? fx(q.mc, 3) : '–', RED], ['Thickness', `${fx(W.foil.t * 100, 1)}%`], ['Largest camber', `${fx(W.foil.m * 100, 1)}%`], ['Transition, upper side', q.t ? (q.t.turn == null ? 'none' : fx(q.t.turn, 2)) : '–'], ['Separation, upper side', q.t ? (q.t.off == null ? 'none' : fx(q.t.off, 2)) : '–', ORANGE]]; };
       rows(f, 1120, 70, facts(W, P), v, old && facts(old, old.P)); f.text(1120, 392, 'The last two are for Re = 3 million.', { at: 0, size: 22, c: GRAY });
       f.flow = { inlet: [40, 60, 430], out: 1010, at: (x, y) => { if (y < 45 || y > 450 || inside(x, y)) return null; const q = vel(x, y); return [q[0] * 200, q[1] * 200]; } };
       const lim = (k, y) => +max(k[0] === 'u' ? -0.05 : -0.22, min(k[0] === 'u' ? 0.22 : 0.08, y)).toFixed(4);
@@ -83,7 +86,7 @@
         const q = vel(x, y), r = hypot(...q); return { title: 'In the flow', tex: tx`\frac{V}{V_\infty}=${n2(r)},\qquad C_p=1-${n2(r)}^2=${n2(1 - r * r)}`, say: 'The free stream plus what every panel’s vortex sheet adds here.' };
       };
       terms(f, 'inviscid and incompressible, linear vortex panels. Transition and separation are estimates that do not act back on the flow.');
-      return `cl = ${fx(P.cl, 3)} with ${v.N} panels. Drag the round handles to shape it, or the one at the trailing edge to turn it.${q.t && q.t.off != null ? ` The upper side separates near x/c = ${fx(q.t.off, 2)}, so the real lift is lower.` : ''}`;
+      return `cl = ${fx(P.clGamma, 3)} with ${v.N} panels. Drag the round handles to shape it, or the one at the trailing edge to turn it.${q.t && q.t.off != null ? ` The upper side separates near x/c = ${fx(q.t.off, 2)}, so the real lift is lower.` : ''}`;
     }
   });
 })();

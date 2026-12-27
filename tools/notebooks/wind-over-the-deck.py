@@ -34,11 +34,13 @@ $$W_d=\sqrt{(V_s+W\cos\beta)^2+(W\sin\beta)^2},\qquad\tan\alpha=\frac{W\sin\beta
 """)
 code(r"""
 def over_deck(Vs, W, beta):
-    "Speed and angle (degrees, + starboard) of the wind over the deck."
-    b = np.radians(beta); x, y = Vs + W * np.cos(b), W * np.sin(b)
-    return np.hypot(x, y), np.degrees(np.arctan2(y, x))
+    "Speed and angle (degrees, + starboard) of the wind over the deck. If ship and wind cancel, the speed is 0 and the angle is nan."
+    b = np.radians(beta); x, y = Vs + W * np.cos(b), W * np.sin(b); speed = np.hypot(x, y)
+    calm = speed <= 1e-12 * (np.abs(Vs) + np.abs(W))          # what is left is rounding: there is no direction
+    return np.where(calm, 0.0, speed), np.where(calm, np.nan, np.degrees(np.arctan2(y, x)))
 
 print("15 knots, true wind of 20 knots from 45 degrees: %.1f knots from %.1f degrees" % over_deck(15, 20, 45))
+print("20 knots, true wind of 20 knots from astern: %.1f knots, angle %s" % over_deck(20, 20, 180))
 
 # all courses and speeds of the ship in a true wind of 20 knots: where is the wind over the deck within 25 degrees of the bow and between 15 and 30 knots?
 beta, Vs = np.meshgrid(np.linspace(-180, 180, 361), np.linspace(0, 28, 141)); speed, angle = over_deck(Vs, 20, beta)

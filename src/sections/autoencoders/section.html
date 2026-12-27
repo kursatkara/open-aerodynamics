@@ -16,7 +16,7 @@
     <p>POD writes a flow as a <b>sum</b> of fixed modes. But vortices that move are not a sum of few fixed pictures. While vortex shedding begins, POD needs ten numbers for each instant. Yet the flow itself has only two things to tell: how strong the shedding is, and in which phase.</p>
     <p>An <b>autoencoder</b> finds such numbers. An encoder \(\boldsymbol e\) turns the data \(\boldsymbol x\) into a short <b>code</b> \(\boldsymbol z\), and a decoder \(\boldsymbol d\) turns the code back into data. Both are trained together on one task: give back what came in.</p>
     {{eq:ae}}
-  </div><aside>Cross-flow velocity behind a cylinder at \(Re=100\) while shedding begins, at \(tU/D={{v:w.t}}\). This snapshot was not used for training. Our own computation.</aside></div>
+  </div><aside>Cross-flow velocity behind a cylinder at \(Re=100\) while shedding begins, at \(tU/D={{v:w.t}}\). This snapshot was not used for training. Our own simulation, not a measurement. <a href="proper-orthogonal-decomposition.html#n-snapshots">How it was computed</a>.</aside></div>
   {{fig:fields}}
 </section>
 

@@ -14,7 +14,7 @@
   <div class="r"><div>
     <h2>The idea</h2>
     <p>A flow field has millions of values. An aircraft or a wind tunnel model has a few dozen sensors. In general the rest of the field cannot be found from so few values. But flows of one kind are not arbitrary: a few <b>modes</b> describe all of them. Then only the coefficients of these modes are unknown, and a few sensors are enough to find them.</p>
-  </div><aside>The wake of a cylinder at \(Re=100\). Each dot measures the crosswise velocity \(v'\) with a random error of 2% of \(U\).</aside></div>
+  </div><aside>The wake of a cylinder at \(Re=100\). Each dot measures the crosswise velocity \(v'\) with a random error of 2% of \(U\). The flow is our own simulation, not a measurement. <a href="proper-orthogonal-decomposition.html#n-snapshots">How it was computed</a>.</aside></div>
   {{fig:rebuilt}}
   <div class="r"><div>
     <p>Here eight numbers give {{v:i.n}} values of the velocity, with an error of {{v:i.e}}%. Two steps are needed. <b>Before</b> the measurement, snapshots of the whole field give the modes, from a simulation or from particle images. <b>During</b> the measurement, the sensors give the coefficients.</p>

@@ -2,7 +2,7 @@
    practice.json. tools/numbers/real-airfoils.js compares them with independent calculations. */
 module.exports = ({ AF, BL, POLARS, FIG }) => {
   const { f, real: { layers, FORCE } } = FIG, { sqrt, log10 } = Math, v = {}, put = (k, x, d) => { v[k] = f(x, d); };
-  { const c = 1.2, V = 50, nu = 1.46e-5, Re = V * c / nu, d = c * BL.tur.delta(Re); put('e1.Re', Re / 1e6, 2); put('e1.x', 5e5 * nu / V, 3); put('e1.d', 1000 * d, 1); put('e1.ds', 1000 * d / 8, 1); put('e1.lam', 1000 * 5 * c / sqrt(Re), 1); put('e1.p', 100 * d / c, 1); }
+  { const c = 1.2, V = 50, nu = 1.46e-5, Re = V * c / nu, d = c * BL.tur.delta(Re); put('e1.Re', Re / 1e6, 2); put('e1.x', 5e5 * nu / V, 3); put('e1.d', 1000 * d, 1); put('e1.ds', 1000 * d / 8, 1); put('e1.lam', 1000 * BL.lam.delta * c / sqrt(Re), 1); put('e1.p', 100 * d / c, 1); }
   { const Re = 6e6, L = layers(0, 0, Re, 0.05), e = L[0].end; put('e2.x', e.x, 3); put('e2.plate', 2 * BL.tur.CF(Re), 4); put('e2.th', e.t, 5); put('e2.H', e.H, 2); put('e2.u', e.u, 3); put('e2.n', (e.H + 5) / 2, 2); put('e2.cd', BL.drag(...L), 4); put('e2.f', BL.drag(...L) / (2 * BL.tur.CF(Re)), 2); }
   { const L = 1.30 * 0.7 / 0.38, x = BL.howarth.sep * L; put('e3.L', L, 2); put('e3.x', 0.3 + x, 2); put('e3.u', 1.3 * (1 - BL.howarth.sep), 2); put('how', BL.howarth.sep, 3); }
   { const T = POLARS.data['0012 6 trip']; for (const a of [0, 8, 14]) { put(`d.f${a}`, T['a' + a].cf, 4); put(`d.p${a}`, T['a' + a].cd - T['a' + a].cf, 4); } put('d.share', 100 * T.a0.cf / T.a0.cd, 0);
@@ -13,7 +13,7 @@ module.exports = ({ AF, BL, POLARS, FIG }) => {
   for (const a of [8, 12, 16]) put(`sep.${a}`, 100 * layers(0.02, a, 1e6, 1)[0].off, 0);
   put('re.f', 100 * (1 - (1 / 6) ** 0.2), 0); { const y = 1 / (6e6 * sqrt(0.0035 / 2)); put('y1', y * 1e6, 0); put('y1n', 1 / y, 0); } put('c.wr', 10 ** (13 / 7), 0); put('c.dns', 10 ** (37 / 14), 0);
   // practice
-  { const Re = 1e6; put('p1.l', 5 * 500 / 1000, 1); put('p1.t', 0.37 * 500 / Re ** 0.2, 1); }
+  { const Re = 1e6; put('p1.l', BL.lam.delta * 500 / 1000, 2); put('p1.t', 0.37 * 500 / Re ** 0.2, 1); }
   { const Re = 3e6; put('p2.t', 2 * BL.tur.CF(Re), 5); put('p2.m', 2 * BL.mixed(Re, 5e5), 5); put('p2.C', BL.tur.CF(Re), 5); put('p2.D', 1743 / Re, 5); }
   { const a = 2 * 0.0018 * 0.93 ** 3.25, b = 2 * 0.0012 * 0.93 ** 3.225; put('p3.a', a, 5); put('p3.b', b, 5); put('p3.cd', a + b, 5); }
   put('p4.cp', 1 - (1 - BL.howarth.sep) ** 2, 3); put('p4.u', 1.6 * (1 - BL.howarth.sep), 2); put('p4.c', 1 - (1.6 * (1 - BL.howarth.sep)) ** 2, 2);

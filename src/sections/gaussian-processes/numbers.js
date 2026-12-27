@@ -1,7 +1,7 @@
 /* Every number quoted in this section, written as {{v:name}}. tools/numbers/gaussian-processes.js checks them by another route. */
 module.exports = ({ FIG, GP, GLIDE }) => {
   const { f, gp } = FIG, { sqrt, exp, log, PI } = Math, v = {}, put = (k, x, d) => { v[k] = f(x, d); };
-  { const h = GLIDE.one(gp.X4), t = GLIDE.test(h, gp.X4); put('f.l', h.l, 1); put('f.s', h.s, 0); put('f.e', t.rms, 1); put('f.h', t.hit, 0); put('f.n', t.n, 0); put('f.m', h.mean, 0); }
+  { const h = GLIDE.one(gp.X4), t = GLIDE.test(h, gp.X4); put('f.l', h.l, 1); put('f.s', h.s, 0); put('f.e', t.rms, 1); put('f.h', t.hit, 0); put('f.n', t.n, 0); put('f.all', 19 * 18 * 17 * 16 / 24, 0); put('f.m', h.mean, 0); }
   { const P = gp.likely(), at = l => P.reduce((a, b) => (Math.abs(b[0] - l) < Math.abs(a[0] - l) ? b : a))[1], top = Math.max(...P.map(q => q[1])); put('s.1', top - at(1.4), 1); put('s.15', top - at(15), 1); put('s.20', top - at(20), 1); }
   gp.search().forEach((q, i) => { put('h.x' + i, q.next, 0); put('h.g' + i, q.gain, 1); put('h.y' + i, q.y, 0); put('h.t' + i, q.top, 0); }); put('h.max', Math.max(...GLIDE.dear.map(q => q[1])), 0);
   { const a = GLIDE.one(gp.X5), b = GLIDE.two(gp.X5), p = GLIDE.test(a, gp.X5), q = GLIDE.test(b, gp.X5), c = GLIDE.test({ at: t => ({ m: GLIDE.low(t), v: 0 }) }, gp.X5); put('t.one', p.rms, 1); put('t.oneh', p.hit, 0); put('t.two', q.rms, 1); put('t.twoh', q.hit, 0); put('t.n', p.n, 0); put('t.low', c.rms, 1); put('t.rho', b.rho, 2); put('t.sd', b.sd, 2); put('t.s', b.s, 1); const r = GLIDE.two(gp.X4), u = GLIDE.test(r, gp.X4); put('t4.two', u.rms, 1); put('t4.h', u.hit, 0); }

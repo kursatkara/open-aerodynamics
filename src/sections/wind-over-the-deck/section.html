@@ -163,7 +163,7 @@
     <p>On the centerline the bubble is {{v:m.xa}} \(H\) long on the coarse and {{v:m.xb}} \(H\) on the fine mesh. All values in the figure differ by {{v:m.r}} \(U\) (rms). Beside the centerline the two agree. <b>On</b> it they do not: at the landing spot the headwind changes from {{v:m.ua}} to {{v:m.ub}} \(U\) and the downwash from {{v:m.wa}} to {{v:m.wb}} \(U\). The coarse mesh makes the core of the wake too slow.</p>
     <p>Averages over an area are safer. The vertical wind over the whole rotor is \({{v:m.da}}\) and \({{v:m.db}}\,U\). Extrapolated to an infinitely fine mesh (Problem 5 shows how) it would be \({{v:m.dx}}\,U\). This assumes an error of second order, which two meshes cannot confirm. So we know how far the average changed, by {{v:m.dd}} \(U\), but not a bound for the error that is left. For wind from the side we did not test the mesh.</p>
     <p>The averages themselves are uncertain, too. The last section gave the standard error \(\sigma\sqrt{2T_i/T}\). With \(\sigma_u=0.15\,U\), \(T_i=H/U\) and \(T=130\,H/U\) it is {{v:m.se}} \(U\) for one run, and {{v:m.sd}} \(U\) for the difference of two. Smaller differences say nothing about the mesh.</p>
-  </div><aside><p>Blue: \(u\) along the ship. Red: \(w\). Orange and green: the standard deviations of \(u\) and \(w\).</p><p>With two meshes one can see that the result still changes, not how large the remaining error is. This needs three.</p></aside></div>
+  </div><aside><p>Blue: \(u\) along the ship. Red: \(w\). Orange and green: the standard deviations of \(u\) and \(w\).</p><p>With two meshes one can see that the result still changes, not how large the remaining error is. This needs three.</p><p><b>How this was computed.</b> Our own simulations, not measurements. For grid, domain, start and code see <a href="flow-over-a-flight-deck.html#n-compute">the section before</a>.</p></aside></div>
   <div class="lines"><span>Which value would I trust, and to how many digits?</span></div>
 </section>
 
@@ -221,7 +221,7 @@
   <div class="r"><div>
     <p>The first two modes belong together. Their patterns are the same, displaced by a quarter of a wavelength, and their coefficients follow each other by a quarter of a period. Together they describe <b>vortices that travel downstream</b>. They are symmetric about the centerline, so the vortices are arches that are shed from the shear layer, not a row that alternates between left and right. Their frequency is \(St={{v:o.st}}\), the peak of the spectrum in the last section.</p>
     <p>But they hold only {{v:o.e}}% of the energy. For half of it we need {{v:o.50}} modes, for 80% {{v:o.80}}. This is usual for a turbulent wake: a clear pattern on top of broad turbulence. A model with a few modes reproduces the rhythm, and it has far too little turbulence. The section on <a href="drones-in-urban-wind.html">drones in urban wind</a> reports what this means for a flight simulation: similar paths, too little control activity.</p>
-  </div></div>
+  </div><aside>The 642 moments are not independent. With \(T_i=H/U\) the record of \(130\,H/U\) holds only about {{v:o.ind}} independent samples. So the numbers of modes are estimates.</aside></div>
 </section>
 
 <section class="slide" id="s-modes" data-title="Graduate: modes of the airwake">
