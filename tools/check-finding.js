@@ -89,10 +89,10 @@ const ASK = [['Angle of attack', 'learn/airfoil-shapes-and-forces.html#n-idea'],
     await p.setViewportSize({ width: 320, height: 640 }); ok(await p.evaluate(() => document.documentElement.scrollWidth <= 320 && document.querySelector('.asker').scrollWidth <= 320), 'the panel is wider than a small phone'); there = false; await p.reload(); await p.locator('footer a[data-ask]').click(); await p.waitForFunction(() => /cannot be loaded/.test(document.querySelector('.asker .wait').textContent)); ok(await p.locator('.asker .wait a[href$="/discussions"]').count() === 1, 'no other way when the comments cannot be loaded'); await ctx.close(); };
   // a page that stays open says that the site has a newer one: only then, once, and not again after "Later" until the next version
   const fresh = async () => {
-    const ctx = await b.newContext({ viewport: { width: 390, height: 780 }, serviceWorkers: 'block' }), p = await ctx.newPage(), all = JSON.parse(fs.readFileSync('docs/pages.json', 'utf8')); let now = all;
+    const ctx = await b.newContext({ viewport: { width: 390, height: 780 }, serviceWorkers: 'block' }), p = await ctx.newPage(), all = JSON.parse(require('fs').readFileSync(require('path').join(OUT, 'pages.json'), 'utf8')); let now = all;
     await ctx.route('**/pages.json*', r => r.fulfill({ json: now })); const note = p.locator('.fresh'), later = async () => { await p.evaluate(() => { const d = Date.now; Date.now = () => d() + 11 * 60000; document.dispatchEvent(new Event('visibilitychange')); }); await p.waitForTimeout(500); };
     for (const f of ['learn/thin-airfoil-theory.html', 'playgrounds/finite-wing.html']) {
-      now = all; await p.goto(A.url + f); await later(); ok(!await note.count(), `${f}: speaks of a new version when there is none`);
+      now = all; await p.goto(url + f); await later(); ok(!await note.count(), `${f}: speaks of a new version when there is none`);
       now = { ...all, 'about.html': 'x' }; await later(); ok(!await note.count(), `${f}: speaks of a new version of another page`);
       now = { ...all, [f]: 'one' }; await later(); ok(await note.count() === 1 && await p.evaluate(() => document.documentElement.scrollWidth) <= 390, `${f}: no notice of a new version, or wider than a phone`); await note.getByRole('button', { name: 'Later' }).click();
       await later(); ok(!await note.count(), `${f}: the notice comes back after "Later"`);
