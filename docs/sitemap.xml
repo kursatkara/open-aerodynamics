@@ -2,12 +2,19 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://kursatkara.github.io/open-aerodynamics/</loc></url>
   <url><loc>https://kursatkara.github.io/open-aerodynamics/about.html</loc></url>
+  <url><loc>https://kursatkara.github.io/open-aerodynamics/models.html</loc></url>
   <url><loc>https://kursatkara.github.io/open-aerodynamics/start/forces-on-an-airplane.html</loc></url>
   <url><loc>https://kursatkara.github.io/open-aerodynamics/start/pressure-and-speed.html</loc></url>
   <url><loc>https://kursatkara.github.io/open-aerodynamics/start/why-a-wing-lifts.html</loc></url>
   <url><loc>https://kursatkara.github.io/open-aerodynamics/start/coefficients-and-plots.html</loc></url>
   <url><loc>https://kursatkara.github.io/open-aerodynamics/start/mathematics.html</loc></url>
+  <url><loc>https://kursatkara.github.io/open-aerodynamics/start/heat-work-and-entropy.html</loc></url>
+  <url><loc>https://kursatkara.github.io/open-aerodynamics/start/averages-and-scatter.html</loc></url>
+  <url><loc>https://kursatkara.github.io/open-aerodynamics/start/matrices-and-oscillations.html</loc></url>
   <url><loc>https://kursatkara.github.io/open-aerodynamics/paths/mae-3293.html</loc></url>
+  <url><loc>https://kursatkara.github.io/open-aerodynamics/paths/data-driven-aerodynamics.html</loc></url>
+  <url><loc>https://kursatkara.github.io/open-aerodynamics/paths/airwakes-and-urban-wind.html</loc></url>
+  <url><loc>https://kursatkara.github.io/open-aerodynamics/paths/mae-3293-review.html</loc></url>
   <url><loc>https://kursatkara.github.io/open-aerodynamics/learn/similarity-and-atmosphere.html</loc></url>
   <url><loc>https://kursatkara.github.io/open-aerodynamics/learn/conservation-laws.html</loc></url>
   <url><loc>https://kursatkara.github.io/open-aerodynamics/learn/vorticity-and-circulation.html</loc></url>
