@@ -65,7 +65,7 @@
     make(f, v) {
       const D = flow(v), { s, jet: J, Me } = D, k = s.c || critical(v.Ae, G), L = 90, W = 610, xe = L + W, far = 1040, Y = 215, TOP = 180, unit = 145 / max(v.Ae, AI), px = x => L + W * x, hh = A => unit * A, he = hh(v.Ae), old = v.ref && flow(v.ref), [title, say] = SAY[s.regime]; f.out = { inside: s.regime === 'shock-inside' && s.Ms > 1.3, over: s.regime === 'overexpanded' ? D.pe / v.pb : 1 };
       f.text(L, 22, title, { at: 0, c: s.regime === 'shock-inside' || s.regime === 'overexpanded' ? RED : s.regime === 'underexpanded' ? BLUE : s.regime === 'design' ? GREEN : K });
-      const cutsOf = D => [...new Set([...range(81, i => i / 80), XT, ...(D.xs != null ? [D.xs] : [])])].sort((a, b) => a - b), cuts = cutsOf(D), wall = x => hh(D.area(x));
+      f.machKey(860, 834, { title: 'Mach number' }); const cutsOf = D => [...new Set([...range(81, i => i / 80), XT, ...(D.xs != null ? [D.xs] : [])])].sort((a, b) => a - b), cuts = cutsOf(D), wall = x => hh(D.area(x));
       cuts.slice(1).forEach((b, i) => { const a = cuts[i], z = b < 1 ? 0.8 : 0; f.line([[px(a), Y - wall(a)], [px(b) + z, Y - wall(b)], [px(b) + z, Y + wall(b)], [px(a), Y + wall(a)]], { c: tint(D.mach((a + b) / 2)), w: 0.1, area: true }); });
       // the jet. up = +1 for the upper lip; heights h above the axis, cut at TOP
       let end = far; if (J.kind === 'fan') end = min(far, xe + he / tan(J.mu1)); const cross = J.kind === 'shock' ? xe + he / tan(J.beta) : null;

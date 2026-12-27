@@ -1,6 +1,6 @@
 /* Figures of the section on Mack modes. Uses fig.js (FIG), mack.js (MACK), growth.js (GROWTH) and waves.js (WAVES). */
 (() => {
-  const { f, range, line, area, text, dot, frame, rows, add } = FIG, { PI, sqrt, hypot, max, min, cos, sin, abs, exp } = Math, memo = {}, once = (k, h) => memo[k] || (memo[k] = h());
+  const { f, range, line, area, text, dot, frame, rows, add, colorKey } = FIG, { PI, sqrt, hypot, max, min, cos, sin, abs, exp } = Math, memo = {}, once = (k, h) => memo[k] || (memo[k] = h());
   const key = (x, y, c, t, dash = '') => line([x, y - 4], [x + 24, y - 4], c, 2.4, dash) + text([x + 30, y], t, { cls: 'axlab', halo: true }), layer = (M, w) => MACK.layer({ M, Te: 60, tw: w > 0.999 ? null : w });
   /* the generalized inflection point: the outermost zero of d(rho U')/dy, and what follows from it for the trapped sound */
   function inside(M, w) {
@@ -20,7 +20,7 @@
       for (let j = 0; j < NY; j++) { const z = at((j + 0.5) / NY * top * d), level = i => { if (i >= NX) return 0; const a = 4 * PI * (i + 0.5) / NX, v = (z[0] * cos(a) - z[1] * sin(a)) / big; return Math.sign(v) * Math.round(10 * abs(v) ** 0.7); }; for (let i = 0, from = 0; i < NX; i++) { const q = level(i); if (level(i + 1) === q && i < NX - 1) continue; if (q) shade[q] = (shade[q] || '') + `M${x0 + from * w} ${edge(j)}H${x0 + (i + 1) * w}V${edge(j + 1)}H${x0 + from * w}z`; from = i + 1; } }
       for (const q in shade) s += `<path d="${shade[q]}" fill="var(--${q > 0 ? 'comp' : 'exp'})" opacity="${(0.09 * abs(q)).toFixed(2)}" shape-rendering="crispEdges"/>`;
       s += G.svg + G.curve([[0, m.ya / d], [2, m.ya / d]], 'ink', 1.6, '6 4') + G.curve([[0, m.yc / d], [2, m.yc / d]], 'accent', 1.8, '2 4') + text([x0, 18], n, { cls: 'state' }); });
-    return s + key(110, 18, 'ink', 'relative sonic line', '6 4') + key(480, 18, 'accent', 'air as fast as the wave', '2 4'); } });
+    return s + colorKey([336, 289], range(-10, 10, 1).map(q => (q ? `color-mix(in srgb,var(--${q > 0 ? 'comp' : 'exp'}) ${9 * abs(q)}%,var(--paper))` : 'paper')), [[0.5, '−1'], [10.5 - 10 * 0.3 ** 0.7, '−0.3'], [10.5, '0'], [10.5 + 10 * 0.3 ** 0.7, '0.3'], [20.5, '1']], { w: 140, title: 'over the largest value' }) + key(110, 18, 'ink', 'relative sonic line', '6 4') + key(480, 18, 'accent', 'air as fast as the wave', '2 4'); } });
 
   /* ---------- the layer as the wave sees it ---------- */
   add('seen', { w: 704, h: 352, label: 'Left, the velocity and the density times the shear across a laminar layer, with the generalized inflection point. Right, the Mach number of the flow relative to a wave that moves with the speed at the inflection point. Near the wall it is below minus one: supersonic, if the Mach number is high enough.',

@@ -1,6 +1,6 @@
 /* Figures of the section on quantum solvers. Uses fig.js (FIG) and qubits.js (QC). */
 (() => {
-  const { f, line, text, dot, frame, rows, arrow, area, add } = FIG, { sin, PI, sqrt, log10, max, min, abs, log2, ceil } = Math, R = QC.range, hold = g => { let v = null; return () => v || (v = g()); };
+  const { f, line, text, dot, frame, rows, arrow, area, add, DASHED } = FIG, { sin, PI, sqrt, log10, max, min, abs, log2, ceil } = Math, R = QC.range, hold = g => { let v = null; return () => v || (v = g()); };
   const X = R(121, i => 2 * PI * i / 120), start = (s, K = 6) => R(K, k => (s === 2 ? [0.8, 0.6][k] : k ? 0 : 1) || 0), memo = {};
   const solve = (Re, T, order, s = 1) => { const k = [Re, T, order, s].join(); if (memo[k]) return memo[k]; const r = QC.carleman(start(s), { nu: 1 / Re, T, order }), n = sqrt(r.exact.reduce((a, b) => a + b * b, 0)); r.err = sqrt(r.exact.reduce((a, b, i) => a + (b - r.lin[i]) ** 2, 0)) / n; return (memo[k] = r); };
   const COL = ['mach', 'exp', 'comp', 'accent'], pc = x => (x < 0.0995 ? f(100 * x, 1) : f(100 * x, 0)) + '%';
@@ -14,7 +14,7 @@
     return text([60, 14], 'time, in units of one ordinary operation', { cls: 'state' }) + P.svg + P.curve(L.map(x => [x, mg(x)]), 'exp', 2.6) + P.curve(L.map(x => [x, q(x)]), 'mach', 2.2, '6 4') + P.curve(L.map(x => [x, q(x) + slow]), 'accent', 2.6) + text([470, 60], 'quantum, realistic calls', { c: 'accent' }) + text([470, 80], '(10¹⁰ times slower)', { c: 'accent' }) + text([470, 118], 'multigrid', { c: 'exp' }) + text([470, 156], 'quantum, if a call were as', { c: 'mach' }) + text([470, 176], 'fast as one operation', { c: 'mach' }); } });
 
   add('car', { w: 704, h: 262, label: 'Left: the solution of Burgers equation at the Reynolds number 2 and time 1. The linear systems of order 1 to 4 come closer and closer to it. Right: the same at the Reynolds number 10 and time 3. The higher the order, the further the linear system is away.', draw() {
-    const one = (x0, Re, T, t) => { const P = frame({ x0, y0: 44, w: 280, h: 164, xmin: 0, xmax: 2 * PI, ymin: -1.6, ymax: 1.6, xt: [0, PI, 2 * PI], yt: [-1, 0, 1], fx: v => ['0', 'π', '2π'][Math.round(v / PI)], fy: v => f(v, 0), xlab: 'x', dx: 26 }); return text([x0, 34], t, { cls: 'state' }) + P.svg + R(4, k => P.curve(X.map(x => [x, QC.wave(solve(Re, T, k + 1).lin, x)]), COL[k], 2.2)).join('') + P.curve(X.map(x => [x, QC.wave(solve(Re, T, 1).exact, x)]), 'ink', 3.2, '7 5'); };
+    const one = (x0, Re, T, t) => { const P = frame({ x0, y0: 44, w: 280, h: 164, xmin: 0, xmax: 2 * PI, ymin: -1.6, ymax: 1.6, xt: [0, PI, 2 * PI], yt: [-1, 0, 1], fx: v => ['0', 'π', '2π'][Math.round(v / PI)], fy: v => f(v, 0), xlab: 'x', dx: 26 }); return text([x0, 34], t, { cls: 'state' }) + P.svg + R(4, k => P.curve(X.map(x => [x, QC.wave(solve(Re, T, k + 1).lin, x)]), COL[k], 2.2, COL[k] === 'comp' ? DASHED : '')).join('') + P.curve(X.map(x => [x, QC.wave(solve(Re, T, 1).exact, x)]), 'ink', 3.2, '7 5'); };
     return text([40, 14], 'order:', { cls: 'state' }) + R(4, k => text([90 + 26 * k, 14], String(k + 1), { cls: 'state', c: COL[k] })).join('') + text([210, 14], 'black, dashed: solution of the nonlinear equations') + one(40, 2, 1, 'Re = 2, time 1') + one(404, 10, 3, 'Re = 10, time 3'); } });
 
   const ERR = [[2, 3, 'exp'], [5, 3, 'accent'], [10, 3, 'comp']];

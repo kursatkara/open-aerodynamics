@@ -71,7 +71,7 @@
       const TH = range(150, i => PI * (i + 0.7) / 150.5), curve = T => TH.map(t => [(1 - cos(t)) / 2, 2 * T.gamma(t)]), now = curve(T), was = To && curve(To), LP = load(P), LPo = Po && load(Po), CAP = 6, all = [...now, ...LP, ...(was || []), ...(LPo || [])].map(q => q[1]);
       const hi = f.reach(0, max(1, min(CAP, max(...all)))), lw = -f.reach(1, max(0.5, min(CAP, -min(...all)))), st = hi - lw > 9 ? 3 : hi - lw > 5 ? 2 : hi - lw > 2.5 ? 1 : 0.5, box = { x: 150, y: 515, w: 860, h: 275 };
       const Q = f.axes({ ...box, xr: [0, 1], yr: [lw, hi], xt: [0, 0.25, 0.5, 0.75, 1], yt: range(Math.floor(hi / st + 1e-6) - Math.ceil(lw / st - 1e-6) + 1, i => (Math.ceil(lw / st - 1e-6) + i) * st), dx: 2, dy: st < 1 ? 1 : 0, xl: 'x/c', yl: '', zero: true });
-      const plot = (l, o) => { let part = []; const go = () => { if (part.length > 1) f.line(part, o); part = []; }; l.forEach((q, i) => { const p = l[i - 1], out = z => z[1] > hi || z[1] < lw, edge = (a, b) => { const y = b[1] > hi ? hi : lw, s = (y - a[1]) / (b[1] - a[1]); return Q(a[0] + s * (b[0] - a[0]), y); }; if (!out(q)) { if (p && out(p)) part.push(edge(q, p)); part.push(Q(...q)); } else { if (p && !out(p)) part.push(edge(p, q)); go(); } }); go(); };
+      const plot = (l, o) => f.within(Q, l, lw, hi, o);
       f.text(166, 480, 'Load, C_{p,l} − C_{p,u}', { at: 0, size: 26 }).text(700, 480, 'Theory', { at: 1, size: 24, c: ORANGE }).text(1010, 480, 'Panel method, dashed', { at: 1, size: 24, c: BLUE });
       if (was) plot(was, { ...OLD, dash: undefined }); plot(now, { c: ORANGE }); plot(LP, { c: BLUE, dash: 'dash', w: 4 });
       // the table

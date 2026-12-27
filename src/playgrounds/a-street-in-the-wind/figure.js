@@ -30,10 +30,10 @@
     },
     make(f, v) {
       const S = solve(v), d = S.d, s = min(330, 880 / (d.w + 0.5)), x0 = 60 + (960 - s * d.w) / 2, Y0 = 600, X = x => x0 + s * x, Y = z => Y0 - s * z, b = min(0.9, (x0 - 50) / s), wall = (a, e) => f.line([[X(a), Y0], [X(a), Y(1)], [X(e), Y(1)], [X(e), Y0], [X(a), Y0]], { fill: 'soft', c: K, w: 5 });
-      f.arrow([60, 60], [180, 60], { c: GRAY, w: 6 }).text(200, 70, `wind at ${fx(2 * v.h, 0)} m: ${fx(v.U, 1)} m/s`, { at: 0, size: 28 });
+      const long = 300; f.arrowKey(60, 60, long, `wind at ${fx(2 * v.h, 0)} m: ${fx(v.U, 1)} m/s, the scale of all arrows`, { c: GRAY, w: 6, size: 28 });
       d.lines.forEach(l => f.line(l.map(q => [X(q[0]), Y(q[1])]), { c: max(...l.map(q => q[1])) > 1.1 ? GRAY : BLUE, w: 3 })); wall(-b, 0); wall(d.w, d.w + b); f.line([[X(-b), Y0], [X(d.w + b), Y0]], { w: 6 });
-      const m = max(3, min(9, round(3 * d.w))), sc = 0.42 * s * min(1, 3 * d.w / m) / 0.35; for (let i = 0; i < m; i++) { const x = (i + 0.5) / m * d.w, u = STREETS.at(d, 'U', x, 0.1), a = u * sc / 2; f.arrow([X(x) - a, Y(0.1)], [X(x) + a, Y(0.1)], { c: u < 0 ? RED : ORANGE, w: 4 }); }
-      const p = [X(v.x / 100 * d.w), Y(min(1.4, v.z / v.h))], g = 260 / v.U, q = [p[0] + S.u * g * 0.5, p[1] - S.w * g * 0.5]; f.arrow(p, q, { c: ORANGE, w: 7 }).dot(p, { c: K, r: 11 });
+      const m = max(3, min(9, round(3 * d.w))); for (let i = 0; i < m; i++) { const x = (i + 0.5) / m * d.w, u = STREETS.at(d, 'U', x, 0.1), a = u * long / 2; f.arrow([X(x) - a, Y(0.1)], [X(x) + a, Y(0.1)], { c: u < 0 ? RED : ORANGE, w: 4 }); }
+      const p = [X(v.x / 100 * d.w), Y(min(1.4, v.z / v.h))], g = long / v.U, q = [p[0] + S.u * g, p[1] - S.w * g]; f.arrow(p, q, { c: ORANGE, w: 7 }).dot(p, { c: K, r: 11 });
       f.handles = [{ name: 'your place', x: p[0], y: p[1], to: (a, c) => ({ x: max(3, min(97, round((a - x0) / s / d.w * 100))), z: max(1, min(80, 1.4 * v.h, round((Y0 - c) / s * v.h * 2) / 2)) }) }];
       f.text(X(d.w / 2), 650, `W = ${fx(d.w * v.h, 0)} m`, { size: 28 }).text(X(-b / 2), Y(0.5), 'h', { size: 30 });
       let y = 110; const row = (a, c, col = K) => { f.fact(a, c).text(1090, y, a, { at: 0, size: 26 }).text(1560, y, c, { at: 1, size: 34, c: col }); y += 72; };

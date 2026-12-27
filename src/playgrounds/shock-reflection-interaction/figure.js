@@ -166,9 +166,9 @@
       const curves = once('map', () => { const Ms = range(59, i => 1.6 + 0.05 * i); return { m: Ms.map(M => [M, deg(most(M))]), d: Ms.map(M => [M, deg(detach(M))]), n: Ms.filter(M => neumann(M)).map(M => [M, deg(neumann(M))]), c: Ms.map(M => [M, deg(choke(M))]) }; });
       if (wall) {
         Q = f.axes({ x: X0 + 40, y: y0, w: 600, h: h0, xr: [1.6, 4.5], yr: [0, 42], xt: [2, 2.5, 3, 3.5, 4, 4.5], yt: [0, 10, 20, 30, 40], dx: 1, dy: 0, xl: 'M_1', yl: '' }); f.text(X0 + 56, y0 - 30, 'Turn θ_1, degrees', { at: 0, size: 26 });
-        const L = l => l.map(q => Q(...q)); f.line(L(curves.m), { c: RED, w: 4 }).line(L(curves.d), { c: BLUE, w: 4 }).line(L(curves.n), { c: ORANGE, w: 4 }).line(L(curves.c), { c: GRAY, w: 3, dash: 'dash' });
+        const L = l => l.map(q => Q(...q)); f.line(L(curves.m), { c: RED, w: 4, dash: 'dash' }).line(L(curves.d), { c: BLUE, w: 4 }).line(L(curves.n), { c: ORANGE, w: 4 }).line(L(curves.c), { c: GRAY, w: 3, dash: 'dash' });
         if (old) f.dot(Q(v.ref.M, v.ref.t1), { c: GRAY, w: 12 }); f.dot(Q(v.M, v.t1), { c: K, w: 13 });
-        f.key(800, y0 + 6, [['Attached shock, limit', { c: RED, w: 4 }], ['Detachment', { c: BLUE, w: 4 }], ['Von Neumann', { c: ORANGE, w: 4 }], ['Channel chokes', { c: GRAY, w: 3, dash: 'dash' }]]);
+        f.key(800, y0 + 6, [['Attached shock, limit', { c: RED, w: 4, dash: 'dash' }], ['Detachment', { c: BLUE, w: 4 }], ['Von Neumann', { c: ORANGE, w: 4 }], ['Channel chokes', { c: GRAY, w: 3, dash: 'dash' }]]);
         f.text(800, y0 + 176, 'Regular below blue,', { at: 0, size: 22 }).text(800, y0 + 204, 'Mach above orange', { at: 0, size: 22 });
       } else if (ok) {
         const line = (s, tr) => { const l = []; tr.forEach(([x, h]) => { const q = stateAt(s, x, h); if (q) l.push([x, q]); }); return l; }, two = [40, -40].map(d => { let h = J[1] + d; if (s.kind === CROSS) return trace(h); return trace(max(8, J[1] - (d > 0 ? -30 : 70))); }).map(l => line(s, l));

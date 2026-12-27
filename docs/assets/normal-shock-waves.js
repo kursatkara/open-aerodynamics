@@ -235,6 +235,9 @@ return { Ag, AoAs, Mfromarea, Mfromp, MofV, Mofnu, Mstar, NS, T0T, TT0, betaMax,
    Colors are names of the tokens in style.css. Points are [x, y] in units of the viewBox, y down.
    FIG.add(name, { w, h, label, specs, draw }) registers a figure: specs = its controls, draw(S) = the SVG text for the values S.
      a slider is { k, label, unit, min, max, step, v, dec }
+   Scales: a field of colors has a colorKey with at least three labels, a set of arrows an arrowKey, a closed loop heads; the comments at
+   these functions say how. A curve that is cut at the limit of its frame can show an arrowhead with its farthest value (say in frame().curve);
+   never draw it as a flat line along the limit. Of a red and an orange curve in one frame the red one is DASHED, unless its name stands beside it.
    Only line, polyline, polygon, path, circle, rect and text are used: export.js redraws these on a canvas for the PDF. */
 const FIG = (() => {
   const list = {}, { hypot, min, max, abs, ceil } = Math;
@@ -254,6 +257,19 @@ const FIG = (() => {
     const h = min(0.6 * L, size || 5 + 2.6 * w), u = [(b[0] - a[0]) / L, (b[1] - a[1]) / L], e = [b[0] - 0.8 * h * u[0], b[1] - 0.8 * h * u[1]], s = 0.4 * h;
     return line(a, e, c, w) + area([b, [b[0] - h * u[0] - s * u[1], b[1] - h * u[1] + s * u[0]], [b[0] - h * u[0] + s * u[1], b[1] - h * u[1] - s * u[0]]], c);
   }
+  // a key for the colors of a field, from low to high: a bar with its upper left corner at p; labels = [[i, text], ...] above it, i counts the borders
+  // between the colors from 0 (i + 0.5 is the middle of color i); the title, quantity and unit, stands to its left. A color is a token or a CSS color
+  const colorKey = (p, colors, labels, { w = 100, h = 7, title = '' } = {}) => { const d = w / colors.length; return colors.map((c, i) => `<rect x="${n1(p[0] + i * d)}" y="${n1(p[1])}" width="${n1(d + 0.2)}" height="${h}" style="fill:${/[(]/.test(c) ? c : `var(--${c})`};stroke:none"/>`).join('')
+    + `<rect x="${n1(p[0])}" y="${n1(p[1])}" width="${n1(w)}" height="${h}" style="fill:none;stroke:var(--mach)" stroke-width="0.8"/>` + labels.map(([i, s]) => text([p[0] + i * d, p[1] - 4], s, { cls: 'tick', at: 'middle' })).join('') + (title && text([p[0] - 6, p[1] + h], title, { cls: 'axlab', at: 'end' })); };
+  // the key of NU.field with the limit lim (colors = NU.tones()), its right end above the corner p of the field; without lim the numbers are shares of the largest value
+  const fieldKey = (p, colors, lim = 1, title = '', w = 100) => { const s = f(0.9 * lim, lim === 1 ? 1 : 2); return colorKey([p[0] - w, p[1] - 9], colors, [[1, '−' + s], [5.5, '0'], [10, s]], { w, h: 6, title }); };
+  const arrowKey = (p, L, s, c, w = 1.8, size = 0) => arrow(p, [p[0] + L, p[1]], c, w, size) + text([p[0] + L + 7, p[1] + 4], s, { cls: 'axlab', c, halo: true });      // an arrow as long as s says
+  // heads that show the direction of a closed loop through the points l, at these parts of its length
+  const heads = (l, c, at = [0.2, 0.7], size = 15) => { const d = [0]; l.forEach((q, i) => { if (i) d.push(d[i - 1] + hypot(q[0] - l[i - 1][0], q[1] - l[i - 1][1])); }); const all = d[d.length - 1];
+    return all < 40 ? '' : at.map(k => { const i = max(1, d.findIndex(x => x >= k * all)), j = max(0, d.findIndex(x => x >= d[i] - size) - 1), b = l[i], a = l[j], L = hypot(b[0] - a[0], b[1] - a[1]) || 1, u = [(b[0] - a[0]) / L, (b[1] - a[1]) / L], g = 0.42 * size; return area([[b[0] + 2 * u[0], b[1] + 2 * u[1]], [b[0] - size * u[0] - g * u[1], b[1] - size * u[1] + g * u[0]], [b[0] - size * u[0] + g * u[1], b[1] - size * u[1] - g * u[0]]], c); }).join(''); };
+  // an arrowhead at the point p of the limit of a frame, for a curve that goes on beyond it, with a text beside it (side 1 right, -1 left)
+  const beyond = (p, up, s, c, side = 1) => { const k = up ? 1 : -1; return area([[p[0], p[1] + k], [p[0] - 5, p[1] + 12 * k], [p[0] + 5, p[1] + 12 * k]], c) + (s ? text([p[0] + 9 * side, p[1] + (up ? 14 : -6)], s, { cls: 'tick', c, halo: true, at: side < 0 ? 'end' : 'start' }) : ''); };
+  const DASHED = '10 3 2 3';
   // axes with a grid: { x0, y0, w, h, xmin, xmax, ymin, ymax, xt, yt, fx, fy, xlab, ylab, dx }; returns X, Y and the SVG text
   function frame(o) {
     const X = v => o.x0 + (v - o.xmin) / (o.xmax - o.xmin) * o.w, Y = v => o.y0 + o.h - (v - o.ymin) / (o.ymax - o.ymin) * o.h; let s = '';
@@ -263,24 +279,26 @@ const FIG = (() => {
     if (o.xlab) s += text([o.x0 + o.w / 2, o.y0 + o.h + 35], o.xlab, { cls: 'axlab', at: 'middle' });
     if (o.ylab) s += text([o.x0 - (o.dx || 36), o.y0 + o.h / 2], o.ylab, { cls: 'axlab', at: 'middle', turn: true });
     if (o.ymin < 0 && o.ymax > 0) s += line([o.x0, Y(0)], [o.x0 + o.w, Y(0)], 'mach', 1.2);
-    // a curve through values [x, y], cut off at the limits of the plot
-    const curve = (l, c, w = 2.4, dash = '') => {
+    // a curve through values [x, y], cut off at the limits of the plot; say(y) = the text at an arrowhead where it leaves them, for the farthest value y on that side
+    const curve = (l, c, w = 2.4, dash = '', say = null) => {
       const { ymin: lo, ymax: hi } = o, out = q => !(q[1] <= hi && q[1] >= lo); let part = [], r = '';
       const go = () => { if (part.length > 1) r += poly(part, c, w, dash); part = []; };
       const edge = (a, b) => { const y = b[1] > hi ? hi : lo, t = isFinite(b[1]) ? (y - a[1]) / (b[1] - a[1]) : 1; return [X(a[0] + t * (b[0] - a[0])), Y(y)]; };
-      l.forEach((q, i) => { const p = l[i - 1]; if (!out(q)) { if (p && out(p)) part.push(edge(q, p)); part.push([X(q[0]), Y(q[1])]); } else { if (p && !out(p)) part.push(edge(p, q)); go(); } }); go(); return r;
+      l.forEach((q, i) => { const p = l[i - 1]; if (!out(q)) { if (p && out(p)) part.push(edge(q, p)); part.push([X(q[0]), Y(q[1])]); } else { if (p && !out(p)) part.push(edge(p, q)); go(); } }); go();
+      if (say) [1, -1].forEach(k => { const far = q => (k > 0 ? q[1] > hi : q[1] < lo), i = l.findIndex((q, i) => far(q) !== (i > 0 && far(l[i - 1])) && i > 0); if (i < 1) return; const a = far(l[i]) ? l[i - 1] : l[i], b = far(l[i]) ? l[i] : l[i - 1], y = l.filter(far).reduce((m, q) => (k * q[1] > k * m ? q[1] : m), k > 0 ? hi : lo), p = edge(a, b); r += beyond(p, k > 0, say(y), c, p[0] > o.x0 + 0.6 * o.w ? -1 : 1); });
+      return r;
     };
     return { X, Y, svg: s, curve };
   }
   // rows of values: [[name, value, color], ...] from (x, y) down, the value ends at x + w
   const rows = (x, y, w, l, step = 24) => l.map(([name, v, c], i) => text([x, y + i * step], name, { cls: 'rowq' }) + text([x + w, y + i * step], v, { cls: 'rowa', at: 'end', c }) + line([x, y + i * step + 7], [x + w, y + i * step + 7], 'line', 1)).join('');
   const initial = name => Object.fromEntries((list[name].specs || []).map(s => [s.k, s.v]));
-  return { list, add: (name, o) => { list[name] = o; }, initial, svg: (name, S) => list[name].draw({ ...initial(name), ...S }), f, range, line, poly, area, text, dot, ring, arrow, frame, rows, max };
+  return { list, add: (name, o) => { list[name] = o; }, initial, svg: (name, S) => list[name].draw({ ...initial(name), ...S }), f, range, line, poly, area, text, dot, ring, arrow, colorKey, fieldKey, arrowKey, heads, beyond, DASHED, frame, rows, max };
 })();
 
 /* Figures of the section on normal shock waves. Uses fig.js (FIG) and gas.js (GAS). */
 (() => {
-  const { f, range, line, poly, area, text, dot, ring, arrow, frame, rows, add } = FIG, { PI, sqrt, abs, min, max, log, exp } = Math, mid = { at: 'middle' }, G = 1.4;
+  const { f, range, line, poly, area, text, dot, ring, arrow, frame, rows, add, DASHED } = FIG, { PI, sqrt, abs, min, max, log, exp } = Math, mid = { at: 'middle' }, G = 1.4;
   const key = (x, y, c, t, dash = '') => line([x, y - 4], [x + 24, y - 4], c, 2.4, dash) + text([x + 30, y], t, { cls: 'axlab', halo: true });
   const NS = M => GAS.nsFromMn(M, G), root = (h, a, b) => { const s = h(a) > 0; for (let i = 0; i < 70; i++) { const c = (a + b) / 2; if ((h(c) > 0) === s) a = c; else b = c; } return (a + b) / 2; };
 
@@ -306,7 +324,7 @@ const FIG = (() => {
     specs: [{ k: 'M', label: 'Mach number ahead, M₁', unit: '', min: 1, max: 5, step: 0.05, v: 2.4, dec: 2 }],
     draw(S) {
       const M = S.M, n = NS(M), m = range(1, 5, 0.05), P = frame({ x0: 50, y0: 30, w: 200, h: 316, xmin: 1, xmax: 5, ymin: 0, ymax: 12, xt: range(1, 5, 1), yt: range(0, 12, 2), xlab: 'M₁', ylab: 'behind / ahead', dx: 30 }), Q = frame({ x0: 304, y0: 30, w: 160, h: 316, xmin: 1, xmax: 5, ymin: 0, ymax: 1, xt: range(1, 5, 1), yt: range(0, 1, 0.2), fy: v => f(v, 1), xlab: 'M₁', dx: 30 });
-      let s = text([50, 18], `M₁ = ${f(M, 2)}`, { cls: 'state' }) + P.svg + line([P.X(1), P.Y(6)], [P.X(5), P.Y(6)], 'stream', 1.2, '3 4'); [['p21', 'comp', 'p₂/p₁'], ['r21', 'stream', 'ρ₂/ρ₁'], ['T21', 'accent', 'T₂/T₁']].forEach(([k, c, t], i) => { s += P.curve(m.map(x => [x, NS(x)[k]]), c, 2.6) + (n[k] <= 12 ? dot([P.X(M), P.Y(n[k])], c, 5) : '') + key(62, 52 + 20 * i, c, t); });
+      let s = text([50, 18], `M₁ = ${f(M, 2)}`, { cls: 'state' }) + P.svg + line([P.X(1), P.Y(6)], [P.X(5), P.Y(6)], 'stream', 1.2, '3 4'); [['p21', 'comp', 'p₂/p₁'], ['r21', 'stream', 'ρ₂/ρ₁'], ['T21', 'accent', 'T₂/T₁']].forEach(([k, c, t], i) => { s += P.curve(m.map(x => [x, NS(x)[k]]), c, 2.6, c === 'comp' ? DASHED : '') + (n[k] <= 12 ? dot([P.X(M), P.Y(n[k])], c, 5) : '') + key(62, 52 + 20 * i, c, t, c === 'comp' ? DASHED : ''); });
       s += Q.svg; [['p0r', 'exp', 'p₀,₂/p₀,₁'], ['Mn2', 'ink', 'M₂']].forEach(([k, c, t], i) => { s += Q.curve(m.map(x => [x, NS(x)[k]]), c, 2.6) + dot([Q.X(M), Q.Y(n[k])], c, 5) + key(366, 52 + 20 * i, c, t); });
       return s + rows(498, 60, 192, [['p₂/p₁', f(n.p21, 3), 'comp'], ['ρ₂/ρ₁ = u₁/u₂', f(n.r21, 3), 'stream'], ['T₂/T₁', f(n.T21, 3), 'accent'], ['M₂', f(n.Mn2, 4)], ['p₀,₂/p₀,₁', f(n.p0r, 4), 'exp'], ['Total pressure lost', f(100 * (1 - n.p0r), 1) + '%'], ['(s₂ − s₁)/R', f(-log(n.p0r), 3)]], 38); } });
 
@@ -347,8 +365,8 @@ const FIG = (() => {
     specs: [{ k: 'M', label: 'Mach number M₁', unit: '', min: 1.05, max: 3, step: 0.05, v: 1.5, dec: 2 }],
     draw(S) {
       const M = S.M, q = inside(M), T0 = 1 + 0.2 * M * M, T = u => T0 - 0.2 * M * M * u * u, sR = u => 2.5 * log(T(u)) + log(u), n = NS(M), P = frame({ x0: 50, y0: 30, w: 370, h: 188, xmin: -1, xmax: 1, ymin: 0, ymax: 1.2, xt: range(-1, 1, 0.5), yt: range(0, 1.2, 0.2), fx: v => f(v, 1), fy: v => f(v, 1), xlab: 'x/δ', ylab: 'share of the whole jump', dx: 34 });
-      const c = h => q.l.map(([x, u]) => [x / q.d, h(u)]).filter(z => abs(z[0]) <= 1), dT = n.T21 - 1, sm = -log(n.p0r); let s = text([50, 18], `M₁ = ${f(M, 2)}`, { cls: 'state' }) + P.svg + P.curve(c(u => (u - q.u2) / (1 - q.u2)), 'accent', 2.8) + P.curve(c(u => (T(u) - 1) / dT), 'comp', 2.4);
-      const sc = c(u => sR(u)), top = max(...sc.map(z => z[1])); s += P.curve(sc.map(z => [z[0], z[1] / top]), 'stream', 2.2, '7 5') + key(314, 82, 'accent', 'velocity') + key(314, 99, 'comp', 'temperature') + key(314, 116, 'stream', 'entropy', '7 5');
+      const c = h => q.l.map(([x, u]) => [x / q.d, h(u)]).filter(z => abs(z[0]) <= 1), dT = n.T21 - 1, sm = -log(n.p0r); let s = text([50, 18], `M₁ = ${f(M, 2)}`, { cls: 'state' }) + P.svg + P.curve(c(u => (u - q.u2) / (1 - q.u2)), 'accent', 2.8) + P.curve(c(u => (T(u) - 1) / dT), 'comp', 2.4, DASHED);
+      const sc = c(u => sR(u)), top = max(...sc.map(z => z[1])); s += P.curve(sc.map(z => [z[0], z[1] / top]), 'stream', 2.2, '7 5') + key(314, 82, 'accent', 'velocity') + key(314, 99, 'comp', 'temperature', DASHED) + key(314, 116, 'stream', 'entropy', '7 5');
       const Q = frame({ x0: 486, y0: 30, w: 204, h: 90, xmin: 1, xmax: 3, ymin: 0, ymax: 20, xt: [1, 2, 3], yt: [0, 5, 10, 15, 20], xlab: 'M₁', ylab: 'δ / mean free path', dx: 32 }); s += Q.svg + Q.curve(range(1.05, 3, 0.05).map(m => [m, paths(m)]), 'accent', 2.6) + dot([Q.X(M), Q.Y(min(20, paths(M)))], 'accent', 5);
       return s + rows(470, 190, 220, [['Thickness δ', f(paths(M), 1) + ' mean free paths', 'accent'], ['Largest s − s₁, over R', f(top, 3), 'stream'], ['s₂ − s₁, over R', f(sm, 3)]], 30); } });
   // mean free path of the gas ahead: lambda = (mu/p) sqrt(pi R T/2), so (4/3) mu/(rho1 u1) = (4/3) lambda sqrt(2/(pi g))/M

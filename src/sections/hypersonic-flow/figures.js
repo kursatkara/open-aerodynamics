@@ -1,6 +1,6 @@
 /* Figures of the section on hypersonic flow. Uses fig.js (FIG), gas.js (GAS) and hyper.js (HYP). */
 (() => {
-  const { f, range, line, poly, area, text, dot, arrow, frame, rows, add } = FIG, { PI, sin, cos, tan, sqrt, log10, min, max, asin } = Math, rad = PI / 180, g = 1.4, mid = { at: 'middle' }, memo = {}, once = (k, h) => (k in memo ? memo[k] : (memo[k] = h()));
+  const { f, range, line, poly, area, text, dot, arrow, frame, rows, add, DASHED } = FIG, { PI, sin, cos, tan, sqrt, log10, min, max, asin } = Math, rad = PI / 180, g = 1.4, mid = { at: 'middle' }, memo = {}, once = (k, h) => (k in memo ? memo[k] : (memo[k] = h()));
   const key = (x, y, c, t, dash = '') => line([x, y - 4], [x + 24, y - 4], c, 2.4, dash) + text([x + 30, y], t, { cls: 'axlab', halo: true });
   const wedge = (M, th) => { const s = GAS.oblique(M, th, g, false); return s.type === 'shock' ? { b: s.beta, cp: 2 / (g * M * M) * (s.p21 - 1), ...s } : null; };
 
@@ -28,7 +28,7 @@
   /* ---------- Newton against wedge and cone ---------- */
   add('newton', { w: 340, h: 268, label: 'Pressure coefficient against the angle of the surface at Mach 20: the exact wedge is highest, the exact cone lies slightly above Newton’s curve.', draw() {
     const G = frame({ x0: 46, y0: 12, w: 280, h: 206, xmin: 0, xmax: 40, ymin: 0, ymax: 1.2, xt: range(0, 40, 10), yt: range(0, 1.2, 0.4), fy: v => f(v, 1), xlab: 'surface angle θ, degrees', ylab: 'Cₚ', dx: 32 }), t = range(2, 40, 2), cone = once('c', () => t.map(a => [a, coneCp(20, a * rad)]).filter(q => q[1] != null));
-    return G.svg + G.curve(t.map(a => [a, (wedge(20, a * rad) || {}).cp]), 'comp', 2.4) + G.curve(cone, 'accent', 2.4) + G.curve(range(0, 40, 1).map(a => [a, 2 * sin(a * rad) ** 2]), 'exp', 2.4, '6 5') + key(58, 34, 'comp', 'wedge') + key(58, 54, 'accent', 'cone') + key(58, 74, 'exp', 'Newton', '6 5'); } });
+    return G.svg + G.curve(t.map(a => [a, (wedge(20, a * rad) || {}).cp]), 'comp', 2.4, DASHED) + G.curve(cone, 'accent', 2.4) + G.curve(range(0, 40, 1).map(a => [a, 2 * sin(a * rad) ** 2]), 'exp', 2.4, '6 5') + key(58, 34, 'comp', 'wedge', DASHED) + key(58, 54, 'accent', 'cone') + key(58, 74, 'exp', 'Newton', '6 5'); } });
   function coneCp(M, th) { const c = GAS.coneShock(M, th, g); return c && c.pc1 != null ? 2 / (g * M * M) * (c.pc1 - 1) : null; }
 
   /* ---------- lift and drag of a plate ---------- */

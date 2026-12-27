@@ -32,7 +32,21 @@
      f.fact(name, value)     a result for the table under the figure; rows() does it for its lines, and terms() keeps the model line
      f.tip = (x, y) => ({ title, tex, say, at })  the equation behind a point of the figure, with its numbers; null for nothing.
               shared/texmath.js sets tex, and knows the commands listed there
-     v.ref = the values of a second case, drawn in gray behind the one of v, with v.tag = 'A' or 'B' for the one of v */
+     v.ref = the values of a second case, drawn in gray behind the one of v, with v.tag = 'A' or 'B' for the one of v
+
+   Scales and limits (the block "keys and limits" below); tools/check-playgrounds.js asks for them:
+     f.colorKey(x, y, colors, labels, { w, h, title })   the colors of a field, from low to high, as a bar with its upper left corner at (x, y).
+              labels = [[i, text], ...] stand above it; i counts the borders between the colors from 0, and i + 0.5 is the middle of color i.
+              The title, quantity and unit, stands to its left. Every filled field needs a key with at least three labels
+     f.machKey(x, y)     the same for the colors that tint() gives to a Mach number
+     f.arrowKey(x, y, length, text, o)     an arrow as long as the text says, such as '1 m/s'. Every set of arrows needs one, and one scale.
+              o = the look of these arrows; up: 1 for an upright one, up: -1 for one that points down
+     f.steps(most, room, [a, b, c])        for quantities of very different size: { unit, k }, the first of the units a, b, c with which `most` fits
+              in the length `room`; k = length for 1. The scale then changes in a few steps, and the key says it
+     f.heads(points, o, [0.2, 0.7])        heads on a closed loop, at these parts of its length, that show its direction
+     f.within(P, points, lo, hi, o, say)   a curve through values, cut at the limits lo and hi of the axes P. Where it leaves them there is an arrowhead,
+              and at the farthest value say(y) as text. Never cut a curve to a flat line at a limit
+     f.beyond(p, up, text, o)              such an arrowhead by itself at the point p of a limit, for a single value */
 const Play = (function () {
   const { sin, cos, tan, asin, atan, atan2, sqrt, abs, PI, log, hypot, min, max } = Math;
   const G = 1.4, rad = d => d * PI / 180, deg = r => r * 180 / PI;
@@ -201,7 +215,7 @@ const Play = (function () {
       xt.forEach(v => { const q = P(v, floor); this.line([q, [q[0], q[1] + 9]], { w: 3 }); if (!(base != null && v === xr[0])) this.text(q[0], q[1] + 28, fx(v, dx), { size: 24 }); });
       yt.forEach(v => { const q = P(xr[0], v); this.line([q, [q[0] - 9, q[1]]], { w: 3 }); this.text(q[0] - 16, q[1], fx(v, dy), { size: 24, at: 1 }); });
       if (xl) this.text(x + w + 44, y0, xl, { at: 0 }); if (yl) this.text(x, y - 56, yl);
-      return P;
+      P.box = [x, y, w, h]; return P;
     }
   }
   const level = x => { const k = 10 ** Math.floor(Math.log10(x)); return +(k * [1, 1.5, 2, 3, 4, 6, 8, 10].find(m => m * k >= x - 1e-9)).toPrecision(3); };
@@ -287,6 +301,46 @@ const Play = (function () {
   // the color of the flow by its Mach number: blue below 1, orange above
   const mix = (k, from, to) => `color-mix(in srgb, var(--${to}) ${(100 * max(0, min(1, k || 0))).toFixed(1)}%, var(--${from}))`;
   const tint = M => (M <= 1 ? mix(M, 'flow-slow', 'flow-sub') : mix((M - 1) / 3, 'flow-super', 'flow-fast'));
+
+  /* ---------- keys and limits: the scale of colors and arrows, and curves that leave their axes ---------- */
+  Object.assign(Fig.prototype, {
+    colorKey(x, y, colors, labels, { w = 200, h = 14, title, size = 20 } = {}) {
+      const d = w / colors.length; colors.forEach((c, i) => this.m.push({ pts: [[x + i * d, y], [x + (i + 1) * d + 0.4, y], [x + (i + 1) * d + 0.4, y + h], [x + i * d, y + h]], c, w: 0.1, area: true, key: 'color' }));
+      this.line([[x, y], [x + w, y], [x + w, y + h], [x, y + h], [x, y]], { c: GRAY, w: 1.5 }); labels.forEach(([i, t]) => { this.text(x + i * d, y - 0.62 * size, t, { size }); this.m[this.m.length - 1].key = 'color'; });
+      if (title) this.text(x - 14, y + h / 2, title, { at: 1, size: size + 2 }); return this;
+    },
+    // the colors of tint(): Mach number 0 to 4
+    machKey(x, y, o) { return this.colorKey(x, y, range(16, i => tint((i + 0.5) / 4)), [[0, '0'], [4, '1'], [8, '2'], [16, '4']], { w: 200, title: 'M', ...o }); },
+    arrowKey(x, y, length, text, o = {}) {
+      const { up, size = 22, ...look } = o; this.m.push({ arrow: up ? [[x, y + up * length / 2], [x, y - up * length / 2]] : [[x, y], [x + length, y]], c: K, w: 4, ...look, key: 'arrow' });
+      return this.text(x + (up ? 0 : length) + 14, y, text, { at: 0, size, c: look.c });
+    },
+    heads(l, o = {}, at = [0.2, 0.7]) {
+      const d = [0]; l.forEach((q, i) => { if (i) d.push(d[i - 1] + hypot(q[0] - l[i - 1][0], q[1] - l[i - 1][1])); }); const all = d[d.length - 1], s = 1.2 * 22; if (all < 60) return this;
+      at.forEach(k => { const i = max(1, d.findIndex(x => x >= k * all)), j = max(0, d.findIndex(x => x >= d[i] - s * 0.6) - 1), b = l[i], a = l[j], L = hypot(b[0] - a[0], b[1] - a[1]) || 1, u = [(b[0] - a[0]) / L, (b[1] - a[1]) / L]; this.m.push({ pts: [[b[0] + 4 * u[0], b[1] + 4 * u[1]], [b[0] - s * u[0] - 0.4 * s * u[1], b[1] - s * u[1] + 0.4 * s * u[0]], [b[0] - s * u[0] + 0.4 * s * u[1], b[1] - s * u[1] - 0.4 * s * u[0]]], c: ORANGE, w: 0.1, ...o, area: true, key: 'head' }); }); return this;
+    },
+    steps(most, room, units) { const unit = units.find(u => most <= u * 1.0001) || units[units.length - 1]; return { unit, k: room / unit }; },
+    beyond(p, up, text, { c = K, side = 0, size = 20 } = {}) {
+      const s = up ? 1 : -1; this.m.push({ pts: [[p[0], p[1] + 2 * s], [p[0] - 9, p[1] + 20 * s], [p[0] + 9, p[1] + 20 * s]], c, w: 0.1, area: true, key: 'limit' });
+      if (text) this.text(p[0] + 16 * side, p[1] + (side ? 13 : 34) * s, text, { at: side > 0 ? 0 : side < 0 ? 1 : 0.5, size, c, halo: true }); return this;
+    },
+    within(P, points, lo, hi, o = {}, say) {
+      const l = points.filter(q => !Number.isNaN(q[1])), far = 0.004 * (hi - lo), off = q => (q[1] > hi + far ? 1 : q[1] < lo - far ? -1 : 0), left = [], cross = (a, b, y) => (isFinite(a[1]) && isFinite(b[1]) ? a[0] + (b[0] - a[0]) * (y - a[1]) / (b[1] - a[1]) : isFinite(a[1]) ? a[0] : b[0]);
+      let part = [], now = null; const put = () => { this.line(part, o); part = []; };
+      l.forEach((q, i) => {
+        const s = off(q), p = l[i - 1], was = p ? off(p) : 0, Y = k => (k > 0 ? hi : lo);
+        if (p && s !== was) { if (was) { const x = cross(p, q, Y(was)); now.b = x; now = null; part = [P(x, Y(was))]; } if (s) { const x = cross(p, q, Y(s)); part.push(P(x, Y(s))); put(); now = { s, a: x, y: q[1] }; left.push(now); } }
+        else if (!p && s) left.push(now = { s, y: q[1] });
+        if (s) { if (s * q[1] > s * now.y) now.y = q[1]; } else part.push(P(...q));
+      }); put();
+      const [x0, x1] = l.length ? [P(l[0][0], hi)[0], P(l[l.length - 1][0], hi)[0]] : [0, 0], box = P.box || [Math.min(x0, x1), 0, Math.abs(x1 - x0), 0];
+      const flip = l.length && P(l[0][0], hi)[1] > P(l[0][0], lo)[1]; [1, -1].forEach(s => { const g = left.filter(e => e.s === s), top = g.reduce((a, e) => (!a || s * e.y > s * a.y ? e : a), null);
+        g.forEach((e, i) => { if (e !== top && (g.length > 9 && i % Math.ceil(g.length / 9))) return;
+          const whole = e.a == null && e.b == null, x = whole ? (l[0][0] + l[l.length - 1][0]) / 2 : e.a == null ? e.b : e.a, p = P(x, s > 0 ? hi : lo), t = e === top && say ? say(e.y) : '', w = t ? 24 + t.length * 11 : 0, right = box[0] + box[2] - p[0], left = p[0] - box[0], go = whole ? 0 : e.a == null ? -1 : 1;
+          this.beyond(p, flip ? s < 0 : s > 0, t, { c: o.c, side: whole ? 0 : go > 0 ? (right > w ? 1 : -1) : left > w ? -1 : 1 }); }); });
+      return this;
+    }
+  });
 
   const kit = { G, nice, K, BLUE, RED, GREEN, ORANGE, GRAY, BODY, rad, deg, range, fx, solve, stream, cut, stalls, num, whole, CODE, T0, p0, ease, slope, terms, rows, OLD, tx, n, sci, wrap, mix, tint, beyond };
   const calc = { foil, shock, fan, nu: nuOf, mu, diamond, panels, machOf, areaRatio, pShock, mShock, p0Shock, turn: turnOf, betaMax: betaOf };
@@ -484,7 +538,7 @@ const UN = (() => {
     },
     make(f, v) {
       const S = solve(v), G = v.ref && solve(v.ref), q = S.at(v.t), al = q.al * RD, c = 380, X0 = 250, Y0 = 200, P = (x, y) => [X0 + c * ((x - 0.25) * cos(al) + y * sin(al)), Y0 + c * ((x - 0.25) * sin(al) - y * cos(al))], foil = AF.naca(0, 0.4, 0.12), up = x => 0.6 * (0.2969 * sqrt(x) - 0.126 * x - 0.3516 * x * x + 0.2843 * x ** 3 - 0.1036 * x ** 4);
-      f.text(60, 40, 'The airfoil now', { at: 0, size: 28 }); range(3, i => i).forEach(i => f.arrow([60, 110 + 60 * i], [130, 110 + 60 * i], { c: GRAY, w: 3 }));
+      f.text(60, 40, 'The airfoil now', { at: 0, size: 28 }).text(60, 76, 'stream', { at: 0, size: 22, c: GRAY }); range(3, i => i).forEach(i => f.arrow([60, 110 + 60 * i], [130, 110 + 60 * i], { c: GRAY, w: 3 }));
       if (q.X < 0.97 && q.al > 0) { const s = max(q.X, 0.02), h = 0.03 + 0.3 * (1 - q.X) * sin(max(al, 0)) / sin(25 * RD); f.line([...range(13, i => { const x = s + (1 - s) * i / 12; return P(x, up(x)); }), P(1.3, 0.1 * h), ...range(13, i => { const u = 1 - i / 12; return P(s + (1.3 - s) * u, up(s) + h * sqrt(u) * (1.1 - 0.35 * u)); })], { c: GRAY, w: 2, dash: 'dash' }); }
       const o = foil.outline(60).map(([x, y]) => P(x, y)); f.line([...o, o[0]], { ...BODY, w: 4 }).dot(P(0.25, 0), { c: K, w: 5 }); if (q.al > 0) f.dot(P(max(q.X, 0.01), up(max(q.X, 0.01))), { c: ORANGE, w: 9 });
       if (q.tv >= 0) { const r = 12 + 62 * sqrt(max(q.cv, 0)), z = P(0.05 + 0.95 * q.tv, up(0.05 + 0.95 * q.tv) + r / c + 0.01); f.line(range(70, i => { const a = i / 69 * 4 * PI, R = r * (0.15 + 0.85 * i / 69); return [z[0] + R * cos(a), z[1] + R * sin(a)]; }), { c: BLUE, w: 4 }); }
@@ -494,9 +548,9 @@ const UN = (() => {
       // loops
       const st = range(81, i => -10 + i / 2), closed = (A, l, k) => [...l, l[0]].filter((a, i) => i % 2 === 0).map(a => A(a.al, a[k])), A = f.axes({ x: 120, y: 450, w: 370, h: 370, xr: [-10, 30], yr: [-1.1, 2.4], xt: [0, 10, 20, 30], yt: [-1, 0, 1, 2], dx: 0, dy: 0, zero: true, xl: '', yl: '' }), B = f.axes({ x: 610, y: 450, w: 370, h: 370, xr: [-10, 30], yr: [-0.45, 0.1], xt: [0, 10, 20, 30], yt: [-0.4, -0.3, -0.2, -0.1, 0, 0.1], dx: 0, dy: 1, zero: true, xl: '', yl: '' });
       f.text(145, 414, 'Normal force over α', { at: 0, size: 28 }).text(635, 414, 'Moment about c/4 over α', { at: 0, size: 28 }).line(st.map(a => A(a, odd(UN.steady, a))), { c: GRAY, w: 3, dash: 'dash' }).line(st.map(a => B(a, odd(UN.steadyM, a))), { c: GRAY, w: 3, dash: 'dash' }); if (G) f.line(closed(A, G.l, 'cn'), OLD).line(closed(B, G.l, 'cm'), OLD);
-      f.line(closed(A, S.l, 'cn'), { c: ORANGE, w: 5 }).line(closed(B, S.l, 'cm'), { c: ORANGE, w: 5 }).dot(A(q.al, q.cn), { c: ORANGE, w: 12 }).dot(B(q.al, q.cm), { c: ORANGE, w: 12 });
+      f.line(closed(A, S.l, 'cn'), { c: ORANGE, w: 5 }).line(closed(B, S.l, 'cm'), { c: ORANGE, w: 5 }).heads(closed(A, S.l, 'cn')).heads(closed(B, S.l, 'cm')).dot(A(q.al, q.cn), { c: ORANGE, w: 12 }).dot(B(q.al, q.cm), { c: ORANGE, w: 12 });
       const facts = (S, v) => [['Largest normal force', fx(S.cn.cn, 2), ORANGE], ['at the angle', fx(S.cn.al, 1) + '°'], ['Smallest moment', fx(S.cm.cm, 3), ORANGE], ['Damping ζ', fx(S.z, 2), S.z < 0 ? RED : BLUE], ['πk/2, attached flow', fx(PI * v.k / 2, 2)], ['X now', fx(S.at(v.t).X, 2)]]; rows(f, 1080, 460, facts(S, v), v, G && facts(G, v.ref));
-      f.key(1080, 740, [['steady flow', { c: GRAY, w: 3, dash: 'dash' }], ['pitching', { c: ORANGE, w: 5 }]]);
+      f.key(1080, 740, [['steady flow', { c: GRAY, w: 3, dash: 'dash' }], ['pitching', { c: ORANGE, w: 5 }]]).text(1080, 816, 'Moment loop, clockwise: the air feeds the motion.', { at: 0, size: 22 }).text(1080, 846, `Counterclockwise: it damps. Here: ${S.z < 0 ? 'fed' : 'damped'}, in sum.`, { at: 0, size: 22, c: S.z < 0 ? RED : BLUE });
       f.tip = (px, py) => {
         if (py < 380 && px < 860) return { title: 'Normal force at this moment', tex: tx`c_n=2\pi\alpha_E\Bigl(\frac{1+\sqrt X}2\Bigr)^2+c_{n,a}+c_v\\ c_n=${n(q.cn - q.cv, 2)}+${n(q.cv, 2)}=${n(q.cn, 2)}`.replace(/\\Bigl|\\Bigr/g, m => (m === '\\Bigl' ? '\\left' : '\\right')), say: `α = ${fx(q.al, 1)}°, separation at X = ${fx(q.X, 2)}. ${q.tv >= 0 ? 'The last part is the vortex.' : 'There is no vortex on the airfoil.'}` };
         if (py < 380) { const t = (px - 900) / 310; return t < 0 || t > 2 ? null : { title: `After ${fx(t, 2)} periods`, tex: tx`\alpha=${n(v.m, 1)}^{\circ}+${n(v.a, 1)}^{\circ}\sin\omega t=${n(v.m + v.a * sin(2 * PI * t), 1)}^{\circ}`, say: 'The dashed line is the angle of static stall, about 15°.' }; }

@@ -1,7 +1,7 @@
 /* Figures of the section on damping from free-flight data. Uses fig.js (FIG) and entry.js (ENTRY).
    All data are made here: the motion of the range model with known coefficients, plus random errors. */
 (() => {
-  const { f, range, line, poly, area, text, dot, frame, rows, add } = FIG, { PI, sin, cos, sqrt, abs, log, min, max } = Math, { shoot, fitShot, information, inverse, rnd, normal } = ENTRY, memo = {}, once = (k, h) => (k in memo ? memo[k] : (memo[k] = h()));
+  const { f, range, line, poly, area, text, dot, frame, rows, add, DASHED } = FIG, { PI, sin, cos, sqrt, abs, log, min, max } = Math, { shoot, fitShot, information, inverse, rnd, normal } = ENTRY, memo = {}, once = (k, h) => (k in memo ? memo[k] : (memo[k] = h()));
   const MODEL = { m: 0.584, I: 1.55e-4, d: 0.07, S: 0.00385, rho: 1.2, V: 858, Cma: -0.09, CA: 1.58, CLa: -1.58 }, TRUE = [5, 0, -0.09, 0.3, -0.47], LONG = 2143, crit = ENTRY.critical(MODEL).flight;
   const errors = (seed, N) => { const u = rnd(seed * 101); return range(1, N, 1).map(() => normal(u)); };
   // the sum of squares has several minima: begin with several values of the static stability and keep the best fit
@@ -54,7 +54,7 @@
     specs: [{ k: 'r', label: 'Error of the measurement', unit: '', min: 0.02, max: 0.15, step: 0.01, v: 0.08, dec: 2 }, { k: 'b', label: 'Bias allowed for, σ_b', unit: '', min: 0.01, max: 0.2, step: 0.01, v: 0.06, dec: 2 }],
     draw(S) {
       const G = frame({ x0: 58, y0: 14, w: 380, h: 262, xmin: 0, xmax: 0.2, ymin: 0, ymax: 0.2, xt: range(0, 0.2, 0.05), yt: range(0, 0.2, 0.05), fx: v => f(v, 2), fy: v => f(v, 2), xlab: 'actual bias of the simulation', ylab: 'mean error of C', dx: 42 }), c = sb => range(0, 0.2, 0.005).map(b => [b, mix(S.r, 0.01, sb, b)]), w = 1 / (1e-4 + S.b ** 2) / (1 / S.r ** 2 + 1 / (1e-4 + S.b ** 2)), a = S.r ** 2, z = sqrt(max(0, a - ((1 - w) ** 2 * a + (w * 0.01) ** 2))) / w;
-      return G.svg + line([G.X(0), G.Y(S.r)], [G.X(0.2), G.Y(S.r)], 'mach', 2.6, '7 5') + G.curve(c(0), 'comp', 2.6) + G.curve(c(S.b), 'accent', 3.2) + [['measurement alone', 'mach', 0], ['average, bias ignored', 'comp', 1], ['bias allowed for', 'accent', 2]].map(([t, k, i]) => line([462, 40 + 26 * i], [486, 40 + 26 * i], k, 3) + text([494, 45 + 26 * i], t, { cls: 'axlab', c: k })).join('') + rows(462, 146, 228, [['Weight of the simulation', f(100 * w, 0) + '%'], ['Stated error of the result', '± ' + f(1 / sqrt(1 / a + 1 / (1e-4 + S.b ** 2)), 3), 'accent'], ['Better than measuring', ''], ['  alone up to a bias of', f(z, 3)]], 32); } });
+      return G.svg + line([G.X(0), G.Y(S.r)], [G.X(0.2), G.Y(S.r)], 'mach', 2.6, '7 5') + G.curve(c(0), 'comp', 2.6, DASHED) + G.curve(c(S.b), 'accent', 3.2) + [['measurement alone', 'mach', 0], ['average, bias ignored', 'comp', 1], ['bias allowed for', 'accent', 2]].map(([t, k, i]) => line([462, 40 + 26 * i], [486, 40 + 26 * i], k, 3, i === 1 ? DASHED : i ? '' : '7 5') + text([494, 45 + 26 * i], t, { cls: 'axlab', c: k })).join('') + rows(462, 146, 228, [['Weight of the simulation', f(100 * w, 0) + '%'], ['Stated error of the result', '± ' + f(1 / sqrt(1 / a + 1 / (1e-4 + S.b ** 2)), 3), 'accent'], ['Better than measuring', ''], ['  alone up to a bias of', f(z, 3)]], 32); } });
 
   FIG.data = { best, MODEL, TRUE, LONG, crit, shot, dev, info, plus, chain, cycle, part, about, mix };
 })();

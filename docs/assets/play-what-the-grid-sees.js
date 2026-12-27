@@ -32,7 +32,21 @@
      f.fact(name, value)     a result for the table under the figure; rows() does it for its lines, and terms() keeps the model line
      f.tip = (x, y) => ({ title, tex, say, at })  the equation behind a point of the figure, with its numbers; null for nothing.
               shared/texmath.js sets tex, and knows the commands listed there
-     v.ref = the values of a second case, drawn in gray behind the one of v, with v.tag = 'A' or 'B' for the one of v */
+     v.ref = the values of a second case, drawn in gray behind the one of v, with v.tag = 'A' or 'B' for the one of v
+
+   Scales and limits (the block "keys and limits" below); tools/check-playgrounds.js asks for them:
+     f.colorKey(x, y, colors, labels, { w, h, title })   the colors of a field, from low to high, as a bar with its upper left corner at (x, y).
+              labels = [[i, text], ...] stand above it; i counts the borders between the colors from 0, and i + 0.5 is the middle of color i.
+              The title, quantity and unit, stands to its left. Every filled field needs a key with at least three labels
+     f.machKey(x, y)     the same for the colors that tint() gives to a Mach number
+     f.arrowKey(x, y, length, text, o)     an arrow as long as the text says, such as '1 m/s'. Every set of arrows needs one, and one scale.
+              o = the look of these arrows; up: 1 for an upright one, up: -1 for one that points down
+     f.steps(most, room, [a, b, c])        for quantities of very different size: { unit, k }, the first of the units a, b, c with which `most` fits
+              in the length `room`; k = length for 1. The scale then changes in a few steps, and the key says it
+     f.heads(points, o, [0.2, 0.7])        heads on a closed loop, at these parts of its length, that show its direction
+     f.within(P, points, lo, hi, o, say)   a curve through values, cut at the limits lo and hi of the axes P. Where it leaves them there is an arrowhead,
+              and at the farthest value say(y) as text. Never cut a curve to a flat line at a limit
+     f.beyond(p, up, text, o)              such an arrowhead by itself at the point p of a limit, for a single value */
 const Play = (function () {
   const { sin, cos, tan, asin, atan, atan2, sqrt, abs, PI, log, hypot, min, max } = Math;
   const G = 1.4, rad = d => d * PI / 180, deg = r => r * 180 / PI;
@@ -201,7 +215,7 @@ const Play = (function () {
       xt.forEach(v => { const q = P(v, floor); this.line([q, [q[0], q[1] + 9]], { w: 3 }); if (!(base != null && v === xr[0])) this.text(q[0], q[1] + 28, fx(v, dx), { size: 24 }); });
       yt.forEach(v => { const q = P(xr[0], v); this.line([q, [q[0] - 9, q[1]]], { w: 3 }); this.text(q[0] - 16, q[1], fx(v, dy), { size: 24, at: 1 }); });
       if (xl) this.text(x + w + 44, y0, xl, { at: 0 }); if (yl) this.text(x, y - 56, yl);
-      return P;
+      P.box = [x, y, w, h]; return P;
     }
   }
   const level = x => { const k = 10 ** Math.floor(Math.log10(x)); return +(k * [1, 1.5, 2, 3, 4, 6, 8, 10].find(m => m * k >= x - 1e-9)).toPrecision(3); };
@@ -287,6 +301,46 @@ const Play = (function () {
   // the color of the flow by its Mach number: blue below 1, orange above
   const mix = (k, from, to) => `color-mix(in srgb, var(--${to}) ${(100 * max(0, min(1, k || 0))).toFixed(1)}%, var(--${from}))`;
   const tint = M => (M <= 1 ? mix(M, 'flow-slow', 'flow-sub') : mix((M - 1) / 3, 'flow-super', 'flow-fast'));
+
+  /* ---------- keys and limits: the scale of colors and arrows, and curves that leave their axes ---------- */
+  Object.assign(Fig.prototype, {
+    colorKey(x, y, colors, labels, { w = 200, h = 14, title, size = 20 } = {}) {
+      const d = w / colors.length; colors.forEach((c, i) => this.m.push({ pts: [[x + i * d, y], [x + (i + 1) * d + 0.4, y], [x + (i + 1) * d + 0.4, y + h], [x + i * d, y + h]], c, w: 0.1, area: true, key: 'color' }));
+      this.line([[x, y], [x + w, y], [x + w, y + h], [x, y + h], [x, y]], { c: GRAY, w: 1.5 }); labels.forEach(([i, t]) => { this.text(x + i * d, y - 0.62 * size, t, { size }); this.m[this.m.length - 1].key = 'color'; });
+      if (title) this.text(x - 14, y + h / 2, title, { at: 1, size: size + 2 }); return this;
+    },
+    // the colors of tint(): Mach number 0 to 4
+    machKey(x, y, o) { return this.colorKey(x, y, range(16, i => tint((i + 0.5) / 4)), [[0, '0'], [4, '1'], [8, '2'], [16, '4']], { w: 200, title: 'M', ...o }); },
+    arrowKey(x, y, length, text, o = {}) {
+      const { up, size = 22, ...look } = o; this.m.push({ arrow: up ? [[x, y + up * length / 2], [x, y - up * length / 2]] : [[x, y], [x + length, y]], c: K, w: 4, ...look, key: 'arrow' });
+      return this.text(x + (up ? 0 : length) + 14, y, text, { at: 0, size, c: look.c });
+    },
+    heads(l, o = {}, at = [0.2, 0.7]) {
+      const d = [0]; l.forEach((q, i) => { if (i) d.push(d[i - 1] + hypot(q[0] - l[i - 1][0], q[1] - l[i - 1][1])); }); const all = d[d.length - 1], s = 1.2 * 22; if (all < 60) return this;
+      at.forEach(k => { const i = max(1, d.findIndex(x => x >= k * all)), j = max(0, d.findIndex(x => x >= d[i] - s * 0.6) - 1), b = l[i], a = l[j], L = hypot(b[0] - a[0], b[1] - a[1]) || 1, u = [(b[0] - a[0]) / L, (b[1] - a[1]) / L]; this.m.push({ pts: [[b[0] + 4 * u[0], b[1] + 4 * u[1]], [b[0] - s * u[0] - 0.4 * s * u[1], b[1] - s * u[1] + 0.4 * s * u[0]], [b[0] - s * u[0] + 0.4 * s * u[1], b[1] - s * u[1] - 0.4 * s * u[0]]], c: ORANGE, w: 0.1, ...o, area: true, key: 'head' }); }); return this;
+    },
+    steps(most, room, units) { const unit = units.find(u => most <= u * 1.0001) || units[units.length - 1]; return { unit, k: room / unit }; },
+    beyond(p, up, text, { c = K, side = 0, size = 20 } = {}) {
+      const s = up ? 1 : -1; this.m.push({ pts: [[p[0], p[1] + 2 * s], [p[0] - 9, p[1] + 20 * s], [p[0] + 9, p[1] + 20 * s]], c, w: 0.1, area: true, key: 'limit' });
+      if (text) this.text(p[0] + 16 * side, p[1] + (side ? 13 : 34) * s, text, { at: side > 0 ? 0 : side < 0 ? 1 : 0.5, size, c, halo: true }); return this;
+    },
+    within(P, points, lo, hi, o = {}, say) {
+      const l = points.filter(q => !Number.isNaN(q[1])), far = 0.004 * (hi - lo), off = q => (q[1] > hi + far ? 1 : q[1] < lo - far ? -1 : 0), left = [], cross = (a, b, y) => (isFinite(a[1]) && isFinite(b[1]) ? a[0] + (b[0] - a[0]) * (y - a[1]) / (b[1] - a[1]) : isFinite(a[1]) ? a[0] : b[0]);
+      let part = [], now = null; const put = () => { this.line(part, o); part = []; };
+      l.forEach((q, i) => {
+        const s = off(q), p = l[i - 1], was = p ? off(p) : 0, Y = k => (k > 0 ? hi : lo);
+        if (p && s !== was) { if (was) { const x = cross(p, q, Y(was)); now.b = x; now = null; part = [P(x, Y(was))]; } if (s) { const x = cross(p, q, Y(s)); part.push(P(x, Y(s))); put(); now = { s, a: x, y: q[1] }; left.push(now); } }
+        else if (!p && s) left.push(now = { s, y: q[1] });
+        if (s) { if (s * q[1] > s * now.y) now.y = q[1]; } else part.push(P(...q));
+      }); put();
+      const [x0, x1] = l.length ? [P(l[0][0], hi)[0], P(l[l.length - 1][0], hi)[0]] : [0, 0], box = P.box || [Math.min(x0, x1), 0, Math.abs(x1 - x0), 0];
+      const flip = l.length && P(l[0][0], hi)[1] > P(l[0][0], lo)[1]; [1, -1].forEach(s => { const g = left.filter(e => e.s === s), top = g.reduce((a, e) => (!a || s * e.y > s * a.y ? e : a), null);
+        g.forEach((e, i) => { if (e !== top && (g.length > 9 && i % Math.ceil(g.length / 9))) return;
+          const whole = e.a == null && e.b == null, x = whole ? (l[0][0] + l[l.length - 1][0]) / 2 : e.a == null ? e.b : e.a, p = P(x, s > 0 ? hi : lo), t = e === top && say ? say(e.y) : '', w = t ? 24 + t.length * 11 : 0, right = box[0] + box[2] - p[0], left = p[0] - box[0], go = whole ? 0 : e.a == null ? -1 : 1;
+          this.beyond(p, flip ? s < 0 : s > 0, t, { c: o.c, side: whole ? 0 : go > 0 ? (right > w ? 1 : -1) : left > w ? -1 : 1 }); }); });
+      return this;
+    }
+  });
 
   const kit = { G, nice, K, BLUE, RED, GREEN, ORANGE, GRAY, BODY, rad, deg, range, fx, solve, stream, cut, stalls, num, whole, CODE, T0, p0, ease, slope, terms, rows, OLD, tx, n, sci, wrap, mix, tint, beyond };
   const calc = { foil, shock, fan, nu: nuOf, mu, diamond, panels, machOf, areaRatio, pShock, mShock, p0Shock, turn: turnOf, betaMax: betaOf };
@@ -429,13 +483,14 @@ const TURB = (() => {
     make(f, v) {
       const s = spec(v.R), lim = limit(v), g = v.how === 'RANS' ? null : field(v.R, min(lim, 420)), W = 880, X0 = 60, Y0 = 90, px = W / NX, H = NY * px;
       f.text(X0, 40, v.how === 'RANS' ? 'What RANS computes: the mean' : `What ${v.how} computes: velocity along the stream`, { at: 0, size: 28 });
+      if (g) f.colorKey(655, 62, [50, 30, 14, 0, 14, 30, 50].map((o, i) => (o ? `color-mix(in srgb, var(--${i < 3 ? 'exp' : 'comp'}) ${o}%, var(--paper))` : 'var(--paper)')), [[1, '−1.3'], [2, '−0.7'], [3.5, '±0.25'], [5, '0.7'], [6, '1.3']], { w: 285, title: 'u / rms' });
       if (g) { const lv = [[-9, -1.3, 0.5], [-1.3, -0.7, 0.3], [-0.7, -0.25, 0.14], [0.25, 0.7, 0.14], [0.7, 1.3, 0.3], [1.3, 9, 0.5]]; lv.forEach(([a, b, o]) => { const c = `color-mix(in srgb, var(--${a < 0 ? 'exp' : 'comp'}) ${100 * o}%, var(--paper))`; for (let j = 0; j < NY; j++) { let st = -1; for (let i = 0; i <= NX; i++) { const z = i < NX ? g[j * NX + i] / 0.8165 : 99, on = z >= a && z < b; if (on && st < 0) st = i; if (!on && st >= 0) { f.line([[X0 + st * px, Y0 + (j + 0.5) * px], [X0 + i * px, Y0 + (j + 0.5) * px]], { c, w: px + 0.6 }); st = -1; } } } }); }
       f.line([[X0, Y0], [X0 + W, Y0], [X0 + W, Y0 + H], [X0, Y0 + H], [X0, Y0]], { c: GRAY, w: 2 }); const L = W / LX; f.double([X0 + 20, Y0 + H + 34], [X0 + 20 + L, Y0 + H + 34], { w: 3 }).text(X0 + 40 + L, Y0 + H + 34, 'L', { at: 0, size: 28 });
       if (v.how === 'LES' && v.N <= 16) { const h = L / v.N; for (let i = 0; i <= 4; i++) f.line([[X0 + W - 20 - i * h, Y0 + H + 16], [X0 + W - 20 - i * h, Y0 + H + 52]], { w: 2.5 }); f.line([[X0 + W - 20 - 4 * h, Y0 + H + 34], [X0 + W - 20, Y0 + H + 34]], { w: 2.5 }).text(X0 + W - 40 - 4 * h, Y0 + H + 34, 'four cells', { at: 1, size: 24 }); }
       // the spectrum
       const A = f.axes({ x: 1040, y: 110, w: 480, h: 290, xr: [-0.5, 5.5], yr: [0, 1.5], xt: [], yt: [0, 0.5, 1, 1.5], dy: 1, xl: '', yl: '' }), e = (R, z) => log(10) * 10 ** z * spec(R).E(10 ** z), d = z => log(10) * 2 * s.nu * 10 ** (3 * z) * s.E(10 ** z), x = range(121, i => -0.5 + i / 20), c = max(-0.5, min(5.5, lim > 0 ? log10(lim) : -0.5));
-      if (lim > 0) f.line([A(-0.5, 0), ...x.filter(z => z < c).map(z => A(z, e(v.R, z))), A(c, e(v.R, c)), A(c, 0)], { c: `color-mix(in srgb, var(--accent) 22%, var(--paper))`, area: true }); if (v.ref) f.line(x.map(z => A(z, e(v.ref.R, z))), OLD); f.line(x.map(z => A(z, min(1.5, d(z)))), { c: RED, w: 3 }).line(x.map(z => A(z, e(v.R, z))), { c: ORANGE, w: 5 }); if (lim > 0) f.line([A(c, 0), A(c, 1.45)], { w: 3 });
-      [0, 1, 2, 3, 4, 5].forEach(z => { f.line([A(z, 0), [A(z, 0)[0], 409]], { w: 3 }).text(A(z, 0)[0], 430, z ? (z === 1 ? '10' : '10' + '⁰¹²³⁴⁵'[z]) : '1', { size: 24 }); }); f.text(1040, 40, 'Per decade of the wavenumber', { at: 0, size: 26 }).text(1280, 470, 'wavenumber times L', { size: 24 }).text(1150, 84, 'energy', { size: 24, c: ORANGE }).text(1440, 84, 'dissipation', { size: 24, c: RED });
+      if (lim > 0) f.line([A(-0.5, 0), ...x.filter(z => z < c).map(z => A(z, e(v.R, z))), A(c, e(v.R, c)), A(c, 0)], { c: `color-mix(in srgb, var(--accent) 22%, var(--paper))`, area: true }); if (v.ref) f.line(x.map(z => A(z, e(v.ref.R, z))), OLD); f.within(A, x.map(z => [z, d(z)]), 0, 1.5, { c: RED, w: 3, dash: 'dash' }, y => fx(y, 1)).line(x.map(z => A(z, e(v.R, z))), { c: ORANGE, w: 5 }); if (lim > 0) f.line([A(c, 0), A(c, 1.45)], { w: 3 });
+      [0, 1, 2, 3, 4, 5].forEach(z => { f.line([A(z, 0), [A(z, 0)[0], 409]], { w: 3 }).text(A(z, 0)[0], 430, z ? (z === 1 ? '10' : '10' + '⁰¹²³⁴⁵'[z]) : '1', { size: 24 }); }); f.text(1040, 40, 'Per decade of the wavenumber', { at: 0, size: 26 }).text(1280, 470, 'wavenumber times L', { size: 24 }).text(1150, 84, 'energy', { size: 24, c: ORANGE }).text(1440, 84, 'dissipation, dashed', { size: 24, c: RED });
       if (v.how === 'LES') { const p = A(c, 0.6); f.dot(p, { c: K }); f.handles = [{ name: 'grid', x: p[0], y: p[1], to: X => ({ N: max(1, min(100, round(10 ** (-0.5 + (X - 1040) / 80) / PI))) }) }]; }
       const up = v.how === 'RANS' ? 0 : v.how === 'DNS' ? 1 : s.upTo(lim), lost = v.how === 'RANS' ? 0 : v.how === 'DNS' ? 1 : 1 - s.lost(lim), cells = v.how === 'LES' ? big(v.N ** 3) : v.how === 'DNS' ? big((1 / 2 / s.eta) ** 3) : 'few'; let y = 545; [['Energy that is computed', `${fx(100 * up, 0)}%`, ORANGE], ['Dissipation that is computed', `${lost > 0 && lost < 0.01 ? 'below 1' : fx(100 * lost, 0)}%`, RED], ['Cells in a cube with the side L', cells, K], ['Smallest eddies, L/η', big(1 / s.eta), GRAY]].forEach(([a, b, q]) => { f.fact(a, b).text(1040, y, a, { at: 0, size: 25 }).text(1520, y, b, { at: 1, size: 32, c: q }); y += 66; });
       f.text(X0, 690, v.how === 'RANS' ? 'All of the energy k comes from the model.' : v.how === 'DNS' ? 'No model for the turbulence.' : `${fx(100 * (1 - up), 0)}% of the energy is modeled.`, { at: 0, size: 28 }).text(X0, 740, v.how === 'LES' ? `Shortest wave on the grid: ${fx(2 / v.N, 2)} L` : '', { at: 0, size: 26, c: GRAY });

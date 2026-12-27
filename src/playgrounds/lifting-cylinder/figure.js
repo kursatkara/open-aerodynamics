@@ -54,9 +54,9 @@
       if (old) { divide(old, OLD); if (old.R !== R) line(circle(old.R), OLD); } divide(F, { c: ORANGE, w: 4 });
       f.line(circle(R).map(q => put(...q)), { ...BODY });
       // pressure arrows on the surface
-      if (v.press) { const peak = max(4, abs(F.cp(PI / 2)), abs(F.cp(-PI / 2))), long = 105 / peak; range(24, i => 2 * PI * (i + 0.5) / 24).forEach(t => { const c = F.cp(t), l = abs(c) * long, p = r => put(R * cos(t) + r / UNIT * cos(t), R * sin(t) + r / UNIT * sin(t)); if (l < 5) return; if (c < 0) f.arrow(p(3), p(3 + l), { c: BLUE, w: 2.6 }); else f.arrow(p(3 + max(l, 14)), p(3), { c: RED, w: 2.6 }); }); }
+      if (v.press) { const peak = max(4, abs(F.cp(PI / 2)), abs(F.cp(-PI / 2))), { unit, k: long } = f.steps(peak, 105, [10, 40, 100]); f.arrowKey(470, 28, 52.5, `C_p = −${unit / 2}`, { c: BLUE, w: 2.6 }); range(24, i => 2 * PI * (i + 0.5) / 24).forEach(t => { const c = F.cp(t), l = abs(c) * long, p = r => put(R * cos(t) + r / UNIT * cos(t), R * sin(t) + r / UNIT * sin(t)); if (l < 3) return; if (c < 0) f.arrow(p(3), p(3 + l), { c: BLUE, w: 2.6 }); else f.arrow(p(3 + l), p(3), { c: RED, w: 2.6 }); }); }
       F.stag.forEach(q => { if (inside(...q)) f.dot(put(...q), { c: ORANGE, w: 13 }); });
-      if (F.cl > 0.05) f.arrow(O, [O[0], O[1] - min(200, 14 * F.cl)], { c: ORANGE, w: 7 }).text(O[0] + 16, O[1] - 4, "L'", { at: 0, size: 26, c: ORANGE });
+      const kl = max(F.cl, old ? old.cl : 0) <= 14 ? 14 : 4; if (F.cl > 0.05) f.arrowKey(720, 28, 70, `c_l = ${kl > 5 ? 5 : 17.5}`, { c: ORANGE, w: 7 }).arrow(O, [O[0], O[1] - kl * F.cl], { c: ORANGE, w: 7 }).text(O[0] + 16, O[1] - 4, "L'", { at: 0, size: 26, c: ORANGE });
       if (G > 0.2) { const r = R * UNIT * 0.72, a = rad(215), b = rad(145), e = [O[0] + r * cos(b), O[1] - r * sin(b)]; f.arc(O, r, b, a, { c: K, w: 3 }).arrow([e[0] - 8 * sin(b), e[1] - 8 * cos(b)], [e[0] + 9 * sin(b), e[1] + 9 * cos(b)], { c: K, w: 3 }).text(O[0] - r + 14, O[1], 'Γ', { at: 0, size: 26 }); }
       f.arrow([60, 28], [60 + 45 * V, 28], { c: GREEN }).text(74 + 45 * V, 28, `V_∞ = ${fx(V, 2)} m/s`, { at: 0, size: 26, c: GREEN, halo: true });
       // around the surface

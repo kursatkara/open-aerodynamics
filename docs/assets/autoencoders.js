@@ -181,12 +181,14 @@ const NU = (() => {
   const n1 = v => String(+v.toFixed(1)), bands = (g, nx, ny, put, level) => rings(g, nx, ny, level).map(l => 'M' + l.map(q => put(q[0], q[1]).map(n1).join(' ')).join('L') + 'Z').join('');
   const LEVELS = [0.1, 0.3, 0.5, 0.7, 0.9], SHADE = [16, 36, 56, 78, 100], neg = g => g.map(x => -x);
   const field = (g, nx, ny, put, lim) => [['comp', g], ['exp', neg(g)]].map(([c, h]) => LEVELS.map((k, i) => { const d = bands(h, nx, ny, put, k * lim); return d && `<path d="${d}" style="fill:color-mix(in srgb,var(--${c}) ${SHADE[i]}%,var(--paper));stroke:none"/>`; }).join('')).join('');
+  // the colors of field and paint from the lowest to the highest, for a key: LEVELS times lim are the borders between them, and no color in the middle
+  const tones = (base = 'paper') => [...LEVELS.map((_, i) => ['exp', SHADE[i]]).reverse(), null, ...LEVELS.map((_, i) => ['comp', SHADE[i]])].map(q => (q ? `color-mix(in srgb,var(--${q[0]}) ${q[1]}%,var(--${base}))` : `var(--${base})`));
   // the same for a playground: joins the outlines of a level to one line, the ways between them are walked twice and leave no trace
   function paint(f, g, nx, ny, put, lim) {
     for (const [c, h] of [['comp', g], ['exp', neg(g)]]) LEVELS.forEach((k, i) => { const line = []; let first = null; rings(h, nx, ny, k * lim).forEach(l => { const p = [...l, l[0]].map(q => put(q[0], q[1])); line.push(...p); if (first) line.push(first); else first = p[0]; }); if (line.length > 3) f.line(line, { c: `color-mix(in srgb,var(--${c}) ${SHADE[i]}%,var(--bg))`, w: 0.1, area: true }); });
   }
 
-  return { random, normal, t, mv, mul, dot, mix, qr, lsq, chol, low, cholSolve, symmetric, svd, snapshots, eig, csolve, dmd, pivots, rings, bands, field, paint };
+  return { random, normal, t, mv, mul, dot, mix, qr, lsq, chol, low, cholSolve, symmetric, svd, snapshots, eig, csolve, dmd, pivots, rings, bands, field, paint, tones };
 })();
 
 /* A small autoencoder: inputs, one hidden layer with tanh, the code, one hidden layer with tanh, outputs. Used by the section on autoencoders.
@@ -242,6 +244,9 @@ const LADSON = [[-4.01, -0.4466, 0.00843], [-2.12, -0.2425, 0.00789], [-0.01, -0
    Colors are names of the tokens in style.css. Points are [x, y] in units of the viewBox, y down.
    FIG.add(name, { w, h, label, specs, draw }) registers a figure: specs = its controls, draw(S) = the SVG text for the values S.
      a slider is { k, label, unit, min, max, step, v, dec }
+   Scales: a field of colors has a colorKey with at least three labels, a set of arrows an arrowKey, a closed loop heads; the comments at
+   these functions say how. A curve that is cut at the limit of its frame can show an arrowhead with its farthest value (say in frame().curve);
+   never draw it as a flat line along the limit. Of a red and an orange curve in one frame the red one is DASHED, unless its name stands beside it.
    Only line, polyline, polygon, path, circle, rect and text are used: export.js redraws these on a canvas for the PDF. */
 const FIG = (() => {
   const list = {}, { hypot, min, max, abs, ceil } = Math;
@@ -261,6 +266,19 @@ const FIG = (() => {
     const h = min(0.6 * L, size || 5 + 2.6 * w), u = [(b[0] - a[0]) / L, (b[1] - a[1]) / L], e = [b[0] - 0.8 * h * u[0], b[1] - 0.8 * h * u[1]], s = 0.4 * h;
     return line(a, e, c, w) + area([b, [b[0] - h * u[0] - s * u[1], b[1] - h * u[1] + s * u[0]], [b[0] - h * u[0] + s * u[1], b[1] - h * u[1] - s * u[0]]], c);
   }
+  // a key for the colors of a field, from low to high: a bar with its upper left corner at p; labels = [[i, text], ...] above it, i counts the borders
+  // between the colors from 0 (i + 0.5 is the middle of color i); the title, quantity and unit, stands to its left. A color is a token or a CSS color
+  const colorKey = (p, colors, labels, { w = 100, h = 7, title = '' } = {}) => { const d = w / colors.length; return colors.map((c, i) => `<rect x="${n1(p[0] + i * d)}" y="${n1(p[1])}" width="${n1(d + 0.2)}" height="${h}" style="fill:${/[(]/.test(c) ? c : `var(--${c})`};stroke:none"/>`).join('')
+    + `<rect x="${n1(p[0])}" y="${n1(p[1])}" width="${n1(w)}" height="${h}" style="fill:none;stroke:var(--mach)" stroke-width="0.8"/>` + labels.map(([i, s]) => text([p[0] + i * d, p[1] - 4], s, { cls: 'tick', at: 'middle' })).join('') + (title && text([p[0] - 6, p[1] + h], title, { cls: 'axlab', at: 'end' })); };
+  // the key of NU.field with the limit lim (colors = NU.tones()), its right end above the corner p of the field; without lim the numbers are shares of the largest value
+  const fieldKey = (p, colors, lim = 1, title = '', w = 100) => { const s = f(0.9 * lim, lim === 1 ? 1 : 2); return colorKey([p[0] - w, p[1] - 9], colors, [[1, '−' + s], [5.5, '0'], [10, s]], { w, h: 6, title }); };
+  const arrowKey = (p, L, s, c, w = 1.8, size = 0) => arrow(p, [p[0] + L, p[1]], c, w, size) + text([p[0] + L + 7, p[1] + 4], s, { cls: 'axlab', c, halo: true });      // an arrow as long as s says
+  // heads that show the direction of a closed loop through the points l, at these parts of its length
+  const heads = (l, c, at = [0.2, 0.7], size = 15) => { const d = [0]; l.forEach((q, i) => { if (i) d.push(d[i - 1] + hypot(q[0] - l[i - 1][0], q[1] - l[i - 1][1])); }); const all = d[d.length - 1];
+    return all < 40 ? '' : at.map(k => { const i = max(1, d.findIndex(x => x >= k * all)), j = max(0, d.findIndex(x => x >= d[i] - size) - 1), b = l[i], a = l[j], L = hypot(b[0] - a[0], b[1] - a[1]) || 1, u = [(b[0] - a[0]) / L, (b[1] - a[1]) / L], g = 0.42 * size; return area([[b[0] + 2 * u[0], b[1] + 2 * u[1]], [b[0] - size * u[0] - g * u[1], b[1] - size * u[1] + g * u[0]], [b[0] - size * u[0] + g * u[1], b[1] - size * u[1] - g * u[0]]], c); }).join(''); };
+  // an arrowhead at the point p of the limit of a frame, for a curve that goes on beyond it, with a text beside it (side 1 right, -1 left)
+  const beyond = (p, up, s, c, side = 1) => { const k = up ? 1 : -1; return area([[p[0], p[1] + k], [p[0] - 5, p[1] + 12 * k], [p[0] + 5, p[1] + 12 * k]], c) + (s ? text([p[0] + 9 * side, p[1] + (up ? 14 : -6)], s, { cls: 'tick', c, halo: true, at: side < 0 ? 'end' : 'start' }) : ''); };
+  const DASHED = '10 3 2 3';
   // axes with a grid: { x0, y0, w, h, xmin, xmax, ymin, ymax, xt, yt, fx, fy, xlab, ylab, dx }; returns X, Y and the SVG text
   function frame(o) {
     const X = v => o.x0 + (v - o.xmin) / (o.xmax - o.xmin) * o.w, Y = v => o.y0 + o.h - (v - o.ymin) / (o.ymax - o.ymin) * o.h; let s = '';
@@ -270,24 +288,26 @@ const FIG = (() => {
     if (o.xlab) s += text([o.x0 + o.w / 2, o.y0 + o.h + 35], o.xlab, { cls: 'axlab', at: 'middle' });
     if (o.ylab) s += text([o.x0 - (o.dx || 36), o.y0 + o.h / 2], o.ylab, { cls: 'axlab', at: 'middle', turn: true });
     if (o.ymin < 0 && o.ymax > 0) s += line([o.x0, Y(0)], [o.x0 + o.w, Y(0)], 'mach', 1.2);
-    // a curve through values [x, y], cut off at the limits of the plot
-    const curve = (l, c, w = 2.4, dash = '') => {
+    // a curve through values [x, y], cut off at the limits of the plot; say(y) = the text at an arrowhead where it leaves them, for the farthest value y on that side
+    const curve = (l, c, w = 2.4, dash = '', say = null) => {
       const { ymin: lo, ymax: hi } = o, out = q => !(q[1] <= hi && q[1] >= lo); let part = [], r = '';
       const go = () => { if (part.length > 1) r += poly(part, c, w, dash); part = []; };
       const edge = (a, b) => { const y = b[1] > hi ? hi : lo, t = isFinite(b[1]) ? (y - a[1]) / (b[1] - a[1]) : 1; return [X(a[0] + t * (b[0] - a[0])), Y(y)]; };
-      l.forEach((q, i) => { const p = l[i - 1]; if (!out(q)) { if (p && out(p)) part.push(edge(q, p)); part.push([X(q[0]), Y(q[1])]); } else { if (p && !out(p)) part.push(edge(p, q)); go(); } }); go(); return r;
+      l.forEach((q, i) => { const p = l[i - 1]; if (!out(q)) { if (p && out(p)) part.push(edge(q, p)); part.push([X(q[0]), Y(q[1])]); } else { if (p && !out(p)) part.push(edge(p, q)); go(); } }); go();
+      if (say) [1, -1].forEach(k => { const far = q => (k > 0 ? q[1] > hi : q[1] < lo), i = l.findIndex((q, i) => far(q) !== (i > 0 && far(l[i - 1])) && i > 0); if (i < 1) return; const a = far(l[i]) ? l[i - 1] : l[i], b = far(l[i]) ? l[i] : l[i - 1], y = l.filter(far).reduce((m, q) => (k * q[1] > k * m ? q[1] : m), k > 0 ? hi : lo), p = edge(a, b); r += beyond(p, k > 0, say(y), c, p[0] > o.x0 + 0.6 * o.w ? -1 : 1); });
+      return r;
     };
     return { X, Y, svg: s, curve };
   }
   // rows of values: [[name, value, color], ...] from (x, y) down, the value ends at x + w
   const rows = (x, y, w, l, step = 24) => l.map(([name, v, c], i) => text([x, y + i * step], name, { cls: 'rowq' }) + text([x + w, y + i * step], v, { cls: 'rowa', at: 'end', c }) + line([x, y + i * step + 7], [x + w, y + i * step + 7], 'line', 1)).join('');
   const initial = name => Object.fromEntries((list[name].specs || []).map(s => [s.k, s.v]));
-  return { list, add: (name, o) => { list[name] = o; }, initial, svg: (name, S) => list[name].draw({ ...initial(name), ...S }), f, range, line, poly, area, text, dot, ring, arrow, frame, rows, max };
+  return { list, add: (name, o) => { list[name] = o; }, initial, svg: (name, S) => list[name].draw({ ...initial(name), ...S }), f, range, line, poly, area, text, dot, ring, arrow, colorKey, fieldKey, arrowKey, heads, beyond, DASHED, frame, rows, max };
 })();
 
 /* Figures of the section on autoencoders. Uses fig.js (FIG), numerics.js (NU), net.js (NET), code.js (CODE) and ladson.js (LADSON). */
 (() => {
-  const { f, line, area, text, dot, frame, rows, add } = FIG, { sqrt, max, min, abs, cos, sin, PI, tanh, atan2 } = Math, C = CODE, L = (a, b, n = 160) => Array.from({ length: n + 1 }, (_, i) => a + (b - a) * i / n), hold = g => { let v = null; return () => v || (v = g()); };
+  const { f, line, area, text, dot, frame, rows, add, fieldKey } = FIG, { sqrt, max, min, abs, cos, sin, PI, tanh, atan2 } = Math, C = CODE, L = (a, b, n = 160) => Array.from({ length: n + 1 }, (_, i) => a + (b - a) * i / n), hold = g => { let v = null; return () => v || (v = g()); };
   // the drag polar of the NACA 0012 up to 17 degrees, both coefficients with mean 0 and variance 1
   const scaled = D => { const n = D.length, m = [0, 1].map(k => D.reduce((s, x) => s + x[k], 0) / n), s = [0, 1].map(k => sqrt(D.reduce((a, x) => a + (x[k] - m[k]) ** 2, 0) / n)); return { m, s, X: D.map(x => [0, 1].map(k => (x[k] - m[k]) / s[k])) }; }, POLAR = scaled(LADSON.slice(0, 15).map(q => [q[1], q[2]])), ANG = LADSON.slice(0, 15).map(q => q[0]), RING = Array.from({ length: 40 }, (_, i) => [cos(i * PI / 20) * Math.SQRT2, sin(i * PI / 20) * Math.SQRT2]), ARC = scaled(L(-2, 2, 40).map(t => [t, t * t])).X, SETS = [POLAR.X, RING, ARC];
   const learn = (X, h, seed, n = 150) => { const m = NET.make(2, h, 1, seed), loss = NET.train(m, X, n); return { m, loss, e: sqrt(NET.loss(m, X) / 2) }; }, flat = X => { const G = [0, 1].map(i => [0, 1].map(j => X.reduce((s, x) => s + x[i] * x[j], 0) / X.length)), E = NU.symmetric(G), u = E.V.map(r => r[0]); return { u, e: sqrt(E.l[1] / 2), of: x => { const z = u[0] * x[0] + u[1] * x[1]; return [z * u[0], z * u[1]]; } }; };
@@ -319,7 +339,7 @@ const FIG = (() => {
     const F = frame({ x0: 60, y0: 28, w: 300, h: 216, xmin: 0.5, xmax: 12.5, ymin: 0, ymax: 1, xt: [1, 2, 4, 6, 8, 10, 12], yt: [0, 0.2, 0.4, 0.6, 0.8, 1], fx: v => f(v, 0), fy: v => f(100 * v, 0), xlab: 'numbers kept for each snapshot', dx: 32 }), mid = (c, k) => C.runs[c].map(q => q[k]).sort((a, b) => a - b)[2], P = frame({ x0: 446, y0: 28, w: 216, h: 216, xmin: -2, xmax: 2, ymin: -2, ymax: 2, xt: [-1, 0, 1], yt: [-1, 0, 1], fx: v => f(v, 0), fy: v => f(v, 0), xlab: 'code z₁', ylab: 'code z₂', dx: 26 }), Z = out().map(q => q.z);
     return text([60, 16], 'error, percent:', {}) + text([160, 16], 'POD', { c: 'exp' }) + text([196, 16], 'autoencoder', { c: 'accent' }) + F.svg + F.curve(pod().map((e, i) => [i + 1, e]), 'exp', 2.2) + pod().map((e, i) => dot([F.X(i + 1), F.Y(e)], 'exp', 3.6)).join('') + [1, 2, 3].map(c => dot([F.X(c), F.Y(mid(c, 1))], 'accent', 6)).join('') + dot([F.X(1), F.Y(mid(1, 0))], 'accent', 5, true) + text([F.X(1) + 10, F.Y(mid(1, 0)) + 5], 'training', { c: 'accent' }) + text([446, 16], 'the flow as a point z(t)', { cls: 'state' }) + P.svg + P.curve(Z, 'accent', 1.2) + Z.filter((_, i) => i % 2).map(z => dot([P.X(z[0]), P.Y(z[1])], 'accent', 2)).join('') + dot([P.X(Z[0][0]), P.Y(Z[0][1])], 'ink', 4.5); } });
 
-  const grid = a => C.mean.map((v, q) => { let s = v / 1000; for (let j = 0; j < 12; j++) s += a[j] * C.modes[j][q] / 1e4; return s; }), pic = (x0, y0, k, g, lim) => NU.field(g, C.nx, C.ny, (i, j) => [x0 + i * k / 4, y0 + 4 * k - j * k / 4], lim) + `<circle cx="${x0 + k}" cy="${y0 + 2 * k}" r="${k / 2}" style="fill:var(--paper);stroke:var(--ink)" stroke-width="1.4"/><rect x="${x0}" y="${y0}" width="${10 * k}" height="${4 * k}" style="fill:none;stroke:var(--muted)" stroke-width="1"/>`, NOW = 71;
+  const grid = a => C.mean.map((v, q) => { let s = v / 1000; for (let j = 0; j < 12; j++) s += a[j] * C.modes[j][q] / 1e4; return s; }), pic = (x0, y0, k, g, lim) => fieldKey([x0 + 10 * k, y0], NU.tones(), lim, '', 84) + NU.field(g, C.nx, C.ny, (i, j) => [x0 + i * k / 4, y0 + 4 * k - j * k / 4], lim) + `<circle cx="${x0 + k}" cy="${y0 + 2 * k}" r="${k / 2}" style="fill:var(--paper);stroke:var(--ink)" stroke-width="1.4"/><rect x="${x0}" y="${y0}" width="${10 * k}" height="${4 * k}" style="fill:none;stroke:var(--muted)" stroke-width="1"/>`, NOW = 71;
   add('fields', { w: 704, h: 330, label: 'Cross-flow velocity behind the cylinder at one time of the growth. The flow, the autoencoder with two codes, POD with two modes and POD with ten modes. The autoencoder is hard to tell from the flow; two modes give a different spacing and strength of the vortices.', draw() {
     const a = C.A[NOW], b = out()[NOW].a, e = k => miss(i => (k ? cut(C.A[i], k) : out()[i].a), i => i === NOW), S = [['The flow', a, ''], [`Autoencoder, 2 numbers: error ${f(100 * e(0), 0)}%`, b, 'accent'], [`POD, 2 numbers: error ${f(100 * e(2), 0)}%`, cut(a, 2), 'exp'], [`POD, 10 numbers: error ${f(100 * e(10), 0)}%`, cut(a, 10), 'exp']]; return S.map(([t, q, c], i) => { const x0 = 20 + 350 * (i % 2), y0 = 26 + 160 * (i >> 1); return text([x0, y0 - 9], t, { cls: 'state', c }) + pic(x0, y0, 31.5, grid(q), 0.7); }).join(''); } });
 

@@ -161,6 +161,9 @@ const UN = (() => {
    Colors are names of the tokens in style.css. Points are [x, y] in units of the viewBox, y down.
    FIG.add(name, { w, h, label, specs, draw }) registers a figure: specs = its controls, draw(S) = the SVG text for the values S.
      a slider is { k, label, unit, min, max, step, v, dec }
+   Scales: a field of colors has a colorKey with at least three labels, a set of arrows an arrowKey, a closed loop heads; the comments at
+   these functions say how. A curve that is cut at the limit of its frame can show an arrowhead with its farthest value (say in frame().curve);
+   never draw it as a flat line along the limit. Of a red and an orange curve in one frame the red one is DASHED, unless its name stands beside it.
    Only line, polyline, polygon, path, circle, rect and text are used: export.js redraws these on a canvas for the PDF. */
 const FIG = (() => {
   const list = {}, { hypot, min, max, abs, ceil } = Math;
@@ -180,6 +183,19 @@ const FIG = (() => {
     const h = min(0.6 * L, size || 5 + 2.6 * w), u = [(b[0] - a[0]) / L, (b[1] - a[1]) / L], e = [b[0] - 0.8 * h * u[0], b[1] - 0.8 * h * u[1]], s = 0.4 * h;
     return line(a, e, c, w) + area([b, [b[0] - h * u[0] - s * u[1], b[1] - h * u[1] + s * u[0]], [b[0] - h * u[0] + s * u[1], b[1] - h * u[1] - s * u[0]]], c);
   }
+  // a key for the colors of a field, from low to high: a bar with its upper left corner at p; labels = [[i, text], ...] above it, i counts the borders
+  // between the colors from 0 (i + 0.5 is the middle of color i); the title, quantity and unit, stands to its left. A color is a token or a CSS color
+  const colorKey = (p, colors, labels, { w = 100, h = 7, title = '' } = {}) => { const d = w / colors.length; return colors.map((c, i) => `<rect x="${n1(p[0] + i * d)}" y="${n1(p[1])}" width="${n1(d + 0.2)}" height="${h}" style="fill:${/[(]/.test(c) ? c : `var(--${c})`};stroke:none"/>`).join('')
+    + `<rect x="${n1(p[0])}" y="${n1(p[1])}" width="${n1(w)}" height="${h}" style="fill:none;stroke:var(--mach)" stroke-width="0.8"/>` + labels.map(([i, s]) => text([p[0] + i * d, p[1] - 4], s, { cls: 'tick', at: 'middle' })).join('') + (title && text([p[0] - 6, p[1] + h], title, { cls: 'axlab', at: 'end' })); };
+  // the key of NU.field with the limit lim (colors = NU.tones()), its right end above the corner p of the field; without lim the numbers are shares of the largest value
+  const fieldKey = (p, colors, lim = 1, title = '', w = 100) => { const s = f(0.9 * lim, lim === 1 ? 1 : 2); return colorKey([p[0] - w, p[1] - 9], colors, [[1, '−' + s], [5.5, '0'], [10, s]], { w, h: 6, title }); };
+  const arrowKey = (p, L, s, c, w = 1.8, size = 0) => arrow(p, [p[0] + L, p[1]], c, w, size) + text([p[0] + L + 7, p[1] + 4], s, { cls: 'axlab', c, halo: true });      // an arrow as long as s says
+  // heads that show the direction of a closed loop through the points l, at these parts of its length
+  const heads = (l, c, at = [0.2, 0.7], size = 15) => { const d = [0]; l.forEach((q, i) => { if (i) d.push(d[i - 1] + hypot(q[0] - l[i - 1][0], q[1] - l[i - 1][1])); }); const all = d[d.length - 1];
+    return all < 40 ? '' : at.map(k => { const i = max(1, d.findIndex(x => x >= k * all)), j = max(0, d.findIndex(x => x >= d[i] - size) - 1), b = l[i], a = l[j], L = hypot(b[0] - a[0], b[1] - a[1]) || 1, u = [(b[0] - a[0]) / L, (b[1] - a[1]) / L], g = 0.42 * size; return area([[b[0] + 2 * u[0], b[1] + 2 * u[1]], [b[0] - size * u[0] - g * u[1], b[1] - size * u[1] + g * u[0]], [b[0] - size * u[0] + g * u[1], b[1] - size * u[1] - g * u[0]]], c); }).join(''); };
+  // an arrowhead at the point p of the limit of a frame, for a curve that goes on beyond it, with a text beside it (side 1 right, -1 left)
+  const beyond = (p, up, s, c, side = 1) => { const k = up ? 1 : -1; return area([[p[0], p[1] + k], [p[0] - 5, p[1] + 12 * k], [p[0] + 5, p[1] + 12 * k]], c) + (s ? text([p[0] + 9 * side, p[1] + (up ? 14 : -6)], s, { cls: 'tick', c, halo: true, at: side < 0 ? 'end' : 'start' }) : ''); };
+  const DASHED = '10 3 2 3';
   // axes with a grid: { x0, y0, w, h, xmin, xmax, ymin, ymax, xt, yt, fx, fy, xlab, ylab, dx }; returns X, Y and the SVG text
   function frame(o) {
     const X = v => o.x0 + (v - o.xmin) / (o.xmax - o.xmin) * o.w, Y = v => o.y0 + o.h - (v - o.ymin) / (o.ymax - o.ymin) * o.h; let s = '';
@@ -189,31 +205,33 @@ const FIG = (() => {
     if (o.xlab) s += text([o.x0 + o.w / 2, o.y0 + o.h + 35], o.xlab, { cls: 'axlab', at: 'middle' });
     if (o.ylab) s += text([o.x0 - (o.dx || 36), o.y0 + o.h / 2], o.ylab, { cls: 'axlab', at: 'middle', turn: true });
     if (o.ymin < 0 && o.ymax > 0) s += line([o.x0, Y(0)], [o.x0 + o.w, Y(0)], 'mach', 1.2);
-    // a curve through values [x, y], cut off at the limits of the plot
-    const curve = (l, c, w = 2.4, dash = '') => {
+    // a curve through values [x, y], cut off at the limits of the plot; say(y) = the text at an arrowhead where it leaves them, for the farthest value y on that side
+    const curve = (l, c, w = 2.4, dash = '', say = null) => {
       const { ymin: lo, ymax: hi } = o, out = q => !(q[1] <= hi && q[1] >= lo); let part = [], r = '';
       const go = () => { if (part.length > 1) r += poly(part, c, w, dash); part = []; };
       const edge = (a, b) => { const y = b[1] > hi ? hi : lo, t = isFinite(b[1]) ? (y - a[1]) / (b[1] - a[1]) : 1; return [X(a[0] + t * (b[0] - a[0])), Y(y)]; };
-      l.forEach((q, i) => { const p = l[i - 1]; if (!out(q)) { if (p && out(p)) part.push(edge(q, p)); part.push([X(q[0]), Y(q[1])]); } else { if (p && !out(p)) part.push(edge(p, q)); go(); } }); go(); return r;
+      l.forEach((q, i) => { const p = l[i - 1]; if (!out(q)) { if (p && out(p)) part.push(edge(q, p)); part.push([X(q[0]), Y(q[1])]); } else { if (p && !out(p)) part.push(edge(p, q)); go(); } }); go();
+      if (say) [1, -1].forEach(k => { const far = q => (k > 0 ? q[1] > hi : q[1] < lo), i = l.findIndex((q, i) => far(q) !== (i > 0 && far(l[i - 1])) && i > 0); if (i < 1) return; const a = far(l[i]) ? l[i - 1] : l[i], b = far(l[i]) ? l[i] : l[i - 1], y = l.filter(far).reduce((m, q) => (k * q[1] > k * m ? q[1] : m), k > 0 ? hi : lo), p = edge(a, b); r += beyond(p, k > 0, say(y), c, p[0] > o.x0 + 0.6 * o.w ? -1 : 1); });
+      return r;
     };
     return { X, Y, svg: s, curve };
   }
   // rows of values: [[name, value, color], ...] from (x, y) down, the value ends at x + w
   const rows = (x, y, w, l, step = 24) => l.map(([name, v, c], i) => text([x, y + i * step], name, { cls: 'rowq' }) + text([x + w, y + i * step], v, { cls: 'rowa', at: 'end', c }) + line([x, y + i * step + 7], [x + w, y + i * step + 7], 'line', 1)).join('');
   const initial = name => Object.fromEntries((list[name].specs || []).map(s => [s.k, s.v]));
-  return { list, add: (name, o) => { list[name] = o; }, initial, svg: (name, S) => list[name].draw({ ...initial(name), ...S }), f, range, line, poly, area, text, dot, ring, arrow, frame, rows, max };
+  return { list, add: (name, o) => { list[name] = o; }, initial, svg: (name, S) => list[name].draw({ ...initial(name), ...S }), f, range, line, poly, area, text, dot, ring, arrow, colorKey, fieldKey, arrowKey, heads, beyond, DASHED, frame, rows, max };
 })();
 
 /* Figures of the section on dynamic stall. Uses fig.js (FIG), airfoil.js (AF) and unsteady.js (UN). */
 (() => {
-  const { f, range, line, poly, area, text, dot, arrow, frame, rows, add } = FIG, { sqrt, max, min, abs, PI, sin, cos, exp } = Math, RD = PI / 180;
+  const { f, range, line, poly, area, text, dot, arrow, frame, rows, add, heads } = FIG, { sqrt, max, min, abs, PI, sin, cos, exp } = Math, RD = PI / 180;
   const DEEP = { mean: 15, amp: 10, k: 0.1 }, loop = (F, l, k, c, w = 3, dash) => F.curve([...l, l[0]].map(q => [q.al, q[k]]), c, w, dash), top = (l, k) => l.reduce((a, q) => (q[k] > a[k] ? q : a)), low = (l, k) => l.reduce((a, q) => (q[k] < a[k] ? q : a)), S = range(0, 52, 1).map(i => i / 2), damp = o => -UN.work(UN.beddoes(o)) / PI / (o.amp * RD) ** 2;
-  // small arrow heads on a loop at the places i of the list
-  const along = (F, l, k, c, at) => at.map(q => { const i = Math.round(q * l.length), a = l[i], b = l[(i + 9) % l.length]; return arrow([F.X(a.al), F.Y(a[k])], [F.X(b.al), F.Y(b[k])], c, 2.4, 11); }).join('');
+  // arrow heads on a loop at these parts of its length
+  const along = (F, l, k, c, at) => heads([...l, l[0]].map(q => [F.X(q.al), F.Y(q[k])]), c, at);
 
   add('loops', { w: 704, h: 264, label: 'Lift and moment coefficients of an airfoil that pitches between 5 and 25 degrees, computed with a model. The lift goes far beyond the static maximum, falls at once and stays low while the angle comes back. The moment has a deep negative peak.', draw() {
     const l = UN.beddoes(DEEP), F = frame({ x0: 52, y0: 32, w: 296, h: 180, xmin: 0, xmax: 26, ymin: 0, ymax: 2.2, xt: [0, 5, 10, 15, 20, 25], yt: [0, 0.5, 1, 1.5, 2], fy: v => f(v, 1), xlab: 'α, degrees', ylab: '', dx: 34 }), Q = frame({ x0: 410, y0: 32, w: 278, h: 180, xmin: 0, xmax: 26, ymin: -0.3, ymax: 0.1, xt: [0, 5, 10, 15, 20, 25], yt: [-0.3, -0.2, -0.1, 0, 0.1], fy: v => f(v, 1), xlab: 'α, degrees', ylab: '', dx: 34 });
-    return text([52, 20], 'Normal force coefficient', { cls: 'state' }) + F.svg + F.curve(S.map(a => [a, UN.steady(a)]), 'mach', 2.2, '6 5') + loop(F, l, 'cn', 'accent') + along(F, l, 'cn', 'accent', [0.04, 0.4, 0.62]) + text([F.X(16.2), F.Y(0.72)], 'steady', { c: 'mach' }) + text([410, 20], 'Moment coefficient about c/4', { cls: 'state' }) + Q.svg + Q.curve(S.map(a => [a, UN.steadyM(a)]), 'mach', 2.2, '6 5') + loop(Q, l, 'cm', 'accent') + along(Q, l, 'cm', 'accent', [0.02, 0.22, 0.45]); } });
+    return text([52, 20], 'Normal force coefficient', { cls: 'state' }) + F.svg + F.curve(S.map(a => [a, UN.steady(a)]), 'mach', 2.2, '6 5') + loop(F, l, 'cn', 'accent') + along(F, l, 'cn', 'accent', [0.04, 0.4, 0.62]) + text([F.X(16.2), F.Y(0.72)], 'steady', { c: 'mach' }) + text([410, 20], 'Moment coefficient about c/4', { cls: 'state' }) + Q.svg + Q.curve(S.map(a => [a, UN.steadyM(a)]), 'mach', 2.2, '6 5') + loop(Q, l, 'cm', 'accent') + along(Q, l, 'cm', 'accent', [0.02, 0.22, 0.45]) + text([Q.X(0.8), Q.Y(-0.24)], 'counterclockwise: damped', { cls: 'axlab', c: 'exp' }) + text([Q.X(0.8), Q.Y(-0.28)], 'clockwise: fed', { cls: 'axlab', c: 'comp' }); } });
 
   // events measured by Carr, McAlister and McCroskey (1977): phase over π and the angle
   const EV = [[Math.asin(0.45) / PI, 'flow reversal reaches the front', 'exp'], [Math.asin(0.84) / PI, 'vortex forms, moment falls', 'accent'], [Math.asin(0.995) / PI, 'largest nose-down moment', 'comp'], [0.55, 'vortex leaves the trailing edge', 'accent'], [0.95, 'reattachment begins in front', 'stream'], [1 + Math.asin(0.8) / PI, 'reattachment complete', 'stream']];
@@ -244,7 +262,7 @@ const FIG = (() => {
     specs: [{ k: 'm', label: 'Mean angle', unit: '°', min: 0, max: 20, step: 1, v: 12, dec: 0 }, { k: 'a', label: 'Amplitude', unit: '°', min: 1, max: 10, step: 1, v: 8, dec: 0 }, { k: 'k', label: 'Reduced frequency k', unit: '', min: 0.02, max: 0.25, step: 0.01, v: 0.1, dec: 2 }],
     draw(v) {
       const o = { mean: v.m, amp: v.a, k: v.k }, l = UN.beddoes(o), z = damp(o), T = range(-10, 32, 1), F = frame({ x0: 52, y0: 30, w: 300, h: 230, xmin: -10, xmax: 30, ymin: -1, ymax: 2.5, xt: [-10, 0, 10, 20, 30], yt: [-1, 0, 1, 2], fy: q => f(q, 0), xlab: 'α, degrees', ylab: '', dx: 30 }), Q = frame({ x0: 410, y0: 30, w: 278, h: 230, xmin: -10, xmax: 30, ymin: -0.45, ymax: 0.1, xt: [-10, 0, 10, 20, 30], yt: [-0.4, -0.3, -0.2, -0.1, 0, 0.1], fy: q => f(q, 1), xlab: 'α, degrees', ylab: '', dx: 34 }), st = T.filter(a => a <= 30), odd = (g, a) => (a < 0 ? -g(-a) : g(a));
-      return text([52, 20], 'Normal force coefficient', { cls: 'state' }) + F.svg + F.curve(st.map(a => [a, odd(UN.steady, a)]), 'mach', 2, '6 5') + loop(F, l, 'cn', 'accent') + along(F, l, 'cn', 'accent', [0.05, 0.6]) + text([410, 20], 'Moment coefficient about c/4', { cls: 'state' }) + Q.svg + Q.curve(st.map(a => [a, odd(UN.steadyM, a)]), 'mach', 2, '6 5') + loop(Q, l, 'cm', 'accent') + along(Q, l, 'cm', 'accent', [0.05, 0.6]) + rows(52, 320, 300, [['Largest normal force', f(top(l, 'cn').cn, 2), 'accent'], ['reached at', f(top(l, 'cn').al, 1) + '°'], ['Smallest moment', f(low(l, 'cm').cm, 3)]], 28) + rows(410, 320, 278, [['Damping ζ', f(z, 2), z < 0 ? 'comp' : 'exp'], ['of attached flow, πk/2', f(PI * v.k / 2, 2)], ['Vortex', l.some(q => q.tv >= 0) ? 'yes' : 'no']], 28); } });
+      return text([52, 20], 'Normal force coefficient', { cls: 'state' }) + F.svg + F.curve(st.map(a => [a, odd(UN.steady, a)]), 'mach', 2, '6 5') + loop(F, l, 'cn', 'accent') + along(F, l, 'cn', 'accent', [0.05, 0.6]) + text([410, 20], 'Moment coefficient about c/4', { cls: 'state' }) + Q.svg + Q.curve(st.map(a => [a, odd(UN.steadyM, a)]), 'mach', 2, '6 5') + loop(Q, l, 'cm', 'accent') + along(Q, l, 'cm', 'accent', [0.2, 0.75]) + text([Q.X(-9), Q.Y(-0.38)], 'counterclockwise: damped', { cls: 'axlab', c: 'exp' }) + text([Q.X(-9), Q.Y(-0.43)], 'clockwise: fed', { cls: 'axlab', c: 'comp' }) + rows(52, 320, 300, [['Largest normal force', f(top(l, 'cn').cn, 2), 'accent'], ['reached at', f(top(l, 'cn').al, 1) + '°'], ['Smallest moment', f(low(l, 'cm').cm, 3)]], 28) + rows(410, 320, 278, [['Damping ζ', f(z, 2), z < 0 ? 'comp' : 'exp'], ['of attached flow, πk/2', f(PI * v.k / 2, 2)], ['Vortex', l.some(q => q.tv >= 0) ? 'yes' : 'no']], 28); } });
 
   FIG.stall = { DEEP, top, low, damp };
 })();
