@@ -104,12 +104,7 @@ async function everyPage(url, b) {
     const build = (v, what) => p.evaluate(([v, what]) => { const g = Play.list[0], x = document.createElement('canvas').getContext('2d'), W = (t, s) => { x.font = '100px "Source Sans 3"'; return x.measureText(t).width * s / 100; }, r = Play.build(g.id, { ...Object.fromEntries(g.params.map(p => [p.name, p.v])), ...v }, W, []); return what === 'say' ? [r.note, ...r.marks.map(m => m.text).filter(Boolean)].join(' | ') : JSON.parse(JSON.stringify(r.marks)); }, [v, what]);
     await test({ say: async v => { const t = await build(v, 'say'), i = t.indexOf(' | '); return t.slice(i + 3) + ' | ' + t.slice(0, i); }, marks: v => build(v, 'marks'), play: (f, a) => p.evaluate(f, a) }).catch(e => bad.push(`${slug}: ${e.message.split('\n')[0]}`)); await p.close();
   }));
-<<<<<<< HEAD
-  await everyPage(url, b);
-  await b.close(); await close(); if (bad.length) { console.error(bad.join('\n')); process.exit(1); } console.log(`check-playgrounds: ${done} checks passed`);
-=======
-  await scales(c, url); await b.close(); await close(); if (bad.length) { console.error(bad.join('\n')); process.exit(1); } console.log(`check-playgrounds: ${done} checks passed`);
->>>>>>> 399bd2f (Keys, arrow scales and dashed red lines in section figures, with tests)
+  await everyPage(url, b); await scales(c, url); await b.close(); await close(); if (bad.length) { console.error(bad.join('\n')); process.exit(1); } console.log(`check-playgrounds: ${done} checks passed`);
 })().catch(e => { console.error(bad.join('\n')); console.error(e); process.exit(1); });
 
 /* ---------- scales and limits: every field of colors has a key with three labels, every set of arrows a key arrow, every loop of a stall heads, and a curve
