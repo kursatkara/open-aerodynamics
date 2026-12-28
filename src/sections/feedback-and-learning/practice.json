@@ -11,7 +11,7 @@
     "title": "Choose the gain", "level": "warm-up",
     "graduate": true,
     "text": "<p>A wake has \\(\\sigma=0.08\\). The signal has no delay, \\(\\varphi=0\\). Find the least gain that calms it, and the gain for which disturbances decay with the rate 0.08.</p>",
-    "parts": [{ "label": "least \\(K\\)", "unit": "", "ans": 0.16, "tol": 0.01 }, { "label": "\\(K\\) for \\(\\sigma_c=-0.08\\)", "unit": "", "ans": 0.32, "tol": 0.01 }],
+    "parts": [{ "label": "Least \\(K\\)", "unit": "", "ans": 0.16, "tol": 0.01 }, { "label": "\\(K\\) for \\(\\sigma_c=-0.08\\)", "unit": "", "ans": 0.32, "tol": 0.01 }],
     "hints": ["\\(\\sigma_c=\\sigma-K/2\\)"],
     "solution": "<div class=\"eq\">\\[ K_{min}=2\\sigma=\\mathbf{0.16},\\qquad K=2(0.08+0.08)=\\mathbf{0.32} \\]</div><p>The second is the gain \\(4\\sigma\\) of the least effort.</p>"
   },
@@ -43,7 +43,7 @@
     "title": "How far does the agent look?", "level": "warm-up",
     "graduate": true,
     "text": "<p>A wake sheds vortices with a period of \\(6\\,D/V\\). The agent acts every \\(0.25\\,D/V\\) and shall look four periods ahead. How many actions is this, and which \\(\\gamma\\) fits?</p>",
-    "parts": [{ "label": "actions", "unit": "", "ans": 96, "tol": 0.005 }, { "label": "\\(\\gamma\\)", "unit": "", "ans": 0.9896, "tol": 0.0005 }],
+    "parts": [{ "label": "Actions", "unit": "", "ans": 96, "tol": 0.005 }, { "label": "\\(\\gamma\\)", "unit": "", "ans": 0.9896, "tol": 0.0005 }],
     "hints": ["The horizon is about \\(1/(1-\\gamma)\\) actions."],
     "solution": "<div class=\"eq\">\\[ n=\\frac{4(6)}{0.25}=\\mathbf{ {{v:p6.n}}},\\qquad\\gamma=1-\\frac1{96}=\\mathbf{ {{v:p6.g}}} \\]</div><p>With \\(\\gamma=0.9\\) the agent would look only 10 actions ahead, less than half a period. It could not see that a push at the wrong moment comes back.</p>"
   }

@@ -6,7 +6,7 @@
     "solution": "<p>\\(\\lambda=2.4(1.5)=\\mathbf{{{v:p1.l}}}\\) mm and \\(f=0.92(900)/0.0036=\\mathbf{{{v:p1.f}}}\\) kHz.</p><p>This is far above what the ear or a common microphone can follow. The measurements need sensors with a bandwidth of up to 1 MHz.</p>" },
   { "title": "Supersonic at the wall", "level": "standard",
     "text": "<p>A wave with \\(c_r=0.94\\,u_e\\) runs in a laminar layer with \\(M_e=7\\). Find the relative Mach number \\(M_r\\) at the wall for an insulated wall, and for a wall with \\(T_w=2T_e\\).</p>",
-    "parts": [{"label": "insulated", "unit": "", "ans": -2.156, "tol": 0.01}, {"label": "\\(T_w=2T_e\\)", "unit": "", "ans": -4.653, "tol": 0.01}],
+    "parts": [{"label": "Insulated", "unit": "", "ans": -2.156, "tol": 0.01}, {"label": "\\(T_w=2T_e\\)", "unit": "", "ans": -4.653, "tol": 0.01}],
     "hints": ["At the wall \\(U=0\\).", "\\(a_w/a_e=\\sqrt{T_w/T_e}\\), and \\(T_{aw}/T_e=1+\\sqrt{Pr}\\,\\frac{\\gamma-1}2M_e^2\\)."],
     "solution": "<p>\\(M_r=-c_r/a_w=-0.94\\,M_e/\\sqrt{T_w/T_e}\\). For the insulated wall \\(T_w/T_e={{v:p2.T}}\\), so \\(M_r=-6.58/{{v:p2.a}}=\\mathbf{{{v:p2.m}}}\\). For the cold wall \\(M_r=-6.58/\\sqrt2=\\mathbf{{{v:p2.c}}}\\).</p><p>Cold air has a low speed of sound. Cooling therefore makes the flow at the wall more supersonic relative to the wave, and does not remove the trapped sound.</p>" },
   { "title": "The length of the duct", "level": "challenge",
@@ -16,7 +16,7 @@
     "solution": "<p>The integral over \\(m\\) from 1 to 2.12 is {{v:p3.J}}. So \\(\\int_0^{y_a}\\sqrt{M_r^2-1}\\,dy=(0.52/1.12)({{v:p3.J}})\\,\\delta={{v:p3.I}}\\,\\delta\\). Then \\(\\alpha_r\\delta=(\\pi/2)/{{v:p3.I}}=\\mathbf{{{v:p3.a}}}\\) and \\(\\lambda/\\delta=2\\pi/\\alpha_r\\delta=\\mathbf{{{v:p3.l}}}\\).</p><p>The full stability equations give a very similar wavelength for the wave that grows most.</p>" },
   { "title": "From growth to amplitude", "level": "warm-up",
     "text": "<p>A wave grows with \\(-\\alpha_i\\delta=0.05\\) in a layer that keeps the thickness 1 mm. Find the amplitude ratio after 120 mm, and the distance after which \\(N=10\\).</p>",
-    "parts": [{"label": "\\(A/A_0\\)", "unit": "", "ans": 403.4, "tol": 0.01}, {"label": "distance", "unit": "mm", "ans": 200, "tol": 0.01}],
+    "parts": [{"label": "\\(A/A_0\\)", "unit": "", "ans": 403.4, "tol": 0.01}, {"label": "Distance", "unit": "mm", "ans": 200, "tol": 0.01}],
     "hints": ["\\(N=-\\alpha_i\\,\\Delta x\\) for constant growth.", "\\(A/A_0=e^N\\)."],
     "solution": "<p>\\(N=0.05(120)=6\\) and \\(A/A_0=e^6=\\mathbf{{{v:p4.A}}}\\). \\(N=10\\) needs \\(10/0.05=\\mathbf{{{v:p4.x}}}\\) mm.</p><p>In a real layer one frequency does not grow over such a distance. The layer becomes thicker, and the wave leaves the band that is amplified.</p>" },
   { "title": "Where a wave has its turn", "level": "warm-up",
@@ -26,7 +26,7 @@
     "solution": "<p>\\(\\omega\\delta/u_e=19.5\\,FR=2.4\\), so \\(R=2.4/(19.5\\cdot0.7\\times10^{-4})=\\mathbf{{{v:p5.R}}}\\) and \\(Re_x=3R^2=\\mathbf{{{v:p5.x}}}\\times10^6\\).</p><p>In the figure of the \\(N\\) factors this is where the curve of such a frequency is steepest. It reaches its top later, where the growth ends.</p>" },
   { "title": "A cold model", "level": "standard",
     "text": "<p>At Mach 6 and \\(R=2000\\) the insulated layer has \\(\\delta={{v:p6.a}}\\,\\ell\\) and its strongest wave has \\(\\omega\\delta/u_e={{v:p6.s}}\\). With a wall at 20% of the recovery temperature the values are \\({{v:p6.c}}\\,\\ell\\) and {{v:p6.t}}. At the insulated wall this wave has 200 kHz. Find the factor by which the frequency grows, and the frequency on the cold model.</p>",
-    "parts": [{"label": "factor", "unit": "", "ans": 1.470, "tol": 0.02}, {"label": "\\(f\\)", "unit": "kHz", "ans": 294, "tol": 0.02}],
+    "parts": [{"label": "Factor", "unit": "", "ans": 1.470, "tol": 0.02}, {"label": "\\(f\\)", "unit": "kHz", "ans": 294, "tol": 0.02}],
     "hints": ["\\(f\\sim(\\omega\\delta/u_e)/\\delta\\) at the same \\(u_e\\) and \\(\\ell\\)."],
     "solution": "<p>The factor is \\(({{v:p6.t}}/{{v:p6.c}})/({{v:p6.s}}/{{v:p6.a}})=\\mathbf{{{v:p6.f}}}\\), so \\(f=\\mathbf{{{v:p6.k}}}\\) kHz.</p><p>The thickness falls more than the frequency grows, because a cold layer has another profile and the waves are longer in units of \\(\\delta\\).</p>" }
 ]

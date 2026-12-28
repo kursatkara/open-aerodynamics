@@ -4,7 +4,7 @@
   <div class="first">
   <p class="eyebrow">Viscous flow</p>
   <h1>Turbulent Boundary Layers</h1>
-  <dl class="facts"><div><dt>Level</dt><dd>Undergraduate. Three pages are for graduate students.</dd></div><div><dt>Before you start</dt><dd>Laminar boundary layers and transition.</dd></div><div><dt>Afterwards you can</dt><dd>compute the friction of smooth and rough plates, use the law of the wall, and choose the first cell of a grid.</dd></div></dl>
+  <dl class="facts"><div><dt>Level</dt><dd>Undergraduate. Three pages are for graduate students.</dd></div><div><dt>Before you start</dt><dd>Laminar Boundary Layers and transition.</dd></div><div><dt>Afterwards you can</dt><dd>compute the friction of smooth and rough plates, use the law of the wall, and choose the first cell of a grid.</dd></div></dl>
   </div>
   <div class="r"><div>
     <h2>The idea</h2>
@@ -182,7 +182,7 @@
     <p><b>Roughness</b> matters only if it is larger than the viscous sublayer. Its height \(k_s\) is measured in wall units:</p>
   </div></div>
   <table class="words">
-    <tr><th>\(k_s^+=k_su_\tau/\nu\)</th><th>wall</th><th>friction depends on</th></tr>
+    <tr><th>\(k_s^+=k_su_\tau/\nu\)</th><th>Wall</th><th>Friction depends on</th></tr>
     <tr><td>below about 5</td><td>smooth: the sublayer covers the grains</td><td>\(Re\)</td></tr>
     <tr><td>5 to 70</td><td>between</td><td>\(Re\) and \(k_s/x\)</td></tr>
     <tr><td>above 70</td><td>fully rough: pressure forces on the grains</td><td>\(k_s/x\) only</td></tr>
@@ -240,7 +240,7 @@
   </div><aside>J. Jiménez and P. Moin (1991) found the smallest box in which turbulence near a wall survives: about 100 wall units wide and 300 long.</aside></div>
   <div class="r"><div>
     <h3>Example 6: cells for the streaks</h3>
-    <p class="problem">Wall-resolved LES needs about \(\Delta x^+=50\), \(\Delta z^+=20\). The wing of example 1 has a turbulent area of 0.5 m by 0.2 m. How many cells lie on it?</p>
+    <p class="problem">Wall-resolved LES needs about \(\Delta x^+=50\), \(\Delta z^+=20\). The wing of Example 1 has a turbulent area of 0.5 m by 0.2 m. How many cells lie on it?</p>
     <p>One cell is {{v:e6.x}} mm by {{v:e6.z}} mm, so \(\mathbf{{{v:e6.n}}}\) million cells lie in <b>one</b> layer at the wall.</p>
   </div><aside>This is the reason for wall models. They replace this layer by a law for \(\tau_w\), and the cells can then grow with \(\delta\).</aside></div>
 </section>
@@ -357,5 +357,5 @@
     <tr><td>\(k_s\)</td><td>equivalent sand roughness</td><td>\(Re_\tau\)</td><td>\(\delta u_\tau/\nu\)</td></tr>
   </table>
   <h3>Go further</h3>
-  <ul class="refs"><li><b>Playground:</b> <a href="../playgrounds/boundary-layer.html">the boundary layer</a>, laminar and turbulent.</li><li><b>Colab notebook:</b> <a href="{{notebook}}">the law of the wall from the mixing length, friction of a plate, and a wall model</a>, with exercises.</li><li>S. B. Pope, <i>Turbulent Flows</i>, Cambridge University Press, 2000.</li><li>D. Coles, “The law of the wake in the turbulent boundary layer,” <i>Journal of Fluid Mechanics</i> 1, 1956.</li><li>S. Kawai and J. Larsson, “Wall-modeling in large eddy simulation,” <i>Physics of Fluids</i> 24, 015105, 2012.</li><li>F. M. White, <i>Viscous Fluid Flow</i>, McGraw-Hill.</li></ul>
+  <ul class="refs"><li><b>Playground:</b> <a href="../playgrounds/boundary-layer.html">Boundary Layer</a>, laminar and turbulent.</li><li><b>Colab notebook:</b> <a href="{{notebook}}">the law of the wall from the mixing length, friction of a plate, and a wall model</a>, with exercises.</li><li>S. B. Pope, <i>Turbulent Flows</i>, Cambridge University Press, 2000.</li><li>D. Coles, “The law of the wake in the turbulent boundary layer,” <i>Journal of Fluid Mechanics</i> 1, 1956.</li><li>S. Kawai and J. Larsson, “Wall-modeling in large eddy simulation,” <i>Physics of Fluids</i> 24, 015105, 2012.</li><li>F. M. White, <i>Viscous Fluid Flow</i>, McGraw-Hill.</li></ul>
 </section>

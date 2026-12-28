@@ -37,7 +37,7 @@
   "The thickness grows by the factor {{v:y.a}}. The friction falls by {{v:y.b}}%.",
   "The thickness \\(\\delta\\sqrt{Re_x}/x\\) falls from {{v:y.c}} to {{v:y.d}}. The hottest air, {{v:y.t}} K, is now inside the layer, at {{v:y.e}} of its thickness.",
   "Just below 1.00. As soon as the wall takes heat, the temperature must rise away from it. At 0.95 the hottest air is still very close to the wall.",
-  "The scaled thickness grows from {{v:y.f}} to {{v:y.g}}, and the friction \\(c_f\\sqrt{Re_x}\\) from {{v:y.h}} to {{v:y.i}}. The formula for the viscosity contains a temperature in kelvin, so the Mach number alone does not fix the solution."
+  "The scaled thickness grows from {{v:y.f}} to {{v:y.g}}, and the friction \\(c_f\\sqrt{Re_x}\\) from {{v:y.h}} to {{v:y.i}}. The formula for the viscosity contains a temperature in K, so the Mach number alone does not fix the solution."
  ],
  "judge": [
   {

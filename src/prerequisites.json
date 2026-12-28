@@ -13,11 +13,11 @@
   "the stream function and the velocity potential": "vorticity-and-circulation#n-potential"
  },
  "lifting-cylinder": {
-  "Elementary flows": "elementary-flows",
+  "Elementary Flows": "elementary-flows",
   "the pressure coefficient": "elementary-flows#n-cp"
  },
  "complex-potential": {
-  "Elementary flows": "elementary-flows",
+  "Elementary Flows": "elementary-flows",
   "the lifting cylinder": "lifting-cylinder"
  },
  "airfoil-shapes-and-forces": {
@@ -42,7 +42,7 @@
   "The boundary layer on a flat plate": "laminar-boundary-layers#n-blasius"
  },
  "viscous-inviscid-coupling": {
-  "Panel methods": "panel-methods",
+  "Panel Methods": "panel-methods",
   "the momentum integral": "laminar-boundary-layers#n-integral"
  },
  "downwash-and-trailing-vortices": {
@@ -50,7 +50,7 @@
   "the Kutta–Joukowski theorem": "circulation-and-kutta-condition#n-circulation"
  },
  "lifting-line-theory": {
-  "Downwash and trailing vortices": "downwash-and-trailing-vortices",
+  "Downwash and Trailing Vortices": "downwash-and-trailing-vortices",
   "the lift slope of thin airfoils": "thin-airfoil-theory#n-lift"
  },
  "vortex-lattice-and-swept-wings": {
@@ -70,7 +70,7 @@
   "Laminar layers": "laminar-boundary-layers"
  },
  "turbulent-boundary-layers": {
-  "Laminar boundary layers": "laminar-boundary-layers",
+  "Laminar Boundary Layers": "laminar-boundary-layers",
   "transition": "stability-and-transition"
  },
  "separation-and-drag-reduction": {
@@ -83,7 +83,7 @@
   "the first law of thermodynamics": "start/heat-work-and-entropy#n-flow"
  },
  "unsteady-airfoils": {
-  "Thin airfoil theory": "thin-airfoil-theory",
+  "Thin Airfoil Theory": "thin-airfoil-theory",
   "the starting vortex": "circulation-and-kutta-condition#n-start",
   "added mass": "lifting-cylinder#n-added",
   "complex numbers for oscillations": "start/matrices-and-oscillations#n-complex"
@@ -97,7 +97,7 @@
   "the section on airfoils in unsteady motion": "unsteady-airfoils"
  },
  "sound-from-flow": {
-  "Conservation laws": "conservation-laws",
+  "Conservation Laws": "conservation-laws",
   "speed of sound": "isentropic-flow#n-sound"
  },
  "jet-and-rotor-noise": {
@@ -128,14 +128,14 @@
   "the section on least squares": "least-squares"
  },
  "turbulence-statistics": {
-  "Turbulent boundary layers": "turbulent-boundary-layers",
+  "Turbulent Boundary Layers": "turbulent-boundary-layers",
   "Mean and variance": "start/averages-and-scatter"
  },
  "rans-les-dns": {
-  "Turbulence statistics and spectra": "turbulence-statistics"
+  "Turbulence Statistics and Spectra": "turbulence-statistics"
  },
  "subgrid-models": {
-  "Turbulence statistics and spectra": "turbulence-statistics",
+  "Turbulence Statistics and Spectra": "turbulence-statistics",
   "RANS, LES and DNS": "rans-les-dns"
  },
  "flow-over-a-flight-deck": {
@@ -211,18 +211,18 @@
   "least squares": "least-squares"
  },
  "surrogate-models": {
-  "Neural networks": "neural-networks",
+  "Neural Networks": "neural-networks",
   "lift and drag of real airfoils": "real-airfoils"
  },
  "physics-informed-networks": {
-  "Neural networks": "neural-networks"
+  "Neural Networks": "neural-networks"
  },
  "neural-operators": {
-  "Neural networks": "neural-networks",
+  "Neural Networks": "neural-networks",
   "surrogate models": "surrogate-models"
  },
  "learned-closures": {
-  "Neural networks": "neural-networks",
+  "Neural Networks": "neural-networks",
   "turbulent boundary layers": "turbulent-boundary-layers",
   "RANS and the eddy viscosity": "rans-les-dns#n-rans"
  },
@@ -233,23 +233,23 @@
   "linear algebra": "start/matrices-and-oscillations"
  },
  "data-assimilation": {
-  "Flow fields from a few sensors": "flow-from-sensors",
-  "Bayesian estimation": "bayesian-estimation",
+  "Flow Fields from a Few Sensors": "flow-from-sensors",
+  "Bayesian Estimation": "bayesian-estimation",
   "Mean, variance and covariance": "start/averages-and-scatter#n-products"
  },
  "ai-agents": {
-  "Laminar boundary layers": "laminar-boundary-layers"
+  "Laminar Boundary Layers": "laminar-boundary-layers"
  },
  "quantum-pde-solvers": {
-  "Qubits and measurement": "qubits-and-measurement",
+  "Qubits and Measurement": "qubits-and-measurement",
   "Eigenvalues, the condition number": "start/matrices-and-oscillations"
  },
  "quantum-lattice-boltzmann": {
-  "Qubits and measurement": "qubits-and-measurement",
-  "Quantum solvers for flow equations": "quantum-pde-solvers"
+  "Qubits and Measurement": "qubits-and-measurement",
+  "Quantum Solvers for Flow Equations": "quantum-pde-solvers"
  },
  "quantum-advantage": {
-  "Qubits and measurement": "qubits-and-measurement",
+  "Qubits and Measurement": "qubits-and-measurement",
   "quantum solvers": "quantum-pde-solvers",
   "lattice Boltzmann methods": "quantum-lattice-boltzmann"
  },
