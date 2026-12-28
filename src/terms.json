@@ -271,6 +271,20 @@
   "at": "conservation-laws#n-bernoulli"
  },
  {
+  "term": "Stratosphere",
+  "also": [
+   "mesosphere",
+   "troposphere",
+   "tropopause",
+   "stratopause",
+   "layers of the atmosphere",
+   "ozone",
+   "upper atmosphere"
+  ],
+  "says": "The layer from 11 to 47 km. Above 20 km ozone absorbs ultraviolet light there, and the temperature rises with altitude.",
+  "at": "similarity-and-atmosphere#n-upper"
+ },
+ {
   "term": "Standard atmosphere",
   "also": [
    "isa",

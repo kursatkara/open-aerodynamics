@@ -3,7 +3,7 @@
 md(r"""
 # Similarity and the atmosphere in Python
 
-**Open Aerodynamics** · [notes and slides](https://kursatkara.github.io/open-aerodynamics/learn/similarity-and-atmosphere.html) · [playground](https://kursatkara.github.io/open-aerodynamics/playgrounds/low-speed-wind-tunnel.html)
+**Open Aerodynamics** · [notes and slides](https://kursatkara.github.io/open-aerodynamics/learn/similarity-and-atmosphere.html) · [playground](https://kursatkara.github.io/open-aerodynamics/playgrounds/standard-atmosphere.html)
 
 Kursat Kara, Oklahoma State University. Text and figures: CC BY 4.0. Code: MIT.
 

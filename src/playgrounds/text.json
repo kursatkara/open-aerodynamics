@@ -3,6 +3,10 @@
   "missing": "The boundary layers of the tunnel, its losses, the blockage by the model and the turbulence of the stream are left out. A real tunnel is calibrated with a Pitot tube.",
   "compared": "The tunnel itself is not compared with a measurement. The panel method behind the lift is compared with measured lift and pressures of the NACA 0012 in [[Thin Airfoil Theory|thin-airfoil-theory#n-data]] and [[Panel Methods|panel-methods#n-data]]. "
  },
+ "standard-atmosphere": {
+  "missing": "Weather, wind, humidity and seasons are left out. On a real day the difference from the standard changes with altitude, and the pressure at sea level is not standard either. Above 80 km the composition of the air begins to change; this lowers the temperature by less than 0.1 K here. The airspeeds do not contain the error of a Pitot tube at high Mach numbers.",
+  "compared": "The model is compared with the values of the U.S. Standard Atmosphere, 1976, at the borders of its layers, as a separate program gives them. Pressure, density and mean free path agree to four digits. It is not compared with a balloon sounding. The equations are derived in [[Similarity and the Atmosphere|similarity-and-atmosphere#n-atmosphere]]."
+ },
  "pitot-tube-venturi": {
   "missing": "Friction, the boundary layers in the duct, separation behind the throat and the misalignment of the tube are left out. The Mach number in the throat is shown, because at more than about 0.3 the density of the air changes too much for this theory.",
   "compared": "Not compared with a measurement. The relations are those of Bernoulli and of mass conservation. A real Venturi tube needs a discharge coefficient from a calibration."
