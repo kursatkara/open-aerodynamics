@@ -4,7 +4,7 @@
   <div class="first">
   <p class="eyebrow">Turbulence and large-eddy simulation</p>
   <h1>Filtering and Subgrid Models</h1>
-  <dl class="facts"><div><dt>Level</dt><dd>Graduate.</dd></div><div><dt>Before you start</dt><dd>Turbulence statistics and spectra. RANS, LES and DNS. Index notation.</dd></div><div><dt>Afterwards you can</dt><dd>derive the filtered equations, explain the constant of a subgrid model, test a model against direct simulation, and choose one for a flow with walls.</dd></div></dl>
+  <dl class="facts"><div><dt>Level</dt><dd>Graduate.</dd></div><div><dt>Before you start</dt><dd>Turbulence Statistics and Spectra. RANS, LES and DNS. Index notation.</dd></div><div><dt>Afterwards you can</dt><dd>derive the filtered equations, explain the constant of a subgrid model, test a model against direct simulation, and choose one for a flow with walls.</dd></div></dl>
   </div>
   <div class="r"><div>
     <h2>The idea</h2>
@@ -98,7 +98,7 @@
   </div><aside><p>\(\langle|\overline S|^3\rangle\) is larger than \(\langle|\overline S|^2\rangle^{3/2}\), so the true constant is a little lower.</p><p>In flows with mean shear, codes use 0.1 or less. J. W. Deardorff (1970) found 0.1 in the first LES of a channel. The mean shear is a part of \(|\overline S|\), but the turbulence does not take energy from the grid at that rate.</p></aside></div>
   <div class="r"><div>
     <h3>Example 3: the size of the model</h3>
-    <p class="problem">Use the wind of example 2 with \(C_s=0.17\). Find \(|\overline S|\) and \(\nu_s\), and compare \(\nu_s\) with \(\nu=1.5\times10^{-5}\) m²/s.</p>
+    <p class="problem">Use the wind of Example 2 with \(C_s=0.17\). Find \(|\overline S|\) and \(\nu_s\), and compare \(\nu_s\) with \(\nu=1.5\times10^{-5}\) m²/s.</p>
     <p>\(|\overline S|=\sqrt{2.25}\,(0.020)^{1/3}\left(\dfrac\pi2\right)^{2/3}={{v:e3.s}}\) s⁻¹ and \(\nu_s=(0.34)^2|\overline S|=\mathbf{{{v:e3.n}}}\) m²/s, {{v:e3.r}} times \(\nu\).</p>
     <p>Check: \(\nu_s|\overline S|^2={{v:e3.e}}\) m²/s³. This is \(\varepsilon\), as it must be.</p>
   </div><aside>With \(\nu_s\sim\Delta^{4/3}\) the grid sets the viscosity. The smallest eddies on the grid always have a Reynolds number of the same order, whatever the air is.</aside></div>
@@ -303,5 +303,5 @@
     <tr><td>\(k_r\), \(k_s\)</td><td>energy below the filter</td><td>\(C\)</td><td>1.5, constant of the spectrum</td></tr>
   </table>
   <h3>Go further</h3>
-  <ul class="refs"><li><b>Playground:</b> <a href="../playgrounds/what-the-grid-sees.html">what the grid sees</a>.</li><li><b>Colab notebook:</b> <a href="{{notebook}}">a small spectral code: direct simulation, filtering, tests of three models, and an LES</a>, with exercises.</li><li>S. B. Pope, <i>Turbulent Flows</i>, Cambridge University Press, 2000. Chapter 13.</li><li>C. Meneveau and J. Katz, “Scale-invariance and turbulence models for large-eddy simulation,” <i>Annual Review of Fluid Mechanics</i> 32, 2000.</li><li>M. Germano, U. Piomelli, P. Moin and W. H. Cabot, “A dynamic subgrid-scale eddy viscosity model,” <i>Physics of Fluids A</i> 3, 1760–1765, 1991.</li><li>S. B. Pope, “Ten questions concerning the large-eddy simulation of turbulent flows,” <i>New Journal of Physics</i> 6, 35, 2004.</li><li>A. W. Vreman, “An eddy-viscosity subgrid-scale model for turbulent shear flow,” <i>Physics of Fluids</i> 16, 3670, 2004.</li><li>F. Nicoud, H. Baya Toda, O. Cabrit, S. Bose and J. Lee, “Using singular values to build a subgrid-scale model for large eddy simulations,” <i>Physics of Fluids</i> 23, 085106, 2011.</li></ul>
+  <ul class="refs"><li><b>Playground:</b> <a href="../playgrounds/what-the-grid-sees.html">What the Grid Sees</a>.</li><li><b>Colab notebook:</b> <a href="{{notebook}}">a small spectral code: direct simulation, filtering, tests of three models, and an LES</a>, with exercises.</li><li>S. B. Pope, <i>Turbulent Flows</i>, Cambridge University Press, 2000. Chapter 13.</li><li>C. Meneveau and J. Katz, “Scale-invariance and turbulence models for large-eddy simulation,” <i>Annual Review of Fluid Mechanics</i> 32, 2000.</li><li>M. Germano, U. Piomelli, P. Moin and W. H. Cabot, “A dynamic subgrid-scale eddy viscosity model,” <i>Physics of Fluids A</i> 3, 1760–1765, 1991.</li><li>S. B. Pope, “Ten questions concerning the large-eddy simulation of turbulent flows,” <i>New Journal of Physics</i> 6, 35, 2004.</li><li>A. W. Vreman, “An eddy-viscosity subgrid-scale model for turbulent shear flow,” <i>Physics of Fluids</i> 16, 3670, 2004.</li><li>F. Nicoud, H. Baya Toda, O. Cabrit, S. Bose and J. Lee, “Using singular values to build a subgrid-scale model for large eddy simulations,” <i>Physics of Fluids</i> 23, 085106, 2011.</li></ul>
 </section>

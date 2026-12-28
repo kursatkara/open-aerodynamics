@@ -2,7 +2,7 @@
   {
     "title": "Four fans", "level": "warm-up",
     "text": "<p>Each of four equal fans alone gives 68 dB at a distance of 5 m. They make broadband noise. Find the level of all four together at 5 m, and at 40 m in the open.</p>",
-    "parts": [{ "label": "at 5 m", "unit": "dB", "ans": 74.02, "tol": 0.003 }, { "label": "at 40 m", "unit": "dB", "ans": 55.96, "tol": 0.004 }],
+    "parts": [{ "label": "At 5 m", "unit": "dB", "ans": 74.02, "tol": 0.003 }, { "label": "At 40 m", "unit": "dB", "ans": 55.96, "tol": 0.004 }],
     "hints": ["Broadband sources are not in phase: add the squares of the pressures.", "Four times the power is \\(10\\log_{10}4\\) dB."],
     "solution": "<div class=\"eq\">\\[ L=68+10\\log_{10}4=\\mathbf{{{v:p1.a}}}\\text{ dB},\\qquad L(40\\text{ m})={{v:p1.a}}-20\\log_{10}8=\\mathbf{{{v:p1.b}}}\\text{ dB} \\]</div><p>Every doubling of the distance takes away 6 dB.</p>"
   },

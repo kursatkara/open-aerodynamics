@@ -75,7 +75,7 @@
    ]
   },
   {
-   "ask": "In example 3 linear theory gives the lift within 2%. A colleague wants to take the pressures for the strength of the skin from the same theory. Is this a good idea?",
+   "ask": "In Example 3 linear theory gives the lift within 2%. A colleague wants to take the pressures for the strength of the skin from the same theory. Is this a good idea?",
    "choices": [
     {
      "text": "No. The pressures are less accurate than the lift.",

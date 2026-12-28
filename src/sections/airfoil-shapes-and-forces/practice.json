@@ -36,7 +36,7 @@
     "solution": "<p>With the defect \\(d=0.2\\cos^2(\\cdot)\\), \\(\\theta_\\infty=\\int(d-d^2)\\,dy=2b\\left(0.2\\cdot\\tfrac12-0.04\\cdot\\tfrac38\\right)=0.17b={{v:p7.th}}\\,c\\).</p><p>\\(c_d=2\\theta_\\infty/c=\\mathbf{{{v:p7.cd}}}\\).</p>" },
   { "title": "Lift on two planes", "level": "challenge", "graduate": true,
     "text": "<p>An airfoil lifts in an unbounded flow. Consider two horizontal planes, one half a chord above it and one half a chord below. Which percentage of the lift appears as pressure on them within 1.5 chords ahead of and behind the airfoil? How far must they reach in each direction, in units of their distance from the airfoil, to carry 95%?</p>",
-    "parts": [{"label": "share", "unit": "%", "ans": 79.517, "tol": 0.01}, {"label": "\\(a/b\\)", "unit": "", "ans": 12.706, "tol": 0.01}],
+    "parts": [{"label": "Share", "unit": "%", "ans": 79.517, "tol": 0.01}, {"label": "\\(a/b\\)", "unit": "", "ans": 12.706, "tol": 0.01}],
     "hints": ["Treat the airfoil as a single vortex at the origin.", "Use the share \\(\\dfrac2\\pi\\arctan\\dfrac ab\\)."],
     "solution": "<p>\\(a/b=1.5/0.5=3\\): the share is \\(\\dfrac2\\pi\\arctan3=\\mathbf{{{v:p8.s%}}}\\%\\).</p><p>For 95%, \\(a/b=\\tan(0.95\\,\\pi/2)=\\mathbf{{{v:p8.r}}}\\). The pressure on the planes falls only like \\(1/x^2\\).</p><p>Between solid tunnel walls the image vortices change this: the load on the walls falls off exponentially, and a short row of wall taps measures the lift.</p>" },
   { "title": "Design: how large a wing", "level": "design",

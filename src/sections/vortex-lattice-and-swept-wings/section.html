@@ -68,7 +68,7 @@
     <p>\(w_{\infty,k}\) is the downwash far behind the wing at the strip \(k\) of the span, and \(\Gamma_k\) is the sum over the panels of this strip.</p>
   </div><aside><p>\(\Delta y_j\) is the width of the panel. The bound vortex may be swept: only its width across the stream counts for the lift.</p><p>For a symmetric flow only one half of the wing is needed. The other half is a mirror image.</p></aside></div>
   <table class="words">
-    <tr><th>step</th><th>what is done</th></tr>
+    <tr><th>Step</th><th>What is done</th></tr>
     <tr><td>1</td><td>divide the planform into \(N_x\times N_y\) panels, narrower near the tips</td></tr>
     <tr><td>2</td><td>place bound vortices at 1/4 and control points at 3/4 of each panel</td></tr>
     <tr><td>3</td><td>compute \(a_{ij}\) with the straight-line formula of Biot and Savart</td></tr>
@@ -171,7 +171,7 @@
     </ul>
   </div><aside><p>At the first swept airplanes this behavior caused many accidents.</p><p>Vortex generators mix fast air into the boundary layer. The section on separation explains why this helps.</p></aside></div>
   <div class="r"><div>
-    <p><b>The aerodynamic center</b> of a wing is the point about which the moment does not change with the angle of attack. For moderate sweep it is near the quarter chord of the mean aerodynamic chord. For the wing of example 2 the lattice puts it {{v:t.d}}% of \(\bar c\) behind this point. The airplane is stable if its center of gravity is ahead of the aerodynamic center of the whole airplane, tail included.</p>
+    <p><b>The aerodynamic center</b> of a wing is the point about which the moment does not change with the angle of attack. For moderate sweep it is near the quarter chord of the mean aerodynamic chord. For the wing of Example 2 the lattice puts it {{v:t.d}}% of \(\bar c\) behind this point. The airplane is stable if its center of gravity is ahead of the aerodynamic center of the whole airplane, tail included.</p>
   </div><aside>For a straight tapered wing \(\bar c=\dfrac{2c_r}{3}\dfrac{1+\lambda+\lambda^2}{1+\lambda}\) with the root chord \(c_r\) and the taper \(\lambda\).</aside></div>
   <div class="lines"><span>Sketch the forces on a swept wing before and after the tips stall</span></div>
 </section>
@@ -189,7 +189,7 @@
   {{fig:mach}}
   <div class="r"><div>
     <h3>Example 4: a wing at Mach 0.8</h3>
-    <p class="problem">Find the lift slope of the wing of example 2 at \(M_\infty=0.8\).</p>
+    <p class="problem">Find the lift slope of the wing of Example 2 at \(M_\infty=0.8\).</p>
     <p>\(\beta=0.6\). The equivalent wing has \(A\!R'=5.4\) and \(\tan\Lambda'_{1/2}=\tan{{v:e2.h}}^\circ/0.6\), that is \({{v:e4.h}}^\circ\). Its slope by the formula is {{v:e4.i}}, so \(a={{v:e4.i}}/0.6=\mathbf{{{v:e4.a}}}\) per radian, {{v:e4.p}}% more than at low speed. The factor \(1/\beta\) alone would give 67%.</p>
     <p>Both steps in one formula: \(a=\dfrac{2\pi A\!R}{2+\sqrt{4+A\!R^2\left(\beta^2+\tan^2\Lambda_{1/2}\right)}}\).</p>
   </div><aside>At \(M_\infty=0\) the formula is the one of the page on lift slopes.</aside></div>
@@ -295,5 +295,5 @@
     <tr><td>\(\bar c\)</td><td>mean aerodynamic chord</td><td>\(\beta\)</td><td>\(\sqrt{1-M_\infty^2}\)</td></tr>
   </table>
   <h3>Go further</h3>
-  <ul class="refs"><li><b>Playground:</b> <a href="../playgrounds/finite-wing.html">the finite wing</a>, for straight wings.</li><li><b>Colab notebook:</b> <a href="{{notebook}}">a vortex lattice code in 40 lines, tested and applied</a>, with exercises.</li><li>J. Katz and A. Plotkin, <i>Low-Speed Aerodynamics</i>, 2nd ed., Cambridge University Press, 2001.</li><li>M. Drela, <i>Flight Vehicle Aerodynamics</i>, MIT Press, 2014.</li><li>J. J. Bertin and R. M. Cummings, <i>Aerodynamics for Engineers</i>, 6th ed., Pearson, 2014.</li><li>J. D. Anderson, <i>Fundamentals of Aerodynamics</i>, McGraw-Hill, chapter on finite wings.</li></ul>
+  <ul class="refs"><li><b>Playground:</b> <a href="../playgrounds/finite-wing.html">Finite Wing</a>, for straight wings.</li><li><b>Colab notebook:</b> <a href="{{notebook}}">a vortex lattice code in 40 lines, tested and applied</a>, with exercises.</li><li>J. Katz and A. Plotkin, <i>Low-Speed Aerodynamics</i>, 2nd ed., Cambridge University Press, 2001.</li><li>M. Drela, <i>Flight Vehicle Aerodynamics</i>, MIT Press, 2014.</li><li>J. J. Bertin and R. M. Cummings, <i>Aerodynamics for Engineers</i>, 6th ed., Pearson, 2014.</li><li>J. D. Anderson, <i>Fundamentals of Aerodynamics</i>, McGraw-Hill, chapter on finite wings.</li></ul>
 </section>

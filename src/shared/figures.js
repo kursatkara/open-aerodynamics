@@ -19,6 +19,8 @@
      glide    the only values that a question or the tutorial changes little by little; the others are then set at once
      carry    (v, was) => v, for what depends on the values before, such as whether a tunnel has started
      still    true when there are no moving tracers
+     path     (v, set) => [{ set, s }], how a question or the tutorial goes from the values v to the values set, in place of glide
+     parts    the name of the number that is the strength of the chosen part, when the reader can add parts (f.parts)
      challenge  goals to reach: { ask, given, from, goals, hint, solution, then }; ask = the task in words, given = the names of the values that stay as they
               are, from = the values it begins with, where they differ from the first ones, goals(v, f) => [{ say, is, ok }] = each goal, the present
               value as text, and whether it is reached (from the numbers in f.out, never from the printed ones), hint = one step toward the method,
@@ -34,6 +36,10 @@
               or an object with the new values of several. Everything that it changes needs a visible control
      f.fields = [{ name, label, value, lo, hi, step, set(x) }]   number fields for what has no control of its own, such as the place of a point
               that is dragged; name is that of the hidden parameter, and the rest is taken from it unless given
+              tap = the values that a click on it sets, on = true for the chosen one
+     f.parts = { title, add, over, full, fullSays, list, none, items }     parts that the reader adds, chooses in the figure and deletes. add = [{ name, to(at) }]: the
+              new values, at the point at or at a free place; over(x, y) = whether a part can be there; full = no more can be added; items = [{ name, says, where,
+              label, on, at, value, lo, hi, step, set(x), pick, remove }] = each part, its strength as text and as a number, its place, and the values that choose or delete it
      f.fact(name, value)     a result for the table under the figure; rows() does it for its lines, and terms() keeps the model line
      f.tip = (x, y) => ({ title, tex, say, at })  the equation behind a point of the figure, with its numbers; null for nothing.
               shared/texmath.js sets tex, and knows the commands listed there
@@ -281,7 +287,7 @@ const Play = (function () {
     if (t.play && values && values.ref) { v.ref = read(values.ref); v.tag = values.tag === 'A' ? 'A' : 'B'; }      // a second case, to compare with
     const f = new Fig(held), note = t.make(f, v), warn = (t.limits || []).filter(l => l.when(v, f)).map(l => (typeof l.say === 'function' ? l.say(v, f) : l.say));
     const fields = (f.fields || []).map(q => { const p = t.params.find(p => p.name === q.name); return { lo: p.lo, hi: p.hi, step: p.step, whole: p.whole, value: v[q.name], set: x => ({ [q.name]: x }), ...q }; });
-    return { marks: f.m, note, v, held: f.next, flow: f.flow, tip: f.tip, handles: f.handles, facts: f.facts, model: f.model, warn, goals: t.play && t.play.challenge ? t.play.challenge.goals(v, f) : [], fields, data: f.data || [] };
+    return { marks: f.m, note, v, held: f.next, flow: f.flow, tip: f.tip, handles: f.handles, facts: f.facts, model: f.model, warn, goals: t.play && t.play.challenge ? t.play.challenge.goals(v, f) : [], fields, data: f.data || [], parts: f.parts };
   }
   // In place of a figure whose values the theory does not cover: a frame as large as the usual figure, with the values and the reason.
   function refuse(id, values, message, widthOf) {
@@ -354,6 +360,7 @@ const Play = (function () {
   // a table of f.data as the text of a CSV file
   const csv = (d, address) => [...d.about, ...(address ? ['case: ' + address] : []), 'Open Aerodynamics, K. Kara, Oklahoma State University. CC BY 4.0'].map(t => '# ' + t).concat(d.cols.join(','), d.rows().map(r => r.map(x => (isFinite(x) ? String(Number(x.toPrecision(8))) : '')).join(','))).join('\n') + '\n';
   const calc = { foil, shock, fan, nu: nuOf, mu, diamond, panels, machOf, areaRatio, pShock, mShock, p0Shock, turn: turnOf, betaMax: betaOf };
-  return { kit, calc, list, build, csv, refuse, value, words, add: t => list.push(t) };
+  const ANY = 'Select any part of the figure for the equation behind it.';      // the last sentence of the box above the figure
+  return { ANY, kit, calc, list, build, csv, refuse, value, words, add: t => list.push(t) };
 })();
 /* node: */ if (typeof module !== 'undefined') module.exports = Play;

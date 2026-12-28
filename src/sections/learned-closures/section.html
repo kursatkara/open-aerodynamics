@@ -7,7 +7,7 @@
     <h1>Learned Turbulence Closures</h1>
     <dl class="facts">
       <div><dt>Level</dt><dd>Graduate.</dd></div>
-      <div><dt>Before you start</dt><dd>Neural networks, turbulent boundary layers, RANS and the eddy viscosity.</dd></div>
+      <div><dt>Before you start</dt><dd>Neural Networks, turbulent boundary layers, RANS and the eddy viscosity.</dd></div>
       <div><dt>Afterwards you can</dt><dd>say what a network should learn and from which inputs, find a correction from velocity data, and test a learned model where it was not trained.</dd></div>
     </dl>
   </div>
@@ -102,7 +102,7 @@
   <h2>Against a model without training</h2>
   <div class="r"><div>
     <p>The second network got two gifts at once: better <b>inputs</b>, and a <b>known law</b> \(\kappa y^+(1-y/h)\) in its output. Which one helps? We train all four combinations, and compare them with a model that nobody trains: the mixing length \(\kappa y^+\) with van Driest’s damping, at most \(0.09\,Re_\tau\).</p>
-    <table><tr><th>Inputs</th><th>Output</th><th>data up to 590</th><th>data up to 2000</th></tr>
+    <table><tr><th>Inputs</th><th>Output</th><th>Data up to 590</th><th>Data up to 2000</th></tr>
       <tr><td>\(y/h\), \(\ln Re_\tau\)</td><td>\(\ln(1+\nu_t^+)\)</td><td>{{v:n.raw3}}%</td><td>{{v:n.raw4}}%</td></tr>
       <tr><td>\(y/h\), \(\ln Re_\tau\)</td><td>known law</td><td>{{v:n.law3}}%</td><td>{{v:n.law4}}%</td></tr>
       <tr><td>\(\ln y^+\), \(y/h\)</td><td>\(\ln(1+\nu_t^+)\)</td><td>{{v:n.in3}}%</td><td>{{v:n.in4}}%</td></tr>
@@ -260,7 +260,7 @@
     <tr><td>\(\mathbf S\), \(\boldsymbol\Omega\)</td><td>strain rate, rotation rate</td><td>\(\mathbf T^{(n)}\), \(g_n\)</td><td>basis tensors, coefficients</td></tr></table>
   <h3>Go further</h3>
   <ul class="refs">
-    <li><b>Playground:</b> <a href="../playgrounds/train-the-closure.html">train the closure</a>: choose inputs and data, then solve the channel at any Reynolds number.</li>
+    <li><b>Playground:</b> <a href="../playgrounds/train-the-closure.html">Train the Closure</a>: choose inputs and data, then solve the channel at any Reynolds number.</li>
     <li><b>Colab notebook:</b> <a href="{{notebook}}">Learned closures in PyTorch</a>, with both forms of the closure, the two kinds of inputs, and the field inversion.</li>
     <li>K. Duraisamy, G. Iaccarino and H. Xiao, “Turbulence modeling in the age of data,” <i>Annual Review of Fluid Mechanics</i> 51, 2019.</li>
     <li>J. Wu, H. Xiao, R. Sun and Q. Wang, “Reynolds-averaged Navier–Stokes equations with explicit data-driven Reynolds stress closure can be ill-conditioned,” <i>Journal of Fluid Mechanics</i> 869, 2019.</li>

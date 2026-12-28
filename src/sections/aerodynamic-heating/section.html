@@ -13,7 +13,7 @@
   <div class="r"><div>
     <h2>The idea</h2>
     <p>Air that comes to rest gives up its kinetic energy as heat. At the nose a shock wave and the pressure do this, along the sides friction does. At Mach 7 this air is hotter than 2000 K. Whether the vehicle survives is not decided by this temperature alone, but by the <b>rate</b> at which heat reaches the wall and leaves it again.</p>
-  </div><aside>Heat flux is power per area. The sun brings about 1 kW/m² to the ground. The figure begins there.</aside></div>
+  </div><aside>Heat flux is power per area. The Sun brings about 1 kW/m² to the ground. The figure begins there.</aside></div>
   {{fig:places}}
   <div class="r"><div>
     <p>Three things decide the heat flux:</p>
@@ -38,7 +38,7 @@
     <p>Think of a wall that lets no heat pass. The air next to it is at rest, and friction has turned its motion into heat. It does not reach the total temperature, because some of the heat is conducted outward to colder air. The temperature it reaches is the <b>recovery temperature</b>, also called adiabatic wall temperature:</p>
     {{eq:Taw}}
     <p>\(r\) is the recovery factor. With \(Pr=0.72\) it is {{v:t.rl}} in a laminar and {{v:t.rt}} in a turbulent layer. If the Prandtl number were 1, conduction and friction would balance exactly, and \(r\) would be 1.</p>
-    <table><tr><th>\(M_e\)</th><th>\(T_{aw}\) laminar</th><th>\(T_{aw}\) turbulent</th><th>total temperature</th></tr>
+    <table><tr><th>\(M_e\)</th><th>\(T_{aw}\) laminar</th><th>\(T_{aw}\) turbulent</th><th>Total temperature</th></tr>
       <tr><td>2</td><td>{{v:t2.l}} K</td><td>{{v:t2.t}} K</td><td>{{v:t2.0}} K</td></tr>
       <tr><td>4</td><td>{{v:t4.l}} K</td><td>{{v:t4.t}} K</td><td>{{v:t4.0}} K</td></tr>
       <tr><td>6</td><td>{{v:t6.l}} K</td><td>{{v:t6.t}} K</td><td>{{v:t6.0}} K</td></tr>
@@ -100,7 +100,7 @@
     {{eq:ststar}}
     <p>The factor \(Pr^{-2/3}\) comes from the <b>Reynolds analogy</b>. The same motion carries momentum and heat to the wall, so friction and heat flux go together: \(St=\tfrac12c_f\,Pr^{-2/3}\).</p>
     <p><b>How good is it?</b> The table compares \(c_f\sqrt{Re_x}\) of a laminar layer, based on values at the edge, with the solution of the full boundary layer equations:</p>
-    <table><tr><th>\(M_e\)</th><th>wall</th><th>full equations</th><th>reference temperature</th><th>difference</th></tr>
+    <table><tr><th>\(M_e\)</th><th>Wall</th><th>Full equations</th><th>Reference temperature</th><th>Difference</th></tr>
       <tr><td>3</td><td>insulated</td><td>{{v:r3a.x}}</td><td>{{v:r3a.r}}</td><td>{{v:r3a.d}}%</td></tr>
       <tr><td>6</td><td>insulated</td><td>{{v:r6a.x}}</td><td>{{v:r6a.r}}</td><td>{{v:r6a.d}}%</td></tr>
       <tr><td>6</td><td>\(0.3\,T_{aw}\)</td><td>{{v:r6c.x}}</td><td>{{v:r6c.r}}</td><td>{{v:r6c.d}}%</td></tr>
@@ -123,7 +123,7 @@
   <div class="r"><div>
     <p class="problem">A flat panel flies along its own plane at Mach 6 at an altitude of 25 km. Its skin has 800 K. Find the heat flux 2 m behind the leading edge for a laminar and for a turbulent layer.</p>
     <p><b>The air.</b> In the standard atmosphere \(T_e={{v:e1.T}}\) K, \(p={{v:e1.p}}\) Pa, and \(u_e=6(\!{{v:e1.a}})={{v:e1.u}}\) m/s.</p>
-    <table><tr><th></th><th>laminar</th><th>turbulent</th></tr>
+    <table><tr><th></th><th>Laminar</th><th>Turbulent</th></tr>
       <tr><td>\(T_{aw}\)</td><td>{{v:e1.Twl}} K</td><td>{{v:e1.Twt}} K</td></tr>
       <tr><td>\(T^*\)</td><td>{{v:e1.Tsl}} K</td><td>{{v:e1.Tst}} K</td></tr>
       <tr><td>\(\rho^*=p/(RT^*)\)</td><td>{{v:e1.rl}} kg/m³</td><td>{{v:e1.rt}} kg/m³</td></tr>
@@ -154,7 +154,7 @@
     <p>In long flight the structure warms up until it gives away as much heat as it receives. A skin without cooling can do this only by radiation:</p>
     {{eq:glow}}
     <p>\(\varepsilon\) is the emissivity and \(\sigma=5.67\times10^{-8}\) W/(m² K⁴). The temperature that solves this equation is the <b>radiation equilibrium temperature</b>. It is well below \(T_{aw}\).</p>
-  </div><aside>Conduction along the skin, the heat of the sun and radiation from the ground are left out. They matter for thin edges and for cold skins.</aside></div>
+  </div><aside>Conduction along the skin, the heat of the Sun and radiation from the ground are left out. They matter for thin edges and for cold skins.</aside></div>
   {{fig:panel}}
   <div class="r"><div>
     <h3>Try this</h3>
@@ -162,8 +162,8 @@
       <li>Climb from 28 to 40 km at Mach 7. How much cooler does the skin become, and why?</li>
       <li>Find the Mach number at which a turbulent skin of nickel alloy is possible at 28 km, 1 m from the nose.</li>
     </ol>
-    <h3>Example 2: the skin of example 1</h3>
-    <p class="problem">Find the temperature of the skin of example 1 at \(x=2\) m, if it only loses heat by radiation with \(\varepsilon=0.85\).</p>
+    <h3>Example 2: the skin of Example 1</h3>
+    <p class="problem">Find the temperature of the skin of Example 1 at \(x=2\) m, if it only loses heat by radiation with \(\varepsilon=0.85\).</p>
     <p>At 800 K it radiates \(0.85\,\sigma\,(800)^4={{v:e2.r}}\) kW/m². The laminar layer brings less, the turbulent one more. Solving for the balance gives \(\mathbf{{{v:e2.l}}}\) K for the laminar and \(\mathbf{{{v:e2.t}}}\) K for the turbulent layer.</p>
   </div><aside><p>The limits in the figure are rough values for long use. They depend on alloy and load.</p><p>As \(T_w^4\) stands on the right side, 10% more heat raises \(T_w\) by only about 2%.</p></aside></div>
 </section>
@@ -182,7 +182,7 @@
   </div><aside><p>\(h_w/h_0\) compares the enthalpy of the wall with that of the stream at rest. For a cold wall the bracket is 1.</p><p>H. J. Allen and A. J. Eggers showed the use of blunt shapes for entry from space in the 1950s, see <a href="ballistic-entry.html">Ballistic Entry</a>.</p></aside></div>
   {{fig:nose}}
   <div class="r"><div>
-    <table><tr><th>at 28 km, \(M_\infty=7\)</th><th>\(R=1\) mm</th><th>1 cm</th><th>10 cm</th></tr>
+    <table><tr><th>At 28 km, \(M_\infty=7\)</th><th>\(R=1\) mm</th><th>1 cm</th><th>10 cm</th></tr>
       <tr><td>heat flux to a wall of 300 K</td><td>{{v:n.q1}} MW/m²</td><td>{{v:n.q2}} MW/m²</td><td>{{v:n.q3}} MW/m²</td></tr>
       <tr><td>temperature with radiation</td><td>{{v:n.T1}} K</td><td>{{v:n.T2}} K</td><td>{{v:n.T3}} K</td></tr></table>
     <p>The price is wave drag. A capsule is blunt all over and wants drag. A glider cannot afford it. The figure shows the drag of a straight leading edge for a chord of 5 m, from Newton’s formula. At a few millimeters it equals the friction of the whole wing.</p>
@@ -297,7 +297,7 @@
     <tr><td>\(St\), \(Pr\)</td><td>Stanton and Prandtl number</td><td>\(\bar\chi\), \(C\)</td><td>interaction parameter, viscosity factor</td></tr></table>
   <h3>Go further</h3>
   <ul class="refs">
-    <li><b>Playground:</b> <a href="../playgrounds/hot-skin.html">hot skin</a>, the temperatures of a whole vehicle.</li>
+    <li><b>Playground:</b> <a href="../playgrounds/hot-skin.html">Hot Skin</a>, the temperatures of a whole vehicle.</li>
     <li><b>Colab notebook:</b> <a href="{{notebook}}">the layer at high Mach number</a>, solved in Python, with the reference temperature and a skin that radiates.</li>
     <li>E. R. G. Eckert, “Engineering relations for heat transfer and friction in high-velocity laminar and turbulent boundary-layer flow,” <i>Transactions of the ASME</i> 78, 1956. <a href="https://doi.org/10.1115/1.4014011">doi</a></li>
     <li>J. A. Fay and F. R. Riddell, “Theory of stagnation point heat transfer in dissociated air,” <i>Journal of the Aeronautical Sciences</i> 25, 1958. <a href="https://doi.org/10.2514/8.7517">doi</a></li>

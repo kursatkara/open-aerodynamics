@@ -87,17 +87,24 @@
   Play.add({
     theory: { field, setup, edit },       // for tools/check-playgrounds.js
     id: 'potential-flow-builder', name: 'Potential flow builder',
-    params: [{ name: 'start', label: 'Start from', v: first.start, of: [...Object.keys(START), OWN] }, num('V', 'Free stream V∞, m/s', 1, 0, 2, 0.05), { name: 'pick', label: 'Element to change', v: 'Element 1', of: SIX.map(i => 'Element ' + i) }, { name: 'kind', label: 'Its kind', v: first.kind, of: [NONE, SOURCE, VORTEX, DOUBLET] }, num('s', 'Its strength, m²/s (doublet m³/s)', first.s, -15, 15, 0.5), { name: 'wall', label: 'Wall below, by images', v: false }, { name: 'divide', label: 'Dividing streamlines', v: true },
+    params: [{ name: 'start', label: 'Start from', v: first.start, of: [...Object.keys(START), OWN] }, num('V', 'Free stream V∞, m/s', 1, 0, 2, 0.05), { name: 'pick', label: 'Chosen element', v: 'Element 1', of: SIX.map(i => 'Element ' + i), hidden: true }, { name: 'kind', label: 'Its kind', v: first.kind, of: [NONE, SOURCE, VORTEX, DOUBLET], hidden: true }, num('s', 'Strength of the chosen element, m²/s (doublet m³/s)', first.s, -15, 15, 0.5), { name: 'wall', label: 'Wall below, by images', v: false }, { name: 'divide', label: 'Dividing streamlines', v: true },
       ...ofSix(i => [{ name: 'k' + i, label: 'k', v: first['k' + i], hidden: true }, hide('x' + i, first['x' + i], -4.8, 4.8), hide('y' + i, first['y' + i], -3.4, 3.4), hide('s' + i, first['s' + i], -15, 15)])],
     play: {
-      about: 'Drag the round handles to move the elements, or type a place. To add one, choose a free element and give it a kind and a strength.', fields: 's',
+      about: 'Add elements with the buttons, or drag them from there into the flow. Click an element to change its strength or to delete it, and drag it to move it.', fields: 's', parts: 's',
       glide: ['V', ...ofSix(i => ['x' + i, 'y' + i, 's' + i])],
       carry(v, was) {
         const i = v.pick.slice(-1); if (!was) return v; if (v.start !== was.start && START[v.start]) return { ...v, ...setup(v.start) };
-        if (v.pick !== was.pick) { const o = { ...v, kind: v['k' + i], s: v['s' + i] }; return SIX.some(j => ['x', 'y'].some(c => v[c + j] !== was[c + j])) ? { ...o, start: OWN } : o; }
+        if (v.pick !== was.pick) { const o = { ...v, kind: v['k' + i], s: v['s' + i] }; return SIX.some(j => ['k', 'x', 'y', 's'].some(c => v[c + j] !== was[c + j])) ? { ...o, start: OWN } : o; }
         if (v.kind !== was.kind) return { ...v, start: OWN, ['k' + i]: v.kind, ...(v.kind !== NONE && !v['s' + i] ? { ['s' + i]: 4, s: 4 } : {}) };
         if (v.s !== was.s) return { ...v, start: OWN, ['s' + i]: v.s };
         const o = { ...v, kind: v['k' + i], s: v['s' + i] }; if (v.V !== was.V || v.wall !== was.wall || SIX.some(j => ['k', 'x', 'y', 's'].some(c => v[c + j] !== was[c + j]))) o.start = OWN; return o;
+      },
+      // An element that leaves fades out, a new one starts at its place with no strength, and the others move
+      path(v, to) {
+        const has = (o, i) => o['k' + i] !== NONE, turn = SIX.filter(i => v['k' + i] !== to['k' + i]), out = turn.filter(i => has(v, i)), all = f => Object.fromEntries(SIX.flatMap(f)), one = 'Element 1';
+        return [{ set: { start: OWN, pick: one, kind: v.k1, s: v.s1 }, s: 0 }, ...(out.length ? [{ set: { ...all(i => (out.includes(i) ? [['s' + i, 0]] : [])), ...(out.includes(1) ? { s: 0 } : {}) }, s: 0.5 }] : []),
+          { set: { wall: to.wall, kind: to.k1, ...all(i => (turn.includes(i) ? [['k' + i, to['k' + i]], ['x' + i, to['x' + i]], ['y' + i, to['y' + i]], ['s' + i, 0]] : [])), ...(turn.includes(1) ? { s: 0 } : {}) }, s: 0 },
+          { set: { V: to.V, s: to.s1, ...all(i => (has(to, i) ? ['x', 'y', 's'].map(c => [c + i, to[c + i]]) : [])) }, s: 1.2 }];
       },
       runs: [
         { name: 'Bring the free stream up', path: v => [{ set: { V: 0 }, s: 1 }, { set: { V: v.V || 1 }, s: 5 }] },
@@ -130,7 +137,7 @@
       if (v.wall) f.wall(put([-XM, WALL]), put([XM, WALL]));
       const shown = {}; F.E.forEach(e => { const p = put([e.x, e.y]), k = `${e.x.toFixed(1)}|${e.y.toFixed(1)}`, i = (shown[k] = (shown[k] || 0) + 1); f.text(p[0] + 20, p[1] - 24 * i - 2, `${called(e)} ${fx(e.s, abs(e.s * 2 % 1) > 1e-6 ? 2 : 1)}`, { at: 0, size: 24, c: String(e.i) === on ? ORANGE : K, halo: true }); });
       if (F.V) f.arrow([50, 28], [50 + 55 * F.V, 28], { c: GREEN }).text(60 + 55 * F.V, 28, ` V_∞ = ${fx(F.V, 2)} m/s`, { at: 0, size: 26, c: GREEN }); else f.text(50, 28, 'No free stream', { at: 0, size: 26, c: GREEN });
-      if (!F.E.length) f.text(550, 740, 'Choose a kind for element 1 to add a source, a vortex or a doublet.', { size: 24 });
+      if (!F.E.length) f.text(550, 740, 'Add a source, a vortex or a doublet with the buttons.', { size: 24 });
       // the pressure along the dividing streamline, or the speed along the wall
       const cpWall = G => range(81, i => { const x = -XM + i / 8, q = G.vel(x, WALL); return [x, G.V ? 1 - q[0] ** 2 / G.V ** 2 : abs(q[0])]; }), X = 1190, wallToo = v.wall; let Q = null, plot = null;
       const sidesOf = (G, wall) => (wall ? [{ cp: cpWall(G) }] : G.body && G.V ? G.body.sides : []), mine = sidesOf(F, wallToo), theirs = was && !!v.ref.wall === !!v.wall && !!was.V === !!F.V ? sidesOf(was, wallToo) : [], speedToo = wallToo && !F.V, clipX = l => l.filter(q => abs(q[0]) <= XM);
@@ -146,8 +153,12 @@
       const facts = G => { const b = G.body, g = G.stag.filter(q => abs(q[0]) <= XM && abs(q[1]) <= YM).length, L = lift(G), wide = b && (b.closed ? b.high : abs(G.sum(SOURCE)) / G.V); return [['Free stream V_∞, m/s', fx(G.V, 2)], ['Sum of sources Λ, m²/s', fx(G.sum(SOURCE), 2)], ['Circulation Γ, m²/s', fx(G.sum(VORTEX), 2)], ['Stagnation points in view', String(g), ORANGE], ['Body', b ? (b.closed ? 'closed' : 'open') : 'none'], ['Body height, m', b ? fx(wide, 2) : '–'], ['Lowest C_p on the body', b && b.least != null ? fx(b.least, 2) : '–', BLUE], ['Lift in air, N/m', L == null ? '–' : fx(L, 2)]]; };
       rows(f, 1130, 452, facts(F), v, was && facts(was)); f.text(1130, 782, 'Length unit: 1 m, one tenth of the width of the view', { at: 0, size: 20, c: GRAY });
       const near5 = x => round(x * 20) / 20;
-      f.handles = F.E.slice().sort((a, b) => (String(a.i) === on) - (String(b.i) === on)).map(e => { const p = put([e.x, e.y]); return { name: 'x' + e.i, x: p[0], y: p[1], to: (x, y) => { const q = back(x, y); return { ['x' + e.i]: max(-4.8, min(4.8, near5(q[0]))), ['y' + e.i]: max(v.wall ? WALL + 0.3 : -3.4, min(3.4, near5(q[1]))), pick: 'Element ' + e.i }; } }; });
-      const mine1 = F.E.find(e => String(e.i) === on); if (mine1) f.fields = [{ name: 'x' + on, label: `Element ${on}: place x, m`, value: mine1.x, step: 0.05 }, { name: 'y' + on, label: `Element ${on}: place y, m`, value: mine1.y, step: 0.05, ...(v.wall ? { lo: +(WALL + 0.3).toFixed(2) } : {}) }];
+      f.handles = F.E.slice().sort((a, b) => (String(a.i) === on) - (String(b.i) === on)).map(e => { const p = put([e.x, e.y]); return { name: 'x' + e.i, x: p[0], y: p[1], to: (x, y) => { const q = back(x, y); return { ['x' + e.i]: max(-4.8, min(4.8, near5(q[0]))), ['y' + e.i]: max(v.wall ? WALL + 0.3 : -3.4, min(3.4, near5(q[1]))), pick: 'Element ' + e.i }; }, tap: { pick: 'Element ' + e.i }, on: String(e.i) === on }; });
+      const mine1 = F.E.find(e => String(e.i) === on); if (mine1) f.fields = [{ name: 'x' + on, label: 'Place x, m', value: mine1.x, step: 0.05 }, { name: 'y' + on, label: 'Place y, m', value: mine1.y, step: 0.05, ...(v.wall ? { lo: +(WALL + 0.3).toFixed(2) } : {}) }];
+      const free = SIX.find(i => v['k' + i] === NONE), low = v.wall ? WALL + 0.3 : -3.4, spot = () => [[0, 0], [1.5, 0], [-1.5, 0], [0, 1.5], [0, -1.5], [3, 1], [-3, 1], [3, -1]].map(q => [q[0], max(low, q[1])]).find(q => F.near(...q) > 0.7) || [0, 2.5];
+      f.parts = { title: 'Add to the flow (click, or drag into the figure):', full: !free, fullSays: 'Six elements are the most.', list: 'Elements in the flow', none: 'None yet. Add one with the buttons above the figure.', over: (x, y) => x > box[0] && x < box[2] && y > box[1] && y < box[3],
+        add: [['Source', SOURCE, 4], ['Sink', SOURCE, -4], ['Vortex', VORTEX, 4], ['Doublet', DOUBLET, 6.283]].map(([name, k, s]) => ({ name, to: at => { if (!free) return null; const [x, y] = at ? back(...at) : spot(); return { pick: 'Element ' + free, ['k' + free]: k, ['x' + free]: max(-4.8, min(4.8, near5(x))), ['y' + free]: max(low, min(3.4, near5(y))), ['s' + free]: s }; } })),
+        items: F.E.map(e => { const rest = F.E.find(q => q.i !== e.i), unit = words[e.k][2]; return { name: called(e), says: `${fx(e.s, abs(e.s * 2 % 1) > 1e-6 ? 2 : 1)} ${unit}`, where: `x = ${fx(e.x, 2)}, y = ${fx(e.y, 2)}`, label: `Strength of the ${called(e).toLowerCase()}, ${unit}`, on: String(e.i) === on, at: put([e.x, e.y]), value: e.s, lo: -15, hi: 15, step: 0.5, set: x => ({ s: x }), pick: { pick: 'Element ' + e.i }, remove: { ['k' + e.i]: NONE, ...(String(e.i) === on && rest ? { pick: 'Element ' + rest.i } : {}) } }; }) };
       // what a tap explains
       const N = x => n(x, 2), sign = x => (x < 0 ? '-' : '+') + N(abs(x));
       const PSI = { [SOURCE]: e => tx`\psi=\frac{\Lambda}{2\pi}\,\theta,\qquad V_r=\frac{\Lambda}{2\pi r}=\frac{${N(e.s)}}{2\pi r}`, [VORTEX]: e => tx`\psi=\frac{\Gamma}{2\pi}\ln r,\qquad V_\theta=-\frac{\Gamma}{2\pi r}=-\frac{${N(e.s)}}{2\pi r}`, [DOUBLET]: e => tx`\psi=-\frac{\kappa}{2\pi}\,\frac{\sin\theta}{r}${F.V && e.s > 0 ? tx`,\qquad R=\sqrt{\frac{\kappa}{2\pi V_\infty}}=${N(Math.sqrt(e.s / TAU / F.V))}` : ''}` };

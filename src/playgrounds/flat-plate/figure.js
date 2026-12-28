@@ -7,7 +7,7 @@
     const at = x => { const l = sqrt(g.nu * x / v.V), R = sqrt(v.V * x / g.nu), cf = S.cf / R, Nu = S.nu * R; return { S, x, l, R, Re: R * R, u: e => S.at(e)[0], T: e => S.at(e)[1], y9: S.d99 * l, yT: warm ? S.dT99 * l : NaN, ds: S.ds * l, th: S.th * l, cf, tau: cf * q0, Nu, St: Nu / R / R / g.Pr, q: warm ? k * v.dT / l * S.nu : 0 }; };
     const e = at(v.L); return { g, k, q0, S, at, drag: 4 * e.tau * v.L, end: e };
   }
-  const ALONG = { 'Friction': { name: 'Friction τ_w', unit: 'Pa', val: z => z.tau }, 'Heat flux': { name: 'Heat flux q_w', unit: 'W/m²', val: z => z.q, c: RED }, 'Thickness': { name: 'Thickness δ', unit: 'mm', val: z => z.y9 * 1000 } };
+  const ALONG = { 'Friction': { name: 'Friction τ_w', unit: 'Pa', val: z => z.tau }, 'Heat flux': { name: 'Heat from the wall q_w', unit: 'W/m²', val: z => z.q, none: 'zero: wall as warm as the stream', c: RED }, 'Thickness': { name: 'Thickness δ', unit: 'mm', val: z => z.y9 * 1000 } };
   const A = { fluid: 'Air at 20 °C', V: 10, L: 0.5, s: 0.5, dT: 20, plot: 'Friction' };
   const says = (v, Z) => { const { g } = Z; return ['Similar solution of the laminar boundary-layer equations with constant density and properties (H. Blasius 1908, E. Pohlhausen 1921).', 'No friction heating. The wall has one temperature from the leading edge on. The tip of the plate and the wake are left out.', `fluid = ${v.fluid.replace('°', 'deg ')}: rho = ${g.rho} kg/m3, nu = ${g.nu.toPrecision(6)} m2/s, cp = ${g.cp} J/(kg K), Pr = ${g.Pr}`, `Vinf = ${v.V} m/s, plate length L = ${v.L} m, Tw - Tinf = ${v.dT} K`]; };
   Play.add({
@@ -17,7 +17,7 @@
     limits: [
       { when: (v, f) => f.out.h.Re > 5e5, say: 'Here Re_x is above 5 × 10⁵. On most plates the layer becomes turbulent near this value or before it, and only in a quiet stream over a smooth plate later. The results are those of the laminar solution.' },
       { when: (v, f) => f.out.h.Re < 1000, say: 'Here Re_x is below 1000. The boundary-layer equations need a large Re_x. So close to the leading edge a solution of the full equations differs from these values.' },
-      { when: v => abs(v.dT) > (v.fluid === 'Water at 20 °C' ? 10 : 30) && v.fluid !== 'Own values', say: v => (v.fluid === 'Air at 20 °C' ? 'With this difference of temperature the density of air changes by more than 10% across the layer. Constant properties are then a rough model.' : 'The viscosity of water changes by about 2% per kelvin. With this difference of temperature constant properties are a rough model.') }
+      { when: v => abs(v.dT) > (v.fluid === 'Water at 20 °C' ? 10 : 30) && v.fluid !== 'Own values', say: v => (v.fluid === 'Air at 20 °C' ? 'With this difference of temperature the density of air changes by more than 10% across the layer. Constant properties are then a rough model.' : 'The viscosity of water changes by about 2% per K. With this difference of temperature constant properties are a rough model.') }
     ],
     play: {
       about: 'Choose a stream and a plate, move the station along it, and save the exact laminar profiles to compare them with your own calculation.', fields: 'fluid', glide: ['V', 'L', 's', 'dT'],

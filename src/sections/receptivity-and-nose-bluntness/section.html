@@ -58,7 +58,7 @@
     <p>One number describes how well a wave gets in:</p>
     {{eq:C}}
     <p>It is found from a simulation of the full flow with a sound wave in the stream, including its way through the bow shock. The neutral point is where the wave begins to grow.</p>
-    <table><tr><th>cone of 5° at Mach 6, slow sound</th><th>\(Re_r\)</th><th>\(F\times10^4\)</th><th>\(C\)</th></tr>
+    <table><tr><th>Cone of 5° at Mach 6, slow sound</th><th>\(Re_r\)</th><th>\(F\times10^4\)</th><th>\(C\)</th></tr>
       <tr><td>nearly sharp</td><td>650</td><td>0.80</td><td>4.23</td></tr>
       <tr><td>blunt</td><td>32,500</td><td>0.75</td><td>0.00185</td></tr>
       <tr><td>blunter</td><td>65,000</td><td>0.60</td><td>0.00475</td></tr></table>
@@ -114,7 +114,7 @@
     {{eq:loss}}
     <p>At Mach 6 a normal shock leaves only {{v:b.l}} of it, one part in {{v:b.L}}. The conical shock at {{v:b.b}}° takes almost nothing. Along the cone both kinds of gas have the same pressure \(p_c\), so their Mach numbers differ:</p>
     {{eq:Me}}
-    <table><tr><th>gas at the edge of the layer</th><th>\(M_e\)</th><th>unit Reynolds number, edge/stream</th></tr>
+    <table><tr><th>Gas at the edge of the layer</th><th>\(M_e\)</th><th>Unit Reynolds number, edge/stream</th></tr>
       <tr><td>from the conical shock</td><td>{{v:b.S}}</td><td>{{v:b.Q}}</td></tr>
       <tr><td>from the normal shock</td><td>{{v:b.M}}</td><td>{{v:b.R}}</td></tr></table>
     <p>The gas from the middle of the shock is slow, hot and thin. Its unit Reynolds number is {{v:b.k}} times lower, and at \(M_e={{v:b.M}}\) there is no second mode. The region of this gas is the <b>entropy layer</b>. Its velocity changes across the stream lines, so it holds vorticity.</p>
@@ -127,7 +127,7 @@
   <h2>The entropy layer</h2>
   <div class="c2"><div>
     {{eq:Me}}
-    <table style="font-size:26px"><tr><th style="font-size:26px">gas from</th><th style="font-size:26px">\(M_e\)</th><th style="font-size:26px">unit Reynolds number</th></tr><tr><td>conical shock</td><td>{{v:b.S}}</td><td>{{v:b.Q}}</td></tr><tr><td>normal shock</td><td>{{v:b.M}}</td><td>{{v:b.R}}</td></tr></table>
+    <table style="font-size:26px"><tr><th style="font-size:26px">Gas from</th><th style="font-size:26px">\(M_e\)</th><th style="font-size:26px">Unit Reynolds number</th></tr><tr><td>conical shock</td><td>{{v:b.S}}</td><td>{{v:b.Q}}</td></tr><tr><td>normal shock</td><td>{{v:b.M}}</td><td>{{v:b.R}}</td></tr></table>
   </div><div><div class="space"><span>Sketch the shock and the two kinds of gas</span></div></div></div>
 </section>
 
@@ -176,7 +176,7 @@
   {{fig:delay}}
   <div class="r"><div>
     <p><b>A simple model.</b> Take the Mach number, temperature and velocity at the edge from the mass balance, and at each place the growth rate of a layer with this edge. Add up. The lines show the result. The points are a calculation with the full flow and parabolized stability equations.</p>
-    <table><tr><th></th><th colspan="3">\(N=4.5\)</th><th colspan="3" style="text-align:left">\(N=10\)</th></tr><tr><th>\(Re_r\)</th><th>model</th><th>solved</th><th>published</th><th>model</th><th>solved</th><th>published</th></tr>
+    <table><tr><th></th><th colspan="3">\(N=4.5\)</th><th colspan="3" style="text-align:left">\(N=10\)</th></tr><tr><th>\(Re_r\)</th><th>Model</th><th>Solved</th><th>Published</th><th>Model</th><th>Solved</th><th>Published</th></tr>
       <tr><td>32,500</td><td>{{v:t.c4}}</td><td>{{v:d.c4}}</td><td>2.23</td><td>{{v:t.c10}}</td><td>{{v:d.c10}}</td><td>1.37</td></tr>
       <tr><td>65,000</td><td>{{v:t.d4}}</td><td>{{v:d.d4}}</td><td>4.11</td><td>{{v:t.d10}}</td><td>{{v:d.d10}}</td><td>1.97</td></tr>
       <tr><td>130,000</td><td>{{v:t.e4}}</td><td>{{v:d.e4}}</td><td>8.25</td><td>{{v:t.e10}}</td><td>{{v:d.e10}}</td><td>3.48</td></tr></table>
@@ -195,7 +195,7 @@
   <h2>When more bluntness no longer helps</h2>
   <div class="r"><div>
     <p>The curves rise without limit. Experiments do not. Beyond a <b>critical nose Reynolds number</b> transition stops moving back and then jumps forward, sometimes close to the nose. This is called <b>transition reversal</b>.</p>
-    <table><tr><th>experiments on cones</th><th>critical \(Re_r\)</th></tr>
+    <table><tr><th>Experiments on cones</th><th>Critical \(Re_r\)</th></tr>
       <tr><td>Softley, Mach 9 to 10</td><td>\(1.2\times10^5\)</td></tr>
       <tr><td>Aleksandrova et al., Mach 6</td><td>\(1.3\times10^5\)</td></tr>
       <tr><td>Marineau et al., Mach 9 to 10</td><td>\(3.9\times10^5\)</td></tr>
@@ -258,7 +258,7 @@
     <tr><td>\(M_e\), \(p_c\)</td><td>Mach number at the edge, pressure on the cone</td><td>\(N\)</td><td>logarithm of the amplitude ratio</td></tr></table>
   <h3>Go further</h3>
   <ul class="refs">
-    <li><b>Playground:</b> <a href="../playgrounds/blunt-cone.html">Blunt cone</a>: nose radius, noise and the place of transition.</li>
+    <li><b>Playground:</b> <a href="../playgrounds/blunt-cone.html">Blunt Cone</a>: nose radius, noise and the place of transition.</li>
     <li><b>Colab notebook:</b> <a href="{{notebook}}">the edge of a blunt cone</a> and its \(N\) factors, in Python.</li>
     <li>K. Kara, P. Balakumar and O. A. Kandil, “Effects of nose bluntness on hypersonic boundary-layer receptivity and stability over cones,” <i>AIAA Journal</i> 49, 2011. <a href="https://doi.org/10.2514/1.J050032">doi</a>, <a href="https://ntrs.nasa.gov/citations/20110023840">full text</a></li>
     <li>K. Kara, P. Balakumar and O. A. Kandil, “Receptivity of hypersonic boundary layers due to acoustic disturbances over blunt cone,” AIAA 2007-945. <a href="https://ntrs.nasa.gov/citations/20070005815">full text</a></li>
