@@ -145,6 +145,87 @@
    }
   },
   {
+   "id": "airplane-drag",
+   "group": "Whole airplane",
+   "ask": "Drag of a whole airplane",
+   "model": "Sum of the drag areas of its parts (drag build-up), with a parabolic drag polar",
+   "needs": "Wetted area, length and thickness of each part, the speed, and an allowance for gaps and cooling",
+   "range": "Attached flow at low Mach numbers",
+   "not": "Separation behind a blunt rear, and the drag of details: the allowance for them is an assumption",
+   "error": "Friction and form of a NACA 0012: {{v:airplane-drag/t.cd}} against {{v:airplane-drag/t.m}} measured. Details matter more: a fighter of 1939, ready for service, had {{v:airplane-drag/x.p}}% more drag than the same airplane made smooth",
+   "next": "RANS of the whole airplane, or a wind-tunnel model corrected to the Reynolds number of flight",
+   "play": [],
+   "from": {
+    "airplane-drag#n-friction": [
+     "The formulas hold for attached flow at low Mach numbers",
+     "the flow separates, and \\(F\\) says nothing",
+     "For the NACA 0012 at"
+    ],
+    "airplane-drag#n-sum": [
+     "The 40% are an assumption too"
+    ],
+    "airplane-drag#n-details": [
+     "a fighter of 1939",
+     "The smooth airplane had \\(C_D=0.0166\\)"
+    ],
+    "airplane-drag#n-count": [
+     "Then the difference is computed"
+    ]
+   }
+  },
+  {
+   "id": "climb",
+   "group": "Whole airplane",
+   "ask": "Rate of climb, largest speed and ceiling of a propeller airplane",
+   "model": "Power available less power required, from the drag polar",
+   "needs": "Weight, wing area, drag polar, engine power, propeller efficiency, density of the air",
+   "range": "Steady flight along a straight path, above the stall speed",
+   "not": "A propeller with fixed blades, flow close to stall, a decision about a real runway",
+   "error": "An airplane that we made up, against a Cessna 172N of nearly the same weight and power: speed {{v:airplane-performance/r.a}}% too high, climb {{v:airplane-performance/r.b}}% too high, service ceiling {{v:airplane-performance/h.S}} against {{v:airplane-performance/r.H}} km",
+   "next": "The propeller at each speed, then the handbook of the airplane",
+   "play": [
+    "climb-cruise-glide"
+   ],
+   "from": {
+    "airplane-performance#n-forces": [
+     "The airplane flies along a straight path at a constant speed"
+    ],
+    "airplane-performance#n-real": [
+     "The Cessna 172N of 1978 has nearly the weight, the wing and the power of our airplane",
+     "The blades of the Cessna are fixed",
+     "It is not good for a decision about a runway or a mountain"
+    ]
+   }
+  },
+  {
+   "id": "range",
+   "group": "Whole airplane",
+   "ask": "How far an airplane glides or flies",
+   "model": "Lift-to-drag ratio. With fuel the formula of Breguet, with a battery the same balance at constant mass",
+   "needs": "\\(L/D\\), overall efficiency of engine and propeller, share of fuel or battery in the mass",
+   "range": "Steady flight with constant efficiency and constant \\(L/D\\)",
+   "not": "Reserves, takeoff and climb, wind, a battery that is nearly empty",
+   "error": "The best glide ratio of our airplane is about {{v:airplane-performance/r.c}}% higher than that of a Cessna 172N. An electric trainer at 90 knots: {{v:airplane-performance/e.t}} minutes with the best \\(L/D\\), about {{v:airplane-performance/e.m}} with the power that the manufacturer states",
+   "next": "A flight computed step by step, with climb, wind and reserve",
+   "play": [
+    "climb-cruise-glide"
+   ],
+   "from": {
+    "airplane-performance#n-range": [
+     "With constant \\(\\eta_o\\) and \\(L/D\\) the integral gives the range formula of",
+     "the mean \\(L/D\\) on the way was lower, and the wind helped"
+    ],
+    "airplane-performance#n-real": [
+     "The Cessna 172N of 1978 has nearly",
+     "Our airplane is better in every line"
+    ],
+    "airplane-performance#n-battery": [
+     "at 90 knots the airplane does not fly at its best",
+     "A battery that is nearly empty gives less power, and the rules ask for a reserve"
+    ]
+   }
+  },
+  {
    "id": "friction",
    "group": "Friction, separation and transition",
    "ask": "Friction drag of a smooth surface",

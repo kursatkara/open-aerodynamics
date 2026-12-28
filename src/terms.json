@@ -752,8 +752,6 @@
  {
   "term": "Wetted area",
   "also": [
-   "drag build-up",
-   "drag buildup",
    "component buildup",
    "form factor",
    "skin friction drag of an airplane"
@@ -973,5 +971,312 @@
   ],
   "says": "The height where density times shear is largest. It lets waves grow without friction.",
   "at": "flat-plate-compressible#n-base"
+ },
+ {
+  "term": "Weight",
+  "also": [
+   "gravity",
+   "weight of an airplane",
+   "force of gravity"
+  ],
+  "says": "The pull of gravity on an airplane. It points down and acts at the center of gravity.",
+  "at": "start/forces-on-an-airplane#n-idea"
+ },
+ {
+  "term": "Thrust",
+  "also": [
+   "engine thrust",
+   "push of the engine",
+   "thrust of a propeller"
+  ],
+  "says": "The push of the propeller or the jet engine.",
+  "at": "start/forces-on-an-airplane#n-idea"
+ },
+ {
+  "term": "Lift",
+  "also": [
+   "lift force",
+   "upward force"
+  ],
+  "says": "The part of the air force across the path of flight. Most of it points up.",
+  "at": "start/forces-on-an-airplane#n-idea"
+ },
+ {
+  "term": "Drag",
+  "also": [
+   "drag force",
+   "air resistance"
+  ],
+  "says": "The part of the air force along the path of flight, against the motion.",
+  "at": "start/forces-on-an-airplane#n-idea"
+ },
+ {
+  "term": "Equilibrium of forces",
+  "also": [
+   "equilibrium",
+   "balance of forces",
+   "free body diagram",
+   "newtons first law"
+  ],
+  "says": "In steady flight the forces on an airplane add up to zero.",
+  "at": "start/forces-on-an-airplane#n-level"
+ },
+ {
+  "term": "Integral",
+  "also": [
+   "integration",
+   "area under a curve",
+   "surface integral"
+  ],
+  "says": "The sum of many small pieces, such as the force from the pressure along a surface.",
+  "at": "start/mathematics#n-idea"
+ },
+ {
+  "term": "Derivative",
+  "also": [
+   "slope of a curve",
+   "rate of change",
+   "partial derivative",
+   "differentiation",
+   "calculus"
+  ],
+  "says": "How fast a quantity changes along a line or in time. It is the slope of its curve.",
+  "at": "start/mathematics#n-idea"
+ },
+ {
+  "term": "Gradient",
+  "also": [
+   "nabla",
+   "del operator"
+  ],
+  "says": "The vector that points where a quantity grows fastest. Its size is the slope in this direction.",
+  "at": "start/mathematics#n-idea"
+ },
+ {
+  "term": "Vector",
+  "also": [
+   "vectors",
+   "dot product",
+   "scalar product",
+   "unit vector"
+  ],
+  "says": "A quantity with a size and a direction, such as velocity or force.",
+  "at": "start/mathematics#n-idea"
+ },
+ {
+  "term": "Sine and cosine",
+  "also": [
+   "sine",
+   "cosine",
+   "trigonometry",
+   "parts of a force",
+   "components of a force"
+  ],
+  "says": "The parts of a force along two directions follow from its angle.",
+  "at": "start/mathematics#n-angles"
+ },
+ {
+  "term": "Dimensionless number",
+  "also": [
+   "dimensionless",
+   "non-dimensional",
+   "nondimensional",
+   "coefficient",
+   "coefficients"
+  ],
+  "says": "A number without units. It has the same value for a small model and a large airplane when the flows are similar.",
+  "at": "start/coefficients-and-plots#n-idea"
+ },
+ {
+  "term": "Trailing edge",
+  "also": [
+   "rear edge",
+   "back of the wing"
+  ],
+  "says": "The rear end of an airfoil, where the flows from both sides meet.",
+  "at": "airfoil-shapes-and-forces#n-idea"
+ },
+ {
+  "term": "Leading edge",
+  "also": [
+   "front edge",
+   "nose of an airfoil",
+   "front of the wing"
+  ],
+  "says": "The front end of an airfoil, where the chord line begins.",
+  "at": "airfoil-shapes-and-forces#n-idea"
+ },
+ {
+  "term": "Freestream",
+  "also": [
+   "free stream",
+   "undisturbed flow",
+   "far field"
+  ],
+  "says": "The flow far ahead of a body, where the body does not disturb it.",
+  "at": "airfoil-shapes-and-forces#n-idea"
+ },
+ {
+  "term": "Span",
+  "also": [
+   "wingspan",
+   "wing span",
+   "semi-span"
+  ],
+  "says": "The distance from one wing tip to the other.",
+  "at": "downwash-and-trailing-vortices#n-downwash"
+ },
+ {
+  "term": "Wing area",
+  "also": [
+   "planform area",
+   "planform",
+   "reference area"
+  ],
+  "says": "The area of the wing seen from above. Lift and drag coefficients of an airplane refer to it.",
+  "at": "downwash-and-trailing-vortices#n-downwash"
+ },
+ {
+  "term": "Taper ratio",
+  "also": [
+   "taper",
+   "tapered wing",
+   "wing root",
+   "root chord",
+   "tip chord"
+  ],
+  "says": "The chord at the tip of a wing divided by the chord at its root.",
+  "at": "lifting-line-theory#n-explore"
+ },
+ {
+  "term": "Wing loading",
+  "also": [
+   "weight per wing area"
+  ],
+  "says": "The weight of an airplane divided by its wing area.",
+  "at": "delta-wings-and-high-lift#n-landing"
+ },
+ {
+  "term": "Load factor",
+  "also": [
+   "g load",
+   "g-force",
+   "g force"
+  ],
+  "says": "The lift divided by the weight. In level flight it is 1.",
+  "at": "gusts#n-load"
+ },
+ {
+  "term": "Speed of sound",
+  "also": [
+   "sound speed",
+   "velocity of sound"
+  ],
+  "says": "The speed of a weak pressure wave. In a given gas it depends on the temperature alone.",
+  "at": "isentropic-flow#n-sound"
+ },
+ {
+  "term": "Perfect gas",
+  "also": [
+   "ideal gas",
+   "ideal gas law",
+   "gas law",
+   "equation of state",
+   "gas constant"
+  ],
+  "says": "A gas whose pressure is density times gas constant times absolute temperature.",
+  "at": "isentropic-flow#n-gas"
+ },
+ {
+  "term": "Stagnation point",
+  "also": [
+   "stagnation",
+   "stagnation points"
+  ],
+  "says": "A point where the flow comes to rest. In ideal flow at low speed the pressure coefficient there is 1.",
+  "at": "elementary-flows#n-halfbody"
+ },
+ {
+  "term": "No-slip condition",
+  "also": [
+   "no slip",
+   "noslip",
+   "air sticks to the wall"
+  ],
+  "says": "The air at a wall moves with the wall. This is the reason for boundary layers.",
+  "at": "laminar-boundary-layers#n-idea"
+ },
+ {
+  "term": "Laminar flow",
+  "also": [
+   "laminar",
+   "smooth flow"
+  ],
+  "says": "The air moves in smooth sheets that hardly mix. Friction is low, and the flow separates easily.",
+  "at": "stability-and-transition#n-idea"
+ },
+ {
+  "term": "Turbulent flow",
+  "also": [
+   "turbulent"
+  ],
+  "says": "The air is full of eddies that mix fast and slow layers. Friction is higher, and the flow separates later.",
+  "at": "stability-and-transition#n-idea"
+ },
+ {
+  "term": "Turbulence",
+  "also": [
+   "eddies",
+   "eddy"
+  ],
+  "says": "Irregular motion of eddies of many sizes. It is described by averages.",
+  "at": "turbulence-statistics#n-idea"
+ },
+ {
+  "term": "Mass flow",
+  "also": [
+   "flow rate",
+   "mass flow rate",
+   "mass flux"
+  ],
+  "says": "The mass that passes through an area in each second: density times speed times area.",
+  "at": "conservation-laws#n-duct"
+ },
+ {
+  "term": "Steady flow",
+  "also": [
+   "steady",
+   "steady state"
+  ],
+  "says": "A flow in which the speed and the pressure at each place do not change with time.",
+  "at": "conservation-laws#n-mass"
+ },
+ {
+  "term": "Inviscid flow",
+  "also": [
+   "inviscid",
+   "frictionless flow",
+   "ideal fluid"
+  ],
+  "says": "A flow in which friction is neglected. It is a good model outside the boundary layer.",
+  "at": "conservation-laws#n-bernoulli"
+ },
+ {
+  "term": "Control volume",
+  "also": [
+   "control volumes"
+  ],
+  "says": "A region in space with fixed boundaries, for which mass, momentum and energy are counted.",
+  "at": "conservation-laws#n-idea"
+ },
+ {
+  "term": "Drag build-up",
+  "also": [
+   "drag buildup",
+   "component drag",
+   "drag area"
+  ],
+  "says": "The drag of an airplane as the sum of the drag of its parts.",
+  "at": "airplane-drag#n-sum"
  }
 ]
