@@ -18,7 +18,7 @@ const RULES = '<i></i>'.repeat(30);      // lines to write on, cut off where the
 const TALK = site.comments.categoryId ? { ...site.comments, repo: site.repo.split('github.com/')[1], base: site.base } : null, report = title => (TALK ? `<a data-ask href="${site.repo}/discussions">Ask or report an error</a>` : `<a href="${esc(ask(title))}">Ask or report an error</a>`);
 // the box behind the logo in the bar
 const WHO = `<p class="note">Created and taught by</p><p><b><a href="${site.who.links[0][1]}">${site.who.name}</a></b><br>${site.who.title}<br>${site.who.lab}<br>${site.who.unit}<br>${site.who.college} · ${site.affiliation}</p><p class="note">${esc(site.who.courses)}</p><ul>${site.who.links.map(([t, u]) => `<li><a href="${u}">${t}</a></li>`).join('')}</ul>`;
-const FOOT = root => `<footer class="site"><span>${site.name}. ${site.author}, ${site.affiliation}.</span><span>${LICENSE} <a href="${root}about.html">About, status and citing</a> · <a href="${site.repo}">Source</a> · ${report('Question')} · <a href="${site.repo}/blob/${site.branch}/THIRD-PARTY.md">Third-party parts</a></span></footer>`;
+const FOOT = root => `<footer class="site"><span>${site.name}. ${site.author}, ${site.affiliation}.</span><span>${LICENSE} <a href="${root}about.html">About, status and citing</a> · <a href="${root}about.html#thanks">Acknowledgments</a> · <a href="${site.repo}">Source</a> · ${report('Question')} · <a href="${site.repo}/blob/${site.branch}/THIRD-PARTY.md">Third-party parts</a></span></footer>`;
 
 /* ---------- assets: named with a hash in the address, so that a new version is never mixed with an old one ---------- */
 const assets = {};
