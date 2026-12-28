@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="root" content="../">
-<meta name="build" content="cdc4f3c027">
+<meta name="build" content="b919903f59">
 <title>Neural Operators and Transformers · Open Aerodynamics</title>
 <link rel="canonical" href="https://kursatkara.github.io/open-aerodynamics/learn/neural-operators.html">
 <meta name="description" content="Networks that map a whole function to a whole function, such as a flow now to the flow later. What they learn, and what they do not. Graduate. Notes, slides, problems with solutions, a playground and a notebook.">
@@ -23,7 +23,7 @@
 <link rel="manifest" href="../manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="Open Aerodynamics">
 <script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);var k=JSON.parse(localStorage.getItem("oa-look")||"{}");if(k.look)document.documentElement.setAttribute("data-look",k.look);if(k.lines)document.documentElement.setAttribute("data-lines",k.lines);}catch(e){}</script>
-<link rel="stylesheet" href="../assets/style.css?v=75f31761">
+<link rel="stylesheet" href="../assets/style.css?v=9840c278">
 <link rel="stylesheet" href="../assets/math.css?v=92e9394e">
 </head>
 <body class="reader" data-part="16" data-here="Topics" data-panel="../assets/ask.js?v=a4e3c2d4" data-search="assets/search.js?v=78cd0079" data-words="assets/search-text.js?v=d3559f82">
@@ -140,7 +140,7 @@
     <h3 data-b="bdf1804">Step after step</h3>
     <p data-b="7f86fe6">To go further in time we can apply the operator again to its own output. After one step the error is 0.5%, after two 14%, after three 28%, and after five 57%. The errors do not only add up. The output of the first step has fronts and less energy, so it is <b>not like the training data</b>. For the second step the operator is already outside.</p>
     <p data-b="2059d32">A network for many time steps must be trained on inputs from all of them, and tested over the whole time of its use.</p>
-  </div><aside>The error decreases below that without a mean, because the reference <mjx-container class="MathJax" jax="SVG"><mjx-assistive-mml display="inline"><math><semantics><mrow><mo fence="false" stretchy="false">&#x2016;</mo><mi>u</mi><mo fence="false" stretchy="false">&#x2016;</mo></mrow><annotation encoding="application/x-tex">\|u\|</annotation></semantics></math></mjx-assistive-mml><svg aria-hidden="true" style="vertical-align: -0.566ex;" width="3.557ex" height="2.262ex" viewBox="0 -750 1572 1000"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g><g><use href="#TEX-N-2016"></use></g><g transform="translate(500,0)"><use href="#TEX-I-1D462"></use></g><g transform="translate(1072,0)"><use href="#TEX-N-2016"></use></g></g></g></svg></mjx-container> is larger.<br><br>Subtracting the mean uses a symmetry in the data. Networks can also have a symmetry in their structure. Our Fourier layers have one: a displaced input gives a displaced output.</aside></div>
+  </div><aside>The error decreases below that without a mean, because the reference <mjx-container class="MathJax" jax="SVG"><mjx-assistive-mml display="inline"><math><semantics><mrow><mo fence="false" stretchy="false">&#x2016;</mo><mi>u</mi><mo fence="false" stretchy="false">&#x2016;</mo></mrow><annotation encoding="application/x-tex">\|u\|</annotation></semantics></math></mjx-assistive-mml><svg aria-hidden="true" style="vertical-align: -0.566ex;" width="3.557ex" height="2.262ex" viewBox="0 -750 1572 1000"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g><g><use href="#TEX-N-2016"></use></g><g transform="translate(500,0)"><use href="#TEX-I-1D462"></use></g><g transform="translate(1072,0)"><use href="#TEX-N-2016"></use></g></g></g></svg></mjx-container> is larger.<br><br>Subtracting the mean uses a symmetry in the data. Networks can also have a symmetry in their structure. Our Fourier layers have one: a displaced input gives a displaced output.<p class="case"><b>Playground</b> <a href="../playgrounds/leave-the-training-set.html#c=0.5">Add this mean velocity, then take it out</a></p></aside></div>
   <div class="key" data-b="ab95c2c">
     <h3 data-b="3586802">To remember</h3>
     <p data-b="86ce4c0">Test an operator in the way it will be used: with other sizes, other shapes, and over as many steps.</p>

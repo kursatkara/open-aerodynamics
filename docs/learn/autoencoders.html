@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="root" content="../">
-<meta name="build" content="fe36fb450c">
+<meta name="build" content="8536a1e9d8">
 <title>Autoencoders · Open Aerodynamics</title>
 <link rel="canonical" href="https://kursatkara.github.io/open-aerodynamics/learn/autoencoders.html">
 <meta name="description" content="A flow in a few numbers with a nonlinear map: linear autoencoders and POD, training and testing, and a wake from two numbers. Graduate, with five pages for advanced undergraduates. Notes, slides, problems with solutions, a playground and a notebook.">
@@ -23,7 +23,7 @@
 <link rel="manifest" href="../manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="Open Aerodynamics">
 <script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);var k=JSON.parse(localStorage.getItem("oa-look")||"{}");if(k.look)document.documentElement.setAttribute("data-look",k.look);if(k.lines)document.documentElement.setAttribute("data-lines",k.lines);}catch(e){}</script>
-<link rel="stylesheet" href="../assets/style.css?v=75f31761">
+<link rel="stylesheet" href="../assets/style.css?v=9840c278">
 <link rel="stylesheet" href="../assets/math.css?v=92e9394e">
 </head>
 <body class="reader" data-part="15" data-here="Topics" data-panel="../assets/ask.js?v=a4e3c2d4" data-search="assets/search.js?v=78cd0079" data-words="assets/search-text.js?v=d3559f82">
@@ -165,7 +165,7 @@
     <p data-b="294108a"><b>Two codes do the work of about ten modes.</b> The right plot shows why: the flow is a point that spirals from the center out to a ring. The radius is the strength of the shedding, the angle its phase. POD also needs modes for the second harmonic and for the changing mean flow, but these follow from radius and angle. The network has learned this dependence.</p>
     <p data-b="342d348"><b>One code fails.</b> The network lays a single curve through all training snapshots. It hits them with 17%, but the snapshots between them lie off the curve: 53 to 103% in five trainings. Without test data we would have been proud of it.</p>
     <p data-b="aebc101"><b>Nothing is free.</b> The decoder still needs the 12 modes, and 252 weights besides.</p>
-  </div><aside>Autoencoder: medians of five trainings. The network drawn here and on the first page has 5% in training and 10% in the test. <br><br>In the regular wake the error is 3% for training and 10% for test snapshots. A period lasts six time units, so training snapshots one unit apart show only six phases.<br><br>With images of the flow as input, convolutional layers replace the POD step (Murata, Fukami and Fukagata 2020).</aside></div>
+  </div><aside>Autoencoder: medians of five trainings. The network drawn here and on the first page has 5% in training and 10% in the test. <br><br>In the regular wake the error is 3% for training and 10% for test snapshots. A period lasts six time units, so training snapshots one unit apart show only six phases.<br><br>With images of the flow as input, convolutional layers replace the POD step (Murata, Fukami and Fukagata 2020).<p class="case"><b>Playground</b> <a href="../playgrounds/two-numbers.html#t=85.5&amp;k=2">Compare two codes with two POD modes</a></p></aside></div>
 <p class="pfoot"><span>Autoencoders · Open Aerodynamics</span><span>6</span></p></section></div>
 <div class="sheet"><section class="page" id="n-simple" aria-label="Is a network needed?">
   <h2 data-b="53c6a63">Is a network needed?</h2>
