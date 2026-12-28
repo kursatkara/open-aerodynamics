@@ -261,13 +261,13 @@
 <section class="page" id="n-research" data-title="In research">
   <h2>In research</h2>
   <div class="r"><div>
-    <p>The published steps below follow the order of this section. The references are on the last page.</p>
+    <p>These published steps follow the order of this section.</p>
     <ul>
-      <li><b>Six degrees of freedom.</b> Real shots pitch, yaw and roll. A. Kassem and others (2025) estimate stability derivatives in a model with six degrees of freedom. Nonlinear least squares gives the start of a Markov chain. The method was tested on synthetic flights of the Genesis capsule, as we did here.</li>
+      <li><b>Six degrees of freedom.</b> Real shots pitch, yaw and roll. A. Kassem and others (2025) estimate stability derivatives in a model with six degrees of freedom. The static moment coefficients come from linear regression, the damping from a Markov chain. The flights of the Genesis capsule were synthetic, as here. Fitted to four starting angles, the method predicted the motion from two others.</li>
       <li><b>Sparse stations.</b> S. A. S. Romeo and others (2025) reconstruct the motion between the stations with multifidelity Gaussian processes. Free-flight CFD supplies the prior.</li>
-      <li><b>Fusion of test and simulation.</b> F. Oz and others (2024) combine range data and free-flight CFD in three steps: reconstruct, fuse, and estimate by MCMC. S. A. S. Romeo and others (2026) extend this to coefficients that depend on the angle.</li>
+      <li><b>Fusion of test and simulation.</b> F. Oz and others (2024) combine range data and free-flight CFD in three steps: reconstruct, fuse, and estimate by MCMC. S. A. S. Romeo and others (2026) estimate a damping that depends on the angle. The next page says more about it.</li>
       <li><b>A moment with a delay.</b> C. D. Kazemba and others (2013) replace the damping coefficient by a delayed moment of the back, and fit its four parameters to simulated range data.</li>
-      <li><b>Reduced models of the motion.</b> A. Kassem and others (2026) apply dynamic mode decomposition to simulated flights, for damped and for growing oscillations.</li>
+      <li><b>Reduced models of the motion.</b> A. Kassem and others (2026) apply dynamic mode decomposition to the moment of each surface cell in simulated flights, for damped and for growing oscillations.</li>
     </ul>
     <h3>Open questions</h3>
     <ul>
@@ -278,6 +278,25 @@
     </ul>
   </div></div>
   <div class="lines"><span>How would you test, with one shot, whether the moment depends on the history?</span></div>
+</section>
+
+<section class="page" id="n-genesis" data-title="In research: simulated flights">
+  <h2>What simulated flights add</h2>
+  <div class="r"><div>
+    <p>Three papers of 2026 use simulated flights of a model of the Genesis capsule at Mach 1.44. The capsule only turns about its pitch axis, as on an axle.</p>
+    <h3>Two shots were not enough</h3>
+    <p>S. A. S. Romeo and others imitate range data: 25 points of a simulated flight, with 10% noise. They fit a damping that depends on the angle. A curve from two such shots, with starts at 5° and 20°, failed for flights from 1°, 10° and 30°. Some of the computed swings were too small, some too large, and some diverged. With three simulated flights from these angles added, the curve came close to all five, with smaller uncertainty. It is negative at large angles and positive at small ones.</p>
+    <h3>A chain without the equation of motion</h3>
+    <p>Each step of a Markov chain needs a solution of the equation of motion. Romeo and others train a neural network on 600 solutions. It predicts the envelope of the swing directly. Sampling took 18 minutes instead of 17 hours, with nearly the same posterior. With only 100 solutions the network was too inaccurate, and the chain became unreliable.</p>
+    <h3>Where the moment arises</h3>
+    <p>A. Kassem and others split the moment on the surface into modes, and count how many are needed to compute the motion again:</p>
+    <ul>
+      <li><b>Start at 20°, a damped swing:</b> 4 modes. The moment arises mainly near the shoulder of the heat shield, and the back adds little.</li>
+      <li><b>Start at 2°, a growing swing:</b> 31 modes. The back takes an active part.</li>
+    </ul>
+    <div class="key"><b>To remember.</b> The growth at small angles is the hard part. The wake takes part in it, and more modes are needed to describe it.</div>
+  </div><aside>The flights were computed with a detached-eddy simulation, which resolves the large eddies of the wake. The range data are not measurements: a test of the method with real shots is still to come.</aside></div>
+  <div class="lines"><span>Why can a curve fitted to starts at 5° and 20° fail for a start at 30°?</span></div>
 </section>
 
 <section class="slide" id="s-research" data-title="Open questions">
@@ -337,9 +356,10 @@
   <h3>Go further</h3>
   <ul class="refs">
     <li><b>Playground:</b> <a href="../playgrounds/ballistic-range.html">plan a shot and see what it tells</a>. <b>Colab notebook:</b> <a href="{{notebook}}">fit, sample and fuse in Python</a>.</li>
-    <li>A. Kassem, S. A. S. Romeo, B. Tiwari, O. San and K. Kara, <i>Bayesian Framework for Estimating Dynamic Stability Derivatives in 6-DoF Blunt-Body Entry Vehicles</i>, Aerospace Science and Technology, 2025, 110646. Conference version: AIAA 2025-0677.</li>
+    <li>A. Kassem, S. A. S. Romeo, B. Tiwari, O. San and K. Kara, <i>Bayesian Framework for Estimating Dynamic Stability Derivatives in 6-DoF Blunt-Body Entry Vehicles</i>, Aerospace Science and Technology 167, 2025, 110646. Conference version: AIAA 2025-0677.</li>
     <li>S. A. S. Romeo and others, <i>Multifidelity Data Fusion for Analyzing Dynamic Stability of Atmospheric Entry Vehicles</i>, Aerospace Science and Technology 168, 2026, 111049.</li>
-    <li>S. A. S. Romeo and others, <i>Trajectory Reconstruction of Blunt Body Capsules from Ballistic Range Testing Data Using Multi-Fidelity Gaussian Processes</i>, AIAA SciTech Forum, 2025.</li>
+    <li>S. A. S. Romeo and others, <i>Trajectory Reconstruction of Blunt Body Capsules from Ballistic Range Testing Data Using Multi-Fidelity Gaussian Processes</i>, AIAA 2025-0884.</li>
+    <li>S. A. S. Romeo and others, <i>Emulator-Accelerated Bayesian Framework for Nonlinear Parameter Estimation of Entry Capsule Dynamic Stability</i>, Aerospace Science and Technology 177, 2026, 112342.</li>
     <li>F. Oz and others, <i>Using Data Fusion to Analyze Dynamic Stability of Atmospheric Entry Vehicles</i>, AIAA 2024-4445.</li>
     <li>A. Kassem and others, <i>Data-Driven Reduced-Order Modeling Framework for Blunt-Body Aerodynamic Characterization</i>, Aerospace Science and Technology 171, 2026, 111615.</li>
     <li>C. D. Kazemba and others, NTRS 20140011217, 2013 (moment with a delay), and AIAA 2012-4509 (survey). Genesis in the range: AIAA 2000-1009.</li>
