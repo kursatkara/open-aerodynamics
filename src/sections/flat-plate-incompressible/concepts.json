@@ -1,0 +1,68 @@
+{
+ "questions": [
+  {
+   "ask": "Two velocity profiles are measured on a laminar plate, at 10 cm and at 40 cm from the leading edge. How do they differ?",
+   "choices": [
+    {"text": "The second one is thicker and has another shape.", "reply": "Thicker, yes. But what could give it another shape? No other length is in the problem."},
+    {"text": "The second one is twice as thick and has the same shape.", "reply": "The height is measured with \\(\\sqrt{\\nu x/V_\\infty}\\). Four times the distance gives twice the height.", "right": true},
+    {"text": "The second one is four times as thick and has the same shape.", "reply": "The shape is right. Friction spreads like the square root of the time that the air needs for its way."}
+   ]
+  },
+  {
+   "ask": "Far above the plate the stream is parallel to it. Does the air at the edge of the layer move away from the wall?",
+   "choices": [
+    {"text": "Yes, a little.", "reply": "Slow air near the wall needs more room, so the streamlines are pushed away. In a calculation this air has to leave the domain.", "right": true},
+    {"text": "No, the wall is flat.", "reply": "The wall is flat, but the layer grows. Look at the continuity equation."},
+    {"text": "It moves toward the wall and feeds the layer.", "reply": "Fluid does enter the layer, but only because the edge of the layer rises faster than the fluid does."}
+   ]
+  },
+  {
+   "ask": "The wall is warmer than the stream. In which fluid is the layer of warm fluid thicker than the layer of slow fluid?",
+   "choices": [
+    {"text": "In oil.", "reply": "Oil spreads momentum far better than heat. The heat stays close to the wall."},
+    {"text": "In water.", "reply": "In water at 20 °C momentum spreads seven times as fast as heat."},
+    {"text": "In a liquid metal.", "reply": "A metal conducts heat very well. The warm layer is several times as thick as the slow one.", "right": true}
+   ]
+  },
+  {
+   "ask": "Why is a flat plate used to test new flow solvers?",
+   "choices": [
+    {"text": "Most airplanes have flat surfaces.", "reply": "A wing is close to a plate in its friction, but this is not the reason."},
+    {"text": "The exact solution is known at every point.", "reply": "One can compare whole profiles, not only one number. Later pages say how.", "right": true},
+    {"text": "The flow is so simple that any grid will do.", "reply": "The layer is thin, and the friction depends on it. Look at the page on the number of cells."}
+   ]
+  }
+ ],
+ "try": [
+  "\\(\\delta\\) falls from {{v:y.a}} to {{v:y.b}} mm, by the factor \\(\\sqrt2\\). \\(\\tau_w\\) grows by the factor {{v:y.c}}, which is \\(2^{3/2}\\).",
+  "The distance grows by 4. \\(\\delta\\) doubles to {{v:y.d}} mm, and \\(\\tau_w\\) falls to a half, from {{v:y.t}} to {{v:y.T}} Pa.",
+  "For \\(Pr=1\\). Then one curve is the mirror image of the other, \\(\\Theta=1-u/V_\\infty\\).",
+  "The ratio is {{v:y.r}}, and \\(Pr^{-1/3}={{v:y.p}}\\). The power law gives the right size, but it is no exact rule for the 99% heights."
+ ],
+ "judge": [
+  {
+   "ask": "A solver is run on a plate with a slip wall at the top, \\(10\\,\\delta\\) above it. The friction is 14% above Blasius at the end. The author writes that the solver is not accurate. What do you say?",
+   "choices": [
+    {"text": "The grid must be too coarse near the wall.", "reply": "Too few cells made the friction too small in our study, not too large. Look at the top first."},
+    {"text": "The solver may be right. The domain is too low.", "reply": "\\(10\\,\\delta\\) is \\(28.5\\,\\delta^*\\), and \\(4.1/28.5\\) is 14%. The code solves a channel with a stream that speeds up, and Blasius is not its answer.", "right": true},
+    {"text": "Blasius is only an approximation, so 14% is normal.", "reply": "At \\(Re_x\\) of \\(10^5\\) the boundary-layer equations are far better than this."}
+   ]
+  },
+  {
+   "ask": "A grid study gives a friction that is 0.6% too small on 20 cells in the layer. The error of the formula \\(\\mu u_1/y_1\\) for the wall is far smaller. A colleague wants to replace it by a formula of higher order. Does this help?",
+   "choices": [
+    {"text": "Yes, a wall formula of higher order gives a better friction.", "reply": "It would read the same computed profile. The profile itself is wrong by about as much."},
+    {"text": "Hardly. The error is in the profile, so finer cells ahead of the station are needed.", "reply": "The profile is a straight line at the wall, and the simple formula reads it well. Finer cells toward the leading edge improve the profile.", "right": true},
+    {"text": "No, because 0.6% cannot be improved.", "reply": "With 40 cells the error is about 0.2%."}
+   ]
+  },
+  {
+   "ask": "A web page gives \\(f''(0)=0.4696\\) for the flat plate, and your code gives 0.3321. Which one is wrong?",
+   "choices": [
+    {"text": "The web page.", "reply": "Look at its definition of \\(\\eta\\) first."},
+    {"text": "Your code.", "reply": "0.3321 is the right value for the equation \\(f'''+\\tfrac12ff''=0\\)."},
+    {"text": "Perhaps neither. Compare the definitions of \\(\\eta\\).", "reply": "With \\(\\eta=y\\sqrt{V_\\infty/(2\\nu x)}\\) the slope is \\(\\sqrt2\\) times as large, 0.4696. The friction is the same.", "right": true}
+   ]
+  }
+ ]
+}

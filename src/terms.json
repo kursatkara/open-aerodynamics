@@ -845,5 +845,133 @@
   ],
   "says": "The best speed of a sailplane between two thermals. It grows with the climb that the next thermal gives.",
   "at": "airplane-performance#n-soar"
+ },
+ {
+  "term": "Flat plate, laminar",
+  "also": [
+   "blasius equation",
+   "blasius solution",
+   "blasius profile",
+   "similar solution",
+   "similarity solution",
+   "similarity variable",
+   "incompressible flat plate"
+  ],
+  "says": "A thin plate along a uniform stream. All velocity profiles are one curve.",
+  "at": "flat-plate-incompressible#n-similar"
+ },
+ {
+  "term": "Shooting method",
+  "also": [
+   "shooting",
+   "toepfer",
+   "töpfer"
+  ],
+  "says": "Guess the missing values at the wall, integrate outward, and correct the guess.",
+  "at": "flat-plate-incompressible#n-solve"
+ },
+ {
+  "term": "Prandtl number",
+  "also": [
+   "thermal boundary layer",
+   "temperature boundary layer",
+   "pohlhausen"
+  ],
+  "says": "Compares how fast a fluid spreads momentum and heat. 0.71 in air, 7 in water.",
+  "at": "flat-plate-incompressible#n-heat"
+ },
+ {
+  "term": "Nusselt number",
+  "also": [
+   "convective heat transfer",
+   "heat transfer coefficient"
+  ],
+  "says": "The heat flux at a wall without units.",
+  "at": "flat-plate-incompressible#n-heat"
+ },
+ {
+  "term": "Verification with an exact solution",
+  "also": [
+   "cfd validation flat plate",
+   "cells in the boundary layer",
+   "grid points in the boundary layer",
+   "verify my solver"
+  ],
+  "says": "A test of a flow solver on a flow whose solution is known.",
+  "at": "flat-plate-incompressible#n-cfd"
+ },
+ {
+  "term": "Triple deck",
+  "also": [
+   "trailing edge correction",
+   "finite flat plate"
+  ],
+  "says": "Three layers of the flow near the end of a plate.",
+  "at": "flat-plate-incompressible#n-edges"
+ },
+ {
+  "term": "Compressible boundary layer",
+  "also": [
+   "high speed boundary layer",
+   "supersonic boundary layer",
+   "compressible flat plate",
+   "dorodnitsyn",
+   "howarth",
+   "illingworth",
+   "levy lees"
+  ],
+  "says": "A layer in which friction heating changes density and viscosity.",
+  "at": "flat-plate-compressible#n-idea"
+ },
+ {
+  "term": "Recovery temperature",
+  "also": [
+   "recovery factor",
+   "adiabatic wall",
+   "adiabatic wall temperature",
+   "insulated wall",
+   "taw"
+  ],
+  "says": "The temperature that an insulated wall takes in a fast stream.",
+  "at": "flat-plate-compressible#n-wall"
+ },
+ {
+  "term": "Sutherland’s formula",
+  "also": [
+   "sutherland",
+   "sutherland law",
+   "viscosity of air",
+   "power law viscosity"
+  ],
+  "says": "The viscosity of a gas as a function of its temperature.",
+  "at": "flat-plate-compressible#n-equations"
+ },
+ {
+  "term": "Reynolds analogy",
+  "also": [
+   "stanton number",
+   "colburn"
+  ],
+  "says": "Friction and heat flux at a wall come from the same motion, so one gives the other.",
+  "at": "flat-plate-compressible#n-heat"
+ },
+ {
+  "term": "Crocco–Busemann relation",
+  "also": [
+   "crocco busemann",
+   "busemann crocco",
+   "total temperature overshoot"
+  ],
+  "says": "In a layer with Pr = 1 the temperature is a function of the velocity alone.",
+  "at": "flat-plate-compressible#n-check"
+ },
+ {
+  "term": "Generalized inflection point",
+  "also": [
+   "inflection point",
+   "lees and lin"
+  ],
+  "says": "The height where density times shear is largest. It lets waves grow without friction.",
+  "at": "flat-plate-compressible#n-base"
  }
 ]

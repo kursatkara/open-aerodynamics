@@ -19,7 +19,7 @@ For people and AI agents who edit this repository.
   `style.css`, `nav.js` (list of topics, search, on every page), the home page (`home.js`, `home.css`, `flowmap.js`, `thumbs.js`), and the flow models: `entry.js` (entry paths, Newtonian forces and pitching motion of capsules), `airfoil.js` (thin airfoil theory, panel method, Joukowski airfoil), `potential.js` (cylinder, vortices),
   `unsteady.js` (oscillating airfoils, gusts, a vortex method in time, dynamic stall), `sound.js` (point sources, rotating forces),
   `control.js` (boundary layer with suction, jet flap, wake oscillator),
-  `boundary.js` (boundary layers), `stability.js` (waves in laminar layers), `viscous.js` (panel method coupled with integral boundary layers), `polars.js` (its results, written by
+  `boundary.js` (boundary layers), `plate.js` (laminar flat plates with constant density and at high speed, a marching solver for grid studies) and `plates.js` (parts of their two playgrounds), `stability.js` (waves in laminar layers), `viscous.js` (panel method coupled with integral boundary layers), `polars.js` (its results, written by
   `tools/make-polars.js` in about three minutes), `layers.js` (parts of two playgrounds),
   `flight.js` (drag of an airplane from its parts, glide, climb, ceiling, range, an airliner in cruise),
   `rotor.js` (momentum theory, blade elements and vortex ring wakes of rotors), `drone.js` (gusts, hover, routes, Weibull statistics),
@@ -127,6 +127,8 @@ For people and AI agents who edit this repository.
   both needed, `[[words|section#page]]` makes a link), and the results with the first values, which `build.js` computes with `figure.js` itself. Never type a
   result there. Only say "compared with a measurement" where a section of the site shows the comparison.
 - `limits: [{ when(v, f), say }]` in `Play.add` warns when the present values pass a limit of the theory. A fixed sentence in the result is not a warning.
+- `f.data` in `figure.js` gives tables that a reader can save as CSV files (format at the top of `figures.js`). The first lines, with `#`, name the model, the case and the units, and
+  every column has its unit in its name. **Do not rename a column after it is published**: readers’ scripts use the names. `check-playgrounds.js` saves and reads the files.
 - What can be dragged also needs a control or a number field (`f.fields`). The address of a playground holds the values that differ from the first ones
   (`#AR=12&taper=0.1`), under the names of the parameters. **Do not rename a parameter or a choice after it is published**, or links to cases lose it.
 - A typed number is used on Enter or when the field is left, and a message says when it was out of range.

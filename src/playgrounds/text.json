@@ -35,6 +35,14 @@
   "missing": "Laminar separation bubbles, roughness and the return of the layer on the outer flow are left out, so lift and drag near stall are beyond it. The drag is meant for attached flow.",
   "compared": "For the NACA 0012 the section compares [[the computed drag with a wind-tunnel test|real-airfoils#n-data]]. The plate and the cylinder are not compared with a measurement here."
  },
+ "flat-plate": {
+  "missing": "The first millimeter at the leading edge, the end of the plate and its side edges are left out. So are friction heating, natural convection and any change of viscosity with temperature. The formula for the drag counts friction only.",
+  "compared": "Not compared with a measurement here. The section names [[direct measurements of the friction|flat-plate-incompressible#n-results]] that agree with this solution, and it compares the drag of short plates with [[solutions of the full equations|flat-plate-incompressible#n-edges]]."
+ },
+ "high-speed-plate": {
+  "missing": "The shock at the leading edge, the return of the thick layer on the pressure, transition, and all effects of hot air beyond a constant heat capacity are left out. Below about 110 K some codes use another law for the viscosity than this figure.",
+  "compared": "Not compared with a measurement. The section compares the solution with [[a second method and with a published calculation|flat-plate-compressible#n-solve]]."
+ },
  "viscous-airfoil": {
   "missing": "The flow is two-dimensional and incompressible. The calculation tends to separate too late, so near stall lift is too high. It stops where it finds no solution, and that is not a prediction of stall.",
   "compared": "For the NACA 0012 the section compares [[computed lift and drag with a wind-tunnel test|viscous-inviscid-coupling#n-results]]. The cambered airfoils are not compared with a measurement."

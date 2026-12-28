@@ -1,0 +1,15 @@
+{
+  "mass": "\\frac{\\partial(\\rho u)}{\\partial x}+\\frac{\\partial(\\rho v)}{\\partial y}=0,\\qquad\\rho\\left(u\\frac{\\partial u}{\\partial x}+v\\frac{\\partial u}{\\partial y}\\right)=\\frac\\partial{\\partial y}\\left(\\mu\\frac{\\partial u}{\\partial y}\\right)",
+  "energy": "\\rho c_p\\left(u\\frac{\\partial T}{\\partial x}+v\\frac{\\partial T}{\\partial y}\\right)=\\frac\\partial{\\partial y}\\left(k\\frac{\\partial T}{\\partial y}\\right)+\\mu\\left(\\frac{\\partial u}{\\partial y}\\right)^2",
+  "gas": "\\begin{gathered}\\frac\\rho{\\rho_e}=\\frac{T_e}T,\\qquad\\mu=\\frac{C_1\\,T^{3/2}}{T+S}\\\\ C_1=1.458\\times10^{-6}\\ \\frac{\\text{kg}}{\\text{m s}\\sqrt{\\text K}},\\quad S=110.4\\ \\text K\\end{gathered}",
+  "vars": "\\eta=\\sqrt{\\frac{u_e}{2\\nu_ex}}\\int_0^y\\frac\\rho{\\rho_e}\\,dy,\\qquad\\psi=\\rho_e\\sqrt{2\\nu_eu_ex}\\;f(\\eta),\\qquad g=\\frac T{T_e}",
+  "ode": "\\begin{aligned}(Cf'')'+ff''&=0\\\\ \\left(\\frac C{Pr}\\,g'\\right)'+fg'+(\\gamma-1)M_e^2\\,Cf''^2&=0\\end{aligned}\\qquad C=\\frac{\\rho\\mu}{\\rho_e\\mu_e}",
+  "back": "\\frac yx\\sqrt{Re_x}=\\sqrt2\\int_0^\\eta g\\,d\\eta,\\qquad c_f\\sqrt{Re_x}=\\sqrt2\\,C_wf''(0)",
+  "walls": "\\begin{gathered}f(0)=f'(0)=0,\\qquad f'(\\infty)=g(\\infty)=1\\\\ g'(0)=0\\quad\\text{or}\\quad g(0)=T_w/T_e\\end{gathered}",
+  "recovery": "T_{aw}=T_e\\left(1+r\\,\\frac{\\gamma-1}2M_e^2\\right),\\qquad r\\approx\\sqrt{Pr}",
+  "heat": "St=\\frac{q_w}{\\rho_eu_ec_p(T_{aw}-T_w)},\\qquad\\frac{2St}{c_f}\\approx Pr^{-2/3}",
+  "crocco": "g=g_w+\\left(1+\\tfrac{\\gamma-1}2M_e^2-g_w\\right)f'-\\tfrac{\\gamma-1}2M_e^2f'^2\\qquad(Pr=1)",
+  "balance": "\\frac{d}{dx}\\int_0^\\infty\\rho u\\,(h_0-h_{0e})\\,dy=-q_w,\\qquad h_0=c_pT+\\tfrac12u^2",
+  "push": "\\frac{p-p_e}{p_e}\\approx\\frac{\\gamma M_e^2}{\\sqrt{M_e^2-1}}\\,\\frac{d\\delta^*}{dx}=\\frac{\\gamma M_e^2}{\\sqrt{M_e^2-1}}\\,\\frac{\\delta^*}{2x}",
+  "gip": "\\frac d{dy}\\left(\\rho\\,\\frac{du}{dy}\\right)=0"
+}

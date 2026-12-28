@@ -1,0 +1,16 @@
+{
+  "bl": "\\frac{\\partial u}{\\partial x}+\\frac{\\partial v}{\\partial y}=0,\\qquad u\\frac{\\partial u}{\\partial x}+v\\frac{\\partial u}{\\partial y}=\\nu\\frac{\\partial^2u}{\\partial y^2}",
+  "vars": "\\eta=y\\sqrt{\\frac{V_\\infty}{\\nu x}},\\qquad\\psi=\\sqrt{\\nu V_\\infty x}\\;f(\\eta)",
+  "uv": "u=V_\\infty f',\\qquad v=\\frac{V_\\infty}{2\\sqrt{Re_x}}\\,(\\eta f'-f)",
+  "blasius": "f'''+\\tfrac12ff''=0,\\qquad f(0)=f'(0)=0,\\quad f'(\\infty)=1",
+  "scale": "f(\\eta)=a\\,F(a\\eta)\\quad\\Rightarrow\\quad f'(\\infty)=a^2F'(\\infty),\\quad f''(0)=a^3F''(0)",
+  "results": "\\begin{gathered}\\frac\\delta x=\\frac{4.910}{\\sqrt{Re_x}},\\qquad\\frac{\\delta^*}x=\\frac{1.721}{\\sqrt{Re_x}},\\qquad\\frac\\theta x=\\frac{0.6641}{\\sqrt{Re_x}}\\\\ c_f=\\frac{0.6641}{\\sqrt{Re_x}},\\qquad C_f=\\frac{1.328}{\\sqrt{Re_L}}\\end{gathered}",
+  "edge": "\\frac{v_e}{V_\\infty}=\\frac{0.8604}{\\sqrt{Re_x}}=\\frac{d\\delta^*}{dx}",
+  "energy": "u\\frac{\\partial T}{\\partial x}+v\\frac{\\partial T}{\\partial y}=\\frac\\nu{Pr}\\frac{\\partial^2T}{\\partial y^2},\\qquad Pr=\\frac{\\nu\\rho c_p}k",
+  "pohlhausen": "\\Theta''+\\tfrac12Pr\\,f\\,\\Theta'=0,\\quad\\Theta=\\frac{T-T_\\infty}{T_w-T_\\infty},\\quad\\Theta(0)=1,\\;\\Theta(\\infty)=0",
+  "nusselt": "Nu_x=\\frac{q_w\\,x}{k(T_w-T_\\infty)}=-\\Theta'(0)\\sqrt{Re_x}\\approx0.332\\,Pr^{1/3}\\sqrt{Re_x}",
+  "slope": "-\\Theta'(0)=\\left[\\int_0^\\infty\\exp\\left(-\\frac{Pr}2\\int_0^\\eta f\\,ds\\right)d\\eta\\right]^{-1}",
+  "limits": "-\\Theta'(0)\\to\\begin{cases}Pr^{1/2}/\\sqrt\\pi=0.5642\\,Pr^{1/2},&Pr\\to0\\\\ 0.3387\\,Pr^{1/3},&Pr\\to\\infty\\end{cases}",
+  "top": "\\frac{\\Delta c_f}{c_f}\\approx4.1\\,\\frac{\\delta^*}{h_\\text{top}}",
+  "short": "\\frac D{D_\\text{Blasius}}=1+2.00\\,Re_L^{-3/8}+\\dots"
+}

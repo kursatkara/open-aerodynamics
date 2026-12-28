@@ -361,6 +361,32 @@
           ]
         },
         {
+          "slug": "flat-plate-incompressible",
+          "title": "Incompressible Flow over a Flat Plate",
+          "level": "Undergraduate, with two graduate pages",
+          "summary": "The exact laminar solution for velocity and temperature on a plate, derived, solved and saved as data, and how to test a flow solver with it.",
+          "description": "Laminar incompressible flow over a flat plate: notes and slides to write on, live figures, practice problems with worked solutions, a playground that saves the exact profiles as CSV, and a Colab notebook. The Blasius equation and its solution, friction and drag, heat transfer after Pohlhausen, small and large Prandtl numbers, trailing-edge effects, domain and grid of a CFD run.",
+          "playground": "flat-plate",
+          "figure": "idea",
+          "notebook": "notebooks/flat-plate-incompressible.ipynb",
+          "scripts": [
+            "plate.js"
+          ]
+        },
+        {
+          "slug": "flat-plate-compressible",
+          "title": "Compressible Flow over a Flat Plate",
+          "level": "Undergraduate, with three graduate pages",
+          "summary": "What friction heating does to the laminar layer on a plate at high speed: warm walls, thick layers, friction and heat flux, with exact profiles to save.",
+          "description": "Laminar compressible flow over a flat plate: notes and slides to write on, live figures, practice problems with worked solutions, a playground that saves the exact profiles as CSV, and a Colab notebook. Compressible similarity equations, Sutherland viscosity, recovery temperature, cold and hot walls, Reynolds analogy, reference temperature, viscous interaction and checks of a CFD run.",
+          "playground": "high-speed-plate",
+          "figure": "idea",
+          "notebook": "notebooks/flat-plate-compressible.ipynb",
+          "scripts": [
+            "plate.js"
+          ]
+        },
+        {
           "slug": "stability-and-transition",
           "title": "Stability and Transition",
           "level": "Undergraduate, with four graduate pages",
@@ -1748,6 +1774,30 @@
         "layers.js"
       ],
       "part": 5
+    },
+    {
+      "slug": "flat-plate",
+      "title": "Flat Plate",
+      "summary": "Air, water or your own fluid along a plate: move the station, read thickness, friction and heat flux, and save the exact profiles as CSV.",
+      "description": "Interactive laminar boundary layer on a flat plate with constant density: velocity after Blasius and temperature after Pohlhausen, thickness, friction, Nusselt number and drag for a chosen fluid, speed and length, with the profiles and the values along the plate to save as CSV files.",
+      "image_alt": "Laminar layer on a flat plate with a velocity profile, plots of velocity and temperature over the height, and a table with thickness, friction and heat flux",
+      "section": "flat-plate-incompressible",
+      "scripts": [
+        "plate.js",
+        "plates.js"
+      ]
+    },
+    {
+      "slug": "high-speed-plate",
+      "title": "High-Speed Plate",
+      "summary": "The laminar plate from Mach 0.3 to 10, with an insulated, a cold or a hot wall. Compare it with a layer of constant density and save the profiles as CSV.",
+      "description": "Interactive compressible laminar boundary layer on a flat plate: velocity and temperature profiles, recovery temperature, friction, heat flux and thickness for a chosen Mach number, stream temperature, Reynolds number and wall temperature, with the profiles and the values along the plate to save as CSV files.",
+      "image_alt": "Thick laminar layer on a plate at Mach 4.5 with its velocity and temperature profiles and a table with the wall temperature, the friction and the heat flux",
+      "section": "flat-plate-compressible",
+      "scripts": [
+        "plate.js",
+        "plates.js"
+      ]
     },
     {
       "slug": "viscous-airfoil",
