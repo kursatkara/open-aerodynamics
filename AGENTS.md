@@ -193,6 +193,7 @@ For people and AI agents who edit this repository.
   on the right too. `check-toolbox.js` tests this, and all of what the toolbox puts on a page.
 - What a tool writes with (color, thickness, line) opens beside the tool as soon as it is taken up (`choose`, `lookPop` and `place` in `reader.js`) and closes when
   the writing begins. There is no separate button for it: a new setting of a tool goes into this strip. No button may come or go with a tool, or the slide moves.
+- "All slides" (`overview` in `reader.js`) shows the slides themselves, drawn small in a grid, not copies: ids stay unique and the marks are on them. A button lies over each one.
 - The ends and the middle of a line or an arrow are found again from its points (`shapeOf` in `ink.js`), so nothing more is stored and old marks can be reshaped too.
   This holds as long as `InkShapes.path` gives the same number of points for them.
 - What is kept beside marks (`+values`, `+pages`) comes together entry by entry with what another tab or a backup holds: the later change of each
