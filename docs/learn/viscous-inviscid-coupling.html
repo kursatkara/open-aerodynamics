@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="root" content="../">
-<meta name="build" content="674812cd87">
+<meta name="build" content="0bb4b20393">
 <title>Viscous–Inviscid Coupling · Open Aerodynamics</title>
 <link rel="canonical" href="https://kursatkara.github.io/open-aerodynamics/learn/viscous-inviscid-coupling.html">
 <meta name="description" content="Solve the outer flow and the boundary layers together: why the direct method fails at separation, and what replaces it. Graduate. Notes, slides, problems with solutions, a playground and a notebook.">
@@ -23,7 +23,7 @@
 <link rel="manifest" href="../manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="Open Aerodynamics">
 <script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);var k=JSON.parse(localStorage.getItem("oa-look")||"{}");if(k.look)document.documentElement.setAttribute("data-look",k.look);if(k.lines)document.documentElement.setAttribute("data-lines",k.lines);}catch(e){}</script>
-<link rel="stylesheet" href="../assets/style.css?v=75f31761">
+<link rel="stylesheet" href="../assets/style.css?v=9840c278">
 <link rel="stylesheet" href="../assets/math.css?v=92e9394e">
 </head>
 <body class="reader" data-part="3" data-here="Topics" data-panel="../assets/ask.js?v=a4e3c2d4" data-search="assets/search.js?v=78cd0079" data-words="assets/search-text.js?v=3d3eab51">
@@ -227,7 +227,7 @@
       <tr><td>12°</td><td>1.438</td><td>1.310</td><td>1.259</td><td>0.0135</td><td>0.0128</td></tr>
       <tr><td>14°</td><td>1.674</td><td>1.500</td><td>1.432</td><td>0.0178</td><td>0.0156</td></tr></table>
     <p data-b="ab7a48e">The coupling removes about 70% of the error in lift, and it gives the drag that inviscid theory does not have. The remaining lift is 3% to 5% too high. Beyond 14° our calculation finds no solution in this case, while the measured lift rises to 17°. A calculation that stops is not a prediction of stall.</p>
-  </div><aside>NACA 0012, <span class="m"><mjx-container class="MathJax" jax="SVG"><mjx-assistive-mml display="inline"><math><semantics><mrow><mi>R</mi><mi>e</mi><mo>=</mo><mn>6</mn><mo>&#xD7;</mo><msup><mn>10</mn><mn>6</mn></msup></mrow><annotation encoding="application/x-tex">Re=6\times10^6</annotation></semantics></math></mjx-assistive-mml><svg aria-hidden="true" style="vertical-align: -0.186ex;" width="12.936ex" height="2.14ex" viewBox="0 -864 5717.6 946"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g><g><use href="#TEX-I-1D445"></use></g><g transform="translate(759,0)"><use href="#TEX-I-1D452"></use></g><g transform="translate(1502.8,0)"><use href="#TEX-N-3D"></use></g><g transform="translate(2558.6,0)"><use href="#TEX-N-36"></use></g><g transform="translate(3280.8,0)"><use href="#TEX-N-D7"></use></g><g transform="translate(4281,0)"><g><use href="#TEX-N-31"></use><use href="#TEX-N-30" transform="translate(500,0)"></use></g><g transform="translate(1033,393.1) scale(0.707)"><use href="#TEX-N-36"></use></g></g></g></g></svg></mjx-container>,</span> layers tripped at 5% of the chord. Data: C. L. Ladson, NASA TM 4074 (1988), interpolated to whole degrees.</aside></div>
+  </div><aside>NACA 0012, <span class="m"><mjx-container class="MathJax" jax="SVG"><mjx-assistive-mml display="inline"><math><semantics><mrow><mi>R</mi><mi>e</mi><mo>=</mo><mn>6</mn><mo>&#xD7;</mo><msup><mn>10</mn><mn>6</mn></msup></mrow><annotation encoding="application/x-tex">Re=6\times10^6</annotation></semantics></math></mjx-assistive-mml><svg aria-hidden="true" style="vertical-align: -0.186ex;" width="12.936ex" height="2.14ex" viewBox="0 -864 5717.6 946"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g><g><use href="#TEX-I-1D445"></use></g><g transform="translate(759,0)"><use href="#TEX-I-1D452"></use></g><g transform="translate(1502.8,0)"><use href="#TEX-N-3D"></use></g><g transform="translate(2558.6,0)"><use href="#TEX-N-36"></use></g><g transform="translate(3280.8,0)"><use href="#TEX-N-D7"></use></g><g transform="translate(4281,0)"><g><use href="#TEX-N-31"></use><use href="#TEX-N-30" transform="translate(500,0)"></use></g><g transform="translate(1033,393.1) scale(0.707)"><use href="#TEX-N-36"></use></g></g></g></g></svg></mjx-container>,</span> layers tripped at 5% of the chord. Data: C. L. Ladson, NASA TM 4074 (1988), interpolated to whole degrees.<p class="case"><b>Playground</b> <a href="../playgrounds/viscous-airfoil.html#a=4">See both solutions for this case</a></p></aside></div>
 <p class="pfoot"><span>Viscous–Inviscid Coupling · Open Aerodynamics</span><span>9</span></p></section></div>
 <div class="sheet"><section class="page" id="n-decks" aria-label="How small is the region that couples?">
   <h2 data-b="1873734">How small is the region that couples?</h2>
