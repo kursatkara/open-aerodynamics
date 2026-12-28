@@ -54,7 +54,7 @@ table.vals{display:table}
   .fig.large .stage{min-width:1000px}
   .playctl .ctl{display:grid;grid-template-columns:minmax(0,1fr);gap:2px}.playctl .ctl .row input[type=range]{height:32px}
 }
-@media (max-width:699px) and (min-height:560px){.playlab .fig{position:sticky;top:calc(var(--bar) + env(safe-area-inset-top));z-index:3;align-self:start;background:var(--bg);border-bottom:1px solid var(--line)}}
+@media (max-width:699px) and (min-height:560px){.playlab .fig{position:sticky;top:calc(var(--bar) + env(safe-area-inset-top));z-index:9;align-self:start;background:var(--bg);border-bottom:1px solid var(--line)}}
 @media (min-width:861px){
   .playlab{grid-template-columns:250px minmax(0,1fr)}
   .playlab .labmain{order:2}

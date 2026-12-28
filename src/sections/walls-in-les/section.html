@@ -205,8 +205,9 @@
   </table>
   <div class="key"><p><b>How this was computed.</b> The channels of this section are our own simulations, not measurements.</p><table class="sym">
     <tr><td>Domain</td><td>\(2\pi h\times2h\times\pi h\), periodic, \(h\) half the height</td><td>Grid</td><td>\(64\times48\times48\) cells</td></tr>
-    <tr><td>Start</td><td>\(8\,h/u_\tau\) left out</td><td>Average</td><td>\(16\,h/u_\tau\) and both horizontal directions</td></tr>
-    <tr><td>Standard error</td><td>not recorded</td><td>Other grids</td><td>24, 40 and 72 cells in height, for one model</td></tr>
+    <tr><td>Start</td><td>\(50\,h/u_\tau\) left out</td><td>Average</td><td>\(24\,h/u_\tau\) and both horizontal directions</td></tr>
+    <tr><td>Is it steady?</td><td colspan="3">Above \(0.25h\) the mean stresses add up to \(1-y/h\) (times \(u_\tau^2\)) within {{v:t.o}}, with Smagorinsky’s model within {{v:t.s}}, where we stored only the mean of \(\nu_s\).</td></tr>
+    <tr><td>Standard error</td><td>about 0.1 in \(U^+\), from one longer run</td><td>Other grids</td><td>24, 40 and 72 cells in height</td></tr>
     <tr><td>Compared with</td><td>a direct simulation, no measurement</td><td>Code</td><td><code>tools/les</code></td></tr></table></div>
   <div class="lines"><span>Your case: write down \(\delta\), \(u_\tau\), \(y_m\), \(h\)</span></div>
 </section>

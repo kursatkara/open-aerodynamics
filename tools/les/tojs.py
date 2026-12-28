@@ -31,6 +31,8 @@ if 'chan' in sys.argv:
             if os.path.exists(f'r/{a}m{m}.mean'): o[f'{n}{m}']=prf(f'{a}m{m}',5208.33)
     for g in (24,40,72):
         if os.path.exists(f'r/g{g}.mean'): o[f'g{g}']=prf(f'g{g}',5208.33)
+    for k,d in o.items():      # a steady mean carries 1 - y/h
+        y,Re=np.array(d['y']),180 if k=='dns' else 5208.33; t=np.array(d['uv'])+(1+np.array(d['nt']))*np.gradient(np.array(d['U']),y)-1+y/Re; print(k,'total stress - (1 - y/h):',t[y>.25*Re].min().round(3),t[y>.25*Re].max().round(3))
     open(R+'channel.js','w').write('''/* Our simulations of turbulent channel flow, written by tools/les/les.c (friction velocity 1, half height 1). All values in wall units, y+ from
    the wall to the center: U mean velocity, uu, vv, ww, uv (with a minus sign) resolved stresses, nt = subgrid viscosity / viscosity.
    dns = 96 x 80 x 96 cells at Re_tau = 180 without a model. The others: LES with a wall model at Re_tau = 5208 in a box 2 pi x 2 x pi with

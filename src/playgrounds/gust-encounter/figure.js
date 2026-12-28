@@ -8,6 +8,8 @@
     const p = r.map((q, i) => { if (i) z += (q[2] + r[i - 1][2]) / 2 * v.w * (q[0] - r[i - 1][0]) * v.c / 2 / v.V; return { x: q[0] / 2, n: q[1] / 2 / PI * sharp, u: q[2] * v.w, z, al: atan((v.w * g(q[0]) - q[2] * v.w) / v.V) / RD }; });
     const S = { mu, g, sharp, p, top: p.reduce((a, b) => (b.n > a.n ? b : a)), low: p.reduce((a, b) => (b.n < a.n ? b : a)), K: 0.88 * mu / (5.3 + mu), G: v.w / v.V, at: x => p[max(0, min(p.length - 1, round(x / 60 * (p.length - 1))))] }; if (kept.size > 80) kept.clear(); kept.set(key, S); return S;
   }
+  // the lift slope of a straight wing with the aspect ratio 8.4, after Helmbold with the factor of Prandtl and Glauert: 5 at low speed. Speed of sound at 2 km
+  const SOUND = 332.5, slope = M => { const q = 8.4 * sqrt(1 - M * M); return 2 * PI * 8.4 / (2 + sqrt(4 + q * q)); };
   const LIGHT = { W: 800, V: 55, w: 10, c: 1.5, L: 25, e: 1, x: 12 }, LINER = { ...LIGHT, W: 6000, V: 235, c: 5 }, DRONE = { W: 60, V: 15, w: 4, c: 0.2, L: 25, e: 1, x: 12 };
   Play.add({
     id: 'gust-encounter', name: 'Gust encounter', theory: { solve },
@@ -20,7 +22,7 @@
         { name: 'Slow down', ask: 'The light airplane slows down from 55 to 40 m/s before the gust. What happens to the load?', pick: ['It falls in proportion to V', 'It falls in proportion to V²', 'It grows'], right: 0, from: LIGHT, set: { ...LIGHT, V: 40 }, vs: true, then: 'It falls in proportion to V, from 1.24 g to 0.90 g. The dynamic pressure falls with V², but the change of the angle grows with 1/V. Slow down in rough air, but not too much: the change of the angle is larger, and the stall is closer.' },
         { name: 'A short gust', ask: 'A gust with sharp edges is 25 chords long. We make it 1 chord long. What is left of the largest load?', pick: ['All of it', 'About 70%', 'About 10%'], right: 1, from: { ...LIGHT, e: 0, x: 4 }, set: { ...LIGHT, e: 0, L: 1, x: 1 }, vs: true, then: 'About 70%: 0.9 g against 1.3 g. The lift needs time to grow after the airfoil has entered the gust, and here the gust is over before that.' },
         { name: 'After the gust', ask: 'The airplane has left the smooth gust. In which direction is the load?', pick: ['Still up', 'Zero', 'Down'], right: 2, from: { ...LIGHT, x: 12 }, set: { ...LIGHT, x: 26 }, then: 'Down. The airplane still rises, now in calm air, so the air meets it from above. The lift stops the climb.' },
-        { name: 'A drone', ask: 'A small drone flies at 15 m/s and meets a gust of 4 m/s. How does its load compare with that of an airliner in a gust of 10 m/s?', pick: ['Smaller', 'About the same', 'About twice as large'], right: 2, from: LINER, set: DRONE, vs: true, then: 'About twice as large: 1.55 g against 0.79 g, in a gust less than half as strong. The wing loading of the drone is a hundred times smaller. The gust changes its angle of attack by 15°, so it may also stall.' }
+        { name: 'A drone', ask: 'A small drone flies at 15 m/s and meets a gust of 4 m/s. How does its load compare with that of an airliner in a gust of 10 m/s?', pick: ['Smaller', 'About the same', 'About twice as large'], right: 2, from: LINER, set: DRONE, vs: true, then: 'About twice as large: 1.55 g against 0.79 g, in a gust less than half as strong. The wing loading of the drone is a hundred times smaller. The gust changes its angle of attack by 15°, so it may also stall. At the speed of the airliner the lift slope is larger than the 5 used here, so its real load is somewhat larger, but still far below that of the drone.' }
       ],
       lesson: [
         { say: 'The airplane flies from the left to the right through a column of rising air. Its path is drawn with the height exaggerated.', set: { ...LIGHT, x: 0 } },
@@ -31,6 +33,8 @@
         { say: 'Now sharp edges. The load does not jump. It grows as the wing enters, and the airplane begins to give way at the same time.', set: { ...LIGHT, e: 0, x: 5 } }
       ]
     },
+    limits: [{ when: v => v.V > 100, say: (v, f) => `The flight Mach number is about ${fx(f.out.M, 2)}. The lift slope 5 used here belongs to low speed. The compressibility of the air makes it larger, by about ${fx(100 * (f.out.gain - 1), 0)}% for a straight wing and less for a swept one, so the real load is larger than the one shown.` },
+      { when: (v, f) => f.out.G > 12, say: (v, f) => `The gust alone changes the angle of attack by ${fx(f.out.G, 0)}°: the wing may stall, and linear theory is then wrong.` }],
     make(f, v) {
       const S = solve(v), Q = v.ref && solve(v.ref), q = S.at(v.x), X = x => 110 + 23.5 * x, Y0 = 250;
       // the gust and the path
@@ -54,7 +58,7 @@
         return { title: 'Mass ratio and alleviation', tex: tx`\mu_g=\frac{2\,W/S}{\rho\,\overline{c}\,a\,g_0}=${n(S.mu, 1)}\\ K_g=\frac{0.88\,\mu_g}{5.3+\mu_g}=${n(S.K, 2)}`, say: v.L === 25 && v.e === 1 ? 'Pratt’s formula was made for this gust, smooth and 25 chords long.' : 'Pratt’s formula was made for a smooth gust, 25 chords long. This one is different.' };
       };
       terms(f, 'linear theory, attached flow, ρ = 1.0 kg/m³, lift slope 5 per radian. The airplane rises, but does not pitch or bend.');
-      const st = G1 > 12 ? ` The gust alone changes the angle by ${fx(G1, 0)}°: the wing may stall, and linear theory is then wrong.` : ''; return `The largest added load is ${fx(S.top.n, 2)} g, ${fx(100 * S.top.n / S.sharp, 0)}% of the load of a sharp gust.${st}`;
+      f.out = { M: v.V / SOUND, gain: slope(v.V / SOUND) / slope(0), G: G1 }; return `The largest added load is ${fx(S.top.n, 2)} g, ${fx(100 * S.top.n / S.sharp, 0)}% of the load of a sharp gust.`;
     }
   });
 })();

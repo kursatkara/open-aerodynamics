@@ -7,15 +7,15 @@
  },
  "questions": [
   {
-   "ask": "The engine of a light airplane stops at 1000 m in calm air. How far can it glide?",
+   "ask": "The engine of a small propeller airplane stops at 1000 m in calm air. How far can it glide?",
    "choices": [
     {
      "text": "About 1 km. It falls more or less straight down.",
      "reply": "The wing still works. Lift does not need an engine, only speed, and the weight provides it."
     },
     {
-     "text": "About 13 km.",
-     "reply": "The glide ratio is equal to the best \\(L/D\\), which is near 13 for our airplane.",
+     "text": "About 10 km.",
+     "reply": "The glide ratio is equal to the best \\(L/D\\), which is 13 for the airplane of this section and about 9 for a real Cessna 172, whose propeller brakes in the wind.",
      "right": true
     },
     {

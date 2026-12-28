@@ -1,5 +1,5 @@
 (function () {
-  const { K, BLUE, GREEN, ORANGE, GRAY, range, fx, num, terms, rows, OLD, tx, n } = Play.kit, { max, min, sin, sqrt, PI, exp, abs } = Math, XM = 24, FS = [0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1, 1.1, 1.2, 1.35, 1.5, 1.75, 2, 2.5, 3, 4].map(F => F * 1e-4), made = {}, envs = {};
+  const { K, BLUE, GREEN, ORANGE, GRAY, range, fx, num, terms, rows, OLD, tx, n } = Play.kit, { max, min, sin, sqrt, PI, exp, abs } = Math, XM = 24, FS = range(120, i => 0.3e-4 * (4 / 0.3) ** (i / 119)), made = {}, envs = {};
   /* ---------- one frequency along a sharp cone: growth from the table, N factor, and the envelope over all frequencies ---------- */
   function solve(v) {
     const [M, w] = WAVES.near(v.M, v.w), id = [M, w, v.F].join(), ie = [M, w].join(), q = WAVES.set(M, w); const E = envs[ie] || (envs[ie] = WAVES.envelope({ M, w }, FS)); if (!made[id]) { const l = WAVES.run({ M, w, F: v.F * 1e-4 }), top = l.reduce((a, b) => (b[1] > a[1] ? b : a)); made[id] = { l, top }; }
@@ -9,27 +9,28 @@
   Play.add({
     id: 'mack-mode', name: 'Mack mode', theory: { solve },
     params: [num('M', 'Mach number at the edge', 6, 3, 8, 0.5), num('w', 'Wall temperature / recovery temperature', 1, 0.2, 1, 0.2), num('F', 'Frequency F, 10⁻⁴', 1, 0.3, 4, 0.05), num('x', 'Place Reₓ, millions', 6, 0.5, 24, 0.1)],
+    limits: [{ when: (v, f) => f.out.w > 0.9 ? f.out.M <= 4.5 : f.out.w > 0.7 && f.out.M <= 4, say: 'At this Mach number oblique waves of the first mode grow more than the waves shown here. On an insulated cone at Mach 4 they reach N = 10 at about 11 million. Do not read a late transition from this envelope.' }],
     play: {
       about: 'Send a wave of one frequency along a sharp cone. It grows while its frequency fits the thickness of the boundary layer.', still: true, glide: ['F', 'x'],
       runs: [{ name: 'Follow the wave', path: v => [{ set: { x: 0.5 }, s: 0 }, { set: { x: 20 }, s: 7 }, { set: { x: v.x }, s: 0.5 }] }, { name: 'All frequencies', path: v => [{ set: { F: 3 }, s: 0 }, { set: { F: 0.5 }, s: 7 }, { set: { F: v.F }, s: 0.5 }] }],
       steps: [
         { name: 'Its turn', ask: 'A wave with F = 1 × 10⁻⁴ grows along the cone. Does it grow all the way to the end?', pick: ['Yes, the longer the way the larger', 'No, only over a part of the cone', 'It never grows'], right: 1, from: A, set: { ...A, x: 8.7 }, then: 'Only over a part. The second mode is tuned to the thickness of the layer. Here the wave is largest at 8.7 million, with N = 8. Behind it the layer is too thick for this frequency.' },
         { name: 'A lower frequency', ask: 'We lower the frequency from 1 to 0.7. Where does the wave have its turn?', pick: ['Closer to the nose', 'At the same place', 'Further back, and it grows more'], right: 2, from: A, set: { ...A, F: 0.7, x: 12 }, vs: true, then: 'Further back, where the layer is thicker. It reaches N = 13 instead of 8, because the growth lasts over a longer way.' },
-        { name: 'A cold wall', ask: 'The wall is cooled to 20% of the recovery temperature. Where does the envelope reach N = 10?', pick: ['Closer to the nose', 'At the same place', 'Further back'], right: 0, from: A, set: { ...A, w: 0.2 }, vs: true, then: 'Closer to the nose: at 6.8 instead of 11.0 million. At low speed a cold wall delays transition. For the second mode it is the other way round, because a thinner layer means more growth per length.' },
-        { name: 'Mach 4', ask: 'Does the envelope reach N = 10 on this insulated cone at Mach 4?', pick: ['Yes, sooner', 'Yes, later', 'No'], right: 2, from: A, set: { ...A, M: 4 }, vs: true, then: 'No. At Mach 4 it has just appeared, and N is only about 7 at the end of the figure. Here oblique waves of the first mode are stronger, which this figure does not contain.' },
-        { name: 'A noisy tunnel', ask: 'In a noisy tunnel transition often comes at N of about 5. How much sooner than with N = 10 is this at Mach 6 with an insulated wall?', pick: ['About 10% sooner', 'At about 40% of the distance', 'At about 5% of the distance'], right: 1, from: A, set: { ...A, F: 1.2, x: 4.1 }, then: 'At 4.1 instead of 11.0 million, about 40% of the distance. The noise makes the first amplitude larger, so less growth is enough.' }
+        { name: 'A cold wall', ask: 'The wall is cooled to 20% of the recovery temperature. Where does the envelope reach N = 10?', pick: ['Closer to the nose', 'At the same place', 'Further back'], right: 0, from: A, set: { ...A, w: 0.2 }, vs: true, then: 'Closer to the nose: at 6.8 instead of 10.9 million. At low speed a cold wall delays transition. For the second mode it is the other way round, because a thinner layer means more growth per length.' },
+        { name: 'Mach 4', ask: 'Does the envelope of these waves, which run along the stream, reach N = 10 on this insulated cone at Mach 4?', pick: ['Yes, sooner', 'Yes, later', 'No'], right: 2, from: A, set: { ...A, M: 4 }, vs: true, then: 'No, N is only about 6.5 at the end of the figure. But this does not mean late transition. Oblique waves of the first mode, which this figure does not contain, reach N = 10 at about 11 million with the same theory. That is as early as the second mode at Mach 6.' },
+        { name: 'A noisy tunnel', ask: 'In a noisy tunnel transition often comes at N of about 5. How much sooner than with N = 10 is this at Mach 6 with an insulated wall?', pick: ['About 10% sooner', 'At about 40% of the distance', 'At about 5% of the distance'], right: 1, from: A, set: { ...A, F: 1.4, x: 4 }, then: 'At 4.0 instead of 10.9 million, about 40% of the distance. The noise makes the first amplitude larger, so less growth is enough.' }
       ],
       lesson: [
         { say: 'A sharp cone in a stream of Mach 6. The picture shows the boundary layer, much thicker than in reality, and a wave of one frequency in it. Blue and red are low and high pressure.', set: { ...A, x: 2 } },
         { say: 'The middle figure shows the growth of this wave along the cone. First there is weak growth, the first mode. Then comes a high peak, the second mode.', set: { ...A, x: 5.5 } },
         { say: 'The lowest figure adds up the growth. N = 8 means that the wave is about 3000 times larger than at the beginning.', set: { ...A, x: 8.7 } },
         { say: 'Behind the peak the wave fades. The layer has become too thick for it.', set: { ...A, x: 14 } },
-        { say: 'High frequencies have their turn near the nose. The gray line is the envelope over all frequencies.', set: { ...A, F: 2, x: 2.3 } },
+        { say: 'High frequencies have their turn near the nose. The blue line is the envelope over all frequencies.', set: { ...A, F: 2, x: 2.3 } },
         { say: 'Transition is likely where the envelope reaches a certain N. In quiet air this is about 10 or more, in noisy tunnels about 5.', set: { ...A, F: 0.8, x: 11 } }
       ]
     },
     make(f, v) {
-      const Z = solve(v), G = v.ref && solve(v.ref), x0 = 130, wide = 900, X = x => x0 + wide * x / 1e6 / XM, P = Z.top;
+      const Z = solve(v), G = v.ref && solve(v.ref), x0 = 130, wide = 900, X = x => x0 + wide * x / 1e6 / XM, P = Z.top; f.out = { M: Z.M, w: Z.w };
       // the layer and the wave in it, straightened out; the amplitude is drawn with the fourth root, so that small waves can be seen
       f.text(40, 42, 'Boundary layer along the cone, enlarged', { at: 0, size: 28 }); const y0 = 235, H = x => 130 * sqrt(x / (XM * 1e6)) * min(1.3, sqrt(Z.d / 19.5)), big = max(1, P[1]), amp = x => Z.N(x) <= 0 ? 0.06 : 0.06 + 0.94 * exp((Z.N(x) - big) / 4);
       let x = 0.35e6, ph = 0; const seg = 6; while (X(x) < x0 + wide) { const R = sqrt(x / 3), lam = 46 * sqrt(x / 6e6) * (2.2 / max(0.5, Z.s / Z.R * R)) * min(1.3, sqrt(Z.d / 19.5)), dx = max(5, lam / seg), q = sin(ph + PI / seg / 2), h = H(x), o = min(1, abs(q) * amp(x)), xp = X(x); if (o > 0.03) f.line([[xp, y0], [min(x0 + wide, xp + dx + 0.6), y0], [min(x0 + wide, xp + dx + 0.6), y0 - 0.5 * h], [xp, y0 - 0.5 * h]], { c: `color-mix(in srgb, var(--${q > 0 ? 'comp' : 'exp'}) ${(100 * o).toFixed(0)}%, transparent)`, w: 0, area: true }); ph += 2 * PI * dx / lam; x += dx * XM * 1e6 / wide; }

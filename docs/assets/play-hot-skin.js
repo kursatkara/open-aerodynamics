@@ -788,6 +788,8 @@ const HYP = (() => {
     const skin = (x, turb) => HYP.glow(T => HYP.panel(e, x, T, { turb }).q, EPS), q = (x, turb) => EPS * HYP.SB * skin(x, turb) ** 4, xs = range(40, i => 0.05 * (L / 0.05) ** (i / 39)), g = GAS.oblique(v.M, v.t * RD, 1.4, false);
     return (made[id] = { e, skin, q, lam: xs.map(x => [x, skin(x, false)]), tur: xs.map(x => [x, skin(x, true)]), nose: HYP.glow(T => HYP.nose(e.a, e.V, v.R / 1000, T), EPS), beta: v.t > 0 ? g.beta : Math.asin(1 / v.M), p: 0.7 * e.a.p * v.M ** 2 / 1000 });
   }
+  // the air at rest behind a normal shock: T0 with constant specific heats, Teq in chemical equilibrium
+  function rest(e) { const a = e.a, V = e.V, p = 0.92 * a.rho * V * V + a.p; return { T0: a.T + V * V / 2 / HYP.CP, Teq: HYP.T_of(HYP.mix(a.T, a.p).h + V * V / 2, p) }; }
   const A = { M: 7, h: 28, R: 5, t: 5, x: 2 };
   Play.add({
     id: 'hot-skin', name: 'Hot skin', theory: { solve },
@@ -811,8 +813,11 @@ const HYP = (() => {
         { say: 'Mach 12 at 40 km. The nose is far too hot to survive by radiation alone. Make it blunter and see how little this helps.', set: { ...A, M: 12, h: 40 } }
       ]
     },
+    // above about 2500 K oxygen dissociates, and the formulas with constant specific heats give temperatures that are too high
+    limits: [{ when: (v, f) => max(f.out.Taw, f.out.nose) > 2500, say: (v, f) => `Real air dissociates at these temperatures, and this figure leaves that out. With constant specific heats the air would come to rest at ${fx(f.out.T0, 0)} K, real air in equilibrium at about ${fx(f.out.Teq / 100, 0)}00 K. ${f.out.nose > f.out.Teq ? 'The nose shown is hotter than this gas, which is impossible.' : 'The temperatures shown are too high.'} Use them only to compare cases.` }],
     make(f, v) {
       const Z = solve(v), G = v.ref && solve(v.ref), x0 = 130, wide = 900, X = x => x0 + wide * x / L, y0 = 120, k = tan(v.t * RD), hot = T => mix((T - 350) / 1750, 'flow-slow', 'comp'), at = (Z, x, xt) => Z.skin(x, x >= xt);
+      f.out = { nose: Z.nose, Taw: HYP.panel(Z.e, 1, 500, { turb: true }).Taw, ...rest(Z.e) };
       // the vehicle
       f.text(40, 42, 'Temperature of the skin', { at: 0, size: 28 }).colorKey(700, 34, range(14, i => hot(350 + 125 * (i + 0.5))), [[0, '350'], [6, '1100'], [14, '2100 or more']], { w: 260, title: 'T, K' }); f.line([[x0, y0], [x0 + 260, y0 - 26], [X(L), y0 - 26], [X(L), y0 + wide * k + 8], [x0, y0]], { c: 'body', w: 0, area: true });
       const far = min(X(L), x0 + (370 - y0) / tan(Z.beta)); f.line([[x0 - 6, y0], [far, y0 + (far - x0) * tan(Z.beta)]], { c: GRAY, w: 3 });

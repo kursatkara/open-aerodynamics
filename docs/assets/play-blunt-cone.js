@@ -672,6 +672,7 @@ const NOSE = (() => {
   Play.add({
     id: 'blunt-cone', name: 'Blunt cone', theory: { solve },
     params: [num('r', 'Nose radius, mm', 1, 0, 5, 0.05), num('M', 'Mach number', 6, 5, 8, 0.5), num('U', 'Unit Reynolds number, 10⁶ per m', 20, 5, 40, 1), num('e', 'Noise of the stream, power of ten', -6, -7, -3, 0.25)],
+    limits: [{ when: (v, f) => f.out.Rn > 1.2e5, say: 'Experiments find that transition moves forward again from nose Reynolds numbers of 120 000 to 900 000. This figure does not contain it. Oblique waves, which are left out, are here about as strong as the waves shown.' }],
     play: {
       about: 'Round the nose of a cone of 5° and 1 m length. The dot marks where transition is likely.', still: true, glide: ['r', 'e', 'U'],
       runs: [{ name: 'Round the nose', path: v => [{ set: { r: 0 }, s: 0 }, { set: { r: 3 }, s: 6 }, { set: { r: v.r }, s: 0.5 }] }, { name: 'Raise the noise', path: v => [{ set: { e: -7 }, s: 0 }, { set: { e: -3 }, s: 6 }, { set: { e: v.e }, s: 0.5 }] }],
@@ -685,12 +686,12 @@ const NOSE = (() => {
         { say: 'A sharp cone at Mach 6. The strongest wave grows along the cone, and transition is likely where N reaches 10.', set: A },
         { say: 'Now the nose is round. Its bow shock is normal in the middle. The gas from there has lost most of its total pressure: the entropy layer, drawn in red.', set: { ...A, r: 1 } },
         { say: 'The middle figure shows the Mach number at the edge of the boundary layer. It begins near 2.9 and rises slowly, as the layer swallows the entropy layer.', set: { ...A, r: 2 } },
-        { say: 'As long as the Mach number at the edge is low, the waves do not grow. The curve of N starts late.', set: { ...A, r: 3 } },
+        { say: 'As long as the Mach number at the edge is low, the second mode does not grow. The curve of N starts late. Oblique waves of the first mode start earlier. They are not in this figure.', set: { ...A, r: 3 } },
         { say: 'The theory promises more delay for each larger nose. Experiments find a reversal at nose Reynolds numbers between 120 000 and 900 000. This figure does not contain it.', set: { ...A, r: 5, U: 30 } }
       ]
     },
     make(f, v) {
-      const Z = solve(v), G = v.ref && solve(v.ref), x0 = 130, wide = 900, X = x => x0 + wide * x / L;
+      const Z = solve(v), G = v.ref && solve(v.ref), x0 = 130, wide = 900, X = x => x0 + wide * x / L; f.out = { Rn: Z.Rn };
       // the nose, enlarged: the picture is 10 nose radii long, at most 20 mm
       const k = v.r > 0 ? min(46, 26 * v.r) / v.r : 26, r = v.r, th = Z.q.th, xa = 210, y0 = 285, P = (x, y) => [xa + k * x, y0 - k * y], xt = r * (1 - sin(th)), yt = r * cos(th), xe = (x0 + wide - xa) / k; f.text(40, 42, v.r > 0 ? `The nose, enlarged. Radius ${fx(v.r, 2)} mm` : 'The tip, enlarged. Sharp', { at: 0, size: 28 });
       const body = [...range(20, i => { const a = i / 19 * (PI / 2 - th); return P(r * (1 - cos(a)), r * sin(a)); }), P(xe, yt + (xe - xt) * tan(th)), P(xe, 0)], shock = r > 0 ? range(90, i => { const y = 4.6 * r * i / 89; return P(r * Z.q.xs(y / r), y); }) : [P(0, 0), P(200 / k / tan(Z.q.b), 200 / k)], inside = shock.filter(p => p[1] > 70 && p[0] < x0 + wide);
@@ -703,9 +704,9 @@ const NOSE = (() => {
       if (G) { f.within(S, me(G), 0, 8, OLD); en(G, OLD); } f.within(S, me(Z), 0, 8, { c: BLUE, w: 5 }, y => fx(y, 1)).line([T(0, min(20, Z.N)), T(L, min(20, Z.N))], { c: RED, w: 3, dash: 'dash' }); en(Z, { c: ORANGE, w: 5 }, y => fx(y, 0)); f.text(x0 + wide - 8, T(0, min(20, Z.N))[1] - 12, 'needed', { at: 1, size: 24, c: RED });
       if (Z.x) { const p = T(Z.x, min(20, Z.N)); f.line(range(25, i => [p[0] + 9 * cos(i * PI / 12), p[1] + 9 * sin(i * PI / 12)]), { c: ORANGE, w: 0, area: true }).line([[p[0], p[1]], [p[0], 800]], { c: ORANGE, w: 2, dash: 'dash' }); }
       const facts = Z => [['Nose Reynolds number', fx(Z.Rn / 1000, 1) + ' × 10³'], ['Edge at 0.1 m', 'M ' + fx((Z.l.find(e => e.X >= 0.1 * Z.Re) || Z.q.sharp).M, 2), BLUE], ['Sharp cone', 'M ' + fx(Z.q.sharp.M, 2)], ['Swallowed at', Z.Rn ? (Z.xs ? fx(Z.xs, 2) + ' m' : 'beyond 1 m') : '—', BLUE], ['Needed N', fx(Z.N, 1), RED], ['Transition at', Z.x ? fx(Z.x, 2) + ' m' : 'beyond 1 m', ORANGE], ['Reₓ there', Z.x ? fx(Z.x * Z.Re / 1e6, 1) + ' × 10⁶' : '—', ORANGE], ['Wave there', Z.x ? fx(Z.F * 1e4, 2) + ' × 10⁻⁴' : '—']]; rows(f, 1120, 120, facts(Z), v, G && facts(G));
-      ['Swallowed: the edge has reached 86% of', 'the Mach number on the sharp cone.', 'Wave: frequency F of the strongest one.', ...(Z.Rn > 1.2e5 ? ['', 'Experiments find a reversal from nose', 'Reynolds numbers of 120 to 900 × 10³.'] : [])].forEach((t, i) => f.text(1120, 560 + 36 * i, t, { at: 0, size: 24, c: GRAY }));
+      ['Swallowed: the edge has reached 86% of', 'the Mach number on the sharp cone.', 'Wave: frequency F of the strongest one.', ...(Z.Rn ? ['', 'The needed N is that of the sharp tip.', 'Behind a blunt nose plane sound makes', 'larger first waves: it is then smaller.'] : [])].forEach((t, i) => f.text(1120, 560 + 36 * i, t, { at: 0, size: 24, c: GRAY }));
       f.tip = (x, y) => { if (y < 300) return Z.Rn ? { title: 'Total pressure behind the bow shock', tex: tx`\frac{p_{02}}{p_{01}}=${n(NOSE.loss(v.M ** 2), 4)}`, say: 'On the axis, where the shock is normal. The shades of red show gas from 0.7, 1.3 and 2 nose radii in the stream.' } : null; if (x < x0 || x > x0 + wide) return null; const q = (x - x0) / wide, e = Z.l.find(e => e.X >= q * Z.Re) || Z.l[Z.l.length - 1]; if (y < 540) return { title: `Edge at ${fx(q, 2)} m`, tex: tx`M_e=${n(e.M, 2)}`, say: `Temperature ${fx(e.T, 0)} K. The unit Reynolds number is ${fx(e.re, 2)} times that of the stream.${Z.Rn ? ` The layer has taken in the gas from ${fx(e.y, 1)} nose radii.` : ''}` }; return { title: 'Needed N', tex: tx`N=\ln\frac{0.1}{4\,\varepsilon}=${n(Z.N, 1)}`, say: `The envelope is at ${fx((Z.env.find(e => e[0] >= q) || [0, 0])[1], 1)} here. The same coefficient 4 is used for every nose. For a blunt one the published value for plane sound is much smaller.` }; };
-      terms(f, 'insulated cone of 5°, pressure of the sharp cone, local layer, waves of linear theory, transition at an amplitude of 0.1.');
+      terms(f, 'insulated cone of 5°, pressure of the sharp cone, local layer, waves along the stream, linear theory, transition at an amplitude of 0.1. Oblique waves are left out.');
       return Z.x ? `Transition is likely at ${fx(Z.x, 2)} m.` : 'The waves do not become large enough on this cone.';
     }
   });

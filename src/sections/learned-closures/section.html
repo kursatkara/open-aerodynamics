@@ -82,7 +82,7 @@
   {{fig:inputs}}
   <div class="r"><div>
     <p>Inside the training range (gray) the second network is within a fraction of a percent. The first one has {{v:n.raw550}}% at \(Re_\tau=550\), <b>between</b> two of its training values. At 5200, trained up to 590, its median error is {{v:n.raw3}}%. The second has {{v:n.both3}}%. With data up to 2000 the numbers are {{v:n.raw4}}% and {{v:n.both4}}%.</p>
-    <p><b>The inputs carried the physics.</b> The wall layer at \(Re_\tau=5200\), in wall units, is the wall layer at 590.</p>
+    <p><b>The inputs and the known law carried the physics.</b> The wall layer at \(Re_\tau=5200\), in wall units, is the wall layer at 590.</p>
     <h3>A median hides the accident</h3>
     <p>Of the 20 second networks trained up to 590, {{v:n.good3}} have less than 5% error at 5200. One is wrong by a factor of {{v:n.worst3}}, and nothing in its training error warns us. With data up to 2000 the worst has {{v:n.worst4}}%. So test many starts.</p>
   </div><aside>We also tried a single training Reynolds number, 180. Then the second network fails too: it cannot tell \(y^+\) from \(y/h\).</aside></div>
@@ -96,6 +96,25 @@
   <h2>Same data, other inputs</h2>
   {{fig:inputs}}
   <p class="ask">Why can the blue network be right at 5200 without data from there?</p>
+</section>
+
+<section class="page" id="n-simple" data-title="Against a model without training">
+  <h2>Against a model without training</h2>
+  <div class="r"><div>
+    <p>The second network got two gifts at once: better <b>inputs</b>, and a <b>known law</b> \(\kappa y^+(1-y/h)\) in its output. Which one helps? We train all four combinations, and compare them with a model that nobody trains: the mixing length \(\kappa y^+\) with van Driest’s damping, at most \(0.09\,Re_\tau\).</p>
+    <table><tr><th>Inputs</th><th>Output</th><th>data up to 590</th><th>data up to 2000</th></tr>
+      <tr><td>\(y/h\), \(\ln Re_\tau\)</td><td>\(\ln(1+\nu_t^+)\)</td><td>{{v:n.raw3}}%</td><td>{{v:n.raw4}}%</td></tr>
+      <tr><td>\(y/h\), \(\ln Re_\tau\)</td><td>known law</td><td>{{v:n.law3}}%</td><td>{{v:n.law4}}%</td></tr>
+      <tr><td>\(\ln y^+\), \(y/h\)</td><td>\(\ln(1+\nu_t^+)\)</td><td>{{v:n.in3}}%</td><td>{{v:n.in4}}%</td></tr>
+      <tr><td>\(\ln y^+\), \(y/h\)</td><td>known law</td><td>{{v:n.both3}}%</td><td>{{v:n.both4}}%</td></tr>
+      <tr><td><b>mixing length</b></td><td>no network</td><td>{{v:n.mix}}%</td><td>{{v:n.mix}}%</td></tr></table>
+    <p><b>The inputs matter most.</b> Without them the known law does not help: at 5200 the network has to continue its dependence on \(Re_\tau\) beyond the data. With them the law makes the error about three times smaller.</p>
+    <p><b>The simple model is hard to beat.</b> Its error is between 1.7% and 2.4% at all Reynolds numbers of the figure (dashed line). Trained up to 590, no network is better at 5200 in the median. Trained up to 2000, two are.</p>
+  </div><aside><p>Median error of the velocity at \(Re_\tau=5200\) over 20 random starts.</p><p>The mixing length has three constants, 0.41, 26 and 0.09. They come from measurements too, but from a few numbers and not from whole profiles. The section uses it again for field inversion.</p></aside></div>
+  <div class="key">
+    <h3>To remember</h3>
+    <p>Always compare a learned model with the simple one that it is meant to replace, on data that neither of them has seen.</p>
+  </div>
 </section>
 
 <section class="page" id="n-explore" data-title="See it change">

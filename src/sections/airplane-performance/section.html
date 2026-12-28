@@ -19,7 +19,7 @@
   {{fig:forces}}
   <div class="r"><div>
     <p>We use the airplane of the section on drag: \(W=10.5\) kN, \(S=16.2\) m², \(C_{D,0}=0.027\), \(e_0=0.78\), \(K={{v:g.K}}\), \(C_{L,\max}=1.5\), and an engine with 120 kW at sea level.</p>
-  </div><aside>We made this airplane up. Its values are common for four seats.</aside></div>
+  </div><aside>We made this airplane up. Weight, wing and power are close to those of a small airplane with four seats. Its results are too good: see <a href="#n-real">the comparison with a real one</a>.</aside></div>
 </section>
 
 <section class="slide title" id="s-title" data-title="Range, climb and glide">
@@ -158,6 +158,28 @@
   </div><aside><p>In the United States the service ceiling is defined by 100 ft/min, which is 0.51 m/s.</p><p>Jet airplanes have two more limits: the Mach number at which shocks shake the wing, and the pressure of the cabin.</p></aside></div>
 </section>
 
+<section class="page" id="n-real" data-title="Against a real airplane">
+  <h2>Against a real airplane</h2>
+  <div class="r"><div>
+    <p>The Cessna 172N of 1978 has nearly the weight, the wing and the power of our airplane. How good are our results?</p>
+    <table><tr><th></th><th>our airplane</th><th>Cessna 172N</th></tr>
+      <tr><td>weight</td><td>10.5 kN</td><td>{{v:r.W}} kN</td></tr>
+      <tr><td>power at sea level</td><td>120 kW</td><td>{{v:r.P}} kW</td></tr>
+      <tr><td>largest speed at sea level</td><td>{{v:r.V}} m/s</td><td>{{v:r.v}} m/s</td></tr>
+      <tr><td>rate of climb at sea level</td><td>{{v:c.W}} m/s</td><td>{{v:r.w}} m/s</td></tr>
+      <tr><td>service ceiling</td><td>{{v:h.S}} km</td><td>{{v:r.H}} km</td></tr>
+      <tr><td>glide ratio</td><td>{{v:g.E}}</td><td>about 9</td></tr></table>
+    <p>Our airplane is better in every line. The speed is {{v:r.a}}% too high, but the climb {{v:r.b}}% and the glide ratio about {{v:r.c}}%. Climb is the <b>small difference of two large powers</b>, so an error of a few kilowatts in each of them counts much more there than in the speed.</p>
+    <p><b>What our model leaves out.</b></p>
+    <ul>
+      <li>Our propeller turns its blades to the best angle at every speed. The blades of the Cessna are fixed. They fit one speed, and in a climb the engine does not even reach its full power.</li>
+      <li>In a glide the wind turns the propeller of the Cessna, and this acts as a brake. We have no propeller drag.</li>
+      <li>The parabolic polar is too kind near stall, where part of the flow has already separated. The best climb and the least sink are close to it.</li>
+    </ul>
+  </div><aside><p>Cessna: 2300 lb, 160 hp, 125 knots, 770 ft/min, 14 200 ft, from a <a href="https://172guide.com/models/172N-78.htm">list of the data of this model</a>. Glide: 1.5 nautical miles for 1000 ft, a rule that the safety team of the FAA gives.</p><p>We did not adjust the model to these data. With \(C_{D,0}\) and \(\eta\) as free numbers one could match any two lines of the table, and learn little.</p></aside></div>
+  <div class="key"><p><b>For a real flight</b> use the handbook of the airplane. A model of this kind shows what depends on what. It is not good for a decision about a runway or a mountain.</p></div>
+</section>
+
 <section class="slide" id="s-height" data-title="Altitude and the ceiling">
   <h2>Climb falls to zero at the ceiling</h2>
   {{fig:height}}
@@ -192,7 +214,7 @@
     <p>The airplane becomes lighter on the way, so \(m\) stays in the equation. With constant \(\eta_o\) and \(L/D\) the integral gives the <b>range formula of Breguet</b>:</p>
     {{eq:breguet}}
     <p>Three groups of people work on the three factors: engines (\(\eta_o\)), aerodynamics (\(L/D\)), structures (\(m_0/m_1\)). The length \(e_f/g={{v:v.s}}\) km belongs to the fuel.</p>
-  </div><aside><p>\(m_0\) is the mass at the start, \(m_1\) at the end.</p><p>\(\eta_o\) is near 0.25 for a light airplane and between 0.35 and 0.4 for a modern airliner.</p><p>Engineers of jet engines use the fuel flow per thrust, \(c_T\) in kg/(N s). Then \(\eta_o=V/(c_Te_f)\), and \(R=\dfrac{V}{g\,c_T}\dfrac LD\ln\dfrac{m_0}{m_1}\).</p></aside></div>
+  </div><aside><p>\(m_0\) is the mass at the start, \(m_1\) at the end.</p><p>\(\eta_o\) is 0.25 to 0.3 for a light airplane and between 0.35 and 0.4 for a modern airliner.</p><p>Engineers of jet engines use the fuel flow per thrust, \(c_T\) in kg/(N s). Then \(\eta_o=V/(c_Te_f)\), and \(R=\dfrac{V}{g\,c_T}\dfrac LD\ln\dfrac{m_0}{m_1}\).</p></aside></div>
   <div class="r"><div>
     <h3>Example 4: around the world</h3>
     <p class="problem">In 1986 the Voyager flew around the world without a stop. The distance in the record is 40 212 km. It started with 4397 kg, of which 3180 kg was fuel, and landed with 48 kg of fuel. Its \(L/D\) is given as about 27. Which overall efficiency follows?</p>
@@ -227,8 +249,8 @@
     <h3>Example 5: an electric trainer</h3>
     <p class="problem">The Pipistrel Velis Electro has a mass of 600 kg, a glide ratio of 15 and batteries with 24.8 kWh. How long can it fly at 46.3 m/s (90 knots)?</p>
     <p>\(D=600(9.81)/15={{v:e.D}}\) N and \(DV={{v:e.P}}\) kW. With \(\eta_o=0.75\) the battery gives {{v:e.B}} kW. The time is \(24.8/{{v:e.B}}\) h, or <b>{{v:e.t}} minutes</b>, and the distance {{v:e.R}} km.</p>
-    <p>The manufacturer states up to 50 minutes plus a reserve. Both agree, if one remembers that the airplane also takes off and climbs, and that 15 is its best glide ratio, not that at 90 knots.</p>
-  </div><aside><p>\(\eta_o\) contains the motor, its electronics and the propeller. The value is our assumption.</p><p>Not the whole charge may be used. A battery that is nearly empty gives less power, and the rules ask for a reserve.</p></aside></div>
+    <p><b>This is an upper limit.</b> 15 is the best glide ratio, and at 90 knots the airplane does not fly at its best. The manufacturer gives 93 knots at 75% power. If this means 75% of the 57.6 kW for takeoff, the motor needs {{v:e.M}} kW, and the battery is empty after about {{v:e.m}} minutes. The stated endurance of up to 50 minutes plus a reserve must therefore belong to a lower speed.</p>
+  </div><aside><p>\(\eta_o\) contains the motor, its electronics and the propeller. The value is our assumption. For the {{v:e.m}} minutes we took 0.9 for the motor alone.</p><p>Not the whole charge may be used. A battery that is nearly empty gives less power, and the rules ask for a reserve.</p></aside></div>
 </section>
 
 <section class="slide" id="s-battery" data-title="Range with batteries">
