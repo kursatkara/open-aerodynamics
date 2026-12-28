@@ -143,6 +143,10 @@ For people and AI agents who edit this repository.
   scale of its own (Fanno flow) or an axis from `f.reach`. `check-playgrounds.js` drags every point in one move and in eight, and looks at the figure at six widths of the page.
 - `f.data` in `figure.js` gives tables that a reader can save as CSV files (format at the top of `figures.js`). The first lines, with `#`, name the model, the case and the units, and
   every column has its unit in its name. **Do not rename a column after it is published**: readers’ scripts use the names. `check-playgrounds.js` saves and reads the files.
+- `parts` in `play` (format at the top of `figures.js`) lets readers add, move, change and delete parts in the figure itself: buttons above it, a bar beside the chosen part, a list among the controls.
+  The Potential Flow Builder has it. The parameters behind it stay in the address. `path(v, set)` in `play` says how a tutorial step gets from one state to the next.
+- During a tutorial step or a run no value may jump back and forth between frames, or the figure flickers, and the figure may not move on the page from step to step (`room` in
+  `playground.js` keeps space for the longest text). `calm` in `check-playgrounds.js` tests both with a clock of its own.
 - What can be dragged also needs a control or a number field (`f.fields`). The address of a playground holds the values that differ from the first ones
   (`#AR=12&taper=0.1`), under the names of the parameters. **Do not rename a parameter or a choice after it is published**, or links to cases lose it.
 - A typed number is used on Enter or when the field is left, and a message says when it was out of range.
@@ -204,6 +208,9 @@ For people and AI agents who edit this repository.
 - A section that shows a simulation of our own has one box or aside “How this was computed”: that it is no measurement, grid, domain, start, average,
   standard error, second grid, comparison with a measurement, code. What was not done or not recorded is said so. Other pages link to it.
   `tools/numbers/trusting-a-simulation.js` compares these boxes with the commands in `tools/les` and `tools/ship`.
+- Capitals: titles of sections and playgrounds in Title Case, also where another page links to them by name; headings of pages, labels and table
+  headers begin with a capital and go on in lowercase; "Example 2" for a numbered example. Names of persons keep their capital (Pitot, Mach, Kelvin’s theorem).
+  A temperature is "in K", not "in kelvin". Only descriptions for screen readers spell units out.
 - Simple, exact words: name the flow, the method and the quantity. State the assumptions and where a theory fails. No advertising.
 - Text size and font are the same for every reader, because marks have to stay on their words. A design changes colors and paper only.
   Inside a figure `--accent` is always the orange of the main result. `check-tools.js` tests the contrast of every design.

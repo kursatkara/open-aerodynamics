@@ -16,7 +16,7 @@
   {
     "title": "A model of a jet", "level": "warm-up",
     "text": "<p>A jet with \\(D=0.8\\) m and \\(V_j=300\\) m/s has its loudest sound at \\(St=0.2\\). Find this frequency, and the one of a model with \\(D=40\\) mm at the same speed.</p>",
-    "parts": [{ "label": "full size", "unit": "Hz", "ans": 75, "tol": 0.005 }, { "label": "model", "unit": "Hz", "ans": 1500, "tol": 0.005 }],
+    "parts": [{ "label": "Full size", "unit": "Hz", "ans": 75, "tol": 0.005 }, { "label": "Model", "unit": "Hz", "ans": 1500, "tol": 0.005 }],
     "hints": ["\\(f=St\\,V_j/D\\)"],
     "solution": "<div class=\"eq\">\\[ f=\\frac{0.2(300)}{0.8}=\\mathbf{ {{v:p3.f}}}\\text{ Hz},\\qquad f_{\\text{model}}=\\frac{0.2(300)}{0.04}=\\mathbf{ {{v:p3.m}}}\\text{ Hz} \\]</div><p>To cover the full-size spectrum up to 5 kHz the microphones at the model must measure up to 100 kHz. The air absorbs much of this sound, and the data have to be corrected for it.</p>"
   },
@@ -40,7 +40,7 @@
     "title": "A quiet number of vanes", "level": "challenge",
     "graduate": true,
     "text": "<p>A fan with 22 blades runs in front of 50 vanes. Its tip Mach number is 0.6. For the first and the second tone, find the smallest \\(\\lvert m\\rvert\\) of the patterns that the blades and vanes make.</p>",
-    "parts": [{ "label": "first tone", "unit": "", "ans": 22, "tol": 0.001 }, { "label": "second tone", "unit": "", "ans": 6, "tol": 0.001 }],
+    "parts": [{ "label": "First tone", "unit": "", "ans": 22, "tol": 0.001 }, { "label": "Second tone", "unit": "", "ans": 6, "tol": 0.001 }],
     "hints": ["\\(m=nB+jV_s\\) with any whole number \\(j\\)", "For \\(n=1\\) compare \\(j=0\\) and \\(j=-1\\)."],
     "solution": "<p>First tone: \\(22\\) for \\(j=0\\) and \\(22-50=-28\\) for \\(j=-1\\). The smallest is \\(\\mathbf{22}\\), the field of the rotor alone, which turns with the rotor at a tip Mach number of 0.6. The pattern \\(-28\\) turns at \\({{v:p6.r}}\\,\\Omega\\). Both are slower than sound and decay in the duct.</p><p>Second tone: \\(44-50=-6\\), so \\(\\lvert m\\rvert=\\mathbf6\\). This pattern turns {{v:p6.r2}} times as fast as the rotor, with a tip Mach number of {{v:p6.t}}. It is not silenced by the choice of the numbers.</p>"
   }

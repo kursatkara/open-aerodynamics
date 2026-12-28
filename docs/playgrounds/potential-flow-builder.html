@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="root" content="../">
-<meta name="build" content="d1bf0b7e62">
+<meta name="build" content="58c52820f2">
 <title>Potential Flow Builder Playground · Open Aerodynamics</title>
 <link rel="canonical" href="https://kursatkara.github.io/open-aerodynamics/playgrounds/potential-flow-builder.html">
 <meta name="description" content="Interactive potential flow by superposition: drag sources, sinks, vortices and doublets in a uniform stream and see streamlines, stagnation points, dividing streamlines, half-bodies, Rankine ovals, cylinders, and walls by images.">
@@ -24,9 +24,9 @@
 <meta name="apple-mobile-web-app-title" content="Open Aerodynamics">
 <script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);var k=JSON.parse(localStorage.getItem("oa-look")||"{}");if(k.look)document.documentElement.setAttribute("data-look",k.look);if(k.lines)document.documentElement.setAttribute("data-lines",k.lines);}catch(e){}</script>
 <link rel="stylesheet" href="../assets/style.css?v=9840c278">
-<link rel="stylesheet" href="../assets/playground.css?v=25685cb6">
+<link rel="stylesheet" href="../assets/playground.css?v=496ceed7">
 </head>
-<body data-part="2" data-here="Playgrounds" data-panel="../assets/ask.js?v=a4e3c2d4" data-search="assets/search.js?v=78cd0079" data-words="assets/search-text.js?v=d3559f82">
+<body data-part="2" data-here="Playgrounds" data-panel="../assets/ask.js?v=a4e3c2d4" data-search="assets/search.js?v=78cd0079" data-words="assets/search-text.js?v=3d3eab51">
 <a class="skip" href="#main">Skip to the content</a>
 <header class="bar">
   <a class="brand" href="../index.html" aria-label="Open Aerodynamics, home"><img src="../assets/icon.svg" alt="" width="30" height="30"><span>Open Aerodynamics</span></a>
@@ -60,7 +60,7 @@
                 <button type="button" class="mini" id="pg_large" aria-pressed="false">Larger figure</button>
               </div>
             </div>
-            <div class="playsay" id="pg_say" aria-live="polite"></div>
+            <div class="playsay" id="pg_say" aria-live="polite"><p>Add elements with the buttons, or drag them from there into the flow. Click an element to change its strength or to delete it, and drag it to move it. Select any part of the figure for the equation behind it.</p></div><div class="partadd" id="pg_add"></div>
             <div class="fig" id="pg_fig">
               <div class="stage" id="pg_stage" tabindex="0" role="application" aria-label="Figure. The arrow keys move a crosshair, Enter explains the point under it with its equation, and Escape closes the explanation.">
                 <svg id="pg_svg" viewBox="0 0 1600 900" role="img" aria-label="Streamlines of a source in a uniform stream, with its stagnation point and the half-body it makes, the pressure coefficient along the body and a table of strengths"></svg>
@@ -97,7 +97,7 @@
   <div>
     <h2>Example with the first values</h2>
     <p>The dividing streamline stays open: a half-body 4.00 m wide far downstream, with a lowest C<sub>p</sub> of −0.59.</p>
-    <table class="vals"><caption>Values and their ranges</caption><thead><tr><th scope="col">Value</th><th scope="col">First</th><th scope="col" class="now" hidden>Now</th><th scope="col">Range</th></tr></thead><tbody><tr><th scope="row">Start from</th><td>Source in a stream</td><td class="now" data-is="start" hidden></td><td>Source in a stream, Rankine oval, Cylinder, Lifting cylinder, Vortex pair, Source near a wall, Vortex near a wall, Stream only, Your own</td></tr><tr><th scope="row">Free stream V<sub>∞</sub>, m/s</th><td>1</td><td class="now" data-is="V" hidden></td><td>0 to 2</td></tr><tr><th scope="row">Element to change</th><td>Element 1</td><td class="now" data-is="pick" hidden></td><td>Element 1, Element 2, Element 3, Element 4, Element 5, Element 6</td></tr><tr><th scope="row">Its kind</th><td>Source or sink</td><td class="now" data-is="kind" hidden></td><td>None, Source or sink, Vortex, Doublet</td></tr><tr><th scope="row">Its strength, m²/s (doublet m³/s)</th><td>4</td><td class="now" data-is="s" hidden></td><td>−15 to 15</td></tr><tr><th scope="row">Wall below, by images</th><td>no</td><td class="now" data-is="wall" hidden></td><td>yes, no</td></tr><tr><th scope="row">Dividing streamlines</th><td>yes</td><td class="now" data-is="divide" hidden></td><td>yes, no</td></tr></tbody></table>
+    <table class="vals"><caption>Values and their ranges</caption><thead><tr><th scope="col">Value</th><th scope="col">First</th><th scope="col" class="now" hidden>Now</th><th scope="col">Range</th></tr></thead><tbody><tr><th scope="row">Start from</th><td>Source in a stream</td><td class="now" data-is="start" hidden></td><td>Source in a stream, Rankine oval, Cylinder, Lifting cylinder, Vortex pair, Source near a wall, Vortex near a wall, Stream only, Your own</td></tr><tr><th scope="row">Free stream V<sub>∞</sub>, m/s</th><td>1</td><td class="now" data-is="V" hidden></td><td>0 to 2</td></tr><tr><th scope="row">Strength of the chosen element, m²/s (doublet m³/s)</th><td>4</td><td class="now" data-is="s" hidden></td><td>−15 to 15</td></tr><tr><th scope="row">Wall below, by images</th><td>no</td><td class="now" data-is="wall" hidden></td><td>yes, no</td></tr><tr><th scope="row">Dividing streamlines</th><td>yes</td><td class="now" data-is="divide" hidden></td><td>yes, no</td></tr></tbody></table>
     <table class="vals"><caption>Results</caption><thead><tr><th scope="col">Result</th><th scope="col">First</th><th scope="col" class="now" hidden>Now</th></tr></thead><tbody id="pg_out"><tr data-name="Free stream V_∞, m/s"><th scope="row">Free stream V<sub>∞</sub>, m/s</th><td>1.00</td><td class="now" hidden></td></tr><tr data-name="Sum of sources Λ, m²/s"><th scope="row">Sum of sources Λ, m²/s</th><td>4.00</td><td class="now" hidden></td></tr><tr data-name="Circulation Γ, m²/s"><th scope="row">Circulation Γ, m²/s</th><td>0.00</td><td class="now" hidden></td></tr><tr data-name="Stagnation points in view"><th scope="row">Stagnation points in view</th><td>1</td><td class="now" hidden></td></tr><tr data-name="Body"><th scope="row">Body</th><td>open</td><td class="now" hidden></td></tr><tr data-name="Body height, m"><th scope="row">Body height, m</th><td>4.00</td><td class="now" hidden></td></tr><tr data-name="Lowest C_p on the body"><th scope="row">Lowest C<sub>p</sub> on the body</th><td>−0.59</td><td class="now" hidden></td></tr><tr data-name="Lift in air, N/m"><th scope="row">Lift in air, N/m</th><td>0.00</td><td class="now" hidden></td></tr></tbody></table>
   </div>
 </section>
@@ -111,6 +111,6 @@
 
 <dialog class="find" id="find" aria-label="Search"><form method="dialog"><input type="search" id="q" aria-label="Search topics, pages and playgrounds" placeholder="Search topics, pages and playgrounds" autocomplete="off" spellcheck="false"><button class="btn">Close</button></form><p class="note" id="found" role="status"></p><ol id="hits"></ol></dialog>
 <script src="../assets/look.js?v=4e49a203"></script>
-<script src="../assets/play-potential-flow-builder.js?v=8db9653c"></script>
+<script src="../assets/play-potential-flow-builder.js?v=a2406056"></script>
 </body>
 </html>

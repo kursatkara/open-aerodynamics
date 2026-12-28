@@ -4,13 +4,13 @@
   "text": "<p>A wave with \\(F=10^{-4}\\) runs along a sharp cone. On an insulated wall \\(\\delta/\\ell=19.5\\) and the strongest growth is at \\(\\omega\\delta/u_e=2.4\\). With a cold wall the values are 9.95 and 1.8. Find \\(Re_x\\) of the strongest growth for both.</p>",
   "parts": [
    {
-    "label": "insulated",
+    "label": "Insulated",
     "unit": "million",
     "ans": 4.544,
     "tol": 0.02
    },
    {
-    "label": "cold",
+    "label": "Cold",
     "unit": "million",
     "ans": 9.818,
     "tol": 0.02
@@ -33,7 +33,7 @@
     "tol": 0.01
    },
    {
-    "label": "factor",
+    "label": "Factor",
     "unit": "",
     "ans": 1.929,
     "tol": 0.01
@@ -61,7 +61,7 @@
     "tol": 0.01
    },
    {
-    "label": "holes",
+    "label": "Holes",
     "unit": "per cm²",
     "ans": 636.6,
     "tol": 0.02
@@ -99,7 +99,7 @@
   "text": "<p>On a panel the turbulent heat flux is 4 times the laminar one. Take both as constant along the panel. Transition is at 40% of the length. A better wall moves it to 80%. By how many percent does the heat load fall?</p>",
   "parts": [
    {
-    "label": "reduction",
+    "label": "Reduction",
     "unit": "%",
     "ans": 42.86,
     "tol": 0.01
@@ -115,13 +115,13 @@
   "text": "<p>A second-mode wave of 3 mm length runs over a model of 0.4 m. A simulation uses 20 points per wavelength along the body, 60 points across a strip of 6 mm width, and 300 points normal to the wall. How many points are this? How many if the turbulent part, the last quarter of the length, needs points 4 times closer along the body and across?</p>",
   "parts": [
    {
-    "label": "first grid",
+    "label": "First grid",
     "unit": "million",
     "ans": 48,
     "tol": 0.02
    },
    {
-    "label": "second grid",
+    "label": "Second grid",
     "unit": "million",
     "ans": 228,
     "tol": 0.02

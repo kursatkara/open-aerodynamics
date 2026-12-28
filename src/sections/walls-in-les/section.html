@@ -4,7 +4,7 @@
   <div class="first">
   <p class="eyebrow">Turbulence and large-eddy simulation</p>
   <h1>Walls in Large-Eddy Simulation</h1>
-  <dl class="facts"><div><dt>Level</dt><dd>Graduate.</dd></div><div><dt>Before you start</dt><dd><a href="turbulent-boundary-layers.html">Turbulent boundary layers</a>: wall units, logarithmic law. Subgrid models.</dd></div><div><dt>Afterwards you can</dt><dd>choose a wall treatment, set the height that feeds a wall model, recognize a log-layer mismatch, treat rough walls, and judge an immersed boundary.</dd></div></dl>
+  <dl class="facts"><div><dt>Level</dt><dd>Graduate.</dd></div><div><dt>Before you start</dt><dd><a href="turbulent-boundary-layers.html">Turbulent Boundary Layers</a>: wall units, logarithmic law. Subgrid models.</dd></div><div><dt>Afterwards you can</dt><dd>choose a wall treatment, set the height that feeds a wall model, recognize a log-layer mismatch, treat rough walls, and judge an immersed boundary.</dd></div></dl>
   </div>
   <div class="r"><div>
     <h2>The idea</h2>
@@ -48,7 +48,7 @@
     <p><b>Errors</b> of the LES velocity act on the stress. Differentiate the logarithmic law:</p>
     {{eq:sensitivity}}
     <h3>Example 2: a velocity that is too high</h3>
-    <p class="problem">In example 1 the LES velocity is 5% too high. How large is the error of the stress?</p>
+    <p class="problem">In Example 1 the LES velocity is 5% too high. How large is the error of the stress?</p>
     <p>\(u_\tau/(\kappa U_m)={{v:e2.a}}\), so \(d\tau_w/\tau_w=\dfrac{2}{ {{v:e2.b}} }(5\%)=\mathbf{{{v:e2.t}}}\)%.</p>
   </div><aside>The drag can be no better than the velocity at \(y_m\). Even a perfect wall model cannot repair a wrong input.</aside></div>
 </section>
@@ -113,7 +113,7 @@
     {{eq:rough}}
     <p>\(k_s\) is the <b>equivalent sand roughness</b>, \(z_0\) the <b>roughness length</b>. Both describe the drag of the surface. They are not its height. A model solves directly: \(u_\tau=\kappa U_m/\ln(y_m/z_0)\), and the stress is exactly quadratic in \(U_m\).</p>
     <table class="words">
-      <tr><th>surface</th><th>\(z_0\)</th><th>\(k_s\approx30z_0\)</th></tr>
+      <tr><th>Surface</th><th>\(z_0\)</th><th>\(k_s\approx30z_0\)</th></tr>
       <tr><td>calm water, ice</td><td>about 0.0002 m</td><td>6 mm</td></tr>
       <tr><td>short grass</td><td>about 0.01 m</td><td>0.3 m</td></tr>
       <tr><td>open land with single bushes</td><td>about 0.05 m</td><td>1.5 m</td></tr>
@@ -197,7 +197,7 @@
     <p>(a) \(h=5\nu/u_\tau={{v:e6.h}}\) mm, ten layers: \(N=10\dfrac{0.50}{h^2}=\mathbf{{{v:e6.a}}}\) million, only for the lowest \(y^+=50\).<br>(b) \(h=0.5\) mm: \(N=16\dfrac{0.50}{(0.0005)^2}=\mathbf{{{v:e6.b}}}\) million.</p>
   </div><aside><p>With isotropic cubes the wall has to be modeled in nearly all engineering flows.</p><p>An octree changes the cell size by the factor two at once. Keep these jumps out of shear layers and out of the layer near the wall: eddies that cross them create noise, and the resolved stress needs a distance to adapt.</p></aside></div>
   <table class="words">
-    <tr><th>question before the run</th><th>good sign</th></tr>
+    <tr><th>Question before the run</th><th>Good sign</th></tr>
     <tr><td>Where does \(y_m\) lie in wall units, in \(\delta\) and in cells?</td><td>\(y_m^+>30\), \(y_m<0.2\delta\), three cells or more</td></tr>
     <tr><td>How many cells across \(\delta\) where the flow separates?</td><td>at least 20</td></tr>
     <tr><td>Does the drag change with \(y_m\)?</td><td>less than the error you accept</td></tr>
@@ -263,5 +263,5 @@
     <tr><td>\(\nu_w\)</td><td>eddy viscosity in the wall layer</td><td>\(h\)</td><td>cell size; in the channel figures half its height</td></tr>
   </table>
   <h3>Go further</h3>
-  <ul class="refs"><li><b>Playground:</b> <a href="../playgrounds/inside-the-wall-model.html">inside the wall model</a>.</li><li><b>Colab notebook:</b> <a href="{{notebook}}">wall models, their errors, and an immersed boundary</a>, with exercises.</li><li>S. T. Bose and G. I. Park, “Wall-modeled large-eddy simulation for complex turbulent flows,” <i>Annual Review of Fluid Mechanics</i> 50, 2018.</li><li>S. Kawai and J. Larsson, “Wall-modeling in large eddy simulation: length scales, grid resolution, and accuracy,” <i>Physics of Fluids</i> 24, 015105, 2012.</li><li>X. I. A. Yang, G. I. Park and P. Moin, “Log-layer mismatch and modeling of the fluctuating wall stress in wall-modeled large-eddy simulations,” <i>Physical Review Fluids</i> 2, 104601, 2017.</li><li>R. Mittal and J. H. Seo, “Origin and evolution of immersed boundary methods in computational fluid dynamics,” <i>Physical Review Fluids</i> 8, 100501, 2023.</li><li>B. Blocken, T. Stathopoulos and J. Carmeliet, “CFD simulation of the atmospheric boundary layer: wall function problems,” <i>Atmospheric Environment</i> 41, 2007.</li></ul>
+  <ul class="refs"><li><b>Playground:</b> <a href="../playgrounds/inside-the-wall-model.html">Inside the Wall Model</a>.</li><li><b>Colab notebook:</b> <a href="{{notebook}}">wall models, their errors, and an immersed boundary</a>, with exercises.</li><li>S. T. Bose and G. I. Park, “Wall-modeled large-eddy simulation for complex turbulent flows,” <i>Annual Review of Fluid Mechanics</i> 50, 2018.</li><li>S. Kawai and J. Larsson, “Wall-modeling in large eddy simulation: length scales, grid resolution, and accuracy,” <i>Physics of Fluids</i> 24, 015105, 2012.</li><li>X. I. A. Yang, G. I. Park and P. Moin, “Log-layer mismatch and modeling of the fluctuating wall stress in wall-modeled large-eddy simulations,” <i>Physical Review Fluids</i> 2, 104601, 2017.</li><li>R. Mittal and J. H. Seo, “Origin and evolution of immersed boundary methods in computational fluid dynamics,” <i>Physical Review Fluids</i> 8, 100501, 2023.</li><li>B. Blocken, T. Stathopoulos and J. Carmeliet, “CFD simulation of the atmospheric boundary layer: wall function problems,” <i>Atmospheric Environment</i> 41, 2007.</li></ul>
 </section>

@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="root" content="../">
-<meta name="build" content="77db2b8c2f">
+<meta name="build" content="e9889264c4">
 <title>Ice on the Wing Playground · Open Aerodynamics</title>
 <link rel="canonical" href="https://kursatkara.github.io/open-aerodynamics/playgrounds/ice-on-the-wing.html">
 <meta name="description" content="Interactive digital twin: an ensemble Kalman filter estimates the falling lift slope of an aircraft with ice and the error of its sensor from noisy readings. Change the noise, the motion of the aircraft and the freedom of the model.">
@@ -24,9 +24,9 @@
 <meta name="apple-mobile-web-app-title" content="Open Aerodynamics">
 <script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);var k=JSON.parse(localStorage.getItem("oa-look")||"{}");if(k.look)document.documentElement.setAttribute("data-look",k.look);if(k.lines)document.documentElement.setAttribute("data-lines",k.lines);}catch(e){}</script>
 <link rel="stylesheet" href="../assets/style.css?v=9840c278">
-<link rel="stylesheet" href="../assets/playground.css?v=25685cb6">
+<link rel="stylesheet" href="../assets/playground.css?v=496ceed7">
 </head>
-<body data-part="16" data-here="Playgrounds" data-panel="../assets/ask.js?v=a4e3c2d4" data-search="assets/search.js?v=78cd0079" data-words="assets/search-text.js?v=d3559f82">
+<body data-part="16" data-here="Playgrounds" data-panel="../assets/ask.js?v=a4e3c2d4" data-search="assets/search.js?v=78cd0079" data-words="assets/search-text.js?v=3d3eab51">
 <a class="skip" href="#main">Skip to the content</a>
 <header class="bar">
   <a class="brand" href="../index.html" aria-label="Open Aerodynamics, home"><img src="../assets/icon.svg" alt="" width="30" height="30"><span>Open Aerodynamics</span></a>
@@ -60,7 +60,7 @@
                 <button type="button" class="mini" id="pg_large" aria-pressed="false">Larger figure</button>
               </div>
             </div>
-            <div class="playsay" id="pg_say" aria-live="polite"></div>
+            <div class="playsay" id="pg_say" aria-live="polite"><p>Ice forms on a wing between 200 and 400 seconds. A digital twin has only noisy readings of the lift. Does it notice? Select any part of the figure for the equation behind it.</p></div>
             <div class="fig" id="pg_fig">
               <div class="stage" id="pg_stage" tabindex="0" role="application" aria-label="Figure. The arrow keys move a crosshair, Enter explains the point under it with its equation, and Escape closes the explanation.">
                 <svg id="pg_svg" viewBox="0 0 1600 900" role="img" aria-label="The estimated lift slope of a wing with ice over the time with its uncertainty, the estimated sensor error, and the difference between readings and predictions"></svg>
@@ -111,6 +111,6 @@
 
 <dialog class="find" id="find" aria-label="Search"><form method="dialog"><input type="search" id="q" aria-label="Search topics, pages and playgrounds" placeholder="Search topics, pages and playgrounds" autocomplete="off" spellcheck="false"><button class="btn">Close</button></form><p class="note" id="found" role="status"></p><ol id="hits"></ol></dialog>
 <script src="../assets/look.js?v=4e49a203"></script>
-<script src="../assets/play-ice-on-the-wing.js?v=76bd0eb4"></script>
+<script src="../assets/play-ice-on-the-wing.js?v=4c70a539"></script>
 </body>
 </html>

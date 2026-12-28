@@ -75,7 +75,7 @@
    ]
   },
   {
-   "ask": "The airplane of example 3 flies 60 m above the ground. Its vortices sink at 1.53 m/s, so after two minutes the pair would be 124 m below the ground. What is missing in this estimate?",
+   "ask": "The airplane of Example 3 flies 60 m above the ground. Its vortices sink at 1.53 m/s, so after two minutes the pair would be 124 m below the ground. What is missing in this estimate?",
    "choices": [
     {
      "text": "The image of the pair in the ground.",

@@ -249,7 +249,7 @@ The air has 220 K, and still a wall of 600 K takes up heat.
 
 ## 7. Your own data
 
-This function compares a profile from your solver with the similar solution. The heights are in meters, the temperatures in kelvin. $u_e$, $T_e$ and $\rho_e$ are the values just above the layer, not those of the inlet.
+This function compares a profile from your solver with the similar solution. The heights are in meters, the temperatures in K. $u_e$, $T_e$ and $\rho_e$ are the values just above the layer, not those of the inlet.
 """)
 
 code(r"""

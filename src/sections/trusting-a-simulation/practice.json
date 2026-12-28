@@ -26,7 +26,7 @@
   "text": "<p>Five pieces of a record give the means 0.52, 0.46, 0.50, 0.55 and 0.47. Find the mean and its standard error.</p>",
   "parts": [
    {
-    "label": "mean",
+    "label": "Mean",
     "unit": "",
     "ans": 0.5,
     "tol": 0.02
@@ -55,7 +55,7 @@
     "tol": 0.02
    },
    {
-    "label": "ratio",
+    "label": "Ratio",
     "unit": "",
     "ans": 1.8,
     "tol": 0.02
@@ -94,13 +94,13 @@
   "text": "<p>A comparison has \\(u_{\\text{num}}=0.02\\), \\(u_{\\text{input}}=0.06\\) and \\(u_D=0.03\\). Find \\(u_{\\text{val}}\\). What would it be if the input were known exactly?</p>",
   "parts": [
    {
-    "label": "now",
+    "label": "Now",
     "unit": "",
     "ans": 0.07,
     "tol": 0.02
    },
    {
-    "label": "exact input",
+    "label": "Exact input",
     "unit": "",
     "ans": 0.03605551275463989,
     "tol": 0.02
@@ -116,13 +116,13 @@
   "text": "<p>The mean pressure coefficient on a roof is \\(-1.10\\) in the simulation and \\(-0.90\\) in the tunnel, with \\(u_{\\text{val}}=0.06\\). Between which limits does the error of the model lie, with \\(k=2\\)?</p>",
   "parts": [
    {
-    "label": "lower limit",
+    "label": "Lower limit",
     "unit": "",
     "ans": -0.32,
     "tol": 0.02
    },
    {
-    "label": "upper limit",
+    "label": "Upper limit",
     "unit": "",
     "ans": -0.08,
     "tol": 0.02
