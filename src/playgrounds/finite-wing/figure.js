@@ -107,6 +107,7 @@
         if (y > 40 && y < 285 && abs(Y) < 0.76) return abs(Y) < 0.44 ? { title: 'Downwash behind the wing', tex: tx`w_\infty=2w=2\times${n(s.wash(th(Y)), 4)}\,V_\infty=${n(2 * s.wash(th(Y)), 4)}\,V_\infty`, say: 'Far behind the wing the trailing vortices reach to infinity both ways, so the downwash is twice that at the wing.' } : { title: 'Tip vortex', tex: tx`\Gamma_0=\Gamma(0)=${n(s.gam(PI / 2), 4)}\,bV_\infty,\qquad \mathrm d\Gamma_{\text{wake}}=-\frac{\mathrm d\Gamma}{\mathrm dy}\,\mathrm dy`, say: 'The vorticity leaves along the whole trailing edge, most of it near the tips. In reality this flat sheet rolls up into two vortices.' };
         return null;
       };
+      f.save('span', 'Loading along the span', ['y_over_b', 'gamma_over_bVinf', 'cl', 'induced_angle_deg', 'chord_over_b'], () => range(99, i => { const t = PI * (99 - i) / 100; return [cos(t) / 2, s.gam(t), s.cl(t), deg(s.wash(t)), s.chord(t)]; }), 'y = 0 at the middle of the wing. gamma = circulation, induced angle positive for downwash');
       terms(f, 'Prandtl’s lifting line, inviscid, no sweep, no stall, thin symmetric sections. The wake is a flat sheet and does not roll up.');
       return `α = ${fx(deg(s.al), 1)}° at the root gives CL = ${fx(v.CL, 2)}${v.twist ? `; the tips are at ${fx(deg(s.al) + v.twist, 1)}°` : ''}. Angles are from zero lift. The lifting line is good for AR above about 4 and little sweep. Profile drag is not included.`;
     }

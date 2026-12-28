@@ -154,6 +154,7 @@
         if (J.kind === 'shock') { if (z < he - tan(J.beta) * (x - xe)) return go(Me, 0, side); if (z > he - tan(J.theta) * (x - xe)) return null; return x > cross && z < tan(J.back) * (x - cross) ? go(J.M3, 0, side) : go(J.M2, -J.theta, side); }
         return z > he ? null : go(Me, 0, side);
       } };
+      f.save('nozzle', 'Along the nozzle', ['x_over_L', 'A_over_At', 'mach', 'p_over_p0', 'ptotal_over_p0'], () => cuts.flatMap(x => (x === D.xs ? [x - 1e-9, x] : [x]).map(z => { const M = D.mach(z), pt = D.total(z); return [x, D.area(x), M, pt / p0(M), pt]; })), 'p0 = total pressure of the reservoir. At a shock there are two lines with the same x, ahead of it and behind it');
       terms(f, 'quasi-one-dimensional, inviscid, γ = 1.4; no separation in the nozzle. Heights are in proportion to the areas of a plane nozzle.');
       return `${say} Inviscid and quasi-one-dimensional inside; plane waves in the jet, up to their first crossing.`;
     }

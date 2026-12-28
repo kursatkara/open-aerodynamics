@@ -268,7 +268,7 @@ V, nu, L = 10.0, 1.506e-5, 0.5
 scale = np.sqrt(nu * L / V)
 compare(y * scale, prof * V, L, V, nu, "marching solver, 20 cells");
 
-# With a file from the playground (button "Save the profile at x"):
+# With a file from the playground (button "Profile at x"):
 # import pandas as pd
 # d = pd.read_csv("flat-plate-profile.csv", comment="#")
 # compare(d["y_m"], d["u_m_s"], x=0.25, V=10.0, nu=1.506e-5, name="playground");

@@ -63,6 +63,9 @@
         if (x < 100 || x > 950 || y > 760 || y < 80) return null; const i = F.D.map((q, i) => [Math.hypot(Q(q.x, q.y)[0] - x, Q(q.x, q.y)[1] - y), i]).sort((a, b) => a[0] - b[0])[0]; if (i[0] < 26) { const q = F.D[i[1]], r = F.r[i[1]], l = F.lev[i[1]]; return { title: 'A measured point', tex: tx`r_i=y_i-\hat{y}(x_i)=${n(q.y, dg)}-${n(F.at(q.x), dg)}=${n(r, dg)}\\ h_i=${n(l, 2)},\qquad \frac{r_i}{1-h_i}=${n(r / (1 - l), dg)}`, say: 'h is the leverage, the share of a shift of this point that the curve follows. The last value is the error of a curve fitted without the point.', at: Q(q.x, q.y) }; }
         const z = X[max(0, min(230, round((x - 110) / 830 * 230)))]; return { title: 'The fitted curve', tex: tx`\hat{y}=\sum_{j=0}^{${v.d}}c_jz^j=${n(F.at(z), dg)}\\ z=\frac{x-${n(F.a, 2)}}{${n(F.b, 2)}},\qquad s_{\hat{y}}=${n(F.se(z), dg)}`, say: `At x = ${fx(z, 2)}. The blue band is ± ${fx(F.t, 2)} standard errors, 95% confidence if the model is right.`, at: Q(z, cl(F.at(z))) };
       };
+      f.save('points', 'Points and fit', [lift ? 'alpha_deg' : 'cl', lift ? 'cl' : 'cd_counts', 'fit', 'used'], () => D.map(q => [q.x, q.y, F.at(q.x), +!!q.on]), 'used = 1 for the points of the fit');
+      f.save('curve', 'Fitted curve', [lift ? 'alpha_deg' : 'cl', lift ? 'cl' : 'cd_counts'], () => X.map(x => [x, F.at(x)]));
+      f.save('errors', 'Error against degree', ['degree', 'rms_error', 'leave_one_out_error'], () => all.map((q, i) => [i, q.rms, q.loo]), lift ? 'In lift coefficient' : 'In counts of drag');
       terms(f, `independent errors of equal size. ${v.lam > -6 ? 'Penalty on all coefficients but the constant. ' : ''}Data: Ladson, NASA TM 4074, NACA 0012, Re = 6 million.`);
       return `Degree ${v.d} from ${F.m} points: error ${fx(F.rms, dg)}${unit} at the points and ${F.loo < 1e4 ? fx(F.loo, dg) + unit : 'no value'} when each point is left out.`;
     }

@@ -269,7 +269,7 @@ Y = np.linspace(0, 15, 40)
 y = Y * x / np.sqrt(rho_e * ue * x / viscosity(Te))
 compare(y, np.interp(Y, other["Y"], other["u"]) * ue, np.interp(Y, other["Y"], other["g"]) * Te, x, ue, Te, rho_e)
 
-# With a file from the playground (button "Save the profile at x"). Its lines with # hold ue, Te and the density:
+# With a file from the playground (button "Profile at x"). Its lines with # hold ue, Te and the density:
 # import pandas as pd
 # d = pd.read_csv("high-speed-plate-profile.csv", comment="#")
 # compare(d["y_m"], d["u_m_s"], d["T_K"], x, ue, Te, rho_e)

@@ -63,6 +63,7 @@
         if (x > x0 && x < X(L) && y > 60 && y < 800) { const s = max(0.05, (x - x0) / wide * L), t = s >= v.x, T = Z.skin(s, t), P = HYP.panel(Z.e, s, T, { turb: t }); return { title: `${fx(s, 1)} m from the nose, ${t ? 'turbulent' : 'laminar'}`, tex: t ? tx`St^*=\frac{0.0296}{(Re_x^*)^{1/5}Pr^{2/3}}=${n(1000 * P.St, 2)}\times10^{-3}` : tx`St^*=\frac{0.332}{\sqrt{Re_x^*}\,Pr^{2/3}}=${n(1000 * P.St, 2)}\times10^{-3}`, say: `Skin ${fx(T, 0)} K, reference temperature ${fx(P.Ts, 0)} K, heat flux ${fx(P.q / 1000, 1)} kW/m².` }; }
         return null;
       };
+      f.save('skin', 'Temperature of the skin', ['x_m', 'T_laminar_K', 'T_turbulent_K'], () => Z.lam.map((q, i) => [q[0], q[1], Z.tur[i][1]]), 'On the lower side, if the layer were laminar or turbulent from the nose on');
       terms(f, 'air with constant specific heats, reference temperature, sudden transition, radiation only. The entropy layer of the nose is left out.');
       return `The nose is at ${fx(Z.nose, 0)} K. The skin ${v.x < L ? `rises from ${fx(Z.skin(v.x, false), 0)} to ${fx(Z.skin(v.x, true), 0)} K at transition` : 'is laminar along its whole length'}.`;
     }

@@ -41,6 +41,8 @@
         if (x > 920 && y > 520) return { title: 'Final amplitude without control', tex: tx`|A|_\infty=\sqrt{\frac\sigma l}=${n(Z.free, 2)}`, say: 'With l = 0.1. In the other rows: the largest values in the last two periods, and over the whole time.' };
         return null;
       };
+      f.save('record', 'Record of the wake', ['t', 'x', 'u'], () => Z.l.filter((q, i) => i % 2 === 0).map(q => [q[0], q[1], q[3]]), 'x = real part of A, u = action. One period of the wake is 2 pi');
+      f.save('delay', 'Growth rate against delay', ['delay_periods', 'growth_rate'], () => Z.curve);
       terms(f, 'Stuart–Landau oscillator with ω = 1 (one period is 2π) and l = 0.1, force on x. It describes a wake just above its first instability.');
       return v.K === 0 ? 'No feedback: the wake keeps its amplitude.' : Z.end < 0.02 ? 'The feedback calms the wake.' : Z.end < 0.97 * Z.free ? (Z.g < 0 ? 'The oscillation is weaker and still falling, or the actuator is too weak to stop it.' : 'The oscillation is weaker, but does not stop.') : Z.end > 1.03 * Z.free ? 'The feedback feeds the oscillation: it is stronger than without control.' : 'The feedback changes the amplitude very little.';
     }

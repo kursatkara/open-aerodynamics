@@ -35,7 +35,7 @@
         { say: 'At the end of the plate the profile is wider, but it has the same shape. Every laminar plate at low speed has this profile.', set: { ...A, s: 1 } },
         { say: 'The wall is 20 K warmer than the air. The red line shows how far the heat has spread, and the right profile the temperature as a share of the 20 K.', set: { ...A, plot: 'Heat flux' } },
         { say: 'Now water at 0.5 m/s. Momentum spreads much faster than heat, so the layer of temperature is only half as thick.', set: { ...A, fluid: 'Water at 20 °C', V: 0.5, dT: 5, plot: 'Heat flux' } },
-        { say: 'Use the buttons “Save the profile” and “Save along the plate” to take the numbers with you. Choose “Own values” for the properties of your calculation.', set: A }
+        { say: 'Use the buttons “Profile at x” and “Along the plate” to take the numbers with you. Choose “Own values” for the properties of your calculation.', set: A }
       ]
     },
     make(f, v) {
@@ -62,9 +62,9 @@
       // the tables to save
       const head = says(v, Z), top = Math.max(8, 1.6 * S.dT99);
       f.data = [
-        { name: 'profile', label: 'Save the profile at x (CSV)', file: `flat-plate-profile-Rex-${h.Re.toExponential(2).replace('+', '')}`, about: [...head, `station x = ${+x.toPrecision(7)} m, Re_x = ${h.Re.toPrecision(7)}`, `c_f = ${h.cf.toPrecision(6)}, tau_w = ${h.tau.toPrecision(6)} Pa, Nu_x = ${h.Nu.toPrecision(6)}, q_w = ${h.q.toPrecision(6)} W/m2`, `delta_99 = ${h.y9.toPrecision(6)} m, delta* = ${h.ds.toPrecision(6)} m, theta = ${h.th.toPrecision(6)} m, thermal thickness = ${(S.dT99 * h.l).toPrecision(6)} m`, 'eta = y sqrt(Vinf/(nu x)), f = stream function over sqrt(nu Vinf x), dudeta and dThetadeta = derivatives with respect to eta, v = velocity away from the wall, Theta = (T - Tinf)/(Tw - Tinf)'],
+        { name: 'profile', label: 'Profile at x', file: `flat-plate-profile-Rex-${h.Re.toExponential(2).replace('+', '')}`, about: [...head, `station x = ${+x.toPrecision(7)} m, Re_x = ${h.Re.toPrecision(7)}`, `c_f = ${h.cf.toPrecision(6)}, tau_w = ${h.tau.toPrecision(6)} Pa, Nu_x = ${h.Nu.toPrecision(6)}, q_w = ${h.q.toPrecision(6)} W/m2`, `delta_99 = ${h.y9.toPrecision(6)} m, delta* = ${h.ds.toPrecision(6)} m, theta = ${h.th.toPrecision(6)} m, thermal thickness = ${(S.dT99 * h.l).toPrecision(6)} m`, 'eta = y sqrt(Vinf/(nu x)), f = stream function over sqrt(nu Vinf x), dudeta and dThetadeta = derivatives with respect to eta, v = velocity away from the wall, Theta = (T - Tinf)/(Tw - Tinf)'],
           cols: ['eta', 'y_m', 'y_over_delta99', 'u_over_Vinf', 'v_over_Vinf', 'Theta', 'f', 'dudeta', 'dThetadeta', 'u_m_s', 'v_m_s', 'T_minus_Tinf_K'], rows: () => range(161, i => { const k = Math.min(S.eta.length - 1, Math.round(top * i / 160 / S.eta[1])), e = S.eta[k], u = S.u[k], T = S.T[k], a = S.v[k] / h.R; return [e, e * h.l, e / S.d99, u, a, T, S.f[k], S.w[k], S.dT[k], u * v.V, a * v.V, T * v.dT]; }) },
-        { name: 'plate', label: 'Save along the plate (CSV)', file: `flat-plate-along-x-ReL-${Z.end.Re.toExponential(2).replace('+', '')}`, about: [...head, `Re_L = ${Z.end.Re.toPrecision(7)}, drag of both sides per meter of width = ${Z.drag.toPrecision(6)} N/m`, 'Thicknesses in m. St = q_w/(rho Vinf cp (Tw - Tinf))'],
+        { name: 'plate', label: 'Along the plate', file: `flat-plate-along-x-ReL-${Z.end.Re.toExponential(2).replace('+', '')}`, about: [...head, `Re_L = ${Z.end.Re.toPrecision(7)}, drag of both sides per meter of width = ${Z.drag.toPrecision(6)} N/m`, 'Thicknesses in m. St = q_w/(rho Vinf cp (Tw - Tinf))'],
           cols: ['x_m', 'Re_x', 'delta99_m', 'delta_star_m', 'theta_m', 'delta_thermal_m', 'c_f', 'tau_w_Pa', 'Nu_x', 'St', 'q_w_W_m2'], rows: () => range(100, i => { const q = Z.at(v.L * (i + 1) / 100); return [q.x, q.Re, q.y9, q.ds, q.th, S.dT99 * q.l, q.cf, q.tau, q.Nu, q.St, q.q]; }) }
       ];
       terms(f, 'laminar layer with constant density and viscosity, constant speed outside, wall at one temperature. No friction heating, no transition.');

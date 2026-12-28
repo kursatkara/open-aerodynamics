@@ -46,6 +46,7 @@
         if (x > 900) return { title: 'Radiated power', tex: v.kind === KIND[3] ? tx`\frac P{P_1}=4-8\frac{\sin kd}{kd}+4\frac{\sin\sqrt2kd}{\sqrt2kd}=${n(Z.W, 4)}` : v.kind === KIND[0] ? tx`P_1=\frac{4\pi A^2}{2\rho_0c_0}` : tx`\frac P{P_1}=2\left(1${v.kind === KIND[1] ? '+' : '-'}\frac{\sin kd}{kd}\right)=${n(Z.W, 4)}`, say: 'The sum over all directions.' };
         return null;
       };
+      f.save('directivity', 'Pressure around the sources', ['angle_deg', 'pressure_ratio'], () => range(361, i => [i, solve(v).at(i * RD)]), 'Far away, relative to one source');
       terms(f, 'point sources of one frequency in air at rest, without walls. Closer than 0.12 wavelengths to the center the distance is taken as 0.12.');
       return v.kind === KIND[0] ? 'One source sends the same sound in all directions.' : `Together they send ${fx(Z.W, Z.W < 0.1 ? 3 : 2)} times the power of one source, ${fx(10 * log10(Z.W), 1)} dB.`;
     }

@@ -37,6 +37,8 @@
       const h = S(v.r, -2); f.handles = [{ name: 'Reynolds number', x: h[0], y: S(v.r, lo(q.e))[1], to: x => ({ r: max(2.2, min(4, round((2.2 + (x - 1000) / 510 * 1.8) * 20) / 20)) }) }];
       const pc = e => `${fx(e, e < 10 ? 1 : 0)}%`; rows(f, 1000, 740, [['Reynolds number', fx(Re, 0), K], ['Error in velocity', pc(q.e), ORANGE]], v, Q && [['Reynolds number', fx(Q.Re, 0), K], ['Error in velocity', pc(Q.e), ORANGE]]); f.text(120, 800, inside(v) ? 'The test lies inside the training range.' : 'The test lies outside the training range.', { at: 0, size: 26, c: inside(v) ? BLUE : RED });
       f.tip = (x, y) => { if (x > 100 && x < 860 && y > 90 && y < 710) { const yp = min(Re, 10 ** ((x - 100) / 190)), i = q.R.findIndex(p => p.y >= yp), a = q.R[max(0, i)], b = q.P[max(0, i)]; return { title: `Wall distance ${fx(a.y, a.y < 10 ? 1 : 0)}`, tex: tx`\frac{dU}{dy}=\frac{1-y/Re}{1+\nu_{t}}=\frac{${n(1 - a.y / Re, 2)}}{1+${n(b.nt, 1)}}\\U=${n(b.U, 1)}`, say: `Reference: ${fx(a.U, 1)}, eddy viscosity ${fx(a.nt, 1)}.`, at: P(log10(max(1, a.y)), min(40, b.U)) }; } return null; };
+      f.save('profile', 'Velocity profiles', ['y_plus', 'U_plus_network', 'U_plus_reference', 'nu_t_plus_network', 'nu_t_plus_reference'], () => q.P.map((p, i) => [p.y, p.U, q.R[i].U, p.nt, q.R[i].nt]), 'nu_t_plus = eddy viscosity over viscosity. The reference is the model that gave the training data. It is no simulation');
+      f.save('error', 'Error against Reynolds number', ['Re_tau', 'error_percent'], () => curve(v));
       terms(f, 'Fully developed channel flow, (1 + ν_t) dU/dy = 1 − y/Re in wall units. Reference: eddy viscosity of Cess (1958).');
       return `At the Reynolds number ${fx(Re, 0)} the error in velocity is ${pc(q.e)}.`;
     }

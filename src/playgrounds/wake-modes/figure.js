@@ -64,6 +64,7 @@
         if (py < 350 && px >= 1200) return { title: 'Two coefficients', tex: tx`a_{${a + 1}}\approx\sqrt{2\lambda_{${a + 1}}}\cos\omega t\\ \sqrt{2\lambda_{${a + 1}}}=${n(sqrt(2 * S.lam[a]), 2)}`, say: 'One turn is one shedding period of 5.97 D/U. A circle means a wave that travels without changing its strength.' };
         return px > 780 && py > 380 && py < 620 ? { title: 'Coefficients over time', tex: tx`a_{${a + 1}}=${n(co(a, v.t), 2)},\qquad a_{${b + 1}}=${n(co(b, v.t), 2)}`, say: `At tU/D = ${fx(v.t, 1)}. The first two follow each other by a quarter period.` } : null;
       };
+      f.save('energy', 'Energy of the modes', ['mode', 'share_of_energy'], () => S.share.slice(0, 16).map((q, i) => [i + 1, max(0, q)]));
       terms(f, `cylinder at Re = 100, our own two-dimensional computation, kept as its mean and six harmonics.${v.noise ? ' Independent errors at every point.' : ''}${v.mean ? ' The mean was not taken off.' : ''}`);
       return `${v.r} mode${v.r === 1 ? '' : 's'}: ${fx(100 * sum(S, v.r), 1)}% of the energy, error ${fx(100 * miss(S, v), 1)}% of the fluctuation.`;
     }

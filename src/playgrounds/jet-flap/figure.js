@@ -47,6 +47,7 @@
         if (x > 1000 && y > 520) return { title: 'Two parts of the lift', tex: tx`c_l=c_\mu(\alpha+\delta)+\int_0^1\Delta c_p\,\frac{dx}c`, say: 'The push of the jet, and the pressure on the plate. Angles in radians, small.' };
         return null;
       };
+      f.save('loading', 'Pressure difference', ['x_over_c', 'delta_cp'], () => Z.load, 'delta_cp = pressure coefficient below minus above');
       terms(f, 'thin plate, jet without thickness and mixing, no friction, linear in the angles. The angles of the jet are drawn as slopes.');
       return `Lift coefficient ${fx(Z.cl, 2)}. The push of the jet is ${fx(Z.react, 2)}${Z.react > 0.005 && Z.cl > 0 ? `, so the lift is ${fx(Z.cl / Z.react, 1)} times as large` : ''}.`;
     }

@@ -66,6 +66,7 @@
         if (y > 460 || y < 45) return null; const [p, q] = back(x, y); if (p < -0.3 || p > 1.2 || abs(q) > 0.75) return null; if (hypot(p - v.xc, q - v.zc) < 0.06) return trim();
         let best = null; S.l.forEach(([X, r], i) => { if (!i) return; const d = hypot(X - p, r - abs(q)); if (!best || d < best.d) best = { d, i }; }); if (best.d < 0.12) { const [x0, r0] = S.l[best.i - 1], [x1, r1] = S.l[best.i], L = hypot(x1 - x0, r1 - r0) || 1, u = cos(a) * -(r1 - r0) / L + sin(a) * (q < 0 ? -1 : 1) * (x1 - x0) / L; return { title: 'Pressure here', tex: u < 0 ? tx`C_p=C_{p,max}\sin^2\delta=1.84\sin^2(${n(Math.asin(min(1, -u)) / rad, 0)}^\circ)=${N(C * u * u, 2)}` : tx`C_p=0`, say: u < 0 ? 'δ is the angle between the wall and the stream.' : 'This part does not see the stream.' }; } return cp();
       };
+      f.save('moment', 'Pitching moment', ['alpha_deg', 'Cm'], () => S.m, 'About the center of gravity');
       terms(f, 'modified Newtonian theory with C_{p,max} = 1.84, in the plane of symmetry; no pressure on parts out of the stream. Red arrow: drag, blue: lift.');
       return `${S.nose == null ? 'This capsule has no stable position with its nose forward' : `The capsule trims at ${fx(S.nose, 1)} degrees with a lift-to-drag ratio of ${fx(S.LD, 2)}`}. ${S.back ? 'It is also stable with its back forward.' : 'It is not stable with its back forward.'}`;
     }

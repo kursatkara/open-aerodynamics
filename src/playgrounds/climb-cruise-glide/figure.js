@@ -79,6 +79,7 @@
         if (y > 620 && y < 760) return { title: 'Path and fuel', tex: tx`\frac{\text{distance}}{\text{height}}=\frac{V+u_w}{|w|},\qquad m_f=\frac{D\,x}{\eta_oe_f}`, say: `30% of the energy of the fuel (43 MJ/kg) reaches the shaft, and the propeller passes on ${fx(100 * q.D * 1e5 / (S.fuel * ENGINE * FLY.FUEL), 0)}% of it.` };
         return { title: 'Drag polar', tex: tx`C_D=${n(v.C, 3)}+\frac{C_L^2}{\pi e_0A\!R}=${n(FLY.CD(S.p, q.CL), 4)},\qquad A\!R=${n(FLY.AR(S.p), 2)}`, say: 'e0 = 0.78 for each span. A longer wing would be heavier; the weight here does not follow it.' };
       };
+      f.save('performance', 'Power and climb against speed', ['speed_m_s', 'power_needed_W', 'power_available_W', 'climb_speed_m_s'], () => S.l.map(q => [q.V, q.R, q.A, q.w]), 'True airspeed, from the stall speed on. A negative climb speed is a sink rate');
       terms(f, 'steady flight, parabolic polar with e0 = 0.78, S = 16.2 m², CL,max = 1.5; 120 kW at sea level, falling with the density; propeller from momentum theory × 0.85.');
       if (S.stalled) return `Below the stall speed of ${fx(S.Vs, 1)} m/s. The wing cannot carry the weight.`;
       const best = S.up ? `The fastest climb is at ${fx(S.Vy, 0)} m/s, and the ceiling at this engine setting is ${fx(S.top / 1000, 1)} km.` : `The least sink is at ${fx(S.Vy, 0)} m/s, the ${v.u ? 'flattest path over the ground' : 'flattest glide'} at ${fx(S.flat, 0)} m/s.`;

@@ -93,6 +93,9 @@
         if (abs(q - b.b) < near) return front(up); if (q < t + near) return wall(up); if (q > b.b) return free(); return up ? ray(q) : wall(false);
       };
       const speed = M => 330 * M / sqrt(T0(M)); if (cone) f.flow = { inlet: [LEFT, Y - HALF + 2, wedge ? Y + HALF - 2 : Y - 3], out: FAR, at: (x, y) => { if (abs(y - Y) > HALF || (y > Y && !wedge)) return null; const z = at(x, y); return z ? [speed(z.M) * cos(z.dir), (y <= Y ? -1 : 1) * speed(z.M) * sin(z.dir)] : null; } };
+      const sheet = b => [...range(41, i => t + (b.b - t) * i / 40), b.b + 1e-7, PI / 2].map(q => { const z = b.at(q); return [deg(q), z.p, z.M, deg(z.dir)]; }), told = 'On rays from the tip, from the surface to 90 degrees. The two lines at the shock angle are behind the shock and ahead of it';
+      if (cone) f.save('cone', 'Flow over the cone', ['ray_angle_deg', 'p_over_p1', 'mach', 'flow_direction_deg'], () => sheet(cone), told);
+      if (wedge) f.save('wedge', 'Flow over the wedge', ['ray_angle_deg', 'p_over_p1', 'mach', 'flow_direction_deg'], () => sheet(wedge), told);
       terms(f, 'steady, inviscid, γ = 1.4, sharp cone (Taylor–Maccoll) and wedge (θ–β–M) at zero angle of attack. Drawn to scale. No boundary layer or base.');
       return cone && wedge ? `The shock is at ${fx(deg(cone.b), 1)}° on the cone and at ${fx(deg(wedge.b), 1)}° on the wedge; the surface pressure is ${fx(cone.pc, 2)} p₁ on the cone and ${fx(wedge.pc, 2)} p₁ on the wedge.` : cone ? `The shock of the cone is attached, at ${fx(deg(cone.b), 1)}°; that of the wedge is detached, because its largest half-angle at this Mach number is ${fx(deg(most.wedge), 1)}°.` : `Both shocks are detached: the largest half-angles at this Mach number are ${fx(deg(most.cone), 1)}° for the cone and ${fx(deg(most.wedge), 1)}° for the wedge.`;
     }

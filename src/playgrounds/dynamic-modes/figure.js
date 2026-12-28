@@ -58,6 +58,8 @@
         if (py > 400 && py < 640 && px > 780) { const t = max(0, min(END, (px - 790) / 750 * END)); return { title: `At tU/D = ${fx(t, 1)}`, tex: tx`\text{flow: }${n(real(t), 3)},\qquad\text{DMD: }${abs(S.says(t)) > 99 ? tx`\text{far off}` : n(S.says(t), 3)}`, say: t > S.end ? `DMD has seen nothing after ${fx(S.end, 1)} D/U. This is a forecast.` : 'Inside the snapshots. DMD is a fit here, not a forecast.', at: P(t, cl(S.says(t))) }; }
         return null;
       };
+      f.save('modes', 'Frequencies and growth', ['mode', 'strouhal', 'growth_rate_D_over_U', 'amplitude'], () => S.list.map((z, i) => [i + 1, z.f, z.grow, z.a]), 'Pairs of modes have opposite frequencies');
+      f.save('probe', 'Velocity at one point', ['t_U_over_D', 'flow', 'dmd'], () => T.map(t => [t, real(t), S.says(t)]), 'flow = velocity across the stream at the point of the figure, over U');
       terms(f, `cylinder at Re = 100, our own two-dimensional computation, kept as its mean and six harmonics.${v.noise ? ' Independent errors at every point.' : ''}`);
       return `DMD gives St = ${fx(abs(S.main.f), 3)} and a growth rate of ${fx(S.main.grow, 3)} U/D; the street has ${fx(Z.St, 3)} and 0.${v.dt > 0.5 / Z.St ? ' With fewer than two snapshots in a period the frequency is an alias.' : ''}`;
     }

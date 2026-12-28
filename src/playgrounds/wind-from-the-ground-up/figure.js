@@ -51,6 +51,7 @@
       row('Station, mean at 10 m', `${fx(v.U, 1)} m/s`, BLUE); if (neutral) { row('Turbulence there', `${fx(100 * S.I0, 0)}%`); row('Gust there, 3 s', `${fx(S.gust0, 1)} m/s`, RED); } y += 10;
       if (!neutral) f.text(1130, y, 'The rule for gusts holds only', { at: 0, size: 25 }).text(1130, y + 34, 'for a neutral wind.', { at: 0, size: 25 }); if (S.low) f.text(1130, 640, 'Too close to houses and trees:', { at: 0, size: 25, c: RED }).text(1130, 674, 'the law does not hold here.', { at: 0, size: 25, c: RED });
       f.tip = (X, Y) => { const s = X > 600; if (Y < 90 || Y > 690 || X < 130 || X > 1070) return null; const h = (690 - Y) / 600 * TOP, z0 = s ? S.b : S.a, u = (s ? S.si : S.st)(h); if (h <= z0) return null; return { title: `${fx(h, 0)} m above the ${s ? 'site' : 'station'}`, tex: neutral ? tx`U=\frac{u_*}{\kappa}\ln\frac{z}{z_0}=${n(u, 1)}` : tx`U=\frac{u_*}{\kappa}\left(\ln\frac{z}{z_0}-\psi\right)=${n(u, 1)}`, say: `Mean wind in m/s. Roughness length ${z0} m.`, at: (s ? B : A)(u, h) }; };
+      f.save('profiles', 'Wind profiles', ['height_m', 'station_m_s', 'site_m_s'], () => range(120, i => i + 1).filter(z => z > 1.5 * max(S.a, S.b)).map(z => [z, S.st(z), S.si(z)]), 'Mean wind speed');
       terms(f, `flat ground, logarithmic law with z₀ = ${S.a} m and ${S.b} m, the same wind at 100 m.${neutral ? ' Gust = mean + 3 rms values.' : ` Obukhov length ${S.L < 0 ? '−30' : '100'} m at both.`}`);
       return `The mean wind at the site is ${fx(S.u, 1)} m/s at ${fx(v.z, 0)} m.`;
     }

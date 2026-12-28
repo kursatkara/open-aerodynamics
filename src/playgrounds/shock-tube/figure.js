@@ -105,6 +105,7 @@
         if (x > 1105 && y > 222 && y < 590) return table[max(0, min(8, Math.round((y - 245) / 40)))](); if (x < L - 8 || x > L + W + 8) return null; const X = max(0, min(TUBE, (x - L) / W * TUBE));
         if (y > y0 - 10 && y < y1 + 10) return tell(X, t); if (y > 200 && y < 445) return tell(X, min(s.end, max(0, (Q(0, 0)[1] - y) / 235 * top / 1e3))); return y > 500 && y < 760 ? tell(X, t) : null;
       };
+      f.save('tube', 'Along the tube at this time', ['x_m', 'p_over_p1', 'T_over_T1', 'rho_over_rho1', 'u_m_s'], () => { const w = t > 0 ? wave(s)(t) : [s.x0], sharp = w.slice(-2), x = [...range(101, i => TUBE * i / 100), ...w.slice(0, -2)].filter(x => !sharp.some(q => abs(q - x) < 1e-6)); return [...x.map(q => [q, q]), ...sharp.flatMap(q => [[q, q - 1e-7], [q, q + 1e-7]])].filter(q => q[0] >= 0 && q[0] <= TUBE).sort((a, b) => a[1] - b[1]).map(([q, z]) => { const g = gasAt(s, min(TUBE - 1e-9, z), t); return [q, g.p, g.T, g.d, g.u]; }); }, [`time = ${+(t * 1e3).toPrecision(6)} ms`, 'At the shock and at the contact surface there are two lines with the same x, one for each side']);
       terms(f, 'one-dimensional, inviscid, perfect gases with constant γ, instant burst. A 10 m tube; the run stops before waves meet each other.');
       return `Mₛ = ${fx(s.Ms, 2)} from the shock tube equation. The run ends at ${fx(s.end * 1e3, 1)} ms, when ${s.head < s.meet ? 'the expansion reaches the left end' : 'the reflected shock meets the contact surface'}. Real tubes give a weaker shock, because of the walls and the time the diaphragm takes to open.`;
     }

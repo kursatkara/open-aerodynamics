@@ -135,6 +135,8 @@
         if (abs(y - Y) > HALF + 6) return null; const q = at(x, y); if (!q) return x > nose[0] && x < tail[0] && abs(y - Y) < 120 ? lift() : null; const at0 = q.S.k > 0 ? 0 : 2; return q.zone === 0 ? free() : q.zone === 3 ? wake() : face(at0 + q.zone - 1);
       };
       const speed = M => 330 * M / sqrt(T0(M)); f.flow = { inlet: [LEFT, Y - HALF + 2, Y + HALF - 2], out: FAR, at: (x, y) => { const q = at(x, y); return q ? [speed(q.M) * cos(q.dir), -q.S.k * speed(q.M) * sin(q.dir)] : null; } };
+      f.save('pressure', 'Pressure on the four sides', ['upper', 'x_over_c_from', 'x_over_c_to', 'cp', 'cp_linear'], () => range(4, i => [i < 2 ? 1 : 0, i % 2 / 2, (i % 2 + 1) / 2, s.cp[i], lin.cp[i]]), 'The pressure is constant on each of the four sides. upper = 1 on the upper surface, 0 on the lower one');
+      f.save('polar', 'Lift and drag', ['alpha_deg', 'cl', 'cd', 'cl_linear', 'cd_linear'], () => all.map(q => { const l = linear(v.M, rad(q.a), e); return [q.a, q.cl, q.cd, l.cl, l.cd]; }), 'Every whole angle up to 20 degrees at which the shocks are attached');
       terms(f, 'steady, plane, inviscid, γ = 1.4. Shock-expansion theory, with linear theory dashed. Angles are drawn to scale. No boundary layer.');
       return `c_l = ${fx(s.cl, 3)} and c_d = ${fx(s.cd, 4)}${s.cl > 1e-6 ? `, so L/D = ${fx(s.cl / s.cd, 1)}` : ''}. Linear theory gives ${fx(lin.cl, 3)} and ${fx(lin.cd, 4)}.`.replace(/c_l/, 'The lift coefficient').replace(/c_d/, 'the wave drag coefficient').replace('coefficient =', 'coefficient is').replace('coefficient =', 'coefficient is');
     }

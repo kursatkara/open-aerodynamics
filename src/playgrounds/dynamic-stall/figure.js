@@ -51,6 +51,7 @@
         if (px < 1030) return { title: 'Work of the moment in one cycle', tex: tx`\oint c_m\,d\alpha=${n(-S.z * PI * (v.a * RD) ** 2, 4)}`, say: S.z < 0 ? 'Positive: the air feeds the motion.' : 'Negative: the air damps the motion.' };
         return { title: 'Damping', tex: tx`\zeta=-\frac1{\pi\alpha_1^2}\oint c_m\,d\alpha=${n(S.z, 2)}`, say: S.vortex ? 'A vortex forms in every cycle.' : 'No vortex forms: the delayed normal force stays below its critical value.' };
       };
+      f.save('cycle', 'Forces during one cycle', ['t_over_T', 'alpha_deg', 'cn', 'cm', 'separation_x_over_c'], () => S.l.filter((q, i) => (i + 1) % 4 === 0).map(q => [q.p / 2 / PI, q.al, q.cn, q.cm, q.X]), 'T = period. cn = normal force, cm = moment about the quarter chord');
       terms(f, 'Leishman and Beddoes, short form for low speed with constants of a NACA 0012 at Mach 0.3, axis at the quarter chord. The drawing of the separated flow is a sketch.');
       return `The normal force reaches ${fx(S.cn.cn, 2)} at ${fx(S.cn.al, 1)}°. ${S.z < 0 ? 'The air feeds the motion: a small vibration would grow.' : 'The air damps the motion.'}`;
     }
