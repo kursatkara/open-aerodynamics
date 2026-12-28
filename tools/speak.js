@@ -9,7 +9,7 @@ function math(tex) {
   const raw = () => { const a = i; group(); return t.slice(a, i).join('').replace(/^\{|\}$/g, ''); };
   function one() {
     const x = t[i++]; if (x === '_') return ` sub ${group().trim()}`; if (x === "'") return ' prime';
-    if (x === '^') { const r = raw(); return ' ' + (POWER[r] || POWER[r.replace(/\\mathsf\s*/, '')] || 'to the ' + math(r)); }
+    if (x === '^') { const r = raw(); return ' ' + (POWER[r] || POWER[r.replace(/\\mathsf\s*/, '')] || 'to the ' + math(r)) + ' '; }
     if (x === '{') { i--; return group(); } if (x === '/') return ' over '; if (x === '-') return ' minus '; if (x === '=') return ' = '; if (x === '~') return ' ';
     if (x[0] !== '\\') return x; const c = x.slice(1);
     if (AFTER[c]) return ` ${group().trim()} ${AFTER[c]} `; if (PLAIN.includes(c)) return ` ${group().trim()} `; if (c === 'sqrt') return `root of ${group()}`; if (SKIP.includes(c)) return ''; if (c === 'lvert' || c === 'rvert') return '|';
