@@ -12,6 +12,7 @@ const fs = require('fs'), path = require('path'), { chromium } = require('playwr
       if (f === '404.html') await page.route(site.base + '**', r => { const g = path.join(OUT, decodeURIComponent(new URL(r.request().url()).pathname.slice(new URL(site.base).pathname.length)) || 'index.html'); return fs.existsSync(g) ? r.fulfill({ path: g, headers: { 'access-control-allow-origin': '*' } }) : r.fulfill({ status: 404 }); });
       page.on('request', r => { if (!r.url().startsWith(url) && !(f === '404.html' && r.url().startsWith(site.base)) && !/^(data|blob):/.test(r.url())) say('request to ' + r.url()); });
       await page.goto(url + f); await page.evaluate(() => window.Reader && window.Reader.ready); await page.waitForTimeout(300);
+      await page.evaluate(() => document.fonts.ready.then(() => new Promise(f => requestAnimationFrame(() => requestAnimationFrame(() => f())))));      // a busy computer may not have drawn the page yet, and wide equations are marked when it is drawn
       const r = await page.evaluate(narrow => {
         const out = [], all = s => [...document.querySelectorAll(s)], seen = {}; all('[id]').forEach(e => { if (seen[e.id]) out.push('id twice: ' + e.id); seen[e.id] = 1; });
         all('input:not([type=hidden]),select').forEach(e => { if (!e.labels.length && !e.getAttribute('aria-label')) out.push('no label: ' + e.outerHTML.slice(0, 80)); }); all('button').forEach(e => { if (!(e.textContent.trim() || e.getAttribute('aria-label'))) out.push('button without a name: ' + e.id); });
