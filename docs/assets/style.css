@@ -242,8 +242,14 @@ body.writing{-webkit-user-select:none;user-select:none;-webkit-touch-callout:non
 #live{position:fixed;left:0;top:0;width:100vw;height:100vh;z-index:20;pointer-events:none}
 .tools{flex-wrap:wrap;justify-content:center;position:fixed;z-index:32;left:0;right:0;margin:0 auto;width:max-content;bottom:calc(8px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:4px;padding:5px;background:var(--bg);border:1px solid var(--ink);box-shadow:0 3px 16px rgb(0 0 0/.2);max-width:calc(100vw - 12px)}
 .tools .btn{white-space:nowrap;height:42px;min-width:42px;padding:0 8px;border-color:transparent}.tools .btn[aria-pressed=true]{border-color:var(--ink)}
-/* one row on an iPad held upright, and the button of the color keeps its place where it would start a second row: the slide must not move when a tool is chosen */
-@media (max-width:1100px){.tools{gap:2px}}@media (max-width:1019px){body.deck:not([data-dock=l],[data-dock=r]) .tools #bColor[hidden]{display:inline-flex!important;visibility:hidden}}
+/* one row on an iPad held upright; the slide must not move when a tool is chosen, so no button comes or goes with it */
+@media (max-width:1100px){.tools{gap:2px}}
+/* the color that a tool writes with, under its picture */
+.tools .btn{position:relative}.tools :is(#tPen,#tPencil,#tHl,#tShape,#tText,#tLaser) svg{margin-bottom:6px}.tools :is(#tPen,#tPencil,#tHl,#tShape,#tText,#tLaser)::before{content:"";position:absolute;left:9px;right:9px;bottom:4px;height:5px;background:var(--now);box-shadow:0 0 0 1px var(--bg)}
+/* the name of a button under the mouse */
+@media (hover:hover) and (pointer:fine){.tools [data-tip]:hover::after{content:attr(data-tip);position:absolute;z-index:1;left:50%;transform:translateX(-50%);bottom:calc(100% + 10px);padding:6px 10px;background:var(--ink);color:var(--bg);font:600 13px/1.2 var(--f-body);white-space:nowrap;pointer-events:none;animation:tip .15s .25s both}
+body[data-dock=t] .tools [data-tip]:hover::after{bottom:auto;top:calc(100% + 10px)}body[data-dock=l] .tools [data-tip]:hover::after{bottom:auto;top:50%;left:calc(100% + 10px);transform:translateY(-50%)}body[data-dock=r] .tools [data-tip]:hover::after{bottom:auto;top:50%;left:auto;right:calc(100% + 10px);transform:translateY(-50%)}
+body:has(#pop:not([hidden])) .tools [data-tip]:hover::after,.tools.dragging [data-tip]:hover::after{content:none}}@keyframes tip{from{opacity:0}}
 .tools .sep{width:1px;height:28px;background:var(--line);margin:0 3px}.tools .posname{display:none;max-width:210px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px;color:var(--muted);padding-left:4px}@media (min-width:1240px){body:not([data-dock=l],[data-dock=r]) .tools .posname{display:block}}.tools .pos{font:14px var(--f-num);color:var(--muted);min-width:52px;text-align:center;white-space:nowrap}
 body:not(.deck) .deck-only{display:none}
 /* the toolbox at another edge of the window; --tw and --th are its width and height, set by reader.js */
@@ -256,7 +262,7 @@ body:is([data-dock=l],[data-dock=r]) .pop{bottom:auto;transform:none;top:calc(va
 body .pop.away{bottom:auto;top:calc(var(--bar) + env(safe-area-inset-top) + 6px)}body:not([data-dock=b]) .pop.away{top:auto;bottom:calc(14px + env(safe-area-inset-bottom))}
 body .tools.dragging{right:auto!important;bottom:auto!important;margin:0!important}
 body[data-drop]::after{content:"";position:fixed;z-index:31;background:var(--accent);left:0;right:0;top:0;bottom:0;pointer-events:none}body[data-drop=b]::after{top:auto;height:6px}body[data-drop=t]::after{bottom:auto;height:6px;top:var(--bar)}body[data-drop=l]::after{right:auto;width:6px}body[data-drop=r]::after{left:auto;width:6px}
-.swatch i{display:block;width:22px;height:22px;border-radius:50%;border:1px solid var(--line)}
+body.full .bar{display:none}:root:has(body.full){--bar:0px!important}
 .pop{position:fixed;z-index:33;left:50%;transform:translateX(-50%);bottom:calc(var(--th,54px) + 14px + env(safe-area-inset-bottom));background:var(--bg);border:1px solid var(--ink);box-shadow:0 3px 16px rgb(0 0 0/.2);padding:8px;display:flex;flex-wrap:wrap;gap:6px;justify-content:center;max-width:calc(100vw - 16px)}
 .pop.list{flex-direction:column;align-items:stretch;width:280px}.pop.list .btn{justify-content:flex-start;height:42px;text-align:left}
 .pop .btn.color{width:42px;height:42px;padding:0}.pop .btn.color[aria-pressed=true]{background:transparent;box-shadow:inset 0 0 0 3px var(--ink)}
@@ -270,6 +276,9 @@ body[data-drop]::after{content:"";position:fixed;z-index:31;background:var(--acc
 .opts .btn{width:42px;height:42px;padding:0;border-color:transparent}.opts .btn.text{width:auto;padding:0 12px;border-color:var(--line)}
 .opts .btn[aria-pressed=true]{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2.5px var(--ink)}.opts .btn svg{width:26px;height:26px}
 .opts .btn.color i{display:block;width:26px;height:26px;border-radius:50%}
+/* one compact strip beside its tool: groups without a visible name (they have one for screen readers) */
+.pop.strip{gap:4px;padding:7px 9px}.strip .ln{display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px}.strip .row{gap:1px}.strip .row>b{display:none}.strip .note{width:0;min-width:100%;font-size:14px;line-height:1.35}.strip .btn{width:40px;height:40px;min-width:40px}.strip .btn.text+.btn.text{margin-left:4px}.strip .btn.text{width:auto}@media (max-width:860px){.strip .btn{width:36px;min-width:36px}}
+.goto{display:flex;gap:8px;align-items:center}.goto label{display:flex;gap:8px;align-items:center;font-size:15px}.goto input{width:76px;font:16px var(--f-num);padding:7px;border:1px solid var(--line);border-radius:0;background:var(--soft);color:var(--ink)}.goto .btn{width:auto;padding:0 14px;border-color:var(--line)}
 .look{position:fixed;z-index:34;right:max(8px,env(safe-area-inset-right));top:calc(var(--bar) + env(safe-area-inset-top) + 6px);width:min(372px,calc(100vw - 16px));max-height:calc(100dvh - var(--bar) - 90px);overflow:auto;background:var(--bg);border:1px solid var(--ink);box-shadow:0 3px 16px rgb(0 0 0/.2);padding:14px 16px 16px;display:flex;flex-direction:column;gap:12px}
 .who{gap:8px;line-height:1.45}.who p{margin:0}.who b{font:600 20px/1.3 var(--f-display)}.who ul{list-style:none;margin:0;padding:8px 0 0;border-top:1px solid var(--line)}.who li a{display:block;padding:7px 0}.about .who{display:flex;flex-direction:column}.about .who ul{display:flex;flex-wrap:wrap;gap:0 24px}
 .look h2{font-size:15px;font-family:var(--f-body)}.look .set{display:flex;flex-direction:column;gap:6px}.look .seg{flex-wrap:wrap}.look .seg .btn{height:40px;flex:1 0 auto}
