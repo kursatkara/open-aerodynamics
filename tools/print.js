@@ -3,7 +3,7 @@
    a page is in the PDF (docs/assets/<slug>.map.json). export.js uses that to lay the marks over the PDF. Then builds the pages once
    more, so that they name the new files. With slugs as arguments only these sections are printed. */
 const fs = require('fs'), path = require('path'), { pathToFileURL } = require('url'), { chromium } = require('playwright'), { LETTERS } = require('./serve.js'), { PDFDocument } = require('../src/vendor/pdf-lib.min.js');
-const { site, sections, begins, reviews, folder, keyOf, OUT, build } = require('./build.js');
+const { site, sections, begins, reviews, folder, keyOf, OUT, build } = require('./build.js'), { credit, facts } = require('./credit.js');
 (async () => {
   const browser = await chromium.launch(LETTERS);
   const queue = [...sections, ...begins, ...reviews].filter(S => process.argv.length < 3 || process.argv.includes(S.slug)); const one = async S => {
@@ -17,9 +17,10 @@ const { site, sections, begins, reviews, folder, keyOf, OUT, build } = require('
         document.querySelectorAll('main a[href]').forEach(a => { a.href = new URL(a.getAttribute('href'), base).href; });
         const l = [...document.querySelectorAll('#' + kind + ' .sheet > *')]; return { n: l.length, map: Object.fromEntries(l.map(p => { const t = p.getBoundingClientRect().top; return [p.id, Object.fromEntries([...p.querySelectorAll('[data-b]')].map(b => [b.dataset.b, +(b.getBoundingClientRect().top - t).toFixed(1)]))]; })) };
       }, { kind, base: site.base + folder(S) + '/' + S.slug + '.html' }); Object.assign(map, r.map);
+      const c = await page.evaluate(credit, { kind, f: facts(site, S, `${site.base}${folder(S)}/${S.slug}.html`) }); if (c.long.length) throw new Error(`${S.slug} ${kind}: no room for the credit ${c.long}`);
       const doc = await PDFDocument.load(await page.pdf({ ...opt, printBackground: true, margin: { top: 0, right: 0, bottom: 0, left: 0 } }), { updateMetadata: false }), day = new Date(site.version[1] + 'T00:00:00Z');
       if (doc.getPageCount() !== r.n) throw new Error(`${S.slug} ${kind}: ${doc.getPageCount()} pages in the PDF, ${r.n} on the site`);
-      doc.setTitle(`${S.title}: ${kind}`); doc.setAuthor(site.author); doc.setSubject(site.name); doc.setCreator(site.base); doc.setCreationDate(day); doc.setModificationDate(day);      // the day of the release: the same pages give the same file
+      doc.setTitle(`${S.title}: ${kind}`); doc.setAuthor(site.author); doc.setSubject(`${site.name}. Text and figures: CC BY 4.0`); doc.setCreator(site.base); doc.setCreationDate(day); doc.setModificationDate(day);      // the day of the release: the same pages give the same file
       const bytes = await doc.save(); fs.writeFileSync(path.join(OUT, folder(S), `${S.slug}-${kind}.pdf`), bytes); console.log(`${folder(S)}/${S.slug}-${kind}.pdf`, r.n, 'pages', Math.round(bytes.length / 1024), 'KB'); await page.close();
     }
     fs.writeFileSync(path.join(OUT, 'assets', keyOf(S) + '.map.json'), JSON.stringify(map));
