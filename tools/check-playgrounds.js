@@ -52,7 +52,7 @@ const lib = s => load(sections.find(S => S.slug === s)).FIG, points = d => [...d
 // [slug, values, words of the warning, or null where none may stand]. The first six are the cases of finding PG-01.
 const WARN = [
   ['rotor-power', { m: 8, n: 1, R: 0.08 }, 'faster than sound'], ['rotor-power', { m: 8, n: 4, R: 0.08 }, 'blade tips'], ['rotor-power', { m: 3 }, ''],
-  ['fly-the-airplane', { V: 22 }, 'cannot fly this slowly'], ['fly-the-airplane', { V: 30, W: 13, h: 3 }, 'slowest speed here'], ['fly-the-airplane', { V: 45, h: 8 }, ''],
+  ['climb-cruise-glide', { V: 22 }, 'cannot fly this slowly'], ['climb-cruise-glide', { V: 30, W: 13, h: 3 }, 'slowest speed here'], ['climb-cruise-glide', { V: 45, h: 8 }, ''],
   ['the-tower-that-sways', { U: 100 }, 'only the part across the wind'], ['the-tower-that-sways', { U: 40 }, ''], ['low-speed-wind-tunnel', { dp: 8000 }, 'no longer incompressible'], ['low-speed-wind-tunnel', { dp: 2200 }, ''],['viscous-airfoil', { a: 18 }, 'has separated on the upper side'], ['finite-wing', { AR: 8, taper: 0.1, CL: 1.2 }, 'stall at a cl'], ['rotor-noise', { R: 0.06, M: 0.1, T: 20 }, 'cannot be built'], ['rotor-noise', { M: 0.85, T: 1, R: 0.4 }, 'Thickness noise'], ['atmospheric-entry', { V: 14, Rn: 6 }, 'Radiation'], ['converging-diverging-nozzle', { pb: 0.05, Ae: 6 }, 'separate from the wall'],
   ['viscous-airfoil', {}, null], ['finite-wing', {}, null], ['rotor-noise', {}, null], ['atmospheric-entry', {}, null], ['converging-diverging-nozzle', { pb: 1 }, null], ['converging-diverging-nozzle', { pb: 0.15 }, null]];
 // Values that a handle changes without a control or a number field for them: field names over all choices of the state after the change

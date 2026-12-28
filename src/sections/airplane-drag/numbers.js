@@ -7,7 +7,7 @@ module.exports = ({ FIG, FLY, LADSON }) => {
   { const p = B.parts[0]; put('e1.R', p.Re / 1e6, 2); put('e1.c', p.cf, 5); put('e1.F', p.F, 3); put('e1.f', p.f, 3); }
   B.parts.forEach((p, i) => { put(`b${i}.S`, p.wet, 1); put(`b${i}.R`, p.Re / 1e6, 1); put(`b${i}.c`, p.cf, 5); put(`b${i}.F`, p.F, 3); put(`b${i}.f`, p.f, 3); });
   put('b.S', B.wet, 1); put('b.c', B.clean, 3); put('b.g', B.gear, 3); put('b.m', B.leak, 3); put('b.f', B.f, 3); put('b.C', B.CD0, 4); put('b.e', B.Cfe, 4);
-  put('x.p', 100 * (0.0275 / 0.0166 - 1), 0); { const c = 0.0166 * 1.291; put('x.C', c, 4); put('x.V', (0.0275 / c) ** (1 / 3), 3); }
+  put('x.p', 100 * (0.0275 / 0.0166 - 1), 0); { const c = 0.0166 * 1.291; put('x.C', c, 4); put('x.d', 100 * (1 - c / 0.0275), 0); put('x.s', 100 * ((0.0275 / c) ** (1 / 3) - 1), 0); put('x.V', (0.0275 / c) ** (1 / 3), 3); }
   { const kr = (1 / P.e0 - 1 / 0.97) / (PI * FLY.AR(P)) - fit.k, i = 1 / 0.97 + PI * FLY.AR(P) * fit.k; put('o.k', fit.k, 5); put('o.i', i, 3); put('o.e', 1 / i, 2); put('o.r', kr, 4); put('o.m', kr / fit.k, 1); }
   [['B', REAL.B47], ['U', REAL.VUL]].forEach(([k, r]) => { put(k + '.b', r.b * FT, 1); put(k + '.S', r.S * FT ** 2, 0); put(k + '.R', r.b ** 2 / r.S, 1); put(k + '.w', r.wet * FT ** 2, 0); put(k + '.c', r.Cfe, 4); put(k + '.a', r.ARw, 2); });
   { const t = trim(0.25); put('t.h', t.hn, 4); put('t.L', t.Lt, 0); put('t.d', t.dD, 1); put('t.p', 100 * t.dD / t.D, 1); }

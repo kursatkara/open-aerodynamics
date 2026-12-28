@@ -3,7 +3,7 @@
 md(r"""
 # Range, climb and glide in Python
 
-**Open Aerodynamics** · [notes and slides](https://kursatkara.github.io/open-aerodynamics/learn/airplane-performance.html) · [playground](https://kursatkara.github.io/open-aerodynamics/playgrounds/fly-the-airplane.html)
+**Open Aerodynamics** · [notes and slides](https://kursatkara.github.io/open-aerodynamics/learn/airplane-performance.html) · [playground](https://kursatkara.github.io/open-aerodynamics/playgrounds/climb-cruise-glide.html)
 
 Kursat Kara, Oklahoma State University. Text and figures: CC BY 4.0. Code: MIT.
 

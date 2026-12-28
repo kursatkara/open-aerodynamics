@@ -801,7 +801,7 @@
   "also": [
    "service ceiling",
    "absolute ceiling",
-   "how high can an airplane fly",
+   "highest altitude",
    "flight envelope",
    "maximum altitude"
   ],
@@ -814,7 +814,7 @@
    "breguet",
    "breguet equation",
    "range equation",
-   "how far can an airplane fly",
+   "maximum range",
    "fuel burn",
    "endurance"
   ],
@@ -834,7 +834,7 @@
   "at": "airplane-performance#n-battery"
  },
  {
-  "term": "Speed to fly",
+  "term": "MacCready speed",
   "also": [
    "maccready",
    "macready",

@@ -14,7 +14,7 @@
   const OUT = [[2.3, -0.1], [1.95, 0.36], [0.85, 0.5], [0.2, 0.98], [-1, 0.93], [-1.9, 0.45], [-4.7, 0.27], [-4.8, 0.02], [-1.7, -0.38], [1.3, -0.42], [2.3, -0.1]], FIN = [[-3.9, 0.3], [-4.45, 1.25], [-4.85, 1.25], [-4.8, 0.2]];
   const CAR = { V: 39, h: 0, p: 100, W: 10.5, b: 11, C: 0.027, u: 0 }, GLIDE = { ...CAR, p: 0 };
   Play.add({
-    id: 'fly-the-airplane', name: 'Fly the airplane', theory: { solve },
+    id: 'climb-cruise-glide', name: 'Climb, cruise and glide', theory: { solve },
     params: [num('V', 'Flight speed, m/s', 39, 20, TOP, 0.5), num('p', 'Engine setting, %', 100, 0, 100, 5, [0, 100, 1]), num('h', 'Altitude, km', 0, 0, 8, 0.1), num('W', 'Weight, kN', 10.5, 7, 13, 0.1), num('b', 'Span, m', 11, 8, 18, 0.1), num('C', 'Drag at zero lift CD,0', 0.027, 0.012, 0.045, 0.001), num('u', 'Tailwind, m/s', 0, -20, 20, 1)],
     limits: [{ when: (v, f) => f.out.stalled, say: (v, f) => `The airplane cannot fly this slowly. It would need CL = ${fx(f.out.CL, 2)}, and its wing gives at most 1.5. The slowest speed here is ${fx(f.out.Vs, 1)} m/s.` }],
     play: {

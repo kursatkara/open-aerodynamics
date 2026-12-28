@@ -312,10 +312,10 @@
         {
           "slug": "airplane-drag",
           "title": "The Drag of a Whole Airplane",
-          "level": "Undergraduate, with two graduate pages",
+          "level": "Undergraduate, with four graduate pages",
           "summary": "From wetted areas to the drag polar: friction, form, wheels, gaps and lift, and what limits the ratio of lift to drag.",
           "description": "The drag of a complete airplane: notes and slides to write on, live figures, practice problems with worked solutions, a playground and a Colab notebook. Wetted area, form factors, drag build-up, NACA drag cleanup tests, drag polar, Oswald efficiency, wetted aspect ratio, trim drag and drag counts.",
-          "playground": "fly-the-airplane",
+          "playground": "climb-cruise-glide",
           "figure": "where",
           "notebook": "notebooks/airplane-drag.ipynb",
           "scripts": [
@@ -330,7 +330,7 @@
           "level": "Undergraduate, with two graduate pages",
           "summary": "What an airplane can do with its drag polar and its engine: how far it glides, how fast it climbs, how high it gets, and how far it flies on fuel or a battery.",
           "description": "Airplane performance: notes and slides to write on, live figures, practice problems with worked solutions, a playground and a Colab notebook. Glide ratio and least sink, wind, power curves, rate of climb, ceiling, stall speed, the range equation of Breguet, electric range, cruise at high Mach number, and the speed to fly between thermals.",
-          "playground": "fly-the-airplane",
+          "playground": "climb-cruise-glide",
           "figure": "forces",
           "notebook": "notebooks/airplane-performance.ipynb",
           "scripts": [
@@ -1772,8 +1772,8 @@
       "section": "lifting-line-theory"
     },
     {
-      "slug": "fly-the-airplane",
-      "title": "Fly the Airplane",
+      "slug": "climb-cruise-glide",
+      "title": "Climb, Cruise and Glide",
       "summary": "Choose the speed, the power, the weight and the height of a light airplane. See it climb, cruise or glide, and see which speed is best for what.",
       "description": "Interactive performance of a light airplane: the forces in a steady climb or glide, power available and power required over the speed, rate of climb, best glide, ceiling and range for a chosen weight, span, drag, power and altitude.",
       "image_alt": "Light airplane in a steady climb with its forces, the power that it needs and the power of its propeller over the speed, and a table with rate of climb, glide ratio and range",

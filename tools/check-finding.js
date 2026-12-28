@@ -3,7 +3,7 @@
    links to what a section builds on, progress that survives a reload, and every playground at the width of a phone. */
 const { chromium } = require('playwright'), { OUT, site, sections, begins, reviews } = require('./build.js'), { serve, LETTERS } = require('./serve.js');
 const bad = []; let done = 0; const ok = (c, t) => { done++; if (!c) bad.push(t); };
-const ASK = [['Angle of attack', 'learn/airfoil-shapes-and-forces.html#n-idea'], ['Cd', 'learn/airfoil-shapes-and-forces.html#n-coefficients'], ['glide ratio', 'learn/lifting-line-theory.html#n-level'],
+const ASK = [['Angle of attack', 'learn/airfoil-shapes-and-forces.html#n-idea'], ['Cd', 'learn/airfoil-shapes-and-forces.html#n-coefficients'], ['glide ratio', 'learn/airplane-performance.html#n-glide'],
   ['why does a wing lift', 'start/why-a-wing-lifts.html'], ['XFOIL', 'learn/viscous-inviscid-coupling.html'], ['stall', 'learn/real-airfoils.html#n-stall'], ['thin airfoil', 'learn/thin-airfoil-theory.html'],
   ['how to calculate induced drag', 'learn/downwash-and-trailing-vortices.html#n-downwash'], ['Reynolds number', 'learn/similarity-and-atmosphere.html#n-numbers']];
 (async () => {
