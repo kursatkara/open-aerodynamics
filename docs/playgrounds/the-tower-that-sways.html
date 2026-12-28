@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="root" content="../">
-<meta name="build" content="d30c383110">
+<meta name="build" content="d1d5d9e033">
 <title>The Tower That Sways Playground · Open Aerodynamics</title>
 <link rel="canonical" href="https://kursatkara.github.io/open-aerodynamics/playgrounds/the-tower-that-sways.html">
 <meta name="description" content="Interactive vortex shedding from a tall building: change height, width, shape, damping and wind, and see the critical speed, the sway and the acceleration.">
@@ -24,9 +24,9 @@
 <meta name="apple-mobile-web-app-title" content="Open Aerodynamics">
 <script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);var k=JSON.parse(localStorage.getItem("oa-look")||"{}");if(k.look)document.documentElement.setAttribute("data-look",k.look);if(k.lines)document.documentElement.setAttribute("data-lines",k.lines);}catch(e){}</script>
 <link rel="stylesheet" href="../assets/style.css?v=3d8f8c88">
-<link rel="stylesheet" href="../assets/playground.css?v=5443b35c">
+<link rel="stylesheet" href="../assets/playground.css?v=0dada149">
 </head>
-<body data-part="12" data-here="Playgrounds" data-panel="../assets/ask.js?v=a4e3c2d4" data-search="assets/search.js?v=833cba19" data-words="assets/search-text.js?v=8e004a9c">
+<body data-part="12" data-here="Playgrounds" data-panel="../assets/ask.js?v=a4e3c2d4" data-search="assets/search.js?v=833cba19" data-words="assets/search-text.js?v=e87c64a3">
 <a class="skip" href="#main">Skip to the content</a>
 <header class="bar">
   <a class="brand" href="../index.html" aria-label="Open Aerodynamics, home"><img src="../assets/icon.svg" alt="" width="30" height="30"><span>Open Aerodynamics</span></a>
@@ -68,7 +68,7 @@
                 <div class="playtip" id="pg_tip" role="status" hidden></div>
               </div>
             </div>
-            <p class="note" id="pg_note">The tower sways by 1.98 m. The critical speed is 40 m/s.</p>
+            <p class="note" id="pg_note">The vortices sway the roof by 1.98 m across the wind. The mean wind pushes it 0.21 m along the wind. The critical speed is 40 m/s.</p>
             <p class="sr" id="pg_said" role="status"></p>
             <div class="playwarn" id="pg_warn" hidden></div>
             <noscript><p class="note">The figure needs JavaScript. The values and results below do not.</p></noscript>
@@ -87,18 +87,17 @@
 <section class="playtext" id="pg_text" aria-labelledby="h-model">
   <div>
     <h2 id="h-model">Model and limits</h2>
-    <p>The model: <span id="pg_model">natural frequency 46/h, 200 kg per m³ of building, St = 0.12, side force coefficient 0.3 at all heights (an estimate for a turbulent wind), no lock-in.</span></p>
-    <p>Motion in the wind, sway across several modes and the turbulence and shear of a real city wind are left out. The numbers are for estimates and not for the design of a building.</p>
+    <p>The model: <span id="pg_model">f<sub>1</sub> = 46/h, 200 kg/m³, St = 0.12. Estimated force coefficients: 0.3 to the side at all heights, 1.3 along a wind with the exponent 0.2. No lock-in, no gusts.</span></p>
+    <p>The gusts, which push the building along and across the wind, the sway in higher modes and the flow around its neighbors are left out. The numbers are for estimates and not for the design of a building.</p>
     <h2>Compared with</h2>
     <p>Not compared with a measurement. </p>
     <p class="note">Status of the section <a href="../learn/buildings-in-the-wind.html">Buildings in the Wind</a>: <a href="../about.html#status">Research preview</a>. Its numbers were checked by calculation. It describes recent research, in part from abstracts, or uses small simulations made for this site.</p>
   </div>
   <div>
     <h2>Example with the first values</h2>
-    <p>The tower sways by 1.98 m. The critical speed is 40 m/s.</p>
+    <p>The vortices sway the roof by 1.98 m across the wind. The mean wind pushes it 0.21 m along the wind. The critical speed is 40 m/s.</p>
     <table class="vals"><caption>Values and their ranges</caption><thead><tr><th scope="col">Value</th><th scope="col">First</th><th scope="col" class="now" hidden>Now</th><th scope="col">Range</th></tr></thead><tbody><tr><th scope="row">Cross section</th><td>Square</td><td class="now" data-is="s" hidden></td><td>Square, Round</td></tr><tr><th scope="row">Height, m</th><td>230</td><td class="now" data-is="h" hidden></td><td>50 to 500</td></tr><tr><th scope="row">Width, m</th><td>24</td><td class="now" data-is="b" hidden></td><td>10 to 80</td></tr><tr><th scope="row">Wind at the roof, m/s</th><td>40</td><td class="now" data-is="U" hidden></td><td>1 to 100</td></tr><tr><th scope="row">Damping, percent of critical</th><td>1</td><td class="now" data-is="z" hidden></td><td>0.5 to 5</td></tr><tr><th scope="row">Moment in the cycle</th><td>0.2</td><td class="now" data-is="t" hidden></td><td>0 to 1</td></tr></tbody></table>
-    <table class="vals"><caption>Results</caption><thead><tr><th scope="col">Result</th><th scope="col">First</th><th scope="col" class="now" hidden>Now</th></tr></thead><tbody id="pg_out"><tr data-name="Natural frequency of the tower"><th scope="row">Natural frequency of the tower</th><td>0.200 Hz</td><td class="now" hidden></td></tr><tr data-name="Frequency of the vortices"><th scope="row">Frequency of the vortices</th><td>0.200 Hz</td><td class="now" hidden></td></tr><tr data-name="Critical speed"><th scope="row">Critical speed</th><td>40 m/s</td><td class="now" hidden></td></tr><tr data-name="Sway to one side"><th scope="row">Sway to one side</th><td>1.98 m</td><td class="now" hidden></td></tr><tr data-name="Acceleration at the roof"><th scope="row">Acceleration at the roof</th><td>3.13 m/s²</td><td class="now" hidden></td></tr></tbody></table>
-    <p class="note" id="pg_other" hidden></p>
+    <table class="vals"><caption>Results</caption><thead><tr><th scope="col">Result</th><th scope="col">First</th><th scope="col" class="now" hidden>Now</th></tr></thead><tbody id="pg_out"><tr data-name="Natural frequency of the tower"><th scope="row">Natural frequency of the tower</th><td>0.200 Hz</td><td class="now" hidden></td></tr><tr data-name="Frequency of the vortices"><th scope="row">Frequency of the vortices</th><td>0.200 Hz</td><td class="now" hidden></td></tr><tr data-name="Critical speed"><th scope="row">Critical speed</th><td>40 m/s</td><td class="now" hidden></td></tr><tr data-name="Sway across the wind, vortices"><th scope="row">Sway across the wind, vortices</th><td>1.98 m</td><td class="now" hidden></td></tr><tr data-name="Acceleration of this sway"><th scope="row">Acceleration of this sway</th><td>3.13 m/s²</td><td class="now" hidden></td></tr><tr data-name="Mean push along the wind"><th scope="row">Mean push along the wind</th><td>0.21 m</td><td class="now" hidden></td></tr></tbody></table>
   </div>
 </section>
 <section aria-labelledby="h-more">
@@ -111,6 +110,6 @@
 
 <dialog class="find" id="find" aria-label="Search"><form method="dialog"><input type="search" id="q" aria-label="Search topics, pages and playgrounds" placeholder="Search topics, pages and playgrounds" autocomplete="off" spellcheck="false"><button class="btn">Close</button></form><p class="note" id="found" role="status"></p><ol id="hits"></ol></dialog>
 <script src="../assets/look.js?v=4e49a203"></script>
-<script src="../assets/play-the-tower-that-sways.js?v=9e7076ce"></script>
+<script src="../assets/play-the-tower-that-sways.js?v=a8755775"></script>
 </body>
 </html>

@@ -552,6 +552,7 @@ function nozzle(Ae,pb,g){
   Play.add({
     id: 'low-speed-wind-tunnel', name: 'Low-speed wind tunnel',
     params: [num('dp', 'Pressure drop p₁ − p₂, Pa', 550, 0, 8000, 10, [0, 8000, 10]), num('cr', 'Contraction ratio A₁/A₂', 9, 1.5, 16, 0.5), num('a', 'α, degrees', 4, -8, 14, 0.5), { ...CODE }],
+    limits: [{ when: (v, f) => f.out.M > 0.3, say: (v, f) => `The Mach number is ${fx(f.out.M, 2)}. Above 0.3 air is no longer incompressible, and the equation used here is outside its range: with the density allowed to change, the speed is ${fx(f.out.exact, 1)} m/s and not ${fx(f.out.V, 1)} m/s.` }],
     play: {
       about: 'Set the test-section speed with the contraction and the pressure drop, read the water manometer, and turn an airfoil in the flow.',
       runs: [
@@ -608,7 +609,7 @@ function nozzle(Ae,pb,g){
       for (let y = -1; y <= hi + 1e-9; y += st) { const q = Q(0, y); f.line([q, [q[0] - 9, q[1]]], { w: 3 }).text(q[0] - 16, q[1], fx(-y, 1), { size: 22, at: 1 }); }
       if (old) [true, false].forEach(u => f.line(old.P.pts.filter(q => q.up === u).map(q => Q(q.x, -q.cp)), OLD));
       f.line(up.map(q => Q(q.x, -q.cp)), { c: BLUE }).line(lo.map(q => Q(q.x, -q.cp)), { c: RED }).text(1500, 90, 'Upper surface', { c: BLUE, size: 24, at: 1 }).text(1500, 124, 'Lower surface', { c: RED, size: 24, at: 1 });
-      const fast = s.M > 0.3, L = s.q * CHORD * P.cl, facts = (s, P) => { const L = s.q * CHORD * P.cl; return [['Test-section speed V_2', `${fx(s.V, 1)} m/s`, BLUE], ['Settling chamber V_1', `${fx(s.V1, 1)} m/s`], ['Dynamic pressure q', `${big(s.q)} Pa`], ['Mach number', fx(s.M, 3), s.M > 0.3 ? RED : K], ['Reynolds number', `${fx(s.Re / 1e6, 2)} million`], ['c_l, inviscid', fx(P.cl, 3)], ['Lift per meter of span', `${big(L).replace('-', '−')} N/m`, BLUE]]; }, big = n => Math.round(n).toString().replace(/\B(?=(\d{3})+$)/g, ',');
+      f.out = s; const fast = s.M > 0.3, L = s.q * CHORD * P.cl, facts = (s, P) => { const L = s.q * CHORD * P.cl; return [['Test-section speed V_2', `${fx(s.V, 1)} m/s`, BLUE], ['Settling chamber V_1', `${fx(s.V1, 1)} m/s`], ['Dynamic pressure q', `${big(s.q)} Pa`], ['Mach number', fx(s.M, 3), s.M > 0.3 ? RED : K], ['Reynolds number', `${fx(s.Re / 1e6, 2)} million`], ['c_l, inviscid', fx(P.cl, 3)], ['Lift per meter of span', `${big(L).replace('-', '−')} N/m`, BLUE]]; }, big = n => Math.round(n).toString().replace(/\B(?=(\d{3})+$)/g, ',');
       rows(f, 1080, 440, facts(s, P), v, old && facts(old.s, old.P));
       if (fast) wrap(f, 1080, 736, ['Above M = 0.3: air is no longer', `incompressible. V_2 reads ${fx((1 - s.V / s.exact) * 100, 1)}% low.`], { c: RED });
       if (v.dp > 0) f.flow = { at: (x, y) => { if (abs(y - Y) > H(x) + 2 || inside(x, y)) return null; const q = vel(x, y), z = 60 + 6.5 * s.V; return [q[0] * z, q[1] * z]; }, inlet: [X[0], Y - h1 + 4, Y + h1 - 4], out: X[4] };
@@ -910,10 +911,13 @@ const Find = (() => {
   function tell() {
     const w = now.warn.join('\n'); if (w !== shownWarn) { shownWarn = w; $('pg_warn').replaceChildren(...now.warn.map(t => make('p', '', t))); $('pg_warn').hidden = !w; }
     cells.is.forEach(e => put(e, written(null, now.v[e.dataset.is]))); if (now.model) put($('pg_model'), now.model);
-    const first = [...cells.out.rows], same = now.facts.length === first.length && now.facts.every((q, i) => first[i].dataset.name === q[0].trim());
-    // the names of the results can depend on the state: then the first values are not beside them
-    if (same) first.forEach((r, i) => put(r.cells[2], now.facts[i][1])); else first.forEach(r => put(r.cells[2], '–'));
-    const other = $('pg_other'); other.hidden = same || !now.facts.length; if (!other.hidden) { const t = now.facts.map(q => q[0].trim() + ': ' + q[1]).join('; '); put(other, `Now: ${t}.`); }
+    // The names of the results can depend on the state. Each present value goes to the row with its name (the second of two equal names to the second
+    // row); a result that the first values do not have gets a row of its own, below
+    const seen = {}, key = t => { const k = t.trim(); seen[k] = (seen[k] || 0) + 1; return k + '#' + seen[k]; }, left = new Map(now.facts.map(q => [key(q[0]), q])); Object.keys(seen).forEach(k => delete seen[k]);
+    [...cells.out.rows].filter(r => !r.dataset.more).forEach(r => { const k = key(r.dataset.name), q = left.get(k); put(r.cells[2], q ? q[1] : '–'); left.delete(k); });
+    const more = [...cells.out.rows].filter(r => r.dataset.more), extra = [...left.values()];
+    extra.forEach(([name, value], i) => { const r = more[i] || cells.out.appendChild(make('tr')); if (!more[i]) { r.dataset.more = '1'; const h = make('th'); h.scope = 'row'; r.append(h, make('td', '', '–'), make('td', 'now')); } put(r.cells[0], name.trim()); put(r.cells[2], value); });
+    more.slice(extra.length).forEach(r => r.remove());
   }
   // After a pause, never while a value moves: the address of the case, and the result for a screen reader
   function settle() { clearTimeout(rest); rest = setTimeout(() => { if (run || dragged) { settle(); return; } const t = [now.note, ...now.warn].join(' '); if (moved && t !== heard) $('pg_said').innerHTML = rich(t); heard = t; moved = true; keep(); }, 700); }

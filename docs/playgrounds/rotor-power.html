@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="root" content="../">
-<meta name="build" content="803acf0115">
+<meta name="build" content="8561589e20">
 <title>Rotor Power Playground · Open Aerodynamics</title>
 <link rel="canonical" href="https://kursatkara.github.io/open-aerodynamics/playgrounds/rotor-power.html">
 <meta name="description" content="Interactive momentum theory of rotors: slipstream, induced velocity, induced, profile and parasite power, longest flight and longest range for a chosen mass, rotor size, drag area and battery.">
@@ -24,9 +24,9 @@
 <meta name="apple-mobile-web-app-title" content="Open Aerodynamics">
 <script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);var k=JSON.parse(localStorage.getItem("oa-look")||"{}");if(k.look)document.documentElement.setAttribute("data-look",k.look);if(k.lines)document.documentElement.setAttribute("data-lines",k.lines);}catch(e){}</script>
 <link rel="stylesheet" href="../assets/style.css?v=3d8f8c88">
-<link rel="stylesheet" href="../assets/playground.css?v=5443b35c">
+<link rel="stylesheet" href="../assets/playground.css?v=0dada149">
 </head>
-<body data-part="14" data-here="Playgrounds" data-panel="../assets/ask.js?v=a4e3c2d4" data-search="assets/search.js?v=833cba19" data-words="assets/search-text.js?v=8e004a9c">
+<body data-part="14" data-here="Playgrounds" data-panel="../assets/ask.js?v=a4e3c2d4" data-search="assets/search.js?v=833cba19" data-words="assets/search-text.js?v=e87c64a3">
 <a class="skip" href="#main">Skip to the content</a>
 <header class="bar">
   <a class="brand" href="../index.html" aria-label="Open Aerodynamics, home"><img src="../assets/icon.svg" alt="" width="30" height="30"><span>Open Aerodynamics</span></a>
@@ -87,8 +87,8 @@
 <section class="playtext" id="pg_text" aria-labelledby="h-model">
   <div>
     <h2 id="h-model">Model and limits</h2>
-    <p>The model: <span id="pg_model">momentum theory with Glauert’s formula, κ = 1.2, solidity 0.1, blade drag 0.025. Rotors do not disturb each other. Slow descent: fit to measurements.</span></p>
-    <p>Interference between rotors and body, wind, losses of motor and battery that change with the load, and the unsteady flow of the vortex ring state are left out. The battery is counted with fixed values. A flight time is given for level flight only.</p>
+    <p>The model: <span id="pg_model">momentum theory with Glauert’s formula, κ = 1.2, solidity 0.1, blade drag 0.025. Rotors do not disturb each other, air without compressibility. Slow descent: fit to measurements.</span></p>
+    <p>The compressibility of the air at the blade tips, interference between rotors and body, wind, losses of motor and battery that change with the load, and the unsteady flow of the vortex ring state are left out. The battery is counted with fixed values. A flight time is given for level flight only.</p>
     <h2>Compared with</h2>
     <p>Not compared with a measured drone. The induced power in slow descent is <a class="inl" href="../learn/rotor-momentum-theory.html#n-climb">a fit to measurements</a> made with helicopter rotors.</p>
     <p class="note">Status of the section <a href="../learn/rotor-momentum-theory.html">How a Rotor Makes Thrust</a>: <a href="../about.html#status">Checked by calculation</a>. Results in its text were calculated a second time with separate code.</p>
@@ -97,8 +97,7 @@
     <h2>Example with the first values</h2>
     <p>The drone needs 131 W, 100% of the power in hover.</p>
     <table class="vals"><caption>Values and their ranges</caption><thead><tr><th scope="col">Value</th><th scope="col">First</th><th scope="col" class="now" hidden>Now</th><th scope="col">Range</th></tr></thead><tbody><tr><th scope="row">Forward speed, m/s</th><td>0</td><td class="now" data-is="V" hidden></td><td>0 to 25</td></tr><tr><th scope="row">Climb speed, m/s</th><td>0</td><td class="now" data-is="C" hidden></td><td>−8 to 8</td></tr><tr><th scope="row">Mass, kg</th><td>1.5</td><td class="now" data-is="m" hidden></td><td>0.5 to 8</td></tr><tr><th scope="row">Radius of a rotor, m</th><td>0.12</td><td class="now" data-is="R" hidden></td><td>0.08 to 0.35</td></tr><tr><th scope="row">Number of rotors</th><td>4</td><td class="now" data-is="n" hidden></td><td>1 to 8</td></tr><tr><th scope="row">Drag area, m²</th><td>0.015</td><td class="now" data-is="f" hidden></td><td>0.002 to 0.05</td></tr><tr><th scope="row">Battery, % of the mass</th><td>30</td><td class="now" data-is="b" hidden></td><td>10 to 60</td></tr></tbody></table>
-    <table class="vals"><caption>Results</caption><thead><tr><th scope="col">Result</th><th scope="col">First</th><th scope="col" class="now" hidden>Now</th></tr></thead><tbody id="pg_out"><tr data-name="Disk loading, N/m²"><th scope="row">Disk loading, N/m²</th><td>81</td><td class="now" hidden></td></tr><tr data-name="Power now"><th scope="row">Power now</th><td>131 W</td><td class="now" hidden></td></tr><tr data-name="Power in hover"><th scope="row">Power in hover</th><td>131 W</td><td class="now" hidden></td></tr><tr data-name="Flight time now"><th scope="row">Flight time now</th><td>29 min</td><td class="now" hidden></td></tr><tr data-name="Longest level flight"><th scope="row">Longest level flight</th><td>11 m/s, 40 min</td><td class="now" hidden></td></tr><tr data-name="Longest level range"><th scope="row">Longest level range</th><td>17 m/s, 33 km</td><td class="now" hidden></td></tr></tbody></table>
-    <p class="note" id="pg_other" hidden></p>
+    <table class="vals"><caption>Results</caption><thead><tr><th scope="col">Result</th><th scope="col">First</th><th scope="col" class="now" hidden>Now</th></tr></thead><tbody id="pg_out"><tr data-name="Disk loading, N/m²"><th scope="row">Disk loading, N/m²</th><td>81</td><td class="now" hidden></td></tr><tr data-name="Blade tip speed"><th scope="row">Blade tip speed</th><td>75 m/s, Mach 0.22</td><td class="now" hidden></td></tr><tr data-name="Power now"><th scope="row">Power now</th><td>131 W</td><td class="now" hidden></td></tr><tr data-name="Power in hover"><th scope="row">Power in hover</th><td>131 W</td><td class="now" hidden></td></tr><tr data-name="Flight time now"><th scope="row">Flight time now</th><td>29 min</td><td class="now" hidden></td></tr><tr data-name="Longest level flight"><th scope="row">Longest level flight</th><td>11 m/s, 40 min</td><td class="now" hidden></td></tr><tr data-name="Longest level range"><th scope="row">Longest level range</th><td>17 m/s, 33 km</td><td class="now" hidden></td></tr></tbody></table>
   </div>
 </section>
 <section aria-labelledby="h-more">
@@ -111,6 +110,6 @@
 
 <dialog class="find" id="find" aria-label="Search"><form method="dialog"><input type="search" id="q" aria-label="Search topics, pages and playgrounds" placeholder="Search topics, pages and playgrounds" autocomplete="off" spellcheck="false"><button class="btn">Close</button></form><p class="note" id="found" role="status"></p><ol id="hits"></ol></dialog>
 <script src="../assets/look.js?v=4e49a203"></script>
-<script src="../assets/play-rotor-power.js?v=a954c805"></script>
+<script src="../assets/play-rotor-power.js?v=d8bd4a6b"></script>
 </body>
 </html>

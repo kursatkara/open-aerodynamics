@@ -409,24 +409,27 @@ const AF=(()=>{
    sway(o)                a building as one oscillator that is pushed across the wind by the vortices:
                           o = { h, b, U, zeta, rhob, st, cl }: damping ratio, mean density of the building, force coefficient of the vortices.
                           Returns f1, fs (shedding), Uc (critical speed), Sc = 4 pi zeta m/(rho b^2), y (amplitude), acc = (2 pi fs)^2 y, peak = y at U = Uc
-   Both are first estimates: the same force at all heights, no feedback of the motion on the vortices. */
+     lean(o)                how far the roof of the same building moves downwind in the mean wind, m: o = { h, b, U, a, rhob, cf }, a wind with the
+                          exponent a and a motion that grows linearly with the height
+   All are first estimates: the same force at all heights, no feedback of the motion on the vortices. */
 const BLUFF = (() => {
-  const { PI, sqrt } = Math, RHO = 1.25, SHAPES = { square: { cd: 2.1, st: 0.12 }, round: { cd: 1.2, st: 0.2 } }, first = h => 46 / h;
+  const { PI, sqrt } = Math, RHO = 1.25, SHAPES = { square: { cd: 2.1, st: 0.12, cf: 1.3 }, round: { cd: 1.2, st: 0.2, cf: 0.7 } }, first = h => 46 / h;
   const base = ({ h, b, U, a, cf }) => { const F = 0.5 * RHO * U * U * b * h * cf / (1 + 2 * a); return { F, M: F * h * (1 + 2 * a) / (2 + 2 * a) }; };
   function sway({ h, b, U, zeta = 0.01, rhob = 200, st = 0.12, cl = 0.3, f1 = first(h) }) {
     const m = rhob * b * b, at = u => { const fs = st * u / b, r = fs / f1; return 0.5 * RHO * u * u * b * cl / (m * (2 * PI * f1) ** 2) / sqrt((1 - r * r) ** 2 + (2 * zeta * r) ** 2); }, fs = st * U / b, Uc = f1 * b / st, y = at(U);
     return { f1, fs, Uc, Sc: 4 * PI * zeta * m / (RHO * b * b), y, acc: (2 * PI * fs) ** 2 * y, peak: at(Uc), at };
   }
-  return { RHO, SHAPES, first, base, sway };
+  function lean({ h, b, U, a = 0.2, rhob = 200, cf = 1.3, f1 = first(h) }) { return 0.5 * RHO * U * U * cf * b * h / (2 + 2 * a) / (rhob * b * b * h / 3 * (2 * PI * f1) ** 2); }
+  return { RHO, SHAPES, first, base, sway, lean };
 })();
 
 (function () {
   const { K, BLUE, ORANGE, RED, GRAY, range, fx, num, terms, OLD, tx, n } = Play.kit, { max, min, sin, cos, PI, round, abs } = Math;
   /* ---------- the tower that sways ---------- */
   /* A tower as one oscillator with the natural frequency 46/h. The vortices push it across the wind with the frequency St U/b (BLUFF.sway). */
-  const FORM = { Square: 'square', Round: 'round' }, solve = v => BLUFF.sway({ h: v.h, b: v.b, U: v.U, zeta: v.z / 100, st: BLUFF.SHAPES[FORM[v.s]].st }), BASE = { s: 'Square', h: 230, b: 24, U: 40, z: 1, t: 0.2 };
+  const FORM = { Square: 'square', Round: 'round' }, solve = v => BLUFF.sway({ h: v.h, b: v.b, U: v.U, zeta: v.z / 100, st: BLUFF.SHAPES[FORM[v.s]].st }), lean = v => BLUFF.lean({ h: v.h, b: v.b, U: v.U, cf: BLUFF.SHAPES[FORM[v.s]].cf }), BASE = { s: 'Square', h: 230, b: 24, U: 40, z: 1, t: 0.2 };
   Play.add({
-    id: 'the-tower-that-sways', name: 'The tower that sways', theory: { solve },
+    id: 'the-tower-that-sways', name: 'The tower that sways', theory: { solve, lean },
     params: [{ name: 's', label: 'Cross section', v: 'Square', of: Object.keys(FORM) }, num('h', 'Height, m', 230, 50, 500, 10), num('b', 'Width, m', 24, 10, 80, 1), num('U', 'Wind at the roof, m/s', 40, 1, 100, 1), num('z', 'Damping, percent of critical', 1, 0.5, 5, 0.1), num('t', 'Moment in the cycle', 0.2, 0, 1, 0.01)],
     play: {
       about: 'Find the wind that makes the tower sway.', still: true, glide: ['h', 'b', 'U', 'z', 't'],
@@ -446,23 +449,24 @@ const BLUFF = (() => {
         { say: 'Now choose a damping and a width that keep the acceleration below 0.1 m/s² for all winds up to 45 m/s. People feel less than this.', set: { ...BASE, U: 45, z: 2 } }
       ]
     },
+    limits: [{ when: (v, f) => f.out.lean > f.out.y, say: (v, f) => `At ${fx(v.U, 0)} m/s the vortices are not the main load. The mean wind alone pushes the roof ${fx(f.out.lean, 2)} m downwind, and gusts, which are left out, move it further. The sway of ${fx(f.out.y, f.out.y < 0.1 ? 3 : 2)} m is only the part across the wind.` }],
     make(f, v) {
-      const S = solve(v), O = v.ref && solve(v.ref), s = 56, cx = 190, cy = 330, st = BLUFF.SHAPES[FORM[v.s]].st, lam = 0.8 * s / st, off = min(46, 160 * S.y / v.b * 3) * sin(2 * PI * (v.t - 0.25)), top = cy + off;
+      const S = solve(v), D = lean(v), O = v.ref && solve(v.ref), s = 56, cx = 190, cy = 330, st = BLUFF.SHAPES[FORM[v.s]].st, lam = 0.8 * s / st, off = min(46, 160 * S.y / v.b * 3) * sin(2 * PI * (v.t - 0.25)), top = cy + off;
       f.text(60, 40, 'From above', { at: 0, size: 30 }).text(60, 72, `the wind at the roof, ${fx(v.U, 0)} m/s`, { at: 0, size: 24 });
       for (const y of [200, 330, 460]) f.arrow([40, y], [110, y], { c: GRAY, w: 4 });
       for (let k = -1; k < 5; k++) for (const side of [0, 1]) { const x = cx + s * 0.9 + lam * (k + v.t + side / 2); if (x < cx + s * 0.9 || x > 720) continue; const g = min(1, 0.45 + (x - cx) / 420), r = 34 * g, y = cy + (side ? 1 : -1) * (40 + 14 * g), dir = side ? -1 : 1, c = side ? RED : BLUE; f.line(range(41, i => { const a = dir * (i / 40) * 3.4 * PI, q = r * (1 - i / 48); return [x + q * cos(a), y + q * sin(a)]; }), { c, w: 4 }); }
       const pts = v.s === 'Round' ? range(49, i => [cx + s / 2 * cos(i * PI / 24), top + s / 2 * sin(i * PI / 24)]) : [[cx - s / 2, top - s / 2], [cx + s / 2, top - s / 2], [cx + s / 2, top + s / 2], [cx - s / 2, top + s / 2], [cx - s / 2, top - s / 2]];
       f.line(pts, { fill: 'soft', c: K, w: 5 }); f.line([[cx - 70, cy], [cx + 70, cy]], { c: GRAY, w: 2, dash: 'dot' });
       const lim = f.reach(2, max(S.peak, O ? O.peak : 0, 0.05) * 1.15), dl = lim < 1 ? 3 : lim < 10 ? 2 : 1, A = f.axes({ x: 880, y: 110, w: 640, h: 430, xr: [0, 100], yr: [0, lim], xt: range(6, i => 20 * i), yt: range(5, i => lim * i / 4), dx: 0, dy: dl, xl: '', yl: '' }), us = range(401, i => 0.25 * i);
-      f.text(880, 72, 'Sway to one side, m', { at: 0, size: 26 }).text(1520, 610, 'wind at the roof, m/s', { at: 1, size: 26 });
+      f.text(880, 72, 'Sway across the wind, from the vortices, m', { at: 0, size: 26 }).text(1520, 610, 'wind at the roof, m/s', { at: 1, size: 26 });
       if (O) f.within(A, us.map(u => [u, O.at(u)]), 0, lim, OLD); f.within(A, us.map(u => [u, S.at(u)]), 0, lim, { c: ORANGE, w: 5 }, y => fx(y, dl)); if (S.Uc <= 100) f.line([A(S.Uc, 0), A(S.Uc, lim)], { c: GRAY, w: 2, dash: 'dash' }); const p = A(v.U, min(lim, S.y)); f.dot(p, { c: K, r: 11 });
       f.handles = [{ name: 'wind speed', x: p[0], y: p[1], to: X => ({ U: max(1, min(100, round((X - 880) / 6.4))) }) }];
       const row = (x, y, a, b, c = K) => f.fact(a, b).text(x, y, a, { at: 0, size: 26 }).text(x + 610, y, b, { at: 1, size: 34, c });
       row(60, 610, 'Natural frequency of the tower', `${fx(S.f1, 3)} Hz`); row(60, 676, 'Frequency of the vortices', `${fx(S.fs, 3)} Hz`, abs(S.fs / S.f1 - 1) < 0.05 ? RED : K); row(60, 742, 'Critical speed', `${fx(S.Uc, 0)} m/s`, BLUE);
-      row(910, 676, 'Sway to one side', `${fx(S.y, S.y < 0.1 ? 3 : 2)} m`, ORANGE); row(910, 742, 'Acceleration at the roof', `${fx(S.acc, S.acc < 0.1 ? 3 : 2)} m/s²`, S.acc > 0.1 ? RED : K);
+      row(910, 676, 'Sway across the wind, vortices', `${fx(S.y, S.y < 0.1 ? 3 : 2)} m`, ORANGE); row(910, 742, 'Acceleration of this sway', `${fx(S.acc, S.acc < 0.1 ? 3 : 2)} m/s²`, S.acc > 0.1 ? RED : K); row(910, 808, 'Mean push along the wind', `${fx(D, D < 0.1 ? 3 : 2)} m`); f.out = { y: S.y, lean: D };
       f.tip = (a, b) => { if (a > 870 && a < 1525 && b > 100 && b < 545) { const u = max(0.5, (a - 880) / 6.4); return { title: `${fx(u, 0)} m/s`, tex: tx`f_s=St\,\frac{U}{b}=${n(st * u / v.b, 3)}`, say: `In Hz. The sway is ${fx(S.at(u), 2)} m.`, at: A(u, min(lim, S.at(u))) }; } if (a < 740 && b > 100 && b < 545) return { title: 'Critical speed', tex: tx`U_c=\frac{f_1\,b}{St}=${n(S.Uc, 0)}`, say: 'In m/s. The vortices then have the natural frequency of the tower.', at: [cx, top] }; return null; };
-      terms(f, `natural frequency 46/h, 200 kg per m³ of building, St = ${st}, side force coefficient 0.3 at all heights (an estimate for a turbulent wind), no lock-in.`);
-      return `The tower sways by ${fx(S.y, 2)} m. The critical speed is ${fx(S.Uc, 0)} m/s.`;
+      terms(f, `f₁ = 46/h, 200 kg/m³, St = ${st}. Estimated force coefficients: 0.3 to the side at all heights, ${BLUFF.SHAPES[FORM[v.s]].cf} along a wind with the exponent 0.2. No lock-in, no gusts.`);
+      return `The vortices sway the roof by ${fx(S.y, 2)} m across the wind. The mean wind pushes it ${fx(D, 2)} m along the wind. The critical speed is ${fx(S.Uc, 0)} m/s.`;
     }
   });
 })();
@@ -741,10 +745,13 @@ const Find = (() => {
   function tell() {
     const w = now.warn.join('\n'); if (w !== shownWarn) { shownWarn = w; $('pg_warn').replaceChildren(...now.warn.map(t => make('p', '', t))); $('pg_warn').hidden = !w; }
     cells.is.forEach(e => put(e, written(null, now.v[e.dataset.is]))); if (now.model) put($('pg_model'), now.model);
-    const first = [...cells.out.rows], same = now.facts.length === first.length && now.facts.every((q, i) => first[i].dataset.name === q[0].trim());
-    // the names of the results can depend on the state: then the first values are not beside them
-    if (same) first.forEach((r, i) => put(r.cells[2], now.facts[i][1])); else first.forEach(r => put(r.cells[2], '–'));
-    const other = $('pg_other'); other.hidden = same || !now.facts.length; if (!other.hidden) { const t = now.facts.map(q => q[0].trim() + ': ' + q[1]).join('; '); put(other, `Now: ${t}.`); }
+    // The names of the results can depend on the state. Each present value goes to the row with its name (the second of two equal names to the second
+    // row); a result that the first values do not have gets a row of its own, below
+    const seen = {}, key = t => { const k = t.trim(); seen[k] = (seen[k] || 0) + 1; return k + '#' + seen[k]; }, left = new Map(now.facts.map(q => [key(q[0]), q])); Object.keys(seen).forEach(k => delete seen[k]);
+    [...cells.out.rows].filter(r => !r.dataset.more).forEach(r => { const k = key(r.dataset.name), q = left.get(k); put(r.cells[2], q ? q[1] : '–'); left.delete(k); });
+    const more = [...cells.out.rows].filter(r => r.dataset.more), extra = [...left.values()];
+    extra.forEach(([name, value], i) => { const r = more[i] || cells.out.appendChild(make('tr')); if (!more[i]) { r.dataset.more = '1'; const h = make('th'); h.scope = 'row'; r.append(h, make('td', '', '–'), make('td', 'now')); } put(r.cells[0], name.trim()); put(r.cells[2], value); });
+    more.slice(extra.length).forEach(r => r.remove());
   }
   // After a pause, never while a value moves: the address of the case, and the result for a screen reader
   function settle() { clearTimeout(rest); rest = setTimeout(() => { if (run || dragged) { settle(); return; } const t = [now.note, ...now.warn].join(' '); if (moved && t !== heard) $('pg_said').innerHTML = rich(t); heard = t; moved = true; keep(); }, 700); }

@@ -838,10 +838,13 @@ const Find = (() => {
   function tell() {
     const w = now.warn.join('\n'); if (w !== shownWarn) { shownWarn = w; $('pg_warn').replaceChildren(...now.warn.map(t => make('p', '', t))); $('pg_warn').hidden = !w; }
     cells.is.forEach(e => put(e, written(null, now.v[e.dataset.is]))); if (now.model) put($('pg_model'), now.model);
-    const first = [...cells.out.rows], same = now.facts.length === first.length && now.facts.every((q, i) => first[i].dataset.name === q[0].trim());
-    // the names of the results can depend on the state: then the first values are not beside them
-    if (same) first.forEach((r, i) => put(r.cells[2], now.facts[i][1])); else first.forEach(r => put(r.cells[2], '–'));
-    const other = $('pg_other'); other.hidden = same || !now.facts.length; if (!other.hidden) { const t = now.facts.map(q => q[0].trim() + ': ' + q[1]).join('; '); put(other, `Now: ${t}.`); }
+    // The names of the results can depend on the state. Each present value goes to the row with its name (the second of two equal names to the second
+    // row); a result that the first values do not have gets a row of its own, below
+    const seen = {}, key = t => { const k = t.trim(); seen[k] = (seen[k] || 0) + 1; return k + '#' + seen[k]; }, left = new Map(now.facts.map(q => [key(q[0]), q])); Object.keys(seen).forEach(k => delete seen[k]);
+    [...cells.out.rows].filter(r => !r.dataset.more).forEach(r => { const k = key(r.dataset.name), q = left.get(k); put(r.cells[2], q ? q[1] : '–'); left.delete(k); });
+    const more = [...cells.out.rows].filter(r => r.dataset.more), extra = [...left.values()];
+    extra.forEach(([name, value], i) => { const r = more[i] || cells.out.appendChild(make('tr')); if (!more[i]) { r.dataset.more = '1'; const h = make('th'); h.scope = 'row'; r.append(h, make('td', '', '–'), make('td', 'now')); } put(r.cells[0], name.trim()); put(r.cells[2], value); });
+    more.slice(extra.length).forEach(r => r.remove());
   }
   // After a pause, never while a value moves: the address of the case, and the result for a screen reader
   function settle() { clearTimeout(rest); rest = setTimeout(() => { if (run || dragged) { settle(); return; } const t = [now.note, ...now.warn].join(' '); if (moved && t !== heard) $('pg_said').innerHTML = rich(t); heard = t; moved = true; keep(); }, 700); }

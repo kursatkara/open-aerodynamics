@@ -188,7 +188,7 @@
   "compared": "Not compared with a measurement. It is a model equation."
  },
  "rotor-power": {
-  "missing": "Interference between rotors and body, wind, losses of motor and battery that change with the load, and the unsteady flow of the vortex ring state are left out. The battery is counted with fixed values. A flight time is given for level flight only.",
+  "missing": "The compressibility of the air at the blade tips, interference between rotors and body, wind, losses of motor and battery that change with the load, and the unsteady flow of the vortex ring state are left out. The battery is counted with fixed values. A flight time is given for level flight only.",
   "compared": "Not compared with a measured drone. The induced power in slow descent is [[a fit to measurements|rotor-momentum-theory#n-climb]] made with helicopter rotors."
  },
  "blade-design": {
@@ -256,7 +256,7 @@
   "compared": "The results are compared with our own solution and with formulas, not with a measurement."
  },
  "the-tower-that-sways": {
-  "missing": "Motion in the wind, sway across several modes and the turbulence and shear of a real city wind are left out. The numbers are for estimates and not for the design of a building.",
+  "missing": "The gusts, which push the building along and across the wind, the sway in higher modes and the flow around its neighbors are left out. The numbers are for estimates and not for the design of a building.",
   "compared": "Not compared with a measurement. "
  },
  "a-street-in-the-wind": {

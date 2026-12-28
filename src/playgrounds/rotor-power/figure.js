@@ -1,5 +1,5 @@
 (function () {
-  const { K, BLUE, RED, GREEN, ORANGE, GRAY, BODY, range, fx, num, whole, terms, rows, OLD, tx, n } = Play.kit, { sqrt, max, min, abs, PI, cos, sin, atan2, hypot, round } = Math, RHO = 1.225, G0 = 9.81;
+  const { K, BLUE, RED, GREEN, ORANGE, GRAY, BODY, range, fx, num, whole, terms, rows, OLD, tx, n } = Play.kit, { sqrt, max, min, abs, PI, cos, sin, atan2, hypot, round } = Math, RHO = 1.225, G0 = 9.81, SOUND = 340.3;
   /* ---------- a drone with v.n rotors in steady flight with the speed V and the climb speed C: momentum theory after Glauert ---------- */
   const KAP = 1.2, SIG = 0.1, CD = 0.025, CL = 0.71, kept = new Map();      // CL = mean lift coefficient of the blades in hover: it sets the tip speed
   function point(v, V, C) {
@@ -35,8 +35,10 @@
         { say: 'At 24 m/s the drag of the body takes most of the power, and the drone leans forward.', set: { ...CAM, V: 24 } }
       ]
     },
+    // the tip of the blade that advances into the wind; above about Mach 0.7 shocks begin to form there
+    limits: [{ when: (v, f) => f.out.M > 0.7, say: (v, f) => `To carry this weight the blade tips would have to move at ${fx(f.out.vt, 0)} m/s, ${f.out.M > 1 ? 'faster than sound' : `up to Mach ${fx(f.out.M, 2)}`}. ${f.out.M > 1 ? 'No propeller works like this.' : 'Shocks and noise begin there.'} The model leaves out the compressibility of the air, so the power is too low and the flight time too long. Take larger rotors, more of them, or less mass.` }],
     make(f, v) {
-      const S = solve(v), Q = v.ref && solve(v.ref), q = S.now, cx = 350, cy = 250, L = 150, al = q.al, co = cos(al), si = sin(al), P = (a, b) => [cx + a * co - b * si, cy - a * si - b * co];      // a along the disk (to the rear), b along the thrust
+      const S = solve(v), Q = v.ref && solve(v.ref), q = S.now; f.out = { vt: q.vt, M: (q.vt + abs(q.X)) / SOUND }; const cx = 350, cy = 250, L = 150, al = q.al, co = cos(al), si = sin(al), P = (a, b) => [cx + a * co - b * si, cy - a * si - b * co];      // a along the disk (to the rear), b along the thrust
       f.text(60, 40, 'One rotor from the side, flight to the left', { at: 0, size: 28 });
       // slipstream: velocities relative to the drone, air comes from the left with V and from above with C
       const u0 = q.X, vh = q.vh, path = a => { let x = a, z = 0; const o = [[a, 0]], down = q.N + q.vi, h = 0.03; for (let i = 0; i < 90; i++) { const s = i * h, g = 1 + s / sqrt(1 + s * s), w = q.N + q.vi * g, sp = hypot(u0, w) || 1e-6; const c = a / sqrt(abs(g) || 1); x = c + (u0 / (abs(w) < 0.15 * vh ? 0.15 * vh : w)) * -z; z -= h * w / max(sp, 0.3 * vh); o.push([x, z]); if (z < -2.2 || x > 3.4 || z > 1.3) break; } return o; };
@@ -54,14 +56,14 @@
       const lim = f.reach(1, max(1.35 * S.h.P, 1.15 * max(0, q.P), Q ? 1.35 * Q.h.P : 0)), t = Play.kit.nice(lim / 5), B = f.axes({ x: 910, y: 80, w: 600, h: 320, xr: [0, 25], yr: [0, lim], xt: [0, 5, 10, 15, 20, 25], yt: range(12, i => i * t).filter(a => a <= lim), dx: 0, dy: 0, xl: '', yl: '' }), C = (l, g, o) => f.within(B, l.map(a => [a.V, g(a)]), 0, lim, o);
       f.text(910, 30, 'Power, W, over the speed, m/s', { at: 0, size: 28 }); if (v.C === 0) { const k = S.far.P / S.far.V, e = min(25, lim / k); f.line([B(0, 0), B(e, e * k)], { c: GREEN, w: 2.5, dash: 'dash' }); } if (Q) C(Q.l, a => a.P, OLD);
       C(S.l, a => a.ind, { c: BLUE, w: 3 }); C(S.l, a => a.prof, { c: GRAY, w: 3 }); C(S.l, a => a.par, { c: RED, w: 3, dash: 'dash' }); C(S.l, a => a.P, { c: ORANGE, w: 5.5 }); if (v.C === 0) f.dot(B(S.far.V, S.far.P), { c: GREEN, w: 10 }); if (q.P >= 0 && q.P <= lim) f.dot(B(v.V, q.P), { c: ORANGE, w: 14 });
-      const min_ = s => (s === null ? 'level flight only' : fx(s / 60, 0) + ' min'), facts = S => [['Disk loading, N/m²', fx(S.now.DL, 0)], ['Power now', S.now.P > 0 ? fx(S.now.P, 0) + ' W' : 'none, windmill', ORANGE], ['Power in hover', fx(S.h.P, 0) + ' W'], ['Flight time now', min_(S.t), ORANGE], ['Longest level flight', `${fx(S.end.V, 0)} m/s, ${min_(S.E / S.end.P)}`], ['Longest level range', `${fx(S.far.V, 0)} m/s, ${fx(S.E / S.far.P * S.far.V / 1000, 0)} km`, GREEN]]; rows(f, 960, 520, facts(S), v, Q && facts(Q));
+      const min_ = s => (s === null ? 'level flight only' : fx(s / 60, 0) + ' min'), facts = S => [['Disk loading, N/m²', fx(S.now.DL, 0)], ['Blade tip speed', `${fx(S.now.vt, 0)} m/s, Mach ${fx(S.now.vt / SOUND, 2)}`], ['Power now', S.now.P > 0 ? fx(S.now.P, 0) + ' W' : 'none, windmill', ORANGE], ['Power in hover', fx(S.h.P, 0) + ' W'], ['Flight time now', min_(S.t), ORANGE], ['Longest level flight', `${fx(S.end.V, 0)} m/s, ${min_(S.E / S.end.P)}`], ['Longest level range', `${fx(S.far.V, 0)} m/s, ${fx(S.E / S.far.P * S.far.V / 1000, 0)} km`, GREEN]]; rows(f, 960, 516, facts(S), v, Q && facts(Q));
       f.tip = (px, py) => {
         if (px < 880 && py < 610) return { title: 'Induced velocity', tex: tx`v_h=\sqrt{\frac{T}{2\rho A}}=${n(q.vh, 2)}\,\text{m/s}\\ v_i=${n(q.vi, 2)}\,\text{m/s}`, say: q.ring ? 'Momentum theory does not hold here. The value comes from a fit to measurements.' : 'In forward flight v follows from Glauert’s formula.' };
         if (px < 880) return { title: 'Parts of the power', tex: tx`P=\kappa Tv_i+P_0(1+4.65\mu^2)+Dv`, say: `With a climb, the weight times the climb speed is added: ${fx(q.up, 0)} W.` };
         if (py < 440) { const V = max(0, min(25, (px - 910) / 24)), a = point(v, V, v.C); return { title: `At ${fx(V, 1)} m/s`, tex: tx`P=${n(a.ind, 0)}+${n(a.prof, 0)}+${n(a.par, 0)}${a.up ? (a.up > 0 ? '+' : '') + n(a.up, 0) : ''}=${n(a.P, 0)}\,\text{W}`, say: 'Induced, blade drag, body drag' + (a.up ? ', climb.' : '.') }; }
         return { title: 'Energy of the battery', tex: tx`E=${n(v.b / 100 * v.m, 2)}\,\text{kg}\cdot200\,\text{Wh/kg}\cdot0.7=${n(S.E / 3600, 0)}\,\text{Wh}`, say: '70% of the energy reaches the shafts, and the battery is emptied completely.' };
       };
-      terms(f, 'momentum theory with Glauert’s formula, κ = 1.2, solidity 0.1, blade drag 0.025. Rotors do not disturb each other. Slow descent: fit to measurements.');
+      terms(f, 'momentum theory with Glauert’s formula, κ = 1.2, solidity 0.1, blade drag 0.025. Rotors do not disturb each other, air without compressibility. Slow descent: fit to measurements.');
       return q.P <= 0 ? 'The air that streams up drives the rotors: windmill state. They take no power. The makers of drones set much lower limits for the descent.' : q.ring ? 'The drone sinks into its own wake: vortex ring state. The numbers are only a rough guide here.' : `The drone needs ${fx(q.P, 0)} W, ${fx(100 * q.P / S.h.P, 0)}% of the power in hover.`;
     }
   });

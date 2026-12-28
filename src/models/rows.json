@@ -130,9 +130,7 @@
    "not": "Friction drag, stall",
    "error": "Measured lift slopes are usually a few percent below the lattice",
    "next": "Panel or RANS methods for the whole airplane",
-   "play": [
-    "finite-wing"
-   ],
+   "play": [],
    "from": {
     "vortex-lattice-and-swept-wings#n-idea": [
      "a thin wing, small angles, no friction, no separation",
@@ -271,9 +269,7 @@
    "not": "The boundary layer, and so buffet and the separation behind a strong shock",
    "error": "On a finer grid the drag at Mach 0.87 grows by about 15%. Not compared with a measurement",
    "next": "RANS. A turbulent layer usually stays attached up to about Mach 1.3 ahead of the shock",
-   "play": [
-    "compressibility-corrections"
-   ],
+   "play": [],
    "from": {
     "transonic-flow#n-transonic": [
      "The model has no boundary layer and holds for thin sections and weak shocks. On a finer grid the drag at Mach 0.87 grows by about 15%"
@@ -298,6 +294,8 @@
     "oblique-shocks-expansion-fans"
    ],
    "from": {
+    "normal-shock-waves#n-relations": [],
+    "oblique-shocks-expansion-waves#n-normal": [],
     "isentropic-flow#n-gas": [
      "below about 800 K its specific heats are nearly constant"
     ],
@@ -470,7 +468,7 @@
    "ask": "Power of a rotor in hover",
    "model": "Momentum theory with a figure of merit",
    "needs": "Thrust, disk area, density, figure of merit",
-   "range": "Hover, climb and level flight. In vertical descent only down to about {{v:rotor-momentum-theory/vr1}} times the induced velocity in hover",
+   "range": "Hover, climb, level flight, and a vertical descent faster than \\(2v_h\\), twice the induced velocity in hover. In a slower descent only a fit to measurements helps, and between about {{v:rotor-momentum-theory/vr1}} and \\({{v:rotor-momentum-theory/vr2}}\\,v_h\\) the descent is unstable",
    "not": "The shape of the blades, loads and noise",
    "error": "The result is as good as the figure of merit: about 0.75 to 0.8 for full-size helicopters, 0.5 to 0.65 for small propellers",
    "next": "<a href=\"#blade-thrust\">Blade elements</a>",
@@ -483,6 +481,7 @@
      "and reach about 0.5 to 0.65"
     ],
     "rotor-momentum-theory#n-climb": [
+     "If the descent is slower than \\(2v_h\\)",
      "a vertical descent is unstable"
     ]
    }
@@ -588,7 +587,7 @@
    "needs": "Shape of the ship, wind over the deck with its turbulence, a long average",
    "range": "Mean velocities with wind from ahead",
    "not": "Limits for a landing. Our own ship is a set of boxes in a uniform wind",
-   "error": "A published simulation of a simple frigate shape and its wind-tunnel test: mean velocities within about 3% with wind from ahead, clear differences at 45°. Our two meshes agree at {{v:wind-over-the-deck/m.q}}% of the points",
+   "error": "A published simulation of a simple frigate shape and its wind-tunnel test: mean velocities within about 3% with wind from ahead, clear differences at 45°. Our two meshes agree at {{v:wind-over-the-deck/m.q}}% of the points, but at the landing spot the headwind is {{v:wind-over-the-deck/m.ua}} or {{v:wind-over-the-deck/m.ub}} and the downwash {{v:wind-over-the-deck/m.wa}} or {{v:wind-over-the-deck/m.wb}} times the wind ahead",
    "next": "Ship and rotor computed together, tests at sea",
    "play": [
     "flight-deck",

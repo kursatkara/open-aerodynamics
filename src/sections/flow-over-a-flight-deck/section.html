@@ -110,7 +110,7 @@
     <p>On the centerline the flow reattaches at \(x_r={{v:xr}}\,H\). The fastest reversed flow has {{v:umin}}% of \(U\). Measurements at sea on a training vessel of the U.S. Naval Academy with a hangar step of 1.5 m gave \(1.5\) to \(2.0\,H\) in one campaign and about \(2.1\,H\) in another. A real deck is not a clean block: the width of the hangar, its rounded edges, rails and the wind at sea all change the length.</p>
     <p class="problem"><b>Example 2.</b> Where does the flow of our simulation reattach on a ship with a hangar of 6 m?</p>
     <p>\({{v:xrb}}(6)={{v:xrm}}\) m behind the door. The deck is 27 m long, and a landing spot in its middle, 13.5 m behind the door, lies ahead of this point, below the shear layer.</p>
-  </div></div>
+  </div><aside><p><b>Example 2 can turn out the other way.</b> With the \(1.5\) to \(2.1\,H\) measured at sea the flow reattaches 9 to 12.6 m behind the door, and the landing spot lies <b>behind</b> this point.</p><p>Our simulation alone does not settle it.</p></aside></div>
 </section>
 
 <section class="slide" id="s-top" data-title="Seen from above">
@@ -150,15 +150,15 @@
   <div class="r"><div>
     <p>On the last \(2H\) of the way three things change together:</p>
     <ul>
-      <li><b>Headwind.</b> It falls from \({{v:u.o}}\,U\) to \({{v:u.i}}\,U\). Lift and drag fall. The helicopter sinks and drifts toward the hangar.</li>
-      <li><b>Downwash.</b> It grows to \({{v:w.i}}\,U\) at the center and \({{v:w.m}}\,U\) beside it. The angle of attack of all blades falls.</li>
+      <li><b>Headwind.</b> It falls from \({{v:u.o}}\,U\) to \({{v:u.i}}\,U\), on a finer mesh to \({{v:u.f}}\,U\). Lift and drag fall. The helicopter sinks and drifts toward the hangar.</li>
+      <li><b>Downwash.</b> It grows to \({{v:w.i}}\,U\) at the center (finer mesh: \({{v:w.f}}\,U\)) and \({{v:w.m}}\,U\) beside it. The angle of attack of all blades falls.</li>
       <li><b>Fluctuations.</b> Beside the ship the wind was steady. Now the headwind varies with \({{v:su}}\%\) of \(U\) and the vertical wind with \({{v:sw}}\%\).</li>
     </ul>
     <p class="problem"><b>Example 3.</b> \(U=15\) m/s, about 29 knots. What does the pilot feel at the landing spot?</p>
     <p>The headwind has fallen by \(\mathbf{ {{v:p.du}} }\) m/s and the air descends with \(\mathbf{ {{v:p.w}} }\) m/s, as if the wind blew {{v:p.eps}}° downward:</p>
     {{eq:angle}}
     <p>On top of it the vertical wind changes with a standard deviation of {{v:p.sw}} m/s. The section on <a href="blade-element-theory.html">blade elements</a> shows how a vertical gust changes the thrust. The pilot answers with the collective lever, again and again.</p>
-  </div></div>
+  </div><aside><p><b>Two meshes.</b> The figure and Example 3 use the coarser of our two. On the finer one the headwind falls by {{v:p.duf}} m/s, not by {{v:p.du}}, and the air descends with {{v:p.wf}} m/s. So uncertain is such a simulation at one point.</p><p>The next section <a href="wind-over-the-deck.html#n-mesh">compares the meshes</a>.</p></aside></div>
 </section>
 
 <section class="slide" id="s-pilot" data-title="What the pilot meets">

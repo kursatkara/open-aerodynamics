@@ -40,6 +40,8 @@
 .playwarn{border-left:4px solid var(--bad);background:color-mix(in srgb,var(--bad) 7%,transparent);padding:8px 14px;font-size:15.5px;display:flex;flex-direction:column;gap:6px}.playwarn[hidden]{display:none}.playwarn p{margin:0}
 /* the model, its limits and the values as text */
 .playtext{display:grid;grid-template-columns:minmax(0,1fr);gap:24px 48px;align-items:start}.playtext>div{display:flex;flex-direction:column;gap:10px;min-width:0}.playtext p{margin:0;overflow-wrap:break-word}.playtext h2:not(:first-child){margin-top:14px}
+/* .vals in style.css is a grid of sliders; here it is a table */
+table.vals{display:table}
 .vals caption{text-align:left;font-weight:600;font-size:14px;padding:8px 0 4px}.vals th[scope=row]{font:inherit;color:inherit;font-weight:400}.vals td{font-family:var(--f-num);overflow-wrap:break-word}.vals th[scope=col]{font-size:13px}
 @media (min-width:1000px){.playtext{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}}
 #pg_large{display:none}
