@@ -86,7 +86,7 @@
           "level": "Undergraduate, with two graduate pages",
           "summary": "When a model in a tunnel tells the truth about an airplane, and what the air is like where the airplane flies.",
           "description": "Dimensional analysis, Reynolds and Mach numbers, and the standard atmosphere: notes and slides to write on, live figures, practice problems with worked solutions and a Colab notebook. Buckingham’s theorem, pressure and density altitude, equivalent airspeed, and cryogenic wind tunnels.",
-          "playground": "low-speed-wind-tunnel",
+          "playground": "standard-atmosphere",
           "figure": "atmos",
           "notebook": "notebooks/similarity-and-atmosphere.ipynb",
           "scripts": [
@@ -1700,6 +1700,17 @@
       "scripts": [
         "core.js",
         "quasi1d.js"
+      ]
+    },
+    {
+      "slug": "standard-atmosphere",
+      "title": "Standard Atmosphere",
+      "summary": "Climb to 85 km on a cold or a hot day. See temperature, pressure, density, speed of sound and viscosity change, what an altimeter shows, and how fast an airplane has to fly.",
+      "description": "Interactive U.S. Standard Atmosphere, 1976, up to 85 km: temperature, pressure, density, speed of sound, viscosity and mean free path at any altitude, warmer and colder days, pressure and density altitude, and true and equivalent airspeed.",
+      "image_alt": "Temperature, pressure, density, speed of sound and viscosity of the air against altitude up to 85 km, and a table with the state of the air, the altitudes and the airspeeds",
+      "section": "similarity-and-atmosphere",
+      "scripts": [
+        "atmosphere.js"
       ]
     },
     {

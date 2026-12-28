@@ -65,7 +65,7 @@ const FLOWMAP = (function () {
 const THUMBS = (() => {
   const { sin, cos, PI, max, min, abs, hypot } = Math, T = 6, NS = 'http://www.w3.org/2000/svg';
   const PLAN = {
-    'low-speed-wind-tunnel': 'tube 0-3 40', 'pitot-tube-venturi': 'tube 0-4 40', 'potential-flow-builder': 'tube 1-10 45', 'lifting-cylinder': 'tube 1-8 45',
+    'standard-atmosphere': 'draw 4 0 3; ride g0 5 0 1', 'low-speed-wind-tunnel': 'tube 0-3 40', 'pitot-tube-venturi': 'tube 0-4 40', 'potential-flow-builder': 'tube 1-10 45', 'lifting-cylinder': 'tube 1-8 45',
     'airfoil-forces': 'pop 1-36 0 2.4; pop 37-38 2.6 0.4', 'joukowski-airfoil': 'pair 2,3; pair 4,5', 'thin-airfoil-theory': 'spin 2-12', 'panel-method': 'wave 1-12; draw 15,16 0 3',
     'boundary-layer': 'row 24 384 62 64; row 24 384 118 60; row 24 384 152 30; row 24 384 163 14', 'flat-plate': 'row 24 384 34 62; row 24 384 66 60; draw 1 0 3; draw 2 0 3', 'high-speed-plate': 'row 24 384 24 78; draw 1 0 3; draw 4 0.6 2.4', 'viscous-airfoil': 'draw 5 0 3; pulse 4', 'finite-wing': 'orbit 12,13; orbit- 14,15; wave 3-11', 'climb-cruise-glide': 'ride g0 2 0 1',
     'mach-waves-sonic-boom': 'wave 0-12', 'shock-tube': 'draw 9-13 0 2.6; draw 6 0 2.2; draw 7 2.2 0.8', 'oblique-shocks-expansion-fans': 'flow 6,7 60', 'shock-reflection-interaction': 'flow 2-5 60',
