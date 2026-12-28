@@ -641,11 +641,11 @@ const { Ag, AoAs, Mfromarea, Mfromp, MofV, Mofnu, Mstar, NS, T0T, TT0, betaMax, 
         { name: 'Open the exit', path: v => [{ set: { Ae: 1.1 }, s: 0.5 }, { set: { Ae: 6 }, s: 7 }, { set: { Ae: v.Ae }, s: 1.5 }] }
       ],
       challenge: {
-        ask: 'Turn this nozzle into the nozzle of a Mach 2.5 wind tunnel: the jet has to leave it without shocks and without expansion fans.',
+        ask: 'Turn this nozzle into the nozzle of a Mach 2.5 wind tunnel: the jet has to leave it with almost no shocks and no expansion fans.',
         given: [], from: { pb: 0.7, Ae: 2 },
         goals: (v, f) => [{ say: 'Exit Mach number 2.5, within 0.05', is: fx(f.out.Me, 2), ok: abs(f.out.Me - 2.5) <= 0.05 }, { say: 'Exit pressure equal to the back pressure, within 5%', is: `pe/pB = ${fx(f.out.pe / v.pb, 2)}`, ok: f.out.Me > 1 && abs(f.out.pe / v.pb - 1) <= 0.05 }],
         hint: 'Without a shock inside, one of the two values alone decides the exit Mach number. Set this one first. Then read the exit pressure and match it.',
-        solution: [{ Ae: 2.65 }, { pb: 0.06 }],
+        solution: [{ Ae: 2.65 }, { pb: critical(2.65, G).p6 }],
         then: 'The area ratio alone sets the exit Mach number, once the flow is supersonic up to the exit. The back pressure decides whether the jet fits its surroundings. The two values belong together: this is the design condition of the nozzle.'
       },
       steps: [
