@@ -6,13 +6,13 @@
     {"page": "n-duct", "after": "The duct narrows to", "to": "pitot-tube-venturi#V=10&r=0.4", "say": "Measure the speed in this duct", "same": {"Throat speed V_2": "25"}}
   ],
   "vorticity-and-circulation": [
-    {"page": "n-pair", "after": "the wake of an airliner", "to": "potential-flow-builder#V=0&start=Vortex pair&k1=Vortex&x1=-1.5&s1=6&k2=Vortex&x2=1.5&s2=-6", "say": "See the streamlines of a vortex pair"}
+    {"page": "n-pair", "after": "the wake of an airliner", "to": "potential-flow-builder#V=0&start=Vortex pair&k1=Vortex&x1=-1.5&y1=0&s1=6&k2=Vortex&x2=1.5&y2=0&s2=-6", "say": "See the streamlines of a vortex pair"}
   ],
   "wind-tunnels-and-measurement": [
     {"page": "n-speed", "after": "A water manometer", "to": "low-speed-wind-tunnel#dp=1468", "say": "Set this pressure difference and read the speed", "same": {"Test-section speed V_2": "49.3"}}
   ],
   "elementary-flows": [
-    {"page": "n-images", "after": "a source near a wall", "to": "potential-flow-builder#V=0&start=Source near a wall&y1=-1&s1=6&wall=1", "say": "See the source and its image"}
+    {"page": "n-images", "after": "a source near a wall", "to": "potential-flow-builder#V=0&start=Source near a wall&x1=0&y1=-1&s1=6&wall=1", "say": "See the source and its image"}
   ],
   "lifting-cylinder": [
     {"page": "n-circulation", "after": "a cylinder with circulation", "to": "lifting-cylinder#G=6&R=1&V=1", "say": "See this flow, with the same value of Γ/(4πV∞R)", "same": {"Stagnation point, below": "28.5", "C_p at the top": "−7.73"}}
@@ -222,7 +222,7 @@
     {"page": "n-explore", "after": "Is there a warning", "to": "pitch-damping#prior=5 ± 0.2 %", "say": "See a prior that is sure and wrong"}
   ],
   "governing-equations": [
-    {"page": "n-weak", "after": "the central differences", "to": "find-the-law#s=5&weak=1", "say": "Find a law from data with 5% noise"}
+    {"page": "n-weak", "after": "the central differences", "to": "find-the-law#s=5&weak=1", "say": "Try one record with 5% noise"}
   ],
   "autoencoders": [
     {"page": "n-wake", "after": "Two codes do the work", "to": "two-numbers#t=85.5&k=2", "say": "Compare two codes with two POD modes"}
