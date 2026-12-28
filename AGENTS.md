@@ -88,7 +88,7 @@ For people and AI agents who edit this repository.
   giscus.app before a reader opens the panel. `talk` in `check-finding.js` tests it with a stand-in.
 - Every page holds a hash of itself (`<meta name="build">`), and `docs/pages.json` has them all. A page that stays open compares the two (`theme.js`: after 4 s, every 15 minutes, and when the
   reader comes back to it) and offers to reload. It never reloads by itself. `fresh` in `check-finding.js` tests it.
-- `version` in `site.json` and `CITATION.cff` name the same release. Change both.
+- `version` in `site.json` and `CITATION.cff` name the same release. Change both. Then run `python3 tools/make-notebook.py credit`, which writes the version into the notebooks, and `npm run build`.
 - `progress.js` keeps solved problems and finished sections under `oa-progress`, the page read last under `oa-last` (the line “Continue” on the home page) and the path opened last under `oa-path`.
   The links before and after a section follow that path (`ways` in `build.js`, `data-ways` on the page). Without it they follow the first path that has the section, or else the topic. The study time is an estimate (`hours` in `build.js`).
 - On a phone the figure of a playground fits the screen, and `enlarge` in `playground.js` draws its labels larger where there is room.
