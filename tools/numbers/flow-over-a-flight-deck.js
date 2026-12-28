@@ -12,6 +12,8 @@ module.exports = ({ SHIP: S, near, num, shown, answers }) => {
   // ship: planes
   const c = 'a0', up = (x, y, q) => S.plane(c, 1, q, x, y); { let x = 2; while (x < 5 && S.center(c, 'u', x, 0.07) < 0) x += 0.01; near(num('xr'), x, 0.15, 'reattachment'); } let m = 0; for (let x = 0.2; x < 3; x += 0.05) for (let z = 0.05; z < 1; z += 0.05) m = Math.min(m, S.center(c, 'u', x, z)); near(num('umin'), -100 * m, 2.1, 'reversed flow'); near(num('xrf'), 2.92, 0.05, 'reattachment on the finer mesh'); near(num('xrm'), 6 * num('xrb'), 0.06, 'meters');
   near(num('u.o'), up(2.25, -2.25, 'u'), 0.0111, 'headwind outside'); near(num('u.i'), up(2.25, 0, 'u'), 0.0111, 'headwind at the spot'); near(num('w.i'), -up(2.25, 0, 'w'), 0.0101, 'downwash'); let w = 0; for (let y = -3; y <= 0; y += 0.125) w = Math.min(w, up(2.25, y, 'w')); near(num('w.m'), -w, 0.0101, 'largest downwash');
+  // the finer mesh, from the stored rows themselves: 27 points a quarter of H apart from y = -3.5 on, so y = 0 is number 14 and y = -2.25 number 5
+  { const l = S.C.b0.across, m = l[14], o = l[5]; shown('u.f', m[0]); shown('w.f', -m[2]); shown('p.duf', 15 * (o[0] - m[0])); shown('p.wf', -15 * m[2]); }
   // the three fluctuations add up to the turbulent kinetic energy of the plane
   { const l = S.C.a0.across[14]; near((l[3] ** 2 + l[4] ** 2 + l[5] ** 2) / 2, up(2.25, 0, 'k'), 0.002, 'energy'); shown('su', 100 * l[3]); shown('sw', 100 * l[5]); shown('p.sw', 15 * l[5]); } num('su.o'); num('w.o');
   near(num('p.du'), 15 * (up(2.25, -2.25, 'u') - up(2.25, 0, 'u')), 0.2, 'loss of headwind'); near(num('p.w'), -15 * up(2.25, 0, 'w'), 0.12, 'downwash, m/s'); near(num('p.eps'), 180 / PI * atan(-up(2.25, 0, 'w') / up(2.25, 0, 'u')), 0.7, 'angle');

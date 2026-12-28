@@ -8,6 +8,7 @@ module.exports = ({ FIG, SHIP: S }) => {
   // across the deck at z = 1.25 H, landing spot at x = 2.25 H
   put('u.o', ln('across', 0, -2.25), 2); put('u.i', ln('across', 0, 0) + 1e-6, 2); put('w.i', -ln('across', 2, 0), 2); put('w.o', -ln('across', 2, -2.25), 2); put('w.m', -min(...c.across.map(p => p[2])), 2); put('su', 100 * ln('across', 3, 0), 0); put('sw', 100 * ln('across', 5, 0), 0); put('su.o', 100 * ln('across', 3, -2.25), 0);
   const U = SHIPS.U, du = (ln('across', 0, -2.25) - ln('across', 0, 0)) * U, w = -ln('across', 2, 0) * U; put('p.du', du, 1); put('p.w', w, 1); put('p.sw', ln('across', 5, 0) * U, 1); put('p.eps', atan(-ln('across', 2, 0) / ln('across', 0, 0)) * 180 / PI, 0);
+  { const b = (y, i) => S.line('b0', 'across', i, y); put('u.f', b(0, 0), 2); put('w.f', -b(0, 2), 2); put('p.duf', (b(-2.25, 0) - b(0, 0)) * U, 1); put('p.wf', -b(0, 2) * U, 1); }      // the finer mesh
   const st = peak('a0', 'fw'); put('st', st, 2); put('f', st * U / SHIPS.H, 2); put('t', SHIPS.H / U / st, 1); put('b0', 0.2 * SHIPS.H / U, 2); put('b1', 2 * SHIPS.H / U, 1);
   { const band = n => { let a = 0, t = 0; c[n].forEach((q, i) => { const x = (i + 1) * c.df, s = q / x; t += s; if (x >= 0.08 && x <= 0.8) a += s; }); return 100 * a / t; }; put('in', band('fw'), 0); }
   put('T', 130 * SHIPS.H / U, 0); put('hour', 130 * SHIPS.H / U / 60, 1);

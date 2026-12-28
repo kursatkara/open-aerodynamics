@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="root" content="../">
-<meta name="build" content="39a061f4f4">
+<meta name="build" content="6d38764a1c">
 <title>Supersonic Wind Tunnel Playground · Open Aerodynamics</title>
 <link rel="canonical" href="https://kursatkara.github.io/open-aerodynamics/playgrounds/supersonic-wind-tunnel.html">
 <meta name="description" content="Interactive supersonic wind tunnel with a second throat: starting, the swallowed shock, the pressure ratio to start and to keep running, and the waves on a diamond model in the test section.">
@@ -24,9 +24,9 @@
 <meta name="apple-mobile-web-app-title" content="Open Aerodynamics">
 <script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);var k=JSON.parse(localStorage.getItem("oa-look")||"{}");if(k.look)document.documentElement.setAttribute("data-look",k.look);if(k.lines)document.documentElement.setAttribute("data-lines",k.lines);}catch(e){}</script>
 <link rel="stylesheet" href="../assets/style.css?v=3d8f8c88">
-<link rel="stylesheet" href="../assets/playground.css?v=5443b35c">
+<link rel="stylesheet" href="../assets/playground.css?v=0dada149">
 </head>
-<body data-part="6" data-here="Playgrounds" data-panel="../assets/ask.js?v=a4e3c2d4" data-search="assets/search.js?v=833cba19" data-words="assets/search-text.js?v=8e004a9c">
+<body data-part="6" data-here="Playgrounds" data-panel="../assets/ask.js?v=a4e3c2d4" data-search="assets/search.js?v=833cba19" data-words="assets/search-text.js?v=e87c64a3">
 <a class="skip" href="#main">Skip to the content</a>
 <header class="bar">
   <a class="brand" href="../index.html" aria-label="Open Aerodynamics, home"><img src="../assets/icon.svg" alt="" width="30" height="30"><span>Open Aerodynamics</span></a>
@@ -98,7 +98,6 @@
     <p>The first throat is choked. The shock moves downstream and grows stronger as p<sub>0</sub>/p<sub>B</sub> rises; the test section behind it is subsonic. Quasi-one-dimensional and inviscid; the diffuser ends at 1.5 times the test-section area. Real tunnels need more pressure. The model’s blockage and wave reflections are left out.</p>
     <table class="vals"><caption>Values and their ranges</caption><thead><tr><th scope="col">Value</th><th scope="col">First</th><th scope="col" class="now" hidden>Now</th><th scope="col">Range</th></tr></thead><tbody><tr><th scope="row">Pressure ratio p<sub>0</sub>/p<sub>B</sub></th><td>1.6</td><td class="now" data-is="P" hidden></td><td>1 to 60</td></tr><tr><th scope="row">Design Mach number</th><td>2.5</td><td class="now" data-is="M" hidden></td><td>1.5 to 4</td></tr><tr><th scope="row">Second throat A<sub>t2</sub>/A<sub>t1</sub></th><td>2.1</td><td class="now" data-is="r2" hidden></td><td>1 to 8</td></tr><tr><th scope="row">Model half angle, degrees</th><td>8</td><td class="now" data-is="e" hidden></td><td>0 to 25</td></tr><tr><th scope="row">Plot</th><td>Pressure</td><td class="now" data-is="plot" hidden></td><td>Pressure, Mach number</td></tr></tbody></table>
     <table class="vals"><caption>Results</caption><thead><tr><th scope="col">Result</th><th scope="col">First</th><th scope="col" class="now" hidden>Now</th></tr></thead><tbody id="pg_out"><tr data-name="Test section, M"><th scope="row">Test section, M</th><td>0.366</td><td class="now" hidden></td></tr><tr data-name="p_0/p_B now"><th scope="row">p<sub>0</sub>/p<sub>B</sub> now</th><td>1.60</td><td class="now" hidden></td></tr><tr data-name="p_0/p_B to start"><th scope="row">p<sub>0</sub>/p<sub>B</sub> to start</th><td>2.142</td><td class="now" hidden></td></tr><tr data-name="p_0/p_B to keep running"><th scope="row">p<sub>0</sub>/p<sub>B</sub> to keep running</th><td>1.728</td><td class="now" hidden></td></tr><tr data-name="Second throat needed"><th scope="row">Second throat needed</th><td>2.004 A<sub>t1</sub></td><td class="now" hidden></td></tr><tr data-name="Test section area"><th scope="row">Test section area</th><td>2.637 A<sub>t1</sub></td><td class="now" hidden></td></tr><tr data-name="Model c_d, wave drag"><th scope="row">Model c<sub>d</sub>, wave drag</th><td>–</td><td class="now" hidden></td></tr></tbody></table>
-    <p class="note" id="pg_other" hidden></p>
   </div>
 </section>
 <section aria-labelledby="h-more">
@@ -111,6 +110,6 @@
 
 <dialog class="find" id="find" aria-label="Search"><form method="dialog"><input type="search" id="q" aria-label="Search topics, pages and playgrounds" placeholder="Search topics, pages and playgrounds" autocomplete="off" spellcheck="false"><button class="btn">Close</button></form><p class="note" id="found" role="status"></p><ol id="hits"></ol></dialog>
 <script src="../assets/look.js?v=4e49a203"></script>
-<script src="../assets/play-supersonic-wind-tunnel.js?v=4ccb978b"></script>
+<script src="../assets/play-supersonic-wind-tunnel.js?v=ad95a831"></script>
 </body>
 </html>

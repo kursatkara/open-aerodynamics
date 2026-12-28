@@ -2,9 +2,9 @@
   const { K, BLUE, ORANGE, RED, GRAY, range, fx, num, terms, OLD, tx, n } = Play.kit, { max, min, sin, cos, PI, round, abs } = Math;
   /* ---------- the tower that sways ---------- */
   /* A tower as one oscillator with the natural frequency 46/h. The vortices push it across the wind with the frequency St U/b (BLUFF.sway). */
-  const FORM = { Square: 'square', Round: 'round' }, solve = v => BLUFF.sway({ h: v.h, b: v.b, U: v.U, zeta: v.z / 100, st: BLUFF.SHAPES[FORM[v.s]].st }), BASE = { s: 'Square', h: 230, b: 24, U: 40, z: 1, t: 0.2 };
+  const FORM = { Square: 'square', Round: 'round' }, solve = v => BLUFF.sway({ h: v.h, b: v.b, U: v.U, zeta: v.z / 100, st: BLUFF.SHAPES[FORM[v.s]].st }), lean = v => BLUFF.lean({ h: v.h, b: v.b, U: v.U, cf: BLUFF.SHAPES[FORM[v.s]].cf }), BASE = { s: 'Square', h: 230, b: 24, U: 40, z: 1, t: 0.2 };
   Play.add({
-    id: 'the-tower-that-sways', name: 'The tower that sways', theory: { solve },
+    id: 'the-tower-that-sways', name: 'The tower that sways', theory: { solve, lean },
     params: [{ name: 's', label: 'Cross section', v: 'Square', of: Object.keys(FORM) }, num('h', 'Height, m', 230, 50, 500, 10), num('b', 'Width, m', 24, 10, 80, 1), num('U', 'Wind at the roof, m/s', 40, 1, 100, 1), num('z', 'Damping, percent of critical', 1, 0.5, 5, 0.1), num('t', 'Moment in the cycle', 0.2, 0, 1, 0.01)],
     play: {
       about: 'Find the wind that makes the tower sway.', still: true, glide: ['h', 'b', 'U', 'z', 't'],
@@ -24,23 +24,24 @@
         { say: 'Now choose a damping and a width that keep the acceleration below 0.1 m/s² for all winds up to 45 m/s. People feel less than this.', set: { ...BASE, U: 45, z: 2 } }
       ]
     },
+    limits: [{ when: (v, f) => f.out.lean > f.out.y, say: (v, f) => `At ${fx(v.U, 0)} m/s the vortices are not the main load. The mean wind alone pushes the roof ${fx(f.out.lean, 2)} m downwind, and gusts, which are left out, move it further. The sway of ${fx(f.out.y, f.out.y < 0.1 ? 3 : 2)} m is only the part across the wind.` }],
     make(f, v) {
-      const S = solve(v), O = v.ref && solve(v.ref), s = 56, cx = 190, cy = 330, st = BLUFF.SHAPES[FORM[v.s]].st, lam = 0.8 * s / st, off = min(46, 160 * S.y / v.b * 3) * sin(2 * PI * (v.t - 0.25)), top = cy + off;
+      const S = solve(v), D = lean(v), O = v.ref && solve(v.ref), s = 56, cx = 190, cy = 330, st = BLUFF.SHAPES[FORM[v.s]].st, lam = 0.8 * s / st, off = min(46, 160 * S.y / v.b * 3) * sin(2 * PI * (v.t - 0.25)), top = cy + off;
       f.text(60, 40, 'From above', { at: 0, size: 30 }).text(60, 72, `the wind at the roof, ${fx(v.U, 0)} m/s`, { at: 0, size: 24 });
       for (const y of [200, 330, 460]) f.arrow([40, y], [110, y], { c: GRAY, w: 4 });
       for (let k = -1; k < 5; k++) for (const side of [0, 1]) { const x = cx + s * 0.9 + lam * (k + v.t + side / 2); if (x < cx + s * 0.9 || x > 720) continue; const g = min(1, 0.45 + (x - cx) / 420), r = 34 * g, y = cy + (side ? 1 : -1) * (40 + 14 * g), dir = side ? -1 : 1, c = side ? RED : BLUE; f.line(range(41, i => { const a = dir * (i / 40) * 3.4 * PI, q = r * (1 - i / 48); return [x + q * cos(a), y + q * sin(a)]; }), { c, w: 4 }); }
       const pts = v.s === 'Round' ? range(49, i => [cx + s / 2 * cos(i * PI / 24), top + s / 2 * sin(i * PI / 24)]) : [[cx - s / 2, top - s / 2], [cx + s / 2, top - s / 2], [cx + s / 2, top + s / 2], [cx - s / 2, top + s / 2], [cx - s / 2, top - s / 2]];
       f.line(pts, { fill: 'soft', c: K, w: 5 }); f.line([[cx - 70, cy], [cx + 70, cy]], { c: GRAY, w: 2, dash: 'dot' });
       const lim = f.reach(2, max(S.peak, O ? O.peak : 0, 0.05) * 1.15), dl = lim < 1 ? 3 : lim < 10 ? 2 : 1, A = f.axes({ x: 880, y: 110, w: 640, h: 430, xr: [0, 100], yr: [0, lim], xt: range(6, i => 20 * i), yt: range(5, i => lim * i / 4), dx: 0, dy: dl, xl: '', yl: '' }), us = range(401, i => 0.25 * i);
-      f.text(880, 72, 'Sway to one side, m', { at: 0, size: 26 }).text(1520, 610, 'wind at the roof, m/s', { at: 1, size: 26 });
+      f.text(880, 72, 'Sway across the wind, from the vortices, m', { at: 0, size: 26 }).text(1520, 610, 'wind at the roof, m/s', { at: 1, size: 26 });
       if (O) f.within(A, us.map(u => [u, O.at(u)]), 0, lim, OLD); f.within(A, us.map(u => [u, S.at(u)]), 0, lim, { c: ORANGE, w: 5 }, y => fx(y, dl)); if (S.Uc <= 100) f.line([A(S.Uc, 0), A(S.Uc, lim)], { c: GRAY, w: 2, dash: 'dash' }); const p = A(v.U, min(lim, S.y)); f.dot(p, { c: K, r: 11 });
       f.handles = [{ name: 'wind speed', x: p[0], y: p[1], to: X => ({ U: max(1, min(100, round((X - 880) / 6.4))) }) }];
       const row = (x, y, a, b, c = K) => f.fact(a, b).text(x, y, a, { at: 0, size: 26 }).text(x + 610, y, b, { at: 1, size: 34, c });
       row(60, 610, 'Natural frequency of the tower', `${fx(S.f1, 3)} Hz`); row(60, 676, 'Frequency of the vortices', `${fx(S.fs, 3)} Hz`, abs(S.fs / S.f1 - 1) < 0.05 ? RED : K); row(60, 742, 'Critical speed', `${fx(S.Uc, 0)} m/s`, BLUE);
-      row(910, 676, 'Sway to one side', `${fx(S.y, S.y < 0.1 ? 3 : 2)} m`, ORANGE); row(910, 742, 'Acceleration at the roof', `${fx(S.acc, S.acc < 0.1 ? 3 : 2)} m/s²`, S.acc > 0.1 ? RED : K);
+      row(910, 676, 'Sway across the wind, vortices', `${fx(S.y, S.y < 0.1 ? 3 : 2)} m`, ORANGE); row(910, 742, 'Acceleration of this sway', `${fx(S.acc, S.acc < 0.1 ? 3 : 2)} m/s²`, S.acc > 0.1 ? RED : K); row(910, 808, 'Mean push along the wind', `${fx(D, D < 0.1 ? 3 : 2)} m`); f.out = { y: S.y, lean: D };
       f.tip = (a, b) => { if (a > 870 && a < 1525 && b > 100 && b < 545) { const u = max(0.5, (a - 880) / 6.4); return { title: `${fx(u, 0)} m/s`, tex: tx`f_s=St\,\frac{U}{b}=${n(st * u / v.b, 3)}`, say: `In Hz. The sway is ${fx(S.at(u), 2)} m.`, at: A(u, min(lim, S.at(u))) }; } if (a < 740 && b > 100 && b < 545) return { title: 'Critical speed', tex: tx`U_c=\frac{f_1\,b}{St}=${n(S.Uc, 0)}`, say: 'In m/s. The vortices then have the natural frequency of the tower.', at: [cx, top] }; return null; };
-      terms(f, `natural frequency 46/h, 200 kg per m³ of building, St = ${st}, side force coefficient 0.3 at all heights (an estimate for a turbulent wind), no lock-in.`);
-      return `The tower sways by ${fx(S.y, 2)} m. The critical speed is ${fx(S.Uc, 0)} m/s.`;
+      terms(f, `f₁ = 46/h, 200 kg/m³, St = ${st}. Estimated force coefficients: 0.3 to the side at all heights, ${BLUFF.SHAPES[FORM[v.s]].cf} along a wind with the exponent 0.2. No lock-in, no gusts.`);
+      return `The vortices sway the roof by ${fx(S.y, 2)} m across the wind. The mean wind pushes it ${fx(D, 2)} m along the wind. The critical speed is ${fx(S.Uc, 0)} m/s.`;
     }
   });
 })();

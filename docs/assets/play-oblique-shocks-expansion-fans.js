@@ -603,6 +603,13 @@ const { Ag, AoAs, Mfromarea, Mfromp, MofV, Mofnu, Mstar, NS, T0T, TT0, betaMax, 
     const a = rad(v.t1), b = rad(v.t2), w1 = bend(v.M, a), ok1 = w1.M != null, w2 = ok1 ? bend(w1.M, b) : null, ok2 = !!w2 && w2.M != null, old = Object.keys(cases); if (old.length > 60) delete cases[old[0]];
     return (cases[key] = { a, b, w1, w2, ok1, ok2, M2: ok1 ? w1.M : null, M3: ok2 ? w2.M : null, p2: ok1 ? w1.p : null, p3: ok2 ? w1.p * w2.p : null, left: ok2 ? w1.p0 * w2.p0 : null });
   }
+  // why there is no solution: each case has its own way back
+  const why = (s, v) => {
+    const w = s.ok1 ? s.w2 : s.w1, M = s.ok1 ? s.M2 : v.M, i = s.ok1 ? 'second' : 'first', t = s.ok1 ? v.t2 : v.t1;
+    if (w.kind === 'vacuum') return `The ${i} turn asks for more expansion than the gas can give. Ahead of it the Prandtl–Meyer function is ${fx(deg(C.nu(M)), 1)}°, and with ${fx(-t, 1)}° more it would pass ${fx((Math.sqrt(6) - 1) * 90, 1)}°, where the pressure is zero. The flow would leave the wall. Make the turns smaller or lower the Mach number.`;
+    if (w.kind === 'subsonic') return `The flow behind the first shock is subsonic, M₂ = ${fx(M, 3)}, so no straight wave starts at the second corner. Make the first turn smaller or raise the Mach number.`;
+    return `The ${i} shock is detached: at Mach ${fx(M, 2)} an attached shock turns the flow by at most ${fx(deg(C.turn(M, C.betaMax(M))), 1)}°, and the wall asks for ${fx(t, 1)}°. Make the turn smaller or raise the Mach number.`;
+  };
   const PLOT = { 'Wall pressure p/p₁': ['Pressure along the wall, p/p_1', s => [1, s.p2, s.p3]], 'Mach number': ['Mach number along the wall', (s, v) => [v.M, s.M2, s.M3]], 'Total pressure p₀/p₀,₁': ['Total pressure along the wall, p_0/p_{0,1}', s => [1, s.ok1 ? s.w1.p0 : null, s.left]] };
   Play.add({
     id: 'oblique-shocks-expansion-fans', name: 'Oblique shocks and expansion fans',
@@ -704,7 +711,7 @@ const { Ag, AoAs, Mfromarea, Mfromp, MofV, Mofnu, Mstar, NS, T0T, TT0, betaMax, 
       };
       const speed = M => 330 * M / sqrt(T0(M)); if (s.ok1) f.flow = { inlet: [LEFT, max(TOP, lid ? lid[0][1] : TOP) + 2, Y - 3], out: min(stop, FAR), at: (x, y) => { if (!inside(x, y)) return null; const q = at(x, y); return q ? [speed(q.M) * cos(q.dir), -speed(q.M) * sin(q.dir)] : null; } };
       terms(f, 'steady, plane, inviscid, γ = 1.4, exact shock and Prandtl–Meyer relations. Angles are drawn to scale. No boundary layer.');
-      return s.ok1 && s.ok2 ? `M₁ = ${fx(v.M, 2)} becomes ${fx(s.M2, 2)}${v.t2 ? ` and then ${fx(s.M3, 2)}` : ''}; the final pressure is ${fx(s.p3, 2)} p₁, and ${s.left > 0.99995 ? 'no total pressure is lost' : `${fx(100 * (1 - s.left), 1)}% of the total pressure is lost`}.` : 'An attached solution does not exist for these values. Lower the turn or raise the Mach number.';
+      return s.ok1 && s.ok2 ? `M₁ = ${fx(v.M, 2)} becomes ${fx(s.M2, 2)}${v.t2 ? ` and then ${fx(s.M3, 2)}` : ''}; the final pressure is ${fx(s.p3, 2)} p₁, and ${s.left > 0.99995 ? 'no total pressure is lost' : `${fx(100 * (1 - s.left), 1)}% of the total pressure is lost`}.` : why(s, v);
     }
   });
 })();
@@ -983,10 +990,13 @@ const Find = (() => {
   function tell() {
     const w = now.warn.join('\n'); if (w !== shownWarn) { shownWarn = w; $('pg_warn').replaceChildren(...now.warn.map(t => make('p', '', t))); $('pg_warn').hidden = !w; }
     cells.is.forEach(e => put(e, written(null, now.v[e.dataset.is]))); if (now.model) put($('pg_model'), now.model);
-    const first = [...cells.out.rows], same = now.facts.length === first.length && now.facts.every((q, i) => first[i].dataset.name === q[0].trim());
-    // the names of the results can depend on the state: then the first values are not beside them
-    if (same) first.forEach((r, i) => put(r.cells[2], now.facts[i][1])); else first.forEach(r => put(r.cells[2], '–'));
-    const other = $('pg_other'); other.hidden = same || !now.facts.length; if (!other.hidden) { const t = now.facts.map(q => q[0].trim() + ': ' + q[1]).join('; '); put(other, `Now: ${t}.`); }
+    // The names of the results can depend on the state. Each present value goes to the row with its name (the second of two equal names to the second
+    // row); a result that the first values do not have gets a row of its own, below
+    const seen = {}, key = t => { const k = t.trim(); seen[k] = (seen[k] || 0) + 1; return k + '#' + seen[k]; }, left = new Map(now.facts.map(q => [key(q[0]), q])); Object.keys(seen).forEach(k => delete seen[k]);
+    [...cells.out.rows].filter(r => !r.dataset.more).forEach(r => { const k = key(r.dataset.name), q = left.get(k); put(r.cells[2], q ? q[1] : '–'); left.delete(k); });
+    const more = [...cells.out.rows].filter(r => r.dataset.more), extra = [...left.values()];
+    extra.forEach(([name, value], i) => { const r = more[i] || cells.out.appendChild(make('tr')); if (!more[i]) { r.dataset.more = '1'; const h = make('th'); h.scope = 'row'; r.append(h, make('td', '', '–'), make('td', 'now')); } put(r.cells[0], name.trim()); put(r.cells[2], value); });
+    more.slice(extra.length).forEach(r => r.remove());
   }
   // After a pause, never while a value moves: the address of the case, and the result for a screen reader
   function settle() { clearTimeout(rest); rest = setTimeout(() => { if (run || dragged) { settle(); return; } const t = [now.note, ...now.warn].join(' '); if (moved && t !== heard) $('pg_said').innerHTML = rich(t); heard = t; moved = true; keep(); }, 700); }

@@ -16,6 +16,7 @@
   Play.add({
     id: 'low-speed-wind-tunnel', name: 'Low-speed wind tunnel',
     params: [num('dp', 'Pressure drop p₁ − p₂, Pa', 550, 0, 8000, 10, [0, 8000, 10]), num('cr', 'Contraction ratio A₁/A₂', 9, 1.5, 16, 0.5), num('a', 'α, degrees', 4, -8, 14, 0.5), { ...CODE }],
+    limits: [{ when: (v, f) => f.out.M > 0.3, say: (v, f) => `The Mach number is ${fx(f.out.M, 2)}. Above 0.3 air is no longer incompressible, and the equation used here is outside its range: with the density allowed to change, the speed is ${fx(f.out.exact, 1)} m/s and not ${fx(f.out.V, 1)} m/s.` }],
     play: {
       about: 'Set the test-section speed with the contraction and the pressure drop, read the water manometer, and turn an airfoil in the flow.',
       runs: [
@@ -72,7 +73,7 @@
       for (let y = -1; y <= hi + 1e-9; y += st) { const q = Q(0, y); f.line([q, [q[0] - 9, q[1]]], { w: 3 }).text(q[0] - 16, q[1], fx(-y, 1), { size: 22, at: 1 }); }
       if (old) [true, false].forEach(u => f.line(old.P.pts.filter(q => q.up === u).map(q => Q(q.x, -q.cp)), OLD));
       f.line(up.map(q => Q(q.x, -q.cp)), { c: BLUE }).line(lo.map(q => Q(q.x, -q.cp)), { c: RED }).text(1500, 90, 'Upper surface', { c: BLUE, size: 24, at: 1 }).text(1500, 124, 'Lower surface', { c: RED, size: 24, at: 1 });
-      const fast = s.M > 0.3, L = s.q * CHORD * P.cl, facts = (s, P) => { const L = s.q * CHORD * P.cl; return [['Test-section speed V_2', `${fx(s.V, 1)} m/s`, BLUE], ['Settling chamber V_1', `${fx(s.V1, 1)} m/s`], ['Dynamic pressure q', `${big(s.q)} Pa`], ['Mach number', fx(s.M, 3), s.M > 0.3 ? RED : K], ['Reynolds number', `${fx(s.Re / 1e6, 2)} million`], ['c_l, inviscid', fx(P.cl, 3)], ['Lift per meter of span', `${big(L).replace('-', '−')} N/m`, BLUE]]; }, big = n => Math.round(n).toString().replace(/\B(?=(\d{3})+$)/g, ',');
+      f.out = s; const fast = s.M > 0.3, L = s.q * CHORD * P.cl, facts = (s, P) => { const L = s.q * CHORD * P.cl; return [['Test-section speed V_2', `${fx(s.V, 1)} m/s`, BLUE], ['Settling chamber V_1', `${fx(s.V1, 1)} m/s`], ['Dynamic pressure q', `${big(s.q)} Pa`], ['Mach number', fx(s.M, 3), s.M > 0.3 ? RED : K], ['Reynolds number', `${fx(s.Re / 1e6, 2)} million`], ['c_l, inviscid', fx(P.cl, 3)], ['Lift per meter of span', `${big(L).replace('-', '−')} N/m`, BLUE]]; }, big = n => Math.round(n).toString().replace(/\B(?=(\d{3})+$)/g, ',');
       rows(f, 1080, 440, facts(s, P), v, old && facts(old.s, old.P));
       if (fast) wrap(f, 1080, 736, ['Above M = 0.3: air is no longer', `incompressible. V_2 reads ${fx((1 - s.V / s.exact) * 100, 1)}% low.`], { c: RED });
       if (v.dp > 0) f.flow = { at: (x, y) => { if (abs(y - Y) > H(x) + 2 || inside(x, y)) return null; const q = vel(x, y), z = 60 + 6.5 * s.V; return [q[0] * z, q[1] * z]; }, inlet: [X[0], Y - h1 + 4, Y + h1 - 4], out: X[4] };

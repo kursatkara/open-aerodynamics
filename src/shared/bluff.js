@@ -5,14 +5,17 @@
    sway(o)                a building as one oscillator that is pushed across the wind by the vortices:
                           o = { h, b, U, zeta, rhob, st, cl }: damping ratio, mean density of the building, force coefficient of the vortices.
                           Returns f1, fs (shedding), Uc (critical speed), Sc = 4 pi zeta m/(rho b^2), y (amplitude), acc = (2 pi fs)^2 y, peak = y at U = Uc
-   Both are first estimates: the same force at all heights, no feedback of the motion on the vortices. */
+     lean(o)                how far the roof of the same building moves downwind in the mean wind, m: o = { h, b, U, a, rhob, cf }, a wind with the
+                          exponent a and a motion that grows linearly with the height
+   All are first estimates: the same force at all heights, no feedback of the motion on the vortices. */
 const BLUFF = (() => {
-  const { PI, sqrt } = Math, RHO = 1.25, SHAPES = { square: { cd: 2.1, st: 0.12 }, round: { cd: 1.2, st: 0.2 } }, first = h => 46 / h;
+  const { PI, sqrt } = Math, RHO = 1.25, SHAPES = { square: { cd: 2.1, st: 0.12, cf: 1.3 }, round: { cd: 1.2, st: 0.2, cf: 0.7 } }, first = h => 46 / h;
   const base = ({ h, b, U, a, cf }) => { const F = 0.5 * RHO * U * U * b * h * cf / (1 + 2 * a); return { F, M: F * h * (1 + 2 * a) / (2 + 2 * a) }; };
   function sway({ h, b, U, zeta = 0.01, rhob = 200, st = 0.12, cl = 0.3, f1 = first(h) }) {
     const m = rhob * b * b, at = u => { const fs = st * u / b, r = fs / f1; return 0.5 * RHO * u * u * b * cl / (m * (2 * PI * f1) ** 2) / sqrt((1 - r * r) ** 2 + (2 * zeta * r) ** 2); }, fs = st * U / b, Uc = f1 * b / st, y = at(U);
     return { f1, fs, Uc, Sc: 4 * PI * zeta * m / (RHO * b * b), y, acc: (2 * PI * fs) ** 2 * y, peak: at(Uc), at };
   }
-  return { RHO, SHAPES, first, base, sway };
+  function lean({ h, b, U, a = 0.2, rhob = 200, cf = 1.3, f1 = first(h) }) { return 0.5 * RHO * U * U * cf * b * h / (2 + 2 * a) / (rhob * b * b * h / 3 * (2 * PI * f1) ** 2); }
+  return { RHO, SHAPES, first, base, sway, lean };
 })();
 if (typeof module !== 'undefined') module.exports = BLUFF;
