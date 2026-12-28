@@ -131,7 +131,7 @@
    "sailplane"
   ],
   "says": "The distance flown for each unit of height lost. In still air it equals the ratio of lift to drag.",
-  "at": "lifting-line-theory#n-level"
+  "at": "airplane-performance#n-glide"
  },
  {
   "term": "Drag polar",
@@ -139,7 +139,7 @@
    "polar"
   ],
   "says": "The curve of drag against lift. For an airplane it is often modeled as a constant plus a part that grows with the square of the lift.",
-  "at": "lifting-line-theory#n-level"
+  "at": "airplane-drag#n-polar"
  },
  {
   "term": "Induced drag",
@@ -747,6 +747,103 @@
    "drag at zero lift"
   ],
   "says": "The part of the drag that does not depend on the lift: friction and the pressure drag of the shape.",
-  "at": "lifting-line-theory#n-level"
+  "at": "airplane-drag#n-sum"
+ },
+ {
+  "term": "Wetted area",
+  "also": [
+   "drag build-up",
+   "drag buildup",
+   "component buildup",
+   "form factor",
+   "skin friction drag of an airplane"
+  ],
+  "says": "The surface of a body that the air touches. It sets the friction drag of an airplane, more than the wing area does.",
+  "at": "airplane-drag#n-sum"
+ },
+ {
+  "term": "Drag count",
+  "also": [
+   "drag counts",
+   "counts of drag"
+  ],
+  "says": "One ten-thousandth of a drag coefficient. Engineers count small changes of drag in this unit.",
+  "at": "airplane-drag#n-count"
+ },
+ {
+  "term": "Static margin",
+  "also": [
+   "neutral point",
+   "trim drag",
+   "longitudinal stability",
+   "center of gravity of an airplane"
+  ],
+  "says": "The distance from the center of gravity back to the neutral point, in chords. It is positive for a stable airplane.",
+  "at": "airplane-drag#n-trim"
+ },
+ {
+  "term": "Rate of climb",
+  "also": [
+   "climb rate",
+   "climb speed",
+   "best climb",
+   "vy",
+   "vx",
+   "power required",
+   "power available",
+   "excess power"
+  ],
+  "says": "The vertical speed of a climb: the power that the propeller gives less the power that the drag needs, over the weight.",
+  "at": "airplane-performance#n-power"
+ },
+ {
+  "term": "Ceiling",
+  "also": [
+   "service ceiling",
+   "absolute ceiling",
+   "highest altitude",
+   "flight envelope",
+   "maximum altitude"
+  ],
+  "says": "The altitude where the surplus of power is zero, so that the airplane cannot climb any more.",
+  "at": "airplane-performance#n-height"
+ },
+ {
+  "term": "Range of an airplane",
+  "also": [
+   "breguet",
+   "breguet equation",
+   "range equation",
+   "maximum range",
+   "fuel burn",
+   "endurance"
+  ],
+  "says": "How far an airplane flies with its fuel. It grows with the efficiency of the engine, the ratio of lift to drag and the logarithm of the mass ratio.",
+  "at": "airplane-performance#n-range"
+ },
+ {
+  "term": "Electric airplane",
+  "also": [
+   "battery range",
+   "electric aircraft",
+   "battery airplane",
+   "specific energy",
+   "range with batteries"
+  ],
+  "says": "An airplane with batteries in place of fuel. A battery holds much less energy per mass and does not get lighter on the way.",
+  "at": "airplane-performance#n-battery"
+ },
+ {
+  "term": "MacCready speed",
+  "also": [
+   "maccready",
+   "macready",
+   "best speed between thermals",
+   "thermals",
+   "soaring",
+   "cross-country speed"
+  ],
+  "says": "The best speed of a sailplane between two thermals. It grows with the climb that the next thermal gives.",
+  "at": "airplane-performance#n-soar"
  }
 ]

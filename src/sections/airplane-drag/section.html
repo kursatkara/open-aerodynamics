@@ -1,0 +1,338 @@
+<!-- One source for the notes and the slides. The comment at the top of ../thin-airfoil-theory/section.html lists what can be used. -->
+
+<section class="page" id="n-idea" data-title="The idea">
+  <div class="first">
+  <p class="eyebrow">Wings and airplanes</p>
+  <h1>The Drag of a Whole Airplane</h1>
+  <dl class="facts"><div><dt>Level</dt><dd>Undergraduate. Four pages are for graduate students.</dd></div><div><dt>Before you start</dt><dd>Induced drag of a wing, and the friction of a turbulent boundary layer.</dd></div><div><dt>Afterwards you can</dt><dd>estimate the drag of an airplane from its parts, write its drag polar, and find what limits its ratio of lift to drag.</dd></div></dl>
+  </div>
+  <div class="r"><div>
+    <h2>The idea</h2>
+    <p>A wing in a tunnel has a clean drag curve. An airplane also has a fuselage, a tail, wheels, an engine that needs air, and hundreds of gaps, screws and antennas. How much drag do they have together?</p>
+    <p>The answer is a sum. Each part gets its <b>drag area</b> \(f_i=D_i/q_\infty\), an area in square meters. Areas of different parts can be added, while drag coefficients that refer to different areas cannot.</p>
+  </div><aside>A flat plate that stands across the flow has a drag area a little larger than its own area. The whole airplane in the figure has the drag of a square plate about 0.7 m wide.</aside></div>
+  {{fig:where}}
+  <div class="r"><div>
+    <p>Most of the drag comes from <b>friction</b> on the surface that the air touches, the <b>wetted area</b>. The rest comes from the wheels, from details, and from lift. This airplane is our example in this section and in the next. We made it up, with dimensions that are common for four seats.</p>
+  </div><aside>The bars are computed on the next pages.</aside></div>
+</section>
+
+<section class="slide title" id="s-title" data-title="The drag of a whole airplane">
+  <p class="eyebrow">Wings and airplanes</p>
+  <h2>The Drag of a Whole Airplane</h2>
+  <p class="big">Which part of an airplane has the most drag?</p>
+  {{fig:where}}
+</section>
+
+<section class="page" id="n-questions" data-title="Before you read">
+  <h2>Before you read: what do you expect?</h2>
+  <p class="intro">Choose an answer to each question, also if you are not sure. The reply says what to look for in the section.</p>
+  {{questions}}
+</section>
+
+<section class="page" id="n-friction" data-title="Friction and form">
+  <h2>Friction and form</h2>
+  <div class="r"><div>
+    <p>Start with a plate that has the length \(l\) and the wetted area of the part. At the Reynolds numbers of airplanes its boundary layer is turbulent over most of the length:</p>
+    {{eq:cf}}
+    <p>A real part is thick. The air has to move aside, so it flows faster than \(V_\infty\) along most of the surface, which raises the friction. The boundary layer also grows toward the rear, and the pressure there does not recover fully. This is <b>form drag</b>. Both effects go into one <b>form factor</b> \(F\), fitted to wind-tunnel tests by S. F. Hoerner:</p>
+    {{eq:form}}
+    <p>Here \(t/c\) is the thickness ratio, and \(d/l\) is the diameter of the body over its length.</p>
+  </div><aside><p>\(C_f\) is the mean value for one side of a plate, by H. Schlichting. For a wing, \(l\) is the mean chord.</p><p>The formulas hold for attached flow at low Mach numbers. Behind a blunt rear, such as that of a cargo airplane with a ramp, the flow separates, and \(F\) says nothing.</p></aside></div>
+  {{fig:plate}}
+  <div class="r"><div>
+    <p><b>A test.</b> For the NACA 0012 at \(Re=6\times10^6\) the formulas give \(c_d=2C_fF={{v:t.cd}}\). The wind tunnel, with a turbulent layer from the nose on, gave {{v:t.m}} at zero lift.</p>
+  </div><aside>The dots in the left figure are the parts of our airplane at 55 m/s. The longest part has the smallest \(C_f\).</aside></div>
+</section>
+
+<section class="slide" id="s-friction" data-title="Friction and form">
+  <h2>A plate, then a factor for its thickness</h2>
+  {{fig:plate}}
+  <p class="ask">Why does a thick part have more friction than a plate with the same area?</p>
+</section>
+
+<section class="page" id="n-sum" data-title="Adding the parts">
+  <h2>Adding the parts</h2>
+  <div class="r"><div>
+    {{eq:sum}}
+    <h3>Example 1: the wing</h3>
+    <p class="problem">Our airplane flies at 55 m/s at sea level (\(\nu=1.461\times10^{-5}\) m²/s). Its wing has a mean chord of 1.473 m, a thickness of 12% and a wetted area of 29.6 m². Find its drag area.</p>
+    <p>\(Re={{v:e1.R}}\times10^6\), \(C_f={{v:e1.c}}\), \(F=1+0.24+0.0124={{v:e1.F}}\). So \(f=C_fF\,S_\text{wet}=\mathbf{{{v:e1.f}}}\) m².</p>
+  </div><aside>The wetted area is a little more than twice the part of the wing that sticks out of the fuselage. The sides are curved.</aside></div>
+  <table class="words">
+    <tr><th>part</th><th>\(\boldsymbol{S_\textbf{wet}}\), m²</th><th>\(\boldsymbol{Re/10^6}\)</th><th>\(\boldsymbol{C_f}\)</th><th>\(\boldsymbol{F}\)</th><th>\(\boldsymbol f\), m²</th></tr>
+    <tr><td>wing</td><td>{{v:b0.S}}</td><td>{{v:b0.R}}</td><td>{{v:b0.c}}</td><td>{{v:b0.F}}</td><td>{{v:b0.f}}</td></tr>
+    <tr><td>fuselage</td><td>{{v:b1.S}}</td><td>{{v:b1.R}}</td><td>{{v:b1.c}}</td><td>{{v:b1.F}}</td><td>{{v:b1.f}}</td></tr>
+    <tr><td>horizontal tail</td><td>{{v:b2.S}}</td><td>{{v:b2.R}}</td><td>{{v:b2.c}}</td><td>{{v:b2.F}}</td><td>{{v:b2.f}}</td></tr>
+    <tr><td>vertical tail</td><td>{{v:b3.S}}</td><td>{{v:b3.R}}</td><td>{{v:b3.c}}</td><td>{{v:b3.F}}</td><td>{{v:b3.f}}</td></tr>
+    <tr><td>smooth airplane</td><td>{{v:b.S}}</td><td></td><td></td><td></td><td>{{v:b.c}}</td></tr>
+    <tr><td>fixed landing gear</td><td></td><td></td><td></td><td></td><td>{{v:b.g}}</td></tr>
+    <tr><td>gaps, cooling, joints: 40%</td><td></td><td></td><td></td><td></td><td>{{v:b.m}}</td></tr>
+    <tr><td><b>sum</b></td><td></td><td></td><td></td><td></td><td><b>{{v:b.f}}</b></td></tr>
+  </table>
+  <div class="r"><div>
+    <p>Divided by an area, the sum becomes a coefficient. With the wing area \(S\) it is the <b>drag coefficient at zero lift</b>. With the wetted area it is the <b>equivalent friction coefficient</b>, which says how clean an airplane is:</p>
+    {{eq:cdo}}
+    <p>With \(S=16.2\) m²: \(C_{D,0}={{v:b.f}}/16.2=\mathbf{{{v:b.C}}}\) and \(C_{fe}={{v:b.f}}/{{v:b.S}}=\mathbf{{{v:b.e}}}\). A smooth plate at these Reynolds numbers has about 0.003.</p>
+  </div><aside><p>The value for the landing gear is an assumption: a frontal area of 0.24 m² with a drag coefficient of 0.5.</p><p>The 40% are an assumption too. The next page shows where such a number comes from.</p></aside></div>
+</section>
+
+<section class="slide" id="s-sum" data-title="Adding the parts">
+  <h2>Drag areas can be added</h2>
+  <div class="c2 w">
+    <div>
+      <div class="eq">\[ f=\sum_iC_{f,i}\,F_i\,S_{\text{wet},i}+f_\text{gear}+f_\text{rest} \]</div>
+      {{eq:cdo}}
+      <p class="ask">Two airplanes have the same \(C_{D,0}\). Do they have the same drag?</p>
+    </div>
+    <div class="space"><span>The wing: \(Re\), \(C_f\), \(F\), \(f\)</span></div>
+  </div>
+</section>
+
+<section class="page" id="n-details" data-title="What the sum leaves out">
+  <h2>What the sum leaves out</h2>
+  <div class="r"><div>
+    <p>Between 1935 and 1945 the NACA put real airplanes into its large tunnel at Langley. All gaps were sealed and all details were removed or covered. Then they were put back one by one, and the drag was measured each time. The figure shows the result for a fighter of 1939, the Seversky XP-41.</p>
+  </div><aside>The tests were made at \(C_L=0.15\), a value for fast flight. The report by P. L. Coe collects them for the design of light airplanes.</aside></div>
+  {{fig:cleanup}}
+  <div class="r"><div>
+    <p>The smooth airplane had \(C_D=0.0166\). Ready for service it had 0.0275, which is <b>{{v:x.p}}% more</b>. No single detail did this. Most of them added less than 7%.</p>
+    <p><b>Where does this drag come from?</b></p>
+    <ul>
+      <li><b>Cooling.</b> Air slows down in the cowling, passes the hot engine and leaves with less momentum.</li>
+      <li><b>Leaks.</b> Air flows out of a gap with little speed along the wing, and thickens the boundary layer.</li>
+      <li><b>Small bluff parts.</b> An antenna wire or a step has a drag coefficient near 1, not 0.003.</li>
+      <li><b>Interference.</b> Where a wing meets the fuselage two boundary layers meet, and the flow can separate in the corner.</li>
+    </ul>
+  </div><aside><p>The bars add up to 64.8%. The table of the report also has a few smaller items.</p></aside></div>
+</section>
+
+<section class="page" id="n-cleanup" data-title="What a cleanup is worth">
+  <h2>What a cleanup is worth</h2>
+  <div class="r"><div>
+    <h3>Example 2: the same fighter, improved</h3>
+    <p class="problem">After changes to the engine installation and better seals, the tests showed only 26.6% and 2.5% of added drag, in place of 45.6% and 19.2%. How much faster is the airplane with the same power?</p>
+    <p>The drag coefficient falls to \(0.0166(1+0.266+0.025)={{v:x.C}}\). At top speed nearly all drag grows with \(V_\infty^2\), so the power grows with \(C_DV_\infty^3\):</p>
+    <div class="eq">\[ \frac{V_2}{V_1}=\left(\frac{0.0275}{ {{v:x.C}}}\right)^{1/3}=\mathbf{{{v:x.V}}} \]</div>
+  </div><aside><p>Drag due to lift is left out in this estimate. It is small at top speed.</p></aside></div>
+  <div class="r"><div>
+    <p>The drag falls by {{v:x.d}}%, but the speed grows by only {{v:x.s}}%, because of the third root. At a fixed speed the gain is larger: the engine then needs {{v:x.d}}% less power, and the airplane that much less fuel.</p>
+  </div></div>
+  <div class="lines"><span>Where would I look first on a drone?</span></div>
+</section>
+
+<section class="slide" id="s-details" data-title="What the sum leaves out">
+  <h2>A fighter of 1939, before and after its details</h2>
+  {{fig:cleanup}}
+  <p class="ask">Which three of these would you change first?</p>
+</section>
+
+<section class="page" id="n-explore" data-title="Clean up an airplane">
+  <h2>Clean up an airplane</h2>
+  {{fig:build}}
+  <div class="r"><div>
+    <h3>Try this</h3>
+    <ol>
+      <li>Retract the landing gear (0%). By how many percent does \(C_{D,0}\) fall, and the best \(L/D\) rise?</li>
+      <li>Set all values back. Make the wing 50% laminar. Is this worth more or less than the landing gear?</li>
+      <li>Set all values back. Which span gives a best \(L/D\) of 18? Which other change could reach it?</li>
+      <li>Do everything at once: no gear, 50% laminar, 10% for the details, a span of 15 m. What kind of airplane is this?</li>
+    </ol>
+  </div><aside><p>100% is the landing gear of the example, and the gray dashed curve its polar. The green line starts at the origin and touches the polar where \(L/D\) is largest.</p><p>A longer wing would be heavier. The figure does not count this.</p></aside></div>
+  <div class="lines"><span>What I found</span></div>
+</section>
+
+<section class="slide" id="s-live" data-title="Live: clean up an airplane">
+  <h2>Clean up an airplane</h2>
+  {{fig:build}}
+</section>
+
+<section class="page" id="n-polar" data-title="The drag polar">
+  <h2>The drag polar</h2>
+  <div class="r"><div>
+    <p>Lift adds drag in three ways. The trailing vortices give the induced drag \(C_L^2/(\pi eA\!R)\). The boundary layers of the wing sections become thicker as the angle grows. The fuselage and the tail turn away from the direction with the least drag. The last two also grow roughly with \(C_L^2\), so one parabola describes the airplane:</p>
+    {{eq:polar}}
+    {{eq:oswald}}
+    <p>\(e\) is the span efficiency of the wing. \(e_0\) is the efficiency of the <b>airplane</b>, introduced by W. B. Oswald in 1932. It is smaller than \(e\).</p>
+  </div><aside>\(k\) stands for the drag of the sections, the fuselage and the tail that grows with \(C_L^2\).</aside></div>
+  {{fig:polar}}
+  <div class="r"><div>
+    <h3>Example 3: from \(e\) to \(e_0\)</h3>
+    <p class="problem">A wing has \(A\!R=7.47\) and \(e=0.97\). Its sections have the measured drag in the left figure. Find \(e_0\) of the wing alone. How much is left for the fuselage and the tail if the airplane has \(e_0=0.78\)?</p>
+    <p>The line through the data has the slope \(k_\text{section}={{v:o.k}}\). So \(\dfrac1{e_0}=\dfrac1{0.97}+7.47\pi({{v:o.k}})={{v:o.i}}\) and \(e_0=\mathbf{{{v:o.e}}}\). For 0.78 a further \(k_\text{rest}=\mathbf{{{v:o.r}}}\) is needed, {{v:o.m}} times the value of the sections.</p>
+    <p><b>Where the parabola ends.</b> Close to stall the drag rises much faster. A cambered wing has its least drag at a small positive \(C_L\), not at zero. At high Mach numbers shock waves add wave drag, and \(C_{D,0}\) and \(K\) change.</p>
+  </div><aside><p>A parabola is a fit. It is good from cruise to climb, and it must not be used for landing with flaps.</p><p>With a minimum at \(C_{L,m}\) one writes \(C_D=C_{D,\min}+K(C_L-C_{L,m})^2\).</p></aside></div>
+</section>
+
+<section class="slide" id="s-polar" data-title="The drag polar">
+  <h2>One parabola for the airplane</h2>
+  {{fig:polar}}
+  <p class="ask">Why is \(e_0\) smaller than \(e\)?</p>
+</section>
+
+<section class="page" id="n-ratio" data-title="What limits L/D">
+  <h2>What limits \(L/D\)</h2>
+  <div class="r"><div>
+    <p>The ratio \(L/D\) is largest where both parts of the drag are equal. Insert \(C_{D,0}=C_{fe}S_\text{wet}/S\) and \(A\!R=b^2/S\). The wing area disappears:</p>
+    {{eq:ld}}
+    <p>Three numbers remain: the efficiency \(e_0\), the cleanness \(C_{fe}\), and \(b^2/S_\text{wet}\), the <b>wetted aspect ratio</b>. The aspect ratio by itself does not decide.</p>
+  </div><aside>The derivation of the best \(L/D\) is in the section on lifting-line theory.</aside></div>
+  <div class="r"><div>
+    <h3>Example 4: two bombers</h3>
+    <p class="problem">The Boeing B-47 had a slender swept wing on a fuselage. The Avro Vulcan was nearly a flying wing. Compare their best \(L/D\).</p>
+  </div></div>
+  <table class="words">
+    <tr><th></th><th>\(\boldsymbol b\), m</th><th>\(\boldsymbol S\), m²</th><th>\(\boldsymbol{A\!R}\)</th><th>\(\boldsymbol{S_\textbf{wet}}\), m²</th><th>\(\boldsymbol{C_{D,0}}\)</th><th>\(\boldsymbol{C_{fe}}\)</th><th>\(\boldsymbol{b^2/S_\textbf{wet}}\)</th><th>best \(\boldsymbol{L/D}\)</th></tr>
+    <tr><td>B-47</td><td>{{v:B.b}}</td><td>{{v:B.S}}</td><td>{{v:B.R}}</td><td>{{v:B.w}}</td><td>0.0198</td><td>{{v:B.c}}</td><td>{{v:B.a}}</td><td>17.2</td></tr>
+    <tr><td>Vulcan</td><td>{{v:U.b}}</td><td>{{v:U.S}}</td><td>{{v:U.R}}</td><td>{{v:U.w}}</td><td>0.0069</td><td>{{v:U.c}}</td><td>{{v:U.a}}</td><td>17.0</td></tr>
+  </table>
+  <div class="r"><div>
+    <p>The aspect ratios differ by more than a factor of three, but \(L/D\) is the same. The Vulcan has about a third of the drag coefficient of the B-47 because its wing area is so large. Its wetted area and its span are only a little smaller, and these two decide.</p>
+  </div><aside>The values are design estimates by L. Nicolai, given in the lecture notes of W. H. Mason. The third digit of the last column should not be taken seriously.</aside></div>
+  {{fig:wetted}}
+  <div class="r"><div>
+    <p>The three vehicles at the lower left were measured in flight. They have small spans and a wide, blunt base, where the pressure is low. So their \(C_{fe}\) is 3.5 to 5.5 times that of the bombers.</p>
+  </div><aside>Data of the X-15, the X-24B and the Space Shuttle Enterprise: E. J. Saltzman et al., NASA/TP-2002-209032.</aside></div>
+</section>
+
+<section class="slide" id="s-ratio" data-title="What limits L/D">
+  <h2>Span against wetted area</h2>
+  {{fig:wetted}}
+  <p class="ask">The B-47 has \(A\!R=9.4\), the Vulcan 2.8. Why is their best \(L/D\) the same?</p>
+</section>
+
+<section class="page" id="n-trim" data-title="Graduate: trim drag and the static margin">
+  <p class="eyebrow">Graduate</p>
+  <h2>Trim drag and the static margin</h2>
+  <div class="r"><div>
+    <p>In steady flight the moments must balance. Let \(x_{ac}\) be the aerodynamic center of wing and body, \(M_0\) the moment about it, and \(l_t\) the distance from it to the tail. With \(L=L_w+L_t=W\):</p>
+    {{eq:tail}}
+    <p>The position \(h_nc\) behind \(x_{ac}\) is the <b>neutral point</b>. There the moment of the airplane does not change with the angle of attack. The distance from the center of gravity back to it, in chords, is the <b>static margin</b> \(\sigma_s\). It has to be positive for a stable airplane.</p>
+    <p><b>What does the tail force cost?</b> Let wing and tail lie in one plane, each with an elliptic load, and look at the wake far downstream. The wing leaves the downwash \(2L_w/(\pi q_\infty b^2)\), as an angle, and the tail flies in it. The three parts of the induced drag are</p>
+    <div class="eq">\[ \pi q_\infty D_i=\frac{L_w^2}{b^2}+\frac{2L_wL_t}{b^2}+\frac{L_t^2}{b_t^2} \]</div>
+    <p>Insert \(L_w=W-L_t\). All terms with \(WL_t\) cancel, and what remains above \(W^2/b^2\) is</p>
+    {{eq:trim}}
+    <p>The tail force costs drag <b>whether it points up or down</b>.</p>
+  </div><aside><p>\(M_0\) is negative for a cambered wing: it turns the nose down.</p><p>The neutral point without a fuselage: \(h_n=V_H\dfrac{a_t}{a_\text{all}}\Big(1-\dfrac{d\varepsilon}{d\alpha}\Big)\), with the tail volume \(V_H=S_tl_t/(Sc)\), the lift slopes of the tail \(a_t\) and of the airplane \(a_\text{all}\), and the downwash \(\varepsilon\). A fuselage moves it forward.</p><p>By Munk’s stagger theorem the sum does not depend on how far apart the two are.</p></aside></div>
+  {{fig:trim}}
+</section>
+
+<section class="page" id="n-baggage" data-title="Graduate: loading the baggage">
+  <p class="eyebrow">Graduate</p>
+  <h2>Loading the baggage</h2>
+  <div class="r"><div>
+    <h3>Example 5: a heavy nose</h3>
+    <p class="problem">Our airplane has \(c=1.473\) m, \(l_t=4.2\) m, \(b_t=3.4\) m, \(h_n={{v:t.h}}\) and \(C_{M,0}=-0.05\). It flies at 55 m/s with a static margin of 25%. Find the tail force and the trim drag.</p>
+    <div class="eq">\[ \begin{aligned}L_t&=\frac{W(h_n-\sigma_s)\,c+C_{M,0}\,q_\infty Sc}{l_t}\\&=\frac{1.473\,[10\,500({{v:t.h}}-0.25)-0.05(1853)(16.2)]}{4.2}=\mathbf{{{v:t.L}}}\text{ N}\end{aligned} \]</div>
+    <p>This is a force down. Then \(\Delta D=\mathbf{{{v:t.d}}}\) N, only {{v:t.p}}% of the drag.</p>
+  </div><aside>The price is small here because the airplane is light and the tail arm long. It is larger with a short arm, with a heavy nose, and near the speed of sound, where the neutral point moves back.</aside></div>
+  <div class="lines"><span>The baggage goes to the rear until the static margin is 5%. What changes?</span></div>
+</section>
+
+<section class="slide" id="s-trim" data-title="Trim drag">
+  <p class="eyebrow">Graduate</p>
+  <h2>A tail force costs drag, up or down</h2>
+  {{fig:trim}}
+  {{eq:trim}}
+</section>
+
+<section class="page" id="n-count" data-title="Graduate: measuring one drag count">
+  <p class="eyebrow">Graduate</p>
+  <h2>Measuring one drag count</h2>
+  <div class="r"><div>
+    <p>Engineers count drag in steps of \(\Delta C_D=0.0001\), one <b>drag count</b>. Is this precision needed? An airliner with \(C_D=0.027\) burns 40 t of fuel on a long flight. One count is \(1/270\) of the drag, about <b>{{v:c.f}} kg</b> of fuel on each flight.</p>
+    <p><b>From the tunnel to flight.</b> A model has a smaller Reynolds number, so more friction. A strip of grit near its nose makes the boundary layer turbulent, so that its friction is known. Then the difference is computed:</p>
+    {{eq:scale}}
+  </div><aside><p>The change of the drag due to lift and of shock positions with \(Re\) is not in this formula. Cryogenic tunnels with pressure reach the Reynolds number of flight directly.</p></aside></div>
+  {{fig:scale}}
+  <div class="r"><div>
+    <h3>Example 6: an airliner</h3>
+    <p class="problem">A model is tested at \(Re=5\times10^6\). The airplane flies at \(40\times10^6\). It has \(S_\text{wet}/S=6.2\) and a mean form factor of 1.25. Find the correction.</p>
+    <p>\(C_f\) falls from {{v:s.a}} to {{v:s.b}}. The correction is \(1.25(6.2)({{v:s.a}}-{{v:s.b}})=\mathbf{{{v:s.d}}}\), or {{v:s.n}} counts. An error of 5% in it is {{v:s.e}} counts.</p>
+  </div></div>
+  <div class="lines"><span>My notes</span></div>
+</section>
+
+<section class="page" id="n-farfield" data-title="Graduate: drag from a simulation">
+  <p class="eyebrow">Graduate</p>
+  <h2>Drag from a simulation</h2>
+  <div class="r"><div>
+    <p>In a simulation the drag is the sum of pressure and friction over the surface, the <b>near-field</b> method. The pressures ahead and behind nearly cancel, so small errors at the nose and at the suction peak give a false drag. The <b>far-field</b> method uses the flow behind the airplane, where drag shows as kinetic energy of the wake across the stream and as loss of total pressure. The first part alone is the induced drag, for a light load:</p>
+    {{eq:wake}}
+    <p>It splits the drag into induced, viscous and wave drag, and it finds the false drag that the mesh has made, because this appears in places without a boundary layer or a shock.</p>
+  </div><aside><p>\(v\) and \(w\) are the velocities across the stream in a plane far behind.</p><p>A mesh study is needed in both methods. The section on trusting a simulation shows how to do it.</p><p>Reynolds-averaged models with a known place of transition do well in cruise. Near stall and in the corners of the wing they differ by many counts.</p></aside></div>
+  <div class="lines"><span>My notes</span></div>
+</section>
+
+<section class="slide" id="s-count" data-title="One drag count">
+  <p class="eyebrow">Graduate</p>
+  <h2>From the tunnel to flight</h2>
+  {{fig:scale}}
+  <p class="ask">One count is 0.0001. How well must \(C_f\) be known?</p>
+</section>
+
+<section class="slide" id="s-summary" data-title="Summary">
+  <h2>What we know now</h2>
+  <div class="c2">
+    <div>
+      <ul>
+        <li>Drag areas add up: \(f=\sum C_fF\,S_\text{wet}+\dots\)</li>
+        <li>Details can add more than half of the drag of the smooth airplane.</li>
+        <li>\(C_D=C_{D,0}+C_L^2/(\pi e_0A\!R)\)</li>
+      </ul>
+    </div>
+    <div>
+      <ul>
+        <li>The best \(L/D\) depends on \(b^2/S_\text{wet}\), \(C_{fe}\) and \(e_0\).</li>
+        <li>The polar ends at stall and near the speed of sound.</li>
+      </ul>
+      <p class="ask">How far, how high and how fast does this airplane fly?</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="s-blank" data-title="Work space">
+  <div class="space tall"><span>Work space</span></div>
+</section>
+
+<section class="page" id="n-judge" data-title="Judge the result">
+  <h2>Judge the result</h2>
+  <p class="intro">Each question gives a result, a claim or a plan. Decide what to do with it, and why, before you choose.</p>
+  {{judge}}
+  <div class="lines"><span>My reasons</span></div>
+</section>
+
+<section class="page" id="n-practice1" data-title="Practice: friction and polar">
+  <h2>Practice</h2>
+  <p class="intro">Work on the page, then enter your answer. Each problem has hints and a full solution.</p>
+  {{prob:1}}
+  {{prob:2}}
+</section>
+
+<section class="page" id="n-practice2" data-title="Practice: from flight tests to the polar">
+  {{prob:3}}
+  {{prob:4}}
+</section>
+
+<section class="page" id="n-practice3" data-title="Practice: graduate problems">
+  {{prob:5}}
+  {{prob:6}}
+</section>
+
+<section class="page" id="n-practice-design" data-title="Practice: a design problem">
+  {{prob:7}}
+</section>
+
+<section class="page" id="n-reference" data-title="Key equations and further reading">
+  <h2>Key equations</h2>
+  <div class="keyeq"><div><h3>Friction and form</h3>{{tex:cf}}{{tex:form}}</div><div><h3>Coefficients</h3>{{tex:cdo}}<h3>Polar and best ratio</h3>{{tex:polar}}{{tex:ld}}</div></div>
+  <h3>Symbols</h3>
+  <table class="sym">
+    <tr><td>\(f\)</td><td>drag area, \(D/q_\infty\)</td><td>\(S_\text{wet}\)</td><td>wetted area</td></tr>
+    <tr><td>\(F\)</td><td>form factor</td><td>\(C_{fe}\)</td><td>equivalent friction coefficient</td></tr>
+    <tr><td>\(e\), \(e_0\)</td><td>efficiency of the wing, of the airplane</td><td>\(K\)</td><td>factor of \(C_L^2\) in the polar</td></tr>
+    <tr><td>\(L_t\), \(l_t\), \(b_t\)</td><td>lift, arm and span of the tail</td><td>\(\sigma_s\), \(h_n\)</td><td>static margin, neutral point, in chords</td></tr>
+  </table>
+  <h3>Go further</h3>
+  <ul class="refs"><li><b>Playground:</b> <a href="../playgrounds/climb-cruise-glide.html">change the speed, the load and the altitude of this airplane</a>.</li><li><b>Colab notebook:</b> <a href="{{notebook}}">a drag build-up, a polar from glide tests, and trim</a>, with exercises.</li><li>P. L. Coe, “Review of drag cleanup tests in Langley full-scale tunnel (from 1935 to 1945) applicable to current general aviation airplanes,” NASA TN D-8206, 1976.</li><li>S. F. Hoerner, <i>Fluid-Dynamic Drag</i>, published by the author, 1965.</li><li>W. B. Oswald, “General formulas and charts for the calculation of airplane performance,” NACA Report 408, 1932.</li><li>E. J. Saltzman, K. C. Wang and K. W. Iliff, “Aerodynamic assessment of flight-determined subsonic lift and drag characteristics of seven lifting-body and wing-body reentry vehicle configurations,” NASA/TP-2002-209032, 2002.</li><li>C. L. Ladson, “Effects of independent variation of Mach and Reynolds numbers on the low-speed aerodynamic characteristics of the NACA 0012 airfoil section,” NASA TM 4074, 1988.</li><li>W. H. Mason, <i>Configuration Aerodynamics</i>, course notes, Virginia Tech.</li></ul>
+</section>
