@@ -103,6 +103,8 @@ For people and AI agents who edit this repository.
 - `bridges` in `site.json`: three sections on thermodynamics, statistics and linear algebra. They are made like "Start here" (`begins` in `build.js`
   holds both, `S.bridge` tells them apart) and live in `src/start/` too, but `bridges.js` and `tools/numbers/bridges.js` hold their figures and numbers. They are listed on the
   home page under Paths and on the pages "Start here", and are not counted among the five. "Used by" is made from `prerequisites.json`.
+- `src/teach.json` and `src/templates/teach.html`: the page "For Instructors" (`docs/teach.html`). The weeks of a plan are the sections of a path in its order, and the problems are sorted by their level. The build stops when
+  a section is missing, or when a section that the page names for leaving out is needed by another one. After a change to a path, change the weeks too.
 - `src/models/`: the page "Which Model May I Use?" (`docs/models.html`). In `rows.json` a number is `{{v:slug/name}}` from `numbers.js` of that section, or it stands in a sentence
   that the row quotes under `from`. The build stops when a quoted sentence is no longer on its page, or when a number has no source: then change the row as well.
   `units.js` holds the table of units, `tools/numbers/models.js` tests it. `node tools/build.js models` makes only this page and the pages without a section.
