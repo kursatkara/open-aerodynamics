@@ -1,0 +1,61 @@
+<main id="main" class="wrap home about">
+{{crumb}}
+<section aria-labelledby="teach-title">
+<h1 id="teach-title">For Instructors</h1>
+<p class="tag">How to use {{name}} in a course: a plan by weeks, material for a single lecture, and how to reuse the slides.</p>
+<p>The site is free, and nobody needs an account to read it, to write on it or to solve its problems. You can take one figure, one section or a whole course.</p>
+<p class="jump"><a href="#lecture">One lecture</a>{{jump}}<a href="#homework">Homework</a><a href="#links">Links for your course page</a><a href="#reuse">Reuse the slides</a><a href="#know">Before you decide</a></p>
+</section>
+<section id="lecture" aria-labelledby="h-lecture">
+  <h2 id="h-lecture">One lecture with a section</h2>
+  <p>A section holds enough for one to three lectures of 50 minutes. One way to use it:</p>
+  <ol class="plain">
+    <li><b>Before class</b><span>Students read the first page, “The idea”. In every section of the two plans below they then answer the questions “Before you read”. Ask in class which reply surprised them.</span></li>
+    <li><b>In class</b><span>Show the slides in the browser. They leave room to write: use a pen, a laser pointer, empty slides, and figures and equations from the toolbox. Let the class guess before you move a slider in the playground.</span></li>
+    <li><b>Ten minutes at the end</b><span>Students solve a warm-up problem. The page checks the answer at once and names typical mistakes, such as a wrong sign or unit.</span></li>
+    <li><b>After class</b><span>Save the slides with everything that you wrote on them as a PDF, and share it. Students have the notes, the notebook and the other problems.</span></li>
+  </ol>
+</section>
+{{plans}}
+<section id="homework" aria-labelledby="h-homework">
+  <h2 id="h-homework">Homework and grading</h2>
+  <ul>
+    <li><b>The solutions are open to everyone.</b> A student sees the worked solution after one attempt, or at once with “Show the solution anyway”. Use the problems as practice. For graded work, change the numbers or ask for the reasoning.</li>
+    <li><b>You do not see what students do.</b> Answers, marks and progress stay in their browser. There is no class list and no gradebook.</li>
+    <li><b>Handing in:</b> students can write on the notes, save them as a PDF with their answers and marks, and upload it to your course system.</li>
+    <li><b>Notebooks:</b> each section has one in Python. Students open it in Colab, which needs a Google account, or take it from GitHub.</li>
+    <li><b>Devices:</b> writing on the pages needs a tablet or a computer. On a phone students can read, use the figures and solve problems.</li>
+  </ul>
+</section>
+<section id="links" aria-labelledby="h-links">
+  <h2 id="h-links">Links for your course page</h2>
+  <p>Each part has its own address that you can put into Canvas or another system:</p>
+  <ul>
+    <li>a section, its slides, or one problem: <a class="inl" href="learn/{{ex}}.html">notes</a>, <a class="inl" href="learn/{{ex}}.html#slides">slides</a>, <a class="inl" href="learn/{{ex}}.html#p3">problem 3</a>;</li>
+    <li>a playground with your own values: change them, then copy the address. <a class="inl" href="playgrounds/finite-wing.html#AR=12&amp;taper=0.4">This wing</a> opens with an aspect ratio of 12 and a taper ratio of 0.4;</li>
+    <li>the PDFs of notes and slides: <a class="inl" href="learn/{{ex}}-notes.pdf">notes</a>, <a class="inl" href="learn/{{ex}}-slides.pdf">slides</a>.</li>
+  </ul>
+  <p>In a room without a connection, open the pages once before. They stay on the device. You can also <a class="inl" href="about.html#offline">keep the whole site on it</a>.</p>
+</section>
+<section id="reuse" aria-labelledby="h-reuse">
+  <h2 id="h-reuse">Reuse and change the slides</h2>
+  <p>Text, figures, slides, problems and solutions are under the license <a class="inl" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. You may copy, change and translate them, also for a paid course, if you give credit, link to the license and say what you changed. This line is enough, with a link to the license:</p>
+  <pre tabindex="0" aria-label="Credit line">{{credit}}</pre>
+  <ul>
+    <li><b>Not covered:</b> the logo of Oklahoma State University, which a copy or a changed version has to leave out, and the photos, which are from NASA and need their own credit. All parts by others are in <a class="inl" href="{{repo}}/blob/{{branch}}/THIRD-PARTY.md">this list</a>.</li>
+    <li><b>Formats:</b> the slides are web pages and PDFs. There is no PowerPoint file. To change the text itself, copy the <a class="inl" href="{{repo}}">source on GitHub</a>. Its code is under the MIT license.</li>
+    <li><b>Other books:</b> the site has its own order and numbers. The sections cite textbooks as references and do not follow the chapters of one.</li>
+  </ul>
+</section>
+<section id="know" aria-labelledby="h-know">
+  <h2 id="h-know">Before you decide</h2>
+  <ul>
+    <li>The site was written with the help of AI. The equations and numbers were checked with AI tools too, but errors may remain. Read a section before you teach from it. <a class="inl" href="about.html#made">How the site was made</a></li>
+    <li>Some sections on research topics are marked as a research preview. {{previews}}</li>
+    <li>The times in the plans are estimates from the length of the text and the number of problems. They were not measured with students.</li>
+    <li>The sections end with practice problems. Exams, projects and laboratory work are yours to add.</li>
+  </ul>
+  <p>If you use the site in a course, or find something that does not work in class, please <a class="inl" data-ask href="{{repo}}/discussions">write a comment</a>. Everyone can read it, and to write you need a free GitHub account.</p>
+</section>
+{{footer}}
+</main>

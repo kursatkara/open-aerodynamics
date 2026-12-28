@@ -1,0 +1,20 @@
+[
+  {
+    "path": "mae-3293",
+    "id": "first-course",
+    "title": "A first course in 15 weeks",
+    "about": "For juniors who know calculus and a little fluid mechanics or thermodynamics, with three lectures of 50 minutes a week. In a first meeting, <a class=\"inl\" href=\"start/forces-on-an-airplane.html\">Start here</a> helps students without any aerodynamics.",
+    "weeks": [["similarity-and-atmosphere"], ["conservation-laws"], ["vorticity-and-circulation", "wind-tunnels-and-measurement"], ["elementary-flows", "lifting-cylinder"], ["airfoil-shapes-and-forces", "circulation-and-kutta-condition"], ["thin-airfoil-theory"], ["panel-methods"], ["downwash-and-trailing-vortices", "lifting-line-theory"], ["isentropic-flow", "normal-shock-waves"], ["oblique-shocks-expansion-waves"], ["nozzles-and-wind-tunnels"], ["transonic-flow", "supersonic-airfoils"], ["laminar-boundary-layers", "stability-and-transition"], ["turbulent-boundary-layers", "separation-and-drag-reduction"], ["real-airfoils"]],
+    "short": ["wind-tunnels-and-measurement", "panel-methods", "transonic-flow"],
+    "after": "Weeks 7 and 11 hold one section each and leave room for an exam. For the last week there is a <a class=\"inl\" href=\"paths/mae-3293-review.html\">review</a> with mixed problems and an equation sheet."
+  },
+  {
+    "path": "data-driven-aerodynamics",
+    "id": "graduate-course",
+    "title": "A graduate course on data-driven methods in 15 weeks",
+    "about": "For graduate students who know linear algebra and Python. Each week has a notebook that runs in Colab and does the calculations of the section again. <a class=\"inl\" href=\"start/matrices-and-oscillations.html\">Matrices and Oscillations</a> and <a class=\"inl\" href=\"start/averages-and-scatter.html\">Averages and Scatter</a> repeat what the first weeks need.",
+    "weeks": [["least-squares"], ["svd-and-pca"], ["proper-orthogonal-decomposition"], ["dynamic-mode-decomposition"], ["flow-from-sensors"], ["gaussian-processes"], ["bayesian-estimation"], ["governing-equations"], ["neural-networks"], ["autoencoders"], ["physics-informed-networks"], ["surrogate-models"], ["neural-operators"], ["differentiable-solvers"], ["data-assimilation", "learned-closures"]],
+    "short": ["gaussian-processes", "governing-equations", "autoencoders"],
+    "after": "The last problems of a section and the exercises of its notebook can grow into a project."
+  }
+]
