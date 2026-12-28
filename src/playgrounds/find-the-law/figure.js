@@ -53,6 +53,7 @@
         if (y < 420 && x > 110 && x < 970) { const i = round((x - 110) / 860 * 600), m = W.M[i]; return m ? { title: `Time ${fx(i * H, 1)}`, tex: tx`x_{found}=${n(m[0], 2)}\\ x_{true}=${n(W.clean[i][0], 2)}`, say: i > W.N ? 'After the end of the record: a prediction.' : 'Inside the record.', at: A(i * H, cl(m[0])) } : null; }
         return null;
       };
+      f.save('record', 'Record and model', ['t', 'x_measured', 'v_measured', 'x_model', 'v_model'], () => W.U.map((u, i) => [i * H, u[0], u[1], W.M[i][0], W.M[i][1]]).filter(q => q.every(isFinite)), 'Synthetic data');
       terms(f, 'time in units of 1/ω. 20 values of x and y per unit, normal errors. Dashed path: true motion. Ten terms up to order 3.');
       return `ẋ = ${one}; ẏ = ${two}`;
     }

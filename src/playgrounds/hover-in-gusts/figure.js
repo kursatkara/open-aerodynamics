@@ -43,6 +43,7 @@
         if (px < 900 && py < 300) return { title: 'Largest steady wind', tex: tx`W_\text{max}=\sqrt{\frac{2mg\tan\theta_\text{max}}{\rho f}}=${n(S.most, 1)}\text{ m/s}`, say: 'The red line, if it lies in the plot. Gusts above it push the drone away.' };
         if (px < 900 && py < 560) return { title: 'Tilt', tex: tx`\tan\theta=\frac{\rho fW^2}{2mg}`, say: 'The horizontal part of the thrust balances the drag.' }; return null;
       };
+      f.save('record', 'Record of the flight', ['t_s', 'x_m', 'y_m', 'tilt_deg', 'wind_x_m_s', 'wind_y_m_s'], () => r.filter((p, i) => i % 5 === 0).map(p => [p[0], p[1], p[2], p[3] / RD, p[4], p[5]]), 'x = along the mean wind, y = across. Distance from the place to hold');
       terms(f, 'drag with constant drag area, position controller with damping 0.8 and a slow integral part, tilt follows within 0.12 s, artificial turbulence. Height is held.');
       return S.lim > 0.5 ? `The drone is at its largest tilt for ${fx(S.lim, 0)}% of the time and is pushed up to ${fx(S.far, 1)} m away.` : `In this one minute of wind the drone moves up to ${fx(S.far, 2)} m from its place. Another minute gives another distance: this is not a safe distance to a wall.`;
     }

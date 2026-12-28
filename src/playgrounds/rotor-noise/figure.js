@@ -50,6 +50,8 @@
         if (y > 540 && x < 860) return { title: 'Forces that move on a circle', tex: tx`p'=\frac1{4\pi c_0r(1-M_r)}\,\frac{\partial}{\partial\tau}\left(\frac{F_r}{1-M_r}\right)`, say: 'Each blade carries a steady force. Its part toward the listener and its speed toward the listener change during the turn.' };
         return null;
       };
+      f.save('tones', 'Tones', ['harmonic', 'frequency_Hz', 'level_dB'], () => Z.l.map((q, i) => [i + 1, (i + 1) * Z.f1, q]), 'In the chosen direction');
+      f.save('directivity', 'First tone around the rotor', ['angle_deg', 'level_dB'], () => ang.map(d => [d, Z.tone(1, d)]), 'angle = 0 in the direction of the thrust');
       terms(f, 'steady thrust and torque as forces on a circle at 0.8 R, far field, 10 m away. No thickness noise, no gusts, no broadband noise, no ground.');
       return Z.l[0] > 0 ? `The first tone is at ${fx(Z.f1, 0)} Hz with ${fx(Z.l[0], 0)} dB. The rotor needs ${fx(Z.P, 0)} W.` : `The tones of this rotor are below 0 dB at 10 m. What remains in reality is broadband noise.`;
     }

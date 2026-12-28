@@ -170,6 +170,7 @@
         }
         const g = (wall(min(1, u + 1e-3)) - wall(max(0, u - 1e-3))) / (2e-3 * W); return [q, q * z * g];
       }, inlet: [L, Y - wall(0) + 4, Y + wall(0) - 4], out: L + W };
+      f.save('tunnel', 'Along the tunnel', ['x_over_L', 'A_over_At1', 'mach', 'p_over_p0', 'ptotal_over_p0'], () => at.flatMap(x => (x === D.x1 || x === D.x2 ? [x - 1e-7, x] : [x]).map(z => { const M = D.mach(z), pt = D.total(z); return [x, D.area(x), M, pt / p0(M), pt]; })), 'p0 = total pressure at the inlet. At a shock there are two lines with the same x, ahead of it and behind it');
       terms(f, 'quasi-one-dimensional, inviscid, γ = 1.4, steady at each pressure ratio. A real tunnel needs more pressure. Model blockage left out.');
       return `${say} Quasi-one-dimensional and inviscid; the diffuser ends at 1.5 times the test-section area. Real tunnels need more pressure. The model’s blockage and wave reflections are left out.`;
     }

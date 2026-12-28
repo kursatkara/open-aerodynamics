@@ -58,6 +58,7 @@
         if (x > 120 && x < 1020 && y > 320 && y < 800) { const i = max(0, min(v.N - 1, Math.round((x - X0) / W * (v.N - 1)))); return { title: `Station ${i + 1}, at ${fx(i * D, 1)} m`, tex: tx`\alpha_{${i + 1}}=${m(S.y[i], 1)}^\circ,\qquad\mathrm{fit}\ ${m(S.y[i] - S.fit.res[i], 1)}^\circ`, say: `The residual is ${fx(S.fit.res[i], 1)}°, for an assumed error of ${fx(v.e, 1)}°.`, at: G(i * D, max(-lim, min(lim, S.y[i]))) }; }
         if (y > 50 && y < 230 && x < 1040) return { title: 'The model', tex: tx`d=70\ \mathrm{mm},\quad m=0.584\ \mathrm{kg},\quad V_1=858\ \mathrm{m/s}`, say: `At the end of the range it still has ${fx(100 * exp(-S.P.k * 1.58 * S.s), 0)}% of its speed. Values of M. Schoenenberger and E. M. Queen (2008); the damping is chosen by you.` }; return null;
       };
+      f.save('stations', 'Measured angles', ['x_m', 'alpha_measured_deg', 'alpha_fit_deg', 'alpha_true_deg'], () => { const fit = shoot(S.b, S.fit.p, S.s, v.N), real = shoot(S.b, S.truth, S.s, v.N); return S.y.map((a, i) => [i * D, a, fit[i], real[i]]); }, 'Synthetic data: the true motion of the model plus random errors. Not a measurement');
       terms(f, 'synthetic data for motion in one plane, linear static stability, known drag and lift slope, normal random errors. Gray: truth, orange: fit.');
       return `The fit gives a damping coefficient at small angles of ${fx(p[3], 2)}, for a true value of ${fx(v.C0, 2)}. With this plan its uncertainty is ${fx(S.d0, 3)}.`;
     }

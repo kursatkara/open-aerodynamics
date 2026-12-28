@@ -113,6 +113,9 @@
         if (inside(x, y)) return camber(); const u = vel(x, y), r = hypot(...u); return { title: 'In the flow', tex: tx`\frac{V}{V_\infty}=${N(r)},\qquad C_p=1-${N(r)}^2=${N(1 - r * r)}`, say: 'The streamlines come from the panel method, for the airfoil with its thickness.' };
       };
       f.flow = { inlet: [40, 45, 420], out: 1010, at: (x, y) => { if (y < 30 || y > 432 || inside(x, y)) return null; const q = vel(x, y); return [q[0] * 200, q[1] * 200]; } };
+      f.save('loading', 'Pressure difference', ['x_over_c', 'delta_cp_theory'], () => now, 'delta_cp = pressure coefficient below minus above');
+      f.save('loading-panels', 'Pressure difference, panels', ['x_over_c', 'delta_cp_panels'], () => LP, 'delta_cp = pressure coefficient below minus above');
+      f.save('lift', 'Lift against angle', ['alpha_deg', 'cl_theory', 'cl_panels'], () => range(61, i => { const t = R[0] + (R[1] - R[0]) * i / 60; return [t, lineT(t), lineP(t)]; }));
       terms(f, 'theory: inviscid, incompressible, small α and camber, no thickness. Panel method: inviscid, incompressible, full thickness. No stall.');
       return `Thin airfoil theory gives cl = ${fx(T.cl, 3)} and a moment coefficient of ${fx(T.cm, 3)}; the panel method gives ${fx(P.clGamma, 3)} and ${fx(moment(P), 3)} with ${fx(v.t, 0)}% thickness.`;
     }

@@ -104,13 +104,13 @@
     done.textContent = ok ? `Copied. The link opens the playground with ${caseOf(now.v) ? 'these values' : 'the first values'}.` : `Copy this address: ${a}`;
   };
 
-  /* ---------- the numbers as files: f.data of the figure ---------- */
+  /* ---------- the numbers as files: the settings and results, and the tables of the figure ---------- */
   function files() {                   // one button for each table; they stay while values change
-    const box = $('pg_save'), l = now.data || [], key = l.map(d => d.name).join(); if (box.dataset.key !== key) { box.dataset.key = key; box.replaceChildren(...l.map(d => button(d.label, () => save(d.name)))); } box.hidden = !l.length;
+    const box = $('pg_save'), l = now.data || [], key = l.map(d => d.name).join(); if (box.dataset.key !== key) { box.dataset.key = key; box.replaceChildren(make('span', 'note', 'Save as CSV'), ...l.map(d => button(d.label, () => save(d.name)))); } box.hidden = !l.length;
   }
   function save(name) {
     const d = now.data.find(q => q.name === name), a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([Play.csv(d, address())], { type: 'text/csv;charset=utf-8' })); a.download = d.file + '.csv'; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 60000);
-    $('pg_link').textContent = `Saved as ${d.file}.csv. The first lines name the case, the model and the units.`;
+    $('pg_link').textContent = `Saved as ${d.file}.csv. The first lines name the case and the model.${now.v.ref ? (name === 'results' ? ' It holds both cases.' : ` It holds case ${now.v.tag}, the one you change.`) : ''}`;
   }
 
   /* ---------- controls ---------- */

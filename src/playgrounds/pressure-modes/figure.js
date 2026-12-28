@@ -56,6 +56,9 @@
         if (x < 100 || x > 860 || y < 80 || y > 760) return null; const near = range(100, i => [Math.hypot(Q(P.x[i], cl(W.at(v.r, i, j)))[0] - x, Q(P.x[i], cl(W.at(v.r, i, j)))[1] - y), i]).sort((a, b) => a[0] - b[0])[0], i = near[1], parts = range(min(3, v.r), k => S.s[k] * S.U[k][i] * S.V[k][j]), sum = W.at(v.r, i, j), sign = z => (z < 0 ? '' : '+') + n(z, 2);
         return { title: 'The rebuilt pressure', tex: tx`C_p=${v.mean ? tx`\overline{C_p}+` : ''}\sum_{j=1}^{${v.r}}\sigma_ju_jv_j\\ ${v.mean ? n(W.mean[i], 2) : ''}${parts.map((z, k) => (k || v.mean ? sign(z) : n(z, 2))).join('') || (v.mean ? '' : '0')}${v.r > 3 ? '+...' : ''}=${n(sum, 2)}`, say: `At x/c = ${fx(P.x[i], 2)} on the ${P.up[i] ? 'upper' : 'lower'} side. The data have ${fx(P.X[i][j], 2)} there.`, at: Q(P.x[i], cl(sum)) };
       };
+      f.save('pressure', 'Pressure and its approximation', ['x_over_c', 'cp', 'cp_rebuilt'], () => range(100, i => [P.x[i], P.X[i][j], W.at(v.r, i, j)]), 'cp = the data, cp_rebuilt = from the chosen number of modes. One line for each panel, once around the airfoil');
+      f.save('values', 'Singular values', ['mode', 'singular_value'], () => range(17, i => [i + 1, S.s[i]]));
+      f.save('modes', 'First three modes', ['x_over_c', 'mode_1', 'mode_2', 'mode_3'], () => range(100, i => [P.x[i], S.U[0][i], S.U[1][i], S.U[2][i]]), 'Vectors of length 1. Their signs are free');
       terms(f, `inviscid, incompressible flow (panel method), α = −4° to 12° in 17 steps.${v.s ? ' Independent errors of equal size.' : ''}${v.mean ? ' The mean was subtracted.' : ''}`);
       return `${v.r} mode${v.r === 1 ? '' : 's'}: error ${fx(W.err[v.r], 3)} of the pressure coefficient. The data contain ${W.keep} pattern${W.keep === 1 ? '' : 's'}${v.s ? ' above the noise' : ''}.`;
     }

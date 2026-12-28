@@ -57,6 +57,7 @@
         if (a > 1120 && b > 470 && b < 790) return { title: 'The histogram', tex: tx`${n(th, 2)}\ \rightarrow\ ${n(W.sd * s0, 2)}`, say: `Width in m/s: theory, then the ${REC} records.`, at: G(0.6 * top, 0) };
         if (a > 120 && a < 1000 && b < 350 && b > 90) return { title: 'The record', tex: tx`\rho=e^{-\tau/T_i},\ T_i=${n(v.ts, 1)}`, say: 'Two values lose their likeness after a few integral time scales, in s.', at: P(tl / 2, U) }; return null;
       };
+      f.save('record', 'Record and running value', ['t_s', 'velocity_m_s', 'running_value_m_s'], () => W.own.map((u, i) => [i * dt, U + s0 * u, base + s0 * W.run[i]]), 'running value = the mean, or the rms value, from the beginning up to this time. An artificial record');
       terms(f, 'normal distribution, correlation exp(−t/time scale), at least two values per time scale. Mean 10 m/s.');
       return `${std ? 'The standard deviation' : 'The mean'} from ${fx(v.T, 0)} s scatters by ${fx(W.sd * s0, 2)} m/s.${v.T < 10 * v.ts ? ' The record is shorter than ten time scales, too short for the formula.' : ''}`;
     }

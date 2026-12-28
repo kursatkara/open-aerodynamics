@@ -45,6 +45,8 @@
         if (px < 540) return { title: 'Reynolds number', tex: tx`Re=\frac{U\,(2h)}{\nu}=${n(v.Re, 0)}`, say: 'U is the mean velocity in the inlet channel, h the height of the step.' };
         if (px < 1030) return { title: 'Reattachment', tex: tx`x_r=${n(q.xr, 2)}\,h`, say: 'At this point the velocity gradient at the floor changes its sign.' }; return null;
       };
+      f.save('profile', 'Velocity profile', ['y_over_h', 'u_over_U'], () => q.P, 'At the chosen place behind the step. h = height of the step');
+      f.save('length', 'Length of the bubble', ['Re', 'xr_over_h'], () => range(39, i => [25 + 12.5 * i, S.reattach(25 + 12.5 * i)]), 'xr = place at which the flow comes back to the wall');
       terms(f, 'steady, laminar, two-dimensional, incompressible flow, parabolic profile in the inlet. Computed at eight Re, interpolated between them.');
       return `The bubble is ${fx(q.xr, 1)} step heights long${q.roof ? ', and a second one lies on the upper wall' : ''}.`;
     }

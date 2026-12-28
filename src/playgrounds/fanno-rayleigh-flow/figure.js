@@ -91,6 +91,7 @@
         if (y > 80 && y < 250) return D.xs != null && s * v.w > D.xs ? shock() : state(q, name); return null;
       };
       f.flow = { inlet: [px(0), Y - H + 14, Y + H - 14], out: px(1), at: (x, y) => { const s = (x - X0) / W; if (s < 0 || s > 1 || abs(y - Y) > H - 8) return null; const i = max(0, D.pts.findIndex(q => q.s >= s)), q = D.pts[i]; return [230 * q.M * sqrt(q.T), 0]; } };
+      f.save('duct', 'Along the duct', ['s', D.fric ? 'four_f_x_over_D' : 'q_over_cpT01', 'mach', 'p_over_p1', 'T_over_T1', 'ptotal_over_ptotal1'], () => D.pts.map(q => [q.s, q.s * v.w, q.M, q.p, q.T, q.p0]), 's = place in the duct from 0 to 1. The second column is the friction or the heat up to there');
       terms(f, `steady one-dimensional flow, γ = 1.4, constant area; ${D.fric ? 'friction without heat transfer (f = Fanning friction factor)' : 'heat without friction, constant cp'}; the exit pressure is low enough.`);
       return `${news.replace('M_2', 'M2')}. The flow goes from M = ${fx(M1, 2)} to ${fx(M2, 2)}, and keeps ${fx(100 * D.out.p0, 0)}% of its total pressure.`;
     }

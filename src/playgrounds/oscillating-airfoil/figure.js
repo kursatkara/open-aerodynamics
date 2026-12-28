@@ -47,6 +47,7 @@
         if (px < 900) return { title: 'The lift at this moment', tex: tx`c_l=${n(re(S.circ, ph), 3)}+${n(re(S.am, ph), 3)}=${n(re(S.cl, ph), 3)}`, say: 'Circulation plus added mass. In steady flow the loop would be the dashed line.' };
         return { title: 'Reduced frequency', tex: tx`k=\frac{\omega c}{2V}=${n(v.k, 2)}`, say: v.k < 0.05 ? 'Nearly steady.' : 'Unsteady: the wake matters.' };
       };
+      f.save('period', 'Lift during one period', ['t_over_T', 'pitch_deg', 'plunge_over_b', 'cl', 'cl_steady'], () => range(121, i => { const p = i * PI / 60; return [i / 120, v.a * cos(p), re(S.h, p), re(S.cl, p), 2 * PI * v.a * RD * cos(p)]; }), 'T = period, b = half chord, plunge positive up. cl_steady = 2 pi alpha at the same moment, without the plunge');
       terms(f, 'linear theory of a thin airfoil in incompressible flow, attached at all times, flat wake (drawn where it was left), axis at the quarter chord.');
       return `The wake leaves ${fx(100 * size(S.C), 0)}% of the quasi-steady lift and delays it by ${fx(-deg(S.C), 0)}°. ${v.a ? `The lift is ${fx(abs(deg(S.cl)), 0)}° ${deg(S.cl) > 0 ? 'ahead of' : 'behind'} the angle of attack.` : 'The mean thrust is the suction at the leading edge.'}`;
     }

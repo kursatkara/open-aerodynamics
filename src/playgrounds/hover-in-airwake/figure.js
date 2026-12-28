@@ -45,6 +45,7 @@
         if (px < 780 && py < 640) return { title: 'Height', tex: tx`m\ddot h=k\,(w_r'-\dot h)+F_p`, say: 'Only the fluctuation of the wind acts, because the pilot has trimmed the mean away.' };
         if (px > 880 && py < 300) return { title: 'Correction', tex: tx`F_p=-m\,(\omega_c^2h+2\zeta\omega_c\dot h)`, say: 'The pilot sees height and climb rate 0.2 s late. The damping is 0.7.' }; return null;
       };
+      f.save('record', 'Record of the hover', ['t_s', 'thrust_change_percent', 'height_m', 'pilot_correction_percent'], () => q.P, 'Percent of the weight. height = change from the wanted height');
       terms(f, 'motion up and down only, gusts from our simulations of a simple ship, hangar 6.1 m, one-way coupling, no ground effect, waves of 9 s.');
       return `In this record the height changes by up to ${fx(q.far, 2)} m, and the pilot model corrects the thrust by ${fx(q.work, 1)}% of the weight rms. This is not a limit for a landing.`;
     }

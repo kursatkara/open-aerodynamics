@@ -103,6 +103,7 @@
         const u = hypot(...vel(x, y)); return { title: 'In the flow', tex: tx`C_{p,0}=1-\left(\frac{V}{V_\infty}\right)^2=1-${N(u)}^2=${N(1 - u * u)}`, say: 'The streamlines are those of the incompressible flow. The rules correct pressures, not the picture of the flow.' };
       };
       f.flow = { inlet: [40, 60, 410], out: 1010, at: (x, y) => { if (y < 50 || y > 425 || inside(x, y)) return null; const q = vel(x, y); return [q[0] * 200, q[1] * 200]; } };
+      f.save('pressure', 'Pressure coefficient', ['x_over_c', 'cp_incompressible', 'cp_corrected', 'local_mach', 'upper'], () => S.pts.filter(q => q.cp != null && q.Ml != null).map(q => [q.x, q.c0, q.cp, q.Ml, +q.up]), ['The correction is the one chosen under Settings', 'upper = 1 on the upper side, 0 on the lower side. Points at which the correction has no answer are left out']);
       terms(f, 'inviscid flow; incompressible C_p from vortex panels, corrected point by point; γ = 1.4. Valid below the critical Mach number: no shocks or drag rise.');
       return S.over ? `M∞ = ${fx(M, 2)} is above the critical Mach number ${fx(S.Mcr, 3)}. Part of the surface is faster than sound, and the corrected pressures there are no longer reliable.` : `The flow is subsonic everywhere. With ${v.rule} the critical Mach number is ${fx(S.Mcr, 3)}, and cl grows from ${fx(S.cl0, 3)} to ${fx(S.cl, 3)}.`;
     }

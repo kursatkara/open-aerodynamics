@@ -74,6 +74,7 @@
         if (py < 440) { const V = max(0, min(25, (px - 910) / 24)), a = point(v, V, v.C); return { title: `At ${fx(V, 1)} m/s`, tex: tx`P=${n(a.ind, 0)}+${n(a.prof, 0)}+${n(a.par, 0)}${a.up ? (a.up > 0 ? '+' : '') + n(a.up, 0) : ''}=${n(a.P, 0)}\,\text{W}`, say: 'Induced, blade drag, body drag' + (a.up ? ', climb.' : '.') }; }
         return { title: 'Energy of the battery', tex: tx`E=${n(v.b / 100 * v.m, 2)}\,\text{kg}\cdot200\,\text{Wh/kg}\cdot0.7=${n(S.E / 3600, 0)}\,\text{Wh}`, say: '70% of the energy reaches the shafts, and the battery is emptied completely.' };
       };
+      f.save('power', 'Power against speed', ['speed_m_s', 'power_W', 'induced_W', 'profile_W', 'parasite_W', 'climb_W', 'tilt_deg'], () => S.l.map(q => [q.V, q.P, q.ind, q.prof, q.par, q.up, q.al * 180 / PI]), 'At the chosen climb speed. All rotors together');
       terms(f, 'momentum theory with Glauert’s formula, κ = 1.2, solidity 0.1, blade drag 0.025. Rotors do not disturb each other, air without compressibility. Slow descent: fit to measurements.');
       return q.P <= 0 ? 'The air that streams up drives the rotors: windmill state. They take no power. The makers of drones set much lower limits for the descent.' : q.ring ? 'The drone sinks into its own wake: vortex ring state. The numbers are only a rough guide here.' : `The drone needs ${fx(q.P, 0)} W, ${fx(100 * q.P / S.h.P, 0)}% of the power in hover.`;
     }

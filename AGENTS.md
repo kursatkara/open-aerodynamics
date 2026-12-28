@@ -145,8 +145,10 @@ For people and AI agents who edit this repository.
   or the sentence beside it, at most about two on a page. A new challenge needs a link.
 - What a drag gives may depend only on where the point ends. An axis or a duct that is drawn with one length for every value multiplies the value with each move: give the value a
   scale of its own (Fanno flow) or an axis from `f.reach`. `check-playgrounds.js` drags every point in one move and in eight, and looks at the figure at six widths of the page.
-- `f.data` in `figure.js` gives tables that a reader can save as CSV files (format at the top of `figures.js`). The first lines, with `#`, name the model, the case and the units, and
-  every column has its unit in its name. **Do not rename a column after it is published**: readers’ scripts use the names. `check-playgrounds.js` saves and reads the files.
+- Every playground saves its settings and results as a CSV file by itself (`results` in `figures.js`), in plain letters. `f.save(name, label, cols, rows, about)` in `figure.js` adds a curve or a table
+  (format at the top of `figures.js`); a new playground that plots a curve saves it. The first lines, with `#`, name the playground, the settings, the model and the address, and every column has its unit in its name.
+  **Do not rename a file or a column after it is published**: readers’ scripts use the names. Never save what a playground asks the reader to guess. `check-playgrounds.js` reads all files; its list `FILES` calculates results of
+  the page again from the saved numbers (an integral, a conservation law, a sum). A new table gets a line there where such a relation exists.
 - `parts` in `play` (format at the top of `figures.js`) lets readers add, move, change and delete parts in the figure itself: buttons above it, a bar beside the chosen part, a list among the controls.
   The Potential Flow Builder has it. The parameters behind it stay in the address. `path(v, set)` in `play` says how a tutorial step gets from one state to the next.
 - During a tutorial step or a run no value may jump back and forth between frames, or the figure flickers, and the figure may not move on the page from step to step (`room` in

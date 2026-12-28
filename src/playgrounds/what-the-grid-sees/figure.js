@@ -49,6 +49,7 @@
         if (a > 1040 && a < 1520 && b > 90 && b < 410) { const z = -0.5 + (a - 1040) / 80, q = 10 ** z; return { title: `Waves of the length ${fx(2 * PI / q, q > 30 ? 3 : 2)} L`, tex: tx`\frac{1}{k}\int_0^{\kappa}E\,d\kappa=${n(s.upTo(q), 2)}`, say: 'Share of the energy in longer waves.', at: A(z, min(1.1, e(v.R, z))) }; }
         if (a > X0 && a < X0 + W && b > Y0 && b < Y0 + H && g) { const i = min(NX - 1, Math.floor((a - X0) / px)), j = min(NY - 1, Math.floor((b - Y0) / px)); return { title: 'One point of the field', tex: tx`\frac{u}{u_{rms}}=${n(g[j * NX + i] / 0.8165, 2)}`, say: 'Computed velocity against the rms value of the complete flow.', at: [a, b] }; } return null;
       };
+      f.save('spectrum', 'Energy and dissipation', ['kappa_L', 'energy', 'dissipation'], () => x.map(z => [10 ** z, e(v.R, z), d(z)]), 'kappa = wavenumber, L = length of the large eddies. Both are per decade of kappa: kappa E ln 10 over the energy, and the same for the dissipation');
       terms(f, 'isotropic turbulence with the model spectrum of S. B. Pope, random phases. A grid shows waves longer than 2h. DNS: h = 2η, drawn up to the size of the pixels.');
       return v.how === 'LES' ? `${fx(100 * up, 0)}% of the energy is on the grid.` : v.how === 'DNS' ? 'All eddies are computed.' : 'Only the mean is computed.';
     }

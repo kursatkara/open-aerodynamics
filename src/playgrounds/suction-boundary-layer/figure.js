@@ -53,6 +53,7 @@
         if (x > 940 && y > 520) return { title: 'Amount of suction', tex: tx`\int_0^L|v_w|\,dx=${n(Z.amount, 2)}\,\frac{VL}{\sqrt{Re}}`, say: 'Per meter of span. The pump has to move this volume in each second.' };
         return null;
       };
+      f.save('layer', 'Along the plate', ['x_over_L', 'ue_over_V', 'tau_w_scaled', 'delta_star_scaled'], () => Z.out.map(q => [q.x, flow(v.g)(q.x), q.tau, q.d1]), 'tau_w_scaled = tau_w sqrt(Re)/(rho V^2), delta_star_scaled = delta* sqrt(Re)/L, Re = V L/nu. A layer that separates ends there');
       terms(f, 'laminar incompressible layer in a given outer flow, solved from the front to the rear. The last steps to separation are extrapolated. Re = VL/ν.');
       return Z.end === 'failed' ? `The calculation stops at ${fx(Z.stop, 2)} L before the wall shear stress is small. This says nothing about separation.` : Z.sep ? `The layer separates at ${fx(Z.sep, 2)} L.${v.q > 0 && Z.none ? ` Without suction it would separate at ${fx(Z.none, 2)} L.` : ''}` : Z.none ? 'The layer stays on the wall to the end. Without suction it would separate.' : 'The layer stays on the wall to the end.';
     }
