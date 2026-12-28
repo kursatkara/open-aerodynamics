@@ -15,7 +15,7 @@ For people and AI agents who edit this repository.
   A parameter that counts something (points, modes, blades) is written `whole(num(...))`, so that a typed fraction is rounded.
 - `src/looks.json`: the designs a reader can choose, each with light and dark colors. `build.js` turns them into CSS. `look.js` is the panel "Appearance" in the top bar of every page
   (`Look.now` is the choice); `src/templates/look-notes.html` is the part of it that only the sections have.
-- `src/shared/`: `ink.js` (pen, other tools and storage), `insert.js` (dialogs for figures, equations and pictures), `aero.js` (the computed aerodynamics figures of the toolbox), `eq.js` (its list of equations, and LaTeX to outlines), `export.js` (PDFs with marks), `answer.js` (reads a typed answer), `reader.js` (the page around them), `fig.js` (figures),
+- `src/shared/`: `ink.js` (pen, other tools and storage), `insert.js` (dialogs for figures, equations and pictures), `aero.js` (the computed aerodynamics figures of the toolbox), `eq.js` (its list of equations, and LaTeX to outlines), `export.js` (PDFs with marks), `answer.js` (reads a typed answer), `draw.js` (axes in which a reader draws a guess), `reader.js` (the page around them), `fig.js` (figures),
   `style.css`, `nav.js` (list of topics, search, on every page), the home page (`home.js`, `home.css`, `flowmap.js`, `thumbs.js`), and the flow models: `entry.js` (entry paths, Newtonian forces and pitching motion of capsules), `airfoil.js` (thin airfoil theory, panel method, Joukowski airfoil), `potential.js` (cylinder, vortices),
   `unsteady.js` (oscillating airfoils, gusts, a vortex method in time, dynamic stall), `sound.js` (point sources, rotating forces),
   `control.js` (boundary layer with suction, jet flap, wake oscillator),
@@ -149,6 +149,10 @@ For people and AI agents who edit this repository.
   (format at the top of `figures.js`); a new playground that plots a curve saves it. The first lines, with `#`, name the playground, the settings, the model and the address, and every column has its unit in its name.
   **Do not rename a file or a column after it is published**: readers’ scripts use the names. Never save what a playground asks the reader to guess. `check-playgrounds.js` reads all files; its list `FILES` calculates results of
   the page again from the saved numbers (an integral, a conservation law, a sum). A new table gets a line there where such a relation exists.
+- `draw` in `play` (format at the top of `figures.js`) is a curve that the reader draws before the computed one is shown. The button "Draw a guess" appears by itself, `<slug>.html#draw` opens the task, and
+  `draw.js` makes the axes and takes the drawing (mouse, finger, pen, arrow keys). The curve comes from the functions of the playground, so it is the one of the figure. `look` names two or three features that the
+  computed curve has; `ok` tests the drawing for them, generously: a feature is a peak at about the right place, not a value. Choose a curve with a surprise in it, such as a jump or a peak that most do not expect, and say in `then`
+  why it is there. `sketch` in `check-playgrounds.js` tests that each feature is true for the computed curve and that a level line has at most one, and draws with the mouse, the keys and a finger.
 - `parts` in `play` (format at the top of `figures.js`) lets readers add, move, change and delete parts in the figure itself: buttons above it, a bar beside the chosen part, a list among the controls.
   The Potential Flow Builder has it. The parameters behind it stay in the address. `path(v, set)` in `play` says how a tutorial step gets from one state to the next.
 - During a tutorial step or a run no value may jump back and forth between frames, or the figure flickers, and the figure may not move on the page from step to step (`room` in
