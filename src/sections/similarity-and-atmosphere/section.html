@@ -164,6 +164,28 @@
   <div class="key"><b>To remember.</b> Pressure and density fall to about one half at 5.5 and 6.7 km. The speed of sound falls from 340 to 295 m/s and stays there in the lower stratosphere.</div>
 </section>
 
+<section class="page" id="n-upper" data-title="The layers above 20 km">
+  <h2>The layers above 20 km</h2>
+  <div class="r"><div>
+    <p>Airplanes fly in the two lowest layers. Balloons, rockets and vehicles that come back from orbit pass through five more. In each of them the standard atmosphere again takes a straight line for \(T(h)\):</p>
+  </div><aside>The top, \(h=84.852\) km, is a geometric altitude of 86 km.</aside></div>
+  {{fig:upper}}
+  <table>
+    <tr><th>From \(h\), km</th><th>\(T\), K</th><th>\(\lambda\), K/km</th><th>\(p\), Pa</th><th>Layer</th></tr>
+    <tr><td>11</td><td>216.65</td><td>0</td><td>{{v:u.p1}}</td><td>lower stratosphere</td></tr>
+    <tr><td>20</td><td>216.65</td><td>+1.0</td><td>{{v:u.p2}}</td><td>stratosphere</td></tr>
+    <tr><td>32</td><td>228.65</td><td>+2.8</td><td>{{v:u.p3}}</td><td>upper stratosphere</td></tr>
+    <tr><td>47</td><td>270.65</td><td>0</td><td>{{v:u.p4}}</td><td>stratopause</td></tr>
+    <tr><td>51</td><td>270.65</td><td>−2.8</td><td>{{v:u.p5}}</td><td>mesosphere</td></tr>
+    <tr><td>71 to 84.852</td><td>214.65</td><td>−2.0</td><td>{{v:u.p6}}</td><td>upper mesosphere</td></tr>
+  </table>
+  <div class="r"><div>
+    <p><b>Two sources of heat</b> shape the curve. The sun warms the ground, and the ground warms the air from below. Higher up, ozone absorbs the ultraviolet light of the sun, and this makes the air warmest near 50 km. Above there is little ozone, and the temperature falls to {{v:u.T}} K at the top.</p>
+    <p><b>From layer to layer.</b> {{ref:gradient}} and {{ref:iso}} hold in every layer, with \(h_1\), \(T_1\) and \(p_1\) at its lower border. At 50 km the layer begins at 47 km and has a constant temperature, so \(p={{v:u.p4}}\,e^{-9.80665(3000)/[287.05(270.65)]}={{v:u.p50}}\) Pa. The density is \({{v:u.r50}}\times10^{-4}\) kg/m³.</p>
+  </div><aside><p>Between two collisions a molecule flies {{v:u.l0}} nm at sea level, but {{v:u.l80}} mm at 80 km. For a sharp edge the air is then no longer a continuum, see <a class="inl" href="hypersonic-flow.html#n-limits">Hypersonic Flow</a>.</p><p>In the real upper mesosphere the summer is colder than the winter.</p></aside></div>
+  <div class="key"><b>To remember.</b> The temperature falls, rises and falls again. The pressure falls all the way, to one tenth about every {{v:u.ten}} km.</div>
+</section>
+
 <section class="slide" id="s-atmosphere" data-title="The standard atmosphere">
   <h2>Weight and an agreed temperature give the pressure</h2>
   <div class="c2 w">
@@ -180,6 +202,12 @@
 <section class="slide" id="s-profile" data-title="The air at altitude">
   <h2>Pressure and density fall fast, the viscosity hardly</h2>
   {{fig:atmos}}
+</section>
+
+<section class="slide" id="s-upper" data-title="The layers above 20 km">
+  <h2>The temperature falls, rises and falls again</h2>
+  {{fig:upper}}
+  <p class="ask">Between 20 and 47 km the temperature rises. Why does the pressure still fall?</p>
 </section>
 
 <section class="page" id="n-explore" data-title="See it change">
@@ -367,5 +395,5 @@
     <tr><td>\(V_\infty\), \(V_e\)</td><td>true and equivalent airspeed</td><td>\(q_\infty\)</td><td>dynamic pressure \(\tfrac12\rho_\infty V_\infty^2\)</td></tr>
   </table>
   <h3>Go further</h3>
-  <ul class="refs"><li><b>Playground:</b> <a href="../playgrounds/low-speed-wind-tunnel.html">Low-Speed Wind Tunnel</a>, where the pressure coefficient stays the same when the speed changes.</li><li><b>Colab notebook:</b> <a href="{{notebook}}">the standard atmosphere and dimensional analysis in Python</a>, with exercises.</li><li><i>U.S. Standard Atmosphere, 1976</i>, NOAA, NASA and U.S. Air Force, NOAA-S/T 76-1562, 1976.</li><li>E. Buckingham, “On physically similar systems; illustrations of the use of dimensional equations,” <i>Physical Review</i> 4, 1914.</li><li>J. D. Anderson, <i>Fundamentals of Aerodynamics</i>, McGraw-Hill. Dimensional analysis and flow similarity.</li><li>J. B. Barlow, W. H. Rae and A. Pope, <i>Low-Speed Wind Tunnel Testing</i>, 3rd ed., Wiley, 1999.</li></ul>
+  <ul class="refs"><li><b>Playgrounds:</b> <a href="../playgrounds/standard-atmosphere.html">Standard Atmosphere</a>, up to 85 km and on warm and cold days, and <a href="../playgrounds/low-speed-wind-tunnel.html">Low-Speed Wind Tunnel</a>, where the pressure coefficient stays the same when the speed changes.</li><li><b>Colab notebook:</b> <a href="{{notebook}}">the standard atmosphere and dimensional analysis in Python</a>, with exercises.</li><li><i>U.S. Standard Atmosphere, 1976</i>, NOAA, NASA and U.S. Air Force, NOAA-S/T 76-1562, 1976.</li><li>E. Buckingham, “On physically similar systems; illustrations of the use of dimensional equations,” <i>Physical Review</i> 4, 1914.</li><li>J. D. Anderson, <i>Fundamentals of Aerodynamics</i>, McGraw-Hill. Dimensional analysis and flow similarity.</li><li>J. B. Barlow, W. H. Rae and A. Pope, <i>Low-Speed Wind Tunnel Testing</i>, 3rd ed., Wiley, 1999.</li></ul>
 </section>
