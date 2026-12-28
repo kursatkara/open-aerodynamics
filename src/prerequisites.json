@@ -264,5 +264,13 @@
  },
  "qubits-and-measurement": {
   "Vectors, matrices": "start/matrices-and-oscillations"
+ },
+ "airplane-drag": {
+  "Induced drag of a wing": "lifting-line-theory#n-elliptic",
+  "the friction of a turbulent boundary layer": "turbulent-boundary-layers#n-plate"
+ },
+ "airplane-performance": {
+  "The drag polar of an airplane": "airplane-drag#n-polar",
+  "the standard atmosphere": "similarity-and-atmosphere#n-atmosphere"
  }
 }

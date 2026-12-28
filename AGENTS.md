@@ -21,6 +21,7 @@ For people and AI agents who edit this repository.
   `control.js` (boundary layer with suction, jet flap, wake oscillator),
   `boundary.js` (boundary layers), `stability.js` (waves in laminar layers), `viscous.js` (panel method coupled with integral boundary layers), `polars.js` (its results, written by
   `tools/make-polars.js` in about three minutes), `layers.js` (parts of two playgrounds),
+  `flight.js` (drag of an airplane from its parts, glide, climb, ceiling, range, an airliner in cruise),
   `rotor.js` (momentum theory, blade elements and vortex ring wakes of rotors), `drone.js` (gusts, hover, routes, Weibull statistics),
   `ship.js` (flow over a step and over a ship deck, written by the codes in `tools/ship/`, see the README there),
   `turb.js` (model spectrum, records, spectra from data), `hit.js` and `channel.js` (results of our simulations of turbulence, written by the

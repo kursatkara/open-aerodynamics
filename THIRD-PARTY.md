@@ -58,3 +58,4 @@ United States. It is used here with credit, and its use does not mean that NASA 
 - `conservation-laws.jpg`: STS100-710-182, cropped.
 - `airfoil-shapes-and-forces.jpg`: GRC-2015-C-03761.
 - `lifting-line-theory.jpg`: EC01-0328-3, NASA/Carla Thomas, cropped.
+- `airplane-performance.jpg`: EC87-0029-02.

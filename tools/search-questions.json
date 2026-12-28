@@ -1,5 +1,8 @@
 {
  "long": [
+  ["How far can an airplane glide when the engine stops?","learn/airplane-performance#n-glide"],
+  ["Why can electric airplanes not fly far?","learn/airplane-performance#n-battery"],
+  ["How do I estimate the drag of a whole airplane?","learn/airplane-drag"],
   ["When can I use Bernoulli's equation?","learn/conservation-laws#n-bernoulli"],
   ["Why does viscosity decide how much circulation an airfoil has?","learn/circulation-and-kutta-condition#n-viscosity"],
   ["Why does ideal flow predict no drag on a cylinder?","learn/lifting-cylinder#n-paradox"],
@@ -94,6 +97,10 @@
   ["stall speed","learn/delta-wings-and-high-lift#n-landing"],
   ["plane flow","learn/elementary-flows"],
   ["what now","start/what-now"],
+  ["breguet","learn/airplane-performance#n-range"],
+  ["service ceiling","learn/airplane-performance#n-height"],
+  ["glide ratio","learn/airplane-performance#n-glide"],
+  ["wetted area","learn/airplane-drag#n-sum"],
   ["swept wing","learn/vortex-lattice-and-swept-wings#n-sweep"]
  ]
 }

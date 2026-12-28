@@ -13,5 +13,7 @@ module.exports = {
   'transonic-flow': [['about a fifth', pg(0.6) / pg(0.3) - 1, 0.2, 0.01]],
   'dynamic-mode-decomposition': [['20 Hz', Math.abs(120 - 100 * Math.round(120 / 100)), 20, 0], ['more than a hundred times', 1.1 ** 50 > 100, true, 0]],
   'bayesian-estimation': [['4 to 1', (10 / 5) ** 2, 4, 0], ['19 are true alarms', bayes(0.02, 0.95, 0.05).t, 19, 1e-9], ['49 are false ones', bayes(0.02, 0.95, 0.05).f, 49, 1e-9], ['more than one in four', 19 / (19 + 49), 0.28, 0.005]],
+  'airplane-drag': [['0.0275 with all details and 0.0166 without', 100 * (1 - 166 / 275), 40, 1], ['25% less drag', 100 * (1 - 0.018 / 0.024), 25, 1e-9], ['About a fifth', 10500 ** 2 / (PI * 0.78 * 121 * (0.6125 * 55 * 55) ** 2) / 0.547, 0.2, 0.01]],
+  'airplane-performance': [['near 13 for our airplane', sqrt(PI * 0.78 * 121 / 16.2 / 0.027) / 2, 13, 0.05], ['about 60 times', 43 / 0.72, 60, 0.5], ['down to about 24', 43 * 0.3 / 0.72 / 0.75, 24, 0.2], ['The formula gives 68%', 100 * 9.81e6 / (0.8 * 9e5 * 20), 68, 0.2], ['about 50 times smaller', 43 / 0.9, 48, 2]],
   'data-assimilation': [['16 to 9', 0.4 ** 2 / 0.3 ** 2, 16 / 9, 1e-9]],
 };

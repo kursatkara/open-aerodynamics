@@ -254,8 +254,8 @@
     {
       "n": 4,
       "group": "Fundamentals",
-      "title": "Wings",
-      "summary": "Wings with tips: trailing vortices, induced drag, and what span, sweep and flaps do.",
+      "title": "Wings and airplanes",
+      "summary": "Wings with tips: trailing vortices, induced drag, and what span, sweep and flaps do. Then the whole airplane: its drag, its climb, its glide and its range.",
       "sections": [
         {
           "slug": "downwash-and-trailing-vortices",
@@ -308,9 +308,38 @@
           "scripts": [
             "wing.js"
           ]
+        },
+        {
+          "slug": "airplane-drag",
+          "title": "The Drag of a Whole Airplane",
+          "level": "Undergraduate, with two graduate pages",
+          "summary": "From wetted areas to the drag polar: friction, form, wheels, gaps and lift, and what limits the ratio of lift to drag.",
+          "description": "The drag of a complete airplane: notes and slides to write on, live figures, practice problems with worked solutions, a playground and a Colab notebook. Wetted area, form factors, drag build-up, NACA drag cleanup tests, drag polar, Oswald efficiency, wetted aspect ratio, trim drag and drag counts.",
+          "playground": "fly-the-airplane",
+          "figure": "where",
+          "notebook": "notebooks/airplane-drag.ipynb",
+          "scripts": [
+            "atmosphere.js",
+            "flight.js",
+            "ladson.js"
+          ]
+        },
+        {
+          "slug": "airplane-performance",
+          "title": "Range, Climb and Glide",
+          "level": "Undergraduate, with two graduate pages",
+          "summary": "What an airplane can do with its drag polar and its engine: how far it glides, how fast it climbs, how high it gets, and how far it flies on fuel or a battery.",
+          "description": "Airplane performance: notes and slides to write on, live figures, practice problems with worked solutions, a playground and a Colab notebook. Glide ratio and least sink, wind, power curves, rate of climb, ceiling, stall speed, the range equation of Breguet, electric range, cruise at high Mach number, and the speed to fly between thermals.",
+          "playground": "fly-the-airplane",
+          "figure": "forces",
+          "notebook": "notebooks/airplane-performance.ipynb",
+          "scripts": [
+            "atmosphere.js",
+            "flight.js"
+          ]
         }
       ],
-      "short": "Wings",
+      "short": "Wings and|airplanes",
       "picture": "finite-wing"
     },
     {
@@ -1743,6 +1772,18 @@
       "section": "lifting-line-theory"
     },
     {
+      "slug": "fly-the-airplane",
+      "title": "Fly the Airplane",
+      "summary": "Choose the speed, the power, the weight and the height of a light airplane. See it climb, cruise or glide, and see which speed is best for what.",
+      "description": "Interactive performance of a light airplane: the forces in a steady climb or glide, power available and power required over the speed, rate of climb, best glide, ceiling and range for a chosen weight, span, drag, power and altitude.",
+      "image_alt": "Light airplane in a steady climb with its forces, the power that it needs and the power of its propeller over the speed, and a table with rate of climb, glide ratio and range",
+      "section": "airplane-performance",
+      "scripts": [
+        "atmosphere.js",
+        "flight.js"
+      ]
+    },
+    {
       "slug": "mach-waves-sonic-boom",
       "title": "Mach Waves and the Sonic Boom",
       "summary": "Fly an airplane past an observer below and above the speed of sound. See the Mach cone form, and find out when and why the boom is heard.",
@@ -2504,6 +2545,16 @@
       "Colab notebook: viscous–inviscid coupling",
       "https://colab.research.google.com/github/kursatkara/open-aerodynamics/blob/master/notebooks/viscous-inviscid-coupling.ipynb",
       "A coupled airfoil solver in PyTorch, with Newton’s method and the gradient of the drag."
+    ],
+    [
+      "Colab notebook: the drag of a whole airplane",
+      "https://colab.research.google.com/github/kursatkara/open-aerodynamics/blob/master/notebooks/airplane-drag.ipynb",
+      "The sum over the parts and its uncertainty, a polar from glide tests, and trim drag from the wake."
+    ],
+    [
+      "Colab notebook: range, climb and glide",
+      "https://colab.research.google.com/github/kursatkara/open-aerodynamics/blob/master/notebooks/airplane-performance.ipynb",
+      "Glide without the small angle, climb to the ceiling, a flight on fuel and on batteries, and the speed to fly."
     ],
     [
       "Colab notebook: ballistic entry",

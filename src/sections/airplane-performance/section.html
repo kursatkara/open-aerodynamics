@@ -1,0 +1,360 @@
+<!-- One source for the notes and the slides. The comment at the top of ../thin-airfoil-theory/section.html lists what can be used. -->
+
+<section class="page" id="n-idea" data-title="The idea">
+  <div class="first">
+  <p class="eyebrow">Wings and airplanes</p>
+  <h1>Range, Climb and Glide</h1>
+  <dl class="facts"><div><dt>Level</dt><dd>Undergraduate. Two pages are for graduate students.</dd></div><div><dt>Before you start</dt><dd>The drag polar of an airplane, and the standard atmosphere.</dd></div><div><dt>Afterwards you can</dt><dd>find how far an airplane glides, how fast and how high it climbs, and how far it flies with fuel or with batteries.</dd></div></dl>
+  </div>
+  <div class="r"><div>
+    <h2>The idea</h2>
+    <p>The drag polar and the weight of an airplane are known. This is nearly all we need to say what it can do. In steady flight the forces balance, and the balance gives a speed, a path and a rate of climb.</p>
+    <p><b>Three questions, three quantities.</b></p>
+    <ul>
+      <li>How <b>far</b> does it go? The answer is in the force: the drag \(D\), so the ratio \(L/D\).</li>
+      <li>How <b>fast does it climb</b>? The answer is in the power: what the engine gives less what the drag needs, \(DV\).</li>
+      <li>How <b>slowly</b> can it fly? The answer is in the largest lift coefficient, \(C_{L,\max}\).</li>
+    </ul>
+  </div><aside>The figure draws the drag larger than it is: about a fifth of the weight. The airplane of this section has a thirteenth at its best speed.</aside></div>
+  {{fig:forces}}
+  <div class="r"><div>
+    <p>We use the airplane of the section on drag: \(W=10.5\) kN, \(S=16.2\) m², \(C_{D,0}=0.027\), \(e_0=0.78\), \(K={{v:g.K}}\), \(C_{L,\max}=1.5\), and an engine with 120 kW at sea level.</p>
+  </div><aside>We made this airplane up. Its values are common for four seats.</aside></div>
+</section>
+
+<section class="slide title" id="s-title" data-title="Range, climb and glide">
+  <p class="eyebrow">Wings and airplanes</p>
+  <h2>Range, Climb and Glide</h2>
+  <p class="big">The engine stops at 1000 m. How far can you fly?</p>
+  {{fig:forces}}
+</section>
+
+<section class="page" id="n-questions" data-title="Before you read">
+  <h2>Before you read: what do you expect?</h2>
+  <p class="intro">Choose an answer to each question, also if you are not sure. The reply says what to look for in the section.</p>
+  {{questions}}
+</section>
+
+<section class="page" id="n-photo" data-title="In a real flow">
+  <h2>In a real flow</h2>
+  {{photo}}
+  <div class="lines"><span>My estimate</span></div>
+</section>
+
+<section class="page" id="n-forces" data-title="Forces in steady flight">
+  <h2>Forces in steady flight</h2>
+  <div class="r"><div>
+    <p>The airplane flies along a straight path at a constant speed. The path makes the angle \(\gamma\) with the horizon. Along the path and across it the forces balance:</p>
+    {{eq:steady}}
+    <p>The thrust \(T\) is taken along the path. Multiply the second equation by \(V/W\). The <b>rate of climb</b> \(w=V\sin\gamma\) follows:</p>
+    {{eq:climb}}
+    <p>\(P_A=TV\) is the <b>power available</b>, and \(P_R=DV\) the <b>power required</b>. The surplus lifts the weight.</p>
+    <p><b>Small angles.</b> For the drag we set \(L=W\), as if the path were level. In a climb at 10° the lift is only 1.5% smaller than the weight, so the drag hardly changes.</p>
+  </div><aside><p>In a climb the lift is <b>smaller</b> than the weight. The thrust carries a part of it.</p><p>A steady climb is not made by more lift. It is made by more thrust than drag.</p></aside></div>
+  <h2>The limit on the slow side</h2>
+  <div class="r"><div>
+    <p>At the largest lift coefficient the airplane reaches its <b>stall speed</b>:</p>
+    {{eq:stall}}
+    <p>At sea level our airplane has \(V_s={{v:s.0}}\) m/s. In a level turn with the bank angle \(\varphi\) the wing carries \(W/\cos\varphi\), and \(V_s\) grows with \(1/\sqrt{\cos\varphi}\): by {{v:s.30}}% at 30° and by {{v:s.60}}% at 60°.</p>
+  </div><aside>\(C_{L,\max}=1.5\) is for flaps up. Flaps raise it, and the drag as well.</aside></div>
+  <div class="lines"><span>My notes</span></div>
+</section>
+
+<section class="slide" id="s-forces" data-title="Forces in steady flight">
+  <h2>The surplus of power lifts the weight</h2>
+  <div class="c2 w">
+    <div>
+      {{eq:steady}}
+      {{eq:climb}}
+      <p class="ask">Is the lift in a steady climb larger or smaller than the weight?</p>
+    </div>
+    <div class="space"><span>Draw the forces in a vertical climb</span></div>
+  </div>
+</section>
+
+<section class="page" id="n-glide" data-title="Gliding">
+  <h2>Gliding</h2>
+  <div class="r"><div>
+    <p>Without thrust the weight pulls the airplane along its path, which points down. Divide the two balances:</p>
+    {{eq:glide}}
+    <p>The weight is not in this formula. A heavy airplane glides <b>as far</b> as a light one, only faster. The path is flattest at the best \(L/D\), where \(C_L=\sqrt{C_{D,0}/K}\).</p>
+    <p>The <b>sink speed</b> \(w_s\) is another matter. It is the power required per weight:</p>
+    {{eq:sink}}
+    <p>It is least where \(C_L^{3/2}/C_D\) is largest. With the parabolic polar this is at \(C_L=\sqrt{3C_{D,0}/K}\), so at \(3^{-1/4}=0.76\) times the speed of the best glide.</p>
+  </div><aside><p>Fly at the best \(L/D\) to go far, at the least sink to stay up long.</p><p>For our airplane the least sink is close to stall: \(C_L={{v:g.c}}\).</p></aside></div>
+  {{fig:glide}}
+  <div class="r"><div>
+    <h3>Example 1: the engine stops</h3>
+    <p class="problem">Our airplane is 1000 m above flat ground when the engine stops. The air is calm. How far does it glide, and how long?</p>
+    <p>\(C_L=\sqrt{0.027/{{v:g.K}}}={{v:g.C}}\) and \(L/D={{v:g.C}}/(2\times0.027)={{v:g.E}}\), at \(V=\mathbf{{{v:g.V}}}\) m/s. The distance is \(\mathbf{{{v:g.E}}}\) <b>km</b>. It sinks with {{v:g.w}} m/s, so the glide takes {{v:g.t}} minutes. At the speed of the least sink it would last {{v:g.T}} minutes but reach only {{v:g.e}} km.</p>
+  </div><aside><p>We used the density at sea level. At 1000 m the true speed is 5% larger. The distance does not change.</p><p>A propeller that is turned by the wind adds drag. The real distance is shorter.</p></aside></div>
+</section>
+
+<section class="slide" id="s-glide" data-title="Gliding">
+  <h2>Far or long: two different speeds</h2>
+  {{fig:glide}}
+  <p class="ask">Why does a line from the origin find the flattest glide?</p>
+</section>
+
+<section class="page" id="n-wind" data-title="Wind and sinking air">
+  <h2>Wind and sinking air</h2>
+  <div class="r"><div>
+    <p>Wind carries the airplane along. With a tailwind \(u_w\) and air that rises with \(w_a\), the glide over the ground becomes</p>
+    {{eq:wind}}
+    <p>In the figure this is again a line that touches the curve. A headwind moves its start to the right. Sinking air moves its start up. Both make the line steeper, so it touches at a <b>higher speed</b>.</p>
+  </div><aside>\(u_w\) is negative for a headwind, and \(w_a\) for sinking air.</aside></div>
+  {{fig:wind}}
+  <div class="r"><div>
+    <h3>Example 2: a headwind</h3>
+    <p class="problem">In a headwind of 10 m/s, compare the glide at 38.8 m/s with the glide at 42.0 m/s, where the sink speed is 3.27 m/s.</p>
+    <p>At 38.8 m/s: \((38.8-10)/2.98=\mathbf{{{v:w.a}}}\) meters per meter of height. At 42.0 m/s: \((42.0-10)/3.27=\mathbf{{{v:w.E}}}\). The gain is only {{v:w.p}}%.</p>
+    <p>The wind takes a quarter of the distance, and no speed brings it back. The curve is flat near its best point, so an error of a few meters per second costs little. In a tailwind of 10 m/s the best speed is {{v:w.T}} m/s, and the airplane goes {{v:w.U}} m per meter.</p>
+  </div><aside><p>The practical rule: into the wind and in sinking air fly faster, with the wind a little slower.</p><p>These speeds are for the airplane of the example. A pilot uses the handbook of the real airplane.</p></aside></div>
+  <div class="lines"><span>My notes</span></div>
+</section>
+
+<section class="slide" id="s-wind" data-title="Wind and sinking air">
+  <h2>Move the start of the line</h2>
+  {{fig:wind}}
+  <p class="ask">Where does the line start with a tailwind?</p>
+</section>
+
+<section class="page" id="n-power" data-title="Power and climb">
+  <h2>Power and climb</h2>
+  <div class="r"><div>
+    <p>A piston engine gives a certain <b>shaft power</b> \(P\), almost the same at all speeds. The propeller turns only a part of it into \(TV\). Even a perfect propeller leaves a moving stream behind. For a disk of the area \(A_d\) momentum theory gives</p>
+    {{eq:disk}}
+    <p>\(v_i\) is the velocity that the disk adds. We multiply by 0.85 for the friction and the swirl of the blades, so \(P_\text{disk}=0.85P\) and \(P_A=0.85\,\eta_iP\).</p>
+  </div><aside><p>At low speed \(\eta_i\) is small, and at rest it is zero, although the thrust is largest there.</p><p>This is a propeller that can always turn its blades to the best angle. A light airplane with fixed blades climbs more slowly.</p></aside></div>
+  {{fig:power}}
+  <div class="r"><div>
+    <h3>Example 3: rate of climb</h3>
+    <p class="problem">Our airplane climbs at 40 m/s at sea level with 120 kW. Its propeller has a diameter of 1.9 m. Find the rate of climb.</p>
+    <p>\(C_L={{v:c.C}}\), and the drag is \(D={{v:c.D}}\) N, so \(P_R={{v:c.R}}\) kW. The disk gives \(\eta_i={{v:c.i}}\), so \(P_A=0.85({{v:c.i}})(120)={{v:c.A}}\) kW. Then</p>
+    <div class="eq">\[ w=\frac{ {{v:c.A}}-{{v:c.R}}}{10.5}=\mathbf{{{v:c.w}}}\text{ m/s},\qquad \sin\gamma=\frac{ {{v:c.w}}}{40},\quad\gamma={{v:c.g}}^\circ \]</div>
+    <p><b>Two climbs.</b> The <b>fastest</b> climb is where the surplus of power is largest, here at {{v:c.y}} m/s. The <b>steepest</b> climb is where the surplus of thrust is largest. For our airplane it is at {{v:c.x}} m/s, next to stall. A pilot needs it to clear trees, and keeps a margin above \(V_s\).</p>
+  </div><aside><p>{{v:c.dw}}% of the power goes into drag, the rest into height.</p><p>Pilots call the two speeds \(V_y\) and \(V_x\).</p></aside></div>
+</section>
+
+<section class="slide" id="s-power" data-title="Power and climb">
+  <h2>Power available and power required</h2>
+  {{fig:power}}
+  <p class="ask">What happens to both curves when the airplane gets heavier?</p>
+</section>
+
+<section class="page" id="n-height" data-title="Altitude and the ceiling">
+  <h2>Altitude and the ceiling</h2>
+  <div class="r"><div>
+    <p>Thin air changes both curves. At the same \(C_L\) the drag is the same, but the speed grows with \(1/\sqrt\sigma\), and so does the power required. An engine without a turbocharger gets less air and loses power. A common fit, by R. F. Gagg and E. V. Farrar, is</p>
+    {{eq:lapse}}
+    <p>At 3000 m \(\sigma={{v:h.s}}\): the engine keeps {{v:h.l}}% of its power, and all speeds at a fixed \(C_L\) are {{v:h.r}}% larger. The fastest climb falls from {{v:c.W}} to <b>{{v:h.w}} m/s</b>.</p>
+  </div><aside>The airspeed indicator measures \(q_\infty\). It shows the same value at stall at each altitude, although the true speed is larger.</aside></div>
+  {{fig:height}}
+  <div class="r"><div>
+    <p>Where the surplus is zero lies the <b>ceiling</b>, here at {{v:h.H}} km. The airplane would need an unlimited time to reach it. So one uses the <b>service ceiling</b>, where it still climbs with 0.5 m/s, here {{v:h.S}} km. The time to 3000 m is the integral</p>
+    <div class="eq">\[ t=\int_0^{H}\frac{dh}{w(h)}\approx\mathbf{{{v:h.t}}}\text{ min} \]</div>
+    <p>The figure on the right shows all speeds at which level flight is possible, the <b>flight envelope</b>. The slow side is stall. The fast side is the power of the engine. Near the ceiling only one speed is left.</p>
+    <p><b>Hot days.</b> Not the altitude counts but the density. A high airport on a hot day can have the air of 3000 m. The run on the ground is longer and the climb weaker, just where the mountains are.</p>
+  </div><aside><p>In the United States the service ceiling is defined by 100 ft/min, which is 0.51 m/s.</p><p>Jet airplanes have two more limits: the Mach number at which shocks shake the wing, and the pressure of the cabin.</p></aside></div>
+</section>
+
+<section class="slide" id="s-height" data-title="Altitude and the ceiling">
+  <h2>Climb falls to zero at the ceiling</h2>
+  {{fig:height}}
+  <p class="ask">Why does the stall speed grow with altitude, but not on the airspeed indicator?</p>
+</section>
+
+<section class="page" id="n-explore" data-title="Load it, throttle it, take it high">
+  <h2>Load it, throttle it, take it high</h2>
+  {{fig:fly}}
+  <div class="r"><div>
+    <h3>Try this</h3>
+    <ol>
+      <li>Set the weight to 13 kN. What happens to the rate of climb, to the best glide ratio and to its speed?</li>
+      <li>Set all values back. Go to 6 km. How far apart are stall speed and top speed now?</li>
+      <li>Set all values back. Reduce the engine to 50%. Does the climb or the top speed lose more, in percent?</li>
+      <li>Set all values back. Make the span 18 m. What does a long wing improve, and what does it hardly change?</li>
+    </ol>
+  </div><aside><p>With the engine at 0% the arrow points down, and the table gives the least sink.</p><p>A longer wing would be heavier. The figure does not count this.</p></aside></div>
+  <div class="lines"><span>What I found</span></div>
+</section>
+
+<section class="slide" id="s-live" data-title="Live: load it, throttle it, take it high">
+  <h2>Load it, throttle it, take it high</h2>
+  {{fig:fly}}
+</section>
+
+<section class="page" id="n-range" data-title="Range with fuel">
+  <h2>Range with fuel</h2>
+  <div class="r"><div>
+    <p>One kilogram of fuel holds the energy \(e_f\approx43\) MJ. The engine and the propeller turn the share \(\eta_o\) of it into \(TV\). In level flight \(T=D=mg/(L/D)\). Over the distance \(dx\) the airplane burns \(-dm\):</p>
+    <div class="eq">\[ -\eta_oe_f\,dm=D\,dx=\frac{mg}{L/D}\,dx \]</div>
+    <p>The airplane becomes lighter on the way, so \(m\) stays in the equation. With constant \(\eta_o\) and \(L/D\) the integral gives the <b>range formula of Breguet</b>:</p>
+    {{eq:breguet}}
+    <p>Three groups of people work on the three factors: engines (\(\eta_o\)), aerodynamics (\(L/D\)), structures (\(m_0/m_1\)). The length \(e_f/g={{v:v.s}}\) km belongs to the fuel.</p>
+  </div><aside><p>\(m_0\) is the mass at the start, \(m_1\) at the end.</p><p>\(\eta_o\) is near 0.25 for a light airplane and between 0.35 and 0.4 for a modern airliner.</p><p>Engineers of jet engines use the fuel flow per thrust, \(c_T\) in kg/(N s). Then \(\eta_o=V/(c_Te_f)\), and \(R=\dfrac{V}{g\,c_T}\dfrac LD\ln\dfrac{m_0}{m_1}\).</p></aside></div>
+  <div class="r"><div>
+    <h3>Example 4: around the world</h3>
+    <p class="problem">In 1986 the Voyager flew around the world without a stop. The distance in the record is 40 212 km. It started with 4397 kg, of which 3180 kg was fuel, and landed with 48 kg of fuel. Its \(L/D\) is given as about 27. Which overall efficiency follows?</p>
+    <p>\(m_1={{v:v.m}}\) kg and \(\ln(m_0/m_1)={{v:v.l}}\). So</p>
+    <div class="eq">\[ \eta_o=\frac{gR}{e_f\,(L/D)\ln(m_0/m_1)}=\frac{9.81(40.2\times10^6)}{43\times10^6(27)({{v:v.l}})}=\mathbf{{{v:v.eta}}} \]</div>
+    <p>This is a plausible value for piston engines with propellers. {{v:v.f}}% of the mass at the start was fuel.</p>
+  </div><aside><p>This is an estimate, not a measurement. The value of 27 comes from the press, the mean \(L/D\) on the way was lower, and the wind helped on parts of the route.</p></aside></div>
+  <div class="lines"><span>What would a tailwind change in the formula?</span></div>
+</section>
+
+<section class="slide" id="s-range" data-title="Range with fuel">
+  <h2>Engine, aerodynamics, structure</h2>
+  <div class="c2 w">
+    <div>
+      {{eq:breguet}}
+      <p class="ask">Which of the factors would you improve by 10%?</p>
+    </div>
+    <div class="space"><span>Derive it from \(-\eta_oe_f\,dm=D\,dx\)</span></div>
+  </div>
+</section>
+
+<section class="page" id="n-battery" data-title="Range with batteries">
+  <h2>Range with batteries</h2>
+  <div class="r"><div>
+    <p>A battery keeps its mass while it gives its energy. The drag stays the same on the whole flight, and the logarithm disappears:</p>
+    {{eq:battery}}
+    <p>\(m_b\) is the mass of the battery, \(m\) that of the airplane, and \(e_b\) the energy per mass of the whole pack.</p>
+  </div><aside>\(1\text{ Wh/kg}=3600\) J/kg. Packs for airplanes have about 200 Wh/kg. Fuel has about {{v:e.w}}&nbsp;000&nbsp;Wh/kg.</aside></div>
+  {{fig:range}}
+  <div class="r"><div>
+    <p>The motor is better than an engine: \(\eta_o\approx0.75\) against 0.3. Even so one kilogram of fuel gives about <b>{{v:e.f}} times</b> the work of one kilogram of battery, \(0.3(43)/[0.75(0.72)]\). This is why electric airplanes are light, have slender wings, and fly short distances.</p>
+    <h3>Example 5: an electric trainer</h3>
+    <p class="problem">The Pipistrel Velis Electro has a mass of 600 kg, a glide ratio of 15 and batteries with 24.8 kWh. How long can it fly at 46.3 m/s (90 knots)?</p>
+    <p>\(D=600(9.81)/15={{v:e.D}}\) N and \(DV={{v:e.P}}\) kW. With \(\eta_o=0.75\) the battery gives {{v:e.B}} kW. The time is \(24.8/{{v:e.B}}\) h, or <b>{{v:e.t}} minutes</b>, and the distance {{v:e.R}} km.</p>
+    <p>The manufacturer states up to 50 minutes plus a reserve. Both agree, if one remembers that the airplane also takes off and climbs, and that 15 is its best glide ratio, not that at 90 knots.</p>
+  </div><aside><p>\(\eta_o\) contains the motor, its electronics and the propeller. The value is our assumption.</p><p>Not the whole charge may be used. A battery that is nearly empty gives less power, and the rules ask for a reserve.</p></aside></div>
+</section>
+
+<section class="slide" id="s-battery" data-title="Range with batteries">
+  <h2>A battery does not get lighter</h2>
+  {{fig:range}}
+  {{eq:battery}}
+</section>
+
+<section class="page" id="n-cruise" data-title="Graduate: cruise near the speed of sound">
+  <p class="eyebrow">Graduate</p>
+  <h2>Cruise near the speed of sound</h2>
+  <div class="r"><div>
+    <p>For a jet \(\eta_o\) grows with the flight speed. If the fuel flow per thrust \(c_T\) is constant, the range is proportional to \(V(L/D)\), so in the stratosphere to \(M_\infty(L/D)\). A faster flight is better, until shocks add wave drag.</p>
+    <p>The figure uses an airliner that we made up: 70 t, \(S=125\) m², \(b=34.5\) m, \(C_{D,0}=0.018\), \(e_0=0.80\), and the drag rise of Korn and Lock for a sweep of 25°.</p>
+  </div><aside>The drag rise is explained in the section on transonic flow. The formula is a fit. It gives the trend, not the last count.</aside></div>
+  {{fig:cruise}}
+  <div class="r"><div>
+    <p>The best point is \(M_\infty={{v:j.M}}\) at {{v:j.h}} km with \(C_L={{v:j.C}}\) and \(L/D={{v:j.E}}\). At low speed the same airplane reaches \(L/D={{v:j.b}}\) at \(C_L={{v:j.c}}\). It gives up a little \(L/D\) to fly faster.</p>
+    <p><b>Which altitude?</b> \(M_\infty\) and \(C_L\) are fixed, so the lift fixes the pressure. As fuel burns, the weight falls, and the best pressure falls with it. In the isothermal stratosphere the airplane should rise by \(\Delta H\):</p>
+    {{eq:cruise}}
+    <h3>Example 6: the cruise climb</h3>
+    <p class="problem">The airliner starts its cruise with 70 t and ends it with 55 t, in the stratosphere (\(T=216.65\) K). How much does its best altitude rise?</p>
+    <p>\(R_\text{air}T/g={{v:j.H}}\) km, so \(\Delta H={{v:j.H}}\ln(70/55)=\mathbf{{{v:j.d}}}\) <b>m</b>.</p>
+    <p>Air traffic control assigns fixed levels, so airplanes climb in <b>steps</b> of 1000 or 2000 ft. At a fixed altitude and without wave drag, the best \(C_L\) for a jet is not that of the best \(L/D\). The largest value of \(V/D\) lies at \(C_L={{v:j.l}}\,C_{L,\text{best}}\), so {{v:j.V}} times as fast, with {{v:j.r}} of the best \(L/D\).</p>
+  </div><aside><p>\(\gamma_\text{air}=1.4\) and \(R_\text{air}\) are properties of the gas. They have an index here because \(\gamma\) is the angle of the path.</p><p>\(c_T\) of a real engine grows slowly with the Mach number. This moves the best point to a slightly lower speed.</p><p>The range formula at a constant altitude and constant \(C_L\) contains \(\sqrt{m_0}-\sqrt{m_1}\) in place of the logarithm.</p></aside></div>
+</section>
+
+<section class="slide" id="s-cruise" data-title="Cruise near the speed of sound">
+  <p class="eyebrow">Graduate</p>
+  <h2>\(\boldsymbol{M_\infty(L/D)}\) decides</h2>
+  {{fig:cruise}}
+  <p class="ask">Why does an airliner climb as it burns fuel?</p>
+</section>
+
+<section class="page" id="n-soar" data-title="Graduate: the best speed between thermals">
+  <p class="eyebrow">Graduate</p>
+  <h2>The best speed between thermals</h2>
+  <div class="r"><div>
+    <p>A sailplane has no engine. It circles in rising air, a <b>thermal</b>, gains height with the rate \(w_c\), and glides to the next one. How fast should it glide? A fast glide costs height, which costs time in the next thermal.</p>
+    <p>Over the distance \(x\) the glide takes \(x/V\) and loses the height \(xw_s/V\). To win it back takes \(xw_s/(Vw_c)\). The average speed is \(x\) over the sum of both times. Set its derivative to zero:</p>
+    {{eq:maccready}}
+    <p>In the figure the condition is a tangent once more. It starts at \(w_c\) above the origin. It crosses the horizontal axis at the average speed.</p>
+  </div><aside><p>The rule is known by the name of P. B. MacCready. Several pilots found it before him, among them W. Späte in 1938.</p><p>MacCready later built the Gossamer Condor and the Gossamer Albatross, airplanes with human power.</p></aside></div>
+  {{fig:soar}}
+  <div class="r"><div>
+    <h3>Example 7: a sailplane</h3>
+    <p class="problem">The sailplane of the section on lifting-line theory has \(W=4.5\) kN, \(S=10.8\) m², \(b=18\) m, \(C_{D,0}=0.010\) and \(e_0=0.90\). Thermals give a climb of 2 m/s. Compare the best speed with the speed of the best glide.</p>
+    <p>The best glide is \(L/D={{v:m.E}}\) at {{v:m.V}} m/s. The tangent from \(w_c=2\) m/s touches at \(V=\mathbf{{{v:m.v}}}\) m/s, where the sink speed is {{v:m.s}} m/s. The average is \({{v:m.v}}\times2/(2+{{v:m.s}})=\mathbf{{{v:m.a}}}\) m/s, or {{v:m.k}} km/h. At the speed of the best glide it would be only {{v:m.b}} m/s. The faster glide gains {{v:m.p}}%.</p>
+    <p><b>Limits.</b> The rule assumes that the next thermal is there and as strong as expected. A pilot who fears to land in a field sets a lower \(w_c\) and flies more slowly: less average speed, a longer glide. The same trade between speed and risk appears in the planning of routes for drones.</p>
+  </div><aside><p>With the parabolic polar, \(w_s=\dfrac{V_b}{2E}\Big(u^3+\dfrac1u\Big)\) with \(u=V/V_b\), best glide speed \(V_b\) and best ratio \(E\). The condition becomes \(u^3-\dfrac1u=\dfrac{w_cE}{V_b}\).</p></aside></div>
+</section>
+
+<section class="slide" id="s-soar" data-title="The best speed between thermals">
+  <p class="eyebrow">Graduate</p>
+  <h2>Fast between thermals</h2>
+  {{fig:soar}}
+  <p class="ask">What happens to the best speed when \(w_c\) goes to zero?</p>
+</section>
+
+<section class="slide" id="s-summary" data-title="Summary">
+  <h2>What we know now</h2>
+  <div class="c2">
+    <div>
+      <ul>
+        <li>Glide: distance over height is \(L/D\), for every weight.</li>
+        <li>Climb: \(w=(P_A-P_R)/W\)</li>
+        <li>The ceiling is where the surplus of power is zero.</li>
+      </ul>
+    </div>
+    <div>
+      <ul>
+        <li>Fuel: \(R=\eta_o\dfrac{e_f}g\dfrac LD\ln\dfrac{m_0}{m_1}\)</li>
+        <li>Battery: \(R=\eta_o\dfrac{e_b}g\dfrac LD\dfrac{m_b}m\)</li>
+      </ul>
+      <p class="ask">Which of these results need the parabolic polar?</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="s-blank" data-title="Work space">
+  <div class="space tall"><span>Work space</span></div>
+</section>
+
+<section class="page" id="n-judge" data-title="Judge the result">
+  <h2>Judge the result</h2>
+  <p class="intro">Each question gives a result, a claim or a plan. Decide what to do with it, and why, before you choose.</p>
+  {{judge}}
+  <div class="lines"><span>My reasons</span></div>
+</section>
+
+<section class="page" id="n-practice1" data-title="Practice: glide and climb">
+  <h2>Practice</h2>
+  <p class="intro">Work on the page, then enter your answer. Each problem has hints and a full solution.</p>
+  {{prob:1}}
+  {{prob:2}}
+</section>
+
+<section class="page" id="n-practice2" data-title="Practice: range">
+  {{prob:3}}
+  {{prob:4}}
+</section>
+
+<section class="page" id="n-practice3" data-title="Practice: wind and a high airport">
+  {{prob:5}}
+  {{prob:6}}
+</section>
+
+<section class="page" id="n-practice4" data-title="Practice: graduate problems">
+  {{prob:7}}
+  {{prob:8}}
+</section>
+
+<section class="page" id="n-practice-design" data-title="Practice: a design problem">
+  {{prob:9}}
+</section>
+
+<section class="page" id="n-reference" data-title="Key equations and further reading">
+  <h2>Key equations</h2>
+  <div class="keyeq"><div><h3>Climb and glide</h3>{{tex:climb}}{{tex:glide}}{{tex:sink}}</div><div><h3>Stall</h3>{{tex:stall}}<h3>Range</h3>{{tex:breguet}}{{tex:battery}}</div></div>
+  <h3>Symbols</h3>
+  <table class="sym">
+    <tr><td>\(\gamma\)</td><td>angle of the path</td><td>\(w\), \(w_s\)</td><td>rate of climb, sink speed</td></tr>
+    <tr><td>\(P_A\), \(P_R\)</td><td>power available, power required</td><td>\(\sigma\)</td><td>density over that at sea level</td></tr>
+    <tr><td>\(\eta_o\), \(\eta_i\)</td><td>overall efficiency, ideal efficiency of the disk</td><td>\(e_f\), \(e_b\)</td><td>energy per mass of fuel, of the battery</td></tr>
+    <tr><td>\(m_0\), \(m_1\), \(m_b\)</td><td>mass at the start, at the end, of the battery</td><td>\(w_c\)</td><td>rate of climb in a thermal</td></tr>
+  </table>
+  <h3>Go further</h3>
+  <ul class="refs"><li><b>Playground:</b> <a href="../playgrounds/fly-the-airplane.html">fly the airplane of this section</a>.</li><li><b>Colab notebook:</b> <a href="{{notebook}}">climb, ceiling, range and the speed to fly</a>, with exercises.</li><li>J. G. Coffin, “A study of airplane ranges and useful loads,” NACA Report 69, 1920.</li><li>W. S. Diehl, “Three methods of calculating range and endurance of airplanes,” NACA Report 234. It starts from the equations of L. Breguet.</li><li>R. F. Gagg and E. V. Farrar, “Altitude performance of aircraft engines equipped with gear-driven superchargers,” SAE Technical Paper 340096, 1934.</li><li>P. B. MacCready, “Optimum airspeed selector,” <i>Soaring</i>, vol. 18, no. 2, 1954.</li><li>W. H. Mason, <i>Configuration Aerodynamics</i>, course notes, Virginia Tech, for the drag rise of Korn and Lock.</li></ul>
+</section>

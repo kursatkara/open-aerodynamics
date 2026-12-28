@@ -1,0 +1,14 @@
+{
+  "steady": "L=W\\cos\\gamma,\\qquad T=D+W\\sin\\gamma",
+  "climb": "w=V\\sin\\gamma=\\frac{(T-D)\\,V}W=\\frac{P_A-P_R}W",
+  "glide": "\\tan\\gamma=-\\frac{C_D}{C_L},\\qquad \\frac{\\text{distance}}{\\text{height}}=\\frac LD",
+  "sink": "w_s=\\frac{DV}W=\\sqrt{\\frac{2W}{\\rho S}}\\;\\frac{C_D}{C_L^{3/2}}",
+  "wind": "\\frac{\\text{distance over ground}}{\\text{height}}=\\frac{V+u_w}{w_s(V)-w_a}",
+  "disk": "\\eta_i=\\frac V{V+v_i},\\qquad P_\\text{disk}=2\\rho A_d\\,v_i\\,(V+v_i)^2",
+  "lapse": "\\frac{P}{P_0}=1.132\\,\\sigma-0.132,\\qquad\\sigma=\\frac\\rho{\\rho_0}",
+  "stall": "V_s=\\sqrt{\\frac{2W}{\\rho S\\,C_{L,\\max}}}",
+  "breguet": "R=\\eta_o\\,\\frac{e_f}g\\,\\frac LD\\,\\ln\\frac{m_0}{m_1}",
+  "battery": "R=\\eta_o\\,\\frac{e_b}g\\,\\frac LD\\,\\frac{m_b}m",
+  "cruise": "p_\\infty=\\frac{2W}{\\gamma_\\text{air}M_\\infty^2S\\,C_L},\\qquad \\Delta H=\\frac{R_\\text{air}T}g\\ln\\frac{m_0}{m_1}",
+  "maccready": "V_\\text{avg}=V\\,\\frac{w_c}{w_c+w_s(V)},\\qquad \\frac{dw_s}{dV}=\\frac{w_c+w_s}V"
+}
