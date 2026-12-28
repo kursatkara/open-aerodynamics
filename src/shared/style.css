@@ -175,8 +175,8 @@ body[data-dock=t] #slides{height:calc(100dvh - var(--bar) - env(safe-area-inset-
 #overBar{display:flex;align-items:center;gap:8px 14px;height:56px;padding:0 16px}#overBar b{font:600 20px var(--f-display)}#overBar form{margin-left:auto}#overBar .btn{height:40px}
 @media screen{body.over .tools{visibility:hidden}body.over #slides#slides{display:grid;grid-template-columns:repeat(var(--n),auto);justify-content:space-between;align-content:start;gap:38px 16px;height:calc(100dvh - var(--bar) - 56px - env(safe-area-inset-top));padding:6px 16px calc(44px + env(safe-area-inset-bottom));overflow:auto;overscroll-behavior:contain}
 body.over #slides .sheet:not(.on){display:block}}
-.jump{position:absolute;inset:0;z-index:9;padding:0;border:0;background:none;cursor:pointer;box-shadow:0 0 0 1px var(--line);border-radius:0;color:var(--ink)}.jump span{position:absolute;left:0;right:0;top:100%;padding:6px 2px 0;font:600 13.5px/1.3 var(--f-body);text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.jump:hover{box-shadow:0 0 0 2px var(--accent)}.jump[aria-current]{box-shadow:0 0 0 4px var(--accent)}.jump:focus-visible{outline:3px solid var(--ink);outline-offset:5px}
+.toslide{position:absolute;inset:0;z-index:9;padding:0;border:0;background:none;cursor:pointer;box-shadow:0 0 0 1px var(--line);border-radius:0;color:var(--ink)}.toslide span{position:absolute;left:0;right:0;top:100%;padding:6px 2px 0;font:600 13.5px/1.3 var(--f-body);text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.toslide:hover{box-shadow:0 0 0 2px var(--accent)}.toslide[aria-current]{box-shadow:0 0 0 4px var(--accent)}.toslide:focus-visible{outline:3px solid var(--ink);outline-offset:5px}
 @media (max-width:699px){#overCount{display:none}#overBar{gap:8px}#overBar b{font-size:17px}#overBar label{font-size:13.5px}}
 body.grown #slides{overflow:auto;align-items:safe center;justify-content:safe center}body.grown #slides .sheet{flex:none}
 .slide{width:1600px;height:900px;padding:56px 80px 60px;font-size:33px;line-height:1.4;display:flex;flex-direction:column;gap:26px}
