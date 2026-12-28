@@ -29,6 +29,8 @@
   ["Theodorsen function in terms of Hankel functions","learn/unsteady-airfoils#n-theodorsen"],
   ["How do I solve the Taylor-Maccoll equation for a given cone angle?","learn/conical-flow-characteristics#n-tm"],
   ["Does the peak deceleration of a ballistic entry depend on the mass?","learn/ballistic-entry#n-peak"],
+  ["How many cells do I need in the boundary layer of a flat plate?","learn/flat-plate-incompressible#n-grid"],
+  ["Which temperature does an insulated wall take at high Mach number?","learn/flat-plate-compressible#n-wall"],
   ["Blasius theorem force on a body from the complex velocity","learn/complex-potential#n-blasius"],
   ["What is the constant in the Kolmogorov minus five thirds spectrum?","learn/turbulence-statistics#n-spectrum"],
   ["Method of snapshots for POD eigenvalue problem","learn/proper-orthogonal-decomposition#n-snapshots"],
@@ -103,6 +105,12 @@
   ["service ceiling","learn/airplane-performance#n-height"],
   ["glide ratio","learn/airplane-performance#n-glide"],
   ["wetted area","learn/airplane-drag#n-sum"],
-  ["swept wing","learn/vortex-lattice-and-swept-wings#n-sweep"]
+  ["swept wing","learn/vortex-lattice-and-swept-wings#n-sweep"],
+  ["nusselt number","learn/flat-plate-incompressible#n-heat"],
+  ["shooting method","learn/flat-plate-incompressible#n-solve"],
+  ["recovery temperature","learn/flat-plate-compressible#n-wall"],
+  ["sutherland","learn/flat-plate-compressible#n-equations"],
+  ["reynolds analogy","learn/flat-plate-compressible#n-heat"],
+  ["compressible boundary layer","learn/flat-plate-compressible#n-idea"]
  ]
 }

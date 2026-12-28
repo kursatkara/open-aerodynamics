@@ -1,0 +1,31 @@
+/* Every number quoted in the notes, the slides and the solutions, computed here and written as {{v:name}} in section.html,
+   practice.json and concepts.json. tools/numbers/flat-plate-compressible.js compares them with independent calculations. */
+module.exports = ({ FIG, PLATE }) => {
+  const { f, fast: { TUN, M0, live, tot, gip } } = FIG, { sqrt, abs } = Math, v = {}, put = (k, x, d) => { v[k] = f(x, d); }, hot = PLATE.hot, A = hot({ M: 2.8, Te: 121.11 }), B = hot(TUN), B2 = hot({ ...TUN, Te: 220 });
+  put('i.45', 0.2 * 4.5 ** 2, 2); put('i.T', 100 * (1 - B2.cf / B.cf), 0);
+  put('w.C', B.Cw, 3); put('w.T', 311 / 5.05, 2); put('w.A', 311 / 5.05 * (1 + 0.846 * 4.05), 1); put('w.p', sqrt(0.72), 4); put('w.r', B.r, 4); { let e = 0; for (const Te of [61.584, 220]) for (let M = 1; M <= 10; M++) e = Math.max(e, abs(hot({ M, Te }).r / sqrt(0.72) - 1)); put('w.e', 100 * e, 0); }
+  for (const [k, S] of [['a', A], ['b', B]]) { put(k + '.T', S.Tw, 4); put(k + '.r', S.r, 4); put(k + '.c', S.cf, 4); put(k + '.d', S.d99, 3); put(k + '.s', S.ds, 3); put(k + '.t', S.th, 4); }
+  const m = M => hot({ M: Math.max(M, M0), Te: 220 }), Z = PLATE.cold(0.72); let worst = 0;
+  for (const M of [0, 1, 2, 3, 4, 5, 6, 8]) { const S = m(M); put(`m${M}.T`, S.Tw, 2); put(`m${M}.c`, S.cf, 3); put(`m${M}.d`, S.d99, 2); put(`m${M}.s`, S.ds, 2); worst = Math.max(worst, abs(PLATE.star({ M, Te: 220 }).cf / S.cf - 1)); }
+  { const S = m(6), C = hot({ M: 6, Te: 220, tw: 1 }); put('m6.k', S.d99 / Z.d99, 1); put('m6.K', S.ds / Z.ds, 1); put('m6.f', 100 * (1 - S.cf / Z.cf), 0); put('m6.g', 100 * (1 - C.cf / Z.cf), 0); put('m6.H', S.ds / S.th, 0); put('m.star', 100 * worst, 0); }
+  { const g = PLATE.edge(4.5, TUN.Te, 5e6); put('e.d', B.d99 * 0.2, 2); put('e.D', Z.d99 * 0.2, 2); put('e.u', g.ue, 0); put('e.m', g.mu * 1e6, 3); put('e.r', g.rho, 5); put('e.t', B.cf / 1000 * g.rho / 2 * g.ue ** 2, 2); }
+  { let a = 9, b = 0; for (let M = 1; M <= 10; M++) for (const Te of [61.584, 220]) { const S = hot({ M, Te, tw: 1 }), q = 2 * S.st / S.cf; a = Math.min(a, q); b = Math.max(b, q); } put('q.a', a, 3); put('q.b', b, 3); put('q.p', 0.72 ** (-2 / 3), 3); }
+  { const S = hot({ M: 6, Te: 220, tw: 600 / 220 }), g = PLATE.edge(6, 220, 5e6), s = S.cf / 2 * 0.72 ** (-2 / 3); put('h.S', S.st, 4); put('h.s', S.st, 4); put('h.u', g.ue, 0); put('h.r', g.rho, 5); put('h.A', S.Tad * 220, 0); put('h.q', S.q / 1000 * g.rho * g.ue * PLATE.CP * 220 / 1000, 1); put('h.c', S.cf, 4); put('h.t', s, 4); put('h.e', 100 * abs(s / S.st - 1), 1); }
+  { const p = hot({ ...TUN, w: 0.76 }), l = hot({ ...TUN, low: true }), k = 1.4 * 20.25 / sqrt(19.25), pr = k * B.ds / 2; put('c.p', 100 * (1 - p.cf / B.cf), 0); put('c.l', 100 * (1 - l.cf / B.cf), 0); put('c.L', 100 * (1 - l.d99 / B.d99), 0); put('c.k', k, 2); put('c.a', 100 * pr / 1000, 1); put('c.b', 100 * pr / sqrt(1e5), 0); put('c.x', pr / (4.5 ** 3 * sqrt(B.Cw)), 2); let i = 0; B.Ty.forEach((q, j) => { if (q < B.Ty[i]) i = j; }); put('c.y', B.y[i] / B.d99, 2); }
+  { const t = tot(B); let i = 0; t.forEach((q, j) => { if (q > t[i]) i = j; }); put('k.w', t[0], 3); put('k.o', t[i], 4); put('k.y', B.y[i] / B.d99, 2); put('k.u', B.u[i], 3); put('k.d', 311 * (t[i] - 1), 1);
+    const sum = (S, g) => { let s = 0; for (let j = 1; j < S.eta.length; j++) s += (S.eta[j] - S.eta[j - 1]) * (S.u[j] * g(j) + S.u[j - 1] * g(j - 1)) / 2; return s * Math.SQRT2; }, C = hot({ ...TUN, tw: 1.5 }), c = tot(C); const q = abs(sum(B, j => t[j] - 1) / sum(B, j => abs(t[j] - 1))), e = abs(sum(C, j => (c[j] - 1) * 5.05) / (-2 * C.q) - 1); v['k.i'] = 'less than one part in ' + (q < 1e-5 ? '100 000' : '1000'); if (q >= 1e-3) throw new Error('energy balance'); put('k.b', Math.floor(-Math.log10(e)), 0); }
+  [{}, { Pr: 0.7 }, { low: true }, { w: 0.76 }, { w: 1 }].forEach((o, i) => { const S = hot({ ...TUN, ...o }); put(`g${i}.T`, S.Tw, 3); put(`g${i}.c`, S.cf, 4); put(`g${i}.d`, S.d99, 2); put(`g${i}.p`, 100 * (S.cf / B.cf - 1), 1); v[`g${i}.p`] = (S.cf > B.cf ? '+' : '') + v[`g${i}.p`]; if (i === 4) put('g4.q', 100 * (S.cf / B.cf - 1), 1); });
+  { const l = [{}, { low: true }, { w: 0.76 }, { w: 1 }].map(o => hot({ ...TUN, ...o }).Tw); put('g.lo', Math.min(...l), 2); put('g.hi', Math.max(...l), 2); put('g.w', 100 * (2 * PLATE.FW / B2.cf - 1), 0); }
+  { const p = gip(TUN); put('p.y', p.y, 2); put('p.u', p.u, 2); }
+  // "Try this"
+  { const a = live(0.5, 1, 220), b = live(8, 1, 220), c = live(6, 1, 220), d = live(6, 0.2, 220), e = live(4, 1, 220), g = live(4, 1, 60), i = d.T.indexOf(Math.max(...d.T)); put('y.a', b.d99 / a.d99, 1); put('y.b', 100 * (1 - b.cf / a.cf), 0); put('y.c', c.d99, 1); put('y.d', d.d99, 1); put('y.e', d.y[i] / d.d99, 2); put('y.t', d.T[i] * 220, 0); put('y.f', e.d99, 2); put('y.g', g.d99, 2); put('y.h', e.cf, 3); put('y.i', g.cf, 3); }
+  // problems
+  { put('p1.A', 217 * (1 + 0.846 * 1.8), 0); put('p1.0', 217 * 2.8, 0); put('p1.d', 217 * 1.8 * 0.154, 0); }
+  { const M = 4, T = 220, u = M * sqrt(1.4 * 287.05 * T), r = 5000 / 287.05 / T, mu = PLATE.mu(T), R = r * u * 0.3 / mu, S = m(4); put('p2.u', u, 0); put('p2.r', r, 5); put('p2.m', mu * 1e5, 3); put('p2.R', R / 1e6, 2); put('p2.q', sqrt(R), 0); put('p2.d', S.d99 * 300 / sqrt(R), 2); put('p2.t', S.cf / sqrt(R) * r / 2 * u * u, 1); put('p2.T', S.Tw * T, 0); }
+  { const T = 400 / 6; put('p3.T', T, 2); put('p3.A', T * (1 + 0.845 * 5), 1); }
+  { const s = 0.3e-3 * 0.72 ** (-2 / 3), u = 5 * sqrt(1.4 * 287.05 * 220), a = 220 * (1 + 0.839 * 5); put('p4.s', s * 1e4, 2); put('p4.u', u, 0); put('p4.A', a, 0); put('p4.q', s * 0.05 * u * 1005 * (a - 300) / 1000, 1); put('p4.w', s * 0.05 * u * 1005 * 80 / 1000, 1); }
+  put('p5.a', 1 + 3.2 * 0.75, 1); put('p5.b', 1 + 3.2 * 0.5 - 3.2 * 0.25, 1);
+  { const D = m(6).ds, k = 1.4 * 36 / sqrt(35), c = k * D / 2; put('p6.k', k, 2); put('p6.c', c, 1); put('p6.a', 100 * c / 1000, 1); put('p6.R', (c / 0.02) ** 2 / 1e6, 1); }
+  { const T = 500 / 8.2, u = 6 * sqrt(1.4 * 287.05 * T), mu = PLATE.mu(T), r = 1e7 * mu / u, S = hot({ M: 6, Te: T }), d = S.d99 * 0.3 / sqrt(3e6); put('p7.T', T, 2); put('p7.u', u, 0); put('p7.m', mu * 1e6, 3); put('p7.r', r, 4); put('p7.p', r * 287.05 * T, 0); put('p7.D', S.d99, 2); put('p7.d', d * 1e3, 2); put('p7.y', d / 40 * 1e6, 0); put('p7.w', S.Tw * T, 0); }
+  return v;
+};

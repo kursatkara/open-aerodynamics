@@ -1,0 +1,427 @@
+<!-- One source for the notes and the slides. The comment at the top of ../thin-airfoil-theory/section.html lists what can be used. -->
+
+<section class="page" id="n-idea" data-title="The idea">
+  <div class="first">
+  <p class="eyebrow">Viscous flow</p>
+  <h1>Compressible Flow over a Flat Plate</h1>
+  <dl class="facts"><div><dt>Level</dt><dd>Undergraduate. Three pages are for graduate students.</dd></div><div><dt>Before you start</dt><dd>The incompressible plate, and stagnation temperature.</dd></div><div><dt>Afterwards you can</dt><dd>find wall temperature, thickness, friction and heat flux of a laminar plate at high speed, and compare your own calculation with exact profiles.</dd></div></dl>
+  </div>
+  <div class="r"><div>
+    <h2>The idea</h2>
+    <p>At high speed the air in the stream carries much kinetic energy. In the boundary layer friction slows it down, and the energy becomes heat. At Mach 4.5 in a cold wind tunnel, a wall that lets no heat pass becomes more than four times as warm as the stream.</p>
+  </div><aside>Temperatures are absolute, in kelvin. The index \(e\) marks the edge of the layer. Along a thin plate the edge has the values of the stream.</aside></div>
+  {{fig:idea}}
+  <div class="r"><div>
+    <p>Three things follow, one from the other:</p>
+    <ul>
+      <li>The pressure is the same across the thin layer. So <b>warm air is thin air</b>, \(\rho\propto1/T\).</li>
+      <li>Thin air needs more room. The layer becomes <b>several times as thick</b>.</li>
+      <li>Warm air is also more viscous. This makes up for a large part of the loss of slope at the wall, so the <b>friction coefficient changes little</b>.</li>
+    </ul>
+    <p>Velocity and temperature now depend on each other, and both have to be solved together. The trick of the incompressible plate still works: in the right variables the distance \(x\) drops out.</p>
+  </div><aside><p>All results are for <b>laminar</b> flow of a perfect gas with \(\gamma=1.4\) and constant \(Pr\).</p><p>Turbulent heating, noses and hot structures are in <a href="aerodynamic-heating.html">Aerodynamic Heating</a>.</p></aside></div>
+</section>
+
+<section class="slide title" id="s-title" data-title="Compressible flow over a flat plate">
+  <p class="eyebrow">Viscous flow</p>
+  <h2>Compressible Flow over a Flat Plate</h2>
+  <p class="big">The stream has 62 K. Why is the wall as warm as a cold winter day?</p>
+  {{fig:idea}}
+</section>
+
+<section class="page" id="n-questions" data-title="Before you read">
+  <h2>Before you read: what do you expect?</h2>
+  <p class="intro">Choose an answer to each question, also if you are not sure. The reply says what to look for in the section.</p>
+  {{questions}}
+</section>
+
+<section class="page" id="n-equations" data-title="The equations">
+  <h2>The equations</h2>
+  <div class="r"><div>
+    <p>Mass and momentum look as before, but \(\rho\) and \(\mu\) stay inside the derivatives, because they change with the temperature:</p>
+    {{eq:mass}}
+    <p>So we need the temperature. The energy equation of the layer without a pressure gradient is</p>
+    {{eq:energy}}
+    <p>The left side is the heat that the flow carries along. The first term on the right is conduction. The last term is new: it is the <b>heat of friction</b>. It is never negative, and it is largest where the shear is largest.</p>
+    <p><b>When does it count?</b> The kinetic energy per mass is \(u_e^2/2\), the heat content \(c_pT_e\). Their ratio is \(\tfrac{\gamma-1}2M_e^2\), so 0.2% at Mach 0.1, 20% at Mach 1 and {{v:i.45}} times \(c_pT_e\) at Mach 4.5.</p>
+  </div><aside><p>\(k\) is the conductivity, \(c_p\) the heat capacity at constant pressure.</p><p>\(\partial p/\partial y=0\) holds in a thin layer also at high speed, as long as the layer is thin compared with \(x/M_e\).</p></aside></div>
+  <h2>The gas</h2>
+  <div class="r"><div>
+    <p>With the pressure constant across the layer, density and viscosity depend on the temperature alone. We use the formula of W. Sutherland for the viscosity:</p>
+    {{eq:gas}}
+    <p>With \(k=\mu c_p/Pr\) and constant \(Pr=0.72\) the problem is closed.</p>
+    <p><b>State your gas.</b> \(\gamma\), \(Pr\), the constants of the viscosity and \(T_e\) in kelvin all belong to a result. Because of \(S\), the Mach number alone does not fix the profile: at Mach 4.5 the friction coefficient differs by {{v:i.T}}% between \(T_e=61.6\) K and 220 K. A result without \(T_e\) cannot be repeated.</p>
+  </div><aside><p>Measured \(Pr\) of air lies between 0.70 and 0.72 at usual temperatures.</p><p>Above about 800 K the heat capacity of air grows, and above about 2500 K oxygen breaks up. Then this section is no longer enough.</p></aside></div>
+  <div class="lines"><span>My notes</span></div>
+</section>
+
+<section class="slide" id="s-equations" data-title="The equations">
+  <h2>Friction heats the layer</h2>
+  {{eq:mass}}
+  {{eq:energy}}
+  <p class="ask">Which term makes the wall warm? How does it grow with the Mach number?</p>
+</section>
+
+<section class="page" id="n-transform" data-title="A height that counts mass">
+  <h2>A height that counts mass</h2>
+  <div class="r"><div>
+    <p>In thin air a layer of one millimeter holds little mass. So we do not measure the height with a ruler but with the mass below it, \(\int\rho\,dy\):</p>
+    {{eq:vars}}
+    <p>With \(\rho u=\partial\psi/\partial y\) and \(\rho v=-\partial\psi/\partial x\) the first equation is satisfied. Then \(u=u_ef'(\eta)\). Look for solutions in which \(f\) and \(g\) depend on \(\eta\) only. The terms with \(x\) cancel as on the incompressible plate, and what remains is</p>
+    {{eq:ode}}
+    <p>\(C\) is known when \(g\) is known: with Sutherland’s formula \(C=\sqrt g\,\dfrac{1+S/T_e}{g+S/T_e}\).</p>
+  </div><aside><p>The idea of this height goes back to A. A. Dorodnitsyn and L. Howarth, in the 1940s.</p><p>We use the common factor 2 in the root here. For \(M_e\to0\) the first equation is \(f'''+ff''=0\) with \(f''(0)=0.4696\), which is \(0.3321\sqrt2\).</p></aside></div>
+  <div class="r"><div>
+    <p><b>Back to real heights and forces:</b></p>
+    {{eq:back}}
+    <p><b>What the equations say.</b></p>
+    <ul>
+      <li>The Mach number appears only in the source term, as \((\gamma-1)M_e^2\).</li>
+      <li>The two equations are coupled only through \(C\). If \(\rho\mu\) were constant, then \(C=1\), and \(f\) would be the solution of Blasius at each Mach number. The friction \(c_f\sqrt{Re_x}\) would stay at 0.664.</li>
+      <li>In real air \(C\) falls when the gas gets warm, but slowly: \(C_w={{v:w.C}}\) at Mach 4.5 in the tunnel. This is why \(c_f\) changes so little.</li>
+      <li>Over \(\eta\) all profiles look alike. The large thickness comes from the integral of \(g\).</li>
+    </ul>
+  </div><aside>For \(C=1\) the integral can be done by hand. This is on the graduate page of <a href="laminar-boundary-layers.html#n-compressible">Laminar Boundary Layers</a>.</aside></div>
+  <div class="lines"><span>Derive the first of the two equations</span></div>
+</section>
+
+<section class="slide" id="s-transform" data-title="A height that counts mass">
+  <h2>Measure the height by the mass below it</h2>
+  {{eq:vars}}
+  {{eq:ode}}
+  <div class="space"><span>Why does \(\rho v\) disappear?</span></div>
+</section>
+
+<section class="page" id="n-wall" data-title="What the wall decides">
+  <h2>What the wall decides</h2>
+  <div class="r"><div>
+    <p>Four of the five conditions are always the same. The wall gives the fifth:</p>
+    {{eq:walls}}
+    <p><b>Insulated wall</b>, \(g'(0)=0\). The wall takes the temperature \(T_{aw}\) by itself. A thin model comes close to this after a long time in the tunnel.</p>
+    <p><b>Given temperature</b>, \(g(0)=T_w/T_e\). A thick metal model in a short test, or a cooled skin.</p>
+    <p>The temperature of the insulated wall is written with a <b>recovery factor</b> \(r\):</p>
+    {{eq:recovery}}
+    <p>\(r=1\) would mean that the wall reaches the stagnation temperature. For \(Pr=0.72\) heat leaks outward a little faster than friction makes up for it, and \(r\) is about 0.84 to 0.85.</p>
+    <h3>Example 1: a cold tunnel</h3>
+    <p class="problem">Air at rest with 311 K expands to Mach 4.5. Find the temperature of the stream and of an insulated plate, with \(r=0.846\).</p>
+    <p>\(T_e=311/(1+0.2(4.5)^2)=311/5.05=\mathbf{{{v:w.T}}}\) K, and \(T_{aw}={{v:w.T}}\,[1+0.846(4.05)]=\mathbf{{{v:w.A}}}\) K.</p>
+    <p>The air is colder than liquid nitrogen at normal pressure, and the plate has about 0 °C.</p>
+    <p>In the figure, on the cold wall the hottest air is <b>inside</b> the layer. From there heat flows both ways.</p>
+  </div><aside><p>With \(\sqrt{Pr}={{v:w.p}}\) the solution gives \(r={{v:w.r}}\) at Mach 4.5 and \(T_e=61.6\) K. The rule is good to about {{v:w.e}}% up to Mach 10.</p><p>In a turbulent layer \(r\approx Pr^{1/3}\approx0.89\).</p></aside></div>
+  {{fig:walls}}
+</section>
+
+<section class="slide" id="s-wall" data-title="What the wall decides">
+  <h2>One stream, three walls</h2>
+  {{fig:walls}}
+  <p class="ask">Which of the walls takes heat from the air?</p>
+</section>
+
+<section class="page" id="n-solve" data-title="Solving it">
+  <h2>Solving it</h2>
+  <div class="r"><div>
+    <p>Write the two equations as five of first order for \(f\), \(f'\), \(Cf''\), \(g\) and \(Cg'/Pr\). Two of the five start values are missing. For an insulated wall these are the shear \(Cf''\) and the wall temperature. So we shoot with <b>two guesses</b>:</p>
+    <ol>
+      <li>Guess both values and integrate to \(\eta=8\).</li>
+      <li>Note the two errors, \(f'-1\) and \(g-1\) at the end.</li>
+      <li>Change each guess a little, integrate twice more, and form the 2 × 2 matrix of derivatives.</li>
+      <li>Correct both guesses by Newton’s method and repeat.</li>
+    </ol>
+    <p>From the start values 0.47 and \(1+\sqrt{Pr}\,\tfrac{\gamma-1}2M_e^2\) this takes 3 to 6 rounds up to Mach 10.</p>
+  </div><aside><p>If a trial goes wild, take only a part of the correction. This is all the care that the problem needs up to Mach 10.</p><p>Töpfer’s shortcut does not work here, because the conditions at the wall are no longer zeros.</p></aside></div>
+  {{fig:cases}}
+  <div class="r"><div>
+    <p>These are two cases of the tutorial by F. Oz and K. Kara (2021), insulated walls in streams with a stagnation temperature of 311 K:</p>
+  </div></div>
+  <table><tr><th>\(M_e\)</th><th>\(T_e\)</th><th>\(T_w/T_e\)</th><th>\(r\)</th><th>\(c_f\sqrt{Re_x}\)</th><th>\(\delta\sqrt{Re_x}/x\)</th><th>\(\delta^*\sqrt{Re_x}/x\)</th><th>\(\theta\sqrt{Re_x}/x\)</th></tr>
+    <tr><td>2.8</td><td>121.11 K</td><td>{{v:a.T}}</td><td>{{v:a.r}}</td><td>{{v:a.c}}</td><td>{{v:a.d}}</td><td>{{v:a.s}}</td><td>{{v:a.t}}</td></tr>
+    <tr><td>4.5</td><td>61.584 K</td><td>{{v:b.T}}</td><td>{{v:b.r}}</td><td>{{v:b.c}}</td><td>{{v:b.d}}</td><td>{{v:b.s}}</td><td>{{v:b.t}}</td></tr></table>
+  <div class="r"><div>
+    <p><b>How far to trust it.</b> We solved both cases a second time with finite differences, and all values in the table agree to the last digit shown. The curves in Figure 3 of the 2021 paper, which that paper compares with a boundary-layer code used for transition studies, end at about 2.33 and 4.4 at the wall, as far as a printed figure can be read. This checks the mathematics. It does not check the gas model against a measurement.</p>
+  </div><aside>\(\theta\) and \(c_f\) have the same number again. This is a check that every solver of a plate should pass.</aside></div>
+</section>
+
+<section class="slide" id="s-solve" data-title="Solving it">
+  <h2>Two guesses at the wall</h2>
+  {{fig:cases}}
+  <p class="ask">Which two values at the wall are unknown when \(T_w\) is given?</p>
+</section>
+
+<section class="page" id="n-results" data-title="What the Mach number does">
+  <h2>What the Mach number does</h2>
+  {{fig:trends}}
+  <p>The table and the orange curves hold for insulated walls and \(T_e=220\) K, as in the stratosphere:</p>
+  <table><tr><th>\(M_e\)</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>8</th></tr>
+    <tr><td>\(T_{aw}/T_e\)</td><td>1</td><td>{{v:m1.T}}</td><td>{{v:m2.T}}</td><td>{{v:m3.T}}</td><td>{{v:m4.T}}</td><td>{{v:m5.T}}</td><td>{{v:m6.T}}</td><td>{{v:m8.T}}</td></tr>
+    <tr><td>\(c_f\sqrt{Re_x}\)</td><td>{{v:m0.c}}</td><td>{{v:m1.c}}</td><td>{{v:m2.c}}</td><td>{{v:m3.c}}</td><td>{{v:m4.c}}</td><td>{{v:m5.c}}</td><td>{{v:m6.c}}</td><td>{{v:m8.c}}</td></tr>
+    <tr><td>\(\delta\sqrt{Re_x}/x\)</td><td>{{v:m0.d}}</td><td>{{v:m1.d}}</td><td>{{v:m2.d}}</td><td>{{v:m3.d}}</td><td>{{v:m4.d}}</td><td>{{v:m5.d}}</td><td>{{v:m6.d}}</td><td>{{v:m8.d}}</td></tr>
+    <tr><td>\(\delta^*\sqrt{Re_x}/x\)</td><td>{{v:m0.s}}</td><td>{{v:m1.s}}</td><td>{{v:m2.s}}</td><td>{{v:m3.s}}</td><td>{{v:m4.s}}</td><td>{{v:m5.s}}</td><td>{{v:m6.s}}</td><td>{{v:m8.s}}</td></tr></table>
+  <div class="r"><div>
+    <ul>
+      <li><b>Thickness.</b> At Mach 6 the layer is {{v:m6.k}} times as thick as at low speed for the same \(Re_x\). \(\delta^*\) grows even more, by {{v:m6.K}}, because thin air counts as missing mass.</li>
+      <li><b>Friction.</b> \(c_f\) at Mach 6 is {{v:m6.f}}% smaller. With a wall as cold as the stream it is only {{v:m6.g}}% smaller.</li>
+      <li><b>Shape.</b> \(H=\delta^*/\theta\) reaches {{v:m6.H}} at Mach 6.</li>
+    </ul>
+    <h3>Example 2: the layer in the tunnel</h3>
+    <p class="problem">The tunnel of Example 1 has a Reynolds number of \(5\times10^6\) per meter. Find the layer on an insulated plate at \(x=0.20\) m, and the friction.</p>
+    <p>\(Re_x=10^6\). With the table of the page before, \(\delta={{v:b.d}}(200)/1000=\mathbf{{{v:e.d}}}\) mm. With constant density it would be {{v:e.D}} mm. \(u_e=4.5\sqrt{\gamma RT_e}={{v:e.u}}\) m/s, \(\mu_e={{v:e.m}}\times10^{-6}\) Pa s, and so \(\rho_e=5\times10^6\mu_e/u_e={{v:e.r}}\) kg/m³. Then \(\tau_w=\dfrac{ {{v:b.c}}}{1000}\,\tfrac12\rho_eu_e^2=\mathbf{{{v:e.t}}}\) Pa.</p>
+  </div><aside><p>For an estimate without a computer, take the formulas of the incompressible plate with the gas at a <a href="aerodynamic-heating.html#n-reference">reference temperature</a>. For these insulated walls the friction is then within {{v:m.star}}% of the solution.</p><p>These are the first values of the <a href="../playgrounds/high-speed-plate.html">playground</a>.</p></aside></div>
+</section>
+
+<section class="slide" id="s-results" data-title="What the Mach number does">
+  <h2>Much thicker, a little less friction</h2>
+  {{fig:trends}}
+  <p class="ask">Why does the thickness react so much more than the friction?</p>
+</section>
+
+<section class="page" id="n-explore" data-title="Mach number, wall and stream">
+  <h2>Mach number, wall and stream</h2>
+  {{fig:live}}
+  <div class="r"><div>
+    <h3>Try this</h3>
+    <ol>
+      <li>Raise the Mach number from 0.5 to 8 with the insulated wall. By which factor does the thickness grow, and by how much does the friction fall?</li>
+      <li>Go back to Mach 6. Cool the wall to 0.2 of \(T_{aw}\). What happens to the thickness and to the hottest place?</li>
+      <li>At Mach 6, at which wall temperature does the hottest air first leave the wall?</li>
+      <li>Set the first values. Change \(T_e\) from 220 K to 60 K. What changes, although \(M_e\) stays the same?</li>
+    </ol>
+  </div><aside><p>1.00 means an insulated wall. Above 1 the wall heats the air.</p><p>The height is \((y/x)\sqrt{Re_x}\), so the figure holds at each place of the plate.</p></aside></div>
+  <div class="lines"><span>What I found</span></div>
+</section>
+
+<section class="slide" id="s-live" data-title="Live: Mach number, wall and stream">
+  <h2>Mach number, wall and stream</h2>
+  {{fig:live}}
+</section>
+
+<section class="page" id="n-heat" data-title="Heat flux">
+  <h2>Heat flux</h2>
+  <div class="r"><div>
+    <p>If the wall is not at \(T_{aw}\), heat passes. The <b>Stanton number</b> compares the heat flux \(q_w\) into the wall with what the stream could bring:</p>
+    {{eq:heat}}
+    <p>The difference that counts is \(T_{aw}-T_w\), not \(T_e-T_w\). A wall much hotter than the stream can still take heat from it.</p>
+    <p><b>Reynolds analogy.</b> The same motion brings momentum and heat to the wall. So a known friction gives the heat flux. In the solution \(2St/c_f\) lies between {{v:q.a}} and {{v:q.b}} for all Mach numbers up to 10 with a wall at \(T_e\), and \(Pr^{-2/3}={{v:q.p}}\).</p>
+  </div><aside><p>\(q_w=k_w(\partial T/\partial y)_w\) is positive when heat flows into the wall.</p><p>The analogy holds for plates and for weak pressure gradients. At a stagnation point the friction is zero and the heat flux is not.</p></aside></div>
+  {{fig:flux}}
+  <div class="r"><div>
+    <h3>Example 3: a skin at Mach 6</h3>
+    <p class="problem">Air with 220 K flows at Mach 6 along a plate, with \(5\times10^6\) per meter. The plate is kept at 600 K. Find the heat flux at \(x=0.20\) m.</p>
+    <p>The solution for \(T_w/T_e=2.727\) gives \(St\sqrt{Re_x}={{v:h.S}}\). At \(Re_x=10^6\), \(St={{v:h.s}}\times10^{-3}\). The stream has \(u_e={{v:h.u}}\) m/s and \(\rho_e={{v:h.r}}\) kg/m³, and \(T_{aw}={{v:h.A}}\) K. So</p>
+    <div class="eq">\[ q_w=St\,\rho_eu_ec_p(T_{aw}-T_w)=\mathbf{{{v:h.q}}}\ \text{kW/m}^2 \]</div>
+    <p>into the wall, although the wall is 380 K hotter than the stream. Someone who takes \(T_e-T_w\) gets not only a wrong size but the wrong direction.</p>
+    <p><b>From friction.</b> \(c_f={{v:h.c}}\times10^{-3}\) and the analogy give \(St={{v:h.t}}\times10^{-3}\), the same within {{v:h.e}}%.</p>
+  </div><aside><p>Halfway to the leading edge the flux is \(\sqrt2\) times as large.</p><p>\(T_{aw}\) is about 1550 K. There \(c_p\) is already some 20% above its value in cold air, so the real \(T_{aw}\) is lower. Take such results as an estimate.</p></aside></div>
+</section>
+
+<section class="slide" id="s-heat" data-title="Heat flux">
+  <h2>What drives the heat is \(\boldsymbol{T_{aw}-T_w}\)</h2>
+  {{fig:flux}}
+  {{eq:heat}}
+</section>
+
+<section class="page" id="n-cfd" data-title="Before you compare with CFD">
+  <h2>Before you compare with CFD</h2>
+  <div class="r"><div>
+    <p>If a calculation and the exact solution differ, most often they are not about the same problem. Go through this list first:</p>
+  </div></div>
+  <table class="words"><tr><th>Make equal</th><th>Why</th></tr>
+    <tr><th scope="row">\(\gamma\), \(R\), \(Pr\), viscosity law</th><td>A power law \(\mu\propto T^{0.76}\) in place of Sutherland’s formula changes \(c_f\) by {{v:c.p}}% in the tunnel case.</td></tr>
+    <tr><th scope="row">viscosity below 110 K</th><td>Some codes use \(\mu\propto T\) there. In the tunnel case this lowers \(c_f\) by {{v:c.l}}% and \(\delta\) by {{v:c.L}}%.</td></tr>
+    <tr><th scope="row">\(T_e\) in kelvin</th><td>Not only the Mach number. See the page on the equations.</td></tr>
+    <tr><th scope="row">wall</th><td>Insulated or a given temperature. A solver may use “isothermal at the stagnation temperature”, which is not insulated.</td></tr>
+    <tr><th scope="row">edge values</th><td>Read \(u_e\), \(T_e\), \(p_e\) just above the layer. Behind the shock of the leading edge they are not those of the inlet.</td></tr></table>
+  <div class="r"><div>
+    <p><b>The pressure is not quite constant.</b> The stream sees a body with the slope \(d\delta^*/dx\) and is compressed by it. For a thin supersonic flow the linear theory gives the size:</p>
+    {{eq:push}}
+    <h3>Example 4: how large is it?</h3>
+    <p class="problem">Estimate the rise of the pressure for the plate of Example 2, at \(x=0.20\) m and at 0.02 m.</p>
+    <p>\(\delta^*/x={{v:b.s}}/1000\) at \(Re_x=10^6\). The factor is \(1.4(20.25)/\sqrt{19.25}={{v:c.k}}\). So the pressure is \(\mathbf{{{v:c.a}}}\)<b>%</b> higher at 0.20 m and {{v:c.b}}% at 0.02 m.</p>
+    <p>A good Navier–Stokes solution therefore <b>must</b> differ from the similar solution by some percent, even on the finest grid. The difference falls only like \(1/\sqrt{Re_x}\). For a fair test compare far downstream, or put the computed pressure into a boundary-layer solver.</p>
+  </div><aside><p>With \(\chi=M_e^3\sqrt{C_w/Re_x}\) this is \({{v:c.x}}\,\chi\) here. The playground warns when \(\chi\) is above 0.5.</p><p>Strong interaction near the leading edge is in <a href="aerodynamic-heating.html#n-push">Aerodynamic Heating</a>.</p><p><b>Grid.</b> The steepest change of temperature is at \(y={{v:c.y}}\,\delta\), near the edge and not at the wall. A grid that is fine only at the wall misses it.</p></aside></div>
+</section>
+
+<section class="slide" id="s-cfd" data-title="Before you compare with CFD">
+  <h2>Is it the same problem?</h2>
+  <div class="c2 w">
+    <div>
+      <ul>
+        <li>Same \(\gamma\), \(Pr\) and viscosity law</li>
+        <li>Same \(T_e\) in kelvin</li>
+        <li>Same wall: insulated or given \(T_w\)</li>
+        <li>Edge values from above the layer</li>
+      </ul>
+      {{eq:push}}
+    </div>
+    <div class="space"><span>The stream sees \(\delta^*(x)\). Draw it</span></div>
+  </div>
+</section>
+
+<section class="page" id="n-data" data-title="Take the numbers with you">
+  <h2>Take the numbers with you</h2>
+  <div class="r"><div>
+    <p>The <a href="../playgrounds/high-speed-plate.html">high-speed plate</a> solves the equations for your Mach number, stream and wall. Two buttons save the result as text files with commas (CSV).</p>
+    <table class="words"><tr><th>File</th><th>Rows</th><th>Columns</th></tr>
+      <tr><th scope="row">profile</th><td>161 heights at the station \(x\)</td><td>\(\eta\), \((y/x)\sqrt{Re_x}\), \(y\), \(y/\delta\), \(u/u_e\), \(v/u_e\), \(T/T_e\), \(\rho/\rho_e\), \(\mu/\mu_e\), local Mach number, the derivatives of \(u\) and \(T\), and \(u\), \(T\), \(\rho\) with units</td></tr>
+      <tr><th scope="row">along the plate</th><td>100 stations from \(L/100\) to \(L\)</td><td>\(x\), \(Re_x\), \(\delta\), \(\delta^*\), \(\theta\), \(c_f\), \(\tau_w\), \(q_w\), \(\chi\)</td></tr></table>
+    <p>The lines at the top begin with #. They hold the gas model, all values of the stream and the wall, and the address of the playground with this case.</p>
+    <h3>What to compare, and in which order</h3>
+    <ol>
+      <li><b>Wall temperature</b> of the insulated case. It hardly depends on the grid. If it is wrong, \(Pr\), \(\gamma\) or the wall condition differs.</li>
+      <li><b>\(u/u_e\) and \(T/T_e\) against \((y/x)\sqrt{Re_x}\)</b> at three stations. They must fall on one curve each.</li>
+      <li><b>\(T\) against \(u\).</b> This plot does not contain \(y\). If it agrees while the profiles over \(y\) do not, look at the viscosity, at \(Re\) or at the origin of \(x\).</li>
+      <li><b>\(c_f\sqrt{Re_x}\)</b> and \(q_w\sqrt x\) along the plate. They must be constant.</li>
+    </ol>
+  </div><aside><p>In Python:</p><p><code>pandas.read_csv(name, comment="#")</code></p><p>The profile can also start a calculation: give \(u\), \(v\), \(T\) and \(\rho\) at an inlet downstream of the leading edge. This avoids the shock there and saves cells. Set the inlet at \(x\), not at zero.</p></aside></div>
+  <div class="lines"><span>My run: Mach number, stream, wall, gas model</span></div>
+</section>
+
+<section class="page" id="n-check" data-title="Graduate: two exact checks">
+  <p class="eyebrow">Graduate</p>
+  <h2>Two exact checks</h2>
+  <div class="r"><div>
+    <p><b>Check 1: \(Pr=1\).</b> Multiply the first equation by \((\gamma-1)M_e^2f'\) and add it to the second one. The total enthalpy \(g+\tfrac{\gamma-1}2M_e^2f'^2\) then satisfies the same linear equation as \(f'\), so the one is a linear function of the other:</p>
+    {{eq:crocco}}
+    <p>This is the relation of A. Busemann and L. Crocco. It holds for <b>any</b> viscosity law. For an insulated wall the total enthalpy is constant across the whole layer. Set \(Pr=1\) in your solver, and this must come out to all digits.</p>
+  </div><aside><p>\(g_w=T_w/T_e\).</p><p>The relation gives \(T\) as a function of \(u\), not of \(y\). The height still needs the solution.</p></aside></div>
+  {{fig:check}}
+  <div class="r"><div>
+    <p><b>Check 2: any \(Pr\).</b> Integrate the energy equation over the layer. What the wall takes is missing in the stream:</p>
+    {{eq:balance}}
+    <p>For an insulated wall the integral is zero at each \(x\). In the figure on the left the total temperature near the wall is <b>below</b> that of the stream, and further out it is <b>above</b>. Heat was moved outward, not made. Weighted with \(\rho u\), both parts are equal. This overshoot is real, not an error of the calculation.</p>
+    <h3>Example 5: how large is the overshoot?</h3>
+    <p>At Mach 4.5 in the tunnel case the wall is at {{v:k.w}} of the total temperature of the stream. The largest value in the layer is {{v:k.o}}, at \(y={{v:k.y}}\,\delta\), where \(u={{v:k.u}}\,u_e\). In the tunnel this is {{v:k.d}} K.</p>
+    <p>In our solution the integral is zero to {{v:k.i}}. With \(T_w=1.5\,T_e\) both sides of the balance agree to {{v:k.b}} digits.</p>
+  </div></div>
+</section>
+
+<section class="slide" id="s-check" data-title="Two exact checks">
+  <p class="eyebrow">Graduate</p>
+  <h2>Total temperature: moved, not made</h2>
+  {{fig:check}}
+  {{eq:crocco}}
+</section>
+
+<section class="page" id="n-gas" data-title="Graduate: how much the gas model matters">
+  <p class="eyebrow">Graduate</p>
+  <h2>How much the gas model matters</h2>
+  <div class="r"><div>
+    <p>We solved the tunnel case, \(M_e=4.5\) and \(T_e=61.584\) K with an insulated wall, with different models of the same air.</p>
+  </div><aside>A difference between two codes that is smaller than these numbers says nothing about the codes, unless both use the same model.</aside></div>
+  <table><tr><th>Model</th><th>\(T_w/T_e\)</th><th>\(c_f\sqrt{Re_x}\)</th><th>\(\delta\sqrt{Re_x}/x\)</th><th>change of \(c_f\)</th></tr>
+    <tr><td>Sutherland, \(Pr=0.72\)</td><td>{{v:g0.T}}</td><td>{{v:g0.c}}</td><td>{{v:g0.d}}</td><td></td></tr>
+    <tr><td>the same, \(Pr=0.70\)</td><td>{{v:g1.T}}</td><td>{{v:g1.c}}</td><td>{{v:g1.d}}</td><td>{{v:g1.p}}%</td></tr>
+    <tr><td>\(\mu\propto T\) below 110.4 K</td><td>{{v:g2.T}}</td><td>{{v:g2.c}}</td><td>{{v:g2.d}}</td><td>{{v:g2.p}}%</td></tr>
+    <tr><td>\(\mu\propto T^{0.76}\)</td><td>{{v:g3.T}}</td><td>{{v:g3.c}}</td><td>{{v:g3.d}}</td><td>{{v:g3.p}}%</td></tr>
+    <tr><td>\(\rho\mu\) constant</td><td>{{v:g4.T}}</td><td>{{v:g4.c}}</td><td>{{v:g4.d}}</td><td>{{v:g4.p}}%</td></tr></table>
+  {{fig:visc}}
+  <div class="r"><div>
+    <ul>
+      <li><b>The wall temperature</b> depends on \(Pr\) and almost not on the viscosity law. All laws give {{v:g.lo}} to {{v:g.hi}} at \(Pr=0.72\).</li>
+      <li><b>Friction and thickness</b> depend on the law, through \(C\). The exponent 0.76 fits air near room temperature. In a cold stream the viscosity of Sutherland rises almost in proportion to \(T\), and the power law is a poor choice.</li>
+      <li><b>In a cold tunnel the simplest law is not bad:</b> with \(\rho\mu\) constant the friction is only {{v:g4.q}}% off. At \(T_e=220\) K and the same Mach number it is {{v:g.w}}% off.</li>
+    </ul>
+    <p><b>What a new calculation should report:</b> \(\gamma\), \(R\), \(Pr\), the viscosity law with its constants, \(T_e\), \(M_e\), the unit Reynolds number and the wall condition.</p>
+  </div><aside><p>\(\mu\propto T\) below \(S=110.4\) K joins Sutherland’s curve there without a kink. It is used in some codes for boundary-layer stability.</p><p>We compare models with each other here, not with measured viscosities.</p></aside></div>
+</section>
+
+<section class="slide" id="s-gas" data-title="How much the gas model matters">
+  <p class="eyebrow">Graduate</p>
+  <h2>Same air, different laws</h2>
+  {{fig:visc}}
+  <p class="ask">Why does the wall temperature hardly react to the viscosity law?</p>
+</section>
+
+<section class="page" id="n-base" data-title="Graduate: a base flow for stability">
+  <p class="eyebrow">Graduate</p>
+  <h2>A base flow for stability</h2>
+  <div class="r"><div>
+    <p>The most demanding user of this solution is a stability calculation. Its equations contain first and second derivatives of \(u\) and \(T\). One place decides whether waves can grow without friction, the <b>generalized inflection point</b>:</p>
+    {{eq:gip}}
+    <p>In incompressible flow on a plate \(d^2u/dy^2\) is negative everywhere above the wall. At high speed the falling density changes this. In the tunnel case the point lies at \(y={{v:p.y}}\,\delta\), where \(u={{v:p.u}}\,u_e\).</p>
+  </div><aside><p>What the point means for the waves is in <a href="mack-modes.html#n-seen">Mack Modes</a>.</p></aside></div>
+  {{fig:base}}
+  <div class="r"><div>
+    <p><b>Do not differentiate a printed table.</b> The figure on the right takes the same profile, rounded to four digits, on 161 points, and forms the derivative with differences. A rounding error \(\varepsilon\) becomes \(4\varepsilon/h^2\) in a second derivative with the spacing \(h\). The profile looks perfect, and its second derivative is useless.</p>
+    <p>Two ways avoid this:</p>
+    <ul>
+      <li>Take \(u'\) and \(T'\) from the solver. The equations give the second derivatives without any differences: \(Cf'''=-ff''-C'f''\).</li>
+      <li>Solve the equations again with your own code, and use the saved profile only as a check.</li>
+    </ul>
+    <p>The CSV file holds eight digits and both first derivatives.</p>
+  </div><aside><p><b>From a Navier–Stokes solution</b> the same care is needed. The second derivative of a profile from a scheme of second order, on a stretched grid with limiters, is often noisy. Plot \(\rho\,du/dy\) and look for wiggles before you start a stability code.</p><p>\(h\) and \(y\) are in units of \(x/\sqrt{Re_x}\).</p></aside></div>
+  <div class="lines"><span>My notes</span></div>
+</section>
+
+<section class="slide" id="s-base" data-title="A base flow for stability">
+  <p class="eyebrow">Graduate</p>
+  <h2>Never differentiate a printed table</h2>
+  {{fig:base}}
+</section>
+
+<section class="slide" id="s-summary" data-title="Summary">
+  <h2>What we know now</h2>
+  <div class="c2">
+    <div>
+      <ul>
+        <li>Friction heats the layer with \((\gamma-1)M_e^2\)</li>
+        <li>\(T_{aw}=T_e(1+0.2\,r\,M_e^2)\), \(r\approx\sqrt{Pr}\)</li>
+        <li>Warm air is thin: \(\delta\) grows strongly</li>
+        <li>\(c_f\) falls only a little</li>
+      </ul>
+    </div>
+    <div>
+      <ul>
+        <li>Heat follows \(T_{aw}-T_w\)</li>
+        <li>\(2St/c_f\approx Pr^{-2/3}\)</li>
+        <li>State \(T_e\), \(Pr\) and the viscosity law</li>
+      </ul>
+      <p class="ask">What would change if the layer became turbulent?</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="s-blank" data-title="Work space">
+  <div class="space tall"><span>Work space</span></div>
+</section>
+
+<section class="page" id="n-judge" data-title="Judge the result">
+  <h2>Judge the result</h2>
+  <p class="intro">Each question gives a result of a calculation or a claim. Decide what to do with it, and why, before you choose.</p>
+  {{judge}}
+  <div class="lines"><span>My reasons</span></div>
+</section>
+
+<section class="page" id="n-practice1" data-title="Practice: temperatures and layers">
+  <h2>Practice</h2>
+  <p class="intro">Work on the page, then enter your answer. Each problem has hints and a full solution.</p>
+  {{prob:1}}
+  {{prob:2}}
+</section>
+
+<section class="page" id="n-practice2" data-title="Practice: heat">
+  {{prob:3}}
+  {{prob:4}}
+</section>
+
+<section class="page" id="n-practice3" data-title="Practice: graduate problems">
+  {{prob:5}}
+  {{prob:6}}
+</section>
+
+<section class="page" id="n-practice-design" data-title="Practice: plan a run">
+  {{prob:7}}
+</section>
+
+<section class="page" id="n-reference" data-title="Key equations and further reading">
+  <h2>Key equations</h2>
+  <div class="keyeq" style="grid-template-columns:minmax(0,1fr)"><div><h3>Similar solution</h3>{{tex:vars}}{{tex:ode}}</div><div><h3>Back to the plate</h3>{{tex:back}}<h3>Wall</h3>{{tex:recovery}}{{tex:heat}}</div></div>
+  <h3>Symbols</h3>
+  <table class="sym">
+    <tr><td>\(f'\), \(g\)</td><td>\(u/u_e\), \(T/T_e\)</td><td>\(\eta\)</td><td>height that counts the mass below it</td></tr>
+    <tr><td>\(C\), \(C_w\)</td><td>\(\rho\mu/(\rho_e\mu_e)\), its value at the wall</td><td>\(S\)</td><td>constant of Sutherland’s formula</td></tr>
+    <tr><td>\(T_{aw}\), \(r\)</td><td>recovery temperature, recovery factor</td><td>\(St\), \(q_w\)</td><td>Stanton number, heat flux into the wall</td></tr>
+    <tr><td>\(\delta\), \(\delta^*\), \(\theta\)</td><td>99%, displacement and momentum thickness</td><td>\(\chi\)</td><td>interaction parameter</td></tr>
+  </table>
+  <h3>Go further</h3>
+  <ul class="refs"><li><b>Playground:</b> <a href="../playgrounds/high-speed-plate.html">the high-speed plate</a>, with the exact profiles to save.</li><li><b>Colab notebook:</b> <a href="{{notebook}}">shooting with two guesses, finite differences, and the two checks</a>, with exercises.</li><li>F. Oz and K. Kara, “A CFD tutorial in Julia: introduction to compressible laminar boundary-layer flows,” <a href="https://doi.org/10.3390/fluids6110400">Fluids 6(11), 400</a>, 2021. The equations step by step, and the codes.</li><li>L. Crocco, “Sulla trasmissione del calore da una lamina piana a un fluido scorrente ad alta velocità,” <i>L’Aerotecnica</i> 12, 1932.</li><li>E. R. van Driest, “Investigation of laminar boundary layer in compressible fluids using the Crocco method,” NACA Technical Note 2597, 1952. Tables and charts up to high Mach numbers.</li><li>F. M. White, <i>Viscous Fluid Flow</i>, McGraw-Hill.</li><li>H. Schlichting and K. Gersten, <i>Boundary-Layer Theory</i>, Springer.</li></ul>
+</section>

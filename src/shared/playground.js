@@ -1,7 +1,7 @@
 /* =====================================================================
    The page of a playground: controls, figure, moving tracers, the equation
    behind a point, two cases, tutorial and questions, the values in words
-   and tables, and the address of a case. The figure itself is made by the
+   and tables, the address of a case, and tables to save. The figure itself is made by the
    playground's figure.js; its format is in figures.js.
    ===================================================================== */
 (function () {
@@ -52,10 +52,10 @@
     const held = now.held; let marks, note; $('pg_bad').hidden = true;
     try {
       const b = Play.build(game.id, v, widthOf, held); marks = enlarge(b.marks, v, held); note = b.note;
-      Object.assign(now, { v: b.v, held: b.held, flow: b.flow || null, tip: b.tip || null, handles: b.handles || [], fields: b.fields, facts: b.facts, warn: b.warn, model: b.model, bad: false });
+      Object.assign(now, { v: b.v, held: b.held, flow: b.flow || null, tip: b.tip || null, handles: b.handles || [], fields: b.fields, data: b.data, facts: b.facts, warn: b.warn, model: b.model, bad: false });
     } catch (e) {
       if (!e.theory) { $('pg_bad').innerHTML = rich(e.message + ' The figure is unchanged.'); $('pg_bad').hidden = false; return false; }
-      marks = Play.refuse(game.id, v, e.message, widthOf); note = e.message; Object.assign(now, { v, flow: null, tip: null, facts: [], warn: [], bad: true });      // the handles stay, to go back
+      marks = Play.refuse(game.id, v, e.message, widthOf); note = e.message; Object.assign(now, { v, flow: null, tip: null, data: [], facts: [], warn: [], bad: true });      // the handles stay, to go back
     }
     svg.innerHTML = marks.map(mark).join('') + now.handles.map(h => `<circle class="reach" data-name="${h.name}" cx="${r1(h.x)}" cy="${r1(h.y)}" r="${r1(reach())}"/>`).join('') + now.handles.map(h => `<circle class="grip${dragged === h.name ? ' on' : ''}" data-name="${h.name}" cx="${r1(h.x)}" cy="${r1(h.y)}" r="11"/>`).join('');
     $('pg_note').innerHTML = rich(note); $('pg_note').classList.toggle('playbad', now.bad); now.note = note; tell(); sync(); settle(); if (tipAt) explain(tipAt); stir(); return true;
@@ -103,6 +103,15 @@
     done.textContent = ok ? `Copied. The link opens the playground with ${caseOf(now.v) ? 'these values' : 'the first values'}.` : `Copy this address: ${a}`;
   };
 
+  /* ---------- the numbers as files: f.data of the figure ---------- */
+  function files() {                   // one button for each table; they stay while values change
+    const box = $('pg_save'), l = now.data || [], key = l.map(d => d.name).join(); if (box.dataset.key !== key) { box.dataset.key = key; box.replaceChildren(...l.map(d => button(d.label, () => save(d.name)))); } box.hidden = !l.length;
+  }
+  function save(name) {
+    const d = now.data.find(q => q.name === name), a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([Play.csv(d, address())], { type: 'text/csv;charset=utf-8' })); a.download = d.file + '.csv'; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+    $('pg_link').textContent = `Saved as ${d.file}.csv. The first lines name the case, the model and the units.`;
+  }
+
   /* ---------- controls ---------- */
   const syncs = [];
   // A field for a number. It is read on Enter or when it is left, so that 25 is not taken for 2, and it says what it had to change.
@@ -114,7 +123,7 @@
     t.onkeydown = e => { if (e.key === 'Enter') { typing = true; read(); } const d = { ArrowUp: 1, ArrowDown: -1 }[e.key]; if (d) { e.preventDefault(); read(); const x = min(p.hi, max(p.lo, +(+t.value + d * step).toFixed(6))); tellIt(''); if (x !== +t.value) { const r = use(x); if (r && r.say) tellIt(r.say); else write(x); } } };
     return { sync() { if (!typing) write(get()); }, clear: () => tellIt('') };
   }
-  function sync() { syncs.forEach(f => f()); const ref = now.v.ref; $('pg_compare').setAttribute('aria-pressed', !!ref); $('pg_compare').textContent = ref ? 'Stop comparing' : 'Compare two cases'; $('pg_swap').hidden = !ref; if (ref) $('pg_swap').textContent = `Change case ${now.v.tag === 'A' ? 'B' : 'A'}`; }
+  function sync() { syncs.forEach(f => f()); files(); const ref = now.v.ref; $('pg_compare').setAttribute('aria-pressed', !!ref); $('pg_compare').textContent = ref ? 'Stop comparing' : 'Compare two cases'; $('pg_swap').hidden = !ref; if (ref) $('pg_swap').textContent = `Change case ${now.v.tag === 'A' ? 'B' : 'A'}`; }
   game.params.filter(p => !p.hidden).forEach(p => {
     const id = 'pg_' + p.name, box = make('div', 'ctl'), label = make('label'); label.append(make('span', '', p.label)); label.htmlFor = id;
     if (p.lo != null) {

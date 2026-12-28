@@ -32,6 +32,9 @@
      f.fact(name, value)     a result for the table under the figure; rows() does it for its lines, and terms() keeps the model line
      f.tip = (x, y) => ({ title, tex, say, at })  the equation behind a point of the figure, with its numbers; null for nothing.
               shared/texmath.js sets tex, and knows the commands listed there
+     f.data = [{ name, label, file, about, cols, rows }]   tables that the reader can save as CSV files: label = the text of the button, file = the name
+              without .csv, about = lines on the case, the model and the units, cols = the names of the columns with their units, rows() = the numbers.
+              Values are written with eight figures. The lines of about and the address of the case stand at the top, each after a #
      v.ref = the values of a second case, drawn in gray behind the one of v, with v.tag = 'A' or 'B' for the one of v
 
    Scales and limits (the block "keys and limits" below); tools/check-playgrounds.js asks for them:
@@ -273,7 +276,7 @@ const Play = (function () {
     if (t.play && values && values.ref) { v.ref = read(values.ref); v.tag = values.tag === 'A' ? 'A' : 'B'; }      // a second case, to compare with
     const f = new Fig(held), note = t.make(f, v), warn = (t.limits || []).filter(l => l.when(v, f)).map(l => (typeof l.say === 'function' ? l.say(v, f) : l.say));
     const fields = (f.fields || []).map(q => { const p = t.params.find(p => p.name === q.name); return { lo: p.lo, hi: p.hi, step: p.step, whole: p.whole, value: v[q.name], set: x => ({ [q.name]: x }), ...q }; });
-    return { marks: f.m, note, v, held: f.next, flow: f.flow, tip: f.tip, handles: f.handles, facts: f.facts, model: f.model, warn, fields };
+    return { marks: f.m, note, v, held: f.next, flow: f.flow, tip: f.tip, handles: f.handles, facts: f.facts, model: f.model, warn, fields, data: f.data || [] };
   }
   // In place of a figure whose values the theory does not cover: a frame as large as the usual figure, with the values and the reason.
   function refuse(id, values, message, widthOf) {
@@ -343,7 +346,9 @@ const Play = (function () {
   });
 
   const kit = { G, nice, K, BLUE, RED, GREEN, ORANGE, GRAY, BODY, rad, deg, range, fx, solve, stream, cut, stalls, num, whole, CODE, T0, p0, ease, slope, terms, rows, OLD, tx, n, sci, wrap, mix, tint, beyond };
+  // a table of f.data as the text of a CSV file
+  const csv = (d, address) => [...d.about, ...(address ? ['case: ' + address] : []), 'Open Aerodynamics, K. Kara, Oklahoma State University. CC BY 4.0'].map(t => '# ' + t).concat(d.cols.join(','), d.rows().map(r => r.map(x => (isFinite(x) ? String(Number(x.toPrecision(8))) : '')).join(','))).join('\n') + '\n';
   const calc = { foil, shock, fan, nu: nuOf, mu, diamond, panels, machOf, areaRatio, pShock, mShock, p0Shock, turn: turnOf, betaMax: betaOf };
-  return { kit, calc, list, build, refuse, value, words, add: t => list.push(t) };
+  return { kit, calc, list, build, csv, refuse, value, words, add: t => list.push(t) };
 })();
 /* node: */ if (typeof module !== 'undefined') module.exports = Play;

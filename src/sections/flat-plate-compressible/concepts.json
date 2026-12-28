@@ -1,0 +1,68 @@
+{
+ "questions": [
+  {
+   "ask": "A thin plate that lets no heat pass stands in a stream of Mach 4.5 with 62 K. Which temperature does its surface take?",
+   "choices": [
+    {"text": "62 K, like the stream.", "reply": "The air at the wall is at rest. Its kinetic energy must have gone somewhere."},
+    {"text": "About 273 K.", "reply": "Friction turns the kinetic energy into heat. Part of the heat leaks outward, so the wall stays below the stagnation temperature of 311 K.", "right": true},
+    {"text": "311 K, the stagnation temperature.", "reply": "Close. This would be right if heat and momentum spread equally fast, \\(Pr=1\\)."}
+   ]
+  },
+  {
+   "ask": "The layer at high speed is hot. What does this do to its thickness?",
+   "choices": [
+    {"text": "It becomes thinner, because hot air flows more easily.", "reply": "Hot air is more viscous, not less. And think of its density."},
+    {"text": "It stays the same.", "reply": "The mass in the layer changes little, but look at the room that this mass needs."},
+    {"text": "It becomes thicker, because hot air needs more room.", "reply": "The pressure is constant across the layer, so the density falls as the temperature rises.", "right": true}
+   ]
+  },
+  {
+   "ask": "At Mach 6 the layer is about three times as thick as at low speed for the same Reynolds number. What does the friction coefficient do?",
+   "choices": [
+    {"text": "It falls to about a third.", "reply": "The slope of the velocity falls, but the friction is viscosity times slope."},
+    {"text": "It falls by about a fifth.", "reply": "The gas at the wall is hotter and more viscous. This makes up for a large part of the smaller slope.", "right": true},
+    {"text": "It grows, because hot air is more viscous.", "reply": "The viscosity grows, but the slope falls a little more."}
+   ]
+  },
+  {
+   "ask": "Air of 220 K flows at Mach 6 over a wall of 600 K. In which direction does the heat flow?",
+   "choices": [
+    {"text": "From the wall into the air, because the wall is hotter.", "reply": "It is hotter than the stream, but not than the air inside the layer."},
+    {"text": "From the air into the wall.", "reply": "Without cooling the wall would go to about 1550 K. This temperature counts, not that of the stream.", "right": true},
+    {"text": "There is no heat flux.", "reply": "This happens at only one wall temperature. Look for the recovery temperature."}
+   ]
+  }
+ ],
+ "try": [
+  "The thickness grows by the factor {{v:y.a}}. The friction falls by {{v:y.b}}%.",
+  "The thickness \\(\\delta\\sqrt{Re_x}/x\\) falls from {{v:y.c}} to {{v:y.d}}. The hottest air, {{v:y.t}} K, is now inside the layer, at {{v:y.e}} of its thickness.",
+  "Just below 1.00. As soon as the wall takes heat, the temperature must rise away from it. At 0.95 the hottest air is still very close to the wall.",
+  "The scaled thickness grows from {{v:y.f}} to {{v:y.g}}, and the friction \\(c_f\\sqrt{Re_x}\\) from {{v:y.h}} to {{v:y.i}}. The formula for the viscosity contains a temperature in kelvin, so the Mach number alone does not fix the solution."
+ ],
+ "judge": [
+  {
+   "ask": "A Navier–Stokes solution at Mach 4.5 is compared with the similar solution at \\(Re_x=10^6\\). The pressure on the plate is 3% above that of the stream, on three grids. What do you conclude?",
+   "choices": [
+    {"text": "The grids are too coarse.", "reply": "The value does not change with the grid, so more cells will not remove it."},
+    {"text": "This is physics that the similar solution leaves out.", "reply": "The stream is compressed by the growing layer. The linear theory gives 3.4% here. The two solutions belong to slightly different problems.", "right": true},
+    {"text": "The solver is wrong, because the pressure on a plate is constant.", "reply": "It is constant only as long as the displacement by the layer can be neglected."}
+   ]
+  },
+  {
+   "ask": "Two codes compute the same plate, \\(M_e=4.5\\) and \\(T_e=61.6\\) K. Their wall temperatures agree within 0.5%, but their friction differs by 13%. Which cause is the most plausible?",
+   "choices": [
+    {"text": "Different viscosity laws.", "reply": "The wall temperature hardly depends on the law, the friction does. A power law with 0.76 against Sutherland gives this difference.", "right": true},
+    {"text": "Different Prandtl numbers.", "reply": "This would show in the wall temperature first, and hardly in the friction."},
+    {"text": "One of them has an isothermal wall.", "reply": "Then the wall temperatures would agree only by chance."}
+   ]
+  },
+  {
+   "ask": "A computed layer on an insulated plate has a total temperature that is 2.8% <b>above</b> that of the stream, near the edge. A reviewer says that energy is not conserved. Is this right?",
+   "choices": [
+    {"text": "Yes. The total temperature cannot exceed that of the stream.", "reply": "It can, locally. Conduction and friction move energy across the layer."},
+    {"text": "No, but the integral over the layer has to be checked.", "reply": "For \\(Pr<1\\) heat leaks outward. The surplus outside balances what is missing at the wall. The integral of \\(\\rho u(h_0-h_{0e})\\) must be zero.", "right": true},
+    {"text": "No. Numerical errors of a few percent are normal.", "reply": "The exact solution shows the same overshoot. It is no error."}
+   ]
+  }
+ ]
+}

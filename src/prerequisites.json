@@ -272,5 +272,13 @@
  "airplane-performance": {
   "The drag polar of an airplane": "airplane-drag#n-polar",
   "the standard atmosphere": "similarity-and-atmosphere#n-atmosphere"
+ },
+ "flat-plate-incompressible": {
+  "The boundary-layer equations": "laminar-boundary-layers#n-equations",
+  "the three thicknesses of a layer": "laminar-boundary-layers#n-thickness"
+ },
+ "flat-plate-compressible": {
+  "The incompressible plate": "flat-plate-incompressible",
+  "stagnation temperature": "isentropic-flow#n-energy"
  }
 }

@@ -28,6 +28,7 @@
 .playtip math{width:fit-content;margin:0;font-family:"STIX Two Math","Cambria Math","Latin Modern Math",math}
 .playtip .shut{position:absolute;right:6px;top:6px;border:0;background:transparent;color:var(--muted);font:600 18px/1 var(--f-body);padding:4px 7px;cursor:pointer}
 .playtip .shut:hover{color:var(--accent)}
+#pg_save{display:flex;flex-direction:column;align-items:stretch;gap:12px}#pg_save[hidden]{display:none}
 .playctl{display:flex;flex-direction:column;gap:14px}
 .playctl .ctl label{display:block}
 .playctl .ctl input[type=text]{width:100%;font-family:var(--f-num);font-size:15px;padding:5px 6px;border:1px solid var(--mach);border-radius:0;background:var(--soft);color:var(--ink)}
