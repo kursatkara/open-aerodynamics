@@ -35,7 +35,7 @@
   <div class="r"><div>
     <p>Harrow, Hassidim and Lloyd (2009) showed how a circuit can turn a state with the amplitudes of \(\boldsymbol b\) into one with those of \(\boldsymbol x=\mathbf A^{-1}\boldsymbol b\). The best later versions need</p>
     {{eq:linear}}
-    <p>The size of the matrix does not appear directly. This is the famous “exponential speedup”. But for flow problems the size comes back through \(\kappa\). For the Poisson equation of the pressure on a grid with \(n_x\) inner points in each direction:</p>
+    <p>A call is one use of \(\mathbf A\) by the circuit. It is cheap only if \(\mathbf A\) is sparse or has a formula, so that a short circuit can give its entries. The size of the matrix does not appear directly. This is the famous “exponential speedup”. But for flow problems the size comes back through \(\kappa\). For the Poisson equation of the pressure on a grid with \(n_x\) inner points in each direction:</p>
     {{eq:poisson}}
   </div><aside>\(\kappa\): condition number, here the ratio of the largest to the smallest eigenvalue.<br><br>Costa et al. (2022) reach \(\kappa\ln(1/\varepsilon)\), and no method can need fewer calls in general.<br><br>The formula for \(\kappa\) is the same in one, two and three dimensions.</aside></div>
   {{fig:linear}}

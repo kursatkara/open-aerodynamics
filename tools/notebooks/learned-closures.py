@@ -84,7 +84,7 @@ plt.xlabel(r"$Re_\tau$"); plt.ylabel("error in velocity, %"); plt.legend(); plt.
 md(r"""
 ## 3. Two networks with different inputs
 
-Both have five hidden units and see the same data. The first maps $(y/h,\ \ln Re_\tau)$ to $\ln(1+\nu_t^+)$. The second maps $(\ln y^+,\ y/h)$ to the rest of a known law:
+Both have five hidden units and see the same data. The first maps $(y/h,\ \ln Re_\tau)$ to $\ln(1+\nu_t^+)$. The second maps $(\ln y^+,\ y/h)$ to the rest of a known law. We also draw the old mixing length with van Driest's damping, which needs no training. A learned model has to beat it.
 
 $$\hat\nu_t^+=\kappa y^+\left(1-\tfrac yh\right)N\left(\ln y^+,\tfrac yh\right)$$
 """)
@@ -110,6 +110,8 @@ def learn(kind, numbers, seed=0, h=5, steps=3000):
 
 
 tests = (180, 300, 550, 1000, 2000, 5200, 10000); E = {}
+mixing = lambda y, Re: (np.sqrt(1 + 4 * (np.minimum(KAPPA * y, 0.09 * Re) * (1 - np.exp(-y / 26)))**2 * np.maximum(1 - y / Re, 0)) - 1) / 2      # no training
+plain = [100 * error(*flow(Re, mixing), flow(Re, cess)[1]) for Re in tests]; plt.loglog(tests, plain, "--", color=GRAY, label="mixing length, no training"); print(f"mixing length: error at 5200 {plain[5]:.1f}%")
 for name, kind, c in (("y/h and Re", raw, RED), ("wall units, scaled", scaled, BLUE)):
     E[name] = []
     for seed in range(4):

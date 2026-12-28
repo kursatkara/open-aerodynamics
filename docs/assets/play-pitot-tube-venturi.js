@@ -420,8 +420,10 @@ const AF=(()=>{
     const { V, r, rho } = v, area = x => 1 - (1 - r) * pinch(x), speed = x => V / area(x), q = x => rho * speed(x) ** 2 / 2, q1 = rho * V * V / 2, p = x => q1 - q(x);
     return { area, speed, q, q1, p, p0: q1, V2: V / r, drop: q1 * (1 / (r * r) - 1), Vp: speed(v.x), qp: q(v.x), M2: V / r / SOUND };
   }
+  // the pressure drop of a frictionless flow whose density changes: the air at the inlet has the density rho and the speed of sound 340.29 m/s
+  function dense({ V, r, rho }) { const M1 = V / SOUND, p1 = rho * SOUND * SOUND / 1.4, T = M => 1 + 0.2 * M * M, flux = M => M / T(M) ** 3; let a = M1, b = 1; if (r >= 0.999) return 0; for (let i = 0; i < 60; i++) { const m = (a + b) / 2; if (flux(m) * r < flux(M1)) a = m; else b = m; } return p1 * (1 - (T(M1) / T(a)) ** 3.5); }
   Play.add({
-    id: 'pitot-tube-venturi', name: 'Pitot tube and Venturi', theory: { duct, mm },
+    id: 'pitot-tube-venturi', name: 'Pitot tube and Venturi', theory: { duct, mm, dense },
     params: [num('V', 'Inlet speed V₁, m/s', 30, 5, 40, 1), num('r', 'Throat area A₂/A₁', 0.5, 0.35, 1, 0.01), num('x', 'Place of the Pitot tube, 0 to 1', 0.1, 0.05, 0.95, 0.01), num('rho', 'Air density ρ, kg/m³', 1.225, 0.4, 1.3, 0.005)],
     play: {
       about: 'Two ways to measure the speed of air from a pressure difference. Drag the Pitot tube along the duct, and the wall at the throat.',
@@ -442,11 +444,13 @@ const AF=(()=>{
         { say: 'The Venturi uses this: two holes in the wall, one before the throat and one in it. From p₁ − p₂ and the areas we get V₁.', set: { V: 30, r: 0.5, x: 0.1, rho: 1.225 } },
         { say: 'The Pitot-static tube brings the air to rest at its nose, which gives p₀, and feels p at the holes in its side. The difference is ½ρV² at that place.', set: { V: 30, r: 0.5, x: 0.25, rho: 1.225 } },
         { say: 'Move it into the throat. Now it reads the speed there, 60 m/s. Drag it along the duct and compare the gap between the two curves with the reading.', set: { V: 30, r: 0.5, x: 0.47, rho: 1.225 } },
-        { say: 'Both formulas assume constant density. At 40 m/s and a throat of 0.35 the Mach number in the throat is 0.34, and the error starts to show: about 3% in pressure.', set: { V: 40, r: 0.35, x: 0.47, rho: 1.225 } }
+        { say: 'Both formulas assume constant density. At 40 m/s and a throat of 0.35 the Mach number in the throat is 0.34, and the error starts to show: about 3% in the reading of the Pitot tube there, and 10% in that of the Venturi.', set: { V: 40, r: 0.35, x: 0.47, rho: 1.225 } }
       ]
     },
+    limits: [{ when: (v, f) => f.out.M > 0.3, say: (v, f) => `The Mach number in the throat is ${fx(f.out.M, 2)}. Above about 0.3 the density of the air changes too much for Bernoulli’s equation. With the density allowed to change, the Venturi reads ${fx(f.out.real / 10, 0)}0 Pa and not ${fx(f.out.drop / 10, 0)}0 Pa.` }],
     make(f, v) {
       const D = duct(v), old = v.ref && duct(v.ref), X0 = 110, W = 900, Y = 205, H = 120, px = x => X0 + W * x, top = (x, d = D) => H * d.area(x), S = range(91, i => i / 90);
+      f.out = { M: D.M2, drop: D.drop, real: dense(v) };
       // the duct and its streamlines, which share the flow equally
       range(8, i => (i - 3.5) / 4).forEach(k => f.line(S.map(x => [px(x), Y - k * top(x)]), { w: 2, c: GREEN }));
       [1, -1].forEach(k => { if (old && v.ref.r !== v.r) f.line(S.map(x => [px(x), Y - k * (top(x, old) + 4)]), OLD); f.line(S.map(x => [px(x), Y - k * (top(x) + 4)]), { w: 7 }); });

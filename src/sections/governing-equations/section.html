@@ -112,7 +112,7 @@
   {{fig:window}}
   <div class="r"><div>
     <p>Right: the error of all coefficients together, as the median over 50 sequences of noise. A short window leaves the noise in. A long one cuts off the peaks of the motion, and <b>the method then finds the law of the smoothed data</b>. The best window grows with the noise. With 10% noise no window gives a good law from this record.</p>
-  </div><aside>Error: root of the summed squares of all 20 differences between found and true coefficients. \(\lambda=0.05\).</aside></div>
+  </div><aside>Error: root of the summed squares of all 20 differences between found and true coefficients. \(\lambda=0.05\). <b>The ends are left out:</b> the first and last \(k\) points have no full window. With one-sided slopes at the two end points alone, the right terms at 2% noise and \(k=0\) are found in 29 of 50 cases instead of 49.</aside></div>
 </section>
 
 <section class="slide" id="s-noise" data-title="The trouble with derivatives">
@@ -186,7 +186,7 @@
   </div><aside>The <b>weak form</b> of SINDy: Messenger and Bortz (2021). For partial differential equations the test functions extend in space as well.</aside></div>
   {{fig:weak}}
   <div class="r"><div>
-    <p>Here the half width is \(w=25\) steps, a fifth of a turn. The weak form is the best at every noise level. With 2% noise it finds exactly the right terms in 49 of 50 cases, the central differences in only 29. With 10% noise all three fail, the weak form least.</p>
+    <p>Here the half width is \(w=25\) steps, a fifth of a turn. With 2% noise the weak form finds exactly the right terms in 49 of 50 cases, and so do the central differences. With 5% noise the weak form still finds them in 25 cases, the differences in only 8. Smoothing with the best window, \(k=4\), is as good there: 27 cases. But this window depends on the noise. With 10% noise all three fail.</p>
     <p>One error stays. Noise in \(\theta_j(x,y)\) does not average out for nonlinear terms: the mean of \((x+e)^2\) is \(x^2+\sigma^2\), not \(x^2\).</p>
   </div><aside>A second remedy is to repeat the fit on random parts of the data, and to keep the terms that appear most of the time (Fasel et al. 2022).</aside></div>
 </section>

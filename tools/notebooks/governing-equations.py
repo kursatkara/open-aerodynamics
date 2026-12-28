@@ -90,15 +90,16 @@ def show(C):
         display(Math(rf"\dot {name}={text}"))
 
 
-rate = np.gradient(data, h, axis=0)                 # central differences
-print("all ten terms:"); show(sparse(library(data), rate, 0.0))
-print("threshold 0.05:"); show(sparse(library(data), rate, 0.05))
+inner = data[1:-1]                                  # the two ends have no central difference
+rate = (data[2:] - data[:-2]) / (2 * h)
+print("all ten terms:"); show(sparse(library(inner), rate, 0.0))
+print("threshold 0.05:"); show(sparse(library(inner), rate, 0.05))
 ''')
 md(r"""
 The found law is a differential equation. The real test is to solve it from a **new** start and to compare it with the truth.
 """)
 code(r"""
-C = sparse(library(data), rate, 0.05)
+C = sparse(library(inner), rate, 0.05)
 law = lambda t, u: (library(np.array([u])) @ C)[0]
 new = [0.05, 0.0]                                   # a small disturbance, never seen in the data
 T = np.linspace(0, 80, 1600)
@@ -112,6 +113,8 @@ md(r"""
 ## 2. Noise and derivatives
 
 A central difference turns noise $\sigma$ into an error of $\sigma/(\sqrt2\,h)$. A parabola through $2k+1$ points (the Savitzky-Golay filter) averages, but it also flattens the peaks. Which half width $k$ is best depends on the noise.
+
+The first and last $k$ points have no full window around them. Their one-sided slopes are much worse, and a few bad points can decide which terms are kept. So we leave them out. Try it with them: the central differences then fail far more often.
 """)
 code(r"""
 TRUE = np.zeros((10, 2)); TRUE[2, 0] = 1; TRUE[[1, 2, 7], 1] = -1, 0.1, -1
@@ -119,8 +122,8 @@ TRUE = np.zeros((10, 2)); TRUE[2, 0] = 1; TRUE[[1, 2, 7], 1] = -1, 0.1, -1
 
 def with_window(u, k):
     if k == 0:
-        return u, np.gradient(u, h, axis=0)
-    return savgol_filter(u, 2*k + 1, 2, axis=0), savgol_filter(u, 2*k + 1, 2, deriv=1, delta=h, axis=0)
+        return u[1:-1], (u[2:] - u[:-2]) / (2 * h)
+    return savgol_filter(u, 2*k + 1, 2, axis=0)[k:-k], savgol_filter(u, 2*k + 1, 2, deriv=1, delta=h, axis=0)[k:-k]
 
 
 widths = [0, 2, 3, 4, 5, 7, 10, 12, 15]
