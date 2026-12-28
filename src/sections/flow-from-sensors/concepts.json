@@ -1,0 +1,58 @@
+{
+ "questions": [
+  {
+   "ask": "All flows of one kind are sums of five known patterns. How many sensors are needed at least to find such a flow?",
+   "choices": [
+    {
+     "text": "Five.",
+     "reply": "Five unknown weights need five equations. With noise a few more are better.",
+     "right": true
+    },
+    {
+     "text": "One.",
+     "reply": "One number cannot fix five weights."
+    },
+    {
+     "text": "One for every point of the field.",
+     "reply": "Without the patterns this would be so. They replace most of the measurements."
+    }
+   ]
+  },
+  {
+   "ask": "A wave travels past two sensors that are half a wavelength apart. Is this a good distance to find its strength and its phase?",
+   "choices": [
+    {
+     "text": "Yes, because the readings differ most.",
+     "reply": "They differ, but always in the same way. One follows from the other."
+    },
+    {
+     "text": "The distance does not matter.",
+     "reply": "It decides whether the second reading brings something new."
+    },
+    {
+     "text": "No.",
+     "reply": "The two readings are always equal and opposite, so the second one says nothing new.",
+     "right": true
+    }
+   ]
+  },
+  {
+   "ask": "Something happens in the flow that was in none of the snapshots from which the patterns were made. What does the rebuilt field show?",
+   "choices": [
+    {
+     "text": "The new event.",
+     "reply": "It cannot be made from the old patterns."
+    },
+    {
+     "text": "A mixture of the known patterns that looks plausible.",
+     "reply": "The method can only combine what it knows. The misfit at the sensors may give a warning.",
+     "right": true
+    },
+    {
+     "text": "Nothing, the method stops.",
+     "reply": "It always returns a field. The reader has to check it."
+    }
+   ]
+  }
+ ]
+}

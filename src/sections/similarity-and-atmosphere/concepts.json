@@ -1,4 +1,60 @@
 {
+ "questions": [
+  {
+   "ask": "A model at the scale 1:10 is tested in the same air in which the airplane flies. How fast must the air be for the same Reynolds number?",
+   "choices": [
+    {
+     "text": "Just as fast.",
+     "reply": "Then the Reynolds number of the model is ten times too small, because its length is."
+    },
+    {
+     "text": "Ten times as fast.",
+     "reply": "Speed times length has to stay the same. This is hard to do: at such speeds the Mach number is no longer that of the airplane.",
+     "right": true
+    },
+    {
+     "text": "Ten times as slow.",
+     "reply": "A small model at low speed has an even smaller Reynolds number. The speed has to make up for the length."
+    }
+   ]
+  },
+  {
+   "ask": "Two airplanes fly at Mach 0.8, one near the ground, the other at 11 km. Which one is faster, in m/s?",
+   "choices": [
+    {
+     "text": "The one at 11 km.",
+     "reply": "The thin air has less drag, but the Mach number compares the speed with that of sound, and sound is slower in the cold air."
+    },
+    {
+     "text": "Both are equally fast.",
+     "reply": "That would hold if the speed of sound were the same everywhere. It depends on the temperature."
+    },
+    {
+     "text": "The one near the ground.",
+     "reply": "The air there is warmer, so sound travels faster, and the same Mach number is a higher speed.",
+     "right": true
+    }
+   ]
+  },
+  {
+   "ask": "You climb from sea level to 5.5 km. What happens to the pressure of the air?",
+   "choices": [
+    {
+     "text": "It falls to about one half.",
+     "reply": "Half of the mass of the atmosphere lies below this height. The density needs a little more height to halve.",
+     "right": true
+    },
+    {
+     "text": "It falls by a few percent.",
+     "reply": "This is the change over some hundred meters. The weight of 5.5 km of air is much larger."
+    },
+    {
+     "text": "It falls to about one tenth.",
+     "reply": "This happens near 16 km. The atmosphere is thicker than that."
+    }
+   ]
+  }
+ ],
  "try": [
   "Both points lie on each other and move along the dashed curve. \\(M\\) and \\(Re\\) grow in proportion to the speed, so \\(M/Re\\) stays the same. The path is curved only because the axis of \\(Re\\) is logarithmic.",
   "The speed of sound falls from 340 to 295 m/s, so \\(M\\) rises by 15%. The density falls to 30% of its value at sea level, the viscosity only to 79%. So \\(Re\\) falls to 37%.",

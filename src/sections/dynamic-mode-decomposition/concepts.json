@@ -1,0 +1,58 @@
+{
+ "questions": [
+  {
+   "ask": "Vortices pass 120 times per second, and a camera takes 100 pictures per second. Which frequency do the pictures show?",
+   "choices": [
+    {
+     "text": "120 Hz.",
+     "reply": "For this more than 240 pictures per second are needed."
+    },
+    {
+     "text": "None, the pictures are useless.",
+     "reply": "They show a clean oscillation with a wrong frequency. This is worse, because nothing warns you."
+    },
+    {
+     "text": "20 Hz.",
+     "reply": "Between two pictures one vortex and a fifth pass. The whole one cannot be seen.",
+     "right": true
+    }
+   ]
+  },
+  {
+   "ask": "A linear rule takes each snapshot to the next. For one pattern it is a multiplication by 1.1. What does this pattern do?",
+   "choices": [
+    {
+     "text": "It decays.",
+     "reply": "For this the factor would have to be smaller than one."
+    },
+    {
+     "text": "It grows by 10% with each step.",
+     "reply": "After 50 steps it is more than a hundred times as large.",
+     "right": true
+    },
+    {
+     "text": "It oscillates with a constant size.",
+     "reply": "For this the factor would have to be a complex number of the size one."
+    }
+   ]
+  },
+  {
+   "ask": "For which flow does a forecast with the best linear rule work best?",
+   "choices": [
+    {
+     "text": "For vortices that leave a cylinder in a regular rhythm.",
+     "reply": "A periodic motion is a sum of oscillations, and each of them follows a linear rule.",
+     "right": true
+    },
+    {
+     "text": "For a wing that is about to stall.",
+     "reply": "The flow changes its character there, and the data from before do not contain this."
+    },
+    {
+     "text": "For a gust that has not arrived yet.",
+     "reply": "No rule learned from the past flow can know it."
+    }
+   ]
+  }
+ ]
+}

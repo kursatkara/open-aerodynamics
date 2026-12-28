@@ -1,0 +1,17 @@
+/* The numbers typed in the questions "Before you read" (concepts.json), calculated a second time from closed forms.
+   Each line: the words that stand in the questions, the calculated value, the typed one and the tolerance. */
+const { sqrt, exp, PI } = Math, G = 1.4, STP = 9.80665 / 287.05287;
+const p = h => (h <= 11 ? (1 - 6.5 * h / 288.15) ** (STP / 0.0065) : (216.65 / 288.15) ** (STP / 0.0065) * exp(-STP * 1000 * (h - 11) / 216.65)), T0 = M => 216.65 * 0.2 * M * M; // standard atmosphere, stagnation rise at 11 km
+const rho = M => (G + 1) * M * M / (2 + (G - 1) * M * M), pg = M => 1 / sqrt(1 - M * M);
+const bayes = (P, hit, fa) => ({ t: 1000 * P * hit, f: 1000 * (1 - P) * fa });
+module.exports = {
+  'similarity-and-atmosphere': [['It falls to about one half', p(5.5), 0.5, 0.01], ['near 16 km', p(16), 0.1, 0.004], ['needs a little more height to halve', p(6.6) / (1 - 6.5 * 6.6 / 288.15), 0.5, 0.01]],
+  'wind-tunnels-and-measurement': [['about 40%', 100 * (sqrt(2) - 1), 40, 2], ['It is halved', sqrt(25 / 100), 0.5, 0]],
+  'thin-airfoil-theory': [['0.11 per degree', 2 * PI * PI / 180, 0.11, 0.001]],
+  'isentropic-flow': [['almost 30 degrees', T0(0.8), 28, 0.5]],
+  'normal-shock-waves': [['about six times', rho(1e4), 6, 1e-3], ['near Mach 1.6', rho(1.6), 2, 0.05]],
+  'transonic-flow': [['about a fifth', pg(0.6) / pg(0.3) - 1, 0.2, 0.01]],
+  'dynamic-mode-decomposition': [['20 Hz', Math.abs(120 - 100 * Math.round(120 / 100)), 20, 0], ['more than a hundred times', 1.1 ** 50 > 100, true, 0]],
+  'bayesian-estimation': [['4 to 1', (10 / 5) ** 2, 4, 0], ['19 are true alarms', bayes(0.02, 0.95, 0.05).t, 19, 1e-9], ['49 are false ones', bayes(0.02, 0.95, 0.05).f, 49, 1e-9], ['more than one in four', 19 / (19 + 49), 0.28, 0.005]],
+  'data-assimilation': [['16 to 9', 0.4 ** 2 / 0.3 ** 2, 16 / 9, 1e-9]],
+};

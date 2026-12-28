@@ -1,4 +1,60 @@
 {
+ "questions": [
+  {
+   "ask": "The same smooth plate is tested in a quiet and in a noisy wind tunnel. Where does the layer become turbulent later?",
+   "choices": [
+    {
+     "text": "In the noisy tunnel.",
+     "reply": "Noise puts larger waves into the layer. They reach the end of the laminar state sooner."
+    },
+    {
+     "text": "In the quiet tunnel.",
+     "reply": "The waves in the layer begin smaller, so they need a longer way to grow.",
+     "right": true
+    },
+    {
+     "text": "At the same place in both.",
+     "reply": "This would be so if transition belonged to a fixed Reynolds number. It depends on the disturbances."
+    }
+   ]
+  },
+  {
+   "ask": "The pressure falls along the surface, so the outer flow speeds up. What does this do to a laminar layer?",
+   "choices": [
+    {
+     "text": "It stays laminar longer.",
+     "reply": "A falling pressure makes the profile fuller, and waves grow less in it.",
+     "right": true
+    },
+    {
+     "text": "It becomes turbulent sooner.",
+     "reply": "The Reynolds number grows faster, but the effect of the pressure is stronger."
+    },
+    {
+     "text": "Nothing.",
+     "reply": "The pressure changes the shape of the profile, and the growth of waves depends on this shape."
+    }
+   ]
+  },
+  {
+   "ask": "A small wave travels in a layer and grows. How does it grow while it is small?",
+   "choices": [
+    {
+     "text": "By the same amount over the same distance.",
+     "reply": "The growth is in proportion to the wave that is already there."
+    },
+    {
+     "text": "It jumps to its full size.",
+     "reply": "Transition looks sudden, but a long slow growth comes before it."
+    },
+    {
+     "text": "By the same factor over the same distance.",
+     "reply": "So its size can rise a thousandfold or more, although nothing can be seen for a long time.",
+     "right": true
+    }
+   ]
+  }
+ ],
  "judge": [
   {
    "ask": "On a smooth flat plate with constant pressure, transition is measured at \\(Re_x=1.8\\times10^6\\). The \\(e^N\\) method with \\(N=9\\) gives \\(3.2\\times10^6\\). What do you conclude?",

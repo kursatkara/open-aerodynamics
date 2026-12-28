@@ -1,41 +1,41 @@
 [
   {
-    "title": "A coaxial cargo drone",
+    "title": "A coaxial cargo drone", "level": "standard",
     "text": "<p>A drone of 12 kg has four arms with two rotors each, one above the other, \\(R=0.25\\) m. All rotors carry the same thrust. Find the ideal power in hover if the eight rotors were far apart, and with the lower rotors in the developed jet of the upper ones.</p>",
     "parts": [{ "label": "Far apart", "unit": "W", "ans": 650.8, "tol": 0.01 }, { "label": "Coaxial", "unit": "W", "ans": 833.6, "tol": 0.01 }],
     "hints": ["Each rotor carries an eighth of the weight on \\(A=\\pi R^2\\).", "\\(\\kappa_\\text{int}=(1+\\sqrt{17})/4\\)"],
     "solution": "<div class=\"eq\">\\[ v_h=\\sqrt{\\frac{14.7}{2(1.225)(0.196)}}={{v:p1.v}}\\text{ m/s},\\qquad P=12(9.81)\\,v_h=\\mathbf{{{v:p1.f}}}\\text{ W},\\qquad1.281\\,P=\\mathbf{{{v:p1.c}}}\\text{ W} \\]</div><p>With only four rotors the drone would need \\(\\sqrt2\\) times the power of the eight. So the second layer still helps, but only a little.</p>"
   },
   {
-    "title": "Two disks that overlap",
+    "title": "Two disks that overlap", "level": "warm-up",
     "text": "<p>The axes of two rotors at nearly the same height are \\(1.2R\\) apart. Find the overlapping part \\(m\\) of the disk area and the interference factor in hover.</p>",
     "parts": [{ "label": "\\(m\\)", "unit": "", "ans": 0.2848, "tol": 0.01 }, { "label": "\\(\\kappa_\\text{int}\\)", "unit": "", "ans": 1.118, "tol": 0.005 }],
     "hints": ["\\(\\delta=d/2R=0.6\\)", "Use radians in the arccosine."],
     "solution": "<div class=\"eq\">\\[ m=\\frac2\\pi\\Bigl[\\arccos0.6-0.6(0.8)\\Bigr]=\\mathbf{{{v:p2.m}}},\\qquad\\kappa_\\text{int}=1+0.414\\,m=\\mathbf{{{v:p2.k}}} \\]</div>"
   },
   {
-    "title": "Takeoff with help from the ground",
+    "title": "Takeoff with help from the ground", "level": "standard",
     "text": "<p>With the power of its engine a helicopter can just hover at 1000 kg far from the ground. Its rotor stands \\(0.6R\\) above the ground before takeoff. Which mass can it lift there, by the formula of this section?</p>",
     "parts": [{ "label": "\\(T/T_\\infty\\)", "unit": "", "ans": 1.210, "tol": 0.005 }, { "label": "\\(m\\)", "unit": "kg", "ans": 1210, "tol": 0.005 }],
     "hints": ["\\(R/4h=1/2.4\\)"],
     "solution": "<div class=\"eq\">\\[ \\frac T{T_\\infty}=\\frac1{1-(1/2.4)^2}=\\mathbf{{{v:p3.r}}},\\qquad m=\\mathbf{{{v:p3.m}}}\\text{ kg} \\]</div><p>The pilot must not fly away with this mass. A few meters higher the help is gone, and the helicopter sinks back.</p>"
   },
   {
-    "title": "One behind the other in cruise",
+    "title": "One behind the other in cruise", "level": "standard",
     "text": "<p>Two rotors with \\(R=0.25\\) m carry 20 N each at 20 m/s. The second one is straight behind the first, in its full downwash \\(2v_i\\). Find the ideal induced power of each, with the formulas for fast flight.</p>",
     "parts": [{ "label": "Front", "unit": "W", "ans": 41.58, "tol": 0.01 }, { "label": "Rear", "unit": "W", "ans": 124.7, "tol": 0.01 }],
     "hints": ["\\(v_i=T/(2\\rho AV_\\infty)\\)", "The rear rotor meets \\(v_i+2v_i\\)."],
     "solution": "<div class=\"eq\">\\[ v_i=\\frac{20}{2(1.225)(0.196)(20)}={{v:p4.v}}\\text{ m/s},\\qquad P_1=Tv_i=\\mathbf{{{v:p4.a}}}\\text{ W},\\qquad P_2=3Tv_i=\\mathbf{{{v:p4.b}}}\\text{ W} \\]</div><p>The rear motor needs more power and wears out first. Raising the rear rotor by half a radius saves more than a quarter of the induced power of the pair.</p>"
   },
   {
-    "title": "A wing in the jet",
+    "title": "A wing in the jet", "level": "warm-up",
     "text": "<p>The jet of a rotor hits a wing whose area below the disk is a quarter of the disk area, with \\(C_D=1.2\\). The air there moves with \\(1.4v_i\\). Find the ratio of the download to the thrust, and by how many percent the ideal power rises, if the thrust is raised to make up for it.</p>",
     "parts": [{ "label": "\\(D_w/T\\)", "unit": "", "ans": 0.147, "tol": 0.01 }, { "label": "Extra power", "unit": "%", "ans": 26.94, "tol": 0.01 }],
     "hints": ["\\(u/2v_i=0.7\\)", "\\(T=W/(1-D_w/T)\\) and \\(P\\propto T^{3/2}\\)"],
     "solution": "<div class=\"eq\">\\[ \\frac{D_w}T=1.2(0.25)(0.7)^2=\\mathbf{{{v:p5.d}}},\\qquad\\frac P{P_0}=(1-0.147)^{-3/2}\\;\\Rightarrow\\;\\mathbf{{{v:p5.P}}\\%} \\]</div>"
   },
   {
-    "title": "How far apart is far?",
+    "title": "How far apart is far?", "level": "standard",
     "graduate": true,
     "text": "<p>Two equal rotors fly fast beside each other, their axes \\(4R\\) apart. Find the factor \\(\\sigma_{12}\\) from the formula for large distances, and the power of the pair over that of two rotors alone.</p>",
     "parts": [{ "label": "\\(\\sigma_{12}\\)", "unit": "", "ans": -0.03125, "tol": 0.01 }, { "label": "\\(\\kappa_\\text{int}\\)", "unit": "", "ans": 0.96875, "tol": 0.002 }],

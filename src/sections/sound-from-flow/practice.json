@@ -1,41 +1,41 @@
 [
   {
-    "title": "Four fans",
+    "title": "Four fans", "level": "warm-up",
     "text": "<p>Each of four equal fans alone gives 68 dB at a distance of 5 m. They make broadband noise. Find the level of all four together at 5 m, and at 40 m in the open.</p>",
     "parts": [{ "label": "at 5 m", "unit": "dB", "ans": 74.02, "tol": 0.003 }, { "label": "at 40 m", "unit": "dB", "ans": 55.96, "tol": 0.004 }],
     "hints": ["Broadband sources are not in phase: add the squares of the pressures.", "Four times the power is \\(10\\log_{10}4\\) dB."],
     "solution": "<div class=\"eq\">\\[ L=68+10\\log_{10}4=\\mathbf{{{v:p1.a}}}\\text{ dB},\\qquad L(40\\text{ m})={{v:p1.a}}-20\\log_{10}8=\\mathbf{{{v:p1.b}}}\\text{ dB} \\]</div><p>Every doubling of the distance takes away 6 dB.</p>"
   },
   {
-    "title": "A humming wire",
+    "title": "A humming wire", "level": "standard",
     "text": "<p>A wire with \\(d=4\\) mm and 1 m length stands in wind of 20 m/s. Take \\(St=0.2\\), \\(c'_{l,\\text{rms}}=0.2\\), \\(\\ell_c=3d\\), \\(\\rho=1.2\\) kg/m³ and \\(c_0=343\\) m/s. Find the frequency and the level at 3 m across the stream.</p>",
     "parts": [{ "label": "\\(f\\)", "unit": "Hz", "ans": 1000, "tol": 0.005 }, { "label": "\\(L_p\\)", "unit": "dB", "ans": 54.17, "tol": 0.01 }],
     "hints": ["\\(F'_{\\text{rms}}=\\tfrac12\\rho V^2d\\,c'_{l,\\text{rms}}\\sqrt{\\ell\\,\\ell_c}\\)", "\\(p'_{\\text{rms}}=2\\pi fF'_{\\text{rms}}/(4\\pi c_0r)\\)"],
     "solution": "<div class=\"eq\">\\[ f=\\frac{0.2(20)}{0.004}=\\mathbf{ {{v:p2.f}}}\\text{ Hz},\\qquad F'_{\\text{rms}}=\\tfrac12(1.2)(20)^2(0.004)(0.2)\\sqrt{1(0.012)}={{v:p2.F}}\\text{ N} \\]</div><div class=\"eq\">\\[ p'_{\\text{rms}}=\\frac{2\\pi(1000)({{v:p2.F}})}{4\\pi(343)(3)}={{v:p2.p}}\\text{ Pa},\\qquad L_p=\\mathbf{ {{v:p2.L}}}\\text{ dB} \\]</div><p>The ear is most sensitive near this frequency, so the thin wire is easy to hear.</p>"
   },
   {
-    "title": "Three decibels less",
+    "title": "Three decibels less", "level": "warm-up",
     "text": "<p>By how many percent must the speed fall to lower the sound by 3 dB, if the sources are forces on small bodies (\\(V^6\\)), and if they are turbulence in a jet (\\(V^8\\))?</p>",
     "parts": [{ "label": "\\(V^6\\)", "unit": "%", "ans": 10.87, "tol": 0.015 }, { "label": "\\(V^8\\)", "unit": "%", "ans": 8.27, "tol": 0.015 }],
     "hints": ["\\(-3=10\\,n\\log_{10}(V_2/V_1)\\)"],
     "solution": "<div class=\"eq\">\\[ \\frac{V_2}{V_1}=10^{-3/(10n)}:\\qquad n=6:\\ \\mathbf{ {{v:p3.v}}\\%},\\qquad n=8:\\ \\mathbf{ {{v:p3.w}}\\%} \\]</div><p>Half of the acoustic power is gone for a speed that is only about a tenth lower.</p>"
   },
   {
-    "title": "Two loudspeakers of opposite sign",
+    "title": "Two loudspeakers of opposite sign", "level": "standard",
     "text": "<p>Two equal small sources of opposite sign are 0.1 wavelengths apart. The ratio of their power to that of one source alone is \\(2(1-\\sin(kd)/(kd))\\) with \\(k=2\\pi/\\lambda\\). Find the ratio and express it in dB.</p>",
     "parts": [{ "label": "Ratio", "unit": "", "ans": 0.129, "tol": 0.01 }, { "label": "Level", "unit": "dB", "ans": -8.89, "tol": 0.01 }],
     "hints": ["\\(kd=0.2\\pi\\)"],
     "solution": "<div class=\"eq\">\\[ kd={{v:p4.k}},\\qquad2\\Bigl(1-\\frac{\\sin kd}{kd}\\Bigr)=\\mathbf{ {{v:p4.w}}}={{v:p4.db}}\\text{ dB} \\]</div><p>Two sources give less sound than one. For small \\(kd\\) the ratio is \\((kd)^2/3\\): this is why forces are weaker radiators than changing mass at low Mach number.</p>"
   },
   {
-    "title": "A larger, slower jet",
+    "title": "A larger, slower jet", "level": "standard",
     "text": "<p>A jet of 280 m/s is replaced by one of 200 m/s with the same thrust. The thrust is proportional to \\(\\rho V^2D^2\\), and the sound power to \\(V^8D^2\\) at constant density. Find the change of the sound level.</p>",
     "parts": [{ "label": "\\(\\Delta L\\)", "unit": "dB", "ans": -8.77, "tol": 0.01 }],
     "hints": ["Constant \\(VD\\): the diameter grows by 1.4.", "Add \\(80\\log_{10}(V_2/V_1)\\) and \\(20\\log_{10}(D_2/D_1)\\)."],
     "solution": "<div class=\"eq\">\\[ \\Delta L=80\\log_{10}\\frac{200}{280}+20\\log_{10}1.4=-{{v:p5.a}}+{{v:p5.d}}=\\mathbf{ {{v:p5.t}}}\\text{ dB} \\]</div><p>At constant thrust the sound still falls with \\(V^6\\). This is the reason for the large fans of modern engines.</p>"
   },
   {
-    "title": "How fine must the mesh be?",
+    "title": "How fine must the mesh be?", "level": "standard",
     "graduate": true,
     "text": "<p>A simulation has to carry sound up to 8 kHz with 12 cells per wavelength through a cube with the side 0.5 m. Find the cell size and the number of cells. \\(c_0=343\\) m/s.</p>",
     "parts": [{ "label": "\\(\\Delta x\\)", "unit": "mm", "ans": 3.573, "tol": 0.01 }, { "label": "Cells", "unit": "million", "ans": 2.74, "tol": 0.02 }],

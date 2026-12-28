@@ -1,4 +1,60 @@
 {
+ "questions": [
+  {
+   "ask": "Two layers have the same thickness and the same outer speed. One is laminar, the other turbulent. Which one has more friction at the wall?",
+   "choices": [
+    {
+     "text": "The laminar one, because only there viscosity acts.",
+     "reply": "Viscosity acts in both, and at the wall of a turbulent layer the slope is much larger."
+    },
+    {
+     "text": "Both have the same.",
+     "reply": "The friction depends on the slope of the profile at the wall, not only on thickness and speed."
+    },
+    {
+     "text": "The turbulent one.",
+     "reply": "Eddies bring fast air close to the wall, so the speed rises more steeply there.",
+     "right": true
+    }
+   ]
+  },
+  {
+   "ask": "Which layer can go further against a rising pressure before it leaves the wall?",
+   "choices": [
+    {
+     "text": "The laminar one, because it is orderly.",
+     "reply": "Its air near the wall is slow and is stopped by a small rise of pressure."
+    },
+    {
+     "text": "The turbulent one.",
+     "reply": "It has more momentum close to the wall.",
+     "right": true
+    },
+    {
+     "text": "Both go equally far.",
+     "reply": "The rise of pressure is the same for both, but not the momentum of the air near the wall."
+    }
+   ]
+  },
+  {
+   "ask": "Where in a turbulent layer does most of the change of the mean speed take place?",
+   "choices": [
+    {
+     "text": "In a very thin region at the wall.",
+     "reply": "The wall stops the eddies there, and only viscosity is left. A grid has to resolve this region or model it.",
+     "right": true
+    },
+    {
+     "text": "In the middle of the layer.",
+     "reply": "There the eddies mix the air, and the mean speed changes slowly."
+    },
+    {
+     "text": "At the outer edge.",
+     "reply": "The edge is ragged, but the speed there is already almost that of the stream."
+    }
+   ]
+  }
+ ],
  "judge": [
   {
    "ask": "A simulation without a wall model computes the friction as \\(\\tau_w=\\mu u_1/y_1\\) from the first point. The check afterwards shows that this point lies at \\(y^+=12\\). Suppose that \\(u_1\\) itself is right. What do you do with the friction?",

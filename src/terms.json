@@ -323,7 +323,7 @@
    "navier-stokes"
   ],
   "says": "The momentum equations of a viscous fluid.",
-  "at": "conservation-laws#n-ns"
+  "at": "conservation-laws#n-point"
  },
  {
   "term": "Streamline",

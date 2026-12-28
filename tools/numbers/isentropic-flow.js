@@ -8,6 +8,7 @@ module.exports = ({ GAS, FIG, near, shown, mid, answers }) => {
   near(FIG.isen.bern(0.4), 1 + 0.04 + 0.6 / 24 * 0.0256, 3e-6, 'series');
   shown('peak', Mof(P0(0.2) / (1 - 10 * 0.7 * 0.04))); shown('cp', 3.5 * R); shown('cv', 2.5 * R); for (const [k, M] of [['rho.3', 0.3], ['rho.5', 0.5]]) shown(k, 100 * (T0(M) ** 2.5 - 1)); shown('s.T', 1 / 1.2); shown('s.p', 1.2 ** -3.5); shown('s.r', 1.2 ** -2.5);
   { const T = 290 * exp(log(4) * R / cp); shown('e1.T', T); shown('e1.ds', cp * log(455 / T)); shown('e1.a', cp * log(455 / 290)); shown('e1.b', R * log(4)); shown('e1.eta', 100 * (T - 290) / 165); }
+  { const e = T => 2.5 * R * T, pv = T => R * T, w = e(455) + pv(455) - e(290) - pv(290); shown('bal.w', w / 1000); shown('bal.P', w / 500); shown('bal.g', 9.81 * 100 / cp); }      // internal energy and the work of the pressure, counted apart
   { const u = 48 * PI; shown('e2.u', u); shown('e2.e', a(288)); shown('e2.m', a(210, 1.3, 189)); shown('e2.Me', u / a(288)); shown('e2.Mm', u / a(210, 1.3, 189)); shown('e2.rpm', 2400 * 0.8 * a(210, 1.3, 189) / u); }
   // the first sound to reach the observer, over all points where it was sent
   const first = (M, h, A) => { let t = 1e9; for (let x = -60000; x < 60000; x += 1) t = Math.min(t, x / (M * A) + sqrt(x * x + h * h) / A); return t; };

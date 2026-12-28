@@ -1,4 +1,60 @@
 {
+ "questions": [
+  {
+   "ask": "We want the flow without friction around an airfoil. Where are unknowns needed?",
+   "choices": [
+    {
+     "text": "In all of the air around it.",
+     "reply": "This is what a finite-volume solver does. For this simple flow less is enough."
+    },
+    {
+     "text": "Only on the surface.",
+     "reply": "The equation is linear, and simple solutions for the air are known. Only the condition at the wall is left.",
+     "right": true
+    },
+    {
+     "text": "Only at the trailing edge.",
+     "reply": "A condition is needed there, but the whole surface has to be a streamline."
+    }
+   ]
+  },
+  {
+   "ask": "A panel method is run with more and more panels. What does its lift approach?",
+   "choices": [
+    {
+     "text": "The measured lift.",
+     "reply": "The measured flow has friction. No number of panels adds it."
+    },
+    {
+     "text": "Nothing, the lift keeps growing.",
+     "reply": "With a sharp trailing edge and the Kutta condition the lift goes to a fixed value."
+    },
+    {
+     "text": "The exact lift of a flow without friction.",
+     "reply": "The error of the panels goes to zero. The error of leaving out friction stays.",
+     "right": true
+    }
+   ]
+  },
+  {
+   "ask": "Which of these can a panel method without friction <b>not</b> tell?",
+   "choices": [
+    {
+     "text": "The angle at which the airfoil stalls.",
+     "reply": "Stall is a separation, and it needs friction.",
+     "right": true
+    },
+    {
+     "text": "The pressures at a small angle of attack.",
+     "reply": "This is what it does best."
+    },
+    {
+     "text": "The angle at which the lift is zero.",
+     "reply": "The shape of the airfoil fixes it almost alone, and the method finds it well."
+    }
+   ]
+  }
+ ],
  "try": [
   "First over the middle of the chord, where \\(C_p\\) changes slowly: with 8 panels the circles between 10% and 90% of the chord already lie within 0.07 of the line. Last at the nose and close to the trailing edge, where \\(C_p\\) changes within a short distance.",
   "About 80. The lowest \\(C_p\\) is \\(-8.2\\) with 400 panels. With 20 panels the largest suction at a control point is 60% of this, with 40 it is 83%, and with 80 it is 96%.",

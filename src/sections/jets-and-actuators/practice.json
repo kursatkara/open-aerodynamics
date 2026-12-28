@@ -1,34 +1,34 @@
 [
   {
-    "title": "What a slot needs",
+    "title": "What a slot needs", "level": "warm-up",
     "text": "<p>A wing section with \\(c=0.8\\) m flies at 40 m/s. It shall have \\(c_\\mu=0.05\\) from a slot 0.8 mm wide. The density of the air is 1.2 kg/m³, also in the jet. Find the speed of the jet and the mass flow for each meter of span.</p>",
     "parts": [{ "label": "\\(U_j\\)", "unit": "m/s", "ans": 200, "tol": 0.01 }, { "label": "\\(\\dot m'\\)", "unit": "kg/(s m)", "ans": 0.192, "tol": 0.01 }],
     "hints": ["\\(J'=c_\\mu\\,\\tfrac12\\rho V_\\infty^2c\\)", "\\(J'=\\rho bU_j^2\\)"],
     "solution": "<div class=\"eq\">\\[ J'=0.05(960)(0.8)={{v:p1.J}}\\text{ N/m},\\qquad U_j=\\sqrt{\\frac{38.4}{1.2(0.0008)}}=\\mathbf{ {{v:p1.U}}}\\text{ m/s},\\qquad\\dot m'=\\mathbf{ {{v:p1.m}}}\\text{ kg/(s m)} \\]</div>"
   },
   {
-    "title": "Lift of a jet flap",
+    "title": "Lift of a jet flap", "level": "warm-up",
     "text": "<p>A jet flap has \\(c_\\mu=0.5\\), \\(\\delta=30^\\circ\\) and \\(\\alpha=4^\\circ\\). Find the lift coefficient with Spence’s formula, and the part that is the reaction of the jet in the linear theory.</p>",
     "parts": [{ "label": "\\(c_l\\)", "unit": "", "ans": 1.957, "tol": 0.01 }, { "label": "reaction", "unit": "", "ans": 0.2967, "tol": 0.015 }],
     "hints": ["Angles in radians.", "The reaction is \\(c_\\mu(\\alpha+\\delta)\\) for small angles."],
     "solution": "<div class=\"eq\">\\[ c_{l\\alpha}={{v:p2.la}},\\quad c_{l\\delta}={{v:p2.ld}},\\qquad c_l=7.64(0.0698)+2.72(0.5236)=\\mathbf{ {{v:p2.cl}}} \\]</div><div class=\"eq\">\\[ c_\\mu(\\alpha+\\delta)=0.5(0.5934)=\\mathbf{ {{v:p2.r}}} \\]</div><p>More than four fifths of the lift is pressure on the airfoil.</p>"
   },
   {
-    "title": "Around the corner",
+    "title": "Around the corner", "level": "warm-up",
     "text": "<p>A jet with \\(J'=30\\) N/m and \\(U_j=150\\) m/s shall follow a round trailing edge. The pressure below the jet may be at most 1500 Pa lower than outside. Find the smallest radius and the width of the slot. \\(\\rho_j=1.2\\) kg/m³.</p>",
     "parts": [{ "label": "\\(R\\)", "unit": "mm", "ans": 20, "tol": 0.01 }, { "label": "\\(b\\)", "unit": "mm", "ans": 1.111, "tol": 0.01 }],
     "hints": ["\\(\\Delta p=J'/R\\)", "\\(J'=\\rho_jbU_j^2\\)"],
     "solution": "<div class=\"eq\">\\[ R=\\frac{30}{1500}=\\mathbf{ {{v:p3.R}}}\\text{ mm},\\qquad b=\\frac{30}{1.2(150)^2}=\\mathbf{ {{v:p3.b}}}\\text{ mm} \\]</div><p>The radius is about 18 slot widths, so treating the jet as thin is reasonable.</p>"
   },
   {
-    "title": "Fast enough?",
+    "title": "Fast enough?", "level": "standard",
     "text": "<p>The oscillator with 58 Hz for each gram per second is fed with 3.0 g/s. It stands ahead of a separated region of 0.25 m in a stream of 50 m/s. Find its frequency and \\(F^+\\).</p>",
     "parts": [{ "label": "\\(f\\)", "unit": "Hz", "ans": 174, "tol": 0.01 }, { "label": "\\(F^+\\)", "unit": "", "ans": 0.87, "tol": 0.015 }],
     "hints": ["The frequency is proportional to the mass flow.", "\\(F^+=fL_{sep}/V_\\infty\\)"],
     "solution": "<div class=\"eq\">\\[ f=58(3.0)=\\mathbf{ {{v:p4.f}}}\\text{ Hz},\\qquad F^+=\\frac{174(0.25)}{50}=\\mathbf{ {{v:p4.F}}} \\]</div><p>This is near 1. But mass flow and frequency cannot be chosen independently for one geometry. Another frequency at the same mass flow needs another size.</p>"
   },
   {
-    "title": "The limit of weak jets",
+    "title": "The limit of weak jets", "level": "challenge",
     "graduate": true,
     "text": "<p>For small \\(c_\\mu\\) the lift of the jet flap is \\(2\\sqrt{\\pi c_\\mu}\\,\\delta\\). Find the lift coefficient for \\(c_\\mu=0.04\\) and \\(\\delta=40^\\circ\\), and its ratio to the reaction \\(c_\\mu\\delta\\).</p>",
     "parts": [{ "label": "\\(c_l\\)", "unit": "", "ans": 0.495, "tol": 0.02 }, { "label": "ratio", "unit": "", "ans": 17.72, "tol": 0.01 }],
@@ -36,7 +36,7 @@
     "solution": "<div class=\"eq\">\\[ c_l=2\\sqrt{0.04\\pi}\\,(0.698)=\\mathbf{ {{v:p5.cl}}},\\qquad 2\\sqrt{\\pi/0.04}=\\mathbf{ {{v:p5.g}}} \\]</div><p>Weak jets give the most lift for each newton. But the ratio cannot grow without limit: a real jet mixes with the outer flow, and a weak one is gone after a short distance.</p>"
   },
   {
-    "title": "Fast and little, or slow and much",
+    "title": "Fast and little, or slow and much", "level": "standard",
     "graduate": true,
     "text": "<p>A blown flap needs \\(c_\\mu=0.03\\). The compressor has \\(\\eta=0.7\\). Find the ideal power coefficient \\(c_P\\) for \\(U_j/V_\\infty=4\\) and for \\(2\\), in units of \\(10^{-3}\\).</p>",
     "parts": [{ "label": "\\(U_j=4V_\\infty\\)", "unit": "", "ans": 85.7, "tol": 0.01 }, { "label": "\\(U_j=2V_\\infty\\)", "unit": "", "ans": 42.9, "tol": 0.01 }],

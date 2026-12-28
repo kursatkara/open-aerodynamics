@@ -88,5 +88,32 @@
         ["separation-and-drag-reduction:sep", "Wall shear stress; it is zero where a steady plane flow separates."],
         ["real-airfoils:howarth", "Laminar, \\(u_e\\) falls along a straight line."] ] }
     ]
+  ],
+  [
+    [
+      { "title": "Flow at a point", "rows": [
+        ["conservation-laws:cont2", "Plane flow, constant density."],
+        ["conservation-laws:ns2", "The same, constant \\(\\mu\\), without gravity. Steady flow: no \\(\\partial/\\partial t\\)."],
+        ["laminar-boundary-layers:bl", "Thin steady layer at a wall, constant density."] ] },
+      { "title": "Energy and entropy", "rows": [
+        ["isentropic-flow:balance", "Steady flow. \\(q\\): heat, \\(w\\): work of a machine, both added per kilogram."],
+        ["isentropic-flow:ds", "Perfect gas, any two states."],
+        ["isentropic-flow:isen", "Two states with the same entropy."],
+        ["isentropic-flow:loss", "The same \\(T_0\\) at 1 and 2."] ] }
+    ],
+    [
+      { "title": "Across a normal shock", "rows": [
+        ["normal-shock-waves:mass", "Seen from the shock."],
+        ["normal-shock-waves:mom", "The same."],
+        ["normal-shock-waves:energy", "The same, no heat added."],
+        ["normal-shock-waves:prandtl", "Perfect gas; \\(a^*\\) belongs to \\(T_0\\)."],
+        ["normal-shock-waves:T", "Perfect gas."],
+        ["normal-shock-waves:p0", "Perfect gas."] ] },
+      { "title": "The lifting line", "rows": [
+        ["lifting-line-theory:series", "Any load that is zero at the tips; \\(y=-\\tfrac b2\\cos\\theta\\)."],
+        ["lifting-line-theory:system", "Straight wing, \\(\\alpha\\) from the angle of zero lift."],
+        ["lifting-line-theory:delta", "Coefficients of this series."],
+        ["lifting-line-theory:ellresult", "Elliptic load."] ] }
+    ]
   ]
 ]

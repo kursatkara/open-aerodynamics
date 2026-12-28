@@ -63,7 +63,7 @@
   "stall": "real-airfoils#n-stall"
  },
  "laminar-boundary-layers": {
-  "The momentum equation": "conservation-laws#n-ns",
+  "The momentum equation": "conservation-laws#n-point",
   "the Reynolds number": "similarity-and-atmosphere#n-numbers"
  },
  "stability-and-transition": {

@@ -1,41 +1,41 @@
 [
   {
-    "title": "An element of a drone blade",
+    "title": "An element of a drone blade", "level": "standard",
     "text": "<p>A drone propeller turns at 6000 rpm. At \\(r=0.09\\) m the pitch is 11° and the air comes down with 5.8 m/s. Find the inflow angle and the angle of attack.</p>",
     "parts": [{ "label": "\\(\\phi\\)", "unit": "°", "ans": 5.856, "tol": 0.01 }, { "label": "\\(\\alpha\\)", "unit": "°", "ans": 5.144, "tol": 0.01 }],
     "hints": ["\\(\\Omega=2\\pi n\\) with \\(n\\) in turns per second.", "\\(\\phi=\\arctan(v_i/\\Omega r)\\)"],
     "solution": "<div class=\"eq\">\\[ \\Omega r=2\\pi(100)(0.09)={{v:p1.u}}\\text{ m/s},\\qquad\\phi=\\arctan\\frac{5.8}{ {{v:p1.u}}}=\\mathbf{{{v:p1.p}}^\\circ},\\qquad\\alpha=11^\\circ-\\phi=\\mathbf{{{v:p1.a}}^\\circ} \\]</div><p>If the drone climbs at 5 m/s, \\(\\phi\\) rises to about 9° at the same rotational speed, the lift falls by more than half, and the motor has to turn faster.</p>"
   },
   {
-    "title": "Pitch for a given thrust",
+    "title": "Pitch for a given thrust", "level": "standard",
     "text": "<p>A rotor with \\(\\sigma=0.08\\) and \\(a=5.7\\) hovers at \\(C_T=0.0064\\). Find the pitch at \\(0.75R\\), with uniform inflow and without tip loss. Find also the mean lift coefficient of the blades.</p>",
     "parts": [{ "label": "\\(\\theta_{75}\\)", "unit": "°", "ans": 9.687, "tol": 0.01 }, { "label": "\\(\\overline{c_l}\\)", "unit": "", "ans": 0.48, "tol": 0.01 }],
     "hints": ["\\(\\lambda=\\sqrt{C_T/2}\\)", "\\(\\overline{c_l}=6C_T/\\sigma\\)"],
     "solution": "<div class=\"eq\">\\[ \\lambda=\\sqrt{0.0032}={{v:p2.l}},\\qquad\\theta_{75}=3\\Bigl(\\frac{2(0.0064)}{0.08(5.7)}+\\frac{ {{v:p2.l}}}2\\Bigr)=\\mathbf{{{v:p2.t}}^\\circ},\\qquad\\overline{c_l}=\\mathbf{{{v:p2.c}}} \\]</div><p>The same lift coefficient on a wing without inflow would need about 5° only.</p>"
   },
   {
-    "title": "Two blades or three",
+    "title": "Two blades or three", "level": "warm-up",
     "text": "<p>Find Prandtl’s factor at \\(x=0.9\\) for a rotor with two blades and \\(\\lambda=0.06\\). What is it for three blades with the same inflow?</p>",
     "parts": [{ "label": "\\(F\\), two blades", "unit": "", "ans": 0.8795, "tol": 0.01 }, { "label": "\\(F\\), three blades", "unit": "", "ans": 0.9480, "tol": 0.01 }],
     "hints": ["\\(\\sin\\phi\\) with \\(\\phi=\\arctan(\\lambda/x)\\)", "Use radians in the arccosine."],
     "solution": "<p>\\(\\phi=\\arctan(0.06/0.9)\\), \\(\\sin\\phi=0.0665\\).</p><div class=\"eq\">\\[ f=\\frac22\\,\\frac{0.1}{0.9(0.0665)}={{v:p3.q}},\\qquad F=\\frac2\\pi\\arccos e^{-{{v:p3.q}}}=\\mathbf{{{v:p3.F}}} \\]</div><p>With three blades \\(f={{v:p3.q3}}\\) and \\(F=\\mathbf{{{v:p3.F3}}}\\).</p>"
   },
   {
-    "title": "Figure of merit of a model rotor",
+    "title": "Figure of merit of a model rotor", "level": "warm-up",
     "text": "<p>A rotor with \\(\\sigma=0.09\\), \\(\\overline{c_d}=0.012\\) and \\(\\kappa=1.15\\) hovers at \\(C_T=0.007\\). Find its power coefficient and its figure of merit.</p>",
     "parts": [{ "label": "\\(C_P\\times10^4\\)", "unit": "", "ans": 6.112, "tol": 0.01 }, { "label": "\\(\\mathrm{FM}\\)", "unit": "", "ans": 0.6776, "tol": 0.01 }],
     "hints": ["\\(C_P=\\kappa C_T^{3/2}/\\sqrt2+\\sigma\\overline{c_d}/8\\)", "The ideal part is \\(C_T^{3/2}/\\sqrt2\\)."],
     "solution": "<p>The ideal part is \\(0.007^{3/2}/\\sqrt2={{v:p4.i}}\\times10^{-4}\\).</p><div class=\"eq\">\\[ C_P=1.15({{v:p4.i}}\\times10^{-4})+\\frac{0.09(0.012)}8=\\mathbf{{{v:p4.P}}\\times10^{-4}},\\qquad\\mathrm{FM}=\\mathbf{{{v:p4.fm}}} \\]</div>"
   },
   {
-    "title": "A drone lifts a package",
+    "title": "A drone lifts a package", "level": "standard",
     "text": "<p>A drone with fixed-pitch propellers weighs 1.5 kg and hovers at 5400 rpm with 140 W. It takes up a package of 0.6 kg. Find the new speed of the propellers and the new power, with constant \\(C_T\\) and \\(C_P\\).</p>",
     "parts": [{ "label": "Speed", "unit": "rpm", "ans": 6389, "tol": 0.01 }, { "label": "\\(P\\)", "unit": "W", "ans": 231.9, "tol": 0.01 }],
     "hints": ["\\(T\\propto\\Omega^2\\)", "\\(P\\propto\\Omega^3\\)"],
     "solution": "<div class=\"eq\">\\[ n=5400\\sqrt{\\frac{2.1}{1.5}}=\\mathbf{{{v:p5.n}}}\\text{ rpm},\\qquad P=140\\Bigl(\\frac{2.1}{1.5}\\Bigr)^{3/2}=\\mathbf{{{v:p5.P}}}\\text{ W} \\]</div><p>40% more weight costs 66% more power. Not only the time in the air shrinks. So does the reserve of thrust for gusts, because the motor is closer to its limit.</p>"
   },
   {
-    "title": "A gust under a rotor",
+    "title": "A gust under a rotor", "level": "challenge",
     "graduate": true,
     "text": "<p>A rotor with \\(R=3\\) m, \\(\\Omega R=200\\) m/s, \\(\\sigma=0.09\\) and \\(a=5.7\\) hovers with \\(\\lambda_h=0.05\\) at \\(\\rho=1.225\\) kg/m³. Find the change of the thrust per 1 m/s of upward gust, first for a fast gust and then for a slow one.</p>",
     "parts": [{ "label": "Fast", "unit": "N per m/s", "ans": 888.4, "tol": 0.01 }, { "label": "Slow", "unit": "N per m/s", "ans": 270.6, "tol": 0.01 }],

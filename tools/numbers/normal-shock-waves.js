@@ -8,6 +8,7 @@ module.exports = ({ GAS, FIG, near, num, shown, answers }) => {
   near(jump(1.01).ds / R / (2.8 / 3 / 5.76 * 0.0201 ** 3), 1, 0.05, 'weak shock'); near(jump(200).r, 6, 0.01, 'limit of the density'); near(jump(200).M, sqrt(0.4 / 2.8), 1e-3, 'limit of M2');
   { const j = jump(2.4, 220), p01 = 20 * exp(3.5 * log(1 + 0.2 * 5.76)); shown('e1.M2', j.M); shown('e1.p', j.p); shown('e1.r', j.r); shown('e1.T', j.T); shown('e1.p2', 20 * j.p); shown('e1.T2', 220 * j.T); shown('e1.u1', j.u1); shown('e1.u2', j.u2); shown('e1.p0', j.p0); shown('e1.loss', 100 * (1 - j.p0)); shown('e1.ds', j.ds); shown('e1.a2', a(220 * j.T)); shown('e1.p01', p01); shown('e1.p02', p01 * j.p0); }
   for (const [k, M] of [['w.12', 1.2], ['w.13', 1.3], ['w.2', 2], ['w.4', 4]]) shown(k, 100 * (1 - jump(M).p0)); shown('w.p12', jump(1.2).p);
+  { const j = jump(2), s = 4 / (j.p * j.r); shown('d.r', j.r); shown('d.p', j.p); shown('d.T', j.T); shown('d.M2', s); shown('d.M', j.M); near(s, j.M ** 2, 1e-9, 'M2 from step 5'); }
   const Mp = r => root(M => jump(M).p - r, 1.0001, 20);
   { const M = Mp(5), j = jump(M), ts = exp(log(5) * R / cp); shown('e2.M', M); shown('e2.r', j.r); shown('e2.T', j.T); shown('e2.rs', 5 / ts); shown('e2.Ts', ts); shown('e2.dT', 300 * j.T); shown('e2.dTs', 300 * ts); shown('e2.eta', 100 * (ts - 1) / (j.T - 1)); }
   const pit = M => { const j = jump(M); return j.p * (1 + 0.2 * j.M ** 2) ** 3.5; }, Mpit = r => root(M => pit(M) - r, 1.0001, 8);

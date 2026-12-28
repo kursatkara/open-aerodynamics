@@ -1,4 +1,60 @@
 {
+ "questions": [
+  {
+   "ask": "Air passes through a normal shock. Which of these stays the same?",
+   "choices": [
+    {
+     "text": "The total pressure.",
+     "reply": "It falls. A shock turns ordered motion into heat, and this cannot be undone."
+    },
+    {
+     "text": "The total temperature.",
+     "reply": "No heat is added and no work is done, so the energy of each kilogram does not change.",
+     "right": true
+    },
+    {
+     "text": "The speed.",
+     "reply": "It falls suddenly. The density rises by the same factor."
+    }
+   ]
+  },
+  {
+   "ask": "A shock becomes stronger and stronger. How far can it compress the air, if the specific heats stay constant?",
+   "choices": [
+    {
+     "text": "To about six times the density.",
+     "reply": "The pressure grows without limit, but so does the temperature, which works against the compression.",
+     "right": true
+    },
+    {
+     "text": "Without limit.",
+     "reply": "This holds for the pressure. The density has a limit."
+    },
+    {
+     "text": "To about twice the density.",
+     "reply": "This is reached near Mach 1.6 already."
+    }
+   ]
+  },
+  {
+   "ask": "Can a steady shock turn subsonic flow into supersonic flow?",
+   "choices": [
+    {
+     "text": "Yes, if it is strong enough.",
+     "reply": "A stronger shock slows the flow even more."
+    },
+    {
+     "text": "Yes, in a nozzle.",
+     "reply": "A nozzle does this smoothly, through a throat, and not with a shock."
+    },
+    {
+     "text": "No.",
+     "reply": "Mass, momentum and energy would allow it. The second law of thermodynamics does not.",
+     "right": true
+    }
+   ]
+  }
+ ],
  "judge": [
   {
    "ask": "A solver for flow without friction gives a normal shock at \\(M_1=2\\) in air. It has \\(p_2/p_1=4.50\\), but it is 3 mm thick. A real shock at sea level has less than a thousandth of a millimeter. Can you use \\(p_2\\)?",

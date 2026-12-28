@@ -1,0 +1,58 @@
+{
+ "questions": [
+  {
+   "ask": "A model is asked for a value far away from all runs. What should an honest one say?",
+   "choices": [
+    {
+     "text": "The value of the nearest run, with a small uncertainty.",
+     "reply": "A near run says much, a far one little."
+    },
+    {
+     "text": "An estimate with a large uncertainty.",
+     "reply": "Far from the data it knows little, and it should say so.",
+     "right": true
+    },
+    {
+     "text": "The continued trend, as sure as before.",
+     "reply": "This is what a polynomial does, and there it is usually wrong."
+    }
+   ]
+  },
+  {
+   "ask": "You look for the best angle of an airfoil with few expensive runs. Where is the next run worth most?",
+   "choices": [
+    {
+     "text": "Again at the best point so far.",
+     "reply": "It would confirm what you know, and say nothing new."
+    },
+    {
+     "text": "As far as possible from all runs.",
+     "reply": "You learn much there, but perhaps about a region that is of no interest."
+    },
+    {
+     "text": "Where a good estimate and a large uncertainty come together.",
+     "reply": "There the chance of finding something better is largest.",
+     "right": true
+    }
+   ]
+  },
+  {
+   "ask": "The model assumes that values change only slowly from point to point. What does this do to the uncertainty between two runs?",
+   "choices": [
+    {
+     "text": "It becomes smaller.",
+     "reply": "Each run then says more about its neighborhood. If the assumption is wrong, the model is too sure.",
+     "right": true
+    },
+    {
+     "text": "It becomes larger.",
+     "reply": "This happens when values may change quickly."
+    },
+    {
+     "text": "Nothing.",
+     "reply": "The assumption about the change is what makes the band narrow or wide."
+    }
+   ]
+  }
+ ]
+}
