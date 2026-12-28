@@ -1,7 +1,7 @@
 [
   { "title": "Lift at Mach 0.65",
     "text": "<p>An airfoil has \\(c_l=0.50\\) in incompressible flow. Find \\(c_l\\) at Mach 0.65 and the same angle with the Prandtl–Glauert rule, and the lift-curve slope of a thin airfoil at this Mach number, per degree.</p>",
-    "parts": [{"label": "\\(c_l\\)", "unit": "", "ans": 0.658, "tol": 0.005}, {"label": "Slope", "unit": "1/deg", "ans": 0.1443, "tol": 0.01}],
+    "parts": [{"label": "\\(c_l\\)", "unit": "", "ans": 0.658, "tol": 0.005}, {"label": "Slope", "unit": "1/deg", "ans": 0.1443, "tol": 0.01,"slips":[[0.10966,"This is the slope at low speed. The Prandtl–Glauert factor is missing."]]}],
     "hints": ["\\(\\beta=\\sqrt{1-0.65^2}\\).", "The incompressible slope is \\(2\\pi\\) per radian."],
     "solution": "<p>\\(\\beta={{v:p1.b}}\\), so \\(c_l=0.50/{{v:p1.b}}=\\mathbf{{{v:p1.cl}}}\\).</p><p>The slope is \\(2\\pi/{{v:p1.b}}={{v:p1.s}}\\) per radian, or \\(\\mathbf{{{v:p1.d}}}\\) per degree.</p>" },
   { "title": "Two rules for one suction peak",

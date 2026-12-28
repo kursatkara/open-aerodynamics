@@ -1,0 +1,45 @@
+<main id="main" class="wrap home path">
+{{crumb}}
+<section aria-labelledby="now-title">
+<p class="eyebrow">Start here</p>
+<h1 id="now-title">What Now?</h1>
+<p class="tag">You know why an airplane flies and how to read the two main plots. Here are small steps before a whole course.</p>
+<p>Take one of the four ways below. None of them needs mathematics beyond the five sections “Start here”, except the last.</p>
+</section>
+<section aria-labelledby="h-try">
+  <h2 id="h-try">Ten minutes: three experiments</h2>
+  <p>Guess before you change a value. Every playground also has a tutorial that leads you through it.</p>
+  <ol class="plain">
+    <li><a href="../playgrounds/low-speed-wind-tunnel.html">Double the speed of a wind tunnel</a><span>Raise the pressure drop from 550 to 2200 Pa. The speed goes from {{f:low-speed-wind-tunnel||Test-section speed V_2}} to {{f:low-speed-wind-tunnel|dp=2200|Test-section speed V_2}}, and the lift from {{f:low-speed-wind-tunnel||Lift per meter of span}} to {{f:low-speed-wind-tunnel|dp=2200|Lift per meter of span}}. The lift coefficient does not change. Why four times the lift?</span></li>
+    <li><a href="../playgrounds/airfoil-forces.html">Turn a wing section</a><span>Raise the angle α from 4° to 8°. The lift coefficient goes from {{f:airfoil-forces||Lift c_l}} to {{f:airfoil-forces|a=8|Lift c_l}}. Look at the arrows: on which side does the new lift appear?</span></li>
+    <li><a href="../playgrounds/finite-wing.html">Make a wing long and slender</a><span>Raise the aspect ratio from 8 to 16 at the same lift. The induced drag falls from {{f:finite-wing||Induced drag C_{D,i}}} to {{f:finite-wing|AR=16|Induced drag C_{D,i}}}, about half. This is why gliders have long wings.</span></li>
+  </ol>
+</section>
+<section aria-labelledby="h-read">
+  <h2 id="h-read">Half an hour: the first page of four sections</h2>
+  <p>Each section opens with a page “The idea” in plain words. Read only this page and leave the rest for later.</p>
+  <ol class="plain">
+    <li><a href="../learn/similarity-and-atmosphere.html#n-idea">Similarity and the Atmosphere</a><span>How a small model in a wind tunnel can speak for a large airplane.</span></li>
+    <li><a href="../learn/airfoil-shapes-and-forces.html#n-idea">Airfoil Shapes and Forces</a><span>The names of the parts of a wing section, and the forces on it.</span></li>
+    <li><a href="../learn/downwash-and-trailing-vortices.html#n-idea">Downwash and Trailing Vortices</a><span>What happens at the wing tips, and why it costs drag.</span></li>
+    <li><a href="../learn/real-airfoils.html#n-idea">Real Airfoils</a><span>Where the drag of a wing section comes from, and what a stall is.</span></li>
+  </ol>
+</section>
+<section aria-labelledby="h-like">
+  <h2 id="h-like">By interest: one thing that you like</h2>
+  <ul class="plain">
+    <li><a href="../playgrounds/rotor-power.html">Drones</a><span>Double the radius of the rotors from 0.12 to 0.24 m. The power in hover falls from {{f:rotor-power||Power in hover}} to {{f:rotor-power|R=0.24|Power in hover}}.</span></li>
+    <li><a href="../playgrounds/the-tower-that-sways.html">Tall buildings</a><span>Find the wind at which the vortices make a tower sway most.</span></li>
+    <li><a href="../playgrounds/mach-waves-sonic-boom.html">Faster than sound</a><span>See when an observer hears the boom of an airplane that has already passed.</span></li>
+    <li><a href="../playgrounds/atmospheric-entry.html">Return from space</a><span>Lower the entry angle from 10° to 5°. The capsule does not land: it leaves the atmosphere again.</span></li>
+    <li><a href="../playgrounds/flight-deck.html">Ships and helicopters</a><span>Move a helicopter over the deck of a ship and watch the wind that it meets.</span></li>
+  </ul>
+</section>
+<section aria-labelledby="h-course">
+  <h2 id="h-course">The whole course</h2>
+  <p>The path <a class="inl" href="../paths/{{path}}.html">{{path_title}}</a> has {{count}} sections and takes about {{hours}} hours with its problems. It uses derivatives and integrals. If they are new to you, keep <a class="inl" href="mathematics.html">The Mathematics You Need</a> open beside it.</p>
+  <p>You do not have to finish it. Take the first section, <a class="inl" href="../learn/{{first}}.html">{{first_title}}</a>, solve its first two problems, and see how it feels. A word that you do not know is in the search, with one sentence and the page that explains it.</p>
+</section>
+{{steps}}
+{{footer}}
+</main>

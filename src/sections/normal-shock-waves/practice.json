@@ -11,7 +11,7 @@
     "solution": "<p>\\(M_1^2=1+\\tfrac67(2.5)=3.143\\), so \\(M_1=\\mathbf{{{v:p2.M}}}\\).</p><p>\\(\\rho_2/\\rho_1=(1+6(3.5))/(6+3.5)=2.316\\), and \\(p_{0,2}/p_{0,1}=2.316^{3.5}\\,3.5^{-2.5}={{v:p2.p0}}\\). The loss is <b>{{v:p2.l}}%</b>.</p>" },
   { "title": "A Pitot tube in a wind tunnel",
     "text": "<p>In a supersonic tunnel the wall pressure is \\(p_1\\), and a Pitot tube reads \\(8.0\\,p_1\\). Find the Mach number.</p>",
-    "parts": [{"label": "\\(M_1\\)", "unit": "", "ans": 2.417, "tol": 0.005}],
+    "parts": [{"label": "\\(M_1\\)", "unit": "", "ans": 2.417, "tol": 0.005,"slips":[[2.0143,"This treats the flow as isentropic. A shock stands ahead of the tube, so use the Rayleigh Pitot formula."]]}],
     "hints": ["8.0 is larger than 1.893, so the tube has a shock ahead of it.", "Try \\(M_1=2.4\\) and 2.5 in Rayleigh’s formula and interpolate."],
     "solution": "<p>For air the formula is \\(p_{0,2}/p_1=(1.2M_1^2)^{3.5}\\left(\\dfrac{2.4}{2.8M_1^2-0.4}\\right)^{2.5}\\).</p><p>\\(M_1=2.4\\) gives {{v:p3.a}} and \\(M_1=2.5\\) gives {{v:p3.b}}. Linear interpolation for 8.0 gives \\(M_1\\approx2.42\\), and one more step \\(M_1=\\mathbf{{{v:p3.M}}}\\).</p>" },
   { "title": "The wind behind a blast wave",
