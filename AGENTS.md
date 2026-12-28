@@ -133,7 +133,7 @@ For people and AI agents who edit this repository.
   drawings in proportion). Values at a limit are computed, never typed as a rounded number. A largest value in one record is not a safety limit: say so.
 - Under every playground stands its text: the model line of `terms()`, what it leaves out and what it was compared with (`src/playgrounds/text.json`,
   both needed, `[[words|section#page]]` makes a link), and the results with the first values, which `build.js` computes with `figure.js` itself. Never type a
-  result there. Only say "compared with a measurement" where a section of the site shows the comparison.
+  result there. Only say "compared with a measurement" where the playground (`measured`) or a section of the site shows the comparison.
 - `limits: [{ when(v, f), say }]` in `Play.add` warns when the present values pass a limit of the theory. A fixed sentence in the result is not a warning.
 - `challenge` in `play` (format at the top of `figures.js`) is a task with goals. Ten playgrounds have one; the button "Challenge" appears by itself. The goals are
   read from the numbers of the model in `f.out`. A good one needs an idea and not only a slider at its end, has more than one way to it, and its explanation says why it works. Its solution
@@ -153,6 +153,11 @@ For people and AI agents who edit this repository.
   `draw.js` makes the axes and takes the drawing (mouse, finger, pen, arrow keys). The curve comes from the functions of the playground, so it is the one of the figure. `look` names two or three features that the
   computed curve has; `ok` tests the drawing for them, generously: a feature is a peak at about the right place, not a value. Choose a curve with a surprise in it, such as a jump or a peak that most do not expect, and say in `then`
   why it is there. `sketch` in `check-playgrounds.js` tests that each feature is true for the computed curve and that a level line has at most one, and draws with the mouse, the keys and a finger.
+- `measured` in `play` (format at the top of `figures.js`) lays published measurements over the computed curves. The button "Measured points" appears by itself, and `<slug>.html#measured` (`#measured-2` for the second
+  test) opens it. The numbers stand in `src/shared/measured.js` with report, link, conditions and how they were read: a table, a graph digitized by others, or a graph that we read. Copy numbers only from a source that was opened,
+  and never round or shift them. The points are shown only with the values of the test (`like`); leave out of `like` what the reader should vary, such as transition or the number of panels. `then` says where the model fails and why,
+  with computed numbers. A result that others calculated from a flight or a test is not called a measurement without saying so (Fire II). `src/playgrounds/text.json` names the comparison with `[[words|#measured]]`; the build
+  asks for it. In `check-playgrounds.js`, `ROWS` replaces the measured values by those of the saved curve and tests that every point then lies on the curve, `SAYS` calculates numbers of the explanations again: a new test needs a line in `ROWS`.
 - `parts` in `play` (format at the top of `figures.js`) lets readers add, move, change and delete parts in the figure itself: buttons above it, a bar beside the chosen part, a list among the controls.
   The Potential Flow Builder has it. The parameters behind it stay in the address. `path(v, set)` in `play` says how a tutorial step gets from one state to the next.
 - During a tutorial step or a run no value may jump back and forth between frames, or the figure flickers, and the figure may not move on the page from step to step (`room` in

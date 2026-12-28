@@ -2,6 +2,8 @@
   const C = Play.calc, { nice, BLUE, RED, GRAY, BODY, rad, range, fx, stream, num, CODE, terms, rows, OLD, tx, n, sci } = Play.kit;
   const { layer, profile, ALONG, HOWS } = Play.layers;
   const { sin, cos, sqrt, abs, PI, min, max, hypot } = Math;
+  // the mean and the largest difference of measured friction from the curve, as parts of the curve
+  const misses = (v, rows) => { const s = layer(v), l = s.top.out, d = rows.map(([R, c]) => { const x = R / s.Re; let i = 0; while (i < l.length - 2 && l[i + 1].x < x) i++; const [a, b] = [l[i], l[i + 1]]; return c / (a.cf + (x - a.x) / (b.x - a.x) * (b.cf - a.cf)) - 1; }); return [d.reduce((a, b) => a + b, 0) / d.length, Math.max(...d.map(abs))]; };
   Play.add({
     id: 'boundary-layer', name: 'Boundary layer',
     params: [{ name: 'body', label: 'Surface', v: 'Airfoil', of: ['Flat plate', 'Airfoil', 'Cylinder'] }, num('Re', 'log₁₀ of the Reynolds number', 6, 4, 7.5, 0.1, [4, 7.5, 0.02]), num('trip', 'Trip at (1 = no trip)', 1, 0.02, 1, 0.02, [0.02, 1, 0.01]), num('a', 'α, degrees (airfoil)', 4, -4, 14, 0.5), { ...CODE, v: '0012' }, { name: 'plot', label: 'Plot along the surface', v: 'Skin friction', of: Object.keys(ALONG) }],
@@ -10,6 +12,12 @@
       runs: [
         { name: 'Raise Re', path: v => [{ set: { Re: 4.5 }, s: 1 }, { set: { Re: 7.5 }, s: 8 }, { set: { Re: v.Re }, s: 1.5 }] },
         { name: 'Move the trip', path: v => [{ set: { trip: 0.99 }, s: 0.5 }, { set: { trip: 0.02 }, s: 6 }, { set: { trip: v.trip }, s: 1.5 }] }
+      ],
+      measured: [
+        { data: MEASURED.laminar, set: { body: 'Flat plate', Re: 5.8, trip: 1, plot: 'Skin friction' }, like: ['body', 'trip', 'plot'], ask: 'The circles are friction on a flat plate, measured with a balance under a small piece of the wall. The layer is laminar. Does the computed curve go through them?',
+          then: v => { const [m, s] = misses(v, MEASURED.laminar.rows); return `Yes. On average the measured friction differs from the curve by ${fx(100 * abs(m), 0)}%. Single points lie up to ${fx(100 * s, 0)}% away, which shows how hard this measurement is. In the test the balance stayed at its place and the speed changed. On a plate only Re_x counts, so each circle stands where this plate has the same Re_x. Change the Reynolds number, and the circles move along the curve.`; } },
+        { data: MEASURED.turbulent, set: { body: 'Flat plate', Re: 5.85, trip: 0.02, plot: 'Skin friction' }, like: ['body', 'trip', 'plot'], ask: 'Here a trip at the leading edge makes the layer turbulent, in the test and in the calculation. How well does the turbulent method do?',
+          then: v => { const [m, s] = misses(v, MEASURED.turbulent.rows), cf = (l, R) => l.reduce((a, q) => (abs(q[0] - R) < abs(a[0] - R) ? q : a))[1], R = MEASURED.turbulent.rows[4][0]; return `The measured friction is ${fx(100 * m, 0)}% higher on average and at most ${fx(100 * s, 0)}%. This method is not a solution of the flow equations: it rests on fits to other tests, so it had to be checked. Compare with the laminar test: near Re_x = ${R.toLocaleString('en-US')} the turbulent friction is ${fx(cf(MEASURED.turbulent.rows, R) / cf(MEASURED.laminar.rows, R), 1)} times as large.`; } }
       ],
       steps: [
         { name: 'Thickness', ask: 'A laminar layer on a flat plate. Re goes from 10⁴ to 10⁶. What happens to its thickness δ/L at the end?', pick: ['A tenth', 'A hundredth', 'It grows'], right: 0, wrong: { 1: 'That would need δ/L to go with 1/Re. Momentum spreads by diffusion, and that brings a square root.', 2: 'The layer grows along the plate. But a higher Reynolds number means less influence of the viscosity at the same place.' }, from: { body: 'Flat plate', Re: 4, trip: 1, plot: 'Thickness δ' }, set: { body: 'Flat plate', Re: 6, trip: 1, plot: 'Thickness δ' }, vs: true, then: 'A tenth: δ/L = 5/√Re for a laminar layer. The higher the Reynolds number, the thinner the layer.' },
@@ -58,7 +66,7 @@
       range(6, i => i / 5).forEach(x => { const q = Q(x, 0); f.line([q, [q[0], q[1] + 9]], { w: 3 }).text(q[0], q[1] + 28, round ? `${x * 180}°` : fx(x, 1), { size: 24 }); });
       f.text(L + 16, 518, label + (v.plot === 'Thickness δ' ? { Airfoil: '/c', Cylinder: '/D' }[v.body] || '/L' : '') + (foil ? ', upper surface' : ''), { at: 0, size: 26, c: BLUE });
       const curve = (run, look) => { let l = run.out.filter((q, i) => i > 0 || v.plot === 'Edge speed'); const over = l.reduce((m, q, i) => (q.x < 0.05 && val(q) > hi ? i : m), 0); l = l.slice(over); const j = l.findIndex(q => !q.lam); if (look) { f.line(l.map(clip), look); return; } if (j !== 0) f.line((j < 0 ? l : l.slice(0, j)).map(clip), { c: BLUE }); if (j > 0) f.line([clip(l[j - 1]), clip(l[j])], { c: T, w: 2.5, dash: 'dash' }); if (j >= 0) f.line(l.slice(j).map(clip), { c: T }); if (run.off != null) f.dot(clip(l[l.length - 1]), { c: RED, w: 11 }); };
-      if (old) curve(old.top, OLD); curve(top);
+      if (old) curve(old.top, OLD); curve(top); if (f.test) f.points(Q, f.test.data.rows.map(([Rx, cf]) => [Rx / s.Re, cf]), { key: [760, 518] });
       const facts = (s, v) => { const { top: t } = s, e = t.end, p = x => (v.body === 'Cylinder' ? `${fx(x * 180, 0)}°` : fx(x, 3)); return [['Reynolds number', Number(s.Re.toPrecision(3)).toLocaleString('en-US')], ['Transition at', t.turn == null ? 'none' : p(t.turn), T], ['Separation at', t.off == null ? 'none' : p(t.off), RED], ['δ at the end', `${fx(e.d99 * 100, 2)}%`], ['Re_θ at the end', fx(e.Rt, 0)], ['Shape factor H there', fx(e.H, 2)], [{ Airfoil: 'Profile drag c_d', Cylinder: 'Drag' }[v.body] || 'Friction C_F, one side', s.cd == null ? (v.body === 'Cylinder' ? '–' : 'separated') : fx(s.cd, 5), BLUE]]; };
       rows(f, 1120, 70, facts(s, v), v, old && facts(old, v.ref));
       // two profiles beside each other
