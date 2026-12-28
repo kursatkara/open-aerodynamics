@@ -1334,7 +1334,7 @@
           "slug": "quantum-advantage",
           "title": "Where Could a Quantum Computer Help?",
           "level": "Graduate",
-          "summary": "The whole bill of a quantum computation: load, compute, read, repeat. When a better method on a slower machine pays, and what this means for turbulence and for hot air.",
+          "summary": "The whole bill of a quantum computation: load, compute, read, repeat. When a better method on a slower machine pays, and what this means for turbulence, for sound and for hot air.",
           "description": "Realistic quantum advantage in fluid dynamics: notes and slides to write on, live figures, practice problems with worked solutions, a playground and a Colab notebook. The cost of loading and reading data, break-even times, the Reynolds number scaling of published estimates, and the problems where an advantage is realistic.",
           "playground": "race-to-advantage",
           "notebook": "notebooks/quantum-advantage.ipynb",

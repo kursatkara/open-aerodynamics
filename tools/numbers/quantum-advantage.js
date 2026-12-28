@@ -12,6 +12,8 @@ module.exports = ({ QC, near, num, shown, answers, FIG }) => {
   // crossing of the two curves
   const cross = (p, tq, tc) => { let a = 0, b = 60; const d = x => x + log10(tc) - (x / p + log10(tq)); for (let i = 0; i < 200; i++) { const m = (a + b) / 2; if (d(m) > 0) b = m; else a = m; } return [10 ** a, 10 ** (a + log10(tc))]; }, tq = 100 * 170e-6, tc = 33e-9;
   { const [N, t] = cross(2, tq, tc); shown('q.h', t / 3600); shown('q.n', N / 1e11); shown('q.calls', sqrt(N) / 1e5); shown('c.s', cross(3, tq, tc)[1]); shown('k.d', cross(2, tq, tc / 1000)[1] / 86400); near(cross(3, tq, tc / 1000)[1] / 60, 6, 0.5, 'six minutes'); }
+  // sound: total times written out, ordinary n^4 evaluations for n points per direction, quantum n steps of 314 runs
+  { const run = 314.159 * 0.017, q = (tq2, n) => tq2 * n, o = n => n ** 4 * 33e-12, side = tq2 => { let a = 1, b = 1e6; for (let i = 0; i < 100; i++) { const m = (a + b) / 2; if (o(m) > q(tq2, m)) b = m; else a = m; } return a; }, n = side(run); near(num('s.m'), n, 60, 'points per direction'); shown('s.h', q(run, n) / 3600); shown('s.d', q(10 * run, side(10 * run)) / 86400); shown('s.y', cross(2, run, 33e-12)[1] / year / 1000); }
   shown('pen', 1e21 / 1e4 / 1e6 / year / 1000); shown('g', 10 ** 0.31); shown('g8', 10 ** (8 * 0.31));
   near(2.25 - 1.936, 0.31, 0.006, 'two dimensions'); near(3 - 2.69, 0.31, 1e-9, 'three dimensions');
   answers([[2 ** 24 / 1e6, 2 ** 24 / 1e6 * 4e4 / 86400], [2, 100 / sqrt(10)], cross(2, 1e-3, 1e-8).reverse().map((x, i) => i ? x / 1e9 : x), [cross(2, 1e-3, 1e-11)[1] / 3600, cross(3, 1e-3, 1e-11)[1]], [10 ** (16 / 3), 6 / 0.31], [1e5 / 3600, 1]], 1e-3);
