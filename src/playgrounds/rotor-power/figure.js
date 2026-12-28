@@ -19,6 +19,14 @@
     play: {
       about: 'Fly a drone from hover to cruise, see where its power goes and how long the battery lasts.', still: true, glide: ['V', 'C', 'm', 'R'],
       runs: [{ name: 'Speed up', path: () => [{ set: { V: 0 }, s: 0 }, { set: { V: 25 }, s: 9 }] }, { name: 'Sink into the wake', path: () => [{ set: { V: 0, C: 0 }, s: 0 }, { set: { C: -8 }, s: 7 }, { set: { C: 0 }, s: 1 }] }],
+      challenge: {
+        ask: 'A drone of 1.5 kg with four rotors hovers for less than half an hour. It has to watch a site for 45 minutes and pass through a door. Change the rotors and the battery.',
+        given: ['V', 'C', 'm', 'n', 'f'],
+        goals: (v, f) => [{ say: 'Hover for at least 45 min', is: `${fx(f.out.min, 0)} min`, ok: f.out.min >= 45 }, { say: 'Battery at most 38% of the mass', is: `${fx(v.b, 0)}%`, ok: v.b <= 38 }, { say: 'Rotor radius at most 0.16 m', is: `${fx(v.R, 2)} m`, ok: v.R <= 0.16 }],
+        hint: 'Two changes are allowed, and neither is enough alone. How does the power in hover depend on the radius when the weight stays the same?',
+        solution: [{ R: 0.16, b: 38 }],
+        then: 'The total mass is fixed here, so the time grows in proportion to the battery. The induced power falls like one over the radius, because a large rotor moves more air more slowly. This is why drones for long flights have large rotors that turn slowly.'
+      },
       steps: [
         { name: 'Larger rotors', ask: 'We double the radius of the rotors of this drone and keep its mass. What happens to the power in hover?', pick: ['It doubles', 'It stays the same', 'It falls to about half'], right: 2, from: CAM, set: { ...CAM, R: 0.24 }, vs: true, then: 'It falls from 130 W to 65 W, exactly half. The disk area is four times as large, so the induced velocity halves. The tip speed halves too, and with it the profile power.' },
         { name: 'More weight', ask: 'The drone picks up a load that doubles its mass. By which factor does the power in hover grow?', pick: ['1.4', '2', '2.8'], right: 2, from: CAM, set: { ...CAM, m: 3 }, vs: true, then: 'By 2.8, which is 2 to the power 3/2. The thrust doubles, and the induced velocity grows with the square root of 2.' },
@@ -41,7 +49,7 @@
       { when: (v, f) => f.out.vt < 25 && f.out.mu <= 0.5, say: (v, f) => `The rotors are very large for this weight: the blade tips move at only ${fx(f.out.vt, 0)} m/s. The figure counts no extra mass for large blades and gives slow blades the same drag coefficient as fast ones, so the power is too low and the flight time too long.` },
       { when: (v, f) => f.out.ring, say: 'The drone sinks into its own wake: vortex ring state. The thrust becomes unsteady, momentum theory fails, and the numbers are only a rough guide.' }],
     make(f, v) {
-      const S = solve(v), Q = v.ref && solve(v.ref), q = S.now; f.out = { vt: q.vt, M: (q.vt + abs(q.X)) / SOUND, mu: v.V / q.vt, drag: 0.5 * RHO * v.V * v.V * v.f / (v.m * G0), ring: q.ring && q.P > 0 }; const cx = 350, cy = 250, L = 150, al = q.al, co = cos(al), si = sin(al), P = (a, b) => [cx + a * co - b * si, cy - a * si - b * co];      // a along the disk (to the rear), b along the thrust
+      const S = solve(v), Q = v.ref && solve(v.ref), q = S.now; f.out = { vt: q.vt, M: (q.vt + abs(q.X)) / SOUND, mu: v.V / q.vt, drag: 0.5 * RHO * v.V * v.V * v.f / (v.m * G0), ring: q.ring && q.P > 0, min: S.t === null ? 0 : S.t / 60 }; const cx = 350, cy = 250, L = 150, al = q.al, co = cos(al), si = sin(al), P = (a, b) => [cx + a * co - b * si, cy - a * si - b * co];      // a along the disk (to the rear), b along the thrust
       f.text(60, 40, 'One rotor from the side, flight to the left', { at: 0, size: 28 });
       // slipstream: velocities relative to the drone, air comes from the left with V and from above with C
       const u0 = q.X, vh = q.vh, path = a => { let x = a, z = 0; const o = [[a, 0]], down = q.N + q.vi, h = 0.03; for (let i = 0; i < 90; i++) { const s = i * h, g = 1 + s / sqrt(1 + s * s), w = q.N + q.vi * g, sp = hypot(u0, w) || 1e-6; const c = a / sqrt(abs(g) || 1); x = c + (u0 / (abs(w) < 0.15 * vh ? 0.15 * vh : w)) * -z; z -= h * w / max(sp, 0.3 * vh); o.push([x, z]); if (z < -2.2 || x > 3.4 || z > 1.3) break; } return o; };

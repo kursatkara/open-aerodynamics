@@ -18,13 +18,16 @@ const TS = (() => {
   }
   /* first minor at the wall for complex α and ω */
   function wall(m, R, al, om) {
-    const { U, W, h } = base(m), n = (U.length - 1) >> 1, a2 = mul(al, al), a4 = mul(a2, a2), iaR = [-al[1] * R, al[0] * R], iwR = [-om[1] * R, om[0] * R], AR = [], AI = [], BR = [], BI = [];
-    for (let j = 0; j < U.length; j++) { const q = sub([iaR[0] * U[j], iaR[1] * U[j]], iwR), b = plus(plus(a4, mul(a2, q)), [iaR[0] * W[j], iaR[1] * W[j]]); AR.push(2 * a2[0] + q[0]); AI.push(2 * a2[1] + q[1]); BR.push(b[0]); BI.push(b[1]); }
-    const g = root(sub(plus(a2, iaR), iwR)), s = [-al[0] - g[0], -al[1] - g[1]], p = mul(al, g), ps = mul(p, s), s2 = sub(mul(s, s), p), p2 = mul(p, p);
-    let y = [1, 0, ...s, ...s2, ...p, ...ps, ...p2];
-    const d = (y, j) => { const ar = AR[j], ai = AI[j], br = BR[j], bi = BI[j], o = [y[2], y[3], y[4] + y[6], y[5] + y[7], y[8] + ar * y[2] - ai * y[3], y[9] + ar * y[3] + ai * y[2], y[8], y[9], y[10] + ar * y[6] - ai * y[7] + br * y[0] - bi * y[1], y[11] + ar * y[7] + ai * y[6] + br * y[1] + bi * y[0], br * y[2] - bi * y[3], br * y[3] + bi * y[2]]; for (let k = 0; k < 12; k += 2) { const a = y[k], b = y[k + 1]; o[k] = -(o[k] - s[0] * a + s[1] * b); o[k + 1] = -(o[k + 1] - s[0] * b - s[1] * a); } return o; };
-    const H = 2 * h, go = (y, k, c) => y.map((v, i) => v + c * k[i]);
-    for (let i = 0; i < n; i++) { const k = d(y, 2 * i), l = d(go(y, k, H / 2), 2 * i + 1), q = d(go(y, l, H / 2), 2 * i + 1), t = d(go(y, q, H), 2 * i + 2); y = y.map((v, j) => v + H / 6 * (k[j] + 2 * l[j] + 2 * q[j] + t[j])); }
+    const { U, W, h } = base(m), n = (U.length - 1) >> 1, a2 = mul(al, al), a4 = mul(a2, a2), iaR = [-al[1] * R, al[0] * R], iwR = [-om[1] * R, om[0] * R], [AR, AI, BR, BI] = [0, 0, 0, 0].map(() => new Float64Array(U.length));
+    for (let j = 0; j < U.length; j++) { const q0 = iaR[0] * U[j] - iwR[0], q1 = iaR[1] * U[j] - iwR[1]; AR[j] = 2 * a2[0] + q0; AI[j] = 2 * a2[1] + q1; BR[j] = a4[0] + (a2[0] * q0 - a2[1] * q1) + iaR[0] * W[j]; BI[j] = a4[1] + (a2[0] * q1 + a2[1] * q0) + iaR[1] * W[j]; }
+    const g = root(sub(plus(a2, iaR), iwR)), s = [-al[0] - g[0], -al[1] - g[1]], [s0, s1] = s, p = mul(al, g), ps = mul(p, s), s2 = sub(mul(s, s), p), p2 = mul(p, p);
+    const y = Float64Array.from([1, 0, ...s, ...s2, ...p, ...ps, ...p2]), [k, l, q, t, z] = [0, 0, 0, 0, 0].map(() => new Float64Array(12)), H = 2 * h;
+    const d = (y, j, o) => {
+      const ar = AR[j], ai = AI[j], br = BR[j], bi = BI[j]; o[0] = y[2]; o[1] = y[3]; o[2] = y[4] + y[6]; o[3] = y[5] + y[7]; o[4] = y[8] + ar * y[2] - ai * y[3]; o[5] = y[9] + ar * y[3] + ai * y[2]; o[6] = y[8]; o[7] = y[9];
+      o[8] = y[10] + ar * y[6] - ai * y[7] + br * y[0] - bi * y[1]; o[9] = y[11] + ar * y[7] + ai * y[6] + br * y[1] + bi * y[0]; o[10] = br * y[2] - bi * y[3]; o[11] = br * y[3] + bi * y[2];
+      for (let k = 0; k < 12; k += 2) { const a = y[k], b = y[k + 1]; o[k] = -(o[k] - s0 * a + s1 * b); o[k + 1] = -(o[k + 1] - s0 * b - s1 * a); }
+    }, go = (k, c) => { for (let i = 0; i < 12; i++) z[i] = y[i] + c * k[i]; return z; };
+    for (let i = 0; i < n; i++) { d(y, 2 * i, k); d(go(k, H / 2), 2 * i + 1, l); d(go(l, H / 2), 2 * i + 1, q); d(go(q, H), 2 * i + 2, t); for (let j = 0; j < 12; j++) y[j] += H / 6 * (k[j] + 2 * l[j] + 2 * q[j] + t[j]); }
     return [y[0], y[1]];
   }
   /* zero of a complex function by the secant rule */

@@ -19,6 +19,11 @@
      glide    the only values that a question or the tutorial changes little by little; the others are then set at once
      carry    (v, was) => v, for what depends on the values before, such as whether a tunnel has started
      still    true when there are no moving tracers
+     challenge  goals to reach: { ask, given, from, goals, hint, solution, then }; ask = the task in words, given = the names of the values that stay as they
+              are, from = the values it begins with, where they differ from the first ones, goals(v, f) => [{ say, is, ok }] = each goal, the present
+              value as text, and whether it is reached (from the numbers in f.out, never from the printed ones), hint = one step toward the method,
+              solution = [set, ...], values to go to one after the other, then = the explanation. The goals are not reached at the beginning
+              and are reached with the solution; tools/check-playgrounds.js tests both
    limits: [{ when(v, f), say }] beside params holds the warnings that depend on the state. when() sees the values and the Fig after make(),
    so make() may leave results in f.out for it. say is a text or (v, f) => text. The page shows them under the result, and warn in the result
    of build() holds them. src/playgrounds/text.json holds what the model line leaves out and what the results were compared with.
@@ -276,7 +281,7 @@ const Play = (function () {
     if (t.play && values && values.ref) { v.ref = read(values.ref); v.tag = values.tag === 'A' ? 'A' : 'B'; }      // a second case, to compare with
     const f = new Fig(held), note = t.make(f, v), warn = (t.limits || []).filter(l => l.when(v, f)).map(l => (typeof l.say === 'function' ? l.say(v, f) : l.say));
     const fields = (f.fields || []).map(q => { const p = t.params.find(p => p.name === q.name); return { lo: p.lo, hi: p.hi, step: p.step, whole: p.whole, value: v[q.name], set: x => ({ [q.name]: x }), ...q }; });
-    return { marks: f.m, note, v, held: f.next, flow: f.flow, tip: f.tip, handles: f.handles, facts: f.facts, model: f.model, warn, fields, data: f.data || [] };
+    return { marks: f.m, note, v, held: f.next, flow: f.flow, tip: f.tip, handles: f.handles, facts: f.facts, model: f.model, warn, goals: t.play && t.play.challenge ? t.play.challenge.goals(v, f) : [], fields, data: f.data || [] };
   }
   // In place of a figure whose values the theory does not cover: a frame as large as the usual figure, with the values and the reason.
   function refuse(id, values, message, widthOf) {
@@ -580,8 +585,15 @@ const WAKE = (() => {
   }
   const part = (x, c) => WAKE.part(x, c), peak = g => g.reduce((a, b) => max(a, abs(b)), 1e-12), BASE = { t: 10, r: 2, j: 1, m: 40, dt: 0.5, noise: 0, show: 'v', mean: false };
   const flow = v => { const x = Z.at(v.t); if (v.mean) for (let i = 0; i < x.length; i++) x[i] += Z.mean[i]; return x; }, built = (S, v, x) => { const R = range(min(v.r, S.rank), i => i); return R.length ? NU.mix(R.map(S.U), R.map(i => NU.dot(S.U(i), x))) : x.map(() => 0); };
-  const miss = (S, v) => { let e = 0, s = 0; for (let k = 0; k < 24; k++) { const x = flow({ ...v, t: k / 24 / Z.St }), y = built(S, v, x), p = v.mean ? size : 0; s += NU.dot(x, x) - p; for (let i = 0; i < x.length; i++) e += (x[i] - y[i]) ** 2; } return sqrt(e / s); };      // over one period, in parts of the fluctuation
-  const worst = (S, v) => { let e = 0; for (let k = 0; k < 24; k++) { const x = flow({ ...v, t: k / 24 / Z.St }), y = built(S, v, x); for (let i = 0; i < x.length; i += 2) e = max(e, hypot(x[i] - y[i], x[i + 1] - y[i + 1])); } return e; };      // the largest error at any point and moment, in U
+  /* The rest of the figure needs the coefficients of the flow at hundreds of moments. The flow is a sum of 12 harmonics, so each mode is multiplied once
+     with every harmonic, and a coefficient at any time is the sum of these products. */
+  const PH = range(24, k => Z.at(k / 24 / Z.St)), projected = (S, i) => { const l = S.parts || (S.parts = []); return l[i] || (l[i] = { h: Z.H.map(h => NU.dot(S.U(i), h)), mean: NU.dot(S.U(i), Z.mean) }); };
+  const coefficient = (S, i, t, mean) => { const p = projected(S, i); return p.h.reduce((s, q, k) => s + q * (k % 2 ? sin : cos)(2 * PI * (Math.floor(k / 2) + 1) * Z.St * t), mean ? p.mean : 0); };
+  // over one period: the error in parts of the fluctuation, and the largest error at any point and moment, in U
+  const errors = (S, v) => { const key = `${v.r}`; S.err = S.err || {}; if (S.err[key]) return S.err[key]; const R = range(min(v.r, S.rank), i => i), U = R.map(S.U); let e = 0, s = 0, most = 0;
+    PH.forEach((g, k) => { const x = v.mean ? g.map((q, i) => q + Z.mean[i]) : g, y = R.length ? NU.mix(U, R.map(i => coefficient(S, i, k / 24 / Z.St, v.mean))) : x.map(() => 0); s += NU.dot(x, x) - (v.mean ? size : 0); for (let i = 0; i < x.length; i += 2) { const d = (x[i] - y[i]) ** 2 + (x[i + 1] - y[i + 1]) ** 2; e += d; if (d > most) most = d; } });
+    return (S.err[key] = [sqrt(e / s), sqrt(most)]); };
+  const miss = (S, v) => errors(S, v)[0], worst = (S, v) => errors(S, v)[1];
   Play.add({
     id: 'wake-modes', name: 'Wake modes', theory: { solve, miss, worst },
     params: [num('t', 'Time tU/D', 10, 0, 24, 0.25), whole(num('r', 'Number of modes r', 2, 0, 12, 1)), whole(num('j', 'Mode shown', 1, 1, 8, 1)), whole(num('m', 'Number of snapshots', 40, 3, 60, 1)), num('dt', 'Time between snapshots, D/U', 0.5, 0.05, 8, 0.05), num('noise', 'Noise, % of the fluctuation', 0, 0, 200, 10), { name: 'show', label: 'Velocity', v: 'v', of: ['u', 'v'] }, { name: 'mean', label: 'Keep the mean in the snapshots', v: false }],
@@ -614,7 +626,7 @@ const WAKE = (() => {
       const E = f.axes({ x: 790, y: 78, w: 390, h: 250, xr: [0, 16.6], yr: [-6, 0], xt: [1, 5, 10, 15], yt: [], dx: 0, xl: '', yl: '' }), lg = q => max(-6, log10(max(q, 1e-99))); f.text(800, 36, 'Share of the energy', { at: 0, size: 26 }); [[0, '1'], [-2, '0.01'], [-4, '0.0001'], [-6, '10⁻⁶']].forEach(([a, s]) => { const q = E(0, a); f.line([q, [q[0] - 9, q[1]]], { w: 3 }).text(q[0] - 14, q[1], s, { at: 1, size: 22 }); });
       if (G) G.share.slice(0, 16).forEach((q, i) => q > 1e-6 && f.arc(E(i + 1, lg(q)), 12, 0, 6.2832, { c: GRAY, w: 3 })); S.share.slice(0, 16).forEach((q, i) => q > 1e-6 && f.dot(E(i + 1, lg(q)), { c: i < v.r ? ORANGE : K, w: i === j - 1 ? 14 : 8 }));
       // two coefficients
-      const a = v.mean ? 1 : 0, b = a + 1, O = [1420, 200], q = 56, sg = i => { const u = S.U(i); return (abs(u[at]) > 1e-3 ? u[at] : u[at - 10 * Z.nx - 1]) < 0 ? -1 : 1; }, co = (i, t) => sg(i) * sqrt(W) * NU.dot(S.U(i), flow({ ...v, t })), P = t => [O[0] + q * co(a, t), O[1] - q * co(b, t)];
+      const a = v.mean ? 1 : 0, b = a + 1, O = [1420, 200], q = 56, sg = i => { const u = S.U(i); return (abs(u[at]) > 1e-3 ? u[at] : u[at - 10 * Z.nx - 1]) < 0 ? -1 : 1; }, co = (i, t) => sg(i) * sqrt(W) * coefficient(S, i, t, v.mean), P = t => [O[0] + q * co(a, t), O[1] - q * co(b, t)];
       f.line([[O[0] - 140, O[1]], [O[0] + 140, O[1]]], { c: GRAY, w: 2 }).line([[O[0], O[1] - 130], [O[0], O[1] + 130]], { c: GRAY, w: 2 }).text(O[0] + 148, O[1] - 20, `a${'₁₂'[a]}`, { at: 1, size: 26 }).text(O[0] + 12, O[1] - 126, `a${'₂₃'[a]}`, { at: 0, size: 26 }).text(O[0], 36, 'Two coefficients', { size: 26 }); if (S.rank > b) { f.line(range(49, i => P(i / 48 / Z.St)), { c: GRAY, w: 3 }); f.dot(P(v.t), { c: ORANGE, w: 14 }); }
       // the coefficients over time
       const top = 2, A = f.axes({ x: 790, y: 430, w: 740, h: 150, xr: [0, 24], yr: [-top, top], xt: range(7, i => 4 * i), yt: [-2, 0, 2], dx: 0, dy: 0, xl: '', yl: '' }), T = range(145, i => i / 6); f.text(800, 392, 'Coefficients over time, tU/D', { at: 0, size: 26 }); [[a, ORANGE], [b, BLUE], [a + 2, RED]].forEach(([i, col], n) => { if (S.rank > i) f.within(A, T.map(t => [t, co(i, t)]), -top, top, { c: col, w: 4, dash: n === 2 ? 'dash' : undefined }).text(1300 + 70 * n, 392, `a${'₁₂₃₄'[i]}`, { at: 0, size: 26, c: col }); }); f.line([A(v.t, -top), A(v.t, top)], { c: GRAY, w: 3, dash: 'dash' });
@@ -848,13 +860,13 @@ const Find = (() => {
 
 /* =====================================================================
    The page of a playground: controls, figure, moving tracers, the equation
-   behind a point, two cases, tutorial and questions, the values in words
+   behind a point, two cases, tutorial, questions and challenge, the values in words
    and tables, the address of a case, and tables to save. The figure itself is made by the
    playground's figure.js; its format is in figures.js.
    ===================================================================== */
 (function () {
   const $ = id => document.getElementById(id), W = 1600, H = 900, { abs, min, max, hypot } = Math;
-  const game = Play.list[0], { runs = [], steps = [], lesson = [], glide } = game.play, SVG = 'http://www.w3.org/2000/svg';
+  const game = Play.list[0], { runs = [], steps = [], lesson = [], glide, challenge } = game.play, SVG = 'http://www.w3.org/2000/svg';
   const svg = $('pg_svg'), stage = $('pg_stage'), scroller = $('pg_fig'), tip = $('pg_tip'), esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'), rich = Play.words;
   const make = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.innerHTML = rich(text); return e; };
   const button = (text, fn, cls = '') => { const b = make('button', ('mini ' + cls).trim(), text); b.type = 'button'; b.onclick = fn; return b; };
@@ -891,22 +903,22 @@ const Find = (() => {
     return `<polyline points="${points(m.pts)}" style="fill:${m.fill ? 'color-mix(in srgb,' + c + ' 14%,var(--bg))' : 'none'};stroke:${c}" stroke-width="${m.w}" stroke-linejoin="round" stroke-linecap="round"${dash}/>`;
   }
   const first = Object.fromEntries(game.params.map(p => [p.name, p.v]));
-  const now = { v: { ...first }, held: [], flow: null, tip: null, handles: [], fields: [], facts: [], warn: [], bad: false };     // what is on the page
-  let run = null, next = null, mode = 'explore', dragged = null;
+  const now = { v: { ...first }, held: [], flow: null, tip: null, handles: [], fields: [], facts: [], warn: [], goals: [], bad: false };     // what is on the page
+  let run = null, next = null, mode = 'explore', dragged = null, given = null;      // given = the values that a challenge does not let change
 
   const reach = () => max(11, 13 * W / (svg.getBoundingClientRect().width || W));      // a handle is taken within 13 CSS px of its middle
   function show(v, asIs) {             // draws the figure for the values v; false when they cannot be used
-    if (game.play.carry && !asIs) v = game.play.carry(v, now.v);
+    if (given) v = { ...v, ...given }; if (game.play.carry && !asIs) v = game.play.carry(v, now.v);
     const held = now.held; let marks, note; $('pg_bad').hidden = true;
     try {
       const b = Play.build(game.id, v, widthOf, held); marks = enlarge(b.marks, v, held); note = b.note;
-      Object.assign(now, { v: b.v, held: b.held, flow: b.flow || null, tip: b.tip || null, handles: b.handles || [], fields: b.fields, data: b.data, facts: b.facts, warn: b.warn, model: b.model, bad: false });
+      Object.assign(now, { v: b.v, held: b.held, flow: b.flow || null, tip: b.tip || null, handles: b.handles || [], fields: b.fields, data: b.data, facts: b.facts, warn: b.warn, goals: b.goals, model: b.model, bad: false });
     } catch (e) {
       if (!e.theory) { $('pg_bad').innerHTML = rich(e.message + ' The figure is unchanged.'); $('pg_bad').hidden = false; return false; }
-      marks = Play.refuse(game.id, v, e.message, widthOf); note = e.message; Object.assign(now, { v, flow: null, tip: null, data: [], facts: [], warn: [], bad: true });      // the handles stay, to go back
+      marks = Play.refuse(game.id, v, e.message, widthOf); note = e.message; Object.assign(now, { v, flow: null, tip: null, data: [], facts: [], warn: [], goals: now.goals.map(q => ({ ...q, is: 'no result here', ok: false })), bad: true });      // the handles stay, to go back
     }
     svg.innerHTML = marks.map(mark).join('') + now.handles.map(h => `<circle class="reach" data-name="${h.name}" cx="${r1(h.x)}" cy="${r1(h.y)}" r="${r1(reach())}"/>`).join('') + now.handles.map(h => `<circle class="grip${dragged === h.name ? ' on' : ''}" data-name="${h.name}" cx="${r1(h.x)}" cy="${r1(h.y)}" r="11"/>`).join('');
-    $('pg_note').innerHTML = rich(note); $('pg_note').classList.toggle('playbad', now.bad); now.note = note; tell(); sync(); settle(); if (tipAt) explain(tipAt); stir(); return true;
+    $('pg_note').innerHTML = rich(note); $('pg_note').classList.toggle('playbad', now.bad); now.note = note; tell(); sync(); goals(); settle(); if (tipAt) explain(tipAt); stir(); return true;
   }
   const plain = v => { const o = { ...v }; delete o.ref; delete o.tag; return o; };
   function set(name, x) {             // one value, or an object of several
@@ -932,19 +944,20 @@ const Find = (() => {
     more.slice(extra.length).forEach(r => r.remove());
   }
   // After a pause, never while a value moves: the address of the case, and the result for a screen reader
-  function settle() { clearTimeout(rest); rest = setTimeout(() => { if (run || dragged) { settle(); return; } const t = [now.note, ...now.warn].join(' '); if (moved && t !== heard) $('pg_said').innerHTML = rich(t); heard = t; moved = true; keep(); }, 700); }
+  function settle() { clearTimeout(rest); rest = setTimeout(() => { if (run || dragged) { settle(); return; } const t = [now.note, ...now.warn, ...(given ? [reached() ? 'All goals are reached.' : `${now.goals.filter(q => q.ok).length} of ${now.goals.length} goals are reached.`] : [])].join(' '); if (moved && t !== heard) $('pg_said').innerHTML = rich(t); heard = t; moved = true; keep(); solved(); }, 700); }
 
   /* ---------- the address of a case: the values that differ from the first ones ---------- */
   const caseOf = v => { const q = new URLSearchParams(); game.params.forEach(p => { const x = v[p.name]; if (x !== first[p.name]) q.set(p.name, typeof x === 'boolean' ? +x : typeof x === 'number' ? +x.toPrecision(10) : x); }); return String(q); };
   const address = () => { const c = caseOf(now.v); return location.href.split('#')[0] + (c ? '#' + c : ''); };
-  function keep() { const c = caseOf(now.v), h = location.hash.slice(1); if (h !== c && (c || h.includes('='))) try { history.replaceState(history.state, '', c ? '#' + c : location.pathname + location.search); } catch (e) { /* the case is then not in the address; the button still gives it */ } }
+  function keep() { const c = given ? 'challenge' : caseOf(now.v), h = location.hash.slice(1); if (h !== c && (c || h.includes('=') || h === 'challenge')) try { history.replaceState(history.state, '', c ? '#' + c : location.pathname + location.search); } catch (e) { /* the case is then not in the address; the button still gives it */ } }
   function fromAddress() {           // the values in the address, each through the check of its range; null when it holds no case
     const h = location.hash.slice(1); if (!h.includes('=')) return null; const v = { ...first }, no = [];
     for (const [k, x] of new URLSearchParams(h)) { const p = game.params.find(q => q.name === k); if (!p) { no.push(`“${k.slice(0, 20)}” is not a value of this playground.`); continue; } const q = Play.value(p, x); if (q.x !== undefined) v[k] = q.x; if (q.say) no.push(p.hidden ? 'A place in the link is outside its range.' : q.say); }
     return { v, say: no.length ? `The link does not fit this playground everywhere. ${no.join(' ')}` : '' };
   }
-  function open() { const c = fromAddress(); if (!c) return false; stop(); now.held = []; jump(c.v); $('pg_link').textContent = c.say; return true; }
-  addEventListener('hashchange', () => { if (location.hash.slice(1) !== caseOf(now.v)) open(); });
+  function open() { const c = fromAddress(); if (!c) return false; stop(); if (given) pick('explore'); now.held = []; jump(c.v); $('pg_link').textContent = c.say; return true; }
+  const called = () => !!challenge && location.hash === '#challenge';
+  addEventListener('hashchange', () => { if (called()) { if (!given) pick('challenge'); } else if (location.hash.slice(1) !== caseOf(now.v)) open(); });
   $('pg_copy').onclick = async () => {
     const a = address(), done = $('pg_link'); let ok = false; done.textContent = '';
     try { await navigator.clipboard.writeText(a); ok = true; } catch (e) { const t = make('textarea', 'sr'); t.value = a; document.body.append(t); t.select(); try { ok = document.execCommand('copy'); } catch (x) { /* shown below */ } t.remove(); $('pg_copy').focus(); }
@@ -1000,7 +1013,7 @@ const Find = (() => {
     }
     fields.forEach(f => f.sync());
   });
-  $('pg_reset').onclick = () => { stop(); now.held = []; document.querySelectorAll('.playctl .playbad').forEach(e => { e.textContent = ''; }); jump({ ...first }); $('pg_link').textContent = ''; };
+  $('pg_reset').onclick = () => { if (given) { attempt(); return; } stop(); now.held = []; document.querySelectorAll('.playctl .playbad').forEach(e => { e.textContent = ''; }); jump({ ...first }); $('pg_link').textContent = ''; };
 
   /* ---------- runs: through [{ set, s }], to the values set in s seconds ---------- */
   function play(path, label) {
@@ -1026,7 +1039,7 @@ const Find = (() => {
     play([...(Object.keys(n).length ? [{ set: n, s: 1.2 }] : []), { set: q.set, s: 0, asIs: !!glide }], '');
   }
 
-  /* ---------- explore, tutorial, questions ---------- */
+  /* ---------- explore, tutorial, questions, challenge ---------- */
   const say = (text, acts) => { const l = [make('p', '', text)]; if (acts) { const a = make('div', 'acts'); a.append(...acts); l.push(a); } $('pg_say').replaceChildren(...l); };
   function explore(text) { say(text || `${game.play.about} Select any part of the figure for the equation behind it.`); }
   function tutorial(i, focus) {
@@ -1048,9 +1061,21 @@ const Find = (() => {
     const picks = q.pick.map((p, k) => button(p, () => answer(k))), shown = order(q).map(k => picks[k]), see = button('Show the answer', () => answer());
     const nav = make('span', 'nav'); nav.append(make('span', 'note', 'Question'), ...others); say(q.ask, [...shown, see, nav]); if (focus) (focus === 'nav' ? others[i] : shown[0]).focus({ preventScroll: true });
   }
+  /* A challenge: goals to reach with some of the values given. The marks in the list follow the figure; the explanation comes when all goals are met and
+     the values rest, or with the solution. It stays then, so that the reader can go on and look for another way. */
+  const reached = () => now.goals.length > 0 && now.goals.every(q => q.ok); let list = null, end = null;
+  function goals() { if (list) list.replaceChildren(...now.goals.map(q => { const l = make('li', q.ok ? 'met' : ''); l.append(make('span', 'mark', q.ok ? '✓' : '○'), make('span', '', q.say), make('span', 'is', q.is)); l.firstChild.setAttribute('aria-label', q.ok ? 'reached' : 'not reached'); l.firstChild.setAttribute('role', 'img'); return l; })); }
+  function solved() { if (given && end && !end.done && reached()) { end.done = true; const p = make('p', '', ' ' + challenge.then); p.prepend(make('b', '', end.shown ? 'One solution.' : 'All goals are reached.')); end.replaceChildren(p); } }
+  function attempt() {
+    stop(); given = null; moved = true; now.held = []; const start = { ...first, ...challenge.from }; given = Object.fromEntries(challenge.given.map(k => [k, start[k]])); list = make('ul', 'goals'); list.setAttribute('aria-live', 'off'); end = make('div', 'end');
+    const help = button('Show a hint', () => { help.disabled = true; end.before(make('p', 'note', challenge.hint)); }), see = button('Show a solution', () => { end.shown = true; play(challenge.solution.map(set => ({ set, s: 1.5 })), ''); });
+    say(challenge.ask, [help, see, button('Start again', attempt)]); $('pg_say').firstChild.after(list); $('pg_say').append(end); jump(start); lock();
+  }
+  function lock() { game.params.filter(p => !p.hidden).forEach(p => { const on = !!given && p.name in given, box = $('pg_' + p.name).closest('.ctl,.check'); box.classList.toggle('given', on); box.querySelectorAll('input,select').forEach(e => { e.disabled = on; }); }); }
+  if (challenge) { const b = make('button', '', 'Challenge'); b.type = 'button'; b.dataset.mode = 'challenge'; b.setAttribute('aria-pressed', 'false'); $('pg_modes').append(b); }
   function pick(m) {
-    stop(); mode = m; document.querySelectorAll('#pg_modes button').forEach(b => b.setAttribute('aria-pressed', b.dataset.mode === m)); noTip();
-    if (m === 'explore') { if (now.v.ref) jump(plain(now.v)); explore(); } else if (m === 'tutorial') tutorial(0); else question(0);
+    stop(); mode = m; if (given) { given = list = end = null; lock(); } document.querySelectorAll('#pg_modes button').forEach(b => b.setAttribute('aria-pressed', b.dataset.mode === m)); noTip();
+    if (m === 'explore') { if (now.v.ref) jump(plain(now.v)); explore(); } else if (m === 'tutorial') tutorial(0); else if (m === 'challenge') attempt(); else question(0);
   }
   document.querySelectorAll('#pg_modes button').forEach(b => { b.onclick = () => pick(b.dataset.mode); });
 
@@ -1104,6 +1129,6 @@ const Find = (() => {
   }
 
   /* ---------- first paint, and again once the font that sets the widths is there ---------- */
-  fit(); explore(); if (!open()) show(now.v); addEventListener('resize', () => svg.querySelectorAll('.reach').forEach(c => c.setAttribute('r', r1(reach())))); window.PlayPage = { game, now, show, pick, question, tutorial, explain, noTip, address };      // for the checks in tools/
+  fit(); explore(); if (!open()) show(now.v); if (called()) pick('challenge'); addEventListener('resize', () => svg.querySelectorAll('.reach').forEach(c => c.setAttribute('r', r1(reach())))); window.PlayPage = { game, now, show, pick, question, tutorial, explain, noTip, address };      // for the checks in tools/
   if (document.fonts && document.fonts.load) document.fonts.load('100px "Source Sans 3"', 'ABab01θρ').then(() => { if (!run) show(now.v, true); });
 })();

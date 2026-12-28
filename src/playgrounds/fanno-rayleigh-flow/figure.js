@@ -71,7 +71,10 @@
       f.text(1206, 438, 'T/T_1', { at: 0, size: 26 }).text(1520, 838, '(s − s_1)/c_p', { at: 1, size: 26 }).line(fit(all), { c: GRAY, w: 3 });
       if (D.xs == null) f.line(fit(path), { c: ORANGE, w: 6 }); else { const k = D.pts.findIndex(q => q.s * v.w > D.xs); f.line(fit(path.slice(0, k)), { c: ORANGE, w: 6 }).line(fit([path[k - 1], path[k]]), { c: RED, w: 4, dash: 'dash' }).line(fit(path.slice(k)), { c: ORANGE, w: 6 }); }
       const one = R(smax, Lc.T(1) * Tm); f.dot(one, { c: K, w: 7 }).text(one[0] - 14, one[1] + (D.fric ? 0 : -26), 'M = 1', { at: 1, size: 22, halo: true }); f.dot(R(0, 1), { c: GREEN, w: 12 }).dot(R(...path[path.length - 1]), { c: ORANGE, w: 12 });
-      f.handles = [{ name: 'w', x: px(1), y: Y, to: x => +(Math.round(50 * max(0, min(5, v.w * (x - X0) / W))) / 50).toFixed(2) }]; if (v.w < 0.05) f.handles[0].to = x => +(max(0, x - px(1) + 60) / 300).toFixed(2);
+      // the duct is drawn with one length for every w, so w has a scale of its own below the duct; the red mark is where the flow chokes
+      const scale = w => 390 + 100 * w, SY = 284; f.text(px(0), SY, D.fric ? 'Friction 4fL/D' : 'Heat q/(c_pT_{0,1})', { at: 0, size: 24, c: ORANGE }).line([[scale(0), SY], [scale(5), SY]], { w: 4, c: GRAY }); range(6, i => i).forEach(w => f.line([[scale(w), SY - 8], [scale(w), SY + 8]], { w: 3, c: GRAY }));
+      if (D.room <= 5) f.line([[scale(D.room), SY - 15], [scale(D.room), SY + 15]], { w: 6, c: RED }).text(scale(5) + 24, SY, 'red: just choked', { at: 0, size: 22, c: RED });
+      f.handles = [{ name: 'w', x: scale(v.w), y: SY, to: x => +(Math.round(50 * max(0, min(5, (x - scale(0)) / 100))) / 50).toFixed(2) }];
       // what a tap explains
       const N = (x, d = 3) => n(x, d), M1 = D.M1, M2 = D.out.M;
       const state = (q, name) => ({ title: name, tex: D.fric ? tx`M=${N(q.M)},\qquad\frac{T}{T_1}=\frac{1+0.2M_1^2}{1+0.2M^2}=${N(q.T)}\\ \frac{p}{p_1}=\frac{M_1}{M}\sqrt{\frac{T}{T_1}}=${N(q.p)}` : tx`M=${N(q.M)},\qquad\frac{p}{p_1}=\frac{1+1.4M_1^2}{1+1.4M^2}=${N(q.p)}\\ \frac{T}{T_1}=\left(\frac{p}{p_1}\cdot\frac{M}{M_1}\right)^2=${N(q.T)}`, say: D.fric ? 'No heat passes the wall, so the total temperature stays. Mass flow and energy give the two ratios.' : 'No friction, so p + ρV² stays the same. With the mass flow this gives the two ratios.' });

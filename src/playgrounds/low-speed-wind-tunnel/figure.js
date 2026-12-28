@@ -57,7 +57,7 @@
       if (old && (old.a !== v.a || old.code !== v.code)) { const b = rad(old.a); f.line(C.foil(old.code).outline(100).map(([x, y]) => [nose + c * (0.25 + (x - 0.25) * cos(b) + y * sin(b)), Y - c * (y * cos(b) - (x - 0.25) * sin(b))]), OLD); }
       f.line(side(-1), { w: 7 }).line(side(1), { w: 7 }).line(out, BODY);
       f.line([[X[4] + 26, Y - h3 + 8], [X[4] + 26, Y + h3 - 8]], { w: 9, c: GRAY }).line([[X[4] + 26, Y], [X[4] + 50, Y]], { w: 14, c: GRAY }).text(X[4] + 26, Y + h3 + 32, 'Fan', { size: 26 });
-      f.text(X[1] / 2 + 30, Y - h1 - 30, 'Settling chamber', { size: 26 }).text((X[2] + X[3]) / 2, Y - h - 34, 'Test section', { size: 26 }).text((X[3] + X[4]) / 2 + 20, Y - h3 - 30, 'Diffuser', { size: 26 });
+      const low = Y - h1 - 30 < 20; f.text(low ? X[1] + 70 : X[1] / 2 + 30, low ? 20 : Y - h1 - 30, 'Settling chamber', { at: low ? 0 : 0.5, size: 26 }).text((X[2] + X[3]) / 2, Y - h - 34, 'Test section', { size: 26 }).text((X[3] + X[4]) / 2 + 20, Y - h3 - 30, 'Diffuser', { size: 26 });
       f.text(64, Y + h1 + 32, 'A_1, V_1', { at: 0, size: 26 }).text(X[3] - 12, Y + h + 32, 'A_2, V_2', { at: 1, size: 26 });
       // the U-tube: water stands higher on the side of the lower pressure
       const l = 200, r = 330, top = 455, bot = 800, px = 0.34 * s.mm, mid = 630, col = [[l, mid + px / 2], [r, mid - px / 2]], w = 15;

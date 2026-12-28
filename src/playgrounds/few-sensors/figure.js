@@ -19,6 +19,14 @@
       about: 'Drag the sensors in the wake of a cylinder, or choose one and type its place, and watch how well the whole flow is rebuilt from their few readings.', still: true, glide: ['t', 's'],
       fields: 'pick', carry: v => ({ ...v, p: round(v.p), r: round(v.r), t: round(v.t / DT) * DT, pick: +v.pick.slice(-1) > round(v.p) ? `Sensor ${round(v.p)}` : v.pick }),
       runs: [{ name: 'Let time run', path: () => [{ set: { t: 0 }, s: 0 }, { set: { t: END }, s: 12 }] }, { name: 'Add noise', path: v => [{ set: { s: 0 }, s: 0 }, { set: { s: 20 }, s: 6 }, { set: { s: v.s }, s: 0.5 }] }],
+      challenge: {
+        ask: 'Four sensors with 5% noise stand at poor places. Move them until they rebuild the wake with a mean error of 30% or less.',
+        given: ['p', 'r', 's', 'place', 'how'], from: { p: 4, r: 4, s: 5, place: 'By hand', how: METHODS[0] },
+        goals: (v, f) => [{ say: 'Mean error at most 30%', is: pc(f.out.mean), ok: f.out.mean <= 0.3 }],
+        hint: 'Watch the amplification of the noise. It is large when two sensors tell nearly the same. Modes 1 and 2 are strong on the center line, modes 3 and 4 above and below it.',
+        solution: [{ x0: 30, y0: 10, x1: 34, y1: 22, x2: 40, y2: 16, x3: 46, y3: 10 }],
+        then: 'Good places see all four modes, and see them differently: at different distances from the center line, and at different phases of the wave. Most of the error then comes from the modes left out, and not from the noise. The choice “Chosen by QR” finds such places by calculation.'
+      },
       steps: [
         { name: 'How many sensors?', ask: 'Two modes hold 95% of the energy. We rebuild with these two. How many sensors are needed at least?', pick: ['1', '2', '20'], right: 1, from: { ...BASE, p: 1, r: 2 }, set: { ...BASE, p: 2, r: 2 }, vs: true, then: 'Two, one for each unknown coefficient. The error falls from 74% to 26% on average, and the two modes left out are the reason that it is not lower.' },
         { name: 'A blind spot', ask: 'Eight sensors on the center line, four modes, no noise. The error with two modes is 23%. What do modes 3 and 4 add?', pick: ['Much less error', 'Nothing'], right: 1, from: { ...BASE, p: 8, r: 2, s: 0, place: 'On the center line' }, set: { ...BASE, p: 8, r: 4, s: 0, place: 'On the center line' }, vs: true, then: 'Nothing. On the center line v′ of modes 3 and 4 is zero, for reasons of symmetry. Sensors off the line see them.' },
@@ -37,6 +45,7 @@
     },
     make(f, v) {
       const W = solve(v), G = v.ref && solve(v.ref), q = round(v.t / DT), k = 60, X0 = 60, Y = [62, 346, 630], x = Z.at(q * DT), y = NU.mix(S.modes.slice(0, v.r), W.a[q]), put = y0 => (a, b) => [X0 + a * Z.h * k, y0 + (Z.ny - 1 - b) * Z.h * k * 0.95];
+      f.out = { mean: W.mean };
       const field = (g, y0, title) => { f.text(X0, y0 - 24, title, { at: 0, size: 26 }); NU.paint(f, g, Z.nx, Z.ny, put(y0), 0.6); f.colorKey(500, y0 - 20, NU.tones('bg'), [[1, fx(-0.9 * (0.6), 2)], [5.5, '0'], [10, fx(0.9 * (0.6), 2)]], { w: 160, h: 12, size: 18 }); const body = range(33, i => [X0 + k + k / 2 * Math.cos(i * Math.PI / 16), y0 + 1.9 * k - 0.475 * k * Math.sin(i * Math.PI / 16)]); f.line(body, { c: 'bg', w: 0.1, area: true }).line(body, { c: K, w: 3 }); f.line([[X0, y0], [X0 + 10 * k, y0], [X0 + 10 * k, y0 + 3.8 * k], [X0, y0 + 3.8 * k], [X0, y0]], { c: GRAY, w: 2 }); };
       field(Z.part(x, 1), Y[0], `The flow at tU/D = ${fx(v.t, 2)}, and ${v.p} sensor${v.p > 1 ? 's' : ''}`); field(Z.part(y, 1), Y[1], `Rebuilt with ${v.r} mode${v.r > 1 ? 's' : ''}`); field(Z.part(x.map((z, i) => y[i] - z), 1), Y[2], 'Rebuilt minus flow');
       if (G && JSON.stringify(G.P) !== JSON.stringify(W.P)) G.P.forEach(o => f.arc(put(Y[0])(...o), 12, 0, 6.2832, { c: GRAY, w: 3 })); W.P.forEach((o, i) => { const q = put(Y[0])(...o); f.dot(q, { c: K, w: 10 }).text(q[0] + 16, q[1] - 20, String(i + 1), { at: 0, size: 24, halo: true }); });

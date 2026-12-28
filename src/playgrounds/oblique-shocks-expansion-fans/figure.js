@@ -36,6 +36,14 @@
         { name: 'Sweep the first turn', path: v => [{ set: { t1: -25, t2: 0 }, s: 1 }, { set: { t1: Math.floor(2 * deg(C.turn(v.M, C.betaMax(v.M)))) / 2 }, s: 7 }, { set: { t1: v.t1, t2: v.t2 }, s: 1.5 }] },
         { name: 'Raise the Mach number', path: v => [{ set: { M: 1.6 }, s: 1 }, { set: { M: 5 }, s: 6 }, { set: { M: v.M }, s: 1.5 }] }
       ],
+      challenge: {
+        ask: 'An engine inlet at Mach 3 has to raise the pressure of the air four times and keep its total pressure. You have two corners.',
+        given: ['M'], from: { M: 3, t1: 19.5, t2: 0 },
+        goals: (v, f) => [{ say: 'Pressure p₃/p₁ at least 4', is: fx(f.out.p, 2), ok: f.out.p >= 4 }, { say: 'Total pressure kept, at least 92.5%', is: `${fx(100 * f.out.left, 1)}%`, ok: f.out.left >= 0.925 }],
+        hint: 'One corner is enough for the pressure, but not for the total pressure. The loss grows with the third power of the strength of a weak shock. What does this say about one strong shock and two weaker ones?',
+        solution: [{ t1: 9.5, t2: 11.5 }],
+        then: 'The loss is smallest when both shocks are equally strong, that is, when the Mach numbers normal to them are the same. The second turn is then a little larger than the first, because the flow is slower there. Inlets of supersonic airplanes use two or more ramps for this reason.'
+      },
       steps: [
         { name: 'A faster flow', ask: 'The wall turns up by 10°. The Mach number rises from 2 to 4. What does the shock angle β do?', pick: ['It grows', 'It stays', 'It falls'], right: 2, from: { M: 2, t1: 10, t2: 0 }, set: { M: 4, t1: 10, t2: 0 }, vs: true, then: 'It falls, from 39.3° to 22.2°: the shock lies closer to the wall. It is still the stronger shock, because the normal Mach number M₁ sin β rises from 1.27 to 1.51.' },
         { name: 'One corner or two', ask: 'At M₁ = 2.5 we turn the flow by 20°: once in a single corner, once in two corners of 10°. Which way loses less total pressure?', pick: ['One corner', 'Two corners', 'Both the same'], right: 1, from: { M: 2.5, t1: 20, t2: 0 }, set: { M: 2.5, t1: 10, t2: 10 }, vs: true, then: 'Two corners: 4.0% is lost instead of 14.5%, for nearly the same final pressure. The loss grows with the third power of a weak shock’s strength, so supersonic inlets use several weak shocks.' },
@@ -54,6 +62,7 @@
     },
     make(f, v) {
       const s = solved(v), { a, b, w1, w2 } = s, old = v.ref && solved(v.ref);
+      f.out = { p: s.p3, left: s.left };
       // the wall, from the left end over the two corners to the right, moved up when it falls far
       const shape = s => { const x2 = X1 + SIDE * cos(s.a), h2 = SIDE * sin(s.a), t = tan(s.a + s.b); let x3 = FAR, h3 = h2 + t * (x3 - x2); if (h3 < -285) { h3 = min(h2, -285); x3 = x2 + (h3 - h2) / t; } if (h3 > 350) { h3 = max(h2, 350); x3 = x2 + (h3 - h2) / t; } return { x2, h2, x3, h3 }; }, g = shape(s), Y = 440 - max(0, -min(0, g.h2, g.h3)), P = (x, h) => [x, Y - h], roof = Y - TOP;
       const C2 = [g.x2, Y - g.h2], floor = x => (x < X1 ? 0 : x < g.x2 ? tan(a) * (x - X1) : g.h2 + tan(a + b) * (x - g.x2));

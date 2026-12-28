@@ -40,6 +40,14 @@
         { name: 'Sweep α', path: v => [{ set: { a: -4 }, s: 1 }, { set: { a: 10 }, s: 6 }, { set: { a: v.a }, s: 1.5 }] },
         { name: 'Lower the flap', path: v => [{ set: { d: 0 }, s: 1 }, { set: { d: 20 }, s: 6 }, { set: { d: v.d }, s: 1.5 }] }
       ],
+      challenge: {
+        ask: 'A flying wing has no tail to balance its airfoil. Give this airfoil with 2% camber lift without a moment about the quarter chord, by turning its flap.',
+        given: ['mm', 'p', 't'],
+        goals: (v, f) => [{ say: 'Lift cl at least 0.5, theory', is: fx(f.out.cl, 3), ok: f.out.cl >= 0.5 }, { say: 'Moment about c/4 zero, within 0.005, theory', is: fx(f.out.cm, 3), ok: abs(f.out.cm) <= 0.005 }],
+        hint: 'Move the angle of attack alone and watch the moment. If it does not change, something else has to cancel it.',
+        solution: [{ d: -5 }, { a: 6 }],
+        then: 'In this theory the moment about the quarter chord depends on the shape of the camber line and not on α. So the flap, turned up, removes the moment, and the angle of attack gives back the lift that this costs. Airfoils of flying wings have a trailing edge that is bent up for the same reason.'
+      },
       steps: [
         { name: 'Camber and the slope', ask: 'We add 4% camber to a symmetric airfoil. What happens to the slope of the lift curve?', pick: ['It grows', 'It stays at 2π', 'It falls'], right: 1, from: { a: 4, mm: 0, p: 0.4, d: 0, xh: 0.8, t: 12 }, set: { a: 4, mm: 4, p: 0.4, d: 0, xh: 0.8, t: 12 }, vs: true, then: 'It stays at 2π per radian. The whole line moves to the left, to an angle of zero lift of −4.15°. At α = 4° the lift coefficient doubles, from 0.44 to 0.89.' },
         { name: 'The aerodynamic center', ask: 'A cambered airfoil goes from α = 0° to 8°. In the theory, what happens to its moment about the quarter chord?', pick: ['More nose-down', 'More nose-up', 'It stays'], right: 2, from: { a: 0, mm: 2, p: 0.4, d: 0, xh: 0.8, t: 12 }, set: { a: 8, mm: 2, p: 0.4, d: 0, xh: 0.8, t: 12 }, vs: true, then: 'It stays, at −0.053. The added lift acts at the quarter chord, so that point is the aerodynamic center. With 12% thickness the panel method goes from −0.055 to −0.068 (−0.067 with many more panels).' },
@@ -59,6 +67,7 @@
     },
     make(f, v) {
       const full = v => ({ ...v, m: v.mm / 100 }), V = full(v), Vo = v.ref && full(v.ref), T = theory(V), W = panels(V), P = W.P(T.al), To = Vo && theory(Vo), Wo = Vo && panels(Vo), Po = Vo && Wo.P(To.al);
+      f.out = { cl: T.cl, cm: T.cm };
       const X0 = 150, c = 720, Y0 = 225, put = ([x, y], a = T.al) => [X0 + c * (0.25 + (x - 0.25) * cos(a) + y * sin(a)), Y0 - c * (y * cos(a) - (x - 0.25) * sin(a))], back = (x, y, a = T.al) => { const p = (x - X0) / c - 0.25, q = (Y0 - y) / c; return [0.25 + p * cos(a) - q * sin(a), p * sin(a) + q * cos(a)]; };
       const up = W.foil.outline(140).slice(70), lo = W.foil.outline(140).slice(0, 71).reverse(), at = (l, x) => { let i = 0; while (i < l.length - 2 && l[i + 1][0] < x) i++; const [a, b] = [l[i], l[i + 1]]; return a[1] + (b[1] - a[1]) * (x - a[0]) / (b[0] - a[0] || 1); }, inside = (x, y) => { const [p, q] = back(x, y); return p > 0 && p < 1 && q < at(up, p) && q > at(lo, p); };
       const vel = (x, y) => { const [u, w] = P.at(...back(x, y)), s = T.al; return [u * cos(s) + w * sin(s), -(w * cos(s) - u * sin(s))]; };

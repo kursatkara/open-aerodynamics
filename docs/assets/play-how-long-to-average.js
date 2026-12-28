@@ -19,6 +19,11 @@
      glide    the only values that a question or the tutorial changes little by little; the others are then set at once
      carry    (v, was) => v, for what depends on the values before, such as whether a tunnel has started
      still    true when there are no moving tracers
+     challenge  goals to reach: { ask, given, from, goals, hint, solution, then }; ask = the task in words, given = the names of the values that stay as they
+              are, from = the values it begins with, where they differ from the first ones, goals(v, f) => [{ say, is, ok }] = each goal, the present
+              value as text, and whether it is reached (from the numbers in f.out, never from the printed ones), hint = one step toward the method,
+              solution = [set, ...], values to go to one after the other, then = the explanation. The goals are not reached at the beginning
+              and are reached with the solution; tools/check-playgrounds.js tests both
    limits: [{ when(v, f), say }] beside params holds the warnings that depend on the state. when() sees the values and the Fig after make(),
    so make() may leave results in f.out for it. say is a text or (v, f) => text. The page shows them under the result, and warn in the result
    of build() holds them. src/playgrounds/text.json holds what the model line leaves out and what the results were compared with.
@@ -276,7 +281,7 @@ const Play = (function () {
     if (t.play && values && values.ref) { v.ref = read(values.ref); v.tag = values.tag === 'A' ? 'A' : 'B'; }      // a second case, to compare with
     const f = new Fig(held), note = t.make(f, v), warn = (t.limits || []).filter(l => l.when(v, f)).map(l => (typeof l.say === 'function' ? l.say(v, f) : l.say));
     const fields = (f.fields || []).map(q => { const p = t.params.find(p => p.name === q.name); return { lo: p.lo, hi: p.hi, step: p.step, whole: p.whole, value: v[q.name], set: x => ({ [q.name]: x }), ...q }; });
-    return { marks: f.m, note, v, held: f.next, flow: f.flow, tip: f.tip, handles: f.handles, facts: f.facts, model: f.model, warn, fields, data: f.data || [] };
+    return { marks: f.m, note, v, held: f.next, flow: f.flow, tip: f.tip, handles: f.handles, facts: f.facts, model: f.model, warn, goals: t.play && t.play.challenge ? t.play.challenge.goals(v, f) : [], fields, data: f.data || [] };
   }
   // In place of a figure whose values the theory does not cover: a frame as large as the usual figure, with the values and the reason.
   function refuse(id, values, message, widthOf) {
@@ -491,15 +496,15 @@ const TURB = (() => {
         { say: 'Now drag the end of the averaging window. How long do you need until two of three records are within 1% of 10 m/s?', set: BASE }
       ]
     },
-    make(f, v) {
-      const W = solve(v), O = v.ref && solve(v.ref), std = v.stat !== 'Mean', s0 = U * v.I / 100, base = std ? s0 : U, th = theory(v) * s0, D = max(0.1, min(4, 3.2 * max(th, W.sd * s0))), lim = f.reach(0, D), tl = v.T, P = f.axes({ x: 120, y: 90, w: 880, h: 250, xr: [0, tl], yr: [U - 3.2 * s0, U + 3.2 * s0], xt: range(5, i => tl * i / 4), yt: [U - 2 * s0, U, U + 2 * s0], dx: tl % 4 ? 1 : 0, dy: 1, xl: '', yl: '', grid: true });
+    make(f, v) {      // the axis of time is a little longer than the record, so that its end can be dragged both ways
+      const W = solve(v), O = v.ref && solve(v.ref), std = v.stat !== 'Mean', s0 = U * v.I / 100, base = std ? s0 : U, th = theory(v) * s0, D = max(0.1, min(4, 3.2 * max(th, W.sd * s0))), lim = f.reach(0, D), tl = v.T, ta = f.reach(1, 1.15 * tl), P = f.axes({ x: 120, y: 90, w: 880, h: 250, xr: [0, ta], yr: [U - 3.2 * s0, U + 3.2 * s0], xt: range(5, i => ta * i / 4), yt: [U - 2 * s0, U, U + 2 * s0], dx: ta % 4 ? 1 : 0, dy: 1, xl: '', yl: '', grid: true });
       const step = max(1, floor(W.N / 700)), dt = W.dt; f.text(120, 40, `Record ${v.rec}: wind speed, m/s`, { at: 0, size: 28 }).text(1000, 392, 'time, s', { at: 1, size: 24 });
       f.line(W.own.filter((_, i) => i % step === 0).map((u, i) => P(min(tl, i * step * dt), U + s0 * max(-3.2, min(3.2, u)))), { c: BLUE, w: 2 }).line([P(0, U), P(tl, U)], { c: GRAY, w: 2, dash: 'dash' });
       // the running value and the band
-      const Q = f.axes({ x: 120, y: 480, w: 880, h: 300, xr: [0, tl], yr: [base - lim, base + lim], xt: range(5, i => tl * i / 4), yt: [base - lim, base, base + lim], dx: tl % 4 ? 1 : 0, dy: 2, xl: '', yl: '', grid: true }), k = std ? 0.5 : 1, e = t => min(lim, k * s0 * sqrt(2 * v.ts / t)), ts = range(121, i => tl * max(0.004, (i / 120) ** 2));
+      const Q = f.axes({ x: 120, y: 480, w: 880, h: 300, xr: [0, ta], yr: [base - lim, base + lim], xt: range(5, i => ta * i / 4), yt: [base - lim, base, base + lim], dx: ta % 4 ? 1 : 0, dy: 2, xl: '', yl: '', grid: true }), k = std ? 0.5 : 1, e = t => min(lim, k * s0 * sqrt(2 * v.ts / t)), ts = range(121, i => tl * max(0.004, (i / 120) ** 2));
       f.line([...ts.map(t => Q(t, base + e(t))), ...ts.slice().reverse().map(t => Q(t, base - e(t)))], { c: 'line', area: true }).line([Q(0, base), Q(tl, base)], { c: GRAY, w: 2, dash: 'dash' }).text(120, 436, std ? 'Standard deviation up to this time, m/s' : 'Mean up to this time, m/s', { at: 0, size: 28 });
       f.within(Q, W.run.filter((_, i) => i % step === 0 || i === W.N - 1).map((u, i, l) => [i === l.length - 1 ? tl : i * step * dt, base + s0 * u]), base - lim, base + lim, { c: ORANGE, w: 4 }, y => fx(y, 1));
-      const end = Q(tl, base + max(-lim, min(lim, s0 * W.run[W.N - 1]))); f.dot(end, { c: ORANGE }); f.handles = [{ name: 'averaging time', x: end[0], y: end[1], to: x => ({ T: max(5, min(600, 5 * round((x - 120) / 880 * tl / 5))) }) }];
+      const end = Q(tl, base + max(-lim, min(lim, s0 * W.run[W.N - 1]))); f.dot(end, { c: ORANGE }); f.handles = [{ name: 'averaging time', x: end[0], y: end[1], to: x => ({ T: max(5, min(600, 5 * round((x - 120) / 880 * ta / 5))) }) }];
       // the histogram of all records
       const nb = 24, H = w => { const h = new Array(nb).fill(0); w.all.forEach(a => { const j = floor((a * (w === W ? s0 : U * v.ref.I / 100) + lim) / (2 * lim) * nb); if (j >= 0 && j < nb) h[j]++; }); return h; }, h = H(W), top = max(...h, REC * 2 * lim / nb / (th * sqrt(2 * PI))) * 1.08, G = (c, y) => [1130 + 380 * c / top, 780 - (y + lim) / (2 * lim) * 300];
       f.text(1130, 436, `The result of ${REC} records`, { at: 0, size: 28 }).line([[1130, 780], [1130, 470]], { w: 3 }).line([[1130, G(0, 0)[1]], [1530, G(0, 0)[1]]], { c: GRAY, w: 2, dash: 'dash' });
@@ -507,7 +512,7 @@ const TURB = (() => {
       f.line(range(81, i => { const y = -lim + 2 * lim * i / 80; return G(REC * 2 * lim / nb / th / sqrt(2 * PI) * exp(-y * y / 2 / th / th), y); }), { c: K, w: 3, dash: 'dash' });
       const near = W.all.filter(a => abs(a * s0) <= 0.01 * base).length / REC, x = 1130; f.text(x, 40, 'Independent values, T/(2 time scales)', { at: 0, size: 24 }).text(1530, 84, fx(v.T / 2 / v.ts, 1), { at: 1, size: 34 }).text(x, 140, 'Scatter of the records', { at: 0, size: 24 }).text(1530, 184, `${fx(W.sd * s0, 2)} m/s`, { at: 1, size: 34, c: ORANGE }).text(x, 240, 'Theory for long records', { at: 0, size: 24 }).text(1530, 284, `${fx(th, 2)} m/s`, { at: 1, size: 34, c: GRAY }).text(x, 340, 'Records within 1% of the truth', { at: 0, size: 24 }).text(1530, 384, `${fx(100 * near, 0)}%`, { at: 1, size: 34, c: near > 0.9 ? BLUE : K }).fact('Independent values, T/(2 time scales)', fx(v.T / 2 / v.ts, 1)).fact('Scatter of the records', `${fx(W.sd * s0, 2)} m/s`).fact('Theory for long records', `${fx(th, 2)} m/s`).fact('Records within 1% of the truth', `${fx(100 * near, 0)}%`);
       f.tip = (a, b) => {
-        if (a > 120 && a < 1000 && b > 470 && b < 790) { const t = max(dt, (a - 120) / 880 * tl); return { title: `After ${fx(t, 0)} s`, tex: std ? tx`\sigma_{\sigma}=\sigma_u\sqrt{\frac{T_i}{2T}}=${n(k * s0 * sqrt(2 * v.ts / t), 2)}` : tx`\sigma_{mean}=\sigma_u\sqrt{\frac{2T_i}{T}}=${n(s0 * sqrt(2 * v.ts / t), 2)}`, say: 'In m/s. Two of three records lie inside the band.', at: Q(t, base + e(t)) }; }
+        if (a > 120 && a < 1000 && b > 470 && b < 790) { const t = max(dt, min(tl, (a - 120) / 880 * ta)); return { title: `After ${fx(t, 0)} s`, tex: std ? tx`\sigma_{\sigma}=\sigma_u\sqrt{\frac{T_i}{2T}}=${n(k * s0 * sqrt(2 * v.ts / t), 2)}` : tx`\sigma_{mean}=\sigma_u\sqrt{\frac{2T_i}{T}}=${n(s0 * sqrt(2 * v.ts / t), 2)}`, say: 'In m/s. Two of three records lie inside the band.', at: Q(t, base + e(t)) }; }
         if (a > 1120 && b > 470 && b < 790) return { title: 'The histogram', tex: tx`${n(th, 2)}\ \rightarrow\ ${n(W.sd * s0, 2)}`, say: `Width in m/s: theory, then the ${REC} records.`, at: G(0.6 * top, 0) };
         if (a > 120 && a < 1000 && b < 350 && b > 90) return { title: 'The record', tex: tx`\rho=e^{-\tau/T_i},\ T_i=${n(v.ts, 1)}`, say: 'Two values lose their likeness after a few integral time scales, in s.', at: P(tl / 2, U) }; return null;
       };
@@ -733,13 +738,13 @@ const Find = (() => {
 
 /* =====================================================================
    The page of a playground: controls, figure, moving tracers, the equation
-   behind a point, two cases, tutorial and questions, the values in words
+   behind a point, two cases, tutorial, questions and challenge, the values in words
    and tables, the address of a case, and tables to save. The figure itself is made by the
    playground's figure.js; its format is in figures.js.
    ===================================================================== */
 (function () {
   const $ = id => document.getElementById(id), W = 1600, H = 900, { abs, min, max, hypot } = Math;
-  const game = Play.list[0], { runs = [], steps = [], lesson = [], glide } = game.play, SVG = 'http://www.w3.org/2000/svg';
+  const game = Play.list[0], { runs = [], steps = [], lesson = [], glide, challenge } = game.play, SVG = 'http://www.w3.org/2000/svg';
   const svg = $('pg_svg'), stage = $('pg_stage'), scroller = $('pg_fig'), tip = $('pg_tip'), esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'), rich = Play.words;
   const make = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.innerHTML = rich(text); return e; };
   const button = (text, fn, cls = '') => { const b = make('button', ('mini ' + cls).trim(), text); b.type = 'button'; b.onclick = fn; return b; };
@@ -776,22 +781,22 @@ const Find = (() => {
     return `<polyline points="${points(m.pts)}" style="fill:${m.fill ? 'color-mix(in srgb,' + c + ' 14%,var(--bg))' : 'none'};stroke:${c}" stroke-width="${m.w}" stroke-linejoin="round" stroke-linecap="round"${dash}/>`;
   }
   const first = Object.fromEntries(game.params.map(p => [p.name, p.v]));
-  const now = { v: { ...first }, held: [], flow: null, tip: null, handles: [], fields: [], facts: [], warn: [], bad: false };     // what is on the page
-  let run = null, next = null, mode = 'explore', dragged = null;
+  const now = { v: { ...first }, held: [], flow: null, tip: null, handles: [], fields: [], facts: [], warn: [], goals: [], bad: false };     // what is on the page
+  let run = null, next = null, mode = 'explore', dragged = null, given = null;      // given = the values that a challenge does not let change
 
   const reach = () => max(11, 13 * W / (svg.getBoundingClientRect().width || W));      // a handle is taken within 13 CSS px of its middle
   function show(v, asIs) {             // draws the figure for the values v; false when they cannot be used
-    if (game.play.carry && !asIs) v = game.play.carry(v, now.v);
+    if (given) v = { ...v, ...given }; if (game.play.carry && !asIs) v = game.play.carry(v, now.v);
     const held = now.held; let marks, note; $('pg_bad').hidden = true;
     try {
       const b = Play.build(game.id, v, widthOf, held); marks = enlarge(b.marks, v, held); note = b.note;
-      Object.assign(now, { v: b.v, held: b.held, flow: b.flow || null, tip: b.tip || null, handles: b.handles || [], fields: b.fields, data: b.data, facts: b.facts, warn: b.warn, model: b.model, bad: false });
+      Object.assign(now, { v: b.v, held: b.held, flow: b.flow || null, tip: b.tip || null, handles: b.handles || [], fields: b.fields, data: b.data, facts: b.facts, warn: b.warn, goals: b.goals, model: b.model, bad: false });
     } catch (e) {
       if (!e.theory) { $('pg_bad').innerHTML = rich(e.message + ' The figure is unchanged.'); $('pg_bad').hidden = false; return false; }
-      marks = Play.refuse(game.id, v, e.message, widthOf); note = e.message; Object.assign(now, { v, flow: null, tip: null, data: [], facts: [], warn: [], bad: true });      // the handles stay, to go back
+      marks = Play.refuse(game.id, v, e.message, widthOf); note = e.message; Object.assign(now, { v, flow: null, tip: null, data: [], facts: [], warn: [], goals: now.goals.map(q => ({ ...q, is: 'no result here', ok: false })), bad: true });      // the handles stay, to go back
     }
     svg.innerHTML = marks.map(mark).join('') + now.handles.map(h => `<circle class="reach" data-name="${h.name}" cx="${r1(h.x)}" cy="${r1(h.y)}" r="${r1(reach())}"/>`).join('') + now.handles.map(h => `<circle class="grip${dragged === h.name ? ' on' : ''}" data-name="${h.name}" cx="${r1(h.x)}" cy="${r1(h.y)}" r="11"/>`).join('');
-    $('pg_note').innerHTML = rich(note); $('pg_note').classList.toggle('playbad', now.bad); now.note = note; tell(); sync(); settle(); if (tipAt) explain(tipAt); stir(); return true;
+    $('pg_note').innerHTML = rich(note); $('pg_note').classList.toggle('playbad', now.bad); now.note = note; tell(); sync(); goals(); settle(); if (tipAt) explain(tipAt); stir(); return true;
   }
   const plain = v => { const o = { ...v }; delete o.ref; delete o.tag; return o; };
   function set(name, x) {             // one value, or an object of several
@@ -817,19 +822,20 @@ const Find = (() => {
     more.slice(extra.length).forEach(r => r.remove());
   }
   // After a pause, never while a value moves: the address of the case, and the result for a screen reader
-  function settle() { clearTimeout(rest); rest = setTimeout(() => { if (run || dragged) { settle(); return; } const t = [now.note, ...now.warn].join(' '); if (moved && t !== heard) $('pg_said').innerHTML = rich(t); heard = t; moved = true; keep(); }, 700); }
+  function settle() { clearTimeout(rest); rest = setTimeout(() => { if (run || dragged) { settle(); return; } const t = [now.note, ...now.warn, ...(given ? [reached() ? 'All goals are reached.' : `${now.goals.filter(q => q.ok).length} of ${now.goals.length} goals are reached.`] : [])].join(' '); if (moved && t !== heard) $('pg_said').innerHTML = rich(t); heard = t; moved = true; keep(); solved(); }, 700); }
 
   /* ---------- the address of a case: the values that differ from the first ones ---------- */
   const caseOf = v => { const q = new URLSearchParams(); game.params.forEach(p => { const x = v[p.name]; if (x !== first[p.name]) q.set(p.name, typeof x === 'boolean' ? +x : typeof x === 'number' ? +x.toPrecision(10) : x); }); return String(q); };
   const address = () => { const c = caseOf(now.v); return location.href.split('#')[0] + (c ? '#' + c : ''); };
-  function keep() { const c = caseOf(now.v), h = location.hash.slice(1); if (h !== c && (c || h.includes('='))) try { history.replaceState(history.state, '', c ? '#' + c : location.pathname + location.search); } catch (e) { /* the case is then not in the address; the button still gives it */ } }
+  function keep() { const c = given ? 'challenge' : caseOf(now.v), h = location.hash.slice(1); if (h !== c && (c || h.includes('=') || h === 'challenge')) try { history.replaceState(history.state, '', c ? '#' + c : location.pathname + location.search); } catch (e) { /* the case is then not in the address; the button still gives it */ } }
   function fromAddress() {           // the values in the address, each through the check of its range; null when it holds no case
     const h = location.hash.slice(1); if (!h.includes('=')) return null; const v = { ...first }, no = [];
     for (const [k, x] of new URLSearchParams(h)) { const p = game.params.find(q => q.name === k); if (!p) { no.push(`“${k.slice(0, 20)}” is not a value of this playground.`); continue; } const q = Play.value(p, x); if (q.x !== undefined) v[k] = q.x; if (q.say) no.push(p.hidden ? 'A place in the link is outside its range.' : q.say); }
     return { v, say: no.length ? `The link does not fit this playground everywhere. ${no.join(' ')}` : '' };
   }
-  function open() { const c = fromAddress(); if (!c) return false; stop(); now.held = []; jump(c.v); $('pg_link').textContent = c.say; return true; }
-  addEventListener('hashchange', () => { if (location.hash.slice(1) !== caseOf(now.v)) open(); });
+  function open() { const c = fromAddress(); if (!c) return false; stop(); if (given) pick('explore'); now.held = []; jump(c.v); $('pg_link').textContent = c.say; return true; }
+  const called = () => !!challenge && location.hash === '#challenge';
+  addEventListener('hashchange', () => { if (called()) { if (!given) pick('challenge'); } else if (location.hash.slice(1) !== caseOf(now.v)) open(); });
   $('pg_copy').onclick = async () => {
     const a = address(), done = $('pg_link'); let ok = false; done.textContent = '';
     try { await navigator.clipboard.writeText(a); ok = true; } catch (e) { const t = make('textarea', 'sr'); t.value = a; document.body.append(t); t.select(); try { ok = document.execCommand('copy'); } catch (x) { /* shown below */ } t.remove(); $('pg_copy').focus(); }
@@ -885,7 +891,7 @@ const Find = (() => {
     }
     fields.forEach(f => f.sync());
   });
-  $('pg_reset').onclick = () => { stop(); now.held = []; document.querySelectorAll('.playctl .playbad').forEach(e => { e.textContent = ''; }); jump({ ...first }); $('pg_link').textContent = ''; };
+  $('pg_reset').onclick = () => { if (given) { attempt(); return; } stop(); now.held = []; document.querySelectorAll('.playctl .playbad').forEach(e => { e.textContent = ''; }); jump({ ...first }); $('pg_link').textContent = ''; };
 
   /* ---------- runs: through [{ set, s }], to the values set in s seconds ---------- */
   function play(path, label) {
@@ -911,7 +917,7 @@ const Find = (() => {
     play([...(Object.keys(n).length ? [{ set: n, s: 1.2 }] : []), { set: q.set, s: 0, asIs: !!glide }], '');
   }
 
-  /* ---------- explore, tutorial, questions ---------- */
+  /* ---------- explore, tutorial, questions, challenge ---------- */
   const say = (text, acts) => { const l = [make('p', '', text)]; if (acts) { const a = make('div', 'acts'); a.append(...acts); l.push(a); } $('pg_say').replaceChildren(...l); };
   function explore(text) { say(text || `${game.play.about} Select any part of the figure for the equation behind it.`); }
   function tutorial(i, focus) {
@@ -933,9 +939,21 @@ const Find = (() => {
     const picks = q.pick.map((p, k) => button(p, () => answer(k))), shown = order(q).map(k => picks[k]), see = button('Show the answer', () => answer());
     const nav = make('span', 'nav'); nav.append(make('span', 'note', 'Question'), ...others); say(q.ask, [...shown, see, nav]); if (focus) (focus === 'nav' ? others[i] : shown[0]).focus({ preventScroll: true });
   }
+  /* A challenge: goals to reach with some of the values given. The marks in the list follow the figure; the explanation comes when all goals are met and
+     the values rest, or with the solution. It stays then, so that the reader can go on and look for another way. */
+  const reached = () => now.goals.length > 0 && now.goals.every(q => q.ok); let list = null, end = null;
+  function goals() { if (list) list.replaceChildren(...now.goals.map(q => { const l = make('li', q.ok ? 'met' : ''); l.append(make('span', 'mark', q.ok ? '✓' : '○'), make('span', '', q.say), make('span', 'is', q.is)); l.firstChild.setAttribute('aria-label', q.ok ? 'reached' : 'not reached'); l.firstChild.setAttribute('role', 'img'); return l; })); }
+  function solved() { if (given && end && !end.done && reached()) { end.done = true; const p = make('p', '', ' ' + challenge.then); p.prepend(make('b', '', end.shown ? 'One solution.' : 'All goals are reached.')); end.replaceChildren(p); } }
+  function attempt() {
+    stop(); given = null; moved = true; now.held = []; const start = { ...first, ...challenge.from }; given = Object.fromEntries(challenge.given.map(k => [k, start[k]])); list = make('ul', 'goals'); list.setAttribute('aria-live', 'off'); end = make('div', 'end');
+    const help = button('Show a hint', () => { help.disabled = true; end.before(make('p', 'note', challenge.hint)); }), see = button('Show a solution', () => { end.shown = true; play(challenge.solution.map(set => ({ set, s: 1.5 })), ''); });
+    say(challenge.ask, [help, see, button('Start again', attempt)]); $('pg_say').firstChild.after(list); $('pg_say').append(end); jump(start); lock();
+  }
+  function lock() { game.params.filter(p => !p.hidden).forEach(p => { const on = !!given && p.name in given, box = $('pg_' + p.name).closest('.ctl,.check'); box.classList.toggle('given', on); box.querySelectorAll('input,select').forEach(e => { e.disabled = on; }); }); }
+  if (challenge) { const b = make('button', '', 'Challenge'); b.type = 'button'; b.dataset.mode = 'challenge'; b.setAttribute('aria-pressed', 'false'); $('pg_modes').append(b); }
   function pick(m) {
-    stop(); mode = m; document.querySelectorAll('#pg_modes button').forEach(b => b.setAttribute('aria-pressed', b.dataset.mode === m)); noTip();
-    if (m === 'explore') { if (now.v.ref) jump(plain(now.v)); explore(); } else if (m === 'tutorial') tutorial(0); else question(0);
+    stop(); mode = m; if (given) { given = list = end = null; lock(); } document.querySelectorAll('#pg_modes button').forEach(b => b.setAttribute('aria-pressed', b.dataset.mode === m)); noTip();
+    if (m === 'explore') { if (now.v.ref) jump(plain(now.v)); explore(); } else if (m === 'tutorial') tutorial(0); else if (m === 'challenge') attempt(); else question(0);
   }
   document.querySelectorAll('#pg_modes button').forEach(b => { b.onclick = () => pick(b.dataset.mode); });
 
@@ -989,6 +1007,6 @@ const Find = (() => {
   }
 
   /* ---------- first paint, and again once the font that sets the widths is there ---------- */
-  fit(); explore(); if (!open()) show(now.v); addEventListener('resize', () => svg.querySelectorAll('.reach').forEach(c => c.setAttribute('r', r1(reach())))); window.PlayPage = { game, now, show, pick, question, tutorial, explain, noTip, address };      // for the checks in tools/
+  fit(); explore(); if (!open()) show(now.v); if (called()) pick('challenge'); addEventListener('resize', () => svg.querySelectorAll('.reach').forEach(c => c.setAttribute('r', r1(reach())))); window.PlayPage = { game, now, show, pick, question, tutorial, explain, noTip, address };      // for the checks in tools/
   if (document.fonts && document.fonts.load) document.fonts.load('100px "Source Sans 3"', 'ABab01θρ').then(() => { if (!run) show(now.v, true); });
 })();

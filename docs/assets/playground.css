@@ -14,7 +14,11 @@
 .playsay .mini.no{border-color:var(--bad);color:var(--bad);text-decoration:line-through;opacity:1}
 .playsay .mini:disabled{cursor:default}
 .playsay .mini[aria-current=true]{border-color:var(--accent);color:var(--accent);font-weight:600}
-.stage{position:relative;min-width:860px;cursor:crosshair}
+/* the goals of a challenge */
+.playsay .goals{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:3px;font-size:15.5px}.playsay .goals li{display:grid;grid-template-columns:20px minmax(0,auto) auto;justify-content:start;gap:0 8px;align-items:baseline}
+.playsay .goals .is{font-family:var(--f-num);color:var(--muted)}.playsay .goals .met .mark,.playsay .goals .met .is{color:var(--ok);font-weight:600}.playsay .end:empty{display:none}
+.playctl .given{opacity:.62}.playctl .given label::after{content:" (given)"}
+.stage{position:relative;min-width:0;cursor:crosshair}
 .fig .stage svg{min-width:0}
 .stage svg text{white-space:pre;user-select:none;-webkit-user-select:none}
 .stage canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
@@ -46,8 +50,6 @@ table.vals{display:table}
 .vals caption{text-align:left;font-weight:600;font-size:14px;padding:8px 0 4px}.vals th[scope=row]{font:inherit;color:inherit;font-weight:400}.vals td{font-family:var(--f-num);overflow-wrap:break-word}.vals th[scope=col]{font-size:13px}
 @media (min-width:1000px){.playtext{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}}
 #pg_large{display:none}
-@media (max-width:860px){.playctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}}
-@media (max-width:920px){.stage{min-width:0}}
 /* a phone: the whole figure fits the screen and stays in view while the controls move below it. One button makes it large, to scroll */
 @media (max-width:699px){
   .playlab .labmain{display:contents}.playlab .rail{gap:12px}#pg_large{display:inline-block}
@@ -55,7 +57,10 @@ table.vals{display:table}
   .playctl .ctl{display:grid;grid-template-columns:minmax(0,1fr);gap:2px}.playctl .ctl .row input[type=range]{height:32px}
 }
 @media (max-width:699px) and (min-height:560px){.playlab .fig{position:sticky;top:calc(var(--bar) + env(safe-area-inset-top));z-index:9;align-self:start;background:var(--bg);border-bottom:1px solid var(--line)}}
-@media (min-width:861px){
+/* The whole figure is always in view. A tablet held upright has room below it: there the figure has the full width and the controls stand under it. Beside
+   it they stand on a screen that is wider than high, or wide enough for both. */
+@media (max-width:860px),(max-width:1179px) and (orientation:portrait){.playctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}}
+@media (min-width:1180px),(min-width:861px) and (orientation:landscape){
   .playlab{grid-template-columns:250px minmax(0,1fr)}
   .playlab .labmain{order:2}
   .playlab .rail{order:1}

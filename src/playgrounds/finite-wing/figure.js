@@ -37,6 +37,14 @@
         { name: 'Sweep aspect ratio', path: v => [{ set: { AR: 4 }, s: 1 }, { set: { AR: 20 }, s: 6 }, { set: { AR: v.AR }, s: 1.5 }] },
         { name: 'Sweep taper', path: v => [{ set: { shape: 'Tapered', taper: 1 }, s: 1 }, { set: { taper: 0.05 }, s: 6 }, { set: { taper: v.taper }, s: 1.5 }] }
       ],
+      challenge: {
+        ask: 'A wing with aspect ratio 8 flies at CL = 0.8. Shape it by taper and twist so that it has little induced drag and still stalls near the root first, where the ailerons are not.',
+        given: ['AR', 'CL', 'shape'], from: { AR: 8, CL: 0.8, taper: 0.2, twist: 0, shape: 'Tapered', plot: 'Section lift cl' },
+        goals: (v, f) => [{ say: 'Span efficiency e at least 0.985', is: fx(f.out.e, 3), ok: f.out.e >= 0.985 }, { say: 'Largest section cl at y/b of at most 0.12', is: fx(f.out.y, 2), ok: f.out.y <= 0.12 }],
+        hint: 'The figure shows the section lift along the span. Find where it is largest. More taper moves this place outboard; what does washout, a negative twist, do?',
+        solution: [{ taper: 0.6 }, { twist: -2 }],
+        then: 'Two different curves count. The induced drag depends on the circulation, which should be close to an ellipse. The stall depends on the section lift, circulation over chord. Less taper gives the tips more chord, so that their sections work less. Then the tips carry too much circulation for an ellipse, and washout takes it from them.'
+      },
       steps: [
         { name: 'Twice the aspect ratio', ask: 'The aspect ratio goes from 6 to 12 at the same CL. What happens to the induced drag coefficient?', pick: ['It stays', 'It halves', 'It falls to a quarter'], right: 1, from: { AR: 6, taper: 0.4, twist: 0, CL: 0.5, shape: 'Tapered', plot: 'Induced angle' }, set: { AR: 12, taper: 0.4, twist: 0, CL: 0.5, shape: 'Tapered', plot: 'Induced angle' }, vs: true, then: 'It halves: CDi = CL²/(π e AR). The tips are farther apart, so the downwash on the wing is smaller.' },
         { name: 'Twice the lift', ask: 'The same wing flies at CL = 1.0 instead of 0.5. What happens to the induced drag coefficient?', pick: ['×2', '×4', '×8'], right: 1, from: { AR: 8, taper: 0.4, twist: 0, CL: 0.5, shape: 'Tapered', plot: 'Induced angle' }, set: { AR: 8, taper: 0.4, twist: 0, CL: 1, shape: 'Tapered', plot: 'Induced angle' }, vs: true, then: 'Four times. The lift doubles, and the angle by which the downwash tilts it doubles too. That is why slow flight costs induced drag.' },
@@ -55,7 +63,7 @@
     },
     make(f, v) {
       const s = wing(v), old = v.ref && wing(v.ref), mid = 540, B = 640, px = y => mid + B * y, zv = 158, ts = range(61, i => PI * (1 - i / 60)), high = ts.slice(5, 31).reduce((a, t) => (abs(s.cl(t)) > a.cl ? { cl: abs(s.cl(t)), y: abs(cos(t)) / 2 } : a), { cl: 0, y: 0 }), th = y => Math.acos(max(-1, min(1, 2 * y)));
-      f.out = high;
+      f.out = { ...high, e: s.e };
       // the wake, from behind
       f.text(60, 26, 'Far behind the wing, looking forward', { at: 0, size: 26 });
       const steps = (y, z, l) => { let q = [y, z]; const out = [q], ds = 0.006; for (let i = 0; i < l; i++) { const a = s.cross(...q), m = hypot(...a) || 1, h = [q[0] + a[0] / m * ds / 2, q[1] + a[1] / m * ds / 2], b = s.cross(...h), k = hypot(...b) || 1; q = [q[0] + b[0] / k * ds, q[1] + b[1] / k * ds]; if (abs(q[1]) > 0.165 || abs(q[0]) > 0.76) return out; out.push(q); if (i > 20 && hypot(q[0] - y, q[1] - z) < ds * 0.8) { out.push([y, z]); return out; } } return out; };

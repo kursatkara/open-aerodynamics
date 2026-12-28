@@ -187,8 +187,8 @@
       if (old && old.w1 && v.ref.M !== v.M) polar(v.ref.M, 1, 0, 0, { c: GRAY, w: 3 }); polar(v.M, 1, 0, 0, { c: RED });
       if (ok) {
         if (s.kind === CROSS) { polar(s.r3.M, s.r3.p, -v.t2, 0, { c: ORANGE }); polar(s.r2.M, s.r2.p, v.t1, 0, { c: BLUE }); } else if (wall) polar(s.r2.M, s.r2.p, v.t1, 0, { c: BLUE }); else { polar(s.r2.M, s.r2.p, v.t1, 1, { c: BLUE }); polar(s.r3.M, s.r3.p, v.t1 + v.t2, -1, { c: ORANGE }); if (s.m && s.m.tl < 0) expand(s.r3.M, s.r3.p, v.t1 + v.t2, 1, max(-s.m.tl, 0.05)); }
-        const dot = (q, name, k = 1) => { if (!q || abs(deg(q.dir)) > reachT || q.p > big) return; const p = sp(deg(q.dir), q.p); f.dot(p, { w: 11 }).text(p[0] + k * 22, p[1] - (name === '3, 4' ? 24 : -2), name, { size: 24, halo: true }); };
-        dot(s.r2, '2'); if (wall) dot(s.r3, s.r4 ? '3, 4' : '3', s.r4 ? 1.7 : -1); else { dot(s.r3, '3', s.kind === CROSS ? -1 : 1); if (s.up) dot(s.up, '4, 5', -1.8); }
+        const dot = (q, name, k = 1, up = name === '3, 4') => { if (!q || abs(deg(q.dir)) > reachT || q.p > big) return; const p = sp(deg(q.dir), q.p); f.dot(p, { w: 11 }).text(p[0] + k * 22, p[1] - (up ? 24 : -2), name, { size: 24, halo: true }); };
+        dot(s.r2, '2'); if (wall) dot(s.r3, s.r4 ? '3, 4' : '3', s.r4 ? 1.7 : -1); else { dot(s.r3, '3', s.kind === CROSS ? -1 : 1); if (s.up) { const a = sp(deg(s.up.dir), s.up.p), b = sp(deg(s.r3.dir), s.r3.p); dot(s.up, '4, 5', -1.8, abs(a[0] - b[0]) < 70 && abs(a[1] - b[1]) < 26); } }
       }
       // the table
       const some = (x, d, u = '') => (x == null ? '–' : fx(x, d) + u), ang = x => some(x == null ? null : deg(x), 1, '°');
