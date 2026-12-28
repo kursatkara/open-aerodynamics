@@ -22,6 +22,12 @@
         { name: 'Far downstream', ask: 'At Re = 50 we look at the profile 12 h behind the step. What is its highest velocity? In the inlet it is 1.5 U.', pick: ['1.5 U', '1 U', '0.75 U'], right: 2, wrong: { 0: 'That would be so if the channel had the same height. It has become twice as high.', 1: 'The same volume now flows through twice the height. So everything is halved, the peak too.' }, from: { Re: 50, x: 1 }, set: { Re: 50, x: 12 }, then: '0.75 U. The channel is twice as high, so the mean velocity is U/2, and a parabola has its peak at 1.5 times the mean.' },
         { name: 'A slow flow', ask: 'At Re = 25 viscosity rules. Is there still a bubble?', pick: ['No, the flow follows the step', 'Yes, about 1 h long'], right: 1, wrong: { 0: 'A sharp corner leaves a place that the stream does not reach, even at a low Reynolds number.' }, from: ONE, set: { Re: 25, x: 0.5 }, vs: true, then: 'Yes, 1.0 h long. Even a very slow flow leaves a small eddy in a sharp corner.' }
       ],
+      draw: [
+        { name: 'Velocity behind a step', ask: 'At a Reynolds number of 100, air flows over a step down into a channel that is twice as high. We look at the place two step heights behind the step. Draw the velocity there, to the right, at each height, upward. The step ended at y/h = 1.', set: { Re: 100, x: 2 }, up: true,
+          x: [0, 2, 'Height y/h', [[0, '0'], 0.5, [1, '1'], 1.5, [2, '2']]], y: [-0.4, 1.4, 'Velocity u/U', [0, 0.5, 1]], curve: v => solve(v).P,
+          look: [{ say: 'Near the lower wall the air flows backward.', ok: g => g.at(0.2) < -0.015 }, { say: 'The velocity is zero at both walls.', ok: g => abs(g.at(0)) < 0.12 && abs(g.at(2)) < 0.15 && g.max > 0.3 }, { say: 'The fastest air is above the height of the step.', ok: g => g.max > 0.3 && g.maxAt > 1 && g.maxAt < 1.75 }],
+          then: (t, v) => `The stream leaves the corner of the step and goes on in the upper half. Below it a bubble of air turns around, and at the wall it flows back toward the step, with up to ${fx(-100 * t.min, 0)}% of U. The stream spreads and reaches the lower wall at x/h = ${fx(solve(v).xr, 1)}. Behind this place no air flows backward.` }
+      ],
       lesson: [
         { say: 'Air enters from the left with a parabolic profile. At the edge of the step it separates.', set: { Re: 100, x: 0.2 } },
         { say: 'Below the shear layer the air circulates. Close to the floor it flows back toward the step.', set: { Re: 100, x: 1.5 } },
