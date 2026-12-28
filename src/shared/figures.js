@@ -21,6 +21,11 @@
               given = [[x, text, side, up or down]] the points that are shown beforehand, look = two or three sentences { say, ok(g, t) } that are true for
               the computed curve; ok() tests the drawing g (at(x), max, maxAt, min, minAt, mean(a, b); t = the same of the computed curve),
               generously, since nobody draws to scale, then = the explanation, words or (t, v) => words with computed numbers; before(v) = a curve that is shown at the start, dashed
+     measured published measurements to compare with: { data, set, like, ask, then }; data = an entry of measured.js: { id, who, link, what, read, cols, rows },
+              set = the values that belong to the test, like = the names of those that have to stay, since the points hold for them alone; the others are free,
+              so that the reader can look for what brings the curve closer. ask = where to look, then(v, f) = what the comparison shows, with computed
+              numbers. The page puts the points on the figure in the mode "Measured points". The values then hold test = the number of the comparison, and
+              make() finds the entry in f.test as long as the values fit, and draws it with f.points()
      lesson   the steps of the tutorial: { say, set, from, vs }
      runs     what the buttons play: { name, path(v) } gives [{ set, s }], values to go to and in how many seconds
      glide    the only values that a question or the tutorial changes little by little; the others are then set at once
@@ -55,6 +60,8 @@
               rows() = the numbers, one list for each row, about = a sentence or a list of them on symbols and signs, where the names do not say it.
               The file is <id>-<name>.csv. The name of the playground, the values of the case, the model line and the address of the case stand at the top,
               each after a #. Values are written with eight figures. A curve belongs in it as it is calculated, not as it is cut at the limits of an axis
+     f.points(P, points, { key: [x, y, text], size, c })     measured values as open circles on the axes P; those outside the axes are left out. key = the place of the
+              words that name them, 'Measured' unless given. Use it for measurements only, never for values of a model. A curve and its points share one scale
      f.data = [{ name, label, file, about, cols, rows }]   the same where a playground writes its own file name and first lines
      v.ref = the values of a second case, drawn in gray behind the one of v, with v.tag = 'A' or 'B' for the one of v
 
@@ -230,6 +237,11 @@ const Play = (function () {
       h.forEach(q => this.line(q, { w: 2.5, c: GRAY })); return this;
     }
     key(x, y, rows) { rows.forEach(([t, o], i) => this.line([[x, y + i * 40], [x + 56, y + i * 40]], o).text(x + 70, y + i * 40, t, { at: 0, size: 26, c: o.c })); return this; }
+    // measured values: open circles, the same in every figure. They lie over the curves
+    points(P, l, { key, size = 8, c = K } = {}) {
+      const [x, y, w, h] = P.box, put = q => { const p = range(17, i => [q[0] + size * cos(i * PI / 8), q[1] + size * sin(i * PI / 8)]); this.m.push({ pts: p, c: 'bg', w: 0.1, area: true, key: 'measured' }, { pts: p, c, w: 3, key: 'measured', at: q }); };
+      l.map(q => P(...q)).filter(q => q[0] > x - 1 && q[0] < x + w + 1 && q[1] > y - 1 && q[1] < y + h + 1).forEach(put); if (key) { put([key[0], key[1]]); delete this.m[this.m.length - 1].at; this.text(key[0] + size + 10, key[1], key[2] || 'Measured', { at: 0, size: 24, c, halo: true }); } return this;
+    }
     box(p, o) { return this.line([...p, p[0]], { w: 3, dash: 'dash', c: ORANGE, ...o }); }   // a control volume
     // axes with ticks; returns the function from values to slide units
     axes({ x, y, w, h, xr, yr, xt = [], yt = [], xl, yl, dx = 1, dy = 1, zero, grid, base }) {
@@ -306,6 +318,9 @@ const Play = (function () {
       rows: () => all.flatMap(([k, v, f]) => { let g = f; if (!g) { g = new Fig(); const w = { ...v }; t.make(g, w); } return [...settings(t, v).map(q => [k, 'setting', ...q]), ...g.facts.map(([n, x]) => [k, 'result', n.trim(), ...parted(x)])]; }) };
   }
 
+  // The points of a test as a file, with their source and without the values of the model
+  const tested = (t, d) => ({ name: 'measured', label: 'Measured points', file: `${t.id}-measured-${d.id}`, about: [`Playground: ${t.name}`, `Measured: ${d.who}`, `Test: ${d.what}`, d.read, `Source: ${d.link}`], cols: d.cols, rows: () => d.rows });
+
   // held: how far the axes reached before, see reach(). Gives the marks, a note, the values used and how far the axes reach now.
   function build(id, values, widthOf, held) {
     if (widthOf) measure = widthOf;
@@ -317,9 +332,12 @@ const Play = (function () {
       }); return v;
     }, v = read(values);
     if (t.play && values && values.ref) { v.ref = read(values.ref); v.tag = values.tag === 'A' ? 'A' : 'B'; }      // a second case, to compare with
-    const f = new Fig(held), note = t.make(f, v), warn = (t.limits || []).filter(l => l.when(v, f)).map(l => (typeof l.say === 'function' ? l.say(v, f) : l.say));
+    // the test whose points belong on the figure: f.test. off = the labels of the values that no longer fit it
+    const test = t.play && t.play.measured && values && t.play.measured[values.test - 1], off = test ? test.like.filter(k => (typeof v[k] === 'number' ? abs(v[k] - test.set[k]) > 1e-6 : v[k] !== test.set[k])) : []; if (test) v.test = values.test;
+    const f = new Fig(held); f.test = test && !off.length ? test : null; const note = t.make(f, v), warn = (t.limits || []).filter(l => l.when(v, f)).map(l => (typeof l.say === 'function' ? l.say(v, f) : l.say));
     const fields = (f.fields || []).map(q => { const p = t.params.find(p => p.name === q.name); return { lo: p.lo, hi: p.hi, step: p.step, whole: p.whole, value: v[q.name], set: x => ({ [q.name]: x }), ...q }; });
-    return { marks: f.m, note, v, held: f.next, flow: f.flow, tip: f.tip, handles: f.handles, facts: f.facts, model: f.model, warn, goals: t.play && t.play.challenge ? t.play.challenge.goals(v, f) : [], fields, data: [results(t, v, f), ...f.data.map(d => ({ file: `${id}-${d.name}`, about: [...head(t, v, f), ...(d.more || [])], ...d }))], parts: f.parts };
+    return { marks: f.m, note, v, held: f.next, flow: f.flow, tip: f.tip, handles: f.handles, facts: f.facts, model: f.model, warn, goals: t.play && t.play.challenge ? t.play.challenge.goals(v, f) : [], fields, data: [results(t, v, f), ...f.data.map(d => ({ file: `${id}-${d.name}`, about: [...head(t, v, f), ...(d.more || [])], ...d })), ...(f.test ? [tested(t, f.test.data)] : [])], parts: f.parts,
+      test: test ? { off: off.map(k => t.params.find(p => p.name === k)).map(p => (p.hidden ? 'the shape' : p.label.replace(/,.*| \(.*/, ''))).filter((x, i, l) => l.indexOf(x) === i), then: () => test.then(v, f) } : null };
   }
   // In place of a figure whose values the theory does not cover: a frame as large as the usual figure, with the values and the reason.
   function refuse(id, values, message, widthOf) {

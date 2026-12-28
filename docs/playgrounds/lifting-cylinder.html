@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="root" content="../">
-<meta name="build" content="9021a38bfc">
+<meta name="build" content="f3b938820c">
 <title>Lifting Cylinder Playground · Open Aerodynamics</title>
 <link rel="canonical" href="https://kursatkara.github.io/open-aerodynamics/playgrounds/lifting-cylinder.html">
 <meta name="description" content="Interactive lifting flow over a circular cylinder: streamlines, stagnation points on and off the surface, the pressure coefficient around the cylinder and the lift from the Kutta-Joukowski theorem for any circulation, free stream and radius.">
@@ -24,7 +24,7 @@
 <meta name="apple-mobile-web-app-title" content="Open Aerodynamics">
 <script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);var k=JSON.parse(localStorage.getItem("oa-look")||"{}");if(k.look)document.documentElement.setAttribute("data-look",k.look);if(k.lines)document.documentElement.setAttribute("data-lines",k.lines);}catch(e){}</script>
 <link rel="stylesheet" href="../assets/style.css?v=3b6fe6dd">
-<link rel="stylesheet" href="../assets/playground.css?v=6c819a7b">
+<link rel="stylesheet" href="../assets/playground.css?v=82e4f071">
 </head>
 <body data-part="2" data-here="Playgrounds" data-panel="../assets/ask.js?v=a4e3c2d4" data-search="assets/search.js?v=ba85fba4" data-words="assets/search-text.js?v=967bf5b5">
 <a class="skip" href="#main">Skip to the content</a>
@@ -91,7 +91,7 @@
     <p>The model: <span id="pg_model">steady, plane, inviscid, incompressible flow; air at 1.225 kg/m³ for the lift. No boundary layer, separation or drag.</span></p>
     <p>A real cylinder separates, has a large drag, and gets only a part of this lift when it rotates. How much circulation a rotation makes is not part of this theory.</p>
     <h2>Compared with</h2>
-    <p>Not compared with a measurement. The section explains <a class="inl" href="../learn/lifting-cylinder.html#n-paradox">why the drag is zero here and large in reality</a>.</p>
+    <p>Without circulation the pressures can be compared here with <a class="inl" href="#measured">a test of a real cylinder</a>: they agree near the front only. With circulation nothing is compared with a measurement. The section explains <a class="inl" href="../learn/lifting-cylinder.html#n-paradox">why the drag is zero here and large in reality</a>.</p>
     <p class="note">Status of the section <a href="../learn/lifting-cylinder.html">The Lifting Cylinder</a>: Checked by calculation. Results in its text were calculated a second time with separate code.</p>
   </div>
   <div>
@@ -111,6 +111,6 @@
 
 <dialog class="find" id="find" aria-label="Search"><form method="dialog"><input type="search" id="q" aria-label="Search topics, pages and playgrounds" placeholder="Search topics, pages and playgrounds" autocomplete="off" spellcheck="false"><button class="btn">Close</button></form><p class="note" id="found" role="status"></p><ol id="hits"></ol></dialog>
 <script src="../assets/look.js?v=4e49a203"></script>
-<script src="../assets/play-lifting-cylinder.js?v=aaa70829"></script>
+<script src="../assets/play-lifting-cylinder.js?v=a3b54d69"></script>
 </body>
 </html>

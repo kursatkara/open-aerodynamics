@@ -22,6 +22,8 @@
   }
   const moment = P => P.pts.reduce((s, q) => s - ((q.x - 0.25) * -q.cp * q.s * cos(q.th) - q.y * q.cp * q.s * sin(q.th)), 0);      // about c/4, nose up positive
   const critical = cp => (cp >= 0 ? null : solve(M => cp / sqrt(1 - M * M) - 2 / (G * M * M) * (((1 + 0.2 * M * M) / 1.2) ** 3.5 - 1), 0.999, 0.05));
+  // the computed pressure on the upper side at x, and the largest difference of a test from it
+  const curveAt = v => { const l = shaped(v).P(rad(v.a)).pts.filter(q => q.up); return x => { let i = 0; while (i < l.length - 2 && l[i + 1].x < x) i++; const [a, b] = [l[i], l[i + 1]], s = max(0, min(1, (x - a.x) / (b.x - a.x))); return a.cp + s * (b.cp - a.cp); }; }, off = (l, c) => max(...l.map(q => abs(q[1] - c(q[0]))));
   Play.add({
     id: 'panel-method', name: 'Panel method',
     params: [{ name: 'start', label: 'Start from', v: 'NACA 2412', of: [...Object.keys(START), 'Your own'] }, num('a', 'α, degrees', 4, -8, 14, 0.5), whole(num('N', 'Panels', 100, 10, 140, 2)), { name: 'field', label: 'Streamlines', v: true },
@@ -33,6 +35,12 @@
       runs: [
         { name: 'Sweep α', path: v => [{ set: { a: -4 }, s: 1 }, { set: { a: 12 }, s: 6 }, { set: { a: v.a }, s: 1.5 }] },
         { name: 'More panels', path: () => [{ set: { N: 10 }, s: 0 }, { set: { N: 140 }, s: 8 }] }
+      ],
+      measured: [
+        { data: MEASURED.gregory0, set: { ...six('NACA 0012'), a: 0, N: 100, field: true }, like: ['start', ...SIX, 'a'], ask: 'The circles are pressures measured on the upper side of a NACA 0012 at α = 0. Where do they leave the computed curve?',
+          then: v => { const c = curveAt(v), d = off(MEASURED.gregory0.rows.filter(q => q[0] > 0.01 && q[0] < 0.9), c), e = MEASURED.gregory0.rows.slice(-1)[0]; return `At the trailing edge. The ideal flow slows down there and its pressure rises steeply, to C_p = ${fx(c(1), 2)} at the last panel. The test has ${fx(e[1], 2)}, because the boundary layers fill the corner behind the airfoil. From 1% to 90% of the chord the difference is at most ${fx(d, 2)}. Without lift and without separation friction hardly changes the pressure.`; } },
+        { data: MEASURED.gregory10, set: { ...six('NACA 0012'), a: 10, N: 100, field: true }, like: ['start', ...SIX, 'a'], ask: 'Now the airfoil stands at α = 10°. Is the measured suction on the upper side stronger or weaker than the computed one? Try fewer panels as well.',
+          then: v => { const c = curveAt(v), l = MEASURED.gregory10.rows.filter(q => q[0] > 0.04 && q[0] < 0.9); return `Weaker, almost everywhere. Behind the first 4% of the chord the measured C_p is ${fx(l.reduce((s, q) => s + q[1] - c(q[0]), 0) / l.length, 2)} higher on average. The boundary layers take away some circulation, so the real airfoil has less lift than this ideal flow. The curve has the right shape, also at the suction peak near the nose. With 20 panels it would miss the peak: that is an error of the calculation and not of the theory.`; } }
       ],
       steps: [
         { name: 'Camber', ask: 'A NACA 0012 at α = 0 makes no lift. We bend it into a NACA 2412, still at α = 0. What is cl now?', pick: ['Still 0', 'About 0.26', 'About 1'], right: 1, wrong: { 0: 'That holds for the symmetric airfoil. The angle is measured from the chord, and the camber line is now bent.', 2: 'That would be the work of 8° or so. A camber of 2% is worth about 2°.' }, from: { ...six('NACA 0012'), a: 0, N: 100 }, set: { ...six('NACA 2412'), a: 0, N: 100 }, vs: true, then: 'About 0.26. Camber speeds up the flow over the top and slows it below, so the two Cp curves part although α is zero.' },
@@ -64,6 +72,7 @@
       for (let y = -1; y <= hi + 1e-9; y += st) { const q = Q(0, y); f.line([q, [q[0] - 9, q[1]]], { w: 3 }).text(q[0] - 16, q[1], fx(-y, 1), { size: 24, at: 1 }); }
       if (old) [true, false].forEach(u => f.line(old.P.pts.filter(q => q.up === u).map(q => Q(q.x, -q.cp)), OLD));
       [[up, BLUE], [lo, RED]].forEach(([l, col]) => { f.line(l.map(q => Q(q.x, -q.cp)), { c: col }); if (v.N <= 60) l.forEach(q => f.dot(Q(q.x, -q.cp), { c: col, w: 5 })); });
+      if (f.test) f.points(Q, f.test.data.rows.map(([x, c]) => [x, -c]), { key: [330, 500] });
       f.text(X0 + c, 500, 'Lower surface', { at: 1, size: 24, c: RED }).text(X0 + c - 180, 500, 'Upper surface', { at: 1, size: 24, c: BLUE });
       const look = (W, P) => { const least = min(...P.pts.map(q => q.cp)), t = P.look || (P.look = v.N >= 40 && P.pts.length >= 40 ? around(P, 3e6, 1)[0] : null); return { least, mc: critical(least), cm: moment(P), t }; };
       const facts = (W, P) => { const q = look(W, P); return [['Lift coefficient c_l', fx(P.clGamma, 3), BLUE], ['Moment about c/4, c_m', fx(q.cm, 3)], ['Lowest C_p', fx(q.least, 2)], ['Critical Mach number', q.mc ? fx(q.mc, 3) : '–', RED], ['Thickness', `${fx(W.foil.t * 100, 1)}%`], ['Largest camber', `${fx(W.foil.m * 100, 1)}%`], ['Transition, upper side', q.t ? (q.t.turn == null ? 'none' : fx(q.t.turn, 2)) : '–'], ['Separation, upper side', q.t ? (q.t.off == null ? 'none' : fx(q.t.off, 2)) : '–', ORANGE]]; };

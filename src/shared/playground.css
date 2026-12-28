@@ -2,9 +2,12 @@
 .playlab{border-top:2px solid var(--ink)!important}
 .playlab{grid-template-columns:minmax(0,1fr)}
 .playbar{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}
+/* six ways to use a playground: on a narrower screen they have a row of their own, also before two cases are compared, so that the figure stays where it is */
+@media (min-width:700px) and (max-width:1420px){.playbar.many::before{content:'';flex-basis:100%;height:0;margin-top:-8px;order:1}.playbar.many .playrun{order:2}}
 .playbar .seg button{white-space:nowrap;padding:7px 12px}
 .playrun{display:flex;flex-wrap:wrap;gap:6px}
 .playsay{border-left:4px solid var(--accent);background:color-mix(in srgb,var(--accent) 6%,transparent);padding:8px 14px;font-size:16px;display:flex;flex-direction:column;gap:8px;min-height:58px;justify-content:center}
+.playsay .source{margin:0}.playsay .found:focus{outline:none}
 .playsay .acts{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .playsay .acts .nav{margin-left:auto;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .playsay .acts .mini{background:var(--bg)}

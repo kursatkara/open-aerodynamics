@@ -1,5 +1,5 @@
 (function () {
-  const C = Play.calc, { G, K, BLUE, RED, GREEN, ORANGE, GRAY, deg, range, fx, num, T0, p0, ease, terms, rows, OLD, tx, n, tint } = Play.kit;
+  const C = Play.calc, { G, K, BLUE, RED, GREEN, ORANGE, GRAY, deg, range, fx, solve, num, T0, p0, ease, terms, rows, OLD, tx, n, tint } = Play.kit;
   const { sin, cos, tan, abs, min, max, atan2 } = Math;
   /* ---------- a converging-diverging nozzle and its back pressure ---------- */
   /* Quasi-one-dimensional and inviscid, areas over the throat; the regimes come from nozzle() in quasi1d.js. The jet is plane:
@@ -34,6 +34,8 @@
     underexpanded: ['Underexpanded: expansion fans at the lips', 'The exit pressure is above the back pressure. The jet expands further outside the nozzle.']
   };
   const AT = critical(2, G);           // the three limits for Ae/At = 2, not rounded: a rounded value lies on the other side of the limit
+  // the measured pressures beside those of the curve, at the same area
+  const place = (x, A, Ae) => (x < 0 ? solve(x => SHAPE(x, Ae) - A, 0, XT) : where(A, Ae)), away = (v, rows) => { const s = flow(v); return rows.map(([x, A, p]) => { const X = place(x, A, v.Ae); return { A, p, c: s.total(X) / p0(s.mach(X)) }; }); };
   Play.add({
     id: 'converging-diverging-nozzle', name: 'Converging-diverging nozzle',
     params: [num('pb', 'Back pressure pB/p₀', 0.7, 0.01, 1, 0.005), num('Ae', 'Exit area ratio Ae/At', 2, 1.1, 6, 0.1, [1.1, 6, 0.05]), { name: 'plot', label: 'Plot along the nozzle', v: 'Pressure', of: ['Pressure', 'Mach number'] }],
@@ -54,6 +56,14 @@
         solution: [{ Ae: 2.65 }, { pb: critical(2.65, G).p6 }],
         then: 'The area ratio alone sets the exit Mach number, once the flow is supersonic up to the exit. The back pressure decides whether the jet fits its surroundings. The two values belong together: this is the design condition of the nozzle.'
       },
+      measured: [
+        { data: MEASURED.mason[0], set: { pb: 0.1122, Ae: 1.8, plot: 'Pressure' }, like: ['pb', 'Ae', 'plot'], ask: 'The reservoir pressure is 8.9 times the pressure outside, close to the design condition. The circles are pressures measured on the wall. Where does the one-dimensional curve miss them?',
+          then: v => { const d = away(v, MEASURED.mason[0].rows), t = d[2]; return `Just behind the throat. There the test has p/p_0 = ${fx(t.p, 2)}, and the curve ${fx(t.c, 2)}. The wall bends around a small radius, so the air near it expands early, while the air on the axis is still slower. A one-dimensional theory has one pressure for each section and cannot show this. Ahead of the throat and near the exit the difference is at most ${fx(max(...[0, 1, 7, 8, 9].map(i => abs(d[i].p - d[i].c))), 2)}.`; } },
+        { data: MEASURED.mason[1], set: { pb: 0.3401, Ae: 1.8, plot: 'Pressure' }, like: ['pb', 'Ae', 'plot'], ask: 'Now the pressure outside is about three times the exit pressure of the theory. In the theory nothing changes inside the nozzle. What do the circles do near the exit?',
+          then: v => { const d = away(v, MEASURED.mason[1].rows), e = d[9]; return `The last two jump up, to ${fx(e.p, 2)} at the end. That is close to the pressure outside, ${fx(v.pb, 2)}. The flow has left the wall before the exit. The theory keeps the nozzle full, with ${fx(e.c, 2)} at this place, and puts the shocks at the lips. This is the case that the warning below the figure means.`; } },
+        { data: MEASURED.mason[2], set: { pb: 0.5076, Ae: 1.8, plot: 'Pressure' }, like: ['pb', 'Ae', 'plot'], ask: 'The pressure outside is now half the reservoir pressure. Does the theory see a shock inside the nozzle? And where do the circles leave the curve?',
+          then: v => { const d = away(v, MEASURED.mason[2].rows); return `The theory still has no shock inside. For this nozzle a normal shock enters only when p_B/p_0 is above ${fx(critical(v.Ae, G).p5, 2)}. In the test the pressure rises between A/A_t = ${fx(d[6].A, 2)} and ${fx(d[7].A, 2)}, far ahead of the exit, because the boundary layer separates. Behind that point the pressure climbs slowly toward the pressure outside, and the ideal curve is wrong by a factor of ${fx(d[9].p / d[9].c, 1)} at the last circle.`; } }
+      ],
       steps: [
         { name: 'When it chokes', ask: 'The exit area is twice the throat area. We lower pB/p₀ slowly from 1. Near which value does the throat choke?', pick: ['0.94', '0.53', '0.09'], right: 0, wrong: { 1: 'That is the pressure at the throat when it chokes, not the one at the exit.', 2: 'That is the pressure at which the nozzle runs as designed. The throat has been sonic for a long time then.' }, from: { Ae: 2, pb: 0.98 }, set: { Ae: 2, pb: AT.p1 }, then: 'Near 0.94. The ratio 0.528 is the pressure at the sonic throat itself. The diverging section then slows the subsonic flow, and its pressure rises again before the exit.' },
         { name: 'The mass flow', ask: 'pB/p₀ falls from 0.9 to 0.6. What does the mass flow do?', pick: ['It rises', 'It stays', 'It falls'], right: 1, wrong: { 0: 'It rose until the throat became sonic. A lower pressure behind it can draw no more.', 2: 'A lower pressure at the exit does not hold the flow back. Nor can it draw more through a sonic throat.' }, from: { Ae: 2, pb: 0.9 }, set: { Ae: 2, pb: 0.6 }, vs: true, then: 'It stays. The throat has been sonic since 0.937, so no pressure signal from downstream reaches the reservoir. Only p₀, T₀ or the throat area can change the mass flow now.' },
@@ -109,7 +119,7 @@
       const val = (D, x) => (press ? D.total(x) / p0(D.mach(x)) : D.mach(x)), curve = (D, o) => { const l = []; cutsOf(D).forEach(x => { if (x === D.xs) l.push(Q(x, val(D, x - 1e-9))); l.push(Q(x, val(D, x))); }); f.line(l, o); };
       const lim = (sup, o) => f.line(cuts.map(x => { const M = C.machOf(max(1, D.area(x)), sup && x > XT); return Q(x, press ? 1 / p0(M) : M); }), o), thin = { w: 2, dash: 'dot', c: GRAY }; lim(false, thin); lim(true, thin);      // the two isentropic choked solutions
       if (press) f.line([Q(0, 0.5283), Q(XT, 0.5283)], { w: 2, dash: 'dash', c: GRAY }).text(L + 12, Q(0, 0.5283)[1] + 20, 'p*/p_0 = 0.528', { at: 0, size: 22, c: GRAY }); else f.line([Q(0, 1), Q(1, 1)], { w: 2, dash: 'dash', c: GRAY });
-      if (old) curve(old, OLD); curve(D, { c: BLUE });
+      if (old) curve(old, OLD); curve(D, { c: BLUE }); if (f.test) f.points(Q, f.test.data.rows.map(([x, A, p]) => [place(x, A, v.Ae), p]), { key: [L + 230, y0 - 30] });
       if (press) {
         const yb = Q(1, v.pb)[1]; f.line([[xe + 24, yb], [xe + 210, yb]], { c: ORANGE, w: 4 }).text(xe + 220, yb, 'p_B/p_0', { at: 0, c: ORANGE, size: 26 }).dot(Q(1, D.pe), { c: BLUE, w: 10 }); if (D.sup && abs(D.pe - v.pb) > 0.012) f.arrow([xe + 60, Q(1, D.pe)[1]], [xe + 60, yb], { c: J.kind === 'fan' ? BLUE : RED, w: 3 }).line([Q(1, D.pe), [xe + 74, Q(1, D.pe)[1]]], { w: 2, c: GRAY });
       }
