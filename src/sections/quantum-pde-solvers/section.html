@@ -73,7 +73,7 @@
     <p>A technique named amplitude amplification lowers this to about \(1/\sqrt P={{v:amp}}\) repetitions, one after the other in a longer circuit.</p>
     <h3>Is this bad?</h3>
     <p>It depends on the flow. A flow that is driven, or has a large mean velocity, keeps its length, and \(P\) stays of order 1. Decaying turbulence loses it. And many published methods have a success probability far <b>below</b> this limit, because they lose a constant factor in every time step. Then \(P\) falls exponentially with the number of steps. Always ask for this number.</p>
-    <p>For linear equations such as this one there are good methods, whose cost grows about in proportion to the time \(T\). Advection without viscosity is even simpler. It keeps the length, and can be written as the time evolution of a quantum system.</p>
+    <p>For linear equations such as this one there are good methods, whose cost grows about in proportion to the time \(T\). Advection without viscosity is even simpler. It keeps the length, and can be written as the time evolution of a quantum system. The same is true for sound, one of the best candidates for a real gain.</p>
   </div><aside>Kinetic energy is proportional to \(\|\boldsymbol u\|^2\), so \(P\) is the ratio of the kinetic energies.<br><br>Amplitude amplification: Brassard et al. (2002).<br><br>The section on lattice Boltzmann methods shows a circuit that reaches this limit.</aside></div>
   <div class="lines"><span>Notes</span></div>
 </section>
@@ -124,7 +124,7 @@
   {{fig:order}}
   <div class="r"><div>
     <p>Liu et al. (2021) proved that the method is efficient if a ratio like our \(R\) is below 1. Lewis et al. (2024) proved the other side. For some equations with \(R\ge1\), and for chaotic systems, <b>every</b> quantum algorithm that delivers the state needs a time that grows exponentially with the simulated time.</p>
-    <p>A turbulent flow is chaotic, and its Reynolds number is in the millions. For averages, such as the mean drag, no such proof exists, and no efficient method either.</p>
+    <p>A turbulent flow is chaotic, and its Reynolds number is in the millions. For averages, such as the mean drag, no such proof exists. An efficient method has not been found yet, but the door is open.</p>
   </div><aside>Six waves are few for the front at \(Re=10\): small wiggles in the black curve. With eight waves the errors are the same.<br><br>The system of order 4 has {{v:size}} unknowns in place of 6.</aside></div>
 </section>
 
@@ -162,9 +162,10 @@
   </div><aside>The bound of Brassard et al. (2002) holds with a probability of at least 81%. In our example it is {{v:ae.in}}%.</aside></div>
   {{fig:ae}}
   <div class="r"><div>
-    <p>Gaitan (2020) used this for flows. Space is discretized as usual. In time, each step needs integrals of the right-hand side, and these are mean values. Oz et al. (2022) solved Burgers’ equation in this way, with and without a shock, and found errors like those of an ordinary solver. Oz et al. (2023) placed the points of the integrals after Chebyshev, which needs far fewer of them, for the heat equation and for convection with diffusion.</p>
-    <p>The nonlinear term is no problem here, because it is computed point by point. The gain is at most a <b>square root</b> in the number of evaluations. And it is a gain against random sampling. For a smooth function an ordinary formula with a few well-placed points is hard to beat.</p>
-  </div><aside>We read the 2023 paper through an automatic summary of its text, and of the 2022 paper the abstract. The authors of the 2023 paper state that the quantum part was computed on an ordinary computer, so its speed could not be tested.</aside></div>
+    <p><b>Gaitan (2020)</b> used this for flows. Space is discretized as usual. In time, each step needs integrals of the right-hand side, and these are mean values. The test was the flow through a nozzle, with and without a shock. <b>Oz et al. (2022)</b> solved Burgers’ equation in this way. The solution also converged with a shock, and the errors were of the same order as those of an ordinary solver. <b>Oz et al. (2023)</b> placed the points of the integrals after Chebyshev. In three tests this was 20 to 80 times faster than the earlier version at the best settings, and 4 to 5 times at others, with about the same accuracy or a better one.</p>
+    <p>This way has strong points. The <b>nonlinear term is no problem</b>, because it is computed point by point. The flow stays on the ordinary computer, so no field has to be read from a quantum state. And the gain is largest for <b>rough</b> functions, where ordinary formulas are weak. Where random sampling needs \(10^9\) evaluations, the quantum computer needs about 30&nbsp;000. Gaitan therefore names turbulence as a possible use.</p>
+    <p>The gain over random sampling is a <b>square root</b>. For a smooth function there is none. The integrals are over time, one set for each grid point, so the work still grows with the grid. And a circuit for the calls is still to be written.</p>
+  </div><aside>All three papers computed the quantum part on an ordinary computer. This tests the accuracy, not the speed.<br><br>The factors 20 to 80 compare two versions of the method on an ordinary computer, for an ordinary differential equation, heat conduction, and convection with diffusion.<br><br>We read the three papers through automatic summaries of their text.</aside></div>
 </section>
 
 <section class="slide" id="s-estimate" data-title="Faster averages">
@@ -182,7 +183,7 @@
       <li><b>da Costa Jesus et al. (2026)</b> followed Burgers’ equation with \(\nu=0.01\) on a superconducting machine of IBM. Circuits with 2 to 5 angles gave an overlap with the exact state of 99.8, 99.0 and 95.7% after one, two and three time steps, once the known errors of the machine had been corrected in the data.</li>
       <li><b>Demirdjian et al. (2026)</b> prepared the linear system of order 2 for Burgers’ equation at \(Re=5\). They evaluated one step of the optimization on three machines, on 8 points in space and 4 in time. The values had large errors compared with a simulation of the circuit.</li>
     </ul>
-    <p>These papers test parts of algorithms. None of them claims to be faster than an ordinary computer. Two questions remain open for the variational way. How many angles does a turbulent field need? And does the search for them still work with many qubits, where the slopes tend to vanish?</p>
+    <p>These papers test parts of algorithms, and none of them claims to be faster than an ordinary computer yet. But they are nonlinear flow equations on real machines. Two questions decide how far the variational way leads. How many angles does a turbulent field need? And does the search for them still work with many qubits, where the slopes tend to vanish?</p>
     <h3>Questions for a paper on a quantum flow solver</h3>
     <ol>
       <li>Which Reynolds number, and how many time steps?</li>
@@ -209,7 +210,7 @@
     {{eq:poisson}}
     {{eq:decay}}
   </div><div>
-    <ul><li>Linear solver: the cost is \(\kappa\), and it grows with the grid.</li><li>Lost energy means lost runs.</li><li>Carleman works while damping is stronger than the nonlinear term.</li><li>Chaos: no efficient quantum method is expected.</li><li>Averages: at most a square root.</li></ul>
+    <ul><li>Linear solver: the cost is \(\kappa\), and it grows with the grid.</li><li>Lost energy means lost runs.</li><li>Carleman works while damping is stronger than the nonlinear term.</li><li>Chaos: the state is out of reach, averages are an open question.</li><li>Averages of rough functions: a square root faster, also for nonlinear flows.</li></ul>
   </div></div>
 </section>
 

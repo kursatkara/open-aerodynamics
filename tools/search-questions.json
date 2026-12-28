@@ -49,6 +49,7 @@
   ["How much faster is the wind at the corner of a tall building?","learn/buildings-in-the-wind#n-foot"],
   ["Do machine-learned RANS closures generalize to other flows?","learn/learned-closures#n-evidence"],
   ["When would a quadratic quantum speedup beat a classical computer for CFD?","learn/quantum-advantage#n-cross"],
+  ["Can a quantum computer compute the sound of an airfoil?","learn/quantum-advantage#n-sound"],
   ["Success probability of quantum lattice Boltzmann after many time steps","learn/quantum-lattice-boltzmann#n-success"],
   ["Which gust wavelengths change the thrust of a rotor?","learn/helicopter-in-the-airwake#n-average"],
   ["Are Fourier neural operators really faster than a solver at equal accuracy?","learn/neural-operators#n-cost"],

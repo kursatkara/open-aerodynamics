@@ -96,7 +96,7 @@
   {{fig:cross}}
   <div class="r"><div>
     <p>Before {{v:q.h}} hours the quantum computer is <b>slower</b>, although its method is better. And {{v:q.h}} hours against <b>one</b> core is no fair race. With 1000 cores the break-even moves to {{v:k.d}} days without a single error. A cubic speedup needs {{v:c.s}} seconds, or about six minutes against 1000 cores. So the power \(p\) matters more than anything else.</p>
-    <p>Mean values, integrals and random sampling get at most a quadratic speedup from amplitude estimation. This includes the flow solvers built on it.</p>
+    <p>Mean values, integrals and random sampling get a quadratic speedup from amplitude estimation. So do the flow solvers built on it. Hoefler et al. (2023) consider this too little for the machines they expect. It pays only if the calls become much faster. Some problems offer more. For the scattering of <b>sound</b> in three dimensions \(p\) can be 4, and a later page puts this into the race.</p>
   </div></div>
 </section>
 
@@ -142,9 +142,9 @@
   </div><aside>\(Re^{9/4}\) points times \(Re^{3/4}\) time steps.<br><br>Lewis et al. (2024): for the state itself, chaos makes the cost of every quantum method exponential in the simulated time.</aside></div>
   {{fig:gain}}
   <div class="r"><div>
-    <p><b>Penuel et al. (2024)</b> counted the gates for the drag of a sphere, with ship hulls in mind. They found \(10^{21}\) to \(10^{39}\) logical qubits times gates. Suppose a machine has 10,000 logical qubits and does one of these gates every microsecond. Then the smallest case takes {{v:pen}}&nbsp;000 years. The reason is general: a finer grid needs smaller time steps, and the steps have to be done one after the other. This removes the exponential advantage.</p>
-    <p><b>Jennings et al. (2025)</b> proved an upper limit for the gain of their method, \(Re^{9/8}\) in three dimensions. Their numerical tests in two dimensions gave a much smaller gain, \(Re^{0.31}\), and only for averages over the whole flow. For the <b>drag</b> the cost grows as \(Re^{2.31}\), faster than the \(Re^{2.25}\) of an ordinary computer. <b>There is no gain at all.</b> They expect a modest advantage at best, for selected averages and if large errors are allowed.</p>
-    <p>Ten times the Reynolds number gives a factor of {{v:g}} with the estimate. At \(Re=10^8\) the gain is {{v:g8}}, while a gate is millions of times slower than an ordinary operation. <b>And nobody computes a ship with a direct simulation.</b> Large eddy simulation with wall models, or averaged equations, give the drag with far less work. This is the comparison that counts.</p>
+    <p><b>Penuel et al. (2024)</b> counted the gates for the drag of a sphere, with ship hulls in mind. They found \(10^{21}\) to \(10^{39}\) logical qubits times gates. Suppose a machine has 10,000 logical qubits and does one of these gates every microsecond. Then the smallest case takes {{v:pen}}&nbsp;000 years. The reason: a finer grid needs smaller time steps, one after the other. This removes the exponential advantage.</p>
+    <p><b>Jennings et al. (2025)</b> proved an upper limit for the gain of their method, \(Re^{9/8}\) in three dimensions. Their numerical tests in two dimensions gave a much smaller gain, \(Re^{0.31}\), and only for averages over the whole flow. For the drag the cost grows as \(Re^{2.31}\), slightly faster than the \(Re^{2.25}\) of an ordinary computer, so there is <b>no gain</b> in these tests. The authors see their work as evidence that a <b>small advantage is possible</b>, for selected averages and if large errors are allowed.</p>
+    <p>Ten times the Reynolds number gives a factor of {{v:g}} with the estimate. At \(Re=10^8\) the gain is {{v:g8}}, while a gate is millions of times slower than an ordinary operation. And a ship is computed with large eddy simulation or averaged equations. This is the comparison that counts. The next two pages show better places to start.</p>
   </div><aside>The figure sets all constant factors to 1. The red line is a gate that is \(10^7\) times slower.<br><br>In two dimensions, averages: \(Re^{2.25}\) against \(Re^{1.936}\). The drag costs a further \(Re^{3/8}\), because it is a small number to read.<br><br>Both methods work only while the linearized equations converge.<br><br>We read these papers through automatic summaries of their text.</aside></div>
 </section>
 
@@ -154,32 +154,83 @@
   {{fig:gain}}
 </section>
 
+<!-- ===================================================== what could work ===================================================== -->
+<section class="page" id="n-sound" data-title="A good candidate: sound">
+  <h2>A good candidate: sound</h2>
+  <div class="r"><div>
+    <p>The break-even tells us what to look for: a power \(p\) well above 2, and an answer of a few numbers. <b>Sound</b> can offer both. Think of a short pulse from a few points that is scattered by an airplane. Sound obeys linear equations. In a closed box without damping its energy is kept, and a state can hold it as its length. So there is no squared velocity, and no run is lost to damping.</p>
+    <p>Take \(N\) grid points in three dimensions. A wave crosses the grid in about \(N^{1/3}\) time steps. An ordinary computer works on all \(N\) points in each step, a circuit does only a power of \(\log N\) gates:</p>
+    {{eq:sound}}
+    <p><b>Costa, Jordan and Ostrander (2019)</b> gave such an algorithm, also for scattering by a body of any shape. <b>Bösch et al. (2025)</b> added sources and confirmed the fourth power in three dimensions, the best possible one. <b>Bohun et al. (2025)</b> wrote circuits for the linearized Euler equations in two dimensions, with a uniform stream and an airfoil that scatters the sound but does not disturb the stream.</p>
+    <h3>Example 3: the race with a fourth power</h3>
+    <p class="problem">Suppose that one time step costs as much as the call in Example 2, 17 ms. Amplitude estimation with the error 0.01 needs about 628 runs, one after the other. So \(t_q=17\text{ ms}\cdot628\). When does the quantum computer win against 1000 cores?</p>
+    <div class="eq">\[ t^*=t_q\left(\frac{1000\,t_q}{t_c}\right)^{1/3}={{v:s.h}}\text{ h} \]</div>
+    <p>This includes the reading, for a grid of about \({{v:s.m}}^3\) points. If a time step costs ten times as much, it becomes {{v:s.d}} days. The 17 ms are only our assumption.</p>
+    <h3>What has to be solved first</h3>
+    <ul>
+      <li>The source must be short and simple to load, and so must the shape of the body. Sources all over a surface, as on a propeller, are inefficient.</li>
+      <li>Outer boundaries that let the sound leave cost runs again.</li>
+      <li>The answer has to be a fair share of the energy, such as the part that goes forward. A distant microphone gets a tiny share, so it needs more runs.</li>
+      <li>The ordinary method must need a grid as well. It does for complex bodies or a stream that varies, not for a known source in a uniform stream.</li>
+    </ul>
+  </div><aside>\(\pi/\varepsilon=314\) steps of amplitude estimation for \(\varepsilon=0.01\), the error of a share of the whole energy. Each step runs the circuit forward and backward, so \(2\cdot314=628\).<br><br>A known source in a uniform stream: an integral over a surface gives the sound far away (Ffowcs Williams and Hawkings), without a grid in the volume.<br><br>Babbush et al. (2023) proved an exponential speedup, counted in queries, for networks of springs and masses with special connections. On a grid the gain is a power.<br><br>Bösch et al. name the inefficient sources.<br><br>Bohun et al. computed their circuits on an ordinary computer, on up to \(512\times512\) points. Wright et al. (2024) ran the wave equation in one dimension on trapped ions, on 64 points.<br><br>We read these papers through automatic summaries of their text.</aside></div>
+</section>
+
+<section class="slide" id="s-sound" data-title="A good candidate: sound">
+  <h2>A good candidate: sound</h2>
+  {{eq:sound}}
+  <ul><li>Linear, and no run is lost in a closed box without damping.</li><li>Break-even against 1000 cores: {{v:s.h}} hours with the reading, if a time step costs 17 ms.</li><li>Best case: a short pulse, scattered by a complex body.</li><li>Ask for a share of the energy, not for the field.</li></ul>
+</section>
+
+<section class="page" id="n-candidates" data-title="More candidates">
+  <h2>More candidates</h2>
+  <div class="r"><div>
+    <p>Sound is not the only one. In each of these problems the answer is short, and there is a published reason for a gain. Each also has a part that is still open, and this is where research is needed.</p>
+    <table class="words">
+      <tr><th>Problem</th><th>Why it could work</th><th>What is open</th></tr>
+      <tr><td><b>Averages</b> of rough or random functions</td><td>Amplitude estimation needs the square root of the evaluations of random sampling. The flow may be nonlinear and have shocks (Gaitan 2020, Oz et al. 2022 and 2023). Xu et al. (2018) found the same gain for a model of turbulent mixing.</td><td>Circuits for the calls. Much faster gates, since the gain is a square root.</td></tr>
+      <tr><td><b>Statistics</b> of turbulence</td><td>The equations for probabilities are linear even if the flow is not. Zhang et al. (2025) use them for reacting flows. Uchida et al. (2024) make Burgers’ equation linear and read correlations directly. While the fluctuations are small, they expect an exponential gain in the number of grid points.</td><td>One dimension or none so far. Whether it works at a large \(Re\) is not known.</td></tr>
+      <tr><td><b>Averages of slow flows</b></td><td>At a low Mach number the linear system stays accurate. Li et al. (2025) expect a cost that grows with the logarithm of the grid.</td><td>Walls, loading and reading. The estimates of Jennings et al. (2025) are much lower.</td></tr>
+      <tr><td><b>Molecules</b> in hot air</td><td>They are quantum mechanical themselves. A few energies go into an ordinary flow solver.</td><td>Large machines, and their price.</td></tr>
+    </table>
+    <h3>Hybrid is the common pattern</h3>
+    <p>In most of them the quantum computer does <b>one</b> task, and an ordinary computer does the rest. The variational methods work in this way on the machines of today. Even the reading can be tested now. Goldack et al. (2026) obtained the moments and structure functions of a velocity field from a machine of IBM, without reading the field. It had 16 points, and the errors of the machine were corrected in the data.</p>
+    <p>None of these methods has beaten an ordinary computer yet. But the list shows where to look: at the few numbers that engineers ask for, and at equations that are linear by nature.</p>
+  </div><aside>Uchida et al. use the transformation of Hopf and Cole, which turns Burgers’ equation into the equation of heat conduction.<br><br>Xu et al. took the output of the quantum computer from its known probabilities. No quantum machine was used.<br><br>Goldack et al. loaded a field that had been computed on an ordinary computer.<br><br>We read these papers through automatic summaries of their text, that of Li et al. and that of Uchida et al. in large parts only.</aside></div>
+</section>
+
+<section class="slide" id="s-candidates" data-title="More candidates">
+  <h2>Where the hope is</h2>
+  <ul><li><b>Sound:</b> linear, fourth power</li><li><b>Averages</b> of rough functions: a square root, also for nonlinear flows</li><li><b>Statistics:</b> linear equations for probabilities</li><li><b>Slow flows:</b> accurate linear systems</li><li><b>Molecules</b> in hot air</li></ul>
+  <p class="ask">Which number from your own work could one of them deliver?</p>
+</section>
+
 <!-- ===================================================== evidence ===================================================== -->
 <section class="page" id="n-evidence" data-title="Where is it realistic?">
   <h2>Where is it realistic?</h2>
   <div class="r"><div>
-    <p>A good candidate has small data at both ends, much computation in the middle, a speedup better than quadratic, and no good ordinary method. Turbulent flow and weather fail this test today, as Hoefler et al. (2023) state by name.</p>
+    <p>A good candidate has small data at both ends, much computation in the middle, a speedup better than quadratic, and no good ordinary method. Hoefler et al. (2023) expect that turbulent flow and weather will not pass it in the foreseeable future with the algorithms of today. The scattering of sound by complex bodies comes closer, and so does one more field.</p>
     <h3>Molecules</h3>
-    <p>The best candidates are problems that are <b>quantum mechanical themselves</b>, such as the energy of electrons in a molecule. In aerodynamics they appear at the edge: reaction rates of hot air in hypersonic flow, catalytic walls of a heat shield, better batteries for drones. The quantum computer would deliver a few numbers, and an ordinary flow solver would use them.</p>
+    <p>The candidates studied most are problems that are <b>quantum mechanical themselves</b>, such as the energy of electrons in a molecule. In aerodynamics they appear at the edge: reaction rates of hot air in hypersonic flow, catalytic walls of a heat shield, better batteries for drones. The quantum computer would deliver a few numbers, and an ordinary flow solver would use them.</p>
     <p>Even here the race is open. Koh et al. (2026) compared seven hard molecules. The quantum computer of the future was the faster one in all seven. But at 7000 dollars per hour it was clearly the more expensive one in six of them.</p>
     <h3>The machines</h3>
     <ul>
-      <li><b>One logical qubit:</b> Google (2024) built one from 101 physical qubits. Its error was 0.14% per cycle of 1.1 µs. The drag of the sphere above would need thousands of them, and \(10^{17}\) gates without one error.</li>
+      <li><b>One logical qubit:</b> Google (2024) built one from 101 physical qubits. Its error was 0.14% per cycle of 1.1 µs. Each step to a larger code halved the error, and this is what makes long computations possible at all. The drag of the sphere above would need thousands of logical qubits, and \(10^{17}\) gates without one error.</li>
       <li><b>Speed:</b> an error-corrected gate takes many cycles, and an ordinary processor does \(10^{12}\) or more operations in a second.</li>
     </ul>
     <h3>What to do now</h3>
-    <p>For research: work on loading, on reading few numbers, and on linear forms of flow equations that converge. For engineering: use ordinary computers. And there is a gain already. The compressed fields of the loading problem, tensor trains, are now used on <b>ordinary</b> computers. Gourianov et al. (2025) computed the probabilities of concentrations in a turbulent mixture with them.</p>
+    <p>For research there is much to win: short circuits for loading, for reading few numbers and for the calls of amplitude estimation, and linear forms of flow equations that converge. For engineering, ordinary computers remain the tool of today. And there is a gain already. The compressed fields of the loading problem, tensor trains, are now used on <b>ordinary</b> computers. Gourianov et al. (2025) computed the probabilities of concentrations in a turbulent mixture with them.</p>
   </div><aside>We know of no published stagnation heating or reaction rate of a hypersonic flow that a quantum computer has computed better. This is an outlook, not a result.<br><br>Koh et al. assumed a cycle of 100 µs, and 1.3 to 6.1 million physical qubits in their simpler model. For the seventh molecule the answer depends on how the ordinary method is extrapolated.<br><br>We read these papers through automatic summaries of their text.</aside></div>
   <div class="key">
     <h3>To remember</h3>
-    <p>Ask for the whole time: load, compute, read, repeat. Then compare it with the best ordinary method for the same answer.</p>
+    <p>Ask for the whole time: load, compute, read, repeat. Then compare it with the best ordinary method for the same answer. Look for short answers and for more than a quadratic speedup.</p>
   </div>
 </section>
 
 <section class="slide" id="s-evidence" data-title="Where is it realistic?">
   <h2>A good candidate has</h2>
   <ul><li>small data in, few numbers out,</li><li>much computation in the middle,</li><li>a speedup better than quadratic,</li><li>no good ordinary method.</li></ul>
-  <p>Molecules: perhaps. Turbulent flow: not with the methods of today.</p>
+  <p>Scattered sound and molecules come closest. For turbulence, look at averages.</p>
 </section>
 
 <section class="slide" id="s-summary" data-title="Summary">
@@ -188,7 +239,7 @@
     {{eq:total}}
     <div class="eq">\[ t^*=t_q\left(\frac{t_q}{t_c}\right)^{\frac1{p-1}} \]</div>
   </div><div>
-    <ul><li>Loading: cheap for smooth fields only.</li><li>Reading: a few numbers, never the field.</li><li>Quadratic is not enough.</li><li>Turbulence: a small gain, slow gates.</li><li>Molecules are the better candidates.</li></ul>
+    <ul><li>Loading: cheap for smooth fields only.</li><li>Reading: a few numbers, never the field.</li><li>Quadratic: pays only for very long runs.</li><li>Turbulence, step by step: a small gain.</li><li>Hope: sound, averages, statistics, molecules.</li></ul>
   </div></div>
 </section>
 
@@ -231,6 +282,10 @@
     <li>R. Babbush et al., “Focus beyond quadratic speedups for error-corrected quantum advantage,” <i>PRX Quantum</i> 2, 010103, 2021.</li>
     <li>T. Hoefler, T. Häner and M. Troyer, “Disentangling hype from practicality: on realistically achieving quantum advantage,” <i>Communications of the ACM</i> 66(5), 82–87, 2023.</li>
     <li>D. Lewis, S. Eidenbenz, B. Nadiga and Y. Subaşı, “Limitations for quantum algorithms to solve turbulent and chaotic systems,” <i>Quantum</i> 8, 1509, 2024.</li>
+    <li>P. C. S. Costa, S. Jordan and A. Ostrander, <i>Physical Review A</i> 99, 012323, 2019. C. Bösch et al., <i>Physical Review Research</i> 7, 033225, 2025. V. Bohun, A. Kuzmak and M. Koch-Janusz, arXiv:2510.17978, 2025. L. Wright et al., <i>Physical Review Research</i> 6, 043169, 2024.</li>
+    <li>R. Babbush et al., <i>Physical Review X</i> 13, 041041, 2023.</li>
+    <li>G. Xu, A. J. Daley, P. Givi and R. D. Somma, <i>AIAA Journal</i> 56, 687–699, 2018. F. Uchida et al., arXiv:2412.17206, 2024. J. Zhang et al., arXiv:2512.07918, 2025. M. Goldack et al., arXiv:2601.10166, 2026.</li>
+    <li>F. Gaitan, <i>npj Quantum Information</i> 6, 61, 2020. F. Oz et al., <i>Quantum Information Processing</i> 21, 30, 2022, and <i>Scientific Reports</i> 13, 7767, 2023. X. Li et al., <i>Physical Review Research</i> 7, 013036, 2025.</li>
     <li>J. Penuel et al., “Detailed assessment of calculating drag force with quantum computers: Explicit time-evolution precludes exponential advantage for nonlinear differential equations,” arXiv:2406.06323, 2024.</li>
     <li>D. Jennings et al., “An end-to-end quantum algorithm for nonlinear fluid dynamics with bounded quantum advantage,” arXiv:2512.03758, 2025.</li>
     <li>N. Gourianov, P. Givi, D. Jaksch and S. B. Pope, “Tensor networks enable the calculation of turbulence probability distributions,” <i>Science Advances</i> 11, eads5990, 2025.</li>
