@@ -5,11 +5,17 @@
      10 or 20 more points in a part of the length, and the two boundary values. */
   const EXTRA = { None: () => [], 'Right tenth': () => range(20, i => 0.9 + (i + 0.5) / 200), 'Both ends': () => range(20, i => (i < 10 ? 0 : 0.9) + ((i % 10) + 0.5) / 100) }, STEPS = 300, memo = {};
   const u0 = (x, e) => (Math.exp((x - 1) / e) - Math.exp(-1 / e)) / (1 - Math.exp(-1 / e)), at = (m, x) => PINN.at(m, 2 * x - 1)[0], res = (m, x, e) => { const u = PINN.at(m, 2 * x - 1); return 2 * u[1] - 4 * e * u[2]; };
-  const points = v => [...range(v.n + 1, i => i / v.n), ...EXTRA[v.extra]()].sort((a, b) => a - b), TEST = range(1001, i => i / 1000), error = (m, e) => sqrt(TEST.reduce((s, x) => s + (at(m, x) - u0(x, e)) ** 2, 0) / 1001);
+  const points = v => [...range(v.n + 1, i => i / v.n), ...EXTRA[v.extra]()].sort((a, b) => a - b), TEST = range(1001, i => i / 1000);
+  /* Root mean square error over the length. It is calculated after each of the 300 steps, so only the value of the network is, not its derivatives, and
+     tanh z = 1 - 2 / (1 + e^{2z}), where e^{2z} grows by the same factor from one test point to the next. It starts anew after every 25 points. */
+  const sum = new Float64Array(1001), error = (p, exact) => {
+    sum.fill(p[24]); for (let i = 0; i < 8; i++) { const w = p[i], b = p[8 + i], v = p[16 + i], up = Math.exp(w * 0.004); for (let k = 0; k < 1001; k += 25) { let g = Math.exp(2 * (w * (2 * TEST[k] - 1) + b)); for (let j = k, end = min(k + 25, 1001); j < end; j++) { sum[j] += v * (1 - 2 / (1 + g)); g *= up; } } }
+    let s = 0; for (let k = 0; k < 1001; k++) s += (sum[k] - exact[k]) ** 2; return sqrt(s / 1001);
+  };
   function trained(v) {
     const key = [v.e, v.n, v.extra, v.seed].join(); if (!memo[key]) {
       const pts = points(v), q = 1 / sqrt(pts.length), e = v.e, m = PINN.make(8, v.seed, 2), T = [...pts.map(x => ({ x: 2 * x - 1, of: (u, a, b) => ({ r: q * (2 * a - 4 * e * b), d: [0, 2 * q, -4 * e * q] }) })), { x: -1, of: u => ({ r: 10 * u, d: [10, 0, 0] }) }, { x: 1, of: u => ({ r: 10 * (u - 1), d: [10, 0, 0] }) }];
-      const P = [m.p.slice()], J = [PINN.cost(m, T)], state = {}; for (let i = 0; i < STEPS; i++) { const o = PINN.fit(m, T, 1, state); P.push(m.p.slice()); J.push(o[1]); } const E = P.map(p => error({ h: 8, p, q: 0 }, e)), k = Object.keys(memo); if (k.length > 12) delete memo[k[0]]; memo[key] = { P, J, E, pts };
+      const P = [m.p.slice()], J = [PINN.cost(m, T)], state = {}; for (let i = 0; i < STEPS; i++) { const o = PINN.fit(m, T, 1, state); P.push(m.p.slice()); J.push(o[1]); } const exact = TEST.map(x => u0(x, e)), E = P.map(p => error(p, exact)), k = Object.keys(memo); if (k.length > 12) delete memo[k[0]]; memo[key] = { P, J, E, pts };
     } const t = memo[key]; return { m: { h: 8, p: t.P[v.t], q: 0 }, ...t };
   }
   const low = x => log10(max(1e-10, x)), power = x => { if (x >= 0.001) return fx(x, 3); const k = floor(log10(max(x, 1e-12))); return `${fx(x / 10 ** k, 1)}·10${String(k).replace(/./g, c => '⁻⁰¹²³⁴⁵⁶⁷⁸⁹'['-0123456789'.indexOf(c)])}`; };
