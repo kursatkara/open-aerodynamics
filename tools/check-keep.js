@@ -54,11 +54,20 @@ const bad = []; let done = 0; const ok = (c, t) => { done++; if (!c) bad.push(t)
     const wa = words(a), wm = words(m); if (wa != null) ok(wa.includes('386.9') && wa === wm, 'the PDF saved on a phone has other words than the one of a computer'); ok(Math.abs(size(a) - size(m)) < 0.01 * size(a), `the PDF saved on a phone lacks a figure: ${size(m)} and ${size(a)} bytes`); ok(Math.abs(size(s) - size(t)) < 0.01 * size(s), 'the slides saved on a phone differ');
   };
 
+  // the practice pages alone, with a name on them: chosen pages and the reader's own page after one, on a computer and on a phone
+  const handIn = async () => {
+    const run = async o => { const c = await ctx(o), p = await page(c); await ans(p, 1).fill('386.9'); if (!o) { await p.evaluate(() => { Reader.go('n-practice1', true); return Reader.addPage(); }); await p.waitForTimeout(100); }
+      await p.click('#bMore'); await p.click('#pop >> text=Save practice pages to hand in'); await p.fill('.handin input[type=text]', 'Ayşe Yıldız'); const boxes = p.locator('.handin input[type=checkbox]'), n = await boxes.count(); for (let i = 0; i < n; i++) await boxes.nth(i).uncheck(); ok(await p.locator('.handin [type=submit]').isDisabled(), 'practice pages: a PDF without a page'); await boxes.nth(0).check(); await boxes.nth(n - 1).check();
+      const [d] = await Promise.all([p.waitForEvent('download', { timeout: 60000 }), p.click('.handin [type=submit]')]), f = path.join(dir, `hand-${o ? 'phone' : 'desk'}.pdf`); await d.saveAs(f); ok(/-practice\.pdf$/.test(d.suggestedFilename()), 'the name of the practice pages'); ok(await p.evaluate(() => !JSON.stringify({ ...localStorage }).includes('Ayşe')), 'the name is stored'); await c.close();
+      const { PDFDocument } = require('../src/vendor/pdf-lib.min.js'), doc = await PDFDocument.load(fs.readFileSync(f)); let w = null; try { w = require('child_process').execFileSync('pdftotext', ['-layout', f, '-']).toString(); } catch (e) { /* not installed */ } return { n: doc.getPageCount(), w, size: fs.statSync(f).size }; };
+    const [a, m] = await Promise.all([run(), run({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true })]); ok(a.n === 3 && m.n === 2, `practice pages: ${a.n} and ${m.n} pages in the PDF`); ok(m.size < 0.6 * fs.statSync(path.join(OUT, `learn/${SLUG}-notes.pdf`)).size, 'the practice pages hold the whole notes'); if (a.w != null) ok([a, m].every(q => q.w.includes('386.9') && !/Key equations/.test(q.w)), 'the words of the practice pages');
+  };
+
   const first = async () => {              // a first visit that begins in a section, then no connection
     const c = await ctx({ serviceWorkers: 'allow' }), p = await page(c); await p.evaluate(() => navigator.serviceWorker.ready); const has = await p.waitForFunction(async s => { const l = await Promise.all(['notes', 'slides'].map(k => caches.match(`learn/${s}-${k}.pdf`, { ignoreSearch: true }).then(async r => r || caches.match(new URL(`${s}-${k}.pdf`, location.href).href, { ignoreSearch: true })))); return l.every(Boolean); }, SLUG, { timeout: 90000 }).then(() => true).catch(() => false); ok(has, 'the PDFs of the first section are not kept');
     const q = await c.newPage(); await q.goto(`${url}start/pressure-and-speed.html`); ok(await q.waitForFunction(() => caches.match('pressure-and-speed-notes.pdf', { ignoreSearch: true }).then(r => !!r), null, { timeout: 20000 }).then(() => true).catch(() => false), 'the PDF of a section "Start here" is not kept'); await q.close();
     await c.setOffline(true); await p.reload(); await p.evaluate(() => Reader.ready); ok(/\.pdf$/.test(await save(p, 'Save slides as PDF').catch(() => '')), 'no PDF without a connection'); await c.close();
   };
-  await Promise.all([tabs, backup, grade, phone, first].map(f => f().catch(e => bad.push(`${f.name}: ${e.message.split('\n').slice(0, 3).join(' ')}`))));
+  await Promise.all([tabs, backup, grade, phone, handIn, first].map(f => f().catch(e => bad.push(`${f.name}: ${e.message.split('\n').slice(0, 3).join(' ')}`))));
   await b.close(); await close(); fs.rmSync(dir, { recursive: true }); if (bad.length) { console.error(bad.join('\n')); process.exit(1); } console.log(`check-keep: ${done} checks passed`);
 })().catch(e => { console.error(bad.join('\n')); console.error(e); process.exit(1); });

@@ -90,6 +90,22 @@
   {{fig:march}}
 </section>
 
+<section class="slide" id="s-example1" data-title="Example 1">
+  <h2>Example 1: how short can a tail be?</h2>
+  <p>The speed on the rear part of a body falls from \(1.3\,V_\infty\) to \(V_\infty\) along a straight line, \(u_e=U(1-x/L)\). Which share \(l/L\) of the way to rest is this? Can a laminar layer do it?</p>
+  <div class="c2 w">
+    <div>
+      <table class="words"><tr><th>layer</th><th>separates at \(\boldsymbol{x/L}\)</th></tr>
+        <tr><td>laminar, any \(Re\)</td><td>{{v:h.x}}</td></tr>
+        <tr><td>turbulent, \(Re_L=10^6\)</td><td>{{v:h.x6}}</td></tr>
+        <tr><td>turbulent, \(Re_L=10^7\)</td><td>{{v:h.x7}}</td></tr></table>
+      <p class="ask">What would you do to keep the tail short?</p>
+    </div>
+    <div class="space"><span>Solution</span></div>
+  </div>
+  <p class="foot">Answers: \(l/L={{v:e1.l}}\). The laminar layer separates, the turbulent one stays attached. The steps are in the notes.</p>
+</section>
+
 <section class="page" id="n-blunt" data-title="Blunt bodies">
   <h2>Blunt bodies</h2>
   {{fig:blunt}}
@@ -112,6 +128,20 @@
   <h2>The drag crisis</h2>
   {{fig:blunt}}
   <p class="foot">Sketch after measurements on smooth cylinders</p>
+</section>
+
+<section class="slide" id="s-example2" data-title="Example 2">
+  <h2>Example 2: a golf ball</h2>
+  <p>Diameter 42.7 mm, mass 45.9 g, 60 m/s, \(\rho=1.2\) kg/m³. Compare the deceleration for \(c_D=0.50\) (smooth) and 0.25 (dimples).</p>
+  <div class="c2 w">
+    <div>
+      <div class="eq">\[ D=c_D\,\tfrac12\rho V_\infty^2\,\frac{\pi d^2}4 \]</div>
+      <div class="eq">\[ a=\frac Dm \]</div>
+      <p class="ask">Would dimples help on the wing of an airplane?</p>
+    </div>
+    <div class="space"><span>Solution</span></div>
+  </div>
+  <p class="foot">Answers: \(D={{v:e2.a}}\) N and \({{v:e2.b}}\) N, \(a={{v:e2.c}}\) m/s² and \({{v:e2.d}}\) m/s². The steps are in the notes.</p>
 </section>
 
 <section class="page" id="n-delay" data-title="How to delay separation">
@@ -170,6 +200,21 @@
     </div>
   </div>
   {{fig:riblets}}
+</section>
+
+<section class="slide" id="s-example5" data-title="Example 5">
+  <h2>Example 5: the size of riblets</h2>
+  <p>Find the best distance of riblets, \(s^+=15\), on an airliner with \(u_\tau=7.4\) m/s and \(\nu=3.5\times10^{-5}\) m²/s, and on a model in water with \(u_\tau=0.10\) m/s and \(\nu=1.0\times10^{-6}\) m²/s.</p>
+  <div class="c2 w">
+    <div>
+      <div class="eq">\[ s^+=\frac{s\,u_\tau}\nu,\qquad u_\tau=u_e\sqrt{\frac{c_f}2} \]</div>
+      <p>For comparison, far downstream on a wall with suction:</p>
+      <div class="eq">\[ u=u_e\left(1-e^{-v_0y/\nu}\right) \]</div>
+      <div class="eq">\[ \delta^*=\frac\nu{v_0},\qquad c_f=\frac{2v_0}{u_e} \]</div>
+    </div>
+    <div class="space"><span>Solution</span></div>
+  </div>
+  <p class="foot">Answers: \(s={{v:e5.a}}\) µm in flight, \({{v:e5.b}}\) µm in water. The steps are in the notes.</p>
 </section>
 
 <section class="page" id="n-three" data-title="Graduate: three-dimensional layers">
@@ -265,6 +310,20 @@
   </div>
 </section>
 
+<section class="slide" id="s-example6" data-title="Example 6">
+  <p class="eyebrow">Graduate</p>
+  <h2>Example 6: the wall streamline</h2>
+  <p>A swept wing has \(u_e=w_e\) at one place. There \(m=-0.05\), with \(f''(0)={{v:k.f}}\) and \(g'(0)={{v:k.g}}\). Find the direction of the friction.</p>
+  <div class="c2 w">
+    <div>
+      <div class="eq">\[ \tan\beta=\frac{w_e\,g'(0)}{u_e\,f''(0)} \]</div>
+      <p class="ask">How would you see this angle in a wind tunnel?</p>
+    </div>
+    <div class="space"><span>Solution</span></div>
+  </div>
+  <p class="foot">Answers: \(\beta={{v:k.B}}^\circ\) from the normal to the leading edge. The outer flow has \(45^\circ\). The steps are in the notes.</p>
+</section>
+
 <section class="slide" id="s-lines" data-title="Separation in 3-D">
   <p class="eyebrow">Graduate</p>
   <h2>Follow the friction lines</h2>
@@ -276,6 +335,20 @@
     </div>
     <div class="space"><span>Friction lines on a fuselage with a wing</span></div>
   </div>
+</section>
+
+<section class="slide" id="s-example8" data-title="Example 8">
+  <p class="eyebrow">Graduate</p>
+  <h2>Example 8: the share of the eddies</h2>
+  <p>A direct simulation of a channel at \(Re_b=2800\) gives \(C_f=0.0082\). Which part of the friction comes from the Reynolds stress?</p>
+  <div class="c2 w">
+    <div>
+      {{eq:fik}}
+      <p class="ask">A control removes a third of the stress. Does the friction fall by a third?</p>
+    </div>
+    <div class="space"><span>Solution</span></div>
+  </div>
+  <p class="foot">Answers: laminar part {{v:e8.l}}, eddies {{v:e8.p}}%. The steps are in the notes.</p>
 </section>
 
 <section class="slide" id="s-summary" data-title="Summary">

@@ -8,7 +8,7 @@
      mid(f, a, b)   an integral by the midpoint rule
      answers(l)     the answers of the practice problems, [[part 1, part 2], ...], to 0.06% or, with a second argument, that fraction
      node tools/check-numbers.js [slug]
-   The word start in place of a slug tests the pages "Start here" and the bridges, models the page "Which model may I use?", and tables the generated tables in src/shared (tools/numbers/tables.js). */
+   The word start in place of a slug tests the pages "Start here" and the bridges, models the page "Which model may I use?" and the page "Gas Tables", and tables the generated tables in src/shared (tools/numbers/tables.js). */
 const fs = require('fs'), path = require('path'), { sections, reviews, dirOf, load, ROOT } = require('./build.js'), { abs } = Math, bad = []; let n = 0;
 for (const S of [...sections, ...reviews].filter(s => !process.argv[2] || s.slug === process.argv[2])) {
   const L = load(S), { v } = L, P = JSON.parse(fs.readFileSync(path.join(ROOT, dirOf(S), 'practice.json'), 'utf8')), asked = new Set();
@@ -28,5 +28,6 @@ if (!process.argv[2] || process.argv[2] === 'start') {      // the pages "Start 
   require('./numbers/start.js')({ AF, near, shown, mid, extra: k => v[k] }); near(times.above < times.below - 0.05, true, 0, 'the air above the wing arrives first');
 }
 if (!process.argv[2] || process.argv[2] === 'models') require('./numbers/models.js')({ near: (a, b, tol, t) => { n++; if (!(abs(a - b) <= tol)) bad.push(`models: ${t}: ${a}, expected ${b}`); } });      // the page "Which model may I use?"
+if (!process.argv[2] || process.argv[2] === 'models') require('./numbers/gas-tables.js')({ near: (a, b, tol, t) => { n++; if (!(abs(a - b) <= tol)) bad.push(`gas tables: ${t}: ${a}, expected ${b}`); } });
 if (!process.argv[2] || process.argv[2] === 'tables') { const seed = +(process.argv[3] || 1); require('./numbers/tables.js')({ seed, near: (a, b, tol, t) => { n++; if (!(abs(a - b) <= tol)) bad.push(`tables, seed ${seed}: ${t}: ${a}, expected ${b}`); } }); }
 if (bad.length) { console.error(bad.join('\n')); process.exit(1); } console.log(`check-numbers: ${n} comparisons passed`);

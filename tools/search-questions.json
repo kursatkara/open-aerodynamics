@@ -134,6 +134,8 @@
   ["mass flow rate","learn/conservation-laws#n-duct"],
   ["freestream","learn/airfoil-shapes-and-forces#n-idea"],
   ["control volume","learn/conservation-laws#n-idea"],
-  ["drag buildup","learn/airplane-drag#n-sum"]
+  ["drag buildup","learn/airplane-drag#n-sum"],
+  ["normal shock table","tables"],
+  ["isentropic tables","tables"]
  ]
 }
