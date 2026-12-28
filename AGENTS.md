@@ -54,7 +54,7 @@ For people and AI agents who edit this repository.
   listed under the part of its `section`, or under `part` if it has that. All movement stops with one button and with reduced motion.
 - `src/shared/osu-logo.png` is the official logo of Oklahoma State University, at the right end of the bar. It is not covered by the licenses of the site
   (`THIRD-PARTY.md`). Never redraw, recolor or distort it, and leave the space around it free. It stands on white (`.univ`), so that it is the same in every design. On phones the
-  sections "Start here" have no room for it. It opens the box on who made the site (`who` in `site.json`, `WHO` in `build.js`, `#who`).
+  sections "Start here" have no room for it. It opens the box on who made the site (`who` in `site.json`, `WHO` in `build.js`, `#who`). The page about the site shows the same (`#author`).
 - Every page has the bar, the line that says where it is (`trail` in `build.js`) and links to the pages before and after. They are outside
   the pages of the notes, so marks and PDFs do not depend on them. The words of the search are collected in `build.js`.
 - `courses` in `site.json`: the note on the courses, at the bottom of the home page and on the About page. Its wording is Kursat Kara’s.
