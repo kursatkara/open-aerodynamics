@@ -18,9 +18,9 @@
         ask: 'You may give pores to a strip of at most 3 million in length. Place it so that no wave reaches N = 10 before Reₓ = 12.5 million.',
         given: ['wall', 'lc', 'c', 'tw', 'phi'], from: { lc: 0, lp: 3, p: 5.5, phi: 0.3 },
         goals: (v, f) => [{ say: 'N = 10 at Reₓ of at least 12.5 million', is: f.out.ten ? `${fx(f.out.ten / 1e6, 1)} million` : 'not reached', ok: !f.out.ten || f.out.ten >= 12.5e6 }, { say: 'Strip at most 3 million long', is: `${fx(v.lp, 1)} million`, ok: v.lp <= 3 }],
-        hint: 'Without a strip N = 10 comes at 11 million. Which frequency reaches it first, and where does this wave grow? The first place of the strip makes the transition earlier.',
+        hint: 'Without a strip N = 10 comes at 11 million. Which frequency reaches it first, and where does this wave grow? At 5.5 million the strip brings the transition forward instead.',
         solution: [{ p: 9 }],
-        then: 'Pores take energy from a wave where it is of the second mode. They work where the wave that would reach N = 10 first is growing fast. At the first place the strip acts too early for this wave, and N = 10 comes sooner than without any strip. The best place depends on the frequencies that are present, so it belongs to one flow only.'
+        then: 'Pores take energy from a wave where it is of the second mode. They work where the wave that would reach N = 10 first is growing fast. At 5.5 million the strip acts too early for this wave, and N = 10 comes sooner than without any strip. The best place depends on the frequencies that are present, so it belongs to one flow only.'
       },
       steps: [
         { name: 'A cooled strip', ask: 'A strip from 2.75 to 4.25 million is cooled to 60%, just ahead of the strongest growth of this wave. What happens to its largest N?', pick: ['It rises', 'It stays', 'It falls'], right: 2, from: A, set: { ...A, lc: 1.5 }, vs: true, then: 'It falls from 8.0 to 5.8. The layer over the strip is thinner, so the wave is out of tune with it just where it would begin to grow fast.' },
