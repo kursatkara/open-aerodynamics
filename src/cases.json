@@ -82,7 +82,7 @@
   ],
   "nozzles-and-wind-tunnels": [
     {"page": "n-shock", "after": "has \\(A_e/A_t=2.5\\)", "to": "converging-diverging-nozzle#challenge", "say": "Find the design condition of a nozzle"},
-    {"page": "n-shock", "after": "The nozzle of example 2 works", "to": "converging-diverging-nozzle#pb=0.6&Ae=2.5", "say": "See the shock in this nozzle", "same": {"Shock at A/A_t": "1.88", "Exit Mach number M_e": "0.380"}},
+    {"page": "n-shock", "after": "xample 2 works at", "to": "converging-diverging-nozzle#pb=0.6&Ae=2.5", "say": "See the shock in this nozzle", "same": {"Shock at A/A_t": "1.88", "Exit Mach number M_e": "0.380"}},
     {"page": "n-tunnel", "after": "<b>Starting.</b>", "to": "supersonic-wind-tunnel#challenge", "say": "Start a tunnel, then run it with little power"},
     {"page": "n-ducts", "after": "<b>Friction.</b>", "to": "fanno-rayleigh-flow#M1=3&w=0.52", "say": "See the longest duct at Mach 3", "same": {"Longest duct, 4fL/D": "0.522"}}
   ],
@@ -99,7 +99,7 @@
     {"page": "n-theodorsen", "after": "The size of", "to": "oscillating-airfoil#k=0.2&t=0", "say": "Follow the lift through one period"}
   ],
   "gusts": [
-    {"page": "n-heave", "after": "The light airplane of example 1", "to": "gust-encounter#x=12&W=800", "say": "Fly this airplane through the gust", "same": {"Pratt’s K": "0.70", "Largest Δn": "1.27"}}
+    {"page": "n-heave", "after": "The light airplane of", "to": "gust-encounter#x=12&W=800", "say": "Fly this airplane through the gust", "same": {"Pratt’s K": "0.70", "Largest Δn": "1.27"}}
   ],
   "dynamic-stall": [
     {"page": "n-events", "after": "The figure shows what Carr", "to": "dynamic-stall#k=0.15", "say": "Compute this motion with a simple model"}
@@ -123,7 +123,7 @@
     {"page": "n-flight", "after": "X-43A", "to": "hot-skin#M=9.6&h=33.5", "say": "See how hot the skin gets on such a flight", "same": {"Dynamic pressure": "44.8"}}
   ],
   "aerodynamic-heating": [
-    {"page": "n-skin", "after": "the skin of example 1", "to": "hot-skin#M=6&h=25&t=0&x=2", "say": "See the temperatures along this skin"}
+    {"page": "n-skin", "after": "radiation with", "to": "hot-skin#M=6&h=25&t=0&x=2", "say": "See the temperatures along this skin"}
   ],
   "mack-modes": [
     {"page": "n-two", "after": "first mode", "to": "mack-mode#w=0.3", "say": "Cool the wall and follow a wave"}
@@ -184,7 +184,7 @@
     {"page": "n-maps", "after": "one part in", "to": "flight-deck#a=30", "say": "Hover here with the wind from 30°"}
   ],
   "helicopter-in-the-airwake": [
-    {"page": "n-thrust", "after": "C. H. Kääriä and coworkers", "to": "hover-in-airwake#U=29.2", "say": "Hover over the deck in the wind of example 1"}
+    {"page": "n-thrust", "after": "C. H. Kääriä and coworkers", "to": "hover-in-airwake#U=29.2", "say": "Hover over the deck in the wind of Example 1"}
   ],
   "rotor-momentum-theory": [
     {"page": "n-battery", "after": "without its battery", "to": "rotor-power#challenge", "say": "Make a drone hover for 45 minutes"},
