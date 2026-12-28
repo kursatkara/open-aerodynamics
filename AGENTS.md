@@ -90,6 +90,8 @@ For people and AI agents who edit this repository.
   The links before and after a section follow that path (`ways` in `build.js`, `data-ways` on the page). Without it they follow the first path that has the section, or else the topic. The study time is an estimate (`hours` in `build.js`).
 - On a phone the figure of a playground fits the screen, and `enlarge` in `playground.js` draws its labels larger where there is room.
 - On a phone a figure in the notes fits the screen as well. `Phone` in `reader.js` draws its labels up to 12 px high where there is room, one size along an axis and in a table, and adds the button "Larger figure".
+- `Phone.wide` does it for equations and tables: the number of a long equation goes below it, its letters get smaller (down to 0.7), and what is still too wide
+  fades at the end and says that it moves sideways. `check-pages.js` tests that nothing is cut off without this sign.
 - `src/templates/what-now.html` is the page after "Start here". `{{f:playground|name=value|result}}` is a result that `build.js` computes with the playground: never type one.
 - `review` of a path in `site.json`: a page after its last section, `docs/paths/<slug>.html`, from `src/reviews/<slug>/`. `build.js` makes it like a section
   "Start here" (`S.review`), so pen, progress, backup and PDF work, and what readers do is kept under its slug. `practice.json` is that of a section, with
