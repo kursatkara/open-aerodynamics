@@ -24,6 +24,15 @@
     for (const [k, c, d] of [['p', 'exp', ''], ['rho', 'comp', ''], ['a', 'accent', ''], ['mu', 'stream', '7 4']]) s += poly(H.map(h => [B.X(ATM.at(1000 * h)[k] / base[k]), B.Y(h)]), c, 2.6, d);
     return s + text([B.X(0.37), B.Y(11.2)], 'density', { c: 'comp', halo: true }) + text([B.X(0.03), B.Y(4)], 'pressure', { c: 'exp', halo: true }) + text([B.X(0.78), B.Y(17)], 'viscosity', { c: 'stream', at: 'end', halo: true }) + text([B.X(0.89), B.Y(21)], 'speed of sound', { c: 'accent', halo: true }); } });
 
+  /* ---------- the layers up to 85 km ---------- */
+  add('upper', { w: 704, h: 290, label: 'The standard atmosphere up to 85 kilometers. The temperature falls from 288 to 217 kelvin at 11 km, is constant to 20 km, rises to 271 kelvin at 47 km, is constant to 51 km and falls to 187 kelvin at the top. On a scale in powers of ten, pressure and density fall almost along a straight line, to a few millionths of their values at sea level.', draw() {
+    const H = [...range(0, 84, 1), ATM.TOP / 1000], base = ATM.at(0), g = (x0, w, xmin, xmax, xt, xlab, yl, fx) => frame({ x0, y0: 12, w, h: 226, xmin, xmax, ymin: 0, ymax: 90, xt, yt: range(0, 90, 10), xlab, ylab: yl, dx: 32, fx });
+    const A = g(52, 320, 180, 300, [180, 200, 220, 240, 260, 280, 300], 'temperature T, K', 'altitude h, km'), B = g(420, 270, -6, 0, [-6, -5, -4, -3, -2, -1, 0], 'ratio to the sea-level value', '', e => ['10⁻⁶', '10⁻⁵', '10⁻⁴', '10⁻³', '10⁻²', '10⁻¹', '1'][e + 6]); let s = A.svg + B.svg;
+    [11, 20, 32, 47, 51, 71].forEach(h => { s += line([A.X(180), A.Y(h)], [A.X(300), A.Y(h)], 'mach', 1.1, '5 4'); });
+    s += poly(H.map(h => [A.X(ATM.at(1000 * h).T), A.Y(h)]), 'accent', 3); for (const [k, c] of [['p', 'exp'], ['rho', 'comp']]) s += poly(H.map(h => [B.X(log10(ATM.at(1000 * h)[k] / base[k])), B.Y(h)]), c, 2.6);
+    [[3, 'troposphere', 182, 'start'], [27, 'stratosphere', 298, 'end'], [60, 'mesosphere', 298, 'end']].forEach(([h, t, x, at]) => { s += text([A.X(x) + (at === 'start' ? 4 : -4), A.Y(h)], t, { at, halo: true }); });
+    return s + text([A.X(182) + 4, A.Y(41)], 'ozone absorbs', { cls: 'tick', halo: true, c: 'accent' }) + text([A.X(182) + 4, A.Y(34.5)], 'ultraviolet light', { cls: 'tick', halo: true, c: 'accent' }) + text([B.X(-2.9), B.Y(38)], 'pressure', { c: 'exp', at: 'end', halo: true }) + text([B.X(-2.1), B.Y(38)], 'density', { c: 'comp', halo: true }); } });
+
   /* ---------- live: flight and model in the plane of Re and M ---------- */
   add('live', { w: 704, h: 366, label: 'Mach number against Reynolds number on a logarithmic scale, with one point for the airplane in flight and one for its model in a sea-level tunnel at the same speed.',
     specs: [{ k: 'h', label: 'Altitude', unit: 'km', min: 0, max: 20, step: 0.5, v: 9, dec: 1 }, { k: 'V', label: 'Speed', unit: 'm/s', min: 20, max: 280, step: 5, v: 200, dec: 0 }, { k: 'n', label: 'Model scale 1 :', unit: '', min: 1, max: 50, step: 1, v: 20, dec: 0 }],

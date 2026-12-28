@@ -7,6 +7,9 @@ module.exports = ({ ATM, FIG }) => {
   { const A = ATM.at(9000), V = 0.8 * A.a; put('e2.T', A.T, 2); put('e2.p', A.p, 0); put('e2.rho', A.rho, 4); put('e2.a', A.a, 1); put('e2.mu', A.mu * 1e5, 3); put('e2.V', V, 0); put('e2.Re', V * 7 / A.nu / 1e6, 0); put('e2.s%', 100 * A.rho / SL.rho, 0); put('e2.m%', 100 - 100 * A.mu / SL.mu, 0); put('e2.nu', A.nu / SL.nu, 1); }
   { const rho = 84000 / (ATM.R * 305.15), hp = ATM.where('p', 84000), hd = ATM.where('rho', rho), k = 1.225 / rho; put('e3.rho', rho, 4); put('e3.hp', hp, 0); put('e3.hd', hd, 0); put('e3.d', hd - hp, 0); put('e3.V', 35 * sqrt(k), 1); put('e3.v%', 100 * (sqrt(k) - 1), 0); put('e3.r%', 100 * (k - 1), 0); }
   { const Re = (T, p) => sqrt(1.4 / 296.8) * p * 0.85 * 0.2 / (n2(T) * sqrt(T)), a = Re(300, 1e5), b = Re(120, 3e5); put('e4.mu1', n2(300) * 1e5, 2); put('e4.mu2', n2(120) * 1e5, 2); put('e4.Re1', a / 1e6, 2); put('e4.Re2', b / 1e6, 0); put('e4.f', b / a, 1); put('e4.fT', b / a / 3, 1); }
+  // the layers above 20 km
+  ATM.LAYERS.slice(1).forEach(([h], i) => { const { p } = ATM.at(h); put('u.p' + (i + 1), p, p > 1000 ? 0 : p > 100 ? 1 : p > 10 ? 2 : 3); });
+  { const A = ATM.at(50000); put('u.T', ATM.at(ATM.TOP).T, 1); put('u.p50', A.p, 1); put('u.r50', A.rho * 1e4, 2); put('u.l0', SL.path * 1e9, 0); put('u.l80', ATM.at(80000).path * 1e3, 1); put('u.ten', ATM.TOP / 1000 / Math.log10(SL.p / ATM.at(ATM.TOP).p), 0); }
   // practice
   { put('p1.P', 180 / 27 * 1024, 0); }
   { const V = 250 * 1e-6 / 1.461e-5; put('p2.V', V, 2); put('p2.D', 880 * 1.225 / 998 * (25 / V) ** 2 * 100, 0); }

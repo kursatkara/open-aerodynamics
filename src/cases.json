@@ -1,6 +1,10 @@
 {
   "similarity-and-atmosphere": [
-    {"page": "n-numbers", "after": "A light airplane with a chord", "to": "low-speed-wind-tunnel#dp=378", "say": "Run a tunnel at the 25 m/s of this model", "same": {"Test-section speed V_2": "25"}}
+    {"page": "n-numbers", "after": "A light airplane with a chord", "to": "low-speed-wind-tunnel#dp=378", "say": "Run a tunnel at the 25 m/s of this model", "same": {"Test-section speed V_2": "25"}},
+    {"page": "n-profile", "after": "An airliner with a mean chord of 7 m", "to": "standard-atmosphere#V=243&top=0 to 20 km", "say": "See this air and this airliner", "same": {"Temperature T": "229.65", "Mach number M": "0.80"}},
+    {"page": "n-upper", "after": "At 50 km the layer begins", "to": "standard-atmosphere#h=50", "say": "Look at the air at 50 km", "same": {"Pressure p": "75.9", "Density ρ": "9.78"}},
+    {"page": "n-altitudes", "after": "In level flight, lift equals weight", "to": "standard-atmosphere#challenge", "say": "Find a cruise within three limits"},
+    {"page": "n-altitudes", "after": "An airfield has a pressure of", "to": "standard-atmosphere#h=1.7&dT=28&as=Equivalent airspeed&V=35&top=0 to 20 km", "say": "Take off on this hot day", "same": {"Pressure p": "84 000", "True airspeed V": "39.6"}}
   ],
   "conservation-laws": [
     {"page": "n-duct", "after": "The duct narrows to", "to": "pitot-tube-venturi#V=10&r=0.4", "say": "Measure the speed in this duct", "same": {"Throat speed V_2": "25"}}
