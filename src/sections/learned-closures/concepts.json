@@ -1,0 +1,58 @@
+{
+ "questions": [
+  {
+   "ask": "In a turbulent channel at a high Reynolds number a model gives the turbulent stress with an error of 1%. How large is the error of the velocity?",
+   "choices": [
+    {
+     "text": "It is 1% too.",
+     "reply": "This would be so if the velocity were proportional to the turbulent stress."
+    },
+    {
+     "text": "It is much smaller than 1%.",
+     "reply": "An integration smooths wiggles, but not an error that has the same sign everywhere."
+    },
+    {
+     "text": "It can be much larger than 1%.",
+     "reply": "Turbulence carries almost all of the stress. The small rest that viscosity carries decides the slope of the velocity.",
+     "right": true
+    }
+   ]
+  },
+  {
+   "ask": "A network shall model turbulence near walls in air and in water. Which input is suitable?",
+   "choices": [
+    {
+     "text": "The distance from the wall in millimeters.",
+     "reply": "One millimeter is far from the wall in one flow, and close to it in another."
+    },
+    {
+     "text": "The distance from the wall, divided by a length made from friction and viscosity.",
+     "reply": "This number means the same in every flow.",
+     "right": true
+    },
+    {
+     "text": "The velocity in meters per second.",
+     "reply": "The same speed means something else in water than in air."
+    }
+   ]
+  },
+  {
+   "ask": "A model was trained on flows in straight channels. Can it be used for the flow behind a step?",
+   "choices": [
+    {
+     "text": "Only after a test there.",
+     "reply": "Behind a step the flow separates. The training data contain nothing like it.",
+     "right": true
+    },
+    {
+     "text": "Yes, because the equations are the same.",
+     "reply": "The equations are, but the learned part comes from the channel."
+    },
+    {
+     "text": "Yes, if there were enough channel data.",
+     "reply": "More of the same data say nothing about another kind of flow."
+    }
+   ]
+  }
+ ]
+}

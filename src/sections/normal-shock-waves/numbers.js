@@ -9,6 +9,7 @@ module.exports = ({ GAS, FIG }) => {
   { const r = 1 + 50 / 101.3, M = sqrt(1 + 6 / 7 * (r - 1)), A = a(288), u = A / 1.2 * (M - 1 / M); put('e4.r', r, 4); put('e4.M', M, 3); put('e4.W', M * A, 0); put('e4.u', u, 0); put('e4.T', 288 * NS(M).T21, 0); put('e4.a', A, 1); put('e4.kmh', 3.6 * u, 0); put('e4.5', (8 * r - 1) / (r + 6) * r * 101.3 - 101.3, 0); }      // example 4: blast
   { const q = tube(10, 1); put('e5.r', q.r, 3); put('e5.M', q.W, 3); put('e5.u', q.u, 3); put('e5.T2', 300 * q.T2, 0); put('e5.T3', 300 * q.T3, 0); put('e5.W', q.W * a(300), 0); put('e5.b', 1 - 0.2 * q.u, 4); put('e5.up', q.u * a(300), 0); put('e5.p5', q.r * q.r5, 2); }      // example 5: shock tube
   { put('g.d15', paths(1.5), 1); put('g.d11', paths(1.1), 0); put('g.d2', paths(2), 1); const mu = 1.79e-5, l = mu / 101325 * sqrt(PI * 287 * 288 / 2); put('g.l', l * 1e9, 0); put('g.um', paths(2) * l * 1e6, 2); }
+  { const n = NS(2); put('d.r', n.r21, 3); put('d.p', n.p21, 1); put('d.T', n.T21, 4); put('d.M2', n.Mn2 ** 2, 4); put('d.M', n.Mn2, 3); }      // the steps between
   /* practice */
   { const n = NS(1.8); put('p1.M', n.Mn2, 4); put('p1.p', 30 * n.p21, 1); put('p1.pr', n.p21, 3); put('p1.Tr', n.T21, 3); put('p1.T', 230 * n.T21, 1); }
   { const M = sqrt(1 + 6 / 7 * 2.5); put('p2.M', M, 3); put('p2.l', 100 * (1 - NS(M).p0r), 1); put('p2.p0', NS(M).p0r, 4); }

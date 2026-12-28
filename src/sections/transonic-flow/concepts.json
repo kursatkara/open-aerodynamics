@@ -1,4 +1,60 @@
 {
+ "questions": [
+  {
+   "ask": "An airliner flies at Mach 0.8. How fast is the air over its wings?",
+   "choices": [
+    {
+     "text": "Slower than sound everywhere.",
+     "reply": "This holds only up to a certain Mach number, the critical one."
+    },
+    {
+     "text": "In some places faster than sound.",
+     "reply": "Air speeds up over a wing. A flight Mach number below 1 does not keep the whole flow below 1.",
+     "right": true
+    },
+    {
+     "text": "At Mach 0.8 everywhere.",
+     "reply": "Then the pressure would be the same everywhere, and the wing would not lift."
+    }
+   ]
+  },
+  {
+   "ask": "Why do airliners have wings that are swept back?",
+   "choices": [
+    {
+     "text": "Because sweep gives more lift.",
+     "reply": "It gives less lift at the same angle."
+    },
+    {
+     "text": "Because sweep reduces friction.",
+     "reply": "The friction hardly changes. Often sweep even makes a layer turbulent earlier."
+    },
+    {
+     "text": "Because mostly the part of the speed across the wing counts.",
+     "reply": "So the wing behaves like a straight one at a lower Mach number, and the shocks come later.",
+     "right": true
+    }
+   ]
+  },
+  {
+   "ask": "An airfoil keeps its angle of attack while the Mach number rises from 0.3 to 0.6. What happens to its lift coefficient?",
+   "choices": [
+    {
+     "text": "It rises.",
+     "reply": "The density changes make all pressure differences larger, by about a fifth between these two.",
+     "right": true
+    },
+    {
+     "text": "It falls.",
+     "reply": "This happens later, when shocks separate the flow."
+    },
+    {
+     "text": "It stays the same.",
+     "reply": "This is a good assumption only below about Mach 0.3."
+    }
+   ]
+  }
+ ],
  "judge": [
   {
    "ask": "An airfoil has a lowest \\(C_{p,0}=-0.90\\) at low speed. A report gives its lowest pressure at Mach 0.80 with the Prandtl–Glauert rule: \\(C_p=-1.50\\). Do you use it?",

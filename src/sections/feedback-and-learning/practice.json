@@ -1,6 +1,6 @@
 [
   {
-    "title": "How the oscillation grows",
+    "title": "How the oscillation grows", "level": "standard",
     "graduate": true,
     "text": "<p>A wake has \\(\\sigma=0.05\\) and \\(l=0.2\\). It starts with \\(|A_0|=0.005\\). Find the final amplitude and the time at which half of it is reached.</p>",
     "parts": [{ "label": "\\(|A|_\\infty\\)", "unit": "", "ans": 0.5, "tol": 0.005 }, { "label": "\\(t\\)", "unit": "", "ans": 81.1, "tol": 0.01 }],
@@ -8,7 +8,7 @@
     "solution": "<div class=\"eq\">\\[ |A|_\\infty=\\sqrt{0.05/0.2}=\\mathbf{ {{v:p1.A}}},\\qquad C=\\frac{0.25}{0.005^2}-1=9999 \\]</div><div class=\"eq\">\\[ t=\\frac{\\ln(9999/3)}{2(0.05)}=\\mathbf{ {{v:p1.t}}} \\]</div><p>A simulation of a wake needs many periods before it sheds vortices, if it starts from a clean flow. A small push at the start saves time.</p>"
   },
   {
-    "title": "Choose the gain",
+    "title": "Choose the gain", "level": "warm-up",
     "graduate": true,
     "text": "<p>A wake has \\(\\sigma=0.08\\). The signal has no delay, \\(\\varphi=0\\). Find the least gain that calms it, and the gain for which disturbances decay with the rate 0.08.</p>",
     "parts": [{ "label": "least \\(K\\)", "unit": "", "ans": 0.16, "tol": 0.01 }, { "label": "\\(K\\) for \\(\\sigma_c=-0.08\\)", "unit": "", "ans": 0.32, "tol": 0.01 }],
@@ -16,7 +16,7 @@
     "solution": "<div class=\"eq\">\\[ K_{min}=2\\sigma=\\mathbf{0.16},\\qquad K=2(0.08+0.08)=\\mathbf{0.32} \\]</div><p>The second is the gain \\(4\\sigma\\) of the least effort.</p>"
   },
   {
-    "title": "A sensor downstream",
+    "title": "A sensor downstream", "level": "challenge",
     "graduate": true,
     "text": "<p>For \\(\\sigma=0.1\\) and \\(K=0.3\\) estimate the largest delay with \\(\\varphi=0\\). Give it in units with \\(\\omega=1\\) and in periods.</p>",
     "parts": [{ "label": "\\(\\tau\\)", "unit": "", "ans": 0.841, "tol": 0.015 }, { "label": "\\(\\tau/T\\)", "unit": "", "ans": 0.134, "tol": 0.015 }],
@@ -24,7 +24,7 @@
     "solution": "<div class=\"eq\">\\[ \\cos\\tau=\\frac{2(0.1)}{0.3}=\\frac23\\;\\Rightarrow\\;\\tau=\\mathbf{ {{v:p3.t}}},\\qquad\\frac\\tau{2\\pi}=\\mathbf{ {{v:p3.p}}} \\]</div><p>The exact equation gives {{v:p3.x}}. In a wake with a Strouhal number of 0.2 a period is \\(5\\,D/V\\), and the vortices move with about \\(0.8\\,V\\). A sensor half a diameter farther downstream then costs about 0.13 periods, all that is allowed here.</p>"
   },
   {
-    "title": "Read an eigenvalue",
+    "title": "Read an eigenvalue", "level": "warm-up",
     "graduate": true,
     "text": "<p>DMD of a flow with snapshots every 1.0 ms gives \\(\\lambda=0.96+0.27i\\). Find the frequency and the growth rate of this mode.</p>",
     "parts": [{ "label": "\\(f\\)", "unit": "Hz", "ans": 43.6, "tol": 0.01 }, { "label": "\\(g\\)", "unit": "1/s", "ans": -2.75, "tol": 0.04 }],
@@ -32,7 +32,7 @@
     "solution": "<div class=\"eq\">\\[ |\\lambda|={{v:p4.m}},\\qquad g=\\frac{\\ln|\\lambda|}{0.001}=\\mathbf{ {{v:p4.g}}}\\text{ s}^{-1},\\qquad f=\\frac{\\arctan(0.27/0.96)}{2\\pi(0.001)}=\\mathbf{ {{v:p4.f}}}\\text{ Hz} \\]</div><p>The mode decays slowly. Whether it is part of a periodic motion or really dies out can only be decided with a longer record.</p>"
   },
   {
-    "title": "The cheapest law",
+    "title": "The cheapest law", "level": "standard",
     "graduate": true,
     "text": "<p>A wake has \\(\\sigma=0.15\\) and \\(\\omega=1.2\\). Find the two gains of the least effort.</p>",
     "parts": [{ "label": "\\(k_1\\)", "unit": "", "ans": 0.6, "tol": 0.005 }, { "label": "\\(k_2\\)", "unit": "", "ans": 0.075, "tol": 0.01 }],
@@ -40,7 +40,7 @@
     "solution": "<div class=\"eq\">\\[ k_1=4(0.15)=\\mathbf{0.60},\\qquad k_2=\\frac{4(0.15)^2}{1.2}=\\mathbf{0.075} \\]</div><p>Test: trace \\(0.3-0.6=-0.3\\), determinant \\((0.15-0.6)(0.15)+1.2(1.275)=1.4625=0.15^2+1.2^2\\).</p>"
   },
   {
-    "title": "How far does the agent look?",
+    "title": "How far does the agent look?", "level": "warm-up",
     "graduate": true,
     "text": "<p>A wake sheds vortices with a period of \\(6\\,D/V\\). The agent acts every \\(0.25\\,D/V\\) and shall look four periods ahead. How many actions is this, and which \\(\\gamma\\) fits?</p>",
     "parts": [{ "label": "actions", "unit": "", "ans": 96, "tol": 0.005 }, { "label": "\\(\\gamma\\)", "unit": "", "ans": 0.9896, "tol": 0.0005 }],

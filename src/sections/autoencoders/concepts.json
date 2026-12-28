@@ -1,0 +1,58 @@
+{
+ "questions": [
+  {
+   "ask": "An autoencoder may only use linear maps. What is the best that it can find?",
+   "choices": [
+    {
+     "text": "Something better than POD, because it is trained.",
+     "reply": "The training can only reach the best linear answer, and this is already known."
+    },
+    {
+     "text": "Nothing useful.",
+     "reply": "It finds the plane in which the data lie best."
+    },
+    {
+     "text": "The same patterns as POD, or a mixture of them.",
+     "reply": "POD is the best linear compression. A nonlinear map is needed to do better.",
+     "right": true
+    }
+   ]
+  },
+  {
+   "ask": "The state of a flow is given by the strength of its oscillation and by the phase. How many numbers does the shortest description need?",
+   "choices": [
+    {
+     "text": "One.",
+     "reply": "One number cannot tell the strength and the phase of all states apart in a smooth way."
+    },
+    {
+     "text": "Two.",
+     "reply": "One for each thing that can change by itself. A good code has as many numbers.",
+     "right": true
+    },
+    {
+     "text": "As many as POD needs modes.",
+     "reply": "POD adds fixed pictures. It may need ten of them for a motion with two freedoms."
+    }
+   ]
+  },
+  {
+   "ask": "A network gets more and more weights. What can happen to its error for snapshots that it has <b>not</b> seen?",
+   "choices": [
+    {
+     "text": "It can rise.",
+     "reply": "The network then learns the training snapshots by heart.",
+     "right": true
+    },
+    {
+     "text": "It always falls.",
+     "reply": "This is nearly true for the snapshots of the training."
+    },
+    {
+     "text": "It is always the same as for the known ones.",
+     "reply": "The difference between the two is what a test shows."
+    }
+   ]
+  }
+ ]
+}

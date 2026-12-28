@@ -1,4 +1,60 @@
 {
+ "questions": [
+  {
+   "ask": "A wing section stalls when it reaches a certain",
+   "choices": [
+    {
+     "text": "speed.",
+     "reply": "The stall speed of an airplane holds for steady level flight with one weight. The cause is the angle that this flight needs."
+    },
+    {
+     "text": "angle of attack.",
+     "reply": "It can happen at any speed, for example in a sharp turn.",
+     "right": true
+    },
+    {
+     "text": "altitude.",
+     "reply": "At altitude the speed at which this angle is needed is higher, but the angle is nearly the same."
+    }
+   ]
+  },
+  {
+   "ask": "An airfoil is at a small angle at a Reynolds number of some millions. What makes most of its drag?",
+   "choices": [
+    {
+     "text": "The pressure on its surface.",
+     "reply": "For a blunt body this is true. A slender one lets the pressure recover."
+    },
+    {
+     "text": "The downwash of its vortices.",
+     "reply": "This drag belongs to a wing with ends, not to its section."
+    },
+    {
+     "text": "Friction.",
+     "reply": "The flow stays attached nearly to the trailing edge, so little pressure drag is left.",
+     "right": true
+    }
+   ]
+  },
+  {
+   "ask": "A model airplane uses the same airfoil as a light airplane, at a Reynolds number 60 times smaller. How does its largest lift coefficient compare?",
+   "choices": [
+    {
+     "text": "It is lower.",
+     "reply": "The layer is thicker and more often laminar, so it separates earlier.",
+     "right": true
+    },
+    {
+     "text": "It is higher, because the model is light.",
+     "reply": "The weight does not matter for the coefficient. The Reynolds number does."
+    },
+    {
+     "text": "It is the same, because the shape is the same.",
+     "reply": "The shape is not enough: the Reynolds number has to agree as well."
+    }
+   ]
+  }
+ ],
  "judge": [
   {
    "ask": "A calculation for the NACA 0012 at \\(\\alpha=0\\) and \\(Re=6\\times10^6\\) lets transition happen freely and gives \\(c_d=0.0053\\). The test at the same \\(Re\\) gives 0.0081. What do you check first?",

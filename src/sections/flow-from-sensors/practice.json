@@ -1,6 +1,6 @@
 [
   {
-    "title": "Two readings, two coefficients",
+    "title": "Two readings, two coefficients", "level": "warm-up",
     "text": "<p>\\(\\mathbf M=\\begin{bmatrix}0.6&amp;0.2\\\\0.3&amp;-0.4\\end{bmatrix}\\), and the sensors read \\(0.5\\) and \\(-0.2\\). Find \\(a_1\\) and \\(a_2\\).</p>",
     "parts": [
       {
@@ -23,7 +23,7 @@
     "solution": "<div class=\"eq\">\\[ a_1=\\frac{-0.20+0.04}{-0.30}=\\mathbf{ {{v:p1.a}}},\\qquad a_2=\\frac{0.6(-0.2)-0.3(0.5)}{-0.30}=\\mathbf{ {{v:p1.b}}} \\]</div><p>Check with the first sensor: \\(0.6({{v:p1.a}})+0.2({{v:p1.b}})=0.50\\).</p>"
   },
   {
-    "title": "How much noise arrives",
+    "title": "How much noise arrives", "level": "warm-up",
     "text": "<p>The sensors of problem 1 have independent errors with \\(\\sigma=0.02\\). Find the amplification \\(\\lVert\\mathbf M^{-1}\\rVert_F\\) and the root mean square error of \\(\\boldsymbol a\\).</p>",
     "parts": [
       {
@@ -46,7 +46,7 @@
     "solution": "<div class=\"eq\">\\[ \\lVert\\mathbf M^{-1}\\rVert_F=\\frac{\\sqrt{0.65}}{0.30}=\\mathbf{ {{v:p2.n}}},\\qquad 0.02({{v:p2.n}})=\\mathbf{ {{v:p2.e}}} \\]</div><p>The rule for \\(2\\times2\\) matrices holds because the inverse has the same four entries, in other places and with other signs, divided by the determinant.</p>"
   },
   {
-    "title": "Two pressure sensors behind a rod",
+    "title": "Two pressure sensors behind a rod", "level": "standard",
     "text": "<p>Vortices leave a rod at 40 Hz and move downstream at 8 m/s. At which distance do two sensors in the flow direction measure the wave best? By which factor is the noise larger if they are only 2 cm apart?</p>",
     "parts": [
       {
@@ -69,7 +69,7 @@
     "solution": "<p>\\(L=8/40=0.2\\) m, and a quarter of it is \\(\\mathbf5\\) cm. There \\(\\sin(2\\pi d/L)=1\\). For 2 cm the angle is \\(360^\\circ/10=36^\\circ\\):</p><div class=\"eq\">\\[ \\frac{1}{\\sin36^\\circ}=\\mathbf{ {{v:p3.a}}} \\]</div><p>Not a disaster. Sensors that are a little too close are much better than sensors half a wavelength apart, which find nothing.</p>"
   },
   {
-    "title": "Angle of attack from two taps",
+    "title": "Angle of attack from two taps", "level": "challenge",
     "text": "<p>For a thin flat airfoil at a small angle of attack the pressure difference between the two sides is \\(\\Delta C_p=4\\alpha\\sqrt{(1-x)/x}\\), with \\(x\\) in chords. Two taps at \\(x=0.2\\), one on each side, give \\(\\Delta C_p=0.70\\). Find \\(\\alpha\\), and its standard deviation if each tap has \\(\\sigma=0.02\\).</p>",
     "parts": [
       {
@@ -92,7 +92,7 @@
     "solution": "<div class=\"eq\">\\[ \\alpha=\\frac{0.70}{8}=0.0875\\text{ rad}=\\mathbf{ {{v:p4.a}}^\\circ},\\qquad\\frac{0.02\\sqrt2}{8}\\,\\frac{180^\\circ}{\\pi}=\\mathbf{ {{v:p4.e}}^\\circ} \\]</div><p>The lift coefficient follows as \\(2\\pi\\alpha={{v:p4.c}}\\). At \\(x=0.05\\) the factor would be \\(4\\sqrt{19}=17.4\\) in place of 8, so the same noise would give less than half the error. This is why the best taps are near the leading edge.</p>"
   },
   {
-    "title": "One sensor with a known variance",
+    "title": "One sensor with a known variance", "level": "standard",
     "text": "<p>One mode has the value \\(\\phi=0.5\\) at the only sensor. Its coefficient has the variance \\(\\lambda=3\\), the noise \\(\\sigma^2=1\\). Find the gain \\(K\\) in \\(\\hat a=Ky\\), and the variance of the error \\(\\hat a-a\\).</p>",
     "parts": [
       {
@@ -115,7 +115,7 @@
     "solution": "<div class=\"eq\">\\[ K=\\frac{1.5}{0.75+1}=\\mathbf{ {{v:p5.k}}},\\qquad(K\\phi-1)^2\\lambda+K^2\\sigma^2=\\frac{\\lambda\\sigma^2}{\\lambda\\phi^2+\\sigma^2}=\\mathbf{ {{v:p5.v}}} \\]</div><p>Least squares has \\(K=1/\\phi=2\\) and the variance \\(\\sigma^2/\\phi^2=4\\), more than the variance 3 of the coefficient itself. Without the added information the sensor would do harm.</p>"
   },
   {
-    "title": "One step of a Kalman filter",
+    "title": "One step of a Kalman filter", "level": "standard",
     "text": "<p>One coefficient, \\(\\mathbf A=1\\), measured directly, \\(\\mathbf M=1\\), with \\(\\sigma^2=0.01\\). After a step its variance is \\(P=0.008\\). The rule adds \\(Q=0.012\\). Find the gain of the next step and the new variance.</p>",
     "parts": [
       {

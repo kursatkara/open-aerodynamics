@@ -72,4 +72,13 @@
     const Q = frame({ x0: 470, y0: 14, w: 218, h: 186, xmin: 200, xmax: 2000, ymin: 1.28, ymax: 1.42, xt: [500, 1000, 1500, 2000], yt: [1.3, 1.35, 1.4], fy: v => f(v, 2), xlab: 'T, kelvin', ylab: 'γ of air', dx: 40 }); return s + Q.svg + Q.curve(range(200, 2000, 20).map(T => [T, gam(T)]), 'accent', 2.8); } });
 
   FIG.isen = { bern, hot, gam, hR };
+
+  /* ---------- the energy balance of a stream tube ---------- */
+  FIG.add('balance', { w: 704, h: 168, label: 'A stream tube with a machine in it. One kilogram of air enters at section 1 on the left and leaves at section 2 on the right. Heat q and work w are added between the two sections.', draw() {
+    const { line, poly, area, text, arrow, range } = FIG, y0 = 100, h = x => 26 + 20 * (x - 120) / 460, X = range(120, 580, 10), up = X.map(x => [x, y0 - h(x)]), lo = X.map(x => [x, y0 + h(x)]);
+    let s = area([...up, ...lo.slice().reverse()], 'soft') + area([[120, y0 - h(120)], [176, y0 - h(176)], [176, y0 + h(176)], [120, y0 + h(120)]], 'soft', 'exp', 2) + area([[534, y0 - h(534)], [580, y0 - h(580)], [580, y0 + h(580)], [534, y0 + h(534)]], 'soft', 'exp', 2) + poly(up, 'body', 3) + poly(lo, 'body', 3);
+    s += arrow([64, y0], [116, y0], 'comp', 3) + text([58, y0 + 5], 'p₁A₁', { c: 'comp', at: 'end' }) + arrow([640, y0], [586, y0], 'comp', 3) + text([646, y0 + 5], 'p₂A₂', { c: 'comp' }) + text([148, y0 + 5], '1 kg', { at: 'middle', c: 'exp' }) + text([557, y0 + 5], '1 kg', { at: 'middle', c: 'exp' });
+    s += arrow([190, y0], [240, y0], 'exp', 2.4) + text([246, y0 + 5], 'V₁', { c: 'exp' }) + arrow([452, y0], [496, y0], 'exp', 2.4) + text([446, y0 + 5], 'V₂', { c: 'exp', at: 'end' });
+    s += arrow([310, 18], [310, 66], 'accent', 3) + text([300, 34], 'heat q', { c: 'accent', at: 'end' }) + arrow([380, 18], [380, 66], 'accent', 3) + text([390, 34], 'work w of a machine', { c: 'accent' });
+    return s + text([120, 162], 'section 1', { at: 'middle', cls: 'tick' }) + text([580, 162], 'section 2', { at: 'middle', cls: 'tick' }); } });
 })();

@@ -36,6 +36,13 @@
 </section>
 
 <!-- ===================================================== relations ===================================================== -->
+
+<section class="page" id="n-questions" data-title="Before you read">
+  <h2>Before you read: what do you expect?</h2>
+  <p class="intro">Choose an answer to each question, also if you are not sure. The reply says what to look for in the section.</p>
+  {{questions}}
+</section>
+
 <section class="page" id="n-relations" data-title="The shock relations">
   <h2>The shock relations</h2>
   {{fig:shock}}
@@ -57,6 +64,28 @@
     {{eq:T}}
     <div class="key"><b>To remember.</b> Everything behind a normal shock depends on \(M_1\) alone. The pressure ratio grows without limit, but the density ratio cannot exceed \((\gamma+1)/(\gamma-1)\), which is 6 for air.</div>
   </div><aside>For \(M_1\to\infty\) the Mach number behind the shock approaches \(\sqrt{(\gamma-1)/(2\gamma)}=0.378\) in air.</aside></div>
+</section>
+
+<section class="page" id="n-derive" data-title="The steps between">
+  <h2>The steps between</h2>
+  <div class="r"><div>
+    <p>The page before gives the results. Here are the steps from the three conservation laws to each of them. Take a pencil and do each one yourself.</p>
+    <p><b>1. Prandtl’s relation.</b> Replace \(p/\rho\) by \(a^2/\gamma\) in the momentum equation, and \(a^2\) by the energy equation:</p>
+    <div class="eq">\[ \begin{aligned}u_1-u_2&=\frac1\gamma\left(\frac{a_2^2}{u_2}-\frac{a_1^2}{u_1}\right)\\&=\frac{\gamma+1}{2\gamma}\,a^{*2}\,\frac{u_1-u_2}{u_1u_2}+\frac{\gamma-1}{2\gamma}\,(u_1-u_2)\end{aligned} \]</div>
+    <p>One solution is \(u_1=u_2\): no shock. For the other, divide by \(u_1-u_2\). Then \(a^{*2}/(u_1u_2)=1\), which is {{ref:prandtl}}.</p>
+  </div><aside>In the second line \(\dfrac{1}{u_2}-\dfrac1{u_1}=\dfrac{u_1-u_2}{u_1u_2}\) was used, and the terms \(-\tfrac{\gamma-1}2u\) of both sides were collected.</aside></div>
+  <div class="r"><div>
+    <p><b>2. Density.</b> Mass gives \(\rho_2/\rho_1=u_1/u_2\). Multiply above and below by \(u_1\) and use step 1:</p>
+    <div class="eq">\[ \frac{\rho_2}{\rho_1}=\frac{u_1^2}{u_1u_2}=\frac{u_1^2}{a^{*2}} \]</div>
+    <p>The energy equation ahead of the shock, \(\tfrac{\gamma+1}2a^{*2}=a_1^2+\tfrac{\gamma-1}2u_1^2\), divided by \(u_1^2\), gives \(a^{*2}/u_1^2\) in terms of \(M_1\). This is {{ref:rho}}.</p>
+    <p><b>3. Pressure.</b> Write the momentum equation as \(p_2-p_1=\rho_1u_1^2\,(1-u_2/u_1)\). With \(\rho_1u_1^2=\gamma p_1M_1^2\) and \(u_2/u_1\) from step 2,</p>
+    <div class="eq">\[ \frac{p_2}{p_1}-1=\gamma M_1^2\,\frac{2(M_1^2-1)}{(\gamma+1)M_1^2}=\frac{2\gamma}{\gamma+1}\,(M_1^2-1) \]</div>
+    <p><b>4. Temperature</b> follows from \(p=\rho RT\) on both sides, which is {{ref:T}}.</p>
+    <p><b>5. Mach number.</b> Since \(M^2=u^2/(\gamma RT)\), the ratio of the two sides is</p>
+    <div class="eq">\[ \frac{M_2^2}{M_1^2}=\left(\frac{u_2}{u_1}\right)^2\frac{T_1}{T_2}=\frac{\rho_1}{\rho_2}\,\frac{p_1}{p_2} \]</div>
+    <p>Insert steps 2 and 3. The factor \((\gamma+1)M_1^2\) cancels, and {{ref:M2}} is left.</p>
+  </div><aside><p><b>Check with numbers.</b> At \(M_1=2\) in air step 2 gives {{v:d.r}} and step 3 gives {{v:d.p}}. So \(T_2/T_1={{v:d.T}}\) and \(M_2^2=4/({{v:d.p}}\times{{v:d.r}})={{v:d.M2}}\), or \(M_2={{v:d.M}}\).</p><p>\(\gamma pM^2=\rho u^2\), because \(a^2=\gamma p/\rho\).</p></aside></div>
+  <div class="lines"><span>Derive the pressure ratio without looking</span></div>
 </section>
 
 <section class="slide" id="s-laws" data-title="Three conservation laws">

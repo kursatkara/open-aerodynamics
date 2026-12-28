@@ -1,0 +1,58 @@
+{
+ "questions": [
+  {
+   "ask": "The same network is trained twice on the same data, from different random starts. Are the weights the same afterwards?",
+   "choices": [
+    {
+     "text": "Yes, because the data are the same.",
+     "reply": "This is true for a straight line fitted by least squares, which has one best answer."
+    },
+    {
+     "text": "Usually not.",
+     "reply": "There are many different sets of weights with a similar error, and some poor ones. So train several times.",
+     "right": true
+    },
+    {
+     "text": "Yes, if the training is long enough.",
+     "reply": "A longer training goes further down in the same valley. It does not change to another one."
+    }
+   ]
+  },
+  {
+   "ask": "A network has no error at all at its training points. What do we know about the places between them?",
+   "choices": [
+    {
+     "text": "Nothing yet.",
+     "reply": "It has to be tested with points that it has not seen.",
+     "right": true
+    },
+    {
+     "text": "The error is small there too.",
+     "reply": "It may be, but a curve can pass through all points and swing wildly between them."
+    },
+    {
+     "text": "The error is zero there too.",
+     "reply": "Only the training points were part of the training."
+    }
+   ]
+  },
+  {
+   "ask": "What can happen when the steps of the training are too large?",
+   "choices": [
+    {
+     "text": "The training is only slower.",
+     "reply": "This is the effect of steps that are too small."
+    },
+    {
+     "text": "Nothing, large steps are only faster.",
+     "reply": "This is true up to a limit, which depends on the data."
+    },
+    {
+     "text": "The error grows from step to step.",
+     "reply": "Each step jumps across the valley and lands higher on the other side.",
+     "right": true
+    }
+   ]
+  }
+ ]
+}

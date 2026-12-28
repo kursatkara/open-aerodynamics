@@ -1,34 +1,34 @@
 [
   {
-    "title": "A step in a water channel",
+    "title": "A step in a water channel", "level": "warm-up",
     "text": "<p>Water (\\(\\nu=10^{-6}\\) m²/s) flows over a step of 10 mm into a channel that is twice as high as the inlet. The mean velocity in the inlet is 10 mm/s. Find \\(Re\\) and the length of the bubble. Use the figure or the playground.</p>",
     "parts": [{ "label": "\\(Re\\)", "unit": "", "ans": 200, "tol": 0.01 }, { "label": "\\(x_r\\)", "unit": "mm", "ans": 49.89, "tol": 0.03 }],
     "hints": ["\\(Re=U(2h)/\\nu\\)", "At this \\(Re\\) the bubble is about \\(5h\\) long."],
     "solution": "<div class=\"eq\">\\[ Re=\\frac{0.010(0.020)}{10^{-6}}=\\mathbf{ {{v:q1.re}} },\\qquad x_r={{v:r200b}}\\,h=\\mathbf{ {{v:q1.x}} }\\text{ mm} \\]</div><p>With dye in the water the slow circulation in the bubble can be seen with the naked eye.</p>"
   },
   {
-    "title": "From the wind tunnel to the ship",
+    "title": "From the wind tunnel to the ship", "level": "standard",
     "text": "<p>A model with the scale 1:100 stands in a wind tunnel at 10 m/s. The ship has a hangar of 6 m and meets a wind of 20 m/s. The turbulence above the deck has its peak at \\(St=0.22\\). Find the frequency on the ship and on the model.</p>",
     "parts": [{ "label": "ship", "unit": "Hz", "ans": 0.7333, "tol": 0.01 }, { "label": "model", "unit": "Hz", "ans": 36.67, "tol": 0.01 }],
     "hints": ["\\(f=St\\,U/H\\)", "The hangar of the model is 0.06 m high."],
     "solution": "<div class=\"eq\">\\[ f_s=0.22\\,\\frac{20}6=\\mathbf{ {{v:q2.s}} }\\text{ Hz},\\qquad f_m=0.22\\,\\frac{10}{0.06}=\\mathbf{ {{v:q2.m}} }\\text{ Hz} \\]</div><p>The model runs {{v:q2.r}} times as fast. The sensors must follow frequencies of several hundred hertz. \\(Re\\) is {{v:q2.R}} million on the ship and only {{v:q2.Rm}} thousand on the model. We rely on the sharp edges.</p>"
   },
   {
-    "title": "Air that comes from above",
+    "title": "Air that comes from above", "level": "warm-up",
     "text": "<p>At a point above the deck \\(\\overline u=0.87\\,U\\) and \\(\\overline w=-0.08\\,U\\). The wind over the deck is 18 m/s. Find the downward velocity and the angle at which the air descends.</p>",
     "parts": [{ "label": "\\(-\\overline w\\)", "unit": "m/s", "ans": 1.44, "tol": 0.01 }, { "label": "\\(\\varepsilon\\)", "unit": "°", "ans": 5.254, "tol": 0.01 }],
     "hints": ["\\(\\tan\\varepsilon=-\\overline w/\\overline u\\). The wind speed cancels."],
     "solution": "<div class=\"eq\">\\[ -\\overline w=0.08(18)=\\mathbf{ {{v:q3.w}} }\\text{ m/s},\\qquad\\varepsilon=\\arctan\\frac{0.08}{0.87}=\\mathbf{ {{v:q3.e}}^\\circ } \\]</div><p>The velocity grows with the wind, the angle does not.</p>"
   },
   {
-    "title": "Across the edge of the deck",
+    "title": "Across the edge of the deck", "level": "standard",
     "text": "<p>A helicopter moves sideways with 1.5 m/s from \\(y=-2.25H\\) to the center of the deck, with \\(H=6\\) m and \\(U=15\\) m/s. On this way \\(\\overline u/U\\) falls from 1.09 to 0.87. How long does it take, and by how much does the headwind fall?</p>",
     "parts": [{ "label": "\\(t\\)", "unit": "s", "ans": 9, "tol": 0.01 }, { "label": "\\(\\Delta u\\)", "unit": "m/s", "ans": 3.3, "tol": 0.01 }],
     "hints": ["The way is \\(2.25(6)\\) m long."],
     "solution": "<div class=\"eq\">\\[ t=\\frac{2.25(6)}{1.5}=\\mathbf{ {{v:q4.t}} }\\text{ s},\\qquad\\Delta u=(1.09-0.87)\\,15=\\mathbf{ {{v:q4.u}} }\\text{ m/s} \\]</div><p>Without a correction the helicopter would drift forward along the ship, toward the hangar, because its drag falls while its rotor is still tilted for the stronger wind.</p>"
   },
   {
-    "title": "How long to average",
+    "title": "How long to average", "level": "standard",
     "graduate": true,
     "text": "<p>Above the landing spot \\(\\sigma_u=0.15\\,U\\) and the integral time scale is \\(T_i=1.0\\,H/U\\). How long must we average to know \\(\\overline u\\) with a standard error of \\(0.01\\,U\\)? How long is this on a ship with \\(H=6\\) m and \\(U=15\\) m/s?</p>",
     "parts": [{ "label": "\\(T\\,U/H\\)", "unit": "", "ans": 450, "tol": 0.01 }, { "label": "\\(T\\)", "unit": "s", "ans": 180, "tol": 0.01 }],
@@ -36,7 +36,7 @@
     "solution": "<div class=\"eq\">\\[ T=2T_i\\Bigl(\\frac{0.15}{0.01}\\Bigr)^2=\\mathbf{ {{v:q5.t}} }\\,\\frac HU=\\mathbf{ {{v:q5.s}} }\\text{ s} \\]</div><p>At sea the wind rarely stays the same for so long. In a simulation the 450 time units cost more than everything else.</p>"
   },
   {
-    "title": "A finer mesh",
+    "title": "A finer mesh", "level": "warm-up",
     "graduate": true,
     "text": "<p>The cells of a large-eddy simulation become smaller by the factor 1.5 in all directions, with the same time of the flow. By which factors do the memory and the computing work grow?</p>",
     "parts": [{ "label": "memory", "unit": "times", "ans": 3.375, "tol": 0.01 }, { "label": "work", "unit": "times", "ans": 5.0625, "tol": 0.01 }],

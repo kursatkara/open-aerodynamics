@@ -1,4 +1,60 @@
 {
+ "questions": [
+  {
+   "ask": "The angle of attack of an airfoil rises by \\(1^\\circ\\), and the flow stays attached. By how much does its lift coefficient rise?",
+   "choices": [
+    {
+     "text": "By about 0.1.",
+     "reply": "Theory gives 0.11 per degree for every thin airfoil.",
+     "right": true
+    },
+    {
+     "text": "By about 0.01.",
+     "reply": "At \\(10^\\circ\\) a symmetric airfoil would then have a lift coefficient of only 0.1."
+    },
+    {
+     "text": "By about 1.",
+     "reply": "An airfoil reaches such a change only over about ten degrees."
+    }
+   ]
+  },
+  {
+   "ask": "What does camber do to the curve of lift against the angle of attack, according to the theory of a thin airfoil?",
+   "choices": [
+    {
+     "text": "It makes the curve steeper.",
+     "reply": "The slope is the same for all thin airfoils in this theory."
+    },
+    {
+     "text": "Nothing.",
+     "reply": "A cambered airfoil lifts at an angle of zero, and a symmetric one does not."
+    },
+    {
+     "text": "It shifts the curve.",
+     "reply": "The airfoil then lifts at an angle of zero, and the slope stays the same.",
+     "right": true
+    }
+   ]
+  },
+  {
+   "ask": "Where does the lift of a thin symmetric airfoil act?",
+   "choices": [
+    {
+     "text": "In the middle of the chord.",
+     "reply": "This would hold if the pressure difference were the same all along the chord."
+    },
+    {
+     "text": "At a quarter of the chord, at every small angle.",
+     "reply": "The pressure difference is largest near the nose and falls toward the rear.",
+     "right": true
+    },
+    {
+     "text": "At a point that moves back as the angle grows.",
+     "reply": "For a symmetric airfoil the distribution keeps its shape and only becomes larger."
+    }
+   ]
+  }
+ ],
  "try": [
   "All coefficients but \\(A_0=\\alpha\\) are zero, so \\(c_l=2\\pi\\alpha\\) and \\(c_{m,c/4}=0\\). At \\(4^\\circ\\) the lift coefficient is 0.439. Only at \\(\\alpha=0\\) is there no load at all.",
   "The lift coefficient is 0.503, all of it from camber. The load is symmetric about midchord, so it acts there, and \\(c_{m,c/4}=-0.126\\).",

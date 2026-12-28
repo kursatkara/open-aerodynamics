@@ -1,4 +1,60 @@
 {
+ "questions": [
+  {
+   "ask": "Supersonic air enters a duct that becomes wider. What happens to its speed?",
+   "choices": [
+    {
+     "text": "It rises.",
+     "reply": "The density falls faster than the speed rises, so the air needs more area.",
+     "right": true
+    },
+    {
+     "text": "It falls.",
+     "reply": "This is true below Mach 1, where the density hardly changes."
+    },
+    {
+     "text": "It stays the same.",
+     "reply": "The same mass has to pass a larger area, so something has to change."
+    }
+   ]
+  },
+  {
+   "ask": "The flow in the throat of a nozzle has reached Mach 1. Now the pressure outside is lowered further. What happens to the mass flow?",
+   "choices": [
+    {
+     "text": "It rises.",
+     "reply": "It did so before Mach 1 was reached."
+    },
+    {
+     "text": "It falls.",
+     "reply": "A lower pressure outside does not hold back the air."
+    },
+    {
+     "text": "Nothing.",
+     "reply": "The news of the lower pressure travels with the speed of sound and cannot pass the throat. The nozzle is choked.",
+     "right": true
+    }
+   ]
+  },
+  {
+   "ask": "The throat of a nozzle is choked. The pressure in the tank is doubled at the same temperature. How does the mass flow change?",
+   "choices": [
+    {
+     "text": "It does not change, because the nozzle is choked.",
+     "reply": "The nozzle no longer notices the pressure outside. It does notice that in the tank."
+    },
+    {
+     "text": "It doubles.",
+     "reply": "The speed in the throat stays the same, and the density there doubles.",
+     "right": true
+    },
+    {
+     "text": "It grows by a factor of \\(\\sqrt2\\).",
+     "reply": "This is the rule for slow flow. In a choked throat the speed is fixed by the temperature."
+    }
+   ]
+  }
+ ],
  "judge": [
   {
    "ask": "Air flows from a tank at 600 kPa through a converging nozzle into the atmosphere. A pump then lowers the outside pressure to 20 kPa, but the mass flow does not change. What do you check?",

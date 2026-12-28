@@ -1,6 +1,6 @@
 [
   {
-    "title": "Read an eigenvalue",
+    "title": "Read an eigenvalue", "level": "warm-up",
     "text": "<p>DMD with \\(\\Delta t=0.02\\) s gives \\(\\lambda=0.95\\pm0.20i\\). Find the growth rate and the frequency.</p>",
     "parts": [
       {
@@ -23,7 +23,7 @@
     "solution": "<p>\\(\\lvert\\lambda\\rvert={{v:p1.r}}\\), and the angle is \\({{v:p1.a}}^\\circ\\).</p><div class=\"eq\">\\[ g=\\frac{\\ln{{v:p1.r}}}{0.02}=\\mathbf{{{v:p1.g}}}\\text{ s}^{-1},\\qquad f=\\frac{ {{v:p1.a}}/360}{0.02}=\\mathbf{{{v:p1.f}}}\\text{ Hz} \\]</div><p>The oscillation decays to \\(1/e\\) in 0.68 s, a little more than one period. A size of 0.97 looks close to 1, but it is applied 50 times in a second.</p>"
   },
   {
-    "title": "The matrix of three snapshots",
+    "title": "The matrix of three snapshots", "level": "standard",
     "text": "<p>\\(\\boldsymbol x_0=(1,0)\\), \\(\\boldsymbol x_1=(2,1)\\), \\(\\boldsymbol x_2=(3,4)\\). Find \\(\\mathbf A\\) and from it \\(\\lvert\\lambda\\rvert\\) and the angle of \\(\\lambda\\).</p>",
     "parts": [
       {
@@ -46,7 +46,7 @@
     "solution": "<p>The first column is \\((2,1)\\). The second one is \\((3,4)-2(2,1)=(-1,2)\\).</p><div class=\"eq\">\\[ \\mathbf A=\\begin{bmatrix}2&amp;-1\\\\1&amp;2\\end{bmatrix},\\qquad\\lambda=2\\pm i \\]</div><p>\\(\\lvert\\lambda\\rvert=\\sqrt5=\\mathbf{{{v:p2.r}}}\\) and \\(\\arg\\lambda=\\arctan\\tfrac12=\\mathbf{{{v:p2.a}}^\\circ}\\).</p>"
   },
   {
-    "title": "A camera that is too slow",
+    "title": "A camera that is too slow", "level": "warm-up",
     "text": "<p>Vortices leave a rod at 120 Hz. The flow is filmed at 100 frames per second. Which frequency does DMD report? Above which frame rate is the result right?</p>",
     "parts": [
       {
@@ -69,7 +69,7 @@
     "solution": "<div class=\"eq\">\\[ \\lvert120-100\\rvert=\\mathbf{20}\\text{ Hz},\\qquad\\frac1{\\Delta t}&gt;2f=\\mathbf{240}\\text{ s}^{-1} \\]</div><p>For the second harmonic at 240 Hz more than 480 frames per second are needed. If only pairs of images can be taken, a short time between the two images of a pair is enough, and the pairs themselves may be far apart.</p>"
   },
   {
-    "title": "One pressure sensor",
+    "title": "One pressure sensor", "level": "standard",
     "text": "<p>A pressure sensor gives 0, 1, 1.2 and 0.44 at steps of 0.01 s, an oscillation without decay. Find \\(c\\) in \\(x_{k+1}=c\\,x_k-x_{k-1}\\), and the frequency.</p>",
     "parts": [
       {
@@ -92,7 +92,7 @@
     "solution": "<p>\\(c=\\mathbf{1.2}\\), and \\(1.2(1.2)-1=0.44\\) confirms it.</p><div class=\"eq\">\\[ \\theta=\\arccos0.6={{v:p4.t}}^\\circ,\\qquad f=\\frac{ {{v:p4.t}}/360}{0.01}=\\mathbf{{{v:p4.f}}}\\text{ Hz} \\]</div><p>With the vector \\((x_k)\\) alone, least squares gives a real \\(\\lambda\\) and no oscillation. The delay \\(x_{k-1}\\) supplies the missing direction.</p>"
   },
   {
-    "title": "One more variable",
+    "title": "One more variable", "level": "challenge",
     "text": "<p>\\(\\dot x_1=-0.5x_1\\) and \\(\\dot x_2=-2(x_2-x_1^2)\\). Which eigenvalue does the added variable \\(x_1^2\\) bring? For which \\(b\\) is \\(x_2-b\\,x_1^2\\) an eigenfunction with the eigenvalue \\(-2\\)?</p>",
     "parts": [
       {
@@ -115,7 +115,7 @@
     "solution": "<p>\\(\\tfrac d{dt}x_1^2=2x_1(-0.5x_1)=\\mathbf{-1}\\,x_1^2\\). Then</p><div class=\"eq\">\\[ \\frac d{dt}(x_2-b\\,x_1^2)=-2x_2+(2+b)\\,x_1^2\\overset!=-2x_2+2b\\,x_1^2 \\]</div><p>so \\(2+b=2b\\) and \\(b=\\mathbf 2\\). The curve \\(x_2=2x_1^2\\) is where all trajectories end up: the eigenfunction measures the distance to it, and this distance decays as \\(e^{-2t}\\).</p>"
   },
   {
-    "title": "A false decay",
+    "title": "A false decay", "level": "challenge",
     "text": "<p>Two numbers follow a steady oscillation with the variance \\(s^2=4\\) in each. Their noise has the variance \\(\\sigma^2=0.2\\). DMD uses \\(\\Delta t=0.1\\) s and very many snapshots. Which growth rate does it report?</p>",
     "parts": [
       {

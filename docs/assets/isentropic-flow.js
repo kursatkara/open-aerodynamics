@@ -370,6 +370,15 @@ const FIG = (() => {
     const Q = frame({ x0: 470, y0: 14, w: 218, h: 186, xmin: 200, xmax: 2000, ymin: 1.28, ymax: 1.42, xt: [500, 1000, 1500, 2000], yt: [1.3, 1.35, 1.4], fy: v => f(v, 2), xlab: 'T, kelvin', ylab: 'γ of air', dx: 40 }); return s + Q.svg + Q.curve(range(200, 2000, 20).map(T => [T, gam(T)]), 'accent', 2.8); } });
 
   FIG.isen = { bern, hot, gam, hR };
+
+  /* ---------- the energy balance of a stream tube ---------- */
+  FIG.add('balance', { w: 704, h: 168, label: 'A stream tube with a machine in it. One kilogram of air enters at section 1 on the left and leaves at section 2 on the right. Heat q and work w are added between the two sections.', draw() {
+    const { line, poly, area, text, arrow, range } = FIG, y0 = 100, h = x => 26 + 20 * (x - 120) / 460, X = range(120, 580, 10), up = X.map(x => [x, y0 - h(x)]), lo = X.map(x => [x, y0 + h(x)]);
+    let s = area([...up, ...lo.slice().reverse()], 'soft') + area([[120, y0 - h(120)], [176, y0 - h(176)], [176, y0 + h(176)], [120, y0 + h(120)]], 'soft', 'exp', 2) + area([[534, y0 - h(534)], [580, y0 - h(580)], [580, y0 + h(580)], [534, y0 + h(534)]], 'soft', 'exp', 2) + poly(up, 'body', 3) + poly(lo, 'body', 3);
+    s += arrow([64, y0], [116, y0], 'comp', 3) + text([58, y0 + 5], 'p₁A₁', { c: 'comp', at: 'end' }) + arrow([640, y0], [586, y0], 'comp', 3) + text([646, y0 + 5], 'p₂A₂', { c: 'comp' }) + text([148, y0 + 5], '1 kg', { at: 'middle', c: 'exp' }) + text([557, y0 + 5], '1 kg', { at: 'middle', c: 'exp' });
+    s += arrow([190, y0], [240, y0], 'exp', 2.4) + text([246, y0 + 5], 'V₁', { c: 'exp' }) + arrow([452, y0], [496, y0], 'exp', 2.4) + text([446, y0 + 5], 'V₂', { c: 'exp', at: 'end' });
+    s += arrow([310, 18], [310, 66], 'accent', 3) + text([300, 34], 'heat q', { c: 'accent', at: 'end' }) + arrow([380, 18], [380, 66], 'accent', 3) + text([390, 34], 'work w of a machine', { c: 'accent' });
+    return s + text([120, 162], 'section 1', { at: 'middle', cls: 'tick' }) + text([580, 162], 'section 2', { at: 'middle', cls: 'tick' }); } });
 })();
 
 /* From "ml-to-genai" by Sabit Ekin, https://github.com/sabit-ekin/ml-to-genai (js/ink-shapes.js), unchanged below this notice.
@@ -1433,8 +1442,23 @@ const Progress = (() => {
     document.querySelectorAll('[data-total]').forEach(e => { const l = e.dataset.total.split(' '), n = l.filter(s => of(s).done).length; const m = l.reduce((s, k) => s + of(k).p.length, 0), all = [...document.querySelectorAll('[data-progress]')].filter(q => l.includes(q.dataset.progress)).reduce((s, q) => s + +q.dataset.of, 0), to = l.find(s => !of(s).done), a = to && document.querySelector(`li a[href$="learn/${to}.html"]`);
       e.replaceChildren(); e.hidden = !n && !m; if (e.hidden) return; e.append(`${n} of ${l.length} sections marked as read, ${m} of ${all} problems solved.`); if (a) { const q = document.createElement('a'); q.href = a.href; q.className = 'inl'; q.textContent = a.textContent; e.append(' Next: ', q); } });
   }
+  // the page read last, under "oa-last": the home page offers to continue there. The path that a reader follows, under "oa-path": the links below a section go along it
+  const read = k => { try { return plain(JSON.parse(localStorage.getItem(k) || '{}')); } catch (e) { return {}; } }, write = (k, o) => { try { localStorage.setItem(k, JSON.stringify(o)); } catch (e) { /* not kept */ } };
+  const last = (S, id, page) => { clearTimeout(last.t); last.t = setTimeout(() => { const n = document.querySelector('.beside .next'); write('oa-last', { slug: S.slug, title: S.title, url: S.url + '#' + id, page, next: n ? [n.lastChild.textContent, new URL(n.getAttribute('href'), 'https://x/' + S.url).pathname.slice(1)] : null }); }, 400); };
+  const follow = slug => write('oa-path', { slug });
+  function goOn() {
+    const e = document.getElementById('goOn'); if (!e) return; const o = read('oa-last'), text = s => typeof s === 'string' && s, ok = u => typeof u === 'string' && /^(learn|start|paths)\/[\w-]+\.html(#[\w-]+)?$/.test(u); e.hidden = true; if (!text(o.title) || !ok(o.url)) return;
+    const done = of(o.slug).done && Array.isArray(o.next) && text(o.next[0]) && ok(o.next[1]), a = document.createElement('a'); a.href = done ? o.next[1] : o.url; a.textContent = done ? o.next[0] : o.title; const b = document.createElement('b'); b.textContent = done ? 'Go on:' : 'Continue:';
+    e.replaceChildren(b, ' ', a, done ? `. You marked “${o.title}” as read.` : text(o.page) ? `, at “${o.page}”.` : '.'); e.hidden = false;
+  }
+  function along() {
+    const at = document.querySelector('[data-way]'); if (at) follow(at.dataset.way); const e = document.querySelector('.beside[data-ways]'); if (!e) return;
+    document.querySelectorAll('.inpath[data-path] a').forEach(a => a.addEventListener('click', () => follow(a.closest('.inpath').dataset.path)));
+    const w = JSON.parse(e.dataset.ways), l = w[read('oa-path').slug]; if (l) e.querySelectorAll('a').forEach((a, i) => { a.href = l[i].url; a.firstChild.textContent = l[i].what; a.lastChild.textContent = l[i].title; });
+  }
+  addEventListener('pageshow', goOn); along(); goOn();
   addEventListener('storage', e => { if (e.key === KEY || e.key === null) paint(); }); addEventListener('pageshow', paint); paint();
-  return { of, solve, finish, paint };
+  return { of, solve, finish, paint, last };
 })();
 
 /* Reads what a reader typed as the answer of a problem. No DOM, so that tools/check-answers.js can test it.
@@ -1517,6 +1541,7 @@ const Answer = (() => {
     l.forEach((e, i) => e.style.setProperty('--h', h[i] + 'px')); body.classList.toggle('flow', flow); $('notes').hidden = hide; Ink.link(flow ? notes.map(s => Ink.pages.get(s.id)).filter(Boolean) : []); fit();
   }
   const here = () => { if (view === 'slides') return slides[at]; const mid = innerHeight * 0.4; return notes.find(s => s.el.getBoundingClientRect().bottom > mid) || notes[notes.length - 1]; };
+  here.of = id => sheets.find(x => x.id === id).el;
   function setView(v) { view = v; $('notes').hidden = v !== 'notes'; $('slides').hidden = v !== 'slides'; if (!$('look').hidden) $('lookFlow').hidden = v === 'slides'; if (slides.length) { $('vNotes').setAttribute('aria-pressed', v === 'notes'); $('vSlides').setAttribute('aria-pressed', v === 'slides'); } body.classList.toggle('deck', v === 'slides'); fit(); Phone.fit(); }
   function go(id, quiet) {             // to a page or a slide
     const one = /^p\d+$/.test(id) && $(id); if (one) { const P = sheets.find(x => x.p.contains(one)); if (!go(P.id, true)) return false; one.scrollIntoView({ block: 'start' }); clearTimeout(fit.t); history.replaceState(null, '', '#' + id); go.last = scrollY; return true; }      // one practice problem
@@ -1526,11 +1551,13 @@ const Answer = (() => {
   }
   const turn = d => { const s = slides[at + d]; if (s) go(s.id, true); };
   function mark() {                    // the place in the contents, and the number in the toolbar
-    const s = here(), l = s.slide ? slides : notes; document.querySelectorAll('.drawer li a').forEach(a => a.classList.toggle('on', a.hash === '#' + s.id)); $('pos').textContent = `${l.indexOf(s) + 1} / ${l.length}`; $('posName').textContent = DATA.title; $('bPrev').disabled = s.slide && !at; $('bNext').disabled = s.slide && at === slides.length - 1;
+    const s = here(), l = s.slide ? slides : notes; document.querySelectorAll('.drawer li a').forEach(a => a.classList.toggle('on', a.hash === '#' + s.id)); $('pos').textContent = `${l.indexOf(s) + 1} / ${l.length}`; $('posName').textContent = DATA.title; $('bPrev').disabled = s.slide && !at; $('bNext').disabled = s.slide && at === slides.length - 1; Progress.last(DATA, s.id, ((document.querySelector(`.drawer a[href="#${s.id}"]`) || {}).textContent || '').replace(/^Graduate: /, ''));
     document.querySelectorAll('.drawer [data-view]').forEach(e => { e.hidden = e.dataset.view !== view; });
   }
   if (slides.length) { const near = s => DATA.near[s.id] || near(sheets.find(x => x.id === s.after));      // the slide on the subject of a page, and back
-  $('vNotes').onclick = () => view === 'notes' || go(near(slides[at])); $('vSlides').onclick = () => view === 'slides' || go(near(here())); }      // the sections "Start here" have no slides
+  // back from the slides to the same line of the notes, and the other way round, as long as the reader has not gone on in between
+  const was = {}, change = v => { if (view === v) return; const s = here(), r = s.el.getBoundingClientRect(), back = was[v], same = back && back.to === s.id && sheets.some(x => x.id === back.id), id = same ? back.id : near(s); was[view] = { id: s.id, part: (90 - r.top) / r.height, to: id }; go(id); if (same && v === 'notes') { const q = here.of(id).getBoundingClientRect(); scrollBy(0, q.top + back.part * q.height - 90); } };
+  $('vNotes').onclick = () => change('notes'); $('vSlides').onclick = () => change('slides'); }      // the sections "Start here" have no slides
   const setZoom = f => { if (view === 'slides') { const q = $('slides'), x = (q.scrollLeft + q.clientWidth / 2) / q.scrollWidth, y = (q.scrollTop + q.clientHeight / 2) / q.scrollHeight; grow = min(8, max(1, grow * (f > 1 ? 1.3 : 1 / 1.3))); if (grow < 1.02) grow = 1; fit(); q.scrollTo(x * q.scrollWidth - q.clientWidth / 2, y * q.scrollHeight - q.clientHeight / 2); return; } const s = here(), r = s.el.getBoundingClientRect(), y = (90 - r.top) / r.height; zoom = min(2, max(0.6, zoom * f)); try { localStorage.setItem('oa-zoom', zoom); } catch (e) { /* none */ } fit(); const q = s.el.getBoundingClientRect(); scrollBy(0, q.top + y * q.height - 90); };
   $('zOut').onclick = () => setZoom(1 / 1.15); $('zIn').onclick = () => setZoom(1.15);
   let tick = 0; addEventListener('scroll', () => { if (!tick) tick = requestAnimationFrame(() => { tick = 0; if (view === 'notes' && Math.abs(scrollY - go.last) > 40) { go.last = NaN; } if (view === 'notes' && !(Math.abs(scrollY - go.last) <= 40)) { mark(); const h = '#' + here().id; if (location.hash !== h) { clearTimeout(fit.t); fit.t = setTimeout(() => { if (!(Math.abs(scrollY - go.last) <= 40)) history.replaceState(null, '', '#' + here().id); }, 400); } } }); }, { passive: true });

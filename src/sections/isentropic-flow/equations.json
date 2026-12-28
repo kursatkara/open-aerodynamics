@@ -18,5 +18,6 @@
   "series": "\\frac{p_0-p}q=1+\\frac{M^2}4+\\frac{2-\\gamma}{24}M^4+\\dots",
   "machpitot": "M^2=\\frac2{\\gamma-1}\\left[\\left(\\frac{p_0}p\\right)^{(\\gamma-1)/\\gamma}-1\\right]",
   "cp2": "C_p=\\frac{p-p_\\infty}{q_\\infty}=\\frac2{\\gamma M_\\infty^2}\\left(\\frac p{p_\\infty}-1\\right)",
-  "crocco": "T\\,\\nabla s=\\nabla h_0-\\mathbf V\\times\\boldsymbol\\omega"
+  "crocco": "T\\,\\nabla s=\\nabla h_0-\\mathbf V\\times\\boldsymbol\\omega",
+  "balance": "h_1+\\tfrac12V_1^2+q+w=h_2+\\tfrac12V_2^2"
 }

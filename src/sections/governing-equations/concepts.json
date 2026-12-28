@@ -1,0 +1,58 @@
+{
+ "questions": [
+  {
+   "ask": "A law contains the term \\(c\\,x^2y\\) with an unknown \\(c\\). Is it a nonlinear problem to find \\(c\\) from data of \\(x\\), \\(y\\) and the rate of change?",
+   "choices": [
+    {
+     "text": "No.",
+     "reply": "The law is nonlinear in \\(x\\) and \\(y\\). For the unknown \\(c\\) it is linear, so least squares is enough.",
+     "right": true
+    },
+    {
+     "text": "Yes, because of the square.",
+     "reply": "The square is taken of a measured number. The unknown stands alone."
+    },
+    {
+     "text": "Only if there is noise.",
+     "reply": "Noise makes the answer less exact. It does not change the type of the problem."
+    }
+   ]
+  },
+  {
+   "ask": "The rate of change is computed from two noisy readings. What happens to the effect of the noise when the readings are closer together in time?",
+   "choices": [
+    {
+     "text": "It becomes smaller.",
+     "reply": "The error of the formula does. The noise is divided by a smaller time."
+    },
+    {
+     "text": "It grows.",
+     "reply": "The difference of the readings becomes small, and the noise in it does not.",
+     "right": true
+    },
+    {
+     "text": "It stays the same.",
+     "reply": "The noise in the difference stays, but it is divided by the time between the readings."
+    }
+   ]
+  },
+  {
+   "ask": "A method finds an equation with twelve terms for the motion of a simple pendulum. What do you suspect first?",
+   "choices": [
+    {
+     "text": "A new law of physics.",
+     "reply": "Test this last, and with new data."
+    },
+    {
+     "text": "Nothing, more terms are more exact.",
+     "reply": "They follow these data more closely. Outside of them such a law usually fails."
+    },
+    {
+     "text": "Noise, or a variable that was not measured.",
+     "reply": "The method then uses many terms to make up for something that it cannot see.",
+     "right": true
+    }
+   ]
+  }
+ ]
+}

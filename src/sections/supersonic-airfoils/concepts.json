@@ -1,4 +1,60 @@
 {
+ "questions": [
+  {
+   "ask": "A thin flat plate flies at Mach 2 at a small angle of attack, without friction. Does it have drag?",
+   "choices": [
+    {
+     "text": "No, just as in slow flow.",
+     "reply": "In slow flow the suction at the nose pulls the plate forward. In supersonic flow no air goes around the nose."
+    },
+    {
+     "text": "No, because it has no thickness.",
+     "reply": "Thickness adds wave drag of its own, but the lift costs drag too."
+    },
+    {
+     "text": "Yes.",
+     "reply": "Its waves carry energy away. This wave drag comes with the lift.",
+     "right": true
+    }
+   ]
+  },
+  {
+   "ask": "A symmetric supersonic airfoil without lift is made twice as thick. What happens to its wave drag?",
+   "choices": [
+    {
+     "text": "It becomes four times as large.",
+     "reply": "The pressures double, and so do the slopes on which they push.",
+     "right": true
+    },
+    {
+     "text": "It doubles.",
+     "reply": "The pressures double. But the surfaces on which they push are also twice as steep."
+    },
+    {
+     "text": "It becomes eight times as large.",
+     "reply": "Only two factors grow, the pressure and the slope."
+    }
+   ]
+  },
+  {
+   "ask": "An airplane goes from subsonic to supersonic flight. What happens to the point where the lift of its thin wing section acts?",
+   "choices": [
+    {
+     "text": "It moves forward, to the nose.",
+     "reply": "The peak at the nose disappears in supersonic flow."
+    },
+    {
+     "text": "It moves back, toward the middle of the chord.",
+     "reply": "The pressure on a plate becomes uniform. This changes the balance of the whole airplane.",
+     "right": true
+    },
+    {
+     "text": "It stays at a quarter of the chord.",
+     "reply": "This is its place in subsonic flow."
+    }
+   ]
+  }
+ ],
  "judge": [
   {
    "ask": "A diamond with \\(\\varepsilon=8^\\circ\\) flies at Mach 1.5 with \\(\\alpha=5^\\circ\\). Linear theory gives \\(c_l=0.312\\). Shock-expansion theory gives no result. Which value do you report?",

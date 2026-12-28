@@ -1,0 +1,58 @@
+{
+ "questions": [
+  {
+   "ask": "The drag of a shape depends on 1000 parameters. How many additional solutions does the best method need for the derivatives with respect to all of them?",
+   "choices": [
+    {
+     "text": "About one.",
+     "reply": "It goes backward through the computation, from the drag to all parameters at once.",
+     "right": true
+    },
+    {
+     "text": "1000.",
+     "reply": "This is what you need when you change one parameter after the other."
+    },
+    {
+     "text": "500.",
+     "reply": "No symmetry halves the work. Going backward saves almost all of it."
+    }
+   ]
+  },
+  {
+   "ask": "You estimate a derivative by changing a parameter by \\(h\\) and computing again. What happens when \\(h\\) is made smaller and smaller?",
+   "choices": [
+    {
+     "text": "It becomes better all the time.",
+     "reply": "On paper this is true. A computer keeps only about 16 digits."
+    },
+    {
+     "text": "The result becomes better at first, and then worse.",
+     "reply": "In the end the change drowns in the rounding errors of the computer.",
+     "right": true
+    },
+    {
+     "text": "Nothing.",
+     "reply": "The error of the formula and that of rounding both depend on \\(h\\)."
+    }
+   ]
+  },
+  {
+   "ask": "In a chaotic flow we ask how the velocity much later changes with a tiny change today. What does the exact derivative look like?",
+   "choices": [
+    {
+     "text": "It is zero, because the flow forgets.",
+     "reply": "The averages forget the start. The state at one moment does not."
+    },
+    {
+     "text": "It is moderate, as in a steady flow.",
+     "reply": "This is true for a short time only."
+    },
+    {
+     "text": "It is enormous, and it says nothing useful.",
+     "reply": "Small changes grow exponentially. The derivative is right, but no real change is that small.",
+     "right": true
+    }
+   ]
+  }
+ ]
+}

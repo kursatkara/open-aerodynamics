@@ -1,4 +1,60 @@
 {
+ "questions": [
+  {
+   "ask": "Air comes to rest at the nose of a fast airplane. What is its temperature there?",
+   "choices": [
+    {
+     "text": "Higher than that of the air around.",
+     "reply": "The kinetic energy has become thermal energy. For an airliner this is almost 30 degrees.",
+     "right": true
+    },
+    {
+     "text": "Lower, because fast air is cold.",
+     "reply": "The air at the nose is not fast: it has come to rest."
+    },
+    {
+     "text": "The same.",
+     "reply": "At low speed this is nearly true. The difference grows with the square of the Mach number."
+    }
+   ]
+  },
+  {
+   "ask": "Why is sound slower at 11 km than at sea level?",
+   "choices": [
+    {
+     "text": "Because the pressure is lower.",
+     "reply": "The density is lower as well, and the two effects cancel."
+    },
+    {
+     "text": "Because the air is colder.",
+     "reply": "The speed of sound in air depends on the temperature alone.",
+     "right": true
+    },
+    {
+     "text": "Because the air is thinner.",
+     "reply": "In a thinner gas at the same temperature sound travels just as fast."
+    }
+   ]
+  },
+  {
+   "ask": "A supersonic airplane passes high above you. When do you hear it?",
+   "choices": [
+    {
+     "text": "When it is exactly above you.",
+     "reply": "The sound that it made there still has to come down, and the airplane flies on."
+    },
+    {
+     "text": "Before it arrives.",
+     "reply": "This is how it is with a slow airplane, whose sound runs ahead of it."
+    },
+    {
+     "text": "After it has passed.",
+     "reply": "It is ahead of its own sound. The sound lies on a cone that follows it.",
+     "right": true
+    }
+   ]
+  }
+ ],
  "judge": [
   {
    "ask": "A wing with flaps flies at \\(M_\\infty=0.25\\). Near its nose \\(C_p=-8\\) is measured. A colleague treats the whole flow as incompressible, because \\(M_\\infty\\) is below 0.3. What do you say?",

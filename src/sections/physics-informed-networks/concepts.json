@@ -1,0 +1,58 @@
+{
+ "questions": [
+  {
+   "ask": "A network satisfies a differential equation at all chosen points almost exactly. Is it close to the solution?",
+   "choices": [
+    {
+     "text": "Not always.",
+     "reply": "Between the points, or in a thin layer that they miss, it may be completely wrong.",
+     "right": true
+    },
+    {
+     "text": "Yes, because the equation holds.",
+     "reply": "It holds at the points that were checked, and only there."
+    },
+    {
+     "text": "Yes, if the network is large.",
+     "reply": "A large network can satisfy the points more easily, also with a wrong solution."
+    }
+   ]
+  },
+  {
+   "ask": "The equation and all boundary values are known, in one dimension. What gives the solution faster?",
+   "choices": [
+    {
+     "text": "The network.",
+     "reply": "It can give the solution anywhere at once, but only after a long training."
+    },
+    {
+     "text": "Both take about the same time.",
+     "reply": "In this section the difference is measured. It is large."
+    },
+    {
+     "text": "A standard method such as finite differences.",
+     "reply": "It solves one linear system. The network needs thousands of steps of training.",
+     "right": true
+    }
+   ]
+  },
+  {
+   "ask": "What would happen if the boundary values were left out of the training?",
+   "choices": [
+    {
+     "text": "Nothing, the equation is enough.",
+     "reply": "A differential equation has many solutions."
+    },
+    {
+     "text": "The network could return a solution that belongs to another problem.",
+     "reply": "A constant satisfies many flow equations. Only the boundary values say which solution is meant.",
+     "right": true
+    },
+    {
+     "text": "The training would stop.",
+     "reply": "It would run well and even reach a very small error, for a useless answer."
+    }
+   ]
+  }
+ ]
+}

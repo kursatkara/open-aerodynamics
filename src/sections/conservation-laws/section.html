@@ -14,7 +14,7 @@
   {{fig:volume}}
   <div class="r"><div>
     <p>The figure shows the most useful case. Uniform air enters on the left. Behind the body the air is slower. The momentum that is missing on the right is the drag of the body.</p>
-    <p>This section uses the rules three times: for the friction of a plate, for the pressure in a moving fluid, and for the thrust of a propeller. The graduate pages apply them to a very small volume. This gives the Navier–Stokes equations.</p>
+    <p>This section uses the rules three times: for the friction of a plate, for the pressure in a moving fluid, and for the thrust of a propeller. A page near the end applies them to a very small volume. This gives the Navier–Stokes equations, which later sections use. The two graduate pages go deeper.</p>
   </div></div>
 </section>
 
@@ -248,6 +248,33 @@
   <p>\(D=2.0\) m, \(T=2000\) N, \(V_\infty=50\) m/s, \(\rho=1.225\) kg/m³. Find \(v\), the ideal power and the ideal efficiency.</p>
   <div class="space tall"><span>Solution</span></div>
   <p class="foot">Answers: \(v={{v:e2.v}}\) m/s, \(P={{v:e2.P}}\) kW, \(\eta={{v:e2.eta}}\)</p>
+</section>
+
+<section class="page" id="n-point" data-title="The Navier–Stokes equations, term by term">
+  <h2>The Navier–Stokes equations, term by term</h2>
+  <div class="r"><div>
+    <p>Make the control volume very small, and the balances become equations for each point of the flow. Later sections begin with them. Here the flow is plane, with the velocities \(u\) along \(x\) and \(v\) along \(y\), and the density is constant.</p>
+    <p><b>Mass.</b> The flow through the right face of a small box is larger than that through the left face by \((\partial u/\partial x)\,dx\,dy\). For the upper and the lower face it is \((\partial v/\partial y)\,dx\,dy\). Together they must be zero:</p>
+    {{eq:cont2}}
+  </div><aside>All forces and flows are taken per meter of depth. Partial derivatives: <a href="../start/mathematics.html">The Mathematics You Need</a>.</aside></div>
+  <div class="pair">
+    {{fig:element}}
+    <div>
+      <p><b>Momentum.</b> For the box, mass times acceleration equals force. In the direction \(x\) two pairs of faces act. The pressure on the left pushes forward, the pressure on the right pushes back. The faster air above pulls forward, the slower air below holds back. Only the <b>differences</b> move the box. With \(\tau=\mu\,\partial u/\partial y\) they are</p>
+      <div class="eq">\[ -\frac{\partial p}{\partial x}\,dx\,dy\quad\text{and}\quad\mu\frac{\partial^2u}{\partial y^2}\,dx\,dy \]</div>
+    </div>
+  </div>
+  <div class="r"><div>
+    <p>Divide by \(dx\,dy\). With the change of \(u\) along \(x\) added, and the same count for \(y\):</p>
+    {{eq:ns2}}
+    <ul>
+      <li>\(\partial u/\partial t\): the speed here changes with time, in unsteady flow.</li>
+      <li>\(u\,\partial u/\partial x+v\,\partial u/\partial y\): the air moves to another speed.</li>
+      <li>\(-\partial p/\partial x\): the push from high to low pressure.</li>
+      <li>The terms with \(\mu\): friction between neighboring layers of air.</li></ul>
+    <p><b>Which terms count?</b> Take air at 50 m/s and a chord of 1 m. The acceleration is of the size \(V^2/c={{v:ns.a}}\) m/s², friction \(\nu V/c^2={{v:ns.f}}\) m/s². Their ratio is the Reynolds number, {{v:ns.Re}} million. Without friction Bernoulli’s equation follows.</p>
+    <p>Near the wall the speed changes over a thin layer. Friction is as large as the acceleration when its thickness is about \(c/\sqrt{Re}={{v:ns.d}}\) mm: a <b>laminar boundary layer</b>.</p>
+  </div><aside><p>Gravity is left out. It only balances the weight of the air at rest.</p><p>There are three equations for the three unknowns \(u\), \(v\) and \(p\). The next page derives them for any fluid. It is for graduate students, and the path does not need it.</p></aside></div>
 </section>
 
 <section class="page" id="n-ns" data-title="Graduate: the Navier–Stokes equations">

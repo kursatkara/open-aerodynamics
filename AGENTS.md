@@ -85,7 +85,8 @@ For people and AI agents who edit this repository.
 - Every page holds a hash of itself (`<meta name="build">`), and `docs/pages.json` has them all. A page that stays open compares the two (`theme.js`: after 4 s, every 15 minutes, and when the
   reader comes back to it) and offers to reload. It never reloads by itself. `fresh` in `check-finding.js` tests it.
 - `version` in `site.json` and `CITATION.cff` name the same release. Change both.
-- `progress.js` keeps solved problems and finished sections under `oa-progress`. The study time is an estimate (`hours` in `build.js`).
+- `progress.js` keeps solved problems and finished sections under `oa-progress`, the page read last under `oa-last` (the line “Continue” on the home page) and the path opened last under `oa-path`.
+  The links before and after a section follow that path (`ways` in `build.js`, `data-ways` on the page). Without it they follow the first path that has the section, or else the topic. The study time is an estimate (`hours` in `build.js`).
 - On a phone the figure of a playground fits the screen, and `enlarge` in `playground.js` draws its labels larger where there is room.
 - On a phone a figure in the notes fits the screen as well. `Phone` in `reader.js` draws its labels up to 12 px high where there is room, one size along an axis and in a table, and adds the button "Larger figure".
 - `src/templates/what-now.html` is the page after "Start here". `{{f:playground|name=value|result}}` is a result that `build.js` computes with the playground: never type one.
@@ -93,7 +94,7 @@ For people and AI agents who edit this repository.
   "Start here" (`S.review`), so pen, progress, backup and PDF work, and what readers do is kept under its slug. `practice.json` is that of a section, with
   `uses` in each problem: the pages it needs, which the build names only in the solution. The problems stand in no order of topics, and no title or text may
   name the section; the first hint is about the choice of the method, the second about the equations. A new problem goes to the end, on a new page.
-  `sheet.json` is the equation sheet, two pages of two columns: `["section:equation", "condition"]`. The TeX comes from `equations.json` of the section and is
+  `sheet.json` is the equation sheet, three pages of two columns: `["section:equation", "condition"]`. The TeX comes from `equations.json` of the section and is
   never typed again. `tools/numbers/<slug>.js` checks the numbers as in a section, `review` in `check-finding.js` the rules above.
 - `src/start/`: the five sections "Start here" (`start` in `site.json`), for readers without any aerodynamics. They are built like the other sections
   (`S.begin` in `build.js`) on the same paper, with pen, side notes and a PDF, but have no slides, problems, notebook or playground. Their pages have ids that
@@ -105,13 +106,13 @@ For people and AI agents who edit this repository.
 - `src/models/`: the page "Which Model May I Use?" (`docs/models.html`). In `rows.json` a number is `{{v:slug/name}}` from `numbers.js` of that section, or it stands in a sentence
   that the row quotes under `from`. The build stops when a quoted sentence is no longer on its page, or when a number has no source: then change the row as well.
   `units.js` holds the table of units, `tools/numbers/models.js` tests it. `node tools/build.js models` makes only this page and the pages without a section.
-- `concepts.json` in a section (the sections of the MAE 3293 path): `questions` for the page `n-questions`, asked before the explanation, with a reply to every
+- `concepts.json` in a section (all sections of the MAE 3293 and the data-driven path; the data-driven ones have only `questions`): `questions` for the page `n-questions`, asked before the explanation, with a reply to every
   choice and one that is right, `photo` (a picture of a real flow for the page `n-photo`; the file is `src/photos/<slug>.jpg`, the credit names the
   source, and `THIRD-PARTY.md` lists it), and `try`, one answer to each prompt of "Try this" (a list of lists when a section has two such pages; the build compares the numbers). `{{questions}}` puts them on the page.
   `judge` holds two or three questions of judgment for the page `n-judge` ("Judge the result", before the practice problems, `{{judge}}`): a result, a plot
   or a claim, and the reader decides whether to trust it, which model to use or what to check next. They are not a second set of definitions or sums.
 - `level` of a problem in `practice.json`: `warm-up`, `standard`, `challenge` or `design`. A problem keeps its number after it is published, because the
-  readers' answers are stored under it. Add new problems at the end. A solution opens after one attempt, or with "Show the solution anyway".
+  readers' answers are stored under it. Add new problems at the end. Every problem has a level. A solution opens after one attempt, or with "Show the solution anyway".
 - `answer.js` accepts a whole number in the usual ways of writing (1.2e-3, 1.2 × 10⁻³, 3/4, decimal comma) with the unit of its field or none, and
   names a wrong sign, power of ten or angle unit. `check-answers.js` tests it with every answer of the site.
 - `slips` of an answer in `practice.json`: `[[value, "words"]]`, the values that a typical wrong method gives, with the reply. `check-answers.js` calculates each of them again. The reply names every
@@ -126,6 +127,7 @@ For people and AI agents who edit this repository.
 - What can be dragged also needs a control or a number field (`f.fields`). The address of a playground holds the values that differ from the first ones
   (`#AR=12&taper=0.1`), under the names of the parameters. **Do not rename a parameter or a choice after it is published**, or links to cases lose it.
 - A typed number is used on Enter or when the field is left, and a message says when it was out of range.
+- `tools/numbers/questions.js` calculates the numbers typed in the questions before reading. A question asks for a trend that can be guessed before reading, not for a sum, and does not repeat one of `judge`.
 - `tools/numbers/playgrounds.js` calculates results of playgrounds with formulas of their own a second time, without the code of the site, and compares them with the
   table that the reader sees. A new playground with its own formulas gets two or three cases there.
 - Tables written by `tools/make-*.js` (`polars.js`, `growth.js`, `modes.js`, `porous.js`, `surrogates.js`) end with a seal (`tools/seal.js`), so a cell changed by hand is

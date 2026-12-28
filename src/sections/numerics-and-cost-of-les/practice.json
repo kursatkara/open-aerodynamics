@@ -1,6 +1,6 @@
 [
  {
-  "title": "Two waves behind",
+  "title": "Two waves behind", "level": "warm-up",
   "text": "<p>A second-order central scheme moves a wave with \\(M=10\\) cells per wavelength. By how many percent is the wave too slow? How far behind is it, in wavelengths, after it should have traveled 5?</p>",
   "parts": [
    {
@@ -23,7 +23,7 @@
   "solution": "<p>\\(\\sin(0.628)/0.628=0.935\\), so the wave is \\(\\mathbf{{{v:p1.e}}}\\)% too slow.</p><p>\\(5(0.0645)=\\mathbf{{{v:p1.b}}}\\) wavelengths. This is almost a third of a wave: crest and trough begin to change places.</p>"
  },
  {
-  "title": "A false wave",
+  "title": "A false wave", "level": "standard",
   "text": "<p>On a grid with \\(h=5\\) mm two waves have \\(k_1h=0.7\\pi\\) and \\(k_2h=0.8\\pi\\). Their product contains the sum of both wavenumbers. With which \\(|k|h/\\pi\\) does it appear on the grid? How long is this false wave?</p>",
   "parts": [
    {
@@ -46,7 +46,7 @@
   "solution": "<p>\\(0.7+0.8-2=-0.5\\), so \\(|k|h/\\pi=\\mathbf{{{v:p2.k}}}\\).</p><p>\\(\\lambda=2h/0.5=\\mathbf{{{v:p2.l}}}\\) mm, four cells. The true wave would have 1.33 cells.</p>"
  },
  {
-  "title": "Cell Reynolds number",
+  "title": "Cell Reynolds number", "level": "warm-up",
   "text": "<p>A first-order upwind scheme computes air (\\(\\nu=1.5\\times10^{-5}\\) m²/s) at 30 m/s with cells of 5 mm. Find the numerical viscosity. By which factor is it larger than \\(\\nu\\)?</p>",
   "parts": [
    {
@@ -68,7 +68,7 @@
   "solution": "<p>\\(\\tfrac12(30)(0.005)=\\mathbf{{{v:p3.n}}}\\) m²/s.</p><p>\\(0.075/(1.5\\times10^{-5})=\\mathbf{{{v:p3.r}}}\\). The simulation runs at a Reynolds number 5000 times too low.</p>"
  },
  {
-  "title": "A vortex on its way",
+  "title": "A vortex on its way", "level": "standard",
   "text": "<p>A vortex shall travel 20 of its wavelengths with a phase error of 0.1. How many cells per wavelength does the second-order scheme need, and how many the explicit sixth-order one with \\(C_6=140\\)?</p>",
   "parts": [
    {
@@ -90,7 +90,7 @@
   "solution": "<p>\\(2\\pi\\sqrt{125.7/0.6}=\\mathbf{{{v:p4.a}}}\\) cells.</p><p>\\(2\\pi(125.7/14)^{1/6}=\\mathbf{{{v:p4.b}}}\\) cells. In three dimensions this is a factor of about 1000 in the number of cells.</p>"
  },
  {
-  "title": "The step for sound",
+  "title": "The step for sound", "level": "standard",
   "text": "<p>A compressible code with four Runge–Kutta stages and a fourth-order central scheme (\\(\\max k'h=1.372\\)) computes a flow with \\(U=34\\) m/s and \\(a=340\\) m/s on cells of 2 mm. Find the largest stable step from \\((U+a)\\Delta t/h\\leq\\sigma/\\max(k'h)\\). By which factor could the step grow without sound?</p>",
   "parts": [
    {
@@ -113,7 +113,7 @@
   "solution": "<p>\\(\\dfrac{2.828}{1.372}\\cdot\\dfrac{0.002}{374}=\\mathbf{{{v:p5.t}}}\\) µs.</p><p>\\(M=0.1\\), so the factor is \\(\\mathbf{{{v:p5.r}}}\\).</p>"
  },
  {
-  "title": "A proposal for computer time",
+  "title": "A proposal for computer time", "level": "warm-up",
   "text": "<p>A run needs 200 million cells and \\(4\\times10^5\\) steps. A test on the same grid gave 0.25 billion cell updates per second on one GPU. How many GPU hours does the run take? How many with all cells half as large?</p>",
   "parts": [
    {

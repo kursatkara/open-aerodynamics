@@ -1,0 +1,58 @@
+{
+ "questions": [
+  {
+   "ask": "What does an operator take in and return, in this field?",
+   "choices": [
+    {
+     "text": "It takes a few numbers and returns a number.",
+     "reply": "This is a surrogate model such as lift from angle and thickness."
+    },
+    {
+     "text": "It takes a picture and returns its name.",
+     "reply": "This is a task for a classifier."
+    },
+    {
+     "text": "It takes a whole function and returns a function.",
+     "reply": "For example the velocity now and the velocity later.",
+     "right": true
+    }
+   ]
+  },
+  {
+   "ask": "A network was trained on smooth velocity fields with long waves. Now it gets a field with short waves. What do you expect?",
+   "choices": [
+    {
+     "text": "A large error.",
+     "reply": "It has learned the inputs it was shown, and not the law behind them.",
+     "right": true
+    },
+    {
+     "text": "The same error as before.",
+     "reply": "A solver of the equation would behave in this way."
+    },
+    {
+     "text": "A smaller error, because viscosity damps short waves.",
+     "reply": "The true solution is damped. The network has never seen how."
+    }
+   ]
+  },
+  {
+   "ask": "A paper reports a network that is 1000 times as fast as a solver. Which question comes first?",
+   "choices": [
+    {
+     "text": "How many weights does the network have?",
+     "reply": "This says little about the comparison."
+    },
+    {
+     "text": "How fast is a solver that is only as exact as the network?",
+     "reply": "On a coarser grid the solver is much faster, and often the advantage disappears.",
+     "right": true
+    },
+    {
+     "text": "Which programming language was used?",
+     "reply": "This may give a factor, but the unequal accuracy usually gives more."
+    }
+   ]
+  }
+ ]
+}

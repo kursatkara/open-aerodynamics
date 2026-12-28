@@ -1,4 +1,60 @@
 {
+ "questions": [
+  {
+   "ask": "Why does a golf ball have dimples?",
+   "choices": [
+    {
+     "text": "They make the layer turbulent, so it stays attached longer.",
+     "reply": "The wake becomes narrower, and the drag of a blunt body comes mostly from its wake.",
+     "right": true
+    },
+    {
+     "text": "They reduce friction.",
+     "reply": "Friction becomes larger. It is only a small part of the drag of a ball."
+    },
+    {
+     "text": "They make the ball lighter.",
+     "reply": "This would not help: a lighter ball is slowed down more."
+    }
+   ]
+  },
+  {
+   "ask": "Where does a flow tend to leave the surface of a body?",
+   "choices": [
+    {
+     "text": "Where the pressure falls along the surface.",
+     "reply": "There the air near the wall is pushed forward, and the layer stays attached."
+    },
+    {
+     "text": "Where the air is fastest.",
+     "reply": "The fastest place is where the pressure is lowest. The trouble begins behind it."
+    },
+    {
+     "text": "Where the pressure rises along the surface.",
+     "reply": "The slow air near the wall is pushed back and comes to rest.",
+     "right": true
+    }
+   ]
+  },
+  {
+   "ask": "A smooth cylinder stands across a stream at a high Reynolds number. What makes most of its drag?",
+   "choices": [
+    {
+     "text": "Friction along its surface.",
+     "reply": "This is the main part for slender bodies. For a cylinder it is a few percent."
+    },
+    {
+     "text": "The low pressure on its rear side.",
+     "reply": "The flow leaves the surface, and the pressure behind does not recover.",
+     "right": true
+    },
+    {
+     "text": "Pressure and friction in equal parts.",
+     "reply": "For blunt bodies the pressure is far larger."
+    }
+   ]
+  }
+ ],
  "judge": [
   {
    "ask": "A model of a smooth round mast has \\(c_d=1.2\\) in a tunnel at \\(Re=10^5\\). The full-size mast works at \\(Re=2\\times10^6\\). An engineer uses 1.2 for it, because blunt bodies have mostly pressure drag, which does not depend on viscosity. What do you say?",

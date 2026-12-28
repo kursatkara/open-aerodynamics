@@ -1,4 +1,60 @@
 {
+ "questions": [
+  {
+   "ask": "Supersonic air flows along a wall that turns <b>away</b> from it by \\(10^\\circ\\). What happens to its speed?",
+   "choices": [
+    {
+     "text": "It falls, as in a pipe that widens.",
+     "reply": "This is how subsonic flow behaves. In supersonic flow it is the other way round."
+    },
+    {
+     "text": "It does not change, only the direction does.",
+     "reply": "A turn of supersonic flow always changes the pressure, and with it the speed."
+    },
+    {
+     "text": "It rises.",
+     "reply": "The air expands into the larger space, and its pressure falls.",
+     "right": true
+    }
+   ]
+  },
+  {
+   "ask": "Air at Mach 2.5 has to turn by \\(12^\\circ\\). Which way loses less total pressure?",
+   "choices": [
+    {
+     "text": "One corner of \\(12^\\circ\\).",
+     "reply": "One shock instead of two sounds better, but it is stronger, and its loss is larger than both together."
+    },
+    {
+     "text": "Two corners of \\(6^\\circ\\).",
+     "reply": "The loss grows roughly with the third power of the strength, so two weak shocks cost less than one strong shock.",
+     "right": true
+    },
+    {
+     "text": "Both lose the same.",
+     "reply": "This would be true if the loss grew in proportion to the angle."
+    }
+   ]
+  },
+  {
+   "ask": "A wedge in a supersonic stream is made blunter and blunter. What happens in the end?",
+   "choices": [
+    {
+     "text": "The shock leaves the tip and stands ahead of it.",
+     "reply": "A straight shock at the tip can turn the flow only by a limited angle.",
+     "right": true
+    },
+    {
+     "text": "The shock at the tip simply becomes stronger.",
+     "reply": "This happens at first. Beyond a certain angle there is no such solution."
+    },
+    {
+     "text": "The shock disappears.",
+     "reply": "The stream has to slow down more and more. This needs a shock."
+    }
+   ]
+  }
+ ],
  "judge": [
   {
    "ask": "An inlet has ramps of 8° and 10°, chosen for Mach 2.8 as in example 2. It shall also work at Mach 1.6. What do you check first?",

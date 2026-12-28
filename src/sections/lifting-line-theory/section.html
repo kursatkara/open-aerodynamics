@@ -113,6 +113,28 @@
   </div><aside><p>With 24 terms: \(C_L={{v:e2.CC}}\) and \(\delta={{v:e2.dd}}\). The lift is good with two terms already, \(\delta\) is not.</p><p>The second row is multiplied by \(\sqrt2\).</p></aside></div>
 </section>
 
+<section class="page" id="n-derive" data-title="The steps behind the series">
+  <h2>The steps behind the series</h2>
+  <div class="r"><div>
+    <p>With \(y=-\tfrac b2\cos\theta\) every integral over the span becomes one from 0 to \(\pi\), and \(dy=\tfrac b2\sin\theta\,d\theta\). Three integrals are enough.</p>
+    <p><b>1. The induced angle.</b> The derivative of {{ref:series}} is \(d\Gamma/d\theta=2bV_\infty\sum nA_n\cos n\theta\), and \(y_0-y=\tfrac b2(\cos\theta-\cos\theta_0)\). Insert both in {{ref:ai}}:</p>
+    <div class="eq">\[ \alpha_i(\theta_0)=\frac1\pi\sum nA_n\int_0^\pi\frac{\cos n\theta\,d\theta}{\cos\theta-\cos\theta_0}=\sum nA_n\frac{\sin n\theta_0}{\sin\theta_0} \]</div>
+    <p>The value of the integral is \(\pi\sin n\theta_0/\sin\theta_0\). It is the same integral of Glauert as in thin airfoil theory. For \(n=1\) the induced angle is constant: this is the ellipse.</p>
+    <p><b>2. The equation for the \(A_n\).</b> The first term of {{ref:pll}} becomes</p>
+    <div class="eq">\[ \frac{2\Gamma}{a_0V_\infty c}=\frac{4b}{a_0c}\sum A_n\sin n\theta \]</div>
+    <p>Add the induced angle and set the sum equal to \(\alpha\). This is {{ref:system}}.</p>
+  </div><aside><p>\(d\Gamma/dy\,dy\) is the same as \(d\Gamma/d\theta\,d\theta\), so the factor \(\sin\theta\) of \(dy\) does not appear in step 1.</p><p>All sums run over \(n\) from 1.</p></aside></div>
+  <div class="r"><div>
+    <p><b>3. The lift.</b> Insert the series in \(C_L\) of {{ref:coeff}}:</p>
+    <div class="eq">\[ C_L=\frac{2b^2}S\sum A_n\int_0^\pi\sin n\theta\,\sin\theta\,d\theta=\frac{2b^2}S\,A_1\,\frac\pi2=\pi A\!R\,A_1 \]</div>
+    <p>Two different sines are <b>orthogonal</b>: the integral of their product is zero. Of all terms only \(n=1\) is left.</p>
+    <p><b>4. The induced drag.</b> In \(\Gamma\alpha_i\,dy\) the two factors \(\sin\theta\) cancel. What remains is a product of two series, and orthogonality leaves only the terms with equal \(n\):</p>
+    <div class="eq">\[ \begin{aligned}C_{D,i}&=\frac{2b^2}S\int_0^\pi\Big(\sum A_m\sin m\theta\Big)\Big(\sum nA_n\sin n\theta\Big)d\theta\\&=\pi A\!R\sum nA_n^2=\pi A\!R\,A_1^2\,(1+\delta)\end{aligned} \]</div>
+    <p>With \(A_1=C_L/(\pi A\!R)\) this is {{ref:drag}}. Every term adds drag, because every \(nA_n^2\) is positive.</p>
+  </div><aside><p>\(\displaystyle\int_0^\pi\sin m\theta\sin n\theta\,d\theta=\frac\pi2\) for \(m=n\), and 0 otherwise.</p><p>Why only odd \(n\) for a symmetric load? The other half of the wing has \(\pi-\theta\) in place of \(\theta\), and \(\sin n(\pi-\theta)=\sin n\theta\) only for odd \(n\).</p></aside></div>
+  <div class="lines"><span>Which \(A_n\) are left when one aileron goes up and the other one down?</span></div>
+</section>
+
 <section class="slide" id="s-series" data-title="Any distribution">
   <h2>A sum of sines</h2>
   <div class="c2 w">

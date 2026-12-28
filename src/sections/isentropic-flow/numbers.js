@@ -11,6 +11,7 @@ module.exports = ({ GAS, FIG }) => {
   { const p = 41.1, d = 14.4, T = 242.7, r = 1 + d / p, M = Mof(r), V = M * a(T), rho = p * 1000 / R / T, B = sqrt(2 * d * 1000 / rho); put('e5.r', r, 4); put('e5.M', M, 3); put('e5.a', a(T), 1); put('e5.V', V, 1); put('e5.rho', rho, 4); put('e5.B', B, 1); put('e5.err', 100 * (B / V - 1), 1); }      // example 5: airspeed
   put('b.3', bern(0.3), 3); put('b.3%', 100 * (bern(0.3) - 1), 1); put('b.1', bern(1), 3); put('b.v3', 100 * (sqrt(bern(0.3)) - 1), 1); put('b.8', 100 * (sqrt(bern(0.8)) - 1), 1); put('vac', -2 / (G * 0.64), 2); put('vac2', -2 / (G * 4), 2);
   put('h.c5', 220 * T0(5), 0); put('h.v5', hot(5, 220), 0); put('h.c7', 220 * T0(7), 0); put('h.v7', hot(7, 220), 0); put('h.g', gam(1500), 2); put('h.1%', 100 * (1 - hot(3, 220) / (220 * T0(3))), 1);
+  put('bal.g', 981 / CP, 1); put('bal.w', CP * 165 / 1000, 1); put('bal.P', 2 * CP * 165 / 1000, 0);      // the energy balance
   /* practice */
   { const T2 = 300 * 0.2 ** (2 / 7); put('p1.T', T2, 1); put('p1.ds', CP * log(215 / 300) - R * log(0.2), 1); put('p1.x', 0.2 ** (2 / 7), 4); }
   { const A = a(293.15), H = a(293.15, 5 / 3, 2077); put('p2.a', A, 1); put('p2.h', H, 0); put('p2.r', H / A, 2); }
