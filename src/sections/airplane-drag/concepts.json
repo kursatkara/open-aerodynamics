@@ -1,0 +1,138 @@
+{
+ "questions": [
+  {
+   "ask": "A light airplane with fixed wheels cruises fast. Which part of its drag is due to lift?",
+   "choices": [
+    {
+     "text": "About a fifth.",
+     "reply": "At cruise speed most of the drag is friction and form. The first figure shows it for our example.",
+     "right": true
+    },
+    {
+     "text": "About a half.",
+     "reply": "This holds at a much lower speed, at the best ratio of lift to drag. In fast cruise the lift coefficient is small."
+    },
+    {
+     "text": "Nearly all of it.",
+     "reply": "The weight has to be carried, but at high speed this takes little drag. The surface and the wheels take the rest."
+    }
+   ]
+  },
+  {
+   "ask": "A 1939 fighter is made smooth: all gaps are sealed and all small parts removed. By how much does its drag at high speed fall?",
+   "choices": [
+    {
+     "text": "By a few percent.",
+     "reply": "Each small part adds only a few percent. There are many of them."
+    },
+    {
+     "text": "By about 40%.",
+     "reply": "The tests of the NACA gave 0.0275 with all details and 0.0166 without. No single detail did it.",
+     "right": true
+    },
+    {
+     "text": "By about 80%.",
+     "reply": "The smooth airplane still has its whole surface, and friction acts on all of it."
+    }
+   ]
+  },
+  {
+   "ask": "Two airplanes have the same span and the same surface that the air touches. One has a wing twice as large as the other. Which has the better \\(L/D\\)?",
+   "choices": [
+    {
+     "text": "The one with the larger wing.",
+     "reply": "A larger wing area alone does not help. The section shows which area counts."
+    },
+    {
+     "text": "The one with the smaller wing, because its aspect ratio is larger.",
+     "reply": "Its aspect ratio is larger, but so is its drag coefficient. The two effects cancel."
+    },
+    {
+     "text": "They have nearly the same.",
+     "reply": "Span and wetted area decide, not the wing area. The B-47 and the Vulcan are a famous example.",
+     "right": true
+    }
+   ]
+  },
+  {
+   "ask": "The horizontal tail of an airplane pushes down in cruise. What does this do to the drag?",
+   "choices": [
+    {
+     "text": "Nothing, because the force is not along the flight.",
+     "reply": "The wing must carry this force in addition to the weight, and the tail has tip vortices of its own."
+    },
+    {
+     "text": "It adds a little drag.",
+     "reply": "Usually less than some percent. An upward force on the tail costs drag as well.",
+     "right": true
+    },
+    {
+     "text": "It adds more drag than the wing has.",
+     "reply": "The tail force is small against the weight, and it enters with its square."
+    }
+   ]
+  }
+ ],
+ "try": [
+  "\\(C_{D,0}\\) falls by {{v:y.g}}%, and the best \\(L/D\\) rises by {{v:y.G}}%. The square root in the formula makes the second change smaller.",
+  "Less: \\(C_{D,0}\\) falls by {{v:y.l}}%. The number contains more than the friction of the wing, because the figure counts gaps and joints as a share of friction and form.",
+  "About {{v:y.b}} m. Without the gear and with 50% laminar flow a span of about 11.3 m is enough.",
+  "\\(C_{D,0}={{v:y.z}}\\) and a best \\(L/D\\) of about {{v:y.Z}}. This is close to a motor glider."
+ ],
+ "judge": [
+  {
+   "ask": "A brochure says: “Our airplane has \\(C_{D,0}=0.018\\), the competitor 0.024, so ours has 25% less drag.” What do you ask first?",
+   "choices": [
+    {
+     "text": "At which Reynolds number the values were measured.",
+     "reply": "This matters by some percent. There is a question that can turn the claim around."
+    },
+    {
+     "text": "How large the wing areas are.",
+     "reply": "Only \\(f=C_{D,0}S\\) can be compared. A large wing makes the coefficient small without making the drag small.",
+     "right": true
+    },
+    {
+     "text": "Nothing. The coefficient has no units, so it can be compared.",
+     "reply": "It has no units because the drag was divided by an area, and each airplane uses its own."
+    }
+   ]
+  },
+  {
+   "ask": "A student adds up friction and form for all parts and gets \\(C_{D,0}=0.0141\\) for our airplane. The flight test gives 0.027. What is the most likely reason?",
+   "choices": [
+    {
+     "text": "The friction formula is wrong by a factor of two.",
+     "reply": "It agrees with measurements on plates and smooth sections within some percent."
+    },
+    {
+     "text": "The flight test is wrong.",
+     "reply": "Flight tests have errors of some percent, not of a factor of two. First look for what the sum leaves out."
+    },
+    {
+     "text": "The landing gear, cooling, gaps and joints are missing in the sum.",
+     "reply": "They nearly double the drag of the smooth airplane here. The tests of the XP-41 show the same.",
+     "right": true
+    }
+   ]
+  },
+  {
+   "ask": "A design program uses \\(C_D=0.027+0.055\\,C_L^2\\) for an airplane and computes the drag at \\(C_L=1.6\\), with a largest lift coefficient of 1.5. What do you do with the result?",
+   "choices": [
+    {
+     "text": "Use it. The parabola holds for every \\(C_L\\).",
+     "reply": "It is a fit to attached flow. Beyond stall the airplane does not reach this lift, and the drag is much larger."
+    },
+    {
+     "text": "Reject it. The airplane cannot fly there.",
+     "reply": "The program has to check \\(C_{L,\\max}\\) by itself. The parabola never gives a warning.",
+     "right": true
+    },
+    {
+     "text": "Add 10% to be safe.",
+     "reply": "No margin repairs a formula outside its range. Near stall the drag can double within a few degrees."
+    }
+   ]
+  }
+ ]
+}

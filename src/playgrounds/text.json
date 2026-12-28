@@ -43,6 +43,10 @@
   "missing": "Fuselage, sweep, compressibility and the drag of the sections are left out. A real section loses lift to its boundary layer and stalls, so the lift slope is a little too high.",
   "compared": "Not compared with a measurement. The solution is checked against the exact one for elliptic loading."
  },
+ "climb-cruise-glide": {
+  "missing": "Takeoff, landing, flaps, turns and changes of speed are left out. The propeller always has the best blade angle, and without power it has no drag; a light airplane with fixed blades climbs more slowly and glides less far. A longer span does not make this airplane heavier, and near stall a real polar rises faster than the parabola.",
+  "compared": "Not compared with a real airplane. The airplane is made up. The parts of its drag are in [[the section on drag|airplane-drag#n-sum]], where the friction formula is compared with a wind-tunnel test."
+ },
  "mach-waves-sonic-boom": {
   "missing": "The strength of the boom, the shape of the airplane, wind and the fall of temperature with height are left out. In the real atmosphere a boom of an airplane at low supersonic speed can bend away and never reach the ground.",
   "compared": "Not compared with a measurement. The figure is geometry with one speed of sound."

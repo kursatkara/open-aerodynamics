@@ -1,0 +1,13 @@
+{
+  "sum": "D=q_\\infty f+D_\\text{lift},\\qquad f=\\sum_i C_{f,i}\\,F_i\\,S_{\\text{wet},i}+f_\\text{gear}+f_\\text{rest}",
+  "cf": "C_f=\\frac{0.455}{(\\log_{10}Re_l)^{2.58}},\\qquad Re_l=\\frac{V_\\infty l}{\\nu}",
+  "form": "\\begin{aligned}\\text{wings, tails:}\\quad&F=1+2\\,\\frac tc+60\\left(\\frac tc\\right)^4\\\\\\text{slender bodies:}\\quad&F=1+1.5\\left(\\frac dl\\right)^{3/2}+7\\left(\\frac dl\\right)^3\\end{aligned}",
+  "cdo": "C_{D,0}=\\frac fS,\\qquad C_{fe}=\\frac f{S_\\text{wet}}=C_{D,0}\\,\\frac S{S_\\text{wet}}",
+  "polar": "C_D=C_{D,0}+K\\,C_L^2,\\qquad K=\\frac1{\\pi e_0A\\!R}",
+  "oswald": "\\frac1{e_0}=\\frac1{e}+\\pi A\\!R\\,(k_\\text{section}+k_\\text{rest})",
+  "ld": "\\left(\\frac LD\\right)_{\\max}=\\frac12\\sqrt{\\frac{\\pi e_0A\\!R}{C_{D,0}}}=\\frac12\\sqrt{\\pi e_0\\,\\frac{b^2/S_\\text{wet}}{C_{fe}}}",
+  "tail": "L_t\\,l_t=W(x_{cg}-x_{ac})+M_0,\\qquad x_{cg}-x_{ac}=(h_n-\\sigma_s)\\,c",
+  "trim": "\\Delta D=\\frac{L_t^2}{\\pi q_\\infty}\\left(\\frac1{b_t^2}-\\frac1{b^2}\\right)",
+  "scale": "C_{D,0}^\\text{flight}=C_{D,0}^\\text{tunnel}-\\sum_iF_i\\,\\frac{S_{\\text{wet},i}}S\\left[C_f(Re_\\text{tunnel})-C_f(Re_\\text{flight})\\right]_i",
+  "wake": "D_i=\\frac{\\rho_\\infty}2\\int_\\text{wake}(v^2+w^2)\\,dy\\,dz"
+}

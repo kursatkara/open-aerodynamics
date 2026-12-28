@@ -34,6 +34,8 @@
   <url><loc>https://kursatkara.github.io/open-aerodynamics/learn/lifting-line-theory.html</loc></url>
   <url><loc>https://kursatkara.github.io/open-aerodynamics/learn/vortex-lattice-and-swept-wings.html</loc></url>
   <url><loc>https://kursatkara.github.io/open-aerodynamics/learn/delta-wings-and-high-lift.html</loc></url>
+  <url><loc>https://kursatkara.github.io/open-aerodynamics/learn/airplane-drag.html</loc></url>
+  <url><loc>https://kursatkara.github.io/open-aerodynamics/learn/airplane-performance.html</loc></url>
   <url><loc>https://kursatkara.github.io/open-aerodynamics/learn/laminar-boundary-layers.html</loc></url>
   <url><loc>https://kursatkara.github.io/open-aerodynamics/learn/stability-and-transition.html</loc></url>
   <url><loc>https://kursatkara.github.io/open-aerodynamics/learn/turbulent-boundary-layers.html</loc></url>
@@ -112,6 +114,7 @@
   <url><loc>https://kursatkara.github.io/open-aerodynamics/playgrounds/boundary-layer.html</loc></url>
   <url><loc>https://kursatkara.github.io/open-aerodynamics/playgrounds/viscous-airfoil.html</loc></url>
   <url><loc>https://kursatkara.github.io/open-aerodynamics/playgrounds/finite-wing.html</loc></url>
+  <url><loc>https://kursatkara.github.io/open-aerodynamics/playgrounds/climb-cruise-glide.html</loc></url>
   <url><loc>https://kursatkara.github.io/open-aerodynamics/playgrounds/mach-waves-sonic-boom.html</loc></url>
   <url><loc>https://kursatkara.github.io/open-aerodynamics/playgrounds/shock-tube.html</loc></url>
   <url><loc>https://kursatkara.github.io/open-aerodynamics/playgrounds/oblique-shocks-expansion-fans.html</loc></url>

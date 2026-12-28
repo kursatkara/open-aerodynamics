@@ -1,0 +1,144 @@
+{
+ "photo": {
+  "alt": "The Voyager airplane seen from above over the desert. It has a very long and thin wing, a second small wing in front, two long booms and a short cabin between them.",
+  "credit": "Voyager circles before its landing at Edwards Air Force Base on December 23, 1986, after its flight around the world. Photo: NASA, EC87-0029-02.",
+  "text": "<p>The Voyager stayed in the air for nine days. The long and slender wing keeps the induced drag small, and the wing, the booms and the fuselage were full of fuel at the start.</p><p>At the takeoff its mass was 4397 kg, and 3180 kg of this was fuel. In the picture almost all of it is gone.</p>",
+  "ask": "With which fraction of its takeoff mass did it land? At the same lift coefficient, how much slower did it fly at the end than at the start?"
+ },
+ "questions": [
+  {
+   "ask": "The engine of a light airplane stops at 1000 m in calm air. How far can it glide?",
+   "choices": [
+    {
+     "text": "About 1 km. It falls more or less straight down.",
+     "reply": "The wing still works. Lift does not need an engine, only speed, and the weight provides it."
+    },
+    {
+     "text": "About 13 km.",
+     "reply": "The glide ratio is equal to the best \\(L/D\\), which is near 13 for our airplane.",
+     "right": true
+    },
+    {
+     "text": "About 50 km.",
+     "reply": "Only a very good sailplane does this. Its wing is longer, and it has no wheels in the wind."
+    }
+   ]
+  },
+  {
+   "ask": "Two equal airplanes glide from the same height, one of them with a heavy load. Which one gets farther in calm air?",
+   "choices": [
+    {
+     "text": "The light one.",
+     "reply": "It needs less lift, but it also flies more slowly. Look at what remains in the formula."
+    },
+    {
+     "text": "The heavy one.",
+     "reply": "It arrives earlier, but not farther. In a headwind it would have an advantage."
+    },
+    {
+     "text": "Both the same.",
+     "reply": "The glide ratio is \\(L/D\\), and the weight is not in it. The heavy one flies faster on the same path.",
+     "right": true
+    }
+   ]
+  },
+  {
+   "ask": "An airplane climbs steadily on a straight path. How large is its lift?",
+   "choices": [
+    {
+     "text": "A little smaller than the weight.",
+     "reply": "The thrust carries a part of the weight. What an airplane needs for a climb is a surplus of power.",
+     "right": true
+    },
+    {
+     "text": "Equal to the weight.",
+     "reply": "This is close for small angles, but not exact. Look at the forces across the path."
+    },
+    {
+     "text": "Larger than the weight, or it would not go up.",
+     "reply": "Lift larger than needed would bend the path upward. On a straight path the forces balance."
+    }
+   ]
+  },
+  {
+   "ask": "Fuel is replaced by a battery with the same mass. By which factor does the range of a small airplane fall? The better efficiency of the electric motor is included.",
+   "choices": [
+    {
+     "text": "About 2.",
+     "reply": "The motor is better, but the energy per mass of a battery is far smaller than that of fuel."
+    },
+    {
+     "text": "About 25.",
+     "reply": "Fuel has about 60 times the energy per mass. The better motor brings the factor down to about 24.",
+     "right": true
+    },
+    {
+     "text": "About 1000.",
+     "reply": "The difference is large, but not so large. Electric trainers fly for almost an hour."
+    }
+   ]
+  }
+ ],
+ "try": [
+  "The rate of climb falls from {{v:c.W}} to {{v:y.w}} m/s. The best glide ratio stays at {{v:g.E}}, but its speed grows from {{v:g.V}} to {{v:y.V}} m/s, and the stall speed to {{v:y.s}} m/s.",
+  "Stall is at {{v:y.b}} m/s and the top speed at {{v:y.c}} m/s. The airplane still climbs with {{v:y.a}} m/s.",
+  "The climb: it falls to {{v:y.d}} m/s, by {{v:y.p}}%. The top speed falls to {{v:y.e}} m/s, by {{v:y.q}}%.",
+  "The best glide ratio rises to {{v:y.f}} and the climb to {{v:y.h}} m/s. The top speed hardly changes ({{v:y.g}} m/s), because there the drag due to lift is small."
+ ],
+ "judge": [
+  {
+   "ask": "A pilot sees that the glide will end 200 m before the runway. The airplane flies at the speed of its best glide in calm air. The pilot raises the nose to stretch the glide. What do you expect?",
+   "choices": [
+    {
+     "text": "It gets farther, because the path is flatter now.",
+     "reply": "For a moment it is, while speed is turned into height. Then the airplane is slower than its best speed and sinks on a steeper path."
+    },
+    {
+     "text": "It gets less far, and it comes closer to stall.",
+     "reply": "At each other speed \\(L/D\\) is smaller. Close to the ground a stall is far worse than a landing before the runway.",
+     "right": true
+    },
+    {
+     "text": "Nothing changes. The glide ratio is fixed.",
+     "reply": "It is fixed only for a fixed lift coefficient. The nose angle changes it."
+    }
+   ]
+  },
+  {
+   "ask": "A company announces an electric airplane for 9 passengers with a range of 1000 km, a battery of 250 Wh/kg, \\(L/D=20\\) and \\(\\eta_o=0.8\\). What do you do first?",
+   "choices": [
+    {
+     "text": "Compute the battery share of the takeoff mass.",
+     "reply": "The formula gives 68%. Only 32% is left for structure, motors, people and the reserve. Ask how this is possible.",
+     "right": true
+    },
+    {
+     "text": "Check whether the motors are strong enough.",
+     "reply": "Power is easy with electric motors. The energy decides over 1000 km."
+    },
+    {
+     "text": "Believe it, because electric motors are three times better than engines.",
+     "reply": "This is already in \\(\\eta_o\\). The energy per mass is still about 50 times smaller than that of fuel."
+    }
+   ]
+  },
+  {
+   "ask": "A student computes the range of an airliner with the formula of Breguet and the best \\(L/D\\) from the polar at low speed. The result is larger than the range in the data sheet. Which reason is <b>not</b> plausible?",
+   "choices": [
+    {
+     "text": "Takeoff, climb and the reserve need fuel as well.",
+     "reply": "This is plausible. The formula knows only cruise, and a data sheet includes a reserve."
+    },
+    {
+     "text": "At the cruise Mach number shocks lower \\(L/D\\).",
+     "reply": "This is plausible. Wave drag is missing in a polar from low speed."
+    },
+    {
+     "text": "The formula neglects that the airplane gets lighter.",
+     "reply": "The logarithm contains exactly this. Without it the range would come out smaller, not larger.",
+     "right": true
+    }
+   ]
+  }
+ ]
+}
