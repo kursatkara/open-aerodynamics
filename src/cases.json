@@ -1,0 +1,266 @@
+{
+  "similarity-and-atmosphere": [
+    {"page": "n-numbers", "after": "A light airplane with a chord", "to": "low-speed-wind-tunnel#dp=378", "say": "Run a tunnel at the 25 m/s of this model", "same": {"Test-section speed V_2": "25"}}
+  ],
+  "conservation-laws": [
+    {"page": "n-duct", "after": "The duct narrows to", "to": "pitot-tube-venturi#V=10&r=0.4", "say": "Measure the speed in this duct", "same": {"Throat speed V_2": "25"}}
+  ],
+  "vorticity-and-circulation": [
+    {"page": "n-pair", "after": "the wake of an airliner", "to": "potential-flow-builder#V=0&start=Vortex pair&k1=Vortex&x1=-1.5&s1=6&k2=Vortex&x2=1.5&s2=-6", "say": "See the streamlines of a vortex pair"}
+  ],
+  "wind-tunnels-and-measurement": [
+    {"page": "n-speed", "after": "A water manometer", "to": "low-speed-wind-tunnel#dp=1468", "say": "Set this pressure difference and read the speed", "same": {"Test-section speed V_2": "49.3"}}
+  ],
+  "elementary-flows": [
+    {"page": "n-images", "after": "a source near a wall", "to": "potential-flow-builder#V=0&start=Source near a wall&y1=-1&s1=6&wall=1", "say": "See the source and its image"}
+  ],
+  "lifting-cylinder": [
+    {"page": "n-circulation", "after": "a cylinder with circulation", "to": "lifting-cylinder#G=6&R=1&V=1", "say": "See this flow, with the same value of Γ/(4πV∞R)", "same": {"Stagnation point, below": "28.5", "C_p at the top": "−7.73"}}
+  ],
+  "complex-potential": [
+    {"page": "n-mapping", "after": "becomes an airfoil with a cusp", "to": "joukowski-airfoil#l=0.5", "say": "Change the circle into an airfoil, step by step"}
+  ],
+  "airfoil-shapes-and-forces": [
+    {"page": "n-moment", "after": "It moves forward as the lift grows", "to": "airfoil-forces#a=8", "say": "Move the angle and follow the center of pressure"}
+  ],
+  "circulation-and-kutta-condition": [
+    {"page": "n-joukowski", "after": "A symmetric Joukowski airfoil has", "to": "joukowski-airfoil#h=0", "say": "See this airfoil, and change its circulation", "same": {"Lift coefficient c_l": "0.597", "Chord, c/b": "4.033"}}
+  ],
+  "thin-airfoil-theory": [
+    {"page": "n-moment", "after": "The camber line of the NACA 2412 consists", "to": "thin-airfoil-theory#a=4&mm=2", "say": "See this airfoil beside a panel method", "same": {"Lift c_l, theory": "0.666"}},
+    {"page": "n-moment", "after": "What camber does", "to": "thin-airfoil-theory#challenge", "say": "Lift without a moment, for a flying wing"},
+    {"page": "n-flap", "after": "has a plain flap with 20%", "to": "thin-airfoil-theory#a=0&mm=0&d=10", "say": "Turn this flap", "same": {"Lift c_l, theory": "0.603", "Moment c_{m,c/4}, theory": "−0.112"}}
+  ],
+  "panel-methods": [
+    {"page": "n-error", "after": "With 40 panels", "to": "panel-method#N=20", "say": "Change the number of panels, beginning with 20", "same": {"Lift coefficient c_l": "0.7332"}}
+  ],
+  "real-airfoils": [
+    {"page": "n-drag", "after": "with turbulent layers", "to": "boundary-layer#Re=6.78&trip=0.05&a=0", "say": "See the layer of this airfoil", "same": {"Profile drag c_d": "0.0079"}},
+    {"page": "n-stall", "after": "Trailing-edge stall", "to": "boundary-layer#a=12", "say": "Raise the angle and watch the separation"}
+  ],
+  "viscous-inviscid-coupling": [
+    {"page": "n-results", "after": "lift lost to the layer", "to": "viscous-airfoil#a=4", "say": "See both solutions for this case", "same": {"Lift c_l": "0.658", "Lift, inviscid": "0.741"}}
+  ],
+  "downwash-and-trailing-vortices": [
+    {"page": "n-explore", "after": "Try this", "to": "finite-wing#AR=5&CL=1&shape=Elliptic", "say": "See the wing with an aspect ratio of 5"}
+  ],
+  "lifting-line-theory": [
+    {"page": "n-elliptic", "after": "a light airplane", "to": "finite-wing#AR=7.47&CL=0.35&shape=Elliptic", "say": "See the wing of this airplane", "same": {"Lift coefficient C_L": "0.350", "Induced angle, midspan": "0.85"}},
+    {"page": "n-aspect", "after": "from the airfoil to the wing", "to": "finite-wing#AR=9&CL=0.651", "say": "See this wing", "same": {"Induced drag C_{D,i}": "0.0152"}},
+    {"page": "n-explore", "after": "Without twist, find the taper", "to": "finite-wing#challenge", "say": "Shape a wing with little drag that stalls at the root first"}
+  ],
+  "vortex-lattice-and-swept-wings": [
+    {"page": "n-quarter", "after": "the smallest lattice", "to": "finite-wing#AR=5&taper=1", "say": "See the lifting line of this wing"}
+  ],
+  "delta-wings-and-high-lift": [
+    {"page": "n-flaps", "after": "has a flap of 25% of the chord", "to": "thin-airfoil-theory#a=0&mm=0&d=15&xh=0.75", "say": "Turn this flap", "same": {"Lift c_l, theory": "1.00"}}
+  ],
+  "airplane-drag": [
+    {"page": "n-sum", "after": "C_{D,0}=", "to": "climb-cruise-glide#C=0.02&V=55", "say": "Fly this airplane with a cleaner shape"}
+  ],
+  "airplane-performance": [
+    {"page": "n-glide", "after": "the engine stops", "to": "climb-cruise-glide#V=38.8&p=0", "say": "Glide with this airplane", "same": {"L/D": "13.0", "Sink speed": "2.98"}},
+    {"page": "n-power", "after": "rate of climb", "to": "climb-cruise-glide#V=40", "say": "Climb with this airplane", "same": {"Rate of climb": "5.24", "Power needed": "32.3"}}
+  ],
+  "laminar-boundary-layers": [
+    {"page": "n-blasius", "after": "a glass plate in a small tunnel", "to": "flat-plate#V=12&L=0.4&s=1", "say": "See the layer on this plate", "same": {"Thickness δ": "3.48", "Friction τ_w": "0.102"}}
+  ],
+  "turbulent-boundary-layers": [
+    {"page": "n-plate", "after": "the hull of a glider", "to": "boundary-layer#body=Flat plate&Re=6.98&trip=0.02", "say": "See this layer, and move the trip", "same": {"Friction C_F, one side": ["0.00297", 0.06]}}
+  ],
+  "isentropic-flow": [
+    {"page": "n-cone", "after": "An airplane flies level at", "to": "mach-waves-sonic-boom#M=1.6&h=12", "say": "Let this airplane fly past", "same": {"Airplane is then ahead by": "15.0", "Mach angle μ": "38.7"}}
+  ],
+  "normal-shock-waves": [
+    {"page": "n-tube", "after": "Both sides are filled with air", "to": "shock-tube#P=10&t=45", "say": "Run this shock tube", "same": {"Shock Mach number M_s": "1.608", "p_2/p_1 = p_3/p_1": "2.848"}}
+  ],
+  "oblique-shocks-expansion-waves": [
+    {"page": "n-examples", "after": "A wall turns by 14°", "to": "oblique-shocks-expansion-fans#M=2.6&t1=14", "say": "See this shock", "same": {"Mach number M_2": "1.997", "Total p_{0,3}/p_{0,1}": "0.9354"}},
+    {"page": "n-examples", "after": "An inlet has to slow air", "to": "oblique-shocks-expansion-fans#challenge", "say": "Compress the air with two shocks and little loss"},
+    {"page": "n-reflection", "after": "This is <b>regular reflection</b>", "to": "shock-reflection-interaction#M=2.9&t1=12", "say": "See a wedge of 12° at Mach 2.9"},
+    {"page": "n-crossing", "after": "8° against 14° at Mach 3", "to": "shock-reflection-interaction#kind=Two shocks that cross&t1=8&t2=14", "say": "See these two shocks cross", "same": {"Pressure p_4 = p_5": "4.286"}}
+  ],
+  "nozzles-and-wind-tunnels": [
+    {"page": "n-shock", "after": "has \\(A_e/A_t=2.5\\)", "to": "converging-diverging-nozzle#challenge", "say": "Find the design condition of a nozzle"},
+    {"page": "n-shock", "after": "The nozzle of example 2 works", "to": "converging-diverging-nozzle#pb=0.6&Ae=2.5", "say": "See the shock in this nozzle", "same": {"Shock at A/A_t": "1.88", "Exit Mach number M_e": "0.380"}},
+    {"page": "n-tunnel", "after": "<b>Starting.</b>", "to": "supersonic-wind-tunnel#challenge", "say": "Start a tunnel, then run it with little power"},
+    {"page": "n-ducts", "after": "<b>Friction.</b>", "to": "fanno-rayleigh-flow#M1=3&w=0.52", "say": "See the longest duct at Mach 3", "same": {"Longest duct, 4fL/D": "0.522"}}
+  ],
+  "supersonic-airfoils": [
+    {"page": "n-example3", "after": "Turned into the direction", "to": "supersonic-airfoils#M=2.4&a=3&e=4", "say": "See this airfoil", "same": {"Lift c_l": "0.0971", "Wave drag c_d": "0.0142"}}
+  ],
+  "transonic-flow": [
+    {"page": "n-critical", "after": "at zero lift with 6, 12 and 18% thickness", "to": "compressibility-corrections#foil=NACA 0012&a=0&M=0.73&rule=Kármán-Tsien", "say": "See the NACA 0012 at its critical Mach number", "same": {"Critical Mach number": "0.728"}}
+  ],
+  "conical-flow-characteristics": [
+    {"page": "n-use", "after": "stands in a supersonic tunnel", "to": "cones-and-wedges#M=2.16&t=10", "say": "See this cone beside a wedge", "same": {"Shock angle β, cone": "29.0"}}
+  ],
+  "unsteady-airfoils": [
+    {"page": "n-theodorsen", "after": "The size of", "to": "oscillating-airfoil#k=0.2&t=0", "say": "Follow the lift through one period"}
+  ],
+  "gusts": [
+    {"page": "n-heave", "after": "The light airplane of example 1", "to": "gust-encounter#x=12&W=800", "say": "Fly this airplane through the gust", "same": {"Pratt’s K": "0.70", "Largest Δn": "1.27"}}
+  ],
+  "dynamic-stall": [
+    {"page": "n-events", "after": "The figure shows what Carr", "to": "dynamic-stall#k=0.15", "say": "Compute this motion with a simple model"}
+  ],
+  "sound-from-flow": [
+    {"page": "n-kinds", "after": "<b>Quadrupole", "to": "sound-sources#kind=Four alternating (quadrupole)", "say": "Listen around a quadrupole"}
+  ],
+  "jet-and-rotor-noise": [
+    {"page": "n-quiet", "after": "is made 25% larger at the same thrust", "to": "rotor-noise#R=0.15&M=0.196", "say": "See the larger rotor", "same": {"its level": "37", "Power in hover": "32"}}
+  ],
+  "separation-control": [
+    {"page": "n-where", "after": "From the beginning of the pressure rise", "to": "suction-boundary-layer#challenge", "say": "Hold the layer on the wall with little suction"}
+  ],
+  "jets-and-actuators": [
+    {"page": "n-jetflap", "after": "Find the lift and the part that is the reaction", "to": "jet-flap#c=1&d=45", "say": "See this jet", "same": {"with Spence’s formula": "3.16", "Push of the jet": "0.79"}}
+  ],
+  "feedback-and-learning": [
+    {"page": "n-feedback", "after": "How much delay does the wake stand", "to": "wake-control#K=0.4&d=0.16", "say": "Try a delay just beyond this limit"}
+  ],
+  "hypersonic-flow": [
+    {"page": "n-flight", "after": "X-43A", "to": "hot-skin#M=9.6&h=33.5", "say": "See how hot the skin gets on such a flight", "same": {"Dynamic pressure": "44.8"}}
+  ],
+  "aerodynamic-heating": [
+    {"page": "n-skin", "after": "the skin of example 1", "to": "hot-skin#M=6&h=25&t=0&x=2", "say": "See the temperatures along this skin"}
+  ],
+  "mack-modes": [
+    {"page": "n-two", "after": "first mode", "to": "mack-mode#w=0.3", "say": "Cool the wall and follow a wave"}
+  ],
+  "receptivity-and-nose-bluntness": [
+    {"page": "n-example2", "after": "a nose of 1.27 mm", "to": "blunt-cone#r=1.27&U=25.6", "say": "See this cone", "same": {"Nose Reynolds number": "32.5"}}
+  ],
+  "delaying-high-speed-transition": [
+    {"page": "n-place", "after": "<b>The published result.</b>", "to": "quiet-wall#c=8", "say": "Cool a strip at the wrong place"},
+    {"page": "n-pores", "after": "far smaller than the wave", "to": "quiet-wall#challenge", "say": "Place a strip with pores so that transition comes late"}
+  ],
+  "ballistic-entry": [
+    {"page": "n-peak", "after": "A probe with a mass of 300 kg", "to": "atmospheric-entry#p=Mars&V=6&g=15&B=63.7", "say": "Follow this probe, with gravity and a curved path", "same": {"straight path": "15.7"}},
+    {"page": "n-lift", "after": "entry corridor", "to": "atmospheric-entry#challenge", "say": "Bring a crew back from the Moon"},
+    {"page": "n-lift", "after": "the steep limit moves to", "to": "atmospheric-entry#g=7.4&B=300&LD=0.3", "say": "See the steep limit with lift", "same": {"Largest deceleration": "12"}}
+  ],
+  "capsule-shapes-and-stability": [
+    {"page": "n-trim", "after": "Viking had its center of gravity", "to": "capsule-shapes#xc=0.2209&zc=0.0133&a=-7.2", "say": "See Viking in trim", "same": {"L/D in this trim": "0.109", "C_{mα}, 1/rad": "−0.1727"}}
+  ],
+  "dynamic-stability": [
+    {"page": "n-limit", "after": "an axle (", "to": "capsule-swing#way=On an axle&C=0.6&a0=8", "say": "See this swing settle", "same": {"Limit cycle": "16"}}
+  ],
+  "damping-from-flight-data": [
+    {"page": "n-sure", "after": "thirty stations", "to": "ballistic-range#a=8", "say": "Fire this shot", "same": {"Error of C₀, plan": ["0.06", 0.1]}}
+  ],
+  "turbulence-statistics": [
+    {"page": "n-window", "after": "In a wake", "to": "how-long-to-average#T=60&I=12", "say": "Average records of different lengths"}
+  ],
+  "rans-les-dns": [
+    {"page": "n-les", "after": "a grid for the wind behind a building", "to": "what-the-grid-sees#N=12&how=LES", "say": "See what 12 cells per length hold", "same": {"Energy that is computed": "80"}}
+  ],
+  "subgrid-models": [
+    {"page": "n-equations", "after": "how much is hidden", "to": "what-the-grid-sees#N=14&how=LES", "say": "See the energy below the grid"}
+  ],
+  "walls-in-les": [
+    {"page": "n-model", "after": "a velocity that is too high", "to": "inside-the-wall-model#e=5", "say": "Give the wall model this wrong velocity", "same": {"Error of the stress": "9.0"}}
+  ],
+  "trusting-a-simulation": [
+    {"page": "n-compare", "after": "Two shapes shall be compared", "to": "how-long-to-average#I=10", "say": "See how the averages of short records scatter"}
+  ],
+  "wind-near-the-ground": [
+    {"page": "n-laws", "after": "from the airport to a turbine", "to": "wind-from-the-ground-up#z=80", "say": "See the wind at 80 m over short grass", "same": {"Site, mean at 80 m": "7.8"}},
+    {"page": "n-change", "after": "how far does the field reach", "to": "wind-from-the-ground-up#a=farmland&b=suburb&z=20", "say": "Go from the fields into a suburb"}
+  ],
+  "buildings-in-the-wind": [
+    {"page": "n-shedding", "after": "chimney and tower", "to": "the-tower-that-sways#h=300&b=20&U=26", "say": "See the slender tower at its critical speed", "same": {"Critical speed": "26", "Natural frequency of the tower": "0.153"}}
+  ],
+  "turbulent-inflow": [
+    {"page": "n-empty", "after": "a ground that does not fit", "to": "wind-from-the-ground-up#a=suburb&b=farmland&U=5&z=2", "say": "Compare the wind over both grounds"}
+  ],
+  "wind-in-cities": [
+    {"page": "n-streets", "after": "a hot evening", "to": "a-street-in-the-wind#w=Half the height", "say": "Walk through the narrow street"}
+  ],
+  "flow-over-a-flight-deck": [
+    {"page": "n-step", "after": "Air flows over a step of 10 mm", "to": "step-flow#Re=100&x=1.5", "say": "See the profile inside this bubble", "same": {"Length of the bubble": "2.9"}}
+  ],
+  "wind-over-the-deck": [
+    {"page": "n-maps", "after": "one part in", "to": "flight-deck#a=30", "say": "Hover here with the wind from 30°"}
+  ],
+  "helicopter-in-the-airwake": [
+    {"page": "n-thrust", "after": "C. H. Kääriä and coworkers", "to": "hover-in-airwake#U=29.2", "say": "Hover over the deck in the wind of example 1"}
+  ],
+  "rotor-momentum-theory": [
+    {"page": "n-battery", "after": "without its battery", "to": "rotor-power#challenge", "say": "Make a drone hover for 45 minutes"},
+    {"page": "n-forward2", "after": "The camera drone flies at 12 m/s", "to": "rotor-power#V=12", "say": "Fly this drone", "same": {"Power now": "96", "Power in hover": "131"}}
+  ],
+  "blade-element-theory": [
+    {"page": "n-twist", "after": "one with 10° of linear twist", "to": "blade-design#w=10", "say": "Twist a blade by 10°"}
+  ],
+  "rotors-close-together": [
+    {"page": "n-cruise", "after": "the second one", "to": "two-rotors#V=3&x=2.5&z=0", "say": "Place the second rotor there", "same": {"Extra induced power": "44"}}
+  ],
+  "drones-in-urban-wind": [
+    {"page": "n-hold", "after": "What happens when the wind", "to": "hover-in-gusts#U=12", "say": "Hold this drone in a wind of 12 m/s"},
+    {"page": "n-hold", "after": "the drone moves up to", "to": "hover-in-gusts#I=30", "say": "See this minute of flight", "same": {"Farthest from its place": "0.55", "Deviation along the wind, rms": "0.21"}}
+  ],
+  "least-squares": [
+    {"page": "n-polar", "after": "A fair test uses points", "to": "curve-fitting#d=7", "say": "See a polynomial of degree 7 fail this test"}
+  ],
+  "svd-and-pca": [
+    {"page": "n-noise", "after": "The third is kept", "to": "pressure-modes#s=0.2&r=8", "say": "Keep too many modes of noisy data"}
+  ],
+  "proper-orthogonal-decomposition": [
+    {"page": "n-wake", "after": "The first two modes carry", "to": "wake-modes#r=6", "say": "Rebuild the wake from six modes", "same": {"Energy in r modes": "99.8"}}
+  ],
+  "dynamic-mode-decomposition": [
+    {"page": "n-sampling", "after": "is sampled every", "to": "dynamic-modes#dt=5", "say": "See the wrong frequency", "same": {"St from DMD": "0.0325"}}
+  ],
+  "flow-from-sensors": [
+    {"page": "n-places", "after": "most random choices are worse", "to": "few-sensors#challenge", "say": "Find good places for four sensors by hand"}
+  ],
+  "gaussian-processes": [
+    {"page": "n-next", "after": "After four runs the best value", "to": "next-run#n=6", "say": "See the state after six runs", "same": {"Best value so far": "156"}}
+  ],
+  "bayesian-estimation": [
+    {"page": "n-explore", "after": "Is there a warning", "to": "pitch-damping#prior=5 ± 0.2 %", "say": "See a prior that is sure and wrong"}
+  ],
+  "governing-equations": [
+    {"page": "n-weak", "after": "the central differences", "to": "find-the-law#s=5&weak=1", "say": "Find a law from data with 5% noise"}
+  ],
+  "autoencoders": [
+    {"page": "n-wake", "after": "Two codes do the work", "to": "two-numbers#t=85.5&k=2", "say": "Compare two codes with two POD modes"}
+  ],
+  "neural-networks": [
+    {"page": "n-gap", "after": "Nothing says where", "to": "two-neurons#t=60", "say": "Train a network with two neurons"}
+  ],
+  "surrogate-models": [
+    {"page": "n-outside", "after": "At 15° the solver gives", "to": "fool-the-surrogate#a=15&data=317&see=1", "say": "Ask the surrogate at 15°", "same": {"Solver: drag, counts": "220"}}
+  ],
+  "physics-informed-networks": [
+    {"page": "n-miss", "after": "What happened?", "to": "place-the-points#e=0.01&n=30&t=300", "say": "See this wrong solution", "same": {"True error": "0.99"}}
+  ],
+  "neural-operators": [
+    {"page": "n-symmetry", "after": "So we remove the mean", "to": "leave-the-training-set#c=0.5", "say": "Add this mean velocity, then take it out"}
+  ],
+  "learned-closures": [
+    {"page": "n-inputs", "after": "At 5200, trained up to 590", "to": "train-the-closure#r=3.72", "say": "Send a closure to this Reynolds number"}
+  ],
+  "differentiable-solvers": [
+    {"page": "n-design", "after": "After 8 steps", "to": "design-by-gradient#s=8", "say": "See the airfoil after eight steps", "same": {"Flow solutions": "26", "Largest camber": "2.8"}}
+  ],
+  "data-assimilation": [
+    {"page": "n-twin", "after": "the most dangerous", "to": "ice-on-the-wing#q=the sensor&t=400", "say": "See the dangerous twin", "same": {"Lift slope": "4.8"}}
+  ],
+  "ai-agents": [
+    {"page": "n-checks", "after": "a formula on paper", "to": "check-the-agent#agent=agent B", "say": "Find the mistake of an agent"}
+  ],
+  "qubits-and-measurement": [
+    {"page": "n-read", "after": "hundred times more runs", "to": "read-the-flow#s=5", "say": "Read a flow with 100 000 measurements"}
+  ],
+  "quantum-pde-solvers": [
+    {"page": "n-reynolds", "after": "Each new order makes it worse", "to": "linearize-burgers#Re=10&T=3&order=4", "say": "Compute this case", "same": {"Error": "193"}}
+  ],
+  "quantum-lattice-boltzmann": [
+    {"page": "n-success", "after": "a hundred steps", "to": "drift-and-spread#T=100", "say": "Run these hundred steps", "same": {"Success": "38"}}
+  ],
+  "quantum-advantage": [
+    {"page": "n-cross", "after": "Example 2", "to": "race-to-advantage#tq=-1.77", "say": "Run this race", "same": {"Break-even after": "2.4"}}
+  ]
+}

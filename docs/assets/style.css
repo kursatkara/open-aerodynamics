@@ -134,6 +134,8 @@ body.reader{background:var(--desk)}
 .prob h3 a{color:inherit;text-decoration:none}.prob h3 a:hover{text-decoration:underline}.prob:target{outline:2px solid var(--accent);outline-offset:8px}
 .r>div,.pair>div,.prob>div{display:flex;flex-direction:column;gap:9px;min-width:0}
 .r>aside{font-size:13.5px;line-height:1.42;color:var(--muted);border-top:1px solid var(--line);padding-top:6px}.r>aside b{color:var(--ink)}
+/* a link in the margin to a playground with the values of the text beside it, or to a challenge (src/cases.json) */
+.r>aside .case{border-left:3px solid var(--accent);padding-left:9px}.r>aside .case b{display:block}.r>aside .case a{color:var(--ink)}.r>aside:not(.made)>.case,.r>aside>.case+.case{margin-top:8px}.r>aside.made{border-top:0;padding-top:0}
 .pair{display:grid;grid-template-columns:1fr 340px;gap:24px;align-items:center}.pair>figure:first-child{order:0}.pair:has(>figure:first-child){grid-template-columns:340px 1fr}
 .page ul,.page ol,.slide ul{margin:0;padding-left:21px;display:flex;flex-direction:column;gap:4px}
 .eq{position:relative;display:flex;align-items:center;justify-content:center;min-width:0}
@@ -343,6 +345,6 @@ body[data-dock=t] .tune{top:calc(var(--bar) + var(--th,54px) + 20px)}body[data-d
   body.reader{background:#fff}#notes,.reader #notes,#slides{display:block;padding:0;height:auto!important;overflow:visible}#notes[hidden],#slides[hidden]{display:none!important}
   .sheet,#slides .sheet:not(.on){display:block;width:auto!important;height:auto!important;break-after:page;break-inside:avoid}.sheet:last-child{break-after:auto}
   .page,.slide{position:relative;transform:none!important;box-shadow:none}
-  .rail{background:none;border-color:transparent;padding:0}.rail .ctl{display:none}.online{display:block}.ans .btn,.fb{visibility:hidden}[id^=bTry]{display:none}.rep{visibility:hidden}.picks button{border-color:transparent;padding-left:0}.picks button::before{content:"○  "}
+  .case,.r>aside.made{display:none!important}.rail{background:none;border-color:transparent;padding:0}.rail .ctl{display:none}.online{display:block}.ans .btn,.fb{visibility:hidden}[id^=bTry]{display:none}.rep{visibility:hidden}.picks button{border-color:transparent;padding-left:0}.picks button::before{content:"○  "}
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }

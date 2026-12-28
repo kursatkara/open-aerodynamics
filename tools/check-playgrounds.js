@@ -3,7 +3,7 @@
    level flight or for long records, the ground in an entry, and drawings in proportion. Then, for every playground: the text under the figure without
    scripts, the warnings at a limit, the address of a case, typed values, and that nothing can be changed by dragging alone. The formulas are compared
    with separate calculations in tools/numbers/playgrounds.js.   node tools/check-playgrounds.js [slug ...] */
-const path = require('path'), { chromium } = require('playwright'), { OUT, site, sections, load, loadPlay } = require('./build.js'), { serve, LETTERS } = require('./serve.js');
+const fs = require('fs'), path = require('path'), { chromium } = require('playwright'), { OUT, site, sections, load, loadPlay, CASES, caseOf } = require('./build.js'), { serve, LETTERS } = require('./serve.js');
 const bad = [], only = process.argv.slice(2), take = s => !only.length || only.includes(s); let done = 0; const ok = (c, t) => { done++; if (!c) bad.push(t); }, near = (a, b, tol, t) => ok(Math.abs(a - b) <= tol, `${t}: ${a}, expected ${b}`);
 
 /* ---------- playgrounds: say(v) = all words of the figure and the note, marks(v) = what is drawn ---------- */
@@ -45,6 +45,18 @@ for (const P of site.playgrounds.filter(P => take(P.slug))) {
   const L = loadPlay(P), g = L.list[0], c = g.play.challenge; if (!c) continue; let v = { ...Object.fromEntries(g.params.map(p => [p.name, p.v])), ...c.from }; const met = v => L.build(g.id, v, null, []).goals, say = t => `the challenge of ${P.slug}: ${t}`, names = new Set(g.params.map(p => p.name));
   const a = met(v); ok(a.length && !a.every(q => q.ok), say('solved at the beginning')); ok([...c.given, ...Object.keys(c.from || {}), ...c.solution.flatMap(Object.keys)].every(k => names.has(k)), say('a value that the playground does not have')); ok(c.solution.every(s => c.given.every(k => !(k in s))), say('the solution changes a given value'));
   for (const s of c.solution) { ok(!met(v).every(q => q.ok), say('solved before the last step of the solution')); v = { ...v, ...s }; if (g.play.carry) v = g.play.carry(v, v); } const b = met(v); ok(b.every(q => q.ok), say(`not solved by the solution: ${b.map(q => q.is)}`)); ok([...a, ...b].every(q => q.say && !/NaN|undefined/.test(q.is)) && c.ask && c.hint && c.then, say('a text is missing'));
+}
+
+/* ---------- the links from the notes to a case (src/cases.json): the number on the page is the one that the playground shows ---------- */
+{ const number = t => { const m = /-?\d[\d ]*\.?\d*/.exec(String(t).replace(/−/g, '-').replace(/(\d)[\u202f\u2009\u00a0](?=\d)/g, '$1')); return m ? +m[0].replace(/ /g, '') : NaN; }, asked = new Set();
+  for (const [slug, l] of Object.entries(CASES)) { const S = sections.find(q => q.slug === slug); if (!S) { ok(false, `cases.json: no section ${slug}`); continue; } if (!take(slug) && !l.some(c => take(c.to.split('#')[0]))) continue;
+    const { v } = load(S), src = fs.readFileSync(path.join(__dirname, `../src/sections/${slug}/section.html`), 'utf8').replace(/<!--[\s\S]*?-->/g, '').replace(/\{\{v:([^}]+)\}\}/g, (m, k) => v[k]);
+    for (const c of l) { const q = caseOf(c.to), page = src.split(`id="${c.page}"`)[1].split('</section>')[0]; ok(!asked.has(c.to + slug), `${slug}: two links to ${c.to}`); asked.add(c.to + slug); if (q.challenge) continue;
+      const b = q.facts(); ok(b.facts.length && !b.facts.some(f => /NaN|undefined/.test(f.join())), `${slug}: ${c.to} has no results`);
+      for (const [name, w] of Object.entries(c.same || {})) { const [t, tol] = [w, 0.03].flat(), f = b.facts.find(f => f[0].trim() === name); ok(page.replace(/-/g, '−').includes(t.replace(/-/g, '−')), `${slug}, ${c.page}: ${t} is no longer on the page`);
+        ok(f && Math.abs(number(f[1]) - number(t)) <= tol * Math.abs(number(t)), `${slug}, ${c.page}: ${name} is ${f && f[1]} at ${c.to}, and ${t} in the notes`); } } }
+  // every challenge is reached from the notes
+  if (!only.length) for (const P of site.playgrounds) if (loadPlay(P).list[0].play.challenge) ok([...asked].some(k => k.startsWith(P.slug + '#challenge')), `no page of the notes leads to the challenge of ${P.slug}`);
 }
 
 /* ---------- figures in sections ---------- */

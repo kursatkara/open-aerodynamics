@@ -57,6 +57,21 @@ const span = h => `${Math.floor(h)}${h % 1 ? '½' : ''} hour${h > 1 ? 's' : ''}`
 // the ideas in "Before you start" that have a section of their own: src/prerequisites.json. The links are left out of the PDFs
 // or, with an address start/<slug>, a page of "Start here" or a bridge. pageOf("slug#page") = [address of the page, title of its section], and it stops the build when there is none
 const pageOf = (u, who) => { const [k, h] = u.split('#'), st = k.startsWith('start/'), s = k.replace('start/', ''), S = (st ? [...site.start, ...site.bridges] : sections).find(q => q.slug === s); if (!S || (h && !rd(st ? `src/start/${s}.html` : `src/sections/${s}/section.html`).includes(`id="${h}"`))) throw new Error(`${who}: no ${u}`); return [`${st ? 'start' : 'learn'}/${s}.html${h ? '#' + h : ''}`, S.title]; };
+// the links in the margin of the notes to a playground with given values, or to its challenge (src/cases.json). They come in after the blocks have their names, so marks stay
+// where they are, and style.css leaves them out in print, so the PDFs do not change. caseOf reads an address as the playground does and stops at a value that it would not take
+const CASES = JSON.parse(rd('src/cases.json')), games = {}, gameOf = s => { const P = site.playgrounds.find(q => q.slug === s); if (!P) throw new Error(`cases.json: no playground ${s}`); return games[s] || (games[s] = loadPlay(P)); };
+const caseOf = to => {
+  const i = to.indexOf('#'), slug = to.slice(0, i), h = to.slice(i + 1), Play = gameOf(slug), g = Play.list[0]; if (i < 0 || !h) throw new Error(`cases.json: ${to} opens no case`);
+  if (h === 'challenge') { if (!g.play.challenge) throw new Error(`cases.json: ${slug} has no challenge`); return { slug, href: `../playgrounds/${slug}.html#challenge`, challenge: g.play.challenge }; }
+  const v = {}; for (const q of h.split('&')) { const j = q.indexOf('='), k = q.slice(0, j), x = q.slice(j + 1), p = g.params.find(p => p.name === k), r = p && Play.value(p, x); if (!r || r.x === undefined || r.say) throw new Error(`cases.json: ${to}: ${p ? r.say || `“${x}” is not a value of ${k}` : `no value ${k}`}`); v[k] = r.x; }
+  return { slug, v, href: `../playgrounds/${slug}.html#${new URLSearchParams(h.split('&').map(q => [q.slice(0, q.indexOf('=')), q.slice(q.indexOf('=') + 1)]))}`, facts: () => Play.build(g.id, v, null, []) };
+};
+const inMargin = (h, c, slug) => {
+  const starts = [...h.matchAll(/<div class="r">/g)].map(m => m.index), ends = starts.map(a => { let n = 0; for (const m of h.slice(a).matchAll(/<(\/?)div\b/g)) { n += m[1] ? -1 : 1; if (!n) return a + m.index; } throw new Error(`${slug}: a block is not closed`); });
+  const at = starts.map((a, i) => i).filter(i => h.slice(starts[i], ends[i]).includes(c.after)); if (at.length !== 1) throw new Error(`cases.json: ${slug}, ${c.page}: “${c.after}” is in ${at.length} blocks with a margin`);
+  const e = ends[at[0]], q = caseOf(c.to), p = `<p class="case"><b>${q.challenge ? 'Challenge' : 'Playground'}</b> <a href="${esc(q.href)}">${c.say}</a></p>`, own = /<\/aside>\s*$/.exec(h.slice(0, e));
+  return own ? h.slice(0, own.index) + p + h.slice(own.index) : h.slice(0, e) + `<aside class="made">${p}</aside>` + h.slice(e);
+};
 const BEFORE = JSON.parse(rd('src/prerequisites.json'));
 for (const [k, l] of Object.entries(BEFORE)) for (const u of [k, ...Object.values(l)]) pageOf(u, 'prerequisites.json');
 const MODELS = JSON.parse(rd('src/models/rows.json'));      // the page "Which model may I use?"
@@ -133,7 +148,7 @@ function section(S, set) {
   const sheet = (n, name) => JSON.parse(rd(dir + 'sheet.json'))[n - 1].map(c => `<div>${c.map(g => `<h3>${g.title}</h3>${g.rows.map(([k, when]) => { const [s, e] = k.split(':'), q = sections.find(q => q.slug === s); if (!q) throw new Error(`${S.slug}: no section ${s}`); const tex = pick(JSON.parse(rd(dirOf(q) + 'equations.json')), e, `equation of ${s}`); return `<div class="row"><div class="eq" data-b="${name('sheet' + k)}">\\[ ${tex} \\]</div><p class="when" data-b="${name('when' + k)}">${when} <a href="../learn/${s}.html#${keysOf(q)}" aria-label="Symbols and more: ${q.title}">Symbols</a></p></div>`; }).join('')}`).join('')}</div>`).join('');
   // the numbers of equations, also in the hints and solutions
   const refs = t => t.replace(/\{\{ref:([\w-]+)\}\}/g, (m, k) => `(${pick(number, k, 'equation number')})`);
-  const pages = [];
+  const pages = []; let linked = 0;
   for (const [, cls, id, title, inner] of src.matchAll(/<section class="((?:page|slide)[^"]*)" id="([\w-]+)" data-title="([^"]*)">([\s\S]*?)<\/section>/g)) {
     const name = t => named(id, t);
     let h = inner.replace(/<(p|h[1-3]|li|table|dl)\b([^>]*)>/g, (m, tag, rest, i) => `<${tag}${rest} data-b="${name(tag + inner.slice(i, inner.indexOf(`</${tag}>`, i)))}">`)
@@ -143,8 +158,10 @@ function section(S, set) {
     if (tried < tries.length && />Try this<\/h3>/.test(h)) { const list = /^\s*<[ou]l[^>]*>([\s\S]*?)<\/[ou]l>/.exec(h.split('>Try this</h3>')[1]), asks = list && list[1].split('<li').length - 1; if (list && asks !== tries[tried].length) throw new Error(`${S.slug}: ${asks} prompts and ${tries[tried].length} answers on ${id}`); h = h.replace('>Try this</h3>', `>Try this <button type="button" class="btn" id="bTry${tried || ''}">Answers</button></h3>`); tried++; }
     h = h.replace(/(<div class="lines"[^>]*>(?:<span>[^<]*<\/span>)?)(?=<\/div>)/g, '$1' + RULES);
     const need = BEFORE[S.slug]; if (id === 'n-idea' && need) h = h.replace(/(<dt>Before you start<\/dt><dd>)([\s\S]*?)(<\/dd>)/, (m, a, t, b) => { for (const k in need) { if (t.split(k).length !== 2) throw new Error(`${S.slug}: "${k}" is not once in what comes before`); t = t.replace(k, `<a class="need" href="${need[k].replace(/^(start\/)?([\w-]+)/, (m, a, s) => (a ? '../start/' : '') + s + '.html')}">${k}</a>`); } return a + t + b; });
+    if (!B) for (const c of (CASES[S.slug] || []).filter(c => c.page === id)) { h = inMargin(h, c, S.slug); linked++; }
     pages.push({ cls, id, title, slide: cls.startsWith('slide'), html: val(h) });
   }
+  if (!B && linked !== (CASES[S.slug] || []).length) throw new Error(`cases.json: ${S.slug} does not have all the pages that are named`);
   if (tried !== tries.length) throw new Error(`${S.slug}: more lists of answers than pages with "Try this"`);
   const notes = pages.filter(p => !p.slide), slides = pages.filter(p => p.slide), ids = new Set(pages.map(p => p.id)); if (ids.size !== pages.length) throw new Error(S.slug + ': two pages have the same id');
   const wrap = l => l.map((p, i) => `<div class="sheet"><section class="${p.cls}" id="${p.id}" aria-label="${esc(p.title)}">${p.html}${p.slide ? `<span class="sno">${i + 1}</span>` : `<p class="pfoot"><span>${S.title} · ${site.name}</span><span>${i + 1}</span></p>`}</section></div>`).join('\n');
@@ -337,5 +354,5 @@ async function main(only = []) {      // only = slugs of the sections whose page
   for (const S of sections) for (const [, id, t] of rd(`src/sections/${S.slug}/section.html`).replace(/<!--[\s\S]*?-->/g, '').matchAll(/<section class="page[^"]*" id="([\w-]+)" data-title="([^"]*)"/g)) if (t !== S.title && !/^n-(practice|questions|judge)/.test(id) && !/^Key equations/.test(t)) words.push([t, `learn/${S.slug}.html#${id}`, 'Page', S.title, themeOf(S.part).cls, '']);
   searchIndex(); for (const S of sections.filter(S => !only.length || only.includes(S.slug))) { const r = section(S, set); console.log(r.out, r.notes, 'pages,', r.slides, 'slides'); } site.playgrounds.forEach(playground); site.paths.forEach(coursePath); whatNow(); for (const R of reviews.filter(R => !only.length || only.includes(R.slug) || only.includes(R.path.slug))) { R.begin = { v: load(R).v }; const r = section(R, set); console.log(r.out, r.notes, 'pages'); } start(set); home(); if (!only.length || only.includes('models')) models(set); teach(); about(); lost(); sitemapXml(); offline(); console.log('docs/ written');
 }
-module.exports = { site, sections, begins, reviews, dirOf, folder, keyOf, OUT, ROOT, load, loadPlay, build: main };
+module.exports = { site, sections, begins, reviews, dirOf, folder, keyOf, OUT, ROOT, load, loadPlay, CASES, caseOf, build: main };
 if (require.main === module) main(process.argv.slice(2)).catch(e => { console.error(e.message || e); process.exit(1); });

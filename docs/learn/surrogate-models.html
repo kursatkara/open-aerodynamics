@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="root" content="../">
-<meta name="build" content="4d2f7b246f">
+<meta name="build" content="52cacb5378">
 <title>Surrogate Models · Open Aerodynamics</title>
 <link rel="canonical" href="https://kursatkara.github.io/open-aerodynamics/learn/surrogate-models.html">
 <meta name="description" content="A cheap function in place of a flow solver: when it pays, what it cannot know, and why an optimizer finds its errors. Undergraduate, with two graduate pages. Notes, slides, problems with solutions, a playground and a notebook.">
@@ -23,7 +23,7 @@
 <link rel="manifest" href="../manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="Open Aerodynamics">
 <script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);var k=JSON.parse(localStorage.getItem("oa-look")||"{}");if(k.look)document.documentElement.setAttribute("data-look",k.look);if(k.lines)document.documentElement.setAttribute("data-lines",k.lines);}catch(e){}</script>
-<link rel="stylesheet" href="../assets/style.css?v=f1141d3f">
+<link rel="stylesheet" href="../assets/style.css?v=7a5a76cb">
 <link rel="stylesheet" href="../assets/math.css?v=92e9394e">
 </head>
 <body class="reader" data-part="16" data-here="Topics" data-panel="../assets/ask.js?v=a4e3c2d4" data-search="assets/search.js?v=3f69d64d" data-words="assets/search-text.js?v=4f8ffe84">
@@ -116,7 +116,7 @@
   <div class="r"><div>
     <p data-b="192fe56">Inside the box the three networks agree with the solver within about one count. Outside, nothing holds them. At 15° the solver gives 220 counts, and the networks 199 to 209. They cannot know that the boundary layer is about to separate: no run in the training data shows it.</p>
     <p data-b="f9018e6">Look also at the <b>spread</b> of the three. It grows outside, and this is a useful warning. But it is smaller than the error, and all three are too low. They share the data and the same preference for smooth curves, so they share the error. <b>Agreement is not proof.</b></p>
-  </div><aside>With three inputs we can see where the box ends. With 40 inputs, almost every new design lies outside of the data in some direction.</aside></div>
+  </div><aside>With three inputs we can see where the box ends. With 40 inputs, almost every new design lies outside of the data in some direction.<p class="case"><b>Playground</b> <a href="../playgrounds/fool-the-surrogate.html#a=15&amp;data=317&amp;see=1">Ask the surrogate at 15°</a></p></aside></div>
   <div class="key" data-b="b491173">
     <h3 data-b="3586802">To remember</h3>
     <p data-b="ad7b826">A surrogate knows its data, not the flow. It answers every question with the same confidence, also those it was never prepared for.</p>

@@ -130,6 +130,11 @@ For people and AI agents who edit this repository.
 - `challenge` in `play` (format at the top of `figures.js`) is a task with goals. Ten playgrounds have one; the button "Challenge" appears by itself. The goals are
   read from the numbers of the model in `f.out`. A good one needs an idea and not only a slider at its end, has more than one way to it, and its explanation says why it works. Its solution
   also gets a case in `tools/numbers/playgrounds.js`. The page `<slug>.html#challenge` opens with it.
+- `src/cases.json`: the links in the margin of the notes to a playground with the values of the text beside it, or to a challenge. `page` is the page, `after` a phrase of the source that stands in
+  exactly one block with a margin (`<div class="r">`), `to` the address (`slug#name=value&name=value` as written, or `slug#challenge`), `say` the words of the link, `same` the results that the page
+  and the playground share, `{ "name of the result": "number as it stands on the page" }`, or `["number", tolerance]` when 3% is not enough. The build puts them in after the blocks have their names, so marks stay where they are, and
+  `style.css` leaves them out in print, so the PDFs do not change. It stops at a phrase or a value that is not there. `check-playgrounds.js` computes every case and compares the numbers. Link a case only where it shows the example
+  or the sentence beside it, at most about two on a page. A new challenge needs a link.
 - What a drag gives may depend only on where the point ends. An axis or a duct that is drawn with one length for every value multiplies the value with each move: give the value a
   scale of its own (Fanno flow) or an axis from `f.reach`. `check-playgrounds.js` drags every point in one move and in eight, and looks at the figure at six widths of the page.
 - `f.data` in `figure.js` gives tables that a reader can save as CSV files (format at the top of `figures.js`). The first lines, with `#`, name the model, the case and the units, and
