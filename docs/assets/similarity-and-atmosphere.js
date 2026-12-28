@@ -53,17 +53,25 @@ const AF=(()=>{
   return {naca,thin,panels,joukowski};
 })();
 
-/* ---------- the U.S. Standard Atmosphere, 1976, up to 32 km, and the properties of air ---------- */
-/* h = geopotential altitude in m. T in K, p in Pa, rho in kg/m³, a = speed of sound in m/s, mu in Pa·s (Sutherland). Needs no other script. */
+/* ---------- the U.S. Standard Atmosphere, 1976, up to 84.852 km (86 km geometric), and the properties of air ---------- */
+/* h = geopotential altitude in m. T in K, p in Pa, rho in kg/m³, a = speed of sound in m/s, mu in Pa·s (Sutherland), path = mean free path in m.
+   T is the molecular-scale temperature; above 80 km the kinetic one is lower by up to 0.04%, because the composition begins to change. Needs no other script. */
 const ATM = (() => {
-  const G0 = 9.80665, R = 287.053, GAM = 1.4, { sqrt, exp } = Math, LAYERS = [[0, 288.15, -0.0065], [11000, 216.65, 0], [20000, 216.65, 0.001]], BASE = [101325];
-  const law = (i, h) => { const [h0, T0, L] = LAYERS[i], d = h - h0; return L ? (1 + L * d / T0) ** (-G0 / (R * L)) : exp(-G0 * d / (R * T0)); };
-  for (let i = 1; i < LAYERS.length; i++) BASE[i] = BASE[i - 1] * law(i - 1, LAYERS[i][0]);
-  const mu = T => 1.458e-6 * T ** 1.5 / (T + 110.4), sound = T => sqrt(GAM * R * T);
-  function at(h) { let i = 0; while (i < LAYERS.length - 1 && h > LAYERS[i + 1][0]) i++; const [h0, T0, L] = LAYERS[i], T = T0 + L * (h - h0), p = BASE[i] * law(i, h), rho = p / (R * T); return { h, T, p, rho, a: sound(T), mu: mu(T), nu: mu(T) / rho }; }
-  // the altitude of the standard atmosphere with a given pressure or density
-  const where = (k, x) => { let a = -2000, b = 32000; for (let i = 0; i < 60; i++) { const c = (a + b) / 2; if (at(c)[k] > x) a = c; else b = c; } return a; };
-  return { G0, R, GAM, at, mu, sound, where, geometric: h => 6356766 * h / (6356766 - h) };
+  const G0 = 9.80665, R = 287.053, GAM = 1.4, { sqrt, exp, PI } = Math, TOP = 84852;
+  // base altitude, temperature there, temperature gradient in K/m
+  const LAYERS = [[0, 288.15, -0.0065], [11000, 216.65, 0], [20000, 216.65, 0.001], [32000, 228.65, 0.0028], [47000, 270.65, 0], [51000, 270.65, -0.0028], [71000, 214.65, -0.002]];
+  const mu = T => 1.458e-6 * T ** 1.5 / (T + 110.4), sound = T => sqrt(GAM * R * T), path = (T, p) => 8314.32 * T / (sqrt(2) * PI * 6.022169e26 * 3.65e-10 ** 2 * p);
+  /* The air of a day that is warmer than the standard by d (in K) at every altitude, with the standard pressure at sea level: a function of h.
+     The hydrostatic equation is solved with the warmer air, so the pressure at an altitude differs from the standard as well. */
+  function day(d = 0) {
+    const law = (i, h) => { const [h0, T0, L] = LAYERS[i], T = T0 + d; return L ? (1 + L * (h - h0) / T) ** (-G0 / (R * L)) : exp(-G0 * (h - h0) / (R * T)); }, base = [101325];
+    for (let i = 1; i < LAYERS.length; i++) base[i] = base[i - 1] * law(i - 1, LAYERS[i][0]);
+    return h => { let i = 0; while (i < LAYERS.length - 1 && h > LAYERS[i + 1][0]) i++; const [h0, T0, L] = LAYERS[i], T = T0 + d + L * (h - h0), p = base[i] * law(i, h), rho = p / (R * T); return { h, T, p, rho, a: sound(T), mu: mu(T), nu: mu(T) / rho, path: path(T, p), layer: i }; };
+  }
+  const at = day();
+  // the altitude of the standard atmosphere with a given pressure or density; TOP or more means that there is none
+  const where = (k, x) => { let a = -5000, b = TOP; for (let i = 0; i < 60; i++) { const c = (a + b) / 2; if (at(c)[k] > x) a = c; else b = c; } return a; };
+  return { G0, R, GAM, TOP, LAYERS, at, day, mu, sound, where, geometric: h => 6356766 * h / (6356766 - h) };
 })();
 
 /* Drawing figures as SVG text. Needs no page, so the build draws every figure once (no script needed to read the page or to
@@ -157,6 +165,15 @@ const FIG = (() => {
     s += poly(H.map(h => [A.X(ATM.at(1000 * h).T), A.Y(h)]), 'accent', 2.8) + line([A.X(200), A.Y(11)], [A.X(300), A.Y(11)], 'mach', 1.2, '5 4') + text([A.X(298), A.Y(11) - 6], 'tropopause, 11 km', { at: 'end', cls: 'tick', halo: true }) + text([A.X(298), A.Y(5)], '−6.5 K per km', { at: 'end', c: 'accent', halo: true }) + text([A.X(222), A.Y(15.5)], 'constant', { c: 'accent', halo: true });
     for (const [k, c, d] of [['p', 'exp', ''], ['rho', 'comp', ''], ['a', 'accent', ''], ['mu', 'stream', '7 4']]) s += poly(H.map(h => [B.X(ATM.at(1000 * h)[k] / base[k]), B.Y(h)]), c, 2.6, d);
     return s + text([B.X(0.37), B.Y(11.2)], 'density', { c: 'comp', halo: true }) + text([B.X(0.03), B.Y(4)], 'pressure', { c: 'exp', halo: true }) + text([B.X(0.78), B.Y(17)], 'viscosity', { c: 'stream', at: 'end', halo: true }) + text([B.X(0.89), B.Y(21)], 'speed of sound', { c: 'accent', halo: true }); } });
+
+  /* ---------- the layers up to 85 km ---------- */
+  add('upper', { w: 704, h: 290, label: 'The standard atmosphere up to 85 kilometers. The temperature falls from 288 to 217 kelvin at 11 km, is constant to 20 km, rises to 271 kelvin at 47 km, is constant to 51 km and falls to 187 kelvin at the top. On a scale in powers of ten, pressure and density fall almost along a straight line, to a few millionths of their values at sea level.', draw() {
+    const H = [...range(0, 84, 1), ATM.TOP / 1000], base = ATM.at(0), g = (x0, w, xmin, xmax, xt, xlab, yl, fx) => frame({ x0, y0: 12, w, h: 226, xmin, xmax, ymin: 0, ymax: 90, xt, yt: range(0, 90, 10), xlab, ylab: yl, dx: 32, fx });
+    const A = g(52, 320, 180, 300, [180, 200, 220, 240, 260, 280, 300], 'temperature T, K', 'altitude h, km'), B = g(420, 270, -6, 0, [-6, -5, -4, -3, -2, -1, 0], 'ratio to the sea-level value', '', e => ['10⁻⁶', '10⁻⁵', '10⁻⁴', '10⁻³', '10⁻²', '10⁻¹', '1'][e + 6]); let s = A.svg + B.svg;
+    [11, 20, 32, 47, 51, 71].forEach(h => { s += line([A.X(180), A.Y(h)], [A.X(300), A.Y(h)], 'mach', 1.1, '5 4'); });
+    s += poly(H.map(h => [A.X(ATM.at(1000 * h).T), A.Y(h)]), 'accent', 3); for (const [k, c] of [['p', 'exp'], ['rho', 'comp']]) s += poly(H.map(h => [B.X(log10(ATM.at(1000 * h)[k] / base[k])), B.Y(h)]), c, 2.6);
+    [[3, 'troposphere', 182, 'start'], [27, 'stratosphere', 298, 'end'], [60, 'mesosphere', 298, 'end']].forEach(([h, t, x, at]) => { s += text([A.X(x) + (at === 'start' ? 4 : -4), A.Y(h)], t, { at, halo: true }); });
+    return s + text([A.X(182) + 4, A.Y(41)], 'ozone absorbs', { cls: 'tick', halo: true, c: 'accent' }) + text([A.X(182) + 4, A.Y(34.5)], 'ultraviolet light', { cls: 'tick', halo: true, c: 'accent' }) + text([B.X(-2.9), B.Y(38)], 'pressure', { c: 'exp', at: 'end', halo: true }) + text([B.X(-2.1), B.Y(38)], 'density', { c: 'comp', halo: true }); } });
 
   /* ---------- live: flight and model in the plane of Re and M ---------- */
   add('live', { w: 704, h: 366, label: 'Mach number against Reynolds number on a logarithmic scale, with one point for the airplane in flight and one for its model in a sea-level tunnel at the same speed.',
