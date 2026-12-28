@@ -1,6 +1,6 @@
 [
   {
-    "title": "A matrix with three rows",
+    "title": "A matrix with three rows", "level": "warm-up",
     "text": "<p>Find the singular values of \\(\\mathbf X=\\begin{bmatrix}1&amp;1\\\\1&amp;-1\\\\1&amp;1\\end{bmatrix}\\).</p>",
     "parts": [
       {
@@ -23,7 +23,7 @@
     "solution": "<div class=\"eq\">\\[ \\mathbf X^{\\mathsf T}\\mathbf X=\\begin{bmatrix}3&amp;1\\\\1&amp;3\\end{bmatrix},\\qquad\\sigma^2=3\\pm1 \\]</div><p>So \\(\\sigma_1=\\mathbf 2\\) and \\(\\sigma_2=\\sqrt2=\\mathbf{{{v:p1.b}}}\\). Check: \\(\\sigma_1^2+\\sigma_2^2=6\\), the sum of the six squared entries. The right singular vectors are \\((1,1)/\\sqrt2\\) and \\((1,-1)/\\sqrt2\\).</p>"
   },
   {
-    "title": "How many modes?",
+    "title": "How many modes?", "level": "warm-up",
     "text": "<p>A data matrix has the singular values 12, 5, 3 and 1. How many are needed for 95% of the sum of squares? How large is the relative error \\(\\lVert\\mathbf X-\\mathbf X_2\\rVert_F/\\lVert\\mathbf X\\rVert_F\\) with two?</p>",
     "parts": [
       {
@@ -46,7 +46,7 @@
     "solution": "<p>The shares of the first one, two and three are {{v:p2.1}}%, {{v:p2.2}}% and {{v:p2.3}}%. Two are just not enough, so \\(r=\\mathbf 3\\). With two,</p><div class=\"eq\">\\[ \\frac{\\lVert\\mathbf X-\\mathbf X_2\\rVert_F}{\\lVert\\mathbf X\\rVert_F}=\\sqrt{\\frac{9+1}{179}}=\\mathbf{{{v:p2.e}}} \\]</div><p>An energy of 94% sounds good, but the error is still 24% of the size of the data. The square makes errors look small.</p>"
   },
   {
-    "title": "Principal axes of turbulence",
+    "title": "Principal axes of turbulence", "level": "standard",
     "text": "<p>In a shear layer \\(\\overline{u'^2}=9\\), \\(\\overline{v'^2}=4\\) and \\(\\overline{u'v'}=-3\\) m²/s². Find the largest principal variance and the angle of its axis to the \\(x\\) direction, between \\(-90^\\circ\\) and \\(90^\\circ\\).</p>",
     "parts": [
       {
@@ -69,7 +69,7 @@
     "solution": "<div class=\"eq\">\\[ \\mu_{1,2}=6.5\\pm\\sqrt{2.5^2+3^2}=6.5\\pm{{v:p3.h}} \\]</div><p>\\(\\mu_1=\\mathbf{{{v:p3.1}}}\\) and \\(\\mu_2={{v:p3.2}}\\) m²/s². The first component carries {{v:p3.p}}% of the variance. The angle is \\(\\theta=\\tfrac12\\arctan(-1.2)=\\mathbf{{{v:p3.t}}^\\circ}\\). The other solution of the tangent, \\(90^\\circ\\) away, belongs to \\(\\mu_2\\).</p>"
   },
   {
-    "title": "Storage",
+    "title": "Storage", "level": "warm-up",
     "text": "<p>A simulation stores 400 snapshots with 200,000 values each. Ten modes describe them well enough. By which factor does the storage shrink when \\(\\mathbf X_{10}\\) is kept as singular values and vectors?</p>",
     "parts": [
       {
@@ -85,7 +85,7 @@
     "solution": "<div class=\"eq\">\\[ \\frac{mn}{r(m+n+1)}=\\frac{200{,}000(400)}{10(200{,}401)}=\\mathbf{{{v:p4}}} \\]</div><p>Because \\(m\\gg n\\), this is nearly \\(n/r=40\\): 10 fields in place of 400.</p>"
   },
   {
-    "title": "Rank from theory",
+    "title": "Rank from theory", "level": "challenge",
     "text": "<p>In thin airfoil theory the load is \\(\\Delta C_p=4\\left[A_0\\frac{1+\\cos\\theta}{\\sin\\theta}+\\sum A_n\\sin n\\theta\\right]\\). A cambered airfoil has a flap with a fixed hinge. The load is stored as the columns of a matrix, without subtracting the mean. What is its rank if only \\(\\alpha\\) is varied, and if \\(\\alpha\\) and the flap angle \\(\\delta\\) are varied independently?</p>",
     "parts": [
       {
@@ -108,7 +108,7 @@
     "solution": "<p>The coefficients are linear in \\(\\alpha\\), \\(\\delta\\) and the camber, so</p><div class=\"eq\">\\[ \\Delta C_p(\\theta)=g_0(\\theta)+\\alpha\\,g_1(\\theta)+\\delta\\,g_2(\\theta) \\]</div><p>with \\(g_0\\) from the camber, \\(g_1=4(1+\\cos\\theta)/\\sin\\theta\\) and \\(g_2\\) from the flap. With \\(\\alpha\\) alone there are the two patterns \\(g_0\\) (plus the fixed flap) and \\(g_1\\): rank <b>2</b>. With both, rank <b>3</b>. After subtracting the mean the ranks are 1 and 2: in linear theory, the number of independent parameters. The panel method gives one more than linear theory because Bernoulli’s equation squares the velocity.</p>"
   },
   {
-    "title": "A threshold",
+    "title": "A threshold", "level": "warm-up",
     "text": "<p>A \\(100\\times100\\) matrix of velocities contains independent errors with the standard deviation 0.02. Up to which value do the singular values of the noise alone reach, and what is the best threshold \\(\\tau\\)?</p>",
     "parts": [
       {

@@ -1,0 +1,58 @@
+{
+ "questions": [
+  {
+   "ask": "An old test gives a drag coefficient with an error of 10 counts, a new one with an error of 5. Where is the best combined value?",
+   "choices": [
+    {
+     "text": "Halfway between them.",
+     "reply": "This is right when both are equally good."
+    },
+    {
+     "text": "At the new one. The old one is thrown away.",
+     "reply": "The old test is less exact, but it still says something."
+    },
+    {
+     "text": "Closer to the new one.",
+     "reply": "The weights go with one over the square of the error, here 4 to 1.",
+     "right": true
+    }
+   ]
+  },
+  {
+   "ask": "How sure is the combined value of two independent tests?",
+   "choices": [
+    {
+     "text": "Surer than each of them.",
+     "reply": "Both add information, also the poorer one.",
+     "right": true
+    },
+    {
+     "text": "As sure as the better one.",
+     "reply": "The poorer one adds a little."
+    },
+    {
+     "text": "Something between the two.",
+     "reply": "The value lies between the two. The error does not: it is smaller than both."
+    }
+   ]
+  },
+  {
+   "ask": "A wing is stalled in 2% of all conditions. A sensor reports 95% of the stalls, and gives a false alarm in 5% of the other cases. It gives an alarm. How probable is a stall?",
+   "choices": [
+    {
+     "text": "95%.",
+     "reply": "This is the chance of an alarm when the wing is stalled, not the other way round."
+    },
+    {
+     "text": "A little more than one in four.",
+     "reply": "Of 1000 conditions 19 are true alarms and 49 are false ones. The rare event makes the difference.",
+     "right": true
+    },
+    {
+     "text": "One half.",
+     "reply": "The false alarms are more than twice as many as the true ones."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,58 @@
+{
+ "questions": [
+  {
+   "ask": "A model of a chaotic wind field is perfect, but its start is known with a small error. What happens to the forecast?",
+   "choices": [
+    {
+     "text": "It stays as good as the start.",
+     "reply": "This holds for flows in which small changes stay small."
+    },
+    {
+     "text": "After some time it is worthless.",
+     "reply": "The error grows by the same factor again and again. New readings are needed.",
+     "right": true
+    },
+    {
+     "text": "It becomes better with time.",
+     "reply": "This happens when all states move toward the same one."
+    }
+   ]
+  },
+  {
+   "ask": "A model predicts a value with an uncertainty of 0.3. A sensor gives another one with 0.4. Which counts more in the best estimate?",
+   "choices": [
+    {
+     "text": "The model.",
+     "reply": "It is the surer one of the two. Its weight is 16 to 9.",
+     "right": true
+    },
+    {
+     "text": "The sensor, because it measures.",
+     "reply": "A measurement has errors too, and here they are larger."
+    },
+    {
+     "text": "Both count the same.",
+     "reply": "This would be so if both uncertainties were equal."
+    }
+   ]
+  },
+  {
+   "ask": "All copies of a model agree almost perfectly with each other, but all of them are wrong. What does the method do with good new readings?",
+   "choices": [
+    {
+     "text": "It follows them.",
+     "reply": "It would, if the copies disagreed and showed that the model is unsure."
+    },
+    {
+     "text": "It takes the average of both.",
+     "reply": "The weight depends on the spread of the copies, and here this is almost zero."
+    },
+    {
+     "text": "It nearly ignores them.",
+     "reply": "The agreement looks like certainty. This is why the spread of the copies has to be kept honest.",
+     "right": true
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,58 @@
+{
+ "questions": [
+  {
+   "ask": "A solver needs one hour per design. A cheap model of it needs 150 runs for its training. You have ten designs to compare. What do you do?",
+   "choices": [
+    {
+     "text": "Train the model first.",
+     "reply": "This costs 150 hours, and the answers are less exact."
+    },
+    {
+     "text": "Run the solver ten times.",
+     "reply": "The model pays only when there are more questions than training runs.",
+     "right": true
+    },
+    {
+     "text": "Train the model with ten runs.",
+     "reply": "Then you have the ten answers already."
+    }
+   ]
+  },
+  {
+   "ask": "A trained model is asked for a shape outside of the range of its data. What does it do?",
+   "choices": [
+    {
+     "text": "It refuses.",
+     "reply": "It is a formula, and a formula always returns a number."
+    },
+    {
+     "text": "It gives a number that is a little less exact.",
+     "reply": "The error can be of any size there."
+    },
+    {
+     "text": "It gives a number, without a warning.",
+     "reply": "It cannot know that the question is strange. You have to check the range.",
+     "right": true
+    }
+   ]
+  },
+  {
+   "ask": "An optimizer picks the best of many designs according to a cheap model. How good is the winner in truth, on average?",
+   "choices": [
+    {
+     "text": "Not as good as promised.",
+     "reply": "The optimizer also looks for places where the model errs in a favorable way.",
+     "right": true
+    },
+    {
+     "text": "As good as promised.",
+     "reply": "This would be so for a design picked at random."
+    },
+    {
+     "text": "Better than promised.",
+     "reply": "The errors that make a design look better help it to win."
+    }
+   ]
+  }
+ ]
+}

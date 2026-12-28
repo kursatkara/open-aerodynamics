@@ -1,34 +1,34 @@
 [
   {
-    "title": "Where does it separate?",
+    "title": "Where does it separate?", "level": "standard",
     "text": "<p>Air flows along a wall with \\(U=V(1-x/L)\\), \\(V=30\\) m/s and \\(L=0.5\\) m. Find the place where the laminar layer separates and its momentum thickness there, with Thwaites’ method.</p>",
     "parts": [{ "label": "\\(x_s\\)", "unit": "mm", "ans": 61.6, "tol": 0.01 }, { "label": "\\(\\theta\\)", "unit": "mm", "ans": 0.15, "tol": 0.02 }],
     "hints": ["\\(U'=-V/L\\), so \\(\\theta^2=0.09\\,\\nu L/V\\) at separation.", "\\(\\int_0^xU^5dx=\\frac{V^5L}6\\bigl[1-(1-x/L)^6\\bigr]\\)"],
     "solution": "<div class=\"eq\">\\[ \\frac{0.45}6\\Bigl[(1-x/L)^{-6}-1\\Bigr]=0.09\\;\\Rightarrow\\;\\frac xL={{v:e1.x}},\\quad x_s=\\mathbf{ {{v:p1.x}}}\\text{ mm} \\]</div><div class=\"eq\">\\[ \\theta=\\sqrt{0.09\\,\\nu L/V}=\\mathbf{ {{v:p1.th}}}\\text{ mm} \\]</div><p>The place does not depend on the speed or the viscosity, only on the form of the outer flow. The thickness does.</p>"
   },
   {
-    "title": "A wing with suction",
+    "title": "A wing with suction", "level": "warm-up",
     "text": "<p>Air at 40 m/s flows along a wall with constant suction of 4 mm/s. Find the displacement thickness far downstream and the friction coefficient.</p>",
     "parts": [{ "label": "\\(\\delta^*\\)", "unit": "mm", "ans": 3.75, "tol": 0.01 }, { "label": "\\(c_f\\times10^4\\)", "unit": "", "ans": 2.0, "tol": 0.01 }],
     "hints": ["\\(\\delta^*=\\nu/\\lvert v_w\\rvert\\)", "\\(c_f=2\\lvert v_w\\rvert/U\\)"],
     "solution": "<div class=\"eq\">\\[ \\delta^*=\\frac{1.5\\times10^{-5}}{0.004}=\\mathbf{ {{v:p2.d}}}\\text{ mm},\\qquad c_f=\\frac{2(0.004)}{40}=\\mathbf{ {{v:p2.cf}}\\times10^{-4}} \\]</div><p>\\(Re_{\\delta^*}=U/\\lvert v_w\\rvert={{v:p2.re}}\\), so small waves decay. Note that the viscosity does not appear in \\(c_f\\): the friction is only the momentum of the air that is taken in.</p>"
   },
   {
-    "title": "Small vanes",
+    "title": "Small vanes", "level": "warm-up",
     "text": "<p>Vanes with \\(h=5\\) mm stand at 0.25 rad to a flow with \\(V=30\\) m/s. The two vortices of a pair are 15 mm apart. Find the downward speed between them and the distance in which the fluid sinks by \\(h\\).</p>",
     "parts": [{ "label": "\\(w\\)", "unit": "m/s", "ans": 2.04, "tol": 0.015 }, { "label": "\\(x\\)", "unit": "mm", "ans": 74, "tol": 0.015 }],
     "hints": ["\\(\\Gamma\\approx2hV\\alpha\\)", "\\(w=\\frac{2\\Gamma}\\pi\\left(\\frac1s-\\frac s{s^2+16h^2}\\right)\\)"],
     "solution": "<div class=\"eq\">\\[ \\Gamma=2(0.005)(30)(0.25)={{v:p3.G}}\\text{ m}^2/\\text{s},\\qquad w=\\mathbf{ {{v:p3.w}}}\\text{ m/s},\\qquad x=\\frac{hV}w=\\mathbf{ {{v:p3.x}}}\\text{ mm} \\]</div><p>Small vanes act over a short distance. They must stand close to the place where the flow would separate.</p>"
   },
   {
-    "title": "A slot ahead of a flap",
+    "title": "A slot ahead of a flap", "level": "standard",
     "text": "<p>A flap 0.3 m long shall be kept attached with a periodic jet at \\(F^+=1\\) and \\(c_\\mu=0.1\\%\\). \\(V_\\infty=50\\) m/s, the chord of the wing is 1.0 m, the slot 1.0 mm wide, and the density of the jet is that of the air. Find the frequency and the rms speed of the jet.</p>",
     "parts": [{ "label": "\\(f\\)", "unit": "Hz", "ans": 166.7, "tol": 0.01 }, { "label": "\\(U_j\\)", "unit": "m/s", "ans": 35.36, "tol": 0.01 }],
     "hints": ["\\(f=F^+V_\\infty/L_{sep}\\)", "\\(U_j=V_\\infty\\sqrt{c_\\mu c/(2b)}\\)"],
     "solution": "<div class=\"eq\">\\[ f=\\frac{50}{0.3}=\\mathbf{ {{v:p4.f}}}\\text{ Hz},\\qquad U_j=50\\sqrt{\\frac{0.001(1.0)}{2(0.001)}}=\\mathbf{ {{v:p4.U}}}\\text{ m/s} \\]</div><p>A jet slower than the free stream is enough here, because it only starts vortices that grow by themselves.</p>"
   },
   {
-    "title": "Hold a similar layer",
+    "title": "Hold a similar layer", "level": "challenge",
     "graduate": true,
     "text": "<p>The outer speed falls as \\(U\\propto x^{-0.2}\\). Read the least suction \\(s\\) from the curve of this section, or compute it. Find \\(\\lvert v_w\\rvert\\) at \\(x=0.5\\) m, where \\(U=20\\) m/s.</p>",
     "parts": [{ "label": "\\(s\\)", "unit": "", "ans": 0.65, "tol": 0.06 }, { "label": "\\(\\lvert v_w\\rvert\\)", "unit": "mm/s", "ans": 10.0, "tol": 0.07 }],
@@ -36,7 +36,7 @@
     "solution": "<div class=\"eq\">\\[ \\beta=\\frac{-0.4}{0.8}=-0.5\\;\\Rightarrow\\;s=\\mathbf{ {{v:p5.s}}} \\]</div><div class=\"eq\">\\[ \\lvert v_w\\rvert=s\\sqrt{0.4\\,\\frac{\\nu U}x}=\\mathbf{ {{v:p5.v}}}\\text{ mm/s} \\]</div><p>This is 0.05% of the local speed. The least suction leaves the wall shear at zero along the whole wall. A real design needs a margin.</p>"
   },
   {
-    "title": "Does it pay?",
+    "title": "Does it pay?", "level": "standard",
     "graduate": true,
     "text": "<p>Suction with \\(C_Q=3\\times10^{-4}\\) keeps the upper side of a wing laminar, where \\(c_p=-0.4\\) on average. The efficiency is 0.7. Without suction the friction coefficient would be \\(30\\times10^{-4}\\). Find the cost and the gain that is left, both in units of \\(10^{-4}\\). The pump returns the air at flight speed.</p>",
     "parts": [{ "label": "cost", "unit": "10⁻⁴", "ans": 6, "tol": 0.01 }, { "label": "gain", "unit": "10⁻⁴", "ans": 24, "tol": 0.01 }],

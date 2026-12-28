@@ -1,4 +1,60 @@
 {
+ "questions": [
+  {
+   "ask": "The pressure difference between the settling chamber and the test section of a slow wind tunnel is doubled. What happens to the speed?",
+   "choices": [
+    {
+     "text": "It grows by about 40%.",
+     "reply": "The pressure difference grows with the square of the speed, and \\(\\sqrt2\\) is 1.41.",
+     "right": true
+    },
+    {
+     "text": "It doubles.",
+     "reply": "Then the pressure difference would have to be four times as large."
+    },
+    {
+     "text": "It becomes four times as large.",
+     "reply": "It is the other way round: twice the speed needs four times the pressure difference."
+    }
+   ]
+  },
+  {
+   "ask": "You take 100 readings in place of 25. Which error of the mean becomes smaller?",
+   "choices": [
+    {
+     "text": "The systematic one.",
+     "reply": "A scale that reads 2% too much does so in every reading. More readings do not show it."
+    },
+    {
+     "text": "The random one. It is halved.",
+     "reply": "The scatter of a mean falls with the square root of the number of independent readings.",
+     "right": true
+    },
+    {
+     "text": "Both of them.",
+     "reply": "An error that is the same in every reading does not average out."
+    }
+   ]
+  },
+  {
+   "ask": "A wind tunnel shall run at twice its speed. How much power does the fan need?",
+   "choices": [
+    {
+     "text": "Twice as much.",
+     "reply": "That would be so if the losses of pressure did not change with the speed."
+    },
+    {
+     "text": "Four times as much.",
+     "reply": "This is the factor of the pressure losses. Power is this times the volume of air per second, which doubles too."
+    },
+    {
+     "text": "About eight times as much.",
+     "reply": "The losses grow with the square of the speed, and the air passes twice as fast: \\(2^3=8\\).",
+     "right": true
+    }
+   ]
+  }
+ ],
  "try": [
   [
    "It becomes about 8 times narrower. The factor \\(1/\\sqrt N\\) alone gives 6.3. The rest comes from \\(t\\), which falls from 2.78 to 1.97.",

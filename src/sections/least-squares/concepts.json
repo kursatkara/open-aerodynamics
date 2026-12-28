@@ -1,0 +1,58 @@
+{
+ "questions": [
+  {
+   "ask": "One of 20 measured points has an error ten times as large as the others. What does a least-squares fit do with it?",
+   "choices": [
+    {
+     "text": "It counts like every other point.",
+     "reply": "This would be so if only the number of points mattered. The squares of the residuals are added."
+    },
+    {
+     "text": "It is recognized and left out.",
+     "reply": "Least squares knows nothing about bad points. You have to look at the residuals."
+    },
+    {
+     "text": "The point pulls the curve strongly toward itself.",
+     "reply": "Its residual enters with its square, so it counts up to a hundred times as much.",
+     "right": true
+    }
+   ]
+  },
+  {
+   "ask": "You add more and more terms to a polynomial that is fitted to the same data. What happens to the error at these data?",
+   "choices": [
+    {
+     "text": "It never rises.",
+     "reply": "Every new term gives more freedom. This says nothing about data that the fit has not seen.",
+     "right": true
+    },
+    {
+     "text": "It falls first and rises later.",
+     "reply": "This is how the error at <b>new</b> data often behaves."
+    },
+    {
+     "text": "It stays the same.",
+     "reply": "A new coefficient can always be zero, so the fit cannot become worse, and usually it becomes closer."
+    }
+   ]
+  },
+  {
+   "ask": "For which of these models are the coefficients \\(a\\) and \\(b\\) found from a linear system of equations?",
+   "choices": [
+    {
+     "text": "\\(c_d=a\\,e^{b\\alpha}\\)",
+     "reply": "Here \\(b\\) stands in the exponent. Taking logarithms helps, but then other errors are made small."
+    },
+    {
+     "text": "\\(c_d=a+b\\,c_l^2\\)",
+     "reply": "The model is curved in \\(c_l\\), but linear in \\(a\\) and \\(b\\). Only this matters.",
+     "right": true
+    },
+    {
+     "text": "\\(c_l=a/(b+\\alpha)\\)",
+     "reply": "Here \\(b\\) stands in the denominator."
+    }
+   ]
+  }
+ ]
+}

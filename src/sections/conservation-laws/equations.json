@@ -11,5 +11,7 @@
   "cauchy": "\\begin{aligned}\\frac{\\partial(\\rho\\mathbf V)}{\\partial t}+\\nabla\\cdot(\\rho\\mathbf V\\mathbf V)&=\\nabla\\cdot\\boldsymbol\\sigma+\\rho\\mathbf g\\\\\\rho\\frac{D\\mathbf V}{Dt}&=\\nabla\\cdot\\boldsymbol\\sigma+\\rho\\mathbf g\\end{aligned}",
   "newton": "\\boldsymbol\\sigma=-p\\,\\mathbf I+2\\mu\\left(\\mathbf S-\\tfrac13(\\nabla\\cdot\\mathbf V)\\mathbf I\\right)",
   "ns": "\\nabla\\cdot\\mathbf V=0,\\qquad\\rho\\frac{D\\mathbf V}{Dt}=-\\nabla p+\\mu\\nabla^2\\mathbf V+\\rho\\mathbf g",
-  "channel": "\\frac uU=\\frac yh+P\\,\\frac yh\\left(1-\\frac yh\\right),\\qquad P=-\\frac{h^2}{2\\mu U}\\frac{dp}{dx}"
+  "channel": "\\frac uU=\\frac yh+P\\,\\frac yh\\left(1-\\frac yh\\right),\\qquad P=-\\frac{h^2}{2\\mu U}\\frac{dp}{dx}",
+  "cont2": "\\frac{\\partial u}{\\partial x}+\\frac{\\partial v}{\\partial y}=0",
+  "ns2": "\\begin{aligned}\\rho\\left(\\frac{\\partial u}{\\partial t}+u\\frac{\\partial u}{\\partial x}+v\\frac{\\partial u}{\\partial y}\\right)&=-\\frac{\\partial p}{\\partial x}+\\mu\\left(\\frac{\\partial^2u}{\\partial x^2}+\\frac{\\partial^2u}{\\partial y^2}\\right)\\\\\\rho\\left(\\frac{\\partial v}{\\partial t}+u\\frac{\\partial v}{\\partial x}+v\\frac{\\partial v}{\\partial y}\\right)&=-\\frac{\\partial p}{\\partial y}+\\mu\\left(\\frac{\\partial^2v}{\\partial x^2}+\\frac{\\partial^2v}{\\partial y^2}\\right)\\end{aligned}"
 }

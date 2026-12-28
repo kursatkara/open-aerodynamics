@@ -1,4 +1,60 @@
 {
+ "questions": [
+  {
+   "ask": "A cylinder stands in a steady stream without friction and without circulation. How large is its drag?",
+   "choices": [
+    {
+     "text": "It is small, because the cylinder is round.",
+     "reply": "The shape does not matter: without friction no closed body in plane flow has a drag."
+    },
+    {
+     "text": "It is large, because the cylinder is blunt.",
+     "reply": "This is true in real air, where the layer at the wall separates. This happens only with friction."
+    },
+    {
+     "text": "Zero.",
+     "reply": "The pressure on the rear is the same as on the front. In real air friction changes this completely.",
+     "right": true
+    }
+   ]
+  },
+  {
+   "ask": "Wind blows from left to right over a cylinder that turns clockwise, so its top moves with the wind. In which direction is it pushed, besides downstream?",
+   "choices": [
+    {
+     "text": "Down.",
+     "reply": "The air below is held back by the surface and is slower. There the pressure is higher."
+    },
+    {
+     "text": "Up.",
+     "reply": "The air above is faster and has the lower pressure. This is the Magnus effect.",
+     "right": true
+    },
+    {
+     "text": "In no other direction.",
+     "reply": "Without rotation this would be true. Here the flow above and below is different."
+    }
+   ]
+  },
+  {
+   "ask": "A circle and an airfoil stand in the same stream and have the same circulation. Which one has more lift per meter?",
+   "choices": [
+    {
+     "text": "Both have the same.",
+     "reply": "The lift depends on density, speed and circulation only. The shape decides how large the circulation is.",
+     "right": true
+    },
+    {
+     "text": "The airfoil, because of its shape.",
+     "reply": "An airfoil makes circulation easily, but here both have the same."
+    },
+    {
+     "text": "The circle, because it is thicker.",
+     "reply": "The thickness does not appear in the result."
+    }
+   ]
+  }
+ ],
  "try": [
   "At the value 1, that is at \\(\\Gamma=4\\pi V_\\infty R\\). They meet at the bottom.",
   "The top. At the value 0.4 the lowest \\(C_p\\) at the top is \\(-6.8\\), and at the bottom it is \\(-0.4\\). The upper half then gives 96% of the lift, counted from \\(p_\\infty\\).",

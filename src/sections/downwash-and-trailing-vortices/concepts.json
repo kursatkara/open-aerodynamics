@@ -1,4 +1,60 @@
 {
+ "questions": [
+  {
+   "ask": "Think of a wing in air without any friction. Does it have drag?",
+   "choices": [
+    {
+     "text": "No, without friction there is none.",
+     "reply": "This holds for an airfoil without ends. A wing has tips."
+    },
+    {
+     "text": "Only near the speed of sound.",
+     "reply": "Shock waves add drag there, but this drag exists at every speed."
+    },
+    {
+     "text": "Yes, when it lifts.",
+     "reply": "It leaves vortices behind, and they carry energy away. This is the induced drag.",
+     "right": true
+    }
+   ]
+  },
+  {
+   "ask": "Several airplanes have the same span. Which one leaves the strongest vortices behind?",
+   "choices": [
+    {
+     "text": "A heavy one that flies slowly.",
+     "reply": "At low speed the same lift needs more circulation, and the vortices carry it away.",
+     "right": true
+    },
+    {
+     "text": "A heavy one that flies fast.",
+     "reply": "It needs less circulation than at low speed, because \\(L=\\rho V\\Gamma\\) times the span, roughly."
+    },
+    {
+     "text": "A light one that flies fast.",
+     "reply": "It needs little circulation for two reasons."
+    }
+   ]
+  },
+  {
+   "ask": "An airplane flies very low over a runway. What happens to its induced drag?",
+   "choices": [
+    {
+     "text": "It becomes larger.",
+     "reply": "The ground does not add friction to the wing. It reduces the downwash."
+    },
+    {
+     "text": "It becomes smaller.",
+     "reply": "The ground stops the downward motion of the air, so the lift is tilted back less.",
+     "right": true
+    },
+    {
+     "text": "Nothing.",
+     "reply": "This is true higher up. Below about one span the ground can be felt."
+    }
+   ]
+  }
+ ],
  "judge": [
   {
    "ask": "A panel method without friction gives a flat, untwisted wing with \\(A\\!R=8\\) the drag coefficient 0.0102 at \\(C_L=0.5\\). Is this an error?",

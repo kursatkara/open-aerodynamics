@@ -1,6 +1,6 @@
 [
   {
-    "title": "Weights",
+    "title": "Weights", "level": "standard",
     "text": "<p>A fluctuation is known in two cells with the areas 2 and 1. At three times it is \\(1,\\,1,\\,-2\\) in the first cell and \\(3,\\,-3,\\,0\\) in the second. Find \\(\\lambda_1\\) and the share of the energy in the first mode.</p>",
     "parts": [
       {
@@ -23,7 +23,7 @@
     "solution": "<p>The signals are uncorrelated, so the correlation matrix is diagonal and each mode is one cell.</p><div class=\"eq\">\\[ \\lambda_A=\\frac{2(1+1+4)}3=4,\\qquad\\lambda_B=\\frac{1(9+9+0)}3=\\mathbf 6 \\]</div><p>The first mode is the second cell with \\(6/10=\\mathbf{60}\\%\\). The larger area of the first cell does not make up for its smaller amplitude.</p>"
   },
   {
-    "title": "A traveling wave",
+    "title": "A traveling wave", "level": "standard",
     "text": "<p>A wave of the amplitude \\(0.2U\\) travels along a line of the length \\(L=3D\\), which holds a whole number of wavelengths. What is \\(\\lambda_1\\), and how many modes are needed for all of the energy?</p>",
     "parts": [
       {
@@ -45,7 +45,7 @@
     "solution": "<div class=\"eq\">\\[ \\lambda_1=\\lambda_2=\\frac{A^2L}4=\\frac{0.2^2(3)}4=\\mathbf{{{v:p2}}}\\ U^2D \\]</div><p>Two modes hold everything. Check: \\(\\lambda_1+\\lambda_2=A^2L/2\\), the integral of the mean square \\(A^2/2\\) over the length.</p>"
   },
   {
-    "title": "Partly standing",
+    "title": "Partly standing", "level": "challenge",
     "text": "<p>\\(u'=3\\cos kx\\cos\\omega t+\\sin kx\\sin\\omega t\\), on whole wavelengths. Which share of the energy does the first mode carry?</p>",
     "parts": [
       {
@@ -62,7 +62,7 @@
     "solution": "<div class=\"eq\">\\[ \\frac{\\lambda_1}{\\lambda_1+\\lambda_2}=\\frac{3^2}{3^2+1^2}=\\mathbf{90}\\% \\]</div><p>With \\(\\cos kx\\cos\\omega t=\\tfrac12[\\cos(kx-\\omega t)+\\cos(kx+\\omega t)]\\) this is a wave of the amplitude 2 to the right and one of the amplitude 1 to the left. Equal \\(\\lambda\\) mean a pure traveling wave, one single \\(\\lambda\\) means a standing wave, and all else lies between.</p>"
   },
   {
-    "title": "Memory",
+    "title": "Memory", "level": "warm-up",
     "text": "<p>A simulation has one million cells with three velocity components, and 500 snapshots are stored in double precision (8 bytes for a number). How much memory do the matrix of all correlations between points and the matrix of the method of snapshots need?</p>",
     "parts": [
       {
@@ -84,7 +84,7 @@
     "solution": "<div class=\"eq\">\\[ N^2(8)=9\\times10^{12}(8)=\\mathbf{ {{v:p4.t}} }\\text{ TB},\\qquad M^2(8)=250{,}000(8)=\\mathbf 2\\text{ MB} \\]</div><p>The snapshots themselves need \\(NM(8)=12\\) GB, and only two of them have to be in memory at a time.</p>"
   },
   {
-    "title": "A Galerkin model",
+    "title": "A Galerkin model", "level": "standard",
     "text": "<p>\\(u_t+Uu_x=\\nu u_{xx}\\) with \\(U=10\\) m/s and \\(\\nu=0.01\\) m²/s is projected on \\(\\cos kx\\) and \\(\\sin kx\\) with the wavelength 0.5 m. Find the growth rate and the frequency of the model.</p>",
     "parts": [
       {
@@ -107,7 +107,7 @@
     "solution": "<div class=\"eq\">\\[ k=\\frac{2\\pi}{0.5}={{v:p5.k}}\\text{ m}^{-1},\\qquad-\\nu k^2=\\mathbf{{{v:p5.s}}}\\text{ s}^{-1},\\qquad f=\\frac{Uk}{2\\pi}=\\mathbf{20}\\text{ Hz} \\]</div><p>If only \\(\\cos kx\\) is kept, the convective term gives nothing, since \\(\\cos kx\\) and its derivative are perpendicular. The model decays at the same rate and does not oscillate: half of a pair cannot travel.</p>"
   },
   {
-    "title": "Blocks for spectral POD",
+    "title": "Blocks for spectral POD", "level": "warm-up",
     "text": "<p>A velocity field is recorded at 1000 Hz, 10,240 samples in all. Spectral POD uses blocks of 256 samples that overlap by half. What are the frequency resolution and the number of blocks?</p>",
     "parts": [
       {

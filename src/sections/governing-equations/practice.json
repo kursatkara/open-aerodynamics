@@ -1,6 +1,6 @@
 [
   {
-    "title": "A law from two points",
+    "title": "A law from two points", "level": "warm-up",
     "text": "<p>We look for \\(\\dot x=c_1x+c_2x^3\\). The data are \\(\\dot x=0.5\\) at \\(x=1\\) and \\(\\dot x=-5\\) at \\(x=2\\). Find \\(c_2\\), and the value \\(x_\\infty>0\\) at which the motion stops.</p>",
     "parts": [
       {
@@ -23,7 +23,7 @@
     "solution": "<div class=\"eq\">\\[ \\begin{aligned}c_1+c_2&=0.5\\\\2c_1+8c_2&=-5\\end{aligned}\\quad\\Rightarrow\\quad c_1=1.5,\\quad c_2=\\mathbf{-1} \\]</div><div class=\"eq\">\\[ c_1+c_2x_\\infty^2=0\\;\\Rightarrow\\;x_\\infty=\\sqrt{1.5}=\\mathbf{1.225} \\]</div><p>The final state was never measured. It follows from the law, if the law holds there.</p>"
   },
   {
-    "title": "Growth and saturation",
+    "title": "Growth and saturation", "level": "warm-up",
     "text": "<p>The amplitude of an oscillation obeys \\(\\dot A=0.12\\,A-0.75\\,A^3\\), with the time in \\(D/U\\). Find the final amplitude, and the time that a disturbance needs to grow from \\(0.001\\) to \\(0.1\\) if the cubic term is neglected.</p>",
     "parts": [
       {
@@ -46,7 +46,7 @@
     "solution": "<div class=\"eq\">\\[ A_\\infty=\\sqrt{\\frac{0.12}{0.75}}=\\mathbf{ {{v:p2.A}}},\\qquad t=\\frac{\\ln100}{0.12}=\\mathbf{ {{v:p2.t}}} \\]</div><p>At \\(A=0.1\\) the cubic term is \\(0.75(0.01)/0.12=6\\%\\) of the linear one, so that neglecting it is fair.</p>"
   },
   {
-    "title": "Two errors of a derivative",
+    "title": "Two errors of a derivative", "level": "standard",
     "text": "<p>The signal \\(x=\\sin t\\) is sampled with \\(h=0.1\\) and has independent errors of \\(\\sigma=0.002\\). Find the largest truncation error of the central difference, and the standard deviation of its error from the noise.</p>",
     "parts": [
       {
@@ -69,7 +69,7 @@
     "solution": "<div class=\"eq\">\\[ \\frac{h^2}6=\\mathbf{ {{v:p3.t}}},\\qquad\\frac{\\sigma}{\\sqrt2\\,h}=\\frac{0.002}{\\sqrt2(0.1)}=\\mathbf{ {{v:p3.e}}} \\]</div><p>Even noise of 0.2% dominates here. A smaller step would make it worse. A larger step, or a fit through several neighbors, is better.</p>"
   },
   {
-    "title": "How many candidates?",
+    "title": "How many candidates?", "level": "warm-up",
     "text": "<p>The library holds all polynomials up to the order \\(d\\) in \\(n\\) variables, \\(\\binom{n+d}{d}\\) terms. How many are there for three variables and for six, both with \\(d=3\\)?</p>",
     "parts": [
       {
@@ -91,7 +91,7 @@
     "solution": "<div class=\"eq\">\\[ \\binom63=\\mathbf{20},\\qquad\\binom93=\\mathbf{84} \\]</div><p>Each of the six equations then has 84 candidates. More candidates need richer data. Known physics, such as a symmetry or conservation of energy, removes many of them in advance.</p>"
   },
   {
-    "title": "The weak form for a straight line",
+    "title": "The weak form for a straight line", "level": "challenge",
     "text": "<p>The data are \\(x=3t+1\\), and the law is \\(\\dot x=c\\). Use \\(\\varphi=(1-s^2)^3\\) with \\(s=t/w\\) and \\(w=0.5\\), for which \\(\\int\\varphi\\,dt=\\tfrac{32}{35}\\,w\\). Find \\(\\int\\varphi\\,dt\\) and \\(-\\int\\dot\\varphi\\,x\\,dt\\).</p>",
     "parts": [
       {
@@ -113,7 +113,7 @@
     "solution": "<div class=\"eq\">\\[ \\int\\varphi\\,dt=\\frac{32}{35}(0.5)=\\mathbf{ {{v:p5.w}}},\\qquad-\\int\\dot\\varphi\\,x\\,dt=3\\,(0.4571)=\\mathbf{1.371} \\]</div><p>The ratio is \\(c=3\\). The constant 1 in \\(x\\) drops out, since \\(\\int\\dot\\varphi\\,dt=0\\). No derivative of the data was needed.</p>"
   },
   {
-    "title": "Two laws, one loop",
+    "title": "Two laws, one loop", "level": "challenge",
     "text": "<p>The true law is \\(\\dot y=-x+0.1\\,y-x^2y\\). All data lie on a circle \\(x^2+y^2=0.4\\). Rewrite the law without \\(x^2y\\), as \\(\\dot y=-x+a\\,y+b\\,y^3\\), so that it is the same on the circle. Find \\(a\\) and \\(b\\).</p>",
     "parts": [
       {

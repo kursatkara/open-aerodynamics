@@ -1,6 +1,6 @@
 [
  {
-  "title": "How long is long enough",
+  "title": "How long is long enough", "level": "warm-up",
   "text": "<p>The lift of a wing section behind stall fluctuates by 0.12 (rms). Its integral time scale is 4 chord lengths over \\(U\\). How long must the average be, in \\(c/U\\), for a standard error of 0.01? How long for 0.005?</p>",
   "parts": [
    {
@@ -22,7 +22,7 @@
   "solution": "<p>\\(2(4)(12)^2=\\mathbf{{{v:p1.a}}}\\,c/U\\).</p><p>Half the error, four times the record: \\(\\mathbf{{{v:p1.b}}}\\,c/U\\).</p>"
  },
  {
-  "title": "Five pieces",
+  "title": "Five pieces", "level": "warm-up",
   "text": "<p>Five pieces of a record give the means 0.52, 0.46, 0.50, 0.55 and 0.47. Find the mean and its standard error.</p>",
   "parts": [
    {
@@ -45,7 +45,7 @@
   "solution": "<p>Mean \\(\\mathbf{{{v:p2.m}}}\\).</p><p>\\(s=\\sqrt{0.0054/4}=0.0367\\) and \\(\\sigma_m=0.0367/\\sqrt5=\\mathbf{{{v:p2.s}}}\\). For 95% with four degrees of freedom multiply by 2.78.</p>"
  },
  {
-  "title": "Is the flap better?",
+  "title": "Is the flap better?", "level": "standard",
   "text": "<p>Two runs give \\(c_d=0.842\\pm0.006\\) and \\(0.824\\pm0.008\\) (standard errors). How large is the standard error of the difference? How many standard errors is the difference?</p>",
   "parts": [
    {
@@ -67,7 +67,7 @@
   "solution": "<p>\\(\\sqrt{0.006^2+0.008^2}=\\mathbf{{{v:p3.s}}}\\).</p><p>\\(0.018/0.010=\\mathbf{{{v:p3.r}}}\\). This is not yet enough. A difference this large appears by chance about once in 14 comparisons.</p>"
  },
  {
-  "title": "Extrapolation with noise",
+  "title": "Extrapolation with noise", "level": "standard",
   "text": "<p>The reattachment length behind a step is \\(6.20\\pm0.05\\) step heights on the fine grid and \\(6.80\\pm0.05\\) on a grid with cells twice as large. Assume second order. Extrapolate to infinitely small cells and give the standard error.</p>",
   "parts": [
    {
@@ -90,7 +90,7 @@
   "solution": "<p>\\(6.20-0.20=\\mathbf{{{v:p4.f}}}\\).</p><p>\\(\\tfrac{\\sqrt{17}}3(0.05)=\\mathbf{{{v:p4.s}}}\\), larger than that of either run.</p>"
  },
  {
-  "title": "Which part first?",
+  "title": "Which part first?", "level": "warm-up",
   "text": "<p>A comparison has \\(u_{\\text{num}}=0.02\\), \\(u_{\\text{input}}=0.06\\) and \\(u_D=0.03\\). Find \\(u_{\\text{val}}\\). What would it be if the input were known exactly?</p>",
   "parts": [
    {
@@ -112,7 +112,7 @@
   "solution": "<p>\\(\\sqrt{0.0004+0.0036+0.0009}=\\mathbf{{{v:p5.a}}}\\).</p><p>\\(\\sqrt{0.0004+0.0009}=\\mathbf{{{v:p5.b}}}\\), about half. Work on the numbers would hardly change anything.</p>"
  },
  {
-  "title": "The verdict",
+  "title": "The verdict", "level": "standard",
   "text": "<p>The mean pressure coefficient on a roof is \\(-1.10\\) in the simulation and \\(-0.90\\) in the tunnel, with \\(u_{\\text{val}}=0.06\\). Between which limits does the error of the model lie, with \\(k=2\\)?</p>",
   "parts": [
    {

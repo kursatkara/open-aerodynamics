@@ -1,4 +1,60 @@
 {
+ "questions": [
+  {
+   "ask": "Two flows without friction and without rotation are added. What may be added at each point?",
+   "choices": [
+    {
+     "text": "The pressures.",
+     "reply": "The pressure contains the square of the velocity, and the square of a sum is not the sum of the squares."
+    },
+    {
+     "text": "The velocities.",
+     "reply": "The equation for them is linear. The pressure follows afterwards, from the sum of the velocities.",
+     "right": true
+    },
+    {
+     "text": "Velocities and pressures.",
+     "reply": "The velocities can be added, but the pressure has to be computed again from the new velocity."
+    }
+   ]
+  },
+  {
+   "ask": "Air flows past a rounded body without friction. Where on it is the pressure highest?",
+   "choices": [
+    {
+     "text": "Where the air comes to rest.",
+     "reply": "There all of its kinetic energy has become pressure: the stagnation point.",
+     "right": true
+    },
+    {
+     "text": "Where the air is fastest.",
+     "reply": "There the pressure is lowest. The air got its speed by going from high to low pressure."
+    },
+    {
+     "text": "Where the body is thickest.",
+     "reply": "Near this place the air is usually fast, so the pressure is low."
+    }
+   ]
+  },
+  {
+   "ask": "A source stands beside a flat wall. How can its flow be computed without a wall in the model?",
+   "choices": [
+    {
+     "text": "With a sink of equal strength behind the wall.",
+     "reply": "Air would then flow from the source to the sink, straight through the place of the wall."
+    },
+    {
+     "text": "With a vortex on the wall.",
+     "reply": "It would make the air turn around it, and air would still pass through the wall."
+    },
+    {
+     "text": "With a second source of equal strength behind the wall.",
+     "reply": "The two flows mirror each other, so nothing crosses the line halfway between them.",
+     "right": true
+    }
+   ]
+  }
+ ],
  "try": [
   "All lengths double, and the shape stays the same. The lowest \\(C_p\\) stays at \\(-0.59\\), because it does not depend on the size.",
   "The sink takes in all the air of the source. So the streamline that separates the two flows has to come back to the axis behind the sink.",

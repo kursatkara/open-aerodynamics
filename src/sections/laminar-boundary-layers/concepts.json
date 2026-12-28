@@ -1,4 +1,60 @@
 {
+ "questions": [
+  {
+   "ask": "How much thicker is the laminar layer on a flat plate at four times the distance from its front edge?",
+   "choices": [
+    {
+     "text": "Twice as thick.",
+     "reply": "Friction spreads like heat: the thickness grows with the square root of the time.",
+     "right": true
+    },
+    {
+     "text": "Four times as thick.",
+     "reply": "The layer grows fast at first and then more and more slowly."
+    },
+    {
+     "text": "It has the same thickness.",
+     "reply": "The layer keeps growing, because friction reaches more and more air."
+    }
+   ]
+  },
+  {
+   "ask": "The speed of the stream over the plate is doubled, and the layer stays laminar. How does its thickness change at a fixed point?",
+   "choices": [
+    {
+     "text": "It becomes thicker, because there is more friction.",
+     "reply": "There is more friction at the wall, but it is spread over a thinner layer."
+    },
+    {
+     "text": "It becomes thinner.",
+     "reply": "The air has less time to be slowed down before it arrives.",
+     "right": true
+    },
+    {
+     "text": "It does not change.",
+     "reply": "The time of travel to the point is halved, and the thickness depends on it."
+    }
+   ]
+  },
+  {
+   "ask": "You go from the edge of the thin layer straight down to the wall. What does the pressure do?",
+   "choices": [
+    {
+     "text": "It rises, because the air becomes slower.",
+     "reply": "Bernoulli’s equation does not hold across the layer. Friction has taken the energy of the slow air."
+    },
+    {
+     "text": "It falls to zero.",
+     "reply": "The speed falls to zero at the wall, and not the pressure."
+    },
+    {
+     "text": "It hardly changes.",
+     "reply": "The outer flow gives the layer its pressure. This is why holes in the wall can measure it.",
+     "right": true
+    }
+   ]
+  }
+ ],
  "judge": [
   {
    "ask": "A thin flat plate is towed along its own plane at 5 m/s and at 10 m/s. Hot wires show a laminar layer over the whole plate at both speeds. The measured drag is 4.0 times as large at 10 m/s. What does this result say?",

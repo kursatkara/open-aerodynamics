@@ -12,5 +12,6 @@ module.exports = ({ FIG }) => {
   { const k = 2 / PI - 0.5; put('p5.k', k, 4); put('p5.th', 5 * k, 3); put('p5.D', 1.225 * 400 * 0.005 * k, 3); }
   put('p6.dp', 25, 0); put('p6.Qm', 10 / 3, 2); put('p6.Q', 10 / 3, 2);
   { const T = 3 * 9.80665, v7 = 150 / T, A = T / (2 * 1.225 * v7 * v7); put('p7.T', T, 2); put('p7.v', v7, 2); put('p7.A', A, 3); put('p7.d', sqrt(A / PI), 3); put('p7.big', 100 * (1 - 1 / 1.1), 0); put('p7.light', 100 * (1 - 0.9 ** 1.5), 0); }
+  { const nu = 1.46e-5, Re = 50 / nu; put('ns.a', 2500, 0); put('ns.f', nu * 50, 5); put('ns.Re', Re / 1e6, 1); put('ns.d', 1000 / sqrt(Re), 2); }      // the size of the terms of the Navier–Stokes equations
   return v;
 };

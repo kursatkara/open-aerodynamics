@@ -31,6 +31,13 @@
 </section>
 
 <!-- ===================================================== the gas ===================================================== -->
+
+<section class="page" id="n-questions" data-title="Before you read">
+  <h2>Before you read: what do you expect?</h2>
+  <p class="intro">Choose an answer to each question, also if you are not sure. The reply says what to look for in the section.</p>
+  {{questions}}
+</section>
+
 <section class="page" id="n-gas" data-title="The gas">
   <h2>The gas and its entropy</h2>
   <div class="r"><div>
@@ -159,6 +166,28 @@
     <p>Entropy rises exactly when total pressure falls. Total pressure can be measured, and entropy cannot. So the efficiency of inlets, wind tunnels and turbines is given in total pressure.</p>
     <div class="key"><b>To remember.</b> \(T_0\) stays constant in adiabatic flow. \(p_0\) stays constant only if the flow is isentropic as well.</div>
   </div></div>
+</section>
+
+<section class="page" id="n-balance" data-title="The energy balance">
+  <h2>The energy balance of a stream</h2>
+  {{fig:balance}}
+  <div class="r"><div>
+    <p>Air flows steadily through a stream tube, or through a machine. In a short time one kilogram enters at section 1 and one kilogram leaves at section 2. Nothing is stored, so what comes in goes out. Count for this kilogram:</p>
+    <table><tr><th>Energy per kilogram</th><th>In at 1</th><th>Out at 2</th></tr>
+      <tr><td>internal energy</td><td>\(e_1\)</td><td>\(e_2\)</td></tr>
+      <tr><td>kinetic energy</td><td>\(\tfrac12V_1^2\)</td><td>\(\tfrac12V_2^2\)</td></tr>
+      <tr><td>work of the pressure at the section</td><td>\(p_1/\rho_1\)</td><td>\(p_2/\rho_2\)</td></tr>
+      <tr><td>heat and work of a machine, added between 1 and 2</td><td>\(q+w\)</td><td></td></tr></table>
+    <p><b>The third row.</b> The air behind the kilogram pushes it in with the force \(p_1A_1\). One kilogram fills the length \(1/(\rho_1A_1)\) of the tube, so the work is \(p_1A_1\cdot1/(\rho_1A_1)=p_1/\rho_1\). At section 2 the kilogram pushes the air ahead of it.</p>
+    <p>Internal energy and this work always come together, as the enthalpy \(h=e+p/\rho\):</p>
+    {{eq:balance}}
+  </div><aside><p>The height is left out. A rise of 100 m changes \(gz\) by 981 J/kg, as much as {{v:bal.g}} K in \(c_pT\).</p><p>\(w\) is positive when a compressor or a propeller works on the air, and negative when the air drives a turbine.</p></aside></div>
+  <div class="r"><div>
+    <p><b>Where is friction?</b> At a wall at rest the air has no speed, so the shear stress does no work there. Inside the stream friction turns kinetic into internal energy, and both are in the balance already. Friction lowers \(p_0\), but not \(h_0\).</p>
+    <p>Without heat and without a machine \(q=w=0\), and the balance is {{ref:energy}} on the page before. The same count for a thin box around a shock wave gives its energy equation.</p>
+    <p class="problem">The compressor of example 1 takes in air at 290 K and delivers it at 455 K. The speeds at both ends are equal. Which power does it need for 2 kg/s?</p>
+    <p>\(w=h_2-h_1=c_p(T_2-T_1)={{v:cp}}(165)={{v:bal.w}}\) kJ/kg, so the power is \(\mathbf{{{v:bal.P}}}\) kW.</p>
+  </div><aside>For one thin stream tube inside a flow, the balance also needs that its neighbors give it no heat and do no work on it by friction. This holds outside of boundary layers, wakes and jets.</aside></div>
 </section>
 
 <section class="slide" id="s-energy" data-title="Total temperature">

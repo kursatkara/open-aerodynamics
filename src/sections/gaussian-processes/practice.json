@@ -1,6 +1,6 @@
 [
   {
-    "title": "How strongly are two angles tied?",
+    "title": "How strongly are two angles tied?", "level": "warm-up",
     "text": "<p>A lift curve is described by a process with \\(s=0.2\\) and \\(l=3^\\circ\\). Find the covariance of the values at \\(4^\\circ\\) and \\(7^\\circ\\), and their correlation.</p>",
     "parts": [
       {
@@ -23,7 +23,7 @@
     "solution": "<div class=\"eq\">\\[ k=0.2^2e^{-1/2}=\\mathbf{ {{v:p1.k}}},\\qquad\\frac{k}{s^2}=e^{-1/2}=\\mathbf{ {{v:p1.r}}} \\]</div><p>The correlation depends only on the distance in units of \\(l\\), not on the angles themselves. Such a process is called stationary.</p>"
   },
   {
-    "title": "One measured lift coefficient",
+    "title": "One measured lift coefficient", "level": "warm-up",
     "text": "<p>Before the test we expect a lift coefficient of \\(m_0=0.9\\) with \\(s=0.2\\) and \\(l=4^\\circ\\). The tunnel gives \\(1.1\\) at \\(10^\\circ\\), without noise. What do we know at \\(14^\\circ\\)?</p>",
     "parts": [
       {
@@ -46,7 +46,7 @@
     "solution": "<div class=\"eq\">\\[ m=0.9+e^{-1/2}(0.2)=\\mathbf{ {{v:p2.m}}},\\qquad\\sqrt v=0.2\\sqrt{1-e^{-1}}=\\mathbf{ {{v:p2.s}}} \\]</div><p>The surprise of \\(+0.2\\) at \\(10^\\circ\\) moves the estimate at \\(14^\\circ\\) by \\(0.12\\). The uncertainty falls by only a fifth.</p>"
   },
   {
-    "title": "The same with noise",
+    "title": "The same with noise", "level": "standard",
     "text": "<p>The balance has an error of \\(\\sigma=0.1\\). Everything else is as in problem 2. Find \\(m\\) and \\(\\sqrt v\\) at \\(10^\\circ\\), the measured angle itself.</p>",
     "parts": [
       {
@@ -69,7 +69,7 @@
     "solution": "<div class=\"eq\">\\[ m=0.9+\\frac{0.04}{0.05}(0.2)=\\mathbf{ {{v:p3.m}}},\\qquad v=0.04-\\frac{0.04^2}{0.05}=0.008,\\quad\\sqrt v=\\mathbf{ {{v:p3.s}}} \\]</div><p>The estimate does not pass through the point. It lies between what was expected and what was measured. The uncertainty is below that of the balance, because the expectation counts as information too.</p>"
   },
   {
-    "title": "A or B?",
+    "title": "A or B?", "level": "standard",
     "text": "<p>The best lift-to-drag ratio so far is 152. For A the model says \\(150\\pm5\\), for B \\(153\\pm1\\) (one standard deviation). Find the expected improvement of each.</p>",
     "parts": [
       {
@@ -92,7 +92,7 @@
     "solution": "<div class=\"eq\">\\[ G_A=-2({{v:p4.fa}})+5({{v:p4.pa}})=\\mathbf{ {{v:p4.a}}} \\]</div><div class=\"eq\">\\[ G_B=1({{v:p4.fb}})+1({{v:p4.pb}})=\\mathbf{ {{v:p4.b}}} \\]</div><p>A wins by a little, although its estimate is below the best value. B will probably improve the result, but not by much. A could improve it by a lot.</p>"
   },
   {
-    "title": "The factor between two sources",
+    "title": "The factor between two sources", "level": "warm-up",
     "text": "<p>At three angles a coarse grid gives \\(40\\), \\(80\\), \\(120\\) and a fine grid \\(46\\), \\(90\\), \\(130\\). The differences are taken as independent, \\(\\mathbf K\\propto\\mathbf I\\). Find \\(\\rho\\), and the estimate \\(\\rho\\,y_{\\text{cheap}}\\) where the coarse grid gives 100.</p>",
     "parts": [
       {
@@ -114,7 +114,7 @@
     "solution": "<div class=\"eq\">\\[ \\hat\\rho=\\frac{40(46)+80(90)+120(130)}{40^2+80^2+120^2}=\\frac{24640}{22400}=\\mathbf{1.1} \\]</div><p>The estimate is \\(1.1(100)=\\mathbf{110}\\). The differences that remain are \\(2\\), \\(2\\) and \\(-2\\). With a length scale for \\(d\\) they would be interpolated and added.</p>"
   },
   {
-    "title": "The size of a process",
+    "title": "The size of a process", "level": "challenge",
     "text": "<p>Three runs lie many length scales apart, so that \\(\\mathbf K=s^2\\mathbf I\\). Their distances from the mean are \\(3\\), \\(-4\\) and \\(5\\). Which \\(s\\) has the largest likelihood, and what is \\(\\ln p\\) there?</p>",
     "parts": [
       {

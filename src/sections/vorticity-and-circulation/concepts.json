@@ -1,4 +1,60 @@
 {
+ "questions": [
+  {
+   "ask": "Air flows along a straight wall, and it is faster farther away from the wall. Does a small element of this air turn?",
+   "choices": [
+    {
+     "text": "No, because the streamlines are straight.",
+     "reply": "Turning belongs to the element, not to its path. Compare the speeds of its upper and lower side."
+    },
+    {
+     "text": "Only if the flow is turbulent.",
+     "reply": "Eddies are not needed. A difference of speed across the stream is enough."
+    },
+    {
+     "text": "Yes.",
+     "reply": "Its upper side moves ahead of its lower side, so on average it turns, although every streamline is straight.",
+     "right": true
+    }
+   ]
+  },
+  {
+   "ask": "Outside the core of a line vortex the air moves in circles, and its speed falls as \\(1/r\\). Does a small element there turn?",
+   "choices": [
+    {
+     "text": "No.",
+     "reply": "It moves on a circle and changes its shape, but on average it does not turn. All turning is in the core.",
+     "right": true
+    },
+    {
+     "text": "Yes, because it moves on a circle.",
+     "reply": "The seats of a Ferris wheel move on a circle too, and stay upright."
+    },
+    {
+     "text": "Yes, and more so close to the core.",
+     "reply": "The deformation is larger there. The turning is zero everywhere outside the core."
+    }
+   ]
+  },
+  {
+   "ask": "Two equal vortices that turn in opposite directions lie side by side, far from any wall. What do they do?",
+   "choices": [
+    {
+     "text": "They circle around each other.",
+     "reply": "This is what two vortices with the same sense of rotation do."
+    },
+    {
+     "text": "They move together along a straight line.",
+     "reply": "Each one is carried by the velocity of the other, and both are carried in the same direction.",
+     "right": true
+    },
+    {
+     "text": "They stay where they are.",
+     "reply": "A single vortex would. Here each one lies in the flow of the other."
+    }
+   ]
+  }
+ ],
  "try": [
   [
    "Yes. The vorticity is \\(-1\\) 1/s, so each element turns clockwise with 0.5 rad/s, although the streamlines are straight.",

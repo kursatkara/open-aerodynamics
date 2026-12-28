@@ -1,0 +1,58 @@
+{
+ "questions": [
+  {
+   "ask": "In which order does POD sort the patterns of an unsteady flow?",
+   "choices": [
+    {
+     "text": "By their frequency.",
+     "reply": "The method does not know the order of the snapshots in time."
+    },
+    {
+     "text": "By their share of the kinetic energy.",
+     "reply": "The first modes give the closest picture of the fluctuations, on average over time.",
+     "right": true
+    },
+    {
+     "text": "By the time at which they appear.",
+     "reply": "You can shuffle the snapshots, and the modes stay the same."
+    }
+   ]
+  },
+  {
+   "ask": "A sine wave travels downstream without changing its shape. How many fixed patterns are needed to describe it by a sum?",
+   "choices": [
+    {
+     "text": "Two.",
+     "reply": "A sine and a cosine, with weights that change in time. So modes of vortex streets come in pairs.",
+     "right": true
+    },
+    {
+     "text": "One.",
+     "reply": "A fixed pattern with a changing weight rises and falls in place. It does not travel."
+    },
+    {
+     "text": "Infinitely many.",
+     "reply": "For a single sine this is not so. For a sharp front that travels, very many are needed."
+    }
+   ]
+  },
+  {
+   "ask": "A mode has only 1% of the energy. May it always be left out of a model for the future of the flow?",
+   "choices": [
+    {
+     "text": "Yes, because it is small.",
+     "reply": "For a picture of the flow it may be left out. A model of the motion can fail without it."
+    },
+    {
+     "text": "Yes, if the picture still looks right.",
+     "reply": "The picture shows one moment. The model has to give the right change."
+    },
+    {
+     "text": "No.",
+     "reply": "It may take energy out of the large modes, or begin a change of the flow. Energy is not importance.",
+     "right": true
+    }
+   ]
+  }
+ ]
+}

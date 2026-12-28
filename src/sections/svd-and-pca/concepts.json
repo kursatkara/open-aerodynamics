@@ -1,0 +1,58 @@
+{
+ "questions": [
+  {
+   "ask": "In a table of pressures every column is a multiple of the first one. How many patterns does the table contain?",
+   "choices": [
+    {
+     "text": "One.",
+     "reply": "One pattern, and one number for each column. The table has the rank one.",
+     "right": true
+    },
+    {
+     "text": "As many as it has columns.",
+     "reply": "The columns differ only in size, not in shape."
+    },
+    {
+     "text": "As many as it has rows.",
+     "reply": "The rows are multiples of each other as well."
+    }
+   ]
+  },
+  {
+   "ask": "You replace a table by its three largest patterns from the SVD. Could three other patterns come closer, in the sum of squares?",
+   "choices": [
+    {
+     "text": "Yes, for example three sines.",
+     "reply": "Sines are chosen before the data are seen. The SVD takes the best patterns for these data."
+    },
+    {
+     "text": "No.",
+     "reply": "This is a theorem. The error follows from the singular values that were left out.",
+     "right": true
+    },
+    {
+     "text": "It depends on the data.",
+     "reply": "The size of the error depends on the data. That it is the smallest possible does not."
+    }
+   ]
+  },
+  {
+   "ask": "What is the first principal component of a set of data?",
+   "choices": [
+    {
+     "text": "The most important physical cause.",
+     "reply": "It may contain several causes, or a part of one. The method knows no physics."
+    },
+    {
+     "text": "The mean of the data.",
+     "reply": "The mean is taken off first. The components describe what is left."
+    },
+    {
+     "text": "The direction in which the data vary most.",
+     "reply": "It is found from the data alone, after the mean has been taken off.",
+     "right": true
+    }
+   ]
+  }
+ ]
+}

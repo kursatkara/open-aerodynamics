@@ -54,6 +54,13 @@
     s += arrow([b[0] + 8, b[1] - 8], [b[0] + 8, a[1] + 8], 'exp', 2.4) + arrow([a[0] - 8, a[1] + 8], [a[0] - 8, b[1] - 8], 'exp', 2.4) + arrow([a[0] + 8, a[1] - 8], [b[0] - 8, a[1] - 8], 'exp', 2.4) + arrow([b[0] - 8, b[1] + 8], [a[0] + 8, b[1] + 8], 'exp', 2.4);
     return s + sub([290, 106], 'xx', 'comp') + sub([180, 26], 'yy', 'comp') + sub([246, 70], 'xy', 'exp') + text([cx, cy + 5], 'dx dy', mid); } });
 
+  /* ---------- the forces along x on a small box ---------- */
+  add('element', { w: 340, h: 214, label: 'A small box of air of the size dx by dy. The pressure p pushes on its left face, p plus a small change on its right face. The shear stress tau acts backward on its lower face and, a little larger, forward on its upper face.', draw() {
+    const a = [115, 62], b = [225, 152], cx = 170, cy = 107; let s = area([a, [b[0], a[1]], b, [a[0], b[1]]], 'soft', 'body', 2.2);
+    s += arrow([a[0] - 56, cy], [a[0] - 3, cy], 'comp', 2.8) + arrow([b[0] + 44, cy], [b[0] + 3, cy], 'comp', 2.8) + arrow([a[0] + 10, a[1] - 9], [b[0] + 6, a[1] - 9], 'exp', 2.8) + arrow([b[0] - 16, b[1] + 9], [a[0] + 12, b[1] + 9], 'exp', 2.8);
+    s += text([a[0] - 56, cy - 12], 'p', { c: 'comp' }) + text([b[0] + 12, cy - 12], 'p + (∂p/∂x) dx', { c: 'comp', cls: 'tick' }) + text([cx, a[1] - 24], 'τ + (∂τ/∂y) dy', { c: 'exp', at: 'middle', cls: 'tick' }) + text([cx, b[1] + 32], 'τ', { c: 'exp', at: 'middle' });
+    return s + text([cx, b[1] - 8], 'dx', mid) + text([a[0] + 8, cy + 5], 'dy') + arrow([20, 200], [64, 200], 'ink', 1.6, 7) + text([70, 204], 'x') + arrow([20, 200], [20, 160], 'ink', 1.6, 7) + text([26, 166], 'y'); } });
+
   /* ---------- live: flow between two walls ---------- */
   add('channel', { w: 704, h: 282, label: 'Velocity profile between a fixed lower wall and a moving upper wall for a chosen pressure gradient, with the shear stress on both walls and the flow rate.',
     specs: [{ k: 'P', label: 'Pressure gradient P (P > 0 helps)', unit: '', min: -4, max: 4, step: 0.1, v: -2, dec: 1 }],

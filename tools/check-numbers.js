@@ -17,6 +17,7 @@ for (const S of [...sections, ...reviews].filter(s => !process.argv[2] || s.slug
   const mid = (f, a, b, N = 4000) => { let s = 0; const h = (b - a) / N; for (let i = 0; i < N; i++) s += f(a + (i + 0.5) * h); return s * h; };
   const answers = (l, tol = 6e-4) => { near(l.length, P.length, 0, 'problems with a check'); P.forEach((p, i) => p.parts.forEach((a, j) => near(a.ans, l[i][j], tol * abs(l[i][j]) + 1e-6, `problem ${i + 1}, part ${j + 1}`))); };
   require(`./numbers/${S.slug}.js`)({ ...L, P, near, num, shown, mid, answers });
+  const asks = require('./numbers/questions.js')[S.slug]; if (asks) { const text = fs.readFileSync(path.join(__dirname, '../src/sections', S.slug, 'concepts.json'), 'utf8'); asks.forEach(([words, x, typed, tol]) => { near(text.includes(words), true, 0, `“${words}” is no longer in the questions`); near(+x, +typed, tol, `question “${words}”`); }); }
   if (process.argv[2]) { const rest = Object.keys(v).filter(k => !asked.has(k)); if (rest.length) console.log('without a check of their own:', rest.join(' ')); }
 }
 if (!process.argv[2] || process.argv[2] === 'start') {      // the pages "Start here"
