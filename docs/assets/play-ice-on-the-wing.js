@@ -12,7 +12,8 @@
    make(f, v) draws on the Fig f with the values v and returns a sentence about the result. It throws an Error with
    theory = true where the theory has no answer. play:
      about    one sentence on what can be done
-     steps    questions: { name, ask, pick, right, from, set, then, vs }; pick = the guesses, right = the number of the right one,
+     steps    questions: { name, ask, pick, right, wrong, from, set, then, vs }; pick = the guesses, right = the number of the right one,
+              wrong = { number: words }, the reply to each other guess: when it would be right, or which idea leads to it. The words of then follow it,
               from = the values it begins with, set = the values that show the answer, vs = true to keep the first values as case A
      lesson   the steps of the tutorial: { say, set, from, vs }
      runs     what the buttons play: { name, path(v) } gives [{ set, s }], values to go to and in how many seconds
@@ -459,10 +460,10 @@ const DA = (() => {
       about: 'Ice forms on a wing between 200 and 400 seconds. A digital twin has only noisy readings of the lift. Does it notice?', still: true, glide: ['t'], carry: v => ({ ...v, seed: round(v.seed) }),
       runs: [{ name: 'Fly', path: () => [{ set: { t: 10 }, s: 0 }, { set: { t: 600 }, s: 10 }] }],
       steps: [
-        { name: 'Fly with ice', ask: 'In this twin the lift slope may change a little every second. Will it follow the falling lift slope?', pick: ['Yes, within its band', 'No'], right: 0, from: { ...BASE, t: 200 }, set: BASE, vs: true, then: 'Yes. The orange curve stays near the black one, and the band says how sure the twin is.' },
-        { name: 'The wrong culprit', ask: 'Now the twin believes that a wing never changes, but that sensors drift. The lift falls all the same. Look at 400 s. What will the twin conclude?', pick: ['The sensor has drifted', 'There is ice'], right: 0, from: { ...BASE, t: 400 }, set: { ...BASE, q: 'the sensor', t: 400 }, vs: true, then: 'It blames the sensor. And its consistency is near 1: nothing warns us. It could not say anything else, because ice is not in its model.' },
-        { name: 'Too nervous', ask: 'And if it may change very much every second?', pick: ['It becomes more accurate', 'It follows the noise'], right: 1, from: BASE, set: { ...BASE, q: 'the wing, very much' }, vs: true, then: 'It follows the noise. The band is wide, and the safe speed that follows from it jumps up and down.' },
-        { name: 'Fly quietly', ask: 'Wing and sensor may both change. The aircraft stops all motion. Does the band become narrower or wider?', pick: ['Narrower, the flight is calm', 'Wider'], right: 1, from: { ...BASE, q: 'both', amp: 1 }, set: { ...BASE, q: 'both', amp: 0 }, vs: true, then: 'Much wider. At one angle of attack nobody can separate a lower lift slope from an error of the sensor. The motion makes the difference visible.' }
+        { name: 'Fly with ice', ask: 'In this twin the lift slope may change a little every second. Will it follow the falling lift slope?', pick: ['Yes, within its band', 'No'], right: 0, wrong: { 1: 'It would fail if it believed that the wing never changes. This one allows a small change.' }, from: { ...BASE, t: 200 }, set: BASE, vs: true, then: 'Yes. The orange curve stays near the black one, and the band says how sure the twin is.' },
+        { name: 'The wrong culprit', ask: 'Now the twin believes that a wing never changes, but that sensors drift. The lift falls all the same. Look at 400 s. What will the twin conclude?', pick: ['The sensor has drifted', 'There is ice'], right: 0, wrong: { 1: 'That is the truth. But this twin has no ice in its model, so it cannot come to this result.' }, from: { ...BASE, t: 400 }, set: { ...BASE, q: 'the sensor', t: 400 }, vs: true, then: 'It blames the sensor. And its consistency is near 1: nothing warns us. It could not say anything else, because ice is not in its model.' },
+        { name: 'Too nervous', ask: 'And if it may change very much every second?', pick: ['It becomes more accurate', 'It follows the noise'], right: 1, wrong: { 0: 'A twin that believes every reading also believes every error in it.' }, from: BASE, set: { ...BASE, q: 'the wing, very much' }, vs: true, then: 'It follows the noise. The band is wide, and the safe speed that follows from it jumps up and down.' },
+        { name: 'Fly quietly', ask: 'Wing and sensor may both change. The aircraft stops all motion. Does the band become narrower or wider?', pick: ['Narrower, the flight is calm', 'Wider'], right: 1, wrong: { 0: 'The flight is calm, but calm readings tell less. They all come from one angle.' }, from: { ...BASE, q: 'both', amp: 1 }, set: { ...BASE, q: 'both', amp: 0 }, vs: true, then: 'Much wider. At one angle of attack nobody can separate a lower lift slope from an error of the sensor. The motion makes the difference visible.' }
       ],
       lesson: [
         { say: 'Top: the lift slope of the wing. Black is the truth, orange what the twin believes, with its band of two standard deviations.', set: { ...BASE, t: 200 } },
@@ -897,7 +898,7 @@ const Find = (() => {
     const others = steps.map((s, j) => { const b = button(String(j + 1), () => question(j, 'nav')); b.setAttribute('aria-label', `Question ${j + 1}: ${s.name}`); if (j === i) b.setAttribute('aria-current', 'true'); return b; });
     const answer = k => {
       picks.forEach((b, j) => { b.disabled = true; if (j === q.right) b.classList.add('yes'); else if (j === k) b.classList.add('no'); }); see.remove();
-      $('pg_say').append(make('p', '', (k == null ? '' : k === q.right ? 'Right. ' : 'Not this one. ') + q.then)); toCase(q, true);
+      $('pg_say').append(...(k == null || k === q.right ? [] : [make('p', 'wrong', 'Not this one. ' + q.wrong[k])]), make('p', '', (k === q.right ? 'Right. ' : '') + q.then)); toCase(q, true);
       if (i < steps.length - 1) { const n = button('Next question', () => question(i + 1, 'pick'), 'go'); shown[shown.length - 1].after(n); n.focus({ preventScroll: true }); } else others[0].focus({ preventScroll: true });
     };
     const picks = q.pick.map((p, k) => button(p, () => answer(k))), shown = order(q).map(k => picks[k]), see = button('Show the answer', () => answer());

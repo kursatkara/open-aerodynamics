@@ -12,7 +12,8 @@
    make(f, v) draws on the Fig f with the values v and returns a sentence about the result. It throws an Error with
    theory = true where the theory has no answer. play:
      about    one sentence on what can be done
-     steps    questions: { name, ask, pick, right, from, set, then, vs }; pick = the guesses, right = the number of the right one,
+     steps    questions: { name, ask, pick, right, wrong, from, set, then, vs }; pick = the guesses, right = the number of the right one,
+              wrong = { number: words }, the reply to each other guess: when it would be right, or which idea leads to it. The words of then follow it,
               from = the values it begins with, set = the values that show the answer, vs = true to keep the first values as case A
      lesson   the steps of the tutorial: { say, set, from, vs }
      runs     what the buttons play: { name, path(v) } gives [{ set, s }], values to go to and in how many seconds
@@ -616,10 +617,10 @@ const OPER = (() => {
       about: 'A neural operator predicts how waves steepen. It was trained on four waves of the size 0.5. Change the input until it fails.', still: true, glide: ['z', 'c'], carry: v => ({ ...v, t: round(v.t), s: round(v.s), w: round(v.w) }),
       runs: [{ name: 'Change the size', path: () => [{ set: { z: 0.1 }, s: 0 }, { set: { z: 1 }, s: 6 }] }],
       steps: [
-        { name: 'Like the training', ask: 'A new input with four waves and the size 0.5. How large is the error after one application?', pick: ['Below 1%', 'About 10%', 'About 50%'], right: 0, from: { ...BASE, t: 0 }, set: BASE, vs: true, then: 'Below 1%. The input is new, but of the same kind as the training data.' },
-        { name: 'A small wind', ask: 'The whole fluid now moves with the velocity 0.25. For the solver this changes almost nothing. And for the operator?', pick: ['Also almost nothing', 'It fails'], right: 1, from: BASE, set: { ...BASE, c: 0.25 }, vs: true, then: 'It fails. All training inputs had the mean zero, so the operator never learned that a mean velocity carries the waves along.' },
-        { name: 'A repair without data', ask: 'We take the mean out, apply the operator, put the mean back, and shift the result. Does this help?', pick: ['Yes, completely', 'Only a little'], right: 0, from: { ...BASE, c: 0.25 }, set: { ...BASE, c: 0.25, sym: true }, vs: true, then: 'Completely. The error is again below 1%. In a frame that moves with the fluid the input is like the training data.' },
-        { name: 'Twice in a row', ask: 'We apply the operator to its own output. The first error was below 1%. What is it after the second time?', pick: ['About 1%', 'About 10%'], right: 1, from: BASE, set: { ...BASE, t: 2 }, vs: true, then: 'About 10%. The output of the first application has steep fronts and a smaller size. It is not like the training inputs any more.' }
+        { name: 'Like the training', ask: 'A new input with four waves and the size 0.5. How large is the error after one application?', pick: ['Below 1%', 'About 10%', 'About 50%'], right: 0, wrong: { 1: 'That is far too much for an input of the same kind as the training data.', 2: 'That would be as bad as a guess. The operator has learned inputs like this one.' }, from: { ...BASE, t: 0 }, set: BASE, vs: true, then: 'Below 1%. The input is new, but of the same kind as the training data.' },
+        { name: 'A small wind', ask: 'The whole fluid now moves with the velocity 0.25. For the solver this changes almost nothing. And for the operator?', pick: ['Also almost nothing', 'It fails'], right: 1, wrong: { 0: 'The solver contains the law, and the law is the same in a moving frame. The operator has only seen examples.' }, from: BASE, set: { ...BASE, c: 0.25 }, vs: true, then: 'It fails. All training inputs had the mean zero, so the operator never learned that a mean velocity carries the waves along.' },
+        { name: 'A repair without data', ask: 'We take the mean out, apply the operator, put the mean back, and shift the result. Does this help?', pick: ['Yes, completely', 'Only a little'], right: 0, wrong: { 1: 'The mean was the only thing that was new for the operator. Without it the input is familiar.' }, from: { ...BASE, c: 0.25 }, set: { ...BASE, c: 0.25, sym: true }, vs: true, then: 'Completely. The error is again below 1%. In a frame that moves with the fluid the input is like the training data.' },
+        { name: 'Twice in a row', ask: 'We apply the operator to its own output. The first error was below 1%. What is it after the second time?', pick: ['About 1%', 'About 10%'], right: 1, wrong: { 0: 'The error does not repeat itself. The second input is of another kind than the first.' }, from: BASE, set: { ...BASE, t: 2 }, vs: true, then: 'About 10%. The output of the first application has steep fronts and a smaller size. It is not like the training inputs any more.' }
       ],
       lesson: [
         { say: 'Left: the input as a dashed gray line, the solution at a later time in black, and the neural operator in orange.', set: BASE },
@@ -1054,7 +1055,7 @@ const Find = (() => {
     const others = steps.map((s, j) => { const b = button(String(j + 1), () => question(j, 'nav')); b.setAttribute('aria-label', `Question ${j + 1}: ${s.name}`); if (j === i) b.setAttribute('aria-current', 'true'); return b; });
     const answer = k => {
       picks.forEach((b, j) => { b.disabled = true; if (j === q.right) b.classList.add('yes'); else if (j === k) b.classList.add('no'); }); see.remove();
-      $('pg_say').append(make('p', '', (k == null ? '' : k === q.right ? 'Right. ' : 'Not this one. ') + q.then)); toCase(q, true);
+      $('pg_say').append(...(k == null || k === q.right ? [] : [make('p', 'wrong', 'Not this one. ' + q.wrong[k])]), make('p', '', (k === q.right ? 'Right. ' : '') + q.then)); toCase(q, true);
       if (i < steps.length - 1) { const n = button('Next question', () => question(i + 1, 'pick'), 'go'); shown[shown.length - 1].after(n); n.focus({ preventScroll: true }); } else others[0].focus({ preventScroll: true });
     };
     const picks = q.pick.map((p, k) => button(p, () => answer(k))), shown = order(q).map(k => picks[k]), see = button('Show the answer', () => answer());

@@ -12,7 +12,8 @@
    make(f, v) draws on the Fig f with the values v and returns a sentence about the result. It throws an Error with
    theory = true where the theory has no answer. play:
      about    one sentence on what can be done
-     steps    questions: { name, ask, pick, right, from, set, then, vs }; pick = the guesses, right = the number of the right one,
+     steps    questions: { name, ask, pick, right, wrong, from, set, then, vs }; pick = the guesses, right = the number of the right one,
+              wrong = { number: words }, the reply to each other guess: when it would be right, or which idea leads to it. The words of then follow it,
               from = the values it begins with, set = the values that show the answer, vs = true to keep the first values as case A
      lesson   the steps of the tutorial: { say, set, from, vs }
      runs     what the buttons play: { name, path(v) } gives [{ set, s }], values to go to and in how many seconds
@@ -629,10 +630,10 @@ const CLO = (() => {
       about: 'A small network learns the turbulence of a channel. Choose what it sees, and test it at Reynolds numbers where it has no data.', still: true, glide: ['r'], carry: v => ({ ...v, seed: round(v.seed) }),
       runs: [{ name: 'Raise the Reynolds number', path: () => [{ set: { r: 2.2 }, s: 0 }, { set: { r: 4 }, s: 8 }] }],
       steps: [
-        { name: 'Inside the data', ask: 'Trained at 180, 395 and 590. The test is at 400. How well does the network do?', pick: ['Error of about 1%', 'Error of about 50%'], right: 0, from: { ...BASE, r: 2.3 }, set: BASE, vs: true, then: 'About 1%. A small network can follow this smooth function where it has data. Some other random starts do worse, up to 14% here.' },
-        { name: 'Outside', ask: 'The same network at the Reynolds number 5000. What happens to the velocity?', pick: ['A few percent of error', 'It is wrong by much more than 100%'], right: 1, from: BASE, set: { ...BASE, r: 3.7 }, vs: true, then: 'Much more than 100%. The network does not know that the eddy viscosity grows with the Reynolds number beyond its data. With too little viscosity the velocity becomes far too high.' },
-        { name: 'Other inputs', ask: 'We give it the wall distance in wall units, and scale the output. Same data. And now at 5000?', pick: ['Still useless', 'Error of a few percent or less'], right: 1, from: { ...BASE, r: 3.7 }, set: { ...WALL, r: 3.7 }, vs: true, then: 'A few percent or less. In wall units the layer at the wall is the same at all Reynolds numbers, and the scaling has the right limit away from it.' },
-        { name: 'Too little data', ask: 'Now with these good inputs, but trained only at 180. Is the result at 5000 still good?', pick: ['Yes', 'No'], right: 1, from: { ...WALL, r: 3.7 }, set: { ...WALL, data: '180', r: 3.7 }, vs: true, then: 'No. At one Reynolds number y⁺ and y/h always change together. The network cannot know which of them matters.' }
+        { name: 'Inside the data', ask: 'Trained at 180, 395 and 590. The test is at 400. How well does the network do?', pick: ['Error of about 1%', 'Error of about 50%'], right: 0, wrong: { 1: '400 lies right beside 395, one of the training cases.' }, from: { ...BASE, r: 2.3 }, set: BASE, vs: true, then: 'About 1%. A small network can follow this smooth function where it has data. Some other random starts do worse, up to 14% here.' },
+        { name: 'Outside', ask: 'The same network at the Reynolds number 5000. What happens to the velocity?', pick: ['A few percent of error', 'It is wrong by much more than 100%'], right: 1, wrong: { 0: 'A network can be good between its data and useless beyond them.' }, from: BASE, set: { ...BASE, r: 3.7 }, vs: true, then: 'Much more than 100%. The network does not know that the eddy viscosity grows with the Reynolds number beyond its data. With too little viscosity the velocity becomes far too high.' },
+        { name: 'Other inputs', ask: 'We give it the wall distance in wall units, and scale the output. Same data. And now at 5000?', pick: ['Still useless', 'Error of a few percent or less'], right: 1, wrong: { 0: 'The data are the same, but in these units the new case looks almost like the old ones.' }, from: { ...BASE, r: 3.7 }, set: { ...WALL, r: 3.7 }, vs: true, then: 'A few percent or less. In wall units the layer at the wall is the same at all Reynolds numbers, and the scaling has the right limit away from it.' },
+        { name: 'Too little data', ask: 'Now with these good inputs, but trained only at 180. Is the result at 5000 still good?', pick: ['Yes', 'No'], right: 1, wrong: { 0: 'Good inputs are not enough. The data also have to show what each of them does.' }, from: { ...WALL, r: 3.7 }, set: { ...WALL, data: '180', r: 3.7 }, vs: true, then: 'No. At one Reynolds number y⁺ and y/h always change together. The network cannot know which of them matters.' }
       ],
       lesson: [
         { say: 'Left: the velocity over the wall distance, both in wall units. Black is the reference, orange the flow with the learned eddy viscosity.', set: BASE },
@@ -1069,7 +1070,7 @@ const Find = (() => {
     const others = steps.map((s, j) => { const b = button(String(j + 1), () => question(j, 'nav')); b.setAttribute('aria-label', `Question ${j + 1}: ${s.name}`); if (j === i) b.setAttribute('aria-current', 'true'); return b; });
     const answer = k => {
       picks.forEach((b, j) => { b.disabled = true; if (j === q.right) b.classList.add('yes'); else if (j === k) b.classList.add('no'); }); see.remove();
-      $('pg_say').append(make('p', '', (k == null ? '' : k === q.right ? 'Right. ' : 'Not this one. ') + q.then)); toCase(q, true);
+      $('pg_say').append(...(k == null || k === q.right ? [] : [make('p', 'wrong', 'Not this one. ' + q.wrong[k])]), make('p', '', (k === q.right ? 'Right. ' : '') + q.then)); toCase(q, true);
       if (i < steps.length - 1) { const n = button('Next question', () => question(i + 1, 'pick'), 'go'); shown[shown.length - 1].after(n); n.focus({ preventScroll: true }); } else others[0].focus({ preventScroll: true });
     };
     const picks = q.pick.map((p, k) => button(p, () => answer(k))), shown = order(q).map(k => picks[k]), see = button('Show the answer', () => answer());

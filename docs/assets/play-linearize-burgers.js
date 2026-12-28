@@ -12,7 +12,8 @@
    make(f, v) draws on the Fig f with the values v and returns a sentence about the result. It throws an Error with
    theory = true where the theory has no answer. play:
      about    one sentence on what can be done
-     steps    questions: { name, ask, pick, right, from, set, then, vs }; pick = the guesses, right = the number of the right one,
+     steps    questions: { name, ask, pick, right, wrong, from, set, then, vs }; pick = the guesses, right = the number of the right one,
+              wrong = { number: words }, the reply to each other guess: when it would be right, or which idea leads to it. The words of then follow it,
               from = the values it begins with, set = the values that show the answer, vs = true to keep the first values as case A
      lesson   the steps of the tutorial: { say, set, from, vs }
      runs     what the buttons play: { name, path(v) } gives [{ set, s }], values to go to and in how many seconds
@@ -481,10 +482,10 @@ const QC = (() => {
       about: 'A quantum computer needs a linear system. Products of the unknowns become new unknowns. When does this give the right flow?', still: true, glide: ['T', 'Re'], carry: v => ({ ...v, order: round(v.order) }),
       runs: [{ name: 'Let time run', path: () => [{ set: { T: 0.1 }, s: 0 }, { set: { T: 4 }, s: 8 }] }],
       steps: [
-        { name: 'More orders', ask: 'Reynolds number 2, time 1. We go from order 2 to order 4. What happens to the error?', pick: ['It falls a lot', 'It stays the same', 'It grows'], right: 0, from: BASE, set: { ...BASE, order: 4 }, vs: true, then: 'It falls from 6.6% to 0.8%. Here the damping is strong enough.' },
-        { name: 'A faster flow', ask: 'Now the Reynolds number 10 and the time 3. Again from order 2 to order 4. And now?', pick: ['It falls a lot', 'It stays the same', 'It grows'], right: 2, from: { ...BASE, Re: 10, T: 3 }, set: { ...BASE, Re: 10, T: 3, order: 4 }, vs: true, then: 'It doubles, from 97% to 193%. The series does not converge any more.' },
-        { name: 'Early times', ask: 'The same Reynolds number 10, but only up to the time 0.5. Does order 4 help here?', pick: ['Yes', 'No'], right: 0, from: { ...BASE, Re: 10, T: 0.5 }, set: { ...BASE, Re: 10, T: 0.5, order: 4 }, vs: true, then: 'Yes, from 7.8% to 1.4%. For a short time the products have not yet grown. Many papers show such short times.' },
-        { name: 'The price in qubits', ask: 'Order 4 has 1554 unknowns in place of 6. How many qubits more does it need?', pick: ['8 more', 'About 1500 more'], right: 0, from: { ...BASE, order: 1 }, set: { ...BASE, order: 4 }, vs: true, then: '11 in place of 3. The size of the linear system is not the problem on a quantum computer. The convergence is.' }
+        { name: 'More orders', ask: 'Reynolds number 2, time 1. We go from order 2 to order 4. What happens to the error?', pick: ['It falls a lot', 'It stays the same', 'It grows'], right: 0, wrong: { 1: 'The added orders contain the products that were cut off before, and here they matter.', 2: 'A series can do that when it does not converge. Here the viscosity is large enough.' }, from: BASE, set: { ...BASE, order: 4 }, vs: true, then: 'It falls from 6.6% to 0.8%. Here the damping is strong enough.' },
+        { name: 'A faster flow', ask: 'Now the Reynolds number 10 and the time 3. Again from order 2 to order 4. And now?', pick: ['It falls a lot', 'It stays the same', 'It grows'], right: 2, wrong: { 0: 'That was so at the Reynolds number 2. With less viscosity the products of the waves grow too much.', 1: 'The added orders are not small here, so they change the result.' }, from: { ...BASE, Re: 10, T: 3 }, set: { ...BASE, Re: 10, T: 3, order: 4 }, vs: true, then: 'It doubles, from 97% to 193%. The series does not converge any more.' },
+        { name: 'Early times', ask: 'The same Reynolds number 10, but only up to the time 0.5. Does order 4 help here?', pick: ['Yes', 'No'], right: 0, wrong: { 1: 'That is so at the time 3. For a short time the series still works.' }, from: { ...BASE, Re: 10, T: 0.5 }, set: { ...BASE, Re: 10, T: 0.5, order: 4 }, vs: true, then: 'Yes, from 7.8% to 1.4%. For a short time the products have not yet grown. Many papers show such short times.' },
+        { name: 'The price in qubits', ask: 'Order 4 has 1554 unknowns in place of 6. How many qubits more does it need?', pick: ['8 more', 'About 1500 more'], right: 0, wrong: { 1: 'That is the number of added unknowns. One more qubit doubles the number of values that can be stored.' }, from: { ...BASE, order: 1 }, set: { ...BASE, order: 4 }, vs: true, then: '11 in place of 3. The size of the linear system is not the problem on a quantum computer. The convergence is.' }
       ],
       lesson: [
         { say: 'Gray: the velocity at the start. Black: the solution of the nonlinear equations. Orange: that of the linear system.', set: { ...BASE, order: 1 } },
@@ -918,7 +919,7 @@ const Find = (() => {
     const others = steps.map((s, j) => { const b = button(String(j + 1), () => question(j, 'nav')); b.setAttribute('aria-label', `Question ${j + 1}: ${s.name}`); if (j === i) b.setAttribute('aria-current', 'true'); return b; });
     const answer = k => {
       picks.forEach((b, j) => { b.disabled = true; if (j === q.right) b.classList.add('yes'); else if (j === k) b.classList.add('no'); }); see.remove();
-      $('pg_say').append(make('p', '', (k == null ? '' : k === q.right ? 'Right. ' : 'Not this one. ') + q.then)); toCase(q, true);
+      $('pg_say').append(...(k == null || k === q.right ? [] : [make('p', 'wrong', 'Not this one. ' + q.wrong[k])]), make('p', '', (k === q.right ? 'Right. ' : '') + q.then)); toCase(q, true);
       if (i < steps.length - 1) { const n = button('Next question', () => question(i + 1, 'pick'), 'go'); shown[shown.length - 1].after(n); n.focus({ preventScroll: true }); } else others[0].focus({ preventScroll: true });
     };
     const picks = q.pick.map((p, k) => button(p, () => answer(k))), shown = order(q).map(k => picks[k]), see = button('Show the answer', () => answer());

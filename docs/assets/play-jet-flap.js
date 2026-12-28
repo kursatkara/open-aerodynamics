@@ -12,7 +12,8 @@
    make(f, v) draws on the Fig f with the values v and returns a sentence about the result. It throws an Error with
    theory = true where the theory has no answer. play:
      about    one sentence on what can be done
-     steps    questions: { name, ask, pick, right, from, set, then, vs }; pick = the guesses, right = the number of the right one,
+     steps    questions: { name, ask, pick, right, wrong, from, set, then, vs }; pick = the guesses, right = the number of the right one,
+              wrong = { number: words }, the reply to each other guess: when it would be right, or which idea leads to it. The words of then follow it,
               from = the values it begins with, set = the values that show the answer, vs = true to keep the first values as case A
      lesson   the steps of the tutorial: { say, set, from, vs }
      runs     what the buttons play: { name, path(v) } gives [{ set, s }], values to go to and in how many seconds
@@ -523,10 +524,10 @@ const CT = (() => {
       about: 'Blow a thin jet from the trailing edge. See how it turns the flow and how the lift divides between the jet and the airfoil.', still: true, glide: ['c', 'd', 'a'],
       runs: [{ name: 'Open the valve', path: v => [{ set: { c: 0.1 }, s: 0 }, { set: { c: 3 }, s: 6 }, { set: { c: v.c }, s: 0.5 }] }, { name: 'Turn the jet', path: v => [{ set: { d: 0 }, s: 0 }, { set: { d: 60 }, s: 5 }, { set: { d: v.d }, s: 0.5 }] }],
       steps: [
-        { name: 'More than its push', ask: 'A jet with a momentum coefficient of 1 leaves at 45°. Its own push is 0.79 in units of the lift coefficient. How large is the lift?', pick: ['0.79', 'About 1.6', 'About 3.2'], right: 2, from: { ...A, d: 0 }, set: A, then: 'About 3.2, four times the push of the jet. The rest is pressure on the airfoil, because the jet turns the whole flow.' },
-        { name: 'Half the jet', ask: 'We halve the momentum coefficient. What happens to the lift?', pick: ['It halves', 'It falls by about a third', 'It stays'], right: 1, from: A, set: { ...A, c: 0.5 }, vs: true, then: 'It falls by a third, from 3.15 to 2.11. For weak jets the lift grows like the root of the momentum. The first bit of air is the most useful.' },
-        { name: 'Where the lift is', ask: 'Where on the plate is the load large, at zero angle of attack?', pick: ['Only at the trailing edge', 'At both edges', 'In the middle'], right: 1, from: { ...A, c: 0.3 }, set: { ...A, c: 0.3 }, then: 'At both edges. At the trailing edge the jet bends the flow, as at the hinge of a flap. At the leading edge the flow comes from below, because the whole circulation has grown.' },
-        { name: 'A jet along the chord', ask: 'The jet leaves along the chord, and the angle of attack is 8°. Does the jet add lift?', pick: ['No', 'Yes, only its push', 'Yes, more than its push'], right: 2, from: { c: 0.1, d: 0, a: 8 }, set: { c: 2, d: 0, a: 8 }, vs: true, then: 'Yes, more than its push. The jet leaves in the direction of the chord, and the stream has to bend it. The lift rises from 0.92 to 1.45, and the push grows by only 0.27.' }
+        { name: 'More than its push', ask: 'A jet with a momentum coefficient of 1 leaves at 45°. Its own push is 0.79 in units of the lift coefficient. How large is the lift?', pick: ['0.79', 'About 1.6', 'About 3.2'], right: 2, wrong: { 0: 'That is only the push of the jet itself. It would be all if the airfoil did not feel the jet.', 1: 'The jet does more than double its own push.' }, from: { ...A, d: 0 }, set: A, then: 'About 3.2, four times the push of the jet. The rest is pressure on the airfoil, because the jet turns the whole flow.' },
+        { name: 'Half the jet', ask: 'We halve the momentum coefficient. What happens to the lift?', pick: ['It halves', 'It falls by about a third', 'It stays'], right: 1, wrong: { 0: 'That would be so if the lift were in proportion to the momentum. It is so for the push alone.', 2: 'The jet bends the stream less when it is weaker.' }, from: A, set: { ...A, c: 0.5 }, vs: true, then: 'It falls by a third, from 3.15 to 2.11. For weak jets the lift grows like the root of the momentum. The first bit of air is the most useful.' },
+        { name: 'Where the lift is', ask: 'Where on the plate is the load large, at zero angle of attack?', pick: ['Only at the trailing edge', 'At both edges', 'In the middle'], right: 1, wrong: { 0: 'There it is large. But the jet also changes the flow around the front of the plate.', 2: 'In the middle the load is smallest.' }, from: { ...A, c: 0.3 }, set: { ...A, c: 0.3 }, then: 'At both edges. At the trailing edge the jet bends the flow, as at the hinge of a flap. At the leading edge the flow comes from below, because the whole circulation has grown.' },
+        { name: 'A jet along the chord', ask: 'The jet leaves along the chord, and the angle of attack is 8°. Does the jet add lift?', pick: ['No', 'Yes, only its push', 'Yes, more than its push'], right: 2, wrong: { 0: 'The jet has no angle to the chord, but the stream has one. So the jet is bent, and that makes a force.', 1: 'The push is a part of it. But the jet also holds the stream down behind the airfoil, as a flap would.' }, from: { c: 0.1, d: 0, a: 8 }, set: { c: 2, d: 0, a: 8 }, vs: true, then: 'Yes, more than its push. The jet leaves in the direction of the chord, and the stream has to bend it. The lift rises from 0.92 to 1.45, and the push grows by only 0.27.' }
       ],
       lesson: [
         { say: 'Air flows from left to right. A thin jet leaves the trailing edge 45° downward. The stream bends it to its own direction.', set: A },
@@ -972,7 +973,7 @@ const Find = (() => {
     const others = steps.map((s, j) => { const b = button(String(j + 1), () => question(j, 'nav')); b.setAttribute('aria-label', `Question ${j + 1}: ${s.name}`); if (j === i) b.setAttribute('aria-current', 'true'); return b; });
     const answer = k => {
       picks.forEach((b, j) => { b.disabled = true; if (j === q.right) b.classList.add('yes'); else if (j === k) b.classList.add('no'); }); see.remove();
-      $('pg_say').append(make('p', '', (k == null ? '' : k === q.right ? 'Right. ' : 'Not this one. ') + q.then)); toCase(q, true);
+      $('pg_say').append(...(k == null || k === q.right ? [] : [make('p', 'wrong', 'Not this one. ' + q.wrong[k])]), make('p', '', (k === q.right ? 'Right. ' : '') + q.then)); toCase(q, true);
       if (i < steps.length - 1) { const n = button('Next question', () => question(i + 1, 'pick'), 'go'); shown[shown.length - 1].after(n); n.focus({ preventScroll: true }); } else others[0].focus({ preventScroll: true });
     };
     const picks = q.pick.map((p, k) => button(p, () => answer(k))), shown = order(q).map(k => picks[k]), see = button('Show the answer', () => answer());

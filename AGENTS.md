@@ -73,6 +73,8 @@ For people and AI agents who edit this repository.
   device gets at the first visit: keep it small. `check-pages.js` tests both.
 - `#p3` is the address of problem 3 of a section. "Cite this section" and the data for search engines are written by `citation` in `build.js`, the
   list of addresses by `sitemapXml`.
+- Every wrong choice of a question in a playground has its own reply (`wrong` in `steps`), one or two short sentences: the case in which it would be right, or the idea that leads to it.
+  The explanation of the right answer (`then`) follows, so the reply does not give the result again. `check-playgrounds.js` looks for one at each wrong choice, and calculates the numbers that stand in some of them.
 - The choices of a question in a playground are shown in the order of `Play.order`, so that the right one is not mostly the second. In `concepts.json` the
   order is as written: mix it there.
 - `src/prerequisites.json`: for each section, phrases of its line "Before you start" and the pages they lead to. An address `start/<slug>` is a section "Start here" or a bridge. The build puts the links in after
