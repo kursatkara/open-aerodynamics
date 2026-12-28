@@ -48,6 +48,7 @@
         if (x > 830 && x < 1530 && y > 542 && y < 722) { const j = max(0, min(N - 1, round((x - 830) / 700 * 110 / C.dt))); return { title: `tU/D = ${fx(C.t0 + j * C.dt, 1)}, ${j % 2 ? 'test' : 'training'}`, tex: tx`e_{codes}=${n(AE[j], 3)}\\ e_{POD}=${n(POD[v.k - 1][j], 3)}`, say: 'Error of the velocity field, divided by its distance from the mean flow.', at: A(C.t0 + j * C.dt, min(1, AE[j])) }; }
         return null;
       };
+      f.save('error', 'Error over time', ['t_U_over_D', 'error_two_codes', 'error_pod'], () => AE.map((e, j) => [C.t0 + j * C.dt, e, POD[v.k - 1][j]]), 'Relative error of the velocity field');
       terms(f, 'cylinder at Re = 100, own computation. Colors: velocity across the flow. Even snapshots for training, odd ones for the test.');
       return v.free ? `Codes ${fx(z[0], 2)} and ${fx(z[1], 2)}, ${out ? 'far from all training codes' : 'close to the training codes'}.` : `Two codes: error ${pc(AE[i])}. ${v.k} POD mode${v.k > 1 ? 's' : ''}: error ${pc(POD[v.k - 1][i])}.`;
     }

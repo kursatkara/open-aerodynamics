@@ -82,6 +82,7 @@
         if (y > 445 || y < 40 || X < lo || X > hi) return null; if (hypot(x - px(0), y - GY) < 40) return S.B && !S.boom ? tones() : boom(); if (hypot(x - p[0], y - p[1]) < 40) return speed(); const Z = (GY - y) / k, d = v.x - X; if (S.mu && d > 0 && abs(abs(Z - S.h) - d * tan(S.mu)) * cos(S.mu) < 0.7) return angle(); const inside = S.mu ? d > 0 && abs(Z - S.h) < d * tan(S.mu) : true;
         return { title: inside ? 'Sound has been here' : 'Zone of silence', tex: S.mu ? tx`\left|z-h\right|${inside ? '<' : '>'}(x_{plane}-x)\tan\mu` : tx`M=${M2}<1`, say: inside ? (S.mu ? 'Inside the Mach cone. Every point here has already felt the airplane.' : 'Below the speed of sound every point feels the airplane, also those ahead of it.') : 'Outside the Mach cone nothing can tell that the airplane is coming.' };
       };
+      f.save('arrival', 'Time of arrival', ['sent_at_X_km', 'arrives_after_s'], () => all.map(X => [X, S.arrive(X)]), 'Sound sent when the airplane is at X (0 = above the observer) and the time at which it is heard, counted from the passage overhead');
       terms(f, `sound from a point in still air at a = 340 m/s, the same at every height; no wind. A green circle every ${gap} s. The real boom also bends with the temperature.`);
       return S.B ? `The boom reaches the observer ${fx(S.delay, 1)} s after the airplane passes overhead. By then it is ${fx(S.ahead, 1)} km ahead.` : `Below the speed of sound there is no boom. The observer hears the airplane all the time, with a pitch of ${pitch(S)} times the one it sends.`;
     }

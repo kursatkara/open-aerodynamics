@@ -68,6 +68,7 @@
         if (px > 780 && py > 660) return { title: 'How noise grows', tex: tx`|\hat{\boldsymbol{a}}-\boldsymbol{a}|_{\text{rms}}=\sigma\sqrt{\sum_j\frac{1}{s_j^2}}=${n(W.s, 2)}U(${n(W.amp, 1)})`, say: 's are the singular values of M. The number is large also because each mode has length one, spread over 5346 values.' };
         return null;
       };
+      f.save('error', 'Error over time', ['t_U_over_D', 'relative_error'], () => Array.from(W.miss, (z, i) => [i * DT, z]));
       terms(f, `cylinder at Re = 100, our own computation. Modes from the same flow. Sensors measure v′ with independent errors.`);
       return `${v.p} sensor${v.p > 1 ? 's' : ''}, ${v.r} mode${v.r > 1 ? 's' : ''}: the error of the field is ${pc(W.miss[q])} now${v.how === METHODS[2] ? '' : ` and ${pc(W.mean)} on average`}.`;
     }

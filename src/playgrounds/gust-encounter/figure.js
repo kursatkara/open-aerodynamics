@@ -57,6 +57,7 @@
         if (px < 950) return { title: 'The angle of the air', tex: tx`\Delta\alpha=\frac{w-\dot h}{V_\infty}=\frac{${n(v.w * S.g(2 * v.x), 1)}-${n(q.u, 1)}}{${n(v.V, 0)}}`, say: `This is ${fx(q.al, 1)}° at the leading edge after ${fx(v.x, 0)} chords.` };
         return { title: 'Mass ratio and alleviation', tex: tx`\mu_g=\frac{2\,W/S}{\rho\,\overline{c}\,a\,g_0}=${n(S.mu, 1)}\\ K_g=\frac{0.88\,\mu_g}{5.3+\mu_g}=${n(S.K, 2)}`, say: v.L === 25 && v.e === 1 ? 'Pratt’s formula was made for this gust, smooth and 25 chords long.' : 'Pratt’s formula was made for a smooth gust, 25 chords long. This one is different.' };
       };
+      f.save('flight', 'Flight through the gust', ['distance_chords', 'delta_n_g', 'rise_speed_m_s', 'height_m', 'alpha_change_deg', 'gust_m_s'], () => S.p.filter((q, i) => i % 5 === 0).map(q => [q.x, q.n, q.u, q.z, q.al, v.w * S.g(2 * q.x)]), 'delta_n = change of the load factor');
       terms(f, 'linear theory, attached flow, ρ = 1.0 kg/m³, lift slope 5 per radian. The airplane rises, but does not pitch or bend.');
       f.out = { M: v.V / SOUND, gain: slope(v.V / SOUND) / slope(0), G: G1 }; return `The largest added load is ${fx(S.top.n, 2)} g, ${fx(100 * S.top.n / S.sharp, 0)}% of the load of a sharp gust.`;
     }

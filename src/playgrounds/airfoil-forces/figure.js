@@ -71,6 +71,7 @@
         if (y > 510 && y < 850) { const T = x < 640 ? q => Q(q.x, -q.cp) : q => R(q.y, -q.cp), b = P.pts.reduce((a, q) => { const e = T(q), d = hypot(e[0] - x, e[1] - y); return d < a[0] ? [d, q, e] : a; }, [1e9]); return b[0] < 60 ? { ...skin(b[1]), at: b[2] } : x < 640 ? tN() : tA(); }
         if (y > 450 || x > 1060) return null; if (hypot(x - mp[0], y - mp[1]) < 30) return tM(); const b = P.pts.reduce((a, q) => { const e = put([q.x, q.y]), d = hypot(e[0] - x, e[1] - y); return d < a[0] ? [d, q, e] : a; }, [1e9]); return b[0] < 40 ? { ...skin(b[1]), at: b[2] } : null;
       };
+      f.save('pressure', 'Pressure coefficient', ['x_over_c', 'z_over_c', 'cp', 'upper'], () => P.pts.map(q => [q.x, q.y, q.cp, +q.up]), 'One line for each panel. upper = 1 on the upper side, 0 on the lower side');
       terms(f, 'inviscid and incompressible, vortex panel method with 140 panels. No friction and no stall.');
       return `cl = ${fx(S.cl, 3)}, and the moment about ${fx(v.xr, 2)} c is ${fx(S.cm, 3)}.${S.xcp != null ? ` The lift acts at x/c = ${fx(S.xcp, 2)}.` : ''}`;
     }

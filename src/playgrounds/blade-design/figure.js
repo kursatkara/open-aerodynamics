@@ -51,6 +51,8 @@
         if (px > 1060 && py < 480) return { title: 'Solidity', tex: tx`\sigma=\frac{Bc}{\pi R}=${n(S.s, 3)}`, say: 'For a tapered blade the chord is averaged with x², as it enters the thrust.' };
         return null;
       };
+      f.save('blade', 'Along the blade', ['r_over_R', 'chord_over_R', 'pitch_deg', 'inflow_angle_deg', 'alpha_deg', 'cl', 'dCT_dx'], () => S.q.el.map(q => [q.x, ch(q.x), (q.al + q.p) / RD, q.p / RD, q.al / RD, q.c, q.dT]), 'x = r/R. CT = T/(rho A (Omega R)^2)');
+      if (!v.l) f.save('sweep', 'Figure of merit', ['CT_over_sigma', 'figure_of_merit'], () => S.sweep, 'In hover, for pitch angles from 2 to 20 degrees at 0.75 R');
       terms(f, `blade element momentum theory, Prandtl’s tip loss, lift slope 5.7, c_d = ${fx(v.d, 3)} + 0.012 c_l². Stall at c_l = 1.2, only a rough model beyond.`.replace(/_/g, ''));
       return S.stall.length ? `Part of the blade is stalled, from ${fx(S.stall[0], 2)} R to ${fx(S.stall[S.stall.length - 1], 2)} R. The model is only rough there.` : `C_T = ${fx(q.CT, 4)}, ${v.l ? 'in a climb' : 'figure of merit ' + fx(q.FM, 2)}.`.replace('_', '');
     }

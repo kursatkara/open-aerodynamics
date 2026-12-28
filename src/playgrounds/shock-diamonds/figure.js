@@ -113,6 +113,7 @@
         if (yy > 500 && yy < 810) return { ...at(0), at: Q(X, min(hi, J.mid[i])) }; if (yy > 420) return null; const d = abs(yy - Y) / k; if (d > J.E[i] + 0.15) return { title: 'Surroundings', tex: tx`p=p_B`, say: 'Still air. In reality it mixes with the jet, and the diamonds fade after a few cells.' }; if (X < 0.6 && d > 0.75) return turning(); return at(min(CELLS - 1, Math.floor(d / J.E[i] * CELLS)));
       };
       f.flow = { inlet: [px(0), Y - k + 4, Y + k - 4], out: px(J.X[last - 1]) - 4, at: (x, yy) => { const X = (x - X0) / k; if (X < 0 || X > J.X[last - 1]) return null; const i = min(last - 1, J.X.findIndex(q => q >= X)), d = (Y - yy) / k; if (abs(d) > J.E[i] || k * abs(d) > HIGH) return null; const c = min(CELLS - 1, Math.floor(abs(d) / J.E[i] * CELLS)), u = 260; return [u, -u * J.T[i][c] * Math.sign(d)]; } };
+      if (J.X.length > 1) f.save('axis', 'Pressure on the axis', ['x_over_h', 'p_over_pB'], () => J.X.map((x, i) => [x, J.mid[i]]), 'x is counted from the exit, h = height of the exit');
       terms(f, 'steady, plane, inviscid jet at γ = 1.4, with uniform flow at the exit. The Euler equations are marched downstream. No mixing with the air around it.');
       return `${state(J)}. ${J.stop != null ? 'The shocks from the lips cannot cross regularly on the axis.' : abs(J.r - 1) < 0.004 ? 'The jet leaves straight.' : `The pressure on the axis ${J.r > 1 ? 'falls to' : 'rises to'} ${J.first == null ? 'almost nothing' : fx(J.first, 2) + ' pB'} and then comes back, again and again.`}`;
     }

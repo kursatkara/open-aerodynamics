@@ -80,6 +80,7 @@
         if (x > nose - 14 && x < stem + 12 && y > wall - 40 && y < Y + 18 && (y > Y - 18 || x > stem - 14)) return pitot(); if (abs(y - Y) < top(k)) return k > X[1] && k < X[2] ? flow() : { ...place(k) }; if (y > Y && taps.some(([t]) => abs(px(t) - x) < 45)) return venturi(); return null;
       };
       f.flow = { inlet: [px(0), Y - H + 8, Y + H - 8], out: px(1), at: (x, y) => { const k = (x - X0) / W; if (k < 0 || k > 1 || abs(y - Y) > top(k) - 3) return null; const u = 5 * D.speed(k), da = -(1 - v.r) * pinching(k) / W; return [u, u * (y - Y) / D.area(k) * da]; } };
+      f.save('channel', 'Pressure along the channel', ['x_over_L', 'A_over_A1', 'speed_m_s', 'pressure_Pa'], () => range(101, i => { const x = i / 100; return [x, D.area(x), v.V / D.area(x), D.p(x)]; }), 'pressure = static pressure minus that of the inlet');
       terms(f, 'steady, one-dimensional, incompressible flow without friction. The tube does not disturb the flow. Water at 998 kg/m³.');
       return `The Pitot tube reads ${fx(mm(D.qp), 1)} mm of water, which means ${fx(D.Vp, 1)} m/s where it stands. The Venturi reads ${fx(mm(D.drop), 1)} mm${v.r < 0.999 ? `, which gives V₁ = ${fx(v.V, 1)} m/s` : ''}.`;
     }

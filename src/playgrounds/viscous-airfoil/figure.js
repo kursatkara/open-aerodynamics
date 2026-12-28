@@ -68,6 +68,8 @@
         if (x > 1105 && y > 40 && y < 445) return table[max(0, min(9, Math.round((y - 62) / 40)))](); if (y > 490 && y < 815) { if (x < 540) { const j = X.reduce((b, q, i) => (abs(Q(q, 0)[0] - x) < abs(Q(X[b], 0)[0] - x) ? i : b), 0), u = [S.up, S.lo].map(s => s[0][j]), k = abs(Q(0, u[0] ** 2 - 1)[1] - y) < abs(Q(0, u[1] ** 2 - 1)[1] - y) ? 0 : 1; return { title: `${k ? 'Lower' : 'Upper'} side, x/c = ${fx(X[j], 2)}`, tex: tx`C_p=1-\left(\frac{u_e}{V_\infty}\right)^2=1-${n(u[k], 2)}^2=${n(1 - u[k] ** 2, 2)}`, say: 'The speed at the edge of the layer, from the coupled solution.', at: Q(X[j], u[k] ** 2 - 1) }; } return x < 1080 ? tD() : tL(); }
         const k = spots.findIndex(p => hypot(p[0] - x, p[1] - y) < 26); return k < 0 ? null : tT(k);
       };
+      f.save('surface', 'Speed and pressure', ['x_over_c', 'ue_over_Vinf_upper', 'cp_upper', 'ue_over_Vinf_lower', 'cp_lower'], () => X.map((x, i) => [x, S.up[0][i], 1 - S.up[0][i] ** 2, S.lo[0][i], 1 - S.lo[0][i] ** 2]), 'At the edge of the boundary layer, with the effect of the layer on the outer flow');
+      f.save('polar', 'Lift and drag polar', ['alpha_deg', 'cl', 'cd'], () => S.L.map(q => [q.a, q.cl, q.cd]));
       terms(f, 'coupled panel method and integral boundary layers, transition at N = 9. Interpolated between solutions at whole degrees.');
       return `cl = ${fx(S.cl, 3)} and cd = ${fx(S.cd, 4)}. Transition is at x/c = ${fx(S.xt[0], 2)} on the upper and ${fx(S.xt[1], 2)} on the lower side.`;
     }

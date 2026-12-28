@@ -135,6 +135,7 @@
         if (o([X1, Y], 0, w1)) return t1(); if (o(C2, a, w2)) return t2(); const q = at(x, y); if (!q) return s.ok1 ? t2() : t1(); return x < X1 || (w1.kind !== 'none' && atan2(Y - y, x - X1) > w1.first) ? state(v.M, 1) : q.M === s.M2 && q.dir === a ? state(s.M2, 2) : state(s.M3, 3);
       };
       const speed = M => 330 * M / sqrt(T0(M)); if (s.ok1) f.flow = { inlet: [LEFT, max(TOP, lid ? lid[0][1] : TOP) + 2, Y - 3], out: min(stop, FAR), at: (x, y) => { if (!inside(x, y)) return null; const q = at(x, y); return q ? [speed(q.M) * cos(q.dir), -speed(q.M) * sin(q.dir)] : null; } };
+      f.save('polar', 'Shock angle against turn', ['beta_deg', 'theta_deg', 'weak'], () => { const m = C.mu(v.M), top = C.betaMax(v.M), half = Math.PI / 2; return [...range(41, i => [m + (top - m) * i / 40, 1]), ...range(40, i => [top + (half - top) * (i + 1) / 40, 0])].map(([b, w]) => [deg(b), max(0, deg(C.turn(v.M, b))), w]); }, 'All oblique shocks at the Mach number M1. weak = 1 up to the largest turn, 0 for the strong shocks');
       terms(f, 'steady, plane, inviscid, γ = 1.4, exact shock and Prandtl–Meyer relations. Angles are drawn to scale. No boundary layer.');
       return s.ok1 && s.ok2 ? `M₁ = ${fx(v.M, 2)} becomes ${fx(s.M2, 2)}${v.t2 ? ` and then ${fx(s.M3, 2)}` : ''}; the final pressure is ${fx(s.p3, 2)} p₁, and ${s.left > 0.99995 ? 'no total pressure is lost' : `${fx(100 * (1 - s.left), 1)}% of the total pressure is lost`}.` : why(s, v);
     }

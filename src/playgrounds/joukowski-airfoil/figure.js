@@ -118,6 +118,7 @@
         const r = hypot(...F.toX(z)); if (W === A && r < a * 0.88) return circle(); if (r < a * 1.05) { const { z: q, ...o } = surface(atan2(z[1] - v.h, z[0] + v.e)); return o; } return point(W, x, y);
       };
       f.flow = { box: [A.x[0], top, B.x[1], low], at: (x, y) => { const W = seen(A, [x, y]) ? A : seen(B, [x, y]) ? B : null; if (!W) return null; const p = un(W, x, y), z = W === A ? p : F.back(p), X = F.toX(z); if (hypot(...X) < a * 1.01) return null; const u = W === A ? F.velX(...X) : F.vel(p), s = hypot(...u), k = 110 * min(1, 3 / (s || 1)) * W.u / 100; return [k * u[0], -k * u[1]]; } };
+      f.save('pressure', 'Pressure coefficient', ['x_over_c', 'y_over_c', 'speed_over_Vinf', 'cp'], () => F.T.map((t, i) => { const q = F.pts[i], u = F.speed(t); return [(q[0] - F.x0) / F.c, q[1] / F.c, u, 1 - u * u]; }).filter(q => isFinite(q[3])), 'Once around the airfoil, beginning at the trailing edge. A point with infinite speed is left out');
       terms(f, 'steady, plane, inviscid, incompressible flow. No boundary layer, stall or drag; the Kutta condition stands in for viscosity.');
       return F.l < 0.999 ? `With λ = ${fx(F.l, 2)} the circle is on its way to the airfoil. The circulation is the same at every λ.` : `cl = ${fx(F.cl, 3)} at ${fx(v.k, 0)}% of the Kutta circulation. ${F.atEdge > 1e3 ? 'The rear stagnation point is not at the trailing edge, so the speed there is infinite.' : 'The flow leaves the trailing edge smoothly.'}`;
     }

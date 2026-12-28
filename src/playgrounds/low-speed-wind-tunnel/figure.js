@@ -95,6 +95,7 @@
         if (x < X[1]) return table[1]();
         const A = area(min(x, X[4])), V = s.V / A; return { title: x < X[2] ? 'In the contraction' : 'In the diffuser', tex: tx`V=V_2\,\frac{A_2}{A}=\frac{${V2}}{${n(A, 2)}}=${n(V, 1)}\ \text{m/s}\\ p-p_2=\tfrac12\rho\left(V_2^2-V^2\right)=${n(s.q - RHO * V * V / 2, 0)}\ \text{Pa}`, say: x < X[2] ? 'The area falls, so the speed rises and the pressure drops.' : 'The area grows, so the speed falls and the pressure recovers. A real diffuser must open slowly, or the flow separates.' };
       };
+      f.save('pressure', 'Pressure coefficient', ['x_over_c', 'y_over_c', 'cp', 'upper'], () => P.pts.map(q => [q.x, q.y, q.cp, +q.up]), 'On the airfoil, one line for each panel. upper = 1 on the upper side, 0 on the lower side');
       terms(f, 'incompressible, no losses, inviscid airfoil (no stall), wall effect on the airfoil left out. Heights and airfoil not to scale.');
       return `V₂ = √(2Δp / ρ(1 − (A₂/A₁)²)) = ${fx(s.V, 1)} m/s, with ρ = 1.225 kg/m³. No losses, and no effect of the walls on the airfoil. Chord 0.30 m; heights and airfoil are not to scale. cl is from an inviscid panel method.${stalls(v)}`;
     }

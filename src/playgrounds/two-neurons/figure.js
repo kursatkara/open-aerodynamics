@@ -38,6 +38,8 @@
       const S = f.axes({ x: 990, y: 500, w: 520, h: 150, xr: [0, 60], yr: [-3, 0], xt: [0, 20, 40, 60], yt: [-2, -1, 0], dx: 0, dy: 0, xl: '', yl: '', grid: true, base: -3 }); f.text(1010, 452, 'Error over the training steps, as a power of 10', { at: 0, size: 26 }); const tr = E => E.map((q, i) => S(i, max(-3, min(0, log10(q))))); if (G) f.line(tr(Q.E), OLD); f.line(tr(T.E), { c: ORANGE, w: 4 }); const q = S(v.t, max(-3, min(0, log10(e)))); f.dot(q, { c: ORANGE, w: 12 });
       const facts = (E, z, p) => [['Error in lift now', fx(E[z.t], 4), ORANGE], ['Neuron 2: place', `${fx(centre(p, 1), 1)}°`, RED]]; rows(f, 990, 750, facts(T.E, v, p), v, G && facts(Q.E, G, Q.m.p));
       f.tip = (x, y) => { if (x > 100 && x < 860 && y > 90 && y < 710) { const a = -5 + (x - 100) / 760 * 25, j = A.reduce((b, q, i) => (abs(q - a) < abs(A[b] - a) ? i : b), 0), c = abs(A[j] - a) < 0.6 ? A[j] : a; return { title: `Angle ${fx(c, 1)}°`, tex: tx`c_{l}=b+a_{1}+a_{2}\\=${n(p[6], 2)}+(${n(one(p, 0)(c), 2)})+(${n(one(p, 1)(c), 2)})=${n(all(p)(c), 3)}`, say: c === A[j] ? `Measured: ${fx(C[j], 3)}.` : 'No measurement here.', at: P(c, max(-0.8, min(2.2, all(p)(c)))) }; } return null; };
+      f.save('fit', 'Lift and the network', ['alpha_deg', 'cl_network'], () => xs.map(x => [x, all(p)(x)]));
+      f.save('training', 'Error over the steps', ['step', 'error'], () => T.E.map((q, i) => [i, q]));
       terms(f, 'c_l = b + v₁ tanh k₁(α − c₁) + v₂ tanh k₂(α − c₂). NACA 0012, Re = 6 million, measured by Ladson (1988).');
       return `After ${v.t} training steps the error is ${fx(e, 4)}. ${v.t >= 30 && e > 0.05 ? 'The training is caught in a poor minimum.' : e < 0.01 ? 'The network follows the stall.' : ''}`;
     }

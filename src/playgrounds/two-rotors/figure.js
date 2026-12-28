@@ -43,6 +43,7 @@
         if (px < 700 && py < 540) { const b = hypot(px - S([v.x, z])[0], py - S([v.x, z])[1]) < hypot(px - S([0, 0])[0], py - S([0, 0])[1]), a = b ? q.b : q.a, w = b ? q.wb : q.wa; return { title: b ? 'Rotor 2' : 'Rotor 1', tex: tx`v_a=\frac{v_h^2}{\sqrt{V_\infty^2+(v_a+w_a)^2}}=${n(a, 2)}\,v_h\\ w_a=${n(w, 2)}\,v_h`, say: 'Its own induced velocity, and the average velocity from the other rotor.' }; }
         return null;
       };
+      f.save('power', 'Induced power against speed', ['speed_over_vh', 'kappa'], () => go(v), 'kappa = induced power of the pair over that of two rotors alone');
       terms(f, 'uniform disks with the same thrust, wakes of vortex rings that narrow and are carried along. No friction, steady flow, the wakes do not bend each other.');
       return `Together the rotors need ${fx(100 * q.k, 0)}% of the induced power of two rotors alone.`;
     }

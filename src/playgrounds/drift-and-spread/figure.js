@@ -31,6 +31,8 @@
       w(q.a, { c: GRAY, w: 3, dash: 'dash' }); if (Q) { w(Q.phi, OLD); f.line(Q.P.map((p, t) => S(t, p)), OLD); } w(q.phi, { c: ORANGE, w: 5 }, y => fx(y, 1)); f.line(q.P.map((p, t) => S(t, p)), { c: BLUE, w: 4 }); f.dot(S(q.T, q.p), { c: ORANGE, w: 14 });
       const list = (V, s) => [['Diffusion D', fx((1 - V.u ** 2) / 2, 2), K], ['Success', pc(s.p), ORANGE], ['Runs for one', fx(1 / s.p, 1), K]]; rows(f, 1080, 550, list(v, q), v, Q && list(G, Q));
       f.tip = (x, y) => { if (x > 90 && x < 970 && y > 80 && y < 700) { const i = max(0, min(N - 1, round((x - 90) / 880 * (N - 1)))), l = q.phi[(i + N - 1) % N], r = q.phi[(i + 1) % N], kp = (1 + v.u) / 2; return { title: `Point ${i}`, tex: tx`\varphi_{\text{next}}=${n(kp, 2)}\cdot${n(l, 3)}+${n(1 - kp, 2)}\cdot${n(r, 3)}=${n(kp * l + (1 - kp) * r, 3)}`, say: `Now the value is ${fx(q.phi[i], 3)}. The next one comes from the left and the right neighbor.`, at: P(i, min(2.05, q.phi[i])) }; } if (x > 1090 && x < 1540 && y > 80 && y < 440) { const t = max(0, min(300, round((x - 1100) / 430 * 300))); return { title: `After ${t} steps`, tex: tx`P=\frac{\sum\varphi(T)^2}{\sum\varphi(0)^2}=${n(q.P[t], 3)}`, say: `${fx(1 / q.P[t], 1)} runs for one success.`, at: S(t, q.P[t]) }; } return null; };
+      f.save('field', 'Field', ['point', 'start', 'after_the_steps'], () => Array.from(q.phi, (y, i) => [i, q.a[i], y]));
+      f.save('success', 'Probability of success', ['step', 'probability'], () => q.P.map((p, i) => [i, p]));
       terms(f, 'Lattice Boltzmann method with two directions and relaxation time 1, 128 periodic points. Perfect qubits, computed on this computer.');
       return `After ${q.T} steps with the velocity ${fx(v.u, 1)} the circuit has succeeded in ${pc(q.p)} of the runs.`;
     }

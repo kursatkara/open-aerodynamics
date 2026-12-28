@@ -83,6 +83,7 @@
         const q = back(x, y); if (!inside(...q)) return null; if (F.stag.some(s => hypot(s[0] - q[0], s[1] - q[1]) < 0.16)) return stagTip(); const r = hypot(...q); if (r < R * 0.8) return liftTip(); if (r < R * 1.1) return surface((atan2(q[1], q[0]) + 2 * PI) % (2 * PI)); return point(...q);
       };
       const box2 = [...put(-XM, YM), ...put(XM, -YM)]; f.flow = { box: box2, at: (x, y) => { const q = back(x, y); if (!inside(...q) || hypot(...q) < R * 1.005) return null; const u = F.vel(...q), k = 125 / V; return [k * u[0], -k * u[1]]; } };
+      f.save('surface', 'Speed and pressure', ['theta_deg', 'speed_over_Vinf', 'cp'], () => T.map(t => [deg(t), sqrt(max(0, 1 - F.cp(t))), F.cp(t)]), 'theta = 0 at the rear, 90 at the top, 180 at the front');
       terms(f, 'steady, plane, inviscid, incompressible flow; air at 1.225 kg/m³ for the lift. No boundary layer, separation or drag.');
       return F.off ? `One stagnation point is in the flow, ${fx(-F.stag[0][1] / R, 2)} R below the center. The lift is ${fx(F.lift, 2)} N per meter of span in air.` : `The stagnation points lie ${fx(deg(asin(min(1, g))), 1)}° below the horizontal. The lift is ${fx(F.lift, 2)} N per meter of span in air, and the drag is zero.`;
     }

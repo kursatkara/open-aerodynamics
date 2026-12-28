@@ -55,6 +55,7 @@
         if (x > 1000 && y < 350) { const p = mine.path[max(0, min(7, round(3.6 + (x - 1040) / 490 * 7.8) - 4))]; return { title: `After ${p.X.length} runs`, tex: tx`\sqrt{\frac{1}{${p.n}}\sum(m-y)^2}=${n(p.rms, 1)}`, say: 'Over all whole degrees that were not run. In a real project this number is not known; leave-one-out errors replace it.', at: Q(p.X.length, min(25, p.rms)) }; }
         return null;
       };
+      f.save('model', 'Model of the drag', ['alpha_deg', 'mean', 'two_standard_deviations', 'rule'], () => L.map((q, i) => [...q, g[i]]), 'mean and band of the Gaussian process, in counts. rule = the value by which the next run is chosen');
       terms(f, 'computed with a panel method coupled to boundary layers, Re = 6 million, free transition. New runs at whole degrees.');
       return `${v.n} runs: best value ${fx(W.top, 0)}, error ${fx(W.rms, 1)} at the ${W.n} angles that were not run.`;
     }

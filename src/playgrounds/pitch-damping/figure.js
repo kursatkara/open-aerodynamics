@@ -49,6 +49,8 @@
         if (x > 680 && x < 1040 && y > 480) return { title: 'The damping', tex: tx`\bar\zeta=\frac{1}{${W.Q.length}}\sum\zeta_k=${n(W.z.m, 2)}/100\\ s=${n(W.z.sd, 2)}/100`, say: `${W.Q.length} steps, but neighbors are alike: they count as about ${round(W.z.ess)} independent ones.`, at: D(W.z.m, 0) };
         return null;
       };
+      f.save('angles', 'Measured angles', ['t_s', 'alpha_deg'], () => W.y.map((q, i) => [W.T[i], q]), 'Synthetic data: a known motion plus random errors. Not a measurement');
+      f.save('samples', 'Samples of the walk', ['frequency_Hz', 'damping_percent'], () => W.Q.filter((p, i) => i % every === 0).map(p => [p[1], 100 * p[2]]));
       terms(f, 'synthetic test. Linear oscillation, 2 Hz, released at 10°, 20 angles per second, normal errors. Open circle and dashed line: true values.');
       return `Damping ${fx(W.z.m, 2)} ± ${fx(W.z.sd, 2)} percent from ${v.n} angles.`;
     }
