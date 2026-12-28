@@ -27,9 +27,9 @@ const { site, sections, begins, reviews, folder, keyOf, OUT, build } = require('
   };
   await Promise.all([1, 2, 3].map(async () => { while (queue.length) await one(queue.shift()); }));
   if (process.argv.length < 3 || process.argv.includes('tables')) {      // the gas tables on Letter paper
-    const page = await browser.newPage({ viewport: { width: 816, height: 1056 }, colorScheme: 'light' }), day = new Date(site.version[1] + 'T00:00:00Z'); await page.emulateMedia({ media: 'print', colorScheme: 'light' }); await page.goto(pathToFileURL(path.join(OUT, 'tables.html')).href); await page.evaluate(() => document.fonts.ready);
+    const page = await browser.newPage({ viewport: { width: 816, height: 1056 }, colorScheme: 'light' }), day = new Date(site.version[1] + 'T00:00:00Z'); await page.emulateMedia({ media: 'print', colorScheme: 'light' }); await page.goto(pathToFileURL(path.join(OUT, 'tables.html')).href); await page.evaluate(() => document.fonts.ready); if ((await page.evaluate(credit, { kind: 'tables', f: facts(site, { title: 'Gas Tables' }, site.base + 'tables.html') })).long.length) throw new Error('tables: no room for the credit');
     const doc = await PDFDocument.load(await page.pdf({ format: 'Letter', printBackground: true, margin: { top: '0.5in', right: '0.6in', bottom: '0.45in', left: '0.6in' } }), { updateMetadata: false }), n = await page.locator('.tsheet').count(); if (doc.getPageCount() !== n) throw new Error(`tables: ${doc.getPageCount()} pages in the PDF, ${n} sheets on the page`);
-    doc.setTitle('Gas Tables'); doc.setAuthor(site.author); doc.setSubject(site.name); doc.setCreator(site.base); doc.setCreationDate(day); doc.setModificationDate(day); fs.writeFileSync(path.join(OUT, 'gas-tables.pdf'), await doc.save()); console.log('gas-tables.pdf', n, 'pages'); await page.close();
+    doc.setTitle('Gas Tables'); doc.setAuthor(site.author); doc.setSubject(`${site.name}. Text and figures: CC BY 4.0`); doc.setCreator(site.base); doc.setCreationDate(day); doc.setModificationDate(day); fs.writeFileSync(path.join(OUT, 'gas-tables.pdf'), await doc.save()); console.log('gas-tables.pdf', n, 'pages'); await page.close();
   }
   await browser.close(); await build();
 })().catch(e => { console.error(e); process.exit(1); });
