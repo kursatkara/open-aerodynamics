@@ -11,15 +11,21 @@ python hit.py 192 0.0031 2.8 4 1.6,2.2,2.8 && python post.py && python apost.py 
 gcc -O3 -march=native -ffast-math -fopenmp les.c -o les -lfftw3f_omp -lfftw3f -lm && mkdir -p r
 ./les nx=96 ny=80 nz=96 wall=0 sgs=0 stretch=1 beta=1.9 nu=0.0055556 T=10 Tavg=1 zmean=1 out=r/start save=dns.start
 ./les nx=96 ny=80 nz=96 wall=0 sgs=0 stretch=1 beta=1.9 nu=0.0055556 T=18 Tavg=15 zmean=1 start=dns.start out=r/dns
-W="nx=64 ny=48 nz=48 wall=1 nu=0.000192 kap=0.384 B=4.27 T=24 Tavg=16 zmean=1"
+W="nx=64 ny=48 nz=48 wall=1 nu=0.000192 kap=0.384 B=4.27 T=74 Tavg=24 zmean=1"
 for m in 1 3; do
   ./les $W match=$m sgs=0 out=r/w0m$m; ./les $W match=$m sgs=1 Cs=0.1 out=r/w1m$m; ./les $W match=$m sgs=1 Cs=0.17 out=r/w17m$m
   ./les $W match=$m sgs=2 out=r/w2m$m; ./les $W match=$m sgs=3 out=r/w3m$m
 done
-G="wall=1 nu=0.000192 kap=0.384 B=4.27 zmean=1 sgs=3 T=24 Tavg=16"
+G="wall=1 nu=0.000192 kap=0.384 B=4.27 zmean=1 sgs=3 T=74 Tavg=24"
 ./les $G nx=32 ny=24 nz=24 match=2 out=r/g24; ./les $G nx=54 ny=40 nz=40 match=3 out=r/g40; ./les $G nx=96 ny=72 nz=72 match=5 out=r/g72
 python tojs.py chan
 ```
+
+The bulk velocity of the channel settles slowly, with a time of about `U_b/2 = 12` in units of h/u_tau. So the first 50 are left out. A start of 8, as we
+had at first, left errors of up to 0.6 in U+. `tojs.py` prints the test for each run: in a steady mean the resolved, modeled and viscous stress
+together are `1 - y/h`. With Smagorinsky's model up to 0.03 is missing also in a long run (`T=150 Tavg=100`), because the mean of the viscosity is
+stored and not that of viscosity times strain rate. The rough walls of the street canyons settle much faster: in a run on half the grid the bulk velocity
+after 5 H/u* was within 2% of its final value.
 
 Wind over open ground, neutral and without rotation, driven by a constant pressure gradient. The top is a plane without friction:
 

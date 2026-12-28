@@ -155,6 +155,21 @@ p = ax[1].scatter(*Z.T, c=t, s=12, cmap="viridis"); ax[1].plot(*Z.T, color=GRAY,
 ax[1].set(xlabel="$z_1$", ylabel="$z_2$"); fig.colorbar(p, label="tU/D"); plt.tight_layout(); plt.show()
 ''')
 md(r"""
+### Is a network needed here?
+
+The first two POD coefficients are a code as well. We write the other ten as polynomials in these two and fit them by least squares: no random start, no training loop.
+""")
+code(r'''
+s = A[train, 0].std()
+for degree in range(1, 6):
+    P = np.stack([(A[:, 0] / s)**i * (A[:, 1] / s)**j for i in range(degree + 1) for j in range(degree + 1 - i)], axis=1)
+    C = np.linalg.lstsq(P[train], A[train, 2:], rcond=None)[0]
+    print(f"degree {degree}: test error {error(np.c_[A[:, :2], P @ C], test):.3f}")
+print(f"autoencoder:  test error {error(out, test):.3f}")
+''')
+md(r"""
+This works because every state of this flow has its own place in the plane of the first two coefficients. When different states share a place there, the polynomial fails, and a network that finds better codes is worth its cost.
+
 The flow is a point that starts inside and spirals out to a closed loop. The loop can look stretched or turned: any invertible change of the codes gives the same loss.
 
 ## 4. One code: good in training, bad in the test

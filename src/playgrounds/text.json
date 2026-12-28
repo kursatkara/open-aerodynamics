@@ -104,11 +104,11 @@
   "compared": "Not compared with a measurement. The section names the usual uncertainty of [[this method for turbulent layers|aerodynamic-heating#n-reference]]."
  },
  "mack-mode": {
-  "missing": "The start of the waves, their nonlinear growth and the noise of a tunnel are left out. The N factor says how much a wave has grown, not where transition happens.",
+  "missing": "Oblique waves are left out. Below about Mach 4.5 on an insulated wall they grow more than the waves shown here. The start of the waves, their nonlinear growth and the noise of a tunnel are left out too. The N factor says how much a wave has grown, not where transition happens.",
   "compared": "For a sharp cone at Mach 6 the section compares [[the N factor with a published calculation|mack-modes#n-compare]]. It is not compared with a measurement."
  },
  "blunt-cone": {
-  "missing": "Transition behind very blunt noses, where it moves forward again, is outside this model. The layer at each place is computed from the state at its edge alone.",
+  "missing": "Transition behind very blunt noses, where it moves forward again, is outside this model. Oblique waves of the first mode are left out: with 5 mm and 30 million per meter they reach the same N at the end of the cone and begin to grow earlier. The layer at each place is computed from the state at its edge alone.",
   "compared": "The section compares the delay with [[a published calculation|receptivity-and-nose-bluntness#n-delay]] of the full flow. It is not compared with a measurement."
  },
  "quiet-wall": {

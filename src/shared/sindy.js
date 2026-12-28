@@ -7,7 +7,8 @@
                             k = 0: the values themselves and central differences
      SINDY.sparse(L, r, cut, keep)  least squares, then terms with |c| < cut are set to zero and the rest is fitted again, until nothing changes
      SINDY.fit(U, h, o)     { c: [cx, cy], X, D }: the law from the states U. o = { cut, k, weak, use }: smoothing k, or the weak form with test
-                            functions of the half width weak (in steps); use = list of the terms allowed */
+                            functions of the half width weak (in steps); use = list of the terms allowed. The states without a full window
+                            around them (the first and last k, at least one) have no good derivative and do not take part */
 if (typeof module !== 'undefined' && module.exports) globalThis.NU = require('./numerics.js');
 const SINDY = (() => {
   const { abs, max, min, sqrt } = Math, names = ['1', 'x', 'y', 'x²', 'xy', 'y²', 'x³', 'x²y', 'xy²', 'y³'], tex = ['1', 'x', 'y', 'x^2', 'xy', 'y^2', 'x^3', 'x^2y', 'xy^2', 'y^3'];
@@ -24,7 +25,7 @@ const SINDY = (() => {
   function fit(U, h, { cut = 0.05, k = 0, weak = 0, use } = {}) {
     const x = U.map(u => u[0]), y = U.map(u => u[1]);
     if (weak) { const w = weak, P = [], Q = []; for (let j = -w; j <= w; j++) { const z = j / w; P.push((1 - z * z) ** 3); Q.push(-6 * z * (1 - z * z) ** 2 / w / h); } const T = U.map(u => terms(u[0], u[1])), L = [], rx = [], ry = []; for (let c = w; c < U.length - w; c += max(1, Math.round(w / 6))) { const q = new Array(10).fill(0); let a = 0, b = 0; for (let j = 0; j <= 2 * w; j++) { const t = T[c - w + j]; for (let i = 0; i < 10; i++) q[i] += P[j] * t[i]; a -= Q[j] * x[c - w + j]; b -= Q[j] * y[c - w + j]; } L.push(q); rx.push(a); ry.push(b); } return { c: [sparse(L, rx, cut, use), sparse(L, ry, cut, use)], full: [sparse(L, rx, 0), sparse(L, ry, 0)] }; }
-    const X = smooth(x, h, k), Y = smooth(y, h, k), L = X.v.map((v, i) => terms(v, Y.v[i])); return { c: [sparse(L, X.d, cut, use), sparse(L, Y.d, cut, use)], full: [sparse(L, X.d, 0), sparse(L, Y.d, 0)], X, Y, L };
+    const mid = ({ v, d }, e = max(1, k)) => ({ v: v.slice(e, -e), d: d.slice(e, -e) }), X = mid(smooth(x, h, k)), Y = mid(smooth(y, h, k)), L = X.v.map((v, i) => terms(v, Y.v[i])); return { c: [sparse(L, X.d, cut, use), sparse(L, Y.d, cut, use)], full: [sparse(L, X.d, 0), sparse(L, Y.d, 0)], X, Y, L };
   }
   return { names, tex, terms, law, run, noisy, smooth, sparse, solve, fit };
 })();

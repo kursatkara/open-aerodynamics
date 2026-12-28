@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="root" content="../">
-<meta name="build" content="efa9fd1307">
+<meta name="build" content="80f9b9b11a">
 <title>Mack Mode Playground · Open Aerodynamics</title>
 <link rel="canonical" href="https://kursatkara.github.io/open-aerodynamics/playgrounds/mack-mode.html">
 <meta name="description" content="Interactive second-mode instability on a sharp cone: growth of a wave of one frequency against the Reynolds number, the N factor and its envelope, for a chosen Mach number, wall temperature and frequency.">
@@ -24,9 +24,9 @@
 <meta name="apple-mobile-web-app-title" content="Open Aerodynamics">
 <script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);var k=JSON.parse(localStorage.getItem("oa-look")||"{}");if(k.look)document.documentElement.setAttribute("data-look",k.look);if(k.lines)document.documentElement.setAttribute("data-lines",k.lines);}catch(e){}</script>
 <link rel="stylesheet" href="../assets/style.css?v=f1141d3f">
-<link rel="stylesheet" href="../assets/playground.css?v=c8d53389">
+<link rel="stylesheet" href="../assets/playground.css?v=33f40d10">
 </head>
-<body data-part="9" data-here="Playgrounds" data-panel="../assets/ask.js?v=a4e3c2d4" data-search="assets/search.js?v=b02894f3" data-words="assets/search-text.js?v=e2992e1a">
+<body data-part="9" data-here="Playgrounds" data-panel="../assets/ask.js?v=a4e3c2d4" data-search="assets/search.js?v=3f69d64d" data-words="assets/search-text.js?v=ad124241">
 <a class="skip" href="#main">Skip to the content</a>
 <header class="bar">
   <a class="brand" href="../index.html" aria-label="Open Aerodynamics, home"><img src="../assets/icon.svg" alt="" width="30" height="30"><span>Open Aerodynamics</span></a>
@@ -89,7 +89,7 @@
   <div>
     <h2 id="h-model">Model and limits</h2>
     <p>The model: <span id="pg_model">linear, locally parallel theory, waves along the stream, sharp cone, perfect gas, 60 K at the edge. Oblique waves are left out.</span></p>
-    <p>The start of the waves, their nonlinear growth and the noise of a tunnel are left out. The N factor says how much a wave has grown, not where transition happens.</p>
+    <p>Oblique waves are left out. Below about Mach 4.5 on an insulated wall they grow more than the waves shown here. The start of the waves, their nonlinear growth and the noise of a tunnel are left out too. The N factor says how much a wave has grown, not where transition happens.</p>
     <h2>Compared with</h2>
     <p>For a sharp cone at Mach 6 the section compares <a class="inl" href="../learn/mack-modes.html#n-compare">the N factor with a published calculation</a>. It is not compared with a measurement.</p>
     <p class="note">Status of the section <a href="../learn/mack-modes.html">Mack Modes</a>: Checked by calculation. Results in its text were calculated a second time with separate code.</p>
@@ -98,7 +98,7 @@
     <h2>Example with the first values</h2>
     <p>This wave is largest at Re<sub>x</sub> = 8.7 million with N = 8.0.</p>
     <table class="vals"><caption>Values and their ranges</caption><thead><tr><th scope="col">Value</th><th scope="col">First</th><th scope="col" class="now" hidden>Now</th><th scope="col">Range</th></tr></thead><tbody><tr><th scope="row">Mach number at the edge</th><td>6</td><td class="now" data-is="M" hidden></td><td>3 to 8</td></tr><tr><th scope="row">Wall temperature / recovery temperature</th><td>1</td><td class="now" data-is="w" hidden></td><td>0.2 to 1</td></tr><tr><th scope="row">Frequency F, 10⁻⁴</th><td>1</td><td class="now" data-is="F" hidden></td><td>0.3 to 4</td></tr><tr><th scope="row">Place Re<sub>x</sub>, millions</th><td>6</td><td class="now" data-is="x" hidden></td><td>0.5 to 24</td></tr></tbody></table>
-    <table class="vals"><caption>Results</caption><thead><tr><th scope="col">Result</th><th scope="col">First</th><th scope="col" class="now" hidden>Now</th></tr></thead><tbody id="pg_out"><tr data-name="ωδ/uₑ here"><th scope="row">ωδ/uₑ here</th><td>2.76</td><td class="now" hidden></td></tr><tr data-name="Growth here, −αᵢδ"><th scope="row">Growth here, −αᵢδ</th><td>0.032</td><td class="now" hidden></td></tr><tr data-name="N here"><th scope="row">N here</th><td>6.5</td><td class="now" hidden></td></tr><tr data-name="Amplitude ratio"><th scope="row">Amplitude ratio</th><td>662</td><td class="now" hidden></td></tr><tr data-name="Largest N"><th scope="row">Largest N</th><td>8.0</td><td class="now" hidden></td></tr><tr data-name="at Reₓ"><th scope="row">at Re<sub>x</sub></th><td>8.7 × 10⁶</td><td class="now" hidden></td></tr><tr data-name="Envelope: N = 5"><th scope="row">Envelope: N = 5</th><td>4.1 × 10⁶</td><td class="now" hidden></td></tr><tr data-name="N = 10"><th scope="row">N = 10</th><td>11.0 × 10⁶</td><td class="now" hidden></td></tr><tr data-name="δ/ℓ"><th scope="row">δ/ℓ</th><td>19.5</td><td class="now" hidden></td></tr></tbody></table>
+    <table class="vals"><caption>Results</caption><thead><tr><th scope="col">Result</th><th scope="col">First</th><th scope="col" class="now" hidden>Now</th></tr></thead><tbody id="pg_out"><tr data-name="ωδ/uₑ here"><th scope="row">ωδ/uₑ here</th><td>2.76</td><td class="now" hidden></td></tr><tr data-name="Growth here, −αᵢδ"><th scope="row">Growth here, −αᵢδ</th><td>0.032</td><td class="now" hidden></td></tr><tr data-name="N here"><th scope="row">N here</th><td>6.5</td><td class="now" hidden></td></tr><tr data-name="Amplitude ratio"><th scope="row">Amplitude ratio</th><td>662</td><td class="now" hidden></td></tr><tr data-name="Largest N"><th scope="row">Largest N</th><td>8.0</td><td class="now" hidden></td></tr><tr data-name="at Reₓ"><th scope="row">at Re<sub>x</sub></th><td>8.7 × 10⁶</td><td class="now" hidden></td></tr><tr data-name="Envelope: N = 5"><th scope="row">Envelope: N = 5</th><td>4.0 × 10⁶</td><td class="now" hidden></td></tr><tr data-name="N = 10"><th scope="row">N = 10</th><td>11.0 × 10⁶</td><td class="now" hidden></td></tr><tr data-name="δ/ℓ"><th scope="row">δ/ℓ</th><td>19.5</td><td class="now" hidden></td></tr></tbody></table>
   </div>
 </section>
 <section aria-labelledby="h-more">
@@ -111,6 +111,6 @@
 
 <dialog class="find" id="find" aria-label="Search"><form method="dialog"><input type="search" id="q" aria-label="Search topics, pages and playgrounds" placeholder="Search topics, pages and playgrounds" autocomplete="off" spellcheck="false"><button class="btn">Close</button></form><p class="note" id="found" role="status"></p><ol id="hits"></ol></dialog>
 <script src="../assets/look.js?v=4e49a203"></script>
-<script src="../assets/play-mack-mode.js?v=a69c8b62"></script>
+<script src="../assets/play-mack-mode.js?v=7d040382"></script>
 </body>
 </html>

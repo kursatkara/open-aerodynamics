@@ -177,6 +177,27 @@
   <p class="ask">What do the radius and the angle mean? Why does one code fail?</p>
 </section>
 
+<section class="page" id="n-simple" data-title="Is a network needed?">
+  <h2>Is a network needed?</h2>
+  <div class="r"><div>
+    <p>The first two POD coefficients \(a_1,a_2\) are also a code of two numbers. POD throws the other ten away. But we can <b>compute</b> them from the first two, with a polynomial of the degree \(p\):</p>
+    <div class="eq">\[ a_j\approx\sum_{m+n\le p}c_{j,mn}\,a_1^m a_2^n,\qquad j=3,\dots,12 \]</div>
+    <p>The coefficients come from least squares on the training snapshots, one linear problem for each \(j\). There is no random start and no training loop.</p>
+    <table><tr><th>Two numbers kept, decoder</th><th>coefficients or weights</th><th>test error</th></tr>
+      <tr><td>POD alone</td><td>–</td><td>{{v:w.p2}}%</td></tr>
+      <tr><td>polynomial, \(p=2\)</td><td>60</td><td>{{v:w.q2}}%</td></tr>
+      <tr><td>polynomial, \(p=3\)</td><td>100</td><td>{{v:w.q3}}%</td></tr>
+      <tr><td>polynomial, \(p=4\)</td><td>150</td><td>{{v:w.q4}}%</td></tr>
+      <tr><td>autoencoder, median</td><td>252</td><td>{{v:w.e2}}%</td></tr></table>
+    <p><b>Here the network is not needed.</b> Every state of this flow has its own place in the plane of \(a_1\) and \(a_2\), because both turn with the phase and grow with the strength of the shedding. The rest follows by a smooth function, and a polynomial is one.</p>
+    <p><b>When it is worth its cost.</b> If two different states share the same \(a_1,a_2\), no function of these two can tell them apart. The encoder of a network looks for better codes. With more codes a polynomial also gets many terms: with 10 codes and \(p=4\) there are 1001 for each \(j\).</p>
+  </div><aside><p>Even snapshots for training, odd ones for the test, as before. The error includes all that the 12 modes miss.</p><p>With \(p=2\) this is called a quadratic manifold (R. Geelen, S. Wright and K. Willcox 2023).</p></aside></div>
+  <div class="key">
+    <h3>To remember</h3>
+    <p>Try the simplest decoder that could work before you train a network.</p>
+  </div>
+</section>
+
 <section class="page" id="n-explore" data-title="See it change">
   <h2>See it change</h2>
   {{fig:live}}
@@ -299,6 +320,7 @@
     <li><b>Playground:</b> <a href="../playgrounds/two-numbers.html">a wake from two numbers</a>: move the code and see the flow.</li>
     <li><b>Colab notebook:</b> <a href="{{notebook}}">Autoencoders in PyTorch</a>, with the linear case, the wake, and the network trained on the beginning only.</li>
     <li>P. Baldi and K. Hornik, “Neural networks and principal component analysis: Learning from examples without local minima,” <i>Neural Networks</i> 2, 1989.</li>
+    <li>R. Geelen, S. Wright and K. Willcox, “Operator inference for non-intrusive model reduction with quadratic manifolds,” <i>Computer Methods in Applied Mechanics and Engineering</i> 403, 2023.</li>
     <li>T. Murata, K. Fukami and K. Fukagata, “Nonlinear mode decomposition with convolutional neural networks for fluid dynamics,” <i>Journal of Fluid Mechanics</i> 882, 2020.</li>
     <li>K. Lee and K. T. Carlberg, “Model reduction of dynamical systems on nonlinear manifolds using deep convolutional autoencoders,” <i>Journal of Computational Physics</i> 404, 2020.</li>
     <li>K. Champion, B. Lusch, J. N. Kutz and S. L. Brunton, “Data-driven discovery of coordinates and governing equations,” <i>PNAS</i> 116, 2019.</li>

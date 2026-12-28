@@ -215,7 +215,7 @@
   {{fig:lean}}
   <div class="r"><div>
     <p>The wake leans to one side for twenty to thirty time units, and then to the other. Behind blunt bodies near a wall this is known as <b>bistability</b>: two mirrored states, each stable for a while, and rare switches between them.</p>
-    <p>K. Xu, X. Su and others (2024) studied it for a generic ship with large-eddy simulations and wind-tunnel tests, at a Reynolds number of \(8\times10^4\) with the width of the ship. In a simulation of more than 1100 time units (width divided by \(U\)) they saw seven switches. With a rounded front of the superstructure it hardly switched at all, and the flow reattached later.</p>
+    <p>K. Xu, X. Su and others (2024) studied it for a generic ship with large-eddy simulations and wind-tunnel tests, at a Reynolds number of \(8\times10^4\) with the width of the ship. In a simulation of more than 1100 time units (height of the superstructure over \(U\)) they saw seven switches. With a rounded front of the superstructure it hardly switched at all, and the flow reattached later.</p>
     <h3>What follows for averages</h3>
     <p>If the signal has the integral time scale \(T_i\), the mean over the time \(T\) has the standard error</p>
     {{eq:err}}
@@ -242,7 +242,7 @@
       <li><b>Hybrid methods</b>, such as detached-eddy simulation, use RANS in the thin layers at the walls and large-eddy simulation in the wake. Many airwakes for flight simulators have been computed this way.</li>
     </ul>
     <h3>The simulation of this section</h3>
-    <p>We used a lattice Boltzmann method with a recursive regularized collision model on 19 velocities and the Smagorinsky model with \(C_s=0.12\). The mesh is uniform, with 12 cells per \(H\) and no refinement at the walls. The box is \(28H\) long, \(14H\) wide and \(7H\) high. The mean was taken over 130 time units \(H/U\) after 40 for the start.</p>
+    <p>We used a lattice Boltzmann method with a recursive regularized collision model on 19 velocities and the Smagorinsky model with \(C_s=0.12\). The mesh is uniform, with 12 cells per \(H\) and no refinement at the walls. The box is \(28H\) long, \(14H\) wide (\(20H\) for wind from 30° and 45°) and \(7H\) high. The mean was taken over 130 time units \(H/U\) after 40 for the start.</p>
     <p>Its limits:</p>
     <ul>
       <li>12 cells per \(H\) resolve eddies down to about \(H/3\). The shear layer directly behind the edge is too thick. With 8 cells \(x_r\) is \(3.2\,H\), with 16 cells \({{v:xrf}}\,H\) instead of {{v:xr}}.</li>

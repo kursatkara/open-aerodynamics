@@ -24,7 +24,8 @@
         { say: 'Now choose a damping and a width that keep the acceleration below 0.1 m/s² for all winds up to 45 m/s. People feel less than this.', set: { ...BASE, U: 45, z: 2 } }
       ]
     },
-    limits: [{ when: (v, f) => f.out.lean > f.out.y, say: (v, f) => `At ${fx(v.U, 0)} m/s the vortices are not the main load. The mean wind alone pushes the roof ${fx(f.out.lean, 2)} m downwind, and gusts, which are left out, move it further. The sway of ${fx(f.out.y, f.out.y < 0.1 ? 3 : 2)} m is only the part across the wind.` }],
+    limits: [{ when: (v, f) => f.out.y > 0.03 * v.b && f.out.y >= f.out.lean, say: (v, f) => `The sway is ${fx(100 * f.out.y / v.b, 0)}% of the width. From a few percent on the motion organizes the vortices and they push harder: lock-in, which this estimate leaves out. The number says that this wind is dangerous for such a tower. It is not a value for a design.` },
+      { when: (v, f) => f.out.lean > f.out.y, say: (v, f) => `At ${fx(v.U, 0)} m/s the vortices are not the main load. The mean wind alone pushes the roof ${fx(f.out.lean, 2)} m downwind, and gusts, which are left out, move it further. The sway of ${fx(f.out.y, f.out.y < 0.1 ? 3 : 2)} m is only the part across the wind.` }],
     make(f, v) {
       const S = solve(v), D = lean(v), O = v.ref && solve(v.ref), s = 56, cx = 190, cy = 330, st = BLUFF.SHAPES[FORM[v.s]].st, lam = 0.8 * s / st, off = min(46, 160 * S.y / v.b * 3) * sin(2 * PI * (v.t - 0.25)), top = cy + off;
       f.text(60, 40, 'From above', { at: 0, size: 30 }).text(60, 72, `the wind at the roof, ${fx(v.U, 0)} m/s`, { at: 0, size: 24 });
