@@ -59,6 +59,21 @@
     </div>
     <div class="space"><span>Draw the section, the local wind and the lift</span></div>
   </div>
+  <p class="foot">Aspect ratio \(A\!R=b^2/S\). With an elliptic load \(\alpha_i=C_L/(\pi A\!R)\)</p>
+</section>
+
+<section class="slide" id="s-example1" data-title="Example 1">
+  <h2>Example 1: one section of a wing</h2>
+  <p>\(V_\infty=70\) m/s at sea level, \(c=1.6\) m, \(\alpha=5^\circ\), \(w=1.1\) m/s. The airfoil has a lift slope of \(2\pi\) and \(\alpha_{L=0}=-1.5^\circ\). Find \(\alpha_i\), \(c_l\), \(L'\) and \(D_i'\).</p>
+  <div class="c2 w">
+    <div>
+      {{eq:angles}}
+      <div class="eq">\[ c_l=2\pi\,(\alpha_{\text{eff}}-\alpha_{L=0}) \]</div>
+      {{eq:tilt}}
+    </div>
+    <div class="space"><span>Solution</span></div>
+  </div>
+  <p class="foot">Answers: \(\alpha_i={{v:e1.ai}}^\circ\), \(c_l={{v:e1.cl}}\), \(L'={{v:e1.L}}\) N/m, \(D_i'={{v:e1.D}}\) N/m. The steps are in the notes.</p>
 </section>
 
 <section class="page" id="n-explore" data-title="See it change">
@@ -181,6 +196,20 @@
   {{fig:ground}}
 </section>
 
+<section class="slide" id="s-example4" data-title="Example 4">
+  <h2>Example 4: just before landing</h2>
+  <p>\(W=60\) kN, \(b=15\) m, \(V_\infty=55\) m/s at sea level, wing 1.5 m above the runway. Compare \(D_i\) with that far from the ground.</p>
+  <div class="c2 w">
+    <div>
+      <div class="eq">\[ D_i=\frac{L^2}{\pi q_\infty b^2},\qquad G=2h \]</div>
+      {{eq:ground}}
+      {{eq:prandtl}}
+    </div>
+    <div class="space"><span>Solution</span></div>
+  </div>
+  <p class="foot">Answers: far away \(D_i={{v:e4.D}}\) N, \(\sigma={{v:e4.s}}\), near the ground \(D_i={{v:e4.g}}\) N. The steps are in the notes.</p>
+</section>
+
 <section class="page" id="n-farwake" data-title="Graduate: drag from the wake">
   <p class="eyebrow">Graduate</p>
   <h2>Drag from the wake</h2>
@@ -238,6 +267,7 @@
   <p class="eyebrow">Graduate</p>
   <h2>The upwash of the neighbor</h2>
   {{fig:formation}}
+  <p class="foot">Two wings: \(D_{i,\text{total}}=2D_i\,(1+\sigma)\), with \(\sigma<0\) side by side</p>
 </section>
 
 <section class="slide" id="s-summary" data-title="Summary">

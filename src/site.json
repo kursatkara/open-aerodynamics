@@ -2557,6 +2557,11 @@
       "For each question a model, what it needs, where it holds, what it cannot say, and the next better one. With a table of units."
     ],
     [
+      "Gas Tables",
+      "tables.html",
+      "Isentropic flow, normal shocks and the Prandtl–Meyer function for air, to read here or to print for an exam."
+    ],
+    [
       "For Instructors",
       "teach.html",
       "How to use the site in a course: two plans by weeks, one lecture with a section, homework, and how to reuse the slides."
