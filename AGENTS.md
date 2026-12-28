@@ -209,6 +209,8 @@ For people and AI agents who edit this repository.
 - What is kept beside marks (`+values`, `+pages`) comes together entry by entry with what another tab or a backup holds: the later change of each
   answer, figure or page counts (`Ink.merges` in `reader.js`). A new thing to keep needs its time in `at`. `check-keep.js` tests this.
 - Names in storage begin with `oa-` or `open-aerodynamics`: other sites share the address github.io.
+- `tools/credit.js` puts the credit on the PDFs when they are printed: one line on every page and slide, and the reference with the license on the last page of the notes. The website
+  itself does not change. `credit` in `make-notebook.py` writes the same as the last cell of every notebook. The wording is the same in both: change both.
 - The PDFs are made at build time. `docs/assets/<slug>.map.json` says where each block is in them, and `export.js` lays marks over them.
 - Leave at least 22 units free at the bottom of a page, because Safari breaks some lines elsewhere (`check-pages.js` tests this).
 

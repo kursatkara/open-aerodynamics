@@ -6,6 +6,7 @@ that fails stops here.
     python3 tools/make-notebook.py [section ...]      without a name: all of them
 """
 import importlib.metadata as im
+import json
 import pathlib
 import sys
 
@@ -13,6 +14,18 @@ import nbformat
 from nbclient import NotebookClient
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+SITE = json.loads((ROOT / "src" / "site.json").read_text(encoding="utf-8"))
+
+
+def credit(slug):
+    """The last cell of every notebook: how to cite it, and the licenses."""
+    title = next(s["title"] for p in SITE["parts"] for s in p.get("sections", []) if s["slug"] == slug)
+    number, day = SITE["version"][:2]
+    return f"""---
+
+**To cite:** Kara, Kursat. “{title},” Python notebook. In *{SITE["name"]}*, version {number}, {day[:4]}. {SITE["base"]}learn/{slug}.html
+
+**License:** text and figures [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), code [MIT]({SITE["repo"]}/blob/{SITE["branch"]}/LICENSE), unless a credit says otherwise. You may share and adapt them if you give credit, link to the license and say what you changed."""
 
 
 def make(source):
@@ -25,6 +38,7 @@ def make(source):
         cells.append(nbformat.v4.new_code_cell(text.strip("\n")))
 
     exec(compile(source.read_text(encoding="utf-8"), str(source), "exec"), {"md": md, "code": code, "ROOT": ROOT})
+    md(credit(source.stem))
     nb = nbformat.v4.new_notebook(cells=cells, metadata={
         "kernelspec": {"display_name": "Python 3", "language": "python", "name": "python3"},
         "language_info": {"name": "python"}, "colab": {"provenance": [], "toc_visible": True}})
