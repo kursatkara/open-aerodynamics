@@ -64,7 +64,7 @@ For people and AI agents who edit this repository.
 - `src/terms.json`: everyday words and abbreviations for the search, each with one sentence and the page that explains it. The page is `<slug>#<page>`, `start/<slug>#<page>` or `models`. A new section adds its terms.
   `docs/assets/search-text.js` holds the text of all pages and is loaded after the titles.
 - `find.js` ranks the pages for a question. When no page has all the words, the pages with the rarest of them come next, and the reader is told so; an unknown
-  word is replaced by the nearest known one. `tools/check-search.js` tests it with the questions in `tools/search-questions.json`: add a question there when a
+  word is replaced by the nearest known one. "A plane" is read as "an airplane", "plane flow" is not. `tools/check-search.js` tests it with the questions in `tools/search-questions.json`: add a question there when a
   reader does not find something. Symbols (γ, ρ) are names in `terms.json`; other spellings are in `ALSO` in `find.js`.
 - The line "In the … path" on a section (`inPath` in `build.js`) comes from `paths`. Single letters that act on a page have to respect `keys` in `oa-look`, the
   switch in Appearance.
@@ -87,6 +87,8 @@ For people and AI agents who edit this repository.
 - `version` in `site.json` and `CITATION.cff` name the same release. Change both.
 - `progress.js` keeps solved problems and finished sections under `oa-progress`. The study time is an estimate (`hours` in `build.js`).
 - On a phone the figure of a playground fits the screen, and `enlarge` in `playground.js` draws its labels larger where there is room.
+- On a phone a figure in the notes fits the screen as well. `Phone` in `reader.js` draws its labels up to 12 px high where there is room, one size along an axis and in a table, and adds the button "Larger figure".
+- `src/templates/what-now.html` is the page after "Start here". `{{f:playground|name=value|result}}` is a result that `build.js` computes with the playground: never type one.
 - `review` of a path in `site.json`: a page after its last section, `docs/paths/<slug>.html`, from `src/reviews/<slug>/`. `build.js` makes it like a section
   "Start here" (`S.review`), so pen, progress, backup and PDF work, and what readers do is kept under its slug. `practice.json` is that of a section, with
   `uses` in each problem: the pages it needs, which the build names only in the solution. The problems stand in no order of topics, and no title or text may
@@ -112,6 +114,9 @@ For people and AI agents who edit this repository.
   readers' answers are stored under it. Add new problems at the end. A solution opens after one attempt, or with "Show the solution anyway".
 - `answer.js` accepts a whole number in the usual ways of writing (1.2e-3, 1.2 × 10⁻³, 3/4, decimal comma) with the unit of its field or none, and
   names a wrong sign, power of ten or angle unit. `check-answers.js` tests it with every answer of the site.
+- `slips` of an answer in `practice.json`: `[[value, "words"]]`, the values that a typical wrong method gives, with the reply. `check-answers.js` calculates each of them again. The reply names every
+  field in words ("First answer: correct."). A value that is close is told to be rounded too far (`close` in `answer.js`).
+- `tools/speak.js` turns the TeX of a label into words for screen readers. The build stops at a command that it does not know: add it there.
 - `check-playgrounds.js` holds the tests for what a playground or a drawing says at a limit (nozzle regimes, level flight, short records, the ground,
   drawings in proportion). Values at a limit are computed, never typed as a rounded number. A largest value in one record is not a safety limit: say so.
 - Under every playground stands its text: the model line of `terms()`, what it leaves out and what it was compared with (`src/playgrounds/text.json`,

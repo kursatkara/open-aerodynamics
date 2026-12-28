@@ -80,6 +80,17 @@
   ["thin airfoil theroy","learn/thin-airfoil-theory"],
   ["thin aerofoil theory","learn/thin-airfoil-theory"],
   ["reynolds nubmer","learn/similarity-and-atmosphere#n-numbers"],
+  ["why does a plane stall","learn/real-airfoils#n-stall"],
+  ["how does a plane fly","start/why-a-wing-lifts"],
+  ["p0","learn/isentropic-flow#n-energy"],
+  ["T2/T1","learn/normal-shock-waves#n-idea"],
+  ["equation sheet","paths/mae-3293-review#n-sheet1"],
+  ["formula sheet","paths/mae-3293-review#n-sheet1"],
+  ["take-off speed","learn/delta-wings-and-high-lift#n-landing"],
+  ["take off speed","learn/delta-wings-and-high-lift#n-landing"],
+  ["stall speed","learn/delta-wings-and-high-lift#n-landing"],
+  ["plane flow","learn/elementary-flows"],
+  ["what now","start/what-now"],
   ["swept wing","learn/vortex-lattice-and-swept-wings#n-sweep"]
  ]
 }

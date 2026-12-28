@@ -6,7 +6,7 @@
     "solution": "<p>\\(\\alpha=3^\\circ=0.05236\\) rad, so \\(c_l=2\\pi(0.05236)={{v:p1.cl}}\\). The dynamic pressure is \\(\\tfrac12(1.225)(40)^2={{v:p1.q}}\\) Pa.</p><p>\\(L'={{v:p1.q}}(1.2)({{v:p1.cl}})=\\mathbf{{{v:p1.L}}}\\) N/m.</p><p>\\(M'_{\\text{LE}}={{v:p1.q}}(1.2)^2(-{{v:p1.cl}}/4)=\\mathbf{{{v:p1.M}}}\\) N·m/m, nose-down.</p>" },
   { "title": "The angle for a given lift",
     "text": "<p>A thin cambered airfoil has a zero-lift angle of \\(-2.4^\\circ\\). At which angle of attack is \\(c_l=0.8\\), and what is \\(c_l\\) at \\(\\alpha=0\\)?</p>",
-    "parts": [{"label": "\\(\\alpha\\)", "unit": "°", "ans": 4.895, "tol": 0.01}, {"label": "\\(c_l\\) at \\(\\alpha=0\\)", "unit": "", "ans": 0.2632, "tol": 0.01}],
+    "parts": [{"label": "\\(\\alpha\\)", "unit": "°", "ans": 4.895, "tol": 0.01,"slips":[[7.2951,"This is the angle above the zero-lift angle. Add the zero-lift angle, with its sign."]]}, {"label": "\\(c_l\\) at \\(\\alpha=0\\)", "unit": "", "ans": 0.2632, "tol": 0.01}],
     "hints": ["The lift curve is a straight line with the slope \\(2\\pi\\) per radian that passes through zero at \\(\\alpha_{L=0}\\)."],
     "solution": "<p>From \\(c_l=2\\pi(\\alpha-\\alpha_{L=0})\\), the angle above the zero-lift angle is \\(0.8/(2\\pi)=0.1273\\text{ rad}={{v:p2.d}}^\\circ\\). So \\(\\alpha={{v:p2.d}}^\\circ-2.4^\\circ=\\mathbf{{{v:p2.a}}}^\\circ\\).</p><p>At \\(\\alpha=0\\), \\(c_l=2\\pi(2.4^\\circ)(\\pi/180^\\circ)=\\mathbf{{{v:p2.cl0}}}\\).</p>" },
   { "title": "How much lift ahead of the quarter chord?",

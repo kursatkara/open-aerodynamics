@@ -110,8 +110,10 @@
   "term": "Stall",
   "also": [
    "stalling",
-   "stall speed",
-   "why does a wing stall"
+   "why does a wing stall",
+   "why does an airplane stall",
+   "why does an airfoil stall",
+   "why do airplanes stall"
   ],
   "says": "The end of the rise of lift with the angle of attack, because the flow separates from the upper side.",
   "at": "real-airfoils#n-stall"
@@ -410,7 +412,13 @@
   "also": [
    "shock waves",
    "shockwave",
-   "normal shock"
+   "normal shock",
+   "p2 p1",
+   "t2 t1",
+   "rho2 rho1",
+   "m1",
+   "m2",
+   "p2 p1 across a shock"
   ],
   "says": "A very thin region in which a supersonic flow slows down and its pressure jumps up.",
   "at": "normal-shock-waves#n-idea"
@@ -683,5 +691,62 @@
   ],
   "says": "A table that turns SI units into US units, for density, pressure, loading, heat flux and speed.",
   "at": "models#units"
+ },
+ {
+  "term": "Total pressure",
+  "also": [
+   "p0",
+   "p 0",
+   "po",
+   "pt",
+   "stagnation pressure",
+   "p02 p01",
+   "p0 p",
+   "p p0"
+  ],
+  "says": "The pressure that the air would have if it were brought to rest without losses. A shock wave and friction lower it.",
+  "at": "isentropic-flow#n-energy"
+ },
+ {
+  "term": "Total temperature",
+  "also": [
+   "t0",
+   "t 0",
+   "tt",
+   "stagnation temperature",
+   "t0 t",
+   "t t0"
+  ],
+  "says": "The temperature that the air would have if it were brought to rest without heat transfer. It stays the same through a shock wave.",
+  "at": "isentropic-flow#n-energy"
+ },
+ {
+  "term": "Stall speed",
+  "also": [
+   "take-off speed",
+   "takeoff speed",
+   "take off speed",
+   "landing speed",
+   "approach speed",
+   "minimum speed",
+   "lowest speed",
+   "slowest speed",
+   "vs",
+   "vstall"
+  ],
+  "says": "The lowest speed of level flight. The wing then works at its largest lift coefficient. Airplanes take off and land a little faster than this.",
+  "at": "delta-wings-and-high-lift#n-landing"
+ },
+ {
+  "term": "Zero-lift drag",
+  "also": [
+   "cd0",
+   "cd 0",
+   "parasite drag",
+   "parasitic drag",
+   "drag at zero lift"
+  ],
+  "says": "The part of the drag that does not depend on the lift: friction and the pressure drag of the shape.",
+  "at": "lifting-line-theory#n-level"
  }
 ]

@@ -146,7 +146,7 @@ figure svg text{font-family:var(--f-body)}
 .page .quiz{gap:5px}.page .quiz+.quiz{padding-top:8px;margin-top:0}.page .picks{gap:5px}@media (min-width:700px){.page .picks button{min-height:29px;padding:3px 12px}}.rep{min-height:44px;font-size:15.5px;line-height:22px}[id^=bTry]{position:absolute;z-index:6;margin:-6px 0 0 8px;height:30px}
 .words th[scope=row]{font:inherit;color:inherit;font-weight:600}table.words td:last-child{font-family:inherit}
 /* on a phone the drawings of "Start here" fit the screen, with larger labels; without the switch to the slides the bar needs one row */
-@media (max-width:699px){body.begin .bar{flex-wrap:nowrap;gap:4px 6px}:root:has(body.begin){--bar:52px!important}.begin .page figure>svg{min-width:0!important}.begin .flab,.begin .axlab,.begin .tick{font-size:19px}}
+@media (max-width:699px){body.begin .bar{flex-wrap:nowrap;gap:4px 6px}:root:has(body.begin){--bar:52px!important}}
 
 .photo{margin:0}.photo img{display:block;width:100%;height:430px;object-fit:cover}@media (max-width:699px){.photo img{height:auto}}
 
@@ -283,7 +283,7 @@ body[data-dock=t] .tune{top:calc(var(--bar) + var(--th,54px) + 20px)}body[data-d
   #notes,.reader #notes{padding:0;height:auto!important}#roll{width:auto;transform:none!important;margin:0!important}#roll .sheet+.sheet{margin:0}
   .page,body.flow .page{position:static;width:auto;height:auto;padding:26px 16px;box-shadow:none;border-bottom:1px solid var(--line);overflow:visible}
   .page .r,.page .pair,.page .pair:has(>figure:first-child),.keyeq,.keyeq.all,.facts div{grid-template-columns:minmax(0,1fr)}.keyeq.all{font-size:14px}.page.tight{padding-left:16px;padding-right:16px}
-  .page figure{overflow-x:auto}.page figure>svg{min-width:600px}.page .pair figure>svg{min-width:0;max-width:400px}.page .rail{height:auto;flex-direction:column;align-items:stretch;gap:8px}
+  .page .pair figure>svg{max-width:400px}.bigger{align-self:flex-start;font-size:13px}.scroll{overflow-x:auto;border:1px solid var(--line)}.scroll>svg{display:block;width:var(--w);max-width:none!important;height:auto}.page .rail{height:auto;flex-direction:column;align-items:stretch;gap:8px}
   .page .eq,.page table{overflow-x:auto;max-width:100%}.page .eq{justify-content:safe center;padding-right:0}.page .eq:has(.no){padding-right:32px}.slide .eq:has(.no){padding-right:64px}
 .eq .no{position:static;margin-left:14px}
   .page table{display:block}.page .lines{display:none}.pfoot,.marks,.pad,#live{display:none!important}.fb{height:auto;min-height:22px}
