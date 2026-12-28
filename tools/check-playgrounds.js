@@ -29,6 +29,12 @@ const TESTS = {
   'pitot-tube-venturi': async ({ marks }) => {
     const h = async v => (await marks(v)).filter(m => m.c === 'water' || (m.o && m.o.c === 'water')).map(m => m.pts[0][1] - m.pts[m.pts.length - 1][1]), a = await h({ V: 10 }), b = await h({ V: 20 }), c = await h({ V: 40 }); ok(a.length === 2, 'two tubes');
     [0, 1].forEach(i => { near(b[i] / a[i], 4, 0.08, 'height of the water, 20 and 10 m/s'); near(c[i] / b[i], 4, 0.08, 'height of the water, 40 and 20 m/s'); }); (await h({ V: 40, r: 0.35, x: 0.5, rho: 1.3 })).forEach(q => ok(q > 60 && q <= 260, `height of the water ${q}`)); },
+  // the axis of the plot along the plate: 0 to 1 where no heat flows, and never a row of zeros
+  'high-speed-plate': async ({ marks, say }) => {
+    const axis = async v => (await marks({ plot: 'Heat flux', ...v })).filter(m => /^−?[\d.]+$/.test(m.text) && m.x > 1070 && m.x < 1172 && m.y > 540 && m.y < 800).map(m => m.text);
+    for (const [v, l] of [[{}, 5], [{ wall: 'Given temperature', Tw: 100 }, 5], [{ wall: 'Given temperature', Tw: 272.6 }, 5], [{ wall: 'Given temperature', Tw: 400 }, 5]]) { const t = await axis(v); ok(t.length > 1 && t.every(q => q.length <= l), `heat flux, ${JSON.stringify(v)}: marks ${t.join(' ')}`); }
+    ok((await axis({})).join(' ') === '0.0 0.5 1.0', 'axis of an insulated wall'); ok(/zero: the wall is insulated/.test(await say({ plot: 'Heat flux' })), 'no word on the insulated wall'); },
+  'flat-plate': async ({ say }) => ok(/zero: wall as warm as the stream/.test(await say({ plot: 'Heat flux', dT: 0 })), 'no word on a wall without heat'),
   'two-rotors': async ({ marks }) => {
     for (const [x, y] of [[2, 0], [0, 2], [1.2, 1.6], [4, 3], [0, 0]]) { const l = (await marks({ x, y, z: 0.5 })).filter(m => m.pts && m.pts.length > 20).map(m => { const X = m.pts.map(p => p[0]), Y = m.pts.map(p => p[1]), [a, b, c, d] = [Math.min(...X), Math.max(...X), Math.min(...Y), Math.max(...Y)]; return { x: (a + b) / 2, y: (c + d) / 2, w: b - a, h: d - c }; }).filter(q => q.y > 560 && Math.abs(q.w - q.h) < 1.5 && q.x < 700);
       ok(l.length === 2, `two circles: ${l.length}`); if (l.length === 2) { near(Math.hypot(l[0].x - l[1].x, l[0].y - l[1].y) / (l[0].w / 2), Math.hypot(x, y), 0.03, `rotors at ${x}, ${y}`); ok(l.every(q => q.y - q.h / 2 > 570 && q.y + q.h / 2 < 850), `the rotors at ${x}, ${y} leave their place`); } } }

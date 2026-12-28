@@ -38,7 +38,7 @@
     "title": "A pilot in a gust", "level": "challenge",
     "graduate": true,
     "text": "<p>A helicopter has \\(\\tau=1.4\\) s. The pilot holds the height with \\(\\omega_c=1\\) rad/s and \\(\\zeta=0.7\\). A vertical gust has the amplitude 1 m/s and the frequency 0.3 Hz. Find the amplitudes of the height and of the commanded acceleration \\(\\omega_c^2h+2\\zeta\\omega_c\\dot h\\).</p>",
-    "parts": [{ "label": "\\(\\hat h\\)", "unit": "m", "ans": 0.1509, "tol": 0.02 }, { "label": "command", "unit": "m/s²", "ans": 0.4259, "tol": 0.02 }],
+    "parts": [{ "label": "\\(\\hat h\\)", "unit": "m", "ans": 0.1509, "tol": 0.02 }, { "label": "Command", "unit": "m/s²", "ans": 0.4259, "tol": 0.02 }],
     "hints": ["\\(\\omega=2\\pi f\\)", "The command has the amplitude \\(\\hat h\\sqrt{\\omega_c^4+(2\\zeta\\omega_c\\omega)^2}\\)."],
     "solution": "<p>\\(\\omega={{v:q6.w}}\\) rad/s. The real part of the denominator is \\({{v:q6.re}}\\), the imaginary part \\({{v:q6.im}}\\).</p><div class=\"eq\">\\[ \\hat h=\\frac{1/1.4}{\\sqrt{2.55^2+3.99^2}}=\\mathbf{ {{v:q6.h}} }\\text{ m},\\qquad\\hat h\\sqrt{1+(1.4\\,\\omega)^2}=\\mathbf{ {{v:q6.c}} }\\text{ m/s}^2 \\]</div><p>The helicopter moves by 15 cm only, but the pilot commands more than half of the acceleration \\(\\hat w/\\tau=0.71\\) m/s² of the gust.</p>"
   }

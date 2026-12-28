@@ -195,6 +195,9 @@ For people and AI agents who edit this repository.
 - A section that shows a simulation of our own has one box or aside “How this was computed”: that it is no measurement, grid, domain, start, average,
   standard error, second grid, comparison with a measurement, code. What was not done or not recorded is said so. Other pages link to it.
   `tools/numbers/trusting-a-simulation.js` compares these boxes with the commands in `tools/les` and `tools/ship`.
+- Capitals: titles of sections and playgrounds in Title Case, also where another page links to them by name; headings of pages, labels and table
+  headers begin with a capital and go on in lowercase; "Example 2" for a numbered example. Names of persons keep their capital (Pitot, Mach, Kelvin’s theorem).
+  A temperature is "in K", not "in kelvin". Only descriptions for screen readers spell units out.
 - Simple, exact words: name the flow, the method and the quantity. State the assumptions and where a theory fails. No advertising.
 - Text size and font are the same for every reader, because marks have to stay on their words. A design changes colors and paper only.
   Inside a figure `--accent` is always the orange of the main result. `check-tools.js` tests the contrast of every design.

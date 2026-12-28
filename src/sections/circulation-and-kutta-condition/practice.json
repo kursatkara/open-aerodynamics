@@ -36,7 +36,7 @@
     "solution": "<p>\\(d\\Gamma/dt=-\\tfrac12(50)^2(0.98^2-0.90^2)=\\mathbf{{{v:p7.r}}}\\) m²/s².</p><p>In 5 ms, \\(\\Delta\\Gamma=\\mathbf{{{v:p7.d}}}\\) m²/s. An airfoil with \\(c=0.5\\) m and \\(c_l=1\\) has \\(\\Gamma={{v:p7.G}}\\) m²/s, so it loses about {{v:p7.d%}}% in the time the air needs for half a chord. The speeds at the edge would adjust as fast.</p>" },
   { "title": "Waiting for the lift", "level": "challenge", "graduate": true,
     "text": "<p>Use Jones’ approximation of Wagner’s function. Which fraction of its final lift does an airfoil have 3 chords after a sudden start, and after how many chords does it have 95%?</p>",
-    "parts": [{"label": "\\(L'/L'(\\infty)\\)", "unit": "", "ans": 0.81912, "tol": 0.01}, {"label": "distance", "unit": "chords", "ans": 13.148, "tol": 0.01}],
+    "parts": [{"label": "\\(L'/L'(\\infty)\\)", "unit": "", "ans": 0.81912, "tol": 0.01}, {"label": "Distance", "unit": "chords", "ans": 13.148, "tol": 0.01}],
     "hints": ["\\(s\\) counts half chords.", "For 95% the second exponential is negligible, but check it."],
     "solution": "<p>\\(s=6\\): \\(\\Phi=1-0.165e^{-0.273}-0.335e^{-1.8}=\\mathbf{{{v:p8.f}}}\\).</p><p>For large \\(s\\), \\(0.165e^{-0.0455s}=0.05\\) gives \\(s=26.2\\), or \\(\\mathbf{{{v:p8.n}}}\\) chords. The other term is \\(0.335e^{-7.9}=0.0001\\).</p>" },
   { "title": "Design: a cylinder in place of a sail", "level": "design",

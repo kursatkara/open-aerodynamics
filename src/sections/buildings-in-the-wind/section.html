@@ -4,7 +4,7 @@
   <div class="first">
   <p class="eyebrow">Atmospheric and urban wind</p>
   <h1>Buildings in the Wind</h1>
-  <dl class="facts"><div><dt>Level</dt><dd>Undergraduate, with two graduate pages.</dd></div><div><dt>Before you start</dt><dd><a href="wind-near-the-ground.html">Wind near the ground</a>: profile, gust. <a href="separation-and-drag-reduction.html">Separation</a>: blunt bodies.</dd></div><div><dt>Afterwards you can</dt><dd>name the vortices around a building, estimate the load on a window and on the foundation, find the wind speed that makes a tower sway, and say where it is windy at its foot.</dd></div></dl>
+  <dl class="facts"><div><dt>Level</dt><dd>Undergraduate, with two graduate pages.</dd></div><div><dt>Before you start</dt><dd><a href="wind-near-the-ground.html">Wind near the Ground</a>: profile, gust. <a href="separation-and-drag-reduction.html">Separation</a>: blunt bodies.</dd></div><div><dt>Afterwards you can</dt><dd>name the vortices around a building, estimate the load on a window and on the foundation, find the wind speed that makes a tower sway, and say where it is windy at its foot.</dd></div></dl>
   </div>
   <div class="r"><div>
     <h2>The idea</h2>
@@ -36,7 +36,7 @@
       <li><b>Wake.</b> Behind the building the air flows back. The point where the flow comes down to the ground again is the point of <b>reattachment</b>.</li>
     </ol>
     <table class="words">
-      <tr><th></th><th>our LES</th><th>published LES</th></tr>
+      <tr><th></th><th>Our LES</th><th>Published LES</th></tr>
       <tr><td>cells for the height \(h\)</td><td>{{v:c.n}}</td><td>32</td></tr>
       <tr><td>\(h/z_0\)</td><td>{{v:c.j}}</td><td>600</td></tr>
       <tr><td>stagnation point, \(z/h\)</td><td>{{v:c.s}}</td><td>0.73</td></tr>
@@ -167,7 +167,7 @@
     <h3>Example 5: how long must the run be?</h3>
     <p class="problem">\(b=25\) m, \(U_h=20\) m/s, \(St=0.10\). How many shedding cycles are in ten minutes? For an error of 5% in the rms value of the side force, with about 200 independent samples: how long?</p>
     <p>\(f=0.10(20)/25={{v:e5.f}}\) Hz: \(\mathbf{{{v:e5.n}}}\) cycles. If each cycle is one sample, 200 cycles are \(\mathbf{{{v:e5.t}}}\) minutes. At model scale 1:250 and 10 m/s, this is \(\mathbf{{{v:e5.m}}}\) s.</p>
-  </div><aside><p>The rms value of a Gaussian signal has the relative error \(1/\sqrt{2N}\) for \(N\) independent samples: 5% for \(N=200\). See <a href="trusting-a-simulation.html">trusting a simulation</a>.</p><p>\({{v:t.cyc}}\) cycles are in our record. So the height of the hill is not well known, its place is.</p></aside></div>
+  </div><aside><p>The rms value of a Gaussian signal has the relative error \(1/\sqrt{2N}\) for \(N\) independent samples: 5% for \(N=200\). See <a href="trusting-a-simulation.html">Trusting a Simulation</a>.</p><p>\({{v:t.cyc}}\) cycles are in our record. So the height of the hill is not well known, its place is.</p></aside></div>
 </section>
 
 <section class="page" id="n-simulate" data-title="Simulating one building">
@@ -176,7 +176,7 @@
   <div class="r"><div>
     <p>The Architectural Institute of Japan compared simulations with wind tunnels and field data, and wrote rules for steady RANS that many now use as a first check (Y. Tominaga and coworkers, 2008):</p>
     <table class="words">
-      <tr><th></th><th>rule</th><th>our cube</th><th>our tower</th></tr>
+      <tr><th></th><th>Rule</th><th>Our cube</th><th>Our tower</th></tr>
       <tr><td>blockage: frontal area over area of the domain</td><td>&lt; 3%</td><td>{{v:s.bc}}%</td><td>{{v:s.bt}}%</td></tr>
       <tr><td>free space to each side and above</td><td>\(5h\)</td><td>{{v:s.lc}}</td><td>{{v:s.lt}}</td></tr>
       <tr><td>space behind the building</td><td>\(10h\)</td><td>{{v:s.oc}}</td><td>{{v:s.ot}}</td></tr>
@@ -253,5 +253,5 @@
     <tr><td>\(f_s\), \(f_1\)</td><td>frequency of the vortices, natural frequency</td><td>\(St\), \(U_c\)</td><td>Strouhal number, critical speed</td></tr>
   </table>
   <h3>Go further</h3>
-  <ul class="refs"><li><b>Playground:</b> <a href="../playgrounds/the-tower-that-sways.html">the tower that sways</a>.</li><li><b>Colab notebook:</b> <a href="{{notebook}}">loads, sway, comfort, and the pressure around our cube</a>, with exercises.</li><li>H. C. Lim, T. G. Thomas and I. P. Castro, “Flow around a cube in a turbulent boundary layer: LES and experiment,” <i>Journal of Wind Engineering and Industrial Aerodynamics</i> 97, 2009.</li><li>Y. Tominaga and coworkers, “AIJ guidelines for practical applications of CFD to pedestrian wind environment around buildings,” <i>Journal of Wind Engineering and Industrial Aerodynamics</i> 96, 2008.</li><li>H. Mittal, A. Sharma and A. Gairola, “A review on the study of urban wind at the pedestrian level around buildings,” <i>Journal of Building Engineering</i> 18, 2018.</li><li>EN 1991-1-4, <i>Eurocode 1: Actions on structures, wind actions</i>, 2005.</li><li>J. D. Holmes and S. Bekele, <i>Wind Loading of Structures</i>, CRC Press, 2020.</li></ul>
+  <ul class="refs"><li><b>Playground:</b> <a href="../playgrounds/the-tower-that-sways.html">The Tower That Sways</a>.</li><li><b>Colab notebook:</b> <a href="{{notebook}}">loads, sway, comfort, and the pressure around our cube</a>, with exercises.</li><li>H. C. Lim, T. G. Thomas and I. P. Castro, “Flow around a cube in a turbulent boundary layer: LES and experiment,” <i>Journal of Wind Engineering and Industrial Aerodynamics</i> 97, 2009.</li><li>Y. Tominaga and coworkers, “AIJ guidelines for practical applications of CFD to pedestrian wind environment around buildings,” <i>Journal of Wind Engineering and Industrial Aerodynamics</i> 96, 2008.</li><li>H. Mittal, A. Sharma and A. Gairola, “A review on the study of urban wind at the pedestrian level around buildings,” <i>Journal of Building Engineering</i> 18, 2018.</li><li>EN 1991-1-4, <i>Eurocode 1: Actions on structures, wind actions</i>, 2005.</li><li>J. D. Holmes and S. Bekele, <i>Wind Loading of Structures</i>, CRC Press, 2020.</li></ul>
 </section>

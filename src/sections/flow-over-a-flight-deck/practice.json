@@ -9,7 +9,7 @@
   {
     "title": "From the wind tunnel to the ship", "level": "standard",
     "text": "<p>A model with the scale 1:100 stands in a wind tunnel at 10 m/s. The ship has a hangar of 6 m and meets a wind of 20 m/s. The turbulence above the deck has its peak at \\(St=0.22\\). Find the frequency on the ship and on the model.</p>",
-    "parts": [{ "label": "ship", "unit": "Hz", "ans": 0.7333, "tol": 0.01 }, { "label": "model", "unit": "Hz", "ans": 36.67, "tol": 0.01 }],
+    "parts": [{ "label": "Ship", "unit": "Hz", "ans": 0.7333, "tol": 0.01 }, { "label": "Model", "unit": "Hz", "ans": 36.67, "tol": 0.01 }],
     "hints": ["\\(f=St\\,U/H\\)", "The hangar of the model is 0.06 m high."],
     "solution": "<div class=\"eq\">\\[ f_s=0.22\\,\\frac{20}6=\\mathbf{ {{v:q2.s}} }\\text{ Hz},\\qquad f_m=0.22\\,\\frac{10}{0.06}=\\mathbf{ {{v:q2.m}} }\\text{ Hz} \\]</div><p>The model runs {{v:q2.r}} times as fast. The sensors must follow frequencies of several hundred hertz. \\(Re\\) is {{v:q2.R}} million on the ship and only {{v:q2.Rm}} thousand on the model. We rely on the sharp edges.</p>"
   },
@@ -39,7 +39,7 @@
     "title": "A finer mesh", "level": "warm-up",
     "graduate": true,
     "text": "<p>The cells of a large-eddy simulation become smaller by the factor 1.5 in all directions, with the same time of the flow. By which factors do the memory and the computing work grow?</p>",
-    "parts": [{ "label": "memory", "unit": "times", "ans": 3.375, "tol": 0.01 }, { "label": "work", "unit": "times", "ans": 5.0625, "tol": 0.01 }],
+    "parts": [{ "label": "Memory", "unit": "times", "ans": 3.375, "tol": 0.01 }, { "label": "Work", "unit": "times", "ans": 5.0625, "tol": 0.01 }],
     "hints": ["The time step is proportional to the size of the cells."],
     "solution": "<div class=\"eq\">\\[ 1.5^3=\\mathbf{ {{v:q6.c}} },\\qquad1.5^4=\\mathbf{ {{v:q6.w}} } \\]</div><p>This is why a mesh study usually ends after three meshes.</p>"
   }
