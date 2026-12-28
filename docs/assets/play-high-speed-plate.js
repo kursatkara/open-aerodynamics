@@ -19,6 +19,8 @@
      glide    the only values that a question or the tutorial changes little by little; the others are then set at once
      carry    (v, was) => v, for what depends on the values before, such as whether a tunnel has started
      still    true when there are no moving tracers
+     path     (v, set) => [{ set, s }], how a question or the tutorial goes from the values v to the values set, in place of glide
+     parts    the name of the number that is the strength of the chosen part, when the reader can add parts (f.parts)
      challenge  goals to reach: { ask, given, from, goals, hint, solution, then }; ask = the task in words, given = the names of the values that stay as they
               are, from = the values it begins with, where they differ from the first ones, goals(v, f) => [{ say, is, ok }] = each goal, the present
               value as text, and whether it is reached (from the numbers in f.out, never from the printed ones), hint = one step toward the method,
@@ -34,6 +36,10 @@
               or an object with the new values of several. Everything that it changes needs a visible control
      f.fields = [{ name, label, value, lo, hi, step, set(x) }]   number fields for what has no control of its own, such as the place of a point
               that is dragged; name is that of the hidden parameter, and the rest is taken from it unless given
+              tap = the values that a click on it sets, on = true for the chosen one
+     f.parts = { title, add, over, full, fullSays, list, none, items }     parts that the reader adds, chooses in the figure and deletes. add = [{ name, to(at) }]: the
+              new values, at the point at or at a free place; over(x, y) = whether a part can be there; full = no more can be added; items = [{ name, says, where,
+              label, on, at, value, lo, hi, step, set(x), pick, remove }] = each part, its strength as text and as a number, its place, and the values that choose or delete it
      f.fact(name, value)     a result for the table under the figure; rows() does it for its lines, and terms() keeps the model line
      f.tip = (x, y) => ({ title, tex, say, at })  the equation behind a point of the figure, with its numbers; null for nothing.
               shared/texmath.js sets tex, and knows the commands listed there
@@ -281,7 +287,7 @@ const Play = (function () {
     if (t.play && values && values.ref) { v.ref = read(values.ref); v.tag = values.tag === 'A' ? 'A' : 'B'; }      // a second case, to compare with
     const f = new Fig(held), note = t.make(f, v), warn = (t.limits || []).filter(l => l.when(v, f)).map(l => (typeof l.say === 'function' ? l.say(v, f) : l.say));
     const fields = (f.fields || []).map(q => { const p = t.params.find(p => p.name === q.name); return { lo: p.lo, hi: p.hi, step: p.step, whole: p.whole, value: v[q.name], set: x => ({ [q.name]: x }), ...q }; });
-    return { marks: f.m, note, v, held: f.next, flow: f.flow, tip: f.tip, handles: f.handles, facts: f.facts, model: f.model, warn, goals: t.play && t.play.challenge ? t.play.challenge.goals(v, f) : [], fields, data: f.data || [] };
+    return { marks: f.m, note, v, held: f.next, flow: f.flow, tip: f.tip, handles: f.handles, facts: f.facts, model: f.model, warn, goals: t.play && t.play.challenge ? t.play.challenge.goals(v, f) : [], fields, data: f.data || [], parts: f.parts };
   }
   // In place of a figure whose values the theory does not cover: a frame as large as the usual figure, with the values and the reason.
   function refuse(id, values, message, widthOf) {
@@ -354,7 +360,8 @@ const Play = (function () {
   // a table of f.data as the text of a CSV file
   const csv = (d, address) => [...d.about, ...(address ? ['case: ' + address] : []), 'Open Aerodynamics, K. Kara, Oklahoma State University. CC BY 4.0'].map(t => '# ' + t).concat(d.cols.join(','), d.rows().map(r => r.map(x => (isFinite(x) ? String(Number(x.toPrecision(8))) : '')).join(','))).join('\n') + '\n';
   const calc = { foil, shock, fan, nu: nuOf, mu, diamond, panels, machOf, areaRatio, pShock, mShock, p0Shock, turn: turnOf, betaMax: betaOf };
-  return { kit, calc, list, build, csv, refuse, value, words, add: t => list.push(t) };
+  const ANY = 'Select any part of the figure for the equation behind it.';      // the last sentence of the box above the figure
+  return { ANY, kit, calc, list, build, csv, refuse, value, words, add: t => list.push(t) };
 })();
 
 /* ---------- airfoils in incompressible flow: NACA 4-digit geometry, thin airfoil theory, a vortex panel method, the Joukowski airfoil ---------- */
@@ -544,9 +551,11 @@ const PLATE = (() => {
     const curve = (c, look) => { f.line(ys.map(y => A(c.u(y / 1000 / c.l), y)), { c: BLUE, w: 5, ...look }); f.line(ys.map(y => B(o.temp(c, y / 1000 / c.l), y)), { c: RED, w: 5, ...look }); };
     if (o.old) curve(o.old, OLD); if (o.more) o.more(A, B, ys); curve(h); f.line([A(0, h.y9 * 1000), A(1, h.y9 * 1000)], { c: BLUE, w: 2, dash: 'dot' }).text(140, A(0, h.y9 * 1000)[1] - 18, 'δ', { at: 0, size: 26, c: BLUE }); if (isFinite(h.yT)) f.line([B(t0, h.yT * 1000), B(t1, h.yT * 1000)], { c: RED, w: 2, dash: 'dot' }).text(992, B(t0, h.yT * 1000)[1] - 18, 'δ_T', { at: 1, size: 26, c: RED });
     // along the plate
-    const { name, unit, val, c = BLUE } = o.along, l = range(120, i => L * (0.004 + 0.996 * (i / 119) ** 2)), far = val(z(L), L), rise = abs(val(z(L / 4), L / 4)) < abs(far), most = rise ? abs(far) * 1.08 : abs(val(z(L * 0.03), L * 0.03)), sgn = far < 0 ? -1 : 1, H = f.reach(1, max(most, 1e-9)), q = nice(H / 3.5), yr = sgn > 0 ? [0, H] : [-H, 0], num = range(floor(H / q + 1e-9) + 1, i => sgn * i * q), P = f.axes({ x: 1180, y: 580, w: 330, h: 215, xr: [0, L], yr, xt: [0, L / 2, L], yt: num, dx: max(0, 1 - floor(log10(L) + 1e-9) + (L / 2 * 10 ** (1 - floor(log10(L) + 1e-9)) % 1 ? 1 : 0)), dy: max(0, -floor(log10(q) + 1e-9)), xl: '', yl: '', base: 0 });
+    const { name, c = BLUE } = o.along, l = range(120, i => L * (0.004 + 0.996 * (i / 119) ** 2)), least = 1e-6, none = abs(o.along.val(e)) < least, from = none && o.oldAlong ? o.oldAlong : z, size = q => abs(o.along.val(from(q)));
+    // where nothing flows the axis goes from 0 to 1, and a very small value gets the smaller unit, so that the axis never shows rounding errors or rows of zeros
+    const fine = o.along.fine && size(L) >= least && size(L) < 0.02 ? o.along.fine : null, unit = fine ? fine[0] : o.along.unit, val = q => o.along.val(q) * (fine ? fine[1] : 1), far = val(from(L)), rise = size(L / 4) < size(L), most = size(L) < least ? 1 : abs(val(from(rise ? L : L * 0.03))) * (rise ? 1.08 : 1), sgn = far < 0 && size(L) >= least ? -1 : 1, H = f.reach(1, max(most, 1e-9)), q0 = nice(H / 3.5), q = H / q0 < 2 ? nice(q0 / 2.5) : q0, yr = sgn > 0 ? [0, H] : [-H, 0], num = range(floor(H / q + 1e-9) + 1, i => sgn * i * q), P = f.axes({ x: 1180, y: 580, w: 330, h: 215, xr: [0, L], yr, xt: [0, L / 2, L], yt: num, dx: max(0, 1 - floor(log10(L) + 1e-9) + (L / 2 * 10 ** (1 - floor(log10(L) + 1e-9)) % 1 ? 1 : 0)), dy: max(0, -floor(log10(q) + 1e-9)), xl: '', yl: '', base: yr[0], zero: sgn < 0 });
     f.text(1120, 530, `${name}${unit ? ', ' + unit : ''}`, { at: 0, size: 26, c }).text(1345, 854, 'x, m', { size: 24 });
-    if (o.oldAlong) f.within(P, l.map(x => [x, val(o.oldAlong(x), x)]), yr[0], yr[1], OLD); f.within(P, l.map(q => [q, val(z(q), q)]), yr[0], yr[1], { c, w: 4 }); const y = val(h, x); if (y >= yr[0] && y <= yr[1]) f.dot(P(x, y), { c, w: 11 });
+    if (o.oldAlong) f.within(P, l.map(x => [x, val(o.oldAlong(x))]), yr[0], yr[1], OLD); f.within(P, l.map(q => [q, val(z(q))]), yr[0], yr[1], { c, w: 4 }); if (none && o.along.none) f.text(1345, 690, o.along.none, { at: 0.5, size: 22, c: GRAY }); const y = val(h); if (y >= yr[0] && y <= yr[1]) f.dot(P(x, y), { c, w: 11 });
     return { x, h, e, k, X, place: (px, y) => (y < WALL + 60 && px > X0 - 30 && px < X0 + W + 30 ? 'plate' : px < 560 && y > 430 ? 'velocity' : px < 1060 && y > 430 ? 'temperature' : px > 1105 && y > 515 ? 'along' : px > 1105 && y > 40 && y < 500 ? 'table' : ''), row: (y, y0) => Math.round((y - y0) / 40) };
   }
   Play.plates = { draw, sig, big, mm };
@@ -562,7 +571,7 @@ const PLATE = (() => {
     const at = x => { const R = sqrt(v.Re * 1e6 * x), l = x / R; return { S, x, l, R, Re: R * R, u: e => S.at(e)[0], T: e => S.at(e)[1], y9: S.d99 * l, yT: S.dT99 * l, ds: S.ds * l, th: S.th * l, cf: S.cf / R, tau: S.cf / R * q0, q: S.q / R * F, chi: v.M ** 3 * sqrt(S.Cw) / R }; };
     return (made[id] = { S, g, at, Tw: S.Tw * v.Te, Taw: S.Tad * v.Te, end: at(v.L) });
   }
-  const ALONG = { 'Friction': { name: 'Friction τ_w', unit: 'Pa', val: z => z.tau }, 'Heat flux': { name: 'Heat flux q_w', unit: 'kW/m²', val: z => z.q / 1000, c: RED }, 'Thickness': { name: 'Thickness δ', unit: 'mm', val: z => z.y9 * 1000 } };
+  const ALONG = { 'Friction': { name: 'Friction τ_w', unit: 'Pa', val: z => z.tau }, 'Heat flux': { name: 'Heat into the wall q_w', unit: 'kW/m²', val: z => z.q / 1000, fine: ['W/m²', 1000], c: RED }, 'Thickness': { name: 'Thickness δ', unit: 'mm', val: z => z.y9 * 1000 } };
   const A = { M: 4.5, Te: 61.584, Re: 5, wall: 'Insulated', Tw: 300, L: 0.4, s: 0.5, plot: 'Friction', cold: true }, COLD = PLATE.cold(PR);
   Play.add({
     id: 'high-speed-plate', name: 'High-speed plate', theory: { solve },
@@ -595,7 +604,7 @@ const PLATE = (() => {
     },
     make(f, v) {
       const Z = solve(v), G = v.ref && solve(v.ref), { S, g } = Z, x = v.s * v.L, warm = v.wall !== 'Insulated', peak = q => max(...q.S.T), top = max(peak(Z), G ? peak(G) : 0, 1.2), low = min(1, S.Tw, G ? G.S.Tw : 1), st = nice((top - min(low, 1)) / 4), t0 = low >= 0.999 ? 1 : 0, t1 = t0 + st * Math.ceil((top - t0) / st + 0.02);
-      const d = draw(f, v, Z.at, { along: ALONG[v.plot], span: () => [t0, t1, range(Math.round((t1 - t0) / st) + 1, i => t0 + i * st), max(0, -floor(Math.log10(st) + 1e-9))], first: 'Velocity u/u_e', second: 'Temperature T/T_e', temp: (c, e) => c.T(e), old: G && G.at(v.ref.s * v.ref.L), oldAlong: G && (q => G.at(q)), wall: S.Tw > 1 ? 'comp' : 'exp',
+      const d = draw(f, v, Z.at, { along: v.plot === 'Heat flux' ? { ...ALONG[v.plot], none: warm ? 'zero: T_w = T_{aw}' : 'zero: the wall is insulated' } : ALONG[v.plot], span: () => [t0, t1, range(Math.round((t1 - t0) / st) + 1, i => t0 + i * st), max(0, -floor(Math.log10(st) + 1e-9))], first: 'Velocity u/u_e', second: 'Temperature T/T_e', temp: (c, e) => c.T(e), old: G && G.at(v.ref.s * v.ref.L), oldAlong: G && (q => G.at(q)), wall: S.Tw > 1 ? 'comp' : 'exp',
         more: v.cold && !G ? (A, B, ys) => { const l = x / sqrt(v.Re * 1e6 * x); f.line(ys.map(y => A(COLD.at(y / 1000 / l)[0], y)), { c: GRAY, w: 3, dash: 'dash' }).text(330, 486, 'gray: constant density, same Re_x', { size: 22, c: GRAY }); } : null }), h = d.h; f.out = { h, hot: peak(Z) * v.Te };
       const facts = (Z, v) => { const h = Z.at(v.s * v.L); return [['Reynolds number Re_x', big(h.Re)], ['Speed u_e', sig(Z.g.ue) + ' m/s'], ['Pressure p', sig(Z.g.p / 1000) + ' kPa'], ['Thickness δ', mm(h.y9), BLUE], ['Displacement δ*', mm(h.ds)], ['Wall temperature T_w', fx(Z.Tw, 1) + ' K', RED], ['Recovery temperature T_{aw}', fx(Z.Taw, 1) + ' K'], ['Friction coefficient c_f', sig(h.cf * 1000) + ' × 10⁻³'], ['Friction τ_w', sig(h.tau) + ' Pa', BLUE], ['Heat into the wall q_w', v.wall === 'Insulated' ? 'none' : sig(h.q / 1000) + ' kW/m²', RED]]; };
       rows(f, 1120, 76, facts(Z, v), v, G && facts(G, v.ref));
@@ -896,13 +905,13 @@ const Find = (() => {
     const held = now.held; let marks, note; $('pg_bad').hidden = true;
     try {
       const b = Play.build(game.id, v, widthOf, held); marks = enlarge(b.marks, v, held); note = b.note;
-      Object.assign(now, { v: b.v, held: b.held, flow: b.flow || null, tip: b.tip || null, handles: b.handles || [], fields: b.fields, data: b.data, facts: b.facts, warn: b.warn, goals: b.goals, model: b.model, bad: false });
+      Object.assign(now, { v: b.v, held: b.held, flow: b.flow || null, tip: b.tip || null, handles: b.handles || [], fields: b.fields, data: b.data, facts: b.facts, warn: b.warn, goals: b.goals, model: b.model, parts: b.parts, bad: false });
     } catch (e) {
       if (!e.theory) { $('pg_bad').innerHTML = rich(e.message + ' The figure is unchanged.'); $('pg_bad').hidden = false; return false; }
       marks = Play.refuse(game.id, v, e.message, widthOf); note = e.message; Object.assign(now, { v, flow: null, tip: null, data: [], facts: [], warn: [], goals: now.goals.map(q => ({ ...q, is: 'no result here', ok: false })), bad: true });      // the handles stay, to go back
     }
     svg.innerHTML = marks.map(mark).join('') + now.handles.map(h => `<circle class="reach" data-name="${h.name}" cx="${r1(h.x)}" cy="${r1(h.y)}" r="${r1(reach())}"/>`).join('') + now.handles.map(h => `<circle class="grip${dragged === h.name ? ' on' : ''}" data-name="${h.name}" cx="${r1(h.x)}" cy="${r1(h.y)}" r="11"/>`).join('');
-    $('pg_note').innerHTML = rich(note); $('pg_note').classList.toggle('playbad', now.bad); now.note = note; tell(); sync(); goals(); settle(); if (tipAt) explain(tipAt); stir(); return true;
+    $('pg_note').innerHTML = rich(note); $('pg_note').classList.toggle('playbad', now.bad); now.note = note; tell(); sync(); goals(); settle(); if (tipAt) explain(tipAt); showBar(); stir(); return true;
   }
   const plain = v => { const o = { ...v }; delete o.ref; delete o.tag; return o; };
   function set(name, x) {             // one value, or an object of several
@@ -959,6 +968,44 @@ const Find = (() => {
 
   /* ---------- controls ---------- */
   const syncs = [];
+  /* Parts that the reader adds, such as sources and vortices: f.parts of the figure. Buttons above the figure add one (a click, or dragged to its place), a
+     list among the controls names those that are there, and a small bar beside the chosen one changes its strength or deletes it. */
+  let barOpen = false, showBar = () => {};
+  function partsBox() {
+    const strip = $('pg_add'), items = make('div', 'ctl partlist'), bar = make('div', 'partbar'), ghost = make('div', 'partghost'), chosen = () => now.parts.items.find(q => q.on), go = v => { stop(); next = null; show(v); };
+    strip.setAttribute('role', 'group'); strip.setAttribute('aria-label', 'Add to the figure'); strip.append(make('span', 'note', now.parts.title));
+    const adds = now.parts.add.map((a, i) => {
+      const b = button('+ ' + a.name), add = at => { const to = now.parts.add[i].to(at); if (!to) return false; noTip(); go({ ...now.v, ...to }); return true; }; let from = null, held = '', skip = false; strip.append(b);
+      b.onclick = () => { if (skip) { skip = false; return; } if (add()) { barOpen = true; showBar(); } };
+      // dragged from the button: a label follows the pointer, and over the figure the new part itself
+      b.addEventListener('pointerdown', e => { if (e.button || b.disabled) return; from = [e.clientX, e.clientY]; held = ''; skip = false; b.setPointerCapture(e.pointerId); });
+      b.addEventListener('pointermove', e => {
+        if (!from || (!skip && hypot(e.clientX - from[0], e.clientY - from[1]) < 8)) return; skip = true; const [x, y] = place(e), over = x >= 0 && x <= W && y >= 0 && y <= H;
+        if (!held && over && now.parts.over(x, y) && add([x, y])) { held = (now.handles.find(h => h.on) || {}).name; dragged = held; barOpen = false; showBar(); }
+        const h = held && now.handles.find(q => q.name === held); if (h) set(h.to(x, y)); ghost.hidden = !!held; ghost.textContent = a.name; ghost.style.left = e.clientX + 'px'; ghost.style.top = e.clientY + 'px';
+      });
+      const end = () => { if (!from) return; from = null; ghost.hidden = true; if (held) { dragged = null; svg.querySelectorAll('.grip.on').forEach(c => c.classList.remove('on')); barOpen = true; showBar(); } setTimeout(() => { skip = false; }); };
+      b.addEventListener('pointerup', end); b.addEventListener('pointercancel', end); return b;
+    });
+    ghost.hidden = true; document.body.append(ghost); bar.hidden = true; bar.setAttribute('role', 'group'); stage.append(bar);
+    const name = make('b'), less = button('−', () => step(-1)), more = button('+', () => step(1)), slide = make('input'), value = make('span', 'num'), drop = button('Delete', () => remove());
+    Object.assign(slide, { type: 'range' }); slide.oninput = () => { const q = chosen(); if (q) set(q.set(+slide.value)); }; slide.setAttribute('aria-label', 'Strength'); less.setAttribute('aria-label', 'Weaker'); more.setAttribute('aria-label', 'Stronger'); bar.append(name, less, slide, more, value, drop);
+    const step = d => { const q = chosen(); if (q) go({ ...now.v, ...q.set(min(q.hi, max(q.lo, +(q.value + d * q.step).toFixed(6)))) }); };
+    const remove = (q = chosen()) => { if (!q) return; barOpen = false; go({ ...now.v, ...q.remove }); stage.focus({ preventScroll: true }); };
+    showBar = () => {
+      const q = now.parts && chosen(); if (!barOpen || dragged || run || !q || now.bad) { bar.hidden = true; return; }
+      put(name, q.name); put(value, q.says); Object.assign(slide, { min: q.lo, max: q.hi, step: q.step, value: q.value }); slide.setAttribute('aria-label', `Strength of the ${q.name.toLowerCase()}`); less.disabled = q.value <= q.lo; more.disabled = q.value >= q.hi; bar.hidden = false;
+      const k = stage.clientWidth / W, w = bar.offsetWidth, h = bar.offsetHeight, x = q.at[0] * k, y = q.at[1] * k, left = scroller.scrollLeft; bar.style.left = max(left + 2, min(left + scroller.clientWidth - w - 2, x - w / 2)) + 'px'; bar.style.top = (y + 22 + h < stage.clientHeight - 30 * k ? y + 22 : y - h - 44 * k - 8) + 'px';
+    };
+    stage.addEventListener('keydown', e => { if (e.key === 'Escape') { barOpen = false; showBar(); } else if ((e.key === 'Delete' || e.key === 'Backspace') && barOpen && e.target !== slide) { e.preventDefault(); remove(); } });
+    addEventListener('resize', () => showBar());
+    let key = ''; syncs.push(() => {
+      const l = now.parts ? now.parts.items : []; adds.forEach(b => { b.disabled = !now.parts || now.parts.full; b.title = b.disabled ? now.parts.fullSays : ''; });
+      const k = l.map(q => [q.name, q.says, q.where, q.on].join()).join('|') || '-'; if (k === key) return; key = k; const i = [...items.querySelectorAll('button')].indexOf(document.activeElement);
+      items.replaceChildren(make('span', 'head', now.parts.list), ...(l.length ? l.map(q => { const row = make('div', 'part'), b = button(`${q.name} ${q.says}`, () => { barOpen = true; noTip(); go({ ...now.v, ...q.pick }); }), x = button('×', () => remove(q)); b.append(make('span', 'note', q.where)); b.setAttribute('aria-pressed', !!q.on); x.setAttribute('aria-label', `Delete the ${q.name.toLowerCase()} at ${q.where}`); row.append(b, x); return row; }) : [make('p', 'note', now.parts.none)])); if (i >= 0) { const b = items.querySelectorAll('button'); if (b.length) b[min(i, b.length - 1)].focus({ preventScroll: true }); }
+    });
+    return items;
+  }
   // A field for a number. It is read on Enter or when it is left, so that 25 is not taken for 2, and it says what it had to change.
   function field(t, box, p, get, use) {
     const said = make('p', 'note playbad'); said.id = t.id + '_say'; said.setAttribute('role', 'status'); box.append(said); t.setAttribute('aria-describedby', said.id); let typing = false;
@@ -969,7 +1016,9 @@ const Find = (() => {
     return { sync() { if (!typing) write(get()); }, clear: () => tellIt('') };
   }
   function sync() { syncs.forEach(f => f()); files(); const ref = now.v.ref; $('pg_compare').setAttribute('aria-pressed', !!ref); $('pg_compare').textContent = ref ? 'Stop comparing' : 'Compare two cases'; $('pg_swap').hidden = !ref; if (ref) $('pg_swap').textContent = `Change case ${now.v.tag === 'A' ? 'B' : 'A'}`; }
+  if (game.play.parts) now.parts = Play.build(game.id, now.v, widthOf, []).parts;
   game.params.filter(p => !p.hidden).forEach(p => {
+    if (p.name === game.play.parts) $('pg_controls').append(partsBox());
     const id = 'pg_' + p.name, box = make('div', 'ctl'), label = make('label'); label.append(make('span', '', p.label)); label.htmlFor = id;
     if (p.lo != null) {
       const [a, b, st] = p.slide || [p.lo, p.hi, p.step], row = make('div', 'row'), r = make('input'), t = make('input');
@@ -985,6 +1034,7 @@ const Find = (() => {
     } else {
       const c = make('input'); c.type = 'checkbox'; c.id = id; box.className = 'check'; c.onchange = () => set(p.name, c.checked); box.append(c, label); syncs.push(() => { c.checked = !!now.v[p.name]; });
     }
+    if (p.name === game.play.parts) syncs.push(() => { const q = now.parts && now.parts.items.find(q => q.on); box.hidden = !q; if (q) put(label.firstChild, q.label); });
     $('pg_controls').append(box); if (p.name === game.play.fields) $('pg_controls').append(make('div', 'fields'));
   });
   // number fields for what is dragged and has no control of its own: f.fields of the figure
@@ -1003,7 +1053,7 @@ const Find = (() => {
   function play(path, label) {
     stop(); next = null; const me = run = { label }; let i = 0, from = now.v, t0 = performance.now(); runButtons();
     const step = t => {
-      if (run !== me) return; const { set: to, s } = path[i], k = s ? min(1, max(0, t - t0) / 1000 / s) : 1, v = { ...from };
+      if (run !== me) return; const { set: to, s } = path[i], k = s ? min(1, max(0, t - t0) / 1000 / s) : 1, v = { ...now.v };      // from the present values: what carry() has changed stays changed, or every second frame would show the old case
       for (const n in to) v[n] = k === 1 ? to[n] : typeof to[n] === 'number' ? from[n] + (to[n] - from[n]) * k : from[n];
       show(v, path[i].asIs); if (k === 1) { from = now.v; t0 = t; if (++i === path.length) { stop(); return; } } requestAnimationFrame(step);
     };
@@ -1019,15 +1069,21 @@ const Find = (() => {
   // To the values of a question or a step of the tutorial. from = where it begins; vs = keep that beside the result, as case A.
   function toCase(q, begun) {
     let v = plain(now.v); if (q.from && !begun) v = { ...v, ...q.from };
-    jump(q.vs ? { ...v, ref: v, tag: 'B' } : v); const n = Object.fromEntries(Object.entries(q.set).filter(([k, x]) => typeof x === 'number' && x !== v[k] && (!glide || glide.includes(k))));
+    jump(q.vs ? { ...v, ref: v, tag: 'B' } : v); if (game.play.path) { play([...game.play.path(v, q.set).map(p => ({ ...p, asIs: true })), { set: q.set, s: 0, asIs: true }], ''); return; }
+    const n = Object.fromEntries(Object.entries(q.set).filter(([k, x]) => typeof x === 'number' && x !== v[k] && (!glide || glide.includes(k))));
     play([...(Object.keys(n).length ? [{ set: n, s: 1.2 }] : []), { set: q.set, s: 0, asIs: !!glide }], '');
   }
 
   /* ---------- explore, tutorial, questions, challenge ---------- */
   const say = (text, acts) => { const l = [make('p', '', text)]; if (acts) { const a = make('div', 'acts'); a.append(...acts); l.push(a); } $('pg_say').replaceChildren(...l); };
-  function explore(text) { say(text || `${game.play.about} Select any part of the figure for the equation behind it.`); }
+  // The box above the figure is as high as its longest text from the beginning, so that the figure does not move at each step. l = [paragraphs, buttons] of each state
+  function room(l) {
+    const box = $('pg_say'); box.style.minHeight = ''; if (!l || !l.length) return; const t = box.cloneNode(false); t.removeAttribute('id'); t.removeAttribute('aria-live'); t.setAttribute('aria-hidden', 'true'); t.style.cssText = `position:absolute;visibility:hidden;left:0;top:0;width:${box.offsetWidth}px`; box.parentNode.append(t);
+    const h = l.map(([texts, names]) => { const a = make('div', 'acts'); a.append(...names.map(n => button(n))); t.replaceChildren(...texts.map(q => make('p', '', q)), a); return t.offsetHeight; }); t.remove(); box.style.minHeight = max(...h) + 'px';
+  }
+  function explore(text) { say(text || `${game.play.about} ${Play.ANY}`); }
   function tutorial(i, focus) {
-    const q = lesson[i], back = button('Back', () => tutorial(i - 1, true)), go = i < lesson.length - 1 ? button('Next', () => tutorial(i + 1, true), 'go') : button('Finish', () => pick('explore'), 'go'); back.disabled = !i;
+    room(lesson.map(q => [[q.say], ['Back', 'Finish']])); const q = lesson[i], back = button('Back', () => tutorial(i - 1, true)), go = i < lesson.length - 1 ? button('Next', () => tutorial(i + 1, true), 'go') : button('Finish', () => pick('explore'), 'go'); back.disabled = !i;
     say(q.say, [back, make('span', 'note num', `${i + 1} of ${lesson.length}`), go]); toCase(q); if (focus) go.focus({ preventScroll: true });
   }
   /* The order in which the choices are shown. As written, the right one is too often the second. Two choices, or three that run from less to more, are
@@ -1035,7 +1091,7 @@ const Find = (() => {
   const RUNS = /\d|\b(less|more|same|stays?|unchanged|smaller|larger|rises?|falls?|grows?|doubles|halves|up|down|upstream|downstream|before|after|earlier|later|left|right|never|always|slower|faster|closer|further|louder|mostly|completely|both|neither|nothing|nobody|none|wider|lower|higher|zero|most|least|near|not at all)\b/i;
   const order = Play.order = q => { let h = 7; for (const c of q.ask) h = (h * 31 + c.charCodeAt(0)) >>> 0; const l = q.pick.map((_, k) => k), odd = (h >>> 5) % 2; if (l.length === 2 || q.pick.filter(t => RUNS.test(t)).length > 1) return odd ? l.reverse() : l; if (q.right === 1 && l.length === 3) return odd ? [1, 0, 2] : [0, 2, 1]; return l; };
   function question(i, focus) {
-    const q = steps[i]; stop(); jump({ ...plain(now.v), ...q.from });
+    const q = steps[i], jumps = steps.map((s, j) => String(j + 1)); stop(); room(small.matches ? null : steps.flatMap(q => [[[q.ask], [...q.pick, 'Show the answer', 'Question', ...jumps]], [[q.ask, 'Not this one. ' + q.then], [...q.pick, 'Next question', 'Question', ...jumps]]])); jump({ ...plain(now.v), ...q.from });
     const others = steps.map((s, j) => { const b = button(String(j + 1), () => question(j, 'nav')); b.setAttribute('aria-label', `Question ${j + 1}: ${s.name}`); if (j === i) b.setAttribute('aria-current', 'true'); return b; });
     const answer = k => {
       picks.forEach((b, j) => { b.disabled = true; if (j === q.right) b.classList.add('yes'); else if (j === k) b.classList.add('no'); }); see.remove();
@@ -1058,7 +1114,7 @@ const Find = (() => {
   function lock() { game.params.filter(p => !p.hidden).forEach(p => { const on = !!given && p.name in given, box = $('pg_' + p.name).closest('.ctl,.check'); box.classList.toggle('given', on); box.querySelectorAll('input,select').forEach(e => { e.disabled = on; }); }); }
   if (challenge) { const b = make('button', '', 'Challenge'); b.type = 'button'; b.dataset.mode = 'challenge'; b.setAttribute('aria-pressed', 'false'); $('pg_modes').append(b); }
   function pick(m) {
-    stop(); mode = m; if (given) { given = list = end = null; lock(); } document.querySelectorAll('#pg_modes button').forEach(b => b.setAttribute('aria-pressed', b.dataset.mode === m)); noTip();
+    stop(); mode = m; room(); barOpen = false; if (given) { given = list = end = null; lock(); } document.querySelectorAll('#pg_modes button').forEach(b => b.setAttribute('aria-pressed', b.dataset.mode === m)); noTip();
     if (m === 'explore') { if (now.v.ref) jump(plain(now.v)); explore(); } else if (m === 'tutorial') tutorial(0); else if (m === 'challenge') attempt(); else question(0);
   }
   document.querySelectorAll('#pg_modes button').forEach(b => { b.onclick = () => pick(b.dataset.mode); });
@@ -1080,7 +1136,7 @@ const Find = (() => {
     let a = max(left + 4, min(right - w - 4, x - w / 2)), b = up >= 4 ? up : down; if (up < 4 && down + h > end - 4) { b = max(4, end - h - 4); a = x > (left + right) / 2 ? max(left + 4, x - w - 18) : min(right - w - 4, x + 18); }
     tip.style.left = a + 'px'; tip.style.top = b + 'px';
   }
-  stage.addEventListener('click', e => { if (tip.contains(e.target) || e.target.dataset.name) return; cross = null; explain(place(e)); });
+  stage.addEventListener('click', e => { if (tip.contains(e.target) || e.target.dataset.name || e.target.closest('.partbar')) return; if (grabbed) { grabbed = false; return; } barOpen = false; showBar(); cross = null; explain(place(e)); });
   stage.addEventListener('keydown', e => {
     if (e.target !== stage) { if (e.key === 'Escape') { noTip(); stage.focus(); } return; }
     const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key], s = e.shiftKey ? 80 : 20;
@@ -1089,10 +1145,11 @@ const Find = (() => {
   stage.addEventListener('blur', () => { if (cross) { cross = null; pointer(tipAt); } });
 
   /* ---------- points to drag ---------- */
+  let grabbed = false;                 // the click after a drag or a tap on a handle belongs to the handle
   // the handle nearest to the finger, where the areas of two of them overlap
-  svg.addEventListener('pointerdown', e => { if (!(e.target.dataset && e.target.dataset.name)) return; const [x, y] = place(e), far = h => hypot(h.x - x, h.y - y), n = now.handles.slice().reverse().sort((a, b) => far(a) - far(b))[0].name; dragged = n; stop(); noTip(); svg.setPointerCapture(e.pointerId); e.preventDefault(); });
+  svg.addEventListener('pointerdown', e => { if (!(e.target.dataset && e.target.dataset.name)) return; const [x, y] = place(e), far = h => hypot(h.x - x, h.y - y), n = now.handles.slice().reverse().sort((a, b) => far(a) - far(b))[0].name; dragged = n; grabbed = true; stop(); noTip(); svg.setPointerCapture(e.pointerId); e.preventDefault(); const h = now.handles.find(q => q.name === n); if (h.tap) { set(h.tap); stage.focus({ preventScroll: true }); } });
   svg.addEventListener('pointermove', e => { const h = dragged && now.handles.find(q => q.name === dragged); if (!h) return; const q = h.to(...place(e)); set(...(typeof q === 'object' ? [q] : [h.name, q])); });
-  ['pointerup', 'pointercancel'].forEach(k => svg.addEventListener(k, () => { if (dragged) { dragged = null; svg.querySelectorAll('.grip.on').forEach(c => c.classList.remove('on')); } }));
+  ['pointerup', 'pointercancel'].forEach(k => svg.addEventListener(k, () => { if (dragged) { dragged = null; svg.querySelectorAll('.grip.on').forEach(c => c.classList.remove('on')); setTimeout(() => { grabbed = false; }); if (now.parts) { barOpen = true; showBar(); } } }));
   // A finger on a handle moves it, not the page
   svg.addEventListener('touchstart', e => { if (e.target.dataset.name) e.preventDefault(); }, { passive: false });
 

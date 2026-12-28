@@ -75,7 +75,7 @@
    ]
   },
   {
-   "ask": "In the nozzle of example 3 the theory puts a normal shock at \\(A/A_t=1.88\\). In a test the wall pressure starts to rise further upstream, and gradually. What is the most likely reason?",
+   "ask": "In the nozzle of Example 3 the theory puts a normal shock at \\(A/A_t=1.88\\). In a test the wall pressure starts to rise further upstream, and gradually. What is the most likely reason?",
    "choices": [
     {
      "text": "The boundary layer separates at the shock.",

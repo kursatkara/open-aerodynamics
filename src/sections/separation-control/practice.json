@@ -39,7 +39,7 @@
     "title": "Does it pay?", "level": "standard",
     "graduate": true,
     "text": "<p>Suction with \\(C_Q=3\\times10^{-4}\\) keeps the upper side of a wing laminar, where \\(c_p=-0.4\\) on average. The efficiency is 0.7. Without suction the friction coefficient would be \\(30\\times10^{-4}\\). Find the cost and the gain that is left, both in units of \\(10^{-4}\\). The pump returns the air at flight speed.</p>",
-    "parts": [{ "label": "cost", "unit": "10⁻⁴", "ans": 6, "tol": 0.01 }, { "label": "gain", "unit": "10⁻⁴", "ans": 24, "tol": 0.01 }],
+    "parts": [{ "label": "Cost", "unit": "10⁻⁴", "ans": 6, "tol": 0.01 }, { "label": "Gain", "unit": "10⁻⁴", "ans": 24, "tol": 0.01 }],
     "hints": ["\\(c_{d,\\text{pump}}=C_Q(1-c_p)/\\eta\\)"],
     "solution": "<div class=\"eq\">\\[ c_{d,\\text{pump}}=\\frac{3\\times10^{-4}(1.4)}{0.7}=\\mathbf{ {{v:p6.c}}\\times10^{-4}} \\]</div><p>The gain is \\(\\mathbf{ {{v:p6.s}}\\times10^{-4}}\\), if the wall friction of the laminar layer is about the momentum of the air taken in. Losses in the holes and ducts equal to \\(\\tfrac12\\rho V_\\infty^2\\) would add another 4.3.</p>"
   }

@@ -4,7 +4,7 @@
   <div class="first">
   <p class="eyebrow">Atmospheric and urban wind</p>
   <h1>Turbulent Inflow</h1>
-  <dl class="facts"><div><dt>Level</dt><dd>Graduate.</dd></div><div><dt>Before you start</dt><dd><a href="wind-near-the-ground.html">Wind near the ground</a>: profile, intensity, spectrum. <a href="rans-les-dns.html">RANS, LES and DNS</a>.</dd></div><div><dt>Afterwards you can</dt><dd>choose a method to feed an LES or a wind tunnel with wind, say how much distance it needs, and check it in the empty domain.</dd></div></dl>
+  <dl class="facts"><div><dt>Level</dt><dd>Graduate.</dd></div><div><dt>Before you start</dt><dd><a href="wind-near-the-ground.html">Wind near the Ground</a>: profile, intensity, spectrum. <a href="rans-les-dns.html">RANS, LES and DNS</a>.</dd></div><div><dt>Afterwards you can</dt><dd>choose a method to feed an LES or a wind tunnel with wind, say how much distance it needs, and check it in the empty domain.</dd></div></dl>
   </div>
   <div class="r"><div>
     <h2>The idea</h2>
@@ -32,7 +32,7 @@
   <h2>What the test shows</h2>
   <div class="r"><div>
     <table class="words">
-      <tr><th>at the inlet</th><th>\(z=0.24H\), after \(5H\)</th><th>after \(14H\)</th></tr>
+      <tr><th>At the inlet</th><th>\(z=0.24H\), after \(5H\)</th><th>After \(14H\)</th></tr>
       <tr><td>taken from a second simulation</td><td>{{v:r.s0a}}</td><td>{{v:r.s0b}}</td></tr>
       <tr><td>only the mean profile</td><td>{{v:r.s1a}}</td><td>{{v:r.s1b}}</td></tr>
       <tr><td>random numbers in each cell</td><td>{{v:r.s2a}}</td><td>{{v:r.s2b}}</td></tr>
@@ -55,7 +55,7 @@
   <h2>Three families</h2>
   <div class="r"><div>
     <table class="words">
-      <tr><th></th><th>how</th><th>good</th><th>bad</th></tr>
+      <tr><th></th><th>How</th><th>Good</th><th>Bad</th></tr>
       <tr><td><b>Recycling</b> and precursor</td><td>a second, periodic simulation, or a plane downstream of the inlet, fed back</td><td>real eddies, right stresses</td><td>costs cells; the layer is that of an endless plain</td></tr>
       <tr><td><b>Synthetic</b></td><td>random fields with given stresses, sizes and spectrum</td><td>any profile, any site, cheap</td><td>needs distance; can make pressure noise</td></tr>
       <tr><td><b>Obstacles</b> in the domain</td><td>spires, fences and blocks upstream, as in a wind tunnel</td><td>physical; can be compared with the tunnel directly</td><td>long and expensive; many trials for a target profile</td></tr>
@@ -238,5 +238,5 @@
     <tr><td>\(\psi\), \(r\)</td><td>random field with sizes, random numbers</td><td>\(\tau\)</td><td>delay of a fan</td></tr>
   </table>
   <h3>Go further</h3>
-  <ul class="refs"><li><b>Playground:</b> <a href="../playgrounds/wind-from-the-ground-up.html">wind from the ground up</a>, to find the profile that you need.</li><li><b>Colab notebook:</b> <a href="{{notebook}}">a digital filter, its stresses and spectrum, and the decay</a>, with exercises.</li><li>X. Wu, “Inflow turbulence generation methods,” <i>Annual Review of Fluid Mechanics</i> 49, 2017.</li><li>M. Klein, A. Sadiki and J. Janicka, “A digital filter based generation of inflow data …,” <i>Journal of Computational Physics</i> 186, 2003.</li><li>Z.-T. Xie and I. P. Castro, “Efficient generation of inflow conditions for large eddy simulation of street-scale flows,” <i>Flow, Turbulence and Combustion</i> 81, 2008.</li><li>H. P. A. H. Irwin, “The design of spires for wind simulation,” <i>Journal of Wind Engineering and Industrial Aerodynamics</i> 7, 1981.</li><li>B. Blocken, T. Stathopoulos and J. Carmeliet, “CFD simulation of the atmospheric boundary layer: wall function problems,” <i>Atmospheric Environment</i> 41, 2007.</li></ul>
+  <ul class="refs"><li><b>Playground:</b> <a href="../playgrounds/wind-from-the-ground-up.html">Wind from the Ground Up</a>, to find the profile that you need.</li><li><b>Colab notebook:</b> <a href="{{notebook}}">a digital filter, its stresses and spectrum, and the decay</a>, with exercises.</li><li>X. Wu, “Inflow turbulence generation methods,” <i>Annual Review of Fluid Mechanics</i> 49, 2017.</li><li>M. Klein, A. Sadiki and J. Janicka, “A digital filter based generation of inflow data …,” <i>Journal of Computational Physics</i> 186, 2003.</li><li>Z.-T. Xie and I. P. Castro, “Efficient generation of inflow conditions for large eddy simulation of street-scale flows,” <i>Flow, Turbulence and Combustion</i> 81, 2008.</li><li>H. P. A. H. Irwin, “The design of spires for wind simulation,” <i>Journal of Wind Engineering and Industrial Aerodynamics</i> 7, 1981.</li><li>B. Blocken, T. Stathopoulos and J. Carmeliet, “CFD simulation of the atmospheric boundary layer: wall function problems,” <i>Atmospheric Environment</i> 41, 2007.</li></ul>
 </section>

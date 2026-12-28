@@ -17,7 +17,7 @@
   {{fig:layers}}
   <div class="r"><div>
     <p>The figure shows the first effect. The shock comes close to the wall, and all the air that the body pushes aside moves in a thin layer. The others:</p>
-    <table class="words"><tr><th>effect</th><th>reason</th></tr>
+    <table class="words"><tr><th>Effect</th><th>Reason</th></tr>
       <tr><td>pressure is not linear in the angle</td><td>\(M_\infty\theta\) is not small</td></tr>
       <tr><td>hot gas that reacts</td><td>motion becomes heat</td></tr>
       <tr><td>hot, thick boundary layer</td><td>friction heats it, hot air needs space</td></tr>
@@ -39,7 +39,7 @@
     <p>Let the normal Mach number \(M_n\) in the shock relations grow. With \(M_n^2\gg1\):</p>
     {{eq:strong}}
     <p>The density ratio approaches a constant, 6 for \(\gamma=1.4\). Pressure and temperature grow with \(M_n^2\) and have no limit.</p>
-    <table><tr><th>\(M_n\)</th><th>\(\rho_2/\rho_1\)</th><th>part of the limit</th><th>\(p_2/p_1\)</th><th>\(T_2/T_1\)</th></tr>
+    <table><tr><th>\(M_n\)</th><th>\(\rho_2/\rho_1\)</th><th>Part of the limit</th><th>\(p_2/p_1\)</th><th>\(T_2/T_1\)</th></tr>
       <tr><td>2</td><td>{{v:s2.r}}</td><td>{{v:s2.d}}%</td><td>{{v:s2.p}}</td><td>{{v:s2.T}}</td></tr>
       <tr><td>5</td><td>{{v:s5.r}}</td><td>{{v:s5.d}}%</td><td>{{v:s5.p}}</td><td>{{v:s5.T}}</td></tr>
       <tr><td>10</td><td>{{v:s10.r}}</td><td>{{v:s10.d}}%</td><td>{{v:s10.p}}</td><td>{{v:s10.T}}</td></tr>
@@ -136,7 +136,7 @@
       <li><b>Blunt bodies:</b> replace the 2 by the pressure coefficient at the stagnation point behind a normal shock, about 1.84 for \(\gamma=1.4\).</li>
     </ul>
     <p>Surfaces that the stream cannot see lie in the <b>shadow</b> and get \(C_p=0\).</p>
-  </div><aside>The rule for blunt bodies is used in <a href="capsule-shapes-and-stability.html">Capsule Shapes and Stability</a>. The exact cone is computed in <a href="conical-flow-characteristics.html">Conical Flow and Characteristics</a>.</aside></div>
+  </div><aside>The rule for blunt bodies is used in <a href="capsule-shapes-and-stability.html">Capsule Shapes and Static Stability</a>. The exact cone is computed in <a href="conical-flow-characteristics.html">Conical Flow and the Method of Characteristics</a>.</aside></div>
 </section>
 
 <section class="slide" id="s-newton" data-title="Newton’s formula">
@@ -161,7 +161,7 @@
     <h3>Example 2: a flat glider</h3>
     <p class="problem">Friction on both sides gives \(C_{D0}=0.003\). Find the best angle and the largest \(L/D\), and compare with shock and expansion at Mach 10.</p>
     <p>\(\alpha=0.003^{1/3}={{v:e2.r}}\) rad \(=\mathbf{{{v:e2.a}}}^\circ\) and \((L/D)_{\max}=\mathbf{{{v:e2.l}}}\) with \(C_L={{v:e2.CL}}\). The exact pressures give {{v:e2.xl}} at {{v:e2.xa}}° for Mach 10 and {{v:e2.x20}} for Mach 20. The upper side still carries {{v:e2.up}}% of the lift at Mach 10.</p>
-  </div><aside><p><b>Real vehicles</b> have volume, blunt edges and fins. D. Küchemann collected data of supersonic and hypersonic shapes and found an upper border of about \(4(M+3)/M\): {{v:k6}} at Mach 6 and {{v:k10}} at Mach 10. It is a rule from data, not a law.</p><p>Waveriders can come close to it. They are designed from a known shock, see <a href="conical-flow-characteristics.html">Conical Flow and Characteristics</a>.</p></aside></div>
+  </div><aside><p><b>Real vehicles</b> have volume, blunt edges and fins. D. Küchemann collected data of supersonic and hypersonic shapes and found an upper border of about \(4(M+3)/M\): {{v:k6}} at Mach 6 and {{v:k10}} at Mach 10. It is a rule from data, not a law.</p><p>Waveriders can come close to it. They are designed from a known shock, see <a href="conical-flow-characteristics.html">Conical Flow and the Method of Characteristics</a>.</p></aside></div>
 </section>
 
 <section class="slide" id="s-glide" data-title="Lift and drag">
@@ -210,7 +210,7 @@
     <div class="key"><b>To remember.</b> Reactions change temperature and density behind a shock strongly, and the pressure much less, here by {{v:h.p}}%. So a simple gas gives a first estimate of lift and drag, if such an error is allowed. Shock distance, heating and radiation need the real gas.</div>
     <p>The distance of the bow shock from a sphere is about \(0.78R\,\varepsilon\): {{v:h.d}}% of the radius here, against {{v:h.d1}}% without reactions. The moment is more sensitive than the force. The first flight of the Space Shuttle in 1981 needed about twice the predicted deflection of its body flap, and later simulations traced the difference to the high Mach number and the reacting gas, which the wind tunnels did not have.</p>
   </div><aside>This difference became known as the hypersonic anomaly of STS-1. J. J. Bertin and R. M. Cummings describe it in their review of 2006.</aside></div>
-  <table><tr><th>at 6 km/s, 60 km</th><th>simple gas</th><th>equilibrium</th></tr>
+  <table><tr><th>At 6 km/s, 60 km</th><th>Simple gas</th><th>Equilibrium</th></tr>
     <tr><td>temperature behind the shock</td><td>{{v:h.T1}} K</td><td>{{v:h.T}} K</td></tr>
     <tr><td>density ratio</td><td>{{v:h.r1}}</td><td>{{v:h.r}}</td></tr>
     <tr><td>distance of the shock from a sphere</td><td>\({{v:h.d1}}\%\) of \(R\)</td><td>\({{v:h.d}}\%\) of \(R\)</td></tr></table>
@@ -312,7 +312,7 @@
     <tr><td>\(C_{D0}\)</td><td>drag coefficient of friction</td><td>\(Da\), \(Kn\)</td><td>Damköhler and Knudsen number</td></tr></table>
   <h3>Go further</h3>
   <ul class="refs">
-    <li><b>Playground:</b> <a href="../playgrounds/cones-and-wedges.html">cones and wedges</a>, to compare both shapes at high Mach number.</li>
+    <li><b>Playground:</b> <a href="../playgrounds/cones-and-wedges.html">Cones and Wedges</a>, to compare both shapes at high Mach number.</li>
     <li><b>Colab notebook:</b> <a href="{{notebook}}">air in equilibrium behind a shock</a>, the similarity law, and the best glide, in Python.</li>
     <li>J. D. Anderson, <i>Hypersonic and High-Temperature Gas Dynamics</i>, AIAA Education Series.</li>
     <li>H. S. Tsien, “Similarity laws of hypersonic flows,” <i>Journal of Mathematics and Physics</i> 25, 1946.</li>

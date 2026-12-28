@@ -57,7 +57,7 @@
  ],
  "judge": [
   {
-   "ask": "An inlet has ramps of 8° and 10°, chosen for Mach 2.8 as in example 2. It shall also work at Mach 1.6. What do you check first?",
+   "ask": "An inlet has ramps of 8° and 10°, chosen for Mach 2.8 as in Example 2. It shall also work at Mach 1.6. What do you check first?",
    "choices": [
     {
      "text": "Nothing. The turning angles are the same, so the losses are too.",

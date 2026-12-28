@@ -9,7 +9,7 @@
   <div class="r"><div>
     <h2>The idea</h2>
     <p>At high speed the air in the stream carries much kinetic energy. In the boundary layer friction slows it down, and the energy becomes heat. At Mach 4.5 in a cold wind tunnel, a wall that lets no heat pass becomes more than four times as warm as the stream.</p>
-  </div><aside>Temperatures are absolute, in kelvin. The index \(e\) marks the edge of the layer. Along a thin plate the edge has the values of the stream.</aside></div>
+  </div><aside>Temperatures are absolute, in K. The index \(e\) marks the edge of the layer. Along a thin plate the edge has the values of the stream.</aside></div>
   {{fig:idea}}
   <div class="r"><div>
     <p>Three things follow, one from the other:</p>
@@ -50,7 +50,7 @@
     <p>With the pressure constant across the layer, density and viscosity depend on the temperature alone. We use the formula of W. Sutherland for the viscosity:</p>
     {{eq:gas}}
     <p>With \(k=\mu c_p/Pr\) and constant \(Pr=0.72\) the problem is closed.</p>
-    <p><b>State your gas.</b> \(\gamma\), \(Pr\), the constants of the viscosity and \(T_e\) in kelvin all belong to a result. Because of \(S\), the Mach number alone does not fix the profile: at Mach 4.5 the friction coefficient differs by {{v:i.T}}% between \(T_e=61.6\) K and 220 K. A result without \(T_e\) cannot be repeated.</p>
+    <p><b>State your gas.</b> \(\gamma\), \(Pr\), the constants of the viscosity and \(T_e\) in K all belong to a result. Because of \(S\), the Mach number alone does not fix the profile: at Mach 4.5 the friction coefficient differs by {{v:i.T}}% between \(T_e=61.6\) K and 220 K. A result without \(T_e\) cannot be repeated.</p>
   </div><aside><p>Measured \(Pr\) of air lies between 0.70 and 0.72 at usual temperatures.</p><p>Above about 800 K the heat capacity of air grows, and above about 2500 K oxygen breaks up. Then this section is no longer enough.</p></aside></div>
   <div class="lines"><span>My notes</span></div>
 </section>
@@ -226,10 +226,10 @@
   </div></div>
   <table class="words"><tr><th>Make equal</th><th>Why</th></tr>
     <tr><th scope="row">\(\gamma\), \(R\), \(Pr\), viscosity law</th><td>A power law \(\mu\propto T^{0.76}\) in place of Sutherland’s formula changes \(c_f\) by {{v:c.p}}% in the tunnel case.</td></tr>
-    <tr><th scope="row">viscosity below 110 K</th><td>Some codes use \(\mu\propto T\) there. In the tunnel case this lowers \(c_f\) by {{v:c.l}}% and \(\delta\) by {{v:c.L}}%.</td></tr>
-    <tr><th scope="row">\(T_e\) in kelvin</th><td>Not only the Mach number. See the page on the equations.</td></tr>
-    <tr><th scope="row">wall</th><td>Insulated or a given temperature. A solver may use “isothermal at the stagnation temperature”, which is not insulated.</td></tr>
-    <tr><th scope="row">edge values</th><td>Read \(u_e\), \(T_e\), \(p_e\) just above the layer. Behind the shock of the leading edge they are not those of the inlet.</td></tr></table>
+    <tr><th scope="row">Viscosity below 110 K</th><td>Some codes use \(\mu\propto T\) there. In the tunnel case this lowers \(c_f\) by {{v:c.l}}% and \(\delta\) by {{v:c.L}}%.</td></tr>
+    <tr><th scope="row">\(T_e\) in K</th><td>Not only the Mach number. See the page on the equations.</td></tr>
+    <tr><th scope="row">Wall</th><td>Insulated or a given temperature. A solver may use “isothermal at the stagnation temperature”, which is not insulated.</td></tr>
+    <tr><th scope="row">Edge values</th><td>Read \(u_e\), \(T_e\), \(p_e\) just above the layer. Behind the shock of the leading edge they are not those of the inlet.</td></tr></table>
   <div class="r"><div>
     <p><b>The pressure is not quite constant.</b> The stream sees a body with the slope \(d\delta^*/dx\) and is compressed by it. For a thin supersonic flow the linear theory gives the size:</p>
     {{eq:push}}
@@ -246,7 +246,7 @@
     <div>
       <ul>
         <li>Same \(\gamma\), \(Pr\) and viscosity law</li>
-        <li>Same \(T_e\) in kelvin</li>
+        <li>Same \(T_e\) in K</li>
         <li>Same wall: insulated or given \(T_w\)</li>
         <li>Edge values from above the layer</li>
       </ul>
@@ -261,8 +261,8 @@
   <div class="r"><div>
     <p>The <a href="../playgrounds/high-speed-plate.html">high-speed plate</a> solves the equations for your Mach number, stream and wall. Two buttons save the result as text files with commas (CSV).</p>
     <table class="words"><tr><th>File</th><th>Rows</th><th>Columns</th></tr>
-      <tr><th scope="row">profile</th><td>161 heights at the station \(x\)</td><td>\(\eta\), \((y/x)\sqrt{Re_x}\), \(y\), \(y/\delta\), \(u/u_e\), \(v/u_e\), \(T/T_e\), \(\rho/\rho_e\), \(\mu/\mu_e\), local Mach number, the derivatives of \(u\) and \(T\), and \(u\), \(T\), \(\rho\) with units</td></tr>
-      <tr><th scope="row">along the plate</th><td>100 stations from \(L/100\) to \(L\)</td><td>\(x\), \(Re_x\), \(\delta\), \(\delta^*\), \(\theta\), \(c_f\), \(\tau_w\), \(q_w\), \(\chi\)</td></tr></table>
+      <tr><th scope="row">Profile</th><td>161 heights at the station \(x\)</td><td>\(\eta\), \((y/x)\sqrt{Re_x}\), \(y\), \(y/\delta\), \(u/u_e\), \(v/u_e\), \(T/T_e\), \(\rho/\rho_e\), \(\mu/\mu_e\), local Mach number, the derivatives of \(u\) and \(T\), and \(u\), \(T\), \(\rho\) with units</td></tr>
+      <tr><th scope="row">Along the plate</th><td>100 stations from \(L/100\) to \(L\)</td><td>\(x\), \(Re_x\), \(\delta\), \(\delta^*\), \(\theta\), \(c_f\), \(\tau_w\), \(q_w\), \(\chi\)</td></tr></table>
     <p>The lines at the top begin with #. They hold the gas model, all values of the stream and the wall, and the address of the playground with this case.</p>
     <h3>What to compare, and in which order</h3>
     <ol>
@@ -307,7 +307,7 @@
   <div class="r"><div>
     <p>We solved the tunnel case, \(M_e=4.5\) and \(T_e=61.584\) K with an insulated wall, with different models of the same air.</p>
   </div><aside>A difference between two codes that is smaller than these numbers says nothing about the codes, unless both use the same model.</aside></div>
-  <table><tr><th>Model</th><th>\(T_w/T_e\)</th><th>\(c_f\sqrt{Re_x}\)</th><th>\(\delta\sqrt{Re_x}/x\)</th><th>change of \(c_f\)</th></tr>
+  <table><tr><th>Model</th><th>\(T_w/T_e\)</th><th>\(c_f\sqrt{Re_x}\)</th><th>\(\delta\sqrt{Re_x}/x\)</th><th>Change of \(c_f\)</th></tr>
     <tr><td>Sutherland, \(Pr=0.72\)</td><td>{{v:g0.T}}</td><td>{{v:g0.c}}</td><td>{{v:g0.d}}</td><td></td></tr>
     <tr><td>the same, \(Pr=0.70\)</td><td>{{v:g1.T}}</td><td>{{v:g1.c}}</td><td>{{v:g1.d}}</td><td>{{v:g1.p}}%</td></tr>
     <tr><td>\(\mu\propto T\) below 110.4 K</td><td>{{v:g2.T}}</td><td>{{v:g2.c}}</td><td>{{v:g2.d}}</td><td>{{v:g2.p}}%</td></tr>
@@ -423,5 +423,5 @@
     <tr><td>\(\delta\), \(\delta^*\), \(\theta\)</td><td>99%, displacement and momentum thickness</td><td>\(\chi\)</td><td>interaction parameter</td></tr>
   </table>
   <h3>Go further</h3>
-  <ul class="refs"><li><b>Playground:</b> <a href="../playgrounds/high-speed-plate.html">the high-speed plate</a>, with the exact profiles to save.</li><li><b>Colab notebook:</b> <a href="{{notebook}}">shooting with two guesses, finite differences, and the two checks</a>, with exercises.</li><li>F. Oz and K. Kara, “A CFD tutorial in Julia: introduction to compressible laminar boundary-layer flows,” <a href="https://doi.org/10.3390/fluids6110400">Fluids 6(11), 400</a>, 2021. The equations step by step, and the codes.</li><li>L. Crocco, “Sulla trasmissione del calore da una lamina piana a un fluido scorrente ad alta velocità,” <i>L’Aerotecnica</i> 12, 1932.</li><li>E. R. van Driest, “Investigation of laminar boundary layer in compressible fluids using the Crocco method,” NACA Technical Note 2597, 1952. Tables and charts up to high Mach numbers.</li><li>F. M. White, <i>Viscous Fluid Flow</i>, McGraw-Hill.</li><li>H. Schlichting and K. Gersten, <i>Boundary-Layer Theory</i>, Springer.</li></ul>
+  <ul class="refs"><li><b>Playground:</b> <a href="../playgrounds/high-speed-plate.html">High-Speed Plate</a>, with the exact profiles to save.</li><li><b>Colab notebook:</b> <a href="{{notebook}}">shooting with two guesses, finite differences, and the two checks</a>, with exercises.</li><li>F. Oz and K. Kara, “A CFD tutorial in Julia: introduction to compressible laminar boundary-layer flows,” <a href="https://doi.org/10.3390/fluids6110400">Fluids 6(11), 400</a>, 2021. The equations step by step, and the codes.</li><li>L. Crocco, “Sulla trasmissione del calore da una lamina piana a un fluido scorrente ad alta velocità,” <i>L’Aerotecnica</i> 12, 1932.</li><li>E. R. van Driest, “Investigation of laminar boundary layer in compressible fluids using the Crocco method,” NACA Technical Note 2597, 1952. Tables and charts up to high Mach numbers.</li><li>F. M. White, <i>Viscous Fluid Flow</i>, McGraw-Hill.</li><li>H. Schlichting and K. Gersten, <i>Boundary-Layer Theory</i>, Springer.</li></ul>
 </section>

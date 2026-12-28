@@ -8,7 +8,7 @@
     const at = x => { const R = sqrt(v.Re * 1e6 * x), l = x / R; return { S, x, l, R, Re: R * R, u: e => S.at(e)[0], T: e => S.at(e)[1], y9: S.d99 * l, yT: S.dT99 * l, ds: S.ds * l, th: S.th * l, cf: S.cf / R, tau: S.cf / R * q0, q: S.q / R * F, chi: v.M ** 3 * sqrt(S.Cw) / R }; };
     return (made[id] = { S, g, at, Tw: S.Tw * v.Te, Taw: S.Tad * v.Te, end: at(v.L) });
   }
-  const ALONG = { 'Friction': { name: 'Friction τ_w', unit: 'Pa', val: z => z.tau }, 'Heat flux': { name: 'Heat flux q_w', unit: 'kW/m²', val: z => z.q / 1000, c: RED }, 'Thickness': { name: 'Thickness δ', unit: 'mm', val: z => z.y9 * 1000 } };
+  const ALONG = { 'Friction': { name: 'Friction τ_w', unit: 'Pa', val: z => z.tau }, 'Heat flux': { name: 'Heat into the wall q_w', unit: 'kW/m²', val: z => z.q / 1000, fine: ['W/m²', 1000], c: RED }, 'Thickness': { name: 'Thickness δ', unit: 'mm', val: z => z.y9 * 1000 } };
   const A = { M: 4.5, Te: 61.584, Re: 5, wall: 'Insulated', Tw: 300, L: 0.4, s: 0.5, plot: 'Friction', cold: true }, COLD = PLATE.cold(PR);
   Play.add({
     id: 'high-speed-plate', name: 'High-speed plate', theory: { solve },
@@ -41,7 +41,7 @@
     },
     make(f, v) {
       const Z = solve(v), G = v.ref && solve(v.ref), { S, g } = Z, x = v.s * v.L, warm = v.wall !== 'Insulated', peak = q => max(...q.S.T), top = max(peak(Z), G ? peak(G) : 0, 1.2), low = min(1, S.Tw, G ? G.S.Tw : 1), st = nice((top - min(low, 1)) / 4), t0 = low >= 0.999 ? 1 : 0, t1 = t0 + st * Math.ceil((top - t0) / st + 0.02);
-      const d = draw(f, v, Z.at, { along: ALONG[v.plot], span: () => [t0, t1, range(Math.round((t1 - t0) / st) + 1, i => t0 + i * st), max(0, -floor(Math.log10(st) + 1e-9))], first: 'Velocity u/u_e', second: 'Temperature T/T_e', temp: (c, e) => c.T(e), old: G && G.at(v.ref.s * v.ref.L), oldAlong: G && (q => G.at(q)), wall: S.Tw > 1 ? 'comp' : 'exp',
+      const d = draw(f, v, Z.at, { along: v.plot === 'Heat flux' ? { ...ALONG[v.plot], none: warm ? 'zero: T_w = T_{aw}' : 'zero: the wall is insulated' } : ALONG[v.plot], span: () => [t0, t1, range(Math.round((t1 - t0) / st) + 1, i => t0 + i * st), max(0, -floor(Math.log10(st) + 1e-9))], first: 'Velocity u/u_e', second: 'Temperature T/T_e', temp: (c, e) => c.T(e), old: G && G.at(v.ref.s * v.ref.L), oldAlong: G && (q => G.at(q)), wall: S.Tw > 1 ? 'comp' : 'exp',
         more: v.cold && !G ? (A, B, ys) => { const l = x / sqrt(v.Re * 1e6 * x); f.line(ys.map(y => A(COLD.at(y / 1000 / l)[0], y)), { c: GRAY, w: 3, dash: 'dash' }).text(330, 486, 'gray: constant density, same Re_x', { size: 22, c: GRAY }); } : null }), h = d.h; f.out = { h, hot: peak(Z) * v.Te };
       const facts = (Z, v) => { const h = Z.at(v.s * v.L); return [['Reynolds number Re_x', big(h.Re)], ['Speed u_e', sig(Z.g.ue) + ' m/s'], ['Pressure p', sig(Z.g.p / 1000) + ' kPa'], ['Thickness δ', mm(h.y9), BLUE], ['Displacement δ*', mm(h.ds)], ['Wall temperature T_w', fx(Z.Tw, 1) + ' K', RED], ['Recovery temperature T_{aw}', fx(Z.Taw, 1) + ' K'], ['Friction coefficient c_f', sig(h.cf * 1000) + ' × 10⁻³'], ['Friction τ_w', sig(h.tau) + ' Pa', BLUE], ['Heat into the wall q_w', v.wall === 'Insulated' ? 'none' : sig(h.q / 1000) + ' kW/m²', RED]]; };
       rows(f, 1120, 76, facts(Z, v), v, G && facts(G, v.ref));
