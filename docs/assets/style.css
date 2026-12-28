@@ -193,6 +193,7 @@ dialog{border:1px solid var(--ink);border-top:3px solid var(--accent);background
 dialog::backdrop{background:rgb(0 0 0/.35)}dialog h2{font-size:21px;margin-right:44px}dialog .in{display:flex;flex-direction:column;gap:11px;margin-top:12px}dialog .eq{overflow-x:auto;justify-content:safe center}
 dialog .in p{overflow-x:auto;overflow-y:hidden;padding-block:3px}
 dialog .x{position:absolute;right:10px;top:10px}
+.handin{display:flex;flex-direction:column;gap:14px;margin-top:14px;font-size:16px}.handin label{display:flex;gap:10px;align-items:center}.handin input[type=text]{flex:1;min-width:0;height:40px;font:inherit;padding:0 10px;border:1px solid var(--mach);background:var(--bg);color:var(--ink)}.handin fieldset{border:1px solid var(--line);padding:8px 14px 12px;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:4px 14px}.handin fieldset label{min-height:32px}.handin legend{padding:0 6px}.handin input[type=checkbox]{width:18px;height:18px;accent-color:var(--accent)}
 
 /* ---------- slides ---------- */
 #slides{display:flex;flex-direction:column;align-items:center;justify-content:center;height:calc(100dvh - var(--bar) - var(--th,54px) - 12px - env(safe-area-inset-top) - env(safe-area-inset-bottom));overflow:hidden}
@@ -207,7 +208,7 @@ body.grown #slides{overflow:auto;align-items:safe center;justify-content:safe ce
 .slide .space{border:1px solid var(--line);min-height:420px;align-self:stretch;padding:12px 18px}.slide .space.tall{flex:1;min-height:0}.slide .space.all{flex:1;border:0;padding:0}
 .slide .space>span{font-size:24px}.slide .foot{font-size:27px;color:var(--muted)}
 .slide .ask{border-left:7px solid var(--accent);padding:8px 0 8px 22px}.slide .tag{font-weight:600;color:var(--accent)}
-.slide table{font-size:33px}.slide td{padding:11px 16px 11px 0}.slide td:last-child{text-align:right;padding-right:0}.slide table.words td:last-child{font-family:inherit;text-align:left}
+.slide table{font-size:33px}.slide th{font-size:24px}.slide td{padding:11px 16px 11px 0}.slide td:last-child{text-align:right;padding-right:0}.slide table.words td:last-child{font-family:inherit;text-align:left}
 .slide .rail{height:92px;padding:8px 24px;gap:44px}.slide .ctl{font-size:25px}.slide .ctl input[type=range]{height:40px}.slide .online{font-size:22px}
 .sno{position:absolute;right:30px;bottom:18px;font-size:20px;color:var(--muted)}
 
@@ -342,6 +343,15 @@ body[data-dock=t] .tune{top:calc(var(--bar) + var(--th,54px) + 20px)}body[data-d
 /* ---------- the panel for questions and errors ---------- */
 .asker{position:fixed;z-index:35;top:calc(var(--bar) + env(safe-area-inset-top));right:0;bottom:0;width:min(440px,100vw);overflow:auto;overscroll-behavior:contain;background:var(--bg);color:var(--ink);border-left:1px solid var(--line);box-shadow:-6px 0 24px rgb(0 0 0/.12);padding:18px 18px calc(24px + env(safe-area-inset-bottom));font-size:15px;line-height:1.45}
 .asker[hidden]{display:none}.asker h2{font-size:20px;margin:0 44px 8px 0}.asker p{margin:0 0 10px}.asker .x{position:absolute;right:10px;top:10px}.asker .at{border:1px solid var(--line);padding:10px 12px;margin:0 0 12px}.asker .at p{margin:0 0 8px}.asker .at .said{margin:8px 0 0}.asker blockquote{margin:0 0 8px;padding-left:10px;border-left:3px solid var(--accent);font-size:14px}.asker textarea{width:100%;font:13px/1.4 monospace;background:var(--bg);color:var(--ink);border:1px solid var(--line)}.asker iframe{width:100%;border:0;min-height:150px}
+/* ---------- gas tables: a block of rows beside the next, one below the other on a phone ---------- */
+.gastables .rel{display:flex;flex-wrap:wrap;gap:10px 34px;overflow-x:auto;padding:4px 0}.gastables .again{display:none}.blocks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 34px;margin-top:14px}.blocks.b3{grid-template-columns:repeat(3,minmax(0,1fr))}.blocks table{align-self:start;table-layout:fixed;font-size:15px}
+.about .blocks th,.about .blocks td{padding:3px 0;text-align:right;font:inherit;font-family:var(--f-num);font-variant-numeric:tabular-nums lining-nums;color:var(--ink);white-space:nowrap}.about .blocks thead th{border-bottom:1.5px solid var(--ink);padding-bottom:5px;font-size:14px}.about .blocks th:first-child{text-align:left;font-weight:600;width:13%}.blocks tbody tr:nth-child(5n) :is(th,td){border-bottom-color:var(--mach)}
+@media (max-width:920px){.blocks,.blocks.b3{grid-template-columns:minmax(0,1fr);gap:22px}.blocks.b5 table{font-size:14px}.blocks.b7 table{font-size:12.5px}.about .blocks.b7 thead th{font-size:11.5px}}
+@media print{
+  .gastables{max-width:none!important;padding:0!important;margin:0!important}.gastables>*:not(section),.gastables>section:not(:has(.tsheet)),body:has(.gastables)>*:not(main){display:none!important}.gastables>section{margin:0!important;padding:0!important;border:0!important}
+  .gastables h2,.gastables section>p{display:none}.gastables .again{display:flex;gap:4px;font-size:13px;margin:0 0 4px}.gastables .again span{margin-left:auto;font-weight:400;color:var(--muted)}.gastables .rel{font-size:11.5px;gap:0 26px;padding:2px 0 8px;overflow:visible}
+  .tsheet{break-after:page;break-inside:avoid}.gastables>section:has(+#other) .tsheet:last-child{break-after:auto}.blocks,.blocks.b3{margin:0;gap:0 26px;grid-template-columns:repeat(2,minmax(0,1fr))}.blocks.b3{grid-template-columns:repeat(3,minmax(0,1fr))}.blocks table{font-size:11.5px!important}.about .blocks th,.about .blocks td{padding:1.5px 0;line-height:1.28}.blocks.b7 table{font-size:11px!important}
+}
 /* ---------- paper: tools/print.js makes the PDFs with these rules ---------- */
 @media print{
   :root{--paper:#fff}#roll{width:auto;transform:none!important;margin:0!important}#roll .sheet+.sheet{margin:0}.page,.slide{background-image:none!important}.bar,.sitemap,.crumb,p.state,.finish,.inpath,.cite,.beside,.drawer,.tools,.pop,.tune,.asker,.look,.toast,#live,.pad,.marks,.skip,dialog{display:none!important}

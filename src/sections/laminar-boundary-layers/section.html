@@ -85,6 +85,20 @@
   <p class="foot">\(H=\delta^*/\theta\): 2.6 laminar plate, 1.3 to 1.4 turbulent</p>
 </section>
 
+<section class="slide" id="s-example1" data-title="Example 1">
+  <h2>Example 1: a parabolic profile</h2>
+  <p>Take \(u/u_e=2s-s^2\) with \(s=y/\delta\). Find \(\delta^*\), \(\theta\) and \(H\).</p>
+  <div class="c2 w">
+    <div>
+      <div class="eq">\[ \delta^*=\int_0^\delta\left(1-\frac u{u_e}\right)dy \]</div>
+      <div class="eq">\[ \theta=\int_0^\delta\frac u{u_e}\left(1-\frac u{u_e}\right)dy,\qquad H=\frac{\delta^*}\theta \]</div>
+      <p class="ask">Which of the two is larger, for every profile, and why?</p>
+    </div>
+    <div class="space"><span>Solution</span></div>
+  </div>
+  <p class="foot">Answers: \(\delta^*/\delta=\tfrac13\), \(\theta/\delta=\tfrac2{15}\), \(H=2.5\). The steps are in the notes.</p>
+</section>
+
 <section class="page" id="n-blasius" data-title="The flat plate">
   <h2>The flat plate</h2>
   <div class="r"><div>
@@ -122,6 +136,20 @@
       {{fig:blasius}}
     </div>
   </div>
+</section>
+
+<section class="slide" id="s-example2" data-title="Example 2">
+  <h2>Example 2: a glass plate in a small tunnel</h2>
+  <p>Length 0.40 m, width 0.30 m, \(V_\infty=12\) m/s, \(\rho=1.20\) kg/m³, \(\nu=1.51\times10^{-5}\) m²/s. Find \(\delta\) and \(\tau_w\) at the end, and the drag of both sides.</p>
+  <div class="c2 w">
+    <div>
+      {{eq:plate}}
+      <div class="eq">\[ \tau_w=\tfrac12\rho V_\infty^2\,c_f \]</div>
+      <p class="ask">Is the flow laminar up to the end?</p>
+    </div>
+    <div class="space"><span>Solution</span></div>
+  </div>
+  <p class="foot">Answers: \(Re_L={{v:e2.R}}\times10^5\), \(\delta={{v:e2.d}}\) mm, \(\tau_w={{v:e2.t}}\) Pa, \(D={{v:e2.D}}\) N. The steps are in the notes.</p>
 </section>
 
 <section class="page" id="n-explore" data-title="See it change">

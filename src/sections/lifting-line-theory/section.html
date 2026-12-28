@@ -92,6 +92,20 @@
   </div>
 </section>
 
+<section class="slide" id="s-example1" data-title="Example 1">
+  <h2>Example 1: a light airplane</h2>
+  <p>\(W=10.5\) kN, \(b=11.0\) m, \(S=16.2\) m², elliptic load, 55 m/s at sea level. Find \(C_L\), \(\alpha_i\) and \(D_i\).</p>
+  <div class="c2 w">
+    <div>
+      <div class="eq">\[ A\!R=\frac{b^2}S,\qquad C_L=\frac W{q_\infty S} \]</div>
+      <div class="eq">\[ \alpha_i=\frac{C_L}{\pi A\!R},\qquad D_i=W\alpha_i \]</div>
+      <p class="ask">What happens to \(D_i\) at half the speed?</p>
+    </div>
+    <div class="space"><span>Solution</span></div>
+  </div>
+  <p class="foot">Answers: \(C_L={{v:e1.C}}\), \(\alpha_i={{v:e1.a}}^\circ\), \(D_i={{v:e1.D}}\) N. The steps are in the notes.</p>
+</section>
+
 <section class="page" id="n-series" data-title="Any distribution">
   <h2>Any distribution</h2>
   <div class="r"><div>
@@ -147,6 +161,20 @@
   </div>
 </section>
 
+<section class="slide" id="s-example2" data-title="Example 2">
+  <h2>Example 2: two terms by hand</h2>
+  <p>A rectangular wing without twist has \(A\!R=8\) and \(a_0=2\pi\). Two points of the series give \(A_1={{v:e2.a}}\) and \(A_3={{v:e2.b}}\) at \(6^\circ\). Find \(C_L\) and \(\delta\).</p>
+  <div class="c2 w">
+    <div>
+      <div class="eq">\[ C_L=\pi A\!R\,A_1,\qquad C_{D,i}=\frac{C_L^2}{\pi A\!R}\,(1+\delta) \]</div>
+      {{eq:delta}}
+      <p class="ask">Which of the two results would you trust?</p>
+    </div>
+    <div class="space"><span>Solution</span></div>
+  </div>
+  <p class="foot">Answers: \(C_L={{v:e2.C}}\), \(\delta={{v:e2.d}}\). With 24 terms: {{v:e2.CC}} and {{v:e2.dd}}. The steps are in the notes.</p>
+</section>
+
 <section class="page" id="n-explore" data-title="Design a wing">
   <h2>Design a wing</h2>
   {{fig:wing}}
@@ -165,6 +193,20 @@
 <section class="slide" id="s-live" data-title="Live: design a wing">
   <h2>Taper, twist and aspect ratio</h2>
   {{fig:wing}}
+</section>
+
+<section class="slide" id="s-example3" data-title="Example 3">
+  <h2>Example 3: from the airfoil to the wing</h2>
+  <p>\(a_0=6.1\) per radian, \(\alpha_{L=0}=-2.5^\circ\), \(A\!R=9\), taper 0.4 with \(\tau={{v:e3.t}}\) and \(\delta={{v:e3.d}}\). Find \(C_L\) at \(5^\circ\) and \(C_{D,i}\).</p>
+  <div class="c2 w">
+    <div>
+      {{eq:slope}}
+      <div class="eq">\[ C_L=a\,(\alpha-\alpha_{L=0}) \]</div>
+      <p class="ask">Why is the angle of zero lift the same for the wing and its airfoil?</p>
+    </div>
+    <div class="space"><span>Solution</span></div>
+  </div>
+  <p class="foot">Answers: \(a={{v:e3.a}}\) per radian, \(C_L={{v:e3.C}}\), \(C_{D,i}={{v:e3.D}}\). The steps are in the notes.</p>
 </section>
 
 <section class="page" id="n-aspect" data-title="Lift slope and aspect ratio">
@@ -206,6 +248,20 @@
   <h2>Two parts of the drag</h2>
   {{fig:level}}
   <p class="ask">What happens to the minimum if the weight is doubled?</p>
+</section>
+
+<section class="slide" id="s-example4" data-title="Example 4">
+  <h2>Example 4: a sailplane</h2>
+  <p>\(W=4.5\) kN, \(b=18\) m, \(S=10.8\) m², \(C_{D,0}=0.010\), \(e_0=0.90\). Find the best glide ratio and the speed for it at sea level.</p>
+  <div class="c2 w">
+    <div>
+      <div class="eq">\[ C_D=C_{D,0}+\frac{C_L^2}{\pi e_0A\!R} \]</div>
+      {{eq:best}}
+      <p class="ask">Is slower flight more economical?</p>
+    </div>
+    <div class="space"><span>Solution</span></div>
+  </div>
+  <p class="foot">Answers: \(C_L={{v:e4.C}}\), \(L/D={{v:e4.E}}\), \(V_\infty={{v:e4.V}}\) m/s. The steps are in the notes.</p>
 </section>
 
 <section class="page" id="n-optimal" data-title="Graduate: the best load when the span is free">

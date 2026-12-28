@@ -1278,5 +1278,22 @@
   ],
   "says": "The drag of an airplane as the sum of the drag of its parts.",
   "at": "airplane-drag#n-sum"
+ },
+ {
+  "term": "Gas tables",
+  "also": [
+   "isentropic table",
+   "isentropic flow table",
+   "shock table",
+   "normal shock table",
+   "compressible flow tables",
+   "appendix a",
+   "appendix b",
+   "naca 1135",
+   "isentropic tables",
+   "prandtl-meyer table"
+  ],
+  "says": "Isentropic flow, normal shocks and the Prandtl–Meyer function for a ratio of specific heats of 1.4, on pages to print.",
+  "at": "tables"
  }
 ]

@@ -4,7 +4,7 @@
 <h1 id="teach-title">For Instructors</h1>
 <p class="tag">How to use {{name}} in a course: a plan by weeks, material for a single lecture, and how to reuse the slides.</p>
 <p>The site is free, and nobody needs an account to read it, to write on it or to solve its problems. You can take one figure, one section or a whole course.</p>
-<p class="jump"><a href="#lecture">One lecture</a>{{jump}}<a href="#homework">Homework</a><a href="#links">Links for your course page</a><a href="#reuse">Reuse the slides</a><a href="#know">Before you decide</a></p>
+<p class="jump"><a href="#lecture">One lecture</a>{{jump}}<a href="#homework">Homework</a><a href="#links">Links for your course page</a><a href="#semester">What stays the same</a><a href="#access">Accessibility</a><a href="#reuse">Reuse the slides</a><a href="#know">Before you decide</a></p>
 </section>
 <section id="lecture" aria-labelledby="h-lecture">
   <h2 id="h-lecture">One lecture with a section</h2>
@@ -22,7 +22,8 @@
   <ul>
     <li><b>The solutions are open to everyone.</b> A student sees the worked solution after one attempt, or at once with “Show the solution anyway”. Use the problems as practice. For graded work, change the numbers or ask for the reasoning.</li>
     <li><b>You do not see what students do.</b> Answers, marks and progress stay in their browser. There is no class list and no gradebook.</li>
-    <li><b>Handing in:</b> students can write on the notes, save them as a PDF with their answers and marks, and upload it to your course system.</li>
+    <li><b>Handing in:</b> students choose “Save practice pages to hand in” in the menu “More” of a section, type their name and choose the problems. They get a PDF of these pages alone, with their answers and everything that they wrote on them, and upload it to your course system.</li>
+    <li><b>Tables for exams:</b> <a class="inl" href="tables.html">Gas Tables</a> has isentropic flow, normal shocks and the Prandtl–Meyer function on {{table_pages}} pages to print.</li>
     <li><b>Notebooks:</b> each section has one in Python. Students open it in Colab, which needs a Google account, or take it from GitHub.</li>
     <li><b>Devices:</b> writing on the pages needs a tablet or a computer. On a phone students can read, use the figures and solve problems.</li>
   </ul>
@@ -36,6 +37,18 @@
     <li>the PDFs of notes and slides: <a class="inl" href="learn/{{ex}}-notes.pdf">notes</a>, <a class="inl" href="learn/{{ex}}-slides.pdf">slides</a>.</li>
   </ul>
   <p>In a room without a connection, open the pages once before. They stay on the device. You can also <a class="inl" href="about.html#offline">keep the whole site on it</a>.</p>
+</section>
+<section id="semester" aria-labelledby="h-semester">
+  <h2 id="h-semester">What stays the same during a semester</h2>
+  <ul>
+    <li><b>Fixed:</b> the addresses of sections, pages and playgrounds, the numbers of the problems, and what students wrote on the pages. New problems and pages get new numbers.</li>
+    <li><b>Can change:</b> errors are corrected at any time, also in problems and their numbers, and new sections are added. An open page says when there is a new version of it.</li>
+    <li><b>If every student needs the same text,</b> save the PDFs of your sections before the semester and share those files. Every earlier version of the site is also <a class="inl" href="{{repo}}/commits/{{branch}}">kept on GitHub</a>.</li>
+  </ul>
+</section>
+<section id="access" aria-labelledby="h-access">
+  <h2 id="h-access">Accessibility</h2>
+  <p>For students who use a screen reader, the web page is the version to give out, not the PDF. On the web page the headings, equations and figures have words for screen readers, and all controls work with the keyboard. <b>The PDFs are not tagged for screen readers.</b> We test this with automatic checks, not yet with people who use a screen reader. If your university has rules for course material, ask its accessibility office before you upload a PDF, and link to the page beside it.</p>
 </section>
 <section id="reuse" aria-labelledby="h-reuse">
   <h2 id="h-reuse">Reuse and change the slides</h2>
@@ -52,7 +65,7 @@
   <ul>
     <li>The site was written with the help of AI. The equations and numbers were checked with AI tools too, but errors may remain. Read a section before you teach from it. <a class="inl" href="about.html#made">How the site was made</a></li>
     <li>Some sections on research topics are marked as a research preview. {{previews}}</li>
-    <li>The times in the plans are estimates from the length of the text and the number of problems. They were not measured with students.</li>
+    <li>The times in the plans are estimates from the length of the text and the number and level of the problems: 5 minutes for a warm-up problem, 10 for a standard one, 20 for a challenge and 30 for a design problem. They were not measured with students.</li>
     <li>The sections end with practice problems. Exams, projects and laboratory work are yours to add.</li>
   </ul>
   <p>If you use the site in a course, or find something that does not work in class, please <a class="inl" data-ask href="{{repo}}/discussions">write a comment</a>. Everyone can read it, and to write you need a free GitHub account.</p>
