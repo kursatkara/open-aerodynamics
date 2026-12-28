@@ -14,6 +14,14 @@
     play: {
       about: 'Cool a strip of the wall, or give it pores, and see what happens to one wave and to all waves together.', still: true, glide: ['c', 'p', 'F'],
       runs: [{ name: 'Move the cooled strip', path: v => [{ set: { lc: v.lc || 1.5, c: 1 }, s: 0 }, { set: { c: 10 }, s: 7 }, { set: { c: v.c, lc: v.lc }, s: 0.5 }] }, { name: 'Move the pores', path: v => [{ set: { lp: v.lp || 1.5, p: 1 }, s: 0 }, { set: { p: 10 }, s: 7 }, { set: { p: v.p, lp: v.lp }, s: 0.5 }] }],
+      challenge: {
+        ask: 'You may give pores to a strip of at most 3 million in length. Place it so that no wave reaches N = 10 before Reₓ = 12.5 million.',
+        given: ['wall', 'lc', 'c', 'tw', 'phi'], from: { lc: 0, lp: 3, p: 5.5, phi: 0.3 },
+        goals: (v, f) => [{ say: 'N = 10 at Reₓ of at least 12.5 million', is: f.out.ten ? `${fx(f.out.ten / 1e6, 1)} million` : 'not reached', ok: !f.out.ten || f.out.ten >= 12.5e6 }, { say: 'Strip at most 3 million long', is: `${fx(v.lp, 1)} million`, ok: v.lp <= 3 }],
+        hint: 'Without a strip N = 10 comes at 11 million. Which frequency reaches it first, and where does this wave grow? The first place of the strip makes the transition earlier.',
+        solution: [{ p: 9 }],
+        then: 'Pores take energy from a wave where it is of the second mode. They work where the wave that would reach N = 10 first is growing fast. At the first place the strip acts too early for this wave, and N = 10 comes sooner than without any strip. The best place depends on the frequencies that are present, so it belongs to one flow only.'
+      },
       steps: [
         { name: 'A cooled strip', ask: 'A strip from 2.75 to 4.25 million is cooled to 60%, just ahead of the strongest growth of this wave. What happens to its largest N?', pick: ['It rises', 'It stays', 'It falls'], right: 2, from: A, set: { ...A, lc: 1.5 }, vs: true, then: 'It falls from 8.0 to 5.8. The layer over the strip is thinner, so the wave is out of tune with it just where it would begin to grow fast.' },
         { name: 'All waves', ask: 'The same strip: look at the envelope of all frequencies. Where is N = 5 reached now?', pick: ['Closer to the nose', 'At the same place', 'Further back'], right: 0, from: { ...A, lc: 1.5 }, set: { ...A, lc: 1.5, F: 1.6 }, then: 'Closer to the nose: at 3.1 instead of 4.0 million. For higher frequencies, such as 1.6 × 10⁻⁴, the same strip lies behind the strongest growth. It brings them back into tune. N = 10 moves back, from 11.0 to 12.2 million.' },
@@ -32,6 +40,7 @@
     },
     make(f, v) {
       const Z = solve(v), plain = { ...v, lc: 0, lp: 0 }, G = v.ref ? solve(v.ref) : solve(plain), bare = solve(plain), x0 = 130, wide = 900, X = x => x0 + wide * x / 1e6 / XM, S = Z.wall.strips;
+      f.out = { ten: Z.reach(10) };
       // the wall and the layer on it
       f.text(40, 42, 'Boundary layer along the cone, enlarged', { at: 0, size: 28 }); const y0 = 210, H = (Z, x) => 130 * sqrt(x / m(XM)) * Z.d(x) / 19.5, xs = range(401, i => m(XM) * i / 400), edge = Z => xs.map(x => [X(x), y0 - H(Z, x)]);
       f.line([...edge(Z), [x0 + wide, y0], [x0, y0]], { c: 'color-mix(in srgb, var(--mach) 14%, transparent)', w: 0, area: true }); if (v.ref) f.line(edge(G), OLD); f.line(edge(Z), { c: K, w: 3 }).arrow([40, y0 - 60], [112, y0 - 60], { c: GREEN, w: 4 });

@@ -20,6 +20,14 @@
         { name: 'Follow the entry', path: () => [{ set: { h: 120 }, s: 0.5 }, { set: { h: 0 }, s: 9 }] },
         { name: 'Steeper', path: v => [{ set: { g: 5 }, s: 1 }, { set: { g: 40 }, s: 7 }, { set: { g: v.g }, s: 1.5 }] }
       ],
+      challenge: {
+        ask: 'A capsule comes back from the Moon at 11 km/s, with β = 350 kg/m². Choose its entry angle, nose and lift so that a crew can come home in it.',
+        given: ['p', 'V', 'B'], from: { p: 'Earth', V: 11, B: 350, g: 10, Rn: 0.5, LD: 0 },
+        goals: (v, f) => [{ say: 'It stays in the atmosphere', is: f.out.stays ? 'yes' : 'no', ok: f.out.stays }, { say: 'Largest deceleration at most 10 g', is: `${fx(f.out.g, 1)} g`, ok: f.out.stays && f.out.g <= 10 }, { say: 'Largest convective heating at most 300 W/cm²', is: `${fx(f.out.q, 0)} W/cm²`, ok: f.out.stays && f.out.q <= 300 }],
+        hint: 'Two of the goals depend on the angle and hardly on the nose. Find the angle first. Then ask how the heating changes with the nose radius.',
+        solution: [{ g: 6, Rn: 2, LD: 0 }],
+        then: 'Without lift only a narrow range of angles works: a little steeper, and the load grows quickly; a little flatter, and the capsule leaves the atmosphere again. The convective heating falls like one over the root of the nose radius, so a blunt nose helps. Radiation from the hot gas grows with the radius and is not in this number.'
+      },
       steps: [
         { name: 'A heavier capsule', ask: 'We double β from 100 to 200 kg/m². Entry speed and angle stay, 8 km/s and 20°. What happens to the largest deceleration?', pick: ['It doubles', 'It hardly changes', 'It halves'], right: 1, from: { p: 'Earth', V: 8, g: 20, B: 100, LD: 0, Rn: 0.5, h: 45 }, set: { p: 'Earth', V: 8, g: 20, B: 200, LD: 0, Rn: 0.5, h: 40 }, vs: true, then: 'It hardly changes, 59 g in both cases. The heavier capsule brakes 5 km lower, in air of twice the density.' },
         { name: 'A steeper path', ask: 'At 8 km/s the angle grows from 10° to 30°. What happens to the largest deceleration?', pick: ['It grows by 20%', 'It nearly triples', 'It stays'], right: 1, from: { p: 'Earth', V: 8, g: 10, B: 100, LD: 0, Rn: 0.5, h: 50 }, set: { p: 'Earth', V: 8, g: 30, B: 100, LD: 0, Rn: 0.5, h: 42 }, vs: true, then: 'It nearly triples, from 30 to 86 g. The theory has sin |γ| in it, and sin 30° is 2.9 times sin 10°.' },
@@ -38,6 +46,7 @@
     },
     make(f, v) {
       const S = entry(v), T = v.ref && entry(v.ref), km = 1000, top = 120, every = Math.ceil(S.l.length / 420), thin = l => l.filter((r, i) => i % Math.ceil(l.length / 420) === 0 || i === l.length - 1), here = S.at(v.h * km) || S.end, look = max(0, min(top, here[1] / km)), q = r => heat(S.P, v.Rn, density(S.P, r[1]), r[2]);
+      f.out = { stays: !S.out && !(S.end[1] <= 0 && S.end[2] > 1000), g: S.k.a / G0, q: S.k.q / 1e4 };
       // altitude and speed
       const W = f.axes({ x: 130, y: 80, w: 400, h: 690, xr: [0, 14], yr: [0, top], xt: [0, 2, 4, 6, 8, 10, 12, 14], yt: range(7, i => 20 * i), dx: 0, dy: 0, xl: '', yl: '' }), hs = range(121, i => i); f.text(130, 34, 'Altitude, km, against speed, km/s', { at: 0, size: 26 });
       const cut = (l, put) => { let part = []; const go = o => { if (part.length > 1) f.line(part, o); part = []; }; return o => { l.forEach(r => { const p = put(r); if (p) part.push(p); else go(o); }); go(o); }; };

@@ -10,6 +10,14 @@
     play: {
       about: 'Let the outer flow slow down and hold the layer on the wall with suction. Find the best place and the least amount.', still: true, glide: ['q', 'g'],
       runs: [{ name: 'Turn the suction on', path: v => [{ set: { q: 0 }, s: 0 }, { set: { q: 2 }, s: 6 }, { set: { q: v.q }, s: 0.5 }] }, { name: 'Raise the pressure', path: v => [{ set: { g: 0 }, s: 0 }, { set: { g: 1 }, s: 6 }, { set: { g: v.g }, s: 0.5 }] }],
+      challenge: {
+        ask: 'Hold this laminar layer on the wall to the end. Every bit of air that you suck costs power, so use little.',
+        given: ['g'], from: { g: 0.5, q: 3, a: 0, b: 1 },
+        goals: (v, f) => [{ say: 'No separation up to the end', is: f.out.holds ? 'none' : f.out.sep ? `at ${fx(f.out.sep, 2)} L` : 'not found', ok: f.out.holds }, { say: 'Amount of suction at most 0.95 VL/√Re', is: fx(f.out.amount, 2), ok: f.out.amount <= 0.95 + 1e-9 }],
+        hint: 'Take the suction off for a moment. Where does the layer separate? Ahead of the place where the outer speed begins to fall, the layer needs no help.',
+        solution: [{ q: 1.4, a: 0.35 }],
+        then: 'Suction is wasted where the pressure falls or stays the same. It has to begin just ahead of the place where the layer would separate, and go on as long as the pressure rises. It takes away the slow air at the wall, which the pressure would stop first.'
+      },
       steps: [
         { name: 'No control', ask: 'The outer speed falls slowly from x = 0.3 on. How far does a laminar layer follow the wall?', pick: ['To the end', 'To about half the wall', 'Only a little beyond the beginning of the fall'], right: 2, from: { ...A, g: 0, q: 0 }, set: { ...A, q: 0 }, then: 'Only to 0.36. The outer speed has fallen by only 3% there. A laminar layer stands almost no pressure rise.' },
         { name: 'The place', ask: 'We suck the same amount, but between 0.4 and 0.6 instead of 0.3 and 0.5. What happens?', pick: ['Nothing changes', 'It works better', 'It has no effect at all'], right: 2, from: { ...A, q: 1, b: 0.5 }, set: { ...A, q: 1, a: 0.4, b: 0.6 }, vs: true, then: 'No effect. The layer has already separated at 0.36, ahead of the slot. In this model nothing travels upstream. In a real flow a very strong suction could still pull the flow back.' },
@@ -28,6 +36,7 @@
     },
     make(f, v) {
       const Z = solve(v), G = v.ref && solve(v.ref), X = x => 90 + 1400 * x, Y0 = 380, W = 105, yk = 34, U = flow(v.g);
+      f.out = { holds: !Z.sep && Z.end !== undefined && Z.out[Z.out.length - 1].x > 0.999, sep: Z.sep, amount: Z.amount };
       f.text(60, 42, 'Velocity profiles, the height is strongly enlarged', { at: 0, size: 28 });
       // the layer up to about three displacement thicknesses
       const edge = Z.out.filter((q, i) => i % 3 === 0 || i === Z.out.length - 1).map(q => [X(q.x), Y0 - yk * min(8.2, 2.9 * q.d1)]); f.line([[X(0), Y0], ...edge, [edge[edge.length - 1][0], Y0]], { c: 'laminar', w: 0, area: true }).line(edge, { c: BLUE, w: 2, dash: 'dash' }).line([[X(0), Y0], [X(1), Y0]], { c: K, w: 6 });

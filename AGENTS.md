@@ -127,6 +127,11 @@ For people and AI agents who edit this repository.
   both needed, `[[words|section#page]]` makes a link), and the results with the first values, which `build.js` computes with `figure.js` itself. Never type a
   result there. Only say "compared with a measurement" where a section of the site shows the comparison.
 - `limits: [{ when(v, f), say }]` in `Play.add` warns when the present values pass a limit of the theory. A fixed sentence in the result is not a warning.
+- `challenge` in `play` (format at the top of `figures.js`) is a task with goals. Ten playgrounds have one; the button "Challenge" appears by itself. The goals are
+  read from the numbers of the model in `f.out`. A good one needs an idea and not only a slider at its end, has more than one way to it, and its explanation says why it works. Its solution
+  also gets a case in `tools/numbers/playgrounds.js`. The page `<slug>.html#challenge` opens with it.
+- What a drag gives may depend only on where the point ends. An axis or a duct that is drawn with one length for every value multiplies the value with each move: give the value a
+  scale of its own (Fanno flow) or an axis from `f.reach`. `check-playgrounds.js` drags every point in one move and in eight, and looks at the figure at six widths of the page.
 - `f.data` in `figure.js` gives tables that a reader can save as CSV files (format at the top of `figures.js`). The first lines, with `#`, name the model, the case and the units, and
   every column has its unit in its name. **Do not rename a column after it is published**: readers’ scripts use the names. `check-playgrounds.js` saves and reads the files.
 - What can be dragged also needs a control or a number field (`f.fields`). The address of a playground holds the values that differ from the first ones

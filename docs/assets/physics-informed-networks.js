@@ -200,9 +200,9 @@ const NU = (() => {
 const PINN = (() => {
   const { tanh, max } = Math;
   function make(h, seed = 1, wide = 2, q = []) { const g = NU.normal(seed), r = NU.random(seed + 100), p = []; for (let i = 0; i < h; i++) p.push(wide * (1 + 0.5 * g())); for (let i = 0; i < h; i++) p.push(-p[i] * (2 * r() - 1)); for (let i = 0; i < h; i++) p.push(g() / h); p.push(0); return { h, p: [...p, ...q], q: q.length }; }
-  // value, two derivatives, and their derivatives for all weights
-  function full({ h, p }, x, want) {
-    const u = [p[3 * h], 0, 0], n = p.length, J = want && [new Float64Array(n), new Float64Array(n), new Float64Array(n)]; if (J) J[0][3 * h] = 1;
+  // value, two derivatives, and their derivatives for all weights (written into room, if it is given)
+  function full({ h, p }, x, want, room) {
+    const u = [p[3 * h], 0, 0], n = p.length, J = want && (room || [new Float64Array(n), new Float64Array(n), new Float64Array(n)]); if (room) room.forEach(q => q.fill(0)); if (J) J[0][3 * h] = 1;
     for (let i = 0; i < h; i++) {
       const w = p[i], v = p[2 * h + i], t = tanh(w * x + p[h + i]), a = 1 - t * t, b = -2 * t * a, c = a * (6 * t * t - 2);      // tanh and its three derivatives
       u[0] += v * t; u[1] += v * w * a; u[2] += v * w * w * b; if (!J) continue;
@@ -215,8 +215,8 @@ const PINN = (() => {
   function fit(m, T, n, state = {}) {
     const N = m.p.length; let mu = state.mu || 1, e = cost(m, T); const out = [e];
     for (let k = 0; k < n; k++) {
-      const G = Array.from({ length: N }, () => new Float64Array(N)), g = new Float64Array(N), q = coef(m);
-      for (const t of T) { const { u, J } = full(m, t.x, true), z = t.of(u[0], u[1], u[2], q), r = new Float64Array(N); for (let a = 0; a < N; a++) r[a] = z.d[0] * J[0][a] + z.d[1] * J[1][a] + z.d[2] * J[2][a]; if (z.q) z.q.forEach((v, i) => { r[3 * m.h + 1 + i] += v; }); for (let a = 0; a < N; a++) { const v = r[a]; if (!v) continue; g[a] -= v * z.r; const R = G[a]; for (let b = 0; b <= a; b++) R[b] += v * r[b]; } }
+      const G = Array.from({ length: N }, () => new Float64Array(N)), g = new Float64Array(N), r = new Float64Array(N), q = coef(m), room = [0, 1, 2].map(() => new Float64Array(N));
+      for (const t of T) { const { u, J } = full(m, t.x, true, room), z = t.of(u[0], u[1], u[2], q); r.fill(0); for (let a = 0; a < N; a++) r[a] = z.d[0] * J[0][a] + z.d[1] * J[1][a] + z.d[2] * J[2][a]; if (z.q) z.q.forEach((v, i) => { r[3 * m.h + 1 + i] += v; }); for (let a = 0; a < N; a++) { const v = r[a]; if (!v) continue; g[a] -= v * z.r; const R = G[a]; for (let b = 0; b <= a; b++) R[b] += v * r[b]; } }
       for (let a = 0; a < N; a++) { G[a][a] += 1e-12; for (let b = 0; b < a; b++) G[b][a] = G[a][b]; }
       let ok = false; for (let t = 0; t < 16 && !ok; t++) { let s; try { s = NU.cholSolve(NU.chol(G.map((r, i) => { const z = Float64Array.from(r); z[i] += mu; return z; })), g); } catch (_) { mu *= 4; continue; } const old = m.p; m.p = old.map((v, i) => v + s[i]); const f = cost(m, T); if (f < e) { e = f; ok = true; mu = max(1e-10, mu / 3); } else { m.p = old; mu *= 4; } }
       out.push(e); if (!ok) break;

@@ -71,6 +71,14 @@
         { name: 'Start up', path: v => { const k = limits(v.M, v.r2); return [{ set: { P: 1, on: false }, s: 0.3 }, { set: { P: +(k.start * 0.999).toFixed(3) }, s: 6 }, ...(k.can ? [{ set: { mid: 1 }, s: 1.6 }, { set: { mid: 0, P: Math.ceil(k.start * 20) / 20, on: true }, s: 0 }, { set: { P: Math.ceil(k.start * 21.6) / 20 }, s: 1.2 }] : [{ set: { P: +(k.start * 1.35).toFixed(2) }, s: 3 }])]; } },
         { name: 'Shut down', path: v => { const k = limits(v.M, v.r2); return [...(v.on ? [{ set: { P: Math.ceil(k.run * 1000) / 1000 }, s: 4 }, ...(k.can ? [{ set: { mid: 1 }, s: 0 }, { set: { mid: 0.01 }, s: 1.6 }] : []), { set: { mid: 0, on: false }, s: 0 }] : []), { set: { P: 1 }, s: 3 }]; } }
       ],
+      challenge: {
+        ask: 'Run this Mach 2.5 tunnel at a pressure ratio of 1.3 or less, so that its compressor needs little power.',
+        given: ['M', 'e'],
+        goals: (v, f) => [{ say: 'Supersonic flow in the test section', is: f.out.runs ? 'yes' : 'no', ok: f.out.runs }, { say: 'Pressure ratio p₀/pB at most 1.3', is: fx(v.P, 2), ok: v.P <= 1.3 }],
+        hint: 'The tunnel remembers what was done before. What it needs to start is not what it needs to keep running, and the second throat may move while it runs.',
+        solution: [{ P: 2.25, r2: 2.1 }, { r2: 1.2 }, { P: 1.25 }],
+        then: 'First start the tunnel with the second throat wide open, so that the shock can pass the test section. Then close the second throat while the tunnel runs: the shock in the diffuser gets weaker, and the pressure can be lowered. If you lower it too far, the shock comes back, and you have to start again. Losses by friction are left out, so a real tunnel needs more.'
+      },
       steps: [
         { name: 'Raise the pressure', ask: 'A plain M = 2.5 nozzle needs p₀/pB = 17 to run at its design pressure. What does this tunnel, with a diffuser, need to start?', pick: ['About 2', 'About 17', 'More than 17'], right: 0, from: { M: 2.5, r2: 2.1, P: 1.6, on: false, e: 8 }, set: { M: 2.5, r2: 2.1, P: 2.15, on: true, e: 8 }, then: 'About 2: exactly 2.14, because the diffuser slows the flow and recovers pressure. Press Start up to watch the shock pass.' },
         { name: 'After it has started', ask: 'The tunnel has started. How far can we lower p₀/pB before the shock comes back?', pick: ['Not at all', 'Only to 2.14', 'Below 2.14'], right: 2, from: { M: 2.5, r2: 2.1, P: 2.25, on: true, e: 8 }, set: { M: 2.5, r2: 2.1, P: 1.75, on: true, e: 8 }, then: 'Below 2.14, here to 1.73. The shock now stands near the second throat, where M is lower and the loss smaller. The loop at the right shows it.' },
@@ -90,6 +98,7 @@
     make(f, v) {
       const D = duct(v), { s } = D, L = 84, W = 970, Y = 215, H = 150, px = x => L + W * x, hh = A => H * sqrt(A / s.Ad), N = 100, is = s.is === 'subsonic' && !s.star ? 'still' : s.is, [title, say] = SAY[is], good = is === 'started' || is === 'blown';
       const old = v.ref && duct(v.ref), at = [...new Set([...range(N + 1, i => i / N), ...X, ...[D.x1, D.x2].filter(x => x != null)])].sort((a, b) => a - b), wall = x => hh(D.area(x));
+      f.out = { runs: good && !v.mid };
       f.text(L, 24, title, { at: 0, c: is === 'unstarted' ? RED : good ? GREEN : K });
       at.slice(1).forEach((b, i) => { const a = at[i], m = tint(D.mach((a + b) / 2)), z = b < 1 ? 0.8 : 0; f.line([[px(a), Y - wall(a)], [px(b) + z, Y - wall(b)], [px(b) + z, Y + wall(b)], [px(a), Y + wall(a)]], { c: m, w: 0.1, area: true }); });
       [-1, 1].forEach(k => f.line(at.map(x => [px(x), Y + k * (wall(x) + 3)]), { w: 7 }));

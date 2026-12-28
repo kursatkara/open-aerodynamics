@@ -19,6 +19,11 @@
      glide    the only values that a question or the tutorial changes little by little; the others are then set at once
      carry    (v, was) => v, for what depends on the values before, such as whether a tunnel has started
      still    true when there are no moving tracers
+     challenge  goals to reach: { ask, given, from, goals, hint, solution, then }; ask = the task in words, given = the names of the values that stay as they
+              are, from = the values it begins with, where they differ from the first ones, goals(v, f) => [{ say, is, ok }] = each goal, the present
+              value as text, and whether it is reached (from the numbers in f.out, never from the printed ones), hint = one step toward the method,
+              solution = [set, ...], values to go to one after the other, then = the explanation. The goals are not reached at the beginning
+              and are reached with the solution; tools/check-playgrounds.js tests both
    limits: [{ when(v, f), say }] beside params holds the warnings that depend on the state. when() sees the values and the Fig after make(),
    so make() may leave results in f.out for it. say is a text or (v, f) => text. The page shows them under the result, and warn in the result
    of build() holds them. src/playgrounds/text.json holds what the model line leaves out and what the results were compared with.
@@ -276,7 +281,7 @@ const Play = (function () {
     if (t.play && values && values.ref) { v.ref = read(values.ref); v.tag = values.tag === 'A' ? 'A' : 'B'; }      // a second case, to compare with
     const f = new Fig(held), note = t.make(f, v), warn = (t.limits || []).filter(l => l.when(v, f)).map(l => (typeof l.say === 'function' ? l.say(v, f) : l.say));
     const fields = (f.fields || []).map(q => { const p = t.params.find(p => p.name === q.name); return { lo: p.lo, hi: p.hi, step: p.step, whole: p.whole, value: v[q.name], set: x => ({ [q.name]: x }), ...q }; });
-    return { marks: f.m, note, v, held: f.next, flow: f.flow, tip: f.tip, handles: f.handles, facts: f.facts, model: f.model, warn, fields, data: f.data || [] };
+    return { marks: f.m, note, v, held: f.next, flow: f.flow, tip: f.tip, handles: f.handles, facts: f.facts, model: f.model, warn, goals: t.play && t.play.challenge ? t.play.challenge.goals(v, f) : [], fields, data: f.data || [] };
   }
   // In place of a figure whose values the theory does not cover: a frame as large as the usual figure, with the values and the reason.
   function refuse(id, values, message, widthOf) {
@@ -554,9 +559,9 @@ const NU = (() => {
 const PINN = (() => {
   const { tanh, max } = Math;
   function make(h, seed = 1, wide = 2, q = []) { const g = NU.normal(seed), r = NU.random(seed + 100), p = []; for (let i = 0; i < h; i++) p.push(wide * (1 + 0.5 * g())); for (let i = 0; i < h; i++) p.push(-p[i] * (2 * r() - 1)); for (let i = 0; i < h; i++) p.push(g() / h); p.push(0); return { h, p: [...p, ...q], q: q.length }; }
-  // value, two derivatives, and their derivatives for all weights
-  function full({ h, p }, x, want) {
-    const u = [p[3 * h], 0, 0], n = p.length, J = want && [new Float64Array(n), new Float64Array(n), new Float64Array(n)]; if (J) J[0][3 * h] = 1;
+  // value, two derivatives, and their derivatives for all weights (written into room, if it is given)
+  function full({ h, p }, x, want, room) {
+    const u = [p[3 * h], 0, 0], n = p.length, J = want && (room || [new Float64Array(n), new Float64Array(n), new Float64Array(n)]); if (room) room.forEach(q => q.fill(0)); if (J) J[0][3 * h] = 1;
     for (let i = 0; i < h; i++) {
       const w = p[i], v = p[2 * h + i], t = tanh(w * x + p[h + i]), a = 1 - t * t, b = -2 * t * a, c = a * (6 * t * t - 2);      // tanh and its three derivatives
       u[0] += v * t; u[1] += v * w * a; u[2] += v * w * w * b; if (!J) continue;
@@ -569,8 +574,8 @@ const PINN = (() => {
   function fit(m, T, n, state = {}) {
     const N = m.p.length; let mu = state.mu || 1, e = cost(m, T); const out = [e];
     for (let k = 0; k < n; k++) {
-      const G = Array.from({ length: N }, () => new Float64Array(N)), g = new Float64Array(N), q = coef(m);
-      for (const t of T) { const { u, J } = full(m, t.x, true), z = t.of(u[0], u[1], u[2], q), r = new Float64Array(N); for (let a = 0; a < N; a++) r[a] = z.d[0] * J[0][a] + z.d[1] * J[1][a] + z.d[2] * J[2][a]; if (z.q) z.q.forEach((v, i) => { r[3 * m.h + 1 + i] += v; }); for (let a = 0; a < N; a++) { const v = r[a]; if (!v) continue; g[a] -= v * z.r; const R = G[a]; for (let b = 0; b <= a; b++) R[b] += v * r[b]; } }
+      const G = Array.from({ length: N }, () => new Float64Array(N)), g = new Float64Array(N), r = new Float64Array(N), q = coef(m), room = [0, 1, 2].map(() => new Float64Array(N));
+      for (const t of T) { const { u, J } = full(m, t.x, true, room), z = t.of(u[0], u[1], u[2], q); r.fill(0); for (let a = 0; a < N; a++) r[a] = z.d[0] * J[0][a] + z.d[1] * J[1][a] + z.d[2] * J[2][a]; if (z.q) z.q.forEach((v, i) => { r[3 * m.h + 1 + i] += v; }); for (let a = 0; a < N; a++) { const v = r[a]; if (!v) continue; g[a] -= v * z.r; const R = G[a]; for (let b = 0; b <= a; b++) R[b] += v * r[b]; } }
       for (let a = 0; a < N; a++) { G[a][a] += 1e-12; for (let b = 0; b < a; b++) G[b][a] = G[a][b]; }
       let ok = false; for (let t = 0; t < 16 && !ok; t++) { let s; try { s = NU.cholSolve(NU.chol(G.map((r, i) => { const z = Float64Array.from(r); z[i] += mu; return z; })), g); } catch (_) { mu *= 4; continue; } const old = m.p; m.p = old.map((v, i) => v + s[i]); const f = cost(m, T); if (f < e) { e = f; ok = true; mu = max(1e-10, mu / 3); } else { m.p = old; mu *= 4; } }
       out.push(e); if (!ok) break;
@@ -586,11 +591,17 @@ const PINN = (() => {
      10 or 20 more points in a part of the length, and the two boundary values. */
   const EXTRA = { None: () => [], 'Right tenth': () => range(20, i => 0.9 + (i + 0.5) / 200), 'Both ends': () => range(20, i => (i < 10 ? 0 : 0.9) + ((i % 10) + 0.5) / 100) }, STEPS = 300, memo = {};
   const u0 = (x, e) => (Math.exp((x - 1) / e) - Math.exp(-1 / e)) / (1 - Math.exp(-1 / e)), at = (m, x) => PINN.at(m, 2 * x - 1)[0], res = (m, x, e) => { const u = PINN.at(m, 2 * x - 1); return 2 * u[1] - 4 * e * u[2]; };
-  const points = v => [...range(v.n + 1, i => i / v.n), ...EXTRA[v.extra]()].sort((a, b) => a - b), TEST = range(1001, i => i / 1000), error = (m, e) => sqrt(TEST.reduce((s, x) => s + (at(m, x) - u0(x, e)) ** 2, 0) / 1001);
+  const points = v => [...range(v.n + 1, i => i / v.n), ...EXTRA[v.extra]()].sort((a, b) => a - b), TEST = range(1001, i => i / 1000);
+  /* Root mean square error over the length. It is calculated after each of the 300 steps, so only the value of the network is, not its derivatives, and
+     tanh z = 1 - 2 / (1 + e^{2z}), where e^{2z} grows by the same factor from one test point to the next. It starts anew after every 25 points. */
+  const sum = new Float64Array(1001), error = (p, exact) => {
+    sum.fill(p[24]); for (let i = 0; i < 8; i++) { const w = p[i], b = p[8 + i], v = p[16 + i], up = Math.exp(w * 0.004); for (let k = 0; k < 1001; k += 25) { let g = Math.exp(2 * (w * (2 * TEST[k] - 1) + b)); for (let j = k, end = min(k + 25, 1001); j < end; j++) { sum[j] += v * (1 - 2 / (1 + g)); g *= up; } } }
+    let s = 0; for (let k = 0; k < 1001; k++) s += (sum[k] - exact[k]) ** 2; return sqrt(s / 1001);
+  };
   function trained(v) {
     const key = [v.e, v.n, v.extra, v.seed].join(); if (!memo[key]) {
       const pts = points(v), q = 1 / sqrt(pts.length), e = v.e, m = PINN.make(8, v.seed, 2), T = [...pts.map(x => ({ x: 2 * x - 1, of: (u, a, b) => ({ r: q * (2 * a - 4 * e * b), d: [0, 2 * q, -4 * e * q] }) })), { x: -1, of: u => ({ r: 10 * u, d: [10, 0, 0] }) }, { x: 1, of: u => ({ r: 10 * (u - 1), d: [10, 0, 0] }) }];
-      const P = [m.p.slice()], J = [PINN.cost(m, T)], state = {}; for (let i = 0; i < STEPS; i++) { const o = PINN.fit(m, T, 1, state); P.push(m.p.slice()); J.push(o[1]); } const E = P.map(p => error({ h: 8, p, q: 0 }, e)), k = Object.keys(memo); if (k.length > 12) delete memo[k[0]]; memo[key] = { P, J, E, pts };
+      const P = [m.p.slice()], J = [PINN.cost(m, T)], state = {}; for (let i = 0; i < STEPS; i++) { const o = PINN.fit(m, T, 1, state); P.push(m.p.slice()); J.push(o[1]); } const exact = TEST.map(x => u0(x, e)), E = P.map(p => error(p, exact)), k = Object.keys(memo); if (k.length > 12) delete memo[k[0]]; memo[key] = { P, J, E, pts };
     } const t = memo[key]; return { m: { h: 8, p: t.P[v.t], q: 0 }, ...t };
   }
   const low = x => log10(max(1e-10, x)), power = x => { if (x >= 0.001) return fx(x, 3); const k = floor(log10(max(x, 1e-12))); return `${fx(x / 10 ** k, 1)}·10${String(k).replace(/./g, c => '⁻⁰¹²³⁴⁵⁶⁷⁸⁹'['-0123456789'.indexOf(c)])}`; };
@@ -845,13 +856,13 @@ const Find = (() => {
 
 /* =====================================================================
    The page of a playground: controls, figure, moving tracers, the equation
-   behind a point, two cases, tutorial and questions, the values in words
+   behind a point, two cases, tutorial, questions and challenge, the values in words
    and tables, the address of a case, and tables to save. The figure itself is made by the
    playground's figure.js; its format is in figures.js.
    ===================================================================== */
 (function () {
   const $ = id => document.getElementById(id), W = 1600, H = 900, { abs, min, max, hypot } = Math;
-  const game = Play.list[0], { runs = [], steps = [], lesson = [], glide } = game.play, SVG = 'http://www.w3.org/2000/svg';
+  const game = Play.list[0], { runs = [], steps = [], lesson = [], glide, challenge } = game.play, SVG = 'http://www.w3.org/2000/svg';
   const svg = $('pg_svg'), stage = $('pg_stage'), scroller = $('pg_fig'), tip = $('pg_tip'), esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'), rich = Play.words;
   const make = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.innerHTML = rich(text); return e; };
   const button = (text, fn, cls = '') => { const b = make('button', ('mini ' + cls).trim(), text); b.type = 'button'; b.onclick = fn; return b; };
@@ -888,22 +899,22 @@ const Find = (() => {
     return `<polyline points="${points(m.pts)}" style="fill:${m.fill ? 'color-mix(in srgb,' + c + ' 14%,var(--bg))' : 'none'};stroke:${c}" stroke-width="${m.w}" stroke-linejoin="round" stroke-linecap="round"${dash}/>`;
   }
   const first = Object.fromEntries(game.params.map(p => [p.name, p.v]));
-  const now = { v: { ...first }, held: [], flow: null, tip: null, handles: [], fields: [], facts: [], warn: [], bad: false };     // what is on the page
-  let run = null, next = null, mode = 'explore', dragged = null;
+  const now = { v: { ...first }, held: [], flow: null, tip: null, handles: [], fields: [], facts: [], warn: [], goals: [], bad: false };     // what is on the page
+  let run = null, next = null, mode = 'explore', dragged = null, given = null;      // given = the values that a challenge does not let change
 
   const reach = () => max(11, 13 * W / (svg.getBoundingClientRect().width || W));      // a handle is taken within 13 CSS px of its middle
   function show(v, asIs) {             // draws the figure for the values v; false when they cannot be used
-    if (game.play.carry && !asIs) v = game.play.carry(v, now.v);
+    if (given) v = { ...v, ...given }; if (game.play.carry && !asIs) v = game.play.carry(v, now.v);
     const held = now.held; let marks, note; $('pg_bad').hidden = true;
     try {
       const b = Play.build(game.id, v, widthOf, held); marks = enlarge(b.marks, v, held); note = b.note;
-      Object.assign(now, { v: b.v, held: b.held, flow: b.flow || null, tip: b.tip || null, handles: b.handles || [], fields: b.fields, data: b.data, facts: b.facts, warn: b.warn, model: b.model, bad: false });
+      Object.assign(now, { v: b.v, held: b.held, flow: b.flow || null, tip: b.tip || null, handles: b.handles || [], fields: b.fields, data: b.data, facts: b.facts, warn: b.warn, goals: b.goals, model: b.model, bad: false });
     } catch (e) {
       if (!e.theory) { $('pg_bad').innerHTML = rich(e.message + ' The figure is unchanged.'); $('pg_bad').hidden = false; return false; }
-      marks = Play.refuse(game.id, v, e.message, widthOf); note = e.message; Object.assign(now, { v, flow: null, tip: null, data: [], facts: [], warn: [], bad: true });      // the handles stay, to go back
+      marks = Play.refuse(game.id, v, e.message, widthOf); note = e.message; Object.assign(now, { v, flow: null, tip: null, data: [], facts: [], warn: [], goals: now.goals.map(q => ({ ...q, is: 'no result here', ok: false })), bad: true });      // the handles stay, to go back
     }
     svg.innerHTML = marks.map(mark).join('') + now.handles.map(h => `<circle class="reach" data-name="${h.name}" cx="${r1(h.x)}" cy="${r1(h.y)}" r="${r1(reach())}"/>`).join('') + now.handles.map(h => `<circle class="grip${dragged === h.name ? ' on' : ''}" data-name="${h.name}" cx="${r1(h.x)}" cy="${r1(h.y)}" r="11"/>`).join('');
-    $('pg_note').innerHTML = rich(note); $('pg_note').classList.toggle('playbad', now.bad); now.note = note; tell(); sync(); settle(); if (tipAt) explain(tipAt); stir(); return true;
+    $('pg_note').innerHTML = rich(note); $('pg_note').classList.toggle('playbad', now.bad); now.note = note; tell(); sync(); goals(); settle(); if (tipAt) explain(tipAt); stir(); return true;
   }
   const plain = v => { const o = { ...v }; delete o.ref; delete o.tag; return o; };
   function set(name, x) {             // one value, or an object of several
@@ -929,19 +940,20 @@ const Find = (() => {
     more.slice(extra.length).forEach(r => r.remove());
   }
   // After a pause, never while a value moves: the address of the case, and the result for a screen reader
-  function settle() { clearTimeout(rest); rest = setTimeout(() => { if (run || dragged) { settle(); return; } const t = [now.note, ...now.warn].join(' '); if (moved && t !== heard) $('pg_said').innerHTML = rich(t); heard = t; moved = true; keep(); }, 700); }
+  function settle() { clearTimeout(rest); rest = setTimeout(() => { if (run || dragged) { settle(); return; } const t = [now.note, ...now.warn, ...(given ? [reached() ? 'All goals are reached.' : `${now.goals.filter(q => q.ok).length} of ${now.goals.length} goals are reached.`] : [])].join(' '); if (moved && t !== heard) $('pg_said').innerHTML = rich(t); heard = t; moved = true; keep(); solved(); }, 700); }
 
   /* ---------- the address of a case: the values that differ from the first ones ---------- */
   const caseOf = v => { const q = new URLSearchParams(); game.params.forEach(p => { const x = v[p.name]; if (x !== first[p.name]) q.set(p.name, typeof x === 'boolean' ? +x : typeof x === 'number' ? +x.toPrecision(10) : x); }); return String(q); };
   const address = () => { const c = caseOf(now.v); return location.href.split('#')[0] + (c ? '#' + c : ''); };
-  function keep() { const c = caseOf(now.v), h = location.hash.slice(1); if (h !== c && (c || h.includes('='))) try { history.replaceState(history.state, '', c ? '#' + c : location.pathname + location.search); } catch (e) { /* the case is then not in the address; the button still gives it */ } }
+  function keep() { const c = given ? 'challenge' : caseOf(now.v), h = location.hash.slice(1); if (h !== c && (c || h.includes('=') || h === 'challenge')) try { history.replaceState(history.state, '', c ? '#' + c : location.pathname + location.search); } catch (e) { /* the case is then not in the address; the button still gives it */ } }
   function fromAddress() {           // the values in the address, each through the check of its range; null when it holds no case
     const h = location.hash.slice(1); if (!h.includes('=')) return null; const v = { ...first }, no = [];
     for (const [k, x] of new URLSearchParams(h)) { const p = game.params.find(q => q.name === k); if (!p) { no.push(`“${k.slice(0, 20)}” is not a value of this playground.`); continue; } const q = Play.value(p, x); if (q.x !== undefined) v[k] = q.x; if (q.say) no.push(p.hidden ? 'A place in the link is outside its range.' : q.say); }
     return { v, say: no.length ? `The link does not fit this playground everywhere. ${no.join(' ')}` : '' };
   }
-  function open() { const c = fromAddress(); if (!c) return false; stop(); now.held = []; jump(c.v); $('pg_link').textContent = c.say; return true; }
-  addEventListener('hashchange', () => { if (location.hash.slice(1) !== caseOf(now.v)) open(); });
+  function open() { const c = fromAddress(); if (!c) return false; stop(); if (given) pick('explore'); now.held = []; jump(c.v); $('pg_link').textContent = c.say; return true; }
+  const called = () => !!challenge && location.hash === '#challenge';
+  addEventListener('hashchange', () => { if (called()) { if (!given) pick('challenge'); } else if (location.hash.slice(1) !== caseOf(now.v)) open(); });
   $('pg_copy').onclick = async () => {
     const a = address(), done = $('pg_link'); let ok = false; done.textContent = '';
     try { await navigator.clipboard.writeText(a); ok = true; } catch (e) { const t = make('textarea', 'sr'); t.value = a; document.body.append(t); t.select(); try { ok = document.execCommand('copy'); } catch (x) { /* shown below */ } t.remove(); $('pg_copy').focus(); }
@@ -997,7 +1009,7 @@ const Find = (() => {
     }
     fields.forEach(f => f.sync());
   });
-  $('pg_reset').onclick = () => { stop(); now.held = []; document.querySelectorAll('.playctl .playbad').forEach(e => { e.textContent = ''; }); jump({ ...first }); $('pg_link').textContent = ''; };
+  $('pg_reset').onclick = () => { if (given) { attempt(); return; } stop(); now.held = []; document.querySelectorAll('.playctl .playbad').forEach(e => { e.textContent = ''; }); jump({ ...first }); $('pg_link').textContent = ''; };
 
   /* ---------- runs: through [{ set, s }], to the values set in s seconds ---------- */
   function play(path, label) {
@@ -1023,7 +1035,7 @@ const Find = (() => {
     play([...(Object.keys(n).length ? [{ set: n, s: 1.2 }] : []), { set: q.set, s: 0, asIs: !!glide }], '');
   }
 
-  /* ---------- explore, tutorial, questions ---------- */
+  /* ---------- explore, tutorial, questions, challenge ---------- */
   const say = (text, acts) => { const l = [make('p', '', text)]; if (acts) { const a = make('div', 'acts'); a.append(...acts); l.push(a); } $('pg_say').replaceChildren(...l); };
   function explore(text) { say(text || `${game.play.about} Select any part of the figure for the equation behind it.`); }
   function tutorial(i, focus) {
@@ -1045,9 +1057,21 @@ const Find = (() => {
     const picks = q.pick.map((p, k) => button(p, () => answer(k))), shown = order(q).map(k => picks[k]), see = button('Show the answer', () => answer());
     const nav = make('span', 'nav'); nav.append(make('span', 'note', 'Question'), ...others); say(q.ask, [...shown, see, nav]); if (focus) (focus === 'nav' ? others[i] : shown[0]).focus({ preventScroll: true });
   }
+  /* A challenge: goals to reach with some of the values given. The marks in the list follow the figure; the explanation comes when all goals are met and
+     the values rest, or with the solution. It stays then, so that the reader can go on and look for another way. */
+  const reached = () => now.goals.length > 0 && now.goals.every(q => q.ok); let list = null, end = null;
+  function goals() { if (list) list.replaceChildren(...now.goals.map(q => { const l = make('li', q.ok ? 'met' : ''); l.append(make('span', 'mark', q.ok ? '✓' : '○'), make('span', '', q.say), make('span', 'is', q.is)); l.firstChild.setAttribute('aria-label', q.ok ? 'reached' : 'not reached'); l.firstChild.setAttribute('role', 'img'); return l; })); }
+  function solved() { if (given && end && !end.done && reached()) { end.done = true; const p = make('p', '', ' ' + challenge.then); p.prepend(make('b', '', end.shown ? 'One solution.' : 'All goals are reached.')); end.replaceChildren(p); } }
+  function attempt() {
+    stop(); given = null; moved = true; now.held = []; const start = { ...first, ...challenge.from }; given = Object.fromEntries(challenge.given.map(k => [k, start[k]])); list = make('ul', 'goals'); list.setAttribute('aria-live', 'off'); end = make('div', 'end');
+    const help = button('Show a hint', () => { help.disabled = true; end.before(make('p', 'note', challenge.hint)); }), see = button('Show a solution', () => { end.shown = true; play(challenge.solution.map(set => ({ set, s: 1.5 })), ''); });
+    say(challenge.ask, [help, see, button('Start again', attempt)]); $('pg_say').firstChild.after(list); $('pg_say').append(end); jump(start); lock();
+  }
+  function lock() { game.params.filter(p => !p.hidden).forEach(p => { const on = !!given && p.name in given, box = $('pg_' + p.name).closest('.ctl,.check'); box.classList.toggle('given', on); box.querySelectorAll('input,select').forEach(e => { e.disabled = on; }); }); }
+  if (challenge) { const b = make('button', '', 'Challenge'); b.type = 'button'; b.dataset.mode = 'challenge'; b.setAttribute('aria-pressed', 'false'); $('pg_modes').append(b); }
   function pick(m) {
-    stop(); mode = m; document.querySelectorAll('#pg_modes button').forEach(b => b.setAttribute('aria-pressed', b.dataset.mode === m)); noTip();
-    if (m === 'explore') { if (now.v.ref) jump(plain(now.v)); explore(); } else if (m === 'tutorial') tutorial(0); else question(0);
+    stop(); mode = m; if (given) { given = list = end = null; lock(); } document.querySelectorAll('#pg_modes button').forEach(b => b.setAttribute('aria-pressed', b.dataset.mode === m)); noTip();
+    if (m === 'explore') { if (now.v.ref) jump(plain(now.v)); explore(); } else if (m === 'tutorial') tutorial(0); else if (m === 'challenge') attempt(); else question(0);
   }
   document.querySelectorAll('#pg_modes button').forEach(b => { b.onclick = () => pick(b.dataset.mode); });
 
@@ -1101,6 +1125,6 @@ const Find = (() => {
   }
 
   /* ---------- first paint, and again once the font that sets the widths is there ---------- */
-  fit(); explore(); if (!open()) show(now.v); addEventListener('resize', () => svg.querySelectorAll('.reach').forEach(c => c.setAttribute('r', r1(reach())))); window.PlayPage = { game, now, show, pick, question, tutorial, explain, noTip, address };      // for the checks in tools/
+  fit(); explore(); if (!open()) show(now.v); if (called()) pick('challenge'); addEventListener('resize', () => svg.querySelectorAll('.reach').forEach(c => c.setAttribute('r', r1(reach())))); window.PlayPage = { game, now, show, pick, question, tutorial, explain, noTip, address };      // for the checks in tools/
   if (document.fonts && document.fonts.load) document.fonts.load('100px "Source Sans 3"', 'ABab01θρ').then(() => { if (!run) show(now.v, true); });
 })();

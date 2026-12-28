@@ -69,12 +69,13 @@ const CT = (() => {
     { const s = U(x0) / u[N]; u = u.map(v => v * s); F = F.map(v => v * s + wall(x0) / sqrt(x0)); }
     const note = x => { const D = sqrt(x), Ue = U(x); let d1 = 0, th = 0; for (let j = 0; j < N; j++) { const a = (u[j] + u[j + 1]) / 2 / Ue; d1 += (1 - a) * h * D; th += a * (1 - a) * h * D; } return { x, tau: (-3 * u[0] + 4 * u[1] - u[2]) / (2 * h * D), d1, th }; };
     out.push(note(x0)); let x = x0, sep = null, end = 'end', stop = null; let ks = keep.slice().sort((a, b) => a - b); let P = null, dp = 0;
+    const a = new Float64Array(N + 1), b = new Float64Array(N + 1), c = new Float64Array(N + 1), r = new Float64Array(N + 1);
     while (x < x1 - 1e-9) {
-      const d = min(dx, max(x * 0.05, 1e-5), x1 - x), X = x + d, Ue = U(X), dU = U1(X), old = u, Fo = F, w = P ? d / dp : 0; let v = Float64Array.from(old), G = Float64Array.from(F), ok = false; const Q = P;
+      const d = min(dx, max(x * 0.05, 1e-5), x1 - x), X = x + d, Ue = U(X), dU = U1(X), old = u, Fo = F, w = P ? d / dp : 0; const Q = P; let v = Q ? old.map((q, j) => q + w * (q - Q.u[j])) : Float64Array.from(old), G = Float64Array.from(F), ok = false;      // the first guess continues the change of the last step; if that does not converge, the last profile is the guess
       // second order backward differences in x after the first step
       const c0 = Q ? (1 + 2 * w) / (1 + w) : 1, c1 = Q ? -(1 + w) : -1, c2 = Q ? w * w / (1 + w) : 0;
-      for (let it = 0; it < 120; it++) {
-        const a = new Float64Array(N + 1), b = new Float64Array(N + 1), c = new Float64Array(N + 1), r = new Float64Array(N + 1); b[0] = 1; r[0] = 0; b[N] = 1; r[N] = Ue;
+      for (let it = 0, again = !!Q; it < 120; it++) {
+        c[0] = 0; b[0] = 1; r[0] = 0; a[N] = 0; b[N] = 1; r[N] = Ue;
         for (let j = 1; j < N; j++) {
           // x u u_x - (F/2 + x F_x) u_η = x U U' + u_ηη + (wall) ; F(0) carries the suction: ψ_w = -∫ vw dx
           const Fx = (c0 * G[j] + c1 * Fo[j] + c2 * (Q ? Q.F[j] : 0)) / d, A = G[j] / 2 + X * Fx, m = X * max(v[j], 0) / d;
@@ -83,7 +84,7 @@ const CT = (() => {
         for (let j = 1; j <= N; j++) { const f = a[j] / b[j - 1]; b[j] -= f * c[j - 1]; r[j] -= f * r[j - 1]; } const n = new Float64Array(N + 1); n[N] = r[N] / b[N]; for (let j = N - 1; j >= 0; j--) n[j] = (r[j] - c[j] * n[j + 1]) / b[j];
         let e = 0; for (let j = 0; j <= N; j++) e = max(e, abs(n[j] - v[j])); v = it < 10 ? n : v.map((q, j) => 0.5 * (q + n[j]));
         // stream function at the wall from the suction so far
-        const g = new Float64Array(N + 1); g[0] = wall(X) / sqrt(X); for (let j = 1; j <= N; j++) g[j] = g[j - 1] + h * (v[j] + v[j - 1]) / 2; G = g; if (e < 1e-8) { ok = true; break; } if (!(e < 1e3)) break;
+        const g = new Float64Array(N + 1); g[0] = wall(X) / sqrt(X); for (let j = 1; j <= N; j++) g[j] = g[j - 1] + h * (v[j] + v[j - 1]) / 2; G = g; if (e < 1e-8) { ok = true; break; } if (again && (it === 119 || !(e < 1e3))) { again = false; it = -1; v = Float64Array.from(old); G = Float64Array.from(F); continue; } if (!(e < 1e3)) break;
       }
       const was = out[out.length - 1]; P = { u: old, F: Fo }; dp = d; u = v; F = G; const now = ok ? note(X) : null;
       /* The layer ends in one of two ways. end = 'zero': the shear stress is zero or negative after a converged step. end = 'estimate': the step does not

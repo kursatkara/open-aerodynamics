@@ -46,6 +46,14 @@
         { name: 'Lower the back pressure', path: v => { const k = critical(v.Ae, G); return [{ set: { pb: 1 }, s: 0.3 }, { set: { pb: k.p1 }, s: 3 }, { set: { pb: k.p5 }, s: 5 }, { set: { pb: k.p6 }, s: 4 }, { set: { pb: max(0.01, k.p6 / 4) }, s: 3 }]; } },
         { name: 'Open the exit', path: v => [{ set: { Ae: 1.1 }, s: 0.5 }, { set: { Ae: 6 }, s: 7 }, { set: { Ae: v.Ae }, s: 1.5 }] }
       ],
+      challenge: {
+        ask: 'Turn this nozzle into the nozzle of a Mach 2.5 wind tunnel: the jet has to leave it without shocks and without expansion fans.',
+        given: [], from: { pb: 0.7, Ae: 2 },
+        goals: (v, f) => [{ say: 'Exit Mach number 2.5, within 0.05', is: fx(f.out.Me, 2), ok: abs(f.out.Me - 2.5) <= 0.05 }, { say: 'Exit pressure equal to the back pressure, within 5%', is: `pe/pB = ${fx(f.out.pe / v.pb, 2)}`, ok: f.out.Me > 1 && abs(f.out.pe / v.pb - 1) <= 0.05 }],
+        hint: 'Without a shock inside, one of the two values alone decides the exit Mach number. Set this one first. Then read the exit pressure and match it.',
+        solution: [{ Ae: 2.65 }, { pb: 0.06 }],
+        then: 'The area ratio alone sets the exit Mach number, once the flow is supersonic up to the exit. The back pressure decides whether the jet fits its surroundings. The two values belong together: this is the design condition of the nozzle.'
+      },
       steps: [
         { name: 'When it chokes', ask: 'The exit area is twice the throat area. We lower pB/p₀ slowly from 1. Near which value does the throat choke?', pick: ['0.94', '0.53', '0.09'], right: 0, from: { Ae: 2, pb: 0.98 }, set: { Ae: 2, pb: AT.p1 }, then: 'Near 0.94. The ratio 0.528 is the pressure at the sonic throat itself. The diverging section then slows the subsonic flow, and its pressure rises again before the exit.' },
         { name: 'The mass flow', ask: 'pB/p₀ falls from 0.9 to 0.6. What does the mass flow do?', pick: ['It rises', 'It stays', 'It falls'], right: 1, from: { Ae: 2, pb: 0.9 }, set: { Ae: 2, pb: 0.6 }, vs: true, then: 'It stays. The throat has been sonic since 0.937, so no pressure signal from downstream reaches the reservoir. Only p₀, T₀ or the throat area can change the mass flow now.' },
@@ -63,7 +71,7 @@
       ]
     },
     make(f, v) {
-      const D = flow(v), { s, jet: J, Me } = D, k = s.c || critical(v.Ae, G), L = 90, W = 610, xe = L + W, far = 1040, Y = 215, TOP = 180, unit = 145 / max(v.Ae, AI), px = x => L + W * x, hh = A => unit * A, he = hh(v.Ae), old = v.ref && flow(v.ref), [title, say] = SAY[s.regime]; f.out = { inside: s.regime === 'shock-inside' && s.Ms > 1.3, over: s.regime === 'overexpanded' ? D.pe / v.pb : 1 };
+      const D = flow(v), { s, jet: J, Me } = D, k = s.c || critical(v.Ae, G), L = 90, W = 610, xe = L + W, far = 1040, Y = 215, TOP = 180, unit = 145 / max(v.Ae, AI), px = x => L + W * x, hh = A => unit * A, he = hh(v.Ae), old = v.ref && flow(v.ref), [title, say] = SAY[s.regime]; f.out = { inside: s.regime === 'shock-inside' && s.Ms > 1.3, over: s.regime === 'overexpanded' ? D.pe / v.pb : 1, Me: D.Me, pe: D.pe };
       f.text(L, 22, title, { at: 0, c: s.regime === 'shock-inside' || s.regime === 'overexpanded' ? RED : s.regime === 'underexpanded' ? BLUE : s.regime === 'design' ? GREEN : K });
       f.machKey(860, 834, { title: 'Mach number' }); const cutsOf = D => [...new Set([...range(81, i => i / 80), XT, ...(D.xs != null ? [D.xs] : [])])].sort((a, b) => a - b), cuts = cutsOf(D), wall = x => hh(D.area(x));
       cuts.slice(1).forEach((b, i) => { const a = cuts[i], z = b < 1 ? 0.8 : 0; f.line([[px(a), Y - wall(a)], [px(b) + z, Y - wall(b)], [px(b) + z, Y + wall(b)], [px(a), Y + wall(a)]], { c: tint(D.mach((a + b) / 2)), w: 0.1, area: true }); });
