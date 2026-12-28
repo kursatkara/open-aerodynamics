@@ -2507,6 +2507,11 @@
       "For each question a model, what it needs, where it holds, what it cannot say, and the next better one. With a table of units."
     ],
     [
+      "For Instructors",
+      "teach.html",
+      "How to use the site in a course: two plans by weeks, one lecture with a section, homework, and how to reuse the slides."
+    ],
+    [
       "Colab notebook: thin airfoil theory",
       "https://colab.research.google.com/github/kursatkara/open-aerodynamics/blob/master/notebooks/thin-airfoil-theory.ipynb",
       "Coefficients for any camber line, a discrete-vortex check, and exercises, in Python."
