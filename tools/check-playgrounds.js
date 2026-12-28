@@ -53,6 +53,20 @@ for (const P of site.playgrounds.filter(P => take(P.slug))) {
   for (const s of c.solution) { ok(!met(v).every(q => q.ok), say('solved before the last step of the solution')); v = { ...v, ...s }; if (g.play.carry) v = g.play.carry(v, v); } const b = met(v); ok(b.every(q => q.ok), say(`not solved by the solution: ${b.map(q => q.is)}`)); ok([...a, ...b].every(q => q.say && !/NaN|undefined/.test(q.is)) && c.ask && c.hint && c.then, say('a text is missing'));
 }
 
+/* ---------- questions: a reply of its own for every wrong guess, and none for the right one ---------- */
+for (const P of site.playgrounds.filter(P => take(P.slug))) { const seen = new Set();
+  loadPlay(P).list[0].play.steps.forEach((q, i) => { const w = q.wrong || {}, at = `${P.slug}, question ${i + 1}`; ok(Object.keys(w).every(k => k < q.pick.length && +k !== q.right), `${at}: a reply to a guess that is not wrong`);
+    q.pick.forEach((t, k) => { if (k === q.right) return; const r = w[k] || '', n = r.split(/\s+/).length; ok(n >= 6 && n <= 40 && /[.?]$/.test(r), `${at}: the reply to “${t}” has ${r ? n : 0} words`); ok(r && !seen.has(r) && r !== q.then, `${at}: the same reply twice`); seen.add(r); }); });
+}
+
+// numbers that stand in these replies, calculated here
+{ const { PI, SQRT2, exp, log, tan, sin, cos, asin } = Math, deg = 180 / PI; let most = 0; for (let b = asin(1 / 2); b < PI / 2; b += 1e-4) most = Math.max(most, Math.atan(2 / tan(b) * (4 * sin(b) ** 2 - 1) / (4 * (1.4 + cos(2 * b)) + 2)) * deg);
+  const tone = f => 2 + 20 * Math.log10(12194 ** 2 * f ** 4 / ((f * f + 20.6 ** 2) * Math.sqrt((f * f + 107.7 ** 2) * (f * f + 737.9 ** 2)) * (f * f + 12194 ** 2))), low = [...Array(100).keys()].map(f => f + 10).find(f => tone(f) > -40);
+  for (const [slug, i, k, words] of [['low-speed-wind-tunnel', 4, 2, `about ${Math.round(100 * (1 - 1.05 ** -2.5))}%`], ['pitot-tube-venturi', 2, 0, `only ${Math.round(100 * (SQRT2 - 1))}% higher`], ['lifting-cylinder', 3, 2, `${(4 * PI).toFixed(2)} m²/s`],
+    ['mach-waves-sonic-boom', 0, 1, `Mach ${SQRT2.toFixed(2)}`], ['cones-and-wedges', 3, 0, `${most.toFixed(1)}°`], ['high-speed-plate', 0, 2, `${Math.round(61.6 * (1 + 0.2 * 4.5 ** 2))} K`], ['mack-mode', 4, 2, `about ${Math.round(exp(5) / 10) * 10}`], ['next-run', 1, 2, `${4 + 10} of the 19`],
+    ['dynamic-modes', 1, 2, `${1 / 5 / 2}`], ['wind-from-the-ground-up', 0, 2, `${Math.round(0.5 * exp(2 / (6 * log(100 / 0.01) / log(10 / 0.01) / log(100 / 0.5))))} m above`], ['what-the-grid-sees', 3, 1, `${Math.round(12 * Math.cbrt(5) / 10) * 10} cells`], ['rotor-noise', 4, 2, `${Math.round(low / 10) * 10} Hz`]])
+    if (take(slug)) ok(loadPlay(site.playgrounds.find(P => P.slug === slug)).list[0].play.steps[i].wrong[k].includes(words), `${slug}, question ${i + 1}: “${words}” is not in the reply to guess ${k + 1}`); }
+
 /* ---------- the links from the notes to a case (src/cases.json): the number on the page is the one that the playground shows ---------- */
 { const number = t => { const m = /-?\d[\d ]*\.?\d*/.exec(String(t).replace(/−/g, '-').replace(/(\d)[\u202f\u2009\u00a0](?=\d)/g, '$1')); return m ? +m[0].replace(/ /g, '') : NaN; }, asked = new Set();
   for (const [slug, l] of Object.entries(CASES)) { const S = sections.find(q => q.slug === slug); if (!S) { ok(false, `cases.json: no section ${slug}`); continue; } if (!take(slug) && !l.some(c => take(c.to.split('#')[0]))) continue;
@@ -116,6 +130,8 @@ async function everyPage(url, b) {
       const grips = await p.$$eval('.reach', l => l.map(c => c.getBoundingClientRect().width)); ok(grips.every(w => w >= 24), `${s}: a handle of ${Math.min(...grips)} px at ${ctx.w} px`);
       (await p.evaluate(dragOnly)).forEach(t => no(`only by dragging: ${t}`)); (await p.evaluate(typed)).forEach(t => no(t));
       await p.goto(at + '#none'); const a = await p.evaluate(another); await p.goto('about:blank'); await p.goto(a.to); const c = await p.evaluate(() => ({ v: PlayPage.now.v, say: document.getElementById('pg_link').textContent })); ok(a.n > 1 && !c.say && Object.keys(a.v).every(k => typeof a.v[k] === 'object' || c.v[k] === a.v[k] || Math.abs(c.v[k] - a.v[k]) < 1e-9), `${s}: a link to a case gives other values: ${a.to.split('#')[1]} ${c.say}`);
+      // a wrong guess: its own reply first, then the explanation
+      const told = await p.evaluate(() => { PlayPage.pick('guess'); const out = [], say = document.getElementById('pg_say'), as = t => { const e = document.createElement('p'); e.innerHTML = Play.words(t); return e.textContent; }; Play.list[0].play.steps.forEach((q, i) => q.pick.forEach((t, j) => { PlayPage.question(i); [...say.querySelectorAll('.acts button')].find(b => b.textContent === as(t)).click(); const got = [...say.querySelectorAll('p')].slice(1).map(e => e.textContent).join('|'); if (got !== (j === q.right ? 'Right. ' + as(q.then) : `Not this one. ${as(q.wrong[j])}|${as(q.then)}`)) out.push(`question ${i + 1}, "${t}": ${got}`); })); return out; }); ok(!told.length, `${s}: replies ${told.slice(0, 2)}`);
     } catch (e) { no(e.message.split('\n')[0]); } await p.close(); await q.close();
   } }));
   const p = await ctxs[2].newPage(), hash = v => '#' + new URLSearchParams(v);

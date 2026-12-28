@@ -12,7 +12,8 @@
    make(f, v) draws on the Fig f with the values v and returns a sentence about the result. It throws an Error with
    theory = true where the theory has no answer. play:
      about    one sentence on what can be done
-     steps    questions: { name, ask, pick, right, from, set, then, vs }; pick = the guesses, right = the number of the right one,
+     steps    questions: { name, ask, pick, right, wrong, from, set, then, vs }; pick = the guesses, right = the number of the right one,
+              wrong = { number: words }, the reply to each other guess: when it would be right, or which idea leads to it. The words of then follow it,
               from = the values it begins with, set = the values that show the answer, vs = true to keep the first values as case A
      lesson   the steps of the tutorial: { say, set, from, vs }
      runs     what the buttons play: { name, path(v) } gives [{ set, s }], values to go to and in how many seconds
@@ -488,10 +489,10 @@ const QC = (() => {
       about: 'A few qubits hold a velocity profile. Each measurement returns one grid point and ends the run. How well can you read the flow?', still: true, glide: ['s'], carry: v => ({ ...v, n: round(v.n), seed: round(v.seed) }),
       runs: [{ name: 'Measure on and on', path: () => [{ set: { s: 1 }, s: 0 }, { set: { s: 6 }, s: 10 }] }],
       steps: [
-        { name: 'Four times as many', ask: 'We go from 1000 to 4000 measurements or so. What happens to the error?', pick: ['It falls to a quarter', 'It falls to half'], right: 1, from: BASE, set: { ...BASE, s: 3.6 }, vs: true, then: 'About half. Random samples improve only with the square root of their number.' },
-        { name: 'A finer grid', ask: 'Two more qubits: 128 points in place of 32, with the same 1000 measurements. What happens to the error?', pick: ['It stays the same', 'It doubles', 'It falls'], right: 1, from: BASE, set: { ...BASE, n: 7 }, vs: true, then: 'It doubles. The same counts are now spread over four times as many points.' },
-        { name: 'Never seen', ask: 'A shear layer: negative velocity below, positive above. A million measurements. Is the estimate right?', pick: ['Yes, a million is enough', 'No, the sign is missing'], right: 1, from: { ...BASE, kind: 'shear layer' }, set: { ...BASE, kind: 'shear layer', s: 6 }, vs: true, then: 'The size is right, the sign is missing. The probabilities are squares. A sign needs another circuit.' },
-        { name: 'One percent', ask: '8 qubits, 256 points. How many measurements give an error of 1%?', pick: ['About 10 000', 'About 640 000'], right: 1, from: { ...BASE, n: 8, s: 4 }, set: { ...BASE, n: 8, s: 5.8 }, vs: true, then: '256/(4 · 0.01²) = 640 000. An ordinary memory would have needed 256 numbers.' }
+        { name: 'Four times as many', ask: 'We go from 1000 to 4000 measurements or so. What happens to the error?', pick: ['It falls to a quarter', 'It falls to half'], right: 1, wrong: { 0: 'That would be so if the error fell in proportion to the number of measurements.' }, from: BASE, set: { ...BASE, s: 3.6 }, vs: true, then: 'About half. Random samples improve only with the square root of their number.' },
+        { name: 'A finer grid', ask: 'Two more qubits: 128 points in place of 32, with the same 1000 measurements. What happens to the error?', pick: ['It stays the same', 'It doubles', 'It falls'], right: 1, wrong: { 0: 'The number of measurements stays, but each point now gets fewer of them.', 2: 'More points show the profile in more detail. But each value becomes less certain.' }, from: BASE, set: { ...BASE, n: 7 }, vs: true, then: 'It doubles. The same counts are now spread over four times as many points.' },
+        { name: 'Never seen', ask: 'A shear layer: negative velocity below, positive above. A million measurements. Is the estimate right?', pick: ['Yes, a million is enough', 'No, the sign is missing'], right: 1, wrong: { 0: 'More measurements make the size more exact. They cannot show what a measurement does not contain.' }, from: { ...BASE, kind: 'shear layer' }, set: { ...BASE, kind: 'shear layer', s: 6 }, vs: true, then: 'The size is right, the sign is missing. The probabilities are squares. A sign needs another circuit.' },
+        { name: 'One percent', ask: '8 qubits, 256 points. How many measurements give an error of 1%?', pick: ['About 10 000', 'About 640 000'], right: 1, wrong: { 0: 'That would be so if one number had to be found. Here the measurements are spread over 256 points.' }, from: { ...BASE, n: 8, s: 4 }, set: { ...BASE, n: 8, s: 5.8 }, vs: true, then: '256/(4 · 0.01²) = 640 000. An ordinary memory would have needed 256 numbers.' }
       ],
       lesson: [
         { say: 'Black: the velocity that the qubits hold. Orange: what we can say about it after the measurements.', set: { ...BASE, s: 2 } },
@@ -973,7 +974,7 @@ const Find = (() => {
     const others = steps.map((s, j) => { const b = button(String(j + 1), () => question(j, 'nav')); b.setAttribute('aria-label', `Question ${j + 1}: ${s.name}`); if (j === i) b.setAttribute('aria-current', 'true'); return b; });
     const answer = k => {
       picks.forEach((b, j) => { b.disabled = true; if (j === q.right) b.classList.add('yes'); else if (j === k) b.classList.add('no'); }); see.remove();
-      $('pg_say').append(make('p', '', (k == null ? '' : k === q.right ? 'Right. ' : 'Not this one. ') + q.then)); toCase(q, true);
+      $('pg_say').append(...(k == null || k === q.right ? [] : [make('p', 'wrong', 'Not this one. ' + q.wrong[k])]), make('p', '', (k === q.right ? 'Right. ' : '') + q.then)); toCase(q, true);
       if (i < steps.length - 1) { const n = button('Next question', () => question(i + 1, 'pick'), 'go'); shown[shown.length - 1].after(n); n.focus({ preventScroll: true }); } else others[0].focus({ preventScroll: true });
     };
     const picks = q.pick.map((p, k) => button(p, () => answer(k))), shown = order(q).map(k => picks[k]), see = button('Show the answer', () => answer());

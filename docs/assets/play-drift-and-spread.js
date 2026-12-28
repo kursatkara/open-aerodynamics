@@ -12,7 +12,8 @@
    make(f, v) draws on the Fig f with the values v and returns a sentence about the result. It throws an Error with
    theory = true where the theory has no answer. play:
      about    one sentence on what can be done
-     steps    questions: { name, ask, pick, right, from, set, then, vs }; pick = the guesses, right = the number of the right one,
+     steps    questions: { name, ask, pick, right, wrong, from, set, then, vs }; pick = the guesses, right = the number of the right one,
+              wrong = { number: words }, the reply to each other guess: when it would be right, or which idea leads to it. The words of then follow it,
               from = the values it begins with, set = the values that show the answer, vs = true to keep the first values as case A
      lesson   the steps of the tutorial: { say, set, from, vs }
      runs     what the buttons play: { name, path(v) } gives [{ set, s }], values to go to and in how many seconds
@@ -488,10 +489,10 @@ const QC = (() => {
       about: 'A circuit moves and smears a warm spot. After each step an extra qubit is measured. Only if it is always 0, the run counts.', still: true, glide: ['T'], carry: v => ({ ...v, T: round(v.T) }),
       runs: [{ name: 'Let time run', path: () => [{ set: { T: 0 }, s: 0 }, { set: { T: 300 }, s: 10 }] }],
       steps: [
-        { name: 'A hundred steps', ask: 'A spot 4 cells wide drifts and spreads for 100 steps. How often do all measurements give 0?', pick: ['Almost always', 'In 38% of the runs', 'Almost never'], right: 1, from: BASE, set: { ...BASE, T: 100 }, vs: true, then: '38%: the sum of the squared values has fallen to this share. No circuit can do better when the amplitudes are the field.' },
-        { name: 'A wider spot', ask: 'Now a spot 12 cells wide. Does it lose more or fewer runs in 100 steps?', pick: ['More', 'Fewer'], right: 1, from: { ...BASE, T: 100 }, set: { ...BASE, T: 100, s: 12 }, vs: true, then: 'Fewer: 77% succeed. A wide spot hardly changes by diffusion.' },
-        { name: 'A background', ask: 'We add a background of 1 to the spot of width 4. What happens to the success?', pick: ['It rises to 97%', 'It stays at 38%', 'It falls'], right: 0, from: { ...BASE, T: 100 }, set: { ...BASE, T: 100, b: 1 }, vs: true, then: '97%. The background does not decay. But most runs now measure the background and not the spot.' },
-        { name: 'A fast wind', ask: 'The velocity rises from 0.2 to 0.9 cells per step. What happens to the diffusion?', pick: ['More diffusion', 'Less diffusion', 'The same'], right: 1, from: { ...BASE, T: 100 }, set: { ...BASE, T: 100, u: 0.9 }, vs: true, then: 'Less: D = (1 − u²)/2 falls from 0.48 to 0.10. At u = 1 the circuit is a pure shift, and every run succeeds.' }
+        { name: 'A hundred steps', ask: 'A spot 4 cells wide drifts and spreads for 100 steps. How often do all measurements give 0?', pick: ['Almost always', 'In 38% of the runs', 'Almost never'], right: 1, wrong: { 0: 'That would need a step that keeps the sum of the squares. Diffusion makes it smaller.', 2: 'After many more steps it comes to that. Here the spot has only become wider and lower.' }, from: BASE, set: { ...BASE, T: 100 }, vs: true, then: '38%: the sum of the squared values has fallen to this share. No circuit can do better when the amplitudes are the field.' },
+        { name: 'A wider spot', ask: 'Now a spot 12 cells wide. Does it lose more or fewer runs in 100 steps?', pick: ['More', 'Fewer'], right: 1, wrong: { 0: 'The wide spot has more cells, but its slopes are smaller, and diffusion works on slopes.' }, from: { ...BASE, T: 100 }, set: { ...BASE, T: 100, s: 12 }, vs: true, then: 'Fewer: 77% succeed. A wide spot hardly changes by diffusion.' },
+        { name: 'A background', ask: 'We add a background of 1 to the spot of width 4. What happens to the success?', pick: ['It rises to 97%', 'It stays at 38%', 'It falls'], right: 0, wrong: { 1: 'The sum of the squares now contains the background too, and this does not change.', 2: 'The background adds much to the sum of the squares, and loses nothing of it.' }, from: { ...BASE, T: 100 }, set: { ...BASE, T: 100, b: 1 }, vs: true, then: '97%. The background does not decay. But most runs now measure the background and not the spot.' },
+        { name: 'A fast wind', ask: 'The velocity rises from 0.2 to 0.9 cells per step. What happens to the diffusion?', pick: ['More diffusion', 'Less diffusion', 'The same'], right: 1, wrong: { 0: 'A faster flow may seem to mix more. But in this method the diffusion comes from the steps against the drift.', 2: 'In a real gas the two are independent. In this simple method the velocity sets the diffusion as well.' }, from: { ...BASE, T: 100 }, set: { ...BASE, T: 100, u: 0.9 }, vs: true, then: 'Less: D = (1 − u²)/2 falls from 0.48 to 0.10. At u = 1 the circuit is a pure shift, and every run succeeds.' }
       ],
       lesson: [
         { say: 'Gray: the field at the start, in the amplitudes of 7 qubits.', set: BASE },
@@ -971,7 +972,7 @@ const Find = (() => {
     const others = steps.map((s, j) => { const b = button(String(j + 1), () => question(j, 'nav')); b.setAttribute('aria-label', `Question ${j + 1}: ${s.name}`); if (j === i) b.setAttribute('aria-current', 'true'); return b; });
     const answer = k => {
       picks.forEach((b, j) => { b.disabled = true; if (j === q.right) b.classList.add('yes'); else if (j === k) b.classList.add('no'); }); see.remove();
-      $('pg_say').append(make('p', '', (k == null ? '' : k === q.right ? 'Right. ' : 'Not this one. ') + q.then)); toCase(q, true);
+      $('pg_say').append(...(k == null || k === q.right ? [] : [make('p', 'wrong', 'Not this one. ' + q.wrong[k])]), make('p', '', (k === q.right ? 'Right. ' : '') + q.then)); toCase(q, true);
       if (i < steps.length - 1) { const n = button('Next question', () => question(i + 1, 'pick'), 'go'); shown[shown.length - 1].after(n); n.focus({ preventScroll: true }); } else others[0].focus({ preventScroll: true });
     };
     const picks = q.pick.map((p, k) => button(p, () => answer(k))), shown = order(q).map(k => picks[k]), see = button('Show the answer', () => answer());

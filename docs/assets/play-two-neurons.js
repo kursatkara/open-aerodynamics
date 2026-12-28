@@ -12,7 +12,8 @@
    make(f, v) draws on the Fig f with the values v and returns a sentence about the result. It throws an Error with
    theory = true where the theory has no answer. play:
      about    one sentence on what can be done
-     steps    questions: { name, ask, pick, right, from, set, then, vs }; pick = the guesses, right = the number of the right one,
+     steps    questions: { name, ask, pick, right, wrong, from, set, then, vs }; pick = the guesses, right = the number of the right one,
+              wrong = { number: words }, the reply to each other guess: when it would be right, or which idea leads to it. The words of then follow it,
               from = the values it begins with, set = the values that show the answer, vs = true to keep the first values as case A
      lesson   the steps of the tutorial: { say, set, from, vs }
      runs     what the buttons play: { name, path(v) } gives [{ set, s }], values to go to and in how many seconds
@@ -615,10 +616,10 @@ const LADSON = [[-4.01, -0.4466, 0.00843], [-2.12, -0.2425, 0.00789], [-0.01, -0
       carry: v => ({ ...v, t: round(v.t) }),
       runs: [{ name: 'Train', path: () => [{ set: { t: 0 }, s: 0 }, { set: { t: 60 }, s: 8 }] }, { name: 'Move neuron 2', path: () => [{ set: { t: 0, c2: 0 }, s: 0 }, { set: { c2: 20 }, s: 8 }] }],
       steps: [
-        { name: 'What is a stall?', ask: 'Neuron 2 has the height −0.3. What does a sharper bend do to the lift curve?', pick: ['The lift falls more', 'The lift falls more suddenly', 'The stall comes later'], right: 1, from: { ...BASE, c2: 17.7, k2: 0.3 }, set: { ...BASE, c2: 17.7, k2: 3 }, vs: true, then: 'The sharpness k sets how suddenly, the height v how much, and the place c where. The drop is always 2v, here 0.6.' },
-        { name: 'A good start', ask: 'Neuron 2 begins near the stall. How small does the error get in 60 steps?', pick: ['About 0.1', 'About 0.05', 'About 0.005'], right: 2, from: GOOD, set: { ...GOOD, t: 60 }, vs: true, then: 'About 0.005. The training only had to sharpen a bend that was already in the right place.' },
-        { name: 'A poor start', ask: 'Now neuron 2 begins at 10° as a wide bend. Will the training move it to the stall?', pick: ['Yes, it only takes longer', 'No, it stops elsewhere'], right: 1, from: BASE, set: { ...BASE, t: 60 }, vs: true, then: 'The error stops at 0.11. Both neurons have become wide bends. Every small change makes the loss larger, although a much better solution exists. This is a local minimum.' },
-        { name: 'A hidden choice', ask: 'The good network puts the stall at 17.8°. How sure is that?', pick: ['Sure to 0.1°', 'Anywhere between 17.2° and 18.2°'], right: 1, from: { ...GOOD, c2: 17.5, k2: 3, t: 60 }, set: { ...GOOD, c2: 18, k2: 4, t: 0 }, vs: true, then: 'There is no measurement between 17.24° and 18.18°. Different places and heights of the bend can serve the points almost equally well. The network shows one of them, without a warning.' }
+        { name: 'What is a stall?', ask: 'Neuron 2 has the height −0.3. What does a sharper bend do to the lift curve?', pick: ['The lift falls more', 'The lift falls more suddenly', 'The stall comes later'], right: 1, wrong: { 0: 'How much the lift falls is set by the height v, and that stays.', 2: 'The place of the stall is set by c, and that stays.' }, from: { ...BASE, c2: 17.7, k2: 0.3 }, set: { ...BASE, c2: 17.7, k2: 3 }, vs: true, then: 'The sharpness k sets how suddenly, the height v how much, and the place c where. The drop is always 2v, here 0.6.' },
+        { name: 'A good start', ask: 'Neuron 2 begins near the stall. How small does the error get in 60 steps?', pick: ['About 0.1', 'About 0.05', 'About 0.005'], right: 2, wrong: { 0: 'That is close to the error of a network that misses the stall. This one begins in the right place.', 1: 'Sixty steps are enough to get much further from this start.' }, from: GOOD, set: { ...GOOD, t: 60 }, vs: true, then: 'About 0.005. The training only had to sharpen a bend that was already in the right place.' },
+        { name: 'A poor start', ask: 'Now neuron 2 begins at 10° as a wide bend. Will the training move it to the stall?', pick: ['Yes, it only takes longer', 'No, it stops elsewhere'], right: 1, wrong: { 0: 'Each step goes only downhill. Here the way to the stall first leads uphill.' }, from: BASE, set: { ...BASE, t: 60 }, vs: true, then: 'The error stops at 0.11. Both neurons have become wide bends. Every small change makes the loss larger, although a much better solution exists. This is a local minimum.' },
+        { name: 'A hidden choice', ask: 'The good network puts the stall at 17.8°. How sure is that?', pick: ['Sure to 0.1°', 'Anywhere between 17.2° and 18.2°'], right: 1, wrong: { 0: 'The curve looks sharp, but it was fitted to points that are about 1° apart there.' }, from: { ...GOOD, c2: 17.5, k2: 3, t: 60 }, set: { ...GOOD, c2: 18, k2: 4, t: 0 }, vs: true, then: 'There is no measurement between 17.24° and 18.18°. Different places and heights of the bend can serve the points almost equally well. The network shows one of them, without a warning.' }
       ],
       lesson: [
         { say: 'Left: 17 measured lift coefficients, and in orange the sum of two neurons and an offset. Right: the two neurons alone.', set: BASE },
@@ -1102,7 +1103,7 @@ const Find = (() => {
     const others = steps.map((s, j) => { const b = button(String(j + 1), () => question(j, 'nav')); b.setAttribute('aria-label', `Question ${j + 1}: ${s.name}`); if (j === i) b.setAttribute('aria-current', 'true'); return b; });
     const answer = k => {
       picks.forEach((b, j) => { b.disabled = true; if (j === q.right) b.classList.add('yes'); else if (j === k) b.classList.add('no'); }); see.remove();
-      $('pg_say').append(make('p', '', (k == null ? '' : k === q.right ? 'Right. ' : 'Not this one. ') + q.then)); toCase(q, true);
+      $('pg_say').append(...(k == null || k === q.right ? [] : [make('p', 'wrong', 'Not this one. ' + q.wrong[k])]), make('p', '', (k === q.right ? 'Right. ' : '') + q.then)); toCase(q, true);
       if (i < steps.length - 1) { const n = button('Next question', () => question(i + 1, 'pick'), 'go'); shown[shown.length - 1].after(n); n.focus({ preventScroll: true }); } else others[0].focus({ preventScroll: true });
     };
     const picks = q.pick.map((p, k) => button(p, () => answer(k))), shown = order(q).map(k => picks[k]), see = button('Show the answer', () => answer());

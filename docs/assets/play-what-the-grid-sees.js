@@ -12,7 +12,8 @@
    make(f, v) draws on the Fig f with the values v and returns a sentence about the result. It throws an Error with
    theory = true where the theory has no answer. play:
      about    one sentence on what can be done
-     steps    questions: { name, ask, pick, right, from, set, then, vs }; pick = the guesses, right = the number of the right one,
+     steps    questions: { name, ask, pick, right, wrong, from, set, then, vs }; pick = the guesses, right = the number of the right one,
+              wrong = { number: words }, the reply to each other guess: when it would be right, or which idea leads to it. The words of then follow it,
               from = the values it begins with, set = the values that show the answer, vs = true to keep the first values as case A
      lesson   the steps of the tutorial: { say, set, from, vs }
      runs     what the buttons play: { name, path(v) } gives [{ set, s }], values to go to and in how many seconds
@@ -483,11 +484,11 @@ const TURB = (() => {
       carry: v => ({ ...v, N: round(v.N) }),
       runs: [{ name: 'Refine the grid', path: () => [{ set: { how: 'LES', N: 1 }, s: 0 }, { set: { N: 60 }, s: 9 }] }, { name: 'Raise the Reynolds number', path: () => [{ set: { how: 'LES', R: 3 }, s: 0 }, { set: { R: 7 }, s: 8 }] }],
       steps: [
-        { name: 'The energy on the grid', ask: 'Twelve cells per length L. How much of the kinetic energy of the turbulence is on the grid?', pick: ['About 40%', 'About 60%', 'About 80%'], right: 2, from: { ...BASE, N: 4 }, set: BASE, then: 'About 80%. The energy is in the large eddies, and those are easy to hold.' },
-        { name: 'And the dissipation', ask: 'How much of the dissipation is on this grid, at a Reynolds number of 100 000?', pick: ['About 80%', 'About 40%', 'Almost nothing'], right: 2, from: BASE, set: BASE, then: 'Less than 1%. Energy is lost in the smallest eddies, which are not on the grid. The model has to take the energy out in their place. This is its main task.' },
-        { name: 'A higher Reynolds number', ask: 'The Reynolds number rises a hundred times, to 10 million. Does the LES need a finer grid?', pick: ['Yes, much finer', 'No'], right: 1, from: BASE, set: { ...BASE, R: 7 }, vs: true, then: 'No. The large eddies and their share stay the same. Only the tail of the spectrum becomes longer. For DNS the number of cells rises from 2 × 10¹⁰ to 7 × 10¹⁴. Near a wall the answer would be different.' },
-        { name: 'The last ten percent', ask: 'From 80% to 90%: how many more cells in three dimensions?', pick: ['1.4 times', '5 times', '23 times'], right: 2, from: BASE, set: { ...BASE, N: 34 }, vs: true, then: 'About 23 times. The number of cells per L rises from 12 to 34. And the time step falls as well.' },
-        { name: 'Average it all', ask: 'The same flow with RANS. What is left in the picture?', pick: ['The large eddies', 'Nothing but the mean'], right: 1, from: BASE, set: { ...BASE, how: 'RANS' }, then: 'Nothing but the mean, here zero. RANS gives one number for the strength of all eddies, k, and it comes from a model.' }
+        { name: 'The energy on the grid', ask: 'Twelve cells per length L. How much of the kinetic energy of the turbulence is on the grid?', pick: ['About 40%', 'About 60%', 'About 80%'], right: 2, wrong: { 0: 'Only a much coarser grid would hold that little.', 1: 'A coarser grid would do that. Twelve cells already hold most of the large eddies.' }, from: { ...BASE, N: 4 }, set: BASE, then: 'About 80%. The energy is in the large eddies, and those are easy to hold.' },
+        { name: 'And the dissipation', ask: 'How much of the dissipation is on this grid, at a Reynolds number of 100 000?', pick: ['About 80%', 'About 40%', 'Almost nothing'], right: 2, wrong: { 0: 'That is the share of the energy. The dissipation belongs to other eddies.', 1: 'The dissipation lies in far smaller eddies than the energy, and the grid ends between the two.' }, from: BASE, set: BASE, then: 'Less than 1%. Energy is lost in the smallest eddies, which are not on the grid. The model has to take the energy out in their place. This is its main task.' },
+        { name: 'A higher Reynolds number', ask: 'The Reynolds number rises a hundred times, to 10 million. Does the LES need a finer grid?', pick: ['Yes, much finer', 'No'], right: 1, wrong: { 0: 'That is so for DNS, which has to hold the smallest eddies.' }, from: BASE, set: { ...BASE, R: 7 }, vs: true, then: 'No. The large eddies and their share stay the same. Only the tail of the spectrum becomes longer. For DNS the number of cells rises from 2 × 10¹⁰ to 7 × 10¹⁴. Near a wall the answer would be different.' },
+        { name: 'The last ten percent', ask: 'From 80% to 90%: how many more cells in three dimensions?', pick: ['1.4 times', '5 times', '23 times'], right: 2, wrong: { 0: 'That would be a few more cells per length. The last part of the energy is spread over many small eddies.', 1: 'That would be about 20 cells per length, and they hold 87%.' }, from: BASE, set: { ...BASE, N: 34 }, vs: true, then: 'About 23 times. The number of cells per L rises from 12 to 34. And the time step falls as well.' },
+        { name: 'Average it all', ask: 'The same flow with RANS. What is left in the picture?', pick: ['The large eddies', 'Nothing but the mean'], right: 1, wrong: { 0: 'RANS computes the mean flow. The eddies are in the model, large and small.' }, from: BASE, set: { ...BASE, how: 'RANS' }, then: 'Nothing but the mean, here zero. RANS gives one number for the strength of all eddies, k, and it comes from a model.' }
       ],
       lesson: [
         { say: 'Left: the velocity along the stream in a box of 6 L by 3 L. Red is faster than the mean, blue slower. The grid shows only waves longer than two cells.', set: BASE },
@@ -979,7 +980,7 @@ const Find = (() => {
     const others = steps.map((s, j) => { const b = button(String(j + 1), () => question(j, 'nav')); b.setAttribute('aria-label', `Question ${j + 1}: ${s.name}`); if (j === i) b.setAttribute('aria-current', 'true'); return b; });
     const answer = k => {
       picks.forEach((b, j) => { b.disabled = true; if (j === q.right) b.classList.add('yes'); else if (j === k) b.classList.add('no'); }); see.remove();
-      $('pg_say').append(make('p', '', (k == null ? '' : k === q.right ? 'Right. ' : 'Not this one. ') + q.then)); toCase(q, true);
+      $('pg_say').append(...(k == null || k === q.right ? [] : [make('p', 'wrong', 'Not this one. ' + q.wrong[k])]), make('p', '', (k === q.right ? 'Right. ' : '') + q.then)); toCase(q, true);
       if (i < steps.length - 1) { const n = button('Next question', () => question(i + 1, 'pick'), 'go'); shown[shown.length - 1].after(n); n.focus({ preventScroll: true }); } else others[0].focus({ preventScroll: true });
     };
     const picks = q.pick.map((p, k) => button(p, () => answer(k))), shown = order(q).map(k => picks[k]), see = button('Show the answer', () => answer());
