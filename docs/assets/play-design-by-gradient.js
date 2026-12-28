@@ -12,7 +12,8 @@
    make(f, v) draws on the Fig f with the values v and returns a sentence about the result. It throws an Error with
    theory = true where the theory has no answer. play:
      about    one sentence on what can be done
-     steps    questions: { name, ask, pick, right, from, set, then, vs }; pick = the guesses, right = the number of the right one,
+     steps    questions: { name, ask, pick, right, wrong, from, set, then, vs }; pick = the guesses, right = the number of the right one,
+              wrong = { number: words }, the reply to each other guess: when it would be right, or which idea leads to it. The words of then follow it,
               from = the values it begins with, set = the values that show the answer, vs = true to keep the first values as case A
      lesson   the steps of the tutorial: { say, set, from, vs }
      runs     what the buttons play: { name, path(v) } gives [{ set, s }], values to go to and in how many seconds
@@ -474,10 +475,10 @@ const ADJ = (() => {
       about: 'Choose the load that an airfoil should carry along its chord. A descent bends the camber line until it does.', still: true, glide: ['l'], carry: v => ({ ...v, s: round(v.s), m: round(v.m) }),
       runs: [{ name: 'Descend', path: () => [{ set: { s: 0 }, s: 0 }, { set: { s: 10 }, s: 7 }] }],
       steps: [
-        { name: 'One step', ask: 'We start with a flat plate at zero angle of attack. The goal is a constant load. After one step, does the airfoil carry about the right lift?', pick: ['Yes, but with a wrong distribution', 'No, almost none'], right: 0, from: BASE, set: { ...BASE, s: 1 }, vs: true, then: 'The lift is already 87% of the goal after one step, but there is too much load at the front and too little further back. The next steps move it.' },
-        { name: 'The bill', ask: 'Three steps with 12 shape functions. How many more flow solutions do differences need than the adjoint?', pick: ['About 5 times as many', 'About the same'], right: 0, from: { ...BASE, s: 3 }, set: { ...BASE, s: 3, way: 'differences' }, vs: true, then: 'About 5 times as many, 59 in place of 11. Differences need one flow for each function in every step. The adjoint needs one more solution, for any number of functions.' },
-        { name: 'One function', ask: 'Now only one sine wave and the angle of attack. Can the descent reach the goal, if we give it more steps?', pick: ['Yes, with patience', 'No'], right: 1, from: { ...BASE, s: 10 }, set: { ...BASE, m: 1, s: 10 }, vs: true, then: 'No. After two steps nothing changes. The best shape that these functions can make is found, and it is not good enough.' },
-        { name: 'More load', ask: 'We double the wanted load. What happens to the camber?', pick: ['It doubles', 'It grows four times'], right: 0, from: { ...BASE, s: 6 }, set: { ...BASE, l: 1, s: 6 }, vs: true, then: 'It doubles. Thin airfoil theory is linear. A viscous flow would separate at some point, and this simple flow model does not know that.' }
+        { name: 'One step', ask: 'We start with a flat plate at zero angle of attack. The goal is a constant load. After one step, does the airfoil carry about the right lift?', pick: ['Yes, but with a wrong distribution', 'No, almost none'], right: 0, wrong: { 1: 'The first step goes along the gradient, and most of what is missing at the beginning is lift.' }, from: BASE, set: { ...BASE, s: 1 }, vs: true, then: 'The lift is already 87% of the goal after one step, but there is too much load at the front and too little further back. The next steps move it.' },
+        { name: 'The bill', ask: 'Three steps with 12 shape functions. How many more flow solutions do differences need than the adjoint?', pick: ['About 5 times as many', 'About the same'], right: 0, wrong: { 1: 'That would be so with a single shape function. The cost of differences grows with their number.' }, from: { ...BASE, s: 3 }, set: { ...BASE, s: 3, way: 'differences' }, vs: true, then: 'About 5 times as many, 59 in place of 11. Differences need one flow for each function in every step. The adjoint needs one more solution, for any number of functions.' },
+        { name: 'One function', ask: 'Now only one sine wave and the angle of attack. Can the descent reach the goal, if we give it more steps?', pick: ['Yes, with patience', 'No'], right: 1, wrong: { 0: 'The steps still go downhill, but these functions cannot make the shape that is needed.' }, from: { ...BASE, s: 10 }, set: { ...BASE, m: 1, s: 10 }, vs: true, then: 'No. After two steps nothing changes. The best shape that these functions can make is found, and it is not good enough.' },
+        { name: 'More load', ask: 'We double the wanted load. What happens to the camber?', pick: ['It doubles', 'It grows four times'], right: 0, wrong: { 1: 'The square belongs to the drag of a wing. Here load and camber are in proportion.' }, from: { ...BASE, s: 6 }, set: { ...BASE, l: 1, s: 6 }, vs: true, then: 'It doubles. Thin airfoil theory is linear. A viscous flow would separate at some point, and this simple flow model does not know that.' }
       ],
       lesson: [
         { say: 'Top left: the camber line, drawn more than twice too high. Below it: the loading. Black is the goal, orange what we have.', set: BASE },
@@ -958,7 +959,7 @@ const Find = (() => {
     const others = steps.map((s, j) => { const b = button(String(j + 1), () => question(j, 'nav')); b.setAttribute('aria-label', `Question ${j + 1}: ${s.name}`); if (j === i) b.setAttribute('aria-current', 'true'); return b; });
     const answer = k => {
       picks.forEach((b, j) => { b.disabled = true; if (j === q.right) b.classList.add('yes'); else if (j === k) b.classList.add('no'); }); see.remove();
-      $('pg_say').append(make('p', '', (k == null ? '' : k === q.right ? 'Right. ' : 'Not this one. ') + q.then)); toCase(q, true);
+      $('pg_say').append(...(k == null || k === q.right ? [] : [make('p', 'wrong', 'Not this one. ' + q.wrong[k])]), make('p', '', (k === q.right ? 'Right. ' : '') + q.then)); toCase(q, true);
       if (i < steps.length - 1) { const n = button('Next question', () => question(i + 1, 'pick'), 'go'); shown[shown.length - 1].after(n); n.focus({ preventScroll: true }); } else others[0].focus({ preventScroll: true });
     };
     const picks = q.pick.map((p, k) => button(p, () => answer(k))), shown = order(q).map(k => picks[k]), see = button('Show the answer', () => answer());

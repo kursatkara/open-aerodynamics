@@ -12,7 +12,8 @@
    make(f, v) draws on the Fig f with the values v and returns a sentence about the result. It throws an Error with
    theory = true where the theory has no answer. play:
      about    one sentence on what can be done
-     steps    questions: { name, ask, pick, right, from, set, then, vs }; pick = the guesses, right = the number of the right one,
+     steps    questions: { name, ask, pick, right, wrong, from, set, then, vs }; pick = the guesses, right = the number of the right one,
+              wrong = { number: words }, the reply to each other guess: when it would be right, or which idea leads to it. The words of then follow it,
               from = the values it begins with, set = the values that show the answer, vs = true to keep the first values as case A
      lesson   the steps of the tutorial: { say, set, from, vs }
      runs     what the buttons play: { name, path(v) } gives [{ set, s }], values to go to and in how many seconds

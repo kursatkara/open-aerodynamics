@@ -12,7 +12,8 @@
    make(f, v) draws on the Fig f with the values v and returns a sentence about the result. It throws an Error with
    theory = true where the theory has no answer. play:
      about    one sentence on what can be done
-     steps    questions: { name, ask, pick, right, from, set, then, vs }; pick = the guesses, right = the number of the right one,
+     steps    questions: { name, ask, pick, right, wrong, from, set, then, vs }; pick = the guesses, right = the number of the right one,
+              wrong = { number: words }, the reply to each other guess: when it would be right, or which idea leads to it. The words of then follow it,
               from = the values it begins with, set = the values that show the answer, vs = true to keep the first values as case A
      lesson   the steps of the tutorial: { say, set, from, vs }
      runs     what the buttons play: { name, path(v) } gives [{ set, s }], values to go to and in how many seconds
@@ -490,10 +491,10 @@ const QC = (() => {
       about: 'The quantum computer needs fewer calls, but each call takes much longer. Where do the lines cross?', still: true, glide: ['tq'], carry: v => ({ ...v, cores: round(v.cores) }),
       runs: [{ name: 'Make the calls faster', path: () => [{ set: { tq: 0 }, s: 0 }, { set: { tq: -6 }, s: 6 }] }],
       steps: [
-        { name: 'A better method', ask: 'Quadratic speedup, 10 ms per call, against one core. When does the quantum computer begin to win?', pick: ['At once', 'After about an hour', 'After a year'], right: 1, from: { ...BASE, tq: -6 }, set: BASE, vs: true, then: 'After 50 minutes. All smaller problems are solved faster by the ordinary computer.' },
-        { name: 'A thousand cores', ask: 'Now the ordinary computer has 1000 cores. When is the break-even?', pick: ['Still after an hour', 'After about a month'], right: 1, from: BASE, set: { ...BASE, cores: 3 }, vs: true, then: 'After 35 days. For a quadratic speedup the time grows in proportion to the number of cores.' },
-        { name: 'A number to read', ask: 'The answer is one number with 1% error. That takes 10,000 runs. What happens to the break-even against one core?', pick: ['10,000 times later', '10⁸ times later'], right: 1, from: BASE, set: { ...BASE, answer: 'one number to 1%' }, vs: true, then: '10⁸ times later: about 10,000 years. The factor enters squared. In terms of evaluations it is even 10¹⁶.' },
-        { name: 'An exponential speedup', ask: 'An exponential speedup, but all values have to be loaded, at 1 µs each. Who wins against one core for large problems?', pick: ['The quantum computer', 'The ordinary computer'], right: 1, from: { ...BASE, speed: 'exponential' }, set: { ...BASE, speed: 'exponential', load: 'every value' }, vs: true, then: 'The ordinary computer, always. It needs 33 ns per value, and loading alone needs 1 µs per value.' }
+        { name: 'A better method', ask: 'Quadratic speedup, 10 ms per call, against one core. When does the quantum computer begin to win?', pick: ['At once', 'After about an hour', 'After a year'], right: 1, wrong: { 0: 'The method needs fewer steps, but each of them takes far longer.', 2: 'That would need slower calls or a faster ordinary computer.' }, from: { ...BASE, tq: -6 }, set: BASE, vs: true, then: 'After 50 minutes. All smaller problems are solved faster by the ordinary computer.' },
+        { name: 'A thousand cores', ask: 'Now the ordinary computer has 1000 cores. When is the break-even?', pick: ['Still after an hour', 'After about a month'], right: 1, wrong: { 0: 'The quantum computer is as fast as before. But its opponent is now a thousand times faster.' }, from: BASE, set: { ...BASE, cores: 3 }, vs: true, then: 'After 35 days. For a quadratic speedup the time grows in proportion to the number of cores.' },
+        { name: 'A number to read', ask: 'The answer is one number with 1% error. That takes 10,000 runs. What happens to the break-even against one core?', pick: ['10,000 times later', '10⁸ times later'], right: 1, wrong: { 0: 'Each run costs its time once. But the problem must also be larger before the speedup makes up for it.' }, from: BASE, set: { ...BASE, answer: 'one number to 1%' }, vs: true, then: '10⁸ times later: about 10,000 years. The factor enters squared. In terms of evaluations it is even 10¹⁶.' },
+        { name: 'An exponential speedup', ask: 'An exponential speedup, but all values have to be loaded, at 1 µs each. Who wins against one core for large problems?', pick: ['The quantum computer', 'The ordinary computer'], right: 1, wrong: { 0: 'The speedup counts only after the loading, and loading takes longer than the whole work of the ordinary computer.' }, from: { ...BASE, speed: 'exponential' }, set: { ...BASE, speed: 'exponential', load: 'every value' }, vs: true, then: 'The ordinary computer, always. It needs 33 ns per value, and loading alone needs 1 µs per value.' }
       ],
       lesson: [
         { say: 'Black: the ordinary computer. Ten times the work takes ten times as long.', set: { ...BASE, cores: 0 } },
@@ -975,7 +976,7 @@ const Find = (() => {
     const others = steps.map((s, j) => { const b = button(String(j + 1), () => question(j, 'nav')); b.setAttribute('aria-label', `Question ${j + 1}: ${s.name}`); if (j === i) b.setAttribute('aria-current', 'true'); return b; });
     const answer = k => {
       picks.forEach((b, j) => { b.disabled = true; if (j === q.right) b.classList.add('yes'); else if (j === k) b.classList.add('no'); }); see.remove();
-      $('pg_say').append(make('p', '', (k == null ? '' : k === q.right ? 'Right. ' : 'Not this one. ') + q.then)); toCase(q, true);
+      $('pg_say').append(...(k == null || k === q.right ? [] : [make('p', 'wrong', 'Not this one. ' + q.wrong[k])]), make('p', '', (k === q.right ? 'Right. ' : '') + q.then)); toCase(q, true);
       if (i < steps.length - 1) { const n = button('Next question', () => question(i + 1, 'pick'), 'go'); shown[shown.length - 1].after(n); n.focus({ preventScroll: true }); } else others[0].focus({ preventScroll: true });
     };
     const picks = q.pick.map((p, k) => button(p, () => answer(k))), shown = order(q).map(k => picks[k]), see = button('Show the answer', () => answer());
