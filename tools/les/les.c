@@ -12,7 +12,9 @@
    inflow = 1: two boxes run together. The first one has no buildings; the second takes its velocity from the first in a zone at the
    end of the box, so that a new turbulent wind meets the buildings. With synth = 1, 2 or 3 the second box gets only the mean profile
    of the first one, or this profile with random numbers, or with random numbers that are filtered to the sizes len*Ly across and
-   3*len*Ly along the wind (digital filter of Klein et al. in the form of Xie and Castro). Both have the stresses of the first box. */
+   3*len*Ly along the wind (digital filter of Klein et al. in the form of Xie and Castro). Both have the stresses of the first box.
+   parts = n: the average is also written in n parts of equal length, out.p0.mean, out.p1.mean, ..., in the format of out.mean. The scatter of a
+   result between the parts gives its standard error (errors.py). */
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -20,7 +22,7 @@
 #include <fftw3.h>
 #include <omp.h>
 typedef float R;
-static int nx = 64, ny = 32, nz = 48, sgs = 1, wall = 1, top = 1, match = 1, inflow = 0, nb = 0, every = 1000, probeN = 0, seed = 1, stretch = 0, zmean = 0, synth = 0;
+static int nx = 64, ny = 32, nz = 48, sgs = 1, wall = 1, top = 1, match = 1, inflow = 0, nb = 0, every = 1000, probeN = 0, seed = 1, stretch = 0, zmean = 0, synth = 0, parts = 0;
 static double Lx = 6.2832, Ly = 2, Lz = 3.1416, ut = 1, nu = 1e-4, z0 = 1e-3, kap = 0.4, B = 5.0, Cs = 0.1, Cw = 0.325, Cv = 0.07, cfl = 0.6, T = 10, Tavg = 5, beta = 2.0, u0 = 0, dtmax = 1, rough_mix = 1, dtp = 0, len = 0.15; static char out[200] = "run", blocks[4000] = "", probes[2000] = "", start[200] = "", save[200] = "";
 static int SX, SZ, SP; static size_t NN; static double *yf, *yc, *dy, *dyc, dx, dz, force;
 #define I(j, i, k) ((size_t)(j) * SP + (size_t)(i) * SZ + (k))
@@ -131,8 +133,17 @@ static double rnd(void) { return 2.0 * rand() / RAND_MAX - 1; }
 static void initial(Dom *d) {
   for (int j = 1; j <= ny; j++) { double y = top ? fmin(yc[j], Ly - yc[j]) : yc[j], U = wall == 2 ? ut / kap * log(fmax(y / z0, 1.5)) : ut * (y * ut / nu < 11 ? y * ut / nu : log(y * ut / nu) / kap + B); if (u0) U = u0;
     double a = 2.0 * ut * exp(-0.3 * yc[j] / Ly); for (int i = 1; i <= nx; i++) for (int k = 1; k <= nz; k++) { size_t c = I(j, i, k); double X = 2 * M_PI * i / nx, Z = 2 * M_PI * k / nz, Yy = M_PI * yc[j] / Ly; d->u[c] = U + a * (rnd() + sin(4 * Z) * sin(Yy) + sin(2 * X + 3 * Z)); d->v[c] = j == 1 ? 0 : a * (rnd() + cos(4 * Z) * sin(Yy)); d->w[c] = a * (rnd() + sin(3 * X) * cos(2 * Yy)); } } solid(d); project(d); }
+static double *TS[2][16];     // sums of the parts that are already written
+static void means(Dom **D, int nd, double wsum, const char *name) {   // header, y, then for each box 11 fields of ny x nx x nz as floats; zmean = 1: averaged over z first
+  FILE *f = fopen(name, "wb"); int hd[6] = {nx, ny, zmean ? 1 : nz, nd, 11, 0}; fwrite(hd, 4, 6, f); fwrite(yc + 1, 8, ny, f);
+  for (int q = 0; q < nd; q++) for (int s = 0; s < 11; s++) for (int j = 1; j <= ny; j++) for (int i = 1; i <= nx; i++) { double z = 0; for (int k = 1; k <= nz; k++) { double x = D[q]->S[s][I(j, i, k)] / wsum; if (zmean) z += x / nz; else { float g = x; fwrite(&g, 4, 1, f); } } if (zmean) { float g = z; fwrite(&g, 4, 1, f); } }
+  fclose(f); }
+static void addup(Dom **D, int nd, int last) {   // moves the sums of a part to TS; last = 1: puts the sums of all parts back
+  for (int q = 0; q < nd; q++) for (int s = 0; s < 11; s++) { if (!TS[q][s]) TS[q][s] = calloc(NN, 8); double *S = D[q]->S[s], *A = TS[q][s];
+#pragma omp parallel for
+    for (size_t c = 0; c < NN; c++) { A[c] += S[c]; S[c] = last ? A[c] : 0; } } }
 int main(int n, char **a) {
-  struct { const char *k; int *i; double *d; char *s; } K[] = {{"nx", &nx}, {"ny", &ny}, {"nz", &nz}, {"sgs", &sgs}, {"wall", &wall}, {"top", &top}, {"match", &match}, {"inflow", &inflow}, {"every", &every}, {"seed", &seed}, {"stretch", &stretch}, {"zmean", &zmean}, {"synth", &synth}, {"Lx", 0, &Lx}, {"Ly", 0, &Ly}, {"Lz", 0, &Lz}, {"ut", 0, &ut}, {"nu", 0, &nu}, {"z0", 0, &z0}, {"kap", 0, &kap}, {"B", 0, &B}, {"Cs", 0, &Cs}, {"Cw", 0, &Cw}, {"Cv", 0, &Cv}, {"cfl", 0, &cfl}, {"T", 0, &T}, {"Tavg", 0, &Tavg}, {"beta", 0, &beta}, {"u0", 0, &u0}, {"dtmax", 0, &dtmax}, {"dtp", 0, &dtp}, {"len", 0, &len}, {"out", 0, 0, out}, {"blocks", 0, 0, blocks}, {"probes", 0, 0, probes}, {"start", 0, 0, start}, {"save", 0, 0, save}};
+  struct { const char *k; int *i; double *d; char *s; } K[] = {{"nx", &nx}, {"ny", &ny}, {"nz", &nz}, {"sgs", &sgs}, {"wall", &wall}, {"top", &top}, {"match", &match}, {"inflow", &inflow}, {"every", &every}, {"seed", &seed}, {"stretch", &stretch}, {"zmean", &zmean}, {"synth", &synth}, {"parts", &parts}, {"Lx", 0, &Lx}, {"Ly", 0, &Ly}, {"Lz", 0, &Lz}, {"ut", 0, &ut}, {"nu", 0, &nu}, {"z0", 0, &z0}, {"kap", 0, &kap}, {"B", 0, &B}, {"Cs", 0, &Cs}, {"Cw", 0, &Cw}, {"Cv", 0, &Cv}, {"cfl", 0, &cfl}, {"T", 0, &T}, {"Tavg", 0, &Tavg}, {"beta", 0, &beta}, {"u0", 0, &u0}, {"dtmax", 0, &dtmax}, {"dtp", 0, &dtp}, {"len", 0, &len}, {"out", 0, 0, out}, {"blocks", 0, 0, blocks}, {"probes", 0, 0, probes}, {"start", 0, 0, start}, {"save", 0, 0, save}};
   for (int q = 1; q < n; q++) { char *e = strchr(a[q], '='); int ok = 0; if (e) { *e = 0; for (size_t i = 0; i < sizeof K / sizeof *K; i++) if (!strcmp(K[i].k, a[q])) { ok = 1; if (K[i].i) *K[i].i = atoi(e + 1); else if (K[i].d) *K[i].d = atof(e + 1); else strcpy(K[i].s, e + 1); } } if (!ok) { fprintf(stderr, "unknown: %s\n", a[q]); return 1; } }
   srand(seed); SZ = nz + 2; SX = nx + 2; SP = SX * SZ; NN = (size_t)(ny + 3) * SP; dx = Lx / nx; dz = Lz / nz; force = ut * ut / (top ? Ly / 2 : Ly);
   yf = calloc(ny + 3, 8); yc = calloc(ny + 3, 8); dy = calloc(ny + 3, 8); dyc = calloc(ny + 3, 8); for (int j = 1; j <= ny + 1; j++) { double s = (j - 1.0) / ny; yf[j] = Ly * (stretch ? 0.5 * (1 + tanh(beta * (2 * s - 1)) / tanh(beta)) : s); } for (int j = 1; j <= ny; j++) { dy[j] = yf[j + 1] - yf[j]; yc[j] = 0.5 * (yf[j] + yf[j + 1]); } dy[0] = dy[1]; dy[ny + 1] = dy[ny]; yc[0] = -yc[1]; yc[ny + 1] = 2 * Ly - yc[ny]; for (int j = 1; j <= ny + 1; j++) dyc[j] = yc[j] - yc[j - 1];
@@ -140,7 +151,7 @@ int main(int n, char **a) {
   if (start[0]) { FILE *f = fopen(start, "rb"); if (f) { for (int q = 0; q < nd; q++) { size_t r = fread(D[q]->u, 4, NN, f) + fread(D[q]->v, 4, NN, f) + fread(D[q]->w, 4, NN, f); if (r != 3 * NN) { if (q) { memcpy(D[1]->u, D[0]->u, NN * 4); memcpy(D[1]->v, D[0]->v, NN * 4); memcpy(D[1]->w, D[0]->w, NN * 4); solid(D[1]); project(D[1]); } else { fprintf(stderr, "bad start file\n"); return 1; } } } fclose(f); } }
   int pi[64], pj[64], pk[64]; { char s[2000]; strcpy(s, probes); for (char *t = strtok(s, ";"); t; t = strtok(NULL, ";")) { sscanf(t, "%d,%d,%d", &pi[probeN], &pj[probeN], &pk[probeN]); probeN++; } }
   char nm[300]; sprintf(nm, "%s.log", out); FILE *lg = fopen(nm, "w"); sprintf(nm, "%s.probe", out); FILE *pr = probeN ? fopen(nm, "wb") : NULL;
-  double t = 0, wsum = 0, tp = 0; long step = 0; const double ga[3] = {8. / 15, 5. / 12, 3. / 4}, ze[3] = {0, -17. / 60, -5. / 12}; double t0 = omp_get_wtime();
+  double t = 0, wsum = 0, tp = 0, wpart = 0; int part = 0; long step = 0; const double ga[3] = {8. / 15, 5. / 12, 3. / 4}, ze[3] = {0, -17. / 60, -5. / 12}; double t0 = omp_get_wtime();
   while (t < T) {
     double cmax = 0, vis = 0; for (int q = 0; q < nd; q++) { R *u = D[q]->u, *v = D[q]->v, *w = D[q]->w, *nt = D[q]->nt; 
 #pragma omp parallel for reduction(max : cmax, vis)
@@ -157,14 +168,13 @@ int main(int n, char **a) {
       solid(d); project(d); if (s == 2) for (size_t c = 0; c < NN; c++) d->p[c] /= dt * (ga[2] + ze[2]); }
     t += dt; step++; int L = nd - 1; Dom *d = D[L];
     if (pr && t >= tp) { float z = t; fwrite(&z, 4, 1, pr); for (int q = 0; q < probeN; q++) { size_t c = I(pj[q], pi[q], pk[q]); float g[3] = {0.5f * (d->u[c] + d->u[c + SZ]), 0.5f * (d->v[c] + d->v[c + SP]), 0.5f * (d->w[c] + d->w[c + 1])}; fwrite(g, 4, 3, pr); } tp = t + dtp; }
-    if (t > T - Tavg && step % 4 == 0) { double wt = 1; wsum += wt; for (int q = 0; q < nd; q++) { Dom *e = D[q]; R *u = e->u, *v = e->v, *w = e->w, *nt = e->nt, *p = e->p; halo(u); halo(w);
+    if (t > T - Tavg && step % 4 == 0) { double wt = 1; wsum += wt; wpart += wt; for (int q = 0; q < nd; q++) { Dom *e = D[q]; R *u = e->u, *v = e->v, *w = e->w, *nt = e->nt, *p = e->p; halo(u); halo(w);
 #pragma omp parallel for
         for (int j = 1; j <= ny; j++) for (int i = 1; i <= nx; i++) for (int k = 1; k <= nz; k++) { size_t c = I(j, i, k); double U = 0.5 * (u[c] + u[c + SZ]), V = 0.5 * (v[c] + v[c + SP]), W = 0.5 * (w[c] + w[c + 1]); e->S[0][c] += U; e->S[1][c] += V; e->S[2][c] += W; e->S[3][c] += U * U; e->S[4][c] += V * V; e->S[5][c] += W * W; e->S[6][c] += U * V; e->S[7][c] += nt[c]; e->S[8][c] += p[c]; e->S[9][c] += U * W; e->S[10][c] += p[c] * p[c]; } } }
+    if (parts && part < parts && wpart && (part < parts - 1 ? t >= T - Tavg + (part + 1) * Tavg / parts : t >= T)) { sprintf(nm, "%s.p%d.mean", out, part); means(D, nd, wpart, nm); part++; wpart = 0; addup(D, nd, part == parts); }
     if (step % every == 0) { double ub = 0, tw = 0; for (int j = 1; j <= ny; j++) for (int i = 1; i <= nx; i++) for (int k = 1; k <= nz; k++) ub += d->u[I(j, i, k)] * dy[j]; ub /= (double)nx * nz * Ly; for (int s = 0; s <= top; s++) for (int i = 1; i <= nx; i++) for (int k = 1; k <= nz; k++) tw += d->tw[s][i * SZ + k]; tw /= (double)nx * nz * (1 + top); fprintf(lg, "%ld t=%.4f dt=%.3e Ub=%.4f tauw=%.4f wall=%.0fs\n", step, t, dt, ub, tw, omp_get_wtime() - t0); fflush(lg); } }
   if (save[0]) { FILE *f = fopen(save, "wb"); for (int q = 0; q < nd; q++) { fwrite(D[q]->u, 4, NN, f); fwrite(D[q]->v, 4, NN, f); fwrite(D[q]->w, 4, NN, f); } fclose(f); }
-  // means: header, y, then for each box 11 fields of ny x nx x nz as floats; zmean = 1: averaged over z first
-  sprintf(nm, "%s.mean", out); FILE *f = fopen(nm, "wb"); int hd[6] = {nx, ny, zmean ? 1 : nz, nd, 11, 0}; fwrite(hd, 4, 6, f); fwrite(yc + 1, 8, ny, f);
-  for (int q = 0; q < nd; q++) for (int s = 0; s < 11; s++) for (int j = 1; j <= ny; j++) for (int i = 1; i <= nx; i++) { double z = 0; for (int k = 1; k <= nz; k++) { double x = D[q]->S[s][I(j, i, k)] / wsum; if (zmean) z += x / nz; else { float g = x; fwrite(&g, 4, 1, f); } } if (zmean) { float g = z; fwrite(&g, 4, 1, f); } }
+  sprintf(nm, "%s.mean", out); means(D, nd, wsum, nm);
   // the last velocity field: u, v, w at cell centers of the last box
-  { Dom *d = D[nd - 1]; sprintf(nm, "%s.snap", out); FILE *g = fopen(nm, "wb"); fwrite(hd, 4, 6, g); for (int s = 0; s < 3; s++) for (int j = 1; j <= ny; j++) for (int i = 1; i <= nx; i++) for (int k = 1; k <= nz; k++) { size_t c = I(j, i, k); float x = s == 0 ? 0.5f * (d->u[c] + d->u[c + SZ]) : s == 1 ? 0.5f * (d->v[c] + d->v[c + SP]) : 0.5f * (d->w[c] + d->w[c + 1]); fwrite(&x, 4, 1, g); } fclose(g); }
-  fclose(f); fprintf(lg, "done: %ld steps, %.0f s, samples %.0f\n", step, omp_get_wtime() - t0, wsum); return 0; }
+  { int hd[6] = {nx, ny, zmean ? 1 : nz, nd, 11, 0}; Dom *d = D[nd - 1]; sprintf(nm, "%s.snap", out); FILE *g = fopen(nm, "wb"); fwrite(hd, 4, 6, g); for (int s = 0; s < 3; s++) for (int j = 1; j <= ny; j++) for (int i = 1; i <= nx; i++) for (int k = 1; k <= nz; k++) { size_t c = I(j, i, k); float x = s == 0 ? 0.5f * (d->u[c] + d->u[c + SZ]) : s == 1 ? 0.5f * (d->v[c] + d->v[c + SP]) : 0.5f * (d->w[c] + d->w[c + 1]); fwrite(&x, 4, 1, g); } fclose(g); }
+  fprintf(lg, "done: %ld steps, %.0f s, samples %.0f\n", step, omp_get_wtime() - t0, wsum); return 0; }
