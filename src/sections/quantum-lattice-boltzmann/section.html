@@ -164,7 +164,7 @@
       <li><b>Ueno et al. (2026)</b> built a complete circuit for the flow around an obstacle with inlet, outlet and walls, on up to \(32\times32\) points at \(Re=1\), with order 1. It would need \(10^{10}\) to \(10^{12}\) of the expensive gates of an error-corrected machine.</li>
       <li><b>Ray et al. (2026)</b> ran drift and diffusion in a given three-dimensional wind on trapped ions: \(8^3\) points, 6 steps, about 300 gates with two qubits per circuit. About 7500 of 50&nbsp;000 runs could be used. The field was read and loaded again between the steps.</li>
     </ul>
-    <p>No flow solver has been faster than an ordinary one <b>yet</b>. The reason to go on: Li et al. (2025) find that at a low Mach number the work grows only with the logarithm of the grid. They call the advantage “potential”: the state has to be prepared efficiently, and only a few numbers may be read. And the experiments grow, from simulated circuits to a real machine.</p>
+    <p>No flow solver has been faster than an ordinary one <b>yet</b>. The reason to go on: Li et al. (2025) expect that at a low Mach number the work grows only with the logarithm of the grid. They call the advantage “potential”: the state has to be prepared efficiently, and only a few numbers may be read. And the experiments grow, from simulated circuits to a real machine.</p>
   </div><aside>We read these papers through automatic summaries of their text, that of Budinski and that of Bastida Zamora et al. in parts only.<br><br>Ray et al. also ran \(16^3\) points for 10 steps on another machine, and read only a sample of the field.<br><br>State of the literature: December 2026.<br><br>For comparison: \(32\times32\) points with an ordinary lattice Boltzmann method need about a hundred thousand operations per step.</aside></div>
   <div class="key">
     <h3>To remember</h3>
@@ -183,7 +183,7 @@
     <div class="eq">\[ \varphi'(x)=k_+\,\varphi(x-1)+k_-\,\varphi(x+1) \]</div>
     {{eq:success}}
   </div><div>
-    <ul><li>Streaming is a shift: exact, and short.</li><li>Collision needs an ancilla and luck.</li><li>Diffusion of small spots costs many runs.</li><li>The squared velocity: small error at low Mach number and for short times.</li><li>Mean values on very fine grids: faster in principle. The whole field: not.</li></ul>
+    <ul><li>Streaming is a shift: exact, and short.</li><li>Collision needs an ancilla and luck.</li><li>Diffusion of small spots costs many runs.</li><li>The squared velocity: small error at low Mach number and for short times.</li><li>Mean values on very fine grids: perhaps faster. The whole field: not.</li></ul>
   </div></div>
 </section>
 

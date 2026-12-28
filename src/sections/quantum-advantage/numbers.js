@@ -6,7 +6,7 @@ module.exports = ({ FIG, NU, QC }) => {
   const q = qa.race(), c = qa.race({ p: 3 }), k = qa.race({ cores: 1000 });
   v['q.h'] = f(q.t / 3600, 1); v['q.n'] = f(q.N / 1e11, 1); v['q.calls'] = f(Math.sqrt(q.N) / 1e5, 1); v['c.s'] = r(c.t); v['k.d'] = r(k.t / 86400);
   v['pen'] = r(1e21 / 1e4 * 1e-6 / 3.156e7 / 1000); v['g'] = f(10 ** 0.31, 1); v['g8'] = r(1e8 ** 0.31);
-  // sound: 314 repetitions of the run, 1000 cores, and grid points per direction at break-even (N^(4/3) evaluations)
-  { const o = { tq: 0.017 * Math.PI / 0.01, cores: 1000 }, a = qa.race({ ...o, p: 4 }); v['s.h'] = r(a.t / 3600); v['s.y'] = r(qa.race(o).t / 3.156e7 / 1000); v['s.m'] = r(a.N ** 0.25 / 100) + '00'; v['s.d'] = r(qa.race({ ...o, tq: 10 * o.tq, p: 4 }).t / 86400); }
+  // sound: 314 steps of amplitude estimation, each forward and backward, 1000 cores, and grid points per direction at break-even (N^(4/3) evaluations)
+  { const o = { tq: 0.017 * 2 * Math.PI / 0.01, cores: 1000 }, a = qa.race({ ...o, p: 4 }); v['s.h'] = r(a.t / 3600); v['s.m'] = r(a.N ** 0.25 / 100) + '00'; v['s.d'] = r(qa.race({ ...o, tq: 10 * o.tq, p: 4 }).t / 86400); }
   return v;
 };
