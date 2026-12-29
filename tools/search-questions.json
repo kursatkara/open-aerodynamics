@@ -139,6 +139,7 @@
   ["control volume","learn/conservation-laws#n-idea"],
   ["drag buildup","learn/airplane-drag#n-sum"],
   ["normal shock table","tables"],
-  ["isentropic tables","tables"]
+  ["isentropic tables","tables"],
+  ["my own data","https://colab.research.google.com/github/kursatkara/open-aerodynamics/blob/master/notebooks/your-own-snapshots.ipynb"]
  ]
 }

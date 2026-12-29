@@ -243,5 +243,23 @@ md(r"""
 **4. Graduate.** Add an eddy viscosity to the Galerkin model with four modes and find the value with the smallest error. Does the same value work for $\nu=0.005$?
 
 **5. Graduate.** In section 6 change the length of the blocks to 32, 128 and 512. What happens to the height of the peaks, to the second eigenvalue, and to the agreement with the true waves?
+
+<details><summary><b>Expected numbers</b></summary>
+
+1. With $u$ alone, modes 1 and 2 have opposite signs above and below the center line, and modes 3 and 4 are symmetric. With $v$ alone it is the other way round. The first pair holds @@one.u@@% of the energy of $u$ and @@one.v@@% of that of $v$.
+2. We measure the agreement of the two planes with the cosine of the largest angle between them: @@two.10@@, @@two.40@@ and @@two.160@@ for 10, 40 and 160 snapshots. The noise is as strong as the flow, and still 40 snapshots are enough, because the noise has no pattern.
+3. The first mode holds @@three.a@@% of the energy and has no partner of the same size, because a quarter of a period is not a wave that travels. Two such modes hold @@three.aall@@% of a whole period. If you subtract the mean of the quarter, only @@three.ball@@%.
+4. The best value is about @@four.anu@@ and lowers the error from @@four.a0@@% to @@four.a1@@%. For $\nu=0.005$ it is @@four.bnu@@, from @@four.b0@@% to @@four.b1@@%. So the value is nearly the same, but it helps little: a constant viscosity cannot replace the modes that are missing.
+5. At the first frequency, 6/64:
+
+| Length | First eigenvalue | Second | Agreement | Blocks |
+|---|---|---|---|---|
+| 32 | @@five.32@@ |
+| 128 | @@five.128@@ |
+| 512 | @@five.512@@ |
+
+The peak grows until the blocks are long enough to resolve it. After that only the number of blocks falls, and the results scatter more.
+
+</details>
 """)
 code("# Your work")

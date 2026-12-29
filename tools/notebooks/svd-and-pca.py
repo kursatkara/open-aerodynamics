@@ -217,5 +217,15 @@ md(r"""
 **4. Graduate.** Replace the independent noise by noise with a correlation between neighboring points (filter it along the chord). Compare the largest singular value of the noise with $s(\sqrt m+\sqrt n)$.
 
 **5. Graduate.** Let the singular values of the front for $w\to0$ fall as $\sigma_j\propto j^{-q}$. Find $q$ from a fit, with 1000 points and 500 positions, and compare it with the coefficients of the Fourier series of a step.
+
+<details><summary><b>Expected numbers</b></summary>
+
+1. With angles from −8° to 8° and no mean subtracted, mode @@one.opp@@ has opposite signs on the two sides. It is the lift, with @@one.share@@% of the squares. Modes @@one.same@@ are the same on both sides: they come from the thickness and from $\cos2\alpha$.
+2. Modes from −4° to 4°, tested on 5° to 12°: with three modes the error is zero up to rounding, because the rank is three for all angles. With two modes it is @@two.a@@%. In a real flow stall is a new pattern. No snapshot of the attached flow contains it, so more modes do not help.
+3. With 0.1 added to the run at 4°, the fourth singular value rises from zero to @@three.a@@. The others change little. A wrong reference pressure is a pattern of its own.
+4. For the standard deviation 1 the formula gives @@four.a@@, and independent noise @@four.b@@ on average. Noise averaged over five neighbors and scaled to the same standard deviation gives @@four.c@@. A threshold for independent noise then keeps too many modes.
+5. $q=@@five.q@@$, from the values 3 to 30. The Fourier coefficients of a step also fall as $1/j$.
+
+</details>
 """)
 code("# Your work")

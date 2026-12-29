@@ -236,5 +236,15 @@ md(r"""
 4. In section 4, replace the normal errors by errors that are correlated in time, for example a moving average of five. How often is the true value inside now? What does this say about a camera that vibrates?
 5. Write the random walk for the capsule model, and plot the posterior of the final amplitude.
 
+<details><summary><b>Expected numbers</b></summary>
+
+1. $\zeta=@@one.10@@\%$, $@@one.20@@\%$ and $@@one.40@@\%$ with 10, 20 and 40 angles. The true value is 3%. The prior was wrong, and enough data correct it.
+2. Accepted: @@two.a@@% with small steps, @@two.b@@% with those of section 2, @@two.c@@% with large ones. The correlation times are about @@two.ta@@, @@two.tb@@ and @@two.tc@@ steps. Small and large steps both waste the walk. The last number is itself uncertain, because so few steps were accepted.
+3. $\sigma=@@three@@$ degrees, so 0.5° is found. The width of $\zeta$ stays at @@three.z@@% (@@three.z0@@% with known noise).
+4. With a moving average of five, scaled to the same size of 0.5°, the 95% interval contains the true damping in only @@four.z@@% of 400 experiments. Errors with a memory hold less information than the formula believes. A camera that vibrates makes the interval too narrow, and nothing in the fit warns you except the pattern of the residuals.
+5. $@@five@@$ degrees. The value that was put in is 4°.
+
+</details>
+
 **Sources:** D. S. Sivia and J. Skilling, *Data Analysis: A Bayesian Tutorial*, 2006. N. Metropolis et al., J. Chem. Phys. 21, 1953. G. O. Roberts and J. S. Rosenthal, Statistical Science 16, 2001. A. Kassem et al., Aerospace Science and Technology, 2025.
 """)

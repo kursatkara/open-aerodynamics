@@ -179,6 +179,9 @@ For people and AI agents who edit this repository.
    `node tools/check-use.js [slug ...]`, the last part of the check, uses the pages as a reader does: it answers all problems, moves all
    controls to their ends and runs all tutorials (about six minutes for the whole site).
 2. For a notebook, edit `tools/notebooks/<slug>.py` and run `python3 tools/make-notebook.py <slug>`. It executes every cell and stops at an error.
+   `tools/notebooks/answers/<slug>.py` solves the exercises of a notebook. It runs after the last cell in the same kernel, and its dictionary `V` holds the numbers that stand
+   in the text as `@@name@@`, under "Expected numbers". Never type such a number. After a change look whether the sentences around them are still true.
+   `your-own-snapshots.py` belongs to no section: it is linked with `{{notebook:your-own-snapshots}}`, and its default data are `notebooks/data/ship-wake.npz` (`tools/ship/cut.py`).
 3. `.github/workflows/check.yml` runs the build and every check on each pull request, in parts at the same time (`node tools/check-part.js <part>`). The part
    "built" fails when `docs/` does not belong to `src/`. The version of Playwright is fixed in `package.json`.
 4. Work on a branch and open a pull request. Merging to `master` publishes.
