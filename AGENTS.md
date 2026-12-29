@@ -96,7 +96,7 @@ For people and AI agents who edit this repository.
 - On a phone a figure in the notes fits the screen as well. `Phone` in `reader.js` draws its labels up to 12 px high where there is room, one size along an axis and in a table, and adds the button "Larger figure".
 - `Phone.wide` does it for equations and tables: the number of a long equation goes below it, its letters get smaller (down to 0.7), and what is still too wide
   fades at the end and says that it moves sideways. `check-pages.js` tests that nothing is cut off without this sign.
-- `src/templates/what-now.html` is the page after "Start here". `{{f:playground|name=value|result}}` is a result that `build.js` computes with the playground: never type one.
+- `src/templates/what-now.html` is the page after "Start here". The results of its experiments stand behind "Check my guess". `{{f:playground|name=value|result}}` is a result that `build.js` computes with the playground: never type one.
 - `review` of a path in `site.json`: a page after its last section, `docs/paths/<slug>.html`, from `src/reviews/<slug>/`. `build.js` makes it like a section
   "Start here" (`S.review`), so pen, progress, backup and PDF work, and what readers do is kept under its slug. `practice.json` is that of a section, with
   `uses` in each problem: the pages it needs, which the build names only in the solution. The problems stand in no order of topics, and no title or text may
@@ -124,10 +124,12 @@ For people and AI agents who edit this repository.
   source, and `THIRD-PARTY.md` lists it), and `try`, one answer to each prompt of "Try this" (a list of lists when a section has two such pages; the build compares the numbers). `{{questions}}` puts them on the page.
   `judge` holds two or three questions of judgment for the page `n-judge` ("Judge the result", before the practice problems, `{{judge}}`): a result, a plot
   or a claim, and the reader decides whether to trust it, which model to use or what to check next. They are not a second set of definitions or sums.
+- `after` of a problem in `practice.json`: one question, with a reply to every choice, that is offered when the answer is right: may the result be trusted? (problem 6 of the review).
+- `graduate: true` of a problem: a path counts it apart from the core problems (`count` in `progress.js`).
 - `level` of a problem in `practice.json`: `warm-up`, `standard`, `challenge` or `design`. A problem keeps its number after it is published, because the
   readers' answers are stored under it. Add new problems at the end. Every problem has a level. A solution opens after one attempt, or with "Show the solution anyway".
 - `answer.js` accepts a whole number in the usual ways of writing (1.2e-3, 1.2 × 10⁻³, 3/4, decimal comma) with the unit of its field or none, and
-  names a wrong sign, power of ten or angle unit. `check-answers.js` tests it with every answer of the site.
+  names a wrong sign, power of ten or angle unit. `usual` in it is the first step of reading and of printing an answer (`print`, for the PDF), so that both see the same signs. A sign that the PDF cannot show is said before it is saved. `check-answers.js` tests it with every answer of the site.
 - `slips` of an answer in `practice.json`: `[[value, "words"]]`, the values that a typical wrong method gives, with the reply. `check-answers.js` calculates each of them again. The reply names every
   field in words ("First answer: correct."). A value that is close is told to be rounded too far (`close` in `answer.js`).
 - `tools/speak.js` turns the TeX of a label into words for screen readers. The build stops at a command that it does not know: add it there.
@@ -210,6 +212,8 @@ For people and AI agents who edit this repository.
 - "All slides" (`overview` in `reader.js`) shows the slides themselves, drawn small in a grid, not copies: ids stay unique and the marks are on them. A button lies over each one.
 - The ends and the middle of a line or an arrow are found again from its points (`shapeOf` in `ink.js`), so nothing more is stored and old marks can be reshaped too.
   This holds as long as `InkShapes.path` gives the same number of points for them.
+- Two windows can write on the same page. `ink.js` keeps the marks that it last had in common with the database (`P.seen`) and writes only what changed since (`patch`, `apply`), so that a stroke of the other window stays and one
+  that it erased stays erased, also with undo. `shared` in `check-keep.js` tests it.
 - What is kept beside marks (`+values`, `+pages`) comes together entry by entry with what another tab or a backup holds: the later change of each
   answer, figure or page counts (`Ink.merges` in `reader.js`). A new thing to keep needs its time in `at`. `check-keep.js` tests this.
 - Names in storage begin with `oa-` or `open-aerodynamics`: other sites share the address github.io.

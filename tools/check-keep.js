@@ -29,6 +29,18 @@ const bad = []; let done = 0; const ok = (c, t) => { done++; if (!c) bad.push(t)
     await o.close(); const q = await page(d); ok(await ans(q, 1).inputValue() === '386.9' && await q.evaluate(() => Ink.pages.has('x-abcd1') && Ink.pages.get('n-idea').marks.length === 1), 'work kept by an earlier version, or beside a damaged mark, is lost'); await d.close();
   };
 
+  // two windows write on the same page: every stroke stays, an erased one stays erased, and undo touches only what was done in its own window
+  const shared = async () => {
+    const add = (p, i) => p.evaluate(i => { const P = Ink.pages.get('n-lift'); Ink.change([['n-lift', [...P.marks, { i, t: 'pen', c: 'blue', w: 2, p: [[100, 100], [200, 120]] }]]]); }, i), rub = (p, i) => p.evaluate(i => { const P = Ink.pages.get('n-lift'); Ink.change([['n-lift', P.marks.filter(m => m.i !== i)]]); }, i), has = p => p.evaluate(() => Ink.pages.get('n-lift').marks.map(m => m.i).sort().join());
+    await Promise.all([0, 150, 310].map(async gap => {
+      const c = await ctx(), A = await page(c), B = await page(c), both = async (want, t) => { await A.waitForTimeout(1300); const l = [await has(A), await has(B)]; ok(l.every(x => x === want), `one page in two windows, ${gap} ms apart, ${t}: ${l.join(' and ')}, not ${want}`); };
+      await add(A, 'a'); await A.waitForTimeout(gap); await add(B, 'b'); await both('a,b', 'two strokes'); await Promise.all([rub(B, 'a'), add(A, 'c')]); await both('b,c', 'one erased'); await A.evaluate(() => Ink.undo()); await both('b', 'undo');
+      await add(A, 'd'); await add(B, 'e'); await Promise.all([A.close(), B.close()]); const p = await page(c); ok(await has(p) === 'b,d,e', `one page in two windows that close: ${await has(p)}`); await c.close();
+    }));
+    const c = await ctx(), A = await page(c), B = await page(c); await add(A, 'z'); await A.waitForTimeout(1000); for (const p of [A, B]) await p.evaluate(() => { IDBObjectStore.prototype.put = () => { throw new Error('closing'); }; }); await add(A, 'a'); await rub(B, 'z'); await add(B, 'b'); await Promise.all([A.close({ runBeforeUnload: false }), B.close({ runBeforeUnload: false })]); await new Promise(f => setTimeout(f, 300));
+    for (const t of ['first', 'second']) { const p = await page(c); ok(await has(p) === 'a,b', `one page in two windows that close before a write, ${t} time: ${await has(p)}`); await p.waitForTimeout(600); ok(await p.evaluate(() => !Object.keys(localStorage).some(k => k.startsWith('oa-pending'))), 'what closed windows left is not taken up'); await p.close(); } await c.close();
+  };
+
   const backup = async () => {
     const c = await ctx(), p = await page(c); await menu(p, 'Back up my work'); ok(/nothing to back up/.test(await toast(p)), 'an empty backup');
     await ans(p, 1).fill('386.9'); await ans(p, 1, 1).fill('116.1'); const [k, v] = await slide(p, 0, true); const f = await save(p, 'Back up my work');      // no marks at all
@@ -39,7 +51,18 @@ const bad = []; let done = 0; const ok = (c, t) => { done++; if (!c) bad.push(t)
     const d = await ctx(), q = await page(d); await load(q, g); ok(await ans(q, 1).inputValue() === '386.9' && await ans(q, 1, 1).inputValue() === '-116.1' && await figure(q, k) === v && await q.evaluate(() => Ink.pages.get('n-lift').marks.length === 1 && Reader.notes.some(s => s.own) && Progress.of('thin-airfoil-theory').p.includes(1)), 'a backup in a new browser does not bring everything back'); ok(/1 mark, 1 page, 2 answers, 1 figure/.test(await toast(q)), `the message after a backup: ${await toast(q)}`);
     await load(q, g); ok(/Nothing was added/.test(await toast(q)) && await q.evaluate(() => Ink.pages.get('n-lift').marks.length === 1), 'a backup opened twice adds marks');
     const broken = path.join(dir, 'broken.json'), j = JSON.parse(fs.readFileSync(g)); for (const [n, w] of [['half', fs.readFileSync(g, 'utf8').slice(0, 200)], ['marks', JSON.stringify({ ...j, marks: { 'n-lift': [{ t: 'pen', p: [5] }, null, 3] }, pages: 7, values: { answers: { 'p1-0': 4 }, figs: { x: null } }, progress: 'x' })]]) { fs.writeFileSync(broken, w); await load(q, broken); ok(await ans(q, 1).inputValue() === '386.9', `a damaged backup (${n}) changes an answer`); ok(await q.locator('#toast').isVisible(), `a damaged backup (${n}) gives no message`); }
+    // the message names everything that came back, and what could not be used
+    const e = await ctx(), r = await page(e), put = async o => { fs.writeFileSync(broken, JSON.stringify({ app: 'open-aerodynamics', version: 1, section: SLUG, marks: {}, pages: [], values: { t: 1, figs: {}, answers: {}, at: {} }, ...o })); await load(r, broken); return toast(r); };
+    const s1 = await put({ progress: { p: [1, 2], done: true } }); ok(/2 solved problems, the section marked as read/.test(s1) && !/Left out/.test(s1), `solved problems from a backup: ${s1}`); ok(/^Nothing was added/.test(await put({ progress: { p: [1, 2], done: true } })), 'solved problems are added twice');
+    const s2 = await put({ marks: { 'n-lift': [{ i: 'k', t: 'pen', c: 'blue', w: 2, p: [[1, 1], [5, 5]] }, { i: 'x', t: 'other' }], 'n-none': [{}] }, values: { t: 1, figs: { none: {} }, answers: { 'p1-0': '5', 'p99-0': '7' }, at: {} } }); ok(/1 mark, 1 answer\./.test(s2) && /Left out.*2 marks, 1 answer, 1 figure\./.test(s2), `what a backup leaves out: ${s2}`); await e.close();
     await c.close(); await d.close();
+  };
+
+  // the signs of the answers in the PDF are those that were graded, and a sign that it cannot show is said before
+  const signs = async () => {
+    const c = await ctx(), p = await page(c), f = await p.evaluate(() => Reader.notes.length && [...document.querySelectorAll('.prob input')].slice(0, 3).map(i => i.id)); for (const [i, x] of ['3.869⋅10²', '—116.1', '4.5漢'].entries()) await p.fill('#' + f[i], x);
+    await menu(p, 'Save notes as PDF'); ok(/漢/.test(await p.locator('#dlgB').innerText()), 'a sign that the PDF cannot show is not said'); const w = p.waitForEvent('download', { timeout: 60000 }); await p.locator('#dlgB button', { hasText: 'Save as it is' }).click(); const a = path.join(dir, 'signs.pdf'); await (await w).saveAs(a);
+    let t = null; try { t = require('child_process').execFileSync('pdftotext', ['-layout', a, '-']).toString(); } catch (e) { /* not installed */ } if (t != null) ok(/3\.869·10\^2/.test(t) && /-116\.1/.test(t) && /4\.5\?/.test(t), 'the PDF shows other signs than those typed'); await c.close();
   };
 
   const grade = async () => {
@@ -68,6 +91,6 @@ const bad = []; let done = 0; const ok = (c, t) => { done++; if (!c) bad.push(t)
     const q = await c.newPage(); await q.goto(`${url}start/pressure-and-speed.html`); ok(await q.waitForFunction(() => caches.match('pressure-and-speed-notes.pdf', { ignoreSearch: true }).then(r => !!r), null, { timeout: 20000 }).then(() => true).catch(() => false), 'the PDF of a section "Start here" is not kept'); await q.close();
     await c.setOffline(true); await p.reload(); await p.evaluate(() => Reader.ready); ok(/\.pdf$/.test(await save(p, 'Save slides as PDF').catch(() => '')), 'no PDF without a connection'); await c.close();
   };
-  await Promise.all([tabs, backup, grade, phone, handIn, first].map(f => f().catch(e => bad.push(`${f.name}: ${e.message.split('\n').slice(0, 3).join(' ')}`))));
+  await Promise.all([tabs, shared, signs, backup, grade, phone, handIn, first].map(f => f().catch(e => bad.push(`${f.name}: ${e.message.split('\n').slice(0, 3).join(' ')}`))));
   await b.close(); await close(); fs.rmSync(dir, { recursive: true }); if (bad.length) { console.error(bad.join('\n')); process.exit(1); } console.log(`check-keep: ${done} checks passed`);
 })().catch(e => { console.error(bad.join('\n')); console.error(e); process.exit(1); });
