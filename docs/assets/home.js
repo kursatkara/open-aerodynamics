@@ -74,7 +74,7 @@ const THUMBS = (() => {
     'converging-diverging-nozzle': 'ways 8,9 24:60:110:140', 'supersonic-wind-tunnel': 'ways 16,17 24:70:120:120:120:30', 'shock-diamonds': 'ways 0,14 120:110:120:110:120', 'fanno-rayleigh-flow': 'flow 26 60; draw 29,30 0 3',
     'supersonic-airfoils': 'draw 0-11 0 1.6', 'compressibility-corrections': 'draw 2-4 0 3; pulse 5', 'cones-and-wedges': 'flow 2-7 60',
     'oscillating-airfoil': 'wake', 'gust-encounter': 'gust', 'dynamic-stall': 'stall', 'sound-sources': 'sound', 'rotor-noise': 'spinx 4 200; wave 7,8 9,10 11,12',
-    'atmospheric-entry': 'ride g0 2 0.08 0.86', 'capsule-shapes': 'swing g0 8 -9 7', 'capsule-swing': 'fly g0 2 30 360 105 0.55', 'ballistic-range': 'pop 3-10 0 2.4; draw 2 2.2 1.8',
+    'atmospheric-entry': 'ride g0 2 0.08 0.86', 'capsule-shapes': 'swing g0 8 -9 7', 'capsule-swing': 'fly g0 2 30 360 105 0.55', 'ballistic-range': 'pop 3-10 0 2.4; draw 2 2.2 1.8', 'capsule-wake': 'swing g0 5 -8 10',
     'curve-fitting': 'pop 3,5,7,9,11,13,15,17,19,21 0 2; draw 1 2 1.6', 'pressure-modes': 'draw 5,6 0 2.4; grow 7-9 180', 'wake-modes': 'modes', 'dynamic-modes': 'wave 3,4 5,6 7,8; pop 11-21 0 1.8; draw 10 1.8 1.8',
     'few-sensors': 'wave 12-15; pop 28-29 1 0.3; pop 16-25 1.4 1.2', 'next-run': 'pop 2-5 0 1.2; slide 6-7 34 0', 'pitch-damping': 'pop 15-54 0 2.4; draw 14 2 2', 'find-the-law': 'ink 0 5', 'two-numbers': 'ride 1 0 0 1',
     'suction-boundary-layer': 'row 24 380 60 60; row 24 380 120 46; slide 14-39 0 4', 'jet-flap': 'tube 0-7 45; flow 8 90', 'wake-control': 'draw 2 0 3; draw 3 1.2 1.8', 'how-long-to-average': 'draw 2-6 0 4',

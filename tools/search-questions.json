@@ -14,6 +14,8 @@
   ["Why do golf balls have dimples?","learn/separation-and-drag-reduction#n-blunt"],
   ["Why do hypersonic vehicles have blunt noses?","learn/aerodynamic-heating#n-nose"],
   ["Why are airliner wings swept back?","learn/vortex-lattice-and-swept-wings#n-sweep"],
+  ["Does the wake make a capsule swing more?","learn/capsule-wake#n-push"],
+  ["How many swings do I need to average the damping?","learn/capsule-wake#n-average"],
   ["Why does a space capsule pitch its nose down to get lift up?","learn/capsule-shapes-and-stability#n-lift"],
   ["What is the difference between RANS, LES and DNS?","learn/rans-les-dns#n-idea"],
   ["Why does the wind near the ground die at night while it blows higher up?","learn/wind-near-the-ground#n-day"],

@@ -1329,5 +1329,48 @@
   ],
   "says": "The angle of attack at which an airfoil or a wing has no lift. It is zero for a symmetric airfoil and negative for one with positive camber.",
   "at": "thin-airfoil-theory#n-camber"
+ },
+ {
+  "term": "Strouhal number",
+  "also": [
+   "strouhal",
+   "st number",
+   "shedding frequency",
+   "dimensionless frequency"
+  ],
+  "says": "A frequency times a length divided by the speed, so that motions of different size and speed can be compared.",
+  "at": "capsule-wake#n-idea"
+ },
+ {
+  "term": "Phase average",
+  "also": [
+   "phase averaged",
+   "phase-averaged",
+   "ensemble average of cycles"
+  ],
+  "says": "The average over many cycles, taken always at the same phase, which leaves the part that repeats.",
+  "at": "capsule-wake#n-average"
+ },
+ {
+  "term": "Moment loop",
+  "also": [
+   "hysteresis loop",
+   "moment hysteresis",
+   "hysteresis of a capsule",
+   "work of a loop"
+  ],
+  "says": "The curve of the moment over the angle in one swing. Its area is the work that the air does on the body.",
+  "at": "capsule-wake#n-loop"
+ },
+ {
+  "term": "Pulsation of the wake",
+  "also": [
+   "bubble pumping",
+   "wake pulsation",
+   "bubble pulsation",
+   "recirculation bubble of a capsule"
+  ],
+  "says": "The slow growing and shrinking of the region of recirculating air behind a blunt body.",
+  "at": "capsule-wake#n-rest"
  }
 ]

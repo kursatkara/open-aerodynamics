@@ -801,6 +801,19 @@
             "entry.js"
           ],
           "status": "preview"
+        },
+        {
+          "slug": "capsule-wake",
+          "title": "The Wake of a Swinging Capsule",
+          "level": "Graduate",
+          "summary": "Whether the wake pushes a capsule or follows it too late: time scales, loops of the moment, averages over many swings, delays, and modes of a moving wake.",
+          "description": "Wake dynamics of an oscillating entry capsule: notes and slides to write on, live figures, practice problems with worked solutions, a playground and a Colab notebook. Strouhal numbers, moment hysteresis, phase averages, resonance, delayed base moments, limit cycles, and modal decomposition of a forced swing.",
+          "playground": "capsule-wake",
+          "notebook": "notebooks/capsule-wake.ipynb",
+          "scripts": [
+            "capwake.js"
+          ],
+          "status": "preview"
         }
       ],
       "short": "Entry|vehicles",
@@ -2160,6 +2173,17 @@
       ]
     },
     {
+      "slug": "capsule-wake",
+      "title": "Capsule Wake",
+      "summary": "Let the wake of a capsule come late, or let it push by itself, and find out which of the two makes the swing grow.",
+      "description": "Interactive wake dynamics of an oscillating entry capsule: a base moment with a delay, a pulsating recirculation bubble, resonance, limit cycles, and the loop of the moment over one swing.",
+      "image_alt": "A capsule with a wake that lags behind its motion, its angle over forty swings, and the loop of the moment in the last swing",
+      "section": "capsule-wake",
+      "scripts": [
+        "capwake.js"
+      ]
+    },
+    {
       "slug": "curve-fitting",
       "title": "Curve Fitting",
       "summary": "Fit a polynomial to measured lift or drag, move a point, add a penalty, and see which degree predicts best.",
@@ -2676,6 +2700,11 @@
       "Colab notebook: pitch damping from flight data",
       "https://colab.research.google.com/github/kursatkara/open-aerodynamics/blob/master/notebooks/damping-from-flight-data.ipynb",
       "Synthetic range shots, a fitted motion, four hundred repeated shots, Markov chains, numerical damping and data fusion, in Python."
+    ],
+    [
+      "Colab notebook: the wake of a swinging capsule",
+      "https://colab.research.google.com/github/kursatkara/open-aerodynamics/blob/master/notebooks/capsule-wake.ipynb",
+      "Loops of the moment, averages over many swings, a delayed moment, a push in resonance, and POD of a forced swing, in Python."
     ],
     [
       "Colab notebook: least squares",

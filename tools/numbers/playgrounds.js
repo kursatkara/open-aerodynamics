@@ -3,7 +3,7 @@
      shown(slug, v, name, x, tol)   fails unless the result with that name, for the values v, is x rounded to its digits (or within tol of it)
      value(slug, v, name)           the printed result as a number     setup(slug, f)   f(theory) of the playground, for its named cases */
 module.exports = ({ shown, value, setup }) => {
-  const { PI, sin, cos, tan, asin, atan, sqrt, log, abs, hypot } = Math, RD = PI / 180;
+  const { PI, sin, cos, tan, asin, atan, sqrt, log, exp, abs, hypot } = Math, RD = PI / 180;
   const root = (f, a, b) => { let fa = f(a); for (let i = 0; i < 200; i++) { const m = (a + b) / 2, v = f(m); if (v > 0 === fa > 0) { a = m; fa = v; } else b = m; } return (a + b) / 2; }, mid = (f, a, b, N = 4000) => { let s = 0; const h = (b - a) / N; for (let i = 0; i < N; i++) s += f(a + (i + 0.5) * h); return s * h; };
   const each = (slug, v, l) => Object.entries(l).forEach(([k, x]) => (Array.isArray(x) ? shown(slug, v, k, ...x) : shown(slug, v, k, x)));
   // gas dynamics, written from the equations
@@ -66,6 +66,10 @@ module.exports = ({ shown, value, setup }) => {
   for (const [B, R, M, t] of [[2, 0.12, 0.25, 4], [4, 0.2, 0.4, 10]]) { const V = 343 * M; each('rotor-noise', { B, R, M, T: t }, { 'First tone': B * V / R / 2 / PI, 'Tip speed': V, 'Power in hover': t ** 1.5 / sqrt(2.4 * PI * R * R) / 0.6, 'Mean chord needed': 1000 * t * 6 / (1.2 * V * V * B * R * 0.6) }); }
   for (const [V, g, B] of [[11, 10, 100], [8, 20, 60]]) each('atmospheric-entry', { V, g, B }, { 'straight path': (V * 1000) ** 2 * sin(g * RD) / 2 / Math.E / 7200 / 9.81 });
   for (const [Cma, mm] of [[-0.1, 8], [-0.2, 6]]) shown('capsule-swing', { Cma, mm }, 'Length of a swing', 2 * PI / sqrt(0.0003 * 2 * mm * -Cma), 1);
+  // a delayed moment of the back: the first harmonic by an integral, and the frequency and the damping of the swing together
+  { const as = 7 * RD, back = x => -x / as * exp(0.5 * (1 - (x / as) ** 2)), at = (A, v) => { const P = (v.P || 3) / 1000, t = v.tau || 8, S = (v.St || 10) / 1000, k = (2 * PI * S) ** 2 / 0.1; let w = 2 * PI * S, C = 0; for (let i = 0; i < 60; i++) { const f = q => P * back(A * sin(q)), g = q => P * back(A * sin(q - w * t)); const c = mid(q => (g(q) - f(q)) * sin(q), 0, 2 * PI) / PI / A; C = 2 * mid(q => g(q) * cos(q), 0, 2 * PI) / PI / A / w; w = sqrt(k * (0.1 - c)); } return C; };
+    for (const v of [{}, { P: 2, tau: 5 }, { St: 5 }]) shown('capsule-wake', v, 'Back, small swings', at(1e-5, v)); for (const v of [{}, { Cf: -0.4 }]) { const A = root(a => at(a, v) + (v.Cf || -0.2), 0.01, 0.5) / RD; shown('capsule-wake', v, 'Swing without push', A, 0.06); shown('capsule-wake', v, 'After 40 swings', A, 0.06); }
+    shown('capsule-wake', {}, 'Delay in the swing', 360 * 0.08); shown('capsule-wake', { P: 0, a0: 0, push: 3, Sb: 10 }, 'After 40 swings', 3e-4 / PI / 0.01 / 0.2 / RD, 0.02); }
   { const s = sin(70 * RD), CA = 1.84 * (s * s * (1 - (0.5 * cos(70 * RD)) ** 2) + (0.5 ** 2) * (1 - s ** 4) / 2); shown('capsule-shapes', { a: 0 }, 'C_D at this angle', CA, 0.003); }      // cone and spherical nose, each integrated
   for (const [c, d] of [[1, 45], [2, 30]]) shown('jet-flap', { c, d, a: 0 }, 'Push of the jet', c * d * RD);
   // the light airplane: drag polar by hand, the propeller disk by iteration, the fastest climb from a table

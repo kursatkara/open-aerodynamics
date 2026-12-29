@@ -1,0 +1,28 @@
+{
+ "judge": [
+  {
+   "ask": "A capsule is held still in a simulation. Its wake pulsates with \\(St=0.016\\), and in a test it swings with \\(St=0.014\\). A report concludes that the pulsation drives the swing. What do you say?",
+   "choices": [
+    {"text": "I agree. The frequencies are nearly the same.", "reply": "Nearly equal frequencies allow a resonance, but they do not show one. The size of the push and the damping decide how large the swing becomes."},
+    {"text": "I ask for the moment of the pulsation, and for a computation in which the capsule swings.", "reply": "The moment tells how large a pushed swing can become. The swinging capsule shows whether the wake follows the motion.", "right": true},
+    {"text": "I disagree. Equal frequencies would be needed exactly.", "reply": "A resonance has a width, and this pulsation is not a sharp tone either. The argument needs numbers, not a perfect match."}
+   ]
+  },
+  {
+   "ask": "To save computer time, a forced swing is run with \\(St_s=0.05\\) instead of 0.005. The damping coefficient is then used for the flight. Is this sound?",
+   "choices": [
+    {"text": "Yes. \\(C\\) has no dimension, so it does not depend on the frequency.", "reply": "A number without a dimension can still depend on another one. Here it depends on the delay as a part of one swing."},
+    {"text": "Yes, if the amplitude is the same.", "reply": "The amplitude has to agree, but so does the frequency. With a delay of 8 diameters \\(\\omega\\tau\\) would be 144° instead of 14°."},
+    {"text": "No, not before a second frequency has been tested.", "reply": "The wake needs time to answer. If two frequencies give the same \\(C\\), the short run is acceptable.", "right": true}
+   ]
+  },
+  {
+   "ask": "A single swing of ±2° gives a clockwise loop. The author reports a positive damping coefficient without an error. What is missing?",
+   "choices": [
+    {"text": "Nothing. The direction of the loop is clear.", "reply": "In one small swing the fluctuations of the wake can be larger than the loop. The next swing may run the other way."},
+    {"text": "More swings, and the scatter of \\(C\\) between them.", "reply": "The error falls with \\(A\\sqrt N\\). At 2° one swing says very little.", "right": true},
+    {"text": "A larger amplitude, for a clearer loop.", "reply": "The loop would be clearer, but it would be another coefficient. The driving at small angles can be hidden in a swing of 10°."}
+   ]
+  }
+ ]
+}

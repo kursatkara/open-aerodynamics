@@ -46,7 +46,7 @@
     <h3>Example 1: range and flight</h3>
     <p class="problem">Compare one swing of the range model (\(\rho=1.20\) kg/m³, \(m=0.584\) kg, \(d=70\) mm, \(I=1.55\times10^{-4}\) kg m², \(C_D=1.58\), \(C_{m\alpha}=-0.09\)) with one of a capsule at 30 km (\(\rho=0.020\) kg/m³, \(m=50\) kg, \(d=0.9\) m, \(I=2.4\) kg m², \(C_D=1.5\), \(C_{m\alpha}=-0.10\)), both with \(K=2\).</p>
     <p>\(\rho Sd/(2m)\) is \({{v:e1.kr}}\times10^{-4}\) and \({{v:e1.kf}}\times10^{-4}\), and \(I/(md^2)\) is {{v:e1.ir}} and {{v:e1.jf}}. One swing grows by <b>{{v:e1.r}}%</b> in the range and by <b>{{v:e1.f}}%</b> in flight. The model shows the effect in fewer swings, which helps in a short range.</p>
-  </div><aside>Genesis: AIAA 2000-1009. The survey of C. D. Kazemba and others, AIAA 2012-4509, compares the methods.</aside></div>
+  </div><aside>Genesis: AIAA 2000-1009. The survey of C. D. Kazemba and others (2017) compares the methods.</aside></div>
 </section>
 
 <section class="slide" id="s-tests" data-title="Where the data come from">
@@ -266,7 +266,7 @@
       <li><b>Six degrees of freedom.</b> Real shots pitch, yaw and roll. A. Kassem and others (2025) estimate stability derivatives in a model with six degrees of freedom. The static moment coefficients come from linear regression, the damping from a Markov chain. The flights of the Genesis capsule were synthetic, as here. Fitted to four starting angles, the method predicted the motion from two others.</li>
       <li><b>Sparse stations.</b> S. A. S. Romeo and others (2025) reconstruct the motion between the stations with multifidelity Gaussian processes. Free-flight CFD supplies the prior.</li>
       <li><b>Fusion of test and simulation.</b> F. Oz and others (2024) combine range data and free-flight CFD in three steps: reconstruct, fuse, and estimate by MCMC. S. A. S. Romeo and others (2026) estimate a damping that depends on the angle. The next page says more about it.</li>
-      <li><b>A moment with a delay.</b> C. D. Kazemba and others (2013) replace the damping coefficient by a delayed moment of the back, and fit its four parameters to simulated range data.</li>
+      <li><b>A moment with a delay.</b> C. D. Kazemba and others (2015) replace the damping coefficient by a delayed moment of the back, and fit its four parameters to simulated range data. See <a href="capsule-wake.html#n-fit">The Wake of a Swinging Capsule</a>.</li>
       <li><b>Reduced models of the motion.</b> A. Kassem and others (2026) apply dynamic mode decomposition to the moment of each surface cell in simulated flights, for damped and for growing oscillations.</li>
     </ul>
     <h3>Open questions</h3>
@@ -362,6 +362,6 @@
     <li>S. A. S. Romeo and others, <i>Emulator-Accelerated Bayesian Framework for Nonlinear Parameter Estimation of Entry Capsule Dynamic Stability</i>, Aerospace Science and Technology 177, 2026, 112342.</li>
     <li>F. Oz and others, <i>Using Data Fusion to Analyze Dynamic Stability of Atmospheric Entry Vehicles</i>, AIAA 2024-4445.</li>
     <li>A. Kassem and others, <i>Data-Driven Reduced-Order Modeling Framework for Blunt-Body Aerodynamic Characterization</i>, Aerospace Science and Technology 171, 2026, 111615.</li>
-    <li>C. D. Kazemba and others, NTRS 20140011217, 2013 (moment with a delay), and AIAA 2012-4509 (survey). Genesis in the range: AIAA 2000-1009.</li>
+    <li>C. D. Kazemba and others, Journal of Spacecraft and Rockets 52, 2015, 393 (moment with a delay), and 54, 2017, 109 (survey). Genesis in the range: AIAA 2000-1009.</li>
   </ul>
 </section>

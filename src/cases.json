@@ -153,6 +153,10 @@
   "damping-from-flight-data": [
     {"page": "n-sure", "after": "thirty stations", "to": "ballistic-range#a=8", "say": "Fire this shot", "same": {"Error of C₀, plan": ["0.06", 0.1]}}
   ],
+  "capsule-wake": [
+    {"page": "n-strong", "after": "A push that does not know the swing", "to": "capsule-wake#P=0&a0=0&push=3&Sb=10", "say": "Push a capsule in its own rhythm"},
+    {"page": "n-example2", "after": "In a wind tunnel the same shape", "to": "capsule-wake#challenge", "say": "Build a capsule that passes a test and still swings"}
+  ],
   "turbulence-statistics": [
     {"page": "n-window", "after": "In a wake", "to": "how-long-to-average#T=60&I=12", "say": "Average records of different lengths"}
   ],
