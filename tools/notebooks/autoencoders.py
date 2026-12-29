@@ -237,4 +237,17 @@ The angle runs with the frequency of vortex shedding, although the network has n
 4. Give the network a code that lies on a circle by construction, $\boldsymbol z=(\cos\theta,\sin\theta)$ with one number $\theta$, and train it for $tU/D>120$ only.
 5. *Graduate.* Fit the Landau equation to the radius with the sparse regression of the section on governing equations. Does the law of the codes need more terms?
 6. *Graduate.* Train encoder, decoder and a law $\dot{\boldsymbol z}=\boldsymbol g(\boldsymbol z)$ together, with a second term in the loss for the error of $\dot{\boldsymbol z}$.
+
+<details><summary><b>Expected numbers</b></summary>
+
+These numbers depend on the random start. We took the better of two or three starts, judged by the training error.
+
+1. Test error with 4, 8, 16 and 32 units: @@one.4@@%, @@one.8@@%, @@one.16@@% and @@one.32@@%. From 16 on there is hardly any gain.
+2. The period is @@two.p@@ time units, so the network sees @@two.n@@ phases in place of @@two.t@@. The test error for $tU/D>120$ rises from @@two.a@@% to @@two.b@@%.
+3. In units of $s$, the error of a noisy input is @@three.in@@. After a network trained with noise it is @@three.out@@, after the one of section 3 @@three.old@@. If only the noise along the two directions of the codes were left, it would be @@three.two@@. So the network removes some of the noise, far less than one might hope.
+4. The code on a circle has a test error of @@four.a@@%, a free code of one number @@four.b@@%, two POD modes @@four.c@@%. The angle has no ends, as the flow has none.
+5. We averaged the radius over one period first, because the loop is not quite round. Then $\dot\rho=\rho\,(@@five.g@@-\beta\rho^2)$ ends at $\rho=@@five.end@@$. It leaves @@five.2@@% of $\dot\rho$ unexplained. With $\rho^5$ it is @@five.3@@%, with $\rho^7$ too @@five.4@@%. More terms help little.
+6. There is no single number. Compare the forecast from $tU/D=60$ with that of exercise 5, at times the training has not seen.
+
+</details>
 """)

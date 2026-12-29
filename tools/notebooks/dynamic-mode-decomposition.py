@@ -236,5 +236,15 @@ The fitted exponentials scatter least, because they use the whole series and not
 **4. Graduate.** Integrate $\dot x_1=-0.5x_1$, $\dot x_2=-2(x_2-x_1^2)$ from many initial values. Apply DMD to $(x_1,x_2)$ and to $(x_1,x_2,x_1^2)$. Which eigenvalues do you find?
 
 **5. Graduate.** Extend section 5 to three frequencies that are free, with the whole field reduced to six POD coefficients as data.
+
+<details><summary><b>Expected numbers</b></summary>
+
+1. The first two pairs stay, $St=@@one.St@@$. The third pair needs two dimensions and gets one. What is left is a single real eigenvalue, $\lambda=@@one.l@@$, which means a decay within one step. It belongs to no motion of the flow. Choose the rank so that no pair is cut.
+2. The mean adds the eigenvalue $\lambda=1$ (use rank 7). In our decaying signal the largest $|\lambda|$ was @@two.raw@@. The seven snapshots without their mean give the six numbers with $\lambda^7=1$, $\lambda\ne1$: all have $|\lambda|=1$, whatever the data were. The decay is gone, and the frequencies are those of a Fourier series.
+3. Yes: $St=@@three.St@@$ from 24 pairs at random times. DMD needs pairs with the same step, not a series.
+4. With $(x_1,x_2)$: $@@four.a@@$. The second value depends on where you started. With $(x_1,x_2,x_1^2)$: $@@four.b@@$, exactly $-0.5$, $2\cdot(-0.5)$ and $-2$. The third variable makes the law linear.
+5. $St=@@five.St@@$ on average over ten trials with the noise of section 5 (exact: $@@true@@$). No growth rate is farther from zero, the exact value, than $@@five.g@@\,U/D$.
+
+</details>
 """)
 code("# Your work")

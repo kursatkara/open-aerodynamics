@@ -183,5 +183,15 @@ md(r"""
 **4. Graduate.** Replace one drag value by an outlier. Write Huber's method as repeated weighted least squares and compare it with the ordinary fit.
 
 **5. Graduate.** Show with the SVD of $\mathbf A$ that ridge regression multiplies the solution in each singular direction by $\sigma_j^2/(\sigma_j^2+\lambda)$, and check it numerically.
+
+<details><summary><b>Expected numbers</b></summary>
+
+1. In drag counts. With the linear term: $c_{d,0}=@@one.a@@$, $k=@@one.b@@$, and the linear coefficient is $@@one.e@@$, so it cannot be told from zero. Without it: $c_{d,0}=@@one.c@@$, $k=@@one.d@@$. The error of $k$ becomes much smaller, because $c_l$ and $c_l^2$ are correlated in these data. With both in the fit, one can stand in for the other.
+2. Leave-one-out prefers degree @@two.d@@ with @@two.e@@ counts (parabola: @@two.p@@). Look at its neighbors before you believe it: degrees 6 and 8 are several times worse, so with 15 points this is luck more than knowledge. The residuals of the parabola are negative at the left end, positive around $c_l=0.2$, negative around 1.3 and positive near stall. Such a pattern says that the model is wrong. Scatter has no pattern.
+3. The mean slope is @@three.a@@ of the slope without errors in $\alpha$. The factor of the notes gives @@three.b@@. It holds for many points. With seven points the bias is smaller. A single test scatters by @@three.c@@%, much more than the bias.
+4. We added 60 counts to the point at 6.01°. The ordinary parabola moves by up to @@four.a@@ counts, Huber's by up to @@four.b@@. The bad point ends with a weight of @@four.w@@.
+5. For degree 7, $c_l$ mapped to $[-1,1]$ and $\lambda=0.01$ on all coefficients, the factors go from @@five.a@@ to @@five.b@@. The size of the coefficient vector falls from @@five.d@@ to @@five.c@@. Both ways agree to rounding.
+
+</details>
 """)
 code("# Your work")

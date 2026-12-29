@@ -1,5 +1,5 @@
 md(r"""
-# Bring your own snapshots
+# Bring Your Own Snapshots
 
 **Open Aerodynamics** · notes: [POD](https://kursatkara.github.io/open-aerodynamics/learn/proper-orthogonal-decomposition.html), [DMD](https://kursatkara.github.io/open-aerodynamics/learn/dynamic-mode-decomposition.html), [Trusting a Simulation](https://kursatkara.github.io/open-aerodynamics/learn/trusting-a-simulation.html)
 

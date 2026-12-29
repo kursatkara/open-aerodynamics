@@ -233,5 +233,15 @@ md(r"""
 4. Add $\sin x$ and $\sin2x$ to the library and use data of a pendulum, $\ddot x=-\tfrac12\sin2x-0.05\dot x$. Is the sine chosen, or the powers?
 5. Fit the wake growth rate only for $A<0.2$, and predict the final amplitude.
 
+<details><summary><b>Expected numbers</b></summary>
+
+1. With $k=5$ and the threshold 0.05 one trial gives @@one.x@@ and @@one.y@@. The right terms were found in @@one.n@@ of 50 trials. On the loop $x$ and $y$ are not free: the scaled library has the condition number @@one.k@@, for the first data set @@one.k0@@. Many laws share this loop. Only data away from it can tell them apart.
+2. The right terms of $\dot y$ are found in at least 80% of the trials up to @@two.a@@% noise. With the rate measured too, up to @@two.b@@%.
+3. Median error of the coefficients with 5% noise and $k=5$: one run @@three.a@@, the same run twice @@three.b@@, with a run from $x=0.05$ @@three.c@@, with a run from $x=3$ @@three.d@@. More data help if they show something new. A small motion hides in the noise.
+4. We released the pendulum at 1.2 rad with 1% noise and used $k=5$ and the threshold 0.04. With all twelve terms the right two are never found (@@four.a@@ of 50 trials). For these angles $x$, $x^3$, $\sin x$ and $\sin2x$ are nearly dependent (condition number about $@@four.k@@$), so coefficients of about @@four.big@@ cancel each other. With only $y$, $\sin x$ and $\sin2x$ the right two are found in @@four.b@@ of 50. The library is a claim about the physics.
+5. From the first @@five.n@@ growth rates, two terms predict @@five.2@@. The flow reaches @@five.all@@. With three terms the growth never stops. Early data say how the instability begins, not where it ends.
+
+</details>
+
 **Sources:** S. L. Brunton, J. L. Proctor and J. N. Kutz, PNAS 113, 2016. D. A. Messenger and D. M. Bortz, Multiscale Modeling & Simulation 19, 2021. U. Fasel et al., Proc. R. Soc. A 478, 2022. B. R. Noack et al., J. Fluid Mech. 497, 2003.
 """)

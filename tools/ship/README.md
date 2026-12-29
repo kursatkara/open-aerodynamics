@@ -15,4 +15,6 @@ python3 tojs.py . a0=a0n12 a30=a30n12 a45=a45n12 t0=t0n12 b0=a0n16
 - `deck.c`: large-eddy simulation of the flow over a simple ship. Lattice Boltzmann method, 19 velocities, recursive regularized collision, Smagorinsky model with
   0.12, Reynolds number 10 000 with the hangar height. Wind from starboard for angles above zero. The flow is started at once and the first 40 H/U are left out.
 - `step.py`: steady laminar flow over a backward-facing step, stream function and vorticity, second order, Newton's method.
+- `cut.py`: writes one level plane of the first run, 642 snapshots, to `notebooks/data/ship-wake.npz` for the notebook "Bring Your Own Snapshots":
+  `python3 cut.py a0n12 ship-wake.npz`. It is a coarse simulation and no measurement.
 - `ship.template.js`: the functions of `ship.js`. After a change to them alone the data need not be computed again.

@@ -260,5 +260,26 @@ The network works because the flow has only one free number, its phase. It has l
 **4. Graduate.** Give the filter a wrong frequency: build $\mathbf A$ with a Strouhal number that is 3% too high. Find the $\mathbf Q$ that gives the smallest error, and look at the innovations.
 
 **5. Graduate.** Train the network without noise and test it with noise. Then train it with noise. Why does noise in the training data help?
+
+<details><summary><b>Expected numbers</b></summary>
+
+Errors are in percent of the rms fluctuation.
+
+1. Four sensors: @@one.a@@%. The one at $(@@one.ax@@)$ is missed most: @@one.aw@@% without it. With five sensors and still four modes: @@one.b@@%, and @@one.bw@@% without the one at $(@@one.bx@@)$. A fifth sensor hardly helps, and it is no insurance, because each of the five was chosen to see what the others do not.
+2. Least squares is best with $r=@@two.r@@$, @@two.best@@%, and reaches @@two.worst@@% at its worst. With the weights the error falls to @@two.w@@% and stays there up to $r=12$. You no longer have to choose $r$.
+3. We let the hole cover the full height, from the 30th column to the right.
+
+| Hole, % of the points | Smallest singular value | Error in the hole, % |
+|---|---|---|
+| @@three.ah@@ | @@three.as@@ | @@three.ae@@ |
+| @@three.bh@@ | @@three.bs@@ | @@three.be@@ |
+| @@three.ch@@ | @@three.cs@@ | @@three.ce@@ |
+
+The error stays small as long as the visible part tells the modes apart. The smallest singular value measures this, and you know it before you trust the filled field.
+
+4. With $\mathbf Q=0.01^2\boldsymbol\Lambda$ as in section 5 the error is @@four.e0@@% (right frequency: @@four.right@@%). The innovations are too large, rms @@four.s0@@, and neighbors are correlated, @@four.c0@@. The best is about $@@four.q@@^2\boldsymbol\Lambda$: @@four.e@@%, rms @@four.s@@, correlation @@four.c@@. So the innovations find the right $\mathbf Q$ without knowing the truth.
+5. Trained without noise: @@five.a@@% on clean readings, @@five.b@@% on readings with noise of $0.1U$. Trained with this noise: @@five.c@@% and @@five.d@@%. Noise in training teaches the network not to react to small differences between readings. It gains with noisy readings and loses with clean ones.
+
+</details>
 """)
 code("# Your work")

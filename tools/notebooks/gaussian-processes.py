@@ -230,5 +230,15 @@ md(r"""
 **4. Graduate.** Use the cheap curve in the search of section 4. Where does the first new run go?
 
 **5. Graduate.** Give the cheap source gaps: use only every third point of it. Then both levels are Gaussian processes. Build the covariance matrix of all data together and fit it.
+
+<details><summary><b>Expected numbers</b></summary>
+
+1. For the four runs of section 1, with $l$ and $s$ fitted to each: mean width of the band @@one.aw@@ with the Gaussian covariance and @@one.bw@@ with Matérn. The likelihood is nearly the same, $\ln p=@@one.av@@$ and $@@one.bv@@$. So four runs cannot tell which one is right, but the band depends on it.
+2. The errors at the five runs are $@@two@@$, with the standard deviations $@@two.s@@$. We kept $l$, $s$ and the mean of all five runs. Then the loop and the formula agree to rounding.
+3. From −6° and 12° the search @@three.ok@@ the maximum at 4° with @@three.n@@ runs in all. We tried all @@three.all@@ pairs of even angles: it fails for @@three.f@@ of them. It stops at 5°, where $L/D$ is 151.4 and not 155.5, because the smooth curve expects no gain at 4°.
+4. To @@four@@°, where $L/D=@@four.y@@$. This is already the maximum.
+5. Error at the runs left out: @@five.one@@ from the five expensive runs alone, @@five.full@@ with the whole cheap curve, @@five.gaps@@ with every third point of it.
+
+</details>
 """)
 code("# Your work")
