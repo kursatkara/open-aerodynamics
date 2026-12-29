@@ -2608,9 +2608,9 @@
       "Coefficients for any camber line, a discrete-vortex check, and exercises, in Python."
     ],
     [
-      "Colab notebook: Bring Your Own Snapshots",
+      "Bring Your Own Snapshots",
       "https://colab.research.google.com/github/kursatkara/open-aerodynamics/blob/master/notebooks/your-own-snapshots.ipynb",
-      "Load your own flow data, from a simulation or a measurement. Check them, and test POD and DMD on snapshots left out."
+      "A Colab notebook: load your own flow data, from a simulation or a measurement. Check them, and test POD and DMD on snapshots left out."
     ],
     [
       "Slide Writer",
