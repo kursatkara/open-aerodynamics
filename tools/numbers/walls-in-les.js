@@ -1,6 +1,6 @@
 /* Methods: friction velocities by Newton's method and by fixed-point iteration, the wall layer by marching with small equal steps and the
    secant method, derivatives by differences, the pipe flow against its order of accuracy, sums over the stored profiles of the channel. */
-module.exports = ({ WALLS, CHAN, near, num, shown, answers }) => {
+module.exports = ({ WALLS, CHAN, SIMERR, near, num, shown, answers }) => {
   const { log, exp, sqrt, abs } = Math, nu = 1.5e-5, fr = (U, y) => { let u = U / 20; for (let i = 0; i < 60; i++) { const g = u * (log(y * u / nu) / 0.41 + 5.2) - U, d = log(y * u / nu) / 0.41 + 5.2 + 1 / 0.41; u -= g / d; } return u; };
   const u = fr(20, 0.01), t = 1.2 * u * u; shown('e1.s', 1.8e-5 * 20 / 0.01); shown('e1.u', u); shown('e1.t', t); shown('e1.r', t / 0.036); near(u * (log(0.01 * u / nu) / 0.41 + 5.2), 20, 1e-9, 'logarithmic law');
   shown('e2.a', u / 8.2); shown('e2.b', 1 + u / 8.2); { const d = 1e-4, s = ((fr(20 * (1 + d), 0.01) / fr(20 * (1 - d), 0.01)) ** 2 - 1) / 2 / d; shown('e2.t', 5 * s); }
@@ -20,4 +20,5 @@ module.exports = ({ WALLS, CHAN, near, num, shown, answers }) => {
   const a = fr(12, 0.02), r = 0.41 * 12 / log(200), v2 = 100 / 24, t2 = (() => { const d = 1e-5, q = U => { let w = U / 24; const y = exp(0.41 * (24 - 5.2)); for (let i = 0; i < 60; i++) w = U / (log(y * w) / 0.41 + 5.2); return w; }; return v2 * ((q(24 * (1 + d)) / q(24)) ** 2 - 1) / d; })();
   shown('p1.u', a); shown('p1.t', 1.2 * a * a); shown('p2.v', v2); shown('p2.t', t2); shown('p3.u', r); shown('p3.r', (r / a) ** 2); shown('p4.n', 0.4 * 0.1 * 0.02 / 0.0008 ** 3 / 1e6); shown('p4.y', 160); shown('p5.a', -1.8); shown('p5.b', 2.2); shown('p6.a', 288); shown('p6.b', 96);
   answers([[a, 1.2 * a * a], [v2, t2], [r, (r / a) ** 2], [1.5625, 160], [-1.8, 2.2], [288, 96]], 1e-3);
+  shown('t.e', SIMERR.c3.sU); shown('t.f', SIMERR.c3.suu); near(SIMERR.pub.c3, SIMERR.c3.U, 3 * SIMERR.c3.sU, 'logarithmic layer, again');
 };

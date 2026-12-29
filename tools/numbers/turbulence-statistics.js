@@ -1,6 +1,6 @@
 /* Statistics: the averaging error and the error of a variance by simulating many records, the model spectrum by its integrals, the
    isotropic relation and the constant 18/55 by the trapezoidal rule, the examples again from their definitions. */
-module.exports = ({ TURB, HIT, near, num, shown, mid, answers }) => {
+module.exports = ({ TURB, HIT, SIMERR, near, num, shown, mid, answers }) => {
   const { sqrt, exp, log, PI, cos, abs } = Math, nu = 1.5e-5;
   for (const R of [1e3, 1e6]) { const s = TURB.spectrum(R), g = h => mid(z => h(exp(z)) * exp(z), log(1e-3), log(s.top), 6000); near(g(s.E), 1, 2e-3, 'energy of the model spectrum'); near(g(q => 2 / R * q * q * s.E(q)), 1, 2e-3, 'dissipation of the model spectrum'); const q = 5, e = mid(z => { const k = exp(z); return s.E(k) * (1 - q * q / k / k); }, log(q), log(s.top), 6000); near(s.E11(q) / e, 1, 2e-3, 'line spectrum'); }
   { const q = 1, e = mid(z => { const k = exp(z); return 1.5 * k ** (-5 / 3) * (1 - 1 / k / k); }, 0, 20, 40000); near(e, 0.4909, 1e-3, '18/55 C'); }
@@ -16,4 +16,5 @@ module.exports = ({ TURB, HIT, near, num, shown, mid, answers }) => {
   { const E = HIT.E, k = E.reduce((a, x) => a + x, 0), d = E.reduce((a, x, i) => a + 2 * HIT.nu * i * i * x, 0); near(k, HIT.k, 0.01, 'energy'); near(d / HIT.eps, 1, 0.02, 'dissipation'); near(num('d.R'), sqrt(20 / 3) * k / sqrt(HIT.nu * d), 0.6, 'Reynolds number'); num('d.s'); num('d.k'); num('d.f'); near(HIT.sur, 1, 0.05, 'one gradient'); near(HIT.skew, -0.5, 0.06, 'skewness'); const w = HIT.pdf.reduce((a, x) => a + x / 2, 0); near(w, 1, 0.01, 'area of the distribution'); near(HIT.pdf.reduce((a, x, i) => a + x / 2 * (-8 + i / 2) ** 4, 0), HIT.flat, 0.35, 'flatness from the distribution'); }
   shown('p1.t', 25.2); const p1 = 17 * sqrt(3.6 / 600); shown('p1.e', p1); shown('p2.t', 0.008 * 256); const e3 = 27 / 0.35, h3 = eta(e3); shown('p3.e', e3); shown('p3.h', h3 * 1e6); shown('p4.s', exp(5 / 3 * log(10))); shown('p5.e', 15 * nu * 44100); shown('p5.l', 600 / 210); shown('p5.R', 0.36 / 210 / nu); shown('p6.f', 0.5); shown('p6.M', 100);
   answers([[25.2, p1], [2.048, 8.192], [e3, h3 * 1e6], [exp(2 / 3 * log(10)), exp(5 / 3 * log(10))], [15 * nu * 44100, 0.36 / 210 / nu], [100, 0.5]], 3e-3);
+  { const E = SIMERR.hit, at = k => E.names.indexOf(k); shown('h.k', E.v[at('skew')]); shown('h.sk', E.s[at('skew')]); shown('h.sf', E.s[at('flat')]); shown('h.sR', E.s[at('Rl')]); shown('h.n', E.n); near(HIT.flat, E.v[at('flat')], 3 * E.s[at('flat')], 'flatness, again'); near(HIT.Rl, E.v[at('Rl')], 3 * E.s[at('Rl')], 'Reynolds number, again'); }
 };

@@ -1,6 +1,6 @@
 /* Methods: the decay by small steps in time, the Cholesky factor by multiplying back, correlations by counting steps, the delay of a fan by
    integrating its equation with a sine as command, and the ratios of the LES against the claims of the text. */
-module.exports = ({ INLES, near, num, shown, answers }) => {
+module.exports = ({ INLES, SIMERR, near, num, shown, answers }) => {
   const { sqrt, sin, PI, log, abs, exp } = Math, X = INLES.x, at = (r, x, k = 1) => { let a = 0, w = 0; X.forEach((q, i) => { const g = Math.max(0, 1 - abs(q - x) / 0.375); a += g * INLES[r].uu[k][i]; w += g; }); return a / w; };
   [['s0', 's0'], ['s1', 's1'], ['s2', 's2'], ['s3', 's3'], ['s4', 's3a']].forEach(([k, r]) => { shown(`r.${k}a`, at(r, 5)); shown(`r.${k}b`, at(r, 14)); }); near(num('r.lost'), 100 * (1 - at('s2', 1)), 0.6, 'lost by random numbers');
   near(at('s1', 14, 2) < 0.3 ? 1 : 0, 1, 0, 'no turbulence at half the depth after 14 H'); near(Math.min(...INLES.s1.U[0].slice(0, 36)), 0.9, 0.015, 'mean 10% too slow near the ground'); { const i = X.findIndex(q => q > 10); near(INLES.s3.uw[i], 0.85, 0.06, 'shear stress of the filtered numbers at 10 H'); } near(Math.max(...INLES.s0.uu.flat().filter((_, i) => X[i % X.length] < 14).map(q => abs(q - 1))), 0.03, 0.035, 'second simulation stays at 1');
@@ -13,4 +13,5 @@ module.exports = ({ INLES, near, num, shown, answers }) => {
   const q = num('p6.f'); near(lag(q, 0.2), 0.5, 2e-3, 'half the amplitude'); shown('p6.l', 10 / (sqrt(3) / (0.4 * PI)));
   answers([[1.5, -0.4, sqrt(0.65)], [400, 2.88], [go(60, 0.2, 0.8, half)[0], left], [c, 16 / PI], [1.251 / 1.08, 7.506 / 1.08], [sqrt(3) / (0.4 * PI), 4 * PI / sqrt(3)]], 3e-3);
   { const k = (v, L, x) => { let e = v; const h = 0.001; for (let q = 0; q < x; q += h) e -= h * 2 / 3 * e ** 1.5 / L; return e; }; let x = 0.5; while (k(1, 1, x) > k(0.5, 2, x)) x += 0.01; near(x, 2.5, 0.03, 'where the larger eddies win'); }   // e = variance over I^2, x in L/(C I)
+  shown('r.e', Math.max(...SIMERR.s0.s, ...SIMERR.s3.s)); ['s0', 's3'].forEach(k => SIMERR[k].v.forEach((x, i) => near(x, SIMERR.pub[k][i], 4 * Math.SQRT2 * num('r.e'), `${k}, again`)));
 };

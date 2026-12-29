@@ -1,6 +1,6 @@
 # Simulations behind the sections on turbulence and wind
 
-Run in an empty folder with these files. One workstation with four cores is enough; the longest run takes about fifteen minutes.
+Run in an empty folder with these files. One workstation with four cores is enough; the longest of the first runs takes about fifteen minutes, those of the last part up to two hours.
 Needs Python with numpy and scipy, gcc and FFTW in single precision.
 
 ```sh
@@ -54,5 +54,37 @@ C="top=0 wall=2 nu=1e-6 sgs=3 match=2 inflow=1 zmean=0"
 ./les $C nx=240 ny=64 nz=128 Lx=3.75 Ly=1 Lz=2 z0=1e-3 start=r/city.start blocks="$(cat town.blocks)" T=2.4 Tavg=1.6 dtp=0.002 probes="50,4,60;50,12,60;88,3,60;106,3,60;130,4,60;150,4,60;180,4,60;150,24,60" out=r/city
 python cubeout.py; python towerout.py; python mkbles.py; python cityout.py; python mktown.py
 ```
+
+## Standard errors
+
+With `parts=n` the average is also written in n equal pieces (`out.p0.mean`, `out.p1.mean`, ...). `errors.py` computes standard errors from them and writes
+`src/shared/simerr.js`. The runs below repeat some of those above, with other starts or for a longer time (about twenty hours on one core). The pages still
+show the first runs, and the new ones are compared with them. `simerr.js` also holds ten points of the direct simulation of M. Lee and R. D. Moser at Re_tau = 180
+(J. Fluid Mech. 774, 2015, 395-415), from the tables that belong to the paper.
+
+```sh
+./les nx=96 ny=80 nz=96 wall=0 sgs=0 stretch=1 beta=1.9 nu=0.0055556 T=28 Tavg=15 zmean=1 parts=15 out=r/dns
+./les nx=144 ny=108 nz=144 wall=0 sgs=0 stretch=1 beta=1.9 nu=0.0055556 T=22 Tavg=12 zmean=1 parts=12 out=r/dnsfine
+L="nx=64 ny=48 nz=48 wall=1 nu=0.000192 kap=0.384 B=4.27 T=290 Tavg=240 zmean=1 parts=80"
+./les $L match=3 sgs=3 out=r/c3long; ./les $L match=1 sgs=0 out=r/c0long
+./les nx=96 ny=64 nz=64 Lx=6 Ly=1 Lz=3 top=0 wall=2 nu=1e-6 sgs=3 match=3 T=130 Tavg=120 zmean=1 parts=60 z0=1e-4 out=r/abl4long
+./les $S parts=12 synth=0 out=r/s0; ./les $S parts=12 synth=3 len=0.15 out=r/s3                                     # S, C, b: as above
+./les $C parts=9 nx=128 Lx=2 blocks="$(b 4 16)" out=r/c1; ./les $C parts=9 nx=160 Lx=2.5 blocks="$(b 2 64)" out=r/c4
+# fields of open wind, from which the start files are cut. The last two numbers are the corner (x, z) of the cut
+O="nx=96 ny=64 nz=64 Lx=6 Ly=1 Lz=3 top=0 wall=2 nu=1e-6 sgs=3 match=3 T=10 Tavg=2 zmean=1"
+./les $O z0=1.7e-3 save=r/w17.snap out=r/w17; ./les $O z0=1e-3 save=r/w10.snap out=r/w10
+Q="192 72 72 2.6667 1 1"; python mkstart.py r/w17.snap 6 3 $Q r/cube1.start; python mkstart.py r/w17.snap 6 3 $Q r/cube2.start 3 1; python mkstart.py r/w17.snap 6 3 $Q r/cube3.start 1.5 2
+python mkstart.py r/w10.snap 6 3 240 80 120 3 1 1.5 r/tower.start; python mkstart.py r/w10.snap 6 3 240 64 128 3.75 1 2 r/city.start
+B="top=0 wall=2 nu=1e-6 sgs=3 match=2 inflow=1 zmean=0"
+for i in 1 2 3; do ./les $B nx=192 ny=72 nz=72 Lx=2.6667 Ly=1 Lz=1 z0=1.7e-3 start=r/cube$i.start blocks="48,60,30,42,12" T=3.2 Tavg=2.2 parts=11 out=r/cube$i; done
+./les $B nx=240 ny=80 nz=120 Lx=3 Ly=1 Lz=1.5 z0=1e-3 start=r/tower.start blocks="60,70,55,65,40" T=2.2 Tavg=1.4 parts=7 out=r/tower
+./les $B nx=240 ny=64 nz=128 Lx=3.75 Ly=1 Lz=2 z0=1e-3 start=r/city.start blocks="$(cat town.blocks)" T=2.4 Tavg=1.6 parts=8 out=r/city
+python hitseeds.py 11 16                                             # isotropic turbulence on 128^3 points from other random fields -> seeds.json
+(cd ship && ./deck 12 0 40 170 a0n12)                                 # the ship, see tools/ship
+python errors.py                                                     # -> src/shared/simerr.js
+```
+
+Pieces of one run show only what changes during this run. Slow streaks in the wind stay longer than our averages, so for the cube the scatter between runs
+from other starts is larger than the pieces say (`near` and `cd` in `simerr.js`). A run whose start file is missing now stops.
 
 `les.c` explains its keys at the top. `rd.py` reads its output.

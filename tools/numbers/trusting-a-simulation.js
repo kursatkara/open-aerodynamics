@@ -1,6 +1,6 @@
 /* Methods: many random records against the formulas for the error of a mean and for batch means, integrals by the midpoint rule, an
    analytic estimate of the scatter of the observed order, sums by hand. */
-module.exports = ({ TRUST, CHAN, near, num, shown, answers }) => {
+module.exports = ({ TRUST, CHAN, SIMERR, near, num, shown, answers }) => {
   const { sqrt, log, exp, abs } = Math, sd = l => { const m = l.reduce((a, b) => a + b, 0) / l.length; return sqrt(l.reduce((a, b) => a + (b - m) ** 2, 0) / (l.length - 1)); };
   const R = Array.from({ length: 300 }, (_, i) => TRUST.record({ n: 3000, a: 0, seed: 100 + i })), means = R.map(u => TRUST.mean(u)); near(sd(means) / sqrt(2 / 300) / 0.1, 1, 0.12, 'standard error from 300 records'); near(TRUST.exact(3000, 0.1) / sqrt(2 / 300), 1, 0.01, 'exact formula');
   near(sqrt(R.reduce((a, u) => a + TRUST.error(u, 50) ** 2, 0) / 300) / TRUST.expected(50, 3000, 0.1) / 0.1, 1, 0.05, 'batch means, expected value'); { const u = R[0], c = u.reduce((a, v, i) => a + (i ? (v - 1) * (u[i - 1] - 1) : 0), 0) / u.reduce((a, v) => a + (v - 1) ** 2, 0); near(c, exp(-0.1), 0.02, 'correlation of the record'); }
@@ -27,5 +27,19 @@ module.exports = ({ TRUST, CHAN, near, num, shown, answers }) => {
     box('turbulent-inflow', ['nx=288 ny=40 nz=48 Lx=18 Ly=1 Lz=2', 'T=10 Tavg=6'], ['288\\times48\\times40', '18H\\times2H', '4\\,H/u_*\\) left out', '6\\,H/u_*']);
     box('wind-in-cities', ['ny=64 nz=64 Lz=1', 'T=14 Tavg=9', 'nx=240 ny=64 nz=128 Lx=3.75 Ly=1 Lz=2', 'T=2.4 Tavg=1.6'], ['240\\times128\\times64', '3.75H\\times2H', '5\\,H/u_*\\) left out', '9\\,H/u_*', '0.8\\,H/u_*\\) left out', '1.6\\,H/u_*']);
     box('buildings-in-the-wind', ['nx=192 ny=72 nz=72 Lx=2.6667 Ly=1 Lz=1', 'T=3.2 Tavg=2.2', 'nx=240 ny=80 nz=120 Lx=3 Ly=1 Lz=1.5', 'T=2.2 Tavg=1.4'], ['192\\times72\\times72', '240\\times120\\times80', '1.0\\,H/u_*\\) left out', '2.2\\,H/u_*', '0.8\\,H/u_*\\) are left out, the next 1.4']);
+    box('trusting-a-simulation', ['T=28 Tavg=15 zmean=1 parts=15', 'nx=144 ny=108 nz=144', 'T=22 Tavg=12 zmean=1 parts=12'], ['13 and 15 on the coarse grid, 10 and 12 on the fine one']);
     box('flow-over-a-flight-deck', ['./deck 12 0 40 170', './deck 16 0 40 160'], ['130 time units', 'mean over 120']); }
+  // error bars of our own simulations. Points of Lee and Moser: the shear stress and the viscous stress together are 1 - y/h, and the velocity is the integral of the viscous stress
+  { const E = SIMERR, L = E.lm, y = L.y, Re = 182.088, g = y.map((q, i) => 1 - q / Re - L.uv[i]); near(y.length, 10, 0, 'points of the reference');
+    for (let i = 1; i < 9; i++) { const a = (L.U[i] - L.U[i - 1]) / (y[i] - y[i - 1]), b = (L.U[i + 1] - L.U[i]) / (y[i + 1] - y[i]), lo = Math.min(a, b) * 0.93, hi = Math.max(a, b) * 1.07; near(g[i] > lo && g[i] < hi, true, 0, `stress balance of the reference at y+ = ${y[i]}`); }
+    ['U', 'uu', 'vv', 'ww', 'uv'].forEach((k, i) => { shown('k.r' + i, L[k][3]); shown('k.a' + i, E.dns.v[i][3]); shown('k.s' + i, E.dns.s[i][3]); shown('k.b' + i, E.dnsfine.v[i][3]); shown('k.t' + i, E.dnsfine.s[i][3]); });
+    [2, 3].forEach(i => { const r = [0, 0, L.vv[3], L.ww[3]][i], a = E.dns.v[i][3], b = E.dnsfine.v[i][3]; shown('k.d' + i, (r - a) / r * 100); shown('k.e' + i, (r - b) / r * 100); near(r - a > 4 * E.dns.s[i][3] && r - b < r - a, true, 0, 'more than noise, and smaller on the fine grid'); });
+    [E.dns, E.dnsfine].forEach(F => { near(F.v[0][3] / L.U[3], 1, 0.01, 'mean within one percent'); near(F.v[4][3] / L.uv[3], 1, 0.025, 'shear stress within two percent'); });
+    const O = E.pub, C = E.cube, c = (i, f) => f(...C.v.map(q => q[i])), four = i => [O.cube[i], ...C.v.map(q => q[i])], dev = l => sqrt(l.reduce((a, x) => a + x * x, 0) / 3 - l.reduce((a, x) => a + x, 0) ** 2 / 12);
+    const rows = { a: [O.c3, E.c3.U, E.c3.sU], b: [O.s3[0], E.s3.v[0], E.s3.s[0]], c: [O.c1[0], E.c1.v[0], E.c1.s[0]], d: [O.cube[1], c(1, Math.min), C.s[1], c(1, Math.max)], e: [O.cube[2], c(2, Math.min), C.s[2], c(2, Math.max)], f: [O.tower[0], E.tower.v[0], E.tower.s[0]], g: [O.town[0], E.town.v[0], E.town.s[0]] };
+    Object.entries(rows).forEach(([k, l]) => l.forEach((x, i) => shown('o.' + k + i, x)));
+    ['a', 'b', 'c', 'f', 'g'].forEach(k => { const [p, r, s] = rows[k]; near(abs(p - r) < 4 * sqrt(2) * s, true, 0, `row ${k}: first run ${p} and second run ${r} ± ${s}`); });
+    shown('o.r', sqrt(((dev(four(1)) / C.s[1]) ** 2 + (dev(four(2)) / C.s[2]) ** 2) / 2)); shown('o.w', C.spanwise); shown('o.p', E.town.point); shown('o.q0', four(1).reduce((a, x) => a + x) / 4); shown('o.q1', dev(four(1))); shown('o.q2', four(2).reduce((a, x) => a + x) / 4); shown('o.q3', dev(four(2)));
+    C.near.forEach((q, i) => { shown('o.n' + i, q); shown('o.m' + i, C.v[i][2] / q / q); }); near(dev(C.v.map((q, i) => q[2] / C.near[i] ** 2).concat(C.v[0][2] / C.near[0] ** 2)) < dev(four(2)) / 3, true, 0, 'the streaks explain most of the scatter');
+    shown('c.s', E.c3.sU); shown('c.d', abs(D('g40') - D('g72')) / sqrt(2) / E.c3.sU); shown('o.pr', E.town.point / E.town.s[0]); }
 };

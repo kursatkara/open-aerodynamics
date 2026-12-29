@@ -1309,5 +1309,13 @@
   ],
   "says": "Isentropic flow, normal shocks and the Prandtl–Meyer function for a ratio of specific heats of 1.4, on pages to print.",
   "at": "tables"
+ },
+ {
+  "term": "Jackknife",
+  "also": [
+   "error bar of a result that is no mean"
+  ],
+  "says": "A way to find the standard error of any result: leave out one piece of the record after the other and compute it again.",
+  "at": "trusting-a-simulation#n-own"
  }
 ]
