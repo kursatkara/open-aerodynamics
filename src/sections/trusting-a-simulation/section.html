@@ -182,7 +182,7 @@
   <h2>Our own code against a published DNS</h2>
   <div class="r"><div>
     <p>Test a code on a simple flow before it computes a city. The code behind our channels, streets and buildings solves here the channel at \(Re_\tau=180\) without any model. The reference is the direct simulation of M. Lee and R. D. Moser (2015) at \(Re_\tau=182\).</p>
-  </div><aside>Theirs: \(1024\times192\times512\) points in a box \(8\pi h\times2h\times3\pi h\). Ours: \(2\pi h\times2h\times\pi h\), \(96\times80\times96\) or \(144\times108\times144\) cells, second order.</aside></div>
+  </div><aside>Ours: \(96\times80\times96\) or \(144\times108\times144\) cells, second order. Theirs: \(1024\times192\times512\) points.</aside></div>
   {{fig:channel}}
   <div class="r"><div>
     <p>The bars show two standard errors of our mean, from pieces of the record. The difference at \(y^+=20\):</p>
@@ -194,10 +194,9 @@
       <tr><td>\(\overline{w'w'}\), across</td><td>{{v:k.r3}}</td><td>{{v:k.a3}} ± {{v:k.s3}}</td><td>{{v:k.b3}} ± {{v:k.t3}}</td></tr>
       <tr><td>\(-\overline{u'v'}\)</td><td>{{v:k.r4}}</td><td>{{v:k.a4}} ± {{v:k.s4}}</td><td>{{v:k.b4}} ± {{v:k.t4}}</td></tr>
     </table>
-    <p>At this height the mean velocity agrees within 1% and the shear stress within 2%, on both grids. The variances normal to the wall and across the stream are both about {{v:k.d2}}% too low on the coarse grid. These differences are many standard errors wide, so they are not noise. On the finer grid they fall to {{v:k.e2}}% and {{v:k.e3}}%.</p>
-    <p><b>What we learn.</b> The code goes toward the reference when the cells get smaller, as it should. Our cells do not hold all of the small eddies near the wall, and part of their energy is missing. We can trust the mean and the stress. For the variances near a wall this grid is too coarse.</p>
-  </div><aside><p>Values of the reference at ten heights, taken from the tables that belong to the paper. Ours are interpolated to these heights.</p><p>The coarse run is the one of <a href="rans-les-dns.html#n-anisotropy">RANS, LES and DNS</a>, repeated. First part left out and average, in \(h/u_\tau\): 13 and 15 on the coarse grid, 10 and 12 on the fine one.</p><p>This tests the code without its models. It says nothing about the wall model or a building.</p></aside></div>
-  <div class="lines"><span>Which flow with a known answer could test your code?</span></div>
+    <p>Here the mean velocity agrees within 1% and the shear stress within 2%, on both grids. The variances normal to the wall and across the stream are both about {{v:k.d2}}% too low on the coarse grid. This is many standard errors, so it is not noise. On the finer grid they are {{v:k.e2}}% and {{v:k.e3}}% too low: the code goes toward the reference, as it should.</p>
+    <p><b>We can trust the mean and the stress. For the variances near a wall our grid is too coarse.</b> Its cells do not hold all of the small eddies.</p>
+  </div><aside><p>Values of the reference at ten heights, taken from the tables that belong to the paper. Ours are interpolated to these heights. The boxes are \(8\pi h\) and \(2\pi h\) long, \(3\pi h\) and \(\pi h\) wide.</p><p>The coarse run is the one of <a href="rans-les-dns.html#n-anisotropy">RANS, LES and DNS</a>, repeated. First part left out and average, in \(h/u_\tau\): 13 and 15 on the coarse grid, 10 and 12 on the fine one.</p><p>This tests the code without its models. It says nothing about the wall model or a building.</p></aside></div>
 </section>
 
 <section class="slide" id="s-channel" data-title="Live: our code against a published DNS">
@@ -222,11 +221,11 @@
     <tr><td><a href="wind-in-cities.html#n-downtown">small town</a></td><td>mean ratio of speeds in the streets</td><td>{{v:o.g0}}</td><td>{{v:o.g1}}</td><td>{{v:o.g2}}</td></tr>
   </table>
   <div class="r"><div>
-    <p><b>Channel and street.</b> Here we average over a long time and also over a line or a plane. The errors are about 1% or less. What limits these results is the grid, not the average.</p>
+    <p><b>Channel and street.</b> Here we average over a long time and also over a line or a plane. The errors are about 1% or less. What limits these results is the grid, not the average. In a wide street, \(h/W=1/4\), it is different: two runs give {{v:o.h0}} and {{v:o.h1}} for the rms value of \(w\) at the roof, {{v:o.h2}} standard errors apart.</p>
     <p><b>Cube.</b> Three more runs from other starts scatter {{v:o.r}} times as much as the pieces of one run say. The wind brings long streaks of fast and slow air, and they hardly move sideways. In the empty box the mean wind at the height \(h\) still varies across the wind by {{v:o.w}}% (rms) after the whole average. One run sees one such pattern, and so do all of its pieces. They cannot show this error.</p>
     <p><b>The test.</b> In the three runs the mean wind in front of the cube was {{v:o.n0}}, {{v:o.n1}} and {{v:o.n2}} times the mean over the box. Divide each force coefficient by the square of this ratio: {{v:o.m0}}, {{v:o.m1}} and {{v:o.m2}}. The scatter is nearly gone.</p>
     <p><b>So quote</b> the wake of the cube as {{v:o.q0}} ± {{v:o.q1}} and its force coefficient as {{v:o.q2}} ± {{v:o.q3}}, the mean and the scatter of all four runs. Several runs from different starts tell more than one long run. A wider box, or a slow shift of the inflow sideways, helps as well.</p>
-  </div><aside><p>The pages still show the first runs. We did not repeat every run, for example not the other street widths.</p><p>The three starts are cut from different places of one large field of open wind.</p><p>For a single point in the town the middle value of \(\sigma_m\) is {{v:o.p}}, about {{v:o.pr}} times that of the mean over all streets.</p></aside></div>
+  </div><aside><p>The pages still show the first runs. We did not repeat every run, for example not all street widths.</p><p>The three starts are cut from different places of one large field of open wind.</p><p>For a single point in the town the middle value of \(\sigma_m\) is {{v:o.p}}, about {{v:o.pr}} times that of the mean over all streets.</p></aside></div>
 </section>
 
 <section class="page" id="n-fair" data-title="A fair comparison">

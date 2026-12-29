@@ -40,6 +40,7 @@ module.exports = ({ TRUST, CHAN, SIMERR, near, num, shown, answers }) => {
     Object.entries(rows).forEach(([k, l]) => l.forEach((x, i) => shown('o.' + k + i, x)));
     ['a', 'b', 'c', 'f', 'g'].forEach(k => { const [p, r, s] = rows[k]; near(abs(p - r) < 4 * sqrt(2) * s, true, 0, `row ${k}: first run ${p} and second run ${r} ± ${s}`); });
     shown('o.r', sqrt(((dev(four(1)) / C.s[1]) ** 2 + (dev(four(2)) / C.s[2]) ** 2) / 2)); shown('o.w', C.spanwise); shown('o.p', E.town.point); shown('o.q0', four(1).reduce((a, x) => a + x) / 4); shown('o.q1', dev(four(1))); shown('o.q2', four(2).reduce((a, x) => a + x) / 4); shown('o.q3', dev(four(2)));
+    shown('o.h0', O.c4[1]); shown('o.h1', E.c4.v[1]); shown('o.h2', Math.SQRT1_2 * abs(O.c4[1] - E.c4.v[1]) / E.c4.s[1]);
     C.near.forEach((q, i) => { shown('o.n' + i, q); shown('o.m' + i, C.v[i][2] / q / q); }); near(dev(C.v.map((q, i) => q[2] / C.near[i] ** 2).concat(C.v[0][2] / C.near[0] ** 2)) < dev(four(2)) / 3, true, 0, 'the streaks explain most of the scatter');
     shown('c.s', E.c3.sU); shown('c.d', abs(D('g40') - D('g72')) / sqrt(2) / E.c3.sU); shown('o.pr', E.town.point / E.town.s[0]); }
 };

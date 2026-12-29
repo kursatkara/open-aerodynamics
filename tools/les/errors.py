@@ -66,12 +66,15 @@ def seeds():
 
 
 def deck(run):
-    """mean wind u, v, w (and the variance of u) at the height of the hub, z = 1.25 H, on the line x = 2.25 H across the deck, in units of U; pieces of 10 H/U"""
+    """mean wind u and w (and the variance of u) at the height of the hub, z = 1.25 H, on the line x = 2.25 H across the deck, at y = 0, 0.1, ... 1.5 H, in units of U; the
+    mean of both sides, as on the pages; pieces of 10 H/U. first = the same from the run behind the pages"""
     t = open(f'ship/{run}.txt').read(); g = lambda k: float(re.search(k + r' (-?[\d.]+)', t)[1]); d = [int(q) for q in re.search(r'ts (\d+) (\d+) (\d+) every', t).groups()]; N = int(g('N'))
     a = np.memmap(f'ship/{run}.ts', '<i2', mode='r'); n = len(a) // (d[0] * d[1] * d[2] * 3); a = a[:n * d[0] * d[1] * d[2] * 3].reshape(n, d[2], d[1], d[0], 3); i = np.arange(d[0])
-    x = g('tsx0') - .5 / N + (2 * i + (i % 2 == 0)) / N; y = g('y0') + 2 * np.arange(d[1]) / N; z = g('tsz0') - .5 / N + 2 * np.arange(d[2]) / N
+    x = g('tsx0') - .5 / N + (2 * i + (i % 2 == 0)) / N; y = g('y0') + 2 * np.arange(d[1]) / N; z = g('tsz0') - .5 / N + 2 * np.arange(d[2]) / N; Y = np.arange(16) / 10
     b = a[:, np.argmin(abs(z - 1.25)), :, np.argmin(abs(x - 2.25))] / 8000.; k = int(round(10 / .2025)); c = len(b) // k; m = np.stack([b, b ** 2])[:, :c * k].reshape(2, c, k, len(y), 3).mean(2).transpose(1, 0, 2, 3)
-    v, s = jackknife(m, lambda q: np.stack([q[0, :, 0], q[0, :, 1], q[0, :, 2], q[1, :, 0] - q[0, :, 0] ** 2])); s2 = jackknife(m, lambda q: np.stack([q[0, :, 0], q[0, :, 1], q[0, :, 2], q[1, :, 0] - q[0, :, 0] ** 2]), 2)[1]; j = np.arange(0, len(y), 2); return dict(y=y[j], v=v[:, j], s=s[:, j], s2=s2[:, j], n=c)
+    def h(q): f = lambda e: .5 * (np.interp(Y, y, e) + np.interp(-Y, y, e)); return np.stack([f(q[0, :, 0]), f(q[0, :, 2]), f(q[1, :, 0] - q[0, :, 0] ** 2)])
+    v, s = jackknife(m, h); js = "const S=require('%s/../../src/shared/ship.js');console.log(JSON.stringify([0,2].map(i=>%s.map(y=>S.line('a0','across',i,y)))))" % (HERE, [float(q) for q in Y.round(3)])
+    return dict(y=Y.round(3), v=v, s=s, s2=jackknife(m, h, 2)[1], first=np.array(json.loads(subprocess.check_output(['node', '-e', js], text=True))), n=c)
 
 
 def openwind(run, k):
@@ -157,5 +160,5 @@ if __name__ == '__main__':
    cube: rows of runs from three starts: stagnation point, length of the wake, force coefficient, cp on the front wall, the roof, the back and the side; sd = scatter between
    the runs; near = wind in front of the cube over the mean of the empty box, cd = force coefficient over its square; spanwise = rms variation of the mean wind across the empty box in %       tower: largest ratio at the foot, area above 1.5, force coefficient
    town: mean ratio in the streets, share below 0.4, streets beside the tower, the others in its row, their difference; point = middle value of the errors of single points
-   pub = the results of the first runs, which the pages show      hit: scatter of one run from other random starts      a0 (ship, wind from ahead): rows u, v, w, uu at the hub height across the deck, over y */
+   pub = the results of the first runs, which the pages show      hit: scatter of one run from other random starts      a0 (ship, wind from ahead): rows u, w, uu at the hub height across the deck, over y; first = u, w of the first run */
 const SIMERR = ''' + json.dumps(o, separators=(',', ':')) + ";\nif (typeof module !== 'undefined') module.exports = SIMERR;\n"); print('written', list(o))
