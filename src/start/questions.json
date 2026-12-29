@@ -1,7 +1,7 @@
 {
  "forces-on-an-airplane": [
   {
-   "ask": "An airplane flies level at a constant speed. How large is the thrust?",
+   "ask": "An airplane flies straight and level at a constant speed. How large is the thrust?",
    "choices": [
     {
      "text": "Larger than the drag, or it would not move forward.",
@@ -28,7 +28,7 @@
     },
     {
      "text": "Straight up.",
-     "reply": "Only in level flight. Lift is defined by the direction of flight, not by the direction of gravity."
+     "reply": "Only in straight and level flight. Lift is defined by the direction of flight, not by the direction of gravity."
     },
     {
      "text": "At right angles to the wing surface.",

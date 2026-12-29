@@ -1317,5 +1317,17 @@
   ],
   "says": "A way to find the standard error of any result: leave out one piece of the record after the other and compute it again.",
   "at": "trusting-a-simulation#n-own"
+ },
+ {
+  "term": "Zero-lift angle",
+  "also": [
+   "zero lift angle",
+   "angle of zero lift",
+   "zero-lift angle of attack",
+   "alpha l0",
+   "αL0"
+  ],
+  "says": "The angle of attack at which an airfoil or a wing has no lift. It is zero for a symmetric airfoil and negative for one with positive camber.",
+  "at": "thin-airfoil-theory#n-camber"
  }
 ]

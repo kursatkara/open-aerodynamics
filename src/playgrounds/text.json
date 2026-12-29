@@ -296,7 +296,7 @@
   "compared": "Not compared with a measurement. It is a count of operations."
  },
  "flight-deck": {
-  "missing": "The Reynolds number is far below that of a ship, the ship is a set of boxes, and the sea does not move it. The values are means and rms values, not limits for a landing.",
+  "missing": "The Reynolds number is far below that of a ship, the ship is a set of boxes, and the sea does not move it. The values are means and rms values, not limits for a landing. The five wind directions come from three simulations: wind from port is the mirror image of wind from starboard. The fluctuation is that at single points. The thrust of a rotor feels less, because [[eddies smaller than the disk cancel|helicopter-in-the-airwake#n-average]].",
   "compared": "Not compared with a measurement: the ship has other proportions than the models that were tested. The section compares two meshes and says what others found against [[wind-tunnel data|wind-over-the-deck#n-tunnel]]."
  },
  "hover-in-airwake": {

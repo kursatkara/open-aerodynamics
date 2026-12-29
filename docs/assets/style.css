@@ -188,7 +188,7 @@ figure svg text{font-family:var(--f-body)}
 .ans label{white-space:nowrap}.ans input{width:92px;height:34px;padding:4px 7px;font:16px var(--f-num);border:1px solid var(--mach);border-radius:0;background:var(--paper);color:var(--ink)}
 .ans input.ok{border-color:var(--ok);box-shadow:inset 0 -3px 0 var(--ok)}.ans input.no{border-color:var(--bad);box-shadow:inset 0 -3px 0 var(--bad)}
 .ans .btn{height:34px;background:var(--paper)}.ans .go{background:var(--ink);color:var(--paper);border-color:var(--ink)}
-.fb{height:22px;font-size:14.5px;color:var(--muted)}
+.fb{height:22px;font-size:14.5px;color:var(--muted)}.fb .btn{display:inline-flex;height:22px;min-height:0;padding:0 9px;font-size:13.5px;line-height:1;vertical-align:top}dialog .quiz>p:first-child>b:first-child{display:none}
 dialog{border:1px solid var(--ink);border-top:3px solid var(--accent);background:var(--bg);color:var(--ink);padding:18px 22px 20px;width:min(680px,calc(100vw - 24px));max-height:calc(100dvh - 40px);overflow:auto}
 dialog::backdrop{background:rgb(0 0 0/.35)}dialog h2{font-size:21px;margin-right:44px}dialog .in{display:flex;flex-direction:column;gap:11px;margin-top:12px}dialog .eq{overflow-x:auto;justify-content:safe center}
 dialog .in p{overflow-x:auto;overflow-y:hidden;padding-block:3px}
@@ -273,7 +273,7 @@ body .tools.dragging{right:auto!important;bottom:auto!important;margin:0!importa
 body[data-drop]::after{content:"";position:fixed;z-index:31;background:var(--accent);left:0;right:0;top:0;bottom:0;pointer-events:none}body[data-drop=b]::after{top:auto;height:6px}body[data-drop=t]::after{bottom:auto;height:6px;top:var(--bar)}body[data-drop=l]::after{right:auto;width:6px}body[data-drop=r]::after{left:auto;width:6px}
 body.full .bar{display:none}:root:has(body.full){--bar:0px!important}
 .pop{position:fixed;z-index:33;left:50%;transform:translateX(-50%);bottom:calc(var(--th,54px) + 14px + env(safe-area-inset-bottom));background:var(--bg);border:1px solid var(--ink);box-shadow:0 3px 16px rgb(0 0 0/.2);padding:8px;display:flex;flex-wrap:wrap;gap:6px;justify-content:center;max-width:calc(100vw - 16px)}
-.pop.list{flex-direction:column;align-items:stretch;width:280px}.pop.list .btn{justify-content:flex-start;height:42px;text-align:left}
+.pop.list{flex-direction:column;align-items:stretch;width:280px}.pop.list .btn{justify-content:flex-start;flex:none;height:42px;text-align:left}/* the menu is never higher than the window: two columns where that is low and wide, and it scrolls */.pop.list{flex-wrap:nowrap;overflow-y:auto;overscroll-behavior:contain;max-height:calc(100vh - 16px);max-height:calc(100dvh - 16px)}body:not([data-dock=l],[data-dock=r]) .pop.list{max-height:calc(100vh - var(--th,54px) - 24px);max-height:calc(100dvh - var(--th,54px) - 24px - env(safe-area-inset-bottom))}body[data-dock=t] .pop.list{max-height:calc(100dvh - var(--bar) - var(--th,54px) - 24px - env(safe-area-inset-top))}@media (max-height:560px) and (min-width:600px){.pop.list{display:grid;grid-template-columns:1fr 1fr;justify-content:stretch;width:580px}}
 .pop .btn.color{width:42px;height:42px;padding:0}.pop .btn.color[aria-pressed=true]{background:transparent;box-shadow:inset 0 0 0 3px var(--ink)}
 .toast{position:fixed;z-index:50;left:50%;transform:translateX(-50%);bottom:calc(76px + env(safe-area-inset-bottom));background:var(--ink);color:var(--bg);padding:10px 16px;font-size:15px;display:flex;gap:14px;align-items:center;max-width:calc(100vw - 24px)}
 .toast .btn{border-color:currentColor;color:inherit}
@@ -378,3 +378,5 @@ body[data-dock=t] .tune{top:calc(var(--bar) + var(--th,54px) + 20px)}body[data-d
   .case,.r>aside.made{display:none!important}.rail{background:none;border-color:transparent;padding:0}.rail .ctl{display:none}.online{display:block}.ans .btn,.fb{visibility:hidden}[id^=bTry]{display:none}.rep{visibility:hidden}.picks button{border-color:transparent;padding-left:0}.picks button::before{content:"○  "}
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
+/* a guess before the result (What Now?) */
+.guess{margin-top:5px}.guess summary{display:inline-block;padding:4px 12px;border:1px solid var(--line);font-size:15px;font-weight:600;cursor:pointer;list-style:none}.guess summary::-webkit-details-marker{display:none}.guess summary:hover,.guess[open] summary{border-color:var(--accent)}.guess p{margin:6px 0 0;color:var(--muted)}.guess b{color:var(--ink)}

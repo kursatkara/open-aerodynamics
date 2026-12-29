@@ -29,7 +29,9 @@ const FLOWMAP = (function () {
   function foil(al) {
     return Array.from({ length: 81 }, (_, i) => { const t = -beta + i * PI / 40, x = m[0] + R * cos(t), y = m[1] + R * sin(t), r = x * x + y * y, a = x + x / r, b = y - y / r; return [X0 + K * (a * cos(al) + b * sin(al)), Y0 - K * (b * cos(al) - a * sin(al))]; });
   }
-  const lift = al => 8 * PI * R * sin(al + beta) / 4.002;                     // lift coefficient, with the chord 4.002
+  // the chord of this airfoil, from the outline as in the playground on the Joukowski airfoil, and the lift coefficient with it
+  const CHORD = (() => { const x = Array.from({ length: 721 }, (_, i) => { const t = -beta + 2 * PI * i / 720, a = m[0] + R * cos(t), b = m[1] + R * sin(t); return a + a / (a * a + b * b); }); return max(...x) - Math.min(...x); })();
+  const lift = al => 8 * PI * R * sin(al + beta) / CHORD;
   const ROWS = [2.72, 1.02, -1.02, -2.68], THIN = [3.75, 1.9, 0.36, -0.36, -1.85, -3.6];
   const path = l => 'M' + l.map(p => f1(p[0]) + ' ' + f1(p[1])).join('L');
   /* everything for the angle al: the lines, and the place of each stop. themes: [{ parts: [...] }] */
@@ -46,6 +48,6 @@ const FLOWMAP = (function () {
       themes.map((g, r) => `<g class="row t${r + 1}"><path class="ln" d="${path(S.rows[r].pts)}"/><text class="tn" transform="translate(8 ${f1(S.rows[r].at(60))})">${label(g.name, r < 2, 15)}</text>` +
         g.parts.map((p, i) => `<a class="stop" href="#part-${p.n}" data-n="${p.n}" aria-label="${p.title}, ${p.count} sections" transform="translate(${f1(S.stops[r][i][0])} ${f1(S.stops[r][i][1])})"><rect class="hit" x="-46" y="${r < 2 ? -46 : -16}" width="92" height="62"/><circle class="halo" r="17"/><circle class="dot" r="8.5"/><text class="sn">${label(p.short, r < 2, 14)}</text></a>`).join('') + '</g>').join('');
   }
-  return { W, H, state, svg, path, lift, psi, line };
+  return { W, H, m, state, svg, path, lift, psi, line };
 })();
 if (typeof module !== 'undefined') module.exports = FLOWMAP;

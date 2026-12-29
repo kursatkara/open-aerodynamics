@@ -10,7 +10,7 @@
     S = FLOWMAP.state(deg * PI / 180, themes); foil.setAttribute('d', FLOWMAP.path(S.foil) + 'Z'); thin.forEach((p, i) => p.setAttribute('d', FLOWMAP.path(S.thin[i].pts)));
     lines.forEach((p, i) => { p.setAttribute('d', FLOWMAP.path(S.rows[i].pts)); names[i].setAttribute('transform', `translate(8 ${S.rows[i].at(60).toFixed(1)})`); });
     const flat = S.stops.flat(); stops.forEach((a, i) => a.setAttribute('transform', `translate(${flat[i].map(v => v.toFixed(1)).join(' ')})`));
-    const cl = FLOWMAP.lift(deg * PI / 180).toFixed(2).replace('-', '−'), d = String(deg).replace('-', '−'); says.textContent = `${d}°, lift coefficient ${cl}`; angle.setAttribute('aria-valuetext', `${d} degrees, lift coefficient ${cl}`);
+    const cl = FLOWMAP.lift(deg * PI / 180).toFixed(2).replace('-', '−'), d = String(deg).replace('-', '−'); says.textContent = `${d}°, lift coefficient ${cl}`; $('sameFoil').hash = `e=${-FLOWMAP.m[0]}&h=${FLOWMAP.m[1]}&a=${deg}`; angle.setAttribute('aria-valuetext', `${d} degrees, lift coefficient ${cl}`);
   }
   angle.oninput = () => { turn(+angle.value); place(); };
   // drag the airfoil: its nose follows the finger

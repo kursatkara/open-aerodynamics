@@ -8,11 +8,14 @@
 </section>
 <section aria-labelledby="h-try">
   <h2 id="h-try">Ten minutes: three experiments</h2>
-  <p>Guess before you change a value. Every playground also has a tutorial that leads you through it.</p>
+  <p>Guess first, then change the value in the playground, and check your guess here. Every playground also has a tutorial that leads you through it.</p>
   <ol class="plain">
-    <li><a href="../playgrounds/low-speed-wind-tunnel.html">Double the speed of a wind tunnel</a><span>Raise the pressure drop from 550 to 2200 Pa. The speed goes from {{f:low-speed-wind-tunnel||Test-section speed V_2}} to {{f:low-speed-wind-tunnel|dp=2200|Test-section speed V_2}}, and the lift from {{f:low-speed-wind-tunnel||Lift per meter of span}} to {{f:low-speed-wind-tunnel|dp=2200|Lift per meter of span}}. The lift coefficient does not change. Why four times the lift?</span></li>
-    <li><a href="../playgrounds/airfoil-forces.html">Turn a wing section</a><span>Raise the angle α from 4° to 8°. The lift coefficient goes from {{f:airfoil-forces||Lift c_l}} to {{f:airfoil-forces|a=8|Lift c_l}}. Look at the arrows: on which side does the new lift appear?</span></li>
-    <li><a href="../playgrounds/finite-wing.html">Make a wing long and slender</a><span>Raise the aspect ratio from 8 to 16 at the same lift. The induced drag falls from {{f:finite-wing||Induced drag C_{D,i}}} to {{f:finite-wing|AR=16|Induced drag C_{D,i}}}, about half. This is why gliders have long wings.</span></li>
+    <li><a href="../playgrounds/low-speed-wind-tunnel.html">Raise the speed of a wind tunnel</a><span>Raise the pressure drop from 550 to 2200 Pa, four times as much. How do the speed, the lift and the lift coefficient change?</span>
+      <details class="guess"><summary>Check my guess</summary><p>The speed goes from {{f:low-speed-wind-tunnel||Test-section speed V_2}} to {{f:low-speed-wind-tunnel|dp=2200|Test-section speed V_2}}, twice as much. The lift goes from {{f:low-speed-wind-tunnel||Lift per meter of span}} to {{f:low-speed-wind-tunnel|dp=2200|Lift per meter of span}}, four times as much, because it grows with the square of the speed. The lift coefficient does not change.</p><p>Now guess the lift at half the first speed. A pressure drop of 140 Pa, about a quarter of 550 Pa, shows it.</p></details></li>
+    <li><a href="../playgrounds/airfoil-forces.html">Turn a wing section</a><span>Raise the angle α from 4° to 8°. Does the lift coefficient double? On which side does the new lift appear? Look at the arrows.</span>
+      <details class="guess"><summary>Check my guess</summary><p>The lift coefficient goes from {{f:airfoil-forces||Lift c_l}} to {{f:airfoil-forces|a=8|Lift c_l}}. It does not double, because this airfoil is curved and has some lift already at 0°. Most of the new lift is suction on the upper side near the nose.</p></details></li>
+    <li><a href="../playgrounds/finite-wing.html">Make a wing long and slender</a><span>Raise the aspect ratio from 8 to 16 at the same lift. What happens to the induced drag?</span>
+      <details class="guess"><summary>Check my guess</summary><p>It falls from {{f:finite-wing||Induced drag C_{D,i}}} to {{f:finite-wing|AR=16|Induced drag C_{D,i}}}, about half. This is why gliders have long wings.</p></details></li>
   </ol>
 </section>
 <section aria-labelledby="h-read">
