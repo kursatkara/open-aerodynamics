@@ -47,7 +47,7 @@
     <p>If the wake matters, a model has to swing with the \(St_s\) of the vehicle. With the same shape and the same \(C_{m\alpha}\) this requires</p>
     {{eq:scale}}
     <div class="key"><b>To remember.</b> One swing is as long as a flight of 60 to 600 diameters. A simulation or a test has to last for many swings, so it has to be very long compared with the time in which the air passes the capsule.</div>
-  </div><aside>The capsule in the figure has \(d=0.9\) m, \(I=2.4\) kg m² and \(C_{m\alpha}=-0.1\), as in the section on dynamic stability. The band was found at Mach 0.4 for another shape, so the figure shows the principle only.</aside></div>
+  </div><aside>The capsule in the figure has \(d=0.9\) m, \(I=2.4\) kg m² and \(C_{m\alpha}=-0.1\), as in the section on dynamic stability. The band was found at Mach 0.4 for another shape, so the figure shows the principle only. The values of the range model are those of Kazemba and others (2015). They print \(C_{m\alpha}\) per degree. We read it per radian, because a blunt capsule cannot have a slope of 0.09 for each degree.</aside></div>
 </section>
 
 <section class="slide" id="s-swing" data-title="How slow is a swing?">
@@ -115,11 +115,12 @@
 <section class="page" id="n-example2" data-title="Example 2: a forced swing at Mach 0.4">
   <h2>Example 2: a forced swing at Mach 0.4</h2>
   <div class="r"><div>
-    <p class="problem">K. Kobayashi, Y. Ohmichi and M. Kanazaki (2019) simulated a capsule that is turned by ±13.2° with \(St_s=0.0096\). In their graph the averaged loop runs counterclockwise. We read a half width of about 0.002 and a mean slope of −0.154 per radian. Find \(C\).</p>
-    <p>\(A={{v:l.A}}\) rad, so \(C=-0.002/[\pi(0.0096)({{v:l.A}})]=\mathbf{{{v:l.C}}}\). This swing would lose {{v:l.p}}% of its amplitude each time.</p>
+    <p class="problem">K. Kobayashi, Y. Ohmichi and M. Kanazaki (2019) simulated a capsule that is turned by ±13.2° with \(St_s=0.0096\). In their graph the averaged loop runs counterclockwise. We traced its area, about \(8.5\times10^{-4}\), and read a mean slope of −0.154 per radian. Find \(C\).</p>
+    <p>\(A={{v:l.A}}\) rad, so \(C=-8.5\times10^{-4}/[\pi^2(0.0096)({{v:l.A}})^2]=\mathbf{{{v:l.C}}}\). This swing would lose {{v:l.p}}% of its amplitude each time.</p>
+    <p><b>Use the area, not the width.</b> The published loop is no ellipse. In the middle its half width is about 0.002, but it is narrow toward both ends. An ellipse with this half width would have \(C={{v:l.e}}\). A loop that is not an ellipse shows that one constant \(C\) does not describe the whole swing.</p>
     <p>In a wind tunnel the same shape, free to turn, was dynamically unstable at Mach 0.4. This does not have to be a contradiction. A loop gives the <b>mean over one amplitude</b>. A capsule can lose energy in a swing of 13° and gain it in a swing of 3°.</p>
-  </div><aside>The value has one digit at best, because we read it from a small graph. The tunnel test is by S. Koga and others (2014), AIAA 2014-1119, as cited in the paper. We did not read it.</aside></div>
-  <div class="lines"><span>Which \(C\) would a half width of 0.001 give? And of 0.003?</span></div>
+  </div><aside>The value has one digit at best, because we traced it from a small graph. Depending on the thickness of the line we get −0.14 to −0.18. The tunnel test is by S. Koga and others (2014), AIAA 2014-1119, as cited in the paper. We did not read it.</aside></div>
+  <div class="lines"><span>Which \(C\) would twice the area give? And the same area at half the amplitude?</span></div>
 </section>
 
 <section class="slide" id="s-loop" data-title="What the loop tells">
@@ -138,7 +139,7 @@
 
 <section class="slide" id="s-example2" data-title="Example 2">
   <h2>Example 2: read the damping from a loop</h2>
-  <p>\(A=13.2^\circ\), \(St_s=0.0096\), half width 0.002, counterclockwise.</p>
+  <p>\(A=13.2^\circ\), \(St_s=0.0096\), area \(8.5\times10^{-4}\), counterclockwise.</p>
   <div class="space"><span>Solution</span></div>
   <p class="small">Answer: \(C={{v:l.C}}\)</p>
 </section>
@@ -150,12 +151,12 @@
     <p>One swing does not give a clean loop, because the wake has motions of its own. We average the moment over \(N\) swings, always at the same phase \(\phi\):</p>
     {{eq:phase}}
     <p>The <b>phase average</b> \(\langle C_m\rangle\) is the part that repeats with the swing. The rest, \(C_m'=C_m-\langle C_m\rangle\), does not know the phase. Its work has the mean zero.</p>
-  </div><aside>In the forced swing of example 2, thirty swings were averaged. The largest deviation from the average was 0.009, more than the full width of the loop.</aside></div>
+  </div><aside>In the forced swing of example 2, thirty swings were averaged. The largest deviation from the average was 0.009, about twice the full width of the loop.</aside></div>
   {{fig:average}}
   <div class="r"><div>
     <p>The same result follows directly from the record of length \(L\), in diameters, by taking the part in phase with the rate:</p>
     {{eq:coef}}
-    <p>The fluctuation leaves an error. With its spectrum \(G\), defined so that \(\int_0^\infty G\,dSt\) is the variance of \(C_m'\), the standard error is</p>
+    <p>The fluctuation leaves an error. With its spectrum \(G\), defined so that \(\int_0^\infty G\,dSt\) is the variance of \(C_m'\), the standard error for many swings is</p>
     {{eq:err}}
     <p>Only the spectrum <b>at the frequency of the swing</b> counts, so the fast shedding does little harm. In the record of the figure the pulsation has 6% of the variance and causes {{v:n.%}}% of the squared error.</p>
   </div><aside><b>The data are synthetic.</b> A pulsation, shedding and turbulence are made as oscillators that noise drives. Their size is chosen so that the largest deviation is about that of the published simulation.</aside></div>
@@ -201,15 +202,16 @@
 <section class="page" id="n-strong" data-title="Example 4: is the pulsation strong enough?">
   <h2>Example 4: is the pulsation strong enough?</h2>
   <div class="r"><div>
-    <p>A standard deviation of \(2\times10^{-4}\) is an amplitude of \(c={{v:p.c}}\times10^{-4}\). With \(C=-0.29\) and exact resonance, \(A_\infty=\mathbf{{{v:p.A}}^\circ}\). With the published frequencies, \(St_b/St_s=0.0159/0.0096={{v:p.r}}\), it is only {{v:p.off}}°.</p>
+    <p>A standard deviation of \(2\times10^{-4}\) is an amplitude of \(c={{v:p.c}}\times10^{-4}\). With \(C=-0.17\) from example 2 and exact resonance, \(A_\infty=\mathbf{{{v:p.A}}^\circ}\). With the published frequencies, \(St_b/St_s=0.0159/0.0096={{v:p.r}}\), it is only {{v:p.off}}°.</p>
+    <p>The result is proportional to \(1/|C|\), and \(C\) was found for a swing of 13°. At small angles it is not known. With \(C=-0.03\) the same push would give {{v:p.low}}°.</p>
     <h3>How to tell them apart</h3>
     <ul>
       <li><b>Growth.</b> At resonance a pushed swing first grows by equal steps, a driven one by equal factors.</li>
-      <li><b>Phase average.</b> A push that does not know the swing disappears from it. A late moment stays in it.</li>
-      <li><b>Start.</b> A pushed swing ends at the same small amplitude from every start.</li>
+      <li><b>Phase average.</b> A push with another frequency, or one that wanders, disappears from it. A late moment stays in it. This does not separate the two at exact resonance: a push locked to the swing stays in the average too.</li>
+      <li><b>Start.</b> With constant \(C<0\) a pushed swing ends at the same amplitude from every start.</li>
     </ul>
-    <div class="key"><b>To remember.</b> A push of this size can start a swing. In a damped capsule it cannot make the swing large. For that the wake has to follow the motion.</div>
-  </div><aside>This is a linear estimate of our own with one published amplitude. It does not cover a pulsation that a swinging capsule makes stronger, or whose frequency it captures. Such a coupling is an open question.</aside></div>
+    <div class="key"><b>To remember.</b> The size of a pushed swing depends on the push, on the frequencies and on the damping. If the damping at small angles is weak or positive, a small push is enough to start a large swing.</div>
+  </div><aside>This is a linear estimate of our own with one published amplitude. It does not cover a pulsation that a swinging capsule makes stronger, or whose frequency it captures. Such a coupling is an open question. The damping coefficient is an assumption for small swings.</aside></div>
   <div class="lines"><span>Find {{ref:push}} from the work of the push and of the damping in one swing</span></div>
 </section>
 
@@ -284,8 +286,9 @@
   <h2>Example 5: a comparison with a published fit</h2>
   <div class="r"><div>
     <p>Kazemba and others made range data for a Mars Exploration Rover model with \(C=0.38\) and fitted their model to 13 shots. They found a delay of {{v:t.tau}}, \(\alpha_*={{v:t.as}}^\circ\), and a peak of \(P=5.70\times10^{-3}(0.736)^M\). For a swing of 7.3° we get</p>
-    <p>\(C_a=\mathbf{{{v:k.2}}}\) at Mach 2 and \(C_a=\mathbf{{{v:k.3}}}\) at Mach 3, on both sides of 0.38.</p>
-    <p>A late moment of this small size, {{v:k.P2}} thousandths at its peak, is enough. In {{ref:gain}} small swings at Mach 2 are driven with {{v:k.0}}, swings of 15° with {{v:k.15}}.</p>
+    <p>\(C_a=\mathbf{{{v:k.2}}}\) at Mach 2 and \(C_a=\mathbf{{{v:k.3}}}\) at Mach 3, on both sides of 0.38. This compares our formula with their fit. It does not prove the delay, because the shots were simulated with the coefficient 0.38 and not with a delay.</p>
+    <p>The authors note three limits. The delay was still changing as shots were added: 8.37, 8.02, 7.98 and 7.32 for 2, 4, 9 and 13 shots. Several sets of the four parameters give the same motion. And the fitted moment of the back is larger than a computed one, with its peak at a larger angle.</p>
+    <p>A late moment of this small size, {{v:k.P2}} thousandths at its peak, is enough in this model. In {{ref:gain}} small swings at Mach 2 are driven with {{v:k.0}}, swings of 15° with {{v:k.15}}.</p>
   </div><aside>The published curve has a second, smaller peak at 20°, which we leave out. The factor \(0.736^M\) says that the pressure on the back becomes weaker as the Mach number increases.</aside></div>
   <div class="lines"><span>Why does \(g\) fall when the swing goes far beyond \(\alpha_*\)?</span></div>
 </section>
@@ -316,7 +319,7 @@
     <p>The mean column \(\bar{\mathbf y}=\frac1N\sum\mathbf y_n\) is the flow that follows the swing. The modes describe what differs from one swing to the next. In the forced swing of example 2:</p>
     <ul>
       <li>The deviations of the drag have a peak at \(St=0.016\), those of the lift at 0.16, as for the capsule at rest. A peak of the lift at 0.03 is new.</li>
-      <li>The first eight modes hold about 32% of the variance, modes 9 to 30 the other 68%.</li>
+      <li>The first eight modes hold about 32% of the variance of the pressure, modes 9 to 30 the other 68%.</li>
       <li>The first modes contain several frequencies at once. In space the first one resembles the shedding behind a capsule at rest.</li>
     </ul>
   </div><aside>In a <b>free</b> swing the amplitude changes, and no two swings are alike. A. Kassem and others (2026) split the moment on the surface of the Genesis capsule in free swings. See the page “What simulated flights add” in <a href="damping-from-flight-data.html#n-genesis">Pitch Damping from Flight Data</a>.</aside></div>
@@ -330,7 +333,7 @@
       <li>POD sorts by energy. The loop is in the <b>mean column</b>, not in the modes. What does work on the swing has to be looked for there, with the pressure on the surface.</li>
       <li>DMD finds one growth rate and one frequency for each mode. For a flow around a body that is forced to swing, first separate the forced part.</li>
     </ul>
-    <div class="key"><b>To remember.</b> Split the flow in the same way as the moment: a part that repeats with the swing, and a rest. Only the first can feed the swing steadily.</div>
+    <div class="key"><b>To remember.</b> Split the flow in the same way as the moment: a part that repeats with the swing, and a rest. In a forced swing with constant amplitude and frequency only the first does steady work. A pulsation that is locked to the swing belongs to it.</div>
   </div></div>
   <div class="lines"><span>Which pictures of the flow would you compare to find the late part?</span></div>
 </section>
@@ -366,9 +369,9 @@
     <table class="words"><tr><th>Statement</th><th>Support</th></tr>
       <tr><td>The wake of a capsule at rest has slow motions with \(St\) of the order of 0.01.</td><td>One shape, Mach 0.4, three grids. Also known behind disks and spheres.</td></tr>
       <tr><td>Slow peaks remain when the capsule swings.</td><td>One forced swing, 30 cycles</td></tr>
-      <tr><td>A late moment of the back can give the observed growth.</td><td>A model fitted to simulated range data, and compared with one real shot</td></tr>
+      <tr><td>A late moment of the back can give a growth like that in a ballistic range.</td><td>A model fitted to simulated shots, and compared with one real shot</td></tr>
       <tr><td>The pulsation causes the instability.</td><td><b>Open.</b> A proposal, without proof</td></tr>
-      <tr><td>The same holds at supersonic speed.</td><td><b>Open.</b> There the wake closes with a shock.</td></tr></table>
+      <tr><td>The slow pulsation exists at supersonic speed, and can resonate there.</td><td><b>Open</b> in these papers. There the wake closes with a shock.</td></tr></table>
   </div><aside>The survey by Kazemba and others (2017) concludes that no computation or test captured the unsteady wake of a swinging capsule accurately at that time, and that computations were not yet validated beyond preliminary design.</aside></div>
 </section>
 
@@ -394,7 +397,7 @@
     {{eq:err}}
     {{eq:late}}
   </div><div>
-    <ul><li>Swing and pulsation have similar frequencies.</li><li>A clockwise loop feeds the swing.</li><li>Only what repeats with the swing does steady work.</li><li>A push has a limit. A late moment drives.</li><li>Small swings are driven most and are hardest to measure.</li></ul>
+    <ul><li>Swing and pulsation have similar frequencies.</li><li>A clockwise loop feeds the swing.</li><li>In a forced swing only what repeats does steady work.</li><li>A push has a limit. A late moment drives.</li><li>Small swings are driven most and are hardest to measure.</li></ul>
   </div></div>
 </section>
 

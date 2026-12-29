@@ -8,12 +8,12 @@ module.exports = ({ CW, FIG }) => {
   put('h.ph', 360 * HTV.St * 8, 0); put('r.ph', 360 * St * 8, 0);
   /* the published record of the capsule at rest */
   put('o.L', 3500 * 0.28, 0); put('o.n', 3500 * 0.28 * 0.0159, 1); put('o.df', 1 / (3500 * 0.28), 4); put('o.dSt', 0.0159 - 0.0136, 4);
-  /* the loop of the forced swing, half width read from the graph */
-  { const A = HTV.A * rad, C = -HTV.b / (PI * HTV.St * A); put('l.A', A, 3); put('l.C', C, 2); put('l.p', 100 * (1 - CW.perSwing(HTV.St, C, HTV.Cma)), 0); }
+  /* the loop of the forced swing, area traced from the graph */
+  { const A = HTV.A * rad, C = -HTV.W / (PI * PI * HTV.St * A * A); put('l.A', A, 3); put('l.C', C, 2); put('l.e', -0.002 / (PI * HTV.St * A), 2); put('l.p', 100 * (1 - CW.perSwing(HTV.St, C, HTV.Cma)), 0); }
   /* averages over many swings */
   { const at = (A, N) => CW.sigma(N, { St: HTV.St, A: A * rad, size: 0.0025 }); put('n.1', at(13.2, 1), 3); put('n.30', at(13.2, 30), 3); put('n.a', at(2, 30), 3); put('n.N', 30 * (at(2, 30) / at(13.2, 30)) ** 2, 0); put('n.r', 13.2 / 2, 1); v['n.G'] = f(1e5 * CW.spectrum(HTV.St, 0.0025), 1) + '\\times10^{-5}'; put('n.%', 100 * (1 - CW.PART(HTV.St, 1) / CW.spectrum(HTV.St, 1)), 0); }
   /* pushed by the pulsation */
-  { const c = sqrt(2) * 2e-4, A = c / (PI * HTV.St * 0.29), r = 0.0159 / HTV.St; put('p.c', 1e4 * c, 1); put('p.A', A / rad, 1); put('p.r', r, 2); put('p.off', c / 0.154 / rad / (r * r - 1), 2); }
+  { const c = sqrt(2) * 2e-4, A = c / (PI * HTV.St * 0.17), r = 0.0159 / HTV.St; put('p.c', 1e4 * c, 1); put('p.A', A / rad, 1); put('p.low', A * 0.17 / 0.03 / rad, 0); put('p.r', r, 2); put('p.off', c / 0.154 / rad / (r * r - 1), 2); }
   /* the delay */
   { const q = CW.late(8, HTV.St, -0.02); put('d.lin', 2 * 8 * 0.02, 2); put('d.C', q, 3); put('d.f', CW.fading(8, HTV.St, -0.02), 3); put('d.quart', 1 / (4 * HTV.St), 0); }
   /* the fit of Kazemba and others with our smooth curve */

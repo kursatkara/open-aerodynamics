@@ -70,7 +70,7 @@ In a forced swing $\alpha=A\sin\phi$ the moment is $C_m=C_{m\alpha}\alpha+C\,\pi
 $$\oint C_m\,d\alpha=\pi^2St_sA^2C$$
 """)
 code(r'''
-ST, A, CMA, C_TRUE = 0.0096, np.radians(13.2), -0.154, -0.29      # close to the forced swing of Kobayashi and others (2019)
+ST, A, CMA, C_TRUE = 0.0096, np.radians(13.2), -0.154, -0.17      # close to the forced swing of Kobayashi and others (2019)
 phi = np.linspace(0, 2 * np.pi, 721)
 
 
@@ -79,7 +79,7 @@ def moment(phi, C):
 
 
 fig, ax = plt.subplots()
-for C, c in ((C_TRUE, BLUE), (0.29, RED)):
+for C, c in ((C_TRUE, BLUE), (0.17, RED)):
     alpha, cm = A * np.sin(phi), moment(phi, C)
     work = np.trapezoid(cm, alpha)
     print(f"C = {C:+.2f}: work by integration {work:+.3e}, by the formula {np.pi**2 * ST * A**2 * C:+.3e}")

@@ -3,7 +3,7 @@
    HTV the forced swing of Kobayashi and others (2019); its half width b and its slope are read from their figure 6. */
 (() => {
   const { f, range, line, poly, area, text, dot, arrow, frame, rows, add, heads } = FIG, { PI, sin, cos, sqrt, abs, exp, log10, log, min, max } = Math, { rad } = CW;
-  const RANGE = { I: 1.55e-4, d: 0.07, S: 0.00385, Cma: -0.09 }, FLIGHT = { I: 2.4, d: 0.9, S: PI * 0.81 / 4, Cma: -0.1 }, HTV = { St: 0.0096, A: 13.2, b: 0.002, Cma: -0.154 };
+  const RANGE = { I: 1.55e-4, d: 0.07, S: 0.00385, Cma: -0.09 }, FLIGHT = { I: 2.4, d: 0.9, S: PI * 0.81 / 4, Cma: -0.1 }, HTV = { St: 0.0096, A: 13.2, W: 8.5e-4, Cma: -0.154 };
   // a capsule of our own for sketches: heat shield as part of a sphere, cone at the back. Lengths in diameters, x backward from the nose
   const cap = (() => { const R = 1.05, e = Math.asin(0.48 / R), l = []; for (let i = -12; i <= 12; i++) { const q = e * i / 12; l.push([R * (1 - cos(q)), R * sin(q)]); } return [...l, [0.17, 0.5], [0.72, 0.24], [0.72, -0.24], [0.17, -0.5]]; })();
   const put = (k, O, a, c = 0.3) => ([x, z]) => { const u = x - c; return [O[0] + k * (u * cos(a) + z * sin(a)), O[1] - k * (z * cos(a) - u * sin(a))]; }, body = (k, O, a) => area(cap.map(put(k, O, a)), 'soft', 'body', 2.2);
@@ -38,7 +38,7 @@
       return G.svg + area(l, 'soft', c, 2.6) + line([G.X(-S.A), G.Y(-HTV.Cma * A)], [G.X(S.A), G.Y(HTV.Cma * A)], 'mach', 1.6, '6 5') + (abs(b) > 4e-4 ? heads(l, c, [0.24, 0.74]) : '') + rows(508, 60, 182, [['Half width b', f(1000 * abs(b), 2) + ' × 10⁻³'], ['Work per swing', f(1000 * W, 2) + ' × 10⁻³', c], ['Next swing', '× ' + f(g, 2), c], ['Loop', abs(S.C) < 1e-9 ? 'line' : S.C > 0 ? 'clockwise' : 'counterclockwise'], ['The swing', abs(S.C) < 1e-9 ? 'keeps' : S.C > 0 ? 'grows' : 'decays', 'accent']], 38); } });
 
   /* ---------- average over many swings ---------- */
-  const FORCED = { St: HTV.St, A: HTV.A * rad, Cma: HTV.Cma, C: -0.29 }, kept = {}, rec = s => kept[s] || (kept[s] = CW.record({ ...FORCED, size: s }, 60, 120, 11));
+  const FORCED = { St: HTV.St, A: HTV.A * rad, Cma: HTV.Cma, C: -0.17 }, kept = {}, rec = s => kept[s] || (kept[s] = CW.record({ ...FORCED, size: s }, 60, 120, 11));
   add('average', { w: 704, h: 340, label: 'Moment against angle in a forced swing with synthetic fluctuations. The loops of single swings in gray cross each other. The average over all swings at the same phase is a clean narrow loop, from which the damping coefficient follows.',
     specs: [{ k: 'N', label: 'Number of swings N', unit: '', min: 1, max: 60, step: 1, v: 30, dec: 0 }, { k: 's', label: 'Fluctuation, 1000 C′ rms', unit: '', min: 0.5, max: 6, step: 0.5, v: 2.5, dec: 1 }],
     draw(S) {
@@ -47,12 +47,12 @@
       const C = CW.damping(M, m, FORCED), e = CW.sigma(N, { ...FORCED, size: S.s / 1000 }); return s + rows(508, 60, 182, [['C put in', f(FORCED.C, 2)], ['C from the average', f(C, 2), 'accent'], ['Expected error', '± ' + f(e, 3)], ['Length of the record', f(N / HTV.St, 0) + ' d']], 38) + text([508, 226], 'gray: the last swings', { cls: 'axlab', c: 'mach' }) + text([508, 248], 'orange: the average', { cls: 'axlab', c: 'accent' }); } });
 
   /* ---------- pushed or driven ---------- */
-  const base = { St: HTV.St, Cma: HTV.Cma, Cf: -0.29, P: 0, as: 7 * rad, tau: 0, push: 0, Sb: 0.0159, a0: 0 };
+  const base = { St: HTV.St, Cma: HTV.Cma, Cf: -0.17, P: 0, as: 7 * rad, tau: 0, push: 0, Sb: 0.0159, a0: 0 };
   add('push', { w: 704, h: 340, label: 'Amplitude of two capsules over many swings. The one that is pushed by a pulsation of the wake reaches a steady amplitude. The one whose wake follows its motion with a delay, so that its damping coefficient is positive, grows faster and faster.',
     specs: [{ k: 'c', label: 'Push of the pulsation, 10⁴ c', unit: '', min: 0, max: 10, step: 0.5, v: 3, dec: 1 }, { k: 'r', label: 'Pulsation / swing', unit: '', min: 0.5, max: 2.5, step: 0.05, v: 1, dec: 2 }, { k: 'C', label: 'Driven capsule, C', unit: '', min: 0.05, max: 0.5, step: 0.05, v: 0.2, dec: 2 }],
     draw(S) {
-      const T = 40, a = CW.fly({ ...base, push: S.c / 1e4, Sb: S.r * HTV.St }, T / HTV.St, 4000), b = CW.fly({ ...base, Cf: S.C, a0: 0.1 * rad }, T / HTV.St, 4000), G = frame({ x0: 54, y0: 14, w: 430, h: 270, xmin: 0, xmax: T, ymin: -10, ymax: 10, xt: range(0, T, 10), yt: range(-10, 10, 5), xlab: 'number of swings', ylab: 'angle, degrees', zero: true }), go = l => l.map(q => [q[0] * HTV.St, q[1] / rad]), end = l => max(...l.slice(-300).map(q => abs(q[1]))) / rad, A = S.c / 1e4 / (PI * HTV.St * 0.29) / rad;
-      return G.svg + G.curve(go(b), 'comp', 1.6, '', y => 'grows on') + G.curve(go(a), 'accent', 2) + rows(510, 54, 180, [['Pushed, after 40', f(end(a), 2) + '°', 'accent'], ['At the same frequency', f(A, 2) + '°'], ['Push held still', f(S.c / 1e4 / 0.154 / rad, 2) + '°'], ['Driven, after 40', f(end(b), end(b) < 10 ? 2 : 0) + '°', 'comp'], ['Driven, per swing', '+' + f(100 * (CW.perSwing(HTV.St, S.C, HTV.Cma) - 1), 0) + '%']], 38) + text([510, 256], 'orange: pushed, C = −0.29', { cls: 'axlab', c: 'accent' }) + text([510, 278], 'red: driven, start at 0.1°', { cls: 'axlab', c: 'comp' }); } });
+      const T = 40, a = CW.fly({ ...base, push: S.c / 1e4, Sb: S.r * HTV.St }, T / HTV.St, 4000), b = CW.fly({ ...base, Cf: S.C, a0: 0.1 * rad }, T / HTV.St, 4000), G = frame({ x0: 54, y0: 14, w: 430, h: 270, xmin: 0, xmax: T, ymin: -10, ymax: 10, xt: range(0, T, 10), yt: range(-10, 10, 5), xlab: 'number of swings', ylab: 'angle, degrees', zero: true }), go = l => l.map(q => [q[0] * HTV.St, q[1] / rad]), end = l => max(...l.slice(-300).map(q => abs(q[1]))) / rad, A = S.c / 1e4 / (PI * HTV.St * 0.17) / rad;
+      return G.svg + G.curve(go(b), 'comp', 1.6, '', y => 'grows on') + G.curve(go(a), 'accent', 2) + rows(510, 54, 180, [['Pushed, after 40', f(end(a), 2) + '°', 'accent'], ['At the same frequency', f(A, 2) + '°'], ['Push held still', f(S.c / 1e4 / 0.154 / rad, 2) + '°'], ['Driven, after 40', f(end(b), end(b) < 10 ? 2 : 0) + '°', 'comp'], ['Driven, per swing', '+' + f(100 * (CW.perSwing(HTV.St, S.C, HTV.Cma) - 1), 0) + '%']], 38) + text([510, 256], 'orange: pushed, C = −0.17', { cls: 'axlab', c: 'accent' }) + text([510, 278], 'red: driven, start at 0.1°', { cls: 'axlab', c: 'comp' }); } });
 
   /* ---------- how late is late ---------- */
   add('late', { w: 340, h: 236, label: 'Damping coefficient from a late moment against the delay as a part of one swing, in degrees of phase. The linear formula grows without limit. A true delay gives most at a quarter of a swing and nothing at half a swing. A fading memory gives most at one radian.', draw() {
