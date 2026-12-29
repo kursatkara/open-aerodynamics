@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="root" content="../">
-<meta name="build" content="6ecbe82728">
+<meta name="build" content="6428519016">
 <title>Capsule Wake Playground · Open Aerodynamics</title>
 <link rel="canonical" href="https://kursatkara.github.io/open-aerodynamics/playgrounds/capsule-wake.html">
 <meta name="description" content="Interactive wake dynamics of an oscillating entry capsule: a base moment with a delay, a pulsating recirculation bubble, resonance, limit cycles, and the loop of the moment over one swing.">
@@ -26,7 +26,7 @@
 <link rel="stylesheet" href="../assets/style.css?v=9d4ed5dc">
 <link rel="stylesheet" href="../assets/playground.css?v=82e4f071">
 </head>
-<body data-part="10" data-here="Playgrounds" data-panel="../assets/ask.js?v=a4e3c2d4" data-search="assets/search.js?v=0bb288a1" data-words="assets/search-text.js?v=a14eaa36">
+<body data-part="10" data-here="Playgrounds" data-panel="../assets/ask.js?v=a4e3c2d4" data-search="assets/search.js?v=0bb288a1" data-words="assets/search-text.js?v=a49f5a26">
 <a class="skip" href="#main">Skip to the content</a>
 <header class="bar">
   <a class="brand" href="../index.html" aria-label="Open Aerodynamics, home"><img src="../assets/icon.svg" alt="" width="30" height="30"><span>Open Aerodynamics</span></a>
@@ -88,8 +88,8 @@
 <section class="playtext" id="pg_text" aria-labelledby="h-model">
   <div>
     <h2 id="h-model">Model and limits</h2>
-    <p>The model: <span id="pg_model">capsule on an axle at constant speed, with a static moment slope of −0.1 per radian. Moment of the back: one peak at 7°, one fixed delay. Pulsation: a pure sine.</span></p>
-    <p>The wake itself is not computed: its moment is a formula with one delay. Real wakes have many time scales, random fluctuations and a memory that fades. Lift, drag and the loss of speed are left out.</p>
+    <p>The model: <span id="pg_model">capsule on an axle at constant speed, with a static moment slope of −0.1 per radian. Moment of the back: one peak at 7°, one fixed delay. Pulsation: a sine, for trim at an angle.</span></p>
+    <p>The wake itself is not computed: its moment is a formula with one delay. Real wakes have many time scales, random fluctuations and a memory that fades. The drawing turns the capsule by its angle from trim, and its bubble is a sketch after a published simulation. The push of the pulsation is the same at every angle. This fits a capsule that trims at an angle of attack. A pulsation that is symmetric about the axis of a capsule at zero angle gives no moment, and only makes the static stability vary in time. That is not included. Lift, drag, sideways motion and the loss of speed are left out.</p>
     <h2>Compared with</h2>
     <p>Not compared with a measurement. The section compares <a class="inl" href="../learn/capsule-wake.html#n-size">a delayed moment with a published fit to simulated range data</a>.</p>
     <p class="note">Status of the section <a href="../learn/capsule-wake.html">The Wake of a Swinging Capsule</a>: Research preview. Its numbers were checked by calculation. It describes recent research, in part from abstracts, or uses small simulations made for this site.</p>
@@ -111,6 +111,6 @@
 
 <dialog class="find" id="find" aria-label="Search"><form method="dialog"><input type="search" id="q" aria-label="Search topics, pages and playgrounds" placeholder="Search topics, pages and playgrounds" autocomplete="off" spellcheck="false"><button class="btn">Close</button></form><p class="note" id="found" role="status"></p><ol id="hits"></ol></dialog>
 <script src="../assets/look.js?v=4e49a203"></script>
-<script src="../assets/play-capsule-wake.js?v=c1a64f6c"></script>
+<script src="../assets/play-capsule-wake.js?v=5f5ac9a2"></script>
 </body>
 </html>
