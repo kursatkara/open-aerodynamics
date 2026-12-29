@@ -155,6 +155,10 @@
   "missing": "The data are made with a formula, so the true values are known. A real shot also has errors of time and place, roll, and a Mach number that falls along the range.",
   "compared": "The measured angles are synthetic, so there is no real measurement to compare with."
  },
+ "capsule-wake": {
+  "missing": "The wake itself is not computed: its moment is a formula with one delay. Real wakes have many time scales, random fluctuations and a memory that fades. Lift, drag and the loss of speed are left out.",
+  "compared": "Not compared with a measurement. The section compares [[a delayed moment with a published fit to simulated range data|capsule-wake#n-size]]."
+ },
  "curve-fitting": {
   "missing": "Errors of a wind tunnel are not all independent. A shared error, such as that of the balance or the walls, does not show up in these numbers.",
   "compared": "The points are measured values of a wind-tunnel test. The curve is fitted to them, so its error at the points is not an independent test."

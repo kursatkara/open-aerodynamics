@@ -127,6 +127,11 @@
   "The section on dynamic stability": "dynamic-stability",
   "the section on least squares": "least-squares"
  },
+ "capsule-wake": {
+  "The section on dynamic stability": "dynamic-stability",
+  "spectra": "turbulence-statistics",
+  "proper orthogonal decomposition": "proper-orthogonal-decomposition"
+ },
  "turbulence-statistics": {
   "Turbulent Boundary Layers": "turbulent-boundary-layers",
   "Mean and variance": "start/averages-and-scatter"

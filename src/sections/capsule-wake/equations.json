@@ -1,0 +1,20 @@
+{
+  "st": "St=\\frac{f\\,d}{V}",
+  "swing": "St_s=\\frac1{2\\pi}\\sqrt{\\frac{-C_{m\\alpha}\\,\\rho Sd^3}{2I}}",
+  "scale": "\\frac{I_m}{I_f}=\\frac{\\rho_m}{\\rho_f}\\left(\\frac{d_m}{d_f}\\right)^5",
+  "work": "W=qSd\\oint C_m\\,d\\alpha",
+  "loop": "\\oint C_m\\,d\\alpha=\\pi^2\\,St_s\\,A^2\\,C",
+  "grow": "\\frac{A_{n+1}}{A_n}=\\exp\\left[\\frac{\\pi^2\\,St_s\\,C}{|C_{m\\alpha}|}\\right]",
+  "phase": "\\langle C_m\\rangle(\\phi)=\\frac1N\\sum_{n=0}^{N-1}C_m(\\phi+2\\pi n)",
+  "coef": "C=\\frac{2}{\\pi St_s A\\,L}\\int_0^{L}C_m\\cos(2\\pi St_s s)\\,ds,\\qquad L=\\frac N{St_s}",
+  "err": "\\sigma_C=\\frac1{\\pi St_sA}\\sqrt{\\frac{St_s\\,G(St_s)}{N}}",
+  "push": "A_\\infty=\\frac{c}{\\pi\\,St_s\\,|C|}",
+  "off": "A_{off}=\\frac{c}{|C_{m\\alpha}|}\\,\\frac1{\\left|1-(St_b/St_s)^2\\right|}",
+  "late": "C_{lag}=-2\\,\\frac{V\\tau}d\\,C_{m\\alpha,a}\\,\\frac{\\sin\\omega\\tau}{\\omega\\tau}",
+  "fade": "C_{lag}=-2\\,\\frac{V\\tau}d\\,\\frac{C_{m\\alpha,a}}{1+(\\omega\\tau)^2}",
+  "back": "C_{m,a}(\\alpha)=-P\\,\\frac\\alpha{\\alpha_*}\\,\\exp\\left[\\frac12\\left(1-\\frac{\\alpha^2}{\\alpha_*^2}\\right)\\right]",
+  "gain": "C_a(A)=2\\,\\frac{V\\tau}d\\,\\frac P{\\alpha_*}\\,\\frac{\\sin\\omega\\tau}{\\omega\\tau}\\,g\\left(\\frac A{\\alpha_*}\\right)",
+  "g": "g(X)=e^{1/2-X^2/4}\\left[I_0\\left(\\tfrac{X^2}4\\right)-I_1\\left(\\tfrac{X^2}4\\right)\\right]",
+  "limit": "C_f+C_a(A)=0",
+  "stack": "\\mathbf y_n=\\begin{bmatrix}\\mathbf x(t_{n,1})\\\\ \\vdots\\\\ \\mathbf x(t_{n,m})\\end{bmatrix},\\qquad\\mathbf Y=\\left[\\mathbf y_1-\\bar{\\mathbf y},\\;\\dots,\\;\\mathbf y_N-\\bar{\\mathbf y}\\right]"
+}

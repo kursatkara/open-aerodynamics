@@ -1,0 +1,459 @@
+<!-- One source for the notes and the slides. The comment at the top of ../thin-airfoil-theory/section.html lists what can be used. -->
+
+<!-- ===================================================== the idea ===================================================== -->
+<section class="page" id="n-idea" data-title="The idea">
+  <div class="first">
+    <p class="eyebrow">Entry vehicles</p>
+    <h1>The Wake of a Swinging Capsule</h1>
+    <dl class="facts">
+      <div><dt>Level</dt><dd>Graduate.</dd></div>
+      <div><dt>Before you start</dt><dd>The section on dynamic stability, spectra, and proper orthogonal decomposition.</dd></div>
+      <div><dt>Afterwards you can</dt><dd>compare the time scales of a swing and a wake, read the damping from a loop of the moment, say how many swings a test needs, and tell a wake that pushes from a wake that follows.</dd></div>
+    </dl>
+  </div>
+  <div class="r"><div>
+    <h2>The idea</h2>
+    <p>A capsule can swing more and more although it is statically stable. The section on dynamic stability has shown one cause: the moment of the back comes late. This section looks at the wake that makes this moment.</p>
+    <p>A wake is never at rest. It sheds vortices, and its bubble of recirculating air grows and shrinks, also behind a capsule that is held still. To compare such motions we count in one unit, the <b>Strouhal number</b> of a frequency \(f\):</p>
+    {{eq:st}}
+  </div><aside>\(1/St\) is the length of one cycle in diameters flown. Some authors use the radius, or \(2\pi f\). Check this before you compare values.</aside></div>
+  {{fig:clocks}}
+  <div class="r"><div>
+    <p>The shedding is ten times faster than the swing, or more. The slow pulsation of the bubble has about the same frequency. Does it drive the swing? Or does the swing itself move the wake, and the wake answers late? These are two different mechanisms, and we need a way to tell them apart.</p>
+  </div><aside>Pulsation and shedding: a simulation at Mach 0.4 by Y. Ohmichi and others (2019). Shear layer: order of magnitude, given in the same paper. Swing: the examples of this section.</aside></div>
+</section>
+
+<section class="slide title" id="s-title" data-title="The wake of a swinging capsule">
+  <p class="eyebrow">Entry vehicles</p>
+  <h2>The Wake of a Swinging Capsule</h2>
+  <p class="big">Does the wake push, or does it follow?</p>
+  {{fig:clocks}}
+</section>
+
+<!-- ===================================================== the swing ===================================================== -->
+<section class="page" id="n-swing" data-title="How slow is a swing?">
+  <h2>How slow is a swing?</h2>
+  <div class="pair"><div>
+    <p>A capsule on an axle turns like a mass on a spring. The spring is the static stability \(C_{m\alpha}<0\). In diameters flown the speed drops out, and the swing has the Strouhal number</p>
+    {{eq:swing}}
+    <p>with the area \(S\), the diameter \(d\) and the moment of inertia \(I\).</p>
+  </div>{{fig:match}}</div>
+  <div class="r"><div>
+    <h3>Example 1: a model and a capsule in flight</h3>
+    <p class="problem">A model in a ballistic range has \(\rho Sd^3/(2I)={{v:r.k}}\times10^{-3}\) and \(C_{m\alpha}=-0.09\). How long is one swing? How often does a wake with \(St=0.2\) shed a vortex in this time?</p>
+    <p>\(St_s=\sqrt{0.09({{v:r.k}}\times10^{-3})}/(2\pi)=\mathbf{{{v:r.St}}}\). One swing takes \(1/St_s={{v:r.L}}\) diameters, and \(0.2/{{v:r.St}}\approx{{v:r.shed}}\) vortices are shed on each side of the wake. For the swing they are a fast vibration.</p>
+    <p>In flight the density changes. The capsule of 50 kg in the figure swings with \(St_s={{v:f.hi}}\) at 0.02 kg/m³ and with {{v:f.lo}} at sea level. It passes the band of the pulsation at a density of {{v:f.meet2}} to {{v:f.meet}} kg/m³. The density increases during the descent, so the two frequencies agree only for a while.</p>
+    <h3>A model for the wind tunnel</h3>
+    <p>If the wake matters, a model has to swing with the \(St_s\) of the vehicle. With the same shape and the same \(C_{m\alpha}\) this requires</p>
+    {{eq:scale}}
+    <div class="key"><b>To remember.</b> One swing is as long as a flight of 60 to 600 diameters. A simulation or a test has to last for many swings, so it has to be very long compared with the time in which the air passes the capsule.</div>
+  </div><aside>The capsule in the figure has \(d=0.9\) m, \(I=2.4\) kg m² and \(C_{m\alpha}=-0.1\), as in the section on dynamic stability. The band was found at Mach 0.4 for another shape, so the figure shows the principle only. The values of the range model are those of Kazemba and others (2015). They print \(C_{m\alpha}\) per degree. We read it per radian, because a blunt capsule cannot have a slope of 0.09 for each degree.</aside></div>
+</section>
+
+<section class="slide" id="s-swing" data-title="How slow is a swing?">
+  <h2>One swing: 60 to 600 diameters</h2>
+  <div class="c2"><div>
+    {{eq:swing}}
+    {{eq:scale}}
+    <div class="ask">Why does the speed not appear?</div>
+  </div><div>{{fig:match}}</div></div>
+</section>
+
+<section class="slide" id="s-example1" data-title="Example 1">
+  <h2>Example 1: how long is one swing?</h2>
+  <p>\(\rho Sd^3/(2I)={{v:r.k}}\times10^{-3}\), \(C_{m\alpha}=-0.09\). How many vortices are shed on each side at \(St=0.2\)?</p>
+  <div class="space"><span>Solution</span></div>
+  <p class="small">Answers: \(St_s={{v:r.St}}\), {{v:r.L}} diameters, about {{v:r.shed}} vortices</p>
+</section>
+
+<!-- ===================================================== a capsule at rest ===================================================== -->
+<section class="page" id="n-rest" data-title="The wake of a capsule at rest">
+  <h2>The wake of a capsule at rest</h2>
+  <div class="pair"><div>
+    <p>Y. Ohmichi, K. Kobayashi and M. Kanazaki (2019) simulated a capsule that is held at 20°, at Mach 0.4 and a Reynolds number of \(1.9\times10^6\). They split the flow into dynamic modes and calculated the force that each mode puts on the capsule.</p>
+    <p>The slowest modes are a <b>pulsation</b> of the bubble. When the bubble is long, the drag is low. When it is short, the drag is high.</p>
+  </div>{{fig:bubble}}</div>
+  <div class="r"><div>
+    <table class="words"><tr><th>Mode</th><th>Strouhal number</th><th>What it changes most</th></tr>
+      <tr><td>Pulsation of the bubble</td><td>0.0136 and 0.0159</td><td>drag</td></tr>
+      <tr><td>Helix</td><td>0.176</td><td>lift and side force alike</td></tr>
+      <tr><td>Shedding above and below</td><td>0.189</td><td>lift and pitching moment</td></tr>
+      <tr><td>Shedding left and right</td><td>0.200</td><td>side force</td></tr></table>
+    <p>The pitching moment feels the pulsation much less than the drag does. From their graph we read a standard deviation of about \(2\times10^{-4}\) for the mode at 0.0159, against about \(7\times10^{-4}\) for the shedding at 0.189.</p>
+    <h3>How sure is the slow frequency?</h3>
+    <p>The record is {{v:o.L}} \(d/V\) long and holds about {{v:o.n}} cycles of the pulsation. Frequencies in it can be told apart to about \(1/{{v:o.L}}={{v:o.df}}\). The two slow modes differ by {{v:o.dSt}}. On three grids, each with its own time step, the two slowest modes were</p>
+    <table><tr><th>Grid</th><th>First</th><th>Second</th></tr><tr><td>9.6 million cells</td><td>0.0044</td><td>0.0129</td></tr><tr><td>24 million cells</td><td>0.0196</td><td>0.0352</td></tr><tr><td>56 million cells</td><td>0.0136</td><td>0.0159</td></tr></table>
+    <p>All three have slow motions of the order of 0.01. A sharp frequency is not established, and the authors say that an exact agreement cannot be expected from records of this length.</p>
+  </div><aside>The outlines of the bubble are drawn after figure 14 of the paper, open access under CC BY 4.0, and the capsule is a sketch of our own. The simulation is an improved delayed detached-eddy simulation: turbulence is modeled near the wall and resolved in the wake. Its mean drag agrees with a wind tunnel test at \(Re=1.65\times10^6\).</aside></div>
+</section>
+
+<section class="slide" id="s-rest" data-title="The wake of a capsule at rest">
+  <h2>Held still, the wake still moves</h2>
+  <div class="c2"><div>
+    <table class="words"><tr><th>Mode</th><th>\(St\)</th></tr><tr><td>Pulsation of the bubble</td><td>0.014, 0.016</td></tr><tr><td>Helix</td><td>0.18</td></tr><tr><td>Vortex shedding</td><td>0.19, 0.20</td></tr></table>
+    <p>Pulsation: mainly drag. Shedding: lift and moment.</p>
+    <p class="small">Mach 0.4, 20°. Y. Ohmichi and others, 2019.</p>
+  </div><div>{{fig:bubble}}</div></div>
+</section>
+
+<!-- ===================================================== the loop ===================================================== -->
+<section class="page" id="n-loop" data-title="What the loop tells">
+  <h2>What the loop tells</h2>
+  <div class="r"><div>
+    <p>Now let the capsule swing. A motor turns it by \(\alpha=A\sin\phi\) about its trim angle, and a balance measures the moment. In each swing the air does the work</p>
+    {{eq:work}}
+    <p>It is the area of the loop that the moment draws over the angle. Insert \(C_m=C_{m\alpha}\alpha+C\,\dot\alpha d/(2V)\). The static part gives nothing: what the spring takes on the way out it returns on the way back. The rest is</p>
+    {{eq:loop}}
+  </div><aside>\(\dot\alpha d/(2V)=\pi St_sA\cos\phi\). The loop is an ellipse with the half width \(b=\pi St_sA|C|\) at \(\alpha=0\), and its area is \(\pi Ab\).</aside></div>
+  {{fig:loop}}
+  <div class="r"><div>
+    <p>With the angle to the right and the moment upward, a loop that runs <b>clockwise</b> feeds the swing. A loop that runs counterclockwise takes energy out. If the capsule were free to turn, its amplitude would change from swing to swing by</p>
+    {{eq:grow}}
+  </div></div>
+</section>
+
+<section class="page" id="n-example2" data-title="Example 2: a forced swing at Mach 0.4">
+  <h2>Example 2: a forced swing at Mach 0.4</h2>
+  <div class="r"><div>
+    <p class="problem">K. Kobayashi, Y. Ohmichi and M. Kanazaki (2019) simulated a capsule that is turned by ±13.2° with \(St_s=0.0096\). In their graph the averaged loop runs counterclockwise. We traced its area, about \(8.5\times10^{-4}\), and read a mean slope of −0.154 per radian. Find \(C\).</p>
+    <p>\(A={{v:l.A}}\) rad, so \(C=-8.5\times10^{-4}/[\pi^2(0.0096)({{v:l.A}})^2]=\mathbf{{{v:l.C}}}\). This swing would lose {{v:l.p}}% of its amplitude each time.</p>
+    <p><b>Use the area, not the width.</b> The published loop is no ellipse. In the middle its half width is about 0.002, but it is narrow toward both ends. An ellipse with this half width would have \(C={{v:l.e}}\). A loop that is not an ellipse shows that one constant \(C\) does not describe the whole swing.</p>
+    <p>In a wind tunnel the same shape, free to turn, was dynamically unstable at Mach 0.4. This does not have to be a contradiction. A loop gives the <b>mean over one amplitude</b>. A capsule can lose energy in a swing of 13° and gain it in a swing of 3°.</p>
+  </div><aside>The value has one digit at best, because we traced it from a small graph. Depending on the thickness of the line we get −0.14 to −0.18. The tunnel test is by S. Koga and others (2014), AIAA 2014-1119, as cited in the paper. We did not read it.</aside></div>
+  <div class="lines"><span>Which \(C\) would twice the area give? And the same area at half the amplitude?</span></div>
+</section>
+
+<section class="slide" id="s-loop" data-title="What the loop tells">
+  <h2>Clockwise feeds, counterclockwise damps</h2>
+  {{fig:loop}}
+</section>
+
+<section class="slide" id="s-work" data-title="From the loop to the damping">
+  <h2>From the area to the damping coefficient</h2>
+  <div class="c2"><div>
+    {{eq:work}}
+    {{eq:loop}}
+    {{eq:grow}}
+  </div><div class="space"><span>Show that the static part does no work</span></div></div>
+</section>
+
+<section class="slide" id="s-example2" data-title="Example 2">
+  <h2>Example 2: read the damping from a loop</h2>
+  <p>\(A=13.2^\circ\), \(St_s=0.0096\), area \(8.5\times10^{-4}\), counterclockwise.</p>
+  <div class="space"><span>Solution</span></div>
+  <p class="small">Answer: \(C={{v:l.C}}\)</p>
+</section>
+
+<!-- ===================================================== averages ===================================================== -->
+<section class="page" id="n-average" data-title="Average over many swings">
+  <h2>Average over many swings</h2>
+  <div class="r"><div>
+    <p>One swing does not give a clean loop, because the wake has motions of its own. We average the moment over \(N\) swings, always at the same phase \(\phi\):</p>
+    {{eq:phase}}
+    <p>The <b>phase average</b> \(\langle C_m\rangle\) is the part that repeats with the swing. The rest, \(C_m'=C_m-\langle C_m\rangle\), does not know the phase. Its work has the mean zero.</p>
+  </div><aside>In the forced swing of example 2, thirty swings were averaged. The largest deviation from the average was 0.009, about twice the full width of the loop.</aside></div>
+  {{fig:average}}
+  <div class="r"><div>
+    <p>The same result follows directly from the record of length \(L\), in diameters, by taking the part in phase with the rate:</p>
+    {{eq:coef}}
+    <p>The fluctuation leaves an error. With its spectrum \(G\), defined so that \(\int_0^\infty G\,dSt\) is the variance of \(C_m'\), the standard error for many swings is</p>
+    {{eq:err}}
+    <p>Only the spectrum <b>at the frequency of the swing</b> counts, so the fast shedding does little harm. In the record of the figure the pulsation has 6% of the variance and causes {{v:n.%}}% of the squared error.</p>
+  </div><aside><b>The data are synthetic.</b> A pulsation, shedding and turbulence are made as oscillators that noise drives. Their size is chosen so that the largest deviation is about that of the published simulation.</aside></div>
+</section>
+
+<section class="page" id="n-sure" data-title="Example 3: how sure is it?">
+  <h2>Example 3: how sure is it?</h2>
+  <div class="r"><div>
+    <p>For the record in the figure \(G(St_s)={{v:n.G}}\). One swing of 13.2° gives \(\sigma_C={{v:n.1}}\), thirty give {{v:n.30}}. At an amplitude of 2° thirty swings give only {{v:n.a}}. The same accuracy as before would need \(30({{v:n.r}})^2\approx{{v:n.N}}\) swings.</p>
+    <div class="key"><b>To remember.</b> Damping at small angles is the most important and the hardest to measure. The error is proportional to \(1/(A\sqrt N)\).</div>
+  </div></div>
+  <div class="lines"><span>How many swings of 5° give \(\sigma_C=0.05\)?</span></div>
+</section>
+
+<section class="slide" id="s-average" data-title="Average over many swings">
+  <h2>The part that repeats does the work</h2>
+  {{fig:average}}
+</section>
+
+<section class="slide" id="s-error" data-title="How many swings?">
+  <h2>How many swings are enough?</h2>
+  <div class="c2"><div>
+    {{eq:phase}}
+    {{eq:err}}
+    <ul><li>Only \(G\) at the swing frequency counts.</li><li>Half the amplitude: four times as many swings.</li></ul>
+  </div><div class="space"><span>Estimate \(N\) for \(\sigma_C=0.05\) at 3°</span></div></div>
+</section>
+
+<!-- ===================================================== pushed or driven ===================================================== -->
+<section class="page" id="n-push" data-title="Pushed or driven?">
+  <h2>Pushed or driven?</h2>
+  <div class="r"><div>
+    <p>Ohmichi and others point out that the pulsation has nearly the frequency of a typical swing. They suggest a resonance as a possible cause of the instability, and say that this still has to be proved. We compare two simple models.</p>
+    <p><b>Pushed.</b> The wake pulsates by itself and puts the moment \(c\sin(2\pi St_bs)\) on the capsule. If the frequencies agree, the swing grows until the damping takes out what the push puts in:</p>
+    {{eq:push}}
+    <p>Away from the resonance the damping hardly matters:</p>
+    {{eq:off}}
+    <p><b>Driven.</b> The wake follows the motion and is late. Then \(C>0\), and the growth is proportional to the swing itself, {{ref:grow}}. It has no limit in a linear model.</p>
+  </div><aside>{{ref:push}}: the push is balanced when \(c\) equals the half width \(b=\pi St_sA|C|\) of the loop.</aside></div>
+  {{fig:push}}
+</section>
+
+<section class="page" id="n-strong" data-title="Example 4: is the pulsation strong enough?">
+  <h2>Example 4: is the pulsation strong enough?</h2>
+  <div class="r"><div>
+    <p>A standard deviation of \(2\times10^{-4}\) is an amplitude of \(c={{v:p.c}}\times10^{-4}\). With \(C=-0.17\) from example 2 and exact resonance, \(A_\infty=\mathbf{{{v:p.A}}^\circ}\). With the published frequencies, \(St_b/St_s=0.0159/0.0096={{v:p.r}}\), it is only {{v:p.off}}°.</p>
+    <p>The result is proportional to \(1/|C|\), and \(C\) was found for a swing of 13°. At small angles it is not known. With \(C=-0.03\) the same push would give {{v:p.low}}°.</p>
+    <h3>How to tell them apart</h3>
+    <ul>
+      <li><b>Growth.</b> At resonance a pushed swing first grows by equal steps, a driven one by equal factors.</li>
+      <li><b>Phase average.</b> A push with another frequency, or one that wanders, disappears from it. A late moment stays in it. This does not separate the two at exact resonance: a push locked to the swing stays in the average too.</li>
+      <li><b>Start.</b> With constant \(C<0\) a pushed swing ends at the same amplitude from every start.</li>
+    </ul>
+    <div class="key"><b>To remember.</b> The size of a pushed swing depends on the push, on the frequencies and on the damping. If \(C\) at small angles is close to zero, a small push near resonance can give a large swing. If \(C\) is positive, any small disturbance grows.</div>
+  </div><aside>This is a linear estimate of our own with one published amplitude. It does not cover a pulsation that a swinging capsule makes stronger, or whose frequency it captures. Such a coupling is an open question. The damping coefficient is an assumption for small swings.</aside></div>
+  <div class="lines"><span>Find {{ref:push}} from the work of the push and of the damping in one swing</span></div>
+</section>
+
+<section class="slide" id="s-push" data-title="Pushed or driven?">
+  <h2>A push has a limit, a delay has none</h2>
+  {{fig:push}}
+</section>
+
+<section class="slide" id="s-two" data-title="Two mechanisms">
+  <h2>Two mechanisms</h2>
+  <div class="c2"><div>
+    <h3>Pushed</h3>
+    {{eq:push}}
+    <p>Grows by equal steps, then stays.</p>
+  </div><div>
+    <h3>Driven</h3>
+    {{eq:grow}}
+    <p>Grows by equal factors.</p>
+  </div></div>
+  <div class="ask">Which measurement would decide between them?</div>
+</section>
+
+<!-- ===================================================== the delay ===================================================== -->
+<section class="page" id="n-late" data-title="How late is late?">
+  <h2>How late is late?</h2>
+  <div class="pair"><div>
+    <p>The section on dynamic stability used a delay \(\tau\) that is short against the swing. S. Teramoto and others studied a capsule at transonic speed. They relate the delay to the distance to the shock behind the wake, about \(4d\), and to the speed in the shear layer, about \(0.5V\). This gives \(V\tau/d\approx8\).</p>
+    <p>For a sine the delayed moment can be calculated exactly:</p>
+  </div>{{fig:late}}</div>
+  <div class="r"><div>
+    {{eq:late}}
+    <p>Here \(\omega\tau=2\pi St_s\,V\tau/d\) is the delay as a phase of the swing. For the range model \(\omega\tau\) is {{v:r.ph}}°, and the short formula is good. For the forced swing with \(St_s=0.0096\) it is {{v:h.ph}}° (the black point).</p>
+    <p>The effect is largest when the delay is a quarter of a swing, here {{v:d.quart}} diameters. At half a swing it is zero, and beyond that the late moment damps.</p>
+    <h3>One delay or many?</h3>
+    <p>A wake does not wait and then answer all at once. A second model lets the moment follow the angle gradually, \(\tau\,\dot C_{m,a}+C_{m,a}=C_{m\alpha,a}\,\alpha\). It gives</p>
+    {{eq:fade}}
+    <p>With \(C_{m\alpha,a}=-0.02\), \(V\tau/d=8\) and \(St_s=0.0096\) the short formula gives {{v:d.lin}}, the true delay {{v:d.C}}, the fading memory {{v:d.f}}.</p>
+    <div class="key"><b>To remember.</b> All three models agree for slow swings. A test at one frequency cannot tell them apart. A test at several frequencies can, and it shows whether \(C\) is a constant at all.</div>
+  </div><aside>The delay also changes the stiffness: the back then acts with \(C_{m\alpha,a}\cos\omega\tau\). {{ref:late}} leaves out the shift of the frequency, so the back has to be weak against the whole capsule, or the delay short. The estimate of Teramoto and others (2001) is taken from C. D. Kazemba and others (2015). We did not read the original paper.</aside></div>
+  <div class="lines"><span>Insert \(\alpha=A\sin\omega t\) into \(C_{m\alpha,a}\,\alpha(t-\tau)\) and find {{ref:late}}</span></div>
+</section>
+
+<section class="slide" id="s-late" data-title="How late is late?">
+  <h2>The effect is largest at a quarter of a swing</h2>
+  <div class="c2"><div>
+    {{eq:late}}
+    {{eq:fade}}
+    <p>\(\omega\tau=2\pi St_s\,V\tau/d\)</p>
+    <p>Estimate: \(V\tau/d\approx4/0.5=8\)</p>
+  </div><div>{{fig:late}}</div></div>
+</section>
+
+<!-- ===================================================== the size ===================================================== -->
+<section class="page" id="n-size" data-title="Why small swings are driven most">
+  <h2>Why small swings are driven most</h2>
+  <div class="r"><div>
+    <p>Computed moments of the back rise steeply at small angles, have a peak at 4° to 10° and fall again. C. D. Kazemba and others (2015) build their model on such a curve. We use a smooth form with one peak \(-P\) at \(\alpha_*\):</p>
+    {{eq:back}}
+    <p>In a swing with the amplitude \(A\) it acts like a straight line with a smaller slope. Its part in phase with the rate gives</p>
+    {{eq:gain}}
+    {{eq:g}}
+  </div><aside>\(I_0\) and \(I_1\) are modified Bessel functions. \(g(0)={{v:k.g0}}\), \(g(1)={{v:k.g1}}\), \(g(2)={{v:k.g2}}\). The formula keeps the first harmonic only, which is the only one that does work in a sine.</aside></div>
+  {{fig:size}}
+  <div class="r"><div>
+    <p>The front takes energy out, with a coefficient \(C_f<0\). On an axle the amplitude settles where</p>
+    {{eq:limit}}
+    <p>A limit cycle appears although nothing depends on time but the delay.</p>
+  </div></div>
+</section>
+
+<section class="page" id="n-fit" data-title="Example 5: a comparison with a published fit">
+  <h2>Example 5: a comparison with a published fit</h2>
+  <div class="r"><div>
+    <p>Kazemba and others made range data for a Mars Exploration Rover model with \(C=0.38\) and fitted their model to 13 shots. They found a delay of {{v:t.tau}}, \(\alpha_*={{v:t.as}}^\circ\), and a peak of \(P=5.70\times10^{-3}(0.736)^M\). For a swing of 7.3° we get</p>
+    <p>\(C_a=\mathbf{{{v:k.2}}}\) at Mach 2 and \(C_a=\mathbf{{{v:k.3}}}\) at Mach 3, on both sides of 0.38. This compares our formula with their fit. It does not prove the delay, because the shots were simulated with the coefficient 0.38 and not with a delay.</p>
+    <p>The authors note three limits. The delay was still changing as shots were added: 8.37, 8.02, 7.98 and 7.32 for 2, 4, 9 and 13 shots. Several sets of the four parameters give the same motion. And the fitted moment of the back is larger than a computed one, with its peak at a larger angle.</p>
+    <p>A late moment of this small size, {{v:k.P2}} thousandths at its peak, is enough in this model. In {{ref:gain}} small swings at Mach 2 are driven with {{v:k.0}}, swings of 15° with {{v:k.15}}.</p>
+  </div><aside>The published curve has a second, smaller peak at 20°, which we leave out. The factor \(0.736^M\) says that the pressure on the back becomes weaker as the Mach number increases.</aside></div>
+  <div class="lines"><span>Why does \(g\) fall when the swing goes far beyond \(\alpha_*\)?</span></div>
+</section>
+
+<section class="slide" id="s-size" data-title="Why small swings are driven most">
+  <h2>Small swings are driven most</h2>
+  {{fig:size}}
+</section>
+
+<section class="slide" id="s-gain" data-title="A curve instead of a slope">
+  <h2>A curve instead of a slope</h2>
+  <div class="c2"><div>
+    {{eq:back}}
+    {{eq:gain}}
+    {{eq:limit}}
+  </div><div class="space"><span>Sketch \(C_a(A)\) and mark the limit cycle</span></div></div>
+</section>
+
+<!-- ===================================================== modes ===================================================== -->
+<section class="page" id="n-modes" data-title="Modes of a wake that swings">
+  <h2>Modes of a wake that swings</h2>
+  <div class="r"><div>
+    <p>POD and DMD of a capsule at rest use one picture of the flow as one column. In a forced swing the large motion of the body and its wake would fill the first modes. It repeats, so it can be taken out first. Kobayashi and others use a whole swing as one column:</p>
+    {{eq:stack}}
+  </div><aside>\(\mathbf x(t_{n,j})\) is the flow at phase \(j\) of swing \(n\), \(m\) the number of phases. The grid turns with the capsule, so a cell keeps its place at the body.</aside></div>
+  {{fig:stack}}
+  <div class="r"><div>
+    <p>The mean column \(\bar{\mathbf y}=\frac1N\sum\mathbf y_n\) is the flow that follows the swing. The modes describe what differs from one swing to the next. In the forced swing of example 2:</p>
+    <ul>
+      <li>The deviations of the drag have a peak at \(St=0.016\), those of the lift at 0.16, as for the capsule at rest. A peak of the lift at 0.03 is new.</li>
+      <li>The first eight modes hold about 32% of the variance of the pressure, modes 9 to 30 the other 68%.</li>
+      <li>The first modes contain several frequencies at once. In space the first one resembles the shedding behind a capsule at rest.</li>
+    </ul>
+  </div><aside>In a <b>free</b> swing the amplitude changes, and no two swings are alike. A. Kassem and others (2026) split the moment on the surface of the Genesis capsule in free swings. See the page “What simulated flights add” in <a href="damping-from-flight-data.html#n-genesis">Pitch Damping from Flight Data</a>.</aside></div>
+</section>
+
+<section class="page" id="n-cannot" data-title="What the modes cannot show">
+  <h2>What the modes cannot show</h2>
+  <div class="r"><div>
+    <ul>
+      <li>\(N\) swings give at most \(N-1\) modes. Thirty columns are few for a turbulent wake, and modes of similar size may mix.</li>
+      <li>POD sorts by energy. The loop is in the <b>mean column</b>, not in the modes. What does work on the swing has to be looked for there, with the pressure on the surface.</li>
+      <li>DMD finds one growth rate and one frequency for each mode. For a flow around a body that is forced to swing, first separate the forced part.</li>
+    </ul>
+    <div class="key"><b>To remember.</b> Split the flow in the same way as the moment: a part that repeats with the swing, and a rest. In a forced swing with constant amplitude and frequency only the first does steady work. A pulsation that is locked to the swing belongs to it.</div>
+  </div></div>
+  <div class="lines"><span>Which pictures of the flow would you compare to find the late part?</span></div>
+</section>
+
+<section class="slide" id="s-modes" data-title="Modes of a wake that swings">
+  <h2>One swing, one column</h2>
+  {{fig:stack}}
+</section>
+
+<section class="slide" id="s-stack" data-title="The matrix of swings">
+  <h2>Take the repeating flow out first</h2>
+  {{eq:stack}}
+  <div class="c2"><div>
+    <ul><li>\(\bar{\mathbf y}=\frac1N\sum\mathbf y_n\): follows the swing, does the work</li><li>Modes: differences between swings</li><li>At most \(N-1\) modes</li></ul>
+  </div><div class="space"><span>Where in this matrix is the loop?</span></div></div>
+</section>
+
+<!-- ===================================================== simulation ===================================================== -->
+<section class="page" id="n-plan" data-title="Plan a simulation">
+  <h2>Plan a simulation</h2>
+  <div class="r"><div>
+    <p>The forced swing of example 2 took 30 swings at \(St_s=0.0096\), a flight of {{v:c.L}} diameters. With steps of \(4.95\times10^{-3}\,d/V\) this is about {{v:c.n}} thousand steps on 80 million cells. The range model swings more slowly. Thirty of its swings are {{v:c.r}} diameters, {{v:c.x}} times as many.</p>
+    <h3>Before you start</h3>
+    <ul>
+      <li><b>Forced or free?</b> A forced swing gives a clean loop for one amplitude and one frequency. A free swing shows the growth itself, with an amplitude that changes.</li>
+      <li><b>Match \(St_s\).</b> If the delay matters, a swing that is made faster to save time gives another \(C\). Test two frequencies.</li>
+      <li><b>Match the amplitude.</b> A loop at 13° says little about 3°.</li>
+      <li><b>Resolve the bubble.</b> The slow modes above changed from grid to grid. Repeat the loop on a second grid, not only the mean drag.</li>
+      <li><b>State the error.</b> Give \(\sigma_C\) from {{ref:err}} or from the scatter of single swings.</li>
+      <li><b>Mind the support.</b> A sting stands in the bubble and changes its motion.</li>
+    </ul>
+    <h3>What is known and what is not</h3>
+    <table class="words"><tr><th>Statement</th><th>Support</th></tr>
+      <tr><td>The wake of a capsule at rest has slow motions with \(St\) of the order of 0.01.</td><td>One shape, Mach 0.4, three grids. Also known behind disks and spheres.</td></tr>
+      <tr><td>Slow peaks remain when the capsule swings.</td><td>One forced swing, 30 cycles</td></tr>
+      <tr><td>A late moment of the back can give a growth like that in a ballistic range.</td><td>A model fitted to simulated shots, and compared with one real shot</td></tr>
+      <tr><td>The pulsation causes the instability.</td><td><b>Open.</b> A proposal, without proof</td></tr>
+      <tr><td>The slow pulsation exists at supersonic speed, and can resonate there.</td><td><b>Open</b> in these papers. There the wake closes with a shock.</td></tr></table>
+  </div><aside>The survey by Kazemba and others (2017) concludes that no computation or test captured the unsteady wake of a swinging capsule accurately at that time, and that computations were not yet validated beyond preliminary design.</aside></div>
+</section>
+
+<section class="slide" id="s-plan" data-title="Plan a simulation">
+  <h2>Before you run it</h2>
+  <div class="c2"><div>
+    <ul><li>Forced or free?</li><li>Same \(St_s\), same amplitude</li><li>Enough swings for \(\sigma_C\)</li><li>A second grid for the loop</li><li>No sting in the bubble, or a known one</li></ul>
+  </div><div class="space"><span>Plan a run: \(N\), \(\Delta t\), number of steps</span></div></div>
+</section>
+
+<section class="slide" id="s-open" data-title="Open questions">
+  <h2>Open questions</h2>
+  <div class="c2"><div>
+    <ul><li>Does the swing capture the pulsation?</li><li>Is there one delay, or a range of them?</li><li>What changes when a shock closes the wake?</li></ul>
+  </div><div class="space"><span>Choose one, and plan the test that decides it</span></div></div>
+</section>
+
+<section class="slide" id="s-summary" data-title="Summary">
+  <h2>Summary</h2>
+  <div class="c2"><div>
+    {{eq:swing}}
+    {{eq:loop}}
+    {{eq:err}}
+    {{eq:late}}
+  </div><div>
+    <ul><li>Swing and pulsation have similar frequencies.</li><li>A clockwise loop feeds the swing.</li><li>In a forced swing only what repeats does steady work.</li><li>A push has a limit. A late moment drives.</li><li>Small swings are driven most and are hardest to measure.</li></ul>
+  </div></div>
+</section>
+
+<section class="slide" id="s-board" data-title="Empty slide">
+  <div class="space all"><span>Work space</span></div>
+</section>
+
+<section class="page" id="n-judge" data-title="Judge the result">
+  <h2>Judge the result</h2>
+  <p class="intro">Each question gives a result, a claim or a plan. Decide what to do with it, and why, before you choose.</p>
+  {{judge}}
+  <div class="lines"><span>My reasons</span></div>
+</section>
+
+<!-- ===================================================== practice ===================================================== -->
+<section class="page" id="n-practice1" data-title="Practice: swing and loop">
+  <h2>Practice</h2>
+  <p class="intro">Work on the page, then enter your answer. Each problem has hints and a full solution. \(C\) refers to the rate \(\dot\alpha d/(2V)\).</p>
+  {{prob:1}}
+  {{prob:2}}
+</section>
+<section class="page" id="n-practice2" data-title="Practice: averages and pushes">
+  {{prob:3}}
+  {{prob:4}}
+</section>
+<section class="page" id="n-practice3" data-title="Practice: delay and size">
+  {{prob:5}}
+  {{prob:6}}
+</section>
+<section class="page" id="n-practice4" data-title="Practice: models and simulations">
+  {{prob:7}}
+  {{prob:8}}
+</section>
+
+<!-- ===================================================== reference ===================================================== -->
+<section class="page" id="n-reference" data-title="Key equations and further reading">
+  <h2>Key equations</h2>
+  <div class="keyeq">
+    <div><h3>Swing and loop</h3>{{tex:swing}}{{tex:loop}}{{tex:err}}</div>
+    <div><h3>Mechanisms</h3>{{tex:push}}{{tex:late}}{{tex:limit}}</div>
+  </div>
+  <h3>Symbols</h3>
+  <table class="sym"><tr><td>\(St_s\), \(St_b\)</td><td>Strouhal number of the swing, of the pulsation</td><td>\(A\), \(N\)</td><td>amplitude, number of swings</td></tr>
+    <tr><td>\(C\)</td><td>damping coefficient for the rate \(\dot\alpha d/(2V)\)</td><td>\(C_f\), \(C_a\)</td><td>its parts from the front and from the back</td></tr>
+    <tr><td>\(\langle C_m\rangle\), \(C_m'\)</td><td>phase average of the moment, the rest</td><td>\(G\)</td><td>one-sided spectrum of \(C_m'\) over \(St\)</td></tr>
+    <tr><td>\(s\)</td><td>distance flown in diameters</td><td>\(c\)</td><td>amplitude of a moment that pushes</td></tr>
+    <tr><td>\(P\), \(\alpha_*\)</td><td>peak of the moment of the back, its angle</td><td>\(\tau\)</td><td>delay</td></tr></table>
+  <h3>Go further</h3>
+  <ul class="refs">
+    <li><b>Playground:</b> <a href="../playgrounds/capsule-wake.html">push a capsule, or let its wake come late</a>. <b>Colab notebook:</b> <a href="{{notebook}}">loops, averages and delays in Python</a>.</li>
+    <li>Y. Ohmichi, K. Kobayashi and M. Kanazaki, <i>Numerical Investigation of Wake Structures of an Atmospheric Entry Capsule by Modal Analysis</i>, Physics of Fluids 31, 2019, 074105. Open access.</li>
+    <li>K. Kobayashi, Y. Ohmichi and M. Kanazaki, <i>Modal Decomposition Analysis of Subsonic Unsteady Flow Around an Atmospheric Entry Capsule with Forced Oscillation</i>, AIAA 2019-1851.</li>
+    <li>C. D. Kazemba, R. D. Braun, M. Schoenenberger and I. G. Clark, <i>Dynamic Stability Analysis of Blunt-Body Entry Vehicles Using Time-Lagged Aftbody Pitching Moments</i>, Journal of Spacecraft and Rockets 52, 2015, 393.</li>
+    <li>C. D. Kazemba, R. D. Braun, I. G. Clark and M. Schoenenberger, <i>Survey of Blunt-Body Supersonic Dynamic Stability</i>, Journal of Spacecraft and Rockets 54, 2017, 109.</li>
+    <li>Y. Ohmichi, <i>Preconditioned Dynamic Mode Decomposition and Mode Selection Algorithms for Large Datasets Using Incremental Proper Orthogonal Decomposition</i>, AIP Advances 7, 2017, 075318. Open access. The method behind the modes on the page “The wake of a capsule at rest”.</li>
+    <li>S. Teramoto, K. Hiraki and K. Fujii, <i>Numerical Analysis of Dynamic Stability of a Reentry Capsule at Transonic Speeds</i>, AIAA Journal 39, 2001, 646.</li>
+    <li>A. Kassem and others, <i>Data-Driven Reduced-Order Modeling Framework for Blunt-Body Aerodynamic Characterization</i>, Aerospace Science and Technology 171, 2026, 111615.</li>
+  </ul>
+</section>

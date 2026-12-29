@@ -68,6 +68,7 @@
   <url><loc>https://kursatkara.github.io/open-aerodynamics/learn/capsule-shapes-and-stability.html</loc></url>
   <url><loc>https://kursatkara.github.io/open-aerodynamics/learn/dynamic-stability.html</loc></url>
   <url><loc>https://kursatkara.github.io/open-aerodynamics/learn/damping-from-flight-data.html</loc></url>
+  <url><loc>https://kursatkara.github.io/open-aerodynamics/learn/capsule-wake.html</loc></url>
   <url><loc>https://kursatkara.github.io/open-aerodynamics/learn/turbulence-statistics.html</loc></url>
   <url><loc>https://kursatkara.github.io/open-aerodynamics/learn/rans-les-dns.html</loc></url>
   <url><loc>https://kursatkara.github.io/open-aerodynamics/learn/subgrid-models.html</loc></url>
@@ -145,6 +146,7 @@
   <url><loc>https://kursatkara.github.io/open-aerodynamics/playgrounds/capsule-shapes.html</loc></url>
   <url><loc>https://kursatkara.github.io/open-aerodynamics/playgrounds/capsule-swing.html</loc></url>
   <url><loc>https://kursatkara.github.io/open-aerodynamics/playgrounds/ballistic-range.html</loc></url>
+  <url><loc>https://kursatkara.github.io/open-aerodynamics/playgrounds/capsule-wake.html</loc></url>
   <url><loc>https://kursatkara.github.io/open-aerodynamics/playgrounds/curve-fitting.html</loc></url>
   <url><loc>https://kursatkara.github.io/open-aerodynamics/playgrounds/pressure-modes.html</loc></url>
   <url><loc>https://kursatkara.github.io/open-aerodynamics/playgrounds/wake-modes.html</loc></url>
