@@ -52,7 +52,7 @@
   <div class="key"><p><b>How this was computed.</b> Our own LES, not measurements. \(H=4h\) is the depth of the layer and \(u_*\) the friction velocity.</p><table class="sym">
     <tr><td>Domain</td><td>periodic, \(2H\) to \(2.5H\) long, \(H\) wide</td><td>Grid</td><td>cells of \(h/16\), 8 across the narrowest street</td></tr>
     <tr><td>Start</td><td>\(5\,H/u_*\) left out</td><td>Average</td><td>\(9\,H/u_*\), and along the street</td></tr>
-    <tr><td>Standard error</td><td>not recorded</td><td>Second grid</td><td>not done</td></tr>
+    <tr><td>Standard error</td><td>{{v:s.e}}% of the values, <a href="trusting-a-simulation.html#n-own">measured</a> for \(h/W=1\) and 1/4</td><td>Second grid</td><td>not done</td></tr>
     <tr><td>Measurement</td><td>not compared</td><td>Code</td><td><code>tools/les</code></td></tr></table></div>
 </section>
 
@@ -194,7 +194,7 @@
   <div class="key"><p><b>How this was computed.</b> The town with the tall building is our own LES, not a measurement.</p><table class="sym">
     <tr><td>Domain</td><td>\(3.75H\times2H\), \(H=160\) m high</td><td>Grid</td><td>\(240\times128\times64\) cells of 2.5 m</td></tr>
     <tr><td>Start</td><td>\(0.8\,H/u_*\) left out</td><td>Average</td><td>\(1.6\,H/u_*\), one wind direction</td></tr>
-    <tr><td>Standard error</td><td>not recorded</td><td>Second grid</td><td>not done</td></tr>
+    <tr><td>Standard error</td><td>{{v:c.e}} for the mean over the streets, {{v:c.p}} for one point, <a href="trusting-a-simulation.html#n-own">measured</a> in a second run</td><td>Second grid</td><td>not done</td></tr>
     <tr><td>Measurement</td><td>not compared</td><td>Code</td><td><code>tools/les</code>, without the start field</td></tr></table></div>
 </section>
 

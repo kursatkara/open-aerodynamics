@@ -50,7 +50,7 @@
   <div class="key"><p><b>How this was computed.</b> Our own LES, not a measurement. \(H=6h\) is the depth of the layer and \(u_*\) the friction velocity.</p><table class="sym">
     <tr><td>Domain</td><td>\(2.7H\times H\), \(H\) high, turbulent inflow</td><td>Grid</td><td>\(192\times72\times72\) cells</td></tr>
     <tr><td>Start</td><td>\(1.0\,H/u_*\) left out</td><td>Average</td><td>\(2.2\,H/u_*\)</td></tr>
-    <tr><td>Standard error</td><td>not recorded</td><td>Second grid</td><td>not done</td></tr>
+    <tr><td>Standard error</td><td>{{v:c.e1}} in \(x/h\) of the wake, {{v:c.e2}} in the force coefficient, <a href="trusting-a-simulation.html#n-own">from runs with other starts</a></td><td>Second grid</td><td>not done</td></tr>
     <tr><td>Compared with</td><td>the published LES above</td><td>Code</td><td><code>tools/les</code>, without the start field</td></tr></table></div>
   <p class="space"></p>
 </section>
@@ -193,7 +193,7 @@
     <h3>Example 6: a grid for one tower</h3>
     <p class="problem">\(b=30\) m, \(h=120\) m. The domain has \(20b\times12b\) on the ground and is \(12b\) high. Cells of \(b/20\) in a box \(4b\times3b\times5b\) around the tower, \(b/5\) elsewhere. How many cells? How many with \(b/20\) everywhere?</p>
     <p>Fine: \(60\times20^3={{v:e6.a}}\) million. Rest: \((2880-60)\times5^3={{v:e6.b}}\) million. Together \(\mathbf{{{v:e6.c}}}\) million, against \(\mathbf{{{v:e6.d}}}\) million.</p>
-  </div><aside><p><b>How our tower was computed.</b> Our own LES, \(240\times120\times80\) cells, depth \(H=2h\). The first \(0.8\,H/u_*\) are left out, the next 1.4 averaged. Standard error: not recorded. Second grid and measurement: not done. The cube: <a href="#n-cube">see there</a>.</p><p>An immersed or voxel grid makes sharp, upright walls exact if they lie on cell faces. Turn the building by 30° and they become steps. See <a href="walls-in-les.html">walls in LES</a>.</p><p>Reynolds number: above about \(U_hh/\nu=2\times10^4\) the mean flow around sharp buildings hardly changes. The fluctuations of the pressure still do (Lim, Thomas and Castro).</p></aside></div>
+  </div><aside><p><b>How our tower was computed.</b> Our own LES, \(240\times120\times80\) cells, depth \(H=2h\). The first \(0.8\,H/u_*\) are left out, the next 1.4 averaged. Standard error: <a href="trusting-a-simulation.html#n-own">measured</a> in a second run. Second grid and measurement: not done. The cube: <a href="#n-cube">see there</a>.</p><p>An immersed or voxel grid makes sharp, upright walls exact if they lie on cell faces. Turn the building by 30° and they become steps. See <a href="walls-in-les.html">walls in LES</a>.</p><p>Reynolds number: above about \(U_hh/\nu=2\times10^4\) the mean flow around sharp buildings hardly changes. The fluctuations of the pressure still do (Lim, Thomas and Castro).</p></aside></div>
 </section>
 
 <section class="slide" id="s-wake" data-title="The wake of a tower">

@@ -5,7 +5,7 @@ The average of a run is stored in n pieces. Two ways, both from the section Trus
   pieces:  a run of the published length is cut into n pieces. The result is computed again without each piece (jackknife), which also works for results
            that are no means, such as the length of a wake. The same with pairs of pieces shows whether the pieces are long enough.
 usage: python3 errors.py [name ...]   the runs are in r/"""
-import json, os, re, sys
+import json, os, re, subprocess, sys
 import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -96,12 +96,25 @@ def street(run, w, n):
     v, s = jackknife(m, g); return dict(v=v, s=s, s2=jackknife(m, g, 2)[1])
 
 
-def cube(run='cube'):
-    y, m = pieces(run); keep = m[:, :, [0, 1, 8]]; h = 12
+def cube(runs=('cube1', 'cube2', 'cube3')):
+    """height of the stagnation point, length of the wake, force coefficient, and cp in the middle of the front wall (0.7 h), the roof, the back and the side walls, for runs from
+    different starts: s = standard error of one run from its own pieces, sd = standard deviation between the runs, spanwise = rms variation of the mean wind across the empty box in percent"""
+    h, V, S = 12, [], []; w, near = [], []
     def g(a):
         E = a[0].mean((2, 3)); q = .5 * (.5 * (E[0, 11] + E[0, 12])) ** 2; c = lambda F: F[:, :, 35:37].mean(2); U, V, p = c(a[1, 0]), c(a[1, 1]), a[1, 2]; pr = p[:, 10:22].mean((1, 2)); cp = (p - pr[:, None, None]) / q; r = c(cp)
         return np.array([zero((np.arange(12) + .5) / h, V[:12, 47]), zero((np.arange(50) + .5) / h, U[0, 60:110]), (cp[:12, 47, 30:42] - cp[:12, 60, 30:42]).mean(), r[8, 47], r[12, 50], r[6, 60], .5 * (cp[6, 50, 29] + cp[6, 50, 42])])
-    v, s = jackknife(keep, g); return dict(v=v, s=s, s2=jackknife(keep, g, 2)[1])
+    for run in runs:
+        y, m = pieces(run); m = m[:, :, [0, 1, 8]]; v, s = jackknife(m, g); V.append(v); S.append(s); u = m[:, 0, 0, 11].mean((0, 1), dtype='f8'); w.append(100 * u.std() / u.mean())
+        q = m[:, 1, 0, 3:14].mean(0, dtype='f8'); near.append(q[:, 5:25, 30:42].mean() / m[:, 0, 0, 3:14].mean(dtype='f8'))      # wind in front of the cube, over the mean of the empty box
+    V, S = np.array(V), np.array(S); return dict(v=V, near=np.array(near), cd=V[:, 2] / np.array(near) ** 2, s=np.sqrt((S ** 2).mean(0)), sd=V.std(0, ddof=1), spanwise=float(np.sqrt(np.mean(np.square(w)))))
+
+
+def published():
+    """the same results from the runs behind the pages, computed from the data files of the site"""
+    js = '''const S=q=>require('%s/../../src/shared/'+q),I=S('inles.js'),T=S('streets.js'),C=S('channel.js'),B=S('blockles.js'),W=S('town.js'),G=q=>{const D=C[q],l=D.y.map((y,i)=>[y/5208.33,D.U[i]-Math.log(y)/0.384-4.27]).filter(q=>q[0]>.15&&q[0]<.5);return l.reduce((a,b)=>a+b[1],0)/l.length},
+      at=(r,x)=>{const i=I.x.findIndex(q=>q>x),t=(x-I.x[i-1])/(I.x[i]-I.x[i-1]),u=I[r].uu[1];return u[i-1]+t*(u[i]-u[i-1])},pk=d=>{let m=0;for(let q=0;q<=1;q+=.005)m=Math.max(m,Math.abs(T.at(d,'U',q*d.w,.1)));return m};
+      console.log(JSON.stringify({c3:G('vreman3'),c0:G('none1'),s0:[at('s0',5),at('s0',14)],s3:[at('s3',5),at('s3',14)],c1:[pk(T.D[1]),T.D[1].we],c4:[pk(T.D[3]),T.D[3].we],cube:[B.cube.stag,B.cube.wake,B.cube.cd],tower:[B.tower.max,B.tower.area,B.tower.cd],town:[W.mean,W.low,W.beside,W.others]}))''' % HERE.replace('\\', '/')
+    return json.loads(subprocess.check_output(['node', '-e', js], text=True))
 
 
 def tower(run='tower'):
@@ -123,7 +136,7 @@ def town(run='city'):
 
 
 JOBS = dict(dns=lambda: direct('dns'), dnsfine=lambda: direct('dnsfine'), c3=lambda: channel('c3long', 5208.33, 8), c0=lambda: channel('c0long', 5208.33, 8), abl4=lambda: openwind('abl4long', 10),
-            s0=lambda: inflow('s0'), s3=lambda: inflow('s3'), c1=lambda: street('c1', 16, 4), c4=lambda: street('c4', 64, 2), cube=cube, tower=tower, town=town, hit=seeds, a0=lambda: deck('a0n12'), a30=lambda: deck('a30n12'))
+            s0=lambda: inflow('s0'), s3=lambda: inflow('s3'), c1=lambda: street('c1', 16, 4), c4=lambda: street('c4', 64, 2), cube=cube, tower=tower, town=town, hit=seeds, pub=published, a0=lambda: deck('a0n12'), a30=lambda: deck('a30n12'))
 
 if __name__ == '__main__':
     o = {}; np.set_printoptions(precision=4, suppress=True, linewidth=170)
@@ -141,7 +154,8 @@ if __name__ == '__main__':
    c3, c0: channel at 5208 with a wall model (Vreman, cell 3; no model, cell 1): U = error in the logarithmic layer, uu at 0.1 h; n windows
    abl4: open wind: U, uu, intensity I, stress uw at the heights z (in H)      s0, s3: variance behind the inlet over its right value after 5 H and 14 H
    c1, c4: street of the width h and 4 h: strongest mean wind at 0.1 h, rms value of w at the roof, over the mean speed at 2 h
-   cube: stagnation point, length of the wake, force coefficient, cp on the front wall, the roof, the back and the side       tower: largest ratio at the foot, area above 1.5, force coefficient
+   cube: rows of runs from three starts: stagnation point, length of the wake, force coefficient, cp on the front wall, the roof, the back and the side; sd = scatter between
+   the runs; near = wind in front of the cube over the mean of the empty box, cd = force coefficient over its square; spanwise = rms variation of the mean wind across the empty box in %       tower: largest ratio at the foot, area above 1.5, force coefficient
    town: mean ratio in the streets, share below 0.4, streets beside the tower, the others in its row, their difference; point = middle value of the errors of single points
-   hit: scatter of one run from other random starts      a0, a30: rows u, v, w, uu at the hub height across the deck, over y */
+   pub = the results of the first runs, which the pages show      hit: scatter of one run from other random starts      a0, a30: rows u, v, w, uu at the hub height across the deck, over y */
 const SIMERR = ''' + json.dumps(o, separators=(',', ':')) + ";\nif (typeof module !== 'undefined') module.exports = SIMERR;\n"); print('written', list(o))

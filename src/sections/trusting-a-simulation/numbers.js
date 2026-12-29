@@ -1,6 +1,6 @@
 /* Every number quoted in the notes, the slides and the solutions, computed here and written as {{v:name}} in section.html and
    practice.json. tools/numbers/trusting-a-simulation.js compares them with independent calculations. */
-module.exports = ({ FIG, TRUST, CHAN }) => {
+module.exports = ({ FIG, TRUST, CHAN, SIMERR }) => {
   const { f } = FIG, { sqrt, log, exp } = Math, v = {}, put = (k, x, d) => { v[k] = f(x, d); }, u = TRUST.record(), w = u.slice(600), n = w.length;
   const bias = t => 10 / 300 * exp(-t / 20) * (1 - exp(-15)); put('e1.s', 0.1 * TRUST.exact(3000, 0.1), 3); put('e1.a', bias(0), 3); put('e1.b', bias(30), 3); put('e1.c', bias(60), 4); put('w.t', TRUST.start(u) / 10, 0);
   { const s = 100 * TRUST.error(w, 1), t = 10 * TRUST.exact(n, 0.1); put('b.u', 100 / sqrt(18), 0); put('b.s', s, 2); put('b.t', t, 2); put('b.r', t / s, 1); }
@@ -11,5 +11,10 @@ module.exports = ({ FIG, TRUST, CHAN }) => {
   { const D = g => { const C = CHAN[g], l = C.y.map((y, i) => [y / 5208.33, C.U[i] - log(y) / 0.384 - 4.27]).filter(q => q[0] > 0.15 && q[0] < 0.5); return l.reduce((a, b) => a + b[1], 0) / l.length; }, at = g => { const C = CHAN[g], i = C.y.findIndex(q => q > 520.833), t = (520.833 - C.y[i - 1]) / (C.y[i] - C.y[i - 1]); return C.uu[i - 1] + t * (C.uu[i] - C.uu[i - 1]); }; put('c.a', D('g24'), 2); put('c.b', D('g40'), 2); put('c.c', D('g72'), 2); put('c.f', at('g24'), 1); put('c.h', at('g72'), 1); }
   { const q = sqrt(0.015 ** 2 + 0.025 ** 2 + 0.02 ** 2); put('e6.e', -0.07, 2); put('e6.u', q, 3); put('e6.a', -0.07 - 2 * q, 2); put('e6.b', -0.07 + 2 * q, 3); }
   put('p1.a', 1152, 0); put('p1.b', 4608, 0); put('p2.m', 0.5, 2); put('p2.s', sqrt(0.0054 / 20), 4); put('p3.s', 0.01, 3); put('p3.r', 1.8, 1); put('p4.f', 6, 2); put('p4.s', sqrt(17) / 60, 3); put('p5.a', 0.07, 2); put('p5.b', sqrt(0.0013), 3); put('p6.a', -0.32, 2); put('p6.b', -0.08, 2);
+  put('c.s', SIMERR.c3.sU, 2); put('c.d', Math.abs(v['c.b'].replace('−', '-') - v['c.c'].replace('−', '-')) / (sqrt(2) * SIMERR.c3.sU), 0);
+  SIMERR.dns.v.forEach((l, i) => { const j = 3, k = Object.keys(SIMERR.lm)[i + 1], F = SIMERR.dnsfine, d = i ? 2 : 1; put('k.r' + i, SIMERR.lm[k][j], d); put('k.a' + i, l[j], d); put('k.s' + i, SIMERR.dns.s[i][j], 2); put('k.b' + i, F.v[i][j], d); put('k.t' + i, F.s[i][j], 2); });
+  { const E = SIMERR, L = E.lm, e = (F, i) => 100 * (1 - F.v[i][3] / L[Object.keys(L)[i + 1]][3]); [2, 3].forEach(i => { put('k.d' + i, e(E.dns, i), 0); put('k.e' + i, e(E.dnsfine, i), 0); }); }
+  { const E = SIMERR, O = E.pub, C = E.cube, set = (k, a, b, s, d, ds = d) => { put(k + '0', a, d); put(k + '1', b, d); put(k + '2', s, ds); }, col = i => C.v.map(q => q[i]); set('o.a', O.c3, E.c3.U, E.c3.sU, 2); set('o.b', O.s3[0], E.s3.v[0], E.s3.s[0], 2); set('o.c', O.c1[0], E.c1.v[0], E.c1.s[0], 3); set('o.d', O.cube[1], Math.min(...col(1)), C.s[1], 2); put('o.d3', Math.max(...col(1)), 2); set('o.e', O.cube[2], Math.min(...col(2)), C.s[2], 2); put('o.e3', Math.max(...col(2)), 2); set('o.f', O.tower[0], E.tower.v[0], E.tower.s[0], 2); set('o.g', O.town[0], E.town.v[0], E.town.s[0], 2);
+    const sd = l => { const m = l.reduce((a, b) => a + b, 0) / l.length; return sqrt(l.reduce((a, b) => a + (b - m) ** 2, 0) / (l.length - 1)); }; put('o.r', sqrt([1, 2].reduce((a, i) => a + (sd([O.cube[i], ...col(i)]) / C.s[i]) ** 2, 0) / 2), 1); put('o.w', C.spanwise, 0); [0, 1, 2].forEach(i => { put('o.n' + i, C.near[i], 2); put('o.m' + i, C.cd[i], 2); }); [1, 2].forEach((i, k) => { const l = [O.cube[i], ...col(i)]; put('o.q' + 2 * k, l.reduce((a, b) => a + b, 0) / 4, 1); put('o.q' + (2 * k + 1), sd(l), 1); }); put('o.p', E.town.point, 2); }
   return v;
 };
