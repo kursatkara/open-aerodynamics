@@ -156,7 +156,7 @@
   "compared": "The measured angles are synthetic, so there is no real measurement to compare with."
  },
  "capsule-wake": {
-  "missing": "The wake itself is not computed: its moment is a formula with one delay. Real wakes have many time scales, random fluctuations and a memory that fades. Lift, drag and the loss of speed are left out.",
+  "missing": "The wake itself is not computed: its moment is a formula with one delay. Real wakes have many time scales, random fluctuations and a memory that fades. The drawing turns the capsule by its angle from trim, and its bubble is a sketch after a published simulation. At which moment of the push the bubble is longest is our choice. The push of the pulsation is the same at every angle. This fits a capsule that trims at an angle of attack, for swings that are small against this angle. At zero angle a pulsation that is symmetric about the axis gives no moment, but makes the stability vary in time. That is not included. The moment of the back belongs to a capsule that trims at zero angle. With the moment of the back and the push together, the playground adds the results of two different capsules. Lift, drag, sideways motion and the loss of speed are left out.",
   "compared": "Not compared with a measurement. The section compares [[a delayed moment with a published fit to simulated range data|capsule-wake#n-size]]."
  },
  "curve-fitting": {
