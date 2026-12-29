@@ -136,7 +136,7 @@ def town(run='city'):
 
 
 JOBS = dict(dns=lambda: direct('dns'), dnsfine=lambda: direct('dnsfine'), c3=lambda: channel('c3long', 5208.33, 8), c0=lambda: channel('c0long', 5208.33, 8), abl4=lambda: openwind('abl4long', 10),
-            s0=lambda: inflow('s0'), s3=lambda: inflow('s3'), c1=lambda: street('c1', 16, 4), c4=lambda: street('c4', 64, 2), cube=cube, tower=tower, town=town, hit=seeds, pub=published, a0=lambda: deck('a0n12'), a30=lambda: deck('a30n12'))
+            s0=lambda: inflow('s0'), s3=lambda: inflow('s3'), c1=lambda: street('c1', 16, 4), c4=lambda: street('c4', 64, 2), cube=cube, tower=tower, town=town, hit=seeds, pub=published, a0=lambda: deck('a0n12'))
 
 if __name__ == '__main__':
     o = {}; np.set_printoptions(precision=4, suppress=True, linewidth=170)
@@ -157,5 +157,5 @@ if __name__ == '__main__':
    cube: rows of runs from three starts: stagnation point, length of the wake, force coefficient, cp on the front wall, the roof, the back and the side; sd = scatter between
    the runs; near = wind in front of the cube over the mean of the empty box, cd = force coefficient over its square; spanwise = rms variation of the mean wind across the empty box in %       tower: largest ratio at the foot, area above 1.5, force coefficient
    town: mean ratio in the streets, share below 0.4, streets beside the tower, the others in its row, their difference; point = middle value of the errors of single points
-   pub = the results of the first runs, which the pages show      hit: scatter of one run from other random starts      a0, a30: rows u, v, w, uu at the hub height across the deck, over y */
+   pub = the results of the first runs, which the pages show      hit: scatter of one run from other random starts      a0 (ship, wind from ahead): rows u, v, w, uu at the hub height across the deck, over y */
 const SIMERR = ''' + json.dumps(o, separators=(',', ':')) + ";\nif (typeof module !== 'undefined') module.exports = SIMERR;\n"); print('written', list(o))

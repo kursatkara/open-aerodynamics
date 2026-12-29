@@ -2,9 +2,12 @@
 .playlab{border-top:2px solid var(--ink)!important}
 .playlab{grid-template-columns:minmax(0,1fr)}
 .playbar{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}
+/* six ways to use a playground: on a narrower screen they have a row of their own, also before two cases are compared, so that the figure stays where it is */
+@media (min-width:700px) and (max-width:1420px){.playbar.many::before{content:'';flex-basis:100%;height:0;margin-top:-8px;order:1}.playbar.many .playrun{order:2}}
 .playbar .seg button{white-space:nowrap;padding:7px 12px}
 .playrun{display:flex;flex-wrap:wrap;gap:6px}
 .playsay{border-left:4px solid var(--accent);background:color-mix(in srgb,var(--accent) 6%,transparent);padding:8px 14px;font-size:16px;display:flex;flex-direction:column;gap:8px;min-height:58px;justify-content:center}
+.playsay .source{margin:0}.playsay .found:focus{outline:none}
 .playsay .acts{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .playsay .acts .nav{margin-left:auto;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .playsay .acts .mini{background:var(--bg)}
@@ -12,12 +15,18 @@
 .playsay .mini.go:hover{border-color:var(--accent);background:var(--accent)}
 .playsay .mini.yes{border-color:var(--ok);color:var(--ok);font-weight:600;opacity:1}
 .playsay .mini.no{border-color:var(--bad);color:var(--bad);text-decoration:line-through;opacity:1}
-.playsay .mini:disabled{cursor:default}
+.playsay .mini:disabled{cursor:default}.playsay .mini.go:disabled{opacity:.4;border-color:var(--ink);background:var(--ink)}
 .playsay .mini[aria-current=true]{border-color:var(--accent);color:var(--accent);font-weight:600}
 /* the goals of a challenge */
-.playsay .goals{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:3px;font-size:15.5px}.playsay .goals li{display:grid;grid-template-columns:20px minmax(0,auto) auto;justify-content:start;gap:0 8px;align-items:baseline}
-.playsay .goals .is{font-family:var(--f-num);color:var(--muted)}.playsay .goals .met .mark,.playsay .goals .met .is{color:var(--ok);font-weight:600}.playsay .end:empty{display:none}
+:is(.playsay,.told) .goals{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:3px;font-size:15.5px}:is(.playsay,.told) .goals li{display:grid;grid-template-columns:20px minmax(0,auto) auto;justify-content:start;gap:0 8px;align-items:baseline}
+.playsay .goals .is{font-family:var(--f-num);color:var(--muted)}:is(.playsay,.told) .goals .met .mark,.playsay .goals .met .is{color:var(--ok);font-weight:600}.playsay .end:empty{display:none}
 .playctl .given{opacity:.62}.playctl .given label::after{content:" (given)"}
+/* the axes in which a curve is drawn before it is shown */
+.desk{display:flex;flex-direction:column;gap:10px;min-width:0}.desk>div{min-width:0}.sheet-svg{display:block;width:min(100%,max(300px,calc((100vh - 90px)*var(--shape))));margin:0 auto;height:auto;touch-action:none;cursor:crosshair;user-select:none;-webkit-user-select:none}.sheet-svg.done{touch-action:auto;cursor:default}.sheet-svg .paper{fill:var(--soft)}.sheet-svg .halo{fill:var(--ink);paint-order:stroke;stroke:var(--soft);stroke-width:8px;stroke-linejoin:round}
+.sheet-svg :is(.mine,.model) polyline{fill:none;stroke-width:6;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}.sheet-svg .mine polyline{stroke:var(--exp);stroke-width:3px}.sheet-svg .mine circle{fill:var(--exp)}.sheet-svg .mine .gap{stroke-dasharray:3 7;stroke-width:2px}.sheet-svg .model polyline{stroke:var(--accent);stroke-width:3.5px}
+.sheet-svg .before{fill:none;stroke:var(--mach);stroke-width:2.5px;stroke-dasharray:7 7;vector-effect:non-scaling-stroke}
+.sheet-svg .cursor circle{fill:none;stroke:var(--accent);stroke-width:4}.sheet-svg .cursor path{stroke:var(--accent);stroke-width:1.5}.sheet-svg .model .runs{vector-effect:none;stroke-width:6;stroke-dasharray:1;animation:runs 1.2s ease-in-out}@keyframes runs{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.told{display:flex;flex-direction:column;gap:8px;font-size:16px;scroll-margin-bottom:14px}.told:empty{display:none}.told p{margin:0}.told .acts{display:flex;flex-wrap:wrap;gap:6px}.told .mini.go{border-color:var(--ink);background:var(--ink);color:var(--panel);font-weight:600}
 .stage{position:relative;min-width:0;cursor:crosshair}
 .fig .stage svg{min-width:0}
 .stage svg text{white-space:pre;user-select:none;-webkit-user-select:none}
@@ -37,7 +46,7 @@
 .partlist{display:flex;flex-direction:column;gap:5px}.partlist .head{font-size:14px;font-weight:600}.partlist .part{display:grid;grid-template-columns:minmax(0,1fr) 34px;gap:4px}.partlist .part .mini:first-child{text-align:left;display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 8px}.partlist .part .mini[aria-pressed=true]{background:var(--soft);color:var(--ink);border-color:var(--accent);box-shadow:inset 3px 0 0 var(--accent)}
 .partbar{position:absolute;z-index:2;display:flex;align-items:center;gap:7px;white-space:nowrap;background:var(--panel);border:1px solid var(--ink);border-top:3px solid var(--accent);padding:5px 8px;font-size:15px;box-shadow:0 4px 14px rgb(0 0 0/.14);cursor:default}.partbar[hidden],.partghost[hidden],.playctl .ctl[hidden]{display:none}
 .partbar input{width:110px;accent-color:var(--accent)}.partbar .num{font-family:var(--f-num);min-width:78px;text-align:right}.partghost{position:fixed;z-index:9;transform:translate(-50%,-50%);pointer-events:none;background:var(--panel);border:2px solid var(--accent);padding:3px 9px;font-size:15px;font-weight:600}
-@media (max-width:699px){.partbar input{display:none}}
+@media (max-width:699px){.partbar input{display:none}.playbar .seg{flex-wrap:wrap}.playbar .seg:has(button:nth-child(5)) button{padding:7px 6px;font-size:13px}}
 .playctl{display:flex;flex-direction:column;gap:14px}
 .playctl .ctl label{display:block}
 .playctl .ctl input[type=text]{width:100%;font-family:var(--f-num);font-size:15px;padding:5px 6px;border:1px solid var(--mach);border-radius:0;background:var(--soft);color:var(--ink)}

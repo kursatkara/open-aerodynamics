@@ -3,6 +3,10 @@
   "missing": "The boundary layers of the tunnel, its losses, the blockage by the model and the turbulence of the stream are left out. A real tunnel is calibrated with a Pitot tube.",
   "compared": "The tunnel itself is not compared with a measurement. The panel method behind the lift is compared with measured lift and pressures of the NACA 0012 in [[Thin Airfoil Theory|thin-airfoil-theory#n-data]] and [[Panel Methods|panel-methods#n-data]]. "
  },
+ "standard-atmosphere": {
+  "missing": "Weather, wind, humidity and seasons are left out. On a real day the difference from the standard changes with altitude, and the pressure at sea level is not standard either. Above 80 km the composition of the air begins to change; this lowers the temperature by less than 0.1 K here. The airspeeds do not contain the error of a Pitot tube at high Mach numbers.",
+  "compared": "The model is compared with the values of the U.S. Standard Atmosphere, 1976, at the borders of its layers, as a separate program gives them. Pressure, density and mean free path agree to four digits. It is not compared with a balloon sounding. The equations are derived in [[Similarity and the Atmosphere|similarity-and-atmosphere#n-atmosphere]]."
+ },
  "pitot-tube-venturi": {
   "missing": "Friction, the boundary layers in the duct, separation behind the throat and the misalignment of the tube are left out. The Mach number in the throat is shown, because at more than about 0.3 the density of the air changes too much for this theory.",
   "compared": "Not compared with a measurement. The relations are those of Bernoulli and of mass conservation. A real Venturi tube needs a discharge coefficient from a calibration."
@@ -13,7 +17,7 @@
  },
  "lifting-cylinder": {
   "missing": "A real cylinder separates, has a large drag, and gets only a part of this lift when it rotates. How much circulation a rotation makes is not part of this theory.",
-  "compared": "Not compared with a measurement. The section explains [[why the drag is zero here and large in reality|lifting-cylinder#n-paradox]]."
+  "compared": "Without circulation the pressures can be compared here with [[a test of a real cylinder|#measured]]: they agree near the front only. With circulation nothing is compared with a measurement. The section explains [[why the drag is zero here and large in reality|lifting-cylinder#n-paradox]]."
  },
  "airfoil-forces": {
   "missing": "Friction and transition are left out. The small drag that remains is an error of the panels: in this theory it is zero. At large angles a real airfoil stalls.",
@@ -25,19 +29,19 @@
  },
  "thin-airfoil-theory": {
   "missing": "Both methods leave out friction, so the flap keeps its full effect here, while a real one loses a part of it when the flow separates at its hinge.",
-  "compared": "For the NACA 0012 the section compares [[thin airfoil theory, a panel method and a wind-tunnel test|thin-airfoil-theory#n-data]]. Cambered airfoils and flaps are not compared with a measurement."
+  "compared": "For the NACA 0012 the lift of both methods is compared with a wind-tunnel test, [[here|#measured]] and [[in the section|thin-airfoil-theory#n-data]]. Cambered airfoils and flaps are not compared with a measurement."
  },
  "panel-method": {
   "missing": "The lift is that of ideal flow, too high by the share that the boundary layers take away. Stall is not predicted. The marks for transition and separation are for a Reynolds number of 3 million.",
-  "compared": "Computed pressures of the NACA 0012 are compared with [[a wind-tunnel test|panel-methods#n-data]]. Shapes that you draw are not compared with a measurement."
+  "compared": "Computed pressures of the NACA 0012 are compared with a wind-tunnel test, [[here|#measured]] and [[in the section|panel-methods#n-data]]. Shapes that you draw are not compared with a measurement."
  },
  "boundary-layer": {
   "missing": "Laminar separation bubbles, roughness and the return of the layer on the outer flow are left out, so lift and drag near stall are beyond it. The drag is meant for attached flow.",
-  "compared": "For the NACA 0012 the section compares [[the computed drag with a wind-tunnel test|real-airfoils#n-data]]. The plate and the cylinder are not compared with a measurement here."
+  "compared": "The friction on the plate can be compared here with [[direct measurements|#measured]], laminar and turbulent. For the NACA 0012 the section compares [[the computed drag with a wind-tunnel test|real-airfoils#n-data]]. The cylinder is not compared with a measurement here."
  },
  "flat-plate": {
   "missing": "The first millimeter at the leading edge, the end of the plate and its side edges are left out. So are friction heating, natural convection and any change of viscosity with temperature. The formula for the drag counts friction only.",
-  "compared": "Not compared with a measurement here. The section names [[direct measurements of the friction|flat-plate-incompressible#n-results]] that agree with this solution, and it compares the drag of short plates with [[solutions of the full equations|flat-plate-incompressible#n-edges]]."
+  "compared": "The friction can be compared here with [[direct measurements|#measured]] for Re_x from 63,000 to 605,000. The profiles and the heat flux are not compared with a measurement. The section compares the drag of short plates with [[solutions of the full equations|flat-plate-incompressible#n-edges]]."
  },
  "high-speed-plate": {
   "missing": "The shock at the leading edge, the return of the thick layer on the pressure, transition, and all effects of hot air beyond a constant heat capacity are left out. Below about 110 K some codes use another law for the viscosity than this figure.",
@@ -45,11 +49,11 @@
  },
  "viscous-airfoil": {
   "missing": "The flow is two-dimensional and incompressible. The calculation tends to separate too late, so near stall lift is too high. It stops where it finds no solution, and that is not a prediction of stall.",
-  "compared": "For the NACA 0012 the section compares [[computed lift and drag with a wind-tunnel test|viscous-inviscid-coupling#n-results]]. The cambered airfoils are not compared with a measurement."
+  "compared": "For the NACA 0012 computed lift and drag are compared with a wind-tunnel test, [[here|#measured]] and [[in the section|viscous-inviscid-coupling#n-results]]. The cambered airfoils are not compared with a measurement."
  },
  "finite-wing": {
   "missing": "Fuselage, sweep, compressibility and the drag of the sections are left out. A real section loses lift to its boundary layer and stalls, so the lift slope is a little too high.",
-  "compared": "Not compared with a measurement. The solution is checked against the exact one for elliptic loading."
+  "compared": "The lift along the span can be compared here with [[a test of a rectangular wing|#measured]]. The induced drag and tapered or twisted wings are not compared with a measurement. The solution is checked against the exact one for elliptic loading."
  },
  "climb-cruise-glide": {
   "missing": "Takeoff, landing, flaps, turns and changes of speed are left out. The propeller always has the best blade angle, and without power it has no drag; a light airplane with fixed blades climbs more slowly and glides less far. A longer span does not make this airplane heavier, and near stall a real polar rises faster than the parabola.",
@@ -73,7 +77,7 @@
  },
  "converging-diverging-nozzle": {
   "missing": "Friction and heat loss are left out. In a real nozzle a shock inside separates the boundary layer, and so does an exit pressure far below the back pressure. The figure then shows a warning.",
-  "compared": "Not compared with a measurement. It is the exact solution of the one-dimensional equations."
+  "compared": "The pressures on the wall can be compared here with [[three tests of a nozzle|#measured]] at different back pressures. Two of them show where the theory fails: the flow separates inside the nozzle. Otherwise it is the exact solution of the one-dimensional equations."
  },
  "supersonic-wind-tunnel": {
   "missing": "Friction, the boundary layers and the reflection of waves from the walls are left out. All of them raise the pressure ratio that is needed.",
@@ -137,7 +141,7 @@
  },
  "atmospheric-entry": {
   "missing": "Radiation from the hot gas, ablation of the heat shield, wind and changes of the drag coefficient are left out. At high speed and with a large nose, radiation can be larger than convection, and the figure then shows a warning.",
-  "compared": "Not compared with a measurement. The figure compares the integrated path with the theory of Allen and Eggers for a straight one."
+  "compared": "Speed and deceleration can be compared here with [[the flight of the capsule Fire II|#measured]], as NASA derived it from radar and the measured density of the air. The heating is not compared with a measurement. The figure also shows the theory of Allen and Eggers for a straight path."
  },
  "capsule-shapes": {
   "missing": "The boundary layer, the wake and the subsonic flow between shock and heat shield are left out. The theory is meant for high Mach numbers.",

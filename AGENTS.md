@@ -15,12 +15,13 @@ For people and AI agents who edit this repository.
   A parameter that counts something (points, modes, blades) is written `whole(num(...))`, so that a typed fraction is rounded.
 - `src/looks.json`: the designs a reader can choose, each with light and dark colors. `build.js` turns them into CSS. `look.js` is the panel "Appearance" in the top bar of every page
   (`Look.now` is the choice); `src/templates/look-notes.html` is the part of it that only the sections have.
-- `src/shared/`: `ink.js` (pen, other tools and storage), `insert.js` (dialogs for figures, equations and pictures), `aero.js` (the computed aerodynamics figures of the toolbox), `eq.js` (its list of equations, and LaTeX to outlines), `export.js` (PDFs with marks), `answer.js` (reads a typed answer), `reader.js` (the page around them), `fig.js` (figures),
+- `src/shared/`: `ink.js` (pen, other tools and storage), `insert.js` (dialogs for figures, equations and pictures), `aero.js` (the computed aerodynamics figures of the toolbox), `eq.js` (its list of equations, and LaTeX to outlines), `export.js` (PDFs with marks), `answer.js` (reads a typed answer), `draw.js` (axes in which a reader draws a guess), `reader.js` (the page around them), `fig.js` (figures),
   `style.css`, `nav.js` (list of topics, search, on every page), the home page (`home.js`, `home.css`, `flowmap.js`, `thumbs.js`), and the flow models: `entry.js` (entry paths, Newtonian forces and pitching motion of capsules), `airfoil.js` (thin airfoil theory, panel method, Joukowski airfoil), `potential.js` (cylinder, vortices),
   `unsteady.js` (oscillating airfoils, gusts, a vortex method in time, dynamic stall), `sound.js` (point sources, rotating forces),
   `control.js` (boundary layer with suction, jet flap, wake oscillator),
   `boundary.js` (boundary layers), `plate.js` (laminar flat plates with constant density and at high speed, a marching solver for grid studies) and `plates.js` (parts of their two playgrounds), `stability.js` (waves in laminar layers), `viscous.js` (panel method coupled with integral boundary layers), `polars.js` (its results, written by
   `tools/make-polars.js` in about three minutes), `layers.js` (parts of two playgrounds),
+  `atmosphere.js` (the standard atmosphere of 1976 up to 84.852 km, also for warmer and colder days, `ATM.day`),
   `flight.js` (drag of an airplane from its parts, glide, climb, ceiling, range, an airliner in cruise),
   `rotor.js` (momentum theory, blade elements and vortex ring wakes of rotors), `drone.js` (gusts, hover, routes, Weibull statistics),
   `ship.js` (flow over a step and over a ship deck, written by the codes in `tools/ship/`, see the README there),
@@ -87,7 +88,7 @@ For people and AI agents who edit this repository.
   giscus.app before a reader opens the panel. `talk` in `check-finding.js` tests it with a stand-in.
 - Every page holds a hash of itself (`<meta name="build">`), and `docs/pages.json` has them all. A page that stays open compares the two (`theme.js`: after 4 s, every 15 minutes, and when the
   reader comes back to it) and offers to reload. It never reloads by itself. `fresh` in `check-finding.js` tests it.
-- `version` in `site.json` and `CITATION.cff` name the same release. Change both.
+- `version` in `site.json` and `CITATION.cff` name the same release. Change both. Then run `python3 tools/make-notebook.py credit`, which writes the version into the notebooks, and `npm run build`.
 - `progress.js` keeps solved problems and finished sections under `oa-progress`, the page read last under `oa-last` (the line “Continue” on the home page) and the path opened last under `oa-path`.
   The links before and after a section follow that path (`ways` in `build.js`, `data-ways` on the page). Without it they follow the first path that has the section, or else the topic. The study time is an estimate (`hours` in `build.js`).
 - On a phone the figure of a playground fits the screen, and `enlarge` in `playground.js` draws its labels larger where there is room.
@@ -133,7 +134,7 @@ For people and AI agents who edit this repository.
   drawings in proportion). Values at a limit are computed, never typed as a rounded number. A largest value in one record is not a safety limit: say so.
 - Under every playground stands its text: the model line of `terms()`, what it leaves out and what it was compared with (`src/playgrounds/text.json`,
   both needed, `[[words|section#page]]` makes a link), and the results with the first values, which `build.js` computes with `figure.js` itself. Never type a
-  result there. Only say "compared with a measurement" where a section of the site shows the comparison.
+  result there. Only say "compared with a measurement" where the playground (`measured`) or a section of the site shows the comparison.
 - `limits: [{ when(v, f), say }]` in `Play.add` warns when the present values pass a limit of the theory. A fixed sentence in the result is not a warning.
 - `challenge` in `play` (format at the top of `figures.js`) is a task with goals. Ten playgrounds have one; the button "Challenge" appears by itself. The goals are
   read from the numbers of the model in `f.out`. A good one needs an idea and not only a slider at its end, has more than one way to it, and its explanation says why it works. Its solution
@@ -149,6 +150,15 @@ For people and AI agents who edit this repository.
   (format at the top of `figures.js`); a new playground that plots a curve saves it. The first lines, with `#`, name the playground, the settings, the model and the address, and every column has its unit in its name.
   **Do not rename a file or a column after it is published**: readers’ scripts use the names. Never save what a playground asks the reader to guess. `check-playgrounds.js` reads all files; its list `FILES` calculates results of
   the page again from the saved numbers (an integral, a conservation law, a sum). A new table gets a line there where such a relation exists.
+- `draw` in `play` (format at the top of `figures.js`) is a curve that the reader draws before the computed one is shown. The button "Draw a guess" appears by itself, `<slug>.html#draw` opens the task, and
+  `draw.js` makes the axes and takes the drawing (mouse, finger, pen, arrow keys). The curve comes from the functions of the playground, so it is the one of the figure. `look` names two or three features that the
+  computed curve has; `ok` tests the drawing for them, generously: a feature is a peak at about the right place, not a value. Choose a curve with a surprise in it, such as a jump or a peak that most do not expect, and say in `then`
+  why it is there. `sketch` in `check-playgrounds.js` tests that each feature is true for the computed curve and that a level line has at most one, and draws with the mouse, the keys and a finger.
+- `measured` in `play` (format at the top of `figures.js`) lays published measurements over the computed curves. The button "Measured points" appears by itself, and `<slug>.html#measured` (`#measured-2` for the second
+  test) opens it. The numbers stand in `src/shared/measured.js` with report, link, conditions and how they were read: a table, a graph digitized by others, or a graph that we read. Copy numbers only from a source that was opened,
+  and never round or shift them. The points are shown only with the values of the test (`like`); leave out of `like` what the reader should vary, such as transition or the number of panels. `then` says where the model fails and why,
+  with computed numbers. A result that others calculated from a flight or a test is not called a measurement without saying so (Fire II). `src/playgrounds/text.json` names the comparison with `[[words|#measured]]`; the build
+  asks for it. In `check-playgrounds.js`, `ROWS` replaces the measured values by those of the saved curve and tests that every point then lies on the curve, `SAYS` calculates numbers of the explanations again: a new test needs a line in `ROWS`.
 - `parts` in `play` (format at the top of `figures.js`) lets readers add, move, change and delete parts in the figure itself: buttons above it, a bar beside the chosen part, a list among the controls.
   The Potential Flow Builder has it. The parameters behind it stay in the address. `path(v, set)` in `play` says how a tutorial step gets from one state to the next.
 - During a tutorial step or a run no value may jump back and forth between frames, or the figure flickers, and the figure may not move on the page from step to step (`room` in
@@ -199,6 +209,8 @@ For people and AI agents who edit this repository.
 - What is kept beside marks (`+values`, `+pages`) comes together entry by entry with what another tab or a backup holds: the later change of each
   answer, figure or page counts (`Ink.merges` in `reader.js`). A new thing to keep needs its time in `at`. `check-keep.js` tests this.
 - Names in storage begin with `oa-` or `open-aerodynamics`: other sites share the address github.io.
+- `tools/credit.js` puts the credit on the PDFs when they are printed: one line on every page and slide, and the reference with the license on the last page of the notes. The website
+  itself does not change. `credit` in `make-notebook.py` writes the same as the last cell of every notebook. The wording is the same in both: change both.
 - The PDFs are made at build time. `docs/assets/<slug>.map.json` says where each block is in them, and `export.js` lays marks over them.
 - Leave at least 22 units free at the bottom of a page, because Safari breaks some lines elsewhere (`check-pages.js` tests this).
 

@@ -86,7 +86,7 @@
           "level": "Undergraduate, with two graduate pages",
           "summary": "When a model in a tunnel tells the truth about an airplane, and what the air is like where the airplane flies.",
           "description": "Dimensional analysis, Reynolds and Mach numbers, and the standard atmosphere: notes and slides to write on, live figures, practice problems with worked solutions and a Colab notebook. Buckingham’s theorem, pressure and density altitude, equivalent airspeed, and cryogenic wind tunnels.",
-          "playground": "low-speed-wind-tunnel",
+          "playground": "standard-atmosphere",
           "figure": "atmos",
           "notebook": "notebooks/similarity-and-atmosphere.ipynb",
           "scripts": [
@@ -1713,6 +1713,17 @@
       ]
     },
     {
+      "slug": "standard-atmosphere",
+      "title": "Standard Atmosphere",
+      "summary": "Climb to 85 km on a cold or a hot day. See temperature, pressure, density, speed of sound and viscosity change, what an altimeter shows, and how fast an airplane has to fly.",
+      "description": "Interactive U.S. Standard Atmosphere, 1976, up to 85 km: temperature, pressure, density, speed of sound, viscosity and mean free path at any altitude, warmer and colder days, pressure and density altitude, and true and equivalent airspeed.",
+      "image_alt": "Temperature, pressure, density, speed of sound and viscosity of the air against altitude up to 85 km, and a table with the state of the air, the altitudes and the airspeeds",
+      "section": "similarity-and-atmosphere",
+      "scripts": [
+        "atmosphere.js"
+      ]
+    },
+    {
       "slug": "pitot-tube-venturi",
       "title": "Pitot Tube and Venturi",
       "summary": "Measure the speed of air from a pressure difference. Move a Pitot-static tube along a duct, narrow the throat, and read two water manometers.",
@@ -1734,7 +1745,10 @@
       "summary": "Give a cylinder circulation and drag its stagnation points. See the pressure on the surface change and the lift grow, while the drag stays zero.",
       "description": "Interactive lifting flow over a circular cylinder: streamlines, stagnation points on and off the surface, the pressure coefficient around the cylinder and the lift from the Kutta-Joukowski theorem for any circulation, free stream and radius.",
       "image_alt": "Circular cylinder with circulation, its streamlines, stagnation points and pressure arrows, the pressure coefficient around the surface, the height of the stagnation point against circulation and a table of values",
-      "section": "lifting-cylinder"
+      "section": "lifting-cylinder",
+      "scripts": [
+        "measured.js"
+      ]
     },
     {
       "slug": "airfoil-forces",
@@ -1758,7 +1772,11 @@
       "summary": "Bend a camber line and turn a flap. Read lift and moment from the coefficients A₀, A₁ and A₂, and check them against a panel method.",
       "description": "Interactive thin airfoil theory: drag the camber line of a NACA 4-digit airfoil and a plain flap, and compare lift, moment and center of pressure with a vortex panel method.",
       "image_alt": "Airfoil with its camber line and vortex sheet, the load along the chord from thin airfoil theory and from a panel method, two lift curves and a table with the coefficients",
-      "section": "thin-airfoil-theory"
+      "section": "thin-airfoil-theory",
+      "scripts": [
+        "ladson.js",
+        "measured.js"
+      ]
     },
     {
       "slug": "panel-method",
@@ -1769,7 +1787,8 @@
       "section": "panel-methods",
       "scripts": [
         "boundary.js",
-        "layers.js"
+        "layers.js",
+        "measured.js"
       ]
     },
     {
@@ -1781,7 +1800,8 @@
       "section": "real-airfoils",
       "scripts": [
         "boundary.js",
-        "layers.js"
+        "layers.js",
+        "measured.js"
       ],
       "part": 5
     },
@@ -1794,7 +1814,8 @@
       "section": "flat-plate-incompressible",
       "scripts": [
         "plate.js",
-        "plates.js"
+        "plates.js",
+        "measured.js"
       ]
     },
     {
@@ -1817,14 +1838,17 @@
       "image_alt": "Airfoil with laminar and turbulent layers, its pressure distribution, drag polar and lift curve",
       "section": "viscous-inviscid-coupling",
       "scripts": [
-        "polars.js"
+        "polars.js",
+        "ladson.js",
+        "measured.js"
       ]
     },
     {
       "slug": "finite-wing",
       "title": "Finite Wing",
       "scripts": [
-        "wing.js"
+        "wing.js",
+        "measured.js"
       ],
       "summary": "Change the aspect ratio, taper and twist, and watch the lift along the span, the downwash and the induced drag.",
       "description": "Interactive finite wing by Prandtl’s lifting-line theory: circulation, section lift and induced angle along the span, the flow in the wake, and induced drag for tapered, twisted and elliptic wings.",
@@ -1900,7 +1924,8 @@
       "section": "nozzles-and-wind-tunnels",
       "scripts": [
         "gas.js",
-        "gas-names.js"
+        "gas-names.js",
+        "measured.js"
       ]
     },
     {
@@ -2097,7 +2122,8 @@
       "image_alt": "Altitude against speed of an entering capsule, its deceleration and heating against altitude, and a table with peak values",
       "section": "ballistic-entry",
       "scripts": [
-        "entry.js"
+        "entry.js",
+        "measured.js"
       ]
     },
     {
@@ -2694,8 +2720,8 @@
   ],
   "comments": { "repoId": "R_kgDOWh9hxA", "category": "Q&A", "categoryId": "DIC_kwDOWh9hxM4DOf_h" },
   "version": [
-    "1.0.0",
-    "2026-12-26"
+    "1.1.0",
+    "2026-12-28"
   ],
   "bridges": [
     {

@@ -4,8 +4,10 @@ that fails stops here.
 
     pip install nbformat nbclient ipykernel numpy scipy sympy matplotlib
     python3 tools/make-notebook.py [section ...]      without a name: all of them
+    python3 tools/make-notebook.py credit             writes only the last cell of all of them anew, after a change of the version
 """
 import importlib.metadata as im
+import json
 import pathlib
 import sys
 
@@ -13,6 +15,18 @@ import nbformat
 from nbclient import NotebookClient
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+SITE = json.loads((ROOT / "src" / "site.json").read_text(encoding="utf-8"))
+
+
+def credit(slug):
+    """The last cell of every notebook: how to cite it, and the licenses."""
+    title = next(s["title"] for p in SITE["parts"] for s in p.get("sections", []) if s["slug"] == slug)
+    number, day = SITE["version"][:2]
+    return f"""---
+
+**To cite:** Kara, Kursat. “{title},” Python notebook. In *{SITE["name"]}*, version {number}, {day[:4]}. {SITE["base"]}learn/{slug}.html
+
+**License:** text and figures [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), code [MIT]({SITE["repo"]}/blob/{SITE["branch"]}/LICENSE), unless a credit says otherwise. You may share and adapt them if you give credit, link to the license and say what you changed."""
 
 
 def make(source):
@@ -25,6 +39,7 @@ def make(source):
         cells.append(nbformat.v4.new_code_cell(text.strip("\n")))
 
     exec(compile(source.read_text(encoding="utf-8"), str(source), "exec"), {"md": md, "code": code, "ROOT": ROOT})
+    md(credit(source.stem))
     nb = nbformat.v4.new_notebook(cells=cells, metadata={
         "kernelspec": {"display_name": "Python 3", "language": "python", "name": "python3"},
         "language_info": {"name": "python"}, "colab": {"provenance": [], "toc_visible": True}})
@@ -42,6 +57,18 @@ def make(source):
     print("written and run:", out.relative_to(ROOT), len(nb.cells), "cells")
 
 
+def recredit(slug):
+    """Only the last cell; nothing is run, so the results in the notebook stay as they are."""
+    out = ROOT / "notebooks" / (slug + ".ipynb")
+    nb = nbformat.read(out, as_version=4)
+    if "**To cite:**" not in nb.cells[-1].source:
+        raise SystemExit(f"{out.name}: the last cell is not the credit")
+    nb.cells[-1].source = credit(slug)
+    nbformat.write(nb, out)
+
+
 for source in sorted((ROOT / "tools" / "notebooks").glob("*.py")):
-    if len(sys.argv) < 2 or source.stem in sys.argv[1:]:
+    if sys.argv[1:] == ["credit"]:
+        recredit(source.stem)
+    elif len(sys.argv) < 2 or source.stem in sys.argv[1:]:
         make(source)

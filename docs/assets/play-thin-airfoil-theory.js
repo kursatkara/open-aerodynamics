@@ -15,6 +15,17 @@
      steps    questions: { name, ask, pick, right, wrong, from, set, then, vs }; pick = the guesses, right = the number of the right one,
               wrong = { number: words }, the reply to each other guess: when it would be right, or which idea leads to it. The words of then follow it,
               from = the values it begins with, set = the values that show the answer, vs = true to keep the first values as case A
+     draw     curves that the reader draws before seeing them: { name, ask, set, x, y, up, curve, given, look, then }; set = the values of the case, so that the
+              figure shows the same curve afterward, x and y = [from, to, name with unit, ticks], where a tick is a number or [number, text] and from may be the larger
+              one, up = true when x is a height and runs upward, curve(v) = [[x, y], ...] from the model, with rising x and all inside the axes,
+              given = [[x, text, side, up or down]] the points that are shown beforehand, look = two or three sentences { say, ok(g, t) } that are true for
+              the computed curve; ok() tests the drawing g (at(x), max, maxAt, min, minAt, mean(a, b); t = the same of the computed curve),
+              generously, since nobody draws to scale, then = the explanation, words or (t, v) => words with computed numbers; before(v) = a curve that is shown at the start, dashed
+     measured published measurements to compare with: { data, set, like, ask, then }; data = an entry of measured.js: { id, who, link, what, read, cols, rows },
+              set = the values that belong to the test, like = the names of those that have to stay, since the points hold for them alone; the others are free,
+              so that the reader can look for what brings the curve closer. ask = where to look, then(v, f) = what the comparison shows, with computed
+              numbers. The page puts the points on the figure in the mode "Measured points". The values then hold test = the number of the comparison, and
+              make() finds the entry in f.test as long as the values fit, and draws it with f.points()
      lesson   the steps of the tutorial: { say, set, from, vs }
      runs     what the buttons play: { name, path(v) } gives [{ set, s }], values to go to and in how many seconds
      glide    the only values that a question or the tutorial changes little by little; the others are then set at once
@@ -49,6 +60,8 @@
               rows() = the numbers, one list for each row, about = a sentence or a list of them on symbols and signs, where the names do not say it.
               The file is <id>-<name>.csv. The name of the playground, the values of the case, the model line and the address of the case stand at the top,
               each after a #. Values are written with eight figures. A curve belongs in it as it is calculated, not as it is cut at the limits of an axis
+     f.points(P, points, { key: [x, y, text], size, c })     measured values as open circles on the axes P; those outside the axes are left out. key = the place of the
+              words that name them, 'Measured' unless given. Use it for measurements only, never for values of a model. A curve and its points share one scale
      f.data = [{ name, label, file, about, cols, rows }]   the same where a playground writes its own file name and first lines
      v.ref = the values of a second case, drawn in gray behind the one of v, with v.tag = 'A' or 'B' for the one of v
 
@@ -224,6 +237,11 @@ const Play = (function () {
       h.forEach(q => this.line(q, { w: 2.5, c: GRAY })); return this;
     }
     key(x, y, rows) { rows.forEach(([t, o], i) => this.line([[x, y + i * 40], [x + 56, y + i * 40]], o).text(x + 70, y + i * 40, t, { at: 0, size: 26, c: o.c })); return this; }
+    // measured values: open circles, the same in every figure. They lie over the curves
+    points(P, l, { key, size = 8, c = K } = {}) {
+      const [x, y, w, h] = P.box, put = q => { const p = range(17, i => [q[0] + size * cos(i * PI / 8), q[1] + size * sin(i * PI / 8)]); this.m.push({ pts: p, c: 'bg', w: 0.1, area: true, key: 'measured' }, { pts: p, c, w: 3, key: 'measured', at: q }); };
+      l.map(q => P(...q)).filter(q => q[0] > x - 1 && q[0] < x + w + 1 && q[1] > y - 1 && q[1] < y + h + 1).forEach(put); if (key) { put([key[0], key[1]]); delete this.m[this.m.length - 1].at; this.text(key[0] + size + 10, key[1], key[2] || 'Measured', { at: 0, size: 24, c, halo: true }); } return this;
+    }
     box(p, o) { return this.line([...p, p[0]], { w: 3, dash: 'dash', c: ORANGE, ...o }); }   // a control volume
     // axes with ticks; returns the function from values to slide units
     axes({ x, y, w, h, xr, yr, xt = [], yt = [], xl, yl, dx = 1, dy = 1, zero, grid, base }) {
@@ -300,6 +318,9 @@ const Play = (function () {
       rows: () => all.flatMap(([k, v, f]) => { let g = f; if (!g) { g = new Fig(); const w = { ...v }; t.make(g, w); } return [...settings(t, v).map(q => [k, 'setting', ...q]), ...g.facts.map(([n, x]) => [k, 'result', n.trim(), ...parted(x)])]; }) };
   }
 
+  // The points of a test as a file, with their source and without the values of the model
+  const tested = (t, d) => ({ name: 'measured', label: 'Measured points', file: `${t.id}-measured-${d.id}`, about: [`Playground: ${t.name}`, `Measured: ${d.who}`, `Test: ${d.what}`, d.read, `Source: ${d.link}`], cols: d.cols, rows: () => d.rows });
+
   // held: how far the axes reached before, see reach(). Gives the marks, a note, the values used and how far the axes reach now.
   function build(id, values, widthOf, held) {
     if (widthOf) measure = widthOf;
@@ -311,9 +332,12 @@ const Play = (function () {
       }); return v;
     }, v = read(values);
     if (t.play && values && values.ref) { v.ref = read(values.ref); v.tag = values.tag === 'A' ? 'A' : 'B'; }      // a second case, to compare with
-    const f = new Fig(held), note = t.make(f, v), warn = (t.limits || []).filter(l => l.when(v, f)).map(l => (typeof l.say === 'function' ? l.say(v, f) : l.say));
+    // the test whose points belong on the figure: f.test. off = the labels of the values that no longer fit it
+    const test = t.play && t.play.measured && values && t.play.measured[values.test - 1], off = test ? test.like.filter(k => (typeof v[k] === 'number' ? abs(v[k] - test.set[k]) > 1e-6 : v[k] !== test.set[k])) : []; if (test) v.test = values.test;
+    const f = new Fig(held); f.test = test && !off.length ? test : null; const note = t.make(f, v), warn = (t.limits || []).filter(l => l.when(v, f)).map(l => (typeof l.say === 'function' ? l.say(v, f) : l.say));
     const fields = (f.fields || []).map(q => { const p = t.params.find(p => p.name === q.name); return { lo: p.lo, hi: p.hi, step: p.step, whole: p.whole, value: v[q.name], set: x => ({ [q.name]: x }), ...q }; });
-    return { marks: f.m, note, v, held: f.next, flow: f.flow, tip: f.tip, handles: f.handles, facts: f.facts, model: f.model, warn, goals: t.play && t.play.challenge ? t.play.challenge.goals(v, f) : [], fields, data: [results(t, v, f), ...f.data.map(d => ({ file: `${id}-${d.name}`, about: [...head(t, v, f), ...(d.more || [])], ...d }))], parts: f.parts };
+    return { marks: f.m, note, v, held: f.next, flow: f.flow, tip: f.tip, handles: f.handles, facts: f.facts, model: f.model, warn, goals: t.play && t.play.challenge ? t.play.challenge.goals(v, f) : [], fields, data: [results(t, v, f), ...f.data.map(d => ({ file: `${id}-${d.name}`, about: [...head(t, v, f), ...(d.more || [])], ...d })), ...(f.test ? [tested(t, f.test.data)] : [])], parts: f.parts,
+      test: test ? { off: off.map(k => t.params.find(p => p.name === k)).map(p => (p.hidden ? 'the shape' : p.label.replace(/,.*| \(.*/, ''))).filter((x, i, l) => l.indexOf(x) === i), then: () => test.then(v, f) } : null };
   }
   // In place of a figure whose values the theory does not cover: a frame as large as the usual figure, with the values and the reason.
   function refuse(id, values, message, widthOf) {
@@ -446,6 +470,40 @@ const AF=(()=>{
   return {naca,thin,panels,joukowski};
 })();
 
+/* Wind-tunnel test of the NACA 0012: C. L. Ladson, NASA TM 4074 (1988), Reynolds number 6 million, M = 0.15, transition fixed with
+   120 grit, as given by NASA's Turbulence Modeling Resource. [α in degrees, cl, cd] */
+const LADSON = [[-4.01, -0.4466, 0.00843], [-2.12, -0.2425, 0.00789], [-0.01, -0.0120, 0.00811], [2.15, 0.2236, 0.00823], [4.11, 0.4397, 0.00879], [6.01, 0.6487, 0.00842], [8.08, 0.8701, 0.00995], [10.10, 1.0775, 0.01175], [11.23, 1.1849, 0.01248], [12.13, 1.2720, 0.01282], [13.26, 1.3699, 0.01408], [14.30, 1.4571, 0.01628], [15.27, 1.5280, 0.01790], [16.16, 1.5838, 0.02093], [17.24, 1.6347, 0.02519], [18.18, 1.1886, 0.25194], [19.25, 1.1888, 0.28015]];
+
+/* Published measurements that the playgrounds draw over their computed curves (play.measured, see figures.js). Each entry: who = the report, link =
+   where it can be read, what = the test and its conditions, read = how the numbers got here, cols = the names of the columns, rows = the numbers.
+   Never round, smooth or shift a value here. What a value was read from, a table or a printed graph, belongs in read, because it decides how far it can be trusted. */
+const MEASURED = (() => {
+  const NTRS = 'https://ntrs.nasa.gov/citations/', TMR = 'https://tmbwg.github.io/turbmodels/naca0012_val.html';
+  const digitized = 'The numbers were taken from the graph by NASA’s Turbulence Modeling Resource.';
+  const gregory = (alpha, rows) => ({ id: `gregory-${alpha}`, who: 'N. Gregory and C. L. O’Reilly, ARC R&M 3726, 1970', link: TMR, what: `NACA 0012 at α = ${alpha}° in a wind tunnel, Reynolds number 2.88 million, upper surface`, read: digitized, cols: ['x_over_c', 'cp'], rows });
+  // [Re_x / 1000, 1000 c_f]
+  const dhawan = (id, what, rows) => ({ id, who: 'S. Dhawan, NACA Report 1121, 1953, figure 14', link: NTRS + '19930092157', what: `Air along a smooth flat plate, ${what}. A small piece of the wall sits on a balance, so the friction is measured directly`, read: 'We read the points from the printed graph, to about 2%.', cols: ['Re_x', 'c_f'], rows: rows.map(([a, b]) => [a * 1000, +(b / 1000).toFixed(5)]) });
+  // C_p at the taps of nozzle B1, table III(a): x over the length of the diverging part, area over the throat area from the drawing of the nozzle, p/p0
+  const TAPS = [[-0.209, 1.301], [-0.099, 1.124], [0.011, 1.002], [0.077, 1.053], [0.143, 1.107], [0.286, 1.222], [0.429, 1.338], [0.56, 1.444], [0.736, 1.586], [0.89, 1.711]];
+  const mason = (npr, p) => ({ id: `mason-${String(npr).replace('.', '')}`, npr, who: 'M. L. Mason, L. E. Putnam and R. J. Re, NASA TP-1704, 1980, table III', link: NTRS + '19800020749', what: `Air at rest around a nozzle of rectangular section, exit area 1.80 times the throat area, reservoir pressure ${npr} times the pressure outside. Pressure along the middle of the curved wall`, read: 'The pressures are the numbers of the table. We calculated the area at each tap from the drawing of the nozzle.', cols: ['x_over_diverging_length', 'A_over_At', 'p_over_p0'], rows: TAPS.map(([x, A], i) => [x, A, p[i]]) });
+  return {
+    roshko: { id: 'roshko', who: 'A. Roshko, NACA TN 3169, 1954, figure 3', link: NTRS + '19930083869', what: 'Circular cylinder across an air stream, Reynolds number 14,500, one half of the surface', read: 'We read the points from the printed graph, to about 0.03.', cols: ['angle_from_front_deg', 'cp'],
+      rows: [[0, 1], [10, 0.91], [20, 0.65], [30, 0.24], [40, -0.26], [50, -0.72], [60, -1.08], [65, -1.17], [70, -1.21], [75, -1.15], [80, -1.08], [85, -0.99], [90, -0.98], [100, -0.97], [120, -0.97], [140, -0.97], [150, -1.02], [160, -1.04], [180, -1.08]] },
+    gregory0: gregory(0, [[0, 1], [0.00235, 0.848], [0.00496, 0.456], [0.0142, -0.044], [0.0209, -0.175], [0.0474, -0.373], [0.0779, -0.396], [0.0976, -0.419], [0.128, -0.419], [0.15, -0.411], [0.178, -0.403], [0.29, -0.367], [0.322, -0.347], [0.388, -0.308], [0.449, -0.268], [0.514, -0.229], [0.58, -0.19], [0.639, -0.159], [0.704, -0.115], [0.768, -0.065], [0.835, -0.026], [0.896, 0.035], [0.96, 0.098], [1, 0.174]]),
+    gregory10: gregory(10, [[0, -3.664], [0.00218, -5.044], [0.00873, -5.241], [0.0131, -4.671], [0.0175, -4.321], [0.048, -2.743], [0.0742, -2.261], [0.0983, -1.954], [0.124, -1.735], [0.146, -1.559], [0.177, -1.361], [0.288, -1.008], [0.321, -0.942], [0.384, -0.787], [0.448, -0.654], [0.515, -0.543], [0.576, -0.433], [0.638, -0.344], [0.701, -0.255], [0.766, -0.166], [0.832, -0.099], [0.893, -0.01], [0.959, 0.079], [1, 0.124]]),
+    // the rows are those of ladson.js
+    ladson: { id: 'ladson', who: 'C. L. Ladson, NASA TM 4074, 1988', link: TMR, what: 'NACA 0012 in a wind tunnel, Reynolds number 6 million, Mach number 0.15, both boundary layers made turbulent by grit near the nose', read: 'The numbers are those that NASA’s Turbulence Modeling Resource gives.', cols: ['alpha_deg', 'cl', 'cd'] },
+    laminar: dhawan('dhawan-laminar', 'laminar layer, 0.29 m and 0.56 m behind the leading edge', [[63, 2.50], [67, 2.72], [76, 2.20], [78, 2.12], [84, 2.10], [91, 2.27], [98, 2.16], [103, 2.00], [106, 1.76], [108, 2.13], [110, 1.75], [115, 2.13], [118, 1.82], [134, 1.81], [143, 1.63], [163, 1.62], [165, 1.79], [185, 1.52], [186, 1.44], [186, 1.75], [193, 1.53], [205, 1.53], [206, 1.44], [266, 1.33], [254, 1.33], [290, 1.23], [329, 1.20], [369, 1.11], [409, 1.11], [436, 1.07], [507, 0.89], [605, 0.87]]),
+    turbulent: dhawan('dhawan-turbulent', 'layer made turbulent at the leading edge, 0.56 m behind it', [[225, 4.71], [254, 4.63], [282, 4.55], [308, 4.44], [363, 4.28], [401, 4.15], [432, 4.09], [462, 4.06], [504, 4.00], [595, 3.84], [637, 3.75], [693, 3.73]]),
+    mason: [mason(8.91, [0.842, 0.743, 0.295, 0.256, 0.288, 0.273, 0.234, 0.187, 0.141, 0.112]), mason(2.94, [0.843, 0.746, 0.292, 0.258, 0.288, 0.276, 0.234, 0.188, 0.324, 0.327]), mason(1.97, [0.842, 0.746, 0.295, 0.258, 0.287, 0.276, 0.239, 0.388, 0.412, 0.475])],
+    fire: { id: 'fire-2', who: 'J. H. Lewis Jr. and W. I. Scallion, NASA TN D-3569, 1966, table V', link: NTRS + '19660025567', what: 'Flight of Project Fire II on May 22, 1965: a blunt capsule of 87 kg and 0.67 m diameter, 11.35 km/s and 14.7° below the horizon at 122 km', read: 'The numbers are those of the table. NASA followed the capsule by radar before and after the radio blackout and calculated the part in between, with the density of the air that sounding rockets measured after the flight.', cols: ['altitude_km', 'speed_km_s', 'deceleration_g'],
+      rows: [[71.700, 11.322, 3.167], [66.381, 11.236, 6.283], [62.456, 11.121, 10.130], [58.606, 10.936, 15.632], [54.858, 10.659, 22.901], [51.245, 10.264, 31.480], [47.809, 9.729, 42.002], [44.596, 9.029, 54.440], [41.664, 8.139, 67.139], [39.893, 7.452, 72.781], [38.283, 6.728, 74.317], [36.836, 6.012, 72.060], [35.545, 5.327, 67.764], [34.401, 4.689, 62.516]] },
+    // cl of the section from its pressures at y/s = distance from the middle over the half span
+    mcalister: { id: 'mcalister-takahashi', who: 'K. W. McAlister and R. K. Takahashi, NASA TP 3151, 1991, figure 21', link: 'https://apps.dtic.mil/sti/html/tr/ADA257317/index.html', what: 'Rectangular wing with the section NACA 0015 and square tips, aspect ratio 6.6, Reynolds number 1.5 million, α = 8°. Each point comes from the pressures around one section', read: 'The numbers are printed beside the graphs. The report gives them without a correction for the walls of the tunnel.', cols: ['y_over_half_span', 'cl'],
+      rows: [[0.994, 0.45], [0.974, 0.41], [0.944, 0.40], [0.899, 0.47], [0.843, 0.57], [0.773, 0.63], [0.692, 0.65], [0.597, 0.72], [0.490, 0.77], [0.370, 0.77], [0.238, 0.78], [0.094, 0.81]] }
+  };
+})();
+
 (function () {
   const C = Play.calc, { K, BLUE, RED, GREEN, ORANGE, GRAY, BODY, rad, deg, range, fx, stream, num, terms, rows, OLD, tx, n } = Play.kit;
   const { sin, cos, tan, acos, sqrt, abs, min, max, hypot, atan, atan2, PI, log } = Math;
@@ -496,12 +554,22 @@ const AF=(()=>{
         solution: [{ d: -5 }, { a: 6 }],
         then: 'In this theory the moment about the quarter chord depends on the shape of the camber line and not on α. So the flap, turned up, removes the moment, and the angle of attack gives back the lift that this costs. Airfoils of flying wings have a trailing edge that is bent up for the same reason.'
       },
+      measured: [
+        { data: { ...MEASURED.ladson, rows: LADSON }, set: { a: 4, mm: 0, d: 0, t: 12 }, like: ['mm', 'd', 't'], ask: 'The circles are measured lift coefficients of the NACA 0012, in the plot at the lower right. The panel method knows the thickness of the airfoil, and thin airfoil theory leaves it out. Which of the two lines do the circles follow?',
+          then: v => { const l = LADSON.filter(q => q[0] < 11), mean = k => l.reduce((s, q) => s + q[k], 0) / l.length, [x, y] = [mean(0), mean(1)], slope = l.reduce((s, q) => s + (q[0] - x) * (q[1] - y), 0) / l.reduce((s, q) => s + (q[0] - x) ** 2, 0), W = panels({ ...v, m: 0 }), S = (W.P(rad(8)).clGamma - W.P(0).clGamma) / 8; return `The line of thin airfoil theory, which knows less. Below 11° the measured slope is ${fx(slope, 3)} per degree. The theory gives ${fx(2 * PI * PI / 180, 3)} and the panel method ${fx(S, 3)}. This does not make it the better theory: two errors cancel. In ideal flow the thickness adds about ${fx(100 * (S / (2 * PI * PI / 180) - 1), 0)}% of lift, and in the test the boundary layers take about as much away.`; } }
+      ],
       steps: [
         { name: 'Camber and the slope', ask: 'We add 4% camber to a symmetric airfoil. What happens to the slope of the lift curve?', pick: ['It grows', 'It stays at 2π', 'It falls'], right: 1, wrong: { 0: 'A steeper line would need a gain that grows with α. Camber adds the same lift at every angle.', 2: 'A flatter line would need a loss that grows with α. Camber adds the same lift at every angle.' }, from: { a: 4, mm: 0, p: 0.4, d: 0, xh: 0.8, t: 12 }, set: { a: 4, mm: 4, p: 0.4, d: 0, xh: 0.8, t: 12 }, vs: true, then: 'It stays at 2π per radian. The whole line moves to the left, to an angle of zero lift of −4.15°. At α = 4° the lift coefficient doubles, from 0.44 to 0.89.' },
         { name: 'The aerodynamic center', ask: 'A cambered airfoil goes from α = 0° to 8°. In the theory, what happens to its moment about the quarter chord?', pick: ['More nose-down', 'More nose-up', 'It stays'], right: 2, wrong: { 0: 'That is so about the leading edge, where the added lift has a lever arm.', 1: 'That is so about a point farther back, such as midchord, where the added lift has a lever arm.' }, from: { a: 0, mm: 2, p: 0.4, d: 0, xh: 0.8, t: 12 }, set: { a: 8, mm: 2, p: 0.4, d: 0, xh: 0.8, t: 12 }, vs: true, then: 'It stays, at −0.053. The added lift acts at the quarter chord, so that point is the aerodynamic center. With 12% thickness the panel method goes from −0.055 to −0.068 (−0.067 with many more panels).' },
         { name: 'Where to bend', ask: 'The camber stays 4%, but its highest point moves back from 0.3 c to 0.7 c, at α = 4°. What happens to the lift?', pick: ['It rises', 'It stays', 'It falls'], right: 0, wrong: { 1: 'The height of the camber line stays, but the theory uses its slope, and that is now steeper at the rear.', 2: 'That would be so if the front of the camber line counted most. In the angle of zero lift it counts least.' }, from: { a: 4, mm: 4, p: 0.3, d: 0, xh: 0.8, t: 12 }, set: { a: 4, mm: 4, p: 0.7, d: 0, xh: 0.8, t: 12 }, vs: true, then: 'It rises by 29%, from 0.86 to 1.11. The slope near the trailing edge has the most weight in the angle of zero lift. The nose-down moment doubles.' },
         { name: 'A small flap', ask: 'Turning the whole symmetric airfoil by 10° gives cl = 1.10. Now we turn only the last 20% of the chord by 10°. What is cl?', pick: ['About 0.2', 'About 0.6', 'About 1.1'], right: 1, wrong: { 0: 'A fifth of the chord would give a fifth of the lift only if every part worked for itself.', 2: 'A flap is strong for its size, but turning the whole airfoil still gives more.' }, from: { a: 0, mm: 0, p: 0.4, d: 0, xh: 0.8, t: 12 }, set: { a: 0, mm: 0, p: 0.4, d: 10, xh: 0.8, t: 12 }, then: 'About 0.6. A fifth of the chord does 55% of the work, because it changes the load on the whole airfoil through the Kutta condition. This is why ailerons and flaps can be small.' },
         { name: 'The missing thickness', ask: 'With 4% thickness the panel method gives 3% more lift than the theory. How much more with 12%?', pick: ['The same 3%', 'About 10%', 'About 50%'], right: 1, wrong: { 0: 'The gain is caused by the thickness, so it grows with it.', 2: 'The effect is smaller than that. In this flow each percent of thickness adds a little less than one percent of lift.' }, from: { a: 4, mm: 0, p: 0.4, d: 0, xh: 0.8, t: 4 }, set: { a: 4, mm: 0, p: 0.4, d: 0, xh: 0.8, t: 12 }, then: 'About 10%. The theory has no thickness, so it does not see this gain. A real boundary layer takes much of it back, and measured slopes are often close to 2π.' }
+      ],
+      draw: [
+        { name: 'What a flap loads', ask: 'A symmetric airfoil at α = 0 carries no load. Now its flap, the last fifth of the chord, turns down by 10°. Draw the load along the chord: the pressure on the lower side less that on the upper side.', set: { a: 0, mm: 0, d: 10, xh: 0.8 },
+          x: [0, 1, 'Along the chord, x/c', [[0, 'nose'], 0.2, 0.4, 0.6, [0.8, 'hinge'], [1, 'rear']]], y: [0, 2, 'Load, difference of C_p', [0, 0.5, 1, 1.5, 2]], given: [[1, 'no load', -1, -1]], curve: v => { const T = theory({ ...v, m: v.mm / 100 }); return range(301, i => { const x = 0.004 + 0.996 * i / 300; return [x, min(1.98, 2 * T.gamma(acos(1 - 2 * x)))]; }); },
+          look: [{ say: 'The part in front of the flap is loaded as well.', ok: g => g.mean(0.25, 0.6) > 0.15 }, { say: 'The load is high at the nose.', ok: g => g.at(0.02) > 1.3 * g.at(0.4) && g.at(0.02) > 0.3 }, { say: 'It has a second peak at the hinge.', ok: g => { const q = max(...range(13, i => g.at(0.74 + i / 100))); return q > 1.15 * g.at(0.5) && q > 1.3 * g.at(0.95); } }],
+          then: (t, v) => { const T = theory({ ...v, m: v.mm / 100 }), sum = (a, b) => range(400, i => { const q = a + (b - a) * (i + 0.5) / 400; return T.gamma(q) * sin(q); }).reduce((s, q) => s + q, 0) * (b - a); return `The part in front of the flap has not moved, and yet it carries ${fx(100 * sum(0, T.th) / sum(0, PI), 0)}% of the lift. The flap changes the flow around the whole airfoil, because the air has to leave the trailing edge smoothly. In this theory the load is infinite at the nose and at the hinge. In a real flow both peaks are finite.`; } }
       ],
       lesson: [
         { say: 'Replace the airfoil by its camber line and put a vortex sheet on it. The line itself must be a streamline. The circles show the strength of the sheet.', set: { a: 4, mm: 2, p: 0.4, d: 0, xh: 0.8, t: 12 } },
@@ -536,7 +604,7 @@ const AF=(()=>{
       const sign = (x, d) => fx(x, d), facts = (T, P) => [['A_0', sign(T.A0, 4)], ['A_1', sign(T.A[0], 4)], ['A_2', sign(T.A[1], 4)], ['Angle of zero lift', `${fx(deg(T.a0), 2)}°`], ['Lift c_l, theory', fx(T.cl, 3), ORANGE], ['Lift c_l, panel method', fx(P.clGamma, 3), BLUE], ['Moment c_{m,c/4}, theory', fx(T.cm, 3), ORANGE], ['Moment c_{m,c/4}, panels', fx(moment(P), 3), BLUE], ['Center of pressure, x/c', T.xcp == null ? '–' : fx(T.xcp, 2)]];
       rows(f, 1130, 70, facts(T, P), v, To && facts(To, Po));
       const G0 = W.P(0).clGamma, G1 = W.P(PI / 2).clGamma, lineP = t => G0 * cos(rad(t)) + G1 * sin(rad(t)), lineT = (t, S = T) => 2 * PI * (rad(t) - S.a0), D = f.axes({ x: 1190, y: 505, w: 330, h: 265, xr: [-6, 12], yr: [-1, 3], xt: [-5, 0, 5, 10], yt: [-1, 0, 1, 2, 3], dx: 0, dy: 0, xl: '', yl: '', zero: true }), R = range(37, i => -6 + i / 2), fits = l => l.filter(q => q[1] >= -1 && q[1] <= 3).map(q => D(...q));
-      f.text(1206, 462, 'c_l', { at: 0, size: 28 }).text(1520, 838, 'α, degrees', { at: 1, size: 24 }); if (To) f.line(fits(R.map(t => [t, lineT(t, To)])), { ...OLD, dash: undefined }); f.line(fits(R.map(t => [t, lineT(t)])), { c: ORANGE }).line(fits(R.map(t => [t, lineP(t)])), { c: BLUE, dash: 'dash', w: 4 }); if (T.cl > -1 && T.cl < 3) f.dot(D(v.a, T.cl), { c: ORANGE, w: 12 });
+      f.text(1206, 462, 'c_l', { at: 0, size: 28 }).text(1520, 838, 'α, degrees', { at: 1, size: 24 }); if (To) f.line(fits(R.map(t => [t, lineT(t, To)])), { ...OLD, dash: undefined }); f.line(fits(R.map(t => [t, lineT(t)])), { c: ORANGE }).line(fits(R.map(t => [t, lineP(t)])), { c: BLUE, dash: 'dash', w: 4 }); if (f.test) f.points(D, f.test.data.rows, { key: [1380, 740], size: 7 }); if (T.cl > -1 && T.cl < 3) f.dot(D(v.a, T.cl), { c: ORANGE, w: 12 });
       // to drag: the highest point of the camber line, the flap and the angle of attack
       const half = x => Math.round(2 * x) / 2, top = put([v.p, V.m]), tail = put([1, T.zc(1)]), nose = put([-0.09, 0]);
       f.handles = [{ name: 'mm', x: top[0], y: top[1], to: (x, y) => { const q = back(x, y); return { mm: +max(0, min(6, 100 * q[1])).toFixed(1), p: +max(0.2, min(0.7, q[0])).toFixed(2) }; } }, { name: 'd', x: tail[0], y: tail[1], to: (x, y) => { const q = back(x, y); return max(-15, min(20, half(deg(atan2(-q[1], 1 - v.xh))))); } }, { name: 'a', x: nose[0], y: nose[1], to: (x, y) => max(-6, min(12, half(deg(atan2(Y0 - y, X0 + c / 4 - x))))) }];
@@ -785,6 +853,76 @@ const Find = (() => {
 })();
 
 /* =====================================================================
+   A curve drawn by the reader before the computed one is shown: play.draw of a playground (format at the top of figures.js).
+   Play.sheet makes the axes in which the reader draws, with a mouse, a finger, a pen or the keys, and lays the curve of the model over
+   the drawing. The page around it, the buttons and the words are in playground.js.
+   ===================================================================== */
+(function () {
+  const { abs, min, max, round, floor } = Math, N = 120, SVG = 'http://www.w3.org/2000/svg', r1 = x => +x.toFixed(1), minus = t => String(t).replace('-', '−');
+  /* What can be asked about a curve, the reader's or that of the model: its value at u, the highest and lowest value and where they are, and the mean from
+     a to b. Outside the part that was drawn it keeps the last value. */
+  function facts(l) {                  // l = [[u, w], ...] with rising u; two points with one u are a jump
+    const at = u => { if (u <= l[0][0]) return l[0][1]; for (let i = 1; i < l.length; i++) if (u <= l[i][0]) { const [a, b] = [l[i - 1], l[i]]; return b[0] === a[0] ? b[1] : a[1] + (b[1] - a[1]) * (u - a[0]) / (b[0] - a[0]); } return l[l.length - 1][1]; };
+    const top = l.reduce((a, b) => (b[1] > a[1] ? b : a)), low = l.reduce((a, b) => (b[1] < a[1] ? b : a));
+    return { at, max: top[1], maxAt: top[0], min: low[1], minAt: low[0], mean: (a, b) => { let s = 0; for (let i = 0; i < 40; i++) s += at(a + (b - a) * (i + 0.5) / 40); return s / 40; } };
+  }
+  // "c_l" and "C_{D,i}" with real subscripts, as text of an SVG
+  const esc = t => t.replace(/&/g, '&amp;').replace(/</g, '&lt;'), sub = (t, size) => t.split(/(_\{[^}]*\}|_.)/).filter(Boolean).map(s => (s[0] === '_' && s.length > 1 ? `<tspan dy="${r1(size * 0.22)}" font-size="${r1(size * 0.72)}">${esc(s[1] === '{' ? s.slice(2, -1) : s[1])}</tspan><tspan dy="${r1(-size * 0.22)}" font-size="${size}">\u200b</tspan>` : esc(s))).join('');
+  // on a small sheet the numbers that would touch a word of the same axis are left out
+  const roomy = (l, px, size) => { const taken = []; return l.map((q, i) => [q, i]).sort((a, b) => (b[0][1].length > 3) - (a[0][1].length > 3) || a[1] - b[1]).filter(([[v, t]]) => { const w = t.length * size * 0.5, e = v === l[0][0] && t.length > 3 ? 0 : v === l[l.length - 1][0] && t.length > 3 ? 1 : 0.5, a = px(v) - e * w, b = a + w; if (taken.some(([c, d]) => a < d + size * 0.4 && b > c - size * 0.4)) return false; taken.push([a, b]); return true; }).map(q => q[0]); };
+  const ticksOf = a => (a[3] || [a[0], (a[0] + a[1]) / 2, a[1]]).map(t => (Array.isArray(t) ? t : [t, minus(+t.toFixed(6))]));
+
+  /* box = the element to fill, q = the task, small = for a phone, changed = called when the drawing has changed. The free variable u of q.x runs to the right, or
+     upward with q.up; the drawing is one value w of q.y for each of N + 1 values of u. */
+  Play.sheet = function (box, q, small, changed) {
+    const W = small ? 1000 : 1600, H = small ? 960 : 700, size = small ? 38 : 27, X0 = small ? 130 : 120, X1 = W - (small ? 40 : 60), Y0 = small ? 132 : 78, Y1 = H - (small ? 112 : 84), U = q.x, V = q.y, across = q.up ? V : U, upward = q.up ? U : V;
+    const px = a => X0 + (X1 - X0) * (a - across[0]) / (across[1] - across[0]), py = b => Y1 - (Y1 - Y0) * (b - upward[0]) / (upward[1] - upward[0]), P = ([u, w]) => (q.up ? [px(w), py(u)] : [px(u), py(w)]), u_ = i => U[0] + (U[1] - U[0]) * i / N;
+    const text = (x, y, t, at = 'middle', c = 'ink', cls = '') => `<text x="${r1(x)}" y="${r1(y + size * 0.35)}" text-anchor="${at}" font-size="${size}"${cls} style="fill:var(--${c})">${sub(t, size)}</text>`, line = (a, b, c, w, more = '') => `<line x1="${r1(a[0])}" y1="${r1(a[1])}" x2="${r1(b[0])}" y2="${r1(b[1])}" style="stroke:var(--${c})" stroke-width="${w}"${more}/>`;
+    const path = l => l.map(p => P(p).map(r1).join(',')).join(' '), svg = document.createElementNS(SVG, 'svg'), truth = q.curve(q.values);
+    svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.setAttribute('role', 'application'); svg.setAttribute('tabindex', '0'); svg.setAttribute('class', 'sheet-svg'); svg.style.setProperty('--shape', W / H);
+    svg.setAttribute('aria-label', `Empty axes to draw in: ${q.y[2]} against ${q.x[2]}. ${q.up ? 'The up and down arrow keys move along the height, left and right change the value there.' : 'The left and right arrow keys move along the axis, up and down change the height of the curve there.'}`.replace(/_\{?([^}\s]*)\}?/g, ' $1'));
+    const grid = ticksOf(across).map(([v]) => line([px(v), Y0], [px(v), Y1], 'line', 1.6)).join('') + roomy(ticksOf(across), px, size).map(([v, t]) => text(px(v), Y1 + size * 1.15, t, v === across[0] && t.length > 3 ? 'start' : v === across[1] && t.length > 3 ? 'end' : 'middle')).join('') + ticksOf(upward).map(([v, t]) => line([X0, py(v)], [X1, py(v)], 'line', 1.6) + text(X0 - 14, py(v), t, 'end')).join('');
+    const zero = upward[0] * upward[1] < 0 ? line([X0, py(0)], [X1, py(0)], 'mach', 2.4) : '', side = across[0] * across[1] < 0 ? line([px(0), Y0], [px(0), Y1], 'mach', 2.4) : '';
+    // a name of its own for each sheet, because the page may hold more than one after another
+    svg.innerHTML = `<defs><clipPath id="pg_clip"><rect x="${X0 - 4}" y="${Y0 - 4}" width="${X1 - X0 + 8}" height="${Y1 - Y0 + 8}"/></clipPath></defs><rect class="paper" x="${X0}" y="${Y0}" width="${X1 - X0}" height="${Y1 - Y0}"/>${grid}${zero}${side}${line([X0, Y0], [X0, Y1], 'ink', 3)}${line([X0, Y1], [X1, Y1], 'ink', 3)}${text(small ? 14 : 24, size * 0.85, upward[2], 'start')}${text(X1, H - size * 0.8, across[2], 'end')}<g class="names"></g><g clip-path="url(#pg_clip)">${q.before ? `<polyline class="before" points="${path(q.before(q.values))}"/>` : ''}<g class="mine"></g><g class="model"></g></g><g class="given">${(q.given || []).map(([u, t, dx = 1, dy = -1]) => { const w = facts(truth).at(u), p = P([u, w]); return `<circle cx="${r1(p[0])}" cy="${r1(p[1])}" r="${small ? 13 : 10}" style="fill:var(--ink)"/><text class="halo" x="${r1(p[0] + dx * size * 0.7)}" y="${r1(p[1] + dy * size * 0.75 + size * 0.35)}" text-anchor="${dx < 0 ? 'end' : 'start'}" font-size="${size}">${sub(t, size)}</text>`; }).join('')}</g><g class="cursor"></g>`;
+    const part = c => svg.querySelector('.' + c), said = document.createElement('p'); said.className = 'sr'; said.setAttribute('role', 'status'); box.replaceChildren(svg, said);
+    let w = new Array(N + 1).fill(null), pen = null, last = null, key = null, held = null, done = false;
+    const drawn = () => w.map((z, i) => (z === null ? null : [u_(i), z])).filter(Boolean), share = () => { const l = w.map((z, i) => (z === null ? -1 : i)).filter(i => i >= 0); return l.length ? (l[l.length - 1] - l[0]) / N : 0; };
+    function paint() {                 // what is drawn as a full line, and the gaps between two parts dashed
+      const parts = [], gaps = []; let now = null, end = null; w.forEach((z, i) => { if (z === null) { now = null; return; } const p = [u_(i), z]; if (!now) { if (end) gaps.push([end, p]); parts.push(now = []); } now.push(p); end = p; });
+      part('mine').innerHTML = gaps.map(l => `<polyline points="${path(l)}" class="gap"/>`).join('') + parts.map(l => (l.length > 1 ? `<polyline points="${path(l)}"/>` : `<circle cx="${r1(P(l[0])[0])}" cy="${r1(P(l[0])[1])}" r="5"/>`)).join('');
+    }
+    const lo = min(V[0], V[1]), hi = max(V[0], V[1]), set = (i, z) => { w[i] = max(lo, min(hi, z)); };
+    function to(i, z) { const a = last; if (a && a[0] !== i) { const d = i > a[0] ? 1 : -1; for (let j = a[0] + d; j !== i; j += d) set(j, a[1] + (z - a[1]) * (j - a[0]) / (i - a[0])); } set(i, z); last = [i, z]; }
+    const place = e => { const b = svg.getBoundingClientRect(), x = (e.clientX - b.left) / b.width * W, y = (e.clientY - b.top) / b.height * H, a = across[0] + (x - X0) / (X1 - X0) * (across[1] - across[0]), c = upward[0] + (Y1 - y) / (Y1 - Y0) * (upward[1] - upward[0]), [u, z] = q.up ? [c, a] : [a, c]; return [max(0, min(N, round((u - U[0]) / (U[1] - U[0]) * N))), z]; };
+    svg.addEventListener('pointerdown', e => { if (done || e.button || pen !== null) return; pen = e.pointerId; last = null; key = null; part('cursor').innerHTML = ''; svg.setPointerCapture(pen); to(...place(e)); paint(); changed(); svg.focus({ preventScroll: true }); e.preventDefault(); });
+    svg.addEventListener('pointermove', e => { if (e.pointerId !== pen) return; const l = e.getCoalescedEvents ? e.getCoalescedEvents() : []; (l.length ? l : [e]).forEach(p => to(...place(p))); paint(); changed(); });
+    ['pointerup', 'pointercancel'].forEach(k => svg.addEventListener(k, e => { if (e.pointerId === pen) { pen = null; last = null; } }));
+    svg.addEventListener('touchstart', e => { if (!done) e.preventDefault(); }, { passive: false });      // a finger draws and does not move the page
+    /* With the keys: a cursor in steps of 1/24 of the axis. Changing the value sets a point of the curve, and a straight line joins it to the point set before. */
+    const STEP = N / 24, name = t => t.replace(/_\{?([^}\s]*)\}?/g, ' $1');
+    svg.addEventListener('keydown', e => {
+      if (done) return; const go = { [q.up ? 'ArrowUp' : 'ArrowRight']: 1, [q.up ? 'ArrowDown' : 'ArrowLeft']: -1 }[e.key], turn = q.up ? 1 : V[0] > V[1] ? -1 : 1, change = { [q.up ? 'ArrowRight' : 'ArrowUp']: turn, [q.up ? 'ArrowLeft' : 'ArrowDown']: -turn }[e.key]; if (!go && !change && e.key !== 'Enter' && e.key !== ' ') return; e.preventDefault();
+      if (key === null) { key = 0; held = null; } else if (go) key = max(0, min(N, key + go * STEP));
+      let z = w[key] !== null ? w[key] : last ? last[1] : (lo + hi) / 2; if (!go) { if (change) z = max(lo, min(hi, z + change * (hi - lo) / (e.shiftKey ? 10 : 40))); if (last && last[0] !== key) { held = last; } last = held && held[0] !== key ? held : null; to(key, z); paint(); changed(); }
+      const p = P([u_(key), z]); part('cursor').innerHTML = `<circle cx="${r1(p[0])}" cy="${r1(p[1])}" r="${small ? 20 : 15}"/><path d="M${r1(p[0])} ${Y0}V${Y1}" ${q.up ? 'opacity="0"' : ''}/>`; said.textContent = `${name(U[2])}: ${minus(+u_(key).toPrecision(3))}. ${name(V[2])}: ${minus(+z.toPrecision(3))}${w[key] === null ? ', no point here yet' : ''}.`;
+    });
+    return {
+      svg, truth: facts(truth), share, get drawn() { return drawn(); }, facts: () => { const l = drawn(); return l.length ? facts(l) : null; },
+      clear() { w = w.map(() => null); last = key = held = null; done = false; svg.classList.remove('done'); ['mine', 'model', 'names', 'cursor'].forEach(c => { part(c).innerHTML = ''; }); said.textContent = ''; changed(); },
+      put(l) { last = null; l.forEach(([u, z]) => to(max(0, min(N, round((u - U[0]) / (U[1] - U[0]) * N))), z)); last = null; paint(); changed(); },      // for the checks in tools/
+      show(still) {                    // the curve of the model over the drawing
+        done = true; svg.classList.add('done'); part('cursor').innerHTML = ''; const mine = drawn().length > 0, x = small ? 14 : X1, y = small ? size * 2.1 : size * 0.85, a = small ? 'start' : 'end';
+        part('model').innerHTML = `<polyline points="${path(truth)}" pathLength="1"${still ? '' : ' class="runs"'}/>`;
+        const curve = part('model').firstChild; curve.onanimationend = () => curve.removeAttribute('class');
+        part('names').innerHTML = small ? `<text x="${x}" y="${r1(y + size * 0.35)}" font-size="${size}">${mine ? '<tspan style="fill:var(--exp)">your drawing</tspan><tspan dx="30" style="fill:var(--accent)">' : '<tspan style="fill:var(--accent)">'}computed</tspan></text>` : `<text x="${x}" y="${r1(y + size * 0.35)}" text-anchor="${a}" font-size="${size}">${mine ? '<tspan style="fill:var(--exp)">your drawing</tspan>' : ''}<tspan dx="${mine ? 34 : 0}" style="fill:var(--accent)">computed</tspan></text>`;
+      }
+    };
+  };
+  Play.sheet.facts = facts;
+})();
+
+/* =====================================================================
    The page of a playground: controls, figure, moving tracers, the equation
    behind a point, two cases, tutorial, questions and challenge, the values in words
    and tables, the address of a case, and tables to save. The figure itself is made by the
@@ -792,7 +930,7 @@ const Find = (() => {
    ===================================================================== */
 (function () {
   const $ = id => document.getElementById(id), W = 1600, H = 900, { abs, min, max, hypot } = Math;
-  const game = Play.list[0], { runs = [], steps = [], lesson = [], glide, challenge } = game.play, SVG = 'http://www.w3.org/2000/svg';
+  const game = Play.list[0], { runs = [], steps = [], lesson = [], draw = [], measured = [], glide, challenge } = game.play, SVG = 'http://www.w3.org/2000/svg';
   const svg = $('pg_svg'), stage = $('pg_stage'), scroller = $('pg_fig'), tip = $('pg_tip'), esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'), rich = Play.words;
   const make = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.innerHTML = rich(text); return e; };
   const button = (text, fn, cls = '') => { const b = make('button', ('mini ' + cls).trim(), text); b.type = 'button'; b.onclick = fn; return b; };
@@ -826,11 +964,11 @@ const Find = (() => {
       return `<polyline points="${points([a, e])}" fill="none" style="stroke:${c}" stroke-width="${m.w}" stroke-linecap="butt"${dash}/><polygon points="${points([b, [b[0] - h * u[0] - s * u[1], b[1] - h * u[1] + s * u[0]], [b[0] - h * u[0] + s * u[1], b[1] - h * u[1] - s * u[0]]])}" style="fill:${c}"/>`;
     }
     if (m.area) return `<polygon points="${points(m.pts)}" style="fill:${c}"/>`;
-    return `<polyline points="${points(m.pts)}" style="fill:${m.fill ? 'color-mix(in srgb,' + c + ' 14%,var(--bg))' : 'none'};stroke:${c}" stroke-width="${m.w}" stroke-linejoin="round" stroke-linecap="round"${dash}/>`;
+    return `<polyline points="${points(m.pts)}" style="fill:${m.fill ? 'color-mix(in srgb,' + c + ' 14%,var(--bg))' : 'none'};stroke:${c}" stroke-width="${m.w}" stroke-linejoin="round" stroke-linecap="round"${dash}${m.key === 'measured' && m.at ? ' data-measured=""' : ''}/>`;
   }
   const first = Object.fromEntries(game.params.map(p => [p.name, p.v]));
   const now = { v: { ...first }, held: [], flow: null, tip: null, handles: [], fields: [], facts: [], warn: [], goals: [], bad: false };     // what is on the page
-  let run = null, next = null, mode = 'explore', dragged = null, given = null;      // given = the values that a challenge does not let change
+  let run = null, next = null, mode = 'explore', dragged = null, given = null, sheet = null;      // given = the values that a challenge does not let change
 
   const reach = () => max(11, 13 * W / (svg.getBoundingClientRect().width || W));      // a handle is taken within 13 CSS px of its middle
   function show(v, asIs) {             // draws the figure for the values v; false when they cannot be used
@@ -838,15 +976,15 @@ const Find = (() => {
     const held = now.held; let marks, note; $('pg_bad').hidden = true;
     try {
       const b = Play.build(game.id, v, widthOf, held); marks = enlarge(b.marks, v, held); note = b.note;
-      Object.assign(now, { v: b.v, held: b.held, flow: b.flow || null, tip: b.tip || null, handles: b.handles || [], fields: b.fields, data: b.data, facts: b.facts, warn: b.warn, goals: b.goals, model: b.model, parts: b.parts, bad: false });
+      Object.assign(now, { v: b.v, held: b.held, flow: b.flow || null, tip: b.tip || null, handles: b.handles || [], fields: b.fields, data: b.data, facts: b.facts, warn: b.warn, goals: b.goals, model: b.model, parts: b.parts, test: b.test, bad: false });
     } catch (e) {
       if (!e.theory) { $('pg_bad').innerHTML = rich(e.message + ' The figure is unchanged.'); $('pg_bad').hidden = false; return false; }
       marks = Play.refuse(game.id, v, e.message, widthOf); note = e.message; Object.assign(now, { v, flow: null, tip: null, data: [], facts: [], warn: [], goals: now.goals.map(q => ({ ...q, is: 'no result here', ok: false })), bad: true });      // the handles stay, to go back
     }
     svg.innerHTML = marks.map(mark).join('') + now.handles.map(h => `<circle class="reach" data-name="${h.name}" cx="${r1(h.x)}" cy="${r1(h.y)}" r="${r1(reach())}"/>`).join('') + now.handles.map(h => `<circle class="grip${dragged === h.name ? ' on' : ''}" data-name="${h.name}" cx="${r1(h.x)}" cy="${r1(h.y)}" r="11"/>`).join('');
-    $('pg_note').innerHTML = rich(note); $('pg_note').classList.toggle('playbad', now.bad); now.note = note; tell(); sync(); goals(); settle(); if (tipAt) explain(tipAt); showBar(); stir(); return true;
+    $('pg_note').innerHTML = rich(note); $('pg_note').classList.toggle('playbad', now.bad); now.note = note; tell(); sync(); goals(); fitting(); settle(); if (tipAt) explain(tipAt); showBar(); stir(); return true;
   }
-  const plain = v => { const o = { ...v }; delete o.ref; delete o.tag; return o; };
+  const plain = v => { const o = { ...v }; delete o.ref; delete o.tag; delete o.test; return o; };
   function set(name, x) {             // one value, or an object of several
      stop(); if (!next) requestAnimationFrame(() => { const v = next; next = null; if (v) show(v); }); next = { ...(next || now.v), ...(typeof name === 'object' ? name : { [name]: x }) }; }
   function jump(v) { next = null; show(v, true); }      // to values that are right as they are
@@ -859,7 +997,7 @@ const Find = (() => {
   const written = (p, x) => (typeof x === 'boolean' ? (x ? 'yes' : 'no') : typeof x === 'number' ? String(+x.toFixed(3)).replace('-', '−') : x);
   $('pg_text').classList.add('live'); document.querySelectorAll('#pg_text .now[hidden]').forEach(e => { e.hidden = false; });
   function tell() {
-    const w = now.warn.join('\n'); if (w !== shownWarn) { shownWarn = w; $('pg_warn').replaceChildren(...now.warn.map(t => make('p', '', t))); $('pg_warn').hidden = !w; }
+    const w = now.warn.join('\n'); if (w !== shownWarn) { shownWarn = w; $('pg_warn').replaceChildren(...now.warn.map(t => make('p', '', t))); $('pg_warn').hidden = !w || !!sheet; }
     cells.is.forEach(e => put(e, written(null, now.v[e.dataset.is]))); if (now.model) put($('pg_model'), now.model);
     // The names of the results can depend on the state. Each present value goes to the row with its name (the second of two equal names to the second
     // row); a result that the first values do not have gets a row of its own, below
@@ -870,24 +1008,29 @@ const Find = (() => {
     more.slice(extra.length).forEach(r => r.remove());
   }
   // After a pause, never while a value moves: the address of the case, and the result for a screen reader
-  function settle() { clearTimeout(rest); rest = setTimeout(() => { if (run || dragged) { settle(); return; } const t = [now.note, ...now.warn, ...(given ? [reached() ? 'All goals are reached.' : `${now.goals.filter(q => q.ok).length} of ${now.goals.length} goals are reached.`] : [])].join(' '); if (moved && t !== heard) $('pg_said').innerHTML = rich(t); heard = t; moved = true; keep(); solved(); }, 700); }
+  function settle() { clearTimeout(rest); rest = setTimeout(() => { if (run || dragged) { settle(); return; } if (sheet) { keep(); return; } const t = [now.note, ...now.warn, ...(given ? [reached() ? 'All goals are reached.' : `${now.goals.filter(q => q.ok).length} of ${now.goals.length} goals are reached.`] : [])].join(' '); if (moved && t !== heard) $('pg_said').innerHTML = rich(t); heard = t; moved = true; keep(); solved(); }, 700); }
 
   /* ---------- the address of a case: the values that differ from the first ones ---------- */
   const caseOf = v => { const q = new URLSearchParams(); game.params.forEach(p => { const x = v[p.name]; if (x !== first[p.name]) q.set(p.name, typeof x === 'boolean' ? +x : typeof x === 'number' ? +x.toPrecision(10) : x); }); return String(q); };
-  const address = () => { const c = caseOf(now.v); return location.href.split('#')[0] + (c ? '#' + c : ''); };
-  function keep() { const c = given ? 'challenge' : caseOf(now.v), h = location.hash.slice(1); if (h !== c && (c || h.includes('=') || h === 'challenge')) try { history.replaceState(history.state, '', c ? '#' + c : location.pathname + location.search); } catch (e) { /* the case is then not in the address; the button still gives it */ } }
+  const task = () => (sheet ? 'draw' : given ? 'challenge' : now.v.test && !now.test.off.length ? (now.v.test > 1 ? 'measured-' + now.v.test : 'measured') : ''), MEASURE = /^measured(?:-(\d))?$/;
+  const address = () => { const c = given ? caseOf(now.v) : task() || caseOf(now.v); return location.href.split('#')[0] + (c ? '#' + c : ''); };
+  function keep() { const c = task() || caseOf(now.v), h = location.hash.slice(1); if (h !== c && (c || h.includes('=') || h === 'challenge' || h === 'draw' || MEASURE.test(h))) try { history.replaceState(history.state, '', c ? '#' + c : location.pathname + location.search); } catch (e) { /* the case is then not in the address; the button still gives it */ } }
   function fromAddress() {           // the values in the address, each through the check of its range; null when it holds no case
     const h = location.hash.slice(1); if (!h.includes('=')) return null; const v = { ...first }, no = [];
     for (const [k, x] of new URLSearchParams(h)) { const p = game.params.find(q => q.name === k); if (!p) { no.push(`“${k.slice(0, 20)}” is not a value of this playground.`); continue; } const q = Play.value(p, x); if (q.x !== undefined) v[k] = q.x; if (q.say) no.push(p.hidden ? 'A place in the link is outside its range.' : q.say); }
     return { v, say: no.length ? `The link does not fit this playground everywhere. ${no.join(' ')}` : '' };
   }
-  function open() { const c = fromAddress(); if (!c) return false; stop(); if (given) pick('explore'); now.held = []; jump(c.v); $('pg_link').textContent = c.say; return true; }
-  const called = () => !!challenge && location.hash === '#challenge';
-  addEventListener('hashchange', () => { if (called()) { if (!given) pick('challenge'); } else if (location.hash.slice(1) !== caseOf(now.v)) open(); });
+  function open() { const c = fromAddress(); if (!c) return false; stop(); if (given || sheet || away) pick('explore'); now.held = []; jump(c.v); $('pg_link').textContent = c.say; return true; }
+  const called = () => (challenge && location.hash === '#challenge' ? 'challenge' : draw.length && location.hash === '#draw' ? 'draw' : measured.length && MEASURE.test(location.hash.slice(1)) ? 'measured' : '');      // the task that the address names
+  const testCalled = () => max(0, min(measured.length, +(MEASURE.exec(location.hash.slice(1)) || [])[1] || 1) - 1);
+  addEventListener('hashchange', () => { if (called()) { if (mode !== called() || (mode === 'measured' && now.v.test !== testCalled() + 1)) pick(called()); } else if (location.hash.slice(1) !== caseOf(now.v)) open(); });
+  // A link below the figure to its measured points: the address may already be this one, and the figure has to come into view
+  if (measured.length) document.querySelectorAll('a[href]').forEach(a => { if (a.pathname === location.pathname && MEASURE.test(a.hash.slice(1))) a.addEventListener('click', e => {
+    if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return; e.preventDefault(); if (location.hash !== a.hash) history.pushState(null, '', a.hash); pick('measured'); $('pg_modes').scrollIntoView({ block: 'start' }); document.querySelector('#pg_modes [data-mode="measured"]').focus({ preventScroll: true }); }); });
   $('pg_copy').onclick = async () => {
     const a = address(), done = $('pg_link'); let ok = false; done.textContent = '';
     try { await navigator.clipboard.writeText(a); ok = true; } catch (e) { const t = make('textarea', 'sr'); t.value = a; document.body.append(t); t.select(); try { ok = document.execCommand('copy'); } catch (x) { /* shown below */ } t.remove(); $('pg_copy').focus(); }
-    done.textContent = ok ? `Copied. The link opens the playground with ${caseOf(now.v) ? 'these values' : 'the first values'}.` : `Copy this address: ${a}`;
+    done.textContent = ok ? (sheet ? 'Copied. The link opens this drawing task.' : task().startsWith('measured') ? 'Copied. The link opens this comparison.' : `Copied. The link opens the playground with ${caseOf(now.v) ? 'these values' : 'the first values'}.`) : `Copy this address: ${a}`;
   };
 
   /* ---------- the numbers as files: the settings and results, and the tables of the figure ---------- */
@@ -980,7 +1123,7 @@ const Find = (() => {
     }
     fields.forEach(f => f.sync());
   });
-  $('pg_reset').onclick = () => { if (given) { attempt(); return; } stop(); now.held = []; document.querySelectorAll('.playctl .playbad').forEach(e => { e.textContent = ''; }); jump({ ...first }); $('pg_link').textContent = ''; };
+  $('pg_reset').onclick = () => { if (given) { attempt(); return; } if (sheet) { sheet.again(); return; } if (away) { compare(trial); return; } stop(); now.held = []; document.querySelectorAll('.playctl .playbad').forEach(e => { e.textContent = ''; }); jump({ ...first }); $('pg_link').textContent = ''; };
 
   /* ---------- runs: through [{ set, s }], to the values set in s seconds ---------- */
   function play(path, label) {
@@ -998,7 +1141,7 @@ const Find = (() => {
 
   /* ---------- two cases: the one shown is changed by the controls, the other stays behind it in gray ---------- */
   $('pg_compare').onclick = () => { stop(); const v = now.v; jump(v.ref ? plain(v) : { ...v, ref: v, tag: 'B' }); if (mode === 'explore') explore(v.ref ? '' : 'Case A is kept in gray. The controls now change case B.'); };
-  $('pg_swap').onclick = () => { stop(); const v = now.v; jump({ ...v.ref, ref: plain(v), tag: v.tag === 'A' ? 'B' : 'A' }); };
+  $('pg_swap').onclick = () => { stop(); const v = now.v; jump({ ...v.ref, ref: plain(v), tag: v.tag === 'A' ? 'B' : 'A', ...(v.test ? { test: v.test } : {}) }); };
   // To the values of a question or a step of the tutorial. from = where it begins; vs = keep that beside the result, as case A.
   function toCase(q, begun) {
     let v = plain(now.v); if (q.from && !begun) v = { ...v, ...q.from };
@@ -1044,11 +1187,44 @@ const Find = (() => {
     const help = button('Show a hint', () => { help.disabled = true; end.before(make('p', 'note', challenge.hint)); }), see = button('Show a solution', () => { end.shown = true; play(challenge.solution.map(set => ({ set, s: 1.5 })), ''); });
     say(challenge.ask, [help, see, button('Start again', attempt)]); $('pg_say').firstChild.after(list); $('pg_say').append(end); jump(start); lock();
   }
-  function lock() { game.params.filter(p => !p.hidden).forEach(p => { const on = !!given && p.name in given, box = $('pg_' + p.name).closest('.ctl,.check'); box.classList.toggle('given', on); box.querySelectorAll('input,select').forEach(e => { e.disabled = on; }); }); }
-  if (challenge) { const b = make('button', '', 'Challenge'); b.type = 'button'; b.dataset.mode = 'challenge'; b.setAttribute('aria-pressed', 'false'); $('pg_modes').append(b); }
+  function lock() { game.params.filter(p => !p.hidden).forEach(p => { const on = !!sheet || (!!given && p.name in given), box = $('pg_' + p.name).closest('.ctl,.check'); box.classList.toggle('given', on); box.querySelectorAll('input,select').forEach(e => { e.disabled = on; }); }); }
+  /* A curve to draw before it is shown (draw.js). The axes take the place of the figure, and the values are fixed. The words come below the axes, so that these stay
+     where they are when the curve appears. Each line of the list is true for the computed curve; its mark says whether it is true for the drawing. */
+  const desk = make('div', 'desk'), told = make('div', 'told'), sheetBox = make('div'); if (draw.length) { desk.hidden = true; desk.append(sheetBox, told); told.setAttribute('aria-live', 'polite'); scroller.after(desk); }
+  function drawing(i, focus) {
+    const q = draw[i], still = matchMedia('(prefers-reduced-motion: reduce)').matches; stop(); now.held = []; jump({ ...first, ...q.set }); fixed(true); told.replaceChildren();
+    const see = button('Show the curve', () => reveal(true), 'go'), again = button('Start again', () => sheet.again()), skip = button('Show it without a drawing', () => reveal(false)), hint = make('span', 'note'), acts = [see, again, skip, hint];
+    if (draw.length > 1) { const nav = make('span', 'nav'); nav.append(make('span', 'note', 'Drawing'), ...draw.map((s, j) => { const b = button(String(j + 1), () => drawing(j, true)); b.setAttribute('aria-label', `Drawing ${j + 1}: ${s.name}`); if (j === i) b.setAttribute('aria-current', 'true'); return b; })); acts.push(nav); }
+    const ready = () => { const k = sheet ? sheet.share() : 0; see.disabled = k < 0.8; again.disabled = !k; hint.textContent = !k ? 'Draw in the axes below.' : k < 0.8 ? 'Draw over the whole width.'.replace('width', q.up ? 'height' : 'width') : ''; };
+    sheet = null; const s = Play.sheet(sheetBox, { ...q, values: now.v }, small.matches, () => { if (sheet) ready(); }); sheet = s; s.again = () => { s.clear(); told.replaceChildren(); skip.hidden = false; ready(); s.svg.focus({ preventScroll: true }); };
+    function reveal(mine) {
+      const g = mine && s.facts(); s.show(still); see.disabled = true; skip.hidden = true; again.disabled = false; hint.textContent = ''; const l = make('ul', 'goals');
+      if (g) l.append(...q.look.map(k => { const on = k.ok(g, s.truth), e = make('li', on ? 'met' : ''), m = make('span', 'mark', on ? '✓' : '–'); m.setAttribute('role', 'img'); m.setAttribute('aria-label', on ? 'as in your drawing' : 'not in your drawing'); e.append(m, make('span', '', k.say)); return e; }));
+      const open = button('See it in the figure', () => pick('explore')), a = make('div', 'acts'); a.append(open, ...(i < draw.length - 1 ? [button('Next drawing', () => drawing(i + 1, true), 'go')] : []));
+      told.replaceChildren(...(g ? [make('b', '', 'The computed curve. ✓ marks what your drawing has as well.'), l] : []), make('p', '', typeof q.then === 'function' ? q.then(s.truth, now.v) : q.then), a); open.focus({ preventScroll: true }); if (told.getBoundingClientRect().bottom > innerHeight) told.scrollIntoView({ block: 'end', behavior: still ? 'auto' : 'smooth' });
+    }
+    say(q.ask, acts); ready(); sheet.reveal = reveal; if (focus) s.svg.focus({ preventScroll: true }); keep();
+  }
+  // While the reader draws, the figure and what is said about it are away, and the values cannot be changed
+  function fixed(on) { sheet = on ? sheet || {} : null; desk.hidden = !on; scroller.hidden = $('pg_note').hidden = on; $('pg_warn').hidden = on || !now.warn.length; document.querySelectorAll('.playrun').forEach(b => { b.hidden = on; }); lock(); }
+  /* Published measurements over the computed curve. The points belong to the values of the test. When the reader leaves these, the points go, and a line says
+     which values they need; the other values are free, to look for what brings the curve closer. */
+  let away = null, trial = 0, results = null;
+  function compare(i, focus) {
+    const q = measured[i], d = q.data, back = () => { stop(); now.held = []; jump({ ...first, ...q.set, test: i + 1 }); }; trial = i; stop(); back(); results = results || measured.map((s, j) => Play.build(game.id, { ...first, ...s.set, test: j + 1 }, widthOf, []).test.then());
+    const a = make('a', '', 'Source'), from = make('p', 'note source', `○ ${d.who}. ${d.what}. ${d.read} `), said = make('p', 'found', results[i]); a.href = d.link; a.rel = 'noopener'; from.append(a);
+    const names = measured.map((s, j) => String(j + 1)), all = measured.map((s, j) => [[s.ask, results[j], `${s.data.who}. ${s.data.what}. ${s.data.read} Source`], ['What it shows', ...(names.length > 1 ? ['Test', ...names] : [])]]); room(small.matches ? null : all);
+    const see = button('What it shows', () => { see.remove(); said.tabIndex = -1; from.before(said); said.focus({ preventScroll: true }); }, 'go'), acts = [see];
+    if (measured.length > 1) { const nav = make('span', 'nav'); nav.append(make('span', 'note', 'Test'), ...measured.map((s, j) => { const b = button(String(j + 1), () => compare(j, true)); b.setAttribute('aria-label', `Test ${j + 1}: ${s.data.what}`); if (j === i) b.setAttribute('aria-current', 'true'); return b; })); acts.push(nav); }
+    away = make('p', 'playbad'); away.hidden = true; const words = make('span'); away.append(words, ' ', button('Back to the test', () => { back(); stage.focus({ preventScroll: true }); })); away.words = words;
+    say(q.ask, acts); $('pg_say').append(from, away); fitting(); if (focus) see.focus({ preventScroll: true });
+  }
+  function fitting() { if (!away) return; const off = now.bad ? null : now.test ? now.test.off : ['the case']; away.hidden = !!off && !off.length; if (!away.hidden) put(away.words, off ? `The circles are hidden: they belong to another value of ${off.join(', ').replace(/, ([^,]*)$/, ' and $1')}.` : 'The circles are hidden: there is no result for these values.'); }
+  const extraMode = (name, text) => { const b = make('button', '', text); b.type = 'button'; b.dataset.mode = name; b.setAttribute('aria-pressed', 'false'); $('pg_modes').append(b); };
+  if (measured.length) extraMode('measured', 'Measured points'); if (draw.length) extraMode('draw', 'Draw a guess'); if (challenge) extraMode('challenge', 'Challenge'); $('pg_modes').parentNode.classList.toggle('many', $('pg_modes').children.length > 5);
   function pick(m) {
-    stop(); mode = m; room(); barOpen = false; if (given) { given = list = end = null; lock(); } document.querySelectorAll('#pg_modes button').forEach(b => b.setAttribute('aria-pressed', b.dataset.mode === m)); noTip();
-    if (m === 'explore') { if (now.v.ref) jump(plain(now.v)); explore(); } else if (m === 'tutorial') tutorial(0); else if (m === 'challenge') attempt(); else question(0);
+    stop(); mode = m; room(); barOpen = false; away = null; if (now.v.test && m !== 'measured') { const v = { ...now.v }; delete v.test; jump(v); } if (given) { given = list = end = null; lock(); } if (sheet) { fixed(false); show(now.v, true); } document.querySelectorAll('#pg_modes button').forEach(b => b.setAttribute('aria-pressed', b.dataset.mode === m)); noTip();
+    if (m === 'explore') { if (now.v.ref) jump(plain(now.v)); explore(); } else if (m === 'tutorial') tutorial(0); else if (m === 'challenge') attempt(); else if (m === 'draw') drawing(0); else if (m === 'measured') compare(testCalled()); else question(0);
   }
   document.querySelectorAll('#pg_modes button').forEach(b => { b.onclick = () => pick(b.dataset.mode); });
 
@@ -1103,6 +1279,6 @@ const Find = (() => {
   }
 
   /* ---------- first paint, and again once the font that sets the widths is there ---------- */
-  fit(); explore(); if (!open()) show(now.v); if (called()) pick('challenge'); addEventListener('resize', () => svg.querySelectorAll('.reach').forEach(c => c.setAttribute('r', r1(reach())))); window.PlayPage = { game, now, show, pick, question, tutorial, explain, noTip, address };      // for the checks in tools/
+  fit(); explore(); if (!open()) show(now.v); if (called()) pick(called()); addEventListener('resize', () => svg.querySelectorAll('.reach').forEach(c => c.setAttribute('r', r1(reach())))); window.PlayPage = { game, now, show, pick, question, tutorial, explain, noTip, address, drawing, get sheet() { return sheet; } };      // for the checks in tools/
   if (document.fonts && document.fonts.load) document.fonts.load('100px "Source Sans 3"', 'ABab01θρ').then(() => { if (!run) show(now.v, true); });
 })();
