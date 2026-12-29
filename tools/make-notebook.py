@@ -48,7 +48,24 @@ def make(source):
         for p in ("numpy", "scipy", "sympy", "matplotlib", "torch"):
             if f"@{p}@" in c.source:
                 c.source = c.source.replace(f"@{p}@", im.version(p).split("+")[0])
-    NotebookClient(nb, timeout=300).execute()
+    # tools/notebooks/answers/<name>.py solves the exercises in the same kernel; its dictionary V holds the numbers for @@name@@ in the text
+    solve = source.parent / "answers" / source.name
+    if solve.exists():
+        nb.cells.append(nbformat.v4.new_code_cell(solve.read_text(encoding="utf-8") + "\nimport json as json_\nprint('\\n@V' + json_.dumps(V))"))
+    NotebookClient(nb, timeout=300, resources={"metadata": {"path": str(ROOT)}}).execute()
+    if solve.exists():
+        said = "".join(o.get("text", "") for o in nb.cells.pop().outputs)
+        numbers = json.loads(said.rsplit("@V", 1)[1])
+        used = set()
+        for c in nb.cells:
+            for k, x in numbers.items():
+                if f"@@{k}@@" in c.source:
+                    used.add(k)
+                    c.source = c.source.replace(f"@@{k}@@", str(x))
+            if "@@" in c.source:
+                raise SystemExit(f"{source.stem}: a number is missing in: " + c.source[c.source.index("@@"):][:40])
+        if set(numbers) - used:
+            raise SystemExit(f"{source.stem}: not used: {set(numbers) - used}")
     for c in nb.cells:                       # the times of this run would change the file each time
         c.metadata.pop("execution", None)
     out = ROOT / "notebooks" / (source.stem + ".ipynb")
