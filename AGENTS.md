@@ -36,7 +36,8 @@ For people and AI agents who edit this repository.
 - Flow models of the part on wind, also in `src/shared/`: `wind.js` (wind profiles, gusts, statistics), `windles.js` (results of our LES of the
   open wind),
   `bluff.js` (loads, sway and comfort at buildings), `urban.js` (streets, building density, heat, nesting), `inles.js`, `streets.js`, `blockles.js` and
-  `town.js` (results of our LES of turbulent inflow, street canyons, a cube, a tower and a small town, see `tools/les/README.md`).
+  `town.js` (results of our LES of turbulent inflow, street canyons, a cube, a tower and a small town, see `tools/les/README.md`),
+  `simerr.js` (standard errors of these results from repeated runs, and points of a published direct simulation, written by `tools/les/errors.py`). The pages show the first runs.
 - `scripts` in an entry of `site.json` names the models that a section or playground needs beyond `airfoil.js` (and `core.js`). A new model
   also needs its global name in `LIBS` in `build.js`. `cover` is the section whose picture stands for a path in link previews.
 - Models of parts 16 and 17: `mlp.js` (small neural networks), `pinn.js` (networks trained on an equation), `surrogates.js` (runs of the viscous

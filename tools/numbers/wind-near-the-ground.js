@@ -1,7 +1,7 @@
 /* Methods: profiles by integrating the slope phi(z/L) with small steps instead of the closed form psi, slopes by differences, the Weibull
    distribution by sums over its density, the spectrum by summation, the peak factor from the distribution of the largest value of many
    independent peaks, and the friction velocity of the stored LES profiles from their stress. */
-module.exports = ({ WIND, WLES, near, num, shown, answers }) => {
+module.exports = ({ WIND, WLES, SIMERR, near, num, shown, answers }) => {
   const { log, exp, sqrt, abs, PI, sin } = Math;
   const phi = s => (s >= 0 ? 1 + 5 * s : (1 - 16 * s) ** -0.25), shape = (z, z0, L = Infinity) => { const n = 4000, h = log(z / z0) / n; let a = 0; for (let i = 0; i < n; i++) a += phi(z0 * exp((i + 0.5) * h) / L) * h; return a; }, U = (z, u, zr, z0, L) => u * shape(z, z0, L) / shape(zr, z0, L);
   [-20, -200, 60, 500].forEach(L => near(WIND.speed(60, { U: 5, zr: 10, z0: 0.05, L }) / U(60, 5, 10, 0.05, L), 1, 2e-5, `profile with L = ${L}`));
@@ -23,4 +23,5 @@ module.exports = ({ WIND, WLES, near, num, shown, answers }) => {
     near(mv(6, 0.01, 0.01, 80), 7.8, 0.05, '80 m, neutral'); near(mv(6, 0.01, 0.01, 80, 100), 10.5, 0.05, '80 m, night'); near(mv(4, 0.5, 0.0002, 10), 5.8, 0.05, 'open water'); }
   const u = 0.8 / log(4), z0 = 10 / exp(2.8 / u), a = log(9 / 6.5) / log(5), I = 1 / log(600), n = U(50, 3, 10, 0.05, 100); near(u / 0.4 * log(40 / z0), 9, 1e-9, 'second sensor'); shown('p1.u', u); shown('p1.z', z0); shown('p2.a', a); shown('p2.u', 6.5 * 12 ** a); shown('p3.i', 100 * I); shown('p3.g', 12 + 42 * I); shown('p4.i', 20); shown('p4.g', 3); shown('p5.u', n); shown('p5.n', U(50, 3, 10, 0.05));
   const q = exp(-PI / 4 / 0.49); answers([[u, z0], [a, 6.5 * 12 ** a], [100 * I, 12 + 42 * I], [20, 3], [n, U(50, 3, 10, 0.05)], [100 * q, 8760 * q]], 1e-3);
+  { const E = SIMERR.abl4, top = (s, a) => Math.max(...a.map((q, i) => s[i] / q)) * 100; shown('l.u', top(E.sU, E.U)); shown('l.s', top(E.suu, E.uu)); }
 };

@@ -823,7 +823,8 @@
           "notebook": "notebooks/turbulence-statistics.ipynb",
           "scripts": [
             "turb.js",
-            "hit.js"
+            "hit.js",
+            "simerr.js"
           ]
         },
         {
@@ -837,7 +838,8 @@
           "notebook": "notebooks/rans-les-dns.ipynb",
           "scripts": [
             "turb.js",
-            "channel.js"
+            "channel.js",
+            "simerr.js"
           ]
         },
         {
@@ -852,7 +854,8 @@
           "scripts": [
             "numerics.js",
             "turb.js",
-            "hit.js"
+            "hit.js",
+            "simerr.js"
           ]
         },
         {
@@ -866,7 +869,8 @@
           "notebook": "notebooks/walls-in-les.ipynb",
           "scripts": [
             "walls.js",
-            "channel.js"
+            "channel.js",
+            "simerr.js"
           ]
         },
         {
@@ -886,14 +890,15 @@
           "slug": "trusting-a-simulation",
           "title": "Trusting a Simulation",
           "level": "Graduate",
-          "summary": "When to start an average, how to give it an error bar, what a grid study can show, and a fair comparison with an experiment.",
-          "description": "Trusting a simulation: notes and slides to write on, live figures, practice problems with worked solutions and a Colab notebook. Start-up of a large-eddy simulation, batch means and error bars, comparing two runs, grid studies with noise, resolved turbulence, and validation with uncertainty.",
+          "summary": "When to start an average, how to give it an error bar, what a grid study can show, and a fair comparison with an experiment. With the error bars of our own simulations.",
+          "description": "Trusting a simulation: notes and slides to write on, live figures, practice problems with worked solutions and a Colab notebook. Start-up of a large-eddy simulation, batch means and error bars, comparing two runs, grid studies with noise, resolved turbulence, our own channel flow against a published direct simulation, and validation with uncertainty.",
           "playground": "how-long-to-average",
           "figure": "startup",
           "notebook": "notebooks/trusting-a-simulation.ipynb",
           "scripts": [
             "trust.js",
-            "channel.js"
+            "channel.js",
+            "simerr.js"
           ]
         }
       ],
@@ -917,7 +922,8 @@
           "scripts": [
             "wind.js",
             "windles.js",
-            "turb.js"
+            "turb.js",
+            "simerr.js"
           ]
         },
         {
@@ -930,7 +936,8 @@
           "notebook": "notebooks/buildings-in-the-wind.ipynb",
           "scripts": [
             "bluff.js",
-            "blockles.js"
+            "blockles.js",
+            "simerr.js"
           ],
           "status": "preview"
         },
@@ -944,7 +951,8 @@
           "figure": "adapt",
           "notebook": "notebooks/turbulent-inflow.ipynb",
           "scripts": [
-            "inles.js"
+            "inles.js",
+            "simerr.js"
           ],
           "status": "preview"
         },
@@ -959,7 +967,8 @@
           "scripts": [
             "streets.js",
             "urban.js",
-            "town.js"
+            "town.js",
+            "simerr.js"
           ],
           "status": "preview"
         }
@@ -997,7 +1006,8 @@
           "figure": "triangle",
           "notebook": "notebooks/wind-over-the-deck.ipynb",
           "scripts": [
-            "ship.js"
+            "ship.js",
+            "simerr.js"
           ],
           "status": "preview"
         },

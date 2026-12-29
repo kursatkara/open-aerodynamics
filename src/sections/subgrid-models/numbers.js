@@ -1,6 +1,6 @@
 /* Every number quoted in the notes, the slides and the solutions, computed here and written as {{v:name}} in section.html and
    practice.json. tools/numbers/subgrid-models.js compares them with independent calculations. */
-module.exports = ({ FIG, HIT }) => {
+module.exports = ({ FIG, HIT, SIMERR }) => {
   const { f } = FIG, { sqrt, PI, sin, exp, min, max } = Math, v = {}, put = (k, x, d) => { v[k] = f(x, d); }, C = 1.5, G = HIT.prior.filter(q => q.name === 'gauss'), X = HIT.prior.filter(q => q.name === 'box'), S = HIT.prior.filter(q => q.name === 'sharp'), lo = (l, k) => min(...l.map(q => q[k])), hi = (l, k) => max(...l.map(q => q[k]));
   put('d.R', HIT.Rl, 0); put('d.D', X.find(q => q.m === 12).De, 0); { const s = x => (sin(x) / x) ** 2; put('e1.a', s(PI / 2), 3); put('e1.b', s(PI / 8), 3); }
   { const k = 2.25 * (0.04 / PI) ** (2 / 3); put('e2.k', k, 3); put('e2.p', 50 * k, 1); const s = 1.5 * 0.02 ** (1 / 3) * (PI / 2) ** (2 / 3), n = 0.34 ** 2 * s; put('e3.s', s, 3); put('e3.n', n, 4); put('e3.r', Math.round(n / 1.5e-5 / 100) * 100, 0); put('e3.e', n * s * s, 3); }
@@ -12,5 +12,6 @@ module.exports = ({ FIG, HIT }) => {
   put('k.e', PI * (2 / 3 / C) ** 1.5, 2); put('k.k', (2 / 3 / C) ** 1.5 / PI, 3); put('e7.a', 96, 0); put('e7.b', 486, 0);
   put('p1.w', sqrt(10), 2); put('p1.e', 100 * exp(-10 / 12), 0); put('p2.c', (2 / 4.8) ** 0.75 / PI, 3); put('p2.f', (13 / 17) ** 2, 2); { const k = 2.25 * (1.6e-4 / PI) ** (2 / 3); put('p3.k', 1e3 * k, 2); put('p3.r', 100 * (1 - k / 0.02), 0); }
   put('p4.p', 0.12, 2); put('p4.c', sqrt(0.12 / 60 ** 3) / 0.005, 2); put('p5.a', 4 ** (1 / 3), 2); put('p5.c', sqrt(0.008), 3); put('p6.s', (0.17 * 0.004) ** 2 * 1e7, 2); put('p6.v', 0.07 * 1.6e-5 * 50 / sqrt(2) * 1e5, 2);
+  { const E = SIMERR.hit, at = (k, q) => E[q][E.names.indexOf(k)]; put('h.n', E.n, 0); put('h.e', max(at('e0', 's'), at('e1', 's'), at('e2', 's')), 1); if (max(at('cor', 's'), at('clark', 's')) >= 0.01) throw Error('the text says less than 0.01'); }
   return v;
 };

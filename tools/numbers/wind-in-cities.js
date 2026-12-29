@@ -1,6 +1,6 @@
 /* Methods: the strongest wind at the ground straight from the stored rows, mass balance of the stored streets, the upward flux by integrating the normal
    distribution, the box model by marching to its steady state, Macdonald's relations rebuilt from the force balance of the cubes, counts for the tests. */
-module.exports = ({ STREETS, URBAN, near, num, shown, answers }) => {
+module.exports = ({ STREETS, URBAN, TOWN, SIMERR, near, num, shown, answers }) => {
   const { abs, exp, log, sqrt, PI, max } = Math, D = STREETS.D, up = s => { let a = 0; const h = s / 400; for (let w = h / 2; w < 8 * s; w += h) a += w * exp(-w * w / 2 / s / s) / (s * sqrt(2 * PI)) * h; return a; };
   D.forEach((d, i) => { near(num('s.u' + i), max(...d.U[1].map(abs)), 0.02, 'strongest wind in street ' + i); shown('s.w' + i, d.we); const z = STREETS.Z.slice(0, 8), m = d.U[0].map((_, k) => { let q = 0; for (let j = 0; j < 7; j++) q += 0.5 * (d.U[j][k] + d.U[j + 1][k]) * (z[j + 1] - z[j]); return q; }); if (i < 3) near(m[Math.floor(m.length / 2)], 0, 0.02, 'no net flow through the middle of street ' + i); near(d.U[1][Math.floor(d.U[1].length / 2)] < 0 ? 1 : 0, i < 4 ? 1 : i === 4 ? 1 - (d.U[1][16] > 0) : 0, 0, 'direction in the middle'); });
   { const r = D[4].U[1], n = r.length; let k = 8; while (r[k] < 0) k++; near(num('s.x'), (k - 0.5 + abs(r[k - 1]) / (r[k] - r[k - 1])) / n * 8 + 0.0, 0.3, 'reattachment'); }
@@ -14,4 +14,6 @@ module.exports = ({ STREETS, URBAN, near, num, shown, answers }) => {
   answers([[w1, 15 / w1], [k, 100 - 400 / k], m, [r, sqrt(65.4)], [6, 37.5], t], 2e-3);
   { // quoted in the playground: 5 m/s at 40 m, buildings of 20 m, at 2 m
     const u = (i, x) => 5 * STREETS.at(D[i], 'U', x * D[i].w, 0.1); near(u(1, 0.5), -1, 0.08, 'square street'); near(u(0, 0.5), -0.2, 0.03, 'narrow street'); near(u(2, 0.5), -1.5, 0.05, 'street of the width 2 h'); near(u(4, 0.7) > 0.3 ? 1 : 0, 1, 0, 'to the right in the wide street'); near(u(4, 0.25) < -0.5 ? 1 : 0, 1, 0, 'to the left behind the building'); near(D[2].we / D[0].we, 4.3, 0.1, 'exchange'); }
+  { const E = SIMERR; shown('s.e', Math.max(E.c1.s[0] / E.c1.v[0], E.c1.s[1] / E.c1.v[1]) * 100); shown('s.d', (STREETS.D[3].we - E.c4.v[1]) / STREETS.D[3].we * 100); shown('c.e', E.town.s[0]); shown('c.p', E.town.point);
+    [0, 1].forEach(j => near(Math.abs(E.c1.v[j] - E.pub.c1[j]) < 6 * E.c1.s[j], true, 0, 'street, again')); near(Math.abs(TOWN.mean - E.town.v[0]) < 4 * E.town.s[0], true, 0, 'town, again'); }
 };

@@ -1,6 +1,6 @@
 /* Methods: loads by adding strips, the sway by integrating the equation of the oscillator in time, shares of the time by sums over the distribution, points of
    the flow around the cube from the stored lines and zones of backflow, counts of cells one zone at a time. */
-module.exports = ({ BLUFF, BLES, near, num, shown, answers }) => {
+module.exports = ({ BLUFF, BLES, SIMERR, near, num, shown, answers }) => {
   const { PI, sin, sqrt, abs, max, min, exp } = Math, C = BLES.cube, T = BLES.tower, q = U => 0.625 * U * U, mean = a => a.reduce((x, y) => x + y) / a.length;
   shown('c.n', 12); shown('c.j', 12 / (1.7e-3 * 72)); near(C.front.indexOf(max(...C.front)) / 12, num('c.s'), 0.12, 'highest pressure near the stagnation point'); near(max(...C.rev.flat(2).map(p => p[0])), 1 + num('c.r'), 0.35, 'end of the backflow'); near(mean(C.front) - mean(C.back), C.cd, 0.2, 'force of the middle plane against the whole cube'); near(C.roofcp.indexOf(min(...C.roofcp)), 0, 0, 'lowest pressure at the front edge of the roof'); near(mean(C.back) < -0.2 && mean(C.side) < -0.4 ? 1 : 0, 1, 0, 'suction on the back and the sides');
   shown('e1.q', q(30)); shown('e1.f', q(30) * 5.4); shown('e1.g', q(30) * 3);
@@ -15,4 +15,5 @@ module.exports = ({ BLUFF, BLES, near, num, shown, answers }) => {
   { const a = 4 * 20 * 3 * 20 * 5 * 20, b = 20 * 5 * 12 * 5 * 12 * 5 - 4 * 5 * 3 * 5 * 5 * 5; shown('e6.a', a / 1e6); shown('e6.b', b / 1e6); shown('e6.c', (a + b) / 1e6); shown('e6.d', 400 * 240 * 240 / 1e6); }
   shown('p1.q', q(25)); shown('p1.f', q(25) * 120 / 1e3); shown('p1.m', q(25) / 9.81); shown('p2.f', B[0] / 1e3); shown('p2.m', B[1] / 1e6); shown('p3.u', 3.75); shown('p3.f', 8); const a = 0.08 * (0.4 * PI) ** 2; shown('p4.a', a); shown('p4.g', a / 9.81 * 1e3); const s = above(5, 4.2), u = (() => { let lo = 2, hi = 6; for (let i = 0; i < 30; i++) { const m = (lo + hi) / 2; if (above(5, m) < 20) lo = m; else hi = m; } return lo; })(); shown('p5.s', s); shown('p5.u', u); shown('p5.r', u / 2.8); shown('p6.b', 100 / 66); shown('p6.n', 160 * 110 * 60 / 1e6);
   answers([[q(25) * 0.12, q(25) / 9.81], [B[0] / 1e3, B[1] / 1e6], [3.75, 8], [a, a / 9.81 * 1e3], [s, u / 2.8], [100 / 66, 1.056]], 2e-3);
+  [1, 2].forEach(i => { const l = [[0, BLES.cube.wake, BLES.cube.cd][i], ...SIMERR.cube.v.map(q => q[i])], m = l.reduce((a, x) => a + x) / 4; shown('c.e' + i, Math.sqrt(l.reduce((a, x) => a + (x - m) ** 2, 0) / 3)); });
 };

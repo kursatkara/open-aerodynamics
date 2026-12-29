@@ -205,9 +205,9 @@
     <p>\(\varepsilon=\dfrac54\cdot\dfrac{0.0160}{0.010}=\mathbf{{{v:e6.e}}}\) m²/s³ and \(\eta=\mathbf{{{v:e6.h}}}\) mm, so \(r={{v:e6.r}}\,\eta\).</p>
   </div><aside>The flow in a tunnel or in a decaying simulation is not steady. Then the four-fifths law is reached only at very high Reynolds numbers, much higher than for the \(-5/3\) law.</aside></div>
   <div class="key"><p><b>How this was computed.</b> Our own simulation, not a measurement. Direct, without a model. Times are in the units of the code, with \(\nu=0.0031\).</p><table class="sym">
-    <tr><td>Grid</td><td>\(192^3\) points, second grid: not done</td><td>Domain</td><td>periodic box with the side \(2\pi\)</td></tr>
+    <tr><td>Grid</td><td>\(192^3\) points; again on \(128^3\): \(S_3={{v:h.k}}\)</td><td>Domain</td><td>periodic box with the side \(2\pi\)</td></tr>
     <tr><td>Start</td><td>one field of random waves</td><td>Average</td><td>over the box at \(t=2.2\), not in time</td></tr>
-    <tr><td>Standard error</td><td>not recorded</td><td>Measurement</td><td>not compared</td></tr>
+    <tr><td>Scatter of one run</td><td>{{v:h.sk}} in \(S_3\), {{v:h.sf}} in the flatness, {{v:h.sR}} in \(Re_\lambda\), from {{v:h.n}} other random starts on \(128^3\)</td><td>Measurement</td><td>not compared</td></tr>
     <tr><td>Tests</td><td>skewness and isotropy, next page</td><td>Code</td><td><code>tools/les</code>, <code>hit.py</code></td></tr></table></div>
   <div class="lines"><span>Multiply \(\overline{(\delta u)^3}=-\frac45\varepsilon r\) out for \(r=L\), \(\varepsilon=u'^3/L\). Is the result large or small compared with \(u'^3\)?</span></div>
 </section>

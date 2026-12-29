@@ -38,6 +38,7 @@
   ["Why is the control point at three quarters of the panel in a vortex lattice?","learn/vortex-lattice-and-swept-wings#n-quarter"],
   ["How large can the time step be in an explicit compressible LES?","learn/numerics-and-cost-of-les#n-time"],
   ["How do I put an error bar on a time average from one simulation?","learn/trusting-a-simulation#n-error"],
+  ["Was the code of this site compared with a direct simulation?","learn/trusting-a-simulation#n-channel"],
   ["Why does wall-modeled LES give a log-layer mismatch?","learn/walls-in-les#n-mismatch"],
   ["How does the dynamic Smagorinsky procedure find its constant?","learn/subgrid-models#n-dynamic"],
   ["Why should I run an empty domain before simulating a building?","learn/turbulent-inflow#n-empty"],

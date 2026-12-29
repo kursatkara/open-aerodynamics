@@ -1,6 +1,6 @@
 /* Methods: the constants from numerical integrals of the spectrum, the three models from full 3 x 3 velocity gradients, the filters by
    direct averaging of waves, the widths by adding second moments. The results of our simulations are only tested for plausibility. */
-module.exports = ({ HIT, near, num, shown, mid, answers }) => {
+module.exports = ({ HIT, SIMERR, near, num, shown, mid, answers }) => {
   const { sqrt, PI, cos, exp, log, cbrt } = Math, C = 1.5;
   // the mean of a wave over a box; the same for the Gaussian weight
   const box = l => mid(r => cos(2 * PI * r / l), -0.05, 0.05) / 0.1; shown('e1.a', box(0.2) ** 2); shown('e1.b', box(0.8) ** 2);
@@ -24,4 +24,5 @@ module.exports = ({ HIT, near, num, shown, mid, answers }) => {
   const w = sqrt(12 * (1 / 12 + 9 / 12)), e = 100 * gauss(1) ** 2 * gauss(3) ** 2, c2 = 1 / sqrt((2 * mid(z => 1.6 * exp(z) ** (4 / 3), log(PI) - 30, log(PI), 60000)) ** 1.5), k3 = above(0.004, PI / 0.04), sm = (0.17 * 0.004) ** 2 * smag([[50, 0, 0], [0, -50, 0], [0, 0, 0]]) * 1e5, ve = 0.07 * 0.004 ** 2 * vre([[50, 0, 0], [0, -50, 0], [0, 0, 0]]) * 1e5;
   shown('p1.w', w); shown('p1.e', e); shown('p2.c', c2); shown('p2.f', 169 / 289); shown('p3.k', 1e3 * k3); shown('p3.r', 100 - 5000 * k3); shown('p4.p', 0.12); shown('p4.c', 200 * sqrt(0.12 / 216000)); shown('p5.a', cbrt(4)); shown('p5.c', sqrt(2.4e-6 / 3e-4)); shown('p6.s', sm); shown('p6.v', ve);
   answers([[w, e], [c2, 169 / 289], [1e3 * k3, 100 - 5000 * k3], [0.12, 200 * sqrt(0.12 / 216000)], [cbrt(4), sqrt(0.008)], [sm, ve]], 2e-3);
+  { const E = SIMERR.hit; shown('h.n', E.n); shown('h.e', Math.max(...['e0', 'e1', 'e2'].map(k => E.s[E.names.indexOf(k)]))); ['e0', 'e1', 'e2'].forEach((k, i) => near(num('p.e' + i), E.v[E.names.indexOf(k)], 4 * E.s[E.names.indexOf(k)] + 0.5, 'energy of test 2, again')); }
 };

@@ -1,4 +1,4 @@
-/* Figures of the section on trusting a simulation. Uses fig.js (FIG) and trust.js (TRUST). */
+/* Figures of the section on trusting a simulation. Uses fig.js (FIG), trust.js (TRUST) and simerr.js (SIMERR). */
 (() => {
   const { f, range, line, poly, area, text, dot, frame, rows, add } = FIG, { log10, max, min, floor, sqrt, abs } = Math; let REC = null; const rec = () => (REC = REC || TRUST.record());
 
@@ -25,4 +25,12 @@
       s += line([X(a), y], [X(b), y], z ? 'stream' : 'comp', 5) + [a, b].map(v => line([X(v), y - 12], [X(v), y + 12], z ? 'stream' : 'comp', 3)).join('') + dot([X(S.E), y], 'accent', 8) + text([X(S.E), y - 20], 'E', { at: 'middle', c: 'accent', halo: true });
       [[S.n, 'exp', 'numbers'], [S.i, 'accent', 'inputs'], [S.d, 'mach', 'experiment']].forEach(([v, c, n]) => { const w = 420 * v * v / t; if (w > 0.5) s += area([[x, 142], [x + w, 142], [x + w, 164], [x, 164]], c, null) + (w > 66 ? text([x + w / 2, 184], n, { cls: 'tick', at: 'middle' }) : ''); x += w; }); s += text([30, 134], 'shares of the squared uncertainty', { cls: 'tick' });
       return s + rows(480, 40, 214, [['uncertainty, one u', f(u, 1) + '%'], ['model error from', f(a, 1) + '%'], ['to', f(b, 1) + '%'], ['verdict', z ? 'within 2u' : 'model is wrong', z ? 'stream' : 'comp']], 34); } });
+
+  // our channel at Re_tau = 180 against M. Lee and R. D. Moser (simerr.js): curves with bars of two standard errors, open points
+  add('channel', { w: 704, h: 262, label: 'Channel flow at the friction Reynolds number 180. Left: the mean velocity of our simulation runs through the points of the published one. Right: the variance along the stream lies below the points, the variances across the stream and normal to the wall a little below, and the shear stress on them. The finer grid is closer.',
+    specs: [{ k: 'g', label: 'Our grid', unit: '', min: 1, max: 2, step: 1, v: 1, dec: 0, show: v => (v > 1 ? 'fine' : 'coarse') }],
+    draw(S) {
+      const D = S.g > 1 ? SIMERR.dnsfine : SIMERR.dns, L = SIMERR.lm, fx = v => ['1', '10', '100'][v], o = { y0: 26, h: 184, xmin: 0, xmax: 2.3, xt: [0, 1, 2], fx, xlab: 'height y⁺', dx: 32 }, A = frame({ ...o, x0: 42, w: 250, ymin: 0, ymax: 20, yt: [0, 5, 10, 15, 20] }), B = frame({ ...o, x0: 334, w: 250, ymin: 0, ymax: 8, yt: [0, 2, 4, 6, 8] });
+      const one = (F, i, k, c) => F.curve(D.y.map((y, j) => [log10(y), D.pv[i][j]]).filter(q => q[0] >= 0), c, 2.2) + L.y.map((y, j) => { const x = F.X(log10(y)), v = D.v[i][j], e = 2 * D.s[i][j], a = [F.Y(v - e), F.Y(v + e)]; return (a[0] - a[1] > 4 ? line([x, a[0]], [x, a[1]], c, 1.4) + a.map(q => line([x - 4, q], [x + 4, q], c, 1.4)).join('') : '') + dot([x, F.Y(L[k][j])], c, 3.4, true); }).join('');
+      return text([42, 16], 'mean velocity U⁺', { cls: 'state' }) + text([334, 16], 'variances and shear stress', { cls: 'state' }) + A.svg + B.svg + one(A, 0, 'U', 'accent') + [['uu', 'comp', 'along'], ['ww', 'stream', 'across'], ['vv', 'exp', 'normal'], ['uv', 'mach', 'shear']].map(([k, c, t], i) => one(B, ['', 'uu', 'vv', 'ww', 'uv'].indexOf(k), k, c) + text([600, 48 + 24 * i], t, { c })).join('') + text([600, 160], 'curves: ours', { cls: 'tick' }) + text([600, 178], 'points: Lee and', { cls: 'tick' }) + text([600, 194], 'Moser (2015)', { cls: 'tick' }); } });
 })();
