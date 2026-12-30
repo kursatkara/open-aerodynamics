@@ -34,7 +34,7 @@ ORANGE, BLUE, RED, GRAY = "#c9450c", "#1f5fae", "#c0262d", "#7d8894"
 md(r"""
 ## 1. A lift curve with a stall
 
-NACA 0012 at $Re=6\cdot10^6$, measured by C. L. Ladson (NASA TM 4074, 1988). Before the stall the curve is almost a line. Near 18° it breaks.
+NACA 0012 at $Re=6\cdot10^6$, measured by C. L. Ladson (NASA TM 4074, 1988). The test has two points at almost zero angle, and we use one of them. Before the stall the curve is almost a line. Near 18° it breaks.
 
 **Intuition first.** A polynomial has terms that act everywhere, so it cannot break in one place only. A sum of bends can:
 

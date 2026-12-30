@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="root" content="../">
-<meta name="build" content="7a8d5ca471">
+<meta name="build" content="ef15b2b2cf">
 <title>Curve Fitting Playground · Open Aerodynamics</title>
 <link rel="canonical" href="https://kursatkara.github.io/open-aerodynamics/playgrounds/curve-fitting.html">
 <meta name="description" content="Interactive least squares with wind-tunnel data of the NACA 0012: choose the degree of the polynomial, the range of the data and a ridge penalty, and compare the error at the points with the leave-one-out error.">
@@ -23,10 +23,10 @@
 <link rel="manifest" href="../manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="Open Aerodynamics">
 <script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);var k=JSON.parse(localStorage.getItem("oa-look")||"{}");if(k.look)document.documentElement.setAttribute("data-look",k.look);if(k.lines)document.documentElement.setAttribute("data-lines",k.lines);}catch(e){}</script>
-<link rel="stylesheet" href="../assets/style.css?v=9d4ed5dc">
+<link rel="stylesheet" href="../assets/style.css?v=37da4ea3">
 <link rel="stylesheet" href="../assets/playground.css?v=82e4f071">
 </head>
-<body data-part="15" data-here="Playgrounds" data-panel="../assets/ask.js?v=a4e3c2d4" data-search="assets/search.js?v=0bb288a1" data-words="assets/search-text.js?v=084520d0">
+<body data-part="15" data-here="Playgrounds" data-panel="../assets/ask.js?v=a4e3c2d4" data-search="assets/search.js?v=0bb288a1" data-words="assets/search-text.js?v=d72d09f8">
 <a class="skip" href="#main">Skip to the content</a>
 <header class="bar">
   <a class="brand" href="../index.html" aria-label="Open Aerodynamics, home"><img src="../assets/icon.svg" alt="" width="30" height="30"><span>Open Aerodynamics</span></a>
@@ -91,7 +91,7 @@
     <p>The model: <span id="pg_model">independent errors of equal size. Data: Ladson, NASA TM 4074, NACA 0012, Re = 6 million.</span></p>
     <p>Errors of a wind tunnel are not all independent. A shared error, such as that of the balance or the walls, does not show up in these numbers.</p>
     <h2>Compared with</h2>
-    <p>The points are measured values of a wind-tunnel test. The curve is fitted to them, so its error at the points is not an independent test.</p>
+    <p>The points are measured values of a wind-tunnel test. The test has two points at almost zero angle, and one of them is used. The curve is fitted to the points, so its error there is not an independent test.</p>
     <p class="note">Status of the section <a href="../learn/least-squares.html">Fitting Data with Least Squares</a>: Checked by calculation. Results in its text were calculated a second time with separate code.</p>
   </div>
   <div>
@@ -111,6 +111,6 @@
 
 <dialog class="find" id="find" aria-label="Search"><form method="dialog"><input type="search" id="q" aria-label="Search topics, pages and playgrounds" placeholder="Search topics, pages and playgrounds" autocomplete="off" spellcheck="false"><button class="btn">Close</button></form><p class="note" id="found" role="status"></p><ol id="hits"></ol></dialog>
 <script src="../assets/look.js?v=4e49a203"></script>
-<script src="../assets/play-curve-fitting.js?v=ef89a6e4"></script>
+<script src="../assets/play-curve-fitting.js?v=63728fde"></script>
 </body>
 </html>

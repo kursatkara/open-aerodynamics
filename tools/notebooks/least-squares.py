@@ -15,7 +15,7 @@ Kursat Kara, Oklahoma State University. Text and figures: CC BY 4.0. Code: MIT.
 md(r"""
 ## 0. Setup and data
 
-Colab already has these packages. The commented line installs the versions this notebook was tested with. The data are the NACA 0012 at a Reynolds number of 6 million (C. L. Ladson, NASA TM 4074, 1988), as given by NASA's [Turbulence Modeling Resource](https://tmbwg.github.io/turbmodels/naca0012_val.html).
+Colab already has these packages. The commented line installs the versions this notebook was tested with. The data are the NACA 0012 at a Reynolds number of 6 million (C. L. Ladson, NASA TM 4074, 1988), as given by NASA's [Turbulence Modeling Resource](https://tmbwg.github.io/turbmodels/naca0012_val.html). The file has two points at almost zero angle, and we use one of them, at −0.01°.
 """)
 code(r"""
 # !pip install -q "numpy==@numpy@" "scipy==@scipy@" "matplotlib==@matplotlib@"

@@ -21,6 +21,7 @@ For people and AI agents who edit this repository.
   `control.js` (boundary layer with suction, jet flap, wake oscillator),
   `boundary.js` (boundary layers), `plate.js` (laminar flat plates with constant density and at high speed, a marching solver for grid studies) and `plates.js` (parts of their two playgrounds), `stability.js` (waves in laminar layers), `viscous.js` (panel method coupled with integral boundary layers), `polars.js` (its results, written by
   `tools/make-polars.js` in about three minutes), `layers.js` (parts of two playgrounds),
+  `ladson.js` (the wind-tunnel test of the NACA 0012, the only copy: `LADSON.all` has the 18 points of NASA’s file, `LADSON` one for each angle, for the data-driven sections),
   `atmosphere.js` (the standard atmosphere of 1976 up to 84.852 km, also for warmer and colder days, `ATM.day`),
   `flight.js` (drag of an airplane from its parts, glide, climb, ceiling, range, an airliner in cruise),
   `rotor.js` (momentum theory, blade elements and vortex ring wakes of rotors), `drone.js` (gusts, hover, routes, Weibull statistics),
@@ -130,6 +131,7 @@ For people and AI agents who edit this repository.
   readers' answers are stored under it. Add new problems at the end. Every problem has a level. A solution opens after one attempt, or with "Show the solution anyway".
 - `answer.js` accepts a whole number in the usual ways of writing (1.2e-3, 1.2 × 10⁻³, 3/4, decimal comma) with the unit of its field or none, and
   names a wrong sign, power of ten or angle unit. `usual` in it is the first step of reading and of printing an answer (`print`, for the PDF), so that both see the same signs. A sign that the PDF cannot show is said before it is saved. `check-answers.js` tests it with every answer of the site.
+  In a PDF an answer stays in its box (`make` in `export.js`): without the unit that the page prints beside it (`bare`), in smaller letters if needed, and in full below the box if it is still too long. No digit is left out. `long` in `check-keep.js` tests it.
 - `slips` of an answer in `practice.json`: `[[value, "words"]]`, the values that a typical wrong method gives, with the reply. `check-answers.js` calculates each of them again. The reply names every
   field in words ("First answer: correct."). A value that is close is told to be rounded too far (`close` in `answer.js`).
 - `tools/speak.js` turns the TeX of a label into words for screen readers. The build stops at a command that it does not know: add it there.
@@ -139,6 +141,7 @@ For people and AI agents who edit this repository.
   both needed, `[[words|section#page]]` makes a link), and the results with the first values, which `build.js` computes with `figure.js` itself. Never type a
   result there. Only say "compared with a measurement" where the playground (`measured`) or a section of the site shows the comparison.
 - `limits: [{ when(v, f), say }]` in `Play.add` warns when the present values pass a limit of the theory. A fixed sentence in the result is not a warning.
+  The warnings also go into the first lines of every saved CSV file.
 - `challenge` in `play` (format at the top of `figures.js`) is a task with goals. Ten playgrounds have one; the button "Challenge" appears by itself. The goals are
   read from the numbers of the model in `f.out`. A good one needs an idea and not only a slider at its end, has more than one way to it, and its explanation says why it works. Its solution
   also gets a case in `tools/numbers/playgrounds.js`. The page `<slug>.html#challenge` opens with it.
@@ -231,6 +234,7 @@ For people and AI agents who edit this repository.
    headings, slides, problems, hints and answer labels too (bold ones with `\boldsymbol`). `{{v:name}}` works inside. A long expression
    may break after a relation sign. Plain numbers with units stay text. In `practice.json` every backslash is doubled.
    A label of a slider has to end before the next one: keep it short. `show: v => text` in its entry sets how the value is written.
+   `go: { label, title, to(S) }` of a figure adds a button that sets values which a slider cannot reach, such as an exact zero.
 4. Slides hold less text than the notes and leave room to write. Pages for graduate students have the eyebrow "Graduate".
 
 ## Content

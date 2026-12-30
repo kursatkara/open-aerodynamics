@@ -60,7 +60,7 @@
   "The lift coefficient is 0.503, all of it from camber. The load is symmetric about midchord, so it acts there, and \\(c_{m,c/4}=-0.126\\).",
   "The dashed part adds \\(2\\pi\\alpha\\), 0.439 at \\(4^\\circ\\). The moment about the quarter chord stays at \\(-0.126\\). The center of pressure moves forward, from 0.50 to 0.38 at \\(4^\\circ\\).",
   "At \\(4^\\circ\\) with 2% camber \\(c_l\\) rises from 0.649 to 0.772, and \\(c_{m,c/4}\\) goes from \\(-0.045\\) to \\(-0.091\\). The slope near the trailing edge becomes steeper, and it counts most.",
-  "At \\(-2.08^\\circ\\). A couple is left, with \\(c_m=-0.053\\) about every point. The center of pressure is infinitely far away."
+  "At \\(-2.08^\\circ\\). A couple is left, with \\(c_m=-0.053\\) about every point. The center of pressure is infinitely far away: behind the airfoil just above this angle, ahead of it just below."
  ],
  "judge": [
   {
@@ -82,20 +82,20 @@
    ]
   },
   {
-   "ask": "You want to use \\(c_l=2\\pi\\alpha\\) for a NACA 0012 at \\(Re=6\\times10^6\\), between \\(-6^\\circ\\) and \\(6^\\circ\\), and you allow an error of 5%. Which measurement supports this?",
+   "ask": "A line through {{v:d.n}} measured points of the NACA 0012, from \\({{v:d.a0}}^\\circ\\) to \\({{v:d.a1}}^\\circ\\), has a slope of {{v:d.meas}} per degree. Thin airfoil theory gives {{v:d.th}}. At \\(2.15^\\circ\\) the test has \\(c_l={{v:d.m2}}\\) and the theory {{v:d.t2}}. Is every \\(c_l\\) of the theory between \\(-6^\\circ\\) and \\(6^\\circ\\) within 5% of the test?",
    "choices": [
     {
-     "text": "The largest lift coefficient, {{v:d.max}}.",
-     "reply": "It belongs to \\({{v:d.amax}}^\\circ\\), far outside of the range, and the theory says nothing about it."
+     "text": "Yes. The slopes agree within {{v:d.th%}}%, so the lift does too.",
+     "reply": "A line can have the right slope and still lie too high or too low. Compare the two values at \\(2.15^\\circ\\)."
     },
     {
-     "text": "The slope of the measured lift curve in this range, {{v:d.meas}} per degree.",
-     "reply": "The theory gives {{v:d.th}}. This is the quantity, the range and the Reynolds number that you need. At another \\(Re\\) it has to be checked again.",
+     "text": "No. One point is off by {{v:d.e2}}%, and there is no point near \\(-6^\\circ\\).",
+     "reply": "Most of the difference is an offset: the measured line gives \\(c_l={{v:d.c0}}\\) at \\(\\alpha=0\\), although the airfoil is symmetric. Near zero lift a percentage says little, so ask for an error in \\(c_l\\) itself.",
      "right": true
     },
     {
-     "text": "The drag coefficient, which is only about 0.008.",
-     "reply": "A small drag is a sign of attached flow, but it does not measure the lift. The theory gives no drag at all."
+     "text": "No. The theory leaves out the thickness, so it cannot come within 5%.",
+     "reply": "It does at most of these points, because the errors from thickness and boundary layer nearly cancel. The measured values decide, not the list of what is left out."
     }
    ]
   },

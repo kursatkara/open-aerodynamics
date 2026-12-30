@@ -17,7 +17,7 @@
     const bend = t => d / PI * log(max(1e-9, abs(sin((t + th) / 2))) / max(1e-9, abs(sin((t - th) / 2)))), gamma = t => 2 * (A0 * (1 + cos(t)) / sin(t) + L.reduce((s, q, i) => s + q * sin((i + 1) * t), 0) + bend(t));
     const cl = PI * (2 * A0 + A[0]), cm = PI / 4 * (A[1] - A[0]);
     const zc = x => (x < p ? m / (p * p) * (2 * p * x - x * x) : m / ((1 - p) ** 2) * (1 - 2 * p + 2 * p * x - x * x)) - (x > v.xh ? D * (x - v.xh) : 0), slope = x => (x < p ? 2 * m / (p * p) : 2 * m / ((1 - p) ** 2)) * (p - x) - (x > v.xh ? D : 0);
-    return { A0, A, a0, gamma, cl, cm, xcp: abs(cl) < 0.02 ? null : 0.25 - cm / cl, tau: 1 - (th - sin(th)) / PI, th, zc, slope, al };
+    return { A0, A, a0, gamma, cl, cm, xcp: abs(cl) < 1e-9 ? null : 0.25 - cm / cl, tau: 1 - (th - sin(th)) / PI, th, zc, slope, al };
   }
   function panels(v) {                 // the airfoil with its thickness, solved once for each shape
     const key = [v.m, v.p, v.d, v.xh, v.t].join('|'); if (!solved[key]) {
@@ -34,6 +34,10 @@
   Play.add({
     id: 'thin-airfoil-theory', name: 'Thin airfoil theory', theory: { theory, panels, moment, load },
     params: [num('a', 'α, degrees', 4, -6, 12, 0.5), num('mm', 'Camber m, % of the chord', 2, 0, 6, 0.1), num('p', 'Position of the highest point, p', 0.4, 0.2, 0.7, 0.01), num('d', 'Flap angle δ, degrees (down)', 0, -15, 20, 0.5), num('xh', 'Hinge of the flap, x/c', 0.8, 0.6, 0.9, 0.01), num('t', 'Thickness in the panel method, %', 12, 4, 20, 1)],
+    limits: [
+      { when: (v, f) => f.out.steep > 0.3, say: (v, f) => `The camber line reaches a slope of ${fx(f.out.steep, 2)} at the nose or the tail, without the flap. The theory takes slopes as small, so its numbers are a trend here.` },
+      { when: v => abs(v.d) > 15, say: v => `The flap is turned by ${fx(abs(v.d), 1)}°. On a real airfoil the flow usually separates from such a flap, and neither method contains that. The lift to be reached has to come from a test or a method with boundary layers.` }
+    ],
     play: {
       about: 'Bend the camber line and turn the flap. Thin airfoil theory gives the lift and the moment in closed form; the panel method checks them.',
       runs: [
@@ -46,11 +50,11 @@
         goals: (v, f) => [{ say: 'Lift cl at least 0.5, theory', is: fx(f.out.cl, 3), ok: f.out.cl >= 0.5 }, { say: 'Moment about c/4 zero, within 0.005, theory', is: fx(f.out.cm, 3), ok: abs(f.out.cm) <= 0.005 }],
         hint: 'Move the angle of attack alone and watch the moment. If it does not change, something else has to cancel it.',
         solution: [{ d: -5 }, { a: 6 }],
-        then: 'In this theory the moment about the quarter chord depends on the shape of the camber line and not on α. So the flap, turned up, removes the moment, and the angle of attack gives back the lift that this costs. Airfoils of flying wings have a trailing edge that is bent up for the same reason.'
+        then: 'In this theory the moment about the quarter chord depends on the shape of the camber line and not on α. So the flap, turned up, removes the moment, and the angle of attack gives back the lift that this costs. Airfoils of flying wings have a trailing edge that is bent up for the same reason. This is not yet trim or stability of the airplane: both need the moment of the whole airplane about its center of gravity.'
       },
       measured: [
-        { data: { ...MEASURED.ladson, rows: LADSON }, set: { a: 4, mm: 0, d: 0, t: 12 }, like: ['mm', 'd', 't'], ask: 'The circles are measured lift coefficients of the NACA 0012, in the plot at the lower right. The panel method knows the thickness of the airfoil, and thin airfoil theory leaves it out. Which of the two lines do the circles follow?',
-          then: v => { const l = LADSON.filter(q => q[0] < 11), mean = k => l.reduce((s, q) => s + q[k], 0) / l.length, [x, y] = [mean(0), mean(1)], slope = l.reduce((s, q) => s + (q[0] - x) * (q[1] - y), 0) / l.reduce((s, q) => s + (q[0] - x) ** 2, 0), W = panels({ ...v, m: 0 }), S = (W.P(rad(8)).clGamma - W.P(0).clGamma) / 8; return `The line of thin airfoil theory, which knows less. Below 11° the measured slope is ${fx(slope, 3)} per degree. The theory gives ${fx(2 * PI * PI / 180, 3)} and the panel method ${fx(S, 3)}. This does not make it the better theory: two errors cancel. In ideal flow the thickness adds about ${fx(100 * (S / (2 * PI * PI / 180) - 1), 0)}% of lift, and in the test the boundary layers take about as much away.`; } }
+        { data: { ...MEASURED.ladson, rows: LADSON.all }, set: { a: 4, mm: 0, d: 0, t: 12 }, like: ['mm', 'd', 't'], ask: 'The circles are measured lift coefficients of the NACA 0012, in the plot at the lower right. The panel method knows the thickness of the airfoil, and thin airfoil theory leaves it out. Which of the two lines do the circles follow?',
+          then: v => { const l = LADSON.all.filter(q => q[0] < 8.2), mean = k => l.reduce((s, q) => s + q[k], 0) / l.length, [x, y] = [mean(0), mean(1)], slope = l.reduce((s, q) => s + (q[0] - x) * (q[1] - y), 0) / l.reduce((s, q) => s + (q[0] - x) ** 2, 0), W = panels({ ...v, m: 0 }), S = (W.P(rad(2)).clGamma - W.P(rad(-2)).clGamma) / 4; return `The line of thin airfoil theory, which knows less. A line through the ${l.length} points up to 8.08° has a slope of ${fx(slope, 4)} per degree. The theory gives ${fx(2 * PI * PI / 180, 4)} and the panel method ${fx(S, 4)} around zero. This does not make it the better theory: two errors cancel. In ideal flow the thickness adds about ${fx(100 * (S / (2 * PI * PI / 180) - 1), 0)}% of lift, and in the test the boundary layers take about as much away.`; } }
       ],
       steps: [
         { name: 'Camber and the slope', ask: 'We add 4% camber to a symmetric airfoil. What happens to the slope of the lift curve?', pick: ['It grows', 'It stays at 2π', 'It falls'], right: 1, wrong: { 0: 'A steeper line would need a gain that grows with α. Camber adds the same lift at every angle.', 2: 'A flatter line would need a loss that grows with α. Camber adds the same lift at every angle.' }, from: { a: 4, mm: 0, p: 0.4, d: 0, xh: 0.8, t: 12 }, set: { a: 4, mm: 4, p: 0.4, d: 0, xh: 0.8, t: 12 }, vs: true, then: 'It stays at 2π per radian. The whole line moves to the left, to an angle of zero lift of −4.15°. At α = 4° the lift coefficient doubles, from 0.44 to 0.89.' },
@@ -77,7 +81,7 @@
     },
     make(f, v) {
       const full = v => ({ ...v, m: v.mm / 100 }), V = full(v), Vo = v.ref && full(v.ref), T = theory(V), W = panels(V), P = W.P(T.al), To = Vo && theory(Vo), Wo = Vo && panels(Vo), Po = Vo && Wo.P(To.al);
-      f.out = { cl: T.cl, cm: T.cm };
+      f.out = { cl: T.cl, cm: T.cm, steep: 2 * V.m / Math.min(V.p, 1 - V.p) };
       const X0 = 150, c = 720, Y0 = 225, put = ([x, y], a = T.al) => [X0 + c * (0.25 + (x - 0.25) * cos(a) + y * sin(a)), Y0 - c * (y * cos(a) - (x - 0.25) * sin(a))], back = (x, y, a = T.al) => { const p = (x - X0) / c - 0.25, q = (Y0 - y) / c; return [0.25 + p * cos(a) - q * sin(a), p * sin(a) + q * cos(a)]; };
       const up = W.foil.outline(140).slice(70), lo = W.foil.outline(140).slice(0, 71).reverse(), at = (l, x) => { let i = 0; while (i < l.length - 2 && l[i + 1][0] < x) i++; const [a, b] = [l[i], l[i + 1]]; return a[1] + (b[1] - a[1]) * (x - a[0]) / (b[0] - a[0] || 1); }, inside = (x, y) => { const [p, q] = back(x, y); return p > 0 && p < 1 && q < at(up, p) && q > at(lo, p); };
       const vel = (x, y) => { const [u, w] = P.at(...back(x, y)), s = T.al; return [u * cos(s) + w * sin(s), -(w * cos(s) - u * sin(s))]; };
@@ -107,9 +111,9 @@
       const sheet = x => { const t = acos(1 - 2 * x), g = T.gamma(t); return { title: `Load at x/c = ${fx(x, 2)}`, tex: tx`\frac{\gamma(\theta)}{V_\infty}=2\left(A_0\frac{1+\cos\theta}{\sin\theta}+\sum_{n=1}^{\infty}A_n\sin n\theta\right)=${N3(g)}\\ C_{p,l}-C_{p,u}=\frac{2\gamma}{V_\infty}=${N3(2 * g)},\qquad \theta=${n(deg(t), 1)}^\circ`, say: 'The strength of the vortex sheet is the jump in speed across it, and so the jump in pressure.' }; };
       const zero = () => ({ title: 'A₀', tex: tx`A_0=\alpha-\frac1\pi\int_0^\pi\frac{\mathrm dz}{\mathrm dx}\,\mathrm d\theta=${N4(T.al)}${minus(T.al - T.A0)}=${N4(T.A0)}`, say: 'The only coefficient that contains α. Its term is infinite at the nose; at the angle with A₀ = 0, the ideal angle of attack, the load there is zero.' });
       const other = k => () => ({ title: k === 1 ? 'A₁' : 'A₂', tex: tx`A_${k}=\frac2\pi\int_0^\pi\frac{\mathrm dz}{\mathrm dx}\cos ${k === 1 ? '' : k}\theta\,\mathrm d\theta=${N4(T.A[k - 1])}`, say: 'It depends on the shape of the camber line alone, not on α.' });
-      const free = () => ({ title: 'Angle of zero lift', tex: tx`\alpha_{L=0}=-\frac1\pi\int_0^\pi\frac{\mathrm dz}{\mathrm dx}(\cos\theta-1)\,\mathrm d\theta=${n(deg(T.a0), 2)}^\circ`, say: 'The slope of the camber line near the trailing edge counts most, because cos θ − 1 is largest there.' });
+      const free = () => ({ title: 'Angle of zero lift', tex: tx`\alpha_{L=0}=-\frac1\pi\int_0^\pi\frac{\mathrm dz}{\mathrm dx}(\cos\theta-1)\,\mathrm d\theta=${n(deg(T.a0), 2)}^\circ`, say: 'The slope of the camber line near the trailing edge counts most: the weight 1 − cos θ grows from 0 at the nose to 2 at the trailing edge.' });
       const lifts = () => ({ title: 'Lift coefficient', tex: tx`c_l=\pi(2A_0+A_1)=\pi\left[2(${N4(T.A0)})${plus(T.A[0])}\right]=${N3(T.cl)}\\ c_l=2\pi(\alpha-\alpha_{L=0}),\qquad \frac{\mathrm dc_l}{\mathrm d\alpha}=2\pi`, say: 'The slope is 2π per radian for every thin airfoil. Camber and flap only move the line.' });
-      const check = () => ({ title: 'Panel method', tex: tx`c_l=\frac{2}{V_\infty c}\oint\gamma\,\mathrm ds=${N3(P.clGamma)}`, say: `140 panels on the airfoil with its ${v.t}% thickness. Nothing is linearized, so the thickness adds some lift. Both leave out the boundary layer.` });
+      const check = () => ({ title: 'Panel method', tex: tx`c_l=\frac{2}{V_\infty c}\oint\gamma\,\mathrm ds=${N3(P.clGamma)}`, say: `140 panels on the airfoil with its ${v.t}% thickness. Nothing is linearized, so the thickness makes the lift curve steeper. Both leave out the boundary layer.` });
       const moments = () => ({ title: 'Moment about the quarter chord', tex: tx`c_{m,c/4}=\frac\pi4(A_2-A_1)=\frac\pi4\left[${N4(T.A[1])}${minus(T.A[0])}\right]=${N3(T.cm)}`, say: 'No α in it: the quarter chord is the aerodynamic center. Positive is nose-up.' });
       const mPanel = () => ({ title: 'Moment from the panel method', tex: tx`c_{m,c/4}=\frac{1}{c^2}\oint C_p\left[\left(x-\tfrac c4\right)\mathrm dx+y\,\mathrm dy\right]=${N3(moment(P))}`, say: 'From the pressures on the airfoil with its thickness. It changes a little with α.' });
       const center = () => ({ title: 'Center of pressure', tex: T.xcp == null ? tx`x_{cp}=\frac c4-c\,\frac{c_{m,c/4}}{c_l},\qquad c_l\rightarrow0` : tx`\frac{x_{cp}}{c}=\frac14-\frac{c_{m,c/4}}{c_l}=\frac14-\frac{${N3(T.cm)}}{${N3(T.cl)}}=${N(T.xcp)}`, say: 'It moves with α, and runs away from the airfoil when the lift goes to zero.' });

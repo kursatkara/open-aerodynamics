@@ -5,7 +5,7 @@
   const foil = m => foils[m] || (foils[m] = AF.panels(AF.naca(m, 0.4, 0.12).outline(140)));
   const flow = (m, a) => foil(m).at(a / RD), layers = (m, a, Re, trip) => { const k = [m, a, Re, trip].join(); if (!done[k]) { if (Object.keys(done).length > 60) for (const q in done) delete done[q]; done[k] = BL.around({ pts: flow(m, a).mid }, Re, trip); } return done[k]; };
   /* C. L. Ladson, NASA TM 4074 (1988): NACA 0012, Re = 6 million, M = 0.15, transition fixed with 120 grit: [α in degrees, cl, cd] */
-  const FORCE = [[-4.01, -0.4466, 0.00843], [-2.12, -0.2425, 0.00789], [-0.01, -0.0120, 0.00811], [2.15, 0.2236, 0.00823], [4.11, 0.4397, 0.00879], [6.01, 0.6487, 0.00842], [8.08, 0.8701, 0.00995], [10.10, 1.0775, 0.01175], [11.23, 1.1849, 0.01248], [12.13, 1.2720, 0.01282], [13.26, 1.3699, 0.01408], [14.30, 1.4571, 0.01628], [15.27, 1.5280, 0.01790], [16.16, 1.5838, 0.02093], [17.24, 1.6347, 0.02519], [18.18, 1.1886, 0.25194], [19.25, 1.1888, 0.28015]];
+  const FORCE = LADSON.all;
   const polar = k => { const d = POLARS.data[k]; return Object.keys(d).map(a => ({ a: +a.slice(1), ...d[a] })).sort((p, q) => p.a - q.a); };
   /* the airfoil m at a degrees with its layers, drawn at the scale s with the quarter chord at (x, y) */
   function dressed(m, a, L, s, x, y) {

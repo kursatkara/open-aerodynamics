@@ -338,7 +338,7 @@ NACA 0012 at $Re=6\times10^6$ with grit near the nose. Source: C. L. Ladson, NAS
 Above 6° the suction peak is so high that a laminar layer cannot last up to 5% of the chord. It would separate and turn turbulent at once. We place the trip at 2% for 8° and at 1% beyond.
 """)
 code(r'''
-MEASURED = np.array([(-0.01, -0.0120, 0.00811), (2.15, 0.2236, 0.00823), (4.11, 0.4397, 0.00879), (6.01, 0.6487, 0.00842), (8.08, 0.8701, 0.00995),
+MEASURED = np.array([(-0.01, -0.0120, 0.00811), (0.01, -0.0122, 0.00804), (2.15, 0.2236, 0.00823), (4.11, 0.4397, 0.00879), (6.01, 0.6487, 0.00842), (8.08, 0.8701, 0.00995),
                      (10.10, 1.0775, 0.01175), (11.23, 1.1849, 0.01248), (12.13, 1.2720, 0.01282)]).T
 rows = []
 print(" alpha   inviscid    c_l      c_d    steps")

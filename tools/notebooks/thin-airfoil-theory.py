@@ -113,7 +113,7 @@ md(r"""
 
 $$\gamma(\theta)=2V_\infty\left(A_0\,\frac{1+\cos\theta}{\sin\theta}+\sum_{n=1}^\infty A_n\sin n\theta\right),\qquad\Delta C_p=\frac{2\gamma}{V_\infty}$$
 
-The first term carries the angle of attack and is infinite at the leading edge. The series carries the camber and is zero at both edges.
+The first term carries the angle of attack and is infinite at the leading edge, so the plot cuts it at 6 and marks the place with an arrow. The area below the curve is finite all the same, because $1/\sqrt x$ can be integrated down to $x=0$. The series carries the camber and is zero at both edges.
 """)
 code(r'''
 def gamma(A, theta):
@@ -130,6 +130,7 @@ ax.plot(xc, 2 * gamma(r["A"], t), color=ORANGE, lw=2.5, label="total")
 ax.plot(xc, 2 * gamma(only_first, t), "--", color=GRAY, label="from $A_0$ (contains $\\alpha$)")
 ax.plot(xc, 2 * gamma(r["A"] - only_first, t), color=BLUE, label="from $A_1, A_2, \\dots$ (camber)")
 ax.set(xlabel="x/c", ylabel=r"$\Delta C_p$", ylim=(0, 6), title="NACA 2412 at 4 degrees")
+ax.annotate("goes on to infinity", xy=(0.004, 6), xytext=(0.06, 5.4), arrowprops={"arrowstyle": "->"})
 ax.legend()
 plt.show()
 ''')
@@ -178,6 +179,7 @@ fig, ax = plt.subplots()
 ax.plot(xc, 2 * gamma(r["A"], t), color=ORANGE, lw=2.5, label="thin airfoil theory")
 ax.plot(xv, 2 * G * N, "o", ms=5, mfc="white", color=BLUE, label=f"{N} vortices")
 ax.set(xlabel="x/c", ylabel=r"$\Delta C_p$", ylim=(0, 6))
+ax.annotate("goes on to infinity", xy=(0.004, 6), xytext=(0.06, 5.4), arrowprops={"arrowstyle": "->"})
 ax.legend()
 plt.show()
 
@@ -226,14 +228,15 @@ NACA 0012 at a Reynolds number of 6 million and Mach 0.15, transition fixed with
 """)
 code(r'''
 # angle of attack in degrees, c_l, c_d
-ladson = np.array([[-4.01, -0.4466, 0.00843], [-2.12, -0.2425, 0.00789], [-0.01, -0.0120, 0.00811], [2.15, 0.2236, 0.00823],
+ladson = np.array([[-4.01, -0.4466, 0.00843], [-2.12, -0.2425, 0.00789], [-0.01, -0.0120, 0.00811], [0.01, -0.0122, 0.00804], [2.15, 0.2236, 0.00823],
                    [4.11, 0.4397, 0.00879], [6.01, 0.6487, 0.00842], [8.08, 0.8701, 0.00995], [10.10, 1.0775, 0.01175],
                    [11.23, 1.1849, 0.01248], [12.13, 1.2720, 0.01282], [13.26, 1.3699, 0.01408], [14.30, 1.4571, 0.01628],
                    [15.27, 1.5280, 0.01790], [16.16, 1.5838, 0.02093], [17.24, 1.6347, 0.02519], [18.18, 1.1886, 0.25194], [19.25, 1.1888, 0.28015]])
 a_deg, cl_exp, cd_exp = ladson.T
-linear = np.abs(a_deg - 2) < 6.5                       # -4 to 8 degrees
+linear = np.abs(a_deg - 2) < 6.5                       # -4.01 to 8.08 degrees, as in the notes
 slope, intercept = np.polyfit(a_deg[linear], cl_exp[linear], 1)
-print(f"lift slope per degree: measured {slope:.4f}, theory {2*np.pi*np.pi/180:.4f}")
+print(f"lift slope per degree: measured {slope:.4f} from {linear.sum()} points, theory {2*np.pi*np.pi/180:.4f}")
+print(f"the measured line gives c_l = {intercept:.3f} at zero angle, although the airfoil is symmetric")
 
 fig, (ax, ax2) = plt.subplots(1, 2, figsize=(11, 4))
 line = np.linspace(-5, 20, 2)
@@ -250,15 +253,25 @@ plt.show()
 md(r"""
 ## 6. Exercises
 
-**1. Your own camber line.** Write the slope of $z/c=k\,\frac xc\left(1-\frac xc\right)\left(b-\frac xc\right)$ and find with `thin_airfoil` the $b$ at which $c_{m,c/4}=0$. Problem 6 of the notes gives the exact value. *Hint:* `scipy.optimize.brentq`.
+**1. Your own camber line.** Choose a $k>0$. Write the slope of $z/c=k\,\frac xc\left(1-\frac xc\right)\left(b-\frac xc\right)$ and find with `thin_airfoil` the $b$ at which $c_{m,c/4}=0$. Problem 6 of the notes gives the exact value. *Hint:* `scipy.optimize.brentq`.
 
 **2. Another place for the points.** Move the control points in `discrete_vortices` from 3/4 to the middle of each panel. What happens to the lift of the flat plate for $N=1,\ 10,\ 100$? The strength $\gamma$ still goes to zero at the trailing edge, so the Kutta condition is not the reason. What does the sum over the vortices approximate when a control point is not halfway between two of them? *Hint:* near a control point at the distance $s$ behind a vortex, take equal vortices at the spacing $h$ and use $\sum_{k=-\infty}^{\infty}\frac{1}{s+kh}=\frac{\pi}{h}\cot\frac{\pi s}{h}$.
 
-**3. Where the lift comes from.** For the flat plate, compute the share of the lift ahead of $x/c=0.25$ from the 40 vortices, and compare it with problem 3.
+**3. Where the lift comes from.** For the flat plate, compute the share of the lift ahead of $x/c=0.25$ from the 40 vortices, and compare it with problem 3. Give the difference in percentage points. How does it change with 400 vortices?
 
-**4. Graduate: suction from numbers.** Near the leading edge $\gamma\approx2V_\infty A_0\sqrt{c/x}$. Estimate $A_0$ from the first few vortices of a fine distribution, and with it the suction coefficient $c_s=2\pi A_0^2$. How fast does it converge, and why does the very first vortex mislead?
+**4. Graduate: suction from numbers.** Near the leading edge $\gamma\approx2V_\infty A_0\sqrt{c/x}$. Estimate $A_0$ from the vortex number $k$ of $N$, and with it the suction coefficient $c_s=2\pi A_0^2$. Change both $k$ and $N$. What does a larger $N$ repair, and why does the very first vortex mislead at every $N$?
 
-**5. Graduate: an inverse problem.** Choose a load $\Delta C_p(x)$ that is constant along the chord. Which camber line produces it, and at which $\alpha$? Compare with the mean lines of the NACA 6-series.
+**5. Graduate: an inverse problem.** Choose a load $\Delta C_p(x)=0.4$ that is constant along the chord. Which camber line produces it, and at which $\alpha$? What happens to its slope at both ends? Compare with the mean lines of the NACA 6-series.
+
+<details><summary><b>Expected numbers</b></summary>
+
+1. $b=@@one.b@@$ for every $k$, because $k$ multiplies the moment and does not move its zero. Check the moment at the root, and at $b=0.5$ with $k=0.1$, where it is $@@one.z@@$. With $k=0.1$ the zero-lift angle at the root is $@@one.a@@^\circ$.
+2. The lift is @@two.r@@ of $2\pi\alpha$ for all three $N$. With the control point at 3/4 it is halfway between two vortices, $s=h/2$, and the cotangent of the hint is zero. In the middle of the panel $s=h/4$, and the cotangent is 1. This adds $\gamma/2$ to the downwash at every control point, whatever $N$ is, so more panels do not repair it. A wrong rule can converge, and to a wrong value.
+3. @@three.a@@% from 40 vortices, and @@three.x@@% from the theory: @@three.d@@ percentage points too little. With 400 vortices the share is @@three.b@@%, @@three.e@@ points too little. Ten times as many vortices give about a tenth of the error.
+4. The first vortex gives @@four.a@@ of the true $A_0$ with $N=40$ and @@four.b@@ with $N=400$, so refining does not help it. Its circulation stands for a whole panel, in which $\gamma$ falls steeply, and one point cannot stand for this average. The fifth vortex gives @@four.c@@ with $N=400$ and @@four.d@@ with $N=4000$. Go away from the edge by some panels, and refine at the same time. The error of $c_s$ is about twice that of $A_0$.
+5. The camber line is $z/c=-\frac{0.4}{4\pi}\left[\frac xc\ln\frac xc+\left(1-\frac xc\right)\ln\left(1-\frac xc\right)\right]$ at $\alpha=0$, with @@five.h@@% camber, $c_l=@@five.l@@$ and $c_{m,c/4}=@@five.m@@$. This is the NACA mean line $a=1$. Its slope is infinite at both ends. It is only @@five.s@@ at 1% of the chord, so the assumption of small slopes fails in very small regions.
+
+</details>
 """)
 code(r"""
 # Your work

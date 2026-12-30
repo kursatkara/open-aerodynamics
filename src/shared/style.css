@@ -188,6 +188,7 @@ body.grown #slides{overflow:auto;align-items:safe center;justify-content:safe ce
 .slide .space>span{font-size:24px}.slide .foot{font-size:27px;color:var(--muted)}
 .slide .ask{border-left:7px solid var(--accent);padding:8px 0 8px 22px}.slide .tag{font-weight:600;color:var(--accent)}
 .slide table{font-size:33px}.slide th{font-size:24px}.slide td{padding:11px 16px 11px 0}.slide td:last-child{text-align:right;padding-right:0}.slide table.words td:last-child{font-family:inherit;text-align:left}
+.railgo{flex:none}.railgo .btn{white-space:nowrap}.slide .railgo .btn{font-size:25px;height:60px;padding:0 24px}
 .slide .rail{height:92px;padding:8px 24px;gap:44px}.slide .ctl{font-size:25px}.slide .ctl input[type=range]{height:40px}.slide .online{font-size:22px}
 .sno{position:absolute;right:30px;bottom:18px;font-size:20px;color:var(--muted)}
 
@@ -346,7 +347,7 @@ body[data-dock=t] .tune{top:calc(var(--bar) + var(--th,54px) + 20px)}body[data-d
   body.reader{background:#fff}#notes,.reader #notes,#slides{display:block;padding:0;height:auto!important;overflow:visible}#notes[hidden],#slides[hidden]{display:none!important}
   .sheet,#slides .sheet:not(.on){display:block;width:auto!important;height:auto!important;break-after:page;break-inside:avoid}.sheet:last-child{break-after:auto}
   .page,.slide{position:relative;transform:none!important;box-shadow:none}
-  .case,.r>aside.made{display:none!important}.rail{background:none;border-color:transparent;padding:0}.rail .ctl{display:none}.online{display:block}.ans .btn,.fb{visibility:hidden}[id^=bTry]{display:none}.rep{visibility:hidden}.picks button{border-color:transparent;padding-left:0}.picks button::before{content:"○  "}
+  .case,.r>aside.made{display:none!important}.rail{background:none;border-color:transparent;padding:0}.rail .ctl,.railgo{display:none}.online{display:block}.ans .btn,.fb{visibility:hidden}[id^=bTry]{display:none}.rep{visibility:hidden}.picks button{border-color:transparent;padding-left:0}.picks button::before{content:"○  "}
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
 /* a guess before the result (What Now?) */
