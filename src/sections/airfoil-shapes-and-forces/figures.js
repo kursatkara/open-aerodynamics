@@ -4,7 +4,7 @@
   const foil = (m, p, t, n = 100) => { const k = [m, p, t, n].join(); return solved[k] || (solved[k] = AF.panels(AF.naca(m, p, t).outline(n))); };
 
   /* C. L. Ladson, NASA TM 4074 (1988): NACA 0012, Re = 6 million, M = 0.15, transition fixed with 120 grit: [α in degrees, cl, cd] */
-  const FORCE = [[-4.01, -0.4466, 0.00843], [-2.12, -0.2425, 0.00789], [-0.01, -0.0120, 0.00811], [2.15, 0.2236, 0.00823], [4.11, 0.4397, 0.00879], [6.01, 0.6487, 0.00842], [8.08, 0.8701, 0.00995], [10.10, 1.0775, 0.01175], [11.23, 1.1849, 0.01248], [12.13, 1.2720, 0.01282], [13.26, 1.3699, 0.01408], [14.30, 1.4571, 0.01628], [15.27, 1.5280, 0.01790], [16.16, 1.5838, 0.02093], [17.24, 1.6347, 0.02519], [18.18, 1.1886, 0.25194], [19.25, 1.1888, 0.28015]];
+  const FORCE = LADSON.all;
 
   /* ---------- the names ---------- */
   add('names', { w: 704, h: 216, label: 'A cambered airfoil with its names: leading edge, trailing edge, chord line, camber line above it, largest camber m at the position p, thickness t, and the angle of attack alpha between the freestream and the chord line.', draw() {
@@ -48,17 +48,17 @@
       let s = area(F.outline(80).map(P), 'soft', 'body', 2.2); const peak = max(...B.mid.map(q => abs(q.cp))), k = min(34, 92 / peak);
       B.mid.forEach((q, i) => { if (i % 3 || abs(q.cp) * k < 3) return; const p = P([q.x, q.y]), e = [q.n * cos(a) + -q.c * sin(a), 0], nx = -q.n, nz = q.c, n = [nx * cos(a) + nz * sin(a), -(nz * cos(a) - nx * sin(a))], L = abs(q.cp) * k, t = [p[0] + (L + 3) * n[0], p[1] + (L + 3) * n[1]], b = [p[0] + 3 * n[0], p[1] + 3 * n[1]]; s += q.cp < 0 ? arrow(b, t, 'exp', 1.3, 6) : arrow(t, b, 'comp', 1.3, 6); });
       s += arrowKey([20, 240], k, 'Cₚ = ±1', 'exp', 1.3, 6) + arrowKey([20, 264], 24, 'cₗ = 1', 'accent', 4) + arrow([12, 150], [70, 150], 'stream', 2.6) + text([12, 138], 'V∞', { c: 'stream' });
-      const xcp = 0.25 - B.cm / B.cl; if (abs(B.cl) > 0.05 && xcp > -0.1 && xcp < 1.1) { const q = P([xcp, 0]), L = 24 * B.cl; s += arrow([q[0], 268], [q[0], 268 - L], 'accent', 4) + text([q[0] + 10, 262], 'L′', { c: 'accent' }); }
+      const lift = abs(B.cl) > 1e-6, xcp = 0.25 - B.cm / B.cl; if (lift && xcp > -0.1 && xcp < 1.1) { const q = P([xcp, 0]), L = 24 * B.cl; s += arrow([q[0], 268], [q[0], 268 - L], 'accent', 4) + text([q[0] + 10, 262], 'L′', { c: 'accent' }); }
       const top = max(1.5, Math.ceil(peak + 0.2)), st = top > 6 ? 2 : top > 3 ? 1 : 0.5, G = frame({ x0: 462, y0: 34, w: 224, h: 330, xmin: 0, xmax: 1, ymin: -1, ymax: top, xt: [0, 0.25, 0.5, 0.75, 1], yt: range(-1, top, st), fy: y => f(-y, st < 1 ? 1 : 0), xlab: 'x/c', ylab: 'Cₚ', dx: 44 }); s += G.svg;
       const up = B.mid.filter(q => q.up), lo = B.mid.filter(q => !q.up); s += area([...lo.map(q => [G.X(q.x), G.Y(-q.cp)]), ...up.map(q => [G.X(q.x), G.Y(-q.cp)])], 'soft') + G.curve(lo.map(q => [q.x, -q.cp]), 'comp') + G.curve(up.map(q => [q.x, -q.cp]), 'exp');
       s += text([676, 54], 'upper surface', { c: 'exp', at: 'end', halo: true }) + text([676, 74], 'lower surface', { c: 'comp', at: 'end', halo: true });
-      s += rows(20, 318, 180, [['cₗ', f(B.cl, 3), 'accent'], ['cₘ about c/4', f(B.cm, 3)], ['center of pressure x/c', abs(B.cl) > 0.05 ? f(xcp, 2) : '—']]) + rows(230, 318, 170, [['lowest Cₚ', f(min(...B.mid.map(q => q.cp)), 2), 'exp'], ['largest speed V/V∞', f(Math.sqrt(1 - min(...B.mid.map(q => q.cp))), 2)]]);
+      s += rows(20, 318, 180, [['cₗ', f(B.cl, 3), 'accent'], ['cₘ about c/4', f(B.cm, 3)], ['center of pressure x/c', lift ? f(xcp, abs(xcp) < 10 ? 2 : 0) : 'none']]) + rows(230, 318, 170, [['lowest Cₚ', f(min(...B.mid.map(q => q.cp)), 2), 'exp'], ['largest speed V/V∞', f(Math.sqrt(1 - min(...B.mid.map(q => q.cp))), 2)]]);
       return s + text([20, 404], 'Inviscid flow, vortex panel method: no friction, no stall.', { cls: 'tick' }) + text([20, 24], `NACA-type section, m = ${f(S.m, 1)}%, p = 0.4, t = ${f(S.t, 0)}%`); } });
 
   /* ---------- measured characteristics ---------- */
   add('measured', { w: 704, h: 330, label: 'Measured characteristics of the NACA 0012 airfoil at a Reynolds number of 6 million. Left: the lift coefficient rises in a straight line with the angle of attack, bends, reaches a maximum of 1.63 near 17 degrees and drops. Right: the drag polar, lift coefficient against drag coefficient.', draw() {
     const A = frame({ x0: 58, y0: 18, w: 280, h: 260, xmin: -5, xmax: 20, ymin: -0.5, ymax: 2, xt: range(-5, 20, 5), yt: range(-0.5, 2, 0.5), fy: y => f(y, 1), xlab: 'α (degrees)', ylab: 'cₗ' }), B = frame({ x0: 412, y0: 18, w: 274, h: 260, xmin: 0, xmax: 0.03, ymin: -0.5, ymax: 2, xt: range(0, 0.03, 0.01), yt: range(-0.5, 2, 0.5), fx: x => f(x, 2), fy: y => f(y, 1), xlab: 'drag coefficient', ylab: 'cₗ' });
-    let s = A.svg + A.curve(FORCE.map(q => [q[0], q[1]]), 'exp', 1.6) + FORCE.map(q => dot([A.X(q[0]), A.Y(q[1])], 'ink', 4, true)).join('') + B.svg + B.curve(FORCE.slice(0, 15).map(q => [q[2], q[1]]), 'exp', 1.6) + FORCE.slice(0, 15).map(q => dot([B.X(q[2]), B.Y(q[1])], 'ink', 4, true)).join('');
+    let s = A.svg + A.curve(FORCE.map(q => [q[0], q[1]]), 'exp', 1.6) + FORCE.map(q => dot([A.X(q[0]), A.Y(q[1])], 'ink', 4, true)).join('') + B.svg + B.curve(FORCE.filter(q => q[0] < 18).map(q => [q[2], q[1]]), 'exp', 1.6) + FORCE.filter(q => q[0] < 18).map(q => dot([B.X(q[2]), B.Y(q[1])], 'ink', 4, true)).join('');
     s += text([A.X(12.6), A.Y(1.8)], 'cₗ,ₘₐₓ', { c: 'comp', at: 'end', halo: true }) + arrow([A.X(12.9), A.Y(1.79)], [A.X(16.7), A.Y(1.67)], 'comp', 1.4, 7) + text([A.X(19.6), A.Y(1.02)], 'stall', { c: 'comp', at: 'end', halo: true });
     s += text([B.X(0.0145), B.Y(0.3)], 'low drag: thin', { halo: true }) + text([B.X(0.0145), B.Y(0.3) + 19], 'boundary layers', { halo: true }) + text([B.X(0.0165), B.Y(1.0)], 'separation', { halo: true }) + text([B.X(0.0165), B.Y(1.0) + 19], 'begins', { halo: true });
     return s; } });

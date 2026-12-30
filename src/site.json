@@ -184,6 +184,9 @@
       "sections": [
         {
           "slug": "airfoil-shapes-and-forces",
+          "scripts": [
+            "ladson.js"
+          ],
           "title": "Airfoil Shapes and Forces",
           "level": "Undergraduate, with two graduate pages",
           "summary": "The names and numbers of airfoils, and how pressure and friction add up to lift, drag and moment.",
@@ -205,6 +208,9 @@
         },
         {
           "slug": "thin-airfoil-theory",
+          "scripts": [
+            "ladson.js"
+          ],
           "title": "Thin Airfoil Theory",
           "level": "Undergraduate, with two graduate pages",
           "summary": "Lift, moment and flaps of a thin airfoil in closed form, from a vortex sheet on the chord line, compared with a panel method and a wind-tunnel test.",
@@ -230,6 +236,7 @@
           "playground": "boundary-layer",
           "notebook": "notebooks/real-airfoils.ipynb",
           "scripts": [
+            "ladson.js",
             "boundary.js",
             "polars.js"
           ]
@@ -243,6 +250,7 @@
           "playground": "viscous-airfoil",
           "notebook": "notebooks/viscous-inviscid-coupling.ipynb",
           "scripts": [
+            "ladson.js",
             "viscous.js",
             "polars.js"
           ]

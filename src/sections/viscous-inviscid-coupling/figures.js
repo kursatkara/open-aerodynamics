@@ -8,7 +8,7 @@
   const inviscid = (m, a) => (flat[m] || (flat[m] = AF.panels(AF.naca(m, 0.4, 0.12).outline(140)))).at(a / RD);
   const polar = k => { const d = POLARS.data[k]; return Object.keys(d).map(a => ({ a: +a.slice(1), ...d[a] })).sort((p, q) => p.a - q.a); };
   /* C. L. Ladson, NASA TM 4074 (1988): NACA 0012, Re = 6 million, M = 0.15, transition fixed with 120 grit: [α in degrees, cl, cd] */
-  const FORCE = [[-0.01, -0.0120, 0.00811], [2.15, 0.2236, 0.00823], [4.11, 0.4397, 0.00879], [6.01, 0.6487, 0.00842], [8.08, 0.8701, 0.00995], [10.10, 1.0775, 0.01175], [11.23, 1.1849, 0.01248], [12.13, 1.2720, 0.01282], [13.26, 1.3699, 0.01408], [14.30, 1.4571, 0.01628], [15.27, 1.5280, 0.01790], [16.16, 1.5838, 0.02093], [17.24, 1.6347, 0.02519], [18.18, 1.1886, 0.25194]];
+  const FORCE = LADSON.all.filter(q => q[0] > -1);
   /* the boundary layer equations marched along the upper side with the inviscid speed prescribed, from the turbulent station of r at x0 */
   const direct = (m, a, Re, x0) => { const r = solve(m, a, Re), g = r.inv.g, l = r.upper, i0 = l.findIndex(q => q.turb && q.x >= x0); let st = l[i0]; const out = [{ x: st.x, H: st.H }], M = 64;
     // steps much shorter than a panel, so that the march comes close to the singularity before it fails

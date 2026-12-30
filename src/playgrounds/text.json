@@ -161,7 +161,7 @@
  },
  "curve-fitting": {
   "missing": "Errors of a wind tunnel are not all independent. A shared error, such as that of the balance or the walls, does not show up in these numbers.",
-  "compared": "The points are measured values of a wind-tunnel test. The curve is fitted to them, so its error at the points is not an independent test."
+  "compared": "The points are measured values of a wind-tunnel test. The test has two points at almost zero angle, and one of them is used. The curve is fitted to the points, so its error there is not an independent test."
  },
  "pressure-modes": {
   "missing": "The pressures are those of ideal flow and change almost linearly with the angle, so few modes are enough. Real pressures with stall need more.",
@@ -233,7 +233,7 @@
  },
  "two-neurons": {
   "missing": "The curve is a fit. It knows nothing of the physics, and outside the measured angles it means nothing.",
-  "compared": "The points are measured values of a wind-tunnel test. The curve is fitted to them, so its error is not an independent test."
+  "compared": "The points are measured values of a wind-tunnel test. The test has two points at almost zero angle, and one of them is used. The curve is fitted to the points, so its error is not an independent test."
  },
  "fool-the-surrogate": {
   "missing": "The networks learned from a solver and inherit its errors. The solver has weak points of its own near stall.",

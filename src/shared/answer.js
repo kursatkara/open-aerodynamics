@@ -35,6 +35,11 @@ const Answer = (() => {
     const v = number(t).filter(isFinite).map(x => x * part), p = power(unit); if (v.length) return { v: p !== 1 && /\de/i.test(t) ? [...v, ...v.map(x => x / p)] : v };
     const h = HEAD.exec(t), rest = h ? t.slice(h[0].length).trim() : ''; return { why: h && value(h.slice(1, 4)).length && /^[a-zµΩ°%√/]/i.test(rest) && !/^(e|x)[-+\d]*$/i.test(rest) && !/^\/\s*[-+\d]/.test(rest) ? 'unit' : 'number' };
   }
+  // the answer without its unit, where the page prints the unit beside the field
+  function bare(text, unit = '') {
+    const t = usual(text).trim(), u = same(unit); if (u) for (let i = 1; i < t.length; i++) if (same(t.slice(i)) === u && (!/^[\d.,-]/.test(t.slice(i)) || t[i - 1] === ' ') && t.slice(0, i).trim() && read(t.slice(0, i)).v) return t.slice(0, i).trim();
+    return text;
+  }
   const near = (x, a, tol) => abs(x - a) <= abs(a) * tol, right = (v, a, tol) => v.some(x => near(x, a, tol));
   const by1 = (v, k, a, tol) => right(v.map(x => x / k), a, tol);
   // nearly right: rounded too far, or a few percent off; '' if it is not. t is what the reader typed
@@ -54,6 +59,6 @@ const Answer = (() => {
     if (!unit && a > 0 && a < 1 && is(1 - a)) return 'This is 1 minus the answer. Check which part is asked.'; if (unit === '%' && a > 0 && a < 100 && is(100 - a)) return 'This is 100% minus the answer. Check which part is asked.';
     return '';
   }
-  return { read, print, right, close, slip };
+  return { read, print, bare, right, close, slip };
 })();
 if (typeof module !== 'undefined') module.exports = Answer;

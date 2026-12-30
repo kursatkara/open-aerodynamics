@@ -65,6 +65,16 @@ const bad = []; let done = 0; const ok = (c, t) => { done++; if (!c) bad.push(t)
     let t = null; try { t = require('child_process').execFileSync('pdftotext', ['-layout', a, '-']).toString(); } catch (e) { /* not installed */ } if (t != null) ok(/3\.869·10\^2/.test(t) && /-116\.1/.test(t) && /4\.5\?/.test(t), 'the PDF shows other signs than those typed'); await c.close();
   };
 
+  // a long answer stays off the unit beside its box: all digits are in the PDF, in the box or below it, and no two words lie on each other
+  const long = async () => {
+    const c = await ctx(), p = await page(c), l = ['386.9 N/m', '-116.06654775681085', '4.895134', '0.26318945069571', '-1.161×10²'], f = await p.evaluate(() => [...document.querySelectorAll('.prob input')].map(i => i.id)); for (const [i, x] of l.entries()) await p.fill('#' + f[i], x);
+    const read = (a, first, n) => { let t; try { t = require('child_process').execFileSync('pdftotext', ['-bbox', '-f', String(first), '-l', String(first + n), a, '-']).toString(); } catch (e) { return; } const at = path.basename(a);
+      t.split('<page').slice(1).forEach(s => { const w = [...s.matchAll(/xMin="([\d.]+)" yMin="([\d.]+)" xMax="([\d.]+)" yMax="([\d.]+)">([^<]*)</g)].map(m => [...m.slice(1, 5).map(Number), m[5]]); w.forEach((a, i) => w.slice(i + 1).forEach(b => { const x = Math.min(a[2], b[2]) - Math.max(a[0], b[0]), y = Math.min(a[3], b[3]) - Math.max(a[1], b[1]); if ([a, b].some(q => /^-?\d+\.\d{4,}$|^386\.9$|^see$|^below$|10\^2$/.test(q[4]))) ok(x < 1 || y < 4, `${at}: “${a[4]}” lies on “${b[4]}”`); })); });
+      const all = t.replace(/<[^>]*>/g, ' '); ok(l.slice(1, 4).every(x => all.includes(x)) && /386\.9/.test(all) && /-1\.161×10\^2/.test(all) && /see\s+below/.test(all), `${at}: an answer is not there in full`); };
+    const n = await p.evaluate(() => Reader.notes.findIndex(s => s.p.querySelector('.prob')) + 1), a = await save(p, 'Save notes as PDF'); read(a, n, 2);
+    await p.click('#bMore'); await p.click('#pop >> text=Save practice pages to hand in'); const [d] = await Promise.all([p.waitForEvent('download', { timeout: 60000 }), p.click('.handin [type=submit]')]), h = path.join(dir, 'hand-long.pdf'); await d.saveAs(h); read(h, 1, 2); await c.close();
+  };
+
   const grade = async () => {
     const c = await ctx(), p = await page(c), go = async (a, s) => { await ans(p, 1).fill(a); await ans(p, 1, 1).fill(s); await p.click('.prob[data-n="1"] .go'); return said(p, 1); };
     for (const [a, s, want] of [['386.9', '-116.1', /^Correct/], ['386,9 N/m', '−1.161×10²', /^Correct/], ['386.9/-2', '-116.1', /^First answer: not yet\. Second answer: correct\. (Try again|A hint)/], ['386.9', '', /^First answer: correct\. Second answer: still empty\.$/], ['390', '-116.1', /^Correct/], ['400', '-120', /^First answer: Close, but rounded too far\. Give three digits\. Second answer: Close/], ['-116.1', '386.9', /^First answer: This is the value of another field\. Second/], ['386.9+3e5', '-116.1', /^First answer: I cannot read/], ['387 kN/m', '-116.1', /^First answer: Enter only the number, in N\/m/], ['22168', '-116.1', /^First answer: .*degrees/], ['386.9', '116.1', /^First answer: correct\. Second answer: .*sign/], ['0.3869', '-116.1', /1000/]]) { const t = await go(a, s); ok(want.test(t), `“${a}”, “${s}” gives “${t}”`); }
@@ -91,6 +101,6 @@ const bad = []; let done = 0; const ok = (c, t) => { done++; if (!c) bad.push(t)
     const q = await c.newPage(); await q.goto(`${url}start/pressure-and-speed.html`); ok(await q.waitForFunction(() => caches.match('pressure-and-speed-notes.pdf', { ignoreSearch: true }).then(r => !!r), null, { timeout: 20000 }).then(() => true).catch(() => false), 'the PDF of a section "Start here" is not kept'); await q.close();
     await c.setOffline(true); await p.reload(); await p.evaluate(() => Reader.ready); ok(/\.pdf$/.test(await save(p, 'Save slides as PDF').catch(() => '')), 'no PDF without a connection'); await c.close();
   };
-  await Promise.all([tabs, shared, signs, backup, grade, phone, handIn, first].map(f => f().catch(e => bad.push(`${f.name}: ${e.message.split('\n').slice(0, 3).join(' ')}`))));
+  await Promise.all([tabs, shared, signs, long, backup, grade, phone, handIn, first].map(f => f().catch(e => bad.push(`${f.name}: ${e.message.split('\n').slice(0, 3).join(' ')}`))));
   await b.close(); await close(); fs.rmSync(dir, { recursive: true }); if (bad.length) { console.error(bad.join('\n')); process.exit(1); } console.log(`check-keep: ${done} checks passed`);
 })().catch(e => { console.error(bad.join('\n')); console.error(e); process.exit(1); });

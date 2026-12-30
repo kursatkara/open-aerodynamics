@@ -118,7 +118,7 @@
     <div class="eq">\[ \frac1{2\pi}\int_0^\pi\frac{\gamma(\theta)\sin\theta\,d\theta}{\cos\theta-\cos\theta_0}=V_\infty\alpha \]</div>
     <p>Glauert’s integral solves it:</p>
     {{eq:glauert}}
-    <p>The value is 0 for \(n=0\) and \(\pi\) for \(n=1\). So the numerator \(\gamma\sin\theta\) has to contain \(1+\cos\theta\):</p>
+    <p>It is a principal value again. The value is 0 for \(n=0\) and \(\pi\) for \(n=1\). So the numerator \(\gamma\sin\theta\) has to contain \(1+\cos\theta\):</p>
     {{eq:symgamma}}
   </div><aside><b>Why \(\boldsymbol{1+\cos\theta}\)</b> and not \(\cos\theta\) alone? Both satisfy the equation, because the 1 adds nothing to the integral. Only the sum is zero at the trailing edge, so the 1 is the Kutta condition at work.</aside></div>
   <div class="r"><div>
@@ -201,7 +201,7 @@
     {{eq:lift}}
     {{eq:alpha0}}
     <p>The slope is \(2\pi\) again. Camber changes only the <b>zero-lift angle</b> \(\alpha_{L=0}\).</p>
-  </div><aside>\(\cos\theta-1\) grows from 0 at the nose to \(-2\) at the trailing edge. The slope near the trailing edge counts most, and that is what makes flaps effective.</aside></div>
+  </div><aside>The weight \(1-\cos\theta\) grows from 0 at the nose to 2 at the trailing edge. The slope near the trailing edge counts most, and that is what makes flaps effective.</aside></div>
 </section>
 
 <section class="slide" id="s-camber" data-title="Camber as a Fourier series">
@@ -236,7 +236,7 @@
     <p>The <b>center of pressure</b> is the point about which the moment is zero:</p>
     {{eq:xcp}}
     <p>It moves with \(\alpha\), and leaves the airfoil when \(c_l\to 0\). The <b>aerodynamic center</b> is the point about which the moment does not change with \(\alpha\). By {{ref:moment}} it is the quarter chord, for every thin airfoil.</p>
-    <div class="key"><b>What camber does.</b> It gives lift at \(\alpha=0\) with almost no suction peak at the nose (none at the angle where \(A_0=0\), {{v:e2.ideal}}° for the NACA 2412), and it costs a nose-down moment that is the same at every \(\alpha\). On an airplane the tail has to balance this moment.</div>
+    <div class="key"><b>What camber does.</b> It gives lift at \(\alpha=0\) with almost no suction peak at the nose (none at the angle where \(A_0=0\), {{v:e2.ideal}}° for the NACA 2412), and with the usual positive camber it costs a nose-down moment that is the same at every \(\alpha\). On an airplane the tail has to balance this moment.</div>
   </div><aside>A camber line that is bent up near the trailing edge, called <b>reflexed</b>, can make this moment zero or positive. Tailless aircraft use it. See problem 6.</aside></div>
   <h3>Example 2: NACA 2412 at \(\boldsymbol{\alpha=4^\circ}\)</h3>
   <div class="r"><div>
@@ -273,11 +273,11 @@
   <div class="r"><div>
     <h3>Try this</h3>
     <ol>
-      <li>Set \(m=0\). Only the dashed load is left, and the lift acts at the quarter chord for every \(\alpha\).</li>
+      <li>Set \(m=0\). Only the dashed load is left, with the lift at the quarter chord.</li>
       <li>Set \(\alpha=0\) and \(m=4\%\) at \(p=0.5\). The peak at the nose disappears, since \(A_0=0\), and the load sits around midchord.</li>
       <li>Now change \(\alpha\). Only the dashed part grows. The blue part does not move.</li>
       <li>Move the highest point back, from \(p=0.3\) to 0.7. The lift rises, and so does the nose-down moment.</li>
-      <li>Find the angle at which the NACA 2412 has no lift. What is left there?</li>
+      <li>Bracket the angle at which the NACA 2412 has no lift, then press “Zero lift”. What is left there?</li>
     </ol>
   </div><aside>The angle with \(A_0=0\) is the <b>ideal angle of attack</b>. There the air meets the nose smoothly. For the NACA 2412 it is {{v:e2.ideal}}°.</aside></div>
   <div class="lines"><span>What I found</span></div>
@@ -327,11 +327,11 @@
   <p>The NACA 0012 has been measured many times. The figure compares three answers: thin airfoil theory, a vortex panel method that includes the thickness, and a wind-tunnel test at a Reynolds number of 6 million.</p>
   {{fig:data}}
   <div class="r"><div>
-    <p><b>The lift slope.</b> The test gives {{v:d.meas}} per degree. Thin airfoil theory gives {{v:d.th}}, which is {{v:d.th%}}% more. The panel method gives {{v:d.pan}}, which is {{v:d.pan%}}% too much, although it uses the true shape. Two errors cancel in the simpler theory: thickness raises the lift, and the boundary layer lowers it by about as much.</p>
+    <p><b>The lift slope.</b> A line through the {{v:d.n}} points from \({{v:d.a0}}^\circ\) to \({{v:d.a1}}^\circ\) has a slope of {{v:d.meas}} per degree. Thin airfoil theory gives {{v:d.th}}, which is {{v:d.th%}}% more. The panel method gives {{v:d.pan}}, which is {{v:d.pan%}}% too much, although it uses the true shape. Two errors cancel in the simpler theory: thickness raises the lift, and the boundary layer lowers it by about as much.</p>
     <p><b>Stall.</b> The measured lift reaches \(c_{l,\max}={{v:d.max}}\) at \(\alpha={{v:d.amax}}^\circ\). One degree later it is {{v:d.after}}, and the drag coefficient has jumped from {{v:d.cd0}} to {{v:d.cd1}}: the boundary layer has separated from the upper surface.</p>
     <p><b>Drag.</b> Both theories give \(c_d=0\). The test gives about 0.008 at small \(\alpha\), mostly from skin friction.</p>
     <div class="key"><b>When to use it.</b> Attached flow at a Reynolds number of a million or more, thickness up to about 12%, and \(\alpha\) well below stall. At \(\alpha=10^\circ\) the theory gives {{v:d.ten}}% more lift than this test. It says nothing about drag or \(c_{l,\max}\).</div>
-  </div><aside>Data: C. L. Ladson, NASA TM 4074 (1988), M = 0.15, transition fixed with grit, as given by NASA’s Turbulence Modeling Resource.</aside></div>
+  </div><aside>Data: C. L. Ladson, NASA TM 4074 (1988), M = 0.15, 120 grit near the nose, as given by NASA’s Turbulence Modeling Resource. The slope of the panel method is taken between \(-2^\circ\) and \(2^\circ\).</aside></div>
 </section>
 
 <section class="slide" id="s-data" data-title="Theory and measurement">
@@ -407,7 +407,7 @@
     {{eq:moment}}
     {{eq:tau}}
   </div><div>
-    <ul><li>The lift slope is \(2\pi\) per radian for every thin airfoil.</li><li>Camber shifts the lift curve and adds a nose-down moment.</li><li>The quarter chord is the aerodynamic center.</li><li>The slope near the trailing edge counts most, so small flaps work.</li><li>No drag, no stall: these need the boundary layer.</li></ul>
+    <ul><li>The lift slope is \(2\pi\) per radian for every thin airfoil.</li><li>Camber shifts the lift curve. The usual positive camber adds a nose-down moment, and reflex can make it zero or positive.</li><li>The moment about the quarter chord does not change with \(\alpha\).</li><li>The slope near the trailing edge counts most, so small flaps work.</li><li>No drag, no stall: these need the boundary layer.</li></ul>
   </div></div>
 </section>
 

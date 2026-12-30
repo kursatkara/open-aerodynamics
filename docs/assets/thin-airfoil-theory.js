@@ -53,6 +53,12 @@ const AF=(()=>{
   return {naca,thin,panels,joukowski};
 })();
 
+/* Wind-tunnel test of the NACA 0012: C. L. Ladson, NASA TM 4074 (1988), Reynolds number 6 million, M = 0.15, transition fixed with
+   120 grit, as given by NASA's Turbulence Modeling Resource (file CLCD_Ladson_expdata.dat). [α in degrees, cl, cd]
+   LADSON.all has all 18 points of the file. The file has two points at an angle of almost zero, −0.01° and +0.01°. The fits of the
+   sections on data-driven methods take one point for each angle: LADSON has 17, without the one at +0.01°. */
+const LADSON = (all => Object.assign(all.filter(q => q[0] !== 0.01), { all }))([[-4.01, -0.4466, 0.00843], [-2.12, -0.2425, 0.00789], [-0.01, -0.0120, 0.00811], [0.01, -0.0122, 0.00804], [2.15, 0.2236, 0.00823], [4.11, 0.4397, 0.00879], [6.01, 0.6487, 0.00842], [8.08, 0.8701, 0.00995], [10.10, 1.0775, 0.01175], [11.23, 1.1849, 0.01248], [12.13, 1.2720, 0.01282], [13.26, 1.3699, 0.01408], [14.30, 1.4571, 0.01628], [15.27, 1.5280, 0.01790], [16.16, 1.5838, 0.02093], [17.24, 1.6347, 0.02519], [18.18, 1.1886, 0.25194], [19.25, 1.1888, 0.28015]]);
+
 /* Drawing figures as SVG text. Needs no page, so the build draws every figure once (no script needed to read the page or to
    print it) and the browser draws it again when a value changes.
    Colors are names of the tokens in style.css. Points are [x, y] in units of the viewBox, y down.
@@ -156,24 +162,25 @@ const FIG = (() => {
     return s + text([170, 208], 'equal steps of θ, unequal steps of x', mid); } });
 
   /* ---------- the camber line, its vortex sheet, the load and the lift curve ---------- */
-  add('load', { w: 704, h: 440, label: 'A camber line at an angle of attack with circles for the strength of its vortex sheet and an arrow for the lift at the center of pressure; the load along the chord with its two parts; the lift curve beside that of a symmetric airfoil; and the coefficients.',
-    specs: [{ k: 'a', label: 'Angle of attack α', unit: '°', min: -6, max: 12, step: 0.5, v: 4, dec: 1 }, { k: 'm', label: 'Largest camber m', unit: '% of c', min: 0, max: 8, step: 0.1, v: 2, dec: 1 }, { k: 'p', label: 'Its position p', unit: 'x/c', min: 0.2, max: 0.8, step: 0.01, v: 0.4, dec: 2 }],
+  const angle = v => f(v, abs(2 * v - Math.round(2 * v)) < 1e-9 ? 1 : 2);      // the steps of the slider with one digit, the zero-lift angle with two
+  add('load', { w: 704, h: 440, go: { label: 'Zero lift', title: 'Set the angle of attack at which this airfoil has no lift', to: S => ({ a: AF.thin(0, S.m / 100, S.p).a0 * RD }) }, label: 'A camber line at an angle of attack with circles for the strength of its vortex sheet and an arrow for the lift at the center of pressure; the load along the chord with its two parts; the lift curve beside that of a symmetric airfoil; and the coefficients.',
+    specs: [{ k: 'a', label: 'Angle of attack α', unit: '°', min: -6, max: 12, step: 0.5, v: 4, show: v => angle(v) + '°' }, { k: 'm', label: 'Largest camber m', unit: '% of c', min: 0, max: 8, step: 0.1, v: 2, dec: 1 }, { k: 'p', label: 'Its position p', unit: 'x/c', min: 0.2, max: 0.8, step: 0.01, v: 0.4, dec: 2 }],
     draw(S) {
       const a = S.a / RD, m = S.m / 100, T = AF.thin(a, m, S.p), F = AF.naca(m, S.p, 0.1), ox = 130, c = 360, oy = 106, put = (x, z) => [ox + c * (0.25 + (x - 0.25) * cos(a) + z * sin(a)), oy - c * (z * cos(a) - (x - 0.25) * sin(a))];
       let s = line(put(0, 0), put(1, 0), 'mach', 1.4, '6 5') + poly(range(0, 60, 1).map(i => put(i / 60, F.zc(i / 60))), 'accent', 3.2);
       for (let i = 0; i < 18; i++) { const t = PI * (i + 0.5) / 18, x = (1 - cos(t)) / 2, g = T.gamma(t) * sin(t) / 2 * PI / 18, r = min(18, 32 * sqrt(abs(g))); if (r > 1.5) s += ring(put(x, F.zc(x)), r, g > 0 ? 'exp' : 'comp', 1.6); }
       s += arrow([14, oy], [76, oy], 'stream', 2.6) + text([14, oy - 12], 'V∞', { c: 'stream' });
-      const ok = abs(T.cl) > 0.02, on = ok && T.xcp > -0.1 && T.xcp < 1.1;
+      const lift = abs(T.cl) > 1e-9, on = lift && T.xcp > -0.1 && T.xcp < 1.1;
       if (on) { const q = put(T.xcp, 0), L = sign(T.cl) * min(76, 20 + 56 * abs(T.cl)); s += arrow(q, [q[0], q[1] - L], 'ink', 3) + text([q[0] + 9, q[1] - L + (L > 0 ? 6 : 4)], 'L′ at the center of pressure', { halo: true }); }
-      else s += text([ox + c / 2, 24], ok ? 'The center of pressure is off the airfoil' : 'No lift: only a couple is left', mid);
-      s += text([14, 22], `α = ${f(S.a, 1)}°   m = ${f(S.m, 1)}%   p = ${f(S.p, 2)}`, { cls: 'state' });
+      else s += text([ox + c / 2, 24], lift ? `${abs(T.cl) < 0.05 ? 'Little lift: ' : ''}center of pressure ${T.xcp > 1 ? 'behind' : 'ahead of'} the airfoil` : abs(T.cm) > 1e-9 ? 'No lift: only a couple is left' : 'No lift and no moment, so no center of pressure', mid);
+      s += text([14, 22], `α = ${angle(S.a)}°   m = ${f(S.m, 1)}%   p = ${f(S.p, 2)}`, { cls: 'state' });
       const P = frame({ x0: 50, y0: 194, w: 292, h: 200, xmin: 0, xmax: 1, ymin: -2, ymax: 6, xt: [0, 0.25, 0.5, 0.75, 1], yt: range(-2, 6, 2), fy: v => f(v, 0), xlab: 'x/c', ylab: 'load 2γ/V∞', dx: 28 });
       const pts = fn => range(0, 200, 1).map(i => { const t = PI * (0.004 + 0.996 * i / 200); return [(1 - cos(t)) / 2, 2 * fn(min(t, PI - 1e-7))]; });
       s += P.svg + P.curve(pts(T.first), 'mach', 2, '6 5') + P.curve(pts(T.rest), 'exp', 2) + P.curve(pts(T.gamma), 'accent', 2.8);
       s += line([176, 210], [198, 210], 'accent', 2.8) + text([204, 214], 'total', { cls: 'axlab' }) + line([176, 228], [198, 228], 'mach', 2, '6 5') + text([204, 232], 'from A₀ (contains α)', { cls: 'axlab' }) + line([176, 246], [198, 246], 'exp', 2) + text([204, 250], 'from A₁, A₂, …', { cls: 'axlab' });
-      const Q = frame({ x0: 394, y0: 194, w: 128, h: 200, xmin: -8, xmax: 12, ymin: -1, ymax: 2.5, xt: [-5, 0, 5, 10], yt: range(-1, 2.5, 0.5), fx: v => f(v, 0), fy: v => f(v, 1), xlab: 'α (degrees)', ylab: 'lift coefficient', dx: 34 }), lift = z => range(-8, 12, 0.5).map(d => [d, 2 * PI * (d / RD - z)]);
-      s += Q.svg + line([Q.X(0), Q.Y(-1)], [Q.X(0), Q.Y(2.5)], 'mach', 1.2) + Q.curve(lift(0), 'mach', 1.6, '6 5') + Q.curve(lift(T.a0), 'accent', 2.6); if (T.a0 * RD > -8) s += dot([Q.X(T.a0 * RD), Q.Y(0)], 'accent', 4, true); s += dot([Q.X(S.a), Q.Y(T.cl)], 'accent', 5.5);
-      return s + rows(544, 210, 150, [['A₀', f(T.A[0], 4)], ['A₁', f(T.A[1], 4)], ['A₂', f(T.A[2], 4)], ['cₗ', f(T.cl, 3), 'accent'], ['α at zero lift', f(T.a0 * RD, 2) + '°'], ['cₘ about c/4', f(T.cm, 3), 'accent'], ['x/c of the CP', ok ? f(T.xcp, 3) : '—']], 27);
+      const Q = frame({ x0: 394, y0: 194, w: 128, h: 200, xmin: -8, xmax: 12, ymin: -1, ymax: 2.5, xt: [-5, 0, 5, 10], yt: range(-1, 2.5, 0.5), fx: v => f(v, 0), fy: v => f(v, 1), xlab: 'α (degrees)', ylab: 'lift coefficient', dx: 34 }), curve = z => range(-8, 12, 0.5).map(d => [d, 2 * PI * (d / RD - z)]);
+      s += Q.svg + line([Q.X(0), Q.Y(-1)], [Q.X(0), Q.Y(2.5)], 'mach', 1.2) + Q.curve(curve(0), 'mach', 1.6, '6 5') + Q.curve(curve(T.a0), 'accent', 2.6); if (T.a0 * RD > -8) s += dot([Q.X(T.a0 * RD), Q.Y(0)], 'accent', 4, true); s += dot([Q.X(S.a), Q.Y(T.cl)], 'accent', 5.5);
+      return s + rows(544, 210, 150, [['A₀', f(T.A[0], 4)], ['A₁', f(T.A[1], 4)], ['A₂', f(T.A[2], 4)], ['cₗ', f(T.cl, 3), 'accent'], ['α at zero lift', f(T.a0 * RD, 2) + '°'], ['cₘ about c/4', f(T.cm, 3), 'accent'], ['x/c of the CP', lift ? f(T.xcp, abs(T.xcp) < 10 ? 3 : 0) : 'none']], 27);
     } });
 
   /* ---------- the flap ---------- */
@@ -193,7 +200,7 @@ const FIG = (() => {
 
   /* ---------- measurement: NACA 0012 ---------- */
   /* C. L. Ladson, NASA TM 4074 (1988), Re = 6 million, M = 0.15, transition fixed with 120 grit: [α in degrees, cl, cd] */
-  const FORCE = [[-4.01, -0.4466, 0.00843], [-2.12, -0.2425, 0.00789], [-0.01, -0.0120, 0.00811], [2.15, 0.2236, 0.00823], [4.11, 0.4397, 0.00879], [6.01, 0.6487, 0.00842], [8.08, 0.8701, 0.00995], [10.10, 1.0775, 0.01175], [11.23, 1.1849, 0.01248], [12.13, 1.2720, 0.01282], [13.26, 1.3699, 0.01408], [14.30, 1.4571, 0.01628], [15.27, 1.5280, 0.01790], [16.16, 1.5838, 0.02093], [17.24, 1.6347, 0.02519], [18.18, 1.1886, 0.25194], [19.25, 1.1888, 0.28015]];
+  const FORCE = LADSON.all;
   let solved = {}; const panel = t => solved[t] || (solved[t] = AF.panels(AF.naca(0, 0.4, t / 100).outline(120)));
   add('data', { w: 704, h: 372, label: 'Lift coefficient of the NACA 0012 against the angle of attack from thin airfoil theory, a panel method and a wind-tunnel test that stalls near 17 degrees, and the lift slope of symmetric airfoils against their thickness.',
     specs: [{ k: 't', label: 'Thickness in the panel method', unit: '% of c', min: 2, max: 20, step: 1, v: 12, dec: 0 }],
@@ -217,7 +224,7 @@ const FIG = (() => {
     s += arrow(le, [le[0] - 34 * cos(a), le[1] - 34 * sin(a)], 'exp', 2.6) + text([le[0] - 30, le[1] - 20], 'S', { c: 'exp', at: 'middle' }) + poly(range(0, 10, 1).map(i => [te[0] - 90 * cos(a) - 0 + 0, te[1] - 90 * sin(a)]).slice(0, 1).concat([[te[0], te[1] - 90 * sin(a)]]), 'mach', 1.2, '5 4') + text([te[0] - 26, te[1] - 32], 'α', mid);
     return s; } });
 
-  FIG.thin = { flapTheory, FORCE, MEASURED };
+  FIG.thin = { flapTheory, FORCE, MEASURED, LIN };
 })();
 
 /* From "ml-to-genai" by Sabit Ekin, https://github.com/sabit-ekin/ml-to-genai (js/ink-shapes.js), unchanged below this notice.
@@ -1144,7 +1151,13 @@ const Export = (() => {
       const { key, marks, figs, fields, guests } = pages[i], page = sheets[i], { width, height } = page.getSize(), s = width / unit, top = tops[key] || {};
       if (design != null) paperOn(page, design, unit, BlendMode, LineCapStyle);
       for (const f of figs) { const im = await doc.embedPng(await picture(f.svg, 4)), y = top[f.b]; page.drawImage(im, { x: f.x * s, y: height - (y + f.dy + f.h) * s, width: f.w * s, height: f.h * s }); }
-      for (const f of fields) page.drawText(f.text, { x: f.x * s, y: height - (top[f.b] + f.dy + f.size * 0.33) * s, size: f.size * s, font: num, color: rgb(paper('--pen-blue')) });
+      /* An answer stays in its box: the letters get smaller, down to 11 of 16 units. What is still too long stands below the answers in full, with a word in the box that says so. */
+      const under = {}, wide = (t, z) => num.widthOfTextAtSize(t, z), ink = rgb(paper('--pen-blue')), put = (t, x, y, z) => page.drawText(t, { x: x * s, y: height - y * s, size: z * s, font: num, color: ink });
+      for (const f of fields) {
+        const y = top[f.b] + f.dy, z = Math.min(f.size, f.size * f.room / wide(f.text, f.size)); if (z >= 11) { put(f.text, f.x, y + z * 0.33, z); continue; }
+        put('see below', f.x, y + 4, 12); const l = ['']; for (const c of `${f.name}: ${f.text}`) { if (wide(l[l.length - 1] + c, 13) > f.below.w) l.push(''); l[l.length - 1] += c; }
+        const n = under[f.b] || 0; l.forEach((t, k) => put(t, f.below.x, top[f.b] + f.below.dy + 14 + 15 * (n + k), 13)); under[f.b] = n + l.length;
+      }
       page.pushOperators(pushGraphicsState(), setLineJoin(LineJoinStyle.Round));
       // A mark that reaches into the next page of the continuous notes is on that page too, if much of it is there or its own page of the PDF has no room for it.
       const here = guests.filter(g => { const at = tops[g.from] || {}, own = pages.find(p => p.key === g.from).marks.find(m => m.i === g.m.i), b = Ink.boxOf(own), dy = own.b && at[own.b] != null ? at[own.b] - own.y : 0; return g.part > 0.3 || b[3] + dy > high || b[1] + dy < 0; }).map(g => g.m), all = [...marks, ...here];
@@ -1390,6 +1403,11 @@ const Answer = (() => {
     const v = number(t).filter(isFinite).map(x => x * part), p = power(unit); if (v.length) return { v: p !== 1 && /\de/i.test(t) ? [...v, ...v.map(x => x / p)] : v };
     const h = HEAD.exec(t), rest = h ? t.slice(h[0].length).trim() : ''; return { why: h && value(h.slice(1, 4)).length && /^[a-zµΩ°%√/]/i.test(rest) && !/^(e|x)[-+\d]*$/i.test(rest) && !/^\/\s*[-+\d]/.test(rest) ? 'unit' : 'number' };
   }
+  // the answer without its unit, where the page prints the unit beside the field
+  function bare(text, unit = '') {
+    const t = usual(text).trim(), u = same(unit); if (u) for (let i = 1; i < t.length; i++) if (same(t.slice(i)) === u && (!/^[\d.,-]/.test(t.slice(i)) || t[i - 1] === ' ') && t.slice(0, i).trim() && read(t.slice(0, i)).v) return t.slice(0, i).trim();
+    return text;
+  }
   const near = (x, a, tol) => abs(x - a) <= abs(a) * tol, right = (v, a, tol) => v.some(x => near(x, a, tol));
   const by1 = (v, k, a, tol) => right(v.map(x => x / k), a, tol);
   // nearly right: rounded too far, or a few percent off; '' if it is not. t is what the reader typed
@@ -1409,7 +1427,7 @@ const Answer = (() => {
     if (!unit && a > 0 && a < 1 && is(1 - a)) return 'This is 1 minus the answer. Check which part is asked.'; if (unit === '%' && a > 0 && a < 100 && is(100 - a)) return 'This is 100% minus the answer. Check which part is asked.';
     return '';
   }
-  return { read, print, right, close, slip };
+  return { read, print, bare, right, close, slip };
 })();
 
 /* A section of the site: its notes and slides, the figures in them, the pen, the practice problems and the PDFs. */
@@ -1550,9 +1568,11 @@ const Answer = (() => {
     const name = el.dataset.fig, def = FIG.list[name], F = { el, name, key: el.closest('.page,.slide').id + '/' + name, svg: el.querySelector('svg'), S: FIG.initial(name), first: FIG.initial(name) }, rail = el.querySelector('.rail'); if (!def.specs) return F;
     const syncs = def.specs.map(s => { const c = document.createElement('div'), i = document.createElement('input'), l = document.createElement('label'), o = document.createElement('output'); c.className = 'ctl'; i.type = 'range'; i.min = s.min; i.max = s.max; i.step = s.step; i.id = F.key.replace('/', '-') + '-' + s.k; l.htmlFor = i.id; l.textContent = s.label; l.append(o); c.append(l, i); rail.prepend(c); if (rail.children.length > 1) rail.insertBefore(c, rail.querySelector('.online'));
       i.oninput = () => { F.S[s.k] = +i.value; F.soon(); keepFigs(F.key); }; return () => { i.value = F.S[s.k]; o.textContent = s.show ? s.show(F.S[s.k]) : FIG.f(F.S[s.k], s.dec) + (s.unit === '°' ? '°' : (s.unit ? ' ' + s.unit : '')); i.setAttribute('aria-valuetext', o.textContent); }; });
-    let wait = 0; F.draw = () => { wait = 0; F.svg.innerHTML = FIG.svg(name, F.S); Phone.labels(F.svg); syncs.forEach(f => f()); }; F.sync = () => syncs.forEach(f => f()); F.soon = () => { if (!wait) wait = requestAnimationFrame(F.draw); }; F.set = v => { for (const s of def.specs) if (v && isFinite(v[s.k])) F.S[s.k] = min(s.max, max(s.min, +v[s.k])); F.draw(); }; F.fits = v => def.specs.some(s => isFinite(v[s.k]) && v[s.k] !== null && +v[s.k] !== F.S[s.k]); F.says = v => def.specs.filter(s => isFinite(v[s.k])).map(s => (s.show ? s.show(+v[s.k]) : FIG.f(+v[s.k], s.dec) + (s.unit === '°' ? '°' : s.unit ? ' ' + s.unit : ''))).join(', '); F.sync(); return F;      // the page already holds the drawing with the first values
+    let wait = 0; F.draw = () => { wait = 0; F.svg.innerHTML = FIG.svg(name, F.S); Phone.labels(F.svg); syncs.forEach(f => f()); }; F.sync = () => syncs.forEach(f => f()); F.soon = () => { if (!wait) wait = requestAnimationFrame(F.draw); }; F.set = v => { for (const s of def.specs) if (v && isFinite(v[s.k])) F.S[s.k] = min(s.max, max(s.min, +v[s.k])); F.draw(); }; F.fits = v => def.specs.some(s => isFinite(v[s.k]) && v[s.k] !== null && +v[s.k] !== F.S[s.k]); F.says = v => def.specs.filter(s => isFinite(v[s.k])).map(s => (s.show ? s.show(+v[s.k]) : FIG.f(+v[s.k], s.dec) + (s.unit === '°' ? '°' : s.unit ? ' ' + s.unit : ''))).join(', '); 
+    if (def.go) { const c = document.createElement('div'), b = document.createElement('button'); c.className = 'railgo'; b.type = 'button'; b.className = 'btn'; b.textContent = def.go.label; b.title = def.go.title; const to = () => def.go.to(F.S), can = () => Object.entries(to()).every(([k, x]) => { const s = def.specs.find(s => s.k === k); return x >= s.min && x <= s.max; }); b.onclick = () => { F.set(to()); keepFigs(F.key); }; c.append(b); rail.insertBefore(c, rail.querySelector('.online')); syncs.push(() => { b.disabled = !can(); }); }
+    F.sync(); return F;      // the page already holds the drawing with the first values
   }), changed = F => F.draw && Object.keys(F.first).some(k => F.first[k] !== F.S[k]);
-  const fields = [...document.querySelectorAll('.ans input')];
+  const fields = [...document.querySelectorAll('.ans input')], NTH = ['First', 'Second', 'Third', 'Fourth', 'Fifth', 'Sixth'];
   /* What is kept: { t, figs: { key: values }, answers: { id: text }, at: { key or id: when the reader changed it } }. A key in at that has no value
      was emptied or set back. Two tabs, or the kept values and those on the page, come together one by one: the later change of each counts. */
   const LONG = 40, plain = o => (o && typeof o === 'object' && !Array.isArray(o) ? o : {}), at_ = {};
@@ -1575,7 +1595,7 @@ const Answer = (() => {
   const back = [];      // for each problem: forgets the judgment of an answer that was replaced, and shows that the answer on the page is right
   document.querySelectorAll('.prob').forEach(p => {
     const n = p.dataset.n, name = `Problem ${n}`, l = [...p.querySelectorAll('.ans input')], fb = p.querySelector('.fb'), hints = [...$('hints' + n).content.children]; let k = 0, tries = 0;
-    const read = i => Answer.read(i.value, i.dataset.unit), right = i => { const r = read(i); return !!r.v && Answer.right(r.v, +i.dataset.a, +i.dataset.tol); }, which = i => (l.length > 1 ? `${['First', 'Second', 'Third', 'Fourth', 'Fifth', 'Sixth'][l.indexOf(i)] || 'One'} answer: ` : ''), clear = () => { l.forEach(i => { i.classList.remove('ok', 'no'); i.removeAttribute('aria-invalid'); }); fb.textContent = ''; };
+    const read = i => Answer.read(i.value, i.dataset.unit), right = i => { const r = read(i); return !!r.v && Answer.right(r.v, +i.dataset.a, +i.dataset.tol); }, which = i => (l.length > 1 ? `${NTH[l.indexOf(i)] || 'One'} answer: ` : ''), clear = () => { l.forEach(i => { i.classList.remove('ok', 'no'); i.removeAttribute('aria-invalid'); }); fb.textContent = ''; };
     // a problem can have a question that follows a right answer: whether the result may be trusted
     const right_ = () => { fb.textContent = 'Correct.'; const t = $('after' + n); if (!t) return; const b = button('One question on this result', () => { const d = document.createElement('div'); d.className = 'in'; d.append(t.content.cloneNode(true)); Quiz.start(d); show(`${name}: judge the result`, d); }); fb.append(' ', b); };
     const judge = () => {
@@ -1755,7 +1775,7 @@ const Answer = (() => {
       const P = Ink.pages.get(s.id);
       return { key: s.id, own: s.own, marks: P.marks, tall: Ink.tall(P), guests: guests(P),
         figs: figs.filter(F => s.p.contains(F.el) && changed(F)).map(F => { const q = box(F.svg), V = F.svg.viewBox.baseVal, k = min(q.w / V.width, q.h / V.height), w = V.width * k, h = V.height * k, b = block(F.el); return { svg: F.svg, b: b.b, x: q.x + (q.w - w) / 2, dy: q.y + (q.h - h) / 2 - b.y, w, h }; }),
-        fields: fields.filter(i => s.p.contains(i) && i.value.trim()).map(i => { const q = box(i), b = block(i); return { text: Answer.print(i.value.trim()).text, b: b.b, dy: q.y + q.h / 2 - b.y, x: q.x + 8, size: 16 }; }) };
+        fields: fields.filter(i => s.p.contains(i) && i.value.trim()).map(i => { const q = box(i), b = block(i); const l = [...i.closest('.ans').querySelectorAll('input')], a = box(i.closest('.ans')); return { text: Answer.print(Answer.bare(i.value.trim(), i.dataset.unit)).text, b: b.b, dy: q.y + q.h / 2 - b.y, x: q.x + 8, size: 16, room: q.w - 14, name: l.length > 1 ? `${NTH[l.indexOf(i)] || 'One'} answer` : 'Answer', below: { x: a.x, dy: a.y + a.h - b.y, w: a.w } }; }) };
     });
   }
   // The pages with practice problems, each with the pages that the reader added after it. They can be saved alone, with a name on each page. The name is not stored.
