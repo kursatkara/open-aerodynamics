@@ -1372,5 +1372,41 @@
   ],
   "says": "The slow growing and shrinking of the region of recirculating air behind a blunt body.",
   "at": "capsule-wake#n-rest"
+ },
+ {
+  "term": "θ-β-M chart",
+  "also": [
+   "theta beta M",
+   "θ β M",
+   "β θ M",
+   "beta theta M",
+   "theta beta Mach",
+   "theta beta M chart",
+   "theta beta M diagram",
+   "theta beta M relation",
+   "shock angle chart",
+   "shock polar chart"
+  ],
+  "says": "The chart that connects the turning angle of the flow, the angle of an oblique shock and the Mach number.",
+  "at": "oblique-shocks-expansion-waves#n-chart"
+ },
+ {
+  "term": "Vortex ring state",
+  "also": [
+   "VRS",
+   "settling with power",
+   "vortex ring state of a rotor"
+  ],
+  "says": "A state of a rotor that descends about as fast as its own wake: the air circulates around the disk, and the thrust fluctuates.",
+  "at": "rotor-momentum-theory#n-climb"
+ },
+ {
+  "term": "Dynamic mode decomposition (DMD)",
+  "also": [
+   "DMD",
+   "dynamic mode decomposition"
+  ],
+  "says": "A way to find modes in data that each have one frequency and one rate of growth or decay.",
+  "at": "dynamic-mode-decomposition#n-idea"
  }
 ]

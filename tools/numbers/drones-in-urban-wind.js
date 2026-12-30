@@ -9,6 +9,8 @@ module.exports = ({ DRONE: D, FIG, near, num, shown, mid, answers }) => {
   { const S = 0.1 * 4 * PI * 0.0144, k = mid(x => 0.5 * rho * (75 * x) ** 2 * S * 5.7 * (1 / (75 * x)), 0, 1); shown('r.k', k); shown('r.n', k / 1.5 / g); near(num('n0') / num('r.n'), 6, 0.35, 'six times'); }
   // spectrum of the load: |H|² with a one-sided spectrum 4T/(1 + (ωT)²)
   const sig = (V, q, s, L) => { const t = 2 * q / rho / 5 / V, T = L / V, S = u => { const w = Math.tan(u); return (w / g) ** 2 / (1 + (w * t) ** 2) * s * s * 2 * T / PI / (1 + (w * T) ** 2) * (1 + w * w); }; return sqrt(mid(S, 0, PI / 2, 40000)); };
+  // shares of a normal distribution by the midpoint rule
+  { const a = sig(15, 5, 1.5, 20), out = z => mid(x => exp(-x * x / 2) / sqrt(2 * PI), z, 12, 40000); shown('s.one', 100 * out(3)); shown('s.two', 200 * out(3)); near(num('s.zero'), 100 * out(1 / a), 0.01, 'share below zero'); }
   { const a = sig(15, 5, 1.5, 20), b = sig(45, 60, 1.5, 20); shown('s.0', a); shown('s.2', b); shown('s.t', 4 / 3); shown('s.3', 3 * a); near(num('s.min'), 1 - 3 * a, 0.06, 'lowest load'); near(num('s.r'), step(15, 5)[0] / step(45, 60)[0], 0.06, 'ratio, gust'); shown('s.rr', a / b); }
   // hover: the same wind, own integration with small steps
   { const c = 0.5 * rho * 0.03 / 1.5, wc = 1.5, lim = g * tan(35 * RD); near(num('w.m'), sqrt(lim / c), 0.6, 'largest wind'); shown('w.t', atan(c * 64 / g) / RD); shown('w.a', c * 80); shown('w.x', c * 80 / wc ** 2);

@@ -155,8 +155,8 @@ for T_ in Ts:
 
 
 def long_mean(r, T=1000, h=0.01, m=32):
-    """Many paths at once, in NumPy."""
-    s = np.random.default_rng(0).normal([0, 0, 25], 5, (m, 3)).T; I = 0; n = round(T / h / 4)
+    """Average of z over the time T after a start of 10 time units, for m paths at once, in NumPy."""
+    s = np.random.default_rng(0).normal([0, 0, 25], 5, (m, 3)).T; I = 0; n = round(T / h)
     f = lambda s: np.array([10 * (s[1] - s[0]), s[0] * (r - s[2]) - s[1], s[0] * s[1] - 8 / 3 * s[2]])
     for i in range(n + 1000):
         a = f(s); b = f(s + h / 2 * a); c = f(s + h / 2 * b); d = f(s + h * c); s = s + h / 6 * (a + 2 * b + 2 * c + d)

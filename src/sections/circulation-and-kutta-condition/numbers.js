@@ -16,6 +16,6 @@ module.exports = ({ AF, PF, FIG }) => {
   { put('p5.h', 1.1 * tan(4 * D), 4); put('p5.a', 1.1 / cos(4 * D), 4); put('p5.G', 4 * PI * 1.1 / cos(4 * D) * sin(7 * D), 3); }
   { put('p6.G', 0.6 * 70 * 2 / 2, 0); put('p6.w', 42 / (2 * PI * 10), 3); put('p7.r', -0.5 * 2500 * (0.98 ** 2 - 0.9 ** 2), 0); put('p7.d', -0.005 * 0.5 * 2500 * (0.98 ** 2 - 0.9 ** 2), 2); put('p7.G', 0.5 * 50 / 2, 1); put('p7.d%', 100 * 0.94 / 12.5, 0); }
   { put('p8.f', wagner(6), 3); put('p8.n', when(0.95) / 2, 1); }
-  { const G = 1500 / 12.25, R = G / (40 * PI); put('p9.G', G, 1); put('p9.R', R, 3); put('p9.rpm', 20 / R * 30 / PI, 0); put('p9.c', G / 6, 1); put('q.b', -Math.atan(0.05 / 1.1) * 180 / PI, 1); }
+  { const G = 1500 / 12.25, R = G / (40 * PI); put('p9.G', G, 1); put('p9.R', R, 3); put('p9.rpm', 20 / R * 30 / PI, 0); put('p9.c', G / 6, 1); put('p9.k', R / 0.97, 4); put('q.b', -Math.atan(0.05 / 1.1) * 180 / PI, 1); }
   return v;
 };

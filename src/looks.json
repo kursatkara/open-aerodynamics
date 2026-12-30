@@ -1,6 +1,6 @@
 {
   "white":     { "name": "White", "lines": "none",
-                 "l": { "paper": "#ffffff", "desk": "#e9edf1", "bar": "#fcfcfb", "barink": "#152029", "accent": "#c9450c", "soft": "#f3f6f8", "rule": "#8fa6bd" },
+                 "l": { "paper": "#ffffff", "desk": "#e9edf1", "bar": "#fcfcfb", "barink": "#152029", "accent": "#b53d0a", "soft": "#f3f6f8", "rule": "#8fa6bd" },
                  "d": { "paper": "#161c23", "desk": "#0c1014", "bar": "#12171d", "barink": "#e4e9ef", "accent": "#ff7d3b", "soft": "#1e2731", "rule": "#5b7187" } },
   "warm":      { "name": "Warm paper", "lines": "none",
                  "l": { "paper": "#fcf7ec", "desk": "#e9dfcb", "bar": "#fcf7ec", "barink": "#2a2117", "accent": "#9a3f0b", "soft": "#f3e9d5", "rule": "#b08a58" },
@@ -18,7 +18,7 @@
                  "l": { "paper": "#fbf9fe", "desk": "#e6e0f0", "bar": "#4b3080", "barink": "#ffffff", "accent": "#5a3a99", "soft": "#f1ecf9", "rule": "#8d78b8" },
                  "d": { "paper": "#18151f", "desk": "#0e0c13", "bar": "#3a2765", "barink": "#f1ecfa", "accent": "#c5adf5", "soft": "#241f2f", "rule": "#7a6a9c" } },
   "cowboy":    { "name": "Orange and black", "lines": "none",
-                 "l": { "paper": "#ffffff", "desk": "#ececec", "bar": "#111111", "barink": "#ffffff", "accent": "#bf4300", "soft": "#f5f3f1", "rule": "#b9a89c" },
+                 "l": { "paper": "#ffffff", "desk": "#ececec", "bar": "#111111", "barink": "#ffffff", "accent": "#b83f00", "soft": "#f5f3f1", "rule": "#b9a89c" },
                  "d": { "paper": "#151515", "desk": "#070707", "bar": "#000000", "barink": "#ffffff", "accent": "#ff8a3d", "soft": "#232120", "rule": "#6d6460" } },
   "contrast":  { "name": "High contrast", "lines": "none",
                  "l": { "paper": "#ffffff", "desk": "#d8d8d8", "bar": "#ffffff", "barink": "#000000", "accent": "#000000", "soft": "#f0f0f0", "rule": "#777777", "ink": "#000000", "body": "#000000", "muted": "#2b2b2b", "line": "#6b6b6b" },

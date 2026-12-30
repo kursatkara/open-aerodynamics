@@ -4,7 +4,7 @@
   const mixed = (l, Re) => { let i = 0; while (i < S.S.Re.length - 2 && Re > S.S.Re[i + 1]) i++; const t = (Re - S.S.Re[i]) / (S.S.Re[i + 1] - S.S.Re[i]); return (1 - t) * l[i] + t * l[i + 1]; };
   function solve(v) {
     const key = v.Re + '|' + v.x; if (kept.has(key)) return kept.get(key); const Re = v.Re, P = range(41, i => { const y = i / 20; return [y, i === 0 || i === 40 ? 0 : S.vel(Re, v.x, y)[0]]; });
-    const roof = Re < 400 ? null : [0, 1].map(k => mixed(S.S.roof.map(r => r[k] || 0), Re)), q = { P, xr: S.reattach(Re), roof, back: min(...P.map(p => p[1])), top: max(...P.map(p => p[1])), low: -100 * mixed(S.S.low, Re) };
+    const roof = Re < 400 ? null : [0, 1].map(k => mixed(S.S.roof.map(r => r[k] || 0), Re)), q = { P, xr: S.reattach(Re), roof, back: min(...P.map(p => p[1])), top: max(...P.map(p => p[1])), low: -100 * mixed(S.S.low, Re) }; q.over = !!roof && v.x > roof[0] && v.x < roof[1];
     if (kept.size > 80) kept.clear(); kept.set(key, q); return q;
   }
   const lines = new Map(), curves = Re => { if (lines.has(Re)) return lines.get(Re); const box = [-1, 13, 0, 2], G = S.grid((x, y) => (x < 0 && y < 1 ? NaN : S.psi(Re, x, y)), box, 140, 20), o = [[0.02, 0.1, 0.3, 0.5, 0.7, 0.9, 0.98].flatMap(l => S.contour(G, box, l).filter(q => q.length > 20)), [-0.012, -0.035, -0.055].flatMap(l => S.contour(G, box, l).filter(q => q.length > 8 && q.every(p => p[1] < 1.05)))]; if (lines.size > 40) lines.clear(); lines.set(Re, o); return o; };
@@ -40,12 +40,12 @@
       const q = solve(v), Q = v.ref && solve(v.ref), k = 106, X = x => 58 + k * (x + 1), Y = y => 66 + k * (2 - y), P = p => [X(p[0]), Y(p[1])], [a, b] = curves(v.Re);
       f.text(58, 28, 'Laminar flow over a step in a channel', { at: 0, size: 28 }); a.forEach(l => f.line(l.map(P), { c: GRAY, w: 2.2 })); b.forEach(l => f.line(l.map(P), { c: BLUE, w: 2.4 }));
       f.line([[X(-1), Y(1)], [X(0), Y(1)], [X(0), Y(0)], [X(13), Y(0)]], { w: 6 }).line([[X(-1), Y(2)], [X(13), Y(2)]], { w: 6 }).text(X(-0.5), Y(0.5), 'step h', { size: 24 });
-      if (Q) f.dot([X(Q.xr), Y(0)], { w: 12, c: GRAY }); f.dot([X(q.xr), Y(0)], { w: 15, c: RED }).text(X(q.xr), Y(0) + 34, fx(q.xr, 1) + ' h', { size: 26, c: RED }); if (q.roof) { const e = min(13, q.roof[1]); f.line([[X(q.roof[0]), Y(2) + 6], [X(e), Y(2) + 6]], { c: RED, w: 7 }).text((X(q.roof[0]) + X(e)) / 2, 36, 'second bubble', { size: 24, c: RED }); }
+      if (Q) f.dot([X(Q.xr), Y(0)], { w: 12, c: GRAY }); f.dot([X(q.xr), Y(0)], { w: 15, c: RED }).text(X(q.xr), Y(0) + 34, fx(q.xr, 1) + ' h', { size: 26, c: RED }); if (q.roof) { const e = min(13, q.roof[1]); f.line([[X(q.roof[0]), Y(2) + 6], [X(e), Y(2) + 6]], { c: RED, w: 7 }).text((X(q.roof[0]) + X(e)) / 2, 36, 'bubble on the upper wall', { size: 24, c: RED }); }
       f.line([[X(v.x), Y(0)], [X(v.x), Y(2)]], { c: ORANGE, w: 3, dash: 'dash' }); f.handles = [{ name: 'x', x: X(v.x), y: Y(0.12), to: x => +max(0.2, min(12, (x - 58) / k - 1)).toFixed(1) }];
       f.flow = { inlet: [X(-1) + 4, Y(2) + 6, Y(1) - 6], out: X(13) - 6, at: (x, y) => { const a = (x - 58) / k - 1, b = 2 - (y - 66) / k; if (b < 0.02 || b > 1.98 || (a < 0 && b < 1.02)) return null; const w = S.vel(v.Re, a, b); return [w[0] * 210, -w[1] * 210]; } };
       const A = f.axes({ x: 120, y: 420, w: 360, h: 330, xr: [-0.5, 1.5], yr: [0, 2], xt: [-0.5, 0, 0.5, 1, 1.5], yt: [0, 0.5, 1, 1.5, 2], dx: 1, dy: 1, xl: '', yl: '' }); f.text(300, 820, 'velocity u / U', { size: 24 }).text(120, 370, `Height y/h over velocity at x = ${fx(v.x, 1)} h`, { at: 0, size: 26 }).line([A(0, 0), A(0, 2)], { c: GRAY, w: 2, dash: 'dash' }); if (Q) f.line(Q.P.map(p => A(p[1], p[0])), OLD); f.line(q.P.map(p => A(p[1], p[0])), { c: ORANGE, w: 5 });
       const B = f.axes({ x: 610, y: 420, w: 360, h: 330, xr: [0, 500], yr: [0, 10], xt: [0, 100, 200, 300, 400, 500], yt: [0, 2, 4, 6, 8, 10], dx: 0, dy: 0, xl: '', yl: '' }); f.text(790, 820, 'Reynolds number', { size: 24 }).text(610, 370, 'Length of the bubble / h', { at: 0, size: 26 }).line(range(39, i => B(25 + 12.5 * i, S.reattach(25 + 12.5 * i))), { c: BLUE, w: 4 }); if (Q) f.dot(B(v.ref.Re, Q.xr), { w: 12, c: GRAY }); f.dot(B(v.Re, q.xr), { w: 15, c: RED });
-      const facts = q => [['Length of the bubble', fx(q.xr, 2) + ' h', RED], ['Fastest reversed flow here', q.back < -0.002 ? fx(q.back, 2) + ' U' : 'none', BLUE], ['Highest velocity here', fx(q.top, 2) + ' U', ORANGE], ['Flow in the bubble', fx(q.low, 1) + '%'], ['Second bubble', q.roof ? `${fx(q.roof[0], 1)} to ${fx(q.roof[1], 1)} h` : 'no']]; rows(f, 1060, 440, facts(q), v, Q && facts(Q));
+      const facts = q => [['Length of the bubble', fx(q.xr, 2) + ' h', RED], ['Fastest reversed flow here', q.back < -0.002 ? fx(q.back, 2) + ' U' : q.over ? 'very weak' : 'none', BLUE], ['Highest velocity here', fx(q.top, 2) + ' U', ORANGE], ['Flow in the bubble', fx(q.low, 1) + '%'], ['Bubble, upper wall', q.roof ? `${fx(q.roof[0], 1)} to ${fx(q.roof[1], 1)} h` : 'no']]; rows(f, 1060, 440, facts(q), v, Q && facts(Q));
       f.tip = (px, py) => {
         if (py < 330) { const x = (px - 58) / k - 1, y = 2 - (py - 66) / k; if (y < 0 || y > 2 || (x < 0 && y < 1)) return null; const w = S.vel(v.Re, x, y); return { title: 'Velocity here', tex: tx`u=${n(w[0], 2)}\,U\\ v=${n(w[1], 2)}\,U`, say: w[0] < -0.005 ? 'Inside a bubble: the air flows back.' : 'The velocity follows from the stream function.' }; }
         if (px < 540) return { title: 'Reynolds number', tex: tx`Re=\frac{U\,(2h)}{\nu}=${n(v.Re, 0)}`, say: 'U is the mean velocity in the inlet channel, h the height of the step.' };
@@ -54,7 +54,7 @@
       f.save('profile', 'Velocity profile', ['y_over_h', 'u_over_U'], () => q.P, 'At the chosen place behind the step. h = height of the step');
       f.save('length', 'Length of the bubble', ['Re', 'xr_over_h'], () => range(39, i => [25 + 12.5 * i, S.reattach(25 + 12.5 * i)]), 'xr = place at which the flow comes back to the wall');
       terms(f, 'steady, laminar, two-dimensional, incompressible flow, parabolic profile in the inlet. Computed at eight Re, interpolated between them.');
-      return `The bubble is ${fx(q.xr, 1)} step heights long${q.roof ? ', and a second one lies on the upper wall' : ''}.`;
+      return `The bubble is ${fx(q.xr, 1)} step heights long${q.roof ? ', and a second one lies on the upper wall' : ''}.${q.over && q.back >= -0.002 ? ' At the chosen place the flow along the upper wall runs back so slowly that the profile does not show it.' : ''}`;
     }
   });
 })();

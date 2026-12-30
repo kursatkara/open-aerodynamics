@@ -40,7 +40,8 @@ def over_deck(Vs, W, beta):
     return np.where(calm, 0.0, speed), np.where(calm, np.nan, np.degrees(np.arctan2(y, x)))
 
 print("15 knots, true wind of 20 knots from 45 degrees: %.1f knots from %.1f degrees" % over_deck(15, 20, 45))
-print("20 knots, true wind of 20 knots from astern: %.1f knots, angle %s" % over_deck(20, 20, 180))
+speed, angle = over_deck(20, 20, 180)
+print(f"20 knots, true wind of 20 knots from astern: {speed:.1f} knots, " + ("calm, so there is no direction" if np.isnan(angle) else f"from {angle:.1f} degrees"))
 
 # all courses and speeds of the ship in a true wind of 20 knots: where is the wind over the deck within 25 degrees of the bow and between 15 and 30 knots?
 beta, Vs = np.meshgrid(np.linspace(-180, 180, 361), np.linspace(0, 28, 141)); speed, angle = over_deck(Vs, 20, beta)

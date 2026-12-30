@@ -40,11 +40,14 @@ $$\nabla^2\psi=-\omega,\qquad u\,\frac{\partial\omega}{\partial x}+v\,\frac{\par
 
 Lengths are in units of $h$, velocities in units of the mean inlet velocity $U$, so $\nu=2/Re$. The vorticity at a wall follows from the stream function next to it (Thom's formula): $\omega_w=-2(\psi_1-\psi_w)/\Delta^2$.
 
-The equations are nonlinear. We solve them in turn: with the velocity known, both equations are linear, and we solve them **together** as one sparse system. Then we update the velocity and repeat (Picard iteration).
+The equations are nonlinear. We solve them in turn: with the velocity known, both equations are linear, and we solve them **together** as one sparse system. Then we update the velocity and repeat (Picard iteration). Each time we take only half of the change. With larger steps the iteration does not settle at the higher Reynolds numbers.
+
+**An iteration can stop without a solution.** So the solver also returns whether the last change is below the limit, and we use a result only after this check.
 """)
 code(r'''
-def step_flow(Re, n=10, L=12, Lin=2, start=None, tol=1e-6, itmax=80):
-    """Steady laminar flow over a step with expansion ratio 2. n cells per step height. Returns x, y, psi, omega, iterations."""
+def step_flow(Re, n=10, L=12, Lin=2, start=None, tol=1e-6, itmax=300, relax=0.5):
+    """Steady laminar flow over a step with expansion ratio 2. n cells per step height. Returns x, y, psi, omega and a dictionary:
+    iterations, change (the last change of psi) and converged (True if this change is finite and below tol)."""
     d = 1 / n; x = d * np.arange(-Lin * n, L * n + 1); y = d * np.arange(2 * n + 1); nx, ny = len(x), len(y); nu = 2 / Re
     X, Y = np.meshgrid(x, y, indexing="ij"); I = np.arange(nx * ny).reshape(nx, ny); N = nx * ny
     s = np.clip(Y - 1, 0, 1); psi0 = 3 * s**2 - 2 * s**3                          # parabolic velocity in the inlet
@@ -73,9 +76,10 @@ def step_flow(Re, n=10, L=12, Lin=2, start=None, tol=1e-6, itmax=80):
         rows = np.tile(N + c, 5); cols = np.concatenate([N + e, N + w, N + t, N + b, N + c])
         vals = np.concatenate([u * h - m, -u * h - m, vv * h - m, -vv * h - m, np.full(len(c), 4 * m)])
         new = sla.spsolve((fixed + sp.csr_matrix((vals, (rows, cols)), shape=(2 * N, 2 * N))).tocsc(), rhs)
-        change = np.abs(new[:N] - psi).max(); psi = psi + 0.8 * (new[:N] - psi); omega = new[N:]
-        if change < tol: break
-    return x, y, psi.reshape(nx, ny), omega.reshape(nx, ny), it
+        change = np.abs(new[:N] - psi).max(); psi = psi + relax * (new[:N] - psi); omega = new[N:]
+        if change < tol or not np.isfinite(change): break
+    info = {"iterations": it, "change": change, "converged": bool(np.isfinite(change) and change < tol)}
+    return x, y, psi.reshape(nx, ny), omega.reshape(nx, ny), info
 
 
 def reattachment(x, omega):
@@ -84,8 +88,16 @@ def reattachment(x, omega):
     return X[i] - W[i] * (X[i + 1] - X[i]) / (W[i + 1] - W[i])
 
 
-x, y, psi, omega, it = step_flow(100)
-print(f"{it} iterations, bubble {reattachment(x, omega):.2f} step heights long (coarse mesh, 10 cells per h)")
+def bubble(Re, n=10, start=None, **options):
+    """Length of the bubble and the solution. nan, with a message, if the iteration has not converged."""
+    x, y, psi, omega, info = step_flow(Re, n, start=start, **options)
+    if not info["converged"]:
+        print(f"Re = {Re}, {n} cells: NOT converged after {info['iterations']} iterations, last change {info['change']:.1e}. Not used."); return np.nan, psi
+    return reattachment(x, omega), psi
+
+
+x, y, psi, omega, info = step_flow(100); assert info["converged"]
+print(f"{info['iterations']} iterations, bubble {reattachment(x, omega):.2f} step heights long (coarse mesh, 10 cells per h)")
 fig, ax = plt.subplots(); P = np.where((x[:, None] < 0) & (y[None, :] < 1), np.nan, psi)
 ax.contour(x, y, P.T, [0.02, 0.1, 0.3, 0.5, 0.7, 0.9, 0.98], colors=GRAY); ax.contour(x, y, P.T, [-0.05, -0.03, -0.01], colors=BLUE, linestyles="solid")
 ax.fill_between([-2, 0], 0, 1, color="#dfe4ea"); ax.plot(reattachment(x, omega), 0, "o", color=RED, clip_on=False); ax.set(xlim=(-2, 10), xlabel="x/h", ylabel="y/h", title="Re = 100"); plt.show()
@@ -94,20 +106,24 @@ md(r"""
 The error of the scheme falls with $\Delta^2$. Two meshes are enough for a much better value: $x_r\approx x_{r,2}+(x_{r,2}-x_{r,1})/3$ if the second mesh has half the cell size (Richardson extrapolation).
 """)
 code(r'''
-coarse = reattachment(*[step_flow(100, 10)[i] for i in (0, 3)]); fine = reattachment(*[step_flow(100, 20)[i] for i in (0, 3)])
+coarse, fine = bubble(100, 10)[0], bubble(100, 20)[0]
 print(f"10 cells: {coarse:.3f}   20 cells: {fine:.3f}   extrapolated: {fine + (fine - coarse) / 3:.3f}   published (Erturk 2008): 2.922")
 ''')
 md(r"""
 ## 2. The length of the bubble
 
-We raise $Re$ and start each case from the one before.
+We raise $Re$ and start each case from the one before. A case that has not converged would be missing in the plot.
 """)
 code(r'''
 Re_list, length, last = [25, 50, 100, 150, 200], [], None
 for Re in Re_list:
-    x, y, last, omega, it = step_flow(Re, 10, start=last); length.append(reattachment(x, omega))
-print(dict(zip(Re_list, np.round(length, 2))))
+    size, last = bubble(Re, start=last); length.append(size)
+print({Re: round(float(q), 2) for Re, q in zip(Re_list, length)})
 fig, ax = plt.subplots(figsize=(6, 4)); ax.plot(Re_list, length, "o-", color=BLUE); ax.set(xlabel="Reynolds number", ylabel="length / h", ylim=(0, None)); plt.show()
+
+# what the check is for: the same case with larger steps and a limit of 80 iterations gives a number that looks good, but is no solution
+x, y, psi, omega, info = step_flow(200, itmax=80, relax=0.8)
+print(f"without the check: {reattachment(x, omega):.2f}, last change {info['change']:.0e}, converged: {info['converged']}")
 ''')
 md(r"""
 The bubble of the laminar flow grows with $Re$. In turbulent flow behind a step it stays near $6h$, and behind the hangar of a ship it is only two to three hangar heights long: this wake is narrow and also closes from the sides.

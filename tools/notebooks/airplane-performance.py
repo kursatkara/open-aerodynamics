@@ -166,7 +166,7 @@ plt.semilogy(stores, batt, color=BLUE, lw=3, label="battery, 200 Wh/kg")
 plt.xlabel("mass of fuel or battery, kg"); plt.ylabel("range, km"); plt.legend(); plt.show()
 for s in (100, 200, 300):
     i = list(stores).index(s)
-    print(f"{s} kg: fuel {fuel[i]:.0f} km, battery {batt[i]:.0f} km")
+    print(f"{s} kg: fuel {fuel[i]:.0f} km, battery " + (f"{batt[i]:.0f} km" if np.isfinite(batt[i]) else "too small for the climb and the reserve"))
 ''')
 
 md(r"""

@@ -79,3 +79,4 @@ table.vals{display:table}
   .playlab .labmain{order:2}
   .playlab .rail{order:1}
 }
+@media (max-width:360px){.vals th,.vals th[scope=row],.vals th[scope=col],.vals td{font-size:13px;padding-left:0;padding-right:4px}}

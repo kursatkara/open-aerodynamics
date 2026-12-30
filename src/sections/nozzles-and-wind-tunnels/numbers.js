@@ -15,7 +15,7 @@ module.exports = ({ GAS, FIG }) => {
   { const M = 3; put('p3.a', ar(M), 3); put('p3.p6', pp0(M), 5); put('p3.j', n(M).p21, 2); put('p3.p5', pp0(M) * n(M).p21, 3); put('p3.p1', pp0(sub(ar(M))), 3); }
   { const M = sup(1.8), q = n(M).p0r, Me = sub(3 * q); put('p4.M', M, 3); put('p4.q', q, 4); put('p4.a', 3 * q, 3); put('p4.Me', Me, 3); put('p4.e', pp0(Me), 4); put('p4.p', q * pp0(Me), 3); }
   { const A = 0.01, p0 = 2e6, M = sup(4), m = flow(p0, A, 900), F = m * V(M, 900) + p0 * pp0(M) * 4 * A; put('p5.m', m, 2); put('p5.M', M, 3); put('p5.V', V(M, 900), 0); put('p5.pe', p0 * pp0(M) / 1e3, 1); put('p5.vac', F / 1e3, 2); put('p5.sl', (F - 101.3e3 * 0.04) / 1e3, 2); put('p5.d', 101.3 * 0.04, 2); }
-  { const t = n(1.8).p0r; put('p6.r', t, 4); put('p6.a', 1 / t, 3); put('p6.p', 101.3 / t, 1); }
+  { const t = n(1.8).p0r; put('p6.r', t, 4); put('p6.a', 1 / t, 3); put('p6.p', 101.3 / t, 1); put('p6.x', 124 * t, 1); put('p6.y', 125 * t, 1); }
   { const L = GAS.fanno(0.25, G); put('p7.fL', L.fL, 3); put('p7.L', L.fL / 0.02 * 0.05, 1); put('p7.p', L.p, 3); put('p7.pe', 300 / L.p, 1); }
   { const q = GAS.rayleigh(0.3, G), t = 1500 / 600 * q.T0, M = root(m => GAS.rayleigh(m, G).T0 - t, 0.3, 1), z = GAS.rayleigh(M, G); put('p8.t', q.T0, 4); put('p8.max', 600 / q.T0, 0); put('p8.t2', t, 4); put('p8.M', M, 3); put('p8.l', 100 * (1 - z.p0 / q.p0), 1); }
   return v;
