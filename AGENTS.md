@@ -125,7 +125,7 @@ For people and AI agents who edit this repository.
   source, and `THIRD-PARTY.md` lists it), and `try`, one answer to each prompt of "Try this" (a list of lists when a section has two such pages; the build compares the numbers). `{{questions}}` puts them on the page.
   `judge` holds two or three questions of judgment for the page `n-judge` ("Judge the result", before the practice problems, `{{judge}}`): a result, a plot
   or a claim, and the reader decides whether to trust it, which model to use or what to check next. They are not a second set of definitions or sums.
-- `after` of a problem in `practice.json`: one question, with a reply to every choice, that is right: may the result be trusted? (problem 6 of the review).
+- `after` of a problem in `practice.json`: one question, with a reply to every choice, that is offered when the answer is right: may the result be trusted? (problem 6 of the review).
   A tolerance has to accept the usual rounding, so in a design problem it often accepts a value on the wrong side of the limit. Such a problem asks here for the decision,
   with sizes on both sides of the limit and the result of each as `{{v:name}}`. `check-answers.js` lists these problems and values that a problem must reject.
 - `graduate: true` of a problem: a path counts it apart from the core problems (`count` in `progress.js`).
