@@ -4,7 +4,7 @@
 
 `src/shared/ink-shapes.js` is taken unchanged from [ml-to-genai](https://github.com/sabit-ekin/ml-to-genai) (`js/ink-shapes.js`).
 In `src/shared/ink.js`, the outline of a stroke (`ribbon`, `samples`) and the rules that tell the Pencil, a finger and the palm apart
-follow `js/ink.js` of the same project, and so do the two taps for the eraser. The idea of notes and slides that can both be written on comes from there too,
+follow `js/ink.js` of the same project, and so do the two taps for the eraser and the pencil (its coats, the paper grain, shading with a flat pencil). The idea of notes and slides that can both be written on comes from there too,
 and so does the toolbox that is dragged to an edge of the window (`src/shared/reader.js`). The panel for questions and errors (`src/shared/ask.js`)
 follows its `js/feedback.js`: the place of a reader, the selected text, the way back after signing in, and the theme.
 

@@ -216,7 +216,7 @@ body.flow .page.own{border-block:1px dashed var(--line)}
 /* ---------- ink ---------- */
 .marks{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;overflow:hidden}.marks.sel{z-index:7;overflow:visible}
 .typing{position:absolute;z-index:8;padding:0;margin:0;border:0;outline:1.5px dashed var(--accent);outline-offset:3px;background:transparent;font-family:var(--f-body);line-height:1.25;resize:none;overflow:hidden;white-space:pre;border-radius:0;-webkit-user-select:text;user-select:text}
-.marks.pic{z-index:2}.marks.hl{z-index:3;mix-blend-mode:var(--hlmix);opacity:var(--hlop)}.marks.pen{z-index:4}
+.marks.pic{z-index:2}.marks.hl{z-index:3;mix-blend-mode:var(--hlmix);opacity:var(--hlop)}.marks:is(.pc,.pen){z-index:4}.marks.pc{-webkit-mask-repeat:repeat;mask-repeat:repeat}
 .pad{position:absolute;inset:0;z-index:5;display:none}
 body.writing .pad{display:block;cursor:crosshair;touch-action:pinch-zoom}body.writing.pencil .pad{touch-action:pan-x pan-y pinch-zoom}body.writing.pencil.finger .pad{touch-action:pinch-zoom}
 body.writing{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
