@@ -207,6 +207,9 @@ For people and AI agents who edit this repository.
   a mark on a paragraph that was rewritten stays at its old height. Avoid moving content between published pages.
 - Pages and slides that a reader adds have ids that begin with `x-`. They are kept in `+pages`, and go into the PDF as well.
 - A new type of mark or a new field of a mark has to be added to `clean()` in `ink.js`, which drops what it does not know.
+- A pencil line (`pc`) is painted in coats (`COATS` in `ink.js`), and the paper grain is taken out of each. It is drawn in three places that have to look alike: the line being drawn (`pencil`, a pattern
+  on the canvas), the page (`graphite`, three layers `.marks.pc`, each with one mask for all its lines) and the PDF (`grains` in `export.js`, a soft mask). Do not give each line a mask or a pattern of its own: Safari is slow with them.
+  A point of a pencil has the tilt as its fourth number. `graphite` in `check-toolbox.js` tests all this.
 - An equation, a picture and a figure (`eq`, `im`, `fig`) are marks with one point, a size, a scale and an angle. The outlines are in the mark, so
   an old mark looks the same after `aero.js`, `eq.js` or MathJax changes. The `id` and the names of the values of a figure in `aero.js` must stay, or its
   sliders no longer open. Drawing one on the page is in `ink.js`, in the PDF in `export.js`: change both.
