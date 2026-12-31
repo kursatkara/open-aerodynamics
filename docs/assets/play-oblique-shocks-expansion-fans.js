@@ -672,12 +672,14 @@ const { Ag, AoAs, Mfromarea, Mfromp, MofV, Mofnu, Mstar, NS, T0T, TT0, betaMax, 
     const a = rad(v.t1), b = rad(v.t2), w1 = bend(v.M, a), ok1 = w1.M != null, w2 = ok1 ? bend(w1.M, b) : null, ok2 = !!w2 && w2.M != null, old = Object.keys(cases); if (old.length > 60) delete cases[old[0]];
     return (cases[key] = { a, b, w1, w2, ok1, ok2, M2: ok1 ? w1.M : null, M3: ok2 ? w2.M : null, p2: ok1 ? w1.p : null, p3: ok2 ? w1.p * w2.p : null, left: ok2 ? w1.p0 * w2.p0 : null });
   }
+  // the largest turn, and a turn beside it, with enough digits to tell them apart
+  const most = M => deg(C.turn(M, C.betaMax(M))), digits = (M, t) => (abs(most(M) - t) < 0.1 ? 2 : 1);
   // why there is no solution: each case has its own way back
   const why = (s, v) => {
     const w = s.ok1 ? s.w2 : s.w1, M = s.ok1 ? s.M2 : v.M, i = s.ok1 ? 'second' : 'first', t = s.ok1 ? v.t2 : v.t1;
     if (w.kind === 'vacuum') return `The ${i} turn asks for more expansion than the gas can give. Ahead of it the Prandtl–Meyer function is ${fx(deg(C.nu(M)), 1)}°, and with ${fx(-t, 1)}° more it would pass ${fx((Math.sqrt(6) - 1) * 90, 1)}°, where the pressure is zero. The flow would leave the wall. Make the turns smaller or lower the Mach number.`;
     if (w.kind === 'subsonic') return `The flow behind the first shock is subsonic, M₂ = ${fx(M, 3)}, so no straight wave starts at the second corner. Make the first turn smaller or raise the Mach number.`;
-    return `The ${i} shock is detached: at Mach ${fx(M, 2)} an attached shock turns the flow by at most ${fx(deg(C.turn(M, C.betaMax(M))), 1)}°, and the wall asks for ${fx(t, 1)}°. Make the turn smaller or raise the Mach number.`;
+    return `The ${i} shock is detached: at Mach ${fx(M, 2)} an attached shock turns the flow by at most ${fx(most(M), digits(M, t))}°, and the wall asks for ${fx(t, digits(M, t))}°. Make the turn smaller or raise the Mach number.`;
   };
   const PLOT = { 'Wall pressure p/p₁': ['Pressure along the wall, p/p_1', s => [1, s.p2, s.p3]], 'Mach number': ['Mach number along the wall', (s, v) => [v.M, s.M2, s.M3]], 'Total pressure p₀/p₀,₁': ['Total pressure along the wall, p_0/p_{0,1}', s => [1, s.ok1 ? s.w1.p0 : null, s.left]] };
   Play.add({
@@ -741,8 +743,8 @@ const { Ag, AoAs, Mfromarea, Mfromp, MofV, Mofnu, Mstar, NS, T0T, TT0, betaMax, 
       draw(w1, [X1, Y], 0); if (w2) draw(w2, C2, a);
       if (old && (old.a !== a || old.b !== b)) { const o = shape(old); f.line([P(X1, 0), P(o.x2, o.h2), P(o.x3, o.h3)], OLD); }
       f.wall([LEFT, Y], [X1, Y]).wall([X1, Y], C2).wall(C2, P(g.x3, g.h3));
-      if (!s.ok1) f.text(FAR, 24, w1.kind === 'detached' ? `The shock is detached: at M_1 = ${fx(v.M, 2)} the largest turn is ${fx(deg(C.turn(v.M, C.betaMax(v.M))), 1)}°.` : 'The flow cannot turn so far.', { size: 24, c: RED, at: 1 });
-      else if (!s.ok2 && w2.kind !== 'none') f.text(FAR, 24, w2.kind === 'detached' ? `The second shock is detached: at M_2 = ${fx(s.M2, 2)} the largest turn is ${fx(deg(C.turn(s.M2, C.betaMax(s.M2))), 1)}°.` : w2.kind === 'subsonic' ? 'M_2 < 1: the second corner is not computed.' : 'The flow cannot turn so far.', { size: 24, c: RED, at: 1 });
+      if (!s.ok1) f.text(FAR, 24, w1.kind === 'detached' ? `The shock is detached: at M_1 = ${fx(v.M, 2)} the largest turn is ${fx(most(v.M), 2)}°.` : 'The flow cannot turn so far.', { size: 24, c: RED, at: 1 });
+      else if (!s.ok2 && w2.kind !== 'none') f.text(FAR, 24, w2.kind === 'detached' ? `The second shock is detached: at M_2 = ${fx(s.M2, 2)} the largest turn is ${fx(most(s.M2), 2)}°.` : w2.kind === 'subsonic' ? 'M_2 < 1: the second corner is not computed.' : 'The flow cannot turn so far.', { size: 24, c: RED, at: 1 });
       f.arrow([LEFT, 24], [LEFT + 70, 24], { c: GREEN }).text(LEFT + 84, 24, `M_1 = ${fx(v.M, 2)}`, { at: 0, size: 26, c: GREEN });
       const flat = (o, q, w) => { if (w.kind === 'shock') { f.arc(o, 78, q, q + w.b, { c: RED }); f.text(o[0] + 104 * cos(q + w.b / 2), o[1] - 104 * sin(q + w.b / 2), 'β', { c: RED, size: 26 }); } }; flat([X1, Y], 0, w1); if (w2 && s.ok2) flat(C2, a, w2);
       // along the wall
@@ -763,7 +765,7 @@ const { Ag, AoAs, Mfromarea, Mfromp, MofV, Mofnu, Mstar, NS, T0T, TT0, betaMax, 
         if (s.ok1) { const p = R(v.M, deg(C.nu(v.M))), q = R(s.M2, deg(C.nu(s.M2))); f.line([p, [p[0], q[1]], q], { w: 2, dash: 'dash', c: ORANGE }).dot(p, { c: ORANGE, w: 12 }).dot(q, { c: ORANGE, w: 12 }); }
       }
       const told = w => (!w ? ['–'] : w.kind === 'none' ? ['none'] : w.kind === 'shock' ? [`shock, ${fx(deg(w.b), 1)}°`, RED] : w.kind === 'fan' ? ['fan', BLUE] : ['–', RED]), some = (x, d) => (x == null ? '–' : fx(x, d));
-      const facts = (s, v) => [['Mach number M_2', some(s.M2, 3)], ['Mach number M_3', some(s.M3, 3)], ['First wave', ...told(s.w1)], ['Second wave', ...told(s.w2)], ['Pressure p_2/p_1', some(s.p2, 3)], ['Pressure p_3/p_1', some(s.p3, 3), BLUE], ['Total p_{0,3}/p_{0,1}', some(s.left, 4), ORANGE], ['Largest θ_1, attached', `${fx(deg(C.turn(v.M, C.betaMax(v.M))), 1)}°`]];
+      const facts = (s, v) => [['Mach number M_2', some(s.M2, 3)], ['Mach number M_3', some(s.M3, 3)], ['First wave', ...told(s.w1)], ['Second wave', ...told(s.w2)], ['Pressure p_2/p_1', some(s.p2, 3)], ['Pressure p_3/p_1', some(s.p3, 3), BLUE], ['Total p_{0,3}/p_{0,1}', some(s.left, 4), ORANGE], ['Largest θ_1, attached', `${fx(most(v.M), 2)}°`]];
       rows(f, 1130, 440, facts(s, v), v, old && facts(old, v.ref));
       // points to drag
       const half = x => Math.round(2 * x) / 2, end = P(g.x3, g.h3);
@@ -773,13 +775,13 @@ const { Ag, AoAs, Mfromarea, Mfromp, MofV, Mofnu, Mstar, NS, T0T, TT0, betaMax, 
         const j = i + 1, t = abs(th); if ((!w || w.kind === 'none') && M < 1) return { title: 'No turn, no wave', tex: tx`M_{${i}}=${n(M, 3)}<1`, say: 'The flow is subsonic here, so it has no Mach waves and no Mach angle. A small disturbance is felt in all directions, also upstream.' }; if (!w || w.kind === 'none') return { title: 'No turn, no wave', tex: tx`\mu=\sin^{-1}\frac1M=${n(deg(C.mu(M)), 1)}^\circ`, say: 'The wall is straight here. A small disturbance would travel along a Mach wave at the angle μ.' };
         if (w.kind === 'shock') { const m = M * sin(w.b); return { title: `Oblique shock, θ = ${fx(t, 1)}°`, tex: tx`\tan\theta=2\cot\beta\,\frac{M_{${i}}^2\sin^2\beta-1}{M_{${i}}^2(1.4+\cos2\beta)+2}\ \Rightarrow\ \beta=${n(deg(w.b), 1)}^\circ\\ M_{n,${i}}=M_{${i}}\sin\beta=${n(m, 3)},\qquad \frac{p_{${j}}}{p_{${i}}}=1+\tfrac{2.8}{2.4}(M_{n,${i}}^2-1)=${n(w.p, 3)}\\ M_{${j}}=\frac{M_{n,${j}}}{\sin(\beta-\theta)}=\frac{${n(C.mShock(m), 3)}}{\sin ${n(deg(w.b) - t, 1)}^\circ}=${n(w.M, 3)}`, say: 'The weak solution. Only the velocity normal to the shock changes, so the normal-shock relations hold for Mₙ.' }; }
         if (w.kind === 'fan') return { title: `Expansion fan, turn of ${fx(t, 1)}°`, tex: tx`\nu(M_{${j}})=\nu(M_{${i}})+${n(t, 1)}^\circ=${n(deg(C.nu(M)), 2)}^\circ+${n(t, 1)}^\circ\ \Rightarrow\ M_{${j}}=${n(w.M, 3)}\\ \frac{p_{${j}}}{p_{${i}}}=\left(\frac{1+0.2M_{${i}}^2}{1+0.2M_{${j}}^2}\right)^{3.5}=${n(w.p, 3)}`, say: 'Each Mach wave of the fan turns the flow a little and speeds it up. The expansion is isentropic, so the total pressure stays.' };
-        if (w.kind === 'detached') return { title: 'Detached shock', tex: tx`\theta=${n(t, 1)}^\circ>\theta_{\max}(M_{${i}}=${n(M, 2)})=${n(deg(C.turn(M, C.betaMax(M))), 1)}^\circ`, say: 'No attached oblique shock turns the flow this much. A curved shock stands ahead of the corner, with subsonic flow behind it.' };
+        if (w.kind === 'detached') return { title: 'Detached shock', tex: tx`\theta=${n(t, digits(M, t))}^\circ>\theta_{\max}(M_{${i}}=${n(M, 2)})=${n(most(M), digits(M, t))}^\circ`, say: 'No attached oblique shock turns the flow this much. A curved shock stands ahead of the corner, with subsonic flow behind it.' };
         return { title: 'Not computed', tex: tx`M_{${i}}=${n(M, 2)}`, say: w.kind === 'subsonic' ? 'The flow is subsonic behind the first shock, so the corner acts upstream and no straight wave starts there.' : 'The turn is larger than an expansion to zero pressure allows.' };
       };
       const t1 = () => corner(w1, v.M, v.t1, 1), t2 = () => (s.ok1 ? corner(w2, s.M2, v.t2, 2) : t1());
       const loss = () => (s.left == null ? t2() : { title: 'Total pressure', tex: tx`\frac{p_{0,3}}{p_{0,1}}=\frac{p_{0,2}}{p_{0,1}}\cdot\frac{p_{0,3}}{p_{0,2}}=${n(w1.p0, 4)}\times ${n(w2.p0, 4)}=${n(s.left, 4)}`, say: 'Only shocks lower the total pressure. A fan has the ratio 1.' });
       const press = () => (s.p3 == null ? t2() : { title: 'Pressure in region 3', tex: tx`\frac{p_3}{p_1}=\frac{p_2}{p_1}\cdot\frac{p_3}{p_2}=${n(w1.p, 3)}\times ${n(w2.p, 3)}=${n(s.p3, 3)}`, say: 'The product of the ratios across the two waves.' });
-      const most = () => ({ title: 'The largest turn', tex: tx`\sin^2\beta_{\max}=\frac{0.6M_1^2-1+\sqrt{2.4\left(1+0.2M_1^2+0.15M_1^4\right)}}{1.4M_1^2}\\ \beta_{\max}=${n(deg(C.betaMax(v.M)), 1)}^\circ\ \Rightarrow\ \theta_{\max}=${n(deg(C.turn(v.M, C.betaMax(v.M))), 1)}^\circ`, say: 'The turning point of the θ–β curve. A larger turn detaches the shock.' });
+      const peak = () => ({ title: 'The largest turn', tex: tx`\sin^2\beta_{\max}=\frac{0.6M_1^2-1+\sqrt{2.4\left(1+0.2M_1^2+0.15M_1^4\right)}}{1.4M_1^2}\\ \beta_{\max}=${n(deg(C.betaMax(v.M)), 1)}^\circ\ \Rightarrow\ \theta_{\max}=${n(most(v.M), 2)}^\circ`, say: 'The turning point of the θ–β curve. A larger turn detaches the shock.' });
       const state = (M, i) => ({ title: `Region ${i}`, tex: tx`M_{${i}}=${n(M, 3)},\qquad \frac{p}{p_{0,${i}}}=\frac{1}{(1+0.2M_{${i}}^2)^{3.5}}=${n(1 / p0(M), 4)}${M >= 1 ? `,\\qquad \\mu=${n(deg(C.mu(M)), 1)}^\\circ` : ''}`, say: M >= 1 ? 'Uniform flow, parallel to the wall below it.' : 'Uniform flow, parallel to the wall below it. It is subsonic, so it has no Mach angle.' }), table = [t1, t2, t1, t2, t1, press, loss, most];
       f.tip = (x, y) => {
         if (x > 1115 && y > 415 && y < 765) return table[max(0, min(7, Math.round((y - 440) / 40)))](); if (x > 1150 && y < 390) return up && s.ok1 && w1.kind === 'none' ? most() : t1(); if (x > 1110) return null;

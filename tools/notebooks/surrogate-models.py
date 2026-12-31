@@ -98,7 +98,7 @@ for n in sizes:
     T = train[:n]
     row = [rms(polynomial(T, 4, 2), test, 4), rms(polynomial(T, 4, 3), test, 4) if n > 20 else np.nan,
            np.median([rms(network(T, 4, s), test, 4) for s in range(3)])]
-    table.append(row); print(f"{n:3d} runs: error in drag, counts: quadratic {row[0]:.2f}, cubic {row[1]:.2f}, network {row[2]:.2f}")
+    table.append(row); print(f"{n:3d} runs: error in drag, counts: quadratic {row[0]:.2f}, cubic {'left out (20 coefficients for 20 runs)' if n <= 20 else format(row[1], '.2f')}, network {row[2]:.2f}")
 for y, name, c in zip(np.array(table).T, ("quadratic, 10 coefficients", "cubic, 20 coefficients", "network, 41 weights"), (GRAY, BLUE, ORANGE)):
     plt.loglog(sizes, y, "o-", color=c, label=name)
 plt.xlabel("training runs"); plt.ylabel("error in drag, counts"); plt.legend(); plt.show()

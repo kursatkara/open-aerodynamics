@@ -10,6 +10,6 @@ module.exports = ({ FIG }) => {
   put('e5.w', 6 ** (13 / 7), 1);
   { const a = 25 / D, p = 1.29 * sin(a) * cos(a) ** 2, q = 3.12 * cos(a) * sin(a) ** 2; put('p1.p', p, 3); put('p1.v', q, 3); put('p1.C', p + q, 3); put('p1.s', 100 * q / (p + q), 0); }
   { const V = r => sqrt(2 * 65e3 / (r * 30 * 2.4)); put('p2.a', V(1.225), 1); put('p2.b', V(1.007), 1); } put('p3.t', acos(0.6), 4); put('p3.a', flap(0.8) * 20 / D, 3); put('p3.b', 0.6 * flap(0.8) * 20 / D, 3);
-  { const V = 68 / 1.23; put('p4.V', V, 1); put('p4.C', 2 * 700e3 / (1.225 * V * V * 125), 2); } { const C = PI / 2 * 0.6 * 5 / D; put('p5.C', C, 4); put('p5.D', C * 5 / D / 2, 5); } { const L = atan(4 / 1.5); put('p6.L', L * D, 1); put('p6.K', (1.78 - 1.78 ** 2 * 0.214) / cos(L), 2); }
+  { const V = 68 / 1.23; put('p4.V', V, 1); put('p4.C', 2 * 700e3 / (1.225 * V * V * 125), 2); { const C = 2 * 700e3 / (1.225 * V * V * 125), W = c => 68 * sqrt(C / c); put('p4.D', C, 3); put('p4.x', W(2.9), 1); put('p4.y', W(2.97), 1); put('p4.z', W(3.05), 1); } } { const C = PI / 2 * 0.6 * 5 / D; put('p5.C', C, 4); put('p5.D', C * 5 / D / 2, 5); } { const L = atan(4 / 1.5); put('p6.L', L * D, 1); put('p6.K', (1.78 - 1.78 ** 2 * 0.214) / cos(L), 2); }
   return v;
 };

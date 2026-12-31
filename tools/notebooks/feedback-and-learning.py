@@ -138,7 +138,9 @@ def dmd(X, r, delays=1):
 train = 200
 for r, d in ((10, 1), (11, 20), (21, 20)):
     lam, Phi, b = dmd(X[:, :train], r, d); k = np.arange(400 - d + 1)
-    model = (Phi * b @ np.exp(np.outer(np.log(lam), k))).real[:15]; truth = X[:, d - 1:]; late = slice(train, None)
+    model = ((Phi * b) @ lam[:, None] ** k).real[:15]; truth = X[:, d - 1:]          # column 0 is the time step d - 1
+    late = slice(train - d + 1, None)                                               # the 200 snapshots that no model has seen
+    assert model[:, late].shape == truth[:, late].shape == (15, 400 - train) and np.isfinite(model).all()
     error = np.linalg.norm(model[:, late] - truth[:, late]) / np.linalg.norm(truth[:, late])
     first = lam[np.argmin(abs(np.angle(lam) / 2 / np.pi / dt - f0))]
     print(f"rank {r:2d}, {d:2d} delays: error of the prediction {100 * error:6.1f} %, frequency {np.angle(first) / 2 / np.pi / dt:.1f} Hz, |lambda| = {abs(first):.5f}")
@@ -149,7 +151,7 @@ ax[1].plot(time[d - 1:] * 1000, truth[11], color=BLUE, label="signal"); ax[1].pl
 ax[1].set(xlabel="time, ms", title="one point of the exit; prediction right of the line", xlim=(10, 32)); ax[1].legend(); plt.show()
 ''')
 md(r"""
-Without delays the model fails although the signal is periodic. With 20 delays a small rank predicts many cycles. All eigenvalues of a periodic signal lie on the unit circle.
+Without delays the model fails although the signal is periodic. All three models are compared with the same 200 snapshots, which were not used for the fit. With 20 delays a small rank predicts many cycles. All eigenvalues of a periodic signal lie on the unit circle.
 
 ## 5. Learning a law from trials
 

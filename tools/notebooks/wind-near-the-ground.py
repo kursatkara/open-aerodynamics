@@ -127,7 +127,7 @@ for L, color in ((-20, RED), (-100, ORANGE), (np.inf, GRAY), (200, GREEN), (50, 
     U = wind(z, 4, 10, 0.05, 1 / L)
     ok = z <= abs(L) if L > 0 else z > 0
     ax.plot(U[ok], z[ok], color=color, lw=2.5, label="neutral" if np.isinf(L) else f"L = {L} m")
-    print(f"L = {L:6} m: {wind(80, 4, 10, 0.05, 1 / L):.2f} m/s at 80 m")
+    print(f"{'neutral (L infinite)' if np.isinf(L) else f'L = {L:5} m'}: {wind(80, 4, 10, 0.05, 1 / L):.2f} m/s at 80 m")
 ax.set(xlabel="mean wind, m/s", ylabel="height, m")
 ax.legend()
 plt.show()

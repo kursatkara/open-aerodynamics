@@ -1888,6 +1888,15 @@ const Answer = (() => {
   window.Reader = { ready, setValues, make, go, jobs, figs, notes, slides, savePdf, here, addPage, dropPage, setLook: Look.set, layout, setDock };      // for the checks in tools/
 })();
 
+/* Questions with a few choices and a reply to each of them. A wrong choice says why, and the reader can choose again. Nothing is kept. */
+const Quiz = { start(root) { root.querySelectorAll('.quiz').forEach(q => {
+  const l = [...q.querySelectorAll('button')], out = q.querySelector('.rep');
+  l.forEach(b => { b.onclick = () => {
+    const right = b.dataset.right != null; l.forEach(o => { o.setAttribute('aria-pressed', o === b); }); b.classList.add(right ? 'ok' : 'no');
+    const w = document.createElement('b'); w.textContent = right ? 'Right. ' : 'Not quite. '; out.replaceChildren(w, b.nextElementSibling.content.cloneNode(true)); }; });
+}); } };
+Quiz.start(document);
+
 /* The rank of the pages for a question. Only calculation, so that it can be tested without a page (tools/check-search.js).
    An entry is [title, address, kind, where, theme, more words or the definition, other names]. A word of the question has to be in the
    title, the entry or the text of the page, at the beginning of a word. When no page has all the words, those with the rarest of them

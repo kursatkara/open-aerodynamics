@@ -12,7 +12,7 @@
    theme; .lightscope holds the light tokens for what goes on paper (export.js). */
 :root,.lightscope{
   --paper:#ffffff; --desk:#e9edf1; --bg:#fcfcfb; --panel:#fcfcfb; --ink:#152029; --muted:#55616e; --line:#d3d9e0; --soft:#f3f6f8;
-  --accent:#c9450c; --fig-accent:#c9450c; --bar-bg:#fcfcfb; --bar-ink:#152029; --rule:#8fa6bd; --comp:#c0262d; --exp:#1f5fae; --mach:#7d8894; --body:#24313d; --stream:#3f6f5a;
+  --accent:#b53d0a; --fig-accent:#c9450c; --bar-bg:#fcfcfb; --bar-ink:#152029; --rule:#8fa6bd; --comp:#c0262d; --exp:#1f5fae; --mach:#7d8894; --body:#24313d; --stream:#3f6f5a;
   --ok:#2f7d4f; --bad:#b3261e; --t1:#0b6b74; --t2:#6b3fa0; --t3:#805508; --t4:#a3286a;
   --pen-black:#152029; --pen-blue:#1f5fbf; --pen-red:#d1202f; --pen-green:#1e7a34; --pen-orange:#c9450c; --pen-purple:#6d28d9; --pen-gray:#5c6670; --pen-teal:#0b7285; --pen-brown:#7a4a21; --pen-pink:#c2187a;
   --hl-yellow:#ffe45c; --hl-green:#a5efb0; --hl-blue:#a9dcff; --hl-pink:#ffc0da; --hl-orange:#ffcf9b; --hl-purple:#dcc6ff;
@@ -49,7 +49,7 @@
 :root[data-look="journal"],:root[data-look="journal"] .lightscope{--paper:#fbf9fe;--desk:#e6e0f0;--bar-bg:#4b3080;--bar-ink:#ffffff;--accent:#5a3a99;--soft:#f1ecf9;--rule:#8d78b8;--bg:#fbf9fe;--panel:#fbf9fe}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"])[data-look="journal"]{--paper:#18151f;--desk:#0e0c13;--bar-bg:#3a2765;--bar-ink:#f1ecfa;--accent:#c5adf5;--soft:#241f2f;--rule:#7a6a9c;--bg:#18151f;--panel:#18151f}}
 :root[data-theme="dark"][data-look="journal"]{--paper:#18151f;--desk:#0e0c13;--bar-bg:#3a2765;--bar-ink:#f1ecfa;--accent:#c5adf5;--soft:#241f2f;--rule:#7a6a9c;--bg:#18151f;--panel:#18151f}
-:root[data-look="cowboy"],:root[data-look="cowboy"] .lightscope{--paper:#ffffff;--desk:#ececec;--bar-bg:#111111;--bar-ink:#ffffff;--accent:#bf4300;--soft:#f5f3f1;--rule:#b9a89c;--bg:#ffffff;--panel:#ffffff}
+:root[data-look="cowboy"],:root[data-look="cowboy"] .lightscope{--paper:#ffffff;--desk:#ececec;--bar-bg:#111111;--bar-ink:#ffffff;--accent:#b83f00;--soft:#f5f3f1;--rule:#b9a89c;--bg:#ffffff;--panel:#ffffff}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"])[data-look="cowboy"]{--paper:#151515;--desk:#070707;--bar-bg:#000000;--bar-ink:#ffffff;--accent:#ff8a3d;--soft:#232120;--rule:#6d6460;--bg:#151515;--panel:#151515}}
 :root[data-theme="dark"][data-look="cowboy"]{--paper:#151515;--desk:#070707;--bar-bg:#000000;--bar-ink:#ffffff;--accent:#ff8a3d;--soft:#232120;--rule:#6d6460;--bg:#151515;--panel:#151515}
 :root[data-look="contrast"],:root[data-look="contrast"] .lightscope{--paper:#ffffff;--desk:#d8d8d8;--bar-bg:#ffffff;--bar-ink:#000000;--accent:#000000;--soft:#f0f0f0;--rule:#777777;--ink:#000000;--body:#000000;--muted:#2b2b2b;--line:#6b6b6b;--bg:#ffffff;--panel:#ffffff}
@@ -372,7 +372,7 @@ body[data-dock=t] .tune{top:calc(var(--bar) + var(--th,54px) + 20px)}body[data-d
 }
 /* ---------- paper: tools/print.js makes the PDFs with these rules ---------- */
 @media print{
-  :root{--paper:#fff}#roll{width:auto;transform:none!important;margin:0!important}#roll .sheet+.sheet{margin:0}.page,.slide{background-image:none!important}.bar,.sitemap,.crumb,#overBar,p.state,.finish,.inpath,.cite,.beside,.drawer,.tools,.pop,.tune,.asker,.look,.toast,#live,.pad,.marks,.skip,dialog{display:none!important}
+  :root{--paper:#fff}:root:is(:not([data-look]),[data-look=white]){--accent:#c9450c}#roll{width:auto;transform:none!important;margin:0!important}#roll .sheet+.sheet{margin:0}.page,.slide{background-image:none!important}.bar,.sitemap,.crumb,#overBar,p.state,.finish,.inpath,.cite,.beside,.drawer,.tools,.pop,.tune,.asker,.look,.toast,#live,.pad,.marks,.skip,dialog{display:none!important}
   body.reader{background:#fff}#notes,.reader #notes,#slides{display:block;padding:0;height:auto!important;overflow:visible}#notes[hidden],#slides[hidden]{display:none!important}
   .sheet,#slides .sheet:not(.on){display:block;width:auto!important;height:auto!important;break-after:page;break-inside:avoid}.sheet:last-child{break-after:auto}
   .page,.slide{position:relative;transform:none!important;box-shadow:none}

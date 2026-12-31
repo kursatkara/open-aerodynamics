@@ -20,7 +20,7 @@
   "hints":["\\(P(0)=(\\bar u/u_{\\text{rms}})^2\\)","The variance of a frequency is \\(P(1-P)/N\\)."],
   "solution":"<div class=\"eq\">\\[ \\bar u=1.5,\\quad u_{\\text{rms}}=\\sqrt3,\\quad P=\\frac{2.25}3=\\mathbf{0.75},\\qquad N=\\frac{0.75\\cdot0.25}{0.01^2}=\\mathbf{1875} \\]</div><p>The number does not contain \\(M\\).</p>"},
  {"title":"Noise", "level": "warm-up","graduate":true,"text":"<p>Each gate of a circuit fails with the probability 0.2%. With which probability does a circuit of 300 gates run without any failure? How many gates may it have at most, if this probability should be 90%?</p>",
-  "parts":[{"label":"300 gates","unit":"%","ans":54.8474,"tol":0.005},{"label":"Gates","unit":"","ans":52,"tol":0.02}],
+  "parts":[{"label":"300 gates","unit":"%","ans":54.8474,"tol":0.005},{"label":"Gates","unit":"","ans": 52, "tol": 0.001, "slips": [[53, "With 53 gates the probability is 89.9%, just below 90%."], [52.624, "This is where the probability is exactly 90%. A circuit has a whole number of gates."]]}],
   "hints":["\\(0.998^{300}\\)","\\(\\ln0.9/\\ln0.998\\)"],
   "solution":"<div class=\"eq\">\\[ 0.998^{300}=\\mathbf{55\\%},\\qquad\\frac{\\ln0.9}{\\ln0.998}=52.6:\\;\\mathbf{52} \\]</div><p>Not every failure spoils the result completely. But long circuits need error correction.</p>"}
 ]

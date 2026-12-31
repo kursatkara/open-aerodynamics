@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="root" content="../">
-<meta name="build" content="6e4d986095">
+<meta name="build" content="d8afb512db">
 <title>Finite Wing Playground · Open Aerodynamics</title>
 <link rel="canonical" href="https://kursatkara.github.io/open-aerodynamics/playgrounds/finite-wing.html">
 <meta name="description" content="Interactive finite wing by Prandtl’s lifting-line theory: circulation, section lift and induced angle along the span, the flow in the wake, and induced drag for tapered, twisted and elliptic wings.">
@@ -23,10 +23,10 @@
 <link rel="manifest" href="../manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="Open Aerodynamics">
 <script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);var k=JSON.parse(localStorage.getItem("oa-look")||"{}");if(k.look)document.documentElement.setAttribute("data-look",k.look);if(k.lines)document.documentElement.setAttribute("data-lines",k.lines);}catch(e){}</script>
-<link rel="stylesheet" href="../assets/style.css?v=37da4ea3">
-<link rel="stylesheet" href="../assets/playground.css?v=82e4f071">
+<link rel="stylesheet" href="../assets/style.css?v=00d5c205">
+<link rel="stylesheet" href="../assets/playground.css?v=0c3e484d">
 </head>
-<body data-part="4" data-here="Playgrounds" data-panel="../assets/ask.js?v=a4e3c2d4" data-search="assets/search.js?v=0bb288a1" data-words="assets/search-text.js?v=d72d09f8">
+<body data-part="4" data-here="Playgrounds" data-panel="../assets/ask.js?v=a4e3c2d4" data-search="assets/search.js?v=e2600828" data-words="assets/search-text.js?v=1ae88a93">
 <a class="skip" href="#main">Skip to the content</a>
 <header class="bar">
   <a class="brand" href="../index.html" aria-label="Open Aerodynamics, home"><img src="../assets/icon.svg" alt="" width="30" height="30"><span>Open Aerodynamics</span></a>
@@ -36,7 +36,7 @@
   <button type="button" class="univ" id="bWho" aria-expanded="false" aria-controls="who" aria-label="Oklahoma State University: who made this site" title="Who made this site"><img src="../assets/osu-logo.png?v=a3fff31c" alt="" width="58" height="30"></button>
 </header>
 <section class="look" id="look" aria-label="Appearance" hidden>
-  <div class="set"><h2>Colors</h2><div class="cards" id="lookCards" role="group" aria-label="Colors"><button type="button" data-look="white" data-lines="none" aria-pressed="false"><i style="background:#ffffff;--b:#fcfcfb;--a:#c9450c"></i>White</button><button type="button" data-look="warm" data-lines="none" aria-pressed="false"><i style="background:#fcf7ec;--b:#fcf7ec;--a:#9a3f0b"></i>Warm paper</button><button type="button" data-look="engineer" data-lines="eng" aria-pressed="false"><i style="background:#f3faf1;--b:#1f5130;--a:#1f5f36"></i>Engineering pad</button><button type="button" data-look="blueprint" data-lines="grid" aria-pressed="false"><i style="background:#f2f8fe;--b:#17335f;--a:#17457f"></i>Blueprint</button><button type="button" data-look="legal" data-lines="ruled" aria-pressed="false"><i style="background:#fbf8de;--b:#5b3a1c;--a:#7a3a12"></i>Legal pad</button><button type="button" data-look="journal" data-lines="dots" aria-pressed="false"><i style="background:#fbf9fe;--b:#4b3080;--a:#5a3a99"></i>Dot journal</button><button type="button" data-look="cowboy" data-lines="none" aria-pressed="false"><i style="background:#ffffff;--b:#111111;--a:#bf4300"></i>Orange and black</button><button type="button" data-look="contrast" data-lines="none" aria-pressed="false"><i style="background:#ffffff;--b:#ffffff;--a:#000000"></i>High contrast</button></div></div>
+  <div class="set"><h2>Colors</h2><div class="cards" id="lookCards" role="group" aria-label="Colors"><button type="button" data-look="white" data-lines="none" aria-pressed="false"><i style="background:#ffffff;--b:#fcfcfb;--a:#b53d0a"></i>White</button><button type="button" data-look="warm" data-lines="none" aria-pressed="false"><i style="background:#fcf7ec;--b:#fcf7ec;--a:#9a3f0b"></i>Warm paper</button><button type="button" data-look="engineer" data-lines="eng" aria-pressed="false"><i style="background:#f3faf1;--b:#1f5130;--a:#1f5f36"></i>Engineering pad</button><button type="button" data-look="blueprint" data-lines="grid" aria-pressed="false"><i style="background:#f2f8fe;--b:#17335f;--a:#17457f"></i>Blueprint</button><button type="button" data-look="legal" data-lines="ruled" aria-pressed="false"><i style="background:#fbf8de;--b:#5b3a1c;--a:#7a3a12"></i>Legal pad</button><button type="button" data-look="journal" data-lines="dots" aria-pressed="false"><i style="background:#fbf9fe;--b:#4b3080;--a:#5a3a99"></i>Dot journal</button><button type="button" data-look="cowboy" data-lines="none" aria-pressed="false"><i style="background:#ffffff;--b:#111111;--a:#b83f00"></i>Orange and black</button><button type="button" data-look="contrast" data-lines="none" aria-pressed="false"><i style="background:#ffffff;--b:#ffffff;--a:#000000"></i>High contrast</button></div></div>
   <div class="set"><h2>Light or dark</h2><div class="seg" id="lookTheme" role="group" aria-label="Light or dark"><button type="button" class="btn" data-v="">Like the device</button><button type="button" class="btn" data-v="light">Light</button><button type="button" class="btn" data-v="dark">Dark</button></div></div>
   <p class="note">Your choice holds on every page, in this browser. Figures keep their own colors, because red and blue stand for high and low pressure.</p>
 </section>

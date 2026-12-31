@@ -126,6 +126,8 @@ For people and AI agents who edit this repository.
   `judge` holds two or three questions of judgment for the page `n-judge` ("Judge the result", before the practice problems, `{{judge}}`): a result, a plot
   or a claim, and the reader decides whether to trust it, which model to use or what to check next. They are not a second set of definitions or sums.
 - `after` of a problem in `practice.json`: one question, with a reply to every choice, that is offered when the answer is right: may the result be trusted? (problem 6 of the review).
+  A tolerance has to accept the usual rounding, so in a design problem it often accepts a value on the wrong side of the limit. Such a problem asks here for the decision,
+  with sizes on both sides of the limit and the result of each as `{{v:name}}`. `check-answers.js` lists these problems and values that a problem must reject.
 - `graduate: true` of a problem: a path counts it apart from the core problems (`count` in `progress.js`).
 - `level` of a problem in `practice.json`: `warm-up`, `standard`, `challenge` or `design`. A problem keeps its number after it is published, because the
   readers' answers are stored under it. Add new problems at the end. Every problem has a level. A solution opens after one attempt, or with "Show the solution anyway".
@@ -177,6 +179,8 @@ For people and AI agents who edit this repository.
   table that the reader sees. A new playground with its own formulas gets two or three cases there.
 - Tables written by `tools/make-*.js` (`polars.js`, `growth.js`, `modes.js`, `porous.js`, `surrogates.js`) end with a seal (`tools/seal.js`), so a cell changed by hand is
   found. `node tools/check-numbers.js tables [seed]` tests the seals and calculates some points again (about 10 s). After a change to a solver, run the script again.
+- `tools/check-notebooks.js` reads the results in the published notebooks: no error, no warning, no nan or inf (say in words why there is no value). A solver in a notebook reports whether
+  it converged, and a result that did not is never plotted or used.
 - `tools/check-finding.js` tests all of this.
 
 ## Workflow
@@ -248,7 +252,7 @@ For people and AI agents who edit this repository.
   A temperature is "in K", not "in kelvin". Only descriptions for screen readers spell units out.
 - Simple, exact words: name the flow, the method and the quantity. State the assumptions and where a theory fails. No advertising.
 - Text size and font are the same for every reader, because marks have to stay on their words. A design changes colors and paper only.
-  Inside a figure `--accent` is always the orange of the main result. `check-tools.js` tests the contrast of every design.
+  Inside a figure `--accent` is always the orange of the main result. In the White design the orange of links on the screen is a little darker than that of the figures; the PDFs keep the latter. `check-tools.js` tests the contrast of every design.
 - Red is higher pressure, blue is lower pressure or a clockwise vortex, orange is the main result. Colors are tokens in `style.css`,
   repeated in both dark blocks.
 - Accessibility: every figure has a description, every input a label, headings go down one level at a time.

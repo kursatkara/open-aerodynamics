@@ -21,6 +21,6 @@ module.exports = ({ FIG, FLY, LADSON }) => {
   { const a = 0.319 / 0.439; let x = 1; for (let i = 0; i < 200; i++) x = ((1 - 0.1 / x) / (0.9 * a)) ** (1 / 3); put('p4.a', a, 3); put('p4.x', x, 3); put('p4.V', 66 * x, 1); put('p4.s', a ** (-1 / 3), 3); }
   { const d = 9e8 / (PI * 10500) * (1 / 13.5 ** 2 - 1 / 34 ** 2); put('p5.d', d, 0); put('p5.D', 6e5 / 17, 0); put('p5.p', 100 * d * 17 / 6e5, 2); }
   { const a = FLY.cf(3e6), b = FLY.cf(2.5e7); put('p6.a', a, 5); put('p6.b', b, 5); put('p6.d', 1.3 * 5.8 * (a - b), 5); put('p6.n', 1e4 * 1.3 * 5.8 * (a - b), 1); put('p6.C', 0.0235 - 1.3 * 5.8 * (a - b), 4); }
-  { const b2 = c => 40 * c * (2 * 25) ** 2 / (PI * 0.8), b = sqrt(b2(0.0045)), CL = 2 * 25 * 0.18 / 12; put('p7.r', b2(0.0045) / 40, 2); put('p7.b', b, 1); put('p7.C', 0.18 / 12, 3); put('p7.L', CL, 2); put('p7.V', sqrt(2 * 8000 / (1.225 * 12 * CL)), 1); put('p7.s', sqrt(b2(0.0038)), 1); put('p7.R', b * b / 12, 1); }
+  { const b2 = c => 40 * c * (2 * 25) ** 2 / (PI * 0.8), b = sqrt(b2(0.0045)), CL = 2 * 25 * 0.18 / 12; put('p7.r', b2(0.0045) / 40, 2); put('p7.b', b, 1); put('p7.C', 0.18 / 12, 3); put('p7.L', CL, 2); put('p7.V', sqrt(2 * 8000 / (1.225 * 12 * CL)), 1); put('p7.s', sqrt(b2(0.0038)), 1); put('p7.R', b * b / 12, 1); put('p7.x', 25 * 13.2 / b, 1); put('p7.y', 25 * 13.4 / b, 2); put('p7.z', 25 * 14 / b, 1); }
   return v;
 };

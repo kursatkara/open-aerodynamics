@@ -20,7 +20,7 @@
   "hints":["\\(m-1=1/0.05^2\\)"],
   "solution":"<div class=\"eq\">\\[ \\frac1{\\sqrt{25}}=\\mathbf{0.2},\\qquad m=1+\\frac1{0.05^2}=\\mathbf{401} \\]</div><p>400 simulations are too many for an LES. So distant corrections are cut off: localization.</p>"},
  {"title":"From the twin to the pilot", "level": "standard","graduate":true,"text":"<p>An aircraft stalls at 60 m/s with the lift slope 5.0. The largest angle of attack does not change. The twin now says \\(a=4.0\\) with the standard deviation 0.2. Which stall speed follows from the mean, and which one from \\(a-2\\) standard deviations?</p>",
-  "parts":[{"label":"Mean","unit":"m/s","ans":67.08204,"tol":0.005},{"label":"Safe value","unit":"m/s","ans":70.71068,"tol":0.005}],
+  "parts":[{"label":"Mean","unit":"m/s","ans":67.08204,"tol":0.005},{"label":"From \\(a-2\\) standard deviations","unit":"m/s","ans":70.71068,"tol":0.005}],
   "hints":["\\(\\frac12\\rho V^2S\\,a\\,\\alpha_{\\max}=W\\), so \\(V\\propto1/\\sqrt a\\)"],
-  "solution":"<div class=\"eq\">\\[ 60\\sqrt{\\frac{5.0}{4.0}}=\\mathbf{67.1\\ m/s},\\qquad60\\sqrt{\\frac{5.0}{3.6}}=\\mathbf{70.7\\ m/s} \\]</div><p>With real ice the largest angle of attack falls as well. A twin that does not contain this would give a speed that is too low.</p>"}
+  "solution":"<div class=\"eq\">\\[ 60\\sqrt{\\frac{5.0}{4.0}}=\\mathbf{67.1\\ m/s},\\qquad60\\sqrt{\\frac{5.0}{3.6}}=\\mathbf{70.7\\ m/s} \\]</div><p>With real ice the largest angle of attack falls as well. A twin that does not contain this would give a speed that is too low. So the second value is an estimate with a margin for the scatter, not a safe speed.</p>"}
 ]

@@ -45,7 +45,7 @@
   $('showPrev').onclick = () => part(at - 1); $('showNext').onclick = () => part(at + 1);
 
   /* ---------- one button stops everything that moves on the page ---------- */
-  const move = on => { moving = on; THUMBS.move(on); document.querySelectorAll('[data-move]').forEach(b => { b.setAttribute('aria-pressed', !on); b.querySelector('span').textContent = on ? 'Pause' : 'Play'; }); };
+  const move = on => { moving = on; THUMBS.move(on); document.querySelectorAll('[data-move]').forEach(b => { b.querySelector('span').textContent = on ? 'Pause' : 'Play'; b.setAttribute('aria-label', on ? 'Pause the moving pictures' : 'Play the moving pictures'); }); };
   document.querySelectorAll('[data-move]').forEach(b => { b.onclick = () => { move(!moving); try { localStorage.setItem('oa-motion', moving ? 'on' : 'off'); } catch (e) { /* none */ } }; });
   let seen = true, last = 0; new IntersectionObserver(l => { seen = l[0].isIntersecting; }).observe(box);
   requestAnimationFrame(function step(t) { const dt = min(0.1, (t - last) / 1000); last = t; if (moving && seen && !document.hidden) { clock += dt * 1.1; place(); if (!held && (since += dt) > 6) part(at + 1); } requestAnimationFrame(step); });
