@@ -6,6 +6,7 @@
    A section has one source, src/sections/<slug>/section.html, for its notes and its slides. Equations are set here, by MathJax, as
    SVG, and every figure is drawn once here, so a page can be read before its script runs. A TeX error or an unknown name stops the build. */
 const fs = require('fs'), path = require('path'), vm = require('vm'), crypto = require('crypto');
+const onePaper = require('./references.js');
 const ROOT = path.resolve(__dirname, '..'), OUT = path.join(ROOT, 'docs'), rd = p => fs.readFileSync(path.join(ROOT, p), 'utf8'), has = p => fs.existsSync(path.join(ROOT, p));
 const hash = (s, n = 8) => crypto.createHash('sha256').update(s).digest('hex').slice(0, n), esc = s => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 const site = JSON.parse(rd('src/site.json')), sections = site.parts.flatMap(p => (p.sections || []).map(s => ({ ...s, part: p })));
@@ -126,7 +127,7 @@ function load(S) {
 function section(S, set) {
   const B = S.begin, R = S.review, dir = dirOf(S), { FIG, v } = B ? { FIG: null, v: B.v } : load(S), eqs = R ? {} : JSON.parse(rd(dir + 'equations.json')), probs = B && !R ? [] : JSON.parse(rd(dir + 'practice.json')), out = `${folder(S)}/${S.slug}.html`, live = site.base + out;
   const pick = (o, k, what) => { if (!(k in o)) throw new Error(`${S.slug}: unknown ${what} "${k}"`); return o[k]; }, val = t => t.replace(/\{\{v:([^}]+)\}\}/g, (m, k) => pick(v, k, 'number'));
-  let src = rd(dir + (B && !R ? S.slug + '.html' : 'section.html')).replace(/<!--[\s\S]*?-->/g, '');
+  let src = rd(dir + (B && !R ? S.slug + '.html' : 'section.html')).replace(/<!--[\s\S]*?-->/g, ''); onePaper(S, src);
   // every block gets a name made from its source text, to which the marks on it are tied; the same text twice on a page gets a, b, ...
   const seen = {}, named = (page, text) => { const h = hash(text.replace(/\s+/g, ' ').trim(), 7), k = page + h, n = (seen[k] = (seen[k] || 0) + 1); return n > 1 ? h + '-' + n : h; };
   const number = {}; let count = 0; for (const [, k] of src.matchAll(/\{\{eq:([\w-]+)\}\}/g)) if (!number[k]) { pick(eqs, k, 'equation'); number[k] = ++count; }
