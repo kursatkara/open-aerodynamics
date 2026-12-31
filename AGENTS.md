@@ -246,6 +246,10 @@ For people and AI agents who edit this repository.
 
 ## Content
 - Our own structure, numbering, examples and problems. Textbooks are cited as references, never copied.
+- A reference is one bullet for one paper, short and with its title: `F. Gaitan, “Finding flows of a Navier–Stokes fluid through quantum computing,” <i>npj Quantum Information</i> 6, 61, 2020.`
+  Up to three authors are named, a longer list is the first author and "et al.". Titles of papers and reports in quotation marks and sentence case, journals and books in italics, journal names in full,
+  no "pp." and no issue number. A preprint keeps the year that the text cites: `arXiv:2512.03758, 2025; published in <i>PRX Quantum</i> 7, 033060, 2026`. Compare every title, volume, page and year
+  with the record of the publisher (Crossref, arXiv, NTRS) before it goes in. The build stops at a bullet with two papers or without a title.
 - Research pages draw only on published results.
 - A section that shows a simulation of our own has one box or aside “How this was computed”: that it is no measurement, grid, domain, start, average,
   standard error, second grid, comparison with a measurement, code. What was not done or not recorded is said so. Other pages link to it.

@@ -36,6 +36,8 @@ function fonts() {
 /* ---------- finding the way: themes, the menu, the line that says where a page is, and the words for the search ---------- */
 // a part belongs to a theme (its group), and a theme has the color --t1 ... --t4 (class t1 ... t4)
 // the page with the key equations of a section; its id is not the same in every section
+// a bullet of a reference list names one paper, with its title
+const onePaper = (S, src) => { for (const [, l] of src.matchAll(/<ul class="refs">([\s\S]*?)<\/ul>/g)) for (const [, t] of l.matchAll(/<li>([\s\S]*?)<\/li>/g)) { const n = (t.replace('published in <i>', '').match(/<\/i> \d+(\(\d+\))?,/g) || []).length, titles = (t.match(/[,?!]”/g) || []).length; if (n > 1 || titles > 1 || (n + /arXiv:/.test(t) > 0 && !titles)) throw new Error(`${S.slug}: a reference needs a bullet of its own and a title: ${t.slice(0, 120)}`); } };
 const keysOf = S => { const m = /<section class="page[^"]*" id="([\w-]+)" data-title="Key equations/.exec(rd(`src/sections/${S.slug}/section.html`)); if (!m) throw new Error(S.slug + ': no page with the key equations'); return m[1]; };
 const themes = site.themes.map((g, i) => ({ ...g, cls: 't' + (i + 1), parts: site.parts.filter(p => p.group === g.name) })), themeOf = p => themes.find(g => g.name === p.group), partOf = P => (P.part ? site.parts.find(p => p.n === P.part) : sections.find(s => s.slug === P.section).part);
 if (themes.reduce((n, g) => n + g.parts.length, 0) !== site.parts.length) throw new Error('a part has a group that is not in themes');
@@ -126,7 +128,7 @@ function load(S) {
 function section(S, set) {
   const B = S.begin, R = S.review, dir = dirOf(S), { FIG, v } = B ? { FIG: null, v: B.v } : load(S), eqs = R ? {} : JSON.parse(rd(dir + 'equations.json')), probs = B && !R ? [] : JSON.parse(rd(dir + 'practice.json')), out = `${folder(S)}/${S.slug}.html`, live = site.base + out;
   const pick = (o, k, what) => { if (!(k in o)) throw new Error(`${S.slug}: unknown ${what} "${k}"`); return o[k]; }, val = t => t.replace(/\{\{v:([^}]+)\}\}/g, (m, k) => pick(v, k, 'number'));
-  let src = rd(dir + (B && !R ? S.slug + '.html' : 'section.html')).replace(/<!--[\s\S]*?-->/g, '');
+  let src = rd(dir + (B && !R ? S.slug + '.html' : 'section.html')).replace(/<!--[\s\S]*?-->/g, ''); onePaper(S, src);
   // every block gets a name made from its source text, to which the marks on it are tied; the same text twice on a page gets a, b, ...
   const seen = {}, named = (page, text) => { const h = hash(text.replace(/\s+/g, ' ').trim(), 7), k = page + h, n = (seen[k] = (seen[k] || 0) + 1); return n > 1 ? h + '-' + n : h; };
   const number = {}; let count = 0; for (const [, k] of src.matchAll(/\{\{eq:([\w-]+)\}\}/g)) if (!number[k]) { pick(eqs, k, 'equation'); number[k] = ++count; }

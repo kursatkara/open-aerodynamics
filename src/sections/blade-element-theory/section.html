@@ -244,7 +244,7 @@
       <tr><td>Actuator line in a simulation</td><td>airfoil tables, as a force on the fluid</td><td>computed on the mesh</td></tr>
       <tr><td>Simulation with resolved blades</td><td>computed, boundary layer modeled or resolved</td><td>computed on the mesh</td></tr></table>
     <p>In the last two the <b>numerical dissipation</b> of the scheme decides how long the tip vortex lives. In hover the vortices stay near the rotor for many turns, so an error in the wake returns to the blades. This is why hover, which looks so simple, is one of the hardest cases for CFD.</p>
-    <p>One remedy is a method of high order away from the blades. K. Kara, A. C. Kirby and D. J. Mavriplis (2020) computed a model S-76 rotor in hover with a discontinuous Galerkin method for the wake. The figure of merit agreed well with the measured values over a range of pitch angles from 4 to 12°. At 10°, raising the polynomial degree of the wake solution from 3 to 7 changed it very little.</p>
+    <p>One remedy is a method of high order away from the blades. K. Kara and others (2020) computed a model S-76 rotor in hover with a discontinuous Galerkin method for the wake. The figure of merit agreed well with the measured values over a range of pitch angles from 4 to 12°. At 10°, raising the polynomial degree of the wake solution from 3 to 7 changed it very little.</p>
     <p><b>How to judge a result for hover.</b> The thrust alone says little, since the pitch can be adjusted. Compare the figure of merit at the same \(C_T/\sigma\), the thrust along the blade, and the path and the core of the tip vortex.</p>
   </div><aside>Differences of 0.01 in the figure of merit matter in practice: for a large helicopter they are worth the weight of a passenger.</aside></div>
   <div class="lines"><span>For which question about a drone would BEMT be enough? For which one would I need a simulation?</span></div>
@@ -305,7 +305,7 @@
     <li><b>Playground:</b> <a href="../playgrounds/blade-design.html">design a blade</a>.</li>
     <li><b>Colab notebook:</b> <a href="{{notebook}}">a blade element program in Python</a>, compared with measured values.</li>
     <li>F. X. Caradonna and C. Tung, “Experimental and analytical studies of a model helicopter rotor in hover,” NASA TM 81232, 1981.</li>
-    <li>K. Kara, A. C. Kirby and D. J. Mavriplis, “Hover predictions of S-76 rotor using a high-order discontinuous Galerkin off-body discretization,” AIAA Paper 2020-0771, 2020.</li>
+    <li>K. Kara et al., “Hover predictions using a high-order discontinuous Galerkin off-body discretization,” AIAA Paper 2020-0771, 2020.</li>
     <li>R. W. Deters, S. Kleinke and M. S. Selig, “Static testing of propulsion elements for small multirotor unmanned aerial vehicles,” AIAA Paper 2017-3743, 2017.</li>
     <li>L. Prandtl and A. Betz, <i>Vier Abhandlungen zur Hydrodynamik und Aerodynamik</i>, Göttingen, 1927. With the 1919 paper on propellers.</li>
     <li>J. G. Leishman, <i>Principles of Helicopter Aerodynamics</i>, Cambridge University Press.</li>
