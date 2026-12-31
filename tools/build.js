@@ -6,6 +6,7 @@
    A section has one source, src/sections/<slug>/section.html, for its notes and its slides. Equations are set here, by MathJax, as
    SVG, and every figure is drawn once here, so a page can be read before its script runs. A TeX error or an unknown name stops the build. */
 const fs = require('fs'), path = require('path'), vm = require('vm'), crypto = require('crypto');
+const onePaper = require('./references.js');
 const ROOT = path.resolve(__dirname, '..'), OUT = path.join(ROOT, 'docs'), rd = p => fs.readFileSync(path.join(ROOT, p), 'utf8'), has = p => fs.existsSync(path.join(ROOT, p));
 const hash = (s, n = 8) => crypto.createHash('sha256').update(s).digest('hex').slice(0, n), esc = s => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 const site = JSON.parse(rd('src/site.json')), sections = site.parts.flatMap(p => (p.sections || []).map(s => ({ ...s, part: p })));
@@ -36,8 +37,6 @@ function fonts() {
 /* ---------- finding the way: themes, the menu, the line that says where a page is, and the words for the search ---------- */
 // a part belongs to a theme (its group), and a theme has the color --t1 ... --t4 (class t1 ... t4)
 // the page with the key equations of a section; its id is not the same in every section
-// a bullet of a reference list names one paper, with its title
-const onePaper = (S, src) => { for (const [, l] of src.matchAll(/<ul class="refs">([\s\S]*?)<\/ul>/g)) for (const [, t] of l.matchAll(/<li>([\s\S]*?)<\/li>/g)) { const n = (t.replace('published in <i>', '').match(/<\/i> \d+(\(\d+\))?,/g) || []).length, titles = (t.match(/[,?!]”/g) || []).length; if (n > 1 || titles > 1 || (n + /arXiv:/.test(t) > 0 && !titles)) throw new Error(`${S.slug}: a reference needs a bullet of its own and a title: ${t.slice(0, 120)}`); } };
 const keysOf = S => { const m = /<section class="page[^"]*" id="([\w-]+)" data-title="Key equations/.exec(rd(`src/sections/${S.slug}/section.html`)); if (!m) throw new Error(S.slug + ': no page with the key equations'); return m[1]; };
 const themes = site.themes.map((g, i) => ({ ...g, cls: 't' + (i + 1), parts: site.parts.filter(p => p.group === g.name) })), themeOf = p => themes.find(g => g.name === p.group), partOf = P => (P.part ? site.parts.find(p => p.n === P.part) : sections.find(s => s.slug === P.section).part);
 if (themes.reduce((n, g) => n + g.parts.length, 0) !== site.parts.length) throw new Error('a part has a group that is not in themes');
